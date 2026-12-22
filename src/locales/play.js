@@ -37,6 +37,8 @@ Health|Salud|Santé|体力|生命值
 Speed|Velocidad|Vitesse|移動速度|速度
 HP|PV|PV|体力|生命
 Rage|Furia|Rage|怒り|怒气
+NEED {count} RAGE|FALTAN {count} DE FURIA|{count} DE RAGE REQUIS|怒り{count}必要|需要 {count} 怒气
+COOLING|RECARGANDO|EN RECHARGE|再使用待ち|冷却中
 Wave|Oleada|Vague|ウェーブ|波次
 Razed|Arrasados|Rasés|破壊|已摧毁
 Buildings|Edificios|Bâtiments|建物|建筑
@@ -238,5 +240,105 @@ Slowed|Ralentizado|Ralenti|減速|已减速
 Juggernaut down|Juggernaut destruido|Juggernaut détruit|ジャガーノート撃破|巨无霸已被摧毁
 Missile carrier down|Lanzamisiles derribado|Lance-missiles abattu|ミサイルヘリ撃墜|导弹直升机被击落
 Shock truck down|Camión de choque destruido|Camion à arc détruit|電撃車両撃破|电击车已被摧毁
+Thick Hide|Piel gruesa|Peau épaisse|厚い皮膚|厚皮
++10% max HP per level|+10% de PV máximos por nivel|+10 % de PV max par niveau|レベルごとに最大HP +10%|每级最大生命值+10%
+Killer Instinct|Instinto asesino|Instinct tueur|殺戮本能|杀戮本能
++6% damage per level|+6% de daño por nivel|+6 % de dégâts par niveau|レベルごとにダメージ +6%|每级伤害+6%
+Born Angry|Nacido furioso|Né en colère|生まれつきの怒り|天生暴怒
+Start each run with rage banked|Empieza cada partida con furia acumulada|Commencez chaque partie avec de la rage|怒りを貯めた状態で開始|每局开始时带有怒气
+Head Start|Ventaja inicial|Longueur d’avance|先手必勝|抢占先机
+Pick an upgrade before wave 1|Elige una mejora antes de la oleada 1|Choisissez une amélioration avant la vague 1|ウェーブ1の前に強化を選ぶ|第1波前选择一项强化
+Local Defense|Defensa local|Défense locale|地域防衛|地方防卫
+National Guard|Guardia Nacional|Garde nationale|州兵|国民警卫队
+Total War|Guerra total|Guerre totale|総力戦|全面战争
+Last Line|Última línea|Dernière ligne|最終防衛線|最后防线
+Endless Rampage|Furia sin fin|Carnage sans fin|終わりなき暴走|无尽狂暴
+Threat I|Amenaza I|Menace I|脅威 I|威胁 I
+Threat II|Amenaza II|Menace II|脅威 II|威胁 II
+Threat III|Amenaza III|Menace III|脅威 III|威胁 III
+Threat IV|Amenaza IV|Menace IV|脅威 IV|威胁 IV
+Threat V|Amenaza V|Menace V|脅威 V|威胁 V
+Windy City title|Título de la Ciudad del Viento|Titre de la Ville des Vents|ウィンディシティ王座|风城冠军
+The opening bell|La primera campana|Le premier gong|開幕のゴング|开场钟声
+National Mall title|Título del National Mall|Titre du National Mall|ナショナル・モール王座|国家广场冠军
+Capital punishment|Castigo capital|Peine capitale|首都の制裁|首都惩戒
+Midtown title|Título de Midtown|Titre de Midtown|ミッドタウン王座|中城冠军
+The big leagues|Las grandes ligas|La cour des grands|大舞台|顶级联赛
+Emerald City title|Título de la Ciudad Esmeralda|Titre de la Ville d’émeraude|エメラルドシティ王座|翡翠城冠军
+Rising pressure|Presión creciente|La pression monte|高まる重圧|压力攀升
+Golden Gate title|Título del Golden Gate|Titre du Golden Gate|ゴールデンゲート王座|金门冠军
+Gold rush|Fiebre del oro|Ruée vers l’or|ゴールドラッシュ|淘金热
+The last city belt|El último cinturón urbano|La dernière ceinture urbaine|最後の都市ベルト|最后一条城市腰带
+Difficulty|Dificultad|Difficulté|難易度|难度
+AI level|Nivel de la IA|Niveau de l’IA|AIレベル|AI等级
+Evolution Lab|Laboratorio de evolución|Laboratoire d’évolution|進化ラボ|进化实验室
+Every Havoc run banks DNA. Spend it on perks that start every Havoc run with you.|Cada partida de Havoc acumula ADN. Gástalo en ventajas que empiezan contigo cada partida.|Chaque partie Havoc rapporte de l’ADN. Dépensez-le en atouts actifs dès le début de chaque partie.|Havocを遊ぶたびにDNAが貯まる。毎回の開始時に効く特典に使おう。|每局破坏模式都会积累DNA，可用来换取每局开始时生效的天赋。
+Buy|Comprar|Acheter|購入|购买
+City landmarks razed|Monumentos arrasados|Monuments rasés|破壊したランドマーク|摧毁的地标
+DNA earned|ADN obtenido|ADN gagné|獲得DNA|获得的DNA
+No Havoc run yet|Aún sin partidas de Havoc|Aucune partie Havoc|Havocの記録なし|尚无破坏模式记录
+New city|Ciudad nueva|Nouvelle ville|新しい都市|新城市
+No records yet|Aún sin récords|Aucun record|記録なし|尚无记录
+Tower down|Torre derribada|Tour abattue|タワー崩壊|高楼倒塌
+Reinforcements inbound|Llegan refuerzos|Renforts en approche|増援接近|敌方增援到来
+Its turret cannot turn all the way round|Su torreta no gira por completo|Sa tourelle ne fait pas le tour complet|砲塔は一回転できない|它的炮塔无法完全旋转
+Get behind it|Ponte detrás|Passez derrière|背後に回れ|绕到它身后
+Boss wave|Oleada de jefe|Vague de boss|ボスウェーブ|首领波次
+Boss overdrive|Jefe sobrecargado|Boss en surrégime|ボス暴走|首领过载
+Overdrive|Sobrecarga|Surrégime|オーバードライブ|过载
+Elites deployed|Élites desplegados|Élites déployées|精鋭出撃|精英部队出动
+They will reinforce|Recibirán refuerzos|Ils recevront des renforts|増援が来る|他们会增援
+Command tank on the field|Tanque de mando en el campo|Char de commandement sur le terrain|指揮戦車が出現|指挥坦克出现
+Gold marker|Marcador dorado|Repère doré|金色のマーカー|金色标记
+Kill it first|Destrúyelo primero|Détruisez-le d’abord|最優先で倒せ|优先摧毁
+Command tank down|Tanque de mando destruido|Char de commandement détruit|指揮戦車撃破|指挥坦克已被摧毁
+Their line breaks|Su línea se rompe|Leur ligne cède|敵の戦線が崩れた|他们的防线崩溃了
+City wrecker|Demoledor de ciudades|Démolisseur de villes|シティ・デストロイヤー|城市毁灭者
+Flattened by debris|Aplastado por escombros|Écrasé par les débris|瓦礫の下敷き|被瓦砾压扁
+Atomic devastation|Devastación atómica|Dévastation atomique|原子の壊滅|原子毁灭
+Thunderstorm|Tormenta eléctrica|Orage|雷嵐|雷暴
+Rocket rain|Lluvia de cohetes|Pluie de roquettes|ロケットの雨|火箭雨
+Watch the rings|Vigila los anillos|Surveillez les cercles|リングに注意|注意光圈
+Air strike incoming|Ataque aéreo inminente|Frappe aérienne imminente|空爆接近|空袭来临
+Evolved|Evolucionado|Évolué|進化|已进化
+Bounty|Recompensa|Prime|懸賞|悬赏
+Bounty claimed|Recompensa cobrada|Prime touchée|懸賞達成|已领取悬赏
+Bounty lost|Recompensa perdida|Prime perdue|懸賞失敗|悬赏失败
+Follow the beam|Sigue el haz|Suivez le faisceau|光の柱を目指せ|跟随光柱
+Rocket teams in the infantry|Equipos de cohetes en la infantería|Des lance-roquettes dans l’infanterie|歩兵にロケット班|步兵中有火箭小队
+Strike jets|Cazas de ataque|Avions d’attaque|攻撃機|攻击机
+Watch the ground rings|Vigila los anillos del suelo|Surveillez les cercles au sol|地面のリングに注意|注意地面光圈
+Titan Heart|Corazón de titán|Cœur de titan|巨神の心臓|泰坦之心
+Aftershock|Réplica|Réplique sismique|余震|余震
+Every stomp is followed by a second, wider shockwave|Cada pisotón va seguido de una segunda onda más amplia|Chaque piétinement est suivi d’une seconde onde plus large|踏みつけの後により広い衝撃波が続く|每次践踏后都会产生第二道更大的冲击波
+Roar reaches 40% further and stuns the military for 3s|El rugido llega un 40% más lejos y aturde al ejército 3 s|Le rugissement porte 40 % plus loin et étourdit l’armée 3 s|咆哮の範囲が40%広がり、軍を3秒間気絶させる|咆哮范围扩大40%，并使军队眩晕3秒
+Falling buildings explode and wreck everything near them|Los edificios que caen explotan y arrasan lo cercano|Les bâtiments qui tombent explosent et détruisent tout autour|倒れる建物が爆発し、周囲を破壊する|倒塌的建筑会爆炸并摧毁周围一切
+Devourer|Devorador|Dévoreur|貪り喰う者|吞噬者
+Every unit destroyed heals 3 HP|Cada unidad destruida cura 3 PV|Chaque unité détruite rend 3 PV|敵を倒すたびにHP 3回復|每摧毁一个单位恢复3点生命值
+Adrenal Glands|Glándulas suprarrenales|Glandes surrénales|アドレナリン腺|肾上腺
+All powers recharge 25% faster|Los poderes se recargan un 25% más rápido|Les pouvoirs se rechargent 25 % plus vite|全パワーの再使用が25%速くなる|所有技能冷却加快25%
+Apex Form|Forma suprema|Forme suprême|頂点形態|巅峰形态
+Grow 12% larger|Crece un 12%|Grandissez de 12 %|体が12%大きくなる|体型增大12%
++50 max HP|+50 PV máximos|+50 PV max|最大HP +50|最大生命值+50
++25% damage|+25% de daño|+25 % de dégâts|ダメージ +25%|伤害+25%
+Storm Hide|Piel de tormenta|Peau d’orage|嵐の皮膚|风暴之皮
+A shockwave bursts from you every 5s while the military is close|Emites una onda expansiva cada 5 s si el ejército está cerca|Une onde de choc jaillit de vous toutes les 5 s quand l’armée est proche|軍が近くにいると5秒ごとに衝撃波を放つ|军队靠近时每5秒释放一道冲击波
+Blood Rage|Furia sangrienta|Rage sanguinaire|血の怒り|血怒
+Below 40% HP: +60% damage and +20% speed|Con menos del 40% de PV: +60% de daño y +20% de velocidad|Sous 40 % de PV : +60 % de dégâts et +20 % de vitesse|HP40%未満でダメージ +60%、速度 +20%|生命值低于40%时：伤害+60%，速度+20%
+Second Wind|Segundo aliento|Second souffle|起死回生|重整旗鼓
+Not yet|Todavía no|Pas encore|まだだ|还没完
+Once per run, rise from a killing blow with 60% HP|Una vez por partida, revive de un golpe mortal con el 60% de PV|Une fois par partie, relevez-vous d’un coup fatal avec 60 % de PV|1回だけ、致命傷からHP60%で復活|每局一次，受到致命一击后以60%生命值复活
+Wave cleared|Oleada superada|Vague terminée|ウェーブクリア|波次完成
+They retreat|Se retiran|Ils se replient|敵軍撤退|他们撤退了
+Closing in|Se acercan|Ils approchent|接近中|正在逼近
+Double kill|Doble baja|Double élimination|ダブルキル|双杀
+Triple kill|Triple baja|Triple élimination|トリプルキル|三杀
+Mega kill|Megabaja|Méga élimination|メガキル|超级击杀
+Ultra kill|Ultrabaja|Ultra élimination|ウルトラキル|究极击杀
+Kaiju carnage|Masacre kaiju|Carnage de kaiju|怪獣大虐殺|怪兽屠杀
+The city survives|La ciudad sobrevive|La ville survit|都市は生き延びた|城市幸存
+Graphics crashed|Fallo de gráficos|Plantage graphique|グラフィックのクラッシュ|图形崩溃
+Could not load the game|No se pudo cargar el juego|Impossible de charger le jeu|ゲームを読み込めませんでした|无法加载游戏
+Press again to reload|Pulsa otra vez para recargar|Appuyez encore pour recharger|もう一度押すと再読み込み|再按一次重新加载
 `;
 export default rows;

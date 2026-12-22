@@ -269,7 +269,7 @@ function _ensurePool(scene) {
     _pIM.frustumCulled = false;
     _pIM.renderOrder = 4;
     _pIM.count = 0;
-    _pIM.userData.vfxPool = true;
+    _pIM.userData.vfxPool = true; _pIM.userData.kcSim = true; // (Kaiju Cam plays its emissions again)
   }
   if (_pIM.parent !== scene) {
     // New scene / after an in-place restart swept it: drop stale particles.

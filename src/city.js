@@ -335,7 +335,7 @@ function _loadProps(list) {
         s.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
         s.updateMatrixWorld(true);
         const size = new THREE.Box3().setFromObject(s).getSize(new THREE.Vector3());
-        _propTemplates.set(name, { scene: s, size });
+        _propTemplates.set(name, { url, scene: s, size });
         return _attachLod1(url, s);
       }).catch((err) => {
         reportLoadError('PropGLB', url, err);
@@ -3289,7 +3289,8 @@ function _stRoom(world, n) {
       if (score > best) { best = score; pick = q; }
     }
     if (!pick) return false;
-    if (pick.down) { pick.fade = world.time; return false; }
+    // (one at a time: asked every frame the kaiju leaned on a wall, every ruin in the city went under in half a second)
+    if (pick.down) { if (!_structs.some((q) => q.down && q.fade >= 0)) pick.fade = world.time; return false; }
     _stDrop(pick, true);
   }
   return _structs.length < _ST_MAX && _stMeshes + n <= _ST_MESHES;
@@ -3483,7 +3484,7 @@ function _stGive(im) {
   U.uCarveMask.value = null; U.uCarveMode.value = 0;
   im.matrix.identity(); im.matrixWorld.identity();
   _stMeshes--;
-  if (im.userData.sub) { im.userData.sub.pool.push(im.userData.sub); im.userData.sub = null; }
+  if (im.userData.sub) { _stSubGive(im.userData.sub); im.userData.sub = null; }
   if (im.userData.structInner) { im.removeFromParent(); _stInnerSpare.push(im); return; }
   _givePiece(im);
 }
@@ -3516,11 +3517,27 @@ function _stBuckets(st) {
   });
   return st.buckets;
 }
+// The spares of every pool, oldest first: past _ST_SPARES the oldest is let go. (A run through a city of
+// hundreds of models kept every piece it ever drew: some twenty geometries a second, never fewer.)
+const _stSpares = new Set(), _ST_SPARES = 160, _stLetGo = [];
+function _stSubGive(sub) {
+  sub.pool.push(sub); _stSpares.add(sub);
+  if (_stSpares.size <= _ST_SPARES) return;
+  const old = _stSpares.values().next().value;
+  _stSpares.delete(old);
+  const i = old.pool.indexOf(old); if (i >= 0) old.pool.splice(i, 1);
+  // (its index and its vertex array only: the vertices are the building model's own, and dispose() would free those)
+  const own = old.geo.attributes;
+  old.geo.attributes = {}; old.geo.dispose(); old.geo.attributes = own;
+  // (nor held on to: every one ever let go stayed in the list of copies, index and all, until the next city. A replay
+  // may still show it, and put it on the card again: _resetStructs)
+  _vaoCopies.delete(old.geo); _stLetGo.push(new WeakRef(old.geo));
+}
 const _stSubPools = new Map();   // a mesh's geometry -> spare geometries on its vertices, each with an index of its own
 /** A geometry on the vertices of src with room for n indices; from pool, or new. */
 function _stSubTake(src, pool, n) {
   let g = null;
-  for (let i = 0; i < pool.length; i++) if (pool[i].cap >= n) { g = pool.splice(i, 1)[0]; break; }
+  for (let i = 0; i < pool.length; i++) if (pool[i].cap >= n) { g = pool.splice(i, 1)[0]; _stSpares.delete(g); break; }
   if (!g) {
     let cap = 256; while (cap < n) cap *= 2;
     const geo = _ownVAO(src);
@@ -3749,6 +3766,75 @@ function _stRoomAtlas() {
  *  triangles go. The ground floor is a lobby, the top a plant room, the core lifts and stairs, the rest what such a
  *  building holds: offices, meeting rooms and lunch rooms in a framed tower, flats in a low block. */
 function _stInnerGeometry(st) {
+  // (what it is made from is kept: Kaiju Cam holds on to every building of the run, and four megabytes of rooms
+  // each filled the memory of the machine. Let go, they are made again when a replay shows them: stInnerView)
+  const S = st.S, core = new Uint8Array(S.N);
+  for (let i = 0; i < S.N; i++) core[i] = S.str[i] > 1.5 ? 1 : 0;
+  const rc = { S: { nx: S.nx, ny: S.ny, nz: S.nz, N: S.N, type: S.type, solid: S.solid.slice() }, core, rooms: st.rooms, W: st.W, D: st.D, sx: st.sx, sy: st.sy, sz: st.sz, seq: st.seq, color: st.color.clone() };
+  const m = _stInnerMake(rc);
+  if (!m) return null;
+  const g = new THREE.BufferGeometry();
+  _stInnerFill(g, m);
+  g.boundingBox = m.box; g.boundingSphere = m.box.getBoundingSphere(new THREE.Sphere());
+  g.userData = { rooms: rc };
+  rc.g = g;
+  const at = new THREE.InstancedBufferAttribute(new Float32Array(16), 16);
+  _fM.makeTranslation(st.x, 0, st.z).multiply(_fM2.makeRotationY(st.rot)).toArray(at.array);
+  return { g, at, tris: m.I.length / 3, rooms: m.rooms, perRoom: m.perRoom, ranges: m.ranges, pool: [] };
+}
+const _NO_FLOATS = new Float32Array(0), _NO_INDEX = new Uint32Array(0);
+/** The rooms of a building that is gone: off the graphics card and out of memory, the recipe stays. */
+function _stInnerFree(g, geos = null) {
+  if (geos) for (const o of geos) o.dispose(); // (every geometry on these vertices)
+  g.dispose();
+  for (const k in g.attributes) g.attributes[k].array = _NO_FLOATS;
+  g.index.array = _NO_INDEX;
+}
+const _stInnerAll = new Set();   // every mesh of rooms there is, in the scene or spare
+const _stInnerBack = new Map();  // recipe -> the geometries drawn on rooms made again for a replay, oldest use first
+const _ST_INNER_BACK = 40;
+/** A replay has put the scene as it was: the rooms it shows that were let go are made again (the oldest go in turn).
+ *  there: false while it is still winding there: rooms that are not to hand are left out until it is. */
+export function stInnerView(there = true) {
+  if (!there) { for (const im of _stInnerAll) if (im.parent && !im.geometry.attributes.position.array.length) im.layers.mask = 0; return; }
+  for (const im of _stInnerAll) {
+    const rc = im.parent && im.geometry.userData.rooms;
+    if (!rc) continue;
+    im.layers.mask = 1;
+    let geos = _stInnerBack.get(rc);
+    if (!geos) {
+      if (rc.g.attributes.position.array.length) continue;
+      const m = _stInnerMake(rc);
+      _stInnerFill(rc.g, m);
+      geos = new Set([rc.g]);
+    } else _stInnerBack.delete(rc);
+    // (a piece's geometry: the same vertices, its own index)
+    if (!geos.has(im.geometry)) { geos.add(im.geometry); im.geometry.attributes = { ...rc.g.attributes }; }
+    _stInnerBack.set(rc, geos);
+    geos.seen = _stInnerView.n;
+  }
+  for (const [rc, geos] of _stInnerBack) {
+    if (_stInnerBack.size <= _ST_INNER_BACK || geos.seen === _stInnerView.n) break;
+    _stInnerBack.delete(rc); _stInnerFree(rc.g, geos);
+  }
+  _stInnerView.n++;
+}
+const _stInnerView = { n: 0 };
+/** (new attributes, not new arrays in the old ones: the renderer keeps a buffer of one size for each) */
+function _stInnerFill(g, m) {
+  g.setAttribute('position', new THREE.BufferAttribute(m.P, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(m.NM, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(m.C, 3));
+  g.setAttribute('uv', new THREE.BufferAttribute(m.UV, 2));
+  g.setIndex(new THREE.BufferAttribute(m.I, 1));
+}
+// (the arrays the rooms are laid out in, before they are copied out at their size: grown as needed, kept)
+const _roomQ = { P: new Float32Array(3 * 65536), NM: new Float32Array(3 * 65536), C: new Float32Array(3 * 65536), UV: new Float32Array(2 * 65536), n: 0, cap: 65536 };
+function _roomQGrow() {
+  _roomQ.cap *= 2;
+  for (const [k, s] of [['P', 3], ['NM', 3], ['C', 3], ['UV', 2]]) { const a = new Float32Array(_roomQ.cap * s); a.set(_roomQ[k]); _roomQ[k] = a; }
+}
+function _stInnerMake(st) {
   const S = st.S, { nx, ny, nz } = S, W = st.W, D = st.D, sx = st.sx, sy = st.sy, sz = st.sz;
   const at3 = (ix, iy, iz) => ix + nx * (iz + nz * iy);
   const full = (ix, iy, iz) => ix >= 0 && iz >= 0 && iy >= 0 && ix < nx && iz < nz && iy < ny && S.solid[at3(ix, iy, iz)] === 1 && st.rooms[at3(ix, iy, iz)] === 1;
@@ -3761,19 +3847,19 @@ function _stInnerGeometry(st) {
   const rooms = cellsFull * spc, hs = sy / spc, th = Math.min(0.14, hs * 0.2), in0 = 0.32;
   // (so many pieces a floor of rooms: the fraction over is had by that share of the floors)
   const perRoomF = THREE.MathUtils.clamp((_ST_INNER_TRIS - rooms * 10) / (rooms * 10), 0, 12), perRoom = Math.floor(perRoomF);
-  const P = [], C = [], NM = [], UV = [], I = [];
+  const Q = _roomQ; Q.n = 0;
   const base = new THREE.Color(0.66, 0.64, 0.6).lerp(st.color, 0.18), side = [base.r * 0.72, base.g * 0.72, base.b * 0.72], white = [1, 1, 1];
   const wu = 96 / _ST_ATLAS_W, wv = 112 / _ST_ATLAS_H;   // (the white patch)
   // (corners a b c d go round; their texture corners follow uv: [u0, v0, u1, v1], turned by `turn` quarter turns)
   const quad = (a, b, c2, d, n, col, uv = null, turn = 0) => {
-    const o = P.length / 3, pts = [a, b, c2, d];
-    const t = uv ? [[uv[0], uv[1]], [uv[2], uv[1]], [uv[2], uv[3]], [uv[0], uv[3]]] : null;
-    for (let k = 0; k < 4; k++) {
-      const p = pts[k];
-      P.push(p[0], p[1], p[2]); NM.push(n[0], n[1], n[2]); C.push(col[0], col[1], col[2]);
-      if (t) { const q = t[(k + turn) & 3]; UV.push(q[0], q[1]); } else UV.push(wu, wv);
+    if (Q.n + 4 > Q.cap) _roomQGrow();
+    const { P, NM, C, UV } = Q;
+    for (let k = 0, o = Q.n * 3, w = Q.n * 2; k < 4; k++, o += 3, w += 2) {
+      const p = k === 0 ? a : k === 1 ? b : k === 2 ? c2 : d;
+      P[o] = p[0]; P[o + 1] = p[1]; P[o + 2] = p[2]; NM[o] = n[0]; NM[o + 1] = n[1]; NM[o + 2] = n[2]; C[o] = col[0]; C[o + 1] = col[1]; C[o + 2] = col[2];
+      if (uv) { const q = (k + turn) & 3; UV[w] = uv[q === 0 || q === 3 ? 0 : 2]; UV[w + 1] = uv[q < 2 ? 1 : 3]; } else { UV[w] = wu; UV[w + 1] = wv; }
     }
-    I.push(o, o + 1, o + 2, o, o + 2, o + 3);
+    Q.n += 4;
   };
   const T = _ST_TILE;
   const tile = (t, row) => (row === 0 ? [(t * T + 0.5) / _ST_ATLAS_W, 0.5 / _ST_ATLAS_H, (t * T + T - 0.5) / _ST_ATLAS_W, (T - 0.5) / _ST_ATLAS_H]
@@ -3785,10 +3871,10 @@ function _stInnerGeometry(st) {
   const ranges = new Int32Array(S.N * 2);
   for (let iy = 0; iy < ny; iy++) for (let iz = 0; iz < nz; iz++) for (let ix = 0; ix < nx; ix++) {
     if (!full(ix, iy, iz)) continue;
-    ranges[at3(ix, iy, iz) * 2] = I.length;
+    ranges[at3(ix, iy, iz) * 2] = Q.n * 1.5;
     const e0 = !full(ix - 1, iy, iz), e1 = !full(ix + 1, iy, iz), f0 = !full(ix, iy, iz - 1), f1 = !full(ix, iy, iz + 1);
     const xa = ix * sx - W / 2 + (e0 ? in0 : 0), xb = (ix + 1) * sx - W / 2 - (e1 ? in0 : 0), za = iz * sz - D / 2 + (f0 ? in0 : 0), zb = (iz + 1) * sz - D / 2 - (f1 ? in0 : 0);
-    const cx = (ix + 0.5) * sx - W / 2, cz = (iz + 0.5) * sz - D / 2, core = S.str[at3(ix, iy, iz)] > 1.5, roof = topLevel(ix, iz) === iy;
+    const cx = (ix + 0.5) * sx - W / 2, cz = (iz + 0.5) * sz - D / 2, core = st.core[at3(ix, iy, iz)] === 1, roof = topLevel(ix, iz) === iy;
     for (let k = 0; k < spc; k++) {
       const storey = iy * spc + k, y = iy * sy + k * hs + (storey ? 0 : 0.04), yt = y + th, yc = y + hs;
       const r = hash(ix, iz, storey), r2 = hash(storey, 7, 3);
@@ -3829,18 +3915,12 @@ function _stInnerGeometry(st) {
         quad([bx1, yt, bz0], [bx0, yt, bz0], [bx0, by1, bz0], [bx1, by1, bz0], [0, 0, -1], dk);
       }
     }
-    ranges[at3(ix, iy, iz) * 2 + 1] = I.length - ranges[at3(ix, iy, iz) * 2];
+    ranges[at3(ix, iy, iz) * 2 + 1] = Q.n * 1.5 - ranges[at3(ix, iy, iz) * 2];
   }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
-  g.setAttribute('normal', new THREE.Float32BufferAttribute(NM, 3));
-  g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
-  g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2));
-  g.setIndex(P.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(I, 1) : new THREE.Uint16BufferAttribute(I, 1));
-  g.computeBoundingSphere(); g.computeBoundingBox();
-  const at = new THREE.InstancedBufferAttribute(new Float32Array(16), 16);
-  _fM.makeTranslation(st.x, 0, st.z).multiply(_fM2.makeRotationY(st.rot)).toArray(at.array);
-  return { g, at, tris: I.length / 3, rooms, perRoom: +perRoomF.toFixed(1), ranges, pool: [] };
+  const n = Q.n, I = n > 65535 ? new Uint32Array(n * 1.5) : new Uint16Array(n * 1.5);
+  for (let o = 0, i = 0; o < n; o += 4) { I[i++] = o; I[i++] = o + 1; I[i++] = o + 2; I[i++] = o; I[i++] = o + 2; I[i++] = o + 3; }
+  return { P: Q.P.slice(0, n * 3), NM: Q.NM.slice(0, n * 3), C: Q.C.slice(0, n * 3), UV: Q.UV.slice(0, n * 2), I, rooms, perRoom: +perRoomF.toFixed(1), ranges,
+    box: new THREE.Box3(new THREE.Vector3(-W / 2, 0, -D / 2), new THREE.Vector3(W / 2, ny * sy, D / 2)) };
 }
 /** A mesh of insides (geometry g, placed by at), with carve uniforms of its own; from the pool if one is spare. */
 function _stInnerTake(g, at) {
@@ -3852,6 +3932,7 @@ function _stInnerTake(g, at) {
     im = new THREE.InstancedMesh(g, carveCloneMat(_stInnerBase, U), 1);
     im.matrixAutoUpdate = false; im.castShadow = false; im.receiveShadow = true;
     im.userData.carve = U; im.userData.structInner = true;
+    _stInnerAll.add(im);
   }
   const U = im.userData.carve;
   for (let i = 0; i < 3; i++) { U.uCarveMin.value[i].setScalar(_FBIG); U.uCarveMax.value[i].setScalar(-_FBIG); }
@@ -4168,6 +4249,7 @@ function _stWorld(world, st) {
   if (!grid || typeof grid.forEachNear !== 'function' || st.ring) return;
   st.ring = true;
   grid.forEachNear(st.x, st.z, st.H * 0.9 + 30, (n) => {
+    if (n._st && n !== st.b && !n.destroyed && n._st.fade < 0) { if (!n._st.statics) _stStatic(n._st); return; } // (one already hit: what stands of it)
     if (n === st.b || n.destroyed || n._st || n.fest || n.isFence || !(n.h > 1) || _chunkWorld.hasStatic(n)) return;
     const hw = n.obb ? n.obb.hw : n.w / 2, hd = n.obb ? n.obb.hd : n.d / 2;
     _chunkWorld.addStatic(n, { x: n.x, y: 0, z: n.z, rot: n.obb ? Math.atan2(n.obb.s, n.obb.c) : 0 }, [[0, n.h / 2, 0, hw, n.h / 2, hd]], { b: n });
@@ -4546,6 +4628,7 @@ function _stRam(world, rec, T, h, budget) {
  *  crushed while three quarters of the rest lasts; hit hard enough it also breaks into smaller pieces, which fly
  *  apart. Whatever is left of it goes on with the speed there is energy for (nothing was crushed: as it bounced). */
 function _stBreak(world, rec, h, E, spent, before, spec, now) {
+  if (!rec.body) return; // (what it hit made room by sending this very piece under)
   const st = rec.st, S = st.S, F = st.F, mat = st.mat, cells = (F.chunks.get(rec.id) || []).slice(), b0 = rec.body;
   if (!cells.length) { _stKill(rec); return; }
   const speed = h.speed || 1, ux = b0.pvx / speed, uy = b0.pvy / speed, uz = b0.pvz / speed;
@@ -4635,7 +4718,7 @@ function _stDrop(st, restore) {
   for (const im of st.meshes) _stGive(im);
   st.meshes.length = 0;
   if (st.foot) { for (const im of st.foot) _stGive(im); st.foot = null; }
-  if (st.inner) { for (const sub of st.inner.pool) { _vaoCopies.delete(sub.geo); sub.geo.dispose(); } st.inner.g.dispose(); st.inner = null; }
+  if (st.inner) { for (const sub of st.inner.pool) { _vaoCopies.delete(sub.geo); _stSpares.delete(sub); } _stInnerFree(st.inner.g, st.inner.pool.map((sub) => sub.geo)); st.inner = null; }
   if (_scorch && st.scorch >= 0) { _scorch.im.setMatrixAt(st.scorch, _zeroMatrix); _scorch.im.instanceMatrix.needsUpdate = true; _scorch.free.push(st.scorch); }
   st.scorch = -1;
   _doneNear(st.near);
@@ -4696,7 +4779,12 @@ function _updateStructs(world, now) {
       }
     } else if (!rec.dead && rec.body) {
       const b = rec.body;
-      if (b.y < -40 || now - rec.t0 > 90) { _stKill(rec); }
+      if (b.y < -40) { _stKill(rec); }
+      else if (now - rec.t0 > 90) { // (it sinks away, as one that makes room does: pieces 17 u across went out like a light)
+        rec.fade = now; _stChunks--;
+        if (_chunkWorld) _chunkWorld.removeBody(b);
+        rec.body = null;
+      }
       else {
         const moving = !b.sleeping && (b.vx * b.vx + b.vy * b.vy + b.vz * b.vz > 0.05 || now - rec.t0 < 0.3);
         if (!moving) { if (rec.restT < 0) { rec.restT = now; for (const im of rec.meshes) im.userData.carve.uCarveGlow.value = 0.2; } } else rec.restT = -1;
@@ -4839,9 +4927,13 @@ function _resetStructs() {
   resetHero();
   for (const car of _stCarList.splice(0)) car.removeFromParent();
   while (_structs.length) _stDrop(_structs[0], false);
-  _stSubPools.clear();
+  _stSubPools.clear(); _stSpares.clear();
   _stRecs.length = 0; _stChunks = 0; _stMeshes = 0; _stLast = null; _stMadeT = -1; _stDustT = -1;
   for (const im of _stInnerSpare.splice(0)) { im.material.dispose(); im.dispose(); }
+  // (rooms and pieces a replay put back on the card)
+  for (const [rc, geos] of _stInnerBack) _stInnerFree(rc.g, geos);
+  for (const w of _stLetGo.splice(0)) { const g = w.deref(); if (g) { g.attributes = {}; g.dispose(); } }
+  _stInnerAll.clear(); _stInnerBack.clear();
   if (_stInnerBase) { _stInnerBase.dispose(); _stInnerBase = null; }
   if (_stRoomTex) { _stRoomTex.dispose(); _stRoomTex = null; }
   if (_chunkWorld) { _chunkWorld.dispose(); _chunkWorld = null; }
@@ -5054,6 +5146,48 @@ export function loadBuildingTemplates(onProgress, level = 'tokyo') {
       if (onProgress) onProgress(loaded, total, 'error');
     })
   ));
+}
+
+/** Let go of the models only cities outside keep use: a session that went round all six held ~12,000 textures
+ *  (3 GB on the graphics card and more in the page). Called between a teardown and the next buildCity, with nothing
+ *  of them in the scene; a city played again later parses its files again from the browser's own store. */
+export function releaseLevels(keep) {
+  const of = (list) => new Set(keep.flatMap(list)), t0 = performance.now();
+  let n = 0;
+  const free = (url, scene) => {
+    n++;
+    _lod1Attached.delete(url);
+    scene.traverse((o) => {
+      if (!o.isMesh) return;
+      const far = _lod1ByGeom.get(o.geometry);
+      if (far) { _lod1ByGeom.delete(o.geometry); far.dispose(); }
+      o.geometry.dispose();
+      // (the materials are not disposed: that would drop their shader programs, which the next city links to)
+      for (const m of [].concat(o.material)) for (const v of Object.values(m)) if (v && v.isTexture) v.dispose();
+    });
+  };
+  const buildings = of(_levelBuildingGLBs), props = of((l) => _levelProps(l).map((p) => p.name)), cars = of((l) => _levelCars(l).map((c) => c.url));
+  for (const [url, t] of _glbTemplates) if (!buildings.has(url)) { _glbTemplates.delete(url); free(url, t.scene); }
+  for (const [name, t] of _propTemplates) if (!props.has(name)) { _propTemplates.delete(name); _propLoading.delete(name); free(t.url, t.scene); }
+  for (let i = _carTemplates.length - 1; i >= 0; i--) {
+    const t = _carTemplates[i];
+    if (!t.levels || cars.has(t.url)) continue;
+    _carTemplates.splice(i, 1); _carLoading.delete(t.url); free(t.url, t.scene);
+  }
+  for (let i = _debrisTemplates.length - 1; i >= 0; i--) {
+    const t = _debrisTemplates[i];
+    if (t.set === 'default' || keep.includes(t.set)) continue;
+    _debrisTemplates.splice(i, 1);
+    for (const u of LEVEL_DEBRIS[t.set]) _debrisLoaded.delete(u);
+    for (const k of [t, ...(_tinted.get(t)?.values() || [])]) {
+      _debrisPool.delete(k);
+      for (const { im } of _rubblePools.get(k)?.parts || []) { im.removeFromParent(); im.dispose(); }
+      _rubblePools.delete(k);
+    }
+    _tinted.delete(t);
+    free('', t.scene);
+  }
+  if (n) console.log(`[city] ${n} models of other cities let go in ${(performance.now() - t0).toFixed(0)} ms`);
 }
 
 // --------------- Debris GLB system ---------------
@@ -6068,7 +6202,7 @@ function _loadCarList(list, onProgress) {
       }
       // albedo: a per-model base-colour scale (a white body over a level's bloom threshold)
       if (def.albedo) s.traverse((o) => { if (o.isMesh && o.material.color) o.material.color.multiplyScalar(def.albedo); });
-      _carTemplates.push({ scene: s, box: new THREE.Box3().setFromObject(s), len: def.len, parked: def.parked !== false, weight: def.weight || 1, levels: def.levels, minRoadW: def.minRoadW, lightBar: !!def.lightBar, flash: _flashMats(s) });
+      _carTemplates.push({ url: def.url, scene: s, box: new THREE.Box3().setFromObject(s), len: def.len, parked: def.parked !== false, weight: def.weight || 1, levels: def.levels, minRoadW: def.minRoadW, lightBar: !!def.lightBar, flash: _flashMats(s) });
       if (onProgress) onProgress(idx + 1, list.length, def.url.split('/').pop().replace('.glb', ''));
       return _attachLod1(def.url, s);
     }).catch((err) => {

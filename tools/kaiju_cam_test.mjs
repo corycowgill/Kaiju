@@ -17,7 +17,7 @@ function world() {
   for (let i = 0; i < 8; i++) im.setMatrixAt(i, new THREE.Matrix4().makeTranslation(i * 10, 0, 0));
   scene.add(im);
   const placed = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial({ transparent: true }));
-  placed.matrixAutoUpdate = false;
+  placed.matrixAutoUpdate = false; placed.userData.kcFull = true; // (what is not marked is sampled half as often)
   return { scene, kaiju, arm, im, placed };
 }
 // What the scene looks like: every number the tape should restore
@@ -54,7 +54,7 @@ test('kaiju cam tape: winds back to the start and forward to every sample, exact
     if (f === 1) W.scene.add(W.placed);
     W.placed.matrix.makeTranslation(0, 20 - t * 5, 0); W.placed.material.opacity = Math.max(0, 1 - t / 2);
     // debris thrown and taken away
-    if (f % 20 === 0) { const d = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial()); d.position.set(f, 5, 0); W.scene.add(d); debris.push(d); }
+    if (f % 20 === 0) { const d = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial()); d.userData.kcFull = true; d.position.set(f, 5, 0); W.scene.add(d); debris.push(d); }
     for (const d of debris) d.position.y += 0.1;
     if (f === 70) W.scene.remove(debris.shift());
     if (f === 100) W.kaiju.visible = false;
@@ -168,4 +168,18 @@ test('kaiju cam tape: the traffic, sampled every few ticks, still glides between
   assert.ok(worst < 1.6, `off by ${worst.toFixed(2)} u at most (20 u/s)`);
   tape.view(0); assert.ok(Math.abs(car.position.x) < 1e-6, 'and back at the start');
   tape.toEnd(); assert.ok(Math.abs(car.position.x - 40) < 1e-4, 'and at the end');
+});
+
+test('kaiju cam tape: past its budget the oldest seconds go, and what is left still plays', () => {
+  const W = world(), tape = createTape({ rate: 20, budget: 1e9 });
+  tape.start(W.scene, 0);
+  const step = (f) => { const t = f / 60; W.kaiju.position.x = t * 10; tape.sample(t); };
+  for (let f = 1; f <= 3000; f++) step(f);
+  tape.budget = 1000; // (memory ran short in the middle of a run)
+  for (let f = 3001; f <= 3600; f++) step(f);
+  tape.stop();
+  assert.ok(tape.t0 > 20, `the start went (${tape.t0.toFixed(1)} s)`);
+  assert.ok(tape.t1 - tape.t0 > 15, 'some twenty seconds stay whatever the budget');
+  tape.view(tape.t0 + 5);
+  assert.ok(Math.abs(W.kaiju.position.x - (tape.t0 + 5) * 10) < 0.6);
 });

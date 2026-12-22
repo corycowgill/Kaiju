@@ -113,9 +113,11 @@ const LOW_STATES = { downed: 1, pinned: 1, ko: 1, pinning: 1 };
 // (root off the ground, lying on its side) = a 22 u slab around the root
 const bodyLo = (f) => (f.root.position.y > 6 ? f.root.position.y - 9 : Math.max(-2, f.root.position.y));
 const bodyH = (f) => (f.root.position.y > 6 ? 22 : LOW_STATES[f.state] === 1 ? 16 : f.height * 1.08);
+const _midV = new THREE.Vector3();
 function addBody(f, w, ax, ay, az) {
   const wide = LOW_STATES[f.state] === 1 || f.root.position.y > 6;
-  const p = f.root.position, i = _nBod * 5;
+  // (a kaiju on its back lies 27 u behind its feet: framed about those, its head was off the picture)
+  const p = LOW_STATES[f.state] === 1 && f.mid ? f.mid(_midV) : f.root.position, i = _nBod * 5;
   _bod[i] = lerp(ax, p.x, w); _bod[i + 1] = lerp(ay, bodyLo(f), w); _bod[i + 2] = lerp(az, p.z, w);
   _bod[i + 3] = wide ? 18 : f.radius * 1.15;
   _bod[i + 4] = bodyH(f);
@@ -230,6 +232,8 @@ export function createFightCam(ctx, W) {
   // ------------------------------------------------------------------ impulses
   /** A hit: shake (trauma 0..1), a shove of the frame along (dx, dy, dz) and a FOV punch (deg/s of spring velocity). */
   function hit(trauma, dx, dy, dz, shove, fovPunch) {
+    const sk = Math.min(1.5, ctx.shakeScale ? ctx.shakeScale() : 1); // (SETTINGS · camera shake)
+    trauma *= sk; shove *= sk; if (fovPunch) fovPunch *= sk;
     fx.trauma = Math.min(1, fx.trauma + trauma);
     const l = Math.hypot(dx, dy, dz);
     if (l > 1e-4 && shove) { const k = shove / l; kickV.x += dx * k; kickV.y += dy * k; kickV.z += dz * k; }
@@ -438,7 +442,10 @@ export function createFightCam(ctx, W) {
       rig.dist = sd(rig.dist, need, 2, need > rig.dist ? 0.12 : 0.7, dt);
     }
     // inside the ropes: stop the boom short of them and widen the lens to keep the pair in frame
-    const limK = Math.min(1, ringLimit(rig.focus.x, rig.focus.z, rig.az) / (Math.cos(rig.el) * rig.dist));
+    // (a boom already over the top rope when it gets there is not cut)
+    let ropeAt = ringLimit(rig.focus.x, rig.focus.z, rig.az);
+    if (rig.focus.y + Math.tan(rig.el) * ropeAt > ringA_top + 5) ropeAt = 1e9;
+    const limK = Math.min(1, ropeAt / (Math.cos(rig.el) * rig.dist));
     rig.limK = rig.limK === undefined ? limK : rig.limK + (limK - rig.limK) * (1 - Math.exp(-dt * 6));
     const D = rig.dist * rig.limK * (1 - 0.24 * fx.pushK - 0.06 * fx.slowK);
     // keep the lens off the ground: lift the boom, not just the position, so the horizon stays put
@@ -599,7 +606,7 @@ export function createFightCam(ctx, W) {
     const w = shot.who, l = shot.other, S = shot.subj, sep = w.distTo(l), k = ease(shot.t / 1.6);
     follow(S, w, 5, dt);
     const dist = sep < 75 ? Math.max(54, sep + 34) : 54;
-    lowOrbit(S.x, 19, S.z, shot.az0 + 0.13 * shot.t * shot.side, lerp(7, 4.5, k), lerp(dist + 14, dist, k), lerp(56, 50, k));
+    lowOrbit(S.x, 19, S.z, shot.az0 + 0.6 * Math.sin(shot.t * 0.217) * shot.side, /* (to and fro over the arc that was checked clear: going round and round, it passed behind the towers) */ lerp(7, 4.5, k), lerp(dist + 14, dist, k), lerp(56, 50, k));
   }
 
   function shotBetween(dt) {
@@ -929,8 +936,7 @@ export function createFightCam(ctx, W) {
       lockWanted = on;
       const e = W.bus.ev(EV.LOCKON);
       e.on = on;
-      W.bus.emit(EV.LOCKON);
-      ctx.ui.toastMini(on ? 'LOCK-ON' : 'FREE CAMERA', '');
+      W.bus.emit(EV.LOCKON); // (the HUD says so)
     },
     start() {
       lockWanted = true; idle = false; active = true; time = 0;
@@ -950,6 +956,9 @@ export function createFightCam(ctx, W) {
         for (const P of ringA.posts || []) _solids.push({ x: P.x, z: P.z, w: 7, d: 7, h: ringA.towerH || 55, get destroyed() { return P.up === false; } });
         // video walls (raised slabs) and the gateway's pylons + truss
         for (const sc of ringA.screens || []) _solids.push({ x: sc.x, z: sc.z, w: sc.nx ? 3 : sc.w, d: sc.nx ? sc.w : 3, y0: sc.y - sc.h / 2, h: sc.y + sc.h / 2, destroyed: false });
+        // the floodlight bank on each corner tower, and what stands about the ring to be thrown (light towers, trucks)
+        for (const P of ringA.posts || []) _solids.push({ x: P.x, z: P.z, w: 14, d: 14, y0: (ringA.towerH || 55) - 2, h: (ringA.towerH || 55) + 11, get destroyed() { return P.up === false; } });
+        for (const it of ringA.throwables?.items || []) if (it.h > 9) _solids.push({ x: it.x, z: it.z, w: it.w + 1, d: it.d + 1, h: it.h, get destroyed() { return !it.alive; } });
         const G = ringA.gate;
         if (G) {
           const hw = G.halfWidth + 5;

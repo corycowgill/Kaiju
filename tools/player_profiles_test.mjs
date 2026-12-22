@@ -119,3 +119,18 @@ test('invalid history is contained and unavailable storage still permits recordi
   assert.equal(h.begin({ mode: 'invalid' }), false); h.begin({ mode: 'havoc' }); h.finish('won'); assert.equal(h.summary().wins, 1);
   const blocked = createPlayerHistory(); blocked.begin({ mode: 'havoc' }); blocked.finish('lost'); assert.equal(blocked.persistent, false); assert.equal(blocked.summary().losses, 1);
 });
+
+// (two tabs of the game: the idle one, closed or put away, wrote back what it had read when it was opened)
+test('a tab that changed nothing never writes over what another tab has earned', () => {
+  const f = fixture(), idle = f.manager(), play = f.manager();
+  const old = { tour: createChampionshipTour({ storage: idle.storage }), hc: createHavocChallenges({ storage: idle.storage }), log: createPlayerHistory({ storage: idle.storage }) };
+  const tour = createChampionshipTour({ storage: play.storage }), hc = createHavocChallenges({ storage: play.storage }), log = createPlayerHistory({ storage: play.storage });
+  const { ticket } = tour.prepare(); tour.start(ticket); tour.finish(ticket, { winner: 'player', playerFalls: 2, rivalFalls: 0, time: 90 });
+  const m = hc.prepare(CHALLENGES[0].id); hc.start(m.ticket); hc.finish(m.ticket, { won: true, time: 10, score: 5 });
+  log.begin({ mode: 'havoc', fighter: 'mecha', city: 'nyc' }); log.finish('won', { score: 9 });
+  old.tour.flush(); old.hc.flush(); old.log.flush();
+  const s = f.manager().storage;
+  assert.equal(createChampionshipTour({ storage: s }).progress().belts, 1);
+  assert.equal(createHavocChallenges({ storage: s }).summary().completed, 1);
+  assert.equal(createPlayerHistory({ storage: s }).recent().length, 1);
+});

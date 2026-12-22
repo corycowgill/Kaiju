@@ -65,6 +65,13 @@
 
 #achievement-toast { --tr-accent: #f4c772; position: fixed; z-index: 9900; left: 50%; top: max(22px, env(safe-area-inset-top)); width: min(500px, calc(100vw - 28px)); display: flex; align-items: center; gap: 14px; padding: 12px 18px 15px 12px; border: 1px solid #69798b; border-bottom-color: var(--tr-accent); border-radius: 14px; background: linear-gradient(115deg, #1b2738f5, #0c121ef5); color: #edf2fa; box-shadow: 0 15px 50px #000a, 0 0 25px #6dbbff12; pointer-events: none; opacity: 0; transform: translate(-50%, -135%); transition: transform .45s cubic-bezier(.2,.85,.2,1), opacity .25s; overflow: hidden; }
 #achievement-toast.visible { opacity: 1; transform: translate(-50%, 0); }
+/* In a run: under the minimap, off the objective and the callouts that own the top centre (phones: the slim strip below) */
+@media (min-width: 951px) and (min-height: 551px) {
+  #menu.hidden ~ #achievement-toast { left: auto; right: max(16px, env(safe-area-inset-right)); top: 262px; width: 330px; gap: 10px; padding: 8px 12px 11px 8px; transform: translate(115%, 0); }
+  #menu.hidden ~ #achievement-toast.visible { transform: translate(0, 0); }
+  #menu.hidden ~ #achievement-toast .trophy-art { width: 50px; height: 50px; }
+  #menu.hidden ~ #achievement-toast strong { font-size: 17px; }
+}
 #achievement-toast .trophy-art { width: 74px; height: 74px; }
 .achievement-toast-copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
 .achievement-toast-eyebrow { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; color: var(--tr-accent); }

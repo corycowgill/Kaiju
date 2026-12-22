@@ -1077,7 +1077,7 @@ export function buildNyc(scene, world, opts, K) {
     const led = new THREE.MeshBasicMaterial({ map: tex, vertexColors: true, fog: true });
     new THREE.TextureLoader().load(assetURL('./assets/textures/nyc_billboards.jpg'), (t) => {
       t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
-      t.offset.copy(tex.offset); tex.image = t.image; tex.needsUpdate = true; t.dispose();
+      t.offset.copy(tex.offset); tex.dispose(); tex.image = t.image; tex.needsUpdate = true; t.dispose(); // (dispose: the canvas was on the card already, in storage of its size)
     }, undefined, () => { /* the canvas stays */ });
     // One Times Square's own screens (its GLB's 'nyc_ts_screens' material) step with them
     const tsScreens = [];

@@ -183,10 +183,13 @@ export function createInput(ctx, W) {
       // (on a touch screen a tap's compatibility click is not a strike: the mouse only counts once it is pointer-locked)
       const sPress = (inp.pressed('Mouse0') && (!touchUI || inp.pointerLocked)) || pad.pressed(PAD.strike) || inp.pressed(TOUCH.strike);
       it.strike = sPress;
-      it.strikeHeld = inp.attack;
+      // (held: the same buttons that struck. The run's own SMASH may sit elsewhere or be set to toggle,
+      // and then every other tap wound up a heavy, or none ever did)
+      const sHeld = inp.held('Mouse0') || pad.down(PAD.strike) || inp.held(TOUCH.strike);
+      it.strikeHeld = sHeld;
       it.heavy = inp.pressed(KEY.heavy);
       if (sPress) { strikeT0 = now; heavyArmed = true; }
-      if (!inp.attack) heavyArmed = false;
+      if (!sHeld) heavyArmed = false;
       else if (heavyArmed && now - strikeT0 >= TUNE.HEAVY_HOLD) { it.heavy = true; heavyArmed = false; }
 
       // Grab: the press, and the held state the core reads for pin vs pick up and for carry / release

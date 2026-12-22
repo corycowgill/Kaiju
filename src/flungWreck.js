@@ -172,7 +172,7 @@ export function createFlight(deps) {
         felled = !!hit.b.destroyed;
       }
       if (hit.kind === 'unit' && hit.unit && !hit.unit.dead) {
-        hit.unit.damage(spec.unit * proj.power, w);
+        hit.unit.damage(spec.unit * proj.power * (deps.might ? deps.might() : 1), w);
         if (hit.unit.dead) kills++;
       }
       if (hit.kind === 'water') {
@@ -246,6 +246,7 @@ export function createFlight(deps) {
       if (!spec) return null;
       const proj = new Flung({ cy: 0, spin: 6, roll: 0, power: 1, tag: '', ...o, spec });
       live.push(proj);
+      if (o.root.userData) o.root.userData.kcFull = true; // (Kaiju Cam: this is what it looks at, every sample)
       world.effects.push(proj);
       return proj;
     },

@@ -807,3 +807,25 @@ test('host publishes once after all substeps, while a match result bypasses defe
   host.beginFrame();host.finish(true);assert.equal(frames.length,2);assert.equal(frames[1].result.winner,'player');
   host.endFrame();host.dispose();
 });
+
+test('leaving while the match loads tells the other player at once', async () => {
+  const r = await room();
+  try {
+    r.a.send({ type: 'ready', ready: true }); r.b.send({ type: 'ready', ready: true });
+    await r.b.wait((m) => m.type === 'load');
+    r.b.send({ type: 'leave' });
+    assert.match((await r.a.wait((m) => m.type === 'error')).message, /Match interrupted/);
+    r.a.send({ type: 'create', fighter: 'mecha', mode: 'title', city: 'tokyo', name: 'A' }); // (and may open another room)
+    await r.a.wait((m) => m.type === 'joined' && m.room.city === 'tokyo');
+  } finally { r.a.ws.close(); r.b.ws.close(); await r.service.close(); }
+});
+test('a backlog of inputs after a stalled line does not cost the connection', async () => {
+  const r = await room();
+  try {
+    let closed = false; r.b.ws.on('close', () => { closed = true; });
+    for (let i = 0; i < 160; i++) r.b.send({ type: 'input', matchId: 'x', seq: i, input: {} });
+    await new Promise((done) => setTimeout(done, 1200));
+    assert.equal(closed, false);
+    r.b.send({ type: 'ping', sent: 1 }); await r.b.wait((m) => m.type === 'pong');
+  } finally { r.a.ws.close(); r.b.ws.close(); await r.service.close(); }
+});

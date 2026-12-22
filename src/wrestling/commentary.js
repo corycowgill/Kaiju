@@ -74,6 +74,9 @@ export function createCommentary(ctx, W) {
   let cur = null;                    // { row, i, t, prio, src }
   let pend = null;                   // { topics, f, prio, exp, sticky }
   const later = [];                  // must-say lines waiting their turn in order (the intro, the fall, the result)
+  // SETTINGS · commentary, as it stands now (an old switch of its own used to be read here, which nothing sets any more)
+  let muted = false;
+  const wanted = () => { voiceOn = !muted && (ctx.boothVoice ? ctx.boothVoice() : true); };
   let gapT = 0, idleT = 0, idleAt = 10, clock = 0, lastRing = -99, voiceOn = true;
   const cand = [], weight = [], cues = [];
   const stats = { said: 0, dropped: 0, cut: 0, voiced: 0, late: 0, topics: {} };
@@ -350,11 +353,12 @@ export function createCommentary(ctx, W) {
     start() {
       live = true; cur = null; pend = null; later.length = 0; gapT = 0; idleT = 0; clock = 0; lastRing = -99;
       used.clear();
-      try { voiceOn = !/[?&]vo=0\b/.test(location.search) && localStorage.getItem('kh_vo') !== '0'; } catch (e) { voiceOn = true; }
+      muted = typeof location !== 'undefined' && /[?&]vo=0\b/.test(location.search);
+      wanted();
       subscribe();
     },
-    update(dt, dtReal) { tick(dtReal); },
-    updateIdle(dtReal) { tick(dtReal); },
+    update(dt, dtReal) { wanted(); tick(dtReal); },
+    updateIdle(dtReal) { if (dtReal > 0) tick(dtReal); },
     dispose() {
       live = false;
       for (const off of offs) off();
@@ -365,7 +369,7 @@ export function createCommentary(ctx, W) {
     /** Say a line about a topic now (QA): topics, facts ({ a, v, lm, m } as fighter ids for a / v), priority. */
     say(topics, o = {}, prio = 4) { const f = facts(o.a || '', o.v || '', { lm: o.lm || '', m: o.m || '' }); return say(topics, f, prio); },
     /** The voice track on / off (captions stay). Remembered. */
-    set voice(on) { voiceOn = !!on; try { localStorage.setItem('kh_vo', on ? '1' : '0'); } catch (e) { /* private mode */ } if (!on && cur && cur.src && audio.voStop) audio.voStop(cur.src); },
+    set voice(on) { muted = !on; wanted(); }, // (QA: this match only)
     get voice() { return voiceOn; },
     get debug() { return { stats, cur: cur ? cur.row[2][cur.i][1] : '', pending: !!pend, later: later.length, topics: byTopic.size, lines: VO_LINES.length }; },
   };

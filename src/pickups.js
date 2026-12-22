@@ -94,7 +94,7 @@ export class Pickup {
     const dz = kaijuPos.z - this.root.position.z;
     const dist2 = dx * dx + dz * dz;
     if (dist2 < 25 * 25) {
-      const f = 0.06;
+      const f = 1 - Math.pow(0.94, dt * 60); // (6% a frame at 60 fps: the same pull at any)
       this.root.position.x += dx * f;
       this.root.position.z += dz * f;
     }

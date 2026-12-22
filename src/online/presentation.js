@@ -108,6 +108,7 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n, hooks, i
     const d = { ...data };
     for (const key of ['who', 'target', 'by', 'winner', 'loser', 'src'])
       if (typeof d[key] === 'string') d[key] = mapId(d[key]);
+    if (client.seat === 1 && 'playerFalls' in d) [d.playerFalls, d.rivalFalls] = [d.rivalFalls, d.playerFalls];
     return d;
   };
   const render = (dt, real = dt) => {
@@ -162,6 +163,7 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n, hooks, i
       f.held = v.held;
       f.lie = v.lie;
       f.cd = { ...v.cd };
+      if (v.beat !== undefined) f._beat = v.beat;
       if (i === 0) Object.assign(ctx.player.cooldowns, v.cd);
       f.move = v.move;
       f.stateDur = v.stateDur;
@@ -220,9 +222,13 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n, hooks, i
       for (const event of s.events) {
         if (event.id <= lastEvent) continue;
         lastEvent = event.id;
-        const payload = bus.ev(event.name);
+        // The host's own screen: what it may press, its lock-on, its booth. This side works out its own
+        if (event.name === 'lockon' || (event.name === 'commentary' && event.data.vo) || (event.name === 'prompt' && event.data.id !== 'skip')) continue;
+        // (won and lost are told from the host's corner: its win was this side's fanfare)
+        const name = client.seat !== 1 ? event.name : event.name === 'match:won' ? 'match:lost' : event.name === 'match:lost' ? 'match:won' : event.name;
+        const payload = bus.ev(name);
         Object.assign(payload, fields(event.data));
-        bus.emit(event.name);
+        bus.emit(name);
       }
     }
     if (s.result && !reported) {

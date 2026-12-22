@@ -84,6 +84,7 @@ When prompted|Cuando se indique|À l’invite|表示された時に|出现提示
 Full momentum|Impulso completo|Élan plein|勢い最大|气势全满
 Lock-on / free camera|Fijar / cámara libre|Verrouillage / caméra libre|ロックオン / 自由視点|锁定 / 自由视角
 Fighting into Chicago|Combate por Chicago|Combat dans Chicago|街へ繰り出せ|在芝加哥街头战斗
+Fighting into the city|Combate por la ciudad|Combat dans la ville|街へ繰り出せ|在城市街头战斗
 Throw a building|Lanzar edificio|Lancer un bâtiment|建物を投げる|投掷建筑
 Tear a piece off a tower|Arrancar parte de una torre|Arracher un morceau de tour|タワーの一部を引き剥がす|从高楼扯下一块
 Next to one|Al lado de uno|À côté|隣に立って|站在旁边

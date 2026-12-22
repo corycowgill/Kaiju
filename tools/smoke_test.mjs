@@ -500,7 +500,7 @@ if (mode === 'wrestling') await step('wrestling', async () => {
     scene, camera: new THREE.PerspectiveCamera(), world, audio: new Proxy({}, { get: () => noop }), debug: true, MONSTERS: MON,
     quality: { tier: tier, isMobile: Q.isMobile, particleMul: 1 }, events: null, renderer: null, vfx, frozen: false,
     get rival() { return { key: 'mecha', cfg: MON.mecha, glb: kaijuGLB.mecha }; },
-    slowMo: noop, hitStop: noop, shake: noop, shakeOffset: (o) => o.set(0, 0, 0), setCameraOverride: noop, camClearDist: (o, d, dist) => dist,
+    slowMo: noop, hitStop: noop, shake: noop, shakeOffset: (o) => o.set(0, 0, 0), shakeScale: () => 1, boothVoice: () => true, setCameraOverride: noop, camClearDist: (o, d, dist) => dist,
     player: {
       root: kaijuGLB.godzilla.root, glb: kaijuGLB.godzilla, head: kaijuGLB.godzilla.head, key: 'godzilla', cfg: MON.godzilla,
       get hp() { return P.hp; }, set hp(v) { P.hp = v; }, get maxHp() { return P.maxHp; }, set maxHp(v) { P.maxHp = v; },

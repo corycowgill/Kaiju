@@ -91,4 +91,20 @@ Defend title {count}|Defender título {count}|Défendre le titre {count}|王座�
 PRESS {label} AGAIN TO RELOAD|PULSA {label} OTRA VEZ PARA RECARGAR|APPUYEZ À NOUVEAU SUR {label} POUR RECHARGER|もう一度{label}を押して再読み込み|再次按{label}重新加载
 TOTAL MATCH TIME {time}|TIEMPO TOTAL {time}|DURÉE TOTALE {time}|合計試合時間{time}|总比赛时间{time}
 COMBO ENDED · x{count}|COMBO TERMINADO · x{count}|COMBO TERMINÉ · x{count}|コンボ終了 · x{count}|连击结束 · x{count}
+{city} HAS FALLEN|{city} HA CAÍDO|{city} EST TOMBÉE|{city}陥落|{city}已沦陷
+CLAIM {city}|RECLAMAR {city}|REVENDIQUER {city}|{city}を征服|占领{city}
+End the run as its conqueror|Termina la partida como conquistador|Terminez la partie en conquérant|征服者としてランを終える|以征服者身份结束本局
+The city is yours either way (+{count} DNA). They will never stop coming.|La ciudad ya es tuya (+{count} ADN). Nunca dejarán de venir.|La ville est à vous de toute façon (+{count} ADN). Ils ne cesseront jamais de venir.|どちらでも都市はあなたのもの（+{count} DNA）。敵は永遠に来る。|无论如何城市都是你的（+{count} DNA）。敌人会源源不断。
+NEW LANDMARK · {done} / {total}|MONUMENTO NUEVO · {done} / {total}|NOUVEAU MONUMENT · {done} / {total}|新しいランドマーク · {done} / {total}|新地标 · {done} / {total}
+LANDMARKS RAZED {done} / {total}|MONUMENTOS ARRASADOS {done} / {total}|MONUMENTS RASÉS {done} / {total}|破壊したランドマーク {done} / {total}|已摧毁地标 {done} / {total}
+{city} · LANDMARKS RAZED {done} / {total}|{city} · MONUMENTOS ARRASADOS {done} / {total}|{city} · MONUMENTS RASÉS {done} / {total}|{city} · 破壊したランドマーク {done} / {total}|{city} · 已摧毁地标 {done} / {total}
+TOPPED · +{count}|DECAPITADO · +{count}|DÉCAPITÉ · +{count}|上部倒壊 · +{count}|削顶 · +{count}
+LAST {count}|ÚLTIMOS {count}|{count} DERNIERS|残り{count}|剩余{count}
+DOUBLE KILL +{count}|DOBLE BAJA +{count}|DOUBLE ÉLIMINATION +{count}|ダブルキル +{count}|双杀 +{count}
+TRIPLE KILL +{count}|TRIPLE BAJA +{count}|TRIPLE ÉLIMINATION +{count}|トリプルキル +{count}|三杀 +{count}
+MEGA KILL +{count}|MEGABAJA +{count}|MÉGA ÉLIMINATION +{count}|メガキル +{count}|超级击杀 +{count}
+ULTRA KILL +{count}|ULTRABAJA +{count}|ULTRA ÉLIMINATION +{count}|ウルトラキル +{count}|究极击杀 +{count}
+KAIJU CARNAGE +{count}|MASACRE KAIJU +{count}|CARNAGE DE KAIJU +{count}|怪獣大虐殺 +{count}|怪兽屠杀 +{count}
+Start with {count} rage|Empieza con {count} de furia|Commencez avec {count} de rage|怒り{count}で開始|以{count}点怒气开始
+SUMMONING {fighter}|INVOCANDO A {fighter}|INVOCATION DE {fighter}|{fighter}召喚中|正在召唤{fighter}
 `;

@@ -22,10 +22,13 @@ export function createPlayerHistory({ storage, now = Date.now, makeId = localPla
       active = cleanRun(saved.active);
     }
   } catch { /* damaged history cannot affect achievements/campaigns */ }
-  function flush() {
+  // (idle: nothing under way and nothing unsaved; a tab at its menu does not write over the matches played in another)
+  let dirty = false;
+  function flush() { if (active || dirty) write(); }
+  function write() {
     sinceSave = 0;
-    try { if (!storage) throw Error('No storage'); storage.setItem(HISTORY_KEY, JSON.stringify({ version: 1, recent, totals, active })); persistent = true; }
-    catch { persistent = false; }
+    try { if (!storage) throw Error('No storage'); storage.setItem(HISTORY_KEY, JSON.stringify({ version: 1, recent, totals, active })); persistent = true; dirty = false; }
+    catch { persistent = false; dirty = true; }
   }
   function finish(outcome, result = {}) {
     if (!active || !outcomes.includes(outcome)) return null;
@@ -33,12 +36,12 @@ export function createPlayerHistory({ storage, now = Date.now, makeId = localPla
     active = null; recent.unshift(record); recent.length = Math.min(100, recent.length);
     totals.played++; totals.seconds += record.seconds;
     if (outcome === 'won') totals.wins++; else if (outcome === 'lost') totals.losses++;
-    flush(); return { ...record };
+    write(); return { ...record };
   }
   if (active) finish('interrupted');
   return {
     get persistent() { return persistent; }, get active() { return active ? { ...active } : null; },
-    cancel() { active = null; flush(); },
+    cancel() { if (active) { active = null; write(); } },
     summary: () => ({ ...totals }), recent: () => recent.map((r) => ({ ...r })), flush, finish,
     begin(run) {
       if (!modes.includes(run.mode)) return false;

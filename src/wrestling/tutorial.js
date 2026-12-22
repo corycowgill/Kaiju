@@ -119,7 +119,13 @@ export function createTutorial(ctx, W) {
     if (state.complete) return;
     state.complete = true; L = null; state.id = '';
     draw(true);
-    if (W.match.state.phase === 'fight' || W.match.state.phase === 'pin') W.match.end('player');
+    endWhenFree();
+  }
+  // (skipped in the middle of a finisher or a fall, the session ends as soon as that is over)
+  let ended = false;
+  function endWhenFree() {
+    if (ended || !(W.match.state.phase === 'fight' || W.match.state.phase === 'pin')) return;
+    ended = true; W.match.end('player');
   }
 
   // ---- the partner ----------------------------------------------------------------
@@ -190,7 +196,8 @@ export function createTutorial(ctx, W) {
       if (!state.on) return;
       const m = W.match.state, P = W.player;
       if (m.phase === 'entrance') { W.match.skipEntrance(); return; } // straight to the ring
-      if (state.complete || !L) return;
+      if (state.complete) { endWhenFree(); return; }
+      if (!L) return;
       if (device !== W.input.ui.device) draw(true);
       const inp = ctx.input;
       if (inp && ((inp.pressed && inp.pressed(SKIP_KEY)) || (inp.pad && inp.pad.pressed && inp.pad.pressed(SKIP_PAD)))) { api.skip(); return; }
@@ -214,7 +221,7 @@ export function createTutorial(ctx, W) {
       for (const off of offs) off();
       offs = [];
       state.on = false; L = null; state.id = '';
-      if (el) el.classList.remove('on', 'ok');
+      if (el) { el.remove(); el = null; } // (each session left its panel behind)
     },
   };
   return api;

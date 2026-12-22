@@ -1,5 +1,6 @@
 import { createWorldSync } from './world.js';
 import { EVENTS } from '../wrestling/events.js';
+import { matchConnectionStatus } from './client.js';
 export function createOnlineHost(mode, ctx, client, hooks) {
   let tick = 0,
     eventId = 0,
@@ -7,7 +8,9 @@ export function createOnlineHost(mode, ctx, client, hooks) {
     result = null,
     deferred = false;
   const events = [];
-  let sync;
+  let sync, statusT = 0, status = null;
+  // Why nothing moves (the other one still loading, or gone from the line): the host saw a frozen ring and no word
+  const tellStatus = () => { const s = result ? '' : hooks.i18n.t(matchConnectionStatus(client, 0, true)); if (status.textContent !== s) status.textContent = s; };
   const capture = () => {
     const fighter = (f) => ({
       key: f.key,
@@ -37,6 +40,7 @@ export function createOnlineHost(mode, ctx, client, hooks) {
       struggle: f.struggle || 0,
       blockT: f.blockT,
       vel: f.vel.toArray(),
+      beat: f._beat,
       targetable: f.targetable,
       solid: f.solid,
     });
@@ -82,6 +86,11 @@ export function createOnlineHost(mode, ctx, client, hooks) {
         });
       mode.start(o);
       sync = createWorldSync(ctx, hooks);
+      if (hooks.i18n) {
+        status = document.createElement('p');
+        status.id = 'online-match-status'; status.setAttribute('role', 'status');
+        document.body.append(status); tellStatus(); statusT = setInterval(tellStatus, 250);
+      }
     },
     beginFrame() { deferred = true; },
     endFrame() { deferred = false; publish(); },
@@ -100,6 +109,7 @@ export function createOnlineHost(mode, ctx, client, hooks) {
     },
     publish,
     dispose() {
+      clearInterval(statusT); status?.remove();
       sync?.dispose();
       mode.dispose();
     },

@@ -75,4 +75,8 @@ Connection lost. Match ended by forfeit.|Conexión perdida. Derrota por abandono
 Private city matches. Wrestling is best of three falls. VS is a one-fall brawl.|Partidas privadas en la ciudad. Lucha al mejor de tres caídas. VS se decide en una caída.|Matchs privés en ville. Catch en deux manches gagnantes. VS en une manche.|街でのプライベート対戦。レスリングは3本勝負、VSは1本勝負。|私人城市对局。摔跤为三局两胜，VS为一局定胜负。
 The original cities, controls and wrestling moves, against a human opponent. Keep the room host’s game open during play.|Las ciudades, controles y movimientos originales, contra un rival humano. El anfitrión debe mantener el juego abierto.|Les villes, commandes et prises d’origine, face à un adversaire humain. L’hôte doit garder son jeu ouvert.|いつもの都市、操作、レスリング技で人間と対戦。ホストはプレイ中ゲームを開いたままにしてください。|原版城市、操作与摔跤招式，对战真人玩家。对局期间请房主保持游戏开启。
 Connection settings|Ajustes de conexión|Paramètres de connexion|接続設定|连接设置
+Opponent left|El rival se fue|L’adversaire est parti|相手が退出しました|对手已离开
+Find a match|Buscar partida|Trouver un match|対戦を探す|寻找比赛
+Accept rematch|Aceptar revancha|Accepter la revanche|再戦を受ける|接受再战
+City landmarks|Monumentos|Monuments|ランドマーク|城市地标
 `;

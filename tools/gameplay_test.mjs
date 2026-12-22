@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
+import { PERSONAS } from '../src/wrestling/rivalAI.js';
 import { resolveStructureContact } from '../src/buildingCollision.js';
 import { crowdGeometry, crowdMaterial, animateCrowd } from '../src/levels/festivalCrowd.js';
 import { followSoldierShadow, applyEnvironmentStrength, structureClearance, soldierSunExposure } from '../src/firstPersonLighting.js';
@@ -1124,4 +1125,28 @@ test('mover batches release their buffers on replay and expire unused debris wit
     actor.root.removeFromParent();geometry.dispose();
   }
   assert.equal(freed,20);assert.equal(scene.children.length,0);material.dispose();resetMoverBatches();
+});
+
+test('title match: every rival has the whole set of habits', () => {
+  // (a comment once swallowed the end of a line, and three kaiju lost how they punish a miss)
+  const want = Object.keys(PERSONAS.godzilla);
+  for (const [k, p] of Object.entries(PERSONAS)) for (const w of want) assert.notEqual(p[w], undefined, `${k}: ${w}`);
+});
+
+test('a low house that has been hit before is crushed like any other; a tower cut down is not', () => {
+  const st = (H) => ({ fade: -1, H, touch: () => ({ x: 2, z: 0, d2: 25 }) });
+  const low = structure(5, { _st: st(5) }), p = new THREE.Vector3(7, 0, 0);
+  resolveStructureContact(p, 8.1, low, 1 / 60, {}, new THREE.Vector3());
+  assert.equal(low.destroyed, true); assert.equal(p.x, 7);
+  const stump = structure(5, { _st: st(60) }), q = new THREE.Vector3(7, 0, 0);
+  resolveStructureContact(q, 8.1, stump, 1 / 60, {}, new THREE.Vector3());
+  assert.ok(!stump.destroyed); assert.ok(q.x > 9);
+});
+test('flying debris that is a single mesh is drawn on every frame, not the first alone', async () => {
+  const { batchMovers, resetMoverBatches } = await import('../src/carBatch.js');
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, 1, 0.1, 500); cam.position.set(0, 0, 50);
+  const box = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.MeshBasicMaterial()); scene.add(box);
+  const drawn = () => { batchMovers([[[{ root: box, dead: false }], (d) => d.root, 12]], scene, cam); let n = 0; for (const o of scene.children) if (o.isInstancedMesh && o.visible) n += o.count; return n; };
+  for (let i = 0; i < 4; i++) assert.equal(drawn(), 1, 'frame ' + i);
+  resetMoverBatches();
 });

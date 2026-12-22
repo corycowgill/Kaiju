@@ -108,3 +108,12 @@ test('touch layout settings: defaults, stepping, validation, save and reset', as
   again.reset('touch');
   assert.ok(again.isDefault('touch'));
 });
+
+test('a key a player gave away before CAMERA VIEW existed stays where they put it', () => {
+  const s = storage();
+  s.setItem(CONTROLS_KEY, JSON.stringify({ kb: { stomp: ['KeyV', null] }, pad: { stomp: [10, null] } }));
+  const c = createControls(s);
+  assert.deepEqual(c.kb('stomp'), ['KeyV', null]);
+  assert.deepEqual(c.kb('view'), [null, null]);
+  assert.equal(c.padFirst('stomp'), 10);
+});

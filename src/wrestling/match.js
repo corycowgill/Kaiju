@@ -720,7 +720,13 @@ export function createMatch(ctx, W) {
         p.held = false; p.invuln = false;
         toCorners(false);
         beginMatch();
-      }, (err) => { swapping = false; console.error('[wrestling] title defense: rival load failed', err); });
+      }, (err) => {
+        // (the result screen again: the player stood alone in an empty ring with no way on)
+        swapping = false; console.error('[wrestling] title defense: rival load failed', err);
+        s.phase = 'over';
+        ctx.ui.toastMini?.('THE CHALLENGER DID NOT SHOW UP', 'bad');
+        ctx.gameOver?.(true, api.gameOverText(true));
+      });
       return true;
     },
     /** Result-screen strings (game.js asks for these if the run ends some other way, e.g. __qa.gameOver). */

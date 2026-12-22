@@ -8,6 +8,8 @@ export function resolveStructureContact(pos, radius, b, dt, world, hit) {
     const t = b._st.touch(pos.x, pos.z, radius);
     if (!t) return;
     hit.set(t.x, Math.min(b.h * 0.6, radius * 1.4), t.z);
+    // (a low house goes under the foot whether or not it has been hit before; its height as built: a tower cut down is still a tower)
+    if (!b.isBridge && (b.crushOnContact || b.isFence || b._st.H <= radius * 0.85)) { b.damage(Infinity, hit, world); return; }
     // (less than against a building without one, 35: here it all lands on the few cells at the body's height, and that is the building's foot)
     b.damage(24 * dt, hit, world, { r: radius * 0.9 });
     const t2 = !b.destroyed && b._st ? b._st.touch(pos.x, pos.z, radius) : null;

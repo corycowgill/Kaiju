@@ -94,6 +94,13 @@ export function createOnlineServer({
     // Keep the resume token through temporary Wi-Fi drops, including in the lobby.
     if (explicit && !r.game) r.seats[seat] = null;
     ws.roomCode = null;
+    // Left while the match was loading: nobody is coming, so the other one is told now, not in five minutes
+    if (explicit && r.phase === 'loading') {
+      broadcast(r, { type: 'error', message: 'Match interrupted. No result recorded.' });
+      r.seats.forEach((v) => { if (v?.ws) v.ws.roomCode = null; });
+      rooms.delete(r.code);
+      return;
+    }
     roomUpdate(r);
   }
   function forfeit(r, seat) {
@@ -220,11 +227,17 @@ export function createOnlineServer({
           ws.close(1008, 'Message budget exceeded');
           return;
         }
-        if (++ws.rate > 100) {
+        if (++ws.rate > 1000) {
           ws.close(1008, 'Too many messages');
           return;
         }
         const m = JSON.parse(bytes);
+        // (a stalled line delivers its backlog in one go, some 30 inputs for each second of it: the excess is
+        // let drop. It used to be the end of the connection)
+        if (ws.rate > 100) {
+          if (m?.type === 'input' || m?.type === 'state' || m?.type === 'ping') return;
+          if (ws.rate > 200) { ws.close(1008, 'Too many messages'); return; }
+        }
         if (!m || typeof m !== 'object') throw Error('Invalid message.');
         if (m.protocol !== PROTOCOL) throw Error('Game versions differ. Reload both games.');
         ws.lastSeen = time;

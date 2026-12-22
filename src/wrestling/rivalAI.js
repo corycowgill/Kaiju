@@ -77,7 +77,7 @@ const BASE_PERSONAS = {
     lock: { whip: 1.9, suplex: 0.6, slam: 0.5, swing: 1.2 }, showHold: 0.3, swingTurns: 3, rope: 1.4,
     ground: { stomp: 0.5, splash: 1.5, pickup: 0.8, pin: 0.9, taunt: 1.7, wait: 0.4 },
     taunt: 1.5, tauntDown: 2.0, catchRebound: 0.95,
-    pw: { beam: 0.6, roar: 0.5, charge: 1.3, stomp: 0.4 }, saveAt: 80, // (the jump is saved for the top-rope dive) saver: 0.65, punish: 0.7, punishAct: { string: 0.6, heavy: 0.1, grab: 0.3 },
+    pw: { beam: 0.6, roar: 0.5, charge: 1.3, stomp: 0.4 }, saveAt: 80, saver: 0.65, punish: 0.7, punishAct: { string: 0.6, heavy: 0.1, grab: 0.3 }, // (the jump is saved for the top-rope dive)
     walk: 1, noSell: 0, sig: [2.6, 2.6], ropeRun: 2.0, dive: 5, cheap: 0.15, cockyPin: 1.2, workBack: 0, bldgTaunt: 1,
     fireUp: 0.75, vsFire: 'flee', weapon: 0.25, spotLove: 1, bldg: 0.25, bldgGap: 40, bldgShow: 0.2, bldgSmash: 0.25, vsBldg: 'dodge',
     tells: 'backs out after an exchange and comes back with a running clothesline (block it, or step aside and punish the miss); whips you at the ropes to cut you down on the rebound; taunts after knockdowns (get up and hit him: a taunting kaiju takes x1.4); dives on you when you are down (mash up and he crashes on the mat); sprints himself tired; runs the ropes for a clothesline (block it as he comes back); climbs a corner post to fly at you when you are down (get up, he lands on nothing); covers lazily when ahead (kick out early)',
@@ -359,7 +359,9 @@ export function createRivalAI(ctx, W) {
     S.finT = 0; S.tauntCd = 3; S.powerCd = 2; S.catchGo = -1; S.chase = false; S.saving = rnd() < 0.3; S.flee = 0; S.fleeT = 0;
     S.fvx = 0; S.fvz = 0; S.milOn = false; S.milHurt = 0; S.swat = null; S.swatCd = 0; S.beamEye = 0;
     S.noSell = false; S.noSellCd = 0; S.voiceAt = 0; S.shoutAt = 0; S.cheapGo = false; S.lazyPin = false; S.dozerOn = false;
-    S.ropeSide = ''; S.ropeCalled = false; S.bldgT = -99; S.sigCd = 0;
+    S.ropeSide = ''; S.ropeCalled = false; S.bldgT = -99;
+    // (no signature from the bell: a newcomer was in one eleven seconds in. A champion waits 5 s)
+    S.sigCd = now + lerp(24, 5, S.k) + rnd() * 4;
     S.fireTry = 0; S.foeFireUntil = 0; S.bldgCd = now + 12 + rnd() * 8; S.carryT = 0; S.dodgeT = -1;
     if (W.player) { S.fpx = W.player.pos.x; S.fpz = W.player.pos.z; }
     S.strafe = rnd() < 0.5 ? 1 : -1;
@@ -829,7 +831,7 @@ export function createRivalAI(ctx, W) {
       opt('grab', !flee && gap < 12 ? 2 : 0); opt('string', !flee && gap < 10 ? 1 : 0);
       opt('close', 2);
     } else if (S.nextRush && gap > 12 && !me.tired) { S.nextRush = false; opt('rush', 3); opt('stomp', powerW(me, 'stomp', gap) * 2); opt('string', 0.6); }
-    else if (soft && gap < 18) { opt('grab', P.w.grab * 2 * env * fit * (me.momentum >= 100 ? 3 : 1)); opt('heavy', P.w.heavy * 1.6); opt('string', 0.3); }
+    else if (soft && gap < 18) { opt('grab', P.w.grab * lerp(1, 2, S.k) * env * fit * (me.momentum >= 100 ? 3 : 1)); opt('heavy', P.w.heavy * 1.6); opt('string', 0.3); }
 else {
       const last = hpF(foe) < 0.04 ? 1 : 0; // only a big move takes the last of its health
       const arm = armedNow(me) ? 1 : 0;     // (with a girder in hand every strike is a swing of it)
@@ -1388,11 +1390,11 @@ else {
         const sg = SIGNATURES[me.key], sigOk = !!sg && !!P.sig && now >= S.sigCd && me.stamina > 34 && !me.tired;
         const charger = sigOk && (sg[1].id === 'bulldozer' || sg[1].id === 'horntoss');
         S.dozerOn = charger && dozerAim(me, sg[1].id === 'horntoss');
-        opt('sig1', sigOk ? P.sig[0] * (0.6 + hurt) * lerp(0.7, 1, S.k) * (1 + 1.6 * env) : 0);
-        opt('sig2', sigOk ? P.sig[1] * (0.6 + hurt) * lerp(0.7, 1, S.k) * (1 + 1.6 * env) * (!charger ? 1 : S.dozerOn ? 2.5 : 0.6) : 0);
+        opt('sig1', sigOk ? P.sig[0] * (0.6 + hurt) * lerp(0.3, 1, S.k) * (1 + 1.6 * env) : 0);
+        opt('sig2', sigOk ? P.sig[1] * (0.6 + hurt) * lerp(0.3, 1, S.k) * (1 + 1.6 * env) * (!charger ? 1 : S.dozerOn ? 2.5 : 0.6) : 0);
         S.holdMove = choose() || 'slam';
         if (S.holdMove === 'sig1' || S.holdMove === 'sig2') {
-          S.sigCd = now + 7 + rnd() * 5;
+          S.sigCd = now + lerp(18, 7, S.k) + rnd() * 5;
           if (S.holdMove === 'sig2' && S.dozerOn) voice('building');
           else voice('sig');
         } else S.dozerOn = false;

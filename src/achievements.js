@@ -164,7 +164,7 @@ export function createAchievementTracker({ storage, now = Date.now, onUnlock = (
         if (run.level === 'chicago' && value?.landmarkId === 'riverside_plaza_2_n') max('h.fusionHQ', 1);
       }
       else if (event === 'kill') {
-        if (!['tank', 'heli', 'jet', 'mech', 'boss', 'soldier', 'artillery'].includes(value)) return;
+        if (!['tank', 'heli', 'jet', 'mech', 'boss', 'soldier', 'artillery', 'drone'].includes(value)) return;
         inc('h.kills');
         if (value === 'tank') inc('h.tanks');
         if (value === 'heli' || value === 'jet') inc('h.aircraft');

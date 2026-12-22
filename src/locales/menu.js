@@ -45,7 +45,7 @@ Player 2|Jugador 2|Joueur 2|プレイヤー2|玩家2
 Solo|En solitario|Solo|1人プレイ|单人
 Solo · vs AI|Solo · contra IA|Solo · contre l’IA|1人 · CPU対戦|单人 · 对战电脑
 Easy|Fácil|Facile|かんたん|简单
-Medium|Normal|Moyen|ふつう|普通
+Medium|Medio|Moyen|ふつう|普通
 Hard|Difícil|Difficile|むずかしい|困难
 Training · learn the moves|Entrenamiento · aprende los movimientos|Entraînement · apprendre les prises|トレーニング · 技を覚える|训练 · 学习招式
 Local · 2 players|Local · 2 jugadores|Local · 2 joueurs|ローカル · 2人|本地 · 双人
@@ -87,8 +87,8 @@ Local brawl: one fall decides it. Fight in the city ring, grapple and pin, or kn
 Paused|Pausa|Pause|一時停止|已暂停
 Resume|Reanudar|Reprendre|再開|继续
 Sound|Sonido|Son|サウンド|声音
-On|Activado|Activé|オン|开启
-Off|Desactivado|Désactivé|オフ|关闭
+On|Activado|Activé|オン|开
+Off|Desactivado|Désactivé|オフ|关
 Quit to menu|Salir al menú|Retour au menu|メニューに戻る|返回菜单
 ESC / START TO RESUME|ESC / START PARA REANUDAR|ESC / START POUR REPRENDRE|ESC / STARTで再開|按ESC / START继续
 Choose a power|Elige una mejora|Choisir une amélioration|強化を選択|选择强化

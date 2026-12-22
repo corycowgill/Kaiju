@@ -331,6 +331,7 @@ export function cullMilitary(enemies, frustum, eye, sun) {
 function _sleep(actor, on) {
   actor._asleep = on;
   actor.root.visible = !on;
+  actor.root.userData.kcSleep = on; // (Kaiju Cam: only out of the player's view, not gone)
   // (the instance's own update, not matrixWorldAutoUpdate: that one also stops a child's
   // getWorldPosition at this root, and the muzzle would fire from where it was)
   actor.root.updateMatrixWorld = on ? _stay : _updateMatrixWorld;

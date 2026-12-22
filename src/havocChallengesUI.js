@@ -89,7 +89,7 @@ export function createHavocChallengesUI(ledger, monsters, { onOpen, onClose, onL
     catch { launching = false; open('missions'); dialog.querySelector('#hc-error').textContent = 'The mission did not start. Your medals are safe. Try again.'; }
     finally { launching = false; refresh(); }
   });
-  document.querySelectorAll('[data-open-challenges]').forEach((el) => el.addEventListener('click', () => open()));
+  document.querySelectorAll('[data-open-challenges]').forEach((el) => el.addEventListener('click', () => open(el.closest('#gameover') ? 'missions' : undefined))); // (the result's button names the board)
   function columns(container) { return getComputedStyle(container).gridTemplateColumns.split(' ').length; }
   function navigate(dx, dy) {
     if (step === 'fighter') {

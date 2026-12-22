@@ -826,13 +826,14 @@ export function buildLookMap(world, edge) {
     H: new Float32Array(S * S), Sh: new Float32Array(S * S), A: new Float32Array(S * S),
     bytes: new Uint8Array(S * S * 2),
     list: world.buildings, alive: new Uint8Array(world.buildings.length), scan: 0,
+    tall: new Float32Array(world.buildings.length), // (as it was put in the map: blows lower b.h, and the shadow of the rest stayed on the ground)
     jobs: [], job: null, tanE: 0, dirty: false, lastUpload: 0,
   };
   set4(IDX.MAPBOX, x0, z0, 1 / w, 1 / d);
   for (let i = 0; i < M.list.length; i++) {
     const b = M.list[i];
     if (b.destroyed || !(b.h > 0)) continue;
-    M.alive[i] = 1;
+    M.alive[i] = 1; M.tall[i] = b.h;
     _rasterH(M, b, b.h);
     _splatA(M, b, 1);
   }
@@ -866,10 +867,10 @@ function _rasterH(M, b, h) {
     M.H[o] = h > 0 ? Math.max(M.H[o], h) : 0;
   }
 }
-function _splatA(M, b, sign) {
+function _splatA(M, b, sign, h = b.h) {
   // Occlusion falls off over R from the footprint; taller buildings reach further and weigh more
-  if (b.h < 1.2) return;
-  const R = Math.min(13, Math.max(2.5, b.h * 0.45)), k = sign * Math.min(1, 0.22 + b.h / 26);
+  if (h < 1.2) return;
+  const R = Math.min(13, Math.max(2.5, h * 0.45)), k = sign * Math.min(1, 0.22 + h / 26);
   const [xa, za, xb, zb] = _rect(M, b, R);
   const hw = b.w / 2, hd = b.d / 2, S = M.S, q = b.obb;
   for (let z = za; z <= zb; z++) {
@@ -985,17 +986,17 @@ function _mapTick() {
   for (let i = M.scan; i < end; i++) {
     if (!M.alive[i] || !M.list[i].destroyed) continue;
     M.alive[i] = 0;
-    const b = M.list[i];
+    const b = M.list[i], h = M.tall[i];
     _rasterH(M, b, 0);
-    _splatA(M, b, -1);
+    _splatA(M, b, -1, h);
     const r = _rect(M, b, 14);
     _toBytes(M, r[0], r[1], r[2], r[3]);
     // Its shadow: the footprint swept away from the sun by the shadow's length
-    const len = Math.min(260, b.h / Math.max(M.tanE, 0.05)) + 8;
+    const len = Math.min(260, h / Math.max(M.tanE, 0.05)) + 8;
     const ex = -lookData[IDX.SUNH * 4] * len / M.sx, ez = -lookData[IDX.SUNH * 4 + 1] * len / M.sz;
     const job = [Math.max(1, Math.floor(Math.min(r[0], r[0] + ex))), Math.max(1, Math.floor(Math.min(r[1], r[1] + ez))),
       Math.min(S - 2, Math.ceil(Math.max(r[2], r[2] + ex))), Math.min(S - 2, Math.ceil(Math.max(r[3], r[3] + ez)))];
-    if (b.h >= 1.2) _queue(M, job);
+    if (h >= 1.2) _queue(M, job);
   }
   M.scan = end >= n ? 0 : end;
   // The sun has moved enough to matter: the whole field again

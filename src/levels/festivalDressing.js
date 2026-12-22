@@ -65,7 +65,7 @@ export function dressFestival(scene, F, buildings, trampled, animators, lite) {
   };
   mat.customProgramCacheKey=()=> 'festival-bending-fabric-v1';
   const im = new THREE.InstancedMesh(g, mat, flags.length);
-  im.name = 'festival_wind_pennants'; im.frustumCulled = false;
+  im.name = 'festival_wind_pennants'; im.frustumCulled = false; im.userData.kcDerived = true; // (Kaiju Cam: hundreds of flags in the wind, all day long, are not on its tape)
   im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   const o = new THREE.Object3D(), colour = new THREE.Color();
   const palette = [0xff7247, 0xf1bf42, 0x37beb4, 0xca4a84, 0x6d65bc];

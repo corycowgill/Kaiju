@@ -21,7 +21,7 @@ import { FINISHERS } from './grapple.js';
 import { PERSONAS } from './rivalAI.js';
 import { SIGNATURES } from './signatures.js';
 import { ROSTER } from './roster.js';
-import { placeText, venueHome } from './venue.js';
+import { placeText, venueHome, offChicago } from './venue.js';
 
 // Face crop of assets/<key>.webp (640x360 in-engine renders) for the band portrait
 const PORTRAIT = {
@@ -326,7 +326,7 @@ export function createHud(ctx, W) {
     const fight = phase === 'fight';
     const can = (w) => fight && typeof P.can === 'function' && P.can(w);
     // Mash meter owns the screen when the player is pinned or held
-    const pinned = fight && g.pin && g.pin.active && g.pin.target === 'player' && !g.pin.forced;
+    const pinned = (fight || phase === 'pin') && g.pin && g.pin.active && g.pin.target === 'player' && !g.pin.forced;
     const held = fight && g.hold && g.hold.active && g.hold.target === 'player' && !g.hold.locked && (g.hold.phase === 'lockup' || g.hold.phase === 'carry' || g.hold.phase === 'hoist' || g.hold.phase === 'swing');
     setMash(pinned || evPrompt.kickout ? 'kickout' : held || evPrompt.escape ? 'escape' : '');
 
@@ -495,7 +495,11 @@ export function createHud(ctx, W) {
     const or = (a, b) => glyph(a) + (b ? `<em>OR</em>${glyph(b)}` : '');
     const dirs = d === 'kbm' ? null : '<em>PUSH</em>';
     const sg = W.player ? SIGNATURES[W.player.key] : null;
-    if (el.moves) {
+    if (el.moves && ctx.local?.enabled) {
+      // (two on one keyboard, or two pads: the solo keys are nobody's; the seats' own, as under the match)
+      el.moves.innerHTML = `<h4>CONTROLS · BOTH PLAYERS</h4>` + [...doc.querySelectorAll('#local-controls p')].map((p) => `<p class="mv2">${p.textContent}</p>`).join('');
+    } else if (el.moves) {
+      const chi = !offChicago(ctx);
       el.moves.innerHTML = `<h4>STRIKES</h4>${mv('STRIKE (3-HIT STRING)', glyph(B.strike))}${mv('HEAVY', `<em>HOLD</em>${or(B.strike, B.heavyAlt)}`)}`
         + mv('CLOTHESLINE', `${glyph(B.sprint)}<em>+</em>${glyph(B.strike)}`)
         + `<h4>DEFENSE</h4>${mv('BLOCK', `<em>HOLD</em>${or(B.block, B.blockAlt)}`)}${mv('REVERSAL', '<em>BLOCK ON THE GOLD FLASH</em>')}${mv('REVERSE A GRAB', `<em>ON THE FLASH</em>${glyph(B.grab)}`)}${mv('ESCAPE A HOLD · KICK OUT', `<em>MASH</em>${glyph(B.mash)}`)}`
@@ -503,7 +507,7 @@ export function createHud(ctx, W) {
         + mv(sg ? `${sg[0].name} · ${sg[1].name}` : 'SIGNATURE MOVES', `<em>THEN HOLD</em>${glyph(B.sprint)}<em>+ TOWARD · AWAY</em>`)
         + `<h4>ON A DOWNED RIVAL</h4>${mv('PIN', `<em>HOLD</em>${glyph(B.grab)}`)}${mv('PICK UP', `<em>TAP</em>${glyph(B.grab)}`)}${mv('STOMP · SPLASH', `${glyph(B.strike)}<em>· HOLD</em>${glyph(B.strike)}`)}`
         + `<h4>SHOWMANSHIP</h4>${mv('TAUNT (BUILDS MOMENTUM)', glyph(B.taunt))}${mv('FIRE UP (HURT AND BEHIND)', `<em>WHEN PROMPTED</em>${glyph(B.taunt)}`)}${mv(fin, `<em>FULL MOMENTUM</em>${glyph(B.finisher)}`)}${mv('LOCK-ON / FREE CAMERA', glyph(B.lock))}`
-        + `<h4>FIGHTING INTO CHICAGO</h4>${mv('THROW A BUILDING', `<em>NEXT TO ONE</em>${glyph(B.grab)}<em>· THROW</em>${glyph(B.strike)}`)}${mv('TEAR A PIECE OFF A TOWER', `<em>NEXT TO A BIG ONE</em>${glyph(B.grab)}`)}${mv('SMASH IT OVER THEIR HEAD', `<em>CARRYING, UP CLOSE</em>${glyph(B.strike)}`)}${mv('FOREIGN OBJECT (GIRDER)', `<em>NEXT TO ONE</em>${glyph(B.grab)}<em>· SWING</em>${glyph(B.strike)}<em>· 3 HITS</em>`)}${mv('LANDMARKS', '<em>THROW THEM INTO THE FOUNTAIN, THE LAKE, THE L</em>')}${mv('NO RULES', '<em>NO COUNT-OUTS, NO DQ: FALLS COUNT ANYWHERE</em>')}`
+        + `<h4>${chi ? 'FIGHTING INTO CHICAGO' : 'FIGHTING INTO THE CITY'}</h4>${mv('THROW A BUILDING', `<em>NEXT TO ONE</em>${glyph(B.grab)}<em>· THROW</em>${glyph(B.strike)}`)}${mv('TEAR A PIECE OFF A TOWER', `<em>NEXT TO A BIG ONE</em>${glyph(B.grab)}`)}${mv('SMASH IT OVER THEIR HEAD', `<em>CARRYING, UP CLOSE</em>${glyph(B.strike)}`)}${mv('FOREIGN OBJECT (GIRDER)', `<em>NEXT TO ONE</em>${glyph(B.grab)}<em>· SWING</em>${glyph(B.strike)}<em>· 3 HITS</em>`)}${chi ? mv('LANDMARKS', '<em>THROW THEM INTO THE FOUNTAIN, THE LAKE, THE L</em>') : ''}${mv('NO RULES', '<em>NO COUNT-OUTS, NO DQ: FALLS COUNT ANYWHERE</em>')}`
         + (d === 'touch' ? '' : `<h4>POWERS</h4>${mv('BEAM · ROAR · CHARGE · STOMP', glyph(B.beam) + glyph(B.roar) + glyph(B.charge) + glyph(B.stomp))}`);
     }
     if (el.help && d !== 'touch') {
@@ -630,7 +634,7 @@ export function createHud(ctx, W) {
     on(EV.PROMPT, (e) => { if (e.id in evPrompt) { evPrompt[e.id] = !!e.show; slowT = 1; } });
     on(EV.LOCKON, (e) => {
       if (el.btnLock) el.btnLock.classList.toggle('on', !!e.on);
-      if (lockSeen && live) ctx.ui.toastMini(e.on ? 'LOCK-ON' : 'FREE CAMERA', '');
+      if (live) ctx.ui.toastMini(e.on ? 'LOCK-ON' : 'FREE CAMERA', '');
       lockSeen = true;
     });
   }
@@ -794,6 +798,7 @@ export function createHud(ctx, W) {
     },
     dispose() {
       if (!el) return;
+      if (el.defend) { el.defend.removeEventListener('click', onDefend); el.defend.removeEventListener('touchstart', onDefend); } // (each match added another)
       if (unwarm) unwarm();
       for (const off of offs) off();
       offs = [];

@@ -25,7 +25,8 @@ const fmt = (s) => { s = Math.max(0, s); const m = Math.floor(s / 60), r = Math.
  *   scene, camera, canvas,
  *   kaiju(): the player's kaiju ({ root, head }) or null,
  *   excluded(node): true for what the game redraws from other state each frame,
- *   insideBuilding({x,y,z}) -> bool, clear(from, to) -> bool,
+ *   insideBuilding({x,y,z}, t) -> bool, clear(from, to, t) -> bool: the city as it stood at run time t,
+ *   onDrive(): the replay takes the scene over (wake what was asleep off screen),
  *   worldTime(t?): the run's world clock (read, or set while the replay plays),
  *   extraArrays(tape): registers game-side arrays and channels (rubble, crowds) as they appear,
  *   afterView(): after the scene was set to a moment (mark culled pools dirty...),
@@ -37,7 +38,7 @@ const fmt = (s) => { s = Math.max(0, s); const m = Math.floor(s / 60), r = Math.
  */
 export function createKaijuCam(deps) {
   const tape = createTape({
-    rate: deps.mobile ? 15 : 20, budget: deps.mobile ? 70e6 : 220e6,
+    rate: deps.mobile ? 15 : 20, budget: deps.mobile ? 70e6 : (typeof navigator !== 'undefined' && navigator.deviceMemory >= 8 ? 340e6 : 200e6),
     excluded: deps.excluded, keepBones: (root) => !!deps.kaiju() && root === deps.kaiju().root,
   });
   const log = createMomentLog();
@@ -79,7 +80,7 @@ export function createKaijuCam(deps) {
     reset();
     const k = deps.kaiju();
     if (!k) return false;
-    clock = 0;
+    clock = 0; cutAt = -1e9; tape.budget = fullBudget; // (a run that ran short does not shorten the next one's)
     tape.start(deps.scene, clock);
     w0 = deps.worldTime ? deps.worldTime() : 0;
     phase = 'rec';
@@ -90,8 +91,12 @@ export function createKaijuCam(deps) {
     if (phase !== 'rec' && phase !== 'outro') return;
     clock += Math.max(0, dt || 0);
     deps.extraArrays?.(tape);
-    // (the browser's memory runs short: the tape stops where it is, the run plays on untaped)
-    if (phase === 'rec' && ++memCheck % 40 === 0 && memoryTight()) { stopEarly(); return; }
+    // (the browser's memory runs short: the tape gives half of itself back, the oldest half, and
+    // goes on. Once in half a minute: what is let go shows in the browser's count only after it has
+    // tidied up, and halving again and again meanwhile left no replay at all)
+    if (phase === 'rec' && ++memCheck % 40 === 0 && clock - cutAt > 30 && memoryTight()) {
+      cutAt = clock; tape.budget = Math.max(30e6, Math.min(tape.budget, tape.bytes) * 0.5);
+    }
     if (tape.sample(clock)) {
       const k = deps.kaiju();
       if (k) { const p = k.root.position; track.t.push(clock); track.x.push(p.x); track.y.push(p.y); track.z.push(p.z); track.yaw.push(k.root.rotation.y); }
@@ -104,23 +109,19 @@ export function createKaijuCam(deps) {
   }
   /** The run is over (the result screen is up): the end goes on being taped for OUTRO s */
   function end(label) {
-    if (phase === 'cut') { wEnd = deps.worldTime ? deps.worldTime() : 0; clips = buildClips(log.list, tape.t0, tape.t1); reel = pickReel(clips); phase = reel.length ? 'reel' : 'stopped'; if (phase === 'reel') startReel(); return; }
     if (phase !== 'rec') return;
     const k = deps.kaiju();
     if (k) { const p = k.root.position; log.add('death', clock, p.x, p.y + 15, p.z, 1, label || 'FINAL STAND'); }
     phase = 'outro'; outroT = 0;
   }
-  let memCheck = 0, cut = false;
+  const fullBudget = tape.budget;
+  let memCheck = 0, cutAt = -1e9; // (cutAt: when the tape last gave half of itself back)
   function memoryTight() {
     const m = typeof performance !== 'undefined' && performance.memory;
-    return !!(m && m.jsHeapSizeLimit && m.usedJSHeapSize > m.jsHeapSizeLimit * 0.72) || tape.bytes > (deps.mobile ? 70e6 : 220e6) * 0.98;
+    return !!(m && m.jsHeapSizeLimit && m.usedJSHeapSize > m.jsHeapSizeLimit * 0.72);
   }
-  /** Out of room before the run ended: what is taped so far is the replay */
-  function stopEarly() {
-    cut = true;
-    tape.stop();
-    phase = 'cut';
-  }
+  /** No replay of this run (no room for it, or it was turned off in the middle) */
+  function giveUp() { if (phase === 'idle' || phase === 'off') return; reset(); phase = 'off'; }
   function finishTape() {
     tape.stop();
     wEnd = deps.worldTime ? deps.worldTime() : 0;
@@ -141,7 +142,8 @@ export function createKaijuCam(deps) {
   }
   const kaijuTall = () => { const k = deps.kaiju(); return (k && k._camH) || 32; };
   // a camera spot is good when it is not inside a building (as it stood) and sees its target
-  const spotClear = (p, at) => !deps.insideBuilding?.(p) && (!deps.clear || deps.clear(p, at));
+  // (t: the city as it stood then)
+  const spotClear = (p, at, t) => !deps.insideBuilding?.(p, t) && (!deps.clear || deps.clear(p, at, t));
 
   // ================================================================== camera
   const cam = { pos: new THREE.Vector3(), look: new THREE.Vector3(), fov: 55, near: 0.5, on: false };
@@ -160,7 +162,7 @@ export function createKaijuCam(deps) {
     // (a long jump is spread over frames: ~3 s of a heavy run a frame)
     const there = tape.seek(t, 60);
     ui.busy(!there);
-    if (!there) return false;
+    if (!there) { deps.midView?.(); return false; }
     simTo(t);
     deps.worldTime?.(Math.min(w0 + t, wEnd || Infinity));
     deps.afterView?.();
@@ -177,10 +179,11 @@ export function createKaijuCam(deps) {
   // ================================================================== the reel
   let ri = 0, rt = 0, shots = [], hold = 0;
   function planClip(c) {
-    if (!c.shots) c.shots = planShots(c, kaijuAt, spotClear, kaijuTall());
+    if (!c.shots) c.shots = planShots(c, kaijuAt, (p, at) => spotClear(p, at, c.t0), kaijuTall());
     return c.shots;
   }
   function startReel() {
+    deps.onDrive?.();
     ri = 0; rt = reel[0].t0; shots = planClip(reel[0]); hold = 0;
     cam.on = true; cam.fov = 50;
     ui.reel(true); ui.title(reel[0]);
@@ -209,6 +212,8 @@ export function createKaijuCam(deps) {
     if (phase !== 'reel' && phase !== 'stopped') return;
     if (!tape.ticks) return;
     phase = 'theater';
+    deps.onDrive?.();
+    th.keys.clear(); th.drag = null; th.ui = true;
     th.t = tape.t0; th.playing = true; th.speed = 1; th.mode = 'director';
     const k = deps.kaiju();
     if (k) { th.free.p.copy(k.root.position).add(new THREE.Vector3(-60, 45, -60)); th.free.yaw = Math.PI * 0.25; }
@@ -219,10 +224,13 @@ export function createKaijuCam(deps) {
   function closeTheater() {
     if (phase !== 'theater') return;
     phase = reel.length ? 'reel' : 'stopped';
+    th.keys.clear(); th.drag = null;
     ui.theater(false);
     deps.onOpen?.(false);
     if (phase === 'reel') startReel(); else { toEnd(); cam.on = false; }
   }
+  /** Play / pause; at the end of the run, from the start again */
+  function toggle() { if (th.t >= tape.t1 - 0.05) { th.t = tape.t0; th.playing = true; } else th.playing = !th.playing; }
   function seek(t) { th.t = Math.max(tape.t0, Math.min(tape.t1, t)); }
   function jumpClip(dir) {
     const list = clips.length ? clips : reel;
@@ -319,7 +327,7 @@ export function createKaijuCam(deps) {
     const b = s.pad.buttons.map((x) => x.pressed);
     const hit = (i) => b[i] && !_padPrev[i];
     if (phase === 'theater') {
-      if (hit(0)) th.playing = !th.playing;
+      if (hit(0)) toggle();
       if (hit(1)) closeTheater();
       if (hit(2)) cycleMode(1);
       if (hit(4)) jumpClip(-1);
@@ -345,7 +353,7 @@ export function createKaijuCam(deps) {
     if (!down) return;
     let used = true;
     switch (e.code) {
-      case 'Space': case 'KeyK': th.playing = !th.playing; break;
+      case 'Space': case 'KeyK': toggle(); break;
       case 'ArrowLeft': seek(th.t - (e.shiftKey ? 1 : 5)); break;
       case 'ArrowRight': seek(th.t + (e.shiftKey ? 1 : 5)); break;
       case 'Comma': th.playing = false; seek(th.t - 1 / 20); break;
@@ -394,7 +402,7 @@ export function createKaijuCam(deps) {
 
   // ================================================================== the screen
   const ui = makeUI(T, {
-    play: () => { th.playing = !th.playing; if (th.t >= tape.t1 - 0.05) { th.t = tape.t0; th.playing = true; } },
+    play: toggle,
     seekFrac: (u) => seek(tape.t0 + (tape.t1 - tape.t0) * u),
     speed: setSpeed, mode: setMode, prev: () => jumpClip(-1), next: () => jumpClip(1),
     exit: closeTheater, hide: () => { th.ui = !th.ui; ui.hideUI(!th.ui); },
@@ -428,7 +436,7 @@ export function createKaijuCam(deps) {
   }
 
   return {
-    begin, frame, moment, end, update, reset, openTheater, closeTheater, applyCamera, simEvent,
+    begin, frame, moment, end, update, reset, giveUp, openTheater, closeTheater, applyCamera, simEvent,
     get phase() { return phase; },
     get recording() { return phase === 'rec' || phase === 'outro'; },
     /** true while the reel or the theater owns the scene */
@@ -540,8 +548,9 @@ function makeUI(T, on) {
         lastSec = sec;
         $('.kc-time').textContent = `${fmt(t - a)} / ${fmt(b - a)}`;
         $('.kc-now').textContent = clip ? T(clip.label || clip.title) : '';
-        $('.kc-play').textContent = on.playing() ? '❚❚' : '▶';
       }
+      const icon = on.playing() ? '❚❚' : '▶';
+      if ($('.kc-play').textContent !== icon) $('.kc-play').textContent = icon;
     },
   };
   return api;

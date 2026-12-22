@@ -268,7 +268,7 @@ export function createProps(ctx, W, hooks) {
     P.phase = 'windup'; P.t = 0; P.smash = true;
     P.tx = foe.pos.x; P.tz = foe.pos.z;
     f.yaw = Math.atan2(P.tx - f.pos.x, P.tz - f.pos.z);
-    const wu = T.smashWindup * Math.min(1.3, P.k) + ((f.isPlayer || W.online) ? 0 : (W.match && W.match.state.defense === 0 ? T.rivalEasy : 0));
+    const wu = T.smashWindup * Math.min(1.3, P.k) + ((f.isPlayer || W.online || ctx.local?.enabled) ? 0 : (W.match && W.match.state.defense === 0 ? T.rivalEasy : 0));
     P.wu = wu;
     W.anims.play(f, 'throw', { fade: 0.08, timeScale: 1, duration: wu / 0.4, commit: wu / 0.4 });
     const e = bus.ev(EV.POWER_TELEGRAPH);
@@ -317,7 +317,7 @@ export function createProps(ctx, W, hooks) {
     P.tx = foe.pos.x; P.tz = foe.pos.z;
     f.yaw = Math.atan2(P.tx - f.pos.x, P.tz - f.pos.z);
     // (a title match against the rival: a little longer to read it coming; a defense goes back to normal)
-    const wu = T.windup * P.k + ((f.isPlayer || W.online) ? 0 : (W.match && W.match.state.defense === 0 ? T.rivalEasy : 0));
+    const wu = T.windup * P.k + ((f.isPlayer || W.online || ctx.local?.enabled) ? 0 : (W.match && W.match.state.defense === 0 ? T.rivalEasy : 0));
     P.wu = wu;
     W.anims.play(f, 'throw', { fade: 0.08, timeScale: 1, duration: wu / 0.4, commit: wu / 0.4 });
     const r = foe.radius + Math.max(P.b.w, P.b.d) * 0.5;
@@ -503,7 +503,8 @@ export function createProps(ctx, W, hooks) {
         B.strike = B.heavy = B.grab = 0;
         if (press && P.phase === 'carry') startThrow(P);
         // the rival walks its intent at carrying pace (the player's is game.js's, through the gate's steer)
-        if (!f.isPlayer && P.phase !== 'rip' && !f.held) {
+        // (two on one screen: game.js moves neither)
+        if ((!f.isPlayer || ctx.local?.enabled) && P.phase !== 'rip' && !f.held) {
           const sp = f.cfg.stats.speed * 18 * P.move.steer;
           f.pos.x += it.moveX * sp * dt; f.pos.z += it.moveZ * sp * dt;
           if (it.faceYaw !== null && it.faceYaw !== undefined) f.yaw += Math.atan2(Math.sin(it.faceYaw - f.yaw), Math.cos(it.faceYaw - f.yaw)) * (1 - Math.exp(-5 * dt));

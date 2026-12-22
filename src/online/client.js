@@ -244,12 +244,12 @@ export class OnlineClient extends EventTarget {
 }
 
 // A delayed host frame is different from a lost WebSocket connection.
-export function matchConnectionStatus(client, now = performance.now()) {
+export function matchConnectionStatus(client, now = performance.now(), host = false) {
   if (!client.connected) return 'Connection lost. Reconnecting…';
   if (client.room?.seats?.some((s) => s && !s.connected))
     return 'Waiting for opponent to reconnect…';
   if (client.room?.phase === 'loading') return 'Waiting for both players to finish loading…';
   if (client.room?.hostActive === false) return 'Host switched away. Match paused…';
-  if (!client.snapshot || now - client.receivedAt > 3000) return 'Waiting for host game state…';
+  if (!host && (!client.snapshot || now - client.receivedAt > 3000)) return 'Waiting for host game state…'; // (the host is the one it comes from)
   return '';
 }

@@ -46,7 +46,8 @@ const _qa = new THREE.Quaternion(), _qb = new THREE.Quaternion();
  *   the game redraws from other state every frame (batched cars, culled rubble) }
  */
 export function createTape(opts = {}) {
-  const rate = opts.rate || 20, budget = opts.budget || 220e6;
+  const rate = opts.rate || 20;
+  let budget = opts.budget || 220e6;
   const excludedFn = opts.excluded || (() => false);
   const keepBones = opts.keepBones || (() => false);
   const focus = opts.focus || (() => null);           // () -> {x, z}: the kaiju (near it everything is sampled every time)   // (root) -> true: record this skeleton bone by bone (the player's kaiju)
@@ -95,7 +96,7 @@ export function createTape(opts = {}) {
   function setLive(o, live) {
     if (o.__kcx) return;
     const r = o.__kcid !== undefined ? nodes[o.__kcid] : null;
-    if (r && r.o === o) { r.live = live; if (live) r.hot = 40; }
+    if (r && r.o === o) { r.live = live; if (live) { r.hot = 40; r.fresh = true; } }
     for (const c of o.children) setLive(c, live);
   }
   /** An attribute / typed array to diff by version */
@@ -121,6 +122,7 @@ export function createTape(opts = {}) {
   function regGeometry(g) {
     if (!g || arrayOf.has(g)) return;
     arrayOf.set(g, -1);
+    if (g.userData?.rooms?.g === g) return;   // (a building's rooms: made once, and again from their recipe when shown: city.js)
     if (g.index) regAttr(g.index, false);
     for (const k in g.attributes) { const a = g.attributes[k]; if (a.isInterleavedBufferAttribute || !a.array || a.array.length > 6000) continue; regAttr(a, false); }
   }
@@ -173,18 +175,18 @@ export function createTape(opts = {}) {
     if (!m || looks.has(m)) return;
     // the numbers a material animates: opacity, colours, emissive, and its numeric uniforms
     const U = m.uniforms ? Object.entries(m.uniforms).filter(([, u]) => u && _numLen(u.value) > 0) : [];
-    let size = 8; for (const [, u] of U) size += _numLen(u.value);
+    let size = 9; for (const [, u] of U) size += _numLen(u.value);
     const id = regVec(size, (out) => {
       out[0] = m.opacity; out[1] = m.visible ? 1 : 0;
       out[2] = m.color ? m.color.r : 0; out[3] = m.color ? m.color.g : 0; out[4] = m.color ? m.color.b : 0;
-      out[5] = m.emissive ? m.emissive.r : 0; out[6] = m.emissive ? m.emissive.g : 0; out[7] = m.emissiveIntensity ?? 0;
-      let k = 8; for (const [, u] of U) k = _numGet(u.value, out, k);
+      out[5] = m.emissive ? m.emissive.r : 0; out[6] = m.emissive ? m.emissive.g : 0; out[7] = m.emissiveIntensity ?? 0; out[8] = m.emissive ? m.emissive.b : 0;
+      let k = 9; for (const [, u] of U) k = _numGet(u.value, out, k);
     }, (v) => {
       m.opacity = v[0]; m.visible = v[1] > 0.5;
       if (m.color) m.color.setRGB(v[2], v[3], v[4]);
-      if (m.emissive) { m.emissive.r = v[5]; m.emissive.g = v[6]; }
+      if (m.emissive) { m.emissive.r = v[5]; m.emissive.g = v[6]; m.emissive.b = v[8]; }
       if (m.emissiveIntensity !== undefined) m.emissiveIntensity = v[7];
-      let k = 8; for (const [, u] of U) k = _uSet(u, v, k);
+      let k = 9; for (const [, u] of U) k = _uSet(u, v, k);
     });
     looks.set(m, id);
     if (m.uniforms) for (const u of Object.values(m.uniforms)) if (u.value?.isDataTexture) regTexture(u.value);
@@ -410,15 +412,20 @@ export function createTape(opts = {}) {
       const r = nodes[id];
       if (!r.live || r.skip) continue;
       // (the traffic and the crowd: a quarter of the samples, an eighth far off; blended across the gap)
-      const minor = r.o.userData?.kcMinor;
+      // (what the run throws up - sprites, shards, the parts of a unit - every other sample; a piece of
+      // a building and the kaiju itself, every one)
+      const minor = r.o.userData?.kcMinor, half = !minor && r.dyn && !r.o.userData?.carve && !r.o.userData?.kcFull;
       if (!full) {
         if (minor) { if (isFar(r.o) ? ((id + sampleNo) & 7) : ((id + sampleNo) & 3)) continue; }
+        // (one just back in the scene: at once, or it slid in from where its last life ended)
+        else if (half) { if (!r.fresh && (id + sampleNo) & 1) continue; }
         else if ((id & 3) !== coldSlice && (r.hot <= 0 || isFar(r.o))) continue;
       }
-      spanOf = minor ? Math.min(8, Math.max(1, ticks.length - (r.lastTick ?? ticks.length - 1))) : 1;
+      spanOf = (minor || half) && !r.fresh ? Math.min(minor ? 8 : 2, Math.max(1, ticks.length - (r.lastTick ?? ticks.length - 1))) : 1;
       if (r.o.matrixAutoUpdate !== r.auto) {   // (it went from placed by three to placed by hand, or back)
         r.auto = r.o.matrixAutoUpdate; r.form = !r.auto && r.o.matrixWorldAutoUpdate === false ? FORM_WORLD : FORM_LOCAL; r.sh[0] = NaN;
       }
+      r.fresh = false;
       if (nodeCheck(r, id)) r.hot = 40;
       else if (r.hot > 0) r.hot--;
       if (r.look >= 0 && (r.hot > 0 || r.dyn)) {
@@ -643,7 +650,20 @@ export function createTape(opts = {}) {
     get recording() { return recording; },
     get t0() { return ticks.length > first ? ticks[first].t : 0; },
     get t1() { return ticks.length ? ticks[ticks.length - 1].t : 0; },
+    /** (QA) What the tape holds on to besides its ticks, in MB */
+    held() {
+      const seen = new Set(), by = {}; let shadow = 0;
+      const add = (k, a) => { if (a && a.buffer && !seen.has(a.buffer)) { seen.add(a.buffer); by[k] = (by[k] || 0) + a.buffer.byteLength / 1e6; } };
+      for (const A of arrays) { shadow += A.sh.byteLength / 1e6; add('arrays', A.get()); }
+      const geo = (k, g) => { if (!g) return; add(k + '.index', g.index?.array); for (const n in g.attributes) add(k + '.verts', g.attributes[n].array || g.attributes[n].data?.array); };
+      for (const r of nodes) { geo(r.live ? 'live' : 'gone', r.o.geometry); add(r.live ? 'live.im' : 'gone.im', r.o.instanceMatrix?.array); }
+      for (const o of refs) if (o?.isBufferGeometry) geo('refs', o); else if (o?.isTexture) add('refs.tex', o.image?.data);
+      by.shadow = shadow; by.refs = refs.length; by.nodes = nodes.length; by.arraysN = arrays.length;
+      for (const k in by) by[k] = Math.round(by[k]);
+      return by;
+    },
     get bytes() { return bytes; },
+    get budget() { return budget; }, set budget(b) { budget = b; },
     get ticks() { return ticks.length - first; },
     get nodes() { return nodes.length; },
     get arrays() { return arrays.length; },

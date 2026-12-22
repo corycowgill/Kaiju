@@ -221,6 +221,12 @@ function _aim(param, v, t, tc, eps) {
 // Menu UI cues (Audio.ui): (audio, startTime) -> schedules _uiTone / _uiNoise voices.
 // _uiTone(t, type, f0, f1, glide, att, dur, vol), _uiNoise(t, filter, f0, f1, q, att, dur, vol, env)
 const UI_CUE = {
+  // a power that cannot answer: two dull, falling knocks
+  deny(a, t) {
+    a._uiTone(t, 'triangle', 165, 110, 0.05, 0.003, 0.1, 0.4);
+    a._uiTone(t + 0.09, 'triangle', 124, 82, 0.05, 0.003, 0.13, 0.4);
+    a._uiNoise(t, 'lowpass', 420, 260, 0.7, 0.002, 0.05, 0.22);
+  },
   // focus tick: tiny, high, a little different every time
   move(a, t) {
     const j = 0.97 + 0.06 * Math.random();
@@ -1121,7 +1127,7 @@ class Audio {
       this._noiseLayer(dur, 'lowpass', 150 + size * 60, 0.8, (0.25 + 0.45 * size) * vol, 0, 0.35, dur * 0.6);
       this._noiseLayer(dur * 0.8, 'bandpass', 600, 1.2, 0.06 * vol, 0.2, 0.3, dur * 0.4);
     } else if (phase === 'land') {
-      if (!this._play('collapse', 0.6 + 0.5 * size, 1.02 - 0.12 * size)) this._combatFallback('collapse', .82, 490, .61);
+      if (!this._play('collapse', (0.6 + 0.5 * size) * vol, 1.02 - 0.12 * size)) this._combatFallback('collapse', .82, 490, .61);
       this._noiseLayer(1.2 + size * 1.2, 'bandpass', 2600, 0.9, (0.08 + 0.1 * size) * vol, 0.12, 0.05, 0.3);
       if (Math.random() < 0.5) this._play('glass', 0.6 * vol, 1, 0.1 + Math.random() * 0.3);
     }
@@ -1697,7 +1703,10 @@ class Audio {
     if (!this.ctx) return;
     this._ambOff = false;
     if (this.musicSource || this._procRunning) return;
-    if (!this.musicBuffer) await this.loadMusic();
+    if (!this.musicBuffer) {
+      await this.loadMusic();
+      if (this._ambOff || this.musicSource || this._procRunning) return; // (stopped, or started again, while it was fetched)
+    }
     if (this.musicBuffer) {
       const t = this._now();
       const src = this.ctx.createBufferSource();

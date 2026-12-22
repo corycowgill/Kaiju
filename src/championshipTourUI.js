@@ -89,7 +89,7 @@ export function createChampionshipTourUI(tour, monsters, { onOpen, onClose, onLa
     try { await onLaunch(); } catch { launching = false; open('route'); dialog.querySelector('#tour-error').textContent = 'The match did not start. Your belts are safe. Try again.'; }
     finally { launching = false; refresh(); }
   });
-  document.querySelectorAll('[data-open-tour]').forEach((el) => el.addEventListener('click', () => open()));
+  document.querySelectorAll('[data-open-tour]').forEach((el) => el.addEventListener('click', () => open(el.closest('#gameover') ? 'route' : undefined))); // (NEXT CITY, on the result screen)
   function moveFighter(delta) {
     if (!canLaunch()) return;
     const index = TOUR_FIGHTERS.indexOf(tour.selected), key = TOUR_FIGHTERS[(index + delta + TOUR_FIGHTERS.length) % TOUR_FIGHTERS.length];

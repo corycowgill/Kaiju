@@ -15,6 +15,10 @@ body.local-play .local-prompt { display:flex;align-items:center;gap:8px }
 body.local-play .local-prompt > b { color:#83d5ee;font-size:18px }
 body.local-play .local-prompt + .local-prompt > b { color:#f5b078 }
 body.local-play #wr-prompt { bottom:110px }
+/* (the entrance's name card stands where the prompt does; the booth's line stood behind the seats' bar) */
+body.local-play.wr-cine #wr-prompt { bottom:auto;top:15% }
+body.local-play #wr-ticker { bottom:calc(var(--safe-b) + 74px) }
+#wr-moves .mv2 { margin:8px 0;line-height:1.6;font-size:13px;letter-spacing:.5px;color:#ede6cf }
 @media(max-width:900px) { #menu .deployment-options { flex-wrap:wrap!important } }
 
 body.local-play #gameover #goRetryBtn { display:inline-block }

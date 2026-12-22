@@ -87,7 +87,7 @@ export function batchMovers(sets, root, camera, cull = true) {
     if (!items) continue;
     for (const c of items) {
       const r = rootOf(c);
-      if (c.dead || !r.parent || !r.visible) continue;
+      if (c.dead || !r.parent || (!r.visible && !r.userData.batched)) continue; // (a mover that is one mesh is hidden by its own batching)
       if (cull) {
         r.matrixWorldAutoUpdate = false;
         _sphere.center.copy(r.position);
@@ -145,10 +145,10 @@ export function uploadFirst(attr, n) {
 function _hideFar(c, r) {
   if (c._farHidden) return;
   c._farHidden = [];
-  r.traverse((o) => { if (o.isMesh && o.visible && !o.userData.batched) { o.visible = false; c._farHidden.push(o); } });
+  r.traverse((o) => { if (o.isMesh && o.visible && !o.userData.batched) { o.visible = false; o.userData.kcSleep = true; c._farHidden.push(o); } });
 }
 function _showFar(c) {
-  for (const o of c._farHidden) o.visible = true;
+  for (const o of c._farHidden) { o.visible = true; o.userData.kcSleep = false; }
   c._farHidden = null;
 }
 
@@ -159,10 +159,10 @@ function _sleep(c, r) {
   if (r.isMesh && !r.userData.batched) { r.updateMatrixWorld(true); return; }
   if (c._asleep) return;
   c._asleep = [];
-  for (const o of r.children) if (o.visible) { o.visible = false; c._asleep.push(o); }
+  for (const o of r.children) if (o.visible) { o.visible = false; o.userData.kcSleep = true; c._asleep.push(o); } // (kcSleep: Kaiju Cam tapes it as there)
 }
 function _wake(c) {
-  for (const o of c._asleep) o.visible = true;
+  for (const o of c._asleep) { o.visible = true; o.userData.kcSleep = false; }
   c._asleep = null;
 }
 

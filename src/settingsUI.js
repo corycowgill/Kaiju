@@ -125,7 +125,7 @@ export function createSettingsUI(settings, hooks = {}) {
     if (s.id === 'quality') {
       if (value === hooks.quality?.get()) { qualityArmed = null; render(); return; }
       const r = hooks.quality?.set(value, qualityArmed === value);
-      if (r === 'confirm') { qualityArmed = value; say(i18n.t('PRESS AGAIN TO RELOAD · THIS RUN ENDS'), 'bad'); render(); }
+      if (r === 'confirm' || r === 'confirm-menu') { qualityArmed = value; say(i18n.t(r === 'confirm' ? 'PRESS AGAIN TO RELOAD · THIS RUN ENDS' : 'PRESS AGAIN TO RELOAD'), 'bad'); render(); }
       return;
     }
     if (s.id === 'language') { hooks.language?.set(value); render(); say(`${i18n.t('TEXT LANGUAGE')} · ${LANGUAGES.find((l) => l.code === value)?.name || value}`, 'good'); return; }
@@ -183,7 +183,14 @@ export function createSettingsUI(settings, hooks = {}) {
     const s = settingDef(id);
     if (s?.tab === tab) {
       const row = list.querySelector(`.st-row[data-id="${id}"]`);
-      if (row) { const fresh = document.createElement('div'); fresh.innerHTML = rowHTML(s); const n = fresh.firstElementChild; row.replaceWith(n); if (focusEl === row) focus(n, false); }
+      // (a slider stays the one in the hand: replaced, a drag ended at its first step)
+      const range = row && s.type === 'slider' ? row.querySelector('input[type="range"]') : null;
+      if (range) {
+        const v = settings.get(id);
+        if (+range.value !== v) range.value = v;
+        range.style.setProperty('--p', `${((v - s.min) / (s.max - s.min)) * 100}%`);
+        const o = row.querySelector('output'); if (o) o.textContent = formatSetting(s, v);
+      } else if (row) { const fresh = document.createElement('div'); fresh.innerHTML = rowHTML(s); const n = fresh.firstElementChild; row.replaceWith(n); if (focusEl === row) focus(n, false); }
       $('.st-reset').disabled = settings.isDefault(tab);
       showDetail();
     }

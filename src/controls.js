@@ -18,7 +18,7 @@ export const ACTIONS = Object.freeze([
   { id: 'back', name: 'MOVE BACK', short: 'BACK', group: 'MOVEMENT', kb: ['KeyS', null], pad: null },
   { id: 'left', name: 'MOVE LEFT', short: 'LEFT', group: 'MOVEMENT', kb: ['KeyA', null], pad: null },
   { id: 'right', name: 'MOVE RIGHT', short: 'RIGHT', group: 'MOVEMENT', kb: ['KeyD', null], pad: null },
-  { id: 'view', name: 'CAMERA VIEW', short: 'VIEW', group: 'MOVEMENT', kb: ['KeyV', null], pad: [10, null] },
+  { id: 'view', name: 'CAMERA VIEW', short: 'VIEW', group: 'MOVEMENT', kb: ['KeyV', null], pad: [10, null], late: true },
   { id: 'sprint', name: 'SPRINT', short: 'SPRINT', group: 'MOVEMENT', kb: ['ShiftLeft', 'ShiftRight'], pad: [4, 6] },
   { id: 'melee', name: 'SMASH', short: 'SMASH', group: 'COMBAT', kb: ['Mouse0', null], pad: [0, null] },
   { id: 'stomp', name: 'STOMP', short: 'STOMP', group: 'COMBAT', kb: ['Space', null], pad: [5, null] },
@@ -94,10 +94,11 @@ export function createControls(storage) {
         if (a.pad && Array.isArray(p)) map.pad[a.id] = [0, 1].map((s) => (p[s] === null || padBindable(p[s])) ? p[s] ?? null : map.pad[a.id][s]);
       }
       if (saved.touch && typeof saved.touch === 'object') for (const o of TOUCH_OPTIONS) if (touchValid(o.id, saved.touch[o.id])) map.touch[o.id] = saved.touch[o.id];
-      // (a hand-edited save could bind one code twice: first action wins)
+      // (a hand-edited save could bind one code twice: first action wins. An action added
+      // after players had saves (late) comes last: its default V must not take a V they gave to SPRINT)
       for (const dev of ['kb', 'pad']) {
         const seen = new Set();
-        for (const a of ACTIONS) for (let s = 0; s < 2; s++) {
+        for (const a of [...ACTIONS.filter((a) => !a.late), ...ACTIONS.filter((a) => a.late)]) for (let s = 0; s < 2; s++) {
           const c = map[dev][a.id]?.[s];
           if (c === null || c === undefined) continue;
           if (seen.has(c)) map[dev][a.id][s] = null; else seen.add(c);

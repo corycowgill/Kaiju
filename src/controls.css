@@ -348,3 +348,11 @@ body.fp-view .dmg-ind::before { inset: 0; left: 0; top: 0; transform: none; bord
 body.fp-view .dmg-ind.warn::before { border: 0; background: conic-gradient(from -44deg, transparent 0deg, rgba(255, 160, 40, 1) 44deg, transparent 88deg); }
 body.fp-view .dmg-ind::after { display: none; }
 body.fp-view #grab-prompt { bottom: auto; top: calc(50% + 34px); font-size: 13px; background: rgba(10, 8, 12, 0.5); }
+
+/* A power that was asked for and cannot answer: why, over its tile; the rage bar blinks when that is what is short */
+.power-wrap.denied::before { content: attr(data-why); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 3px 9px; border-radius: 4px; background: rgba(28, 3, 8, 0.92); border: 1px solid rgba(255, 90, 70, 0.8); color: #ffd9c8; font-family: var(--f-display); font-size: 14px; letter-spacing: 1.5px; white-space: nowrap; pointer-events: none; z-index: 3; }
+.power-wrap.denied .power { animation: pwDeny 0.26s linear; }
+#ragBar.short { animation: ragShort 0.5s ease-out; }
+@keyframes pwDeny { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+@keyframes ragShort { 0%, 60% { box-shadow: 0 0 0 2px rgba(255, 80, 60, 0.95), 0 0 14px rgba(255, 80, 60, 0.9); } 100% { box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { .power-wrap.denied .power { animation: none; } }

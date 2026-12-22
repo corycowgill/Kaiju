@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.30.15', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.30.17', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -17,7 +17,7 @@ import { MONSTERS, buildKaiju, renderMonsterPreviews } from './monsters.js';
 import { loadKaijuModel } from './kaijuLoader.js';
 import { KaijuDuelRival, duelHealth, findDuelSpawns } from './kaijuDuel.js';
 import { KaijuWrestling } from './kaijuWrestling.js';
-import { Building, buildCity, spawnCars, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, rubbleTapeSets, markRubbleDirty } from './city.js';
+import { stInnerView, Building, buildCity, spawnCars, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, releaseLevels, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, rubbleTapeSets, markRubbleDirty } from './city.js';
 import { createKaijuCam } from './kaijuCam/kaijuCam.js';
 import { createFpArms } from './firstPerson.js';
 import { Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought, BOSS_GLOW_COLOR, loadEnemyTemplates, cullMilitary, wakeUnit } from './enemies.js';
@@ -53,6 +53,7 @@ import { createOnlineHost } from './online/host.js';
 import { createOnlinePresentation } from './online/presentation.js';
 import { frameLocalPlayers, constrainLocalPosition } from './localCamera.js';
 import { createWrestling } from './wrestling/index.js';
+import { POWERS } from './wrestling/fighter.js';
 import { createAchievementTracker } from './achievements.js';
 import { createAchievementUI } from './achievementUI.js';
 import { createChampionshipTour } from './championshipTour.js';
@@ -244,9 +245,27 @@ function togglePause(on = !state.paused) {
   if (!on && localMatch?.missing.length) { toast('RECONNECT THE MISSING CONTROLLER TO RESUME', 'bad'); return; }
   localMatch?.suppress();
   clearRunInput();
+  // (slow motion and the freeze of a blow run on the wall clock: they wait through the pause)
+  const now = performance.now();
+  if (on && !state.paused) _pausedAt = now;
+  else if (!on && state.paused && _pausedAt && !onlineSession) { // (an online match runs on under the menu)
+    const away = now - _pausedAt;
+    if (state.slowMoUntil > _pausedAt) state.slowMoUntil += away;
+    if (_hitStopUntil > _pausedAt) _hitStopUntil += away;
+  }
   state.paused = on;
   if (on) document.exitPointerLock?.();
 }
+let _pausedAt = 0, _lockLostAt = -1e9;
+// The browser takes the pointer back on Esc (and when the window loses it) and may not pass the key
+// on: the run went on with a free cursor until Esc was pressed again. Losing the pointer pauses.
+document.addEventListener('pointerlockchange', () => {
+  // (a request still under way when a hand of cards or the menu came up: the cards could not be clicked)
+  if (document.pointerLockElement && state.kaiju && (state.paused || state.gameOver || state.upgradePending)) { document.exitPointerLock?.(); return; }
+  if (document.pointerLockElement || !state.kaiju || state.paused || state.gameOver || state.upgradePending || _startingGame) return;
+  _lockLostAt = performance.now();
+  togglePause(true);
+});
 
 function updateOrientationClass() {
   if (!isMobile) return;
@@ -1078,7 +1097,10 @@ function hurtKaiju(amount) {
   state._lastHurtT = world.time;
   if (state.hp <= 0 && !state.gameOver) {
     // A mode that scores knockouts itself (wrestling: a KO is a fall) ends the run when it decides to
-    if (_mode.ownsKO) state.hp = 0;
+    // (military fire goes through here, not the match's own rules: it leaves a fighter on its last
+    // legs, as every stray shell does. It could knock the winner out while it walked over to cover,
+    // and with both kaiju down the match never ended)
+    if (_mode.ownsKO) state.hp = 1;
     else if (state.run && state.upgrades.secondWind > 0) {
       state.upgrades.secondWind--;
       state.hp = state.maxHp * 0.6; state.rage = state.maxRage; state._dmgWindow = 0;
@@ -1137,7 +1159,8 @@ function _shellHitsBuilding(p) {
   const grid = world.buildingGrid;
   if (!grid || p.y < 0.5) return null;
   _shellHitB.b = null;
-  grid.forEachNear(p.x, p.z, 4, (b) => {
+  // (the grid files a building under its middle: a wide one reaches 34 u beyond its own cell)
+  grid.forEachNear(p.x, p.z, 34, (b) => {
     if (_shellHitB.b || b.destroyed || p.y > b.h) return;
     if (Math.abs(p.x - b.x) < b.w / 2 && Math.abs(p.z - b.z) < b.d / 2) _shellHitB.b = b;
   });
@@ -1572,6 +1595,7 @@ const state = {
   jetsKilled: 0,
   artilleryKilled: 0,
   soldiersKilled: 0,
+  dronesKilled: 0,
   bossesKilled: 0,
   carsCrushed: 0,
   elapsedTime: 0,
@@ -1787,7 +1811,7 @@ const settingsUI = createSettingsUI(settings, {
   quality: {
     get: () => QUALITY,
     // (a run in progress is thrown away by the reload: the first press only warns)
-    set(tier, confirmed) { if (state.kaiju && !state.gameOver && !confirmed) return 'confirm'; setQualityAndReload(tier); return 'reload'; },
+    set(tier, confirmed) { if (!confirmed) return state.kaiju && !state.gameOver ? 'confirm' : 'confirm-menu'; setQualityAndReload(tier); return 'reload'; },
   },
   language: { get: () => i18n.getLanguage(), set: (code) => { try { i18n.setLanguage(code); } catch (e) { /* unsupported */ } profileUI.refresh?.(); } },
 });
@@ -1800,6 +1824,7 @@ function _applySettings(id) {
     if (!_camOverridden && !lone && camera.fov !== CAM_FOV) { camera.fov = CAM_FOV; camera.updateProjectionMatrix(); }
   }
   if (id === 'camDist' && CAM_RIGS[v.camDist]) _camRigKey = v.camDist; // (live changes only, like the field of view)
+  if (id === 'kaijuCam' && !v.kaijuCam && kcam.recording) { kcam.giveUp(); _kcForget(); } // (off in the middle of a run: at once)
   if (id === 'camView') _camView = v.camView === 'first' ? 'first' : 'third';
   if (!id || id === 'hud') document.documentElement.style.setProperty('--hud-scale', String(v.hud));
   if (!id || id === 'reduceFlash') document.body.classList.toggle('reduce-flash', !!v.reduceFlash);
@@ -1876,7 +1901,7 @@ window.addEventListener('keydown', (e) => {
   }
   _setKey(e.code, true);
   if (localMatch && state.kaiju && !state.gameOver && ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code)) e.preventDefault();
-  if (e.code === 'Escape' && !e.repeat) togglePause();
+  if (e.code === 'Escape' && !e.repeat && performance.now() - _lockLostAt > 250) togglePause(); // (not the same Esc twice)
   // Tab is a gameplay key in a run (free for a mode to bind), not focus traversal
   if (e.code === 'Tab' && !localMatch && state.kaiju && !state.gameOver && !state.paused) e.preventDefault();
 });
@@ -2211,6 +2236,12 @@ function pollMenuGamepad(dt) {
   }
   _menuPad.cool = Math.max(0, _menuPad.cool - dt);
   const ax = pad.axes[0] || 0;
+  const reel = document.getElementById('trailer-modal');
+  if (reel && !reel.classList.contains('hidden')) { // (the trailer: B or START closes it; the pad drove the menu behind it)
+    if ([1, 9].some((i) => pad.buttons[i]?.pressed && !_menuPad.prevDown[i])) reel.querySelector('.tm-close').click();
+    for (const i of [0, 1, 9, 12, 13, 14, 15]) _menuPad.prevDown[i] = !!pad.buttons[i]?.pressed;
+    return;
+  }
   if (galleryDialog.open) {
     const pressed = index => pad.buttons[index]?.pressed && !_menuPad.prevDown[index];
     if (pressed(1)) galleryDialog.close();
@@ -2351,7 +2382,7 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowRight') { e.preventDefault(); navigateMenu(+1); }
   else if (e.key === 'Enter' || e.key === ' ') {
     e.preventDefault();
-    confirmMenu();
+    if (!e.repeat) confirmMenu(); // (SPACE is STOMP: one held as the wave ends took the first card, and the next hand's too)
   }
 });
 
@@ -2512,13 +2543,23 @@ document.getElementById('resume-btn')?.addEventListener('click', () => {
   togglePause(false);
   if (!touchUI && state.kaiju) _requestPointerLock();
 });
+// STOMP, SMASH and the mouse are still being pressed as the kaiju falls: for a moment the result screen takes
+// no press (it went straight into a new run, past the score and the highlights)
+let _goShownAt = -1e9;
+document.getElementById('gameover')?.addEventListener('click', (e) => {
+  if (performance.now() - _goShownAt < 1000) { e.stopPropagation(); e.preventDefault(); }
+}, true);
 document.getElementById('goRetryBtn')?.addEventListener('click', _playAgain);
 document.getElementById('quit-btn')?.addEventListener('click', () => {
   if (!state.kaiju || state.gameOver) return;
   state.paused = false;
   audio.stopMusic();
+  // (a run walked away from has still earned what it earned: its DNA and its score went with it, without a word)
+  const end = state.run ? _havocRunFinish(false) : null;
+  if (end) trySetHighScore(state.score);
   _hideRunHUD();
   restartInPlace();
+  if (end) { _labRefresh(); if (end.dna > 0) toast(`+${end.dna.toLocaleString()} DNA`, 'good'); }
 });
 
 // Camera drag: any touch outside the controls (and the joystick zone) looks
@@ -2872,11 +2913,12 @@ document.getElementById('startBtn').addEventListener('click', () => {
 });
 
 // Render existing high score on the menu
-{
+function _showBest() {
   const hs = getHighScore();
   const el = document.getElementById('highscore-display');
   if (el) el.textContent = hs > 0 ? `BEST · ${hs.toLocaleString()}` : 'NEW CITY · NO RECORDS YET';
 }
+_showBest();
 
 // ------------------------- Title screen flow -------------------------
 // #menu[data-step]: 'title' (attract: logo, PRESS ANY BUTTON) -> 'mode' (four
@@ -2933,6 +2975,9 @@ function _menuFocus(el, quiet = false) {
   const moved = i !== _menuPad.focused;
   _menuPad.focused = i;
   _setFocus(flat, i);
+  // (the button last clicked keeps the browser's own focus: ENTER pressed that one, not the one the cursor is on)
+  const was = document.activeElement;
+  if (was && was !== el && was.tagName === 'BUTTON' && was.closest('#menu')) was.blur();
   const panel = el.closest('.fs-side');
   if (panel) {
     const bounds = el.getBoundingClientRect();
@@ -3025,6 +3070,8 @@ document.getElementById('local-play-btn').addEventListener('click', () => {
 const onlineUI = createOnlineUI({ monsters: MONSTERS, profile: () => playerProfiles.current.name, i18n,
   async onLoad(client, room) {
     if (state.kaiju) restartInPlace(true);
+    _onlineMenu ||= { mode: modePicker.value, players: playersPicker.value };
+    _onlineAbort = '';
     onlineSession = client;
     const own = room.seats[client.seat], other = room.seats[1 - client.seat];
     modePicker.value = room.mode; playersPicker.value = 'solo'; _setLevel(room.city); _syncDeployment();
@@ -3032,21 +3079,39 @@ const onlineUI = createOnlineUI({ monsters: MONSTERS, profile: () => playerProfi
     localMatch = null;
     document.body.classList.add('online-play');
     audio.init(); audio.resume();
-    if (!await startGame(own.fighter)) { _hideRunHUD(); restartInPlace(); throw Error('Match load failed'); }
+    if (!await startGame(own.fighter)) { const left = _onlineAbort; _onlineAbort = ''; _hideRunHUD(); restartInPlace(); throw Object.assign(Error('Match load failed'), { told: left }); }
+    if (_onlineAbort) _onlineInterrupted(); // (the other one left while this one was loading)
   },
   onLeave() { if (onlineSession) { _hideRunHUD(); restartInPlace(); } },
+});
+/** The menu's own MODE and PLAYERS, as they stood before the online match set them (its VS is a match of its own). */
+let _onlineMenu = null, _onlineAbort = '';
+function _onlineMenuBack() {
+  if (!_onlineMenu) return;
+  modePicker.value = _onlineMenu.mode; playersPicker.value = _onlineMenu.players; _onlineMenu = null;
+  _syncDeployment();
+}
+function _onlineInterrupted() {
+  _onlineAbort = '';
+  playerHistory.finish('interrupted');
+  gameOver(false, {keepPose:true, title:'MATCH INTERRUPTED', subtitle:'Match interrupted. No result recorded.', waveLabel:'Falls', waveValue:'—'});
+}
+// The result screen's button says where a rematch stands
+onlineUI.client.addEventListener('room', ({detail:r}) => {
+  if (!onlineSession || !state.gameOver || r.phase !== 'over') return;
+  const me = r.seats[onlineSession.seat], them = r.seats[1 - onlineSession.seat];
+  document.getElementById('goRetryBtn').textContent = !them?.connected ? 'OPPONENT LEFT · FIND A MATCH' : me?.rematch ? 'WAITING FOR REMATCH' : them.rematch ? 'ACCEPT REMATCH' : 'REQUEST REMATCH';
 });
 const onlinePauseNote = document.createElement('p'); onlinePauseNote.className = 'on-pause-note'; onlinePauseNote.textContent = 'Online match continues while the menu is open.'; document.getElementById('pause-menu').append(onlinePauseNote);
 onlineUI.client.addEventListener('error', ({detail}) => {
   if (onlineSession && ['This room is no longer available.', 'The reconnect window has ended.', 'Loading timed out. Create a new room.', 'Match interrupted. No result recorded.', 'Game versions differ. Reload both games.'].includes(detail)) {
-    playerHistory.finish('interrupted');
-    gameOver(false, {keepPose:true, title:'MATCH INTERRUPTED', subtitle:'Match interrupted. No result recorded.', waveLabel:'Falls', waveValue:'—'});
+    if (_startingGame) _onlineAbort = detail; else _onlineInterrupted();
   }
 });
 onlineUI.client.addEventListener('snapshot', ({detail:s}) => {
   if (onlineSession?.seat === 0 && s.result && !state.gameOver) {
     const won=s.result.winner==='player';playerHistory.finish(won?'won':'lost',{seconds:s.match.time,playerFalls:s.match.playerFalls,rivalFalls:s.match.rivalFalls});
-    gameOver(won,{keepPose:true,title:won?'YOU WIN':'OPPONENT WINS',subtitle:'Opponent disconnected. Match ended by forfeit.',waveLabel:'Falls',waveValue:`${s.match.playerFalls} – ${s.match.rivalFalls}`});
+    gameOver(won,{keepPose:true,title:won?'YOU WIN':'OPPONENT WINS',subtitle:won?'Opponent disconnected. Match ended by forfeit.':'Connection lost. Match ended by forfeit.',waveLabel:'Falls',waveValue:`${s.match.playerFalls} – ${s.match.rivalFalls}`});
   }
 });
 document.getElementById('online-play-btn').addEventListener('click', () => onlineUI.open(modePicker.value, selectedLevel, state.monsterKey));
@@ -3073,16 +3138,15 @@ cardsDiv.addEventListener('click', (e) => {
   _showFighter(card.dataset.key);
 });
 document.getElementById('levelCards').addEventListener('click', (e) => { if (e.target.closest('.level-card')) audio.ui?.('select'); });
-// GO (after the start listener above): sound, and the loading screen shows who and where
-document.getElementById('startBtn').addEventListener('click', () => {
-  const key = state.monsterKey;
-  if (!key) return;
-  audio.ui?.('confirm');
+document.getElementById('startBtn').addEventListener('click', () => { if (state.monsterKey) audio.ui?.('confirm'); });
+/** The loading screen shows who and where, however the run was started (the FIGHT button alone filled it in: a tour
+ *  match, a mission or an online match showed the last run's, or no name at all). */
+function _fillLoading(key) {
   const mode = modePicker.value;
   document.getElementById('loading-art').style.backgroundImage = _staticCovered.has(key) ? `url(assets/${MONSTERS[key].portrait})` : '';
   document.getElementById('loading-title').textContent = mode === 'lone' ? 'DEPLOYING' : `SUMMONING ${MONSTERS[key].name.toUpperCase()}`;
-  document.getElementById('loading-mode').textContent = `${_modeName(mode)} · ${LEVELS[selectedLevel].name}${mode === 'lone' ? ` · VS ${MONSTERS[key].name.toUpperCase()}` : ''}`;
-});
+  document.getElementById('loading-mode').textContent = `${tourRun ? 'CHAMPIONSHIP TOUR' : challengeRun ? 'CITY CHALLENGES' : _modeName(mode)} · ${LEVELS[selectedLevel].name}${mode === 'lone' ? ` · VS ${MONSTERS[key].name.toUpperCase()}` : ''}`;
+}
 
 // Backdrop reel (desktop): plays only while the menu is up; leaving the
 // menu stops it and drops its decoder. Phones keep the still.
@@ -3831,7 +3895,7 @@ function restartInPlace(preserveOnline = false) {
   clearRunInput();
   if (onlineSession) document.getElementById('goRetryBtn').innerHTML = 'PLAY AGAIN<small></small>';
   localMatch?.dispose?.();
-  if (!preserveOnline && onlineSession) { onlineSession.leave(); onlineSession = null; }
+  if (!preserveOnline && onlineSession) { onlineSession.leave(); onlineSession = null; _onlineMenuBack(); }
   document.body.classList.remove('online-play');
   combatHitUntil = combatKillUntil = 0; lastCombatImpact = -Infinity; combatMarker.hidden = true;
   playerHistory.finish('left', { score: state.score, wave: state.wave });
@@ -3878,11 +3942,13 @@ function restartInPlace(preserveOnline = false) {
   document.getElementById('minimap').classList.add('hidden');
   document.getElementById('boss-bar').style.display = 'none';
   document.getElementById('menu').classList.remove('hidden');
+  _showBest();
 }
 
 /** Remove (and dispose) everything added to the scene since boot: the
  *  city, and after a run the kaiju, enemies, effects, debris and traffic. */
 function _teardownScene() {
+  _soon.length = 0;
   kcam.reset(); _kcForget();
   _fpDrop();
   resetMoverBatches();
@@ -3928,12 +3994,18 @@ function _teardownScene() {
 
 /** The menu picked a different level than the one built: swap the city
  *  (its boot-time props/vehicles and layout load first, only what's missing). */
+let _keptLevels = [world.level];
 async function _switchLevel(loadingStatus) {
   if (loadingStatus) loadingStatus.textContent = 'TRAVELLING TO ' + LEVELS[selectedLevel].name;
   await loadLevelData(selectedLevel);
   await _loadRingAudience(selectedLevel);
   if (GLB_CONTENT) await loadLevelTemplates(selectedLevel);
   _teardownScene();
+  // The models of this city and the one just left stay (a rematch elsewhere and back is quick); a phone
+  // keeps only this one
+  _keptLevels = [selectedLevel, ...(isMobile ? [] : _keptLevels.filter((l) => l !== selectedLevel))].slice(0, 2);
+  releaseLevels(_keptLevels);
+  for (const l of _bldgLevelsLoaded) if (!_keptLevels.includes(l)) _bldgLevelsLoaded.delete(l);
   buildWorldCity();
 }
 window.__restartInPlace = restartInPlace;
@@ -3975,6 +4047,7 @@ async function startGame(key) {
       document.getElementById('local-connection').textContent = '';
     }
     tutorialRun = !onlineSession && !tourRun && !challengeRun && modePicker.value === 'title' && playersPicker.value === 'tutorial';
+    _fillLoading(key);
     await _startGameInner(key);
     if (modePicker.value !== 'title' && !localMatch && !onlineSession) beginPlayerHistory();
     return true;
@@ -3991,7 +4064,7 @@ async function startGame(key) {
     document.getElementById('loading-screen')?.classList.remove('visible');
     if (_hudPrewarm) { _hudPrewarm.restore(); _hudPrewarm = null; }
     localMatch = null; document.body.classList.remove('local-play'); document.getElementById('local-controls').hidden = true; document.getElementById('local-markers').hidden = true;
-    toast('LOADING FAILED · TAP START TO RETRY', 'bad');
+    toast(_onlineAbort ? 'OPPONENT LEFT' : 'LOADING FAILED · TAP START TO RETRY', 'bad');
     return false;
   } finally {
     _startingGame = false;
@@ -4092,6 +4165,8 @@ async function startDuel(playerKey, loadingStatus) {
 }
 
 async function _startGameInner(key) {
+  state.paused = false; state.upgradePending = false; _soon.length = 0;
+  { const m = document.getElementById('upgrade-modal'); if (m) m.style.display = 'none'; }
   clearDuel();
   const gameMode = modePicker.value;
   // Clean up any previous kaiju from scene (restart / retry)
@@ -4393,6 +4468,8 @@ function _hideRunHUD() {
   document.getElementById('local-controls').hidden = true;
   document.getElementById('local-markers').hidden = true;
   document.exitPointerLock?.();
+  // (where the last blow came from: its red arrow stayed on the screen through the highlights)
+  for (const d of _dmgInd) { d.t = 0; d.el.style.opacity = '0'; }
   document.getElementById('hud').classList.add('hidden');
   document.getElementById('powers').classList.add('hidden');
   document.getElementById('boss-bar').style.display = 'none';
@@ -4454,6 +4531,24 @@ function _initStaticHUDRefs() {
 _initStaticHUDRefs();
 
 // The powers bar's key / button caps, from the player's bindings
+/** A power was asked for (a fresh press: a key held down does not nag): when it cannot answer,
+ *  its tile says why - what it costs, or that it is still cooling - with a dull knock. It used
+ *  to do nothing at all, and a new player took the key for broken. */
+function _powerAsked(id, tap = false) {
+  if (!tap) {
+    const [a, b] = controls.kb(id);
+    if (!((a !== null && _keyHit[a]) || (b !== null && _keyHit[b]) || padInput.pressed[id])) return;
+  }
+  const w = hudRefs.pw?.[id], cfg = state.monsterCfg;
+  if (!w || !cfg || state.gameOver || state.paused || lone || onlineSession || _mode !== MODES.waves || !challengePowerAllowed(id)) return;
+  const cost = _powerCost(id), cooling = state.cooldowns[id] > 0;
+  if (!cooling && state.rage >= cost) return;
+  w.dataset.why = cooling ? i18n.t('COOLING') : i18n.t('NEED {count} RAGE', { count: cost });
+  w.classList.remove('denied'); void w.offsetWidth; w.classList.add('denied');
+  clearTimeout(w._deny); w._deny = setTimeout(() => w.classList.remove('denied'), 900);
+  if (!cooling) { const r = document.getElementById('ragBar'); if (r) { r.classList.remove('short'); void r.offsetWidth; r.classList.add('short'); } }
+  audio.ui('deny');
+}
 function _powerKey(id) { const [a, b] = controls.kb(id); const l = keyLabel(a ?? b); return l === 'SPACE' ? 'SPC' : l || '—'; }
 function _powerPad(id) { const i = controls.padFirst(id); return i >= 0 ? (PAD_KEY[i] ?? String(i)) : ''; }
 function _refreshPowerKeys() {
@@ -4541,6 +4636,7 @@ function buildPowersBar() {
       e.preventDefault();
       _setKey('Power_' + it.id, true); // also a raw button for a mode's own bindings (ctx.input)
       if (_pctl.external || !_pctl.powers || (it.id === 'ult' && !_pctl.ult)) return; // the body is spoken for
+      _powerAsked(it.id, true);
       if (it.id === 'beam') fireBeam();
       else if (it.id === 'roar') fireRoar();
       else if (it.id === 'charge') fireCharge();
@@ -4580,6 +4676,12 @@ function _hudSet(k, v, write) {
   if (_hudKey[k] === v) return;
   _hudKey[k] = v;
   write(v);
+}
+/** What power id costs. (An online guest fights by the rules both title-match bodies share, fighter.js POWERS: its
+ *  bar showed the solo prices, and powers it could use as out of reach.) */
+function _powerCost(id) {
+  if (onlineSession?.seat === 1) return POWERS[id].cost;
+  return id === 'stomp' ? 15 : id === 'ult' ? 100 : state.monsterCfg[id].cost;
 }
 function updateHUDFast() {
   if (hudRefs.damageFlash) hudRefs.damageFlash.style.opacity = String(state.damageFlash * (settings.get('reduceFlash') ? 0.3 : 0.85));
@@ -4634,9 +4736,9 @@ function updateHUD() {
       if (q !== ps.q) { ps.q = q; _sweep(w, q); }
     }
   };
-  updateP('beam', cfg.beam.cost);
-  updateP('roar', cfg.roar.cost);
-  updateP('charge', cfg.charge.cost);
+  updateP('beam', _powerCost('beam'));
+  updateP('roar', _powerCost('roar'));
+  updateP('charge', _powerCost('charge'));
   updateP('stomp', 15);
   updateP('ult', 100);
   // Ultimate charge ring fills with rage
@@ -4782,7 +4884,7 @@ function startWave(n, reinforce = false) {
   state.inWave = true;
   const run = state.run, stage = threatStage(n);
   const spawn0 = world.enemies.length;
-  if (run && !reinforce) { run.waveT = 0; run.waveHurt = 0; run.stragT = -1; run.reinforced = false; run.retreated = false; if (!run.bounty) run.bountyTried = false; }
+  if (run && !reinforce) { run.waveT = 0; run.waveHurt = 0; run.stragT = -1; run.reinforced = n > 0 && n % 4 === 0; /* (a boss is the wave: its fall is not answered with half of it again) */ run.retreated = false; if (!run.bounty) run.bountyTried = false; }
   if (!reinforce) {
 
   // Wave objective: pick a random kind so each wave gives the player a
@@ -4821,8 +4923,10 @@ function startWave(n, reinforce = false) {
     audio.waveStart();
   } else if (isBossWave) {
     showWaveBanner(waveName, run && n === FINAL_WAVE ? 'THE DREADNOUGHT · BREAK IT AND THE CITY IS YOURS' : 'BOSS APPROACHING');
-    if (run && n === FINAL_WAVE) setTimeout(() => { if (!state.gameOver) toastMini('ITS TURRET CANNOT TURN ALL THE WAY ROUND · GET BEHIND IT', 'good'); }, 5000);
+    if (run && n === FINAL_WAVE) later(5, () => { toastMini('ITS TURRET CANNOT TURN ALL THE WAY ROUND · GET BEHIND IT', 'good'); });
     toast('⚠\uFE0E BOSS WAVE ⚠\uFE0E', 'bad');
+    if (run && stageStarts(n)) later(2.6, () => toast(`${stage.tag} · ${stage.name}${n - _hv().late === 4 ? ' · ELITES DEPLOYED · THEY WILL REINFORCE' : ''}`, 'bad'));
+    else if (run && n - _hv().late === 4) later(2.6, () => toast('ELITES DEPLOYED · THEY WILL REINFORCE', 'bad'));
     audio.bossSpawn();
   } else {
     showWaveBanner(waveName, run ? `${stage.tag} · ${theme.name}` : theme.name);
@@ -4830,8 +4934,8 @@ function startWave(n, reinforce = false) {
     else if (run && n - _hv().late === 4) toast('ELITES DEPLOYED · THEY WILL REINFORCE', 'bad');
     audio.waveStart();
     // Something the run has not shown yet: named as the banner clears, and how to fight it a moment later
-    if (plan.intro) setTimeout(() => { if (!state.gameOver && state.wave === n) havocCallout(plan.intro, '', 'move', 'NEW THREAT'); }, 2500);
-    if (plan.hint) setTimeout(() => { if (!state.gameOver && state.wave === n) toastMini(plan.hint, 'bad'); }, 4300);
+    if (plan.intro) later(2.5, () => { if (state.wave === n) havocCallout(plan.intro, '', 'move', 'NEW THREAT'); });
+    if (plan.hint) later(4.3, () => { if (state.wave === n) toastMini(plan.hint, 'bad'); });
   }
 
   const enemies = world.enemies;
@@ -4962,12 +5066,12 @@ function startWave(n, reinforce = false) {
       if (e.type === 'soldier' && n - late >= 5 && sq++ % 5 === 0 && sq <= 30 && !e.rpg) { e.rpg = true; e.root.scale.multiplyScalar(1.25); }
       if (e.type === 'jet' && n - late >= 6 && jt++ % 2 === 0) e.bomber = true;
     }
-    if (!reinforce && (n - late === 5 || n - late === 6)) setTimeout(() => { if (!state.gameOver) toastMini(n - late === 5 ? 'ROCKET TEAMS IN THE INFANTRY' : 'STRIKE JETS · WATCH THE GROUND RINGS', 'bad'); }, 5200);
+    if (!reinforce && (n - late === 5 || n - late === 6)) later(5.2, () => { toastMini(n - late === 5 ? 'ROCKET TEAMS IN THE INFANTRY' : 'STRIKE JETS · WATCH THE GROUND RINGS', 'bad'); });
     // A command tank (wave 3 on, two from wave 9): units near it reload faster until it is destroyed
     if (!reinforce && n - late >= 3) {
       const tanks = enemies.filter((e, i) => i >= spawn0 && e.type === 'tank' && !e.elite && !e.variant);
       for (const e of tanks.slice(0, n - late >= 9 ? 2 : 1)) _makeCommander(e);
-      if (n - late === 3 && tanks.length) setTimeout(() => { if (!state.gameOver) toastMini('COMMAND TANK ON THE FIELD · GOLD MARKER · KILL IT FIRST', 'bad'); }, 3500);
+      if (n - late === 3 && tanks.length) later(3.5, () => { toastMini('COMMAND TANK ON THE FIELD · GOLD MARKER · KILL IT FIRST', 'bad'); });
     }
     run.spawned = reinforce ? run.spawned : enemies.length;
   }
@@ -5021,7 +5125,9 @@ function registerKill() {
   }
   state._lastKillT = now;
   achievements.havoc('multikill', state._multikill);
-  const tier = MULTIKILL_TIERS[Math.min(state._multikill, MULTIKILL_TIERS.length - 1)];
+  // (each step of a streak pays once. The last one paid 4,000 again for every kill past the sixth, a
+  // squad of soldiers included: one ultimate was worth more than the rest of the run)
+  const tier = MULTIKILL_TIERS[state._multikill];
   if (tier) {
     if (state.kaiju && state._multikill >= 3) { const p = state.kaiju.root.position; kcam.moment('multikill', p.x, 12, p.z, Math.min(2, state._multikill / 4), tier.label); }
     toastMini(`${tier.label} +${tier.score}`, tier.color);
@@ -5039,7 +5145,7 @@ function addRage(amount) {
   state.rage = Math.min(state.maxRage, state.rage + amount * (state.run ? 0.8 * state.run.diff.rage : 1) * (state.upgrades?.rageGainMult || 1));
   if (state.rage >= state.maxRage && !state._announcedUlt) {
     state._announcedUlt = true;
-    toastMini('ULTIMATE READY · Q', 'good');
+    toastMini(touchUI ? 'ULTIMATE READY' : `ULTIMATE READY · ${padInput.connected && document.body.dataset.input === 'pad' ? padName(_powerPad('ult')) : _powerKey('ult')}`, 'good');
   }
   if (state.rage < state.maxRage) state._announcedUlt = false;
 }
@@ -5140,6 +5246,8 @@ world.onVariantKilled = (e) => {
 };
 world.onDroneKilled = () => {
   audio.vehicleDestroyed('heli');
+  if (!_dmgSrc) achievements.havoc('kill', 'drone');
+  if (!_dmgSrc) state.dronesKilled = (state.dronesKilled || 0) + 1;
   addScore(80); addRage(3); bumpCombo(); registerKill();
 };
 // A drone that reaches the kaiju goes off on its hide
@@ -5248,6 +5356,7 @@ function progressObjective(kind) {
 }
 
 world.onBuildingDestroyed = (b) => {
+  b.__kcFell = kcam.clock;
   b._fellBy = _dmgSrc || 'player'; // (whoever felled it is credited with what its fall lands on: _fallCrush)
   challengeMode?.building(b, _dmgSrc || 'player');
   _miniErase(b); // its minimap dot goes
@@ -5307,7 +5416,7 @@ world.onCrownSnap = (b, size) => {
 world.onSetPiece = (kind, b, x, z, r) => {
   if (state.gameOver || onlineSession || !state.kaiju) return;
   if (kind === 'water') { audio.waterSplash?.(1.2, 'collapse'); return; }
-  kcam.moment('setpiece', x, 8, z, Math.min(2, (r || 20) / 25), kind === 'gas' ? 'GAS MAIN' : kind === 'power' ? 'PLANT GOES UP' : 'KABOOM');
+  kcam.moment('setpiece', x, 8, z, Math.min(2, (r || 20) / 25), kind === 'gas' ? 'GAS MAIN' : kind === 'plant' ? 'PLANT GOES UP' : 'KABOOM');
   const other = b && b._fellBy && b._fellBy !== 'player' ? b._fellBy : null;
   audio.explosion(kind === 'plant' ? 3 : 1.6);
   damageInRadius(new THREE.Vector3(x, 0, z), r, kind === 'plant' ? 160 : 60, false, false, 'aoe', other);
@@ -5418,7 +5527,7 @@ function _crushAt(b, x, z, r, amount) {
       if (e.dead) killed++;
     }
     for (const c of state.cars || []) {
-      if (c.dead) continue;
+      if (c.dead || c._held) continue;
       const dx = c.root.position.x - x, dz = c.root.position.z - z;
       if (dx * dx + dz * dz < r2) c.explode(world);
     }
@@ -5440,7 +5549,8 @@ function _crushAt(b, x, z, r, amount) {
 // player's credit. (Not online: which towers topple is each client's own dice.)
 world.onTowerCrush = (b, pts, radius, amount) => {
   if (state.gameOver || onlineSession) return;
-  for (const p of pts) damageInRadius(p, radius, amount, false, false, 'aoe');
+  const other = b._fellBy && b._fellBy !== 'player' ? b._fellBy : null; // (felled by a shell: not the player's kills)
+  for (const p of pts) damageInRadius(p, radius, amount, false, false, 'aoe', other);
 };
 
 // Confirm contacts without amplifying continuous beam ticks or rival/environment damage.
@@ -5518,7 +5628,15 @@ function gameOver(victory, text) {
   achievements.flush();
   if (achievements.mode === 'havoc') achievements.endRun();
   state.gameOver = true;
-  if (kcam.recording || kcam.phase === 'cut') kcam.end(victory ? 'VICTORY' : 'FINAL STAND');
+  if (_fpOn) _fpLeave();
+  if (_grabReady && _grab.held) { // (it falls from a dead hand: it used to hang where the hand had been)
+    const { root, own } = _grab.held;
+    _grab.reset(); _grabShow('');
+    if (!own && root) { root.position.y = 0; root.rotation.set(0, root.rotation.y, 0); }
+  }
+  if ((state._stompJumpT || 0) > 0) { state._stompJumpT = state._stompJumpD = 0; state._deadFall = 0; } // (in the air: it comes down, _deadFallTick)
+  _castEnd();
+  if (kcam.recording) kcam.end(victory ? 'VICTORY' : 'FINAL STAND');
   if (onlineSession?.seat === 0) _wr?.finish?.(victory);
   wrestling?.reset();
   text = text || _mode.gameOverText(victory) || null;
@@ -5603,12 +5721,12 @@ function gameOver(victory, text) {
   highScore.closest('.stats-row').hidden = !!duel || !!localMatch || !!onlineSession;
   document.getElementById('finalScore').textContent = state.score.toLocaleString();
   document.getElementById('finalWaveLabel').textContent = duel ? 'Duel Result' : (text && text.waveLabel) || 'Waves Survived';
-  document.getElementById('finalWave').textContent = duel ? (victory ? 'Won' : 'Lost') : text && text.waveValue !== undefined ? text.waveValue : state.wave;
+  document.getElementById('finalWave').textContent = duel ? (victory ? 'Won' : 'Lost') : text && text.waveValue !== undefined ? text.waveValue : Math.max(0, state.wave - (state.inWave && !victory ? 1 : 0)); // (survived: not the one it fell in)
   document.getElementById('finalTanks').closest('.stats-row').hidden = !!duel;
   document.getElementById('finalBuildings').textContent = state.buildingsDestroyed;
   const totalKills = state.tanksKilled + state.helisKilled + state.mechsKilled +
                      state.jetsKilled + state.artilleryKilled + state.soldiersKilled +
-                     state.bossesKilled;
+                     state.bossesKilled + state.dronesKilled;
   document.getElementById('finalTanks').textContent = totalKills;
   document.getElementById('finalCivs').textContent = state.civiliansStomped || 0;
   const mins = Math.floor(state.elapsedTime / 60);
@@ -5626,6 +5744,7 @@ function gameOver(victory, text) {
   { const rs = document.querySelector('#goRetryBtn small'), m = MONSTERS[state.monsterKey];
     if (rs) rs.textContent = m ? `${m.name.toUpperCase()} · ${LEVELS[world.level || selectedLevel]?.name || ''}` : ''; }
   goEl.classList.remove('hidden');
+  _goShownAt = performance.now();
   _menuPad.focused = 0; _sheetWasUp = false;
   requestAnimationFrame(() => _setFocus(_sheetTargets(), 0));
 }
@@ -5642,7 +5761,7 @@ function gameOver(victory, text) {
 // rivalScale: share of the damage main's VS rival (duel) takes from this hit.
 function damageInRadius(center, radius, amount, isAerialAlso = true, isTrample = false, kind = 'aoe', src = null, rivalScale = 1) {
   const other = src && src !== 'player' ? src : null;
-  if (!other) amount = amount * (state.upgrades?.dmgMult || 1) * (_bloodRaging() ? 1.6 : 1);
+  if (!other) amount *= playerMight();
   const srcWas = _dmgSrc;
   _dmgSrc = other;
   const radiusSq = radius * radius;
@@ -5692,7 +5811,7 @@ function damageInRadius(center, radius, amount, isAerialAlso = true, isTrample =
   if (state.cars) {
     for (let i = 0; i < state.cars.length; i++) {
       const c = state.cars[i];
-      if (c.dead) continue;
+      if (c.dead || c._held) continue; // (the one in its hand: every footstep blew it up)
       const cp = c.root.position;
       const dx = cp.x - center.x;
       const dz = cp.z - center.z;
@@ -5863,7 +5982,7 @@ function beginAtomicBreath(cfg) {
   const dir = aim.clone();
   const ray = new THREE.Ray(origin, dir);
   let building, enemy;
-  const damage = cfg.damage * (state.upgrades.dmgMult || 1);
+  const damage = cfg.damage * playerMight();
   const getMouth = (point) => {
     if (_fpOn) { _fpMouth(point, aim); dir.copy(aim); return; } // (the eyes may still move while it gathers)
     kaiju.head.getWorldPosition(point);
@@ -5949,6 +6068,13 @@ function castPresence(kind, colorHex) {
   // (a still frame for those who ask for less motion: the glow stays, the lens does not kick)
   if (!reducedCombatMotion && c.punch > _cast.punch) { _cast.punch = c.punch; _cast.punchT = 0; }
 }
+/** The run is over: nothing ticks the glow and the lens any more, so they are put back now. */
+function _castEnd() {
+  const U = window.__cinePass && window.__cinePass.uniforms;
+  if (_cast.punch > 0 && U && U.ca && U.vignette && _cast.ca0 !== null) { U.ca.value = _cast.ca0; U.vignette.value = _cast.vig0; }
+  _cast.punch = _cast.peak = 0;
+  if (_cast.shown && state.kaiju && !wrestling) { _cast.shown = 0; setKaijuGlow(state.kaiju.root, _cast.hex, 0); }
+}
 function updateCastPresence(dt) {
   const k = state.kaiju;
   _cast.clock += dt;
@@ -6027,7 +6153,7 @@ function fireBeam() {
   // Hit detection along ray -- single raycast against the global body IM
   _beamRay.set(_beamOrigin, _beamDir);
   _beamRay.near = 0.5; _beamRay.far = length;
-  const beamDmg = cfg.damage * (state.upgrades.dmgMult || 1);
+  const beamDmg = cfg.damage * playerMight();
   // The beam stops at the NEAREST building, whether it's an instance in
   // bodiesIM (procedural) or a GLB tower (customMesh, not in bodiesIM, so
   // tested via its footprint AABB). Exactly one building takes the hit,
@@ -6126,7 +6252,7 @@ function fireBeam() {
   }
   if (tgt && !tgt.dead) {
     _tmpV1.copy(tgt.root.position); _tmpV1.y += tgt.aimY || 4;
-    if (!profile || _tmpV1.distanceTo(_beamOrigin) <= impactDist) {
+    if (_tmpV1.distanceTo(_beamOrigin) <= impactDist) { // (what stands behind the building that stopped it is not hit)
       tgt.damage(beamDmg * 0.7, world);
       world.spawnExplosion(_tmpV1, 0.7);
     }
@@ -6137,7 +6263,7 @@ function fireBeam() {
     _tmpV1.copy(e.root.position); _tmpV1.y += 4;
     _tmpV2.copy(_tmpV1).sub(_beamOrigin);
     const along = _tmpV2.dot(_beamDir);
-    if (along < 0 || along > (profile ? impactDist : length)) continue;
+    if (along < 0 || along > impactDist) continue;
     _tmpV3.copy(_beamOrigin).addScaledVector(_beamDir, along);
     const distSq = _tmpV3.distanceToSquared(_tmpV1);
     if (distSq < (profile?.width ?? 6) ** 2) {
@@ -6150,7 +6276,7 @@ function fireBeam() {
     _tmpV1.copy(_rival.root.position); _tmpV1.y += _rivalView.aimY;
     const along = _tmpV2.copy(_tmpV1).sub(_beamOrigin).dot(_beamDir);
     const tube = (profile?.width ?? 6) + _rival.radius;
-    if (along > 0 && along < (profile ? impactDist : length) && _tmpV3.copy(_beamOrigin).addScaledVector(_beamDir, along).distanceToSquared(_tmpV1) < tube * tube) {
+    if (along > 0 && along < impactDist && _tmpV3.copy(_beamOrigin).addScaledVector(_beamDir, along).distanceToSquared(_tmpV1) < tube * tube) {
       _rivalView.damage(beamDmg * 0.7, world);
       world.spawnExplosion(_tmpV1, 0.7);
     }
@@ -6297,7 +6423,9 @@ function fireCharge() {
         rootPos.x = THREE.MathUtils.clamp(rootPos.x, bounds.minX, bounds.maxX);
         rootPos.z = THREE.MathUtils.clamp(rootPos.z, bounds.minZ, bounds.maxZ);
       }
-      if (resolveBuildingCollisions(rootPos, .5 / steps, 0, 0)) break;
+      // (as walking does it: what a step flattens it runs down, and the holes it has made are open to it)
+      const hit = resolveBuildingCollisions(rootPos, .5 / steps);
+      if (hit && !hit.destroyed) break;
     }
     const cone = startPos.clone().lerp(rootPos, .53);
     damageInRadius(cone, profile.impact, cfg.damage, false, false, 'charge');
@@ -6367,12 +6495,11 @@ function fireStomp() {
 function _aftershock(pos) {
   if (!state.upgrades.aftershock) return;
   const at = pos.clone();
-  setTimeout(() => {
-    if (state.gameOver || state.paused) return;
+  later(0.45, () => {
     world.spawnShockwave(at, 0xffb347, 60 * POWER_RADIUS);
     world.shake(0.7, 0.35);
     damageInRadius(at, 60 * POWER_RADIUS, 130, true, false, 'stomp');
-  }, 450);
+  });
 }
 
 function fireUltimate() {
@@ -6382,7 +6509,7 @@ function fireUltimate() {
   if (state.rage < 100 || state.cooldowns.ult > 0) return;
   state.rage = 0;
   achievements.havoc('power', 'ult');
-  if (state.kaiju) { const p = state.kaiju.root.position; kcam.moment('ultimate', p.x, 16, p.z, 1.4, (state.monsterCfg?.ultimate?.name || 'ULTIMATE').toUpperCase()); }
+  if (state.kaiju) { const p = state.kaiju.root.position; kcam.moment('ultimate', p.x, 16, p.z, 1.4, (state.monsterCfg?.ultimateName || 'ULTIMATE').toUpperCase()); }
   // Long cooldown to keep ultimates as a real moment of power instead
   // of a spammable spell. The HUD power bar already shows the countdown
   // generically from state.cooldowns[id].
@@ -6489,6 +6616,13 @@ function fireUltimate() {
     world.spawnShockwave(center, 0xffffff, 100 * POWER_RADIUS);
   }
 
+  // What the great beam runs through beyond the blast (Gorrak, Mechra: it was drawn 360 u long and touched no one)
+  if (cfg.variant !== 'ghidorah') for (const e of [...world.enemies]) {
+    if (e.dead) continue;
+    _tmpV1.copy(e.root.position); _tmpV1.y += e.aimY || 4;
+    const along = _tmpV2.copy(_tmpV1).sub(origin).dot(dir);
+    if (along > 0 && along < 360 && _tmpV3.copy(origin).addScaledVector(dir, along).distanceToSquared(_tmpV1) < 100) e.damage(250 * playerMight(), world);
+  }
   // Beam line damage too -- pierce up to 3 buildings along the path.
   // Procedural instances (bodiesIM) and GLB towers (AABB test) are merged
   // and sorted by distance; a Set guards against hitting one twice.
@@ -6506,7 +6640,7 @@ function fireUltimate() {
     const { b, point } = cands[i];
     if (b.destroyed || pierced.has(b)) continue;
     pierced.add(b);
-    b.damage(300, point, world);
+    b.damage(300 * playerMight(), point, world);
     world.spawnExplosion(point, 1.4);
   }
 }
@@ -6636,7 +6770,6 @@ function _swingStart(index, step) {
   _swing.kind = attackKind({ air: _swatReach(1.3, null) > 0, target: mt ? targetClass(mt.type) : null,
     small: S.soft > 0, buildingH: S.buildingH, headH: _kaijuHeadH() });
   _swing.index = index;
-  state.rage = Math.min(state.maxRage, state.rage + step.rage);
   // Swat: from halfway through the wind-up until a quarter second past the contact frame, a
   // helicopter or jet in arm's reach is knocked out of the sky (an upward swing reaches further)
   _swat.delay = step.windup * 0.5; _swat.t = step.windup * 0.5 + 0.25; _swat.hit.clear(); _swat.n = 0;
@@ -6657,6 +6790,7 @@ function _swingLand(index, step) {
     else if (step.heavy && e.type !== 'boss' && e !== duel) e._stunT = Math.max(e._stunT || 0, e.type === 'mech' ? 0.35 : 0.7);
   }
   const material = impactMaterial(S);
+  addRage(step.rage * (material ? 1.25 : 0.25)); // (for the blow that lands: punching the air filled the bar in 14 s)
   if (_fpOn) _fpBlow(step, material, S);
   if (material) {
     audio.meleeHit(material, material === 'armor' ? 0.9 : 0.75, step.heavy);
@@ -7330,11 +7464,11 @@ function updatePlayer(dt, lookDt = 1 / 60) {
 
   // Trigger powers (each group only while the control gate leaves it to the input)
   if (!ext && C.powers && !_onlineInputBlocked) {
-    if (actDown('beam') || padInput.pressed.beam) fireBeam();
-    if (actDown('roar') || padInput.pressed.roar) fireRoar();
-    if (actDown('charge') || padInput.pressed.charge) fireCharge();
-    if (C.ult && (actDown('ult') || padInput.pressed.ult)) fireUltimate();
-    if (actDown('stomp') || padInput.pressed.stomp) fireStomp();
+    if (actDown('beam') || padInput.pressed.beam) { _powerAsked('beam'); fireBeam(); }
+    if (actDown('roar') || padInput.pressed.roar) { _powerAsked('roar'); fireRoar(); }
+    if (actDown('charge') || padInput.pressed.charge) { _powerAsked('charge'); fireCharge(); }
+    if (C.ult && (actDown('ult') || padInput.pressed.ult)) { _powerAsked('ult'); fireUltimate(); }
+    if (actDown('stomp') || padInput.pressed.stomp) { _powerAsked('stomp'); fireStomp(); }
   }
   _grabTick(dt, !ext && C.melee && !_onlineInputBlocked); // (GRAB / THROW: after the mixer, it raises the carrying arm)
   _viewTick();
@@ -7554,7 +7688,7 @@ function updateCamera(dt=1/60) {
     }
   }
   // Camera shake
-  if (world._shakeTime > 0) {
+  if (world._shakeTime > 0 && !state.paused) {
     target.x += (Math.random() - 0.5) * world._shakeMag * 2;
     target.y += (Math.random() - 0.5) * world._shakeMag * 2;
     target.z += (Math.random() - 0.5) * world._shakeMag * 2;
@@ -7637,12 +7771,13 @@ function updateWorldEffects(dt) {
   updateCastPresence(dt);
   // Cap effect count -- splice once instead of shifting in a loop (O(n) vs O(n^2))
   if (world.effects.length > MAX_EFFECTS) {
-    const drop = world.effects.length - MAX_EFFECTS;
-    for (let i = 0; i < drop; i++) {
-      const e = world.effects[i];
-      finishEffect(e); // (ends it through its own cleanup: sprites, layers, pooled lights)
+    // (a thrown tank and a swatted jet are in this list too: they fly on, or they went out in mid-air with no crash)
+    let drop = world.effects.length - MAX_EFFECTS, n = 0;
+    for (const e of world.effects) {
+      if (drop > 0 && !e.flung && !e.wreck) { drop--; finishEffect(e); } // (ends it through its own cleanup: sprites, layers, pooled lights)
+      else world.effects[n++] = e;
     }
-    world.effects.splice(0, drop);
+    world.effects.length = n;
   }
 
   _debrisFrame++;
@@ -7707,7 +7842,18 @@ function updateWorldEffects(dt) {
 
   flushBodiesIM(world.bodiesIM);
 }
+// What comes a moment later in a run, on the run's own clock: it waits through a pause, slows with
+// slow motion and is gone with the run (setTimeout did none of that: quitting in the 1.8 s after a
+// wave opened its cards over the title screen, and the next run began paused under them).
+const _soon = [];
+function later(sec, fn) { _soon.push({ t: sec, fn }); }
+function _tickSoon(dt) {
+  for (let i = 0; i < _soon.length; i++) { const j = _soon[i]; if ((j.t -= dt) <= 0) { _soon.splice(i--, 1); j.fn(); } }
+}
 function updateWorld(dt, dtReal = dt) {
+  if (state.paused || state.gameOver) return;
+  _tickSoon(dt);
+  if (state.paused || state.gameOver) return; // (one of them may have ended or held the run)
   updateWorldEffects(dt);
   // Enemies
   const kpos = state.kaiju ? state.kaiju.root.position : new THREE.Vector3();
@@ -7788,6 +7934,7 @@ function updateWorld(dt, dtReal = dt) {
 
   // Slowly regenerate small rage when idle (rageGain upgrade)
   if (_rules.passiveRage) state.rage = Math.min(state.maxRage, state.rage + dt * (duel ? 5 : state.run ? state.run.diff.rage : 1.5) * state.upgrades.rageGainMult);
+  if (_rules.passiveRage) addRage(0); // (what fills by itself is announced too)
   // Adrenal Glands: the share of the cooldown tick the upgrade adds
   if (state.upgrades.cdMult > 1) {
     const extra = dt * (state.upgrades.cdMult - 1);
@@ -8458,11 +8605,12 @@ function offerCards(picks, onPick, title = UPGRADE_TITLE) {
   if (head) head.innerHTML = title;
   const wrap = document.getElementById('upgrade-cards');
   wrap.innerHTML = '';
+  const shown = performance.now();
   for (const u of picks) {
     const card = document.createElement('div');
     _fillUpgradeCard(card, u);
     const choose = () => {
-      if (!state.upgradePending) return;
+      if (!state.upgradePending || performance.now() - shown < 400) return; // (a press from the fight is not a choice)
       document.getElementById('upgrade-modal').style.display = 'none';
       state.upgradePending = false;
       state.paused = false;
@@ -8739,18 +8887,18 @@ function _viewTick() {
 // ---- KAIJU CAM (src/kaijuCam): the run taped as it is played, its highlights behind the result
 // screen, and the replay theater (WATCH REPLAY): any moment of the run, from any camera.
 // Havoc on its own (no duel, match, online or lone soldier); phones on LOW leave it off.
-const _kcQ = new StructureRayQuery(), _kcRay = new THREE.Ray();
 const _kcMovers = {
-  cars: new Map(), civs: new Map(), debris: new Set(), _c: [], _v: [], _d: [],
+  cars: new Map(), civs: new Map(), debris: new Set(), units: new Set(), _c: [], _v: [], _d: [],
   // (stand-ins that are never dead: a car blown up at the end of the run still drew earlier on)
   proxy(map, item) { let p = map.get(item); if (!p) map.set(item, p = Object.create(item, { dead: { value: false, writable: true } })); return p; },
   carList() { this._c.length = 0; for (const p of this.cars.values()) this._c.push(p); return this._c; },
   civList() { this._v.length = 0; for (const p of this.civs.values()) this._v.push(p); return this._v; },
   debrisList() { this._d.length = 0; for (const d of this.debris) this._d.push(d); return this._d; },
 };
-const _kcTaped = new WeakSet();
+let _kcTaped = new WeakSet(); // (what this run's tape has a channel for: the rubble's sets outlive a run)
+let _kcBoxes = [];            // every building as it stood at the start: { x, z, hw, hd, h, b }
 let _kcCam = false; // (Kaiju Cam framed last frame)
-function _kcForget() { _kcMovers.cars.clear(); _kcMovers.civs.clear(); _kcMovers.debris.clear(); }
+function _kcForget() { _kcMovers.cars.clear(); _kcMovers.civs.clear(); _kcMovers.debris.clear(); _kcMovers.units.clear(); _kcTaped = new WeakSet(); _kcBoxes = []; _kcTrees = null; }
 // (SETTINGS · Kaiju Cam; ?kcam=0 in the address turns it off for a session)
 const _KC_OFF = /[?&]kcam=0\b/.test(location.search);
 function _kcEligible() {
@@ -8758,43 +8906,90 @@ function _kcEligible() {
 }
 function _kcBegin() {
   _kcForget();
-  for (const b of world.buildings) b.__kcH = Math.max(b.h || 0, b._h0 || 0);
+  for (const b of world.buildings) { b.__kcFell = b.destroyed ? -1 : undefined; if (b.h > 3) _kcBoxes.push({ x: b.x, z: b.z, hw: b.w / 2, hd: b.d / 2, h: Math.max(b.h, b._h0 || 0), b }); }
   kcam.begin();
 }
-/** Is p inside a building as it stood at the start of the run (a replay camera must not be) */
-function _kcInside(p) {
-  let inside = false;
-  world.buildingGrid?.forEachNear(p.x, p.z, 40, (b) => {
-    if (inside) return;
-    const h = b.__kcH ?? b.h ?? 0;
-    if (p.y > h + 3) return;
-    if (Math.abs(p.x - b.x) < b.w / 2 + 3 && Math.abs(p.z - b.z) < b.d / 2 + 3) inside = true;
+/** Buildings standing at run time t */
+const _kcStood = (B, t) => B.b.__kcFell === undefined || B.b.__kcFell >= t;
+// Every tree's crown, by 24 u square (x, y, z, radius): found once, when the first shot is planned. The low
+// shots stood among the park's trees and showed a screen of leaves.
+let _kcTrees = null;
+function _kcCrowns() {
+  if (_kcTrees) return _kcTrees;
+  _kcTrees = new Map();
+  const m = new THREE.Matrix4(), s = new THREE.Sphere();
+  scene.traverse((o) => {
+    if (!o.isInstancedMesh) return;
+    const mat = Array.isArray(o.material) ? o.material[0] : o.material;
+    if (!/ canopy$/i.test(mat?.name || '')) return;
+    if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
+    for (let i = 0; i < o.count; i++) {
+      o.getMatrixAt(i, m); m.premultiply(o.matrixWorld);
+      s.copy(o.geometry.boundingSphere).applyMatrix4(m);
+      if (!(s.radius > 0.8)) continue;
+      const k = Math.floor(s.center.x / 24) + ',' + Math.floor(s.center.z / 24);
+      let l = _kcTrees.get(k); if (!l) _kcTrees.set(k, l = []);
+      l.push(s.center.x, s.center.y, s.center.z, s.radius);
+    }
   });
-  return inside;
+  return _kcTrees;
 }
-function _kcClear(a, b) {
-  const d = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
-  if (d < 1) return true;
-  _kcRay.origin.set(a.x, a.y, a.z); _kcRay.direction.set((b.x - a.x) / d, (b.y - a.y) / d, (b.z - a.z) / d);
-  return !_kcQ.nearest(world, _kcRay, Math.max(1, d - 6), true, 1);
+/** Is (x, y, z) in or right beside a tree's crown (pad: how near counts) */
+function _kcInTree(x, y, z, pad) {
+  const T = _kcCrowns(), ix = Math.floor(x / 24), iz = Math.floor(z / 24);
+  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+    const l = T.get((ix + i) + ',' + (iz + j)); if (!l) continue;
+    for (let q = 0; q < l.length; q += 4) { const dx = x - l[q], dy = y - l[q + 1], dz = z - l[q + 2], r = l[q + 3] + pad; if (dx * dx + dy * dy + dz * dz < r * r) return true; }
+  }
+  return false;
+}
+/** Is p inside a building as it stood at run time t (a replay camera must not be). Not the
+ *  building grid: what fell since is gone from it. */
+function _kcInside(p, t = 0) {
+  for (const B of _kcBoxes) if (p.y <= B.h + 3 && Math.abs(p.x - B.x) < B.hw + 3 && Math.abs(p.z - B.z) < B.hd + 3 && _kcStood(B, t)) return true;
+  return p.y < 40 && _kcInTree(p.x, p.y, p.z, 4);
+}
+/** Does nothing stand between a and b at run time t (but what b itself is in: the one that falls) */
+function _kcClear(a, b, t = 0) {
+  const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+  for (const B of _kcBoxes) {
+    if (!_kcStood(B, t)) continue;
+    if (Math.abs(b.x - B.x) <= B.hw + 2 && Math.abs(b.z - B.z) <= B.hd + 2) continue;
+    // (the segment against the box, side by side)
+    let u0 = 0, u1 = 0.97, miss = false;
+    for (const [o, d, lo, hi] of [[a.x, dx, B.x - B.hw, B.x + B.hw], [a.y, dy, 0, B.h], [a.z, dz, B.z - B.hd, B.z + B.hd]]) {
+      if (Math.abs(d) < 1e-6) { if (o < lo || o > hi) { miss = true; break; } continue; }
+      const p = (lo - o) / d, q = (hi - o) / d;
+      u0 = Math.max(u0, Math.min(p, q)); u1 = Math.min(u1, Math.max(p, q));
+      if (u0 > u1) { miss = true; break; }
+    }
+    if (!miss) return false;
+  }
+  // (nor a tree in the first stretch before the lens, where it fills the picture)
+  const len = Math.hypot(dx, dy, dz) || 1;
+  for (let s = 4; s < Math.min(48, len * 0.7); s += 4) { const y = a.y + dy / len * s; if (y < 30 && _kcInTree(a.x + dx / len * s, y, a.z + dz / len * s, 0)) return false; }
+  return true;
 }
 const kcam = createKaijuCam({
   scene, camera, canvas: renderer.domElement, mobile: isMobile,
   kaiju: () => state.kaiju,
   // (redrawn from other state every frame, or played again from their emissions: the sims below)
-  excluded: (o) => !!(o.userData && (o.userData.carBatch || o.userData.rubblePool || o.userData.kcDerived || o.userData.grit || o.userData.vfxPool)),
+  excluded: (o) => !!(o.userData && (o.userData.carBatch || o.userData.rubblePool || o.userData.kcDerived || o.userData.grit || o.userData.kcSim)),
   focus: () => state.kaiju?.root.position || null,
   sims: [
     { id: 'grit', window: 3.4, reset: resetGrit, emit: (a) => emitGrit(scene, a[0], a[1], a[2]), tick: (dt, now) => tickGrit(now) },
     { id: 'spark', window: 1.6, reset: resetParticles, emit: (a) => _vfxEmit(world, a[0], a[1], a[2]), tick: (dt) => _vfxTick(dt) },
   ],
   insideBuilding: _kcInside, clear: _kcClear,
+  // (units out of the player's view were asleep, their matrices held: awake, all of them, the dead too)
+  onDrive: () => { for (const e of _kcMovers.units) if (e._asleep) wakeUnit(e); },
   worldTime: (t) => { if (t !== undefined) world.time = t; return world.time; },
   extraArrays: (tape) => {
     // (the traffic and the crowd: taped every few samples, blended between: kcMinor)
     for (const c of state.cars) { _kcMovers.proxy(_kcMovers.cars, c); if (c.root) c.root.userData.kcMinor = true; }
     for (const c of state.civilians) { _kcMovers.proxy(_kcMovers.civs, c); if (c.root) c.root.userData.kcMinor = true; }
     for (const d of world.debris) _kcMovers.debris.add(d);
+    for (const e of world.enemies) _kcMovers.units.add(e);
     // the rubble pools are drawn from their sets (city.js cullRubble): tape the sets
     rubbleTapeSets((set) => {
       if (_kcTaped.has(set)) return;
@@ -8813,7 +9008,8 @@ const kcam = createKaijuCam({
       tape.channel(1, (o) => { o[0] = F.time.value; }, (v) => { F.time.value = v[0]; });
     }
   },
-  afterView: () => markRubbleDirty(),
+  afterView: () => { markRubbleDirty(); stInnerView(); },
+  midView: () => stInnerView(false),
   onOpen: (open) => {
     document.getElementById('gameover')?.classList.toggle('kc-away', open);
     if (open) document.exitPointerLock?.();
@@ -9206,7 +9402,7 @@ function _flingBlast(x, y, z, r, amount, skip) {
     if (e.dead || e === skip || e === duel) continue;
     const q = e.root.position, dx = q.x - x, dz = q.z - z, dy = Math.max(0, Math.abs(q.y - y) - 6);
     if (dx * dx + dz * dz + dy * dy >= r2) continue;
-    e.damage(amount * (e.armored ? 0.6 : 1), world);
+    e.damage(amount * playerMight() * (e.armored ? 0.6 : 1), world);
     if (e.dead) killed++;
   }
   if (y < 8) {
@@ -9218,7 +9414,8 @@ function _flingBlast(x, y, z, r, amount, skip) {
 }
 const _flight = createFlight({
   world, point: new THREE.Vector3(),
-  damageBuilding: (b, amount, point) => damageBuilding(b, amount === Infinity ? amount : amount * (state.upgrades?.dmgMult || 1), point),
+  damageBuilding: (b, amount, point) => damageBuilding(b, amount === Infinity ? amount : amount * playerMight(), point),
+  might: playerMight,
   blast: _flingBlast,
   embers: (pos, n) => vfx.emitParticles(world, pos, Math.max(1, Math.round(n * (QUALITY_PROFILE.particleMul || 1))), { speed: [0.5, 3.5], up: [-1, 4], gravity: 8, life: [0.35, 0.8], size: 0.3, color: 0xff7a22, hdr: 2.2 }),
   // The payoff: a wreck or a thrown thing that lands on something is called out and paid for
@@ -9429,7 +9626,13 @@ const ctx = {
     full: !isMobile && !Q_LOW, shadows: RP.shadows, post: RP.post, particleMul: QUALITY_PROFILE.particleMul }),
   events: null, // the wrestling event bus (createWrestling sets it)
   // time and feel
-  slowMo, hitStop,
+  slowMo,
+  // (SETTINGS · hit pause; an online match keeps it, both sides count the same frames)
+  hitStop(sec) { if (settings.get('hitStop') || onlineSession) hitStop(sec); },
+  /** SETTINGS · camera shake, for a camera that shakes itself */
+  shakeScale: () => settings.get('shake'),
+  /** SETTINGS · commentary: is the booth to be heard */
+  boothVoice: () => settings.get('commentary') !== false,
   get frozen() { return performance.now() < _hitStopUntil; },
   shake(mag, dur) { world.shake(mag, dur); },
   shakeOffset,
@@ -9575,7 +9778,9 @@ function _wavesUpdate(dt = 0) {
   _havocRunUpdate(dt);
   _shockTick(dt);
   // Wave check
-  if (state.inWave && world.enemies.length === 0) {
+  // (one in the hand, or thrown and not yet down, is still in the fight: its end counts for this wave)
+  const inHand = _grabReady && (!!_grab.held?.actor || _flight.live.some((p) => p.actor && !p.actor.dead));
+  if (state.inWave && world.enemies.length === 0 && !inHand) {
     state.inWave = false;
     achievements.havoc('wave', state.wave);
     const retreated = state.run?.retreated; if (state.run) state.run.retreated = false;
@@ -9583,8 +9788,7 @@ function _wavesUpdate(dt = 0) {
     const wr = state.run, wn = state.wave, boss = wn % 4 === 0;
     const swift = !!wr && !retreated && wr.waveT <= 50 + wn * 9 + (boss ? 45 : 0);
     const clean = !!wr && !retreated && (wr.waveHurt || 0) < state.maxHp * 0.1;
-    setTimeout(() => {
-      if (state.gameOver) return;
+    later(1.8, () => {
       state.score += 1000;
       state.hp = Math.min(state.maxHp, state.hp + 30);
       if ((swift || clean) && state.kaiju) { const kp = state.kaiju.root.position.clone(); world.spawnShockwave(kp, clean ? 0x7dffb0 : 0xffd24a, 60); if (swift && clean) world.spawnShockwave(kp.clone(), 0xffd24a, 90); }
@@ -9593,7 +9797,7 @@ function _wavesUpdate(dt = 0) {
       audio.waveClear();
       havocMeta.flush();
       _afterWave(state.wave);
-    }, 1800);
+    });
     showMessage(retreated ? 'THEY RETREAT · WAVE CLEARED · +1000' : 'WAVE CLEARED · +1000', 2.0);
     // Victory dance on wave clear
     // (one-shot lock, commit 0: dances while standing, moving cuts it off)
@@ -9623,6 +9827,8 @@ function _havocRunReset() {
   _bountyClear();
   havocMeta.flush();
 }
+/** What the player's own blows, powers and throws are multiplied by (CRUSHING BLOWS, BLOOD RAGE) */
+function playerMight() { return (state.upgrades?.dmgMult || 1) * (_bloodRaging() ? 1.6 : 1); }
 const _bloodRaging = () => state.upgrades.bloodRage && state.hp > 0 && state.hp < state.maxHp * 0.4;
 function _havocRunStart() {
   const lv = world.level || selectedLevel;
@@ -9655,10 +9861,12 @@ function _afterWave(n) {
   if (!run) return upgrades();
   if (n === FINAL_WAVE && !run.endless) {
     const city = LEVELS[world.level || 'tokyo'].name;
+    run.won = true; havocMeta.win(run.city); havocMeta.flush();
+    const prize = Math.round(400 * run.diff.dna);
     return offerCards([
-      { img: './assets/ui/upgrades/claim.webp', icon: '👑', ac: '#ffd24a', name: `CLAIM ${city}`, desc: 'End the run as its conqueror · +400 DNA',
+      { img: './assets/ui/upgrades/claim.webp', icon: '👑', ac: '#ffd24a', name: `CLAIM ${city}`, desc: `End the run as its conqueror · +${prize} DNA`,
         apply: () => gameOver(true, { subtitle: `${state.monsterCfg.name} broke the last line. ${city} is yours.` }) },
-      { img: './assets/ui/upgrades/endless.webp', icon: '♾️', ac: '#ff3355', name: 'ENDLESS RAMPAGE', desc: 'Keep going. They will never stop coming.',
+      { img: './assets/ui/upgrades/endless.webp', icon: '♾️', ac: '#ff3355', name: 'ENDLESS RAMPAGE', desc: `The city is yours either way (+${prize} DNA). They will never stop coming.`,
         apply: () => { run.endless = true; } },
     ], () => evolve(), `${city} HAS FALLEN <span class="jp-sub">勝利</span>`);
   }
@@ -9679,6 +9887,7 @@ function _bountyBeamMesh() {
     _bountyBeam = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 600, 10, 1, true),
       new THREE.MeshBasicMaterial({ color: 0xffd24a, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
     _bountyBeam.frustumCulled = false;
+    _bountyBeam.userData.kcDerived = true; // (a marker for the player: Kaiju Cam leaves it out)
   }
   return _bountyBeam;
 }
@@ -9720,14 +9929,15 @@ function _bountyClaimed() {
 }
 function _havocRunUpdate(dt) {
   const run = state.run;
-  if (!run || !state.inWave || !(dt > 0)) return;
-  run.waveT += dt;
+  if (!run || !(dt > 0)) return;
   if (run.blasts.length) {
     _chainBlast = true;
     try {
       for (const at of run.blasts.splice(0)) { world.spawnExplosion(at.clone().setY(6), 2.2); damageInRadius(at, 42, 90, true, false, 'aoe'); }
     } finally { _chainBlast = false; }
   }
+  if (!state.inWave) return;
+  run.waveT += dt;
   // -- bounty --
   const bo = run.bounty;
   if (!bo) { if (!run.bountyTried && run.waveT > 5) _bountyStart(); }
@@ -9891,19 +10101,24 @@ function _commandTanks(dt) {
   // (the run's own list: a destroyed unit leaves world.enemies before this runs)
   for (let i = list.length - 1; i >= 0; i--) if (list[i]._cmdDone) list.splice(i, 1);
   for (const e of list) {
-    if (!e.dead) {
+    if (!e.dead && !e._held) {
       _cmds.push(e); e._cmdAt = e._cmdAt || new THREE.Vector3(); e._cmdAt.copy(e.root.position);
       // (the rim breathes; the pulse runs out from the hull every 1.6 s and fades as it arrives)
       const u = (world.time / 1.6 + (e._unitId || 0) * 0.37) % 1;
+      e._cmdRim.visible = e._cmdPulse.visible = true;
       e._cmdRim.material.opacity = 0.7 + 0.2 * Math.sin(world.time * 3);
       e._cmdPulse.scale.set(e._cmdK * (0.06 + 0.94 * u), 1, e._cmdK * (0.06 + 0.94 * u));
       e._cmdPulse.material.opacity = 0.8 * (1 - u) * (1 - u);
       continue;
     }
     if (e._cmdDone) continue;
+    if (e._held && !e.dead) { // (in the kaiju's hand: its orders stop, and what becomes of it is still to come)
+      e._cmdTaken = true; e._cmdRim.visible = e._cmdPulse.visible = false; e._cmdAt?.copy(e.root.position);
+      continue;
+    }
     e._cmdDone = true;
     if (e._cmdRim) { e._cmdRim.visible = e._cmdPulse.visible = false; e._cmdRim.material.dispose(); e._cmdPulse.material.dispose(); }
-    if (!(e.hp <= 0 || e._crushed) || !e._cmdAt) continue;
+    if (!(e.hp <= 0 || e._crushed || e._cmdTaken) || !e._cmdAt) continue;
     for (const o of world.enemies) {
       if (o.dead || o.type === 'boss' || Math.hypot(o.root.position.x - e._cmdAt.x, o.root.position.z - e._cmdAt.z) > CMD_RANGE) continue;
       o._stunT = Math.max(o._stunT || 0, 3);
@@ -9961,8 +10176,8 @@ function _havocRunFinish(victory) {
   if (!run || run.paid) return null;
   run.paid = true;
   _bountyClear();
-  const dna = havocMeta.earn(Math.round(dnaForRun({ score: state.score, wave: state.wave, victory, bounties: run.bounties, newLandmarks: run.newLandmarks }) * run.diff.dna));
-  if (victory) havocMeta.win(run.city);
+  const dna = havocMeta.earn(Math.round(dnaForRun({ score: state.score, wave: state.wave, victory: victory || run.won, bounties: run.bounties, newLandmarks: run.newLandmarks }) * run.diff.dna));
+  if (victory && !run.won) havocMeta.win(run.city);
   havocMeta.flush();
   return { dna, bank: havocMeta.bank, fresh: run.newLandmarks, ...havocMeta.progress(run.city) };
 }
@@ -9983,15 +10198,17 @@ const MODES = {
     id: 'wrestling', needsRival: true, ownsKO: true,
     start() {
       const hooks = { ambient: () => ({cars:[...state.cars],civilians:[...state.civilians]}), makeAmbient: type => (type==='cars'?spawnCars:spawnCivilians)(scene,1,380)[0], disposeEnemy: e => disposeInstance(e.root), collapse: collapseBuilding, enemy: (type,x,z) => _RUN_IN[type] ? new _RUN_IN[type](x,z) : null, artillery: () => state.artyShells, timeScale: () => _lastDt > 0 ? state.slowMoUntil > performance.now() ? state.slowMoScale : 1 : 0 };
+      // (the other one left, and the room with them, while this side was loading)
+      if (onlineSession && !onlineSession.room) throw Object.assign(new Error('The opponent left while the match was loading'), { loadFailure: true });
       if (onlineSession?.seat === 1) {
         _wr = createOnlinePresentation(ctx, onlineSession, { i18n, hooks, inputEnabled: () => !state.paused && !state.gameOver && document.hasFocus(), onResult(result) {
           playerHistory.finish(result.won ? 'won' : 'lost', { seconds: result.match.time, playerFalls: result.match.playerFalls, rivalFalls: result.match.rivalFalls });
           gameOver(result.won, { keepPose: true, title: result.won ? 'YOU WIN' : 'OPPONENT WINS', subtitle: result.reason === 'disconnect' ? result.won ? 'Opponent disconnected. Match ended by forfeit.' : 'Connection lost. Match ended by forfeit.' : 'ONLINE MATCH COMPLETE', waveLabel: 'Falls', waveValue: `${result.match.playerFalls} – ${result.match.rivalFalls}` });
         } });
         beginPlayerHistory();
-      } else if (onlineSession) _wr = createOnlineHost(createWrestling(ctx, {online:onlineSession}),ctx,onlineSession,hooks);
+      } else if (onlineSession) _wr = createOnlineHost(createWrestling(ctx, {online:onlineSession}),ctx,onlineSession,{ ...hooks, i18n });
       else _wr = createWrestling(ctx);
-      document.getElementById('goRetryBtn').textContent = onlineSession ? 'REQUEST REMATCH' : 'PLAY AGAIN';
+      document.getElementById('goRetryBtn').innerHTML = onlineSession ? 'REQUEST REMATCH' : 'PLAY AGAIN<small></small>'; // (the small line says what it replays)
       _wr.start({ rival: _rivalCache });
     },
     update(dt, dtReal) { if (_wr) _wr.update(dt, dtReal); },
@@ -10162,9 +10379,15 @@ function tick(now) {
       state.kaiju.mixer.update(Math.min(0.05, dtRaw));
       state.kaiju.glb?.tailMotion?.(Math.min(0.05, dtRaw));
       if (state._topple) _updateTopple(Math.min(0.05, dtRaw));
+      if (state._deadFall != null) { // (it died, or won, in the middle of a stomp's leap)
+        const p = state.kaiju.root.position, h = Math.min(0.05, dtRaw), floor = -wadeSink();
+        state._deadFall += 90 * h; p.y = Math.max(floor, p.y - state._deadFall * h);
+        if (p.y <= floor) state._deadFall = null;
+      }
     }
     const idleReal = onlineSession?.seat === 1 ? frameSeconds(dtRaw) : dtReal;
-    if (!kcDrive) _mode.updateIdle(idleReal); // the mode's actors and online replica keep up with elapsed time
+    if (!kcDrive) _mode.updateIdle(state.paused && !state.gameOver && !onlineSession ? 0 : idleReal); // (a pause holds the rival's wind-up, the booth and the HUD's clocks too)
+    // the mode's actors and online replica keep up with elapsed time
     if (onlineSession?.seat === 1 && !state.gameOver && !loadingUp) {
       updateWorldEffects(idleReal * (onlineSession.snapshot?.timeScale ?? 1));
       skyMat.uniforms.time.value = world.time;
@@ -10192,7 +10415,7 @@ function tick(now) {
   // exposure dips under them so they read as light instead of clipping.
   {
     const k = state.kaiju, playing = k && !state.paused && !state.gameOver;
-    const ultT = k && state.cooldowns.ult > 0 ? 20 - state.cooldowns.ult : 9;
+    const ultT = k && !state.gameOver && state.cooldowns.ult > 0 ? 20 - state.cooldowns.ult : 9;
     setLookDip(ultT < 2.6 ? Math.min(1, ultT / 0.12) * Math.min(1, (2.6 - ultT) / 1.3) : 0);
     updateLook(playing ? dt : 0, world.time, camera, k ? k.root : null, _rival?.root ?? duel?.glb.root ?? null);
     // SETTINGS · reduce flashing: the bloom glare (the look or a level sets it; scaled once per value)

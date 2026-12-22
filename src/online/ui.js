@@ -156,8 +156,8 @@ export function createOnlineUI({ monsters, profile, onLoad, onLeave, i18n }) {
       loadingPromise = onLoad(client, m.room);
       await loadingPromise;
       client.send({ type: 'loaded', matchId: client.matchId });
-    } catch {
-      status('Could not load the match. Leave and try again.');
+    } catch (e) {
+      status(e?.told || 'Could not load the match. Leave and try again.');
       client.leave();
       $('#on-connect').hidden = false;
       $('#on-room').hidden = true;

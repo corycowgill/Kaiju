@@ -595,8 +595,8 @@ export class Fighter {
 
   _ko(by, x, y, z) {
     // Out cold in mid-throw: the fall finishes first (grapple.js lands the body, then it is a KO)
-    if (this.held) { this._koPending = true; return; }
-    this._koPending = false;
+    if (this.held) { this._koPending = true; this._koBy = by; return; } // (by whom: it was put down to the military)
+    this._koPending = false; this._koBy = '';
     if (this.comebackPhase) this.endComeback('fall');
     this.targetable = false; this.solid = false;
     const wasLying = this.lying;
@@ -1168,7 +1168,7 @@ export class Fighter {
     // HP can also run out outside applyDamage: the player's, to military fire through game.js
     if (this.state !== 'ko' && this.hp <= 0) {
       const p = this.root.position;
-      this._ko('military', p.x, p.y + this.height * 0.6, p.z);
+      this._ko(this._koBy || 'military', p.x, p.y + this.height * 0.6, p.z);
     }
     if (this.isPlayer && !this.ctx.local?.enabled) this._watchPlayerPowers();
     // The comeback: a taunt press while hurt, behind and beaten fires it up (from the mat, too); the flurry runs out
@@ -1304,6 +1304,10 @@ export class Fighter {
     this.blockT += dt;
     this.spend(TUNE.blockDrain * dt);
     if ((!this.isPlayer || this.ctx.local?.enabled) && this.opponent) this._turnTo(this.yawTo(this.opponent), 6, dt);
+    if (this.W.online && !this.isPlayer) { // (the online guest walks behind its guard as the host does through the gate)
+      const v = this.cfg.stats.speed * 18 * this.speedMult * TUNE.blockMove * dt;
+      this.root.position.x += it.moveX * v; this.root.position.z += it.moveZ * v;
+    }
     if (this.blockStun > 0) return;
     if (this.stamina <= 0) { this.blockLock = 1.0; this.reblock = TUNE.reblockLock; this.setState('neutral'); return; }
     // A press out of the guard drops it and goes

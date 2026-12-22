@@ -41,12 +41,15 @@ export function createChampionshipTour({ storage, now = Date.now, onChange = () 
       }
     }
   } catch (e) { if (e?.name !== 'SyntaxError') persistent = false; }
+  // (dirty: a save that failed, tried again when the page goes. A tab that has changed nothing must not write: it put
+  // back what it had read at its start over the belts another tab had won since)
+  let dirty = false;
   function save() {
     try {
       if (!storage) throw new Error('No storage');
       storage.setItem(TOUR_SAVE_KEY, JSON.stringify({ version: 1, selected, records }));
-      persistent = true;
-    } catch { persistent = false; }
+      persistent = true; dirty = false;
+    } catch { persistent = false; dirty = true; }
     onChange();
   }
   const api = {
@@ -90,7 +93,7 @@ export function createChampionshipTour({ storage, now = Date.now, onChange = () 
       return { won: winner === 'player', ...api.progress(ticket.fighter) };
     },
     cancel(ticket) { if (active?.ticket === ticket) active = null; },
-    flush: save,
+    flush() { if (dirty) save(); },
   };
   return api;
 }

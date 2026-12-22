@@ -45,9 +45,10 @@ export function createHavocChallenges({ storage, now = Date.now, onChange = () =
       }
     }
   } catch (e) { if (e?.name !== 'SyntaxError') persistent = false; }
+  let dirty = false; // (a save that failed; a tab that has changed nothing does not write over another's medals)
   function save() {
-    try { if (!storage) throw Error('No storage'); storage.setItem(CHALLENGE_SAVE_KEY, JSON.stringify({ version: 1, city, fighter, records })); persistent = true; }
-    catch { persistent = false; }
+    try { if (!storage) throw Error('No storage'); storage.setItem(CHALLENGE_SAVE_KEY, JSON.stringify({ version: 1, city, fighter, records })); persistent = true; dirty = false; }
+    catch { persistent = false; dirty = true; }
     onChange();
   }
   const record = (id) => records[id] || (records[id] = fresh());
@@ -83,7 +84,7 @@ export function createHavocChallenges({ storage, now = Date.now, onChange = () =
       }
       save(); return { ...result, won: medal > 0, medal, personalBest, best: { ...r }, summary: api.summary() };
     },
-    cancel(ticket) { if (active?.ticket === ticket) active = null; }, flush: save,
+    cancel(ticket) { if (active?.ticket === ticket) active = null; }, flush() { if (dirty) save(); },
   };
   if (!api.unlocked(city)) city = CHALLENGE_CITIES[0];
   return api;
