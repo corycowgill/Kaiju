@@ -1316,7 +1316,9 @@ summary += `${res && res.buildings ? res.buildings.length : 0} buildings, scene 
 if (lateFetches.length) fail(`${lateFetches.length} files fetched after the run started (load them behind the loading screen): ${[...new Set(lateFetches)].slice(0, 8).join(', ')}`);
 // Chicago desktop: 1000 draws (raised from 815 on the owner's say-so) for its real-building
 // heroes (tools/chicago_buildings): one draw each, under 600 tris. Phones and the other cities unchanged.
-const BUDGET = Q.isMobile ? { draws: 450, tris: 4.5e6 } : { draws: level === 'chicago' || level === 'sf' || level === 'nyc' || level === 'seattle' ? 1150 : 815, tris: 5.8e6 };
+// Tokyo desktop HIGH: 900 meshes and 6.1M tris (from 815 and 5.8M, on the owner's say-so) for what stands on its
+// roofs and hangs on its walls (src/roofKit.js): 800 and 5.6M without it. Tokyo LOW, phones and the other cities unchanged.
+const BUDGET = Q.isMobile ? { draws: 450, tris: 4.5e6 } : level === 'tokyo' && Q.Q_HIGH ? { draws: 900, tris: 6.1e6 } : { draws: level === 'chicago' || level === 'sf' || level === 'nyc' || level === 'seattle' ? 1150 : 815, tris: 5.8e6 };
 if (DATA && res && res.bounds) {
   const B = res.bounds;
   // Footprint centres (edge blocks may overhang the play limit a little)

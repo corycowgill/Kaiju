@@ -6,8 +6,9 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { chicagoWeather } from './levels/chicagoMaterials.js';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { cachedFetch, cachedBlobURL, normalizeGLTFMaterials, disposeInstance, assetURL, withParseSlot, reportLoadError, isCodeBug, setKTX2Enabled, markShared } from './assetCache.js';
-import { isMobile, Q_LOW } from './quality.js';
+import { cachedFetch, cachedBlobURL, normalizeGLTFMaterials, canonMaterialMaps, disposeInstance, assetURL, withParseSlot, reportLoadError, isCodeBug, setKTX2Enabled, markShared } from './assetCache.js';
+import { isMobile, Q_LOW, Q_HIGH } from './quality.js';
+import { dressBuildings } from './roofKit.js';
 import { buildChicago, loadChicagoLayout, chicagoBuildingGLBs, chicagoPropGLBs, chicagoVehicleGLBs, chicagoLod1GLBs } from './levels/chicago.js';
 import { buildDc, loadDcLayout, dcBuildingGLBs, dcPropGLBs, dcVehicleGLBs, dcLod1GLBs } from './levels/dc.js';
 import { DC_DEBRIS_GLBS } from './levels/dcManifest.js';
@@ -1318,6 +1319,10 @@ export class Building {
     // Its structure takes the blow where it landed, and is solved again: what was holding gives way or not,
     // what is no longer held comes loose (_structFor, structure.js). Its health is what is left standing.
     // (a low building gets one for a blow; under a foot, or in a blast that razes it outright, it is crushed as ever)
+    // (a blow that takes in a whole block is dealt over a few frames: past nine milliseconds of breaking, the rest wait
+    // their turn. All at once was the longest frame there was, and it ripples outward better)
+    if (world && world.asNow && amount > 0 && !razed && hitPoint && _stBusy(world) > _ST_BUSY_MS && _stDefer(world, this, amount, hitPoint, blow)) return amount;
+    const busy0 = performance.now();
     const st = world && amount > 0 ? _structFor(world, this, !razed) : null;
     if (st) {
       _seeded(this._rng || (this._rng = _rngFor(this)), () => { _stSolve(world, st, _stStrike(world, st, amount, hitPoint, blow), false, hitPoint ? amount / this.maxHp : 0); });
@@ -1331,9 +1336,10 @@ export class Building {
     if (!st && !razed && hitPoint && world && _stDefer(world, this, amount, hitPoint, blow)) return amount;
     if (this.hp <= 0) {
       this.collapse(world);
+      _stBusyMs += performance.now() - busy0;
       return this.maxHp; // score
     }
-    if (st) return amount;
+    if (st) { _stBusyMs += performance.now() - busy0; return amount; }
     // Hit hard enough high up, a tower's crown breaks off and falls; the rest stands, shorter (_crownSnap)
     if (world && this._crownDmg >= this.maxHp * _CROWN_SHARE && this.h >= _CROWN_H && !this._crownCut && nowPct > _CRIT_AT) {
       if (_seeded(this._rng || (this._rng = _rngFor(this)), () => _crownSnap(world, this))) return amount;
@@ -1807,7 +1813,11 @@ function _readyNear(near) {
   }
 }
 function _doneNear(near) {
-  for (const s of near) { if (s.g) _fallVAO.get(s.im.geometry)?.push(s.g); s.g = null; }
+  for (const s of near) {
+    // (what stood on its roof, roofKit.js: one mesh made for this building alone. Nobody else can use a copy of it)
+    if (s.im.isKit) { if (s.g) { _fallVAO.delete(s.im.geometry); _vaoCopies.delete(s.g); s.g.dispose(); s.im.release(); } } else if (s.g) _fallVAO.get(s.im.geometry)?.push(s.g);
+    s.g = null;
+  }
 }
 /** One piece of building mesh s (after _readyNear): an InstancedMesh, its boxes in userData.carve (all of them empty). */
 function _takePiece(s, both = false) {
@@ -3340,21 +3350,37 @@ function _stSink(rec, now) {
 // Blows on buildings that could not get their structure in the frame they were hit (three are made in one: a fist takes
 // in half a block): they get it in the next, and the blow with it, rather than a painted hole and the old fall.
 const _stLater = [];
+// One that this blow has killed stands a frame or two longer, and comes down as itself, to the credit of who did it
+// (world.asNow), not by the old fall, which was the dearest thing in the frame besides.
+const _ST_BUSY_MS = 9;
+let _stBusyMs = 0, _stBusyT = -1;
+/** ms spent breaking buildings in this frame so far */
+function _stBusy(world) { if (_stBusyT !== world.time) { _stBusyT = world.time; _stBusyMs = 0; } return _stBusyMs; }
 function _stDefer(world, b, amount, hit, blow) {
-  if (b.hp <= 0 || !_stMay(world, b, true) || _stLater.length > 40) return false;
-  _stLater.push({ b, amount, hit: hit.clone(), blow, t: world.time });
+  if ((b._st ? b._st.fade >= 0 : !_stMay(world, b, true)) || _stLater.length > 160) return false;
+  const kill = b.hp <= 0;
+  if (kill) { b.hp = b.maxHp * 0.01; if (b._doomed) return true; b._doomed = true; }
+  _stLater.push({ b, amount, hit: hit.clone(), blow, t: world.time, kill, by: world.asNow ? world.asNow() : null });
   return true;
 }
 function _stCatchUp(world) {
   for (let k = 0; k < _stLater.length; k++) {
-    const q = _stLater[k], b = q.b;
-    if (b.destroyed || world.time - q.t > 1 || world.time < q.t) { _stLater.splice(k--, 1); continue; }
-    const st = _structFor(world, b, true);
-    if (!st) continue;
+    if (_stBusy(world) > _ST_BUSY_MS) return;
+    const q = _stLater[k], b = q.b, age = world.time - q.t;
+    if (b.destroyed || age < 0 || (!q.kill && age > 1.5)) { _stLater.splice(k--, 1); continue; }
+    const t0 = performance.now(), st = _structFor(world, b, true);
+    if (!st && !(q.kill && age > 0.5)) continue;
     _stLater.splice(k--, 1);
-    _seeded(b._rng || (b._rng = _rngFor(b)), () => { _stSolve(world, st, _stStrike(world, st, q.amount, q.hit, q.blow), false, q.amount / b.maxHp); });
-    _stHealth(st);
-    b.hp = Math.max(b.hp, b.maxHp * 0.02); // (whose blow it was is not known here: it does not fall to this one)
+    const deal = () => {
+      if (st) _seeded(b._rng || (b._rng = _rngFor(b)), () => { const hit = _stStrike(world, st, q.amount, q.hit, q.blow); if (!q.kill) _stSolve(world, st, hit, false, q.amount / b.maxHp); });
+      if (st && !q.kill) _stHealth(st);
+      if (q.kill) b.hp = 0;
+      // (not known whose blow it was: it does not fall to this one)
+      else if (!q.by) b.hp = Math.max(b.hp, b.maxHp * 0.02);
+      if (b.hp <= 0) b.collapse(world);
+    };
+    if (q.by) q.by(deal); else deal();
+    _stBusyMs += performance.now() - t0;
   }
 }
 /** b's structure: the one it has, or a new one if it can have one now. null: it keeps the old damage and fall. */
@@ -3395,8 +3421,15 @@ function _structFor(world, b, low = false) {
   const may = _stMay(world, b, low);
   if (!may) return null;
   const { own, near0 } = may;
-  if (_stMadeT !== world.time) { _stMadeT = world.time; _stMadeN = 0; }
-  if (_stMadeN >= _ST_PER_FRAME || !_stRoom(world, near0.length)) return null;
+  if (_stMadeT !== world.time) { _stMadeT = world.time; _stMadeN = 0; _stMadeMs = 0; }
+  if (_stMadeN >= _ST_PER_FRAME || (_stMadeN && _stMadeMs > _ST_MAKE_MS) || !_stRoom(world, near0.length)) return null;
+  const t0 = performance.now(), made = _structMake(world, b, own, near0);
+  _stMadeMs += performance.now() - t0;
+  return made;
+}
+const _ST_MAKE_MS = 5;   // ms of a frame there is for making structures: past it the rest wait for the next (_stDefer)
+let _stMadeMs = 0;
+function _structMake(world, b, own, near0) {
   let corners = 0;
   for (const q of near0) corners += q.im.geometry.index ? q.im.geometry.index.count : q.im.geometry.attributes.position.count;
   _stMadeN += corners > 36000 ? _ST_PER_FRAME : 1;
@@ -3405,7 +3438,7 @@ function _structFor(world, b, low = false) {
   rememberBuilding(b);
   const slots = own || b._glbSlots.map((s) => { const m0 = new THREE.Matrix4(); originalMatrix(b, s.im, s.idx, m0); return { im: s.im, idx: s.idx, m0 }; });
   const near = own || slots.filter((s) => !s.im.userData.lodFar);
-  const tris = _nearTris(near);
+  const all = _nearTris(near), tris = all && (all.length > 1 ? all.filter((_, k) => !near[k].im.isKit) : all); // (the building's own: what stands on its roof has no say in its cells and rooms)
   const ob = b.obb, bx = b.group.position.x, bz = b.group.position.z, c = ob ? ob.c : 1, s = ob ? ob.s : 0;
   let W = ob ? ob.hw * 2 : b.w, D = ob ? ob.hd * 2 : b.d, cx = bx, cz = bz;
   const H = b.h;
@@ -3494,7 +3527,7 @@ function _structFor(world, b, low = false) {
   const tex = new THREE.DataTexture(new Uint8Array(F.N * 4), F.nx * F.nz, F.ny, THREE.RGBAFormat);
   tex.magFilter = tex.minFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.flipY = false;
   const tint = _tintOf(b);
-  const st = { b, S, tris, slots, near, tex, x: cx, z: cz, c, s, rot: Math.atan2(s, c), W, D, H, nx, ny, nz, sx, sy, sz, fill,
+  const st = { b, S, tris: all, slots, near, tex, x: cx, z: cz, c, s, rot: Math.atan2(s, c), W, D, H, nx, ny, nz, sx, sy, sz, fill,
     F, K, K3: K * K * K, deco, chip: new Uint8Array(N), stand: new Uint8Array(N), mat: _ST_MAT[S.type] || _ST_MAT.frame, buckets: undefined,
     meshes: [], chunks: new Map(), cores: new Map(), sid: new Uint8Array(F.N), brk: new Uint8Array(F.N), rev: -1, down: false, fell: false, landedBig: false,
     fade: -1, t0: world.time, downT: -1, seq: _stSeq++, statics: false, boxes: [], blowX: 0, blowZ: 0, rams: 0, dustT: -1, inner: null, foot: null, rub: 0, scorch: -1, slab: null, undermined: 0, pancake: 0, styled: 0, hero: 0, heroTank: false, heroStairs: 0, rooms, space, hollow, own: !!own, sagK: 0, sagM: null, stress: null, creakT: -1, low: H < _ST_KICK_H, size: Math.min(1, (H + Math.max(b.w, b.d)) / 110),
@@ -3503,6 +3536,7 @@ function _structFor(world, b, low = false) {
   st.drop = () => _stDrop(st, true);
   st.slab = new THREE.Color(0.62, 0.6, 0.56).lerp(st.color, 0.25);
   st.inner = isMobile || !rooms ? null : _stInnerGeometry(st);
+  st.kit = near.findIndex((s) => s.im.isKit); st.kitUp = true; // (which of its meshes is what stood on its roof, or -1)
   _readyNear(near);
   for (const sl of near) {
     const im = _stPiece(st, sl, 1);
@@ -3530,17 +3564,57 @@ function _structFor(world, b, low = false) {
   return st;
 }
 /** A copy of building mesh sl of st that draws the cells with this id. */
-function _stPiece(st, sl, id) {
-  const im = _takePiece(sl, true), U = im.userData.carve;
-  U.uCarveMode.value = 4; U.uCarveGlow.value = 0.8; U.uCarveMask.value = st.tex;
-  U.uCarveG0.value.set(st.x, 0, st.z, id); U.uCarveG1.value.set(st.c, st.s, st.F.nx, st.F.nz); U.uCarveG2.value.set(1 / st.F.sx, 1 / st.F.sy, 1 / st.F.sz, st.F.ny);
-  im.userData.fallDamage = true; im.userData.structId = id;
-  if (!isMobile && sl.im.castShadow) _castPiece(im);
+// One material for everything of st that is made of its near mesh k (-1: its rooms), what stands and what has come
+// loose alike; which piece a mesh is, and how it glows, is in its geometry (aPiece). They go round from one building to
+// the next. The meshes themselves are blank: they take whatever they are given.
+const _stMats = new Map(), _stBlank = [[], []];
+function _stMat(st, k) {
+  if (!st.mats) st.mats = new Map();
+  let m = st.mats.get(k);
+  if (m) return m;
+  const src = k < 0 ? roomMaterial() : st.near[k].im.material, key = k < 0 ? 'rooms' : _pieceKey(src);
+  let pool = _stMats.get(key);
+  if (!pool) _stMats.set(key, pool = []);
+  m = pool.pop();
+  if (!m) { const U = carveUniforms(); m = { U, mat: carveCloneMat(src, U), depth: null, pool }; m.mat.userData.stDepth = m; }
+  else if (k >= 0) { const defines = m.mat.defines, own = m.mat.userData; m.mat.copy(src); m.mat.defines = defines; m.mat.userData = own; }
+  m.mat.side = THREE.DoubleSide;
+  const U = m.U;
+  U.uCarveMode.value = 4; U.uCarveGlow.value = k < 0 ? 0.6 : 0.8; U.uCarveMask.value = st.tex;
+  U.uCarveG0.value.set(st.x, 0, st.z, 1); U.uCarveG1.value.set(st.c, st.s, st.F.nx, st.F.nz); U.uCarveG2.value.set(1 / st.F.sx, 1 / st.F.sy, 1 / st.F.sz, st.F.ny);
+  st.mats.set(k, m);
+  return m;
+}
+function _stMesh(st, k, id, geo, at) {
+  const m = _stMat(st, k), room = k < 0;
+  let im = _stBlank[room ? 1 : 0].pop();
+  if (!im) { im = new THREE.InstancedMesh(geo, m.mat, 1); im.matrixAutoUpdate = false; im.userData.stShared = true; if (room) { im.userData.structInner = true; _stInnerAll.add(im); } }
+  im.geometry = geo; im.material = m.mat; im.instanceMatrix = at; im.boundingSphere = null;
+  im.userData.carve = m.U; im.userData.fallDamage = true; im.userData.structId = id;
+  im.castShadow = false;
   _stMeshes++;
+  return im;
+}
+/** The geometry a piece draws is tagged with the piece's number and its glow. */
+function _stTag(geo, id, glow) { const a = geo.attributes.aPiece; a.array[0] = id ? id + 1000 : a.array[0]; a.array[1] = glow; a.needsUpdate = true; }
+function _stGlow(rec, glow) { for (const im of rec.meshes) if (im.userData.sub) _stTag(im.userData.sub.geo, 0, glow); }
+function _stPiece(st, sl, id) {
+  const k = st.near.indexOf(sl), im = _stMesh(st, k, id, sl.g, sl.at);
+  im.receiveShadow = sl.im.receiveShadow;
+  if (!isMobile && sl.im.castShadow) { const m = st.mats.get(k); im.castShadow = true; im.customDepthMaterial = m.depth || (m.depth = carveDepthMat(m.U)); }
   return im;
 }
 function _stGive(im) {
   _stShow(im, true);
+  if (im.userData.stShared) {
+    im.matrix.identity(); im.matrixWorld.identity();
+    _stMeshes--;
+    if (im.userData.sub) { _stSubGive(im.userData.sub); im.userData.sub = null; }
+    im.removeFromParent();
+    const spare = _stBlank[im.userData.structInner ? 1 : 0];
+    if (spare.length < 400) spare.push(im); else { _stInnerAll.delete(im); im.dispose(); }
+    return;
+  }
   const U = im.userData.carve;
   U.uCarveMask.value = null; U.uCarveMode.value = 0;
   im.matrix.identity(); im.matrixWorld.identity();
@@ -3580,47 +3654,44 @@ function _stBuckets(st) {
 }
 // The spares of every pool, oldest first: past _ST_SPARES the oldest is let go. (A run through a city of
 // hundreds of models kept every piece it ever drew: some twenty geometries a second, never fewer.)
-const _stSpares = new Set(), _ST_SPARES = 160, _stLetGo = [];
+const _stLetGo = [];
 function _stSubGive(sub) {
-  sub.pool.push(sub); _stSpares.add(sub);
-  if (_stSpares.size <= _ST_SPARES) return;
-  const old = _stSpares.values().next().value;
-  _stSpares.delete(old);
-  const i = old.pool.indexOf(old); if (i >= 0) old.pool.splice(i, 1);
   // (its index and its vertex array only: the vertices are the building model's own, and dispose() would free those)
-  const own = old.geo.attributes;
-  old.geo.attributes = {}; old.geo.dispose(); old.geo.attributes = own;
+  const old = sub, own = old.geo.attributes;
+  old.geo.attributes = { aPiece: own.aPiece }; old.geo.dispose(); old.geo.attributes = own;
   // (nor held on to: every one ever let go stayed in the list of copies, index and all, until the next city. A replay
   // may still show it, and put it on the card again: _resetStructs)
   _vaoCopies.delete(old.geo); _stLetGo.push(new WeakRef(old.geo));
+  if (_stLetGo.length > 4000) { const live = _stLetGo.filter((w) => w.deref()); _stLetGo.length = 0; for (const w of live) _stLetGo.push(w); }
 }
-const _stSubPools = new Map();   // a mesh's geometry -> spare geometries on its vertices, each with an index of its own
 /** A geometry on the vertices of src with room for n indices; from pool, or new. */
-function _stSubTake(src, pool, n) {
-  let g = null;
-  for (let i = 0; i < pool.length; i++) if (pool[i].cap >= n) { g = pool.splice(i, 1)[0]; _stSpares.delete(g); break; }
-  if (!g) {
-    let cap = 256; while (cap < n) cap *= 2;
-    const geo = _ownVAO(src);
-    geo.index = new THREE.BufferAttribute(new Uint32Array(cap), 1);
-    geo.index.setUsage(THREE.DynamicDrawUsage);
-    geo.drawRange = { start: 0, count: 0 };
-    g = { geo, cap, pool };
-  }
-  return g;
+function _stSubTake(src, n) {
+  const geo = _ownVAO(src);
+  geo.index = new THREE.BufferAttribute(new Uint32Array(n), 1);
+  geo.drawRange = { start: 0, count: 0 };
+  geo.attributes.aPiece = new THREE.InstancedBufferAttribute(new Float32Array(2), 2);
+  // (kcOnce: never written again, so Kaiju Cam need not watch it. They used to be handed from piece to piece, and every
+  // time one was, the tape took down the whole of the old list and the whole of the new)
+  geo.userData = { ...geo.userData, kcOnce: true };
+  return { geo };
 }
 /** The part of near mesh k of st that the piece with these cells (of the structure: a Set) draws; null: all of it. */
 function _stSubset(st, k, coarse) {
   const B = _stBuckets(st);
-  if (!B || !B[k] || B[k].nT < 200 || coarse.size > st.S.N * 0.6) return null;
+  const src = st.near[k].g || st.near[k].im.geometry;
+  if (!B || !B[k] || (B[k].nT < 200 && !st.near[k].im.isKit)) { // (what is on a roof is in few of its pieces, however little of it there is)
+    // (all of it: a small mesh, or one that was not sliced)
+    const ix = src.index, m = ix ? ix.count : src.attributes.position.count, sub = _stSubTake(src, Math.max(3, m)), out = sub.geo.index.array;
+    if (ix) out.set(ix.array.subarray(0, m)); else for (let q = 0; q < m; q++) out[q] = q;
+    sub.geo.index.clearUpdateRanges(); sub.geo.index.addUpdateRange(0, Math.max(3, m)); sub.geo.index.needsUpdate = true;
+    sub.geo.drawRange.count = m;
+    return sub;
+  }
   const { cells, big, mark, index } = B[k], list = [];
   for (const t of big) list.push(t);
   for (const i of coarse) { const a = cells[i]; if (a) for (const t of a) if (!mark[t]) { mark[t] = 1; list.push(t); } }
   for (const i of coarse) { const a = cells[i]; if (a) for (const t of a) mark[t] = 0; }
-  const src = st.near[k].g || st.near[k].im.geometry;
-  let pool = _stSubPools.get(src);
-  if (!pool) _stSubPools.set(src, pool = []);
-  const sub = _stSubTake(src, pool, Math.max(3, list.length * 3)), out = sub.geo.index.array;
+  const sub = _stSubTake(src, Math.max(3, list.length * 3)), out = sub.geo.index.array;
   let n = 0;
   for (const t of list) { if (index) { out[n++] = index[t * 3]; out[n++] = index[t * 3 + 1]; out[n++] = index[t * 3 + 2]; } else { out[n++] = t * 3; out[n++] = t * 3 + 1; out[n++] = t * 3 + 2; } }
   sub.geo.index.clearUpdateRanges(); sub.geo.index.addUpdateRange(0, Math.max(3, n)); sub.geo.index.needsUpdate = true;
@@ -3631,13 +3702,13 @@ function _stSubset(st, k, coarse) {
 function _stInnerSubset(st, coarse) {
   const inn = st.inner;
   if (!inn) return null;
-  _stShowRooms(st, coarse);
-  if (coarse.size > st.S.N * 0.6) return null;
+  const all = _stShowRooms(st, coarse);
   let n = 0;
-  for (const i of coarse) n += inn.ranges[i * 2 + 1] * 1.5;
-  const sub = _stSubTake(inn.g, inn.pool, Math.max(3, n)), out = sub.geo.index.array;
+  for (const i of coarse) if (inn.ranges[i * 2] >= 0) n += inn.ranges[i * 2 + 1] * 1.5;
+  const sub = _stSubTake(inn.g, Math.max(3, n)), out = sub.geo.index.array;
   n = 0;
-  for (const i of coarse) for (let o = inn.ranges[i * 2], e = o + inn.ranges[i * 2 + 1]; o < e; o += 4) { out[n++] = o; out[n++] = o + 1; out[n++] = o + 2; out[n++] = o; out[n++] = o + 2; out[n++] = o + 3; }
+  sub.late = !all; if (!all) st.late = true;
+  for (const i of coarse) if (inn.ranges[i * 2] >= 0) for (let o = inn.ranges[i * 2], e = o + inn.ranges[i * 2 + 1]; o < e; o += 4) { out[n++] = o; out[n++] = o + 1; out[n++] = o + 2; out[n++] = o; out[n++] = o + 2; out[n++] = o + 3; }
   sub.geo.index.clearUpdateRanges(); sub.geo.index.addUpdateRange(0, Math.max(3, n)); sub.geo.index.needsUpdate = true;
   sub.geo.drawRange.count = n;
   return sub;
@@ -3690,15 +3761,39 @@ function _stMakeRooms(inn, cells, more = 0) {
 }
 /** A building's rooms have other buffers than they had: every geometry on their corners is given them. */
 function _stInnerMoved(inn) {
-  for (const sub of inn.pool) _stInnerOn(sub.geo, inn.g);
   for (const im of _stInnerAll) if (im.geometry !== inn.g && im.geometry.userData.rooms === inn.rc) _stInnerOn(im.geometry, inn.g);
 }
-function _stInnerOn(geo, g) { geo.dispose(); geo.attributes = { ...g.attributes }; }
+function _stInnerOn(geo, g) { const tag = geo.attributes.aPiece; geo.dispose(); geo.attributes = tag ? { ...g.attributes, aPiece: tag } : { ...g.attributes }; }
 /** Rooms of st that are about to be seen: those of the cells in `cells` (of the structure). */
 function _stShowRooms(st, cells) {
   const inn = st.inner, need = [];
   for (const i of cells) { if (!inn.plan.full[i]) { inn.ranges[i * 2] = 0; inn.ranges[i * 2 + 1] = 0; } else if (inn.ranges[i * 2] < 0) need.push(i); }
-  if (need.length) _stMakeRooms(inn, need, inn.due.length);
+  if (!need.length) return true;
+  if (_stRoomT !== _stLast) { _stRoomT = _stLast; _stRoomMs = 0; }
+  while (need.length && (_stRoomMs < 3 || isMobile)) {
+    const t = performance.now();
+    _stMakeRooms(inn, need.splice(0, 4), inn.due.length + need.length);
+    _stRoomMs += performance.now() - t;
+  }
+  if (!need.length) return true;
+  const due = new Set(need); for (const i of inn.due) due.add(i);
+  inn.due = [...due];
+  return false;
+}
+let _stRoomT = -1, _stRoomMs = 0;
+/** Pieces that came loose before their rooms were made are given them. */
+function _stLateRooms(st) {
+  for (const rec of st.chunks.values()) {
+    if (!rec.late || rec.dead) continue;
+    const im = rec.meshes.find((o) => o.userData.structInner);
+    if (!im) { rec.late = false; continue; }
+    const glow = im.userData.sub ? im.userData.sub.geo.attributes.aPiece.array[1] : 0.6;
+    if (im.userData.sub) _stSubGive(im.userData.sub);
+    const sub = _stInnerSubset(st, _stCoarseSet(st, rec.st.F.chunks.get(rec.id) || rec.cells));
+    im.geometry = sub.geo; im.userData.sub = sub; _stTag(sub.geo, rec.id, glow);
+    rec.late = sub.late;
+  }
+  st.late = false;
 }
 /** Rooms a break will let be seen, nearest first: a few of them now, the rest over the next frames, behind the dust of
  *  the blow (all at once, a wide tower's were 20 ms of the frame it was hit in). */
@@ -3717,6 +3812,7 @@ function _stDueRooms() {
     const now = st.inner.due.splice(0, 2);
     _stMakeRooms(st.inner, now, st.inner.due.length);
     if (!st.inner.due.length && trimRooms(st.inner)) _stInnerMoved(st.inner);
+    if (!st.inner.due.length && st.late) _stLateRooms(st);
   }
 }
 const _NO_CORNERS = new Int8Array(0), _NO_INDEX = new Uint32Array(0);
@@ -3746,7 +3842,7 @@ export function stInnerView(there = true) {
       geos = new Set([rc.g]);
     } else _stInnerBack.delete(rc);
     // (a piece's geometry: the same vertices, its own index)
-    if (!geos.has(im.geometry)) { geos.add(im.geometry); im.geometry.attributes = { ...rc.g.attributes }; }
+    if (!geos.has(im.geometry)) { geos.add(im.geometry); const tag = im.geometry.attributes.aPiece; im.geometry.attributes = tag ? { ...rc.g.attributes, aPiece: tag } : { ...rc.g.attributes }; }
     _stInnerBack.set(rc, geos);
     geos.seen = _stInnerView.n;
   }
@@ -3780,13 +3876,7 @@ function _stInnerGrid(st, U, id) {
   U.uCarveG0.value.set(st.x, 0, st.z, id); U.uCarveG1.value.set(st.c, st.s, st.F.nx, st.F.nz); U.uCarveG2.value.set(1 / st.F.sx, 1 / st.F.sy, 1 / st.F.sz, st.F.ny);
 }
 /** The insides of st that go with the cells of this id. */
-function _stInner(st, id) {
-  const im = _stInnerTake(st.inner.g, st.inner.at), U = im.userData.carve;
-  U.uCarveMode.value = 4; U.uCarveGlow.value = 0.6;
-  _stInnerGrid(st, U, id);
-  im.userData.structId = id;
-  return im;
-}
+function _stInner(st, id) { const im = _stMesh(st, -1, id, st.inner.g, st.inner.at); im.receiveShadow = true; return im; }
 /** What is left where a building with a structure stood, once little of its ground floor stands: the foot of its
  *  own walls, broken off ragged a storey or two up, along its real plan (the tear shader's box: everything of the
  *  model under a low, jogged line), and its ground slab. So the lot keeps the building's outline, not a round
@@ -4014,6 +4104,7 @@ function _stTouch(st, px, pz, radius, top = radius * 2) {
 
 /** The structure has changed: the mask, the floors that show behind the breaks, what the pieces can land on,
  *  how high the building stands now. */
+let _rfMark = new Uint32Array(0), _rfPass = 0;
 function _stRefresh(world, st) {
   const S = st.S, F = st.F, K = st.K;
   if (st.rev === S.rev + F.rev) return;
@@ -4026,27 +4117,55 @@ function _stRefresh(world, st) {
   const { nx, ny, nz } = F, N = F.N, L = nx * nz, sid = st.sid, brk = st.brk, px = st.tex.image.data, stand = st.stand, clip = st.space && st.space.clip;
   // (does each cell of the structure stand: its own, or the one that owns it)
   for (let i = 0; i < S.N; i++) { const o = S.solid[i] ? i : S.owner[i]; stand[i] = o < 0 || S.id[o] === 1 ? 1 : 0; }
-  for (let fy = 0, f = 0; fy < ny; fy++) for (let fz = 0; fz < nz; fz++) for (let fx = 0; fx < nx; fx++, f++) {
-    const v = F.id[f];
-    sid[f] = v === 1 && !stand[((fx / K) | 0) + st.nx * (((fz / K) | 0) + st.nz * ((fy / K) | 0))] ? 0 : v;
-  }
-  for (let iy = 0, i = 0; iy < ny; iy++) for (let iz = 0; iz < nz; iz++) for (let ix = 0; ix < nx; ix++, i++) {
-    const v = sid[i];
-    // (which of its faces are breaks: -x, +x, -y, +y, -z, +z, a bit each, for the shader to char the wall toward them)
-    const bits = (ix > 0 && sid[i - 1] !== v ? 1 : 0) | (ix < nx - 1 && sid[i + 1] !== v ? 2 : 0) | (iy > 0 && sid[i - L] !== v ? 4 : 0) | (iy < ny - 1 && sid[i + L] !== v ? 8 : 0)
-      | (iz > 0 && sid[i - nx] !== v ? 16 : 0) | (iz < nz - 1 && sid[i + nx] !== v ? 32 : 0);
-    brk[i] = bits ? 255 : 0;
-    px[i * 4 + 2] = bits;
-  }
-  for (let iy = 0, i = 0; iy < ny; iy++) for (let iz = 0; iz < nz; iz++) for (let ix = 0; ix < nx; ix++, i++) {
-    let g = brk[i];
-    if (!g) {
-      // (a cell away from a break: sooted a little)
-      if ((ix > 0 && brk[i - 1]) || (ix < nx - 1 && brk[i + 1]) || (iz > 0 && brk[i - nx]) || (iz < nz - 1 && brk[i + nx]) || (iy > 0 && brk[i - L]) || (iy < ny - 1 && brk[i + L])) g = 105;
+  // (only what has changed since the last time is worked out again, and what is beside it: a blow changes some hundreds of
+  // cells of a hundred thousand)
+  const first = !st.masked, chg = [];
+  st.masked = true;
+  for (let fy = 0, f = 0; fy < ny; fy++) {
+    const cy = ((fy / K) | 0) * st.nz;
+    for (let fz = 0; fz < nz; fz++) {
+      const row = st.nx * (((fz / K) | 0) + cy);
+      for (let fx = 0; fx < nx; fx++, f++) {
+        let v = F.id[f];
+        if (v === 1 && !stand[row + ((fx / K) | 0)]) v = 0;
+        if (first) { sid[f] = 1; px[f * 4] = 1; px[f * 4 + 3] = clip ? clip[f] : 255; if (v !== 1) { sid[f] = v; chg.push(f); } } else if (sid[f] !== v) { sid[f] = v; chg.push(f); }
+      }
     }
-    px[i * 4] = sid[i]; px[i * 4 + 1] = g; px[i * 4 + 3] = clip ? clip[i] : 255;
+  }
+  if (chg.length) {
+    // (each list once: a mark a cell, the number of this pass)
+    if (_rfMark.length < N) { _rfMark = new Uint32Array(N); _rfPass = 0; }
+    const near = (from) => {
+      const pass = ++_rfPass, out = [], put = (i) => { if (_rfMark[i] !== pass) { _rfMark[i] = pass; out.push(i); } };
+      for (const i of from) {
+        const ix = i % nx, iz = ((i / nx) | 0) % nz, iy = (i / L) | 0;
+        put(i); if (ix > 0) put(i - 1); if (ix < nx - 1) put(i + 1); if (iz > 0) put(i - nx); if (iz < nz - 1) put(i + nx); if (iy > 0) put(i - L); if (iy < ny - 1) put(i + L);
+      }
+      return out;
+    };
+    const edge = near(chg);
+    for (const i of edge) {
+      const ix = i % nx, iz = ((i / nx) | 0) % nz, iy = (i / L) | 0, v = sid[i];
+      // (which of its faces are breaks: -x, +x, -y, +y, -z, +z, a bit each, for the shader to char the wall toward them)
+      const bits = (ix > 0 && sid[i - 1] !== v ? 1 : 0) | (ix < nx - 1 && sid[i + 1] !== v ? 2 : 0) | (iy > 0 && sid[i - L] !== v ? 4 : 0) | (iy < ny - 1 && sid[i + L] !== v ? 8 : 0)
+        | (iz > 0 && sid[i - nx] !== v ? 16 : 0) | (iz < nz - 1 && sid[i + nx] !== v ? 32 : 0);
+      brk[i] = bits ? 255 : 0;
+      px[i * 4] = v; px[i * 4 + 2] = bits;
+    }
+    for (const i of near(edge)) {
+      let g = brk[i];
+      if (!g) {
+        // (a cell away from a break: sooted a little)
+        const ix = i % nx, iz = ((i / nx) | 0) % nz, iy = (i / L) | 0;
+        if ((ix > 0 && brk[i - 1]) || (ix < nx - 1 && brk[i + 1]) || (iz > 0 && brk[i - nx]) || (iz < nz - 1 && brk[i + nx]) || (iy > 0 && brk[i - L]) || (iy < ny - 1 && brk[i + L])) g = 105;
+      }
+      px[i * 4 + 1] = g;
+    }
   }
   st.tex.needsUpdate = true;
+  // (what was on the roof: is there any of it still up?)
+  const kb = st.kit >= 0 && st.buckets && st.buckets[st.kit];
+  if (kb && !kb.big.length) { st.kitUp = false; for (let i = 0; i < S.N; i++) if (stand[i] && kb.cells[i]) { st.kitUp = true; break; } }
   if (st.inner) {
     // The rooms a break lets be seen: those of the cells beside it, two deep, and a level up and down
     const see = new Set(), nl = st.nx * st.nz;
@@ -4088,8 +4207,35 @@ function _stRefresh(world, st) {
   }
   for (const rec of st.chunks.values()) { rec.cores = null; rec.still = false; }
   if (moved && _core) _coresMoved();
+  if (st.b.group.children.length) _stTearSigns(world, st);
   if (st.statics) _stStatic(st);
   if (!st.b.destroyed) st.b.h = Math.max(st.sy, standingLevels(S) * st.sy);
+}
+/** The signs on a building's walls (flat cards, four corners each, in its group): each comes down with the bit of wall
+ *  behind it. They used to hang in the air where the wall had been. */
+function _stTearSigns(world, st) {
+  const F = st.F;
+  for (const m of st.b.group.children) {
+    if (!m.userData.tears || !m.geometry.index) continue;
+    const pos = m.geometry.attributes.position, ix = m.geometry.index, ox = st.b.group.position.x, oz = st.b.group.position.z;
+    let cut = false;
+    for (let q = 0; q * 6 < ix.count; q++) {
+      const v = ix.getX(q * 6);
+      if (ix.getX(q * 6 + 1) === v) continue;   // (gone already)
+      let x = 0, y = 0, z = 0;
+      for (let e = 0; e < 4; e++) { x += pos.getX(v + e) / 4; y += pos.getY(v + e) / 4; z += pos.getZ(v + e) / 4; }
+      // (the wall behind its middle: a step in toward the building)
+      const l = _stLocal(st, x + ox, y, z + oz, [0, 0, 0]), dx = st.W / 2 - l[0], dz = st.D / 2 - l[2];
+      const along = Math.abs(dx) / st.W > Math.abs(dz) / st.D, fx = THREE.MathUtils.clamp(Math.floor((l[0] + (along ? Math.sign(dx) * 0.7 : 0)) / F.sx), 0, F.nx - 1);
+      const fz = THREE.MathUtils.clamp(Math.floor((l[2] + (along ? 0 : Math.sign(dz) * 0.7)) / F.sz), 0, F.nz - 1), fy = THREE.MathUtils.clamp(Math.floor(l[1] / F.sy), 0, F.ny - 1);
+      if (st.sid[fx + F.nx * (fz + F.nz * fy)] === 1) continue;
+      for (let e = 0; e < 6; e++) ix.setX(q * 6 + e, v);
+      cut = true;
+      const at = new THREE.Vector3(x + ox, y, z + oz);
+      world.spawnSparks?.(at, 7); world.spawnGlass?.(at, 8);
+    }
+    if (cut) ix.needsUpdate = true;
+  }
 }
 /** What still stands of st, for the pieces to land on. */
 function _stStatic(st) {
@@ -4329,8 +4475,10 @@ function _stSpawn(world, st, id, cells, from, kick, tumble = false, ghost = 0) {
   // (it draws the part of the model its cells are in, not all of it: _stSubset)
   const coarse = _stCoarseSet(st, cells);
   st.near.forEach((sl, k) => {
-    const im = _stPiece(st, sl, id), sub = _stSubset(st, k, coarse);
-    if (sub) { im.geometry = sub.geo; im.userData.sub = sub; }
+    const sub = _stSubset(st, k, coarse);
+    if (sub && !sub.geo.drawRange.count) { _vaoCopies.delete(sub.geo); return; } // (nothing of this mesh is in it: it was a draw all the same)
+    const im = _stPiece(st, sl, id);
+    if (sub) { im.geometry = sub.geo; im.userData.sub = sub; _stTag(sub.geo, id, 0.8); }
     im.frustumCulled = false;
     im.matrix.copy(rec.M); im.matrixWorld.copy(rec.M);
     world.scene.add(im);
@@ -4339,7 +4487,7 @@ function _stSpawn(world, st, id, cells, from, kick, tumble = false, ghost = 0) {
   });
   if (st.inner) {
     const im = _stInner(st, id), sub = _stInnerSubset(st, coarse);
-    if (sub) { im.geometry = sub.geo; im.userData.sub = sub; }
+    if (sub) { im.geometry = sub.geo; im.userData.sub = sub; _stTag(sub.geo, id, 0.6); rec.late = sub.late; }
     im.frustumCulled = false; im.userData.stRooms = true;
     im.matrix.copy(rec.M); im.matrixWorld.copy(rec.M);
     world.scene.add(im);
@@ -4496,21 +4644,45 @@ function _stRam(world, rec, T, h, budget) {
 /** The piece itself at a blow of energy E (`spent` of it already on what it hit): its cells nearest the blow are
  *  crushed while three quarters of the rest lasts; hit hard enough it also breaks into smaller pieces, which fly
  *  apart. Whatever is left of it goes on with the speed there is energy for (nothing was crushed: as it bounced). */
+let _ldKey = new Float32Array(0);
+const _ldBin = new Uint32Array(257);
+/** The `most` cells of a piece that lead into a blow, in order, at the front of `cells`; the others after them as they were. */
+function _stLead(rec, st, cells, h, ux, uy, uz, most) {
+  const n = cells.length, F = st.F, L = F.nx * F.nz, e = rec.M.elements;
+  if (_ldKey.length < n) _ldKey = new Float32Array(Math.ceil(n * 1.4));
+  const key = _ldKey;
+  let lo = Infinity, hi = -Infinity;
+  for (let q = 0; q < n; q++) {
+    const f = cells[q], lx = (f % F.nx + 0.5) * F.sx - st.W / 2, lz = (((f / F.nx) | 0) % F.nz + 0.5) * F.sz - st.D / 2, y = (((f / L) | 0) + 0.5) * F.sy;
+    const x = st.x + lx * st.c + lz * st.s, z = st.z - lx * st.s + lz * st.c;
+    const dx = e[0] * x + e[4] * y + e[8] * z + e[12] - h.x, dy = e[1] * x + e[5] * y + e[9] * z + e[13] - h.y, dz = e[2] * x + e[6] * y + e[10] * z + e[14] - h.z, along = -(dx * ux + dy * uy + dz * uz);
+    const k = key[q] = along + 0.25 * Math.sqrt(Math.max(0, dx * dx + dy * dy + dz * dz - along * along));
+    if (k < lo) lo = k; if (k > hi) hi = k;
+  }
+  // (how far in the `most` reach, by a count in 256 steps)
+  const w = 256 / Math.max(1e-6, hi - lo);
+  _ldBin.fill(0);
+  for (let q = 0; q < n; q++) _ldBin[Math.min(255, ((key[q] - lo) * w) | 0)]++;
+  let b = 0; for (let c = 0; b < 255; b++) { c += _ldBin[b]; if (c >= most) break; }
+  const front = [], back = [];
+  for (let q = 0; q < n; q++) (Math.min(255, ((key[q] - lo) * w) | 0) <= b ? front : back).push(q);
+  front.sort((p, q) => key[p] - key[q] || p - q);
+  const was = cells.slice();
+  let o = 0;
+  for (const q of front) cells[o++] = was[q];
+  for (const q of back) cells[o++] = was[q];
+}
 function _stBreak(world, rec, h, E, spent, before, spec, now) {
   if (!rec.body) return; // (what it hit made room by sending this very piece under)
   const st = rec.st, S = st.S, F = st.F, mat = st.mat, cells = (F.chunks.get(rec.id) || []).slice(), b0 = rec.body;
   if (!cells.length) { _stKill(rec); return; }
   const speed = h.speed || 1, ux = b0.pvx / speed, uy = b0.pvy / speed, uz = b0.pvz / speed;
-  // (the cells that lead, the way it was going, first; then outward from the blow)
-  const key = new Map();
-  for (const i of cells) {
-    const p = _stFineAt(st, i, _stP).applyMatrix4(rec.M), dx = p.x - h.x, dy = p.y - h.y, dz = p.z - h.z, along = -(dx * ux + dy * uy + dz * uz);
-    key.set(i, along + 0.25 * Math.sqrt(Math.max(0, dx * dx + dy * dy + dz * dz - along * along)));
-  }
-  cells.sort((p, q) => key.get(p) - key.get(q) || p - q);
+  // (the cells that lead, the way it was going, first; then outward from the blow. Only those that may go are put in
+  // order: a tower's slab is tens of thousands of cells, and sorting them all was the longest thing in the frame)
+  const most = Math.ceil(cells.length * Math.min(0.5, _ST_LOSE[Math.min(rec.gen, _ST_LOSE.length - 1)] * mat.lose));
+  _stLead(rec, st, cells, h, ux, uy, uz, most);
   // (no more than a layer of it at a blow, and less of a piece that has broken before: what is left of a fall is
   // pieces lying in the street, not dust. Masonry gives up more of itself than a frame does)
-  const most = Math.ceil(cells.length * Math.min(0.5, _ST_LOSE[Math.min(rec.gen, _ST_LOSE.length - 1)] * mat.lose));
   // (what has been knocked about in a heap for a while has found its shape: it takes a real blow to break it further. A
   // slab that lost a crumb to every shiver was a new piece each time, awake, and kept the whole heap moving)
   const worn = Math.min(4, rec.hits / 60);
@@ -4629,8 +4801,9 @@ function _stDrop(st, restore) {
   for (const rec of _stRecs) if (rec.st === st) _stKill(rec, false);
   for (const im of st.meshes) _stGive(im);
   st.meshes.length = 0;
+  if (st.mats) { for (const m of st.mats.values()) { m.U.uCarveMask.value = null; m.pool.push(m); } st.mats = null; }
   if (st.foot) { for (const im of st.foot) _stGive(im); st.foot = null; }
-  if (st.inner) { for (const sub of st.inner.pool) { _vaoCopies.delete(sub.geo); _stSpares.delete(sub); } _stInnerFree(st.inner.g, st.inner.pool.map((sub) => sub.geo)); st.inner = null; }
+  if (st.inner) { _stInnerFree(st.inner.g); st.inner = null; }
   if (_scorch && st.scorch >= 0) { _scorch.im.setMatrixAt(st.scorch, _zeroMatrix); _scorch.im.instanceMatrix.needsUpdate = true; _scorch.free.push(st.scorch); }
   st.scorch = -1;
   _doneNear(st.near);
@@ -4658,16 +4831,18 @@ function _stShow(im, on) {
   if (on) { if (im.userData.kcSleep) { im.visible = true; im.userData.kcSleep = false; } }
   else if (im.visible) { im.visible = false; im.userData.kcSleep = true; } // (kcSleep: the tape takes it as there)
 }
-function _stShowAll() { for (const st of _structs) for (const im of st.meshes) _stShow(im, true); for (const r of _stRecs) for (const im of r.meshes) _stShow(im, true); }
+function _stShowAll() { for (const st of _structs) { for (const im of st.meshes) _stShow(im, true); if (st.foot) for (const im of st.foot) _stShow(im, true); } for (const r of _stRecs) for (const im of r.meshes) _stShow(im, true); }
 function _stCull(camera) {
   if (_stReplay || !_structs.length || !camera.isPerspectiveCamera) return;
   _cullF.setFromProjectionMatrix(_cullM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
   camera.getWorldPosition(_cullC);
   const seen = (x, y, z, r) => { _cullS.center.set(x, y, z); _cullS.radius = r; return _cullF.intersectsSphere(_cullS); };
   for (const st of _structs) {
+    if (st.foot) { const rf = Math.hypot(st.W, st.D) * 0.5 + 2, df = Math.hypot(st.x - _cullC.x, _cullC.y, st.z - _cullC.z), near = seen(st.x, 1, st.z, rf); for (const im of st.foot) _stShow(im, near && (df - rf < (im.userData.structInner ? 130 : 420))); }
     const r = Math.hypot(st.W, st.D, st.H) * 0.5, d = Math.hypot(st.x - _cullC.x, st.H * 0.5 - _cullC.y, st.z - _cullC.z), on = seen(st.x, st.H * 0.5, st.z, r + 2);
     // (nobody sees a desk from six hundred metres)
-    for (const im of st.meshes) _stShow(im, im.userData.structInner ? on && d - r < 120 - 40 * _stLoad : on || (im.castShadow && d < 260 + r));
+    if (st.kit >= 0 && (!st.kitUp || d - r > 200)) { _stShow(st.meshes[st.kit], false); }
+    for (const im of st.meshes) if (st.kit < 0 || im !== st.meshes[st.kit] || (st.kitUp && d - r <= 200)) _stShow(im, im.userData.structInner ? on && d - r < 120 - 40 * _stLoad : on || (im.castShadow && d < 260 + r));
   }
   for (const rec of _stRecs) {
     const b = rec.body;
@@ -4744,7 +4919,7 @@ function _updateStructs(world, now) {
       }
       else {
         const moving = !b.sleeping && (b.vx * b.vx + b.vy * b.vy + b.vz * b.vz > 0.05 || now - rec.t0 < 0.3);
-        if (!moving) { if (rec.restT < 0) { rec.restT = now; for (const im of rec.meshes) im.userData.carve.uCarveGlow.value = 0.2; } } else rec.restT = -1;
+        if (!moving) { if (rec.restT < 0) { rec.restT = now; _stGlow(rec, 0.2); } } else rec.restT = -1;
         // (drawn once more where it stopped, then left alone)
         if (moving || rec.wasMoving || !rec.still) { rec.M.compose(_stP.set(b.x, b.y, b.z), _stQ.set(b.q[0], b.q[1], b.q[2], b.q[3]), _stOne).multiply(rec.inv0); rec.still = false; }
         rec.wasMoving = moving;
@@ -4908,7 +5083,6 @@ function _resetStructs() {
   resetHero();
   for (const car of _stCarList.splice(0)) car.removeFromParent();
   while (_structs.length) _stDrop(_structs[0], false);
-  _stSubPools.clear(); _stSpares.clear();
   _stRecs.length = 0; _stChunks = 0; _stMeshes = 0; _stLast = null; _stMadeT = -1; _stDustT = -1;
   for (const im of _stInnerSpare.splice(0)) { im.material.dispose(); im.dispose(); }
   // (rooms and pieces a replay put back on the card)
@@ -4945,7 +5119,7 @@ export function nearestPiece(x, z, reach) {
     rec.held = { root, base: new THREE.Matrix4().makeTranslation(-rec.body.x, -rec.body.y, -rec.body.z).multiply(rec.M), last: root.position.clone(), vel: new THREE.Vector3() };
     if (_chunkWorld) _chunkWorld.removeBody(rec.body);
     rec.body = null; rec.restT = -1;
-    for (const im of rec.meshes) im.userData.carve.uCarveGlow.value = 0.2;
+    _stGlow(rec, 0.2);
     return root;
   } };
 }
@@ -5015,10 +5189,11 @@ function _resetFalls() {
 /** Stages them; returns what to call once the warm frame is drawn. */
 function _stageFalls(stage, scene, buildings) {
   _makeCores(scene); _makeFires(scene); _makeScorches(scene);   // (in the scene for good, hidden until there is something in them)
-  const t0 = performance.now(), pieces = [], wrecks = [], seen = new Set(), made = new Map();
+  const t0 = performance.now(), pieces = [], wrecks = [], tagged = [], seen = new Set(), made = new Map();
   const wreckG = new THREE.BufferGeometry();   // (as _bakeWreck makes them)
   for (const [k, n] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 3]]) wreckG.setAttribute(k, new THREE.Float32BufferAttribute(new Float32Array(3 * n), n));
   for (const b of buildings) for (const sl of b._glbSlots || []) {
+    if (sl.im.isKit) { if (seen.has('kit')) continue; seen.add('kit'); } // (each building has its own, all alike, and it is only made when asked for)
     const { material: mat, geometry: g } = sl.im;
     if (seen.has(sl.im) || sl.im.userData.lodFar || !mat || Array.isArray(mat)) continue;
     seen.add(sl.im);
@@ -5040,6 +5215,13 @@ function _stageFalls(stage, scene, buildings) {
       im.userData.carve.uCarveMode.value = 0;
       if (!isMobile && sl.im.castShadow) _castPiece(im);
       pieces.push(im); stage.add(im);
+      // (and as a loose piece of a structure is drawn, with its tag: a layout of its own, 20 to 50 ms in the first punch)
+      if (both && first && !isMobile) {
+        const tg = _ownVAO(s.g), t = new THREE.InstancedMesh(tg, im.material, 1);
+        tg.attributes.aPiece = new THREE.InstancedBufferAttribute(new Float32Array(2), 2);
+        t.instanceMatrix = s.at; t.matrixAutoUpdate = false; t.castShadow = im.castShadow; t.receiveShadow = im.receiveShadow; t.customDepthMaterial = im.customDepthMaterial;
+        tagged.push(t); stage.add(t);
+      }
     }
     _doneNear([s]);
     // (one wreck material of each program: a city has up to ~1,800 building materials, and the rest cost a few
@@ -5058,11 +5240,17 @@ function _stageFalls(stage, scene, buildings) {
     innerIm = _stInnerTake(innerG, new THREE.InstancedBufferAttribute(new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]), 16));
     innerIm.userData.carve.uCarveMode.value = 0;
     stage.add(innerIm);
+    const tg = _ownVAO(innerG), t = new THREE.InstancedMesh(tg, innerIm.material, 1);
+    tg.attributes.aPiece = new THREE.InstancedBufferAttribute(new Float32Array(2), 2);
+    t.instanceMatrix = innerIm.instanceMatrix; t.matrixAutoUpdate = false; t.receiveShadow = true;
+    tagged.push(t); stage.add(t);
   }
   console.log(`[prewarm:falls] ${pieces.length} pieces, ${wrecks.length} wreck materials staged in ${(performance.now() - t0).toFixed(0)} ms`);
   return () => {
     if (innerIm) { _stGive(innerIm); innerG.dispose(); }
     for (const im of pieces) _givePiece(im);
+    // (their tag goes, and their vertex array: the vertices are the models')
+    for (const t of tagged) { t.removeFromParent(); const g = t.geometry; g.attributes = { aPiece: g.attributes.aPiece }; g.index = null; g.dispose(); _vaoCopies.delete(g); }
     for (const im of wrecks) { im.removeFromParent(); im.dispose(); }
     wreckG.dispose();
   };
@@ -5714,6 +5902,38 @@ function placeBuildingGLB(url, targetHeight, building, scene, maxW, maxD, rotY, 
   else root.position.set(building.x - centerX, yOffset, building.z - centerZ);
 
   _bucketGLBNodes(P.nodes(), url, building);
+  if (_dress) _dress.push({ b: building, url, scene: tpl.scene, m: P.top.matrix.clone() });
+}
+// The models placed since the last flush, for what goes on their roofs and walls (roofKit.js); null: a tier without
+let _dress = null;
+function _dressAll(scene, entries, level) {
+  const jobs = _dress; _dress = null;
+  if (!jobs) return;
+  // (a landmark made by hand is as it is in life; and nothing on what is no building: bridges, fences, tents. The one-off
+  // blocks and towers made from the maps, farSlot, get their roofs, and those without a name of their own shops as well)
+  const no = new Set(), roofOnly = new Set(), plain = (e) => e.building.farSlot && !/church|cathedral|synagogue|temple|chapel|memorial|monument|museum|library|bridge|pier|stadium|theat(er|re)|station/i.test(e.url);
+  for (const e of entries) if (plain(e) && !/\/block_[^/]*$/.test(e.url)) roofOnly.add(e.building);
+  for (const e of entries) if (e.tiles || ((e.landmark || e.building.landmarkId) && !plain(e)) || e.building.fest || e.building.isBridge || e.building.isFence || !e.building._glbSlots) no.add(e.building);
+  const taken = new Map();
+  for (const e of entries) if (e.building._roofAt) { taken.set(e.building, e.building._roofAt); delete e.building._roofAt; }
+  const list = jobs.filter((j) => !no.has(j.b)); for (const j of list) { j.taken = taken.get(j.b); j.roofOnly = roofOnly.has(j.b); }
+  // (what stands where, by squares of 16: the buildings' own grid is of centres, and has to look as far as the widest)
+  const at = new Map(), Q = 16, key = (i, k) => i * 8192 + k;
+  for (const { building: o } of entries) {
+    if (o.destroyed || !(o.h > 0.6)) continue;
+    for (let i = Math.floor((o.x - o.w / 2 - 0.2) / Q), e = Math.floor((o.x + o.w / 2 + 0.2) / Q); i <= e; i++) for (let k = Math.floor((o.z - o.d / 2 - 0.2) / Q), f = Math.floor((o.z + o.d / 2 + 0.2) / Q); k <= f; k++) { const c = key(i, k), l = at.get(c); if (l) l.push(o); else at.set(c, [o]); }
+  }
+  dressBuildings(scene, list, {
+    level, rngFor: _rngFor, onCamera: _onCamera, canon: canonMaterialMaps, ownVAO: _ownVAO,
+    open: (x, z, b) => {
+      for (const o of at.get(key(Math.floor(x / Q), Math.floor(z / Q))) || []) {
+        if (o === b) continue;
+        const dx = x - o.x, dz = z - o.z, q = o.obb;
+        if (q ? Math.abs(dx * q.c - dz * q.s) < q.hw + 0.2 && Math.abs(dx * q.s + dz * q.c) < q.hd + 0.2 : Math.abs(dx) < o.w / 2 + 0.2 && Math.abs(dz) < o.d / 2 + 0.2) return false;
+      }
+      return true;
+    },
+  });
 }
 
 /** Every mesh of a placed building ([{ node, matrix }] from _Placed.nodes,
@@ -5755,6 +5975,7 @@ function _placeRoofKit(entry) {
     top.rotation.y = r + (k.ry || 0);
     top.scale.setScalar(k.s || 1);
     _bucketGLBNodes(P.nodes(), k.url, b, true);
+    if (_dress) (b._roofAt || (b._roofAt = [])).push({ x: top.position.x, z: top.position.z, r: Math.max(tpl.box.max.x - tpl.box.min.x, tpl.box.max.z - tpl.box.min.z) / 2 * (k.s || 1) + 0.15 });
   }
 }
 
@@ -5832,6 +6053,7 @@ function _placeFillGLB(entry, scene) {
   b.w = lot ? entry.maxW : W; b.d = lot ? entry.maxD : D; b.h = h;
   b._grid?.expandBounds(b);
   _bucketGLBNodes(cells.flatMap((P) => P.nodes(rootW)), u0, b);
+  if (_dress) for (const P of cells) _dress.push({ b, url: P.tpl.uuid, scene: P.tpl, m: P.top.matrix.clone() });
 }
 
 /** One building made of many true-size copies of a template (a fence run):
@@ -6005,6 +6227,7 @@ function _revealProceduralBody(b) {
 /** Called after templates load to clone + place every queued building. */
 export function flushPendingGLBBuildings(scene) {
   let swapped = 0, boxed = 0;
+  _dress = Q_HIGH && !isMobile && _pendingGLBBuildings.length ? [] : null;
   for (const entry of _pendingGLBBuildings) {
     let url = entry.url;
     if (!_glbTemplates.has(url)) {
@@ -6026,6 +6249,7 @@ export function flushPendingGLBBuildings(scene) {
     }
   }
   _buildGLBBuildingInstances(scene);
+  _dressAll(scene, _pendingGLBBuildings, _carLevel);
   // Level code that needs a parsed template itself (e.g. Chicago tiling its L
   // track GLB): called with a lookup that returns the template scene or null
   for (const fn of _flushHooks.splice(0)) fn(scene, (url) => _glbTemplates.get(url)?.scene || null);

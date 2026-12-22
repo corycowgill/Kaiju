@@ -25,6 +25,8 @@
 // --vsync            keep vsync on (real frame pacing; default: uncapped)
 // --hitch <n>        profile, and print the JS stacks behind the n worst frames
 // --repeat <n>       run everything n times (fresh browser each) and print the median
+// --real             within a frame the clock runs on past 16 ms: work the game limits by time is limited as in play
+//                    (the runs of a pair then differ a little)
 // --label <s>        tag for the output
 // --probe <file.js>  evaluate this expression in the page after each scenario, print its result
 // --rng              with --shots: log every Math.random() call site per frame (why two runs of one build differ)
@@ -157,6 +159,7 @@ await page.route((u) => !u.href.startsWith(base) && !u.href.startsWith('blob:') 
 });
 
 // ---------------------------------------------------------------- in the page, before the game
+if (flag('real')) await context.addInitScript(() => { window.__benchReal = true; });
 if (shotDir) await page.addInitScript(() => { delete window.AudioContext; delete window.webkitAudioContext; });
 await page.addInitScript(() => {
   const realNow = performance.now.bind(performance), realRAF = window.requestAnimationFrame.bind(window);
@@ -177,7 +180,7 @@ await page.addInitScript(() => {
   window.setInterval = (fn, ms, ...a) => realSI(typeof fn === 'function' ? outside(fn) : fn, ms, ...a);
   Math.random = () => (B.out ? rnd2() : rnd());
   B.traceRng = () => { const log = B.rng = []; Error.stackTraceLimit = 4; Math.random = () => { const st = new Error().stack.split('\n').slice(2, 4).map((l) => l.replace(/.*\/(src|build)\//, '').replace(/\?v=[^:]*/, '').trim()).join(' < '); (log[B.frame] ||= []).push(st); return B.out ? rnd2() : rnd(); }; };
-  performance.now = () => (!B.on ? realNow() + B.off : B.arming ? B.virt + realNow() - B.armedAt : B.frozen ? B.virt : B.virt + Math.min(16, Math.max(0, realNow() - B.t0)));
+  performance.now = () => (!B.on ? realNow() + B.off : B.arming ? B.virt + realNow() - B.armedAt : B.frozen ? B.virt : B.virt + Math.min(window.__benchReal ? 1e4 : 16, Math.max(0, realNow() - B.t0)));
   B.start = () => { B.virt = performance.now(); B.t0 = realNow(); B.frame = 0; B.on = true; };
   B.stop = () => { B.off = B.virt - realNow(); B.on = false; };
   // Virtual timeouts while a scenario runs
@@ -302,7 +305,10 @@ try {
       out.compiles = [];
       { const o = rd.renderBufferDirect; let n = rd.info.programs.length, top = Math.max(-1, ...rd.info.programs.map((p) => p.id));
         rd.renderBufferDirect = function (cam, sc, g, m, ob, gr) {
+          const r0 = B.realNow();
           o.call(this, cam, sc, g, m, ob, gr);
+          const rd1 = B.realNow() - r0; // (a draw that held everything up: a program used for the first time, a layout the driver had not met)
+          if (rd1 > 8) (out.slow || (out.slow = [])).push(`#${B.frame} ${rd1.toFixed(0)} ms: ${cam.isOrthographicCamera ? 'shadow ' : ''}${ob.name || ob.type}{${Object.keys(ob.userData).slice(0, 4)}} ${m.type}${m.name ? ':' + m.name : ''} ${Object.keys(g.attributes)}`);
           if (rd.info.programs.length !== n) {
             n = rd.info.programs.length; const p = rd.info.programs[n - 1], path = [];
             if (!p || p.id <= top) return; // (one was deleted)
@@ -401,12 +407,14 @@ try {
         const m = r.marks, worst = m.slice(1).map((x, i) => ({ f: i + 1, a: m[i], d: x - m[i] })).sort((a, b) => b.d - a.d).slice(0, +opt('hitch', 0));
         console.log(`   -- worst frames, ${scenario}`);
         for (const w of worst.sort((a, b) => a.f - b.f)) {
-          const stacks = new Map(); let n = 0;
+          const stacks = new Map(), incl = new Map(); let n = 0;
           for (let i = 0; i < T.length; i++) if (T[i] >= w.a && T[i] < w.a + w.d) {
             const st = []; for (let p = byId.get(profile.samples[i]); p && st.length < 40; p = p.parent) { const k = nm(p); if (!/^\((root)\)|pump perf|^pump|evaluate/.test(k)) st.push(k); }
             const k = st.slice(0, +opt('stack', 7)).join(' < '); stacks.set(k, (stacks.get(k) || 0) + dts[i]); n++;
+            for (const f of new Set(st)) if (!/three\.module/.test(f)) incl.set(f, (incl.get(f) || 0) + dts[i]);
           }
           console.log(`   #${w.f} ${w.d.toFixed(1)} ms`);
+          console.log('      in all: ' + [...incl].sort((a, b) => b[1] - a[1]).filter(([k, v]) => v > 1500 && !/^(tick|comp|p\.|rd\.|sm\.|obj)/.test(k)).slice(0, 26).map(([k, v]) => `${(v / 1000).toFixed(0)} ${k.replace(/ [\w.]+:\d+$/, '')}`).join(' | '));
           for (const [k, v] of [...stacks].sort((a, b) => b[1] - a[1]).slice(0, 5)) console.log(`      ${(v / 1000).toFixed(1).padStart(6)} ms  ${k}`);
         }
       }
@@ -414,6 +422,7 @@ try {
     const iv = r.intervals, avg = mean(iv), worst1 = mean([...iv].sort((a, b) => b - a).slice(0, Math.max(1, Math.round(iv.length * 0.01))));
     console.log(`${scenario.padEnd(8)} fps ${(1000 / avg).toFixed(0).padStart(4)}  1%low ${(1000 / worst1).toFixed(0).padStart(4)} | frame p50 ${f2(pct(iv, 0.5))} p95 ${f2(pct(iv, 0.95))} p99 ${f2(pct(iv, 0.99))} max ${f2(pct(iv, 1))} | cpu ${f2(mean(r.cpu))} p95 ${f2(pct(r.cpu, 0.95))} (render ${f2(mean(r.render))}) | gpu ${f2(mean(r.gpu))} p95 ${f2(pct(r.gpu, 0.95))} | draws ${mean(r.calls).toFixed(0)} max ${Math.max(...r.calls)} tris ${(mean(r.tris) / 1e6).toFixed(2)}M | >16.7ms ${r.hitches.length} >33ms ${r.hitches.filter((h) => h[1] > 33).length} | prog ${r.programs}(+${r.newPrograms}) tex ${r.textures} fx ${mean(r.effects).toFixed(0)} en ${r.enemies} pr ${r.pr} heap ${r.heapMB}MB`);
     if (flag('passes')) console.log('   passes: ' + Object.entries(r.pass).map(([k, v]) => `${k} ${mean(v).toFixed(2)} (p95 ${pct(v, 0.95).toFixed(2)}, n${v.length})`).join(' | '));
+    if (r.slow) console.log('   slow draws: ' + r.slow.slice(0, 8).join(' | '));
     if (r.hitches.length) console.log('   worst: ' + [...r.hitches].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([n, d]) => `#${n}:${d}`).join('  '));
     if (r.compiles.length) { console.log(`   shader programs built during play: ${r.compiles.length}`); for (const c of r.compiles.slice(0, 20)) console.log(`      #${c.f} ${c.prog} | ${c.mat} | ${c.obj}`); }
     if (flag('rng')) fs.writeFileSync(path.join(shotDir, `rng_${scenario}.json`), JSON.stringify(await page.evaluate(() => window.__bench.rng)));

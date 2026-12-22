@@ -398,7 +398,7 @@ def render_all():
         R = random.Random(5); box(0, 0, 0, 2, .1, 1, (.6, .59, .56))
         for k in range(260): g = R.uniform(.52, .67); cyl(R.uniform(-1, 1), -.052, R.uniform(0, 1), .015 + R.random() * .035, .004, (g, g * .97, g * .92), 7, axis='y')
         return 'front', -1, 1, 0, 1
-    def s_mat(): box(0, 0, 0, 2.4, 1.2, .04, (.35, .24, .52)); box(0, 0, .04, 2.2, 1.0, .004, (.4, .28, .58)); return 'top', -1.2, 1.2, -.6, .6
+    def s_mat(): [box(-.9 + i * .6, -.3 + j * .6, 0, .59, .59, .04, (.24, .28, .32) if (i + j) % 2 else (.28, .33, .37)) for i in range(4) for j in range(2)]; return 'top', -1.2, 1.2, -.6, .6
     def s_steps(): box(0, 0, 0, 1.3, .1, .3, (.66, .65, .62)); box(0, -.05, .24, 1.3, .02, .06, (.85, .68, .16)); return 'front', -.65, .65, 0, .3
     def s_doorSteel(): box(0, 0, 0, 1, .1, 2.1, (.5, .53, .52)); return 'front', -.5, .5, 0, 2.1
     def s_screen():

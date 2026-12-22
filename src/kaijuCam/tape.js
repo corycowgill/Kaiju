@@ -122,7 +122,7 @@ export function createTape(opts = {}) {
   function regGeometry(g) {
     if (!g || arrayOf.has(g)) return;
     arrayOf.set(g, -1);
-    if (g.userData?.rooms?.g === g) return;   // (a building's rooms: made once, and again from their recipe when shown: city.js)
+    if (g.userData?.rooms?.g === g || g.userData?.kcOnce) return;   // (a building's rooms: made once, and again from their recipe when shown: city.js)
     if (g.index) regAttr(g.index, false);
     for (const k in g.attributes) { const a = g.attributes[k]; if (a.isInterleavedBufferAttribute || !a.array || a.array.length > 6000) continue; regAttr(a, false); }
   }
@@ -471,7 +471,10 @@ export function createTape(opts = {}) {
     const n = Math.min(sh.length, cur.length);
     let segs = 0, at = -1;
     const head = I.n;
+    // (a building's mask is a hundred thousand bytes, nearly all as they were: passed over four at a time)
+    const four = sh.BYTES_PER_ELEMENT === 1 && cur.BYTES_PER_ELEMENT === 1 && !(sh.byteOffset & 3) && !(cur.byteOffset & 3), S4 = four ? new Uint32Array(sh.buffer, sh.byteOffset, n >> 2) : null, C4 = four ? new Uint32Array(cur.buffer, cur.byteOffset, n >> 2) : null, n4 = n >> 2;
     for (let i = 0; i < n; i++) {
+      if (four && !(i & 3)) { let w = i >> 2; while (w < n4 && S4[w] === C4[w]) w++; i = w << 2; if (i >= n) break; }
       if (sh[i] === cur[i] || (sh[i] !== sh[i] && cur[i] !== cur[i])) continue;
       // a run: to the next stretch of 8 unchanged
       let j = i + 1, quiet = 0;

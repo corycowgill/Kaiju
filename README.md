@@ -6,7 +6,7 @@
 
 A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio that lets the model cook, then eats whatever comes out of the oven.
 
-Current build: **v1.30.20** (`index.html` import map; `src/game.js` logs it on boot).
+Current build: **v1.30.22** (`index.html` import map; `src/game.js` logs it on boot).
 
 ---
 
@@ -429,6 +429,23 @@ building is whole, 2.7 times over.
   Neither has rooms in it, nor has anything else that is not roofed over: the model's
   triangles are laid over a plan of points, and only cells with building all through and model
   above them are furnished, so a stadium's field, a courtyard and a lattice stay empty.
+- **What it costs.** All the pieces of one building share one material a mesh (`_stMat`); which piece a mesh is and
+  how it glows is an attribute of its triangle list (`aPiece`). With a material each, every light and fog value was
+  sent again for every piece. Draws go front to back in bands and by shader within a band (`_opaqueSort`). A blow
+  that takes in many buildings is dealt over a few frames, 9 ms of breaking in each (`_stBusy`, `_stDefer`), rooms
+  of falling pieces are made 3 ms at a time, and only the cells of the mask that changed are worked out again.
+  `node tools/perf_bench.mjs --real --hitch 8` plays the same fight on the machine's own graphics card and names
+  what each of the longest frames was spent on.
+- **What stands on it.** On desktop HIGH `src/roofKit.js` dresses every ordinary building as the city is built: air
+  conditioners, stair heads, vents, dishes, skylights, cooling towers, decks and railings on its flat roofs; shopfronts,
+  signs and wall units where a wall faces a street. Where they go is read from the model itself, which ones from the
+  building's own random stream, so every player sees the same city. Landmarks made by hand are left alone. All of it
+  shares one material, is instanced by tile, turns to boxes at 60 units and is gone at 300. To the rest of the code a
+  building has one more mesh (`KitSlot`), put together when it is first broken, so it falls, flies and burns with it.
+- **Close up.** Also on HIGH: the scene is drawn with four samples a pixel (`RP.msaa`, let go on a machine that stays slow
+  at its lowest resolution), facades are read with sharp texel edges when magnified (`lookTex` in `src/look.js`), and
+  the wall shader adds brick courses, panel joints, streaks and roofing finer than the pictures. It is laid out where the
+  building was built (`vLookR`, `vCarveW`), so it stays put on a piece that falls.
 - **Budgets.** 150 buildings with a structure, 220 loose pieces and 1,120 draws at once on
   desktop (4 / 10 / 16 on phones), three new structures a frame. A ruin that must make room
   sinks away; a damaged building far off is made whole again. Past the budgets, and for

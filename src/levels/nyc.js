@@ -1060,7 +1060,7 @@ export function buildNyc(scene, world, opts, K) {
     const TS = 512, cv = document.createElement('canvas'); cv.width = cv.height = TS;
     const g2 = cv.getContext('2d');
     const WORDS = ['KAIJU HAVOC', 'LIVE', 'BREAKING', 'FIGHT NIGHT', 'TONIGHT', 'NEWS 24', 'SALE', '怪獣', 'TITLE MATCH', 'NOW SHOWING', 'EVACUATE', 'MIDTOWN'];
-    const HUES = ['#e8202a', '#1c6cf2', '#f2c41c', '#18c27a', '#ff6a1a', '#b524e8', '#ffffff', '#0fd2e6'];
+    const HUES = ['#e8202a', '#1c6cf2', '#f2c41c', '#18c27a', '#ff6a1a', '#c8242e', '#ffffff', '#0fd2e6'];
     // 4 x 4 cells, each an ad: a gradient ground, a slogan, bars
     for (let i = 0; i < 16; i++) {
       const x = (i % 4) * 128, y = Math.floor(i / 4) * 128, a = HUES[i % HUES.length], b = HUES[(i * 5 + 3) % HUES.length];
@@ -1077,15 +1077,18 @@ export function buildNyc(scene, world, opts, K) {
     const led = new THREE.MeshBasicMaterial({ map: tex, vertexColors: true, fog: true });
     new THREE.TextureLoader().load(assetURL('./assets/textures/nyc_billboards.jpg'), (t) => {
       t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
-      t.offset.copy(tex.offset); tex.dispose(); tex.image = t.image; tex.needsUpdate = true; t.dispose(); // (dispose: the canvas was on the card already, in storage of its size)
+      t.offset.copy(tex.offset); tex.dispose(); tex.image = t.image; tex.needsUpdate = true; t.dispose(); tsTex.dispose(); tsTex.needsUpdate = true; // (dispose: the canvas was on the card already, in storage of its size)
     }, undefined, () => { /* the canvas stays */ });
-    // One Times Square's own screens (its GLB's 'nyc_ts_screens' material) step with them
-    const tsScreens = [];
+    // One Times Square's own screens (its GLB's 'nyc_ts_screens' material) step with them, and show the same ads: its
+    // model's copy of the sheet is an old one (a glTF's v runs down: the picture not flipped)
+    const tsTex = tex.clone(); tsTex.flipY = false;
+    const tsScreens = [tsTex];
     K.onTemplatesReady((sc, get) => {
       const def = NYC_LANDMARK_GLBS.find((g) => g.ready && g.id === 'one_times_square');
       get(def ? NYC_BASE + def.file : '')?.traverse((o) => {
         if (o.isMesh && o.material?.name === 'nyc_ts_screens' && o.material.map) {
-          const m = o.material.map; m.wrapS = m.wrapT = THREE.RepeatWrapping; m.needsUpdate = true; tsScreens.push(m);
+          o.material.map = tsTex; if (o.material.emissiveMap) o.material.emissiveMap = tsTex;
+          o.material.needsUpdate = true;
         }
       });
     });
@@ -1142,6 +1145,7 @@ export function buildNyc(scene, world, opts, K) {
         const m = new THREE.Mesh(g, led);
         m.matrixAutoUpdate = false; m.updateMatrix();
         m.name = 'nyc_times_square_screens';
+        m.userData.tears = true; // (a screen goes with the wall it hangs on: city.js _stTearSigns)
         b.group.add(m);
       }
     }

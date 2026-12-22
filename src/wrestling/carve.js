@@ -57,9 +57,12 @@ const mkU = () => ({
   uCarveMin: { value: [new THREE.Vector3(BIG, BIG, BIG), new THREE.Vector3(BIG, BIG, BIG), new THREE.Vector3(BIG, BIG, BIG)] },
   uCarveMax: { value: [new THREE.Vector3(-BIG, -BIG, -BIG), new THREE.Vector3(-BIG, -BIG, -BIG), new THREE.Vector3(-BIG, -BIG, -BIG)] },
 });
-const VERT_HEAD = '#ifdef KAIJU_CARVE\nvarying vec3 vCarveW;\n#endif\n';
+// (aPiece: a loose piece of a building's own number, plus a thousand, and its glow. All the pieces of one building share
+// one material: with one each, everything the lights and the fog are was sent again for every piece, every frame)
+const VERT_HEAD = '#ifdef KAIJU_CARVE\nattribute vec2 aPiece;\nvarying vec2 vPiece;\nvarying vec3 vCarveW;\n#endif\n';
 const VERT_MAIN = `
 #ifdef KAIJU_CARVE
+	vPiece = aPiece;
 	#ifdef USE_INSTANCING
 		vCarveW = ( instanceMatrix * vec4( position, 1.0 ) ).xyz;
 	#else
@@ -77,6 +80,7 @@ uniform sampler2D uCarveMask;
 uniform vec4 uCarveG0;
 uniform vec4 uCarveG1;
 uniform vec4 uCarveG2;
+varying vec2 vPiece;
 varying vec3 vCarveW;
 float carveH( vec2 p ) { return fract( sin( dot( floor( p ), vec2( 127.1, 311.7 ) ) ) * 43758.5453 ); }
 float carveD( vec3 p, vec3 a, vec3 b ) { vec3 d = max( a - p, p - b ); return max( d.x, max( d.y, d.z ) ); }
@@ -114,18 +118,29 @@ const FRAG_MAIN = `
 		vec3 cg = cq * uCarveG2.xyz + vec3( cdim.x * 0.5, 0.0, cdim.z * 0.5 );
 		vec3 cc = clamp( floor( cg ), vec3( 0.0 ), cdim - 1.0 );
 		vec4 cm = texture2D( uCarveMask, ( vec2( cc.x + cc.z * cdim.x, cc.y ) + 0.5 ) / vec2( cdim.x * cdim.z, cdim.y ) );
-		if ( abs( cm.r * 255.0 - uCarveG0.w ) > 0.5 ) discard;
+		bool pcOwn = vPiece.x > 500.0;
+		if ( abs( cm.r * 255.0 - ( pcOwn ? vPiece.x - 1000.0 : uCarveG0.w ) ) > 0.5 ) discard;
 		// (b: which of the cell's six faces are breaks, a bit each: how far this fragment is from the nearest of them)
 		float cbits = floor( cm.b * 255.0 + 0.5 );
 		vec3 cf = clamp( cg - cc, 0.0, 1.0 );
 		vec3 cs = 1.0 / uCarveG2.xyz;
 		float ce = 1e3;
+		// (which way this face looks: a floor cut level lies all along the break above it, and glowed from wall to wall
+		// in orange checks. Only the rim of a face does: the breaks that meet it, not the one it lies in)
+		vec3 cn3 = abs( normalize( cross( dFdx( cl ), dFdy( cl ) ) ) );
+		float cey = 1e3, cex = 1e3;
 		if ( mod( cbits, 2.0 ) >= 1.0 ) ce = min( ce, cf.x * cs.x );
 		if ( mod( floor( cbits / 2.0 ), 2.0 ) >= 1.0 ) ce = min( ce, ( 1.0 - cf.x ) * cs.x );
-		if ( mod( floor( cbits / 4.0 ), 2.0 ) >= 1.0 ) ce = min( ce, cf.y * cs.y );
-		if ( mod( floor( cbits / 8.0 ), 2.0 ) >= 1.0 ) ce = min( ce, ( 1.0 - cf.y ) * cs.y );
-		if ( mod( floor( cbits / 16.0 ), 2.0 ) >= 1.0 ) ce = min( ce, cf.z * cs.z );
-		if ( mod( floor( cbits / 32.0 ), 2.0 ) >= 1.0 ) ce = min( ce, ( 1.0 - cf.z ) * cs.z );
+		cex = cn3.x < 0.7 ? ce : 1e3;
+		if ( mod( floor( cbits / 4.0 ), 2.0 ) >= 1.0 ) cey = min( cey, cf.y * cs.y );
+		if ( mod( floor( cbits / 8.0 ), 2.0 ) >= 1.0 ) cey = min( cey, ( 1.0 - cf.y ) * cs.y );
+		ce = min( ce, cey );
+		if ( cn3.y < 0.7 ) cex = min( cex, cey );
+		cey = 1e3;
+		if ( mod( floor( cbits / 16.0 ), 2.0 ) >= 1.0 ) cey = min( cey, cf.z * cs.z );
+		if ( mod( floor( cbits / 32.0 ), 2.0 ) >= 1.0 ) cey = min( cey, ( 1.0 - cf.z ) * cs.z );
+		ce = min( ce, cey );
+		if ( cn3.z < 0.7 ) cex = min( cex, cey );
 		#ifdef KAIJU_CARVE_ROOMS
 		// (what a break shows and nothing else does: bars, cables, hanging panels: buildingInteriors.js)
 		if ( vRoomK > 1.5 && vRoomK < 2.5 && ce > 0.8 ) discard;
@@ -143,7 +158,7 @@ const FRAG_MAIN = `
 		if ( ! gl_FrontFacing ) carveShade *= 0.34;
 		#endif
 		#ifndef KAIJU_CARVE_ROOMS
-		carveEmber = uCarveGlow * smoothstep( 0.09, 0.01, ce + ( carveH( cn * 11.0 ) - 0.5 ) * 0.1 ) * step( 0.84, carveH( cn * 0.9 + 5.0 ) ) * ( 0.2 + 0.8 * carveH( cn * 11.0 + 2.0 ) );
+		carveEmber = ( pcOwn ? vPiece.y : uCarveGlow ) * smoothstep( 0.09, 0.01, cex + ( carveH( cn * 11.0 ) - 0.5 ) * 0.1 ) * step( 0.84, carveH( cn * 0.9 + 5.0 ) ) * ( 0.2 + 0.8 * carveH( cn * 11.0 + 2.0 ) );
 		#endif
 	} else if ( uCarveMode > 2.5 ) {
 		// wreckage that lies in the street (city.js): soot in blocks of three sizes, most of the colour gone out of it, an ember here and there
@@ -165,8 +180,10 @@ const FRAG_MAIN = `
 		carveShade = 0.16 + 0.84 * smoothstep( 0.0, 5.5, ce + ( carveH( vCarveW.xz * 1.7 + vCarveW.y * 1.3 ) - 0.5 ) * 2.0 );
 		// (a wall seen from inside, where a material draws both sides: the dark of the building's interior)
 		if ( ! gl_FrontFacing ) carveShade *= 0.22;
-		// embers in the broken edge
-		carveEmber = uCarveGlow * smoothstep( 1.5, 0.0, ce ) * step( 0.55, carveH( vCarveW.xz * 2.3 + vCarveW.y * 3.1 ) );
+		// embers in the very edge of an upright break, here and there (they lay a unit and a half deep and on the flat too:
+		// the foot of a wall, two units high, was orange checks all over)
+		vec3 cn1 = normalize( cross( dFdx( vCarveW ), dFdy( vCarveW ) ) );
+		carveEmber = uCarveGlow * smoothstep( 0.2, 0.02, ce + ( carveH( vCarveW.xz * 5.1 + vCarveW.y * 7.3 ) - 0.5 ) * 0.16 ) * step( 0.7, carveH( vCarveW.xz * 1.3 + vCarveW.y * 2.1 ) ) * step( abs( cn1.y ), 0.7 );
 	}
 #endif
 `;

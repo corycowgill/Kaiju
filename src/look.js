@@ -133,6 +133,22 @@ function fragPars(cfg) {
   #if LOOK_Q > 0
     uniform sampler2D uLookMap;
   #endif
+  #if LOOK_Q > 1 && defined( STANDARD )
+    #define LOOK_DETAIL
+    varying vec2 vLookR;
+    #ifdef USE_AOMAP
+      // A facade's picture close up: many are 64 texels wide, and blown up they were a blur. Texel edges are kept a third
+      // of a texel wide (a pixel at the least), so frames, sills and seams stay lines. Further off it is the plain picture.
+      vec4 lookTex( sampler2D m, vec2 uv ) {
+        float cls = floor( aoMapIntensity * 0.1 + 0.05 );
+        vec2 sz = vec2( textureSize( m, 0 ) ), p = uv * sz - 0.5, dx = dFdx( uv ), dy = dFdy( uv );
+        // (anything else: a texel's edge is a texel wide, which is the plain picture)
+        vec2 w = cls < 0.5 || cls > 2.5 ? vec2( 1.0 ) : clamp( ( abs( dx ) + abs( dy ) ) * sz * 1.25, 0.34, 1.0 ), i = floor( p ), f = clamp( ( p - i - 0.5 ) / w + 0.5, 0.0, 1.0 );
+        return textureGrad( m, ( i + 0.5 + f ) / sz, dx, dy );
+      }
+      #define LOOK_TEX lookTex
+    #endif
+  #endif
   // Lit windows: world-space bays x floors on a wall with normal n
   vec3 lookWin(vec3 wp, vec3 n) {
     float t = dot(wp.xz, vec2(-n.z, n.x));
@@ -158,6 +174,30 @@ const FOG_VERT_PARS = `
 #ifdef USE_FOG
   varying float vFogDepth;
   varying vec3 vLookW;
+#endif`;
+// (cfg.q 2) Where a wall's surface was built: how far along it, and which way it faces. A piece that has come loose keeps
+// what it had where it stood (carve.js), so the bricks don't swim over it as it falls
+const DETAIL_PARS = `
+#if defined( USE_FOG ) && defined( STANDARD )
+  varying vec2 vLookR;
+#endif`;
+const DETAIL_VERT = `
+#if defined( USE_FOG ) && defined( STANDARD )
+  {
+    vec3 lkRN = objectNormal, lkRP = transformed;
+    #ifdef USE_INSTANCING
+      mat3 lkIM = mat3( instanceMatrix );
+      lkRN = lkIM * ( lkRN / vec3( dot( lkIM[ 0 ], lkIM[ 0 ] ), dot( lkIM[ 1 ], lkIM[ 1 ] ), dot( lkIM[ 2 ], lkIM[ 2 ] ) ) );
+      lkRP = ( instanceMatrix * vec4( lkRP, 1.0 ) ).xyz;
+    #endif
+    #ifndef KAIJU_CARVE
+      lkRN = mat3( modelMatrix ) * lkRN;
+      lkRP = ( modelMatrix * vec4( lkRP, 1.0 ) ).xyz;
+    #endif
+    lkRN = normalize( lkRN + vec3( 0.0, 1e-6, 0.0 ) );
+    vec2 lkRT = vec2( - lkRN.z, lkRN.x ) / max( length( lkRN.xz ), 1e-4 );
+    vLookR = vec2( dot( lkRP.xz, lkRT ), lkRN.y );
+  }
 #endif`;
 const FOG_VERT = `
 #ifdef USE_FOG
@@ -243,6 +283,57 @@ const ALBEDO = `
         vec3 lkR = reflect( lkVd, lkN );
         float lkFr = 0.05 + 0.95 * pow( 1.0 - clamp( dot( - lkVd, lkN ), 0.0, 1.0 ), 4.0 );
         totalEmissiveRadiance += lookSkyCol( lkR ) * ( lkGlass * lkFr * uLook[10].y );
+        #ifdef LOOK_DETAIL
+        {
+          // What walls and roofs are made of, finer than their pictures: joints and brick courses, the difference between
+          // one block and the next, rain streaks, roofing with its patches and grit. Each fades out before it is finer than
+          // a pixel. All of it sits where the building was built, and none of it on the glass
+          #ifdef KAIJU_CARVE
+            vec3 lkP = vCarveW;
+          #else
+            vec3 lkP = vLookW;
+          #endif
+          float lkPx = max( length( fwidth( lkP ) ), 1e-4 );
+          float lkSd = 1.0 - smoothstep( 0.25, 0.5, abs( vLookR.y ) ), lkUpF = smoothstep( 0.9, 0.97, vLookR.y ) * step( 1.2, lkP.y );
+          float lkD = 1.0;
+          if ( lkSd > 0.0 ) {
+            vec2 q = vec2( vLookR.x, lkP.y );
+            float st = lookNoise( vec2( q.x * 2.3, q.y * 0.13 ) ) * 0.6 + lookNoise( vec2( q.x * 6.1 + 9.0, q.y * 0.4 ) ) * 0.4;
+            float d = 1.0 - 0.2 * smoothstep( 0.5, 0.95, st ) * ( 1.0 - smoothstep( 0.05, 0.25, lkPx ) );
+            d *= 1.0 + 0.12 * ( lookNoise( q * 0.55 + 31.0 ) - 0.5 );
+            #ifdef USE_MAP
+              vec3 av = texture2D( map, vMapUv, 7.0 ).rgb * diffuse; // (the wall as a whole: brick if it is warm)
+            #else
+              vec3 av = diffuse;
+            #endif
+            bool brick = av.r > av.b * 1.35 + 0.01;
+            vec2 cs = brick ? vec2( 0.15, 0.05 ) : vec2( 0.62, 0.33 );
+            // (not over the windows painted on it: they are not the wall's colour)
+            float on = brick ? smoothstep( 1.12, 1.4, ( diffuseColor.r + 0.004 ) / ( diffuseColor.b + 0.004 ) ) : 1.0;
+            float jw = brick ? 0.007 : 0.008, vis = on * ( 1.0 - smoothstep( cs.y * 0.16, cs.y * 0.42, lkPx ) );
+            if ( vis > 0.0 ) {
+              vec2 g = q / cs; float row = floor( g.y ); g.x += 0.5 * mod( row, 2.0 );
+              vec2 f = fract( g ), e = min( f, 1.0 - f ) * cs;
+              float aa = max( lkPx * 0.7, 1e-4 ), jt = 1.0 - smoothstep( jw * 0.5, jw * 0.5 + aa, min( e.x, e.y ) );
+              jt *= min( 1.0, jw / aa );
+              float one = lookHash( vec2( floor( g.x ), row ) ) - 0.5;
+              d *= 1.0 + vis * ( one * ( brick ? 0.26 : 0.09 ) - jt * ( brick ? 0.4 : 0.2 ) );
+              // (light catches the edge below a joint)
+              d *= 1.0 + vis * ( brick ? 0.14 : 0.06 ) * ( 1.0 - smoothstep( 0.0, jw + aa, abs( f.y * cs.y - jw * 1.6 ) ) ) * ( 1.0 - jt );
+            }
+            lkD = mix( 1.0, d, lkSd * ( 1.0 - lkGlass ) );
+          } else if ( lkUpF > 0.0 ) {
+            float a = lookNoise( lkP.xz * 0.42 + 3.0 ), b = lookNoise( lkP.xz * 1.7 + 11.0 ), pt = lookNoise( lkP.xz * 0.9 + a * 2.0 );
+            float d = 0.86 + 0.28 * a + 0.12 * ( b - 0.5 );
+            d *= 1.0 - 0.24 * smoothstep( 0.62, 0.7, pt );                                   // where water stands, or a newer patch
+            d *= 1.0 - 0.07 * ( 1.0 - smoothstep( 0.0, 0.05, abs( pt - 0.62 ) ) );             // and the rim it leaves
+            float gv = 1.0 - smoothstep( 0.03, 0.09, lkPx );
+            if ( gv > 0.0 ) d *= 1.0 + gv * 0.15 * ( lookHash( floor( lkP.xz * 16.0 ) ) - 0.5 );
+            lkD = mix( 1.0, d, lkUpF );
+          }
+          diffuseColor.rgb *= lkD;
+        }
+        #endif
       }
     }
   }
@@ -362,7 +453,13 @@ export function initLook(cfg) {
   const C = THREE.ShaderChunk;
   C.common = DECL + '\n' + C.common;
   C.fog_pars_vertex = FOG_VERT_PARS;
-  C.fog_vertex = FOG_VERT;
+  C.fog_vertex = FOG_VERT + (cfg.q > 1 ? DETAIL_VERT : '');
+  if (cfg.q > 1) C.fog_pars_vertex += DETAIL_PARS;
+  // (the facades' own pictures: lookTex, in the fog's block. LOOK_TEX is plain texture2D wherever that is not compiled)
+  for (const [k, a] of [['map_fragment', 'texture2D( map, vMapUv )'], ['normal_fragment_maps', 'texture2D( normalMap, vNormalMapUv )'], ['emissivemap_fragment', 'texture2D( emissiveMap, vEmissiveMapUv )']]) {
+    if (!C[k].includes(a)) console.warn('[look] ' + k + ' has changed');
+    C[k] = '#ifndef LOOK_TEX\n#define LOOK_TEX texture2D\n#endif\n' + C[k].replaceAll(a, a.replace('texture2D', 'LOOK_TEX'));
+  }
   C.fog_pars_fragment = fragPars(cfg);
   C.fog_fragment = FOG_FRAG;
   C.envmap_physical_pars_fragment = C.envmap_physical_pars_fragment

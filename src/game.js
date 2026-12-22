@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.30.20', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.30.22', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -319,6 +319,7 @@ const RP = isMobile ? {
   shadowType: THREE.PCFSoftShadowMap,
   shadowEvery: 2,
   neon:      Q_HIGH ? 3 : (Q_MED ? 3 : 4),   // MED was 5 (+3 pool = 10 lights > HIGH's 8)
+  msaa:      Q_HIGH ? 4 : 0,                 // samples a pixel in the scene's target
   dynRes:    true,
 };
 let renderer;
@@ -376,10 +377,13 @@ initLook({
 // first gameplay frame.
 const _TEX_KEYS = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap', 'alphaMap', 'envMap'];
 const _texQueue = new Set();
+const _ANISO = isMobile ? 1 : Math.min(Q_HIGH ? 8 : Q_MED ? 4 : 1, renderer.capabilities.getMaxAnisotropy());
 onGLBParsed((root) => {
   root.traverse((o) => {
     for (const m of [].concat(o.material || [])) {
       for (const k of _TEX_KEYS) { const t = m[k]; if (t && t.isTexture) _texQueue.add(t); }
+      // (a street of facades is seen at a slant: without this they smear a few houses on)
+      if (_ANISO > 1) for (const k of ['map', 'normalMap', 'emissiveMap']) if (m[k] && m[k].isTexture && m[k].anisotropy < _ANISO) m[k].anisotropy = _ANISO;
     }
   });
 });
@@ -502,18 +506,29 @@ function _isFlat(o, g) {
 function _nearItem(it) {
   if (!(it.z < _nearZ)) return false;
   if (!it.object.isInstancedMesh && !it.object.isSkinnedMesh) return false;
+  if (it.object.userData.stShared && it.object.userData.structId > 1) return false; // (loose pieces: by material, hundreds of them share a few)
   const bs = it.object.boundingSphere || it.geometry.boundingSphere;
   return !!bs && bs.radius < _NEAR_MAX_R && !_isFlat(it.object, it.geometry);
+}
+function _sortKeys(it, f) {
+  it.sortFrame = f; it.near = _nearItem(it);
+  it.band = it.near ? Math.floor(Math.log2(1 / Math.max(1e-6, 1 - it.z)) * 1.7) : 0;
+  const p = renderer.properties.get(it.material).currentProgram;
+  it.prog = p ? p.id : -1;
 }
 function _opaqueSort(a, b) {
   if (a.groupOrder !== b.groupOrder) return a.groupOrder - b.groupOrder;
   if (a.renderOrder !== b.renderOrder) return a.renderOrder - b.renderOrder;
   // (asked once per item and frame: a sort of 700 compares some 6,000 pairs)
   const f = renderer.info.render.frame; // (renderer.info: three makes a new one when a lost context comes back)
-  if (a.sortFrame !== f) { a.sortFrame = f; a.near = _nearItem(a); }
-  if (b.sortFrame !== f) { b.sortFrame = f; b.near = _nearItem(b); }
+  if (a.sortFrame !== f) _sortKeys(a, f);
+  if (b.sortFrame !== f) _sortKeys(b, f);
   const an = a.near, bn = b.near;
   if (an !== bn) return an ? -1 : 1;
+  // (front to back by bands, each half as far again as the last: near enough to hide what is behind. Within a band by
+  // shader: a change of shader sends everything the lights are, and strictly by distance it changed at every other tile)
+  if (an && a.band !== b.band) return a.band - b.band;
+  if (a.prog !== b.prog) return a.prog - b.prog;
   if (an && a.z !== b.z) return a.z - b.z;
   if (a.material.id !== b.material.id) return a.material.id - b.material.id;
   if (a.z !== b.z) return a.z - b.z;
@@ -599,6 +614,9 @@ class GodRayPass extends Pass {
 // Post on desktop and on mobile MED/HIGH (mobile LOW renders direct).
 if (RP.post) {
   composer = new EffectComposer(renderer);
+  // Edges: the scene is drawn into a multisampled target (the canvas's own antialiasing never sees it: it only gets
+  // the last full-screen pass). Taken off again on a machine that stays slow at its lowest resolution (_dynResTick).
+  composer.renderTarget1.samples = composer.renderTarget2.samples = Math.min(RP.msaa || 0, renderer.capabilities.maxSamples || 0);
   composer.addPass(new RenderPass(scene, camera));
   bloomPass = new UnrealBloomPass(
     new THREE.Vector2(window.innerWidth * RP.bloomScale, window.innerHeight * RP.bloomScale),
@@ -738,6 +756,9 @@ if (RP.post) {
       cinePass.uniforms.tGod.value = godPass.rt.texture;
       composer.addPass(godPass);
     }
+    // (the last pass: it draws to the screen. Swapping after it drew every other frame into the other target, so both,
+    // and a depth buffer each, were kept on the card for nothing)
+    cinePass.needsSwap = false;
     composer.addPass(cinePass);
     window.__cinePass = cinePass;
   } else {
@@ -9382,6 +9403,8 @@ function damageBuilding(b, amount, point, src = 'player') {
   _dmgSrc = was;
   return r;
 }
+/** Whose doing whatever happens now is, for something that will be finished a frame or two later (city.js _stDefer) */
+world.asNow = () => { const src = _dmgSrc; return (fn) => { const was = _dmgSrc; _dmgSrc = src; try { fn(); } finally { _dmgSrc = was; } }; };
 function collapseBuilding(b, src = 'player') {
   if (b.destroyed) return;
   const was = _dmgSrc;
@@ -10357,7 +10380,14 @@ function _dynResTick(dtRaw) {
     _dyn.slowT = 0; _dyn.fastT = 0;
     fitRenderer();
   }
+  // Still slow for 8 s at the lowest resolution there is: this card can't afford the smooth edges
+  if (composer && composer.renderTarget1.samples && RP.dynRes) {
+    const floor = Math.min(window.devicePixelRatio, QUALITY_PR, RP.prMin);
+    _msaaSlow = _curPR <= floor + 1e-3 && _dyn.ema > 28 ? _msaaSlow + Math.min(dtRaw, 0.1) : 0;
+    if (_msaaSlow > 8) for (const rt of [composer.renderTarget1, composer.renderTarget2]) { rt.samples = 0; rt.dispose(); }
+  }
 }
+let _msaaSlow = 0;
 window.__dynRes = () => ({ pr: _curPR, emaMs: +_dyn.ema.toFixed(1) });
 
 function tick(now) {
