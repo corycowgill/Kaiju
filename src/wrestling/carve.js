@@ -87,18 +87,31 @@ const FRAG_MAIN = `
 	float carveShade = 1.0;
 	float carveEmber = 0.0;
 	float carveGrey = 0.0;
+	#ifdef KAIJU_CARVE_ROOMS
+	// (rooms are laid out by whole cells, and drawn where there is building: the mask's a, by where they are, not by the jog of a break)
+	if ( uCarveMode > 1.5 ) {
+		vec3 ar = vCarveW - uCarveG0.xyz, ad = vec3( uCarveG1.z, uCarveG2.w, uCarveG1.w );
+		vec3 ac = clamp( floor( vec3( uCarveG1.x * ar.x - uCarveG1.y * ar.z, ar.y, uCarveG1.y * ar.x + uCarveG1.x * ar.z ) * uCarveG2.xyz + vec3( ad.x * 0.5, 0.0, ad.z * 0.5 ) ), vec3( 0.0 ), ad - 1.0 );
+		if ( texture2D( uCarveMask, ( vec2( ac.x + ac.z * ad.x, ac.y ) + 0.5 ) / vec2( ad.x * ad.z, ad.y ) ).a < 0.5 ) discard;
+	}
+	#endif
 	if ( uCarveMode > 3.5 ) {
 		// a piece of a building's structure: the cells of the grid that carry its id. The break between two cells jogs by
 		// blocks (the same on both sides of it: both pieces look the same cell up), and the wall chars toward it
 		// (two sizes of block: bays and groups of storeys, then single storeys and mullions; a floor breaks along its own line,
 		// so the jog up and down goes by whole storeys)
 		// (as much as the cells are big: a third of a cell at most, or a fine grid's pieces would dissolve into each other)
-		float cj = clamp( 0.36 / max( uCarveG2.x, uCarveG2.z ), 0.3, 1.0 );
-		vec3 cq = vCarveW + cj * ( ( vec3( carveH( vCarveW.yz * 0.42 + 3.0 ), carveH( vCarveW.xz * 0.5 ), carveH( vCarveW.xy * 0.42 + 9.0 ) ) - 0.5 ) * vec3( 1.9, 1.5, 1.9 )
-			+ ( vec3( carveH( vCarveW.yz * 1.7 + 11.0 ), carveH( vCarveW.xz * 1.9 + 5.0 ), carveH( vCarveW.xy * 1.7 + 2.0 ) ) - 0.5 ) * vec3( 0.7, 0.5, 0.7 ) );
-		vec3 cr = cq - uCarveG0.xyz;
+		float cj = clamp( 0.36 / max( uCarveG2.x, uCarveG2.z ), 0.22, 1.0 );
+		// (in the lot's own frame: blocks laid along the walls. In the world's, a turned building broke in diamonds)
+		vec3 cr = vCarveW - uCarveG0.xyz;
+		vec3 cl = vec3( uCarveG1.x * cr.x - uCarveG1.y * cr.z, cr.y, uCarveG1.y * cr.x + uCarveG1.x * cr.z ) + 200.0;
+		// (and smaller blocks on a finer grid; over them a slow slant, so that no edge runs dead level or plumb for long)
+		vec3 cw = cl * clamp( max( uCarveG2.x, uCarveG2.z ), 1.0, 1.9 );
+		vec3 cq = cl - 200.0 + cj * ( ( vec3( carveH( cw.yz * 0.42 + 3.0 ), carveH( cw.xz * 0.5 ), carveH( cw.xy * 0.42 + 9.0 ) ) - 0.5 ) * vec3( 1.9, 1.5, 1.9 )
+			+ ( vec3( carveH( cw.yz * 1.7 + 11.0 ), carveH( cw.xz * 1.9 + 5.0 ), carveH( cw.xy * 1.7 + 2.0 ) ) - 0.5 ) * vec3( 0.7, 0.5, 0.7 )
+			+ 0.75 * vec3( sin( cw.y * 1.31 + cw.z * 0.83 ), 0.7 * sin( cw.x * 0.97 + cw.z * 1.19 ), sin( cw.y * 1.13 + cw.x * 0.71 + 2.0 ) ) );
 		vec3 cdim = vec3( uCarveG1.z, uCarveG2.w, uCarveG1.w );
-		vec3 cg = vec3( uCarveG1.x * cr.x - uCarveG1.y * cr.z, cr.y, uCarveG1.y * cr.x + uCarveG1.x * cr.z ) * uCarveG2.xyz + vec3( cdim.x * 0.5, 0.0, cdim.z * 0.5 );
+		vec3 cg = cq * uCarveG2.xyz + vec3( cdim.x * 0.5, 0.0, cdim.z * 0.5 );
 		vec3 cc = clamp( floor( cg ), vec3( 0.0 ), cdim - 1.0 );
 		vec4 cm = texture2D( uCarveMask, ( vec2( cc.x + cc.z * cdim.x, cc.y ) + 0.5 ) / vec2( cdim.x * cdim.z, cdim.y ) );
 		if ( abs( cm.r * 255.0 - uCarveG0.w ) > 0.5 ) discard;
@@ -113,13 +126,25 @@ const FRAG_MAIN = `
 		if ( mod( floor( cbits / 8.0 ), 2.0 ) >= 1.0 ) ce = min( ce, ( 1.0 - cf.y ) * cs.y );
 		if ( mod( floor( cbits / 16.0 ), 2.0 ) >= 1.0 ) ce = min( ce, cf.z * cs.z );
 		if ( mod( floor( cbits / 32.0 ), 2.0 ) >= 1.0 ) ce = min( ce, ( 1.0 - cf.z ) * cs.z );
-		ce += ( carveH( vCarveW.xz * 1.7 + vCarveW.y * 1.3 ) - 0.5 ) * 0.9;
-		carveShade = ( 0.42 + 0.58 * smoothstep( 0.0, 0.3 + 0.8 * cj, ce ) ) * ( 1.0 - 0.08 * cm.g );
+		#ifdef KAIJU_CARVE_ROOMS
+		// (what a break shows and nothing else does: bars, cables, hanging panels: buildingInteriors.js)
+		if ( vRoomK > 1.5 && vRoomK < 2.5 && ce > 0.8 ) discard;
+		#endif
+		// soot toward the break, in flecks of three sizes, and embers in the very edge of it, here and there
+		vec2 cn = vec2( cl.x + cl.z * 1.31, cl.y );
+		float cs2 = ( carveH( cn * 1.3 ) - 0.5 ) * 0.5 + ( carveH( cn * 4.3 + 3.0 ) - 0.5 ) * 0.4 + ( carveH( cn * 11.0 + 7.0 ) - 0.5 ) * 0.3;
+		#ifdef KAIJU_CARVE_ROOMS
+		carveShade = 0.72 + 0.28 * smoothstep( 0.0, 0.5, ce + cs2 );
+		#else
+		carveShade = ( 0.38 + 0.62 * smoothstep( 0.0, 0.4 + 0.9 * cj, ce + cs2 ) ) * ( 1.0 - 0.08 * cm.g );
+		#endif
 		// (a shell's wall seen from inside is the dark of the building; the rooms themselves, city.js, are drawn from both sides as they are)
 		#ifndef KAIJU_CARVE_ROOMS
 		if ( ! gl_FrontFacing ) carveShade *= 0.34;
 		#endif
-		carveEmber = uCarveGlow * smoothstep( 0.45, 0.0, ce ) * step( 0.9, carveH( vCarveW.xz * 2.3 + vCarveW.y * 3.1 ) );
+		#ifndef KAIJU_CARVE_ROOMS
+		carveEmber = uCarveGlow * smoothstep( 0.09, 0.01, ce + ( carveH( cn * 11.0 ) - 0.5 ) * 0.1 ) * step( 0.84, carveH( cn * 0.9 + 5.0 ) ) * ( 0.2 + 0.8 * carveH( cn * 11.0 + 2.0 ) );
+		#endif
 	} else if ( uCarveMode > 2.5 ) {
 		// wreckage that lies in the street (city.js): soot in blocks of three sizes, most of the colour gone out of it, an ember here and there
 		float cs = carveH( vCarveW.xz * 0.8 + vCarveW.y * 0.6 ) * 0.5 + carveH( vCarveW.xz * 2.6 + vCarveW.y * 2.1 + 5.0 ) * 0.3 + carveH( vCarveW.xy * 5.5 + vCarveW.z * 4.7 ) * 0.2;
@@ -127,6 +152,9 @@ const FRAG_MAIN = `
 		carveGrey = 0.6;
 		carveEmber = uCarveGlow * step( 0.975, carveH( vCarveW.xz * 3.3 + vCarveW.y * 2.9 ) );
 	} else if ( uCarveMode > 0.5 ) {
+		#ifdef KAIJU_CARVE_ROOMS
+		if ( vRoomK > 1.5 && vRoomK < 2.5 ) discard;
+		#endif
 		// the broken edge: each face of a box jogs by blocks (storeys, bays), the same on both sides of the break
 		vec3 cp = vCarveW + ( vec3( carveH( vCarveW.yz * 0.5 + 3.0 ), carveH( vCarveW.xz * 0.45 ), carveH( vCarveW.xy * 0.5 + 9.0 ) ) - 0.5 ) * vec3( 2.2, 2.6, 2.2 );
 		float c0 = carveD( cp, uCarveMin[ 0 ], uCarveMax[ 0 ] );

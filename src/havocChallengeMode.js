@@ -6,7 +6,7 @@ export const missionClock = (seconds) => { const s = Math.ceil(Math.max(0, secon
 /** A run owns its beacons and HUD. No timers or actor references escape dispose. */
 export function createHavocChallengeMode({ mission, scene, world, state, onStart, onWave, onFinish }) {
   const selection = selectChallengeTargets(mission, world.buildings, state.kaiju.root.position);
-  for (const b of selection.targets) b.hp = Math.min(b.hp, 160 + mission.rank * 25);
+  for (const b of selection.targets) b.hp = Math.min(b.hp, 160 + mission.rank * 25, b.maxHp * (0.55 + 0.03 * mission.rank));
   const marked = [...selection.targets.map((b) => ({ b, protected: false })), ...selection.protected.map((b) => ({ b, protected: true }))];
   const group = new THREE.Group(); group.name = 'challenge-beacons';
   const geometry = new THREE.CylinderGeometry(1, 1, 1, 12, 1, true);

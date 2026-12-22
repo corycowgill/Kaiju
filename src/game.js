@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.30.17', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.30.20', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -77,7 +77,9 @@ import { prebakeAnims } from './wrestling/anims.js';
 import { COMBO, createCombo, createHitStopBudget, createHitReact, attackKind, targetClass, impactMaterial, isArmored } from './meleeCombo.js';
 import { prebakeMeleeClips, playMeleeSwing, applyHitTilt } from './meleeAnims.js';
 import { createScorePops } from './hitFeedback.js';
+import { createBashes } from './buildingBash.js';
 import { matchVoiceIds } from './wrestling/commentary.js';
+import { isQuietPlace } from './quietPlaces.js';
 import { DC_LOOK } from './levels/dcLook.js';
 import { NYC_LOOK } from './levels/nycLook.js';
 import { SEATTLE_LOOK } from './levels/seattleLook.js';
@@ -1240,10 +1242,15 @@ const world = {
   debris: [],   // physics chunks from collapsed buildings
   buildings: [], // populated below
   enemies: [],
+  // A building hit, breaking or coming down is felt in the pad and never moves the camera: with dozens of pieces
+  // landing it did nothing but tremble
+  tremble: function (mag, dur) {
+    if (mag >= 0.3) rumble(Math.min(1, mag * 0.45), Math.min(1, mag * 0.6), Math.max(80, Math.min(400, dur * 400)));
+  },
   shake: function (mag, dur) {
     // (the camera shakes, and so does the pad in the player's hands)
-    if (mag >= 0.3) rumble(Math.min(1, mag * 0.45), Math.min(1, mag * 0.6), Math.max(80, Math.min(400, dur * 400)));
-    mag *= settings.get('shake'); // (SETTINGS · camera shake; 0 = off)
+    this.tremble(mag, dur);
+    mag *= settings.get('shake') * (wrestling ? 1 : 0.4); // (SETTINGS · camera shake; 0 = off. A run is full of blasts: each only a nudge)
     if (mag <= 0) return;
     this._shakeMag = Math.max(this._shakeMag || 0, mag);
     this._shakeTime = Math.max(this._shakeTime || 0, dur);
@@ -4861,6 +4868,7 @@ function havocBuildingCall(b) {
   const t = world.time || 0;
   _hvRun.n = t - _hvRun.t <= HV_RUN.gap && t >= _hvRun.t ? _hvRun.n + 1 : 1;
   _hvRun.t = t;
+  if (isQuietPlace(b)) return; // (a memorial falls without a banner, not even TOWER DOWN)
   const by = Math.max(6, (b._h0 || b.h || 0) * 0.5), bsize = ((b._h0 || b.h || 0) + Math.max(b.w, b.d)) / 110;
   if (name) { landmarkCallout(name); kcam.moment('landmark', b.x, by, b.z, Math.max(0.8, bsize), name.toUpperCase() + '!'); return; }
   const i = HV_RUN.steps.indexOf(_hvRun.n);
@@ -5380,7 +5388,7 @@ world.onBuildingDestroyed = (b) => {
     if (name && havocMeta.markLandmark(run.city, name)) {
       run.newLandmarks++;
       const pr = havocMeta.progress(run.city);
-      toastMini(`NEW LANDMARK · ${pr.done} / ${pr.total}`, 'good');
+      if (!isQuietPlace(b)) toastMini(`NEW LANDMARK · ${pr.done} / ${pr.total}`, 'good'); // (counted, not cheered)
     }
     if (run.bounty && (run.bounty.target === b || name && name === run.bounty.name)) _bountyClaimed();
     // Chain Reaction: the collapse is a bomb (its own blast does not chain on)
@@ -5765,6 +5773,9 @@ function damageInRadius(center, radius, amount, isAerialAlso = true, isTrample =
   const srcWas = _dmgSrc;
   _dmgSrc = other;
   const radiusSq = radius * radius;
+  // (the player's own blows on buildings are counted and paid for: _bashLand. The ultimate is made for them: it
+  // still levels all but the towers)
+  const bash = !other && !isTrample && BASH_KINDS.has(kind), masonry = kind === 'ult' ? amount * 1.8 : amount;
   // Spatial-grid query so we only touch buildings in nearby cells
   const grid = world.buildingGrid;
   if (grid) {
@@ -5778,10 +5789,15 @@ function damageInRadius(center, radius, amount, isAerialAlso = true, isTrample =
         // Where the blow lands on it: the point of its footprint nearest the blow, at the blow's height (a stomp
         // at its foot, a fist where the fist is). The building breaks there, and falls as that leaves it.
         const bx = b.group.position.x, bz = b.group.position.z;
-        _tmpV1.set(Math.max(bx - b.w / 2, Math.min(bx + b.w / 2, center.x)), Math.max(1, Math.min(b.h, center.y)), Math.max(bz - b.d / 2, Math.min(bz + b.d / 2, center.z)));
-        b.damage(amount, _tmpV1, world, { r: Math.max(3, Math.min(10, radius * 0.35)) });
+        // (a fist lands to one side of the body and at its own height: _fistAim)
+        const fist = kind === 'melee' && !other && _fistAim.on, ax = fist ? center.x + _fistAim.x : center.x, az = fist ? center.z + _fistAim.z : center.z;
+        _tmpV1.set(Math.max(bx - b.w / 2, Math.min(bx + b.w / 2, ax)), Math.max(1, fist ? Math.min(b.h * 0.72, _fistAim.y) : Math.min(b.h, center.y)), Math.max(bz - b.d / 2, Math.min(bz + b.d / 2, az)));
+        const before = b.hp;
+        b.damage(masonry, _tmpV1, world, { r: Math.max(3, Math.min(10, radius * 0.35)) });
+        if (bash) _bashLand(b, before);
       }
     });
+    if (bash) _bashFeel();
   }
   // Damage enemies
   let militaryContacts = 0, armoredContact = false;
@@ -6180,7 +6196,9 @@ function fireBeam() {
   }
   if (hitB) {
     const hp = _beamImpact.clone();
+    const before = hitB.hp;
     hitB.damage(beamDmg, hp, world);
+    _bashLand(hitB, before); _bashFeel();
     world.spawnExplosion(hp, 0.8);
     if (!profile) spawnPowerAccent(world, variant, 'impact', hp, 16);
     // Variant-specific impact signature at the hit point
@@ -6640,7 +6658,7 @@ function fireUltimate() {
     const { b, point } = cands[i];
     if (b.destroyed || pierced.has(b)) continue;
     pierced.add(b);
-    b.damage(300 * playerMight(), point, world);
+    b.damage(450 * playerMight(), point, world);
     world.spawnExplosion(point, 1.4);
   }
 }
@@ -6672,7 +6690,7 @@ function feelStop(sec) {
 }
 /** A small "+250" over a world position (src/hitFeedback.js: pooled, merged, four at most). */
 function _scorePop(pos, value, big) {
-  if (!(value >= 50) || state.paused || state.gameOver) return;
+  if (!(value >= 20) || state.paused || state.gameOver) return;
   _popAt.copy(pos).project(camera);
   if (_popAt.z > 1) return;
   _scorePops.show(value, (_popAt.x * 0.5 + 0.5) * window.innerWidth, (0.5 - _popAt.y * 0.5) * window.innerHeight, big);
@@ -6704,6 +6722,35 @@ function _meleeScan(center, radius) {
     if (dx * dx + dz * dz < reach * reach) { S.structure++; S.buildingH = Math.max(S.buildingH, b.h); }
   });
   return S;
+}
+// ---- blows on a building that still stands (src/buildingBash.js): each one after the last is worth more, the wall
+// cracks louder as it goes, and the last of them hit hardest ----
+const BASH_KINDS = new Set(['melee', 'stomp', 'charge', 'roar']);
+const _fistAim = { on: false, x: 0, y: 0, z: 0 };
+const _bashes = createBashes(), _bashHits = [];
+let _bashOf = null, _bashTop = null; // the building being worked on; the last blow on it
+function _bashLand(b, before) {
+  if (wrestling || lone || duel || _dmgSrc || state.gameOver || b.fest || b.isFence || !((b._h0 || b.h) >= 2.5)) return;
+  const hit = _bashes.land(b, before, world.time);
+  if (!hit) return;
+  hit.b = b;
+  if (hit.pts > 0) addScore(hit.pts);
+  if (state.combo > 0) state.comboTimer = state.comboMaxTimer; // (a building being worked on keeps the combo alive)
+  if (hit.crossed) { addRage(1.5); if (hit.stage >= 2) bumpCombo(); }
+  _bashHits.push(hit);
+}
+/** All the buildings of one blow are in: the one being worked on, or else the tallest, answers for them. */
+function _bashFeel() {
+  let top = null;
+  for (const h of _bashHits) if (h.b === _bashOf || !top || top.b !== _bashOf && (h.b._h0 || h.b.h) > (top.b._h0 || top.b.h)) top = h;
+  _bashHits.length = 0;
+  _bashTop = top;
+  if (!top || top.fell && top.n < 2) return;
+  const b = top.b, h = b._h0 || b.h, size = Math.min(1, (h + Math.max(b.w, b.d)) / 110);
+  _bashOf = top.fell ? null : b;
+  if (top.crossed && !top.fell) {
+    audio.collapseLayer('crack', size, 0.55 + 0.15 * top.stage);
+  }
 }
 // Where the blow lands: ahead of the kaiju, or on a ground unit within 36 u and ~70 deg of its
 // facing (the assist; capped at reach + 16 u from the kaiju). Returns that unit, if any.
@@ -6782,7 +6829,16 @@ function _swingLand(index, step) {
   _meleeCentre(step, _impact);
   const S = _meleeScan(_impact, step.radius);
   const score0 = state.score;
+  _bashTop = null;
+  // (seen from behind the kaiju, a blow at the foot of a wall lands out of sight: the first two go in at the shoulder,
+  // one each side of the body, the finisher across the middle. First person aims for itself: _fpAim)
+  _fistAim.on = !_fpOn && !low;
+  if (_fistAim.on) {
+    const side = step.heavy ? 0 : index % 2 ? -7 : 7, up = _kaijuHeadH() * (step.heavy ? 0.5 : index % 2 ? 0.62 : 0.8);
+    _fistAim.x = -Math.cos(state.yaw) * side; _fistAim.z = Math.sin(state.yaw) * side; _fistAim.y = (k.root.position.y || 0) + up;
+  }
   damageInRadius(_impact, step.radius, state.monsterCfg.stats.melee * step.dmg, false, false, 'melee');
+  _fistAim.on = false;
   let bigKill = false;
   for (const e of S.enemies) {
     if (e.dead) bigKill ||= e.type === 'mech' || e.type === 'boss' || !!e.elite;
@@ -6795,8 +6851,11 @@ function _swingLand(index, step) {
   if (material) {
     audio.meleeHit(material, material === 'armor' ? 0.9 : 0.75, step.heavy);
     // (masonry alone gives a little less than a unit does; a big kill a little more)
-    feelStop(step.stop * (S.enemies.length ? 1 : 0.6) + (bigKill ? 0.04 : 0));
-    world.shake(step.shake[0], step.shake[1]);
+    // (and each blow after the first on one building lands heavier than the last, the one that fells it most of all)
+    const run = _bashTop && _bashTop.n > 1 ? Math.min(5, _bashTop.n - 1) : 0;
+    feelStop(step.stop * (S.enemies.length ? 1 : 0.6 + 0.08 * run) + (bigKill || run > 1 && _bashTop.fell ? 0.04 : 0));
+    if (S.enemies.length) world.shake(step.shake[0], step.shake[1]); // (a unit struck; masonry does not move the camera)
+    else world.tremble(step.shake[0] * (1 + 0.1 * run), step.shake[1]);
   } else {
     audio.hit();
     if (step.heavy) world.shake(0.2, 0.2);
@@ -6827,6 +6886,7 @@ function _meleeTick(dt, held) {
 }
 function _meleeReset() {
   _combo.reset(); _stopBudget.reset(); _react.reset(); _scorePops.clear();
+  _bashes.reset(); _bashOf = _bashTop = null;
   _swat.t = 0; _reactDmg = 0; _reactFresh = false;
   if (state.kaiju?.glb) applyHitTilt(state.kaiju.glb, 0, 0);
 }
@@ -9381,8 +9441,11 @@ function sweepBuildings(x0, z0, x1, z1, radius, cb) {
   _bq.x = x0; _bq.z = z0; _bq.dx = x1 - x0; _bq.dz = z1 - z0; _bq.r = radius; _bq.cb = cb;
   grid.forEachNear((x0 + x1) / 2, (z0 + z1) / 2, Math.hypot(_bq.dx, _bq.dz) / 2 + radius + 30, _bqSweep);
 }
-/** A landmark's display name ('Willis Tower'), '' for an ordinary building. */
+/** A landmark's display name ('Willis Tower'), '' for an ordinary building and for one never called out (quietPlaces.js). */
 function landmarkName(b) {
+  return isQuietPlace(b) ? '' : _placeName(b);
+}
+function _placeName(b) {
   if (!b || !b.landmarkId) return '';
   if (b._lmName === undefined) {
     b._lmName = b.landmarkName ? b.landmarkName.replace(/\s*\(.*\)\s*$/, '')
@@ -9847,7 +9910,7 @@ function _havocRunStart() {
 }
 /** The name a building is listed under in the city's landmark checklist ('' = not a landmark). */
 function _checklistName(b) {
-  return b && b.landmarkId && !/^block_/.test(b.landmarkId) ? landmarkName(b) : '';
+  return b && b.landmarkId && !/^block_/.test(b.landmarkId) ? _placeName(b) : '';
 }
 function _afterWave(n) {
   const run = state.run;
@@ -9896,7 +9959,7 @@ function _bountyStart() {
   run.bountyTried = true;
   const seen = new Set(), cands = [];
   for (const b of world.buildings || []) {
-    if (b.destroyed || !b.group) continue;
+    if (b.destroyed || !b.group || isQuietPlace(b)) continue;
     const name = _checklistName(b);
     if (!name || seen.has(name)) continue;
     const d = Math.hypot(b.group.position.x - kp.x, b.group.position.z - kp.z);

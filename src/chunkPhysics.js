@@ -36,7 +36,7 @@ const _STEP = 1 / 60;
 // Who meets whom (Rapier's interaction groups: membership << 16 | filter): the street and plain buildings, what
 // stands of a building with a structure, the pieces. A piece knocked out of a wall is made inside the wall it came
 // out of: for its first moments it does not meet standing structure, or it would wedge in its own socket.
-const _G_PLAIN = 1, _G_STRUCT = 2, _G_BODY = 4, _G_ALL = 0xffff;
+const _G_PLAIN = 1, _G_STRUCT = 2, _G_BODY = 4, _G_LIGHT = 8, _G_ALL = 0xffff;
 const _groups = (member, filter) => ((member << 16) | filter) >>> 0;
 
 /** A world. opts.simple: never the engine (tests of the fallback). */
@@ -49,6 +49,7 @@ function _rapierWorld() {
   const R = RAPIER;
   const world = new R.World({ x: 0, y: -GRAVITY, z: 0 });
   world.timestep = _STEP;
+  world.integrationParameters.numSolverIterations = 2; // (rubble: nobody checks the stacking)
   const queue = new R.EventQueue(true);
   const ground = world.createRigidBody(R.RigidBodyDesc.fixed());
   const groundC = world.createCollider(R.ColliderDesc.cuboid(6000, 20, 6000).setTranslation(0, -20, 0).setFriction(0.95).setRestitution(0), ground);
@@ -68,6 +69,17 @@ function _rapierWorld() {
     return { x: px + iw * tx + (iy * tz - iz * ty), y: py + iw * ty + (iz * tx - ix * tz), z: pz + iw * tz + (ix * ty - iy * tx) };
   };
 
+  // A heap can only fall asleep all at once here, and one ragged piece wedged on another's corner keeps all of it
+  // shivering. So a piece that has been slow long enough is set in place (frozen: what leans on it can come to rest
+  // too), and let go again when something really hits it, the kaiju wades in, or what it lay on is taken away.
+  const freeze = (b) => { b.frozen = true; b.rb.setBodyType(R.RigidBodyType.Fixed, false); b.sleeping = true; b.vx = b.vy = b.vz = 0; };
+  const thaw = (b) => {
+    b.slow = b.still = 0;
+    if (b.thick) { b.thick = 0; b.rb.setLinearDamping(0.03); b.rb.setAngularDamping(0.25); }
+    if (!b.frozen) return;
+    b.frozen = false; b.sleeping = false; b.rb.setBodyType(R.RigidBodyType.Dynamic, true);
+  };
+  const thawNear = (x, y, z, r) => { for (const b of bodies) if (b.frozen && (b.x - x) ** 2 + (b.y - y) ** 2 + (b.z - z) ** 2 < (r + b.ext) ** 2) thaw(b); };
   const api = {
     engine: 'rapier',
     get count() { return bodies.size; },
@@ -85,7 +97,7 @@ function _rapierWorld() {
         owner.set(c.handle, { key, tag, box: k, b });
         colliders.push(c);
       });
-      statics.set(key, { body, colliders, tag, frame });
+      statics.set(key, { body, colliders, tag, frame, reach: boxes.reduce((m, b) => Math.max(m, Math.hypot(Math.abs(b[0]) + b[3], Math.abs(b[2]) + b[5])), 0) });
     },
     removeStatic(key) {
       const s = statics.get(key);
@@ -93,24 +105,37 @@ function _rapierWorld() {
       for (const c of s.colliders) owner.delete(c.handle);
       world.removeRigidBody(s.body);
       statics.delete(key);
+      for (const b of bodies) if (b.frozen && b.y > 1.5 && Math.hypot(b.x - s.frame.x, b.z - s.frame.z) < s.reach + b.ext) thaw(b); // (what lay on the street lies there still)
     },
     hasStatic(key) { return statics.has(key); },
     /** A body of boxes [cx, cy, cz, hx, hy, hz] (its own space, about its origin) at (x, y, z), turned by q.
      *  density: mass per unit of volume. */
-    addBody({ x, y, z, q = null, boxes, density = 1, vel = null, spin = null, tag = null, ghost = 0 }) {
+    // (light: a small piece. It lands on the street, on what stands and on nothing else: most of the cost of a heap was
+    // its hundred smallest pieces shouldering each other)
+    // (apart: seconds before it meets the other pieces: one that has just broken off another starts inside it)
+    addBody({ x, y, z, q = null, boxes, density = 1, vel = null, spin = null, tag = null, ghost = 0, apart = 0, light = false }) {
       const desc = R.RigidBodyDesc.dynamic().setTranslation(x, y, z).setLinearDamping(0.03).setAngularDamping(0.25).setCanSleep(true);
       if (q) desc.setRotation({ x: q[0], y: q[1], z: q[2], w: q[3] });
       if (vel) desc.setLinvel(vel[0], vel[1], vel[2]);
       if (spin) desc.setAngvel({ x: spin[0], y: spin[1], z: spin[2] });
       const rb = world.createRigidBody(desc);
       const body = { rb, tag, x, y, z, q: q ? q.slice() : [0, 0, 0, 1], vx: 0, vy: 0, vz: 0, pvx: 0, pvy: 0, pvz: 0, mass: 0, sleeping: false, colliders: [], still: 0, ghost };
-      const grp = _groups(_G_BODY, ghost > 0 ? _G_ALL & ~_G_STRUCT : _G_ALL);
+      const full = light ? _G_ALL & ~_G_BODY : _G_ALL, grp = _groups(light ? _G_LIGHT : _G_BODY, full & ~(ghost > 0 ? _G_STRUCT : 0) & ~(apart > 0 ? _G_BODY : 0));
+      ghost = Math.max(ghost, apart);
+      // (one box for a small one, the box round it, a little in)
+      if (light && boxes.length > 1) {
+        const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+        for (const b of boxes) for (let e = 0; e < 3; e++) { lo[e] = Math.min(lo[e], b[e] - b[e + 3]); hi[e] = Math.max(hi[e], b[e] + b[e + 3]); }
+        boxes = [[(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2, (hi[0] - lo[0]) * 0.42, (hi[1] - lo[1]) * 0.42, (hi[2] - lo[2]) * 0.42]];
+      }
       for (const b of boxes) {
         const c = world.createCollider(R.ColliderDesc.cuboid(b[3], b[4], b[5]).setTranslation(b[0], b[1], b[2]).setDensity(density).setFriction(0.85).setRestitution(0.02).setCollisionGroups(grp), rb);
         owner.set(c.handle, { body });
         body.colliders.push(c);
       }
       body.mass = rb.mass();
+      body.grp = _groups(light ? _G_LIGHT : _G_BODY, full);
+      body.ext = boxes.reduce((m, b) => Math.max(m, Math.hypot(Math.abs(b[0]) + b[3], Math.abs(b[1]) + b[4], Math.abs(b[2]) + b[5])), 0);
       // (a contact is reported once it pushes harder than the body's own weight a few times over: an impact, not a rest)
       const thr = Math.max(1e-3, body.mass * GRAVITY * 2.5);
       for (const c of body.colliders) { c.setActiveEvents(R.ActiveEvents.CONTACT_FORCE_EVENTS); c.setContactForceEventThreshold(thr); }
@@ -124,8 +149,9 @@ function _rapierWorld() {
       for (const rec of body.joints || []) { rec.j = null; joints.delete(rec); }
       world.removeRigidBody(body.rb);
       body.rb = null;
+      for (const b of bodies) if (b.frozen && b.y > body.y - 0.3 && (b.x - body.x) ** 2 + (b.y - body.y) ** 2 + (b.z - body.z) ** 2 < (body.ext + b.ext) ** 2) thaw(b); // (what lay on it)
     },
-    setVelocity(body, vx, vy, vz) { if (body.rb) { body.rb.setLinvel({ x: vx, y: vy, z: vz }, true); body.vx = vx; body.vy = vy; body.vz = vz; } },
+    setVelocity(body, vx, vy, vz) { if (body.rb) { thaw(body); body.rb.setLinvel({ x: vx, y: vy, z: vz }, true); body.vx = vx; body.vy = vy; body.vz = vz; } },
     /** The body hangs from the point (x, y, z) of the world, free to swing about it, for `seconds`: a piece of a
      *  steel frame held by what has not yet torn. */
     hang(body, x, y, z, seconds) {
@@ -145,7 +171,7 @@ function _rapierWorld() {
       if (body.joints) body.joints.length = 0;
     },
     held(body) { return !!(body.joints && body.joints.some((r) => r.j)); },
-    wake(body) { if (body.rb) body.rb.wakeUp(); },
+    wake(body) { if (body.rb) { thaw(body); body.rb.wakeUp(); } },
     /** Something that shoves the pieces about without being moved by them (the kaiju): a ball at (x, y, z). */
     pusher(x, y, z, r) {
       if (!(r > 0)) { if (pusher) { owner.delete(pusher.c.handle); world.removeRigidBody(pusher.rb); pusher = null; } return; }
@@ -157,6 +183,7 @@ function _rapierWorld() {
         pusher = { rb, c, r, x, y, z };
       }
       // (a step: it shoves what is in its way. A jump, a respawn: it is simply there, and shoves nothing across the map)
+      if (Math.abs(x - pusher.x) + Math.abs(z - pusher.z) > 0.02) thawNear(x, y, z, r + 0.6);
       if ((x - pusher.x) ** 2 + (z - pusher.z) ** 2 > 36) pusher.rb.setTranslation({ x, y, z }, true);
       else pusher.rb.setNextKinematicTranslation({ x, y, z });
       pusher.x = x; pusher.y = y; pusher.z = z;
@@ -165,17 +192,30 @@ function _rapierWorld() {
      *  tag / box: the static it hit (tag 'ground': the street), other: the body it hit; energy: what the blow took out
      *  of its motion; (x, y, z): about where. */
     step(dt, onHit) {
-      acc = Math.min(acc + dt, _STEP * 5);
+      // (two steps at most: behind, the fall runs a little slow. Catching up made the next frame longer still, and so on down)
+      acc = Math.min(acc + dt, _STEP * 2);
       while (acc >= _STEP - 1e-9) {
         acc -= _STEP;
         for (const b of bodies) {
+          if (b.frozen) { b.pvx = b.pvy = b.pvz = 0; if (b.ghost > 0) b.ghost = Math.max(b.ghost, _STEP * 2); else continue; }
           const v = b.rb.linvel(); b.pvx = v.x; b.pvy = v.y; b.pvz = v.z;
-          if (b.ghost > 0 && (b.ghost -= _STEP) <= 0) for (const c of b.colliders) c.setCollisionGroups(_groups(_G_BODY, _G_ALL));
+          if (b.ghost > 0 && (b.ghost -= _STEP) <= 0) for (const c of b.colliders) c.setCollisionGroups(b.grp);
         }
         for (const rec of joints) if ((rec.t -= _STEP) <= 0) { if (rec.j) world.removeImpulseJoint(rec.j, true); rec.j = null; joints.delete(rec); }
         world.step(queue);
-        // (nothing leaves at more than this, whatever squeezed it out: a piece made inside something else is pushed clear, not shot)
-        for (const b of bodies) { const v = b.rb.linvel(), s2 = v.x * v.x + v.y * v.y + v.z * v.z; if (s2 > 4900) { const k = 70 / Math.sqrt(s2); b.rb.setLinvel({ x: v.x * k, y: v.y * k, z: v.z * k }, true); } }
+        // (nothing leaves at more than this, whatever squeezed it out: a piece made inside something else is pushed clear, not
+        // shot: a blow may speed it up to a throw and no more, and hardly upwards)
+        for (const b of bodies) {
+          if (b.frozen) continue;
+          // (and one that has lain in a heap does not hop: two that overlap there ease apart. The kaiju's legs may still
+          // kick it, and a throw sets its speed: pvy)
+          b.age = (b.age || 0) + _STEP;
+          if (Math.abs(b.pvy) < 1.5 && b.age > 1) b.lain = Math.min(1, (b.lain || 0) + _STEP * 2); else if (b.pvy < -6) b.lain = 0;
+          const lain = b.lain >= 1, shoved = pusher && (b.x - pusher.x) ** 2 + (b.z - pusher.z) ** 2 < (pusher.r + b.ext + 1) ** 2;
+          const v = b.rb.linvel(), s1 = Math.hypot(v.x, v.y, v.z), was = Math.hypot(b.pvx, b.pvy, b.pvz), most = Math.min(70, Math.max(lain && !shoved ? 5 : 22, was + 1));
+          const up = Math.max(lain && !shoved ? 1.2 : 9, b.pvy);
+          if (s1 > most || v.y > up) { const k = Math.min(1, most / s1); b.rb.setLinvel({ x: v.x * k, y: Math.min(up, v.y * k), z: v.z * k }, true); }
+        }
         _hits.clear();
         queue.drainContactForceEvents((e) => {
           const a = owner.get(e.collider1()), c = owner.get(e.collider2());
@@ -190,10 +230,11 @@ function _rapierWorld() {
           }
         });
         if (onHit) for (const [body, h] of _hits) {
-          if (!body.rb) continue;
+          if (!body.rb || body.frozen) continue;
           const v = body.rb.linvel(), before = body.pvx ** 2 + body.pvy ** 2 + body.pvz ** 2, after = v.x ** 2 + v.y ** 2 + v.z ** 2;
           const energy = 0.5 * body.mass * Math.max(0, before - after);
           if (!(energy > 0)) continue;
+          if (h.it.body?.frozen && h.it.body.rb && energy > h.it.body.mass * 4) thaw(h.it.body);
           const mc = world.getCollider(h.mine), oc = world.getCollider(h.its);
           let x = 0, y = 0, z = 0;
           if (mc) { const t = mc.translation(); x = t.x; y = t.y; z = t.z; }
@@ -203,16 +244,23 @@ function _rapierWorld() {
         }
       }
       for (const b of bodies) {
-        if (!b.rb) continue;
+        if (!b.rb || b.frozen) continue;
         const t = b.rb.translation(), r = b.rb.rotation(), v = b.rb.linvel();
         b.x = t.x; b.y = t.y; b.z = t.z; b.q[0] = r.x; b.q[1] = r.y; b.q[2] = r.z; b.q[3] = r.w;
         b.vx = v.x; b.vy = v.y; b.vz = v.z;
         b.sleeping = b.rb.isSleeping();
         // (a piece in a heap is kept awake by its neighbours' last shivers, and they by it: one that has barely moved for
-        // a second is put to sleep. Anything that really hits it wakes it.)
+        // a second is put to sleep. Anything that really hits it wakes it. Ragged pieces wedge on each other's corners
+        // and would shiver there for good: the longer one has been slow, the thicker the air it moves in and the
+        // less it takes to call it still. One that starts to fall again is free of all that at once)
         if (!b.sleeping) {
-          const w = b.rb.angvel();
-          if (v.x * v.x + v.y * v.y + v.z * v.z < 0.5 && w.x * w.x + w.y * w.y + w.z * w.z < 0.5 && !(b.joints && b.joints.some((r) => r.j))) { if ((b.still += dt) > 1) { b.rb.sleep(); b.sleeping = true; b.still = 0; } } else b.still = 0;
+          const w = b.rb.angvel(), v2 = v.x * v.x + v.y * v.y + v.z * v.z, w2 = w.x * w.x + w.y * w.y + w.z * w.z, pinned = b.joints && b.joints.some((r) => r.j);
+          // (a jolt sets it back a little, not to the start)
+          b.slow = pinned || v2 > 64 || v.y < -5 ? 0 : v2 < 9 && v.y > -2.5 ? (b.slow || 0) + dt : Math.max(0, (b.slow || 0) - dt * 3);
+          const tired = Math.min(1, Math.max(0, (b.slow - 1) / 3)), thick = Math.round(tired * 8);
+          if (thick !== (b.thick || 0)) { b.thick = thick; b.rb.setLinearDamping(0.03 + thick * 0.6); b.rb.setAngularDamping(0.25 + thick * 0.8); }
+          if (b.slow > 2.4 && v2 < 2.5 && !(b.ghost > 0)) { freeze(b); continue; }
+          if (v2 < 0.5 + tired * 1.5 && w2 < 0.5 + tired * 3 && !pinned) { if ((b.still += dt) > 1 - tired * 0.5) { b.rb.sleep(); b.sleeping = true; b.still = 0; } } else b.still = 0;
         }
       }
     },

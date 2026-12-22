@@ -516,7 +516,7 @@ export function createGrapple(ctx, W) {
     if (spot === 'fountain') return f.mode === 'run' ? 0 : 1;
     if (spot === 'bean') return W.spots.bounce(f, b, speed);
     if (b.isFence || b.fest || b.h < 5) { ctx.collapseBuilding(b, by.id); return b.fest ? 0.97 : 1; } // festival tents, stalls and fences are confetti: no damage, no momentum, no callout
-    const name = ctx.landmarkName(b), big = !!name;
+    const name = ctx.landmarkName(b), big = !!name || !!b.landmarkId; // (a place never named still counts as a landmark)
     const through = forceCollapse || speed >= GRAPPLE.smashMin;
     f.count++;
     const dmg = (GRAPPLE.bldgDmg + speed * GRAPPLE.bldgSpeedDmg) * (big ? 1.5 : 1) * by.atkMult;

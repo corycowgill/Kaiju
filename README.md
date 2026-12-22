@@ -6,7 +6,7 @@
 
 A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio that lets the model cook, then eats whatever comes out of the oven.
 
-Current build: **v1.30.17** (`index.html` import map; `src/game.js` logs it on boot).
+Current build: **v1.30.20** (`index.html` import map; `src/game.js` logs it on boot).
 
 ---
 
@@ -328,6 +328,15 @@ building is whole, 2.7 times over.
   goes all round a blow, with its crash. Masonry and low concrete crumble: every blow takes
   nearly twice as much of a piece, it breaks into more and smaller ones, with half as much
   dust again, and nothing hangs (`_ST_MAT`).
+- **How much it takes.** Health is counted in plain blows (`src/buildingBash.js`, `toughnessOf`): by
+  its height a house stands one or two, a six-storey block three, an office block five, the
+  tallest towers up to ten, though cutting away the foot fells one sooner. A power is worth
+  three or four, the ultimate seven or more. In third person the fists land at the shoulder,
+  one each side of the body, so the holes show past it. Every blow after the first on the same
+  building pays more and lands heavier, what stands rocks away from it and settles
+  (`_stJolt`), the wall cracks louder as it goes, and working on one building keeps the
+  combo alive. There is no health bar: the building shows it. A low house still goes flat under
+  a foot.
 - **How it is drawn.** No new models. The building leaves the shared instanced meshes and is
   drawn as copies of its own meshes that look each fragment's cell up in a small mask texture
   (the tear shader's mode 4): what stands is one draw per mesh, every loose piece another
@@ -338,18 +347,42 @@ building is whole, 2.7 times over.
   building's own vertices (`_stSubset`; its rooms likewise). Drawn whole, eighty pieces of a
   tower with its rooms were five million triangles a frame.
 - **What is inside.** A shell in the street is an empty box, so every building with a structure
-  has its insides too (`_stInnerGeometry`, desktop): a floor of rooms at every storey of every
-  cell, a lit ceiling under the floor above, two walls crossing in each cell, and furniture as
-  far as the building's 40,000 triangles go. The ground floor is a lobby (marble, a reception
-  desk, planters), the core lifts and stairs, the top a plant room; a framed tower is open
-  offices (desks with screens and keyboards, chairs, partitions), meeting rooms, lunch rooms
-  with their vending machines and private offices, and now and then a whole storey of hotel
-  rooms, servers, a gym or a cafe; a low block is flats, with a cafe on its first floor. Twelve
-  kinds of room, each a painted plan, a painted wall and a few pieces of furniture
-  (`_ST_ROOMS`, `_stRoomAtlas`: one 1024 x 160 texture made in code). It is one mesh a building with one small painted texture, drawn through the
-  same mask as the shell: a hole in a wall shows the rooms in section, lit from within, and
-  a piece that lands on its side lies there as the stack of floors it is. (Phones keep the
-  boxes of bare floors behind a break.)
+  has its insides too (`src/buildingInteriors.js`, desktop). Every storey of every cell is one of
+  sixteen floor plans (`LAYOUTS`: three open offices, meeting rooms, a break room, private offices off
+  a corridor, a lobby, a plant room, flats, servers, a gym, a hotel corridor, a cafe, a floor to let),
+  turned and mirrored eight ways, with carpets and walls tinted by whoever rents those storeys. A
+  framed tower is mostly offices, with now and then a whole storey of something else; a low block is
+  flats. Each floor's lights are on, dim, out or flickering; a piece torn off has no power. The core
+  is a real one: a stair of two flights to a storey with rails and half landings, and two lift
+  shafts with doors on every landing, rails, cables, a counterweight and a car stopped somewhere; a
+  building of some width has a second at its edge, where a torn wall is likelier to show it.
+  All of it is quads on one picture (`assets/interiors/rooms.webp`, 2048 x 1536, 0.26 MB): floors
+  with the shadows of their own furniture, walls, ceilings, and furniture seen from the side and
+  from above, cut out by its alpha, so a row of eight desks with screens and chairs is ten quads. The
+  picture is modelled and rendered by `tools/build_interiors.py` (Blender) from the tables in the
+  module: move something on it, or change a plan, and it must be made again (the script's head says how).
+  It is drawn through the same mask as the shell: a hole in a wall shows the rooms in section, and a
+  piece that lands on its side lies there as the stack of floors it is. (Phones keep the boxes of
+  bare floors behind a break.)
+- **Every tall building has them.** Where there may be rooms is worked out on the fine grid (`roomSpace`): under the
+  model's own roof and within its walls, height by height, not in the open air of a gap between two wings. The plans are
+  laid by whole cells and clipped to that by the shader (the mask's alpha), so a round, slim, tapering or stepped tower has
+  floors up to its glass and none of them come through it. Of the 2,331 buildings of 12 u and up in the six
+  cities all have floors but the open ones (`_ST_OPEN`: the Skytree, Tokyo Tower, the Space Needle, bridges, the
+  Washington Monument, a ballpark, an arch, a tramway pylon). A slim tower on a broad podium is a building like any other,
+  and one set askew between two cells has a structure all the way up.
+- **Rooms are made when they are about to be seen.** A tower has some eight hundred floors of rooms, and
+  a bite out of it shows forty. A cell's rooms are made when a break comes within two cells of it
+  (`_stSoonRooms`): the nearest at once, the rest in 2 ms a frame, behind the dust; what a loose piece holds,
+  as it comes loose. What is laid open first has all its furniture; there is less to a floor the more of the building (45,000,
+  80,000, 115,000 triangles) and of the city is open already (`ROOM_LODS`). The order they were made in, and how much there
+  is to each, is part of the recipe, so Kaiju Cam lets them go and makes them again corner for corner.
+- **The torn edge.** Slabs are seen in section as solid concrete (the shader paints the back of a
+  floor's top and of its underside), and beside a break, and only there, bars stick out of them, cables, ceiling
+  panels and ends of duct hang, and paper and plaster lie about. Those are part of the rooms' mesh, each
+  masked by the point it is held at, so they go with whatever piece they hang from. A blow throws
+  paper and small things off the desks into the street (`emitGrit` with `bits`), the paper fluttering
+  down for seconds after. The jog of the break and its soot run along the building's own walls.
 - **A blow knocks pieces out.** What a real blow crushes does not all go to dust: its two
   largest lumps leave the wall as rigid pieces, thrown out from the building and up,
   turning, and land in the street as what they are, a corner or a bay of three floors. With
@@ -396,7 +429,7 @@ building is whole, 2.7 times over.
   Neither has rooms in it, nor has anything else that is not roofed over: the model's
   triangles are laid over a plan of points, and only cells with building all through and model
   above them are furnished, so a stadium's field, a courtyard and a lattice stay empty.
-- **Budgets.** 26 buildings with a structure, 120 loose pieces and 400 draws at once on
+- **Budgets.** 150 buildings with a structure, 220 loose pieces and 1,120 draws at once on
   desktop (4 / 10 / 16 on phones), three new structures a frame. A ruin that must make room
   sinks away; a damaged building far off is made whole again. Past the budgets, and for
   festival kit, buildings seen only as their far model, wrestling's torn buildings and online

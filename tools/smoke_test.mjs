@@ -1812,8 +1812,8 @@ await step('rampage', async () => {
         if (!scene.children.some((o) => o.userData.structId === 1 && o.userData.carve && o.userData.carve.uCarveMode.value === 4)) fail('structure: the building is not drawn through its mask');
         // (its insides: rooms at every storey on desktop, within their triangles; phones have none)
         const inn = sa.st.inner;
-        if (device === 'desktop' ? !(inn && inn.rooms > 0 && inn.tris <= 30000 * 1.6 && inn.g.attributes.uv) : !!inn) fail(`structure: insides ${inn ? `${inn.rooms} rooms, ${inn.tris} triangles` : 'none'} on ${device}`);
-        if (inn) summary += `${inn.rooms} rooms (${inn.tris} tris, ${inn.perRoom} pieces of furniture a floor); `;
+        if (device === 'desktop' ? !(inn && inn.rooms > 0 && inn.tris <= 130000 * 1.1 && inn.g.attributes.uv) : !!inn) fail(`structure: insides ${inn ? `${inn.rooms} rooms, ${inn.tris} triangles` : 'none'} on ${device}`);
+        if (inn) summary += `${inn.rooms} rooms (${inn.tris} tris, ${inn.perRoom} quads of furniture a floor at most); `;
         // (what the kaiju walks into: the wall at its foot is there, the air beside it is not)
         const st = sa.st, foot = st.touch(st.x + (st.W / 2 + 1) * st.c, st.z - (st.W / 2 + 1) * st.s, 3);
         if (!foot || !(foot.d2 < 9)) fail('structure: nothing to touch at the foot of a standing tower');
@@ -1914,7 +1914,7 @@ await step('rampage', async () => {
       for (const b of burst) b.collapse(world);
       let worst = city.getStructStats();
       for (let k = 0; k < 30; k++) { runFor(0.5); const s = city.getStructStats(); if (s.chunks > worst.chunks) worst = s; }
-      const capS = device === 'desktop' ? 26 : 4, capC = device === 'desktop' ? 120 : 10, capM = device === 'desktop' ? 400 : 16;
+      const capS = device !== 'desktop' ? 5 : tier === 'low' ? 68 : 158, capC = device !== 'desktop' ? 10 : tier === 'low' ? 150 : 220, capM = device !== 'desktop' ? 16 : tier === 'low' ? 640 : 1120;
       if (worst.structs > capS || worst.chunks > capC || worst.meshes > capM + 24) fail(`structure: caps broken in a burst: ${JSON.stringify(worst)}`);
       if (burst.some((b) => !b.destroyed)) fail('structure: a building of the burst still stands');
       if (finite()) fail('structure: a piece of the burst with a matrix that is not finite');

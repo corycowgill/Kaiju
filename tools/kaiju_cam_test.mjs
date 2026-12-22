@@ -183,3 +183,44 @@ test('kaiju cam tape: past its budget the oldest seconds go, and what is left st
   tape.view(tape.t0 + 5);
   assert.ok(Math.abs(W.kaiju.position.x - (tape.t0 + 5) * 10) < 0.6);
 });
+
+test('the tape lets go of what only its lost seconds used, and still winds back exactly', async () => {
+  const { createTape } = await import('../src/kaijuCam/tape.js');
+  const scene = new THREE.Scene(), tape = createTape({ rate: 20, budget: 400000 });
+  tape.start(scene, 0);
+  const pool = [], live = [], said = new Map();
+  const make = () => {
+    const mask = new THREE.DataTexture(new Uint8Array(256), 8, 8), geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(90), 3)); geo.setIndex(new THREE.BufferAttribute(new Uint16Array(60), 1));
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial()); m.userData.carve = { uCarveMask: { value: mask }, uCarveGlow: { value: 1 } }; m.userData.kcFull = true;
+    return m;
+  };
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const state = () => live.map((m) => [m.userData.tag, +m.position.x.toFixed(3), m.geometry.index.array[0], m.userData.carve.uCarveMask.value.image.data[0]].join()).sort().join('|');
+  let tag = 0, most = 0, t = 0;
+  for (let k = 0; k < 4000; k++) {
+    t = k / 20;
+    // (pieces come and go; every third comes back out of the pool as another piece, its arrays written over)
+    if (k % 2 === 0) { const m = rnd() < 0.34 && pool.length ? pool.shift() : make(); m.userData.tag = ++tag; m.geometry.index.array[0] = tag % 60000; m.geometry.index.needsUpdate = true; const x = m.userData.carve.uCarveMask.value; x.image.data[0] = tag % 251; x.needsUpdate = true; scene.add(m); live.push(m); }
+    if (live.length > 12) { const m = live.shift(); scene.remove(m); pool.push(m); if (pool.length > 20) pool.pop(); }
+    for (const m of live) m.position.x += rnd();
+    tape.sample(t, true);
+    said.set(k, live.map((m) => [m, +m.position.x.toFixed(3), m.geometry.index.array[0], m.userData.carve.uCarveMask.value.image.data[0]]));
+    if (k > 800) most = Math.max(most, tape.held().kept);
+  }
+  tape.stop();
+  assert.ok(tag > 1900, `${tag} pieces came and went`);
+  assert.ok(most < 1500, `${most} things kept`);
+  const from = Math.ceil(tape.t0 * 20) + 2, to = 3999;
+  for (const k of [to, to - 40, from + 5, from + 60, to - 3, from]) {
+    tape.view(k / 20 + 1e-4);
+    const want = said.get(k), have = new Set(scene.children);
+    assert.equal(have.size, want.length, `at ${k}: ${have.size} in the scene, not ${want.length}`);
+    for (const [m, x, i, d] of want) {
+      assert.ok(have.has(m), `at ${k}: a piece is missing`);
+      assert.ok(Math.abs(m.position.x - x) < 0.02, `at ${k}: ${m.position.x} is not ${x}`);
+      assert.equal(m.geometry.index.array[0], i); assert.equal(m.userData.carve.uCarveMask.value.image.data[0], d);
+    }
+  }
+  tape.clear();
+});

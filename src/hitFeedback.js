@@ -17,10 +17,10 @@ const LIFE = 900;
 
 /**
  * doc: the document; cap: most numbers on screen. -> { show(value, x, y, big), clear() }.
- * x, y: viewport pixels of the thing that was hit. Values under 50 are not shown.
+ * x, y: viewport pixels of the thing that was hit. Values under 20 are not shown.
  */
 export function createScorePops(doc, { cap = 4 } = {}) {
-  const slots = createPopSlots({ cap, life: LIFE });
+  const slots = createPopSlots({ cap, life: LIFE, min: 20 });
   let wrap = null, els = null, anims = [];
   function mount() {
     if (wrap || !doc || !doc.body) return !!wrap;

@@ -1,6 +1,8 @@
 // The structural solver (src/structure.js): what stands, what is crushed, what comes loose.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import * as THREE from 'three';
+import { planRooms, fillRooms, roomSpace } from '../src/buildingInteriors.js';
 import { createStructure, strike, settle, fail, boxesOf, massOf, integrity, standingLevels, groupsOf, splitChunk, freeChunk, crushOf, shownId, STRUCT_TUNE } from '../src/structure.js';
 
 const tower = (o = {}) => createStructure({ nx: 6, ny: 20, nz: 6, sx: 3, sy: 3, sz: 3, type: 'frame', cellHp: 2, ...o });
@@ -261,6 +263,42 @@ test('hero debris: every kind is a modest, finite mesh that faces outward, and i
   }
   resetHero();
   assert.equal(heroCounts().steel, 0);
+});
+
+test('rooms are made cell by cell, are the same every time, and come back as they were after they were let go', () => {
+  const nx = 3, ny = 6, nz = 4, N = nx * ny * nz, core = new Uint8Array(N);
+  for (let y = 0; y < ny; y++) core[1 + nx * (1 + nz * y)] = 1;
+  const rc = { S: { nx, ny, nz, N, type: 'frame', solid: new Uint8Array(N).fill(1) }, core, rooms: new Uint8Array(N).fill(1), K: 3, W: 11, D: 15, sx: 11 / nx, sy: 3, sz: 15 / nz, seq: 5, color: new THREE.Color(0.7, 0.7, 0.7) };
+  const make = (batches) => { const inn = { g: new THREE.BufferGeometry(), ranges: new Int32Array(N * 2).fill(-1), n: 0 }, p = planRooms(rc); for (const b of batches) fillRooms(p, inn, b); return inn; };
+  const order = Array.from({ length: N }, (_, i) => (i * 29) % N), a = make([order.slice(0, 7), order.slice(7, 40), order.slice(40)]), b = make([order]);
+  assert.equal(a.n, b.n);
+  assert.ok(a.n / 2 > N * 40 && a.n / 2 < N * 6 * 260, `${a.n / 2} triangles`);
+  for (const k of ['position', 'normal', 'color', 'uv', 'aRoom']) { const s = k === 'uv' ? 2 : 4; assert.deepEqual(a.g.attributes[k].array.subarray(0, a.n * s), b.g.attributes[k].array.subarray(0, a.n * s), k); }
+  // (let go, as city.js does it, and made again into the same geometry)
+  const was = Int16Array.from(a.g.attributes.position.array.subarray(0, a.n * 4));
+  for (const k in a.g.attributes) a.g.attributes[k].array = new Int8Array(0);
+  a.g.index.array = new Uint32Array(0);
+  fillRooms(planRooms(rc), { g: a.g, ranges: new Int32Array(N * 2).fill(-1), n: 0 }, order);
+  assert.deepEqual(a.g.attributes.position.array.subarray(0, a.n * 4), was);
+  assert.equal(a.g.index.array[a.n * 1.5 - 1], a.n - 1);
+});
+
+test('rooms go where there is building: up to a round wall and under a stepped roof, and nowhere else', () => {
+  // a round tower, 12 across and 30 high, with a lower block against it: 12 high, from x = 6 to 12
+  const V = [], tri = (...p) => { for (const q of p) V.push(...q); }, wall = (ax, az, bx, bz, h) => { tri([ax, 0, az], [bx, 0, bz], [bx, h, bz]); tri([ax, 0, az], [bx, h, bz], [ax, h, az]); };
+  for (let k = 0; k < 32; k++) { const a = k / 32 * Math.PI * 2, b = (k + 1) / 32 * Math.PI * 2, p = [6 * Math.cos(a), 6 * Math.sin(a)], q = [6 * Math.cos(b), 6 * Math.sin(b)]; wall(...p, ...q, 30); tri([0, 30, 0], [p[0], 30, p[1]], [q[0], 30, q[1]]); }
+  wall(4, -4, 12, -4, 12); wall(12, -4, 12, 4, 12); wall(12, 4, 4, 4, 12); tri([4, 12, -4], [12, 12, -4], [12, 12, 4]); tri([4, 12, -4], [12, 12, 4], [4, 12, 4]);
+  const o = { tris: [{ V: Float32Array.from(V), ix: null, n: V.length / 3 }], x: 3, z: 0, c: 1, s: 0, W: 18, D: 12, nx: 6, ny: 10, nz: 4, sx: 3, sy: 3, sz: 3, K: 4 }, r = roomSpace(o), F = 0.75;
+  let tower = 0, block = 0;
+  for (let y = 0, i = 0; y < 40; y++) for (let z = 0; z < 16; z++) for (let x = 0; x < 24; x++, i++) if (r.clip[i]) {
+    const wx = (x + 0.5) * F - 6, wz = (z + 0.5) * F - 6, top = (y + 1) * F;
+    const inT = Math.hypot(wx, wz) < 6, inB = wx > 4 && wx < 12 && Math.abs(wz) < 4 && top <= 12.2;
+    assert.ok(inT || inB, `rooms outside the walls at ${wx}, ${top}, ${wz}`);
+    if (top > 13) tower++; else if (wx > 6) block++;
+  }
+  assert.ok(tower > 0.75 * Math.PI * 36 * 17 / F ** 3, `the round tower is nearly full (${tower})`);
+  assert.ok(block > 0.7 * 6 * 8 * 12 / F ** 3, `so is the block (${block})`);
+  assert.equal(roomSpace({ ...o, tris: [{ V: Float32Array.from(V.slice(0, 18)), ix: null, n: 6 }] }), null, 'a wall alone has no rooms');
 });
 
 test('a piece hangs from a point, swings about it, and falls when it is let go; two pinned together stay together', async () => {

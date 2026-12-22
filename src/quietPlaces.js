@@ -1,0 +1,17 @@
+// Real places tied to mass death, war dead or an assassination. They stand in the cities and can be
+// brought down like any building (points, health and the landmark tally are the same), but the game
+// never calls them out: no DOWN GOES / THROUGH THE banner, no bounty, no Kaiju Cam caption.
+// Keys are landmark ids (assets/levels/*_layout.json, src/levels/*_heroes.js).
+export const QUIET_PLACES = new Set([
+  // Washington
+  'holocaust_museum', 'vietnam_wall', 'korean_war_memorial', 'wwii_memorial', 'dc_war_memorial', 'navy_memorial',
+  'mlk_memorial', 'nmaahc', 'nmai', 'fords_theatre',
+  'national_law_enforcement_museum_west', 'national_law_enforcement_musuem_east', // (the id is spelled so in dc_heroes.js)
+  'disabled_american_veterans', 'vfw_building',
+  // San Francisco
+  'war_memorial_veterans_building', 'war_memorial_opera_house', 'marines_memorial_club_and_hotel',
+  // Ordinary towers whose name reads as New York's on a banner: Tokyo (Hamamatsucho), Seattle
+  'world_trade_center_hamamatsucho', 'world_trade_center_west',
+]);
+/** True for a building the game brings down without naming it. */
+export const isQuietPlace = (b) => !!b && QUIET_PLACES.has(b.landmarkId);

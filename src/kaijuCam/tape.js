@@ -105,7 +105,7 @@ export function createTape(opts = {}) {
     if (!attr || !attr.array || arrayOf.has(attr)) return;
     const id = arrays.length;
     arrays.push({ label: _label + (attr.isInstancedBufferAttribute ? ':inst' : ':attr') + attr.array.length,
-      get: () => attr.array, ver: () => attr.version, v: attr.version, sh: Float32Array.from(attr.array), interp: !!interp,
+      get: () => attr.array, ver: () => attr.version, v: attr.version, sh: attr.array.slice(), interp: !!interp,
       onApply: () => { attr.clearUpdateRanges?.(); attr.needsUpdate = true; },
     });
     arrayOf.set(attr, id);
@@ -113,7 +113,7 @@ export function createTape(opts = {}) {
   function regTexture(tex) {
     if (!tex || !tex.isDataTexture || !tex.image?.data || arrayOf.has(tex)) return;
     const id = arrays.length;
-    arrays.push({ get: () => tex.image.data, ver: () => tex.version, v: tex.version, sh: Float32Array.from(tex.image.data), interp: false, onApply: () => { tex.needsUpdate = true; } });
+    arrays.push({ get: () => tex.image.data, ver: () => tex.version, v: tex.version, sh: tex.image.data.slice(), interp: false, onApply: () => { tex.needsUpdate = true; } });
     arrayOf.set(tex, id);
   }
   // A geometry made during the run: its index (pooled pieces reuse theirs for the next piece)
@@ -156,6 +156,7 @@ export function createTape(opts = {}) {
       }
       if (o.isLight) { o.intensity = v[5]; o.color?.setHex(v[6]); if ('distance' in o) o.distance = v[7]; }
     });
+    vecs[r.look].refs = 3;   // (its first three numbers are places in refs)
     r.deps = [r.look];
     seeLook(o, r);
   }
@@ -202,6 +203,7 @@ export function createTape(opts = {}) {
       if (U.uCarveMask) U.uCarveMask.value = refs[v[0]] || null;
       let i = 1; for (const k of keys) i = _uSet(U[k], v, i);
     });
+    vecs[id].refs = 1;
     looks.set(U, id);
     if (U.uCarveMask?.value) regTexture(U.uCarveMask.value);
   }
@@ -299,6 +301,7 @@ export function createTape(opts = {}) {
     scene = sc;
     regTree(scene, false);
     for (const r of nodes) { r.dyn = false; const g = r.o.geometry; if (g?.index && (r.o.isMesh && !r.o.isInstancedMesh)) regAttr(g.index, false); }
+    startArrays = arrays.length; startNodes = nodes.length; purgedAt = 0;
     recording = true;
     O3.add = hookAdd; O3.remove = hookRemove;
     AM.update = hookMixer;
@@ -410,7 +413,7 @@ export function createTape(opts = {}) {
     for (const id of globalVecs) due(id);
     for (let id = 0; id < nodes.length; id++) {
       const r = nodes[id];
-      if (!r.live || r.skip) continue;
+      if (!r || !r.live || r.skip) continue;
       // (the traffic and the crowd: a quarter of the samples, an eighth far off; blended across the gap)
       // (what the run throws up - sprites, shards, the parts of a unit - every other sample; a piece of
       // a building and the kaiju itself, every one)
@@ -428,7 +431,8 @@ export function createTape(opts = {}) {
       r.fresh = false;
       if (nodeCheck(r, id)) r.hot = 40;
       else if (r.hot > 0) r.hot--;
-      if (r.look >= 0 && (r.hot > 0 || r.dyn)) {
+      // (a piece of a building that lies still looks as it did: now and then is enough. There are hundreds)
+      if (r.look >= 0 && (r.hot > 0 || (r.dyn && (full || !r.o.userData?.carve || ((id + sampleNo) & 15) === 0)))) {
         const o = r.o;
         // (new geometry, material or carve uniforms on a pooled mesh: track them from now)
         if (o.geometry && r.dyn && !arrayOf.has(o.geometry)) regGeometry(o.geometry);
@@ -437,7 +441,7 @@ export function createTape(opts = {}) {
         if (o.isInstancedMesh && !arrayOf.has(o.instanceMatrix)) regAttr(o.instanceMatrix, true);
         if (o.isFxMesh && o.fx && !looks.has(o.fx)) { regFx(o); _dep(r, looks.get(o.fx)); for (const a of fxArrays.get(o.fx) || []) _depA(r, a); }
         for (const d of r.deps) due(d);
-        if (r.arrs) for (const a of r.arrs) if (arrays[a].stamp !== stamp) { arrays[a].stamp = stamp; dueA.push(a); }
+        if (r.arrs) for (const a of r.arrs) if (arrays[a] && arrays[a].stamp !== stamp) { arrays[a].stamp = stamp; dueA.push(a); }
       }
     }
     // looks and other number channels: the ones in use
@@ -445,7 +449,7 @@ export function createTape(opts = {}) {
     // arrays: the ones whose version moved, the effect cards in use, the game's own; as runs of changes
     for (let id = 0; id < arrays.length; id++) {
       const A = arrays[id];
-      if (A.due) continue;   // (an effect card's: only while its sprite is in the scene, below)
+      if (!A || A.due) continue;   // (an effect card's: only while its sprite is in the scene, below)
       // (one that changes every sample and is not blended (colours, masks): every other sample)
       if (!full && !A.interp && (A.streak || 0) > 8 && ((id + sampleNo) & 1)) continue;
       if (A.ver) { const v = A.ver(); if (v === A.v) { A.streak = 0; continue; } A.v = v; }
@@ -461,7 +465,7 @@ export function createTape(opts = {}) {
     let sh = A.sh;
     if (sh.length !== cur.length) {
       // (it grew or shrank: diff the common part, the rest as one run from zeros)
-      const n = Math.max(sh.length, cur.length), s2 = new Float32Array(n); s2.set(sh.subarray(0, Math.min(sh.length, n)));
+      const n = Math.max(sh.length, cur.length), s2 = new cur.constructor(n); s2.set(sh.subarray(0, Math.min(sh.length, n)));
       A.sh = sh = s2;
     }
     const n = Math.min(sh.length, cur.length);
@@ -494,6 +498,64 @@ export function createTape(opts = {}) {
     I.n = 0; F.n = 0; structural = 0;
     // over budget: the oldest seconds go (rewinding stops there)
     while (bytes > budget && ticks.length - first > rate * 20) { const o = ticks[first]; bytes -= o.I.byteLength + o.F.byteLength + 64; ticks[first] = null; first++; }
+    if (first - purgedAt > rate * 10) { purgedAt = first; purge(); }
+  }
+  // What only the seconds that have gone made use of goes with them. (It was kept to the end of the run: every piece of
+  // every building ever hit, its mesh, its mask and a copy of it. Some 700 buildings on, the page died of it.)
+  // Kept: what is in the scene, what any op still on the tape names, and what those look like, now or then.
+  let purgedAt = 0, startArrays = 0, startNodes = 0;
+  function purge() {
+    const uN = new Uint8Array(nodes.length), uV = new Uint8Array(vecs.length), uA = new Uint8Array(arrays.length), uR = new Uint8Array(refs.length + 64);
+    for (let k = first; k < ticks.length; k++) {
+      const Ia = ticks[k].I, Fa = ticks[k].F;
+      for (let i = 0, f = 0; i < Ia.length; i += 4) {
+        const type = Ia[i], id = Ia[i + 1], a = Ia[i + 2];
+        if (type === OP_NODE) { uN[id] = 1; f += NODE_PAY * 2; }
+        else if (type === OP_VEC) { uV[id] = 1; const n = vecs[id]?.refs || 0; for (let e = 0; e < n; e++) { uR[Fa[f + e]] = 1; uR[Fa[f + a + e]] = 1; } f += a * 2; }
+        else if (type === OP_ARR) { uA[id] = 1; for (let s = 0; s < a; s++) f += 2 + Fa[f + 1] * 2; }
+        else { uN[id] = 1; uN[a] = 1; }
+      }
+    }
+    const objs = new Set();   // geometries, materials, attributes, textures and uniform sets still wanted
+    const keepNode = (o) => {
+      const id = o.__kcid, r = id !== undefined ? nodes[id] : null;
+      if (r && r.o === o) uN[id] = 1;
+      if (o.geometry) objs.add(o.geometry);
+      if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) objs.add(m);
+      if (o.instanceMatrix) objs.add(o.instanceMatrix); if (o.instanceColor) objs.add(o.instanceColor);
+      if (o.userData?.carve) objs.add(o.userData.carve);
+      if (o.fx) objs.add(o.fx);
+    };
+    // (a subtree goes and comes as one: its parts are kept with it)
+    for (let id = 0; id < nodes.length; id++) { const r = nodes[id]; if (r && (uN[id] || r.live || id < startNodes)) { uN[id] = 1; if (r.live) keepNode(r.o); else r.o.traverse(keepNode); } }
+    for (let id = 0; id < nodes.length; id++) {
+      const r = nodes[id];
+      if (!r) continue;
+      if (!uN[id]) { delete r.o.__kcid; nodes[id] = null; continue; }
+      if (r.deps) for (const d of r.deps) uV[d] = 1;
+      if (r.arrs) for (const a of r.arrs) uA[a] = 1;
+    }
+    for (const id of globalVecs) uV[id] = 1;
+    for (const [mx, rec] of mixers) { if (!rec) continue; const root = mx.getRoot(); if (uV[rec.vec] || (root && inScene(root))) uV[rec.vec] = 1; else mixers.delete(mx); }
+    for (const [o, id] of looks) if (objs.has(o)) uV[id] = 1;
+    for (let id = 0; id < vecs.length; id++) { const v = vecs[id]; if (v && uV[id]) for (let e = 0; e < (v.refs || 0); e++) uR[v.sh[e]] = 1; }
+    for (let i = 1; i < refs.length; i++) { const o = refs[i]; if (!o) continue; if (uR[i]) objs.add(o); else if (!objs.has(o)) { refs[i] = null; refId.delete(o); } }
+    // (what those hold in turn: a geometry its arrays, a material or a set of uniforms its mask)
+    for (const o of [...objs]) {
+      if (o.isBufferGeometry) { if (o.index) objs.add(o.index); for (const k in o.attributes) objs.add(o.attributes[k]); }
+      const U = o.isMaterial ? o.uniforms : o.uCarveMask ? o : null;
+      if (U) for (const k in U) if (U[k]?.value?.isTexture) objs.add(U[k].value);
+    }
+    for (const [o, id] of looks) if (!uV[id] && !objs.has(o)) { looks.delete(o); fxArrays.delete(o); }
+    for (const id of looks.values()) uV[id] = 1;
+    for (let id = 0; id < vecs.length; id++) if (!uV[id]) vecs[id] = null;
+    for (const [o, id] of arrayOf) {
+      if (id >= 0 ? id < startArrays || uA[id] || objs.has(o) || arrays[id]?.due || arrays[id]?.own : objs.has(o)) continue;
+      arrayOf.delete(o);
+      if (id >= 0) arrays[id] = null;
+    }
+    for (let id = startArrays; id < arrays.length; id++) if (arrays[id]?.due && !uA[id]) arrays[id] = null;
+    for (const [o, id] of arrayOf) if (id >= 0 && !arrays[id]) arrayOf.delete(o);
   }
 
   function clear() {
@@ -502,7 +564,7 @@ export function createTape(opts = {}) {
     if (AM.update === hookMixer) AM.update = _mixUpdate;
     mixers.clear(); fxArrays.clear();
     recording = false;
-    for (const r of nodes) { delete r.o.__kcid; }
+    for (const r of nodes) if (r) delete r.o.__kcid;
     nodes.length = 0; arrays.length = 0; vecs.length = 0; globalVecs.length = 0; refs.length = 1; refId.clear(); arrayOf.clear(); looks.clear();
     ticks.length = 0; first = 0; bytes = 0; cursor = 0; blended = -1; I.n = 0; F.n = 0;
   }
@@ -654,10 +716,11 @@ export function createTape(opts = {}) {
     held() {
       const seen = new Set(), by = {}; let shadow = 0;
       const add = (k, a) => { if (a && a.buffer && !seen.has(a.buffer)) { seen.add(a.buffer); by[k] = (by[k] || 0) + a.buffer.byteLength / 1e6; } };
-      for (const A of arrays) { shadow += A.sh.byteLength / 1e6; add('arrays', A.get()); }
+      for (const A of arrays) if (A) { shadow += A.sh.byteLength / 1e6; add('arrays', A.get()); }
       const geo = (k, g) => { if (!g) return; add(k + '.index', g.index?.array); for (const n in g.attributes) add(k + '.verts', g.attributes[n].array || g.attributes[n].data?.array); };
-      for (const r of nodes) { geo(r.live ? 'live' : 'gone', r.o.geometry); add(r.live ? 'live.im' : 'gone.im', r.o.instanceMatrix?.array); }
+      for (const r of nodes) if (r) { geo(r.live ? 'live' : 'gone', r.o.geometry); add(r.live ? 'live.im' : 'gone.im', r.o.instanceMatrix?.array); }
       for (const o of refs) if (o?.isBufferGeometry) geo('refs', o); else if (o?.isTexture) add('refs.tex', o.image?.data);
+      by.kept = nodes.reduce((n, r) => n + !!r, 0) + arrays.reduce((n, a) => n + !!a, 0);
       by.shadow = shadow; by.refs = refs.length; by.nodes = nodes.length; by.arraysN = arrays.length;
       for (const k in by) by[k] = Math.round(by[k]);
       return by;
@@ -686,7 +749,7 @@ export function createTape(opts = {}) {
       if (arrayOf.has(holder)) return arrayOf.get(holder);
       const a = get(); if (!a) return -1;
       const id = arrays.length;
-      arrays.push({ get, ver: null, v: 0, sh: Float32Array.from(a), interp, onApply });
+      arrays.push({ get, ver: null, v: 0, sh: a.slice(), interp, onApply, own: true });
       arrayOf.set(holder, id);
       return id;
     },

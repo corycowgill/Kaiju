@@ -480,18 +480,58 @@ export function groupsOf(S, cells, most) {
   }
   return done;
 }
+/** Cells broken into about `parts` shards: every cell goes to the nearest of a few points strewn among them, each with a
+ *  reach of its own along each axis and a little chance, so no break is a flat cut and no two shards are alike. Each
+ *  comes back connected (so there may be a few more, some of them crumbs). */
+export function shardsOf(S, cells, parts, rnd = Math.random) {
+  if (parts < 2 || cells.length < 4) return _connected(S, cells);
+  const { nx, nz, sx, sy, sz } = S, L = nx * nz, unit = Math.cbrt(sx * sy * sz), seeds = [];
+  const at = (i) => [(i % nx) * sx, ((i / L) | 0) * sy, (((i / nx) | 0) % nz) * sz];
+  // (each point the furthest from the others of a few picked blind: spread out, but not evenly)
+  for (let k = 0; k < parts; k++) {
+    let best = null, bd = -1;
+    for (let t = 0; t < (k ? 5 : 1); t++) {
+      const p = at(cells[Math.min(cells.length - 1, Math.floor(rnd() * cells.length))]);
+      let d = Infinity;
+      for (const s of seeds) d = Math.min(d, (p[0] - s[0]) ** 2 + (p[1] - s[1]) ** 2 + (p[2] - s[2]) ** 2);
+      if (d > bd) { bd = d; best = p; }
+    }
+    seeds.push([...best, 0.7 + rnd() * 0.8, 0.8 + rnd() * 0.9, 0.7 + rnd() * 0.8]);
+  }
+  const groups = seeds.map(() => []);
+  for (const i of cells) {
+    const x = (i % nx) * sx, y = ((i / L) | 0) * sy, z = (((i / nx) | 0) % nz) * sz;
+    // (the chance goes by blocks of two cells: by the cell it left a break peppered with crumbs)
+    const block = ((i % nx) >> 1) + 512 * ((((i / nx) | 0) % nz) >> 1) + 262144 * (((i / L) | 0) >> 1);
+    let best = 0, bd = Infinity;
+    for (let k = 0; k < seeds.length; k++) {
+      const s = seeds[k], d = Math.sqrt(((x - s[0]) * s[3]) ** 2 + ((y - s[1]) * s[4]) ** 2 + ((z - s[2]) * s[5]) ** 2) + _grain(block, k) * unit * 1.3;
+      if (d < bd) { bd = d; best = k; }
+    }
+    groups[best].push(i);
+  }
+  const out = [];
+  for (const g of groups) if (g.length) for (const c of _connected(S, g)) out.push(c);
+  return out;
+}
+/** A number in 0..1 that is always the same for block i and point k. */
+function _grain(i, k) { let h = Math.imul(i + 1, 374761393) ^ Math.imul(k + 7, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+let _seen = new Uint8Array(0);
 function _connected(S, cells) {
-  const { nx, nz, N } = S, L = nx * nz, left = new Set(cells), out = [];
+  const { nx, nz, N } = S, L = nx * nz, out = [];
+  if (_seen.length < N) _seen = new Uint8Array(N);
+  const left = _seen;   // (1: a cell of these not yet in a group; all 0 again at the end)
+  for (const i of cells) left[i] = 1;
   for (const s of cells) {
-    if (!left.has(s)) continue;
+    if (!left[s]) continue;
     const g = [], stack = [s];
-    left.delete(s);
+    left[s] = 0;
     while (stack.length) {
       const i = stack.pop();
       g.push(i);
       const ix = i % nx, iz = ((i / nx) | 0) % nz;
       const nb = [ix > 0 ? i - 1 : -1, ix < nx - 1 ? i + 1 : -1, iz > 0 ? i - nx : -1, iz < nz - 1 ? i + nx : -1, i - L, i + L];
-      for (const j of nb) if (j >= 0 && j < N && left.has(j)) { left.delete(j); stack.push(j); }
+      for (const j of nb) if (j >= 0 && j < N && left[j]) { left[j] = 0; stack.push(j); }
     }
     out.push(g);
   }
@@ -517,6 +557,29 @@ export function boxesOf(S, id, cells = null) {
     out.push([ix, iy, iz, x1, y1, z1]);
   }
   return out;
+}
+
+/** The same boxes for a loose piece's collider. A ragged piece of many cells is boxed on cells twice the size (each at
+ *  least half full): its outline is for the eye, and forty little boxes a piece were for nothing. */
+export function bodyBoxesOf(S, id, cells) {
+  const { nx, ny, nz } = S, L = nx * nz, big = cells.length > 40, step = big ? 2 : 1;
+  let x0 = 1e9, y0 = 1e9, z0 = 1e9, x1 = -1, y1 = -1, z1 = -1;
+  for (const i of cells) {
+    const x = ((i % nx) / step) | 0, z = ((((i / nx) | 0) % nz) / step) | 0, y = (((i / L) | 0) / step) | 0;
+    if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z;
+  }
+  const w = x1 - x0 + 1, h = y1 - y0 + 1, d = z1 - z0 + 1, n = new Uint8Array(w * h * d);
+  for (const i of cells) n[((i % nx) / step | 0) - x0 + w * (((((i / nx) | 0) % nz) / step | 0) - z0 + d * ((((i / L) | 0) / step | 0) - y0))]++;
+  const box = (most) => {
+    const T = { nx: w, ny: h, nz: d, N: w * h * d, id: new Uint8Array(w * h * d), solid: null }, on = [];
+    for (let k = 0; k < T.N; k++) if (n[k] >= most) { T.id[k] = 1; on.push(k); }
+    return boxesOf(T, 1, on);
+  };
+  // (six boxes will do for any of them: the largest)
+  const few = (list) => (list.length <= 6 ? list : list.sort((p, q) => (q[3] - q[0]) * (q[4] - q[1]) * (q[5] - q[2]) - (p[3] - p[0]) * (p[4] - p[1]) * (p[5] - p[2])).slice(0, 6));
+  let out = few(box(big ? 5 : 1));   // (more than half: two pieces that share a block do not both have it)
+  if (!out.length) out = few(box(1));
+  return out.map(([a, b, c, e, f, g]) => [(a + x0) * step, (b + y0) * step, (c + z0) * step, Math.min(nx, (e + x0) * step), Math.min(ny, (f + y0) * step), Math.min(nz, (g + z0) * step)]);
 }
 
 /** Where cells sit: { n, x, y, z (their centre of mass, the grid's coordinates), min: [x, y, z], max } . */

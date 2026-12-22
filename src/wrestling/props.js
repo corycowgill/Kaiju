@@ -236,7 +236,7 @@ export function createProps(ctx, W, hooks) {
     if (ctx.shake) ctx.shake(0.8, 0.5);
     const e = bus.ev(EV.PROP_LIFT);
     e.who = f.id; e.x = b.x; e.z = b.z; e.h = b.h;
-    e.kind = ch ? 'chunk' : b.isProp ? b.kind : 'building'; e.lm = b.landmarkId || '';
+    e.kind = ch ? 'chunk' : b.isProp ? b.kind : 'building'; e.lm = lm ? b.landmarkId || '' : ''; // (no name: the booth does not call it a landmark)
     bus.emit(EV.PROP_LIFT);
     const up = lm.toUpperCase();
     if (ch) hooks.callout(lm ? `A PIECE OF ${up}!` : 'TORE A CHUNK OUT OF IT!', lm ? 'TORN RIGHT OFF' : 'A PIECE OF A TOWER', lm ? 'landmark' : 'move', f.id);
@@ -244,7 +244,7 @@ export function createProps(ctx, W, hooks) {
     else hooks.callout(b.isProp ? 'PICKED IT UP!' : 'RIPPED OUT OF THE GROUND!', b.isProp ? (b.kind === 'semi' ? 'A TOUR SEMI' : 'A LIGHTING TOWER') : 'A WHOLE BUILDING', 'move', f.id);
     hooks.say(pick(ch ? LINES.tear : lm ? LINES.ripLm : LINES.rip).replace('{0}', f.name).replace('{1}', lm || 'that tower'), 'shock');
     hooks.pop(f.isPlayer ? 'pop' : 'gasp', ch || lm ? 1 : 0.9, b.x, b.z);
-    if (ch && f.isPlayer) ctx.addScore(lm ? 2500 : 1200); // (a whole building scores through the city's collapse)
+    if (ch && f.isPlayer) ctx.addScore(lm || b.landmarkId ? 2500 : 1200); // (a whole building scores through the city's collapse)
     return true;
   }
   /** Let go of it where it is (dropped, or the fall ended): it comes down in front and shatters. */

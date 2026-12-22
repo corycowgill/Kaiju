@@ -1150,3 +1150,32 @@ test('flying debris that is a single mesh is drawn on every frame, not the first
   for (let i = 0; i < 4; i++) assert.equal(drawn(), 1, 'frame ' + i);
   resetMoverBatches();
 });
+
+test('memorials that are never called out are real places in the cities, and the famous targets still are',async()=>{
+  const fs=await import('node:fs');
+  const {QUIET_PLACES,isQuietPlace}=await import('../src/quietPlaces.js');
+  const places=new Map();
+  for(const city of ['chicago','dc','nyc','sf','seattle','tokyo']){
+    for(const l of JSON.parse(fs.readFileSync(new URL(`../assets/levels/${city}_layout.json`,import.meta.url))).landmarks)places.set(l.id,l.name);
+    const heroes=new URL(`../src/levels/${city}_heroes.js`,import.meta.url);
+    if(fs.existsSync(heroes))for(const m of fs.readFileSync(heroes,'utf8').matchAll(/"id": "([^"]+)", "name": "([^"]+)"/g))places.set(m[1],m[2]);
+  }
+  for(const id of QUIET_PLACES)assert.ok(places.has(id),`${id} is not a building in any city`);
+  for(const [id,name] of places)if(/holocaust|world trade center|war memorial|veterans memorial|world war/i.test(name))assert.ok(QUIET_PLACES.has(id),`${name} would get a banner`);
+  for(const id of ['lincoln_memorial','jefferson_memorial','washington_monument','willis_tower'])assert.equal(isQuietPlace({landmarkId:id}),false);
+  assert.equal(isQuietPlace(null),false);
+});
+
+test('a building stands more plain blows the taller it is, and working on one pays more each time',async()=>{
+  const {blowsFor,createBashes}=await import('../src/buildingBash.js');
+  let last=0;for(const h of [2.5,6,10,20,45,66,90]){const n=blowsFor(h);assert.ok(n>last,`${h} u: ${n}`);last=n;}
+  assert.ok(blowsFor(6)>=2.9&&blowsFor(20)>=4.5&&blowsFor(200)===blowsFor(90)&&blowsFor(90)<=10);
+  assert.ok(blowsFor(20,1500)>blowsFor(20)&&blowsFor(20,1e6)<=blowsFor(20)*1.25+1e-9);
+  const bashes=createBashes(),b={maxHp:120,hp:120,destroyed:false},paid=[];
+  let crossed=0;
+  for(let i=0;i<5;i++){const before=b.hp;b.hp-=24;if(b.hp<=0)b.destroyed=true;const r=bashes.land(b,before,i);paid.push(r.pts);crossed+=r.crossed;assert.equal(r.n,i+1);assert.equal(r.fell,i===4);}
+  assert.ok(paid[1]>paid[0]&&paid[2]>paid[1]&&paid[3]>paid[2]&&paid[4]>0,paid.join());
+  assert.equal(crossed,3); // cracked, breaking up, about to go
+  assert.equal(bashes.land(b,0,5),null,'nothing for beating rubble');
+  const c={maxHp:120,hp:60};assert.equal(bashes.land(c,120,0).n,1);c.hp=50;assert.equal(bashes.land(c,60,0.02).n,1,'one blow in two parts is one');c.hp=40;assert.equal(bashes.land(c,50,60).n,1,'left alone, it starts again');
+});

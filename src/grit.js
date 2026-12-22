@@ -34,15 +34,85 @@ function _ensure(scene) {
   if (_im.parent !== scene) { _n = 0; _im.count = 0; scene.add(_im); }
 }
 
+// ---- What spills out of rooms torn open: paper, that comes fluttering down for seconds after, and small things off
+// desks and shelves. One more instanced mesh, boxes, on the same terms (emitGrit with o.bits throws them).
+const BITS = PMUL >= 1 ? 760 : PMUL >= 0.5 ? 260 : 0, _bitS = 14;   // (p 3, v 3, rot 3, spin 3, age, life; size apart)
+const _bit = new Float32Array(BITS * _bitS), _bitD = new Float32Array(BITS * 3), _bitP = new Uint8Array(BITS);
+const BIT_COL = [0x3a4a66, 0x22242a, 0x8c5a34, 0xb08a58, 0x9a9da2, 0xb5432e, 0x3f6d5c];
+let _bn = 0, _bover = 0, _bim = null;
+function _emitBits(scene, at, n, o) {
+  if (!BITS) return;
+  if (!_bim) {
+    _bim = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ color: 0xffffff }), BITS);
+    _bim.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(BITS * 3), 3);
+    _bim.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    _bim.count = 0; _bim.frustumCulled = false; _bim.matrixAutoUpdate = false; _bim.userData.grit = true;
+  }
+  if (_bim.parent !== scene) { _bn = 0; _bim.count = 0; scene.add(_bim); }
+  const sp = o.speed || [2, 8], spread = o.spread || 1, dx = o.dir ? o.dir.x : 0, dz = o.dir ? o.dir.z : 0;
+  for (let k = 0, m = Math.floor(n * PMUL + Math.random()); k < m; k++) {
+    let i;
+    if (_bn < BITS) i = _bn++; else { i = _bover; _bover = (_bover + 1) % BITS; }
+    const b = i * _bitS, paper = o.paper || Math.random() < 0.72, v = sp[0] + Math.random() * (sp[1] - sp[0]), a = Math.random() * 6.2832, r = spread * Math.random();
+    _bit[b] = at.x + Math.cos(a) * r + dx * 0.5; _bit[b + 1] = at.y + (Math.random() - 0.5) * spread * 1.6; _bit[b + 2] = at.z + Math.sin(a) * r + dz * 0.5;
+    _bit[b + 3] = dx * v + Math.cos(a) * v * 0.45; _bit[b + 4] = 1 + Math.random() * 5; _bit[b + 5] = dz * v + Math.sin(a) * v * 0.45;
+    for (let q = 6; q < 9; q++) _bit[b + q] = Math.random() * 6.28;
+    for (let q = 9; q < 12; q++) _bit[b + q] = (Math.random() - 0.5) * (paper ? 9 : 12);
+    _bit[b + 12] = 0; _bit[b + 13] = paper ? 6 + Math.random() * 5 + Math.min(16, Math.max(0, at.y) / 2.4) : // (time to come down from where it was)
+      4 + Math.random() * 3;
+    _bitP[i] = paper ? 1 : 0;
+    const s = 0.12 + Math.random() * 0.2;
+    if (paper) { _bitD[i * 3] = 0.13; _bitD[i * 3 + 1] = 0.006; _bitD[i * 3 + 2] = 0.18; } else { _bitD[i * 3] = s; _bitD[i * 3 + 1] = s * (0.3 + Math.random() * 0.9); _bitD[i * 3 + 2] = s * (0.6 + Math.random() * 0.7); }
+    _col.set(paper ? 0xf2f0e8 : BIT_COL[Math.floor(Math.random() * BIT_COL.length)]);
+    _col.toArray(_bim.instanceColor.array, i * 3);
+  }
+  _bim.instanceColor.needsUpdate = true;
+}
+function _tickBits(dt) {
+  if (!_bim) return;
+  if (!_bn) { _bim.count = 0; return; }
+  const m = _bim.instanceMatrix.array, c = _bim.instanceColor.array;
+  for (let i = 0; i < _bn;) {
+    const b = i * _bitS;
+    if ((_bit[b + 12] += dt) >= _bit[b + 13]) {
+      const j = --_bn;
+      if (i !== j) { _bit.copyWithin(b, j * _bitS, (j + 1) * _bitS); _bitD.copyWithin(i * 3, j * 3, j * 3 + 3); c.copyWithin(i * 3, j * 3, j * 3 + 3); _bitP[i] = _bitP[j]; }
+      if (_bover > _bn) _bover = 0;
+      continue;
+    }
+    const paper = _bitP[i] === 1, floor = paper ? 0.05 : _bitD[i * 3 + 1] * 0.5;
+    if (_bit[b + 1] > floor) {
+      if (paper) {   // (the air has it: it loses its throw at once, and slides from side to side as it sinks)
+        const k = Math.exp(-2.2 * dt), t = _bit[b + 12] * 2.6 + i;
+        _bit[b + 3] *= k; _bit[b + 5] *= k; _bit[b + 4] += (-2.6 - _bit[b + 4]) * Math.min(1, dt * 1.8);
+        _bit[b] += Math.sin(t) * 1.3 * dt; _bit[b + 2] += Math.cos(t * 0.83) * 1.3 * dt;
+      } else _bit[b + 4] -= 28 * dt;
+      for (let q = 0; q < 3; q++) { _bit[b + q] += _bit[b + 3 + q] * dt; _bit[b + 6 + q] += _bit[b + 9 + q] * dt * (paper ? 0.45 : 1); }
+      if (_bit[b + 1] <= floor) {
+        if (!paper && _bit[b + 4] < -4) { _bit[b + 1] = floor + 0.001; _bit[b + 4] *= -0.28; _bit[b + 3] *= 0.5; _bit[b + 5] *= 0.5; }
+        else { _bit[b + 1] = floor; _bit[b + 6] = _bit[b + 8] = 0; }   // (down, flat)
+      }
+    }
+    const s = Math.min(1, (_bit[b + 13] - _bit[b + 12]) / 0.5);
+    _Q.setFromEuler(_E.set(_bit[b + 6], _bit[b + 7], _bit[b + 8]));
+    _M.compose(_P.set(_bit[b], _bit[b + 1], _bit[b + 2]), _Q, _S.set(_bitD[i * 3] * s, _bitD[i * 3 + 1] * s, _bitD[i * 3 + 2] * s));
+    _M.toArray(m, i * 16);
+    i++;
+  }
+  _bim.count = _bn;
+  _bim.instanceMatrix.needsUpdate = true; _bim.instanceColor.needsUpdate = true;
+}
+
 /** n shards at `at` (spread: how far round it they start). o: { speed: [min, max] outward,
  *  up: [min, max], dir: { x, z } bias (unit), size: [min, max] u, color: a THREE.Color or
- *  0xRRGGBB (stone), life: s }. Scaled by the quality tier. */
+ *  0xRRGGBB (stone), life: s; bits: true: paper and small things out of a room instead }. Scaled by the quality tier. */
 let _rec = null;
 /** Kaiju Cam: fn(at, n, o) hears every throw (the replay throws them again) */
 export function setGritRecorder(fn) { _rec = fn || null; }
 export function emitGrit(scene, at, n, o = {}) {
   if (!scene || n <= 0) return;
   if (_rec) _rec(at, n, o);
+  if (o.bits) { _emitBits(scene, at, n, o); return; }
   _ensure(scene);
   n = Math.max(1, Math.round(n * Math.max(0.25, PMUL)));
   const sp = o.speed || [1, 5], up = o.up || [0, 4], sz = o.size || [0.1, 0.3], spread = o.spread || 0, life = o.life || 2.2;
@@ -69,6 +139,7 @@ export function emitGrit(scene, at, n, o = {}) {
 export function tickGrit(now) {
   const dt = _lastNow === null ? 0 : Math.min(0.05, Math.max(0, now - _lastNow));
   _lastNow = now;
+  _tickBits(dt);
   if (!_im || !_n) { if (_im) _im.count = 0; return; }
   const m = _im.instanceMatrix.array, c = _im.instanceColor.array;
   let i = 0;
@@ -110,7 +181,7 @@ export function tickGrit(now) {
 }
 
 /** Drop every shard (a new city). */
-export function resetGrit() { _n = 0; _over = 0; _lastNow = null; if (_im) _im.count = 0; }
+export function resetGrit() { _n = 0; _over = 0; _lastNow = null; if (_im) _im.count = 0; _bn = 0; _bover = 0; if (_bim) _bim.count = 0; }
 
 /** For the loading screen's warm frame: the grit mesh with one shard on `stage`; returns how to take it off. */
 export function stageGrit(stage) {
