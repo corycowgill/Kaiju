@@ -1,0 +1,730 @@
+// Kaiju Cam's tape: a reversible record of everything a Havoc run draws, so the run can be
+// played back afterwards in the very scene it was played in, from any camera, forwards,
+// backwards and in slow motion, with no second simulation (Rapier's contacts and the
+// game's dice would never fall the same way twice).
+//
+// Twenty times a second the tape notes what changed since the last sample, each change as
+// its value before and after:
+//  - nodes: an object's local matrix (or world matrix, for the ones the game places by
+//    hand), whether it is visible, an instanced mesh's count; and every node the run adds
+//    to the scene or takes out of it, with its parent and place;
+//  - arrays: instanced matrices and colours (the city's buildings, rubble, scorch marks...),
+//    the index and vertex arrays of the meshes made during the run, a structure's cell mask,
+//    an effect card's data: only the runs of numbers that changed;
+//  - looks: which geometry, material and instance buffer a pooled mesh uses, a material's
+//    opacity and colours and its numeric uniforms, a light's strength and colour, an effect
+//    sprite's numbers;
+//  - channels: whatever else the game hands it (getters and setters of plain numbers).
+// Played forwards a sample applies its "after" values, backwards its "before" ones, so the
+// scene can be wound back to the start of the run and forward again to any moment, and in
+// between two samples the matrices are blended so slow motion stays smooth.
+//
+// Memory: about 10-40 MB a minute in a rampage. Past the budget the oldest seconds are let
+// go (the replay then starts later in the run).
+
+import * as THREE from 'three';
+
+const OP_NODE = 1, OP_ADD = 2, OP_REM = 3, OP_ARR = 4, OP_VEC = 5;
+const NODE_LEN = 18;               // the comparison: position, rotation, scale (or a matrix 16), visible, instance count
+const NODE_PAY = 12;               // what is kept: position 3, rotation 4, scale 3, visible, instance count
+const FAR2 = 260 * 260;            // a top-level node further than this from the kaiju is sampled a quarter as often
+const FORM_LOCAL = 0, FORM_WORLD = 1;
+
+class Grow {
+  constructor(T, n) { this.T = T; this.a = new T(n); this.n = 0; }
+  room(k) { if (this.n + k > this.a.length) { let m = this.a.length * 2; while (m < this.n + k) m *= 2; const b = new this.T(m); b.set(this.a.subarray(0, this.n)); this.a = b; } }
+  push(v) { if (this.n >= this.a.length) this.room(1); this.a[this.n++] = v; }
+  take() { return this.a.slice(0, this.n); }
+}
+
+const _m = new THREE.Matrix4(), _p = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3();
+const _row = new Float32Array(NODE_LEN), _row2 = new Float32Array(NODE_PAY), _trs = new Float32Array(NODE_PAY);
+const _qa = new THREE.Quaternion(), _qb = new THREE.Quaternion();
+
+/**
+ * opts: { rate (samples / s, 20), budget (bytes, 220 MB), excluded(node) -> true for nodes
+ *   the game redraws from other state every frame (batched cars, culled rubble) }
+ */
+export function createTape(opts = {}) {
+  const rate = opts.rate || 20, budget = opts.budget || 220e6;
+  const excludedFn = opts.excluded || (() => false);
+  const keepBones = opts.keepBones || (() => false);
+  const focus = opts.focus || (() => null);           // () -> {x, z}: the kaiju (near it everything is sampled every time)   // (root) -> true: record this skeleton bone by bone (the player's kaiju)
+  let scene = null, recording = false;
+
+  // ---- what is tracked
+  const nodes = [];      // id -> { o, sh: Float32Array(NODE_LEN), form, live, hot, dyn, look }
+  const arrays = [];     // id -> { get(): TypedArray|null, ver(): number, sh: Float32Array, onApply(), interp }
+  const arrayOf = new Map();   // a typed-array holder (attribute / texture / fx / custom) -> array id
+  const vecs = [];       // id -> { size, get(out), set(v), sh: Float32Array }
+  const refs = [null];   // id -> object (geometries, materials, attributes, textures), 0 = null
+  const refId = new Map();
+  const ref = (o) => { if (!o) return 0; let i = refId.get(o); if (i === undefined) { i = refs.length; refs.push(o); refId.set(o, i); } return i; };
+  const looks = new Map();  // material / carve-uniform holder / fx -> vec id
+
+  // ---- the record
+  const ticks = [];      // { t, I: Int32Array, F: Float32Array }
+  let first = 0;         // the oldest tick still held
+  let bytes = 0, nextT = 0, lastT = 0;
+  const I = new Grow(Int32Array, 4096), F = new Grow(Float32Array, 65536);
+  let structural = 0;    // ops already in I (adds / removes) this tick
+
+  // ---- playback state
+  let cursor = 0;        // ticks applied (state = after tick cursor-1)
+  let blended = -1;      // a tick whose blend is in the scene (undo before moving)
+
+  // ================================================================== registering
+  function regNode(o, dyn) {
+    if (o.__kcid !== undefined) { const r = nodes[o.__kcid]; if (r && r.o === o) return r; }
+    if (excludedFn(o)) { o.__kcx = true; return null; }
+    const r = { o, sh: new Float32Array(NODE_LEN), trs: new Float32Array(NODE_PAY), auto: o.matrixAutoUpdate, form: FORM_LOCAL, live: true, hot: 0, dyn, look: -1, deps: null, skip: false };
+    r.form = !o.matrixAutoUpdate && o.matrixWorldAutoUpdate === false ? FORM_WORLD : FORM_LOCAL;
+    o.__kcid = nodes.length; nodes.push(r);
+    readNode(r, r.sh); readTRS(r, r.trs);
+    _label = (o.name || o.type) + '#' + o.__kcid;
+    if (dyn || o.isLight || o.isFxMesh) regLook(r);
+    if (o.isInstancedMesh) { regAttr(o.instanceMatrix, true); if (o.instanceColor) regAttr(o.instanceColor, false); }
+    return r;
+  }
+  function regTree(o, dyn) {
+    if (o.__kcx || excludedFn(o)) { o.__kcx = true; return; }
+    const r = regNode(o, dyn);
+    if (r) r.live = true;
+    for (const c of o.children) regTree(c, dyn);
+  }
+  function setLive(o, live) {
+    if (o.__kcx) return;
+    const r = o.__kcid !== undefined ? nodes[o.__kcid] : null;
+    if (r && r.o === o) { r.live = live; if (live) r.hot = 40; }
+    for (const c of o.children) setLive(c, live);
+  }
+  /** An attribute / typed array to diff by version */
+  let _label = '';
+  function regAttr(attr, interp) {
+    if (!attr || !attr.array || arrayOf.has(attr)) return;
+    const id = arrays.length;
+    arrays.push({ label: _label + (attr.isInstancedBufferAttribute ? ':inst' : ':attr') + attr.array.length,
+      get: () => attr.array, ver: () => attr.version, v: attr.version, sh: Float32Array.from(attr.array), interp: !!interp,
+      onApply: () => { attr.clearUpdateRanges?.(); attr.needsUpdate = true; },
+    });
+    arrayOf.set(attr, id);
+  }
+  function regTexture(tex) {
+    if (!tex || !tex.isDataTexture || !tex.image?.data || arrayOf.has(tex)) return;
+    const id = arrays.length;
+    arrays.push({ get: () => tex.image.data, ver: () => tex.version, v: tex.version, sh: Float32Array.from(tex.image.data), interp: false, onApply: () => { tex.needsUpdate = true; } });
+    arrayOf.set(tex, id);
+  }
+  // A geometry made during the run: its index (pooled pieces reuse theirs for the next piece)
+  // and its small vertex arrays (an effect's ribbon). A big vertex array (a baked wreck, a
+  // building's rooms) is made once and never changed: no copy of it is kept.
+  function regGeometry(g) {
+    if (!g || arrayOf.has(g)) return;
+    arrayOf.set(g, -1);
+    if (g.index) regAttr(g.index, false);
+    for (const k in g.attributes) { const a = g.attributes[k]; if (a.isInterleavedBufferAttribute || !a.array || a.array.length > 6000) continue; regAttr(a, false); }
+  }
+  /** A plain-number channel: get(out) fills out (size numbers), set(v) puts them back */
+  function regVec(size, get, set) {
+    const id = vecs.length, sh = new Float32Array(size);
+    get(sh);
+    vecs.push({ size, get, set, sh });
+    return id;
+  }
+
+  // What a mesh / light / sprite looks like: [geometry, material, instance buffer, draw range,
+  // light numbers]; its material's numbers and an effect card's are channels of their own
+  function regLook(r) {
+    const o = r.o;
+    const size = 8;
+    r.look = regVec(size, (out) => {
+      out[0] = ref(o.geometry || null); out[1] = ref(Array.isArray(o.material) ? null : o.material || null);
+      out[2] = o.isInstancedMesh ? ref(o.instanceMatrix) : 0;
+      const dr = o.geometry?.drawRange; out[3] = dr ? dr.start : 0; out[4] = dr ? (dr.count === Infinity ? -1 : dr.count) : 0;
+      if (o.isLight) { out[5] = o.intensity; out[6] = o.color ? o.color.getHex() : 0; out[7] = o.distance || 0; }
+      else { out[5] = o.castShadow ? 1 : 0; out[6] = 0; out[7] = 0; }
+    }, (v) => {
+      if (o.isMesh || o.isPoints || o.isLine) {
+        const g = refs[v[0]], m = refs[v[1]];
+        if (g && o.geometry !== g) o.geometry = g;
+        if (m && o.material !== m) o.material = m;
+        if (o.isInstancedMesh && v[2]) { const a = refs[v[2]]; if (a && o.instanceMatrix !== a) o.instanceMatrix = a; }
+        if (o.geometry?.drawRange) { o.geometry.drawRange.start = v[3]; o.geometry.drawRange.count = v[4] < 0 ? Infinity : v[4]; }
+        if (!o.isLight) o.castShadow = v[5] > 0.5;
+      }
+      if (o.isLight) { o.intensity = v[5]; o.color?.setHex(v[6]); if ('distance' in o) o.distance = v[7]; }
+    });
+    r.deps = [r.look];
+    seeLook(o, r);
+  }
+  // The things a look points at get channels of their own when first seen
+  function seeLook(o, r) {
+    if (o.geometry && r.dyn) regGeometry(o.geometry);
+    const ms = Array.isArray(o.material) ? o.material : (o.material ? [o.material] : []);
+    for (const m of ms) { regMaterial(m); _dep(r, looks.get(m)); }
+    if (o.userData?.carve) { regCarve(o.userData.carve); _dep(r, looks.get(o.userData.carve)); }
+    if (o.isFxMesh && o.fx) { regFx(o); _dep(r, looks.get(o.fx)); for (const a of fxArrays.get(o.fx) || []) _depA(r, a); }
+    if (o.isInstancedMesh) { regAttr(o.instanceMatrix, true); if (o.instanceColor) regAttr(o.instanceColor, false); }
+  }
+  const fxArrays = new Map();
+  function _dep(r, id) { if (id !== undefined && id >= 0 && !r.deps.includes(id)) r.deps.push(id); }
+  function _depA(r, id) { (r.arrs || (r.arrs = [])).includes(id) || r.arrs.push(id); }
+  function regMaterial(m) {
+    if (!m || looks.has(m)) return;
+    // the numbers a material animates: opacity, colours, emissive, and its numeric uniforms
+    const U = m.uniforms ? Object.entries(m.uniforms).filter(([, u]) => u && _numLen(u.value) > 0) : [];
+    let size = 8; for (const [, u] of U) size += _numLen(u.value);
+    const id = regVec(size, (out) => {
+      out[0] = m.opacity; out[1] = m.visible ? 1 : 0;
+      out[2] = m.color ? m.color.r : 0; out[3] = m.color ? m.color.g : 0; out[4] = m.color ? m.color.b : 0;
+      out[5] = m.emissive ? m.emissive.r : 0; out[6] = m.emissive ? m.emissive.g : 0; out[7] = m.emissiveIntensity ?? 0;
+      let k = 8; for (const [, u] of U) k = _numGet(u.value, out, k);
+    }, (v) => {
+      m.opacity = v[0]; m.visible = v[1] > 0.5;
+      if (m.color) m.color.setRGB(v[2], v[3], v[4]);
+      if (m.emissive) { m.emissive.r = v[5]; m.emissive.g = v[6]; }
+      if (m.emissiveIntensity !== undefined) m.emissiveIntensity = v[7];
+      let k = 8; for (const [, u] of U) k = _uSet(u, v, k);
+    });
+    looks.set(m, id);
+    if (m.uniforms) for (const u of Object.values(m.uniforms)) if (u.value?.isDataTexture) regTexture(u.value);
+  }
+  function regCarve(U) {
+    if (looks.has(U)) return;
+    const keys = Object.keys(U).filter((k) => _numLen(U[k].value) > 0);
+    let size = 1; for (const k of keys) size += _numLen(U[k].value);
+    const id = regVec(size, (out) => {
+      out[0] = ref(U.uCarveMask?.value || null);
+      let i = 1; for (const k of keys) i = _numGet(U[k].value, out, i);
+    }, (v) => {
+      if (U.uCarveMask) U.uCarveMask.value = refs[v[0]] || null;
+      let i = 1; for (const k of keys) i = _uSet(U[k], v, i);
+    });
+    looks.set(U, id);
+    if (U.uCarveMask?.value) regTexture(U.uCarveMask.value);
+  }
+  function regFx(o) {
+    const fx = o.fx;
+    if (looks.has(fx)) return;
+    const keys = Object.keys(fx).filter((k) => typeof fx[k] === 'number');
+    const id = regVec(Math.max(1, keys.length), (out) => { for (let i = 0; i < keys.length; i++) out[i] = fx[keys[i]]; },
+      (v) => { for (let i = 0; i < keys.length; i++) fx[keys[i]] = v[i]; });
+    looks.set(fx, id);
+    for (const k of Object.keys(fx)) {
+      const a = fx[k];
+      if (ArrayBuffer.isView(a) && !arrayOf.has(a)) {
+        const aid = arrays.length;
+        arrays.push({ get: () => fx[k], ver: null, v: 0, sh: Float32Array.from(a), interp: false, onApply: () => {}, due: true });
+        arrayOf.set(a, aid);
+        (fxArrays.get(fx) || fxArrays.set(fx, []).get(fx)).push(aid);
+      }
+    }
+  }
+
+  // ================================================================== reading nodes
+  // What a node is compared by: its own position / rotation / scale when three composes its
+  // matrix, else the matrix the game set; with whether it shows and an instanced mesh's count
+  function readNode(r, out) {
+    const o = r.o;
+    if (r.auto) {
+      const p = o.position, q = o.quaternion, sc = o.scale;
+      out[0] = p.x; out[1] = p.y; out[2] = p.z; out[3] = q.x; out[4] = q.y; out[5] = q.z; out[6] = q.w; out[7] = sc.x; out[8] = sc.y; out[9] = sc.z;
+      for (let i = 10; i < 16; i++) out[i] = 0;
+    } else {
+      const e = (r.form === FORM_WORLD ? o.matrixWorld : o.matrix).elements;
+      for (let i = 0; i < 16; i++) out[i] = e[i];
+    }
+    out[16] = o.visible || o.userData?.kcSleep ? 1 : 0;
+    out[17] = o.isInstancedMesh ? o.count : 0;
+    return out;
+  }
+  // What is kept of it: position, rotation, scale, visible, count
+  function readTRS(r, out) {
+    const o = r.o;
+    if (r.auto) { const p = o.position, q = o.quaternion, sc = o.scale; out[0] = p.x; out[1] = p.y; out[2] = p.z; out[3] = q.x; out[4] = q.y; out[5] = q.z; out[6] = q.w; out[7] = sc.x; out[8] = sc.y; out[9] = sc.z; }
+    else { (r.form === FORM_WORLD ? o.matrixWorld : o.matrix).decompose(_p, _q, _s); out[0] = _p.x; out[1] = _p.y; out[2] = _p.z; out[3] = _q.x; out[4] = _q.y; out[5] = _q.z; out[6] = _q.w; out[7] = _s.x; out[8] = _s.y; out[9] = _s.z; }
+    out[10] = o.visible || o.userData?.kcSleep ? 1 : 0;
+    out[11] = o.isInstancedMesh ? o.count : 0;
+    return out;
+  }
+  function writeNode(r, v) {
+    const o = r.o;
+    if (r.form === FORM_WORLD || !o.matrixAutoUpdate) {
+      _p.set(v[0], v[1], v[2]); _q.set(v[3], v[4], v[5], v[6]); _s.set(v[7], v[8], v[9]);
+      if (r.form === FORM_WORLD) { o.matrixWorld.compose(_p, _q, _s); if (!o.matrixAutoUpdate) o.matrix.copy(o.matrixWorld); }
+      else { o.matrix.compose(_p, _q, _s); o.matrixWorldNeedsUpdate = true; }
+    } else {
+      o.position.set(v[0], v[1], v[2]); o.quaternion.set(v[3], v[4], v[5], v[6]); o.scale.set(v[7], v[8], v[9]);
+    }
+    o.visible = v[10] > 0.5;
+    if (o.isInstancedMesh) o.count = v[11];
+  }
+
+  // ================================================================== the hooks
+  const O3 = THREE.Object3D.prototype;
+  const _add = O3.add, _remove = O3.remove;
+  function inScene(o) { for (let p = o; p; p = p.parent) if (p === scene) return true; return false; }
+  function hookAdd(...objs) {
+    if (!recording || objs.length !== 1) return _add.apply(this, objs);
+    const c = objs[0];
+    if (!c || c === this || !c.isObject3D) return _add.call(this, c);
+    const tracked = inScene(this) && !this.__kcx;
+    _add.call(this, c);   // (three's add takes it off its old parent first: hookRemove logs that)
+    if (tracked && c.parent === this && !c.__kcx && !excludedFn(c)) {
+      regTree(c, true);
+      setLive(c, true);
+      const pr = regNode(this, false);
+      if (pr && c.__kcid !== undefined) { I.push(OP_ADD); I.push(c.__kcid); I.push(pr.o.__kcid); I.push(this.children.length - 1); structural++; }
+    }
+    return this;
+  }
+  function hookRemove(...objs) {
+    if (!recording || objs.length !== 1) return _remove.apply(this, objs);
+    const c = objs[0];
+    const idx = c ? this.children.indexOf(c) : -1;
+    if (idx >= 0 && c.__kcid !== undefined && !c.__kcx && this.__kcid !== undefined && inScene(this)) {
+      flushTree(c);
+      I.push(OP_REM); I.push(c.__kcid); I.push(this.__kcid); I.push(idx); structural++;
+      setLive(c, false);
+    }
+    return _remove.call(this, c);
+  }
+
+  // ================================================================== recording
+  /** Start recording the run in `scene` at run time t (seconds). */
+  function start(sc, t) {
+    clear();
+    scene = sc;
+    regTree(scene, false);
+    for (const r of nodes) { r.dyn = false; const g = r.o.geometry; if (g?.index && (r.o.isMesh && !r.o.isInstancedMesh)) regAttr(g.index, false); }
+    recording = true;
+    O3.add = hookAdd; O3.remove = hookRemove;
+    AM.update = hookMixer;
+    nextT = t; lastT = t;
+  }
+
+  // ---- animation players (the crowds, soldiers, mechs): their clips' times, not their bones
+  const AM = THREE.AnimationMixer.prototype, _mixUpdate = AM.update;
+  const mixers = new Map();   // mixer -> { vec, n }
+  function hookMixer(dt) {
+    if (recording && !mixers.has(this)) regMixer(this);
+    return _mixUpdate.call(this, dt);
+  }
+  function regMixer(mx) {
+    const root = mx.getRoot();
+    if (!root?.isObject3D || keepBones(root)) { mixers.set(mx, null); return; }
+    // its bones leave the node record: the clips pose them again on playback
+    root.traverse((o) => { if (o.isBone) { o.__kcx = true; const r = o.__kcid !== undefined ? nodes[o.__kcid] : null; if (r && r.o === o) r.skip = true; } });
+    const rec = { mx, n: -1, vec: -1 };
+    mixers.set(mx, rec);
+    mixRefresh(rec);
+  }
+  function mixRefresh(rec) {
+    const acts = rec.mx._actions;
+    if (acts.length === rec.n) return;
+    rec.n = acts.length;
+    const list = acts.slice();
+    rec.vec = regVec(list.length * 3, (out) => {
+      for (let i = 0; i < list.length; i++) { const a = list[i]; out[i * 3] = a.time; out[i * 3 + 1] = a.enabled && a.isRunning() ? a.getEffectiveWeight() : 0; out[i * 3 + 2] = a.timeScale; }
+    }, (v) => {
+      for (let i = 0; i < list.length; i++) { const a = list[i]; a.time = v[i * 3]; a.enabled = true; a.setEffectiveWeight(v[i * 3 + 1]); if (v[i * 3 + 1] > 0 && !a.isRunning()) a.play(); a.paused = true; }
+      rec.dirty = true;
+    });
+  }
+  function stop() {
+    if (O3.add === hookAdd) O3.add = _add;
+    if (O3.remove === hookRemove) O3.remove = _remove;
+    if (AM.update === hookMixer) AM.update = _mixUpdate;
+    // (a last sample of everything: the scene as the tape leaves it is its end)
+    sample(lastT + 1 / rate, true);
+    recording = false;
+    if (I.n) flushTick(lastT);
+    cursor = ticks.length;
+  }
+
+  let coldSlice = 0, stamp = 0, sampleNo = 0, spanOf = 1;
+  /** Note a node's change since its last record; true when it changed */
+  function nodeCheck(r, id) {
+    readNode(r, _row);
+    const sh = r.sh;
+    let changed = false;
+    for (let i = 0; i < NODE_LEN; i++) if (sh[i] !== _row[i]) { changed = true; break; }
+    if (!changed) return false;
+    readTRS(r, _trs);
+    I.push(OP_NODE); I.push(id); I.push(spanOf); I.push(0);
+    r.lastTick = ticks.length;
+    F.room(NODE_PAY * 2);
+    F.a.set(r.trs, F.n); F.n += NODE_PAY; F.a.set(_trs, F.n); F.n += NODE_PAY;
+    r.trs.set(_trs);
+    sh.set(_row);
+    return true;
+  }
+  /** A subtree about to leave the scene: what it did since the last sample is noted first
+   *  (wound back, it comes back as it was when it went, not as it is now) */
+  function flushTree(o) {
+    if (o.__kcx) return;
+    const id = o.__kcid, r = id !== undefined ? nodes[id] : null;
+    if (r && r.o === o && r.live && !r.skip) {
+      if (o.matrixAutoUpdate !== r.auto) { r.auto = o.matrixAutoUpdate; r.form = !r.auto && o.matrixWorldAutoUpdate === false ? FORM_WORLD : FORM_LOCAL; r.sh[0] = NaN; }
+      spanOf = 1; nodeCheck(r, id);
+      if (r.deps) for (const d of r.deps) vecCheck(d);
+    }
+    for (const c of o.children) flushTree(c);
+  }
+  function vecCheck(id) {
+    const v = vecs[id];
+    if (!v) return;
+    const cur = v.cur || (v.cur = new Float32Array(v.size));
+    v.get(cur);
+    let changed = false;
+    for (let i = 0; i < v.size; i++) if (v.sh[i] !== cur[i]) { changed = true; break; }
+    if (!changed) return;
+    I.push(OP_VEC); I.push(id); I.push(v.size); I.push(0);
+    F.room(v.size * 2); F.a.set(v.sh, F.n); F.n += v.size; F.a.set(cur, F.n); F.n += v.size;
+    v.sh.set(cur);
+  }
+  const dueV = [], dueA = [], globalVecs = [];
+  function due(id) { const v = vecs[id]; if (v && v.stamp !== stamp) { v.stamp = stamp; dueV.push(id); } }
+  /** Once a frame while recording, after the frame's simulation: takes a sample when it is due */
+  function sample(t, full = false) {
+    if (!recording) return false;
+    if (t < nextT && !full) return false;
+    nextT = Math.max(nextT + 1 / rate, t + 0.5 / rate);
+    lastT = t;
+    // nodes: the hot ones (changed lately) every sample, the rest a quarter at a time
+    coldSlice = (coldSlice + 1) & 3;
+    stamp++;
+    dueV.length = 0; dueA.length = 0;
+    sampleNo++;
+    const fc = focus();
+    const isFar = (o) => { if (!fc || o.parent !== scene) return false; const x = (o.matrixAutoUpdate ? o.position.x : o.matrix.elements[12]) - fc.x, z = (o.matrixAutoUpdate ? o.position.z : o.matrix.elements[14]) - fc.z; return x * x + z * z > FAR2; };
+    for (const rec of mixers.values()) {
+      if (!rec) continue;
+      const root = rec.mx.getRoot();
+      if (!root?.parent) continue;
+      if (!full && isFar(root) && ((rec.vec & 3) !== coldSlice)) continue;
+      mixRefresh(rec); due(rec.vec);
+    }
+    for (const id of globalVecs) due(id);
+    for (let id = 0; id < nodes.length; id++) {
+      const r = nodes[id];
+      if (!r.live || r.skip) continue;
+      // (the traffic and the crowd: a quarter of the samples, an eighth far off; blended across the gap)
+      const minor = r.o.userData?.kcMinor;
+      if (!full) {
+        if (minor) { if (isFar(r.o) ? ((id + sampleNo) & 7) : ((id + sampleNo) & 3)) continue; }
+        else if ((id & 3) !== coldSlice && (r.hot <= 0 || isFar(r.o))) continue;
+      }
+      spanOf = minor ? Math.min(8, Math.max(1, ticks.length - (r.lastTick ?? ticks.length - 1))) : 1;
+      if (r.o.matrixAutoUpdate !== r.auto) {   // (it went from placed by three to placed by hand, or back)
+        r.auto = r.o.matrixAutoUpdate; r.form = !r.auto && r.o.matrixWorldAutoUpdate === false ? FORM_WORLD : FORM_LOCAL; r.sh[0] = NaN;
+      }
+      if (nodeCheck(r, id)) r.hot = 40;
+      else if (r.hot > 0) r.hot--;
+      if (r.look >= 0 && (r.hot > 0 || r.dyn)) {
+        const o = r.o;
+        // (new geometry, material or carve uniforms on a pooled mesh: track them from now)
+        if (o.geometry && r.dyn && !arrayOf.has(o.geometry)) regGeometry(o.geometry);
+        if (o.material && !Array.isArray(o.material) && !looks.has(o.material)) { regMaterial(o.material); _dep(r, looks.get(o.material)); }
+        if (o.userData?.carve) { if (!looks.has(o.userData.carve)) { regCarve(o.userData.carve); _dep(r, looks.get(o.userData.carve)); } else if (o.userData.carve.uCarveMask?.value) regTexture(o.userData.carve.uCarveMask.value); }
+        if (o.isInstancedMesh && !arrayOf.has(o.instanceMatrix)) regAttr(o.instanceMatrix, true);
+        if (o.isFxMesh && o.fx && !looks.has(o.fx)) { regFx(o); _dep(r, looks.get(o.fx)); for (const a of fxArrays.get(o.fx) || []) _depA(r, a); }
+        for (const d of r.deps) due(d);
+        if (r.arrs) for (const a of r.arrs) if (arrays[a].stamp !== stamp) { arrays[a].stamp = stamp; dueA.push(a); }
+      }
+    }
+    // looks and other number channels: the ones in use
+    for (const id of dueV) vecCheck(id);
+    // arrays: the ones whose version moved, the effect cards in use, the game's own; as runs of changes
+    for (let id = 0; id < arrays.length; id++) {
+      const A = arrays[id];
+      if (A.due) continue;   // (an effect card's: only while its sprite is in the scene, below)
+      // (one that changes every sample and is not blended (colours, masks): every other sample)
+      if (!full && !A.interp && (A.streak || 0) > 8 && ((id + sampleNo) & 1)) continue;
+      if (A.ver) { const v = A.ver(); if (v === A.v) { A.streak = 0; continue; } A.v = v; }
+      const cur = A.get();
+      if (!cur) continue;
+      if (diffArray(id, A, cur)) A.streak = (A.streak || 0) + 1; else A.streak = 0;
+    }
+    for (const id of dueA) { if (!full && ((id + sampleNo) & 1)) continue; const A = arrays[id], cur = A.get(); if (cur) diffArray(id, A, cur); }
+    flushTick(t);
+    return true;
+  }
+  function diffArray(id, A, cur) {
+    let sh = A.sh;
+    if (sh.length !== cur.length) {
+      // (it grew or shrank: diff the common part, the rest as one run from zeros)
+      const n = Math.max(sh.length, cur.length), s2 = new Float32Array(n); s2.set(sh.subarray(0, Math.min(sh.length, n)));
+      A.sh = sh = s2;
+    }
+    const n = Math.min(sh.length, cur.length);
+    let segs = 0, at = -1;
+    const head = I.n;
+    for (let i = 0; i < n; i++) {
+      if (sh[i] === cur[i] || (sh[i] !== sh[i] && cur[i] !== cur[i])) continue;
+      // a run: to the next stretch of 8 unchanged
+      let j = i + 1, quiet = 0;
+      while (j < n && quiet < 8) { if (sh[j] === cur[j]) quiet++; else quiet = 0; j++; }
+      const end = j - quiet;
+      if (at < 0) { I.push(OP_ARR); I.push(id); at = I.n; I.push(0); I.push(0); }
+      const len = end - i;
+      F.room(2 + len * 2);
+      F.a[F.n++] = i; F.a[F.n++] = len;
+      F.a.set(sh.subarray(i, end), F.n); F.n += len;
+      for (let k = i; k < end; k++) F.a[F.n++] = cur[k];
+      for (let k = i; k < end; k++) sh[k] = cur[k];
+      segs++;
+      i = end - 1;
+    }
+    if (at >= 0) I.a[at] = segs;
+    return head !== I.n;
+  }
+  function flushTick(t) {
+    if (!I.n && ticks.length && t - ticks[ticks.length - 1].t < 0.5) { /* nothing new: no tick */ return; }
+    const tk = { t, I: I.take(), F: F.take() };
+    ticks.push(tk);
+    bytes += tk.I.byteLength + tk.F.byteLength + 64;
+    I.n = 0; F.n = 0; structural = 0;
+    // over budget: the oldest seconds go (rewinding stops there)
+    while (bytes > budget && ticks.length - first > rate * 20) { const o = ticks[first]; bytes -= o.I.byteLength + o.F.byteLength + 64; ticks[first] = null; first++; }
+  }
+
+  function clear() {
+    if (O3.add === hookAdd) O3.add = _add;
+    if (O3.remove === hookRemove) O3.remove = _remove;
+    if (AM.update === hookMixer) AM.update = _mixUpdate;
+    mixers.clear(); fxArrays.clear();
+    recording = false;
+    for (const r of nodes) { delete r.o.__kcid; }
+    nodes.length = 0; arrays.length = 0; vecs.length = 0; globalVecs.length = 0; refs.length = 1; refId.clear(); arrayOf.clear(); looks.clear();
+    ticks.length = 0; first = 0; bytes = 0; cursor = 0; blended = -1; I.n = 0; F.n = 0;
+  }
+
+  // ================================================================== playback
+  function applyTick(k, fwd) {
+    const tk = ticks[k];
+    const Ia = tk.I, Fa = tk.F;
+    // (walk the ops to find each one's payload, then apply in order or reverse)
+    const ops = [];
+    let f = 0;
+    for (let i = 0; i < Ia.length;) {
+      const type = Ia[i], id = Ia[i + 1], a = Ia[i + 2], b = Ia[i + 3];
+      ops.push(i, f);
+      if (type === OP_NODE) f += NODE_PAY * 2;
+      else if (type === OP_VEC) f += a * 2;
+      else if (type === OP_ARR) { for (let s = 0; s < a; s++) { const len = Fa[f + 1]; f += 2 + len * 2; } }
+      i += 4;
+      void id; void b;
+    }
+    const touched = [];
+    const n = ops.length / 2;
+    for (let q = 0; q < n; q++) {
+      const k2 = fwd ? q : n - 1 - q;
+      const i = ops[k2 * 2], f0 = ops[k2 * 2 + 1];
+      const type = Ia[i], id = Ia[i + 1], a = Ia[i + 2], b = Ia[i + 3];
+      if (type === OP_NODE) {
+        const r = nodes[id]; if (!r) continue;
+        writeNode(r, Fa.subarray(fwd ? f0 + NODE_PAY : f0, (fwd ? f0 + NODE_PAY : f0) + NODE_PAY));
+      } else if (type === OP_VEC) {
+        const v = vecs[id]; if (!v) continue;
+        v.set(Fa.subarray(fwd ? f0 + a : f0, (fwd ? f0 + a : f0) + a));
+      } else if (type === OP_ARR) {
+        const A = arrays[id]; if (!A) continue;
+        const cur = A.get(); if (!cur) continue;
+        let f = f0;
+        for (let s = 0; s < a; s++) {
+          const start = Fa[f], len = Fa[f + 1], src = fwd ? f + 2 + len : f + 2;
+          const m = Math.min(len, cur.length - start);
+          for (let e = 0; e < m; e++) cur[start + e] = Fa[src + e];
+          f += 2 + len * 2;
+        }
+        touched.push(A);
+      } else if (type === OP_ADD || type === OP_REM) {
+        const c = nodes[id]?.o, p = nodes[a]?.o;
+        if (!c || !p) continue;
+        const adding = (type === OP_ADD) === fwd;
+        if (adding) {
+          if (c.parent && c.parent !== p) { const j = c.parent.children.indexOf(c); if (j >= 0) c.parent.children.splice(j, 1); }
+          if (c.parent !== p) { p.children.splice(Math.min(b, p.children.length), 0, c); c.parent = p; }
+        } else if (c.parent === p) {
+          const j = p.children.indexOf(c); if (j >= 0) p.children.splice(j, 1); c.parent = null;
+        }
+      }
+    }
+    for (const A of touched) A.onApply();
+    poseMixers();
+  }
+  function poseMixers() {
+    for (const rec of mixers.values()) if (rec && rec.dirty) { rec.dirty = false; _mixUpdate.call(rec.mx, 0); }
+  }
+  /** Blend tick k's node matrices and interpolated arrays between before (0) and after (1) */
+  // Blend tick k toward time t. ahead: a later tick (only its ops whose span reaches back over t,
+  // the traffic sampled every few ticks, are blended; the rest are not reached yet)
+  const spanBlends = [];   // [node id, tick, payload offset] blended ahead, put back before the next view
+  function blendTick(k, t, ahead = false) {
+    const tk = ticks[k], Ia = tk.I, Fa = tk.F;
+    const prevT = k > first ? ticks[k - 1].t : tk.t;
+    let f = 0;
+    for (let i = 0; i < Ia.length; i += 4) {
+      const type = Ia[i], id = Ia[i + 1], a = Ia[i + 2];
+      if (type === OP_NODE) {
+        const r = nodes[id];
+        const span = a > 1 ? a : 1;
+        const t0 = span > 1 ? ticks[Math.max(first, k - span)].t : prevT;
+        let u = tk.t > t0 ? (t - t0) / (tk.t - t0) : 1;
+        if (r && u > 0 && !(ahead && span <= 1)) {
+          u = Math.min(1, u);
+          if (ahead) spanBlends.push(id, k, f);
+          const g = f + NODE_PAY;
+          for (let e = 0; e < 3; e++) { _row2[e] = Fa[f + e] + (Fa[g + e] - Fa[f + e]) * u; _row2[7 + e] = Fa[f + 7 + e] + (Fa[g + 7 + e] - Fa[f + 7 + e]) * u; }
+          _qa.set(Fa[f + 3], Fa[f + 4], Fa[f + 5], Fa[f + 6]); _qb.set(Fa[g + 3], Fa[g + 4], Fa[g + 5], Fa[g + 6]); _qa.slerp(_qb, u);
+          _row2[3] = _qa.x; _row2[4] = _qa.y; _row2[5] = _qa.z; _row2[6] = _qa.w;
+          _row2[10] = u < 0.5 ? Fa[f + 10] : Fa[g + 10]; _row2[11] = u < 0.5 ? Fa[f + 11] : Fa[g + 11];
+          writeNode(r, _row2);
+        }
+        f += NODE_PAY * 2;
+      } else if (type === OP_VEC) f += a * 2;
+      else if (type === OP_ARR) {
+        const u = tk.t > prevT ? Math.min(1, Math.max(0, (t - prevT) / (tk.t - prevT))) : 1;
+        const A = arrays[id], cur = !ahead && A?.interp ? A.get() : null;
+        for (let s = 0; s < a; s++) {
+          const start = Fa[f], len = Fa[f + 1];
+          if (cur) { const m = Math.min(len, cur.length - start); for (let e = 0; e < m; e++) cur[start + e] = Fa[f + 2 + e] + (Fa[f + 2 + len + e] - Fa[f + 2 + e]) * u; }
+          f += 2 + len * 2;
+        }
+        if (cur) A.onApply();
+      }
+    }
+  }
+  /** Seek to run time t: whole samples applied up to t, the next one blended in. */
+  function view(t) { return seek(t, Infinity); }
+  /** The same, at most `budget` samples this call: false while it is still on its way (a long
+   *  jump through a heavy run is spread over a few frames instead of one long stall) */
+  function seek(t, budget = Infinity) {
+    if (!ticks.length) return true;
+    // undo the blends left in the scene (back to the exact state of the ticks' "before")
+    unblend();
+    // the last tick at or before t
+    let lo = first, hi = ticks.length - 1, k = first - 1;
+    while (lo <= hi) { const mid = (lo + hi) >> 1; if (ticks[mid].t <= t) { k = mid; lo = mid + 1; } else hi = mid - 1; }
+    const want = Math.max(k + 1, first);     // ticks applied
+    let n = 0;
+    while (cursor < want && n < budget) { applyTick(cursor, true); cursor++; n++; }
+    while (cursor > want && n < budget) { cursor--; applyTick(cursor, false); n++; }
+    if (cursor !== want) return false;
+    // blend the next sample in, and the sparse samples of the traffic a few ticks on
+    if (cursor < ticks.length && cursor >= first) {
+      const a = cursor > first ? ticks[cursor - 1].t : ticks[first].t;
+      if (t > a + 1e-4) {
+        blendTick(cursor, t); blended = cursor;
+        for (let k = cursor + 1; k < Math.min(ticks.length, cursor + 8); k++) blendTick(k, t, true);
+      }
+    }
+    return true;
+  }
+  function unblend() {
+    // (ahead first, newest first: each puts its node back to its "before", which is where it
+    // stood all through the gap)
+    for (let i = spanBlends.length - 3; i >= 0; i -= 3) {
+      const f = spanBlends[i + 2];
+      writeNode(nodes[spanBlends[i]], ticks[spanBlends[i + 1]].F.subarray(f, f + NODE_PAY));
+    }
+    spanBlends.length = 0;
+    if (blended >= 0) { applyTick(blended, false); blended = -1; }
+  }
+  /** Back to the end of the run (the scene as it was when the tape stopped) */
+  function toEnd() {
+    unblend();
+    while (cursor < ticks.length) { applyTick(cursor, true); cursor++; }
+  }
+
+  return {
+    start, stop, sample, view, seek, toEnd, clear,
+    get recording() { return recording; },
+    get t0() { return ticks.length > first ? ticks[first].t : 0; },
+    get t1() { return ticks.length ? ticks[ticks.length - 1].t : 0; },
+    get bytes() { return bytes; },
+    get ticks() { return ticks.length - first; },
+    get nodes() { return nodes.length; },
+    get arrays() { return arrays.length; },
+    get channels() { return vecs.length; },
+    /** A channel of plain numbers the game keeps outside the scene graph */
+    channel(size, get, set) { const id = regVec(size, get, set); globalVecs.push(id); return id; },
+    /** The numeric uniforms of a uniforms object (a shader's { name: { value } }), as one channel */
+    uniforms(U) {
+      if (!U || looks.has(U)) return -1;
+      const keys = Object.keys(U).filter((k) => U[k] && _numLen(U[k].value) > 0);
+      let size = 0; for (const k of keys) size += _numLen(U[k].value);
+      if (!size) return -1;
+      const id = regVec(size, (out) => { let i = 0; for (const k of keys) i = _numGet(U[k].value, out, i); },
+        (v) => { let i = 0; for (const k of keys) i = _uSet(U[k], v, i); });
+      looks.set(U, id); globalVecs.push(id);
+      return id;
+    },
+    /** A typed array the game keeps outside the scene graph (holder: any object, get() -> the array) */
+    array(holder, get, onApply = () => {}, interp = false) {
+      if (arrayOf.has(holder)) return arrayOf.get(holder);
+      const a = get(); if (!a) return -1;
+      const id = arrays.length;
+      arrays.push({ get, ver: null, v: 0, sh: Float32Array.from(a), interp, onApply });
+      arrayOf.set(holder, id);
+      return id;
+    },
+    /** QA: what the last n ticks held, by kind and the heaviest arrays / nodes */
+    debug(n = 20) {
+      const out = { ops: {}, arr: {}, node: {}, vec: 0 };
+      for (let k = Math.max(first, ticks.length - n); k < ticks.length; k++) {
+        const Ia = ticks[k].I, Fa = ticks[k].F; let fo = 0;
+        for (let i = 0; i < Ia.length; i += 4) {
+          const type = Ia[i], id = Ia[i + 1], a = Ia[i + 2];
+          out.ops[type] = (out.ops[type] || 0) + 1;
+          if (type === OP_NODE) { const nm = (nodes[id].o.name || nodes[id].o.type); out.node[nm] = (out.node[nm] || 0) + 1; fo += NODE_PAY * 2; }
+          else if (type === OP_VEC) { out.vec += a * 2; fo += a * 2; }
+          else if (type === OP_ARR) { let fl = 0; for (let q = 0; q < a; q++) { const len = Fa[fo + 1]; fl += 2 + len * 2; fo += 2 + len * 2; } const L = arrays[id].label || ('custom' + id); out.arr[L] = (out.arr[L] || 0) + fl; }
+        }
+      }
+      const top = (o) => Object.entries(o).sort((x, y) => y[1] - x[1]).slice(0, 12);
+      return { ops: out.ops, vecFloats: out.vec, arr: top(out.arr), node: top(out.node) };
+    },
+    /** Where in the run the scene now stands (run seconds, after view / toEnd) */
+    get at() { return cursor > first && ticks[cursor - 1] ? ticks[cursor - 1].t : this.t0; },
+  };
+}
+
+function _numLen(v) {
+  if (typeof v === 'number') return 1;
+  if (!v || v.isTexture) return 0;
+  if (v.isColor) return 3;
+  if (v.isVector2) return 2;
+  if (v.isVector3) return 3;
+  if (v.isVector4 || v.isQuaternion) return 4;
+  if (Array.isArray(v)) { let n = 0; for (const e of v) n += _numLen(e); return n; }
+  if (ArrayBuffer.isView(v) && v.length <= 64) return v.length;
+  return 0;
+}
+function _numGet(v, out, k) {
+  if (typeof v === 'number') { out[k] = v; return k + 1; }
+  if (!v || v.isTexture) return k;
+  if (v.isColor) { out[k] = v.r; out[k + 1] = v.g; out[k + 2] = v.b; return k + 3; }
+  if (v.isVector2) { out[k] = v.x; out[k + 1] = v.y; return k + 2; }
+  if (v.isVector3) { out[k] = v.x; out[k + 1] = v.y; out[k + 2] = v.z; return k + 3; }
+  if (v.isVector4 || v.isQuaternion) { out[k] = v.x; out[k + 1] = v.y; out[k + 2] = v.z; out[k + 3] = v.w; return k + 4; }
+  if (Array.isArray(v)) { for (const e of v) k = _numGet(e, out, k); return k; }
+  if (ArrayBuffer.isView(v) && v.length <= 64) { for (let i = 0; i < v.length; i++) out[k + i] = v[i]; return k + v.length; }
+  return k;
+}
+function _uSet(u, src, k) {
+  if (typeof u.value === 'number') { u.value = src[k]; return k + 1; }
+  return _numSet(u.value, src, k);
+}
+function _numSet(v, src, k) {
+  if (typeof v === 'number') return k + 1;   // (a bare number uniform cannot be written through its value: see regMaterial)
+  if (!v || v.isTexture) return k;
+  if (v.isColor) { v.setRGB(src[k], src[k + 1], src[k + 2]); return k + 3; }
+  if (v.isVector2) { v.set(src[k], src[k + 1]); return k + 2; }
+  if (v.isVector3) { v.set(src[k], src[k + 1], src[k + 2]); return k + 3; }
+  if (v.isVector4 || v.isQuaternion) { v.set(src[k], src[k + 1], src[k + 2], src[k + 3]); return k + 4; }
+  if (Array.isArray(v)) { for (const e of v) k = _numSet(e, src, k); return k; }
+  if (ArrayBuffer.isView(v) && v.length <= 64) { for (let i = 0; i < v.length; i++) v[i] = src[k + i]; return k + v.length; }
+  return k;
+}

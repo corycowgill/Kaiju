@@ -301,6 +301,26 @@ Sound effects|Efectos de sonido|Effets sonores|効果音|音效
 Commentary volume|Volumen de los comentarios|Volume des commentaires|実況の音量|解说音量
 Commentary|Comentarios|Commentaires|実況|解说
 Field of view|Campo de visión|Champ de vision|視野角|视野
+Kaiju Cam|Kaiju Cam|Kaiju Cam|怪獣カム|怪兽镜头
+Records each Havoc run: its highlights play behind the result screen, and WATCH REPLAY opens the whole run from any camera. Uses memory while you play; turn it off on a slow computer.|Graba cada partida de Caos: sus mejores momentos se ven tras la pantalla de resultados y VER REPETICIÓN abre la partida entera desde cualquier cámara. Usa memoria mientras juegas; desactívalo en un ordenador lento.|Enregistre chaque partie de Chaos : ses temps forts passent derrière l’écran de résultats et VOIR LE REPLAY ouvre toute la partie depuis n’importe quelle caméra. Utilise de la mémoire pendant le jeu ; désactivez-le sur un ordinateur lent.|大暴れモードのプレイを毎回録画します。リザルト画面の背後でハイライトが流れ、「リプレイを見る」で全編を好きなカメラで見られます。プレイ中にメモリを使うので、遅いパソコンではオフにしてください。|录制每一局浩劫模式：结算画面背后播放精彩片段，“观看回放”可从任意镜头重看整局。游戏时会占用内存；电脑较慢时请关闭。
+Watch Replay|Ver repetición|Voir le replay|リプレイを見る|观看回放
+Highlights|Mejores momentos|Temps forts|ハイライト|精彩片段
+Replay|Repetición|Replay|リプレイ|回放
+Director|Director|Réalisateur|ディレクター|导演
+Orbit|Órbita|Orbite|オービット|环绕
+Free Cam|Cámara libre|Caméra libre|フリーカメラ|自由镜头
+Chase|Persecución|Poursuite|追跡|追随
+Kaiju Eyes|Ojos del kaiju|Yeux du kaiju|怪獣の目|怪兽之眼
+Rewinding…|Rebobinando…|Rembobinage…|巻き戻し中…|倒带中…
+Slow motion|Cámara lenta|Ralenti|スローモーション|慢动作
+Moments|Momentos|Moments|名場面|个瞬间
+Hide|Ocultar|Masquer|隠す|隐藏
+Final Stand|Última batalla|Dernier combat|最後の抵抗|最后一战
+SPACE play · ←/→ seek · [ ] highlights · 1-5 cameras · drag orbit · WASD QE fly (free cam) · H hide|ESPACIO reproducir · ←/→ buscar · [ ] momentos · 1-5 cámaras · arrastrar órbita · WASD QE volar (cámara libre) · H ocultar|ESPACE lecture · ←/→ avancer · [ ] temps forts · 1-5 caméras · glisser orbite · WASD QE voler (caméra libre) · H masquer|SPACE 再生 · ←/→ 移動 · [ ] ハイライト · 1-5 カメラ · ドラッグで回転 · WASD QE 飛行（フリーカメラ）· H 隠す|空格 播放 · ←/→ 快进/快退 · [ ] 精彩片段 · 1-5 镜头 · 拖动环绕 · WASD QE 飞行（自由镜头）· H 隐藏
+Camera view|Vista de cámara|Vue de la caméra|カメラ視点|镜头视角
+Third Person|Tercera persona|Troisième personne|三人称視点|第三人称
+View|Vista|Vue|視点|视角
+Havoc from behind the kaiju, or through its eyes. V (L3 on a gamepad) switches during a run; so does the mouse wheel past the nearest distance.|Caos desde detrás del kaiju o a través de sus ojos. V (L3 en un mando) cambia durante la partida; también la rueda del ratón más allá de la distancia más cercana.|Chaos derrière le kaiju ou à travers ses yeux. V (L3 sur une manette) bascule en cours de partie ; la molette aussi, au-delà de la distance la plus proche.|大暴れモードを怪獣の後ろから、またはその目で。プレイ中は V（ゲームパッドは L3）で切り替え。最も近い距離からさらにマウスホイールを回しても切り替わります。|浩劫模式中从怪兽身后或透过它的双眼观看。游戏中按 V（手柄为 L3）切换；鼠标滚轮越过最近距离时也会切换。
 Camera distance|Distancia de cámara|Distance de la caméra|カメラ距離|镜头距离
 Near|Cerca|Proche|近い|近
 Far|Lejos|Loin|遠い|远

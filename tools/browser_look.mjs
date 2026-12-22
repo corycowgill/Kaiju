@@ -19,6 +19,8 @@
 // --mobile         a phone-sized touch viewport (844x390)
 // --script <file>  an .mjs whose default export async ({ page, shot, wait }) => {} runs once the run has
 //                  settled, in place of --power / --shots (several powers, several moments, one load)
+// --qs <a=b&c>   more query string for the page (e.g. kcam: Kaiju Cam on)
+// --gpu            draw on this machine's graphics card instead of in software (real looks, real frame rate)
 // --out <dir>      where the PNGs go                                     default ./.look (git-ignored)
 //
 // three.js is served from node_modules in place of the CDN, and other outside hosts are cut
@@ -64,7 +66,7 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
-const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl', '--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
+const browser = await chromium.launch({ args: [...(flag('gpu') ? ['--use-angle=d3d11', '--enable-gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']), '--ignore-gpu-blocklist', '--enable-webgl', '--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
 const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, hasTouch: mobile, isMobile: mobile });
 const page = await context.newPage();
 const problems = [];
@@ -112,7 +114,7 @@ const finish = async (code) => {
 };
 
 try {
-  await page.goto(`${base}/?debug&q=${q}&level=${level}&vo=0`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${base}/?debug&q=${q}&level=${level}&vo=0${opt('qs', '') ? '&' + opt('qs', '') : ''}`, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => !!window.__qa && document.querySelectorAll('.monster-card').length > 0, null, { timeout: 120000 });
   await gone('boot-screen'); await tidy();
   for (const css of all('click')) { await page.click(css, { timeout: 15000 }); await page.waitForTimeout(400); }

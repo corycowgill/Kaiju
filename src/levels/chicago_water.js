@@ -445,6 +445,7 @@ export function waterFX(mat, field, splash, lite = false) {
   const add = (x, z, s) => { U.uRings.value[ring].set(x, z, now(), s); ring = (ring + 1) % NRING; };
   return {
     surfaceY: 0.2,
+    uniforms: U, // (Kaiju Cam tapes the ripples and the wake with the run)
     // 0 on land, rising to 1 ('full', the wade feel) 24u out from the shore
     depthAt(x, z) { return field.inWater(x, z) ? Math.min(1, field.shoreDist(x, z) / 24) : 0; },
     // World units to the shoreline, either side (audio's updateShore);

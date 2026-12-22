@@ -5,6 +5,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { cachedFetch, normalizeGLTFMaterials, withParseSlot, reportLoadError } from './assetCache.js';
 import { MONSTERS } from './monsters.js';
 import { ensurePowerArt } from './kaijuPowers.js';
+import { makeTailLayer } from './kaijuTail.js';
 
 /** Fetch a GLB via the asset cache, then parse it with GLTFLoader. */
 function _cachedGLB(loader, url) {
@@ -372,6 +373,7 @@ export async function loadKaijuModel(monsterKey, onProgress) {
     mixer.stopAllAction();
     overlayAction = null;
     mixer.timeScale = 1; // a death topple freezes the mixer
+    tailLayer?.reset();
     currentAction = null;
     currentName = '';
     if (actions.idle) {
@@ -388,9 +390,20 @@ export async function loadKaijuModel(monsterKey, onProgress) {
     currentName = 'idle';
   }
 
+  // Tail follow-through (Tridon, Mechra, Ferrumaw: the rigs with a tail chain)
+  const tailLayer = makeTailLayer(root, actions, animations);
+  /** Call after mixer.update(dt): bends the tail on top of the clip pose */
+  function tailMotion(dt) {
+    if (!tailLayer) return;
+    let target = 1;
+    if (locoLocked || mixer.timeScale === 0) target = 0;
+    else if (oneShot) target = oneShot.commit === Infinity || oneShot.name === 'death' || oneShot.name === 'dead' ? 0 : 0.55;
+    tailLayer.update(dt * mixer.timeScale, target);
+  }
+
   return {
     root, mixer, animations, actions, head, tail, melee,
-    play, playOnce, resetAnim,
+    play, playOnce, resetAnim, tailMotion, tailLayer,
     key: monsterKey, rest, loop, addClip, overlay,
     lockLoco(on) { locoLocked = !!on; },
     get currentName() { return currentName; },

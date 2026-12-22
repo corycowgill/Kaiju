@@ -26,15 +26,16 @@ export const GRAB_UNITS = Object.freeze({ tank: true, artillery: true });
  * The best thing to grab: of list [{ x, z, r, prio }] those within reach of (ox, oz) and in the
  * cone round the facing (fx, fz), the one nearest, a higher prio counting as that many units
  * closer. Returns the entry or null.
+ * at: a point on the ground the player looks at (first person), or null: what is nearer to it is preferred.
  */
-export function pickGrabTarget(ox, oz, fx, fz, list, reach = GRAB.reach, near = GRAB.near, cone = GRAB.cone) {
+export function pickGrabTarget(ox, oz, fx, fz, list, reach = GRAB.reach, near = GRAB.near, cone = GRAB.cone, at = null) {
   const cosMax = Math.cos(cone);
   let best = null, bestScore = Infinity;
   for (let i = 0; i < list.length; i++) {
     const c = list[i], dx = c.x - ox, dz = c.z - oz, d = Math.hypot(dx, dz), edge = d - (c.r || 0);
     if (edge > reach) continue;
     if (edge > near && d > 1e-3 && (dx * fx + dz * fz) / d < cosMax) continue;
-    const score = edge - (c.prio || 0);
+    const score = edge - (c.prio || 0) + (at ? Math.min(40, Math.hypot(c.x - at.x, c.z - at.z)) * 1.5 : 0);
     if (score < bestScore) { bestScore = score; best = c; }
   }
   return best;
@@ -208,7 +209,7 @@ export function createGrabThrow(deps) {
     // (a piece of a building, lying where it fell: the thing itself, before a boulder out of a heap)
     const pc = deps.piece ? deps.piece(kp.x + _F.x * 8 * sc, kp.z + _F.z * 8 * sc, reach - 8 * sc) : null;
     if (pc) cands.push({ x: pc.x, z: pc.z, r: pc.r, prio: 9, kind: 'boulder', piece: pc });
-    return pickGrabTarget(kp.x, kp.z, _F.x, _F.z, cands, reach, GRAB.near * sc);
+    return pickGrabTarget(kp.x, kp.z, _F.x, _F.z, cands, reach, GRAB.near * sc, GRAB.cone, deps.focus?.() || null);
   }
 
   function take(t, k) {
@@ -247,6 +248,7 @@ export function createGrabThrow(deps) {
 
   function place(k, w) {
     const hp = handPoint(k, pose), root = item.root;
+    deps.handAt?.(hp, item.r); // (first person: held up in the view, not in the body's hand behind it)
     // (resting on the palm, a little ahead of the wrist)
     _a.copy(hp).addScaledVector(_U, item.r * 0.5 - item.cy).addScaledVector(_F, item.r * 0.35);
     if (w < 1) {

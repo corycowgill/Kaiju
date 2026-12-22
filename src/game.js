@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.30.8', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.30.15', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -17,7 +17,9 @@ import { MONSTERS, buildKaiju, renderMonsterPreviews } from './monsters.js';
 import { loadKaijuModel } from './kaijuLoader.js';
 import { KaijuDuelRival, duelHealth, findDuelSpawns } from './kaijuDuel.js';
 import { KaijuWrestling } from './kaijuWrestling.js';
-import { Building, buildCity, spawnCars, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece } from './city.js';
+import { Building, buildCity, spawnCars, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, rubbleTapeSets, markRubbleDirty } from './city.js';
+import { createKaijuCam } from './kaijuCam/kaijuCam.js';
+import { createFpArms } from './firstPerson.js';
 import { Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought, BOSS_GLOW_COLOR, loadEnemyTemplates, cullMilitary, wakeUnit } from './enemies.js';
 import { createFlight, pickFlingYaw } from './flungWreck.js';
 import { createGrabThrow } from './grabThrow.js';
@@ -43,7 +45,8 @@ import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomi
 import { KAIJU_POWERS, spawnKaijuPower, spawnPowerAftermath, spawnPowerAccent, updateKaijuPowers, resetKaijuPowers, stagePowerDecals, ensurePowerArt } from './kaijuPowers.js';
 import { releasePowerPart, warmPowerPool } from './powerVfx.js';
 import { bindWater, wadeSpeedMult, wadeSink, updateWading, footfall as waterFootfall, impact as waterImpact, boatSunk, waterDepth } from './waterPlay.js';
-import vfx, { listBuilders, resetPooledLights, flipbookWarmMeshes, effectTextures, flipbooksReady } from './vfx.js';
+import vfx, { listBuilders, resetPooledLights, flipbookWarmMeshes, effectTextures, flipbooksReady, emitParticles as _vfxEmit, tickParticles as _vfxTick, resetParticles, setParticleRecorder } from './vfx.js';
+import { emitGrit, tickGrit, resetGrit, setGritRecorder } from './grit.js';
 import { createLocalMatch } from './localMultiplayer.js';
 import { createOnlineUI } from './online/ui.js';
 import { createOnlineHost } from './online/host.js';
@@ -80,7 +83,7 @@ import { SEATTLE_LOOK } from './levels/seattleLook.js';
 import { SF_LOOK } from './levels/sfLook.js';
 import { TOKYO_LOOK } from './levels/tokyoLook.js';
 import { padFamily, setPadFamily, onPadFamily, padName, PAD_KEY } from './padGlyphs.js';
-import { cullFestivalCrowd, loadFestivalPeople } from './levels/festivalPeople.js';
+import { cullFestivalCrowd, loadFestivalPeople, festivalTapeTargets } from './levels/festivalPeople.js';
 /** The audience of a title match is the festival's people (chicago_arena.js): fetched before the ring is built.
  *  A failed fetch is not the end of the match: the box people stand in. */
 async function _loadRingAudience(level) {
@@ -1797,6 +1800,7 @@ function _applySettings(id) {
     if (!_camOverridden && !lone && camera.fov !== CAM_FOV) { camera.fov = CAM_FOV; camera.updateProjectionMatrix(); }
   }
   if (id === 'camDist' && CAM_RIGS[v.camDist]) _camRigKey = v.camDist; // (live changes only, like the field of view)
+  if (id === 'camView') _camView = v.camView === 'first' ? 'first' : 'third';
   if (!id || id === 'hud') document.documentElement.style.setProperty('--hud-scale', String(v.hud));
   if (!id || id === 'reduceFlash') document.body.classList.toggle('reduce-flash', !!v.reduceFlash);
 }
@@ -1899,7 +1903,10 @@ window.addEventListener('wheel', (e) => {
   if (now - _camWheelAt > 600) _camWheelAcc = 0;
   _camWheelAcc += e.deltaY;
   if (Math.abs(_camWheelAcc) < 60 || now - _camWheelStep < 220) { _camWheelAt = now; return; }
-  settings.step('camDist', Math.sign(_camWheelAcc)); // wheel back: further out
+  // (first person is one step nearer than NEAR: the wheel goes in through the eyes and back out)
+  if (_camView === 'first') { if (_camWheelAcc > 0) _setCamView('third'); }
+  else if (_camWheelAcc < 0 && _camRigKey === 'near') _setCamView('first');
+  else settings.step('camDist', Math.sign(_camWheelAcc)); // wheel back: further out
   _camWheelAcc = 0; _camWheelAt = _camWheelStep = now;
 }, { passive: true });
 let _camWheelAcc = 0, _camWheelAt = 0, _camWheelStep = 0;
@@ -1914,7 +1921,7 @@ window.addEventListener('mousemove', (e) => {
     const ms = settings.get('mouseSens'), inv = settings.get('invertY') ? -1 : 1; // (SETTINGS · controls)
     if (_pctl.faceYaw === null) state.yaw -= e.movementX * 0.0024*aimSensitivity*ms;
     state.pitch -= e.movementY * 0.0018*aimSensitivity*ms*inv;
-    state.pitch = THREE.MathUtils.clamp(state.pitch, lone ? -1.35 : -0.6, lone ? 1.35 : 0.4);
+    state.pitch = THREE.MathUtils.clamp(state.pitch, lone ? -1.35 : _fpOn ? -1.2 : -0.6, lone ? 1.35 : _fpOn ? 1.15 : 0.4);
   }
 });
 
@@ -1964,7 +1971,7 @@ const padInput = {
   lookX: 0, lookY: 0,
   attack: false, sprint: false, soldierFire:false, soldierAim:false, soldierSprint:false,
   // edge-trigger latches: button-X-pressed-this-frame
-  pressed: { beam: false, roar: false, charge: false, stomp: false, ult: false, pause: false, grab: false, kick: false },
+  pressed: { beam: false, roar: false, charge: false, stomp: false, ult: false, pause: false, grab: false, kick: false, view: false },
   prevDown: {},
   // Raw state of every button for modes with their own bindings (ctx.input.pad):
   // held, pressed-this-frame, and the analog triggers
@@ -2056,6 +2063,7 @@ function readGamepad() {
   padInput.pressed.ult    = hit('ult');
   padInput.pressed.grab = hit('grab');
   padInput.pressed.kick = hit('kick');
+  padInput.pressed.view = hit('view');
   padInput.pressed.pause  = press(9) || (!_padReserved.has(8) && press(8)); // Start / Back
 
   padInput.connected = true;
@@ -2543,7 +2551,7 @@ window.addEventListener('touchmove', (e) => {
     const sens = _touchCfg.look || 1;
     if (_pctl.faceYaw === null) state.yaw -= dx * 0.005 * sens;
     state.pitch -= dy * 0.004 * sens * (settings.get('invertY') ? -1 : 1);
-    state.pitch = THREE.MathUtils.clamp(state.pitch, lone ? -1.35 : -0.6, lone ? 1.35 : 0.4);
+    state.pitch = THREE.MathUtils.clamp(state.pitch, lone ? -1.35 : _fpOn ? -1.2 : -0.6, lone ? 1.35 : _fpOn ? 1.15 : 0.4);
   }
 }, { passive: true });
 const endLook = (e) => {
@@ -3875,6 +3883,8 @@ function restartInPlace(preserveOnline = false) {
 /** Remove (and dispose) everything added to the scene since boot: the
  *  city, and after a run the kaiju, enemies, effects, debris and traffic. */
 function _teardownScene() {
+  kcam.reset(); _kcForget();
+  _fpDrop();
   resetMoverBatches();
   for (const e of world.effects) finishEffect(e);
   world.effects.length = 0;
@@ -4308,6 +4318,7 @@ async function _startGameInner(key) {
   scene.add(sun.target);
   scene.add(k.root);
   state.kaiju = k;
+  if (gameMode !== 'vs' && !lone && _mode === MODES.waves) _fpBuild(k);
   if (gameMode === 'vs' && !localMatch && !onlineSession) await startDuel(key, loadingStatus);
   // _startingGame reset is handled by the outer try/finally in startGame().
 
@@ -4702,6 +4713,11 @@ function havocCallout(text, sub = '', tier = 'move', pre = '') {
   node.className = 'wr-call' + (tier === 'landmark' ? ' t-landmark' : '');
   node.children[0].textContent = pre; node.children[1].textContent = text; node.children[2].textContent = sub;
   if (node._anim) node._anim.cancel();
+  if (tier === 'landmark') { const m = _hvCalls[0]; if (m !== node && m._anim) { m._anim.cancel(); m._until = 0; } }
+  // (a long name - TAKESHIBA PASSENGER SHIP TERMINAL! - ran off both sides)
+  node.style.removeProperty('--fs');
+  const wide = node.children[1].offsetWidth, room = window.innerWidth * 0.86;
+  if (wide > room) node.style.setProperty('--fs', (parseFloat(getComputedStyle(node.children[1]).fontSize) * room / wide).toFixed(1) + 'px');
   if (!node.animate) return;
   node._anim = node.animate(_reducedMotion() ? [{ opacity: 1 }, { opacity: 1, offset: 0.85 }, { opacity: 0 }] : [
     { opacity: 0, transform: 'scale(1.8)' },
@@ -4743,10 +4759,15 @@ function havocBuildingCall(b) {
   const t = world.time || 0;
   _hvRun.n = t - _hvRun.t <= HV_RUN.gap && t >= _hvRun.t ? _hvRun.n + 1 : 1;
   _hvRun.t = t;
-  if (name) { landmarkCallout(name); return; }
+  const by = Math.max(6, (b._h0 || b.h || 0) * 0.5), bsize = ((b._h0 || b.h || 0) + Math.max(b.w, b.d)) / 110;
+  if (name) { landmarkCallout(name); kcam.moment('landmark', b.x, by, b.z, Math.max(0.8, bsize), name.toUpperCase() + '!'); return; }
   const i = HV_RUN.steps.indexOf(_hvRun.n);
   if (i >= 0) havocCallout(`${_hvRun.n} BUILDINGS!`, HV_RUN.words[i]);
   else if (_hvRun.n === 1 && b.h >= 40 && !b.fest) havocCallout('TOWER DOWN!');
+  // (Kaiju Cam: a tall one is its own moment, every fall counts towards a busy clip)
+  if ((b._h0 || b.h || 0) >= 40 && !b.fest) kcam.moment('tower', b.x, by, b.z, bsize);
+  else kcam.moment('building', b.x, by, b.z, bsize);
+  if (i >= 2) kcam.moment('rampage', b.x, by, b.z, Math.min(2, _hvRun.n / 12), `${_hvRun.n} BUILDINGS!`);
 }
 function showWaveBanner(text, sub) {
   const el = document.getElementById('wave-banner');
@@ -5002,6 +5023,7 @@ function registerKill() {
   achievements.havoc('multikill', state._multikill);
   const tier = MULTIKILL_TIERS[Math.min(state._multikill, MULTIKILL_TIERS.length - 1)];
   if (tier) {
+    if (state.kaiju && state._multikill >= 3) { const p = state.kaiju.root.position; kcam.moment('multikill', p.x, 12, p.z, Math.min(2, state._multikill / 4), tier.label); }
     toastMini(`${tier.label} +${tier.score}`, tier.color);
     state.score += tier.score;
     if (tier.slow && typeof slowMo === 'function') slowMo(tier.slow, tier.slowDur);
@@ -5091,6 +5113,7 @@ world.onBossKilled = () => {
   state.bossesKilled++;
   addScore(5000); addRage(40);
   toast('BOSS DESTROYED · +5000', 'good');
+  if (state.boss?.root) { const p = state.boss.root.position; kcam.moment('boss', p.x, p.y + 10, p.z, 1.5); }
   document.getElementById('boss-bar').style.display = 'none';
   state.boss = null;
   slowMo(0.25, 0.7);
@@ -5284,6 +5307,7 @@ world.onCrownSnap = (b, size) => {
 world.onSetPiece = (kind, b, x, z, r) => {
   if (state.gameOver || onlineSession || !state.kaiju) return;
   if (kind === 'water') { audio.waterSplash?.(1.2, 'collapse'); return; }
+  kcam.moment('setpiece', x, 8, z, Math.min(2, (r || 20) / 25), kind === 'gas' ? 'GAS MAIN' : kind === 'power' ? 'PLANT GOES UP' : 'KABOOM');
   const other = b && b._fellBy && b._fellBy !== 'player' ? b._fellBy : null;
   audio.explosion(kind === 'plant' ? 3 : 1.6);
   damageInRadius(new THREE.Vector3(x, 0, z), r, kind === 'plant' ? 160 : 60, false, false, 'aoe', other);
@@ -5357,6 +5381,7 @@ world.onStructStyle = (kind, b, v) => {
   if (!base) return;
   addScore(base); addRage(kind === 'timber' ? 4 : 2); bumpCombo();
   toastMini(`${label} · +${Math.floor(base * comboMult())}`, 'good');
+  kcam.moment(kind === 'pancake' ? 'pancake' : kind, b.x, Math.max(6, (b._h0 || b.h || 0) * 0.5), b.z, size * 1.6);
 };
 world.onChunkSplash = (x, z, r) => { waterImpact(world, x, z, Math.max(0.6, Math.min(3, r * 0.45)), 'debris'); };
 world.onBuildingFell = (b, size) => { if (size >= 0.2) audio.collapseLayer('land', size, _fallVol(b)); _fallCrush(b, size); };
@@ -5424,6 +5449,7 @@ const reducedCombatMotion = matchMedia('(prefers-reduced-motion: reduce)').match
 let combatHitUntil = 0, combatKillUntil = 0, lastCombatImpact = -Infinity;
 world.onMilitaryHit = (enemy, damage, killed) => {
   if (_dmgSrc) return;
+  if (_fpOn) _fpMark(killed);
   const now = performance.now();
   if (killed && state.run) {
     if (state.upgrades.vampiric) state.hp = Math.min(state.maxHp, state.hp + state.upgrades.vampiric);
@@ -5492,6 +5518,7 @@ function gameOver(victory, text) {
   achievements.flush();
   if (achievements.mode === 'havoc') achievements.endRun();
   state.gameOver = true;
+  if (kcam.recording || kcam.phase === 'cut') kcam.end(victory ? 'VICTORY' : 'FINAL STAND');
   if (onlineSession?.seat === 0) _wr?.finish?.(victory);
   wrestling?.reset();
   text = text || _mode.gameOverText(victory) || null;
@@ -5838,6 +5865,7 @@ function beginAtomicBreath(cfg) {
   let building, enemy;
   const damage = cfg.damage * (state.upgrades.dmgMult || 1);
   const getMouth = (point) => {
+    if (_fpOn) { _fpMouth(point, aim); dir.copy(aim); return; } // (the eyes may still move while it gathers)
     kaiju.head.getWorldPosition(point);
     point.y += 1;
     point.addScaledVector(dir, 5.5);
@@ -5857,7 +5885,7 @@ function beginAtomicBreath(cfg) {
     kaijuRoot: kaiju.root, world, getMouth,
     onRelease() {
       getMouth(origin);
-      const target = _assistTarget(origin, aim, .25, ATOMIC_RANGE, false, .35);
+      const target = _fpOn ? _fpTarget(ATOMIC_RANGE).enemy : _assistTarget(origin, aim, .25, ATOMIC_RANGE, false, .35);
       if (target) {
         dir.copy(target.root.position);
         dir.y += target.aimY || 3;
@@ -5917,7 +5945,7 @@ function castPresence(kind, colorHex) {
   const c = _CAST[kind];
   if (!c || !state.kaiju) return;
   _cast.hex = colorHex; _cast.peak = c.glow; _cast.t = 0; _cast.hold = c.hold; _cast.fade = c.fade;
-  if (c.gather && state.kaiju.head) world.spawnKaijuCharge(state.kaiju.head, c.gather, colorHex, true);
+  if (c.gather && state.kaiju.head) world.spawnKaijuCharge(_fpOn ? _fpMouthObj : state.kaiju.head, c.gather, colorHex, true);
   // (a still frame for those who ask for less motion: the glow stays, the lens does not kick)
   if (!reducedCombatMotion && c.punch > _cast.punch) { _cast.punch = c.punch; _cast.punchT = 0; }
 }
@@ -5978,15 +6006,16 @@ function fireBeam() {
   state.kaiju.head.getWorldPosition(_beamOrigin);
   _beamOrigin.y += 1;
   // direction = camera forward, biased horizontally toward enemies
-  _aimDir(_beamDir);
-  _beamOrigin.addScaledVector(_beamDir, 5.5);
+  if (_fpOn) _fpMouth(_beamOrigin, _beamDir);
+  else { _aimDir(_beamDir); _beamOrigin.addScaledVector(_beamDir, 5.5); }
 
   const length = profile?.range ?? 260;
   // Snap onto an enemy near the aim (horizontal angle only): ground units
   // within ~20 deg (they sit far below the beam's pitch and are small),
   // air units within ~14 deg. The snapped target is hit directly below,
   // not via the tube test, so a snap can't visually connect yet miss.
-  const tgt = _assistTarget(_beamOrigin, _beamDir, 0.25, length, false, 0.35);
+  // (first person aims for itself: only what the reticle is on)
+  const tgt = _fpOn ? _fpTarget(length).enemy : _assistTarget(_beamOrigin, _beamDir, 0.25, length, false, 0.35);
   if (tgt) {
     _tmpV1.copy(tgt.root.position); _tmpV1.y += tgt.aimY || 3; // (a kaiju-sized target: its chest)
     _beamDir.subVectors(_tmpV1, _beamOrigin).normalize();
@@ -6353,6 +6382,7 @@ function fireUltimate() {
   if (state.rage < 100 || state.cooldowns.ult > 0) return;
   state.rage = 0;
   achievements.havoc('power', 'ult');
+  if (state.kaiju) { const p = state.kaiju.root.position; kcam.moment('ultimate', p.x, 16, p.z, 1.4, (state.monsterCfg?.ultimate?.name || 'ULTIMATE').toUpperCase()); }
   // Long cooldown to keep ultimates as a real moment of power instead
   // of a spammable spell. The HUD power bar already shows the countdown
   // generically from state.cooldowns[id].
@@ -6547,6 +6577,10 @@ function _meleeCentre(step, out) {
   const kp = state.kaiju.root.position;
   const forward = _fwd.set(Math.sin(state.yaw), 0, Math.cos(state.yaw));
   out.copy(kp).addScaledVector(forward, step.reach);
+  // First person: the blow lands where the eyes look, like any first-person game. The building
+  // in the middle of the view takes it at that height (a fist into the tenth floor breaks the
+  // tenth floor); looking down at the street, it lands where the look meets the ground.
+  if (_fpOn && _fpAim(step, out)) return null;
   const mt = _assistTarget(kp, forward, 1.2, 36, true);
   if (mt) {
     out.copy(mt.root.position).setY(0);
@@ -6554,6 +6588,38 @@ function _meleeCentre(step, out) {
     if (_tmpV3.length() > step.reach + 16) out.copy(kp).addScaledVector(_tmpV3.normalize(), step.reach + 16);
   }
   return mt;
+}
+const _fpRay = new THREE.Ray(), _fpRayQ = new StructureRayQuery(), _fpGround = new THREE.Vector3();
+/** First person: out = the point the eyes look at within the blow's reach. False when they
+ *  look at nothing in reach (the sky, a far street): the swing then lands as in third person. */
+function _fpAim(step, out) {
+  const kp = state.kaiju.root.position;
+  // (a unit under the reticle, in reach: the blow goes to it, whatever stands behind)
+  const foe = _fpTarget(90).enemy;
+  if (foe && foe.type !== 'heli' && foe.type !== 'jet') {
+    const p = foe.root.position;
+    if (Math.hypot(p.x - kp.x, p.z - kp.z) <= step.reach + step.radius) { out.set(p.x, 2, p.z); return true; }
+  }
+  camera.getWorldDirection(_fpRay.direction);
+  _fpRay.origin.copy(camera.position);
+  const flat = Math.max(0.2, Math.hypot(_fpRay.direction.x, _fpRay.direction.z));
+  const reach = step.reach + step.radius + 10;            // (from the kaiju, along the ground)
+  const eyeAhead = Math.hypot(camera.position.x - kp.x, camera.position.z - kp.z);
+  const len = (reach + eyeAhead) / flat;
+  const hit = _fpRayQ.nearest(world, _fpRay, len, true, 0);
+  if (hit && Math.hypot(hit.point.x - kp.x, hit.point.z - kp.z) <= reach) {
+    // (a little into the wall: the footprint clamp in damageInRadius puts it back on the face)
+    out.copy(hit.point).addScaledVector(_fpRay.direction, 1.5);
+    out.y = Math.max(1, hit.point.y);
+    return true;
+  }
+  // the ground in reach
+  if (_fpRay.direction.y < -0.05) {
+    const d = (camera.position.y - (kp.y || 0)) / -_fpRay.direction.y;
+    _fpGround.copy(_fpRay.origin).addScaledVector(_fpRay.direction, d);
+    if (Math.hypot(_fpGround.x - kp.x, _fpGround.z - kp.z) <= reach) { out.copy(_fpGround); out.y = kp.y || 0; return false; }
+  }
+  return false;
 }
 function _kaijuHeadH() {
   const k = state.kaiju, sc = state.monsterCfg.stats.scale || 1;
@@ -6591,6 +6657,7 @@ function _swingLand(index, step) {
     else if (step.heavy && e.type !== 'boss' && e !== duel) e._stunT = Math.max(e._stunT || 0, e.type === 'mech' ? 0.35 : 0.7);
   }
   const material = impactMaterial(S);
+  if (_fpOn) _fpBlow(step, material, S);
   if (material) {
     audio.meleeHit(material, material === 'armor' ? 0.9 : 0.75, step.heavy);
     // (masonry alone gives a little less than a unit does; a big kill a little more)
@@ -6609,7 +6676,7 @@ function _swingLand(index, step) {
   } else if (low && material && !waterDepth(_impact.x, _impact.z)) {
     world.effects.push(makeDustBurst(world, _tmpV2.copy(_impact).setY(0.3), 6, 4));
   }
-  _scorePop(_tmpV2.copy(_impact).setY(low ? 5 : 11), state.score - score0, step.heavy);
+  _scorePop(_tmpV2.copy(_impact).setY(_fpOn ? Math.max(4, _impact.y) : low ? 5 : 11), state.score - score0, step.heavy);
 }
 function _meleeTick(dt, held) {
   // (modes with a strike of their own: unchanged)
@@ -6718,6 +6785,7 @@ function _swatTick(dt) {
     feelStop(jet ? 0.08 : 0.065);
     _scorePop(_tmpV2.copy(_popAt), state.score - score0, n > 1);
     toastMini(_swat.n > 1 ? `SWATTED ×${_swat.n}!` : 'SWATTED!', 'good');
+    kcam.moment('swat', _popAt.x, _popAt.y, _popAt.z, 0.6 + n * 0.3);
   }
 }
 
@@ -6793,7 +6861,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     const ps = settings.get('padSens'), inv = settings.get('invertY') ? -1 : 1;
     if (C.faceYaw === null) state.yaw -= padInput.lookX * 0.045 * lookDt * 60 * ps;
     state.pitch -= padInput.lookY * 0.030 * lookDt * 60 * ps * inv;
-    state.pitch = THREE.MathUtils.clamp(state.pitch, lone ? -1.35 : -0.6, lone ? 1.35 : 0.4);
+    state.pitch = THREE.MathUtils.clamp(state.pitch, lone ? -1.35 : _fpOn ? -1.2 : -0.6, lone ? 1.35 : _fpOn ? 1.15 : 0.4);
   }
   if (wrestling) {
     if (padInput.pressed.pause) { togglePause(); return; }
@@ -6904,15 +6972,16 @@ function updatePlayer(dt, lookDt = 1 / 60) {
   // --- GLB model animation (Godzilla with loaded model) ---
   if (k.glb) {
     const glb = k.glb;
-    // Update the animation mixer
+    // Update the animation mixer, then the tail's follow-through on top of the clip
     glb.mixer.update(dt);
+    glb.tailMotion?.(dt);
 
     // Facing. With the stick free (no lock-on, no clip that owns the pose) the body points
     // the way it walks and turns there at a bounded rate: a strafe is a walk to the side and
     // not a forward cycle sliding sideways, and backing up keeps the front to the enemy under
     // a reversed cycle. An attack swings it back onto the aim. Everything else is the aim itself.
     const mecha = state.monsterCfg.variant === 'mecha';
-    const free = !ext && C.loco && C.faceYaw === null;
+    const free = !ext && C.loco && C.faceYaw === null && !_fpOn; // (first person: the body stands behind the eyes)
     // (sticky: a stick held between back and sideways does not swing the body round and round)
     const backingUp = moving && mz < 0 && Math.abs(mz) >= Math.abs(mx) * (state._backing ? .6 : 1);
     state._backing = backingUp;
@@ -7268,6 +7337,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     if (actDown('stomp') || padInput.pressed.stomp) fireStomp();
   }
   _grabTick(dt, !ext && C.melee && !_onlineInputBlocked); // (GRAB / THROW: after the mixer, it raises the carrying arm)
+  _viewTick();
   _meleeTick(dt, !ext && C.melee && !_onlineInputBlocked && !_grab.busy() && _attackHeld());
   _reactTick(dt, k, ext);
   if (padInput.pressed.pause) togglePause();
@@ -7384,6 +7454,8 @@ function updateCamera(dt=1/60) {
   if (sun && (sun.castShadow || _lookLevel !== 'tokyo')) {
     sun.position.copy(k.root.position).add(_sunOffset);
   }
+  if (kcam.applyCamera(camera)) { _kcCam = true; return; } // (the highlights and the replay theater frame their own shots)
+  if (_kcCam) { _kcCam = false; _fpLeave(); camera.near = 0.5; camera.fov = CAM_FOV; camera.updateProjectionMatrix(); }
   if (localMatch && _wr?.W.running) {
     frameLocalPlayers(camera, _wr.W.player, _wr.W.rival);
     for (const [i, f] of [_wr.W.player, _wr.W.rival].entries()) {
@@ -7400,6 +7472,7 @@ function updateCamera(dt=1/60) {
     _camOverridden = false;
     if (camera.fov !== CAM_FOV) { camera.fov = CAM_FOV; camera.updateProjectionMatrix(); }
   }
+  if (_firstPersonCam(k, dt)) return;
   k.head.getWorldPosition(_camHead);
   const grapple = wrestling?.action;
   const paired = grapple?.paired;
@@ -8532,6 +8605,318 @@ const CAM_REF_TALL = 32, CAM_PIVOT = 0.72, CAM_FLOOR = 3; // (Gorrak stands 32 u
 const _camLookPrev = new THREE.Vector3();
 let _camRigKey = CAM_RIGS[settings.get('camDist')] ? settings.get('camDist') : 'default', _camRigNow = null, _camRigBlend = 1;
 function setCameraOverride(fn) { _camOverride = fn || null; }
+
+// ---- first person (SETTINGS · camera view; V / L3 or the wheel during a run) ----
+// The eyes stand where the kaiju's head is, over its feet and never off to a side: a swing or
+// a stride moves the head bone about, and only its slow drift is followed. The body is not
+// drawn (it still casts its shadow and is still on Kaiju Cam's tape); the arms in the view are
+// a pair of their own (firstPerson.js), so a blow shows, and lands where the eyes look.
+// Everything goes to one point, the one under the reticle (_fpTarget): fists, breath, throws.
+// Havoc only (a duel and a match keep their cameras), and never on the result screen.
+let _camView = settings.get('camView') === 'first' ? 'first' : 'third';
+let _fpOn = false, _fpInit = false;
+const _fpEye = new THREE.Vector3(), _fpHead = new THREE.Vector3(), _fpFwd = new THREE.Vector3(), _fpUp = new THREE.Vector3(), _fpSide = new THREE.Vector3();
+const _fpWall = new THREE.Ray(), _fpWallQ = new StructureRayQuery(), _fpTgtRay = new THREE.Ray(), _fpTgtQ = new StructureRayQuery();
+const _fpMouthObj = new THREE.Object3D();
+const FP_NEAR = 0.4, FP_AHEAD = 0.05, FP_UP = 0.04; // (ahead / up of the head bone: fractions of the kaiju's height)
+const _fpV = { ahead: 0, up: 0, move: 0, sprint: 0, fov: 0, kick: 0, kickV: 0, roll: 0, rollV: 0, turn: 0, yaw: 0, time: 0 };
+const _fpT = { point: new THREE.Vector3(), dist: 0, enemy: null, building: null, ground: false, frame: -1, max: 0 };
+let _fpArms = null, _fpArmsOf = null, _fpFrame = 0;
+
+/** What the reticle is on, out to max: the nearest of a unit (a degree or so of help), a
+ *  building and the ground. point: where, or straight ahead at max when it is on nothing. */
+function _fpTarget(max) {
+  const T = _fpT;
+  if (T.frame === _fpFrame && T.max === max) return T;
+  T.frame = _fpFrame; T.max = max;
+  const o = _fpTgtRay.origin.copy(camera.position), d = camera.getWorldDirection(_fpTgtRay.direction);
+  let dist = max;
+  T.enemy = null; T.building = null; T.ground = false;
+  if (d.y < -1e-3 && -o.y / d.y < dist) { dist = Math.max(1, -o.y / d.y); T.ground = true; }
+  const hit = _fpTgtQ.nearest(world, _fpTgtRay, dist, true, 0);
+  if (hit) { dist = hit.distance; T.building = hit.building; T.ground = false; }
+  let best = Infinity;
+  for (const e of world.enemies) {
+    if (e.dead) continue;
+    const p = e.root.position, ex = p.x - o.x, ey = p.y + (e.aimY || (e.type === 'heli' || e.type === 'jet' ? 0 : 2.5)) - o.y, ez = p.z - o.z;
+    const along = ex * d.x + ey * d.y + ez * d.z;
+    if (along < 2 || along > dist + 5) continue;
+    const off = Math.sqrt(Math.max(0, ex * ex + ey * ey + ez * ez - along * along)), room = 4 + along * 0.02;
+    if (off < room && off / room + along * 0.002 < best) { best = off / room + along * 0.002; T.enemy = e; }
+  }
+  T.point.copy(o).addScaledVector(d, dist); T.dist = dist;
+  if (T.enemy) { const e = T.enemy, p = e.root.position; T.point.set(p.x, p.y + (e.aimY || (e.type === 'heli' || e.type === 'jet' ? 0 : 2.5)), p.z); T.building = null; T.ground = false; }
+  return T;
+}
+/** Where a breath leaves from, under the eyes, and the way from there to what the reticle is on */
+function _fpMouth(out, dir) {
+  camera.getWorldDirection(_fpFwd); _fpUp.setFromMatrixColumn(camera.matrixWorld, 1);
+  out.copy(camera.position).addScaledVector(_fpFwd, 7).addScaledVector(_fpUp, -4.5);
+  dir.subVectors(_fpTarget(420).point, out);
+  // (something right in front of the face: straight ahead)
+  if (dir.lengthSq() < 36 || dir.normalize().dot(_fpFwd) < 0.5) dir.copy(_fpFwd);
+  return out;
+}
+/** Where a held thing is held: over the open palm on the right, nearer the smaller it is (a
+ *  storey torn off a block, held at arm's length, was one more small ruin on the skyline) */
+function _fpHand(out, r = 3) {
+  const far = 5.2 + Math.min(4.5, r) * 2;
+  camera.getWorldDirection(_fpFwd); _fpUp.setFromMatrixColumn(camera.matrixWorld, 1); _fpSide.setFromMatrixColumn(camera.matrixWorld, 0);
+  out.copy(camera.position).addScaledVector(_fpFwd, far).addScaledVector(_fpSide, far * 0.5).addScaledVector(_fpUp, -far * 0.2 - r * 0.5);
+  return true;
+}
+const _fpThrow = { root: { position: new THREE.Vector3() }, aimY: 1e-3 };
+/** What a throw is lobbed at: what the reticle is on (null: the sky, it goes the way of the eyes) */
+function _fpThrowAt() {
+  const T = _fpTarget(190);
+  if (T.enemy) return T.enemy;
+  if (!T.building && !T.ground) return null;
+  _fpThrow.root.position.copy(T.point);
+  return _fpThrow;
+}
+/** The reticle marks a hit (kill: it brought something down) */
+function _fpMark(kill) {
+  const el = document.getElementById('fp-reticle');
+  if (!el) return;
+  const now = performance.now(), k = !!kill;
+  if (!k && now < (el._killUntil || 0)) return;
+  if (k) el._killUntil = now + 260;
+  el.classList.remove('hit', 'kill'); void el.offsetWidth; el.classList.add(k ? 'kill' : 'hit');
+}
+/** A blow landed: the reticle says so, and the view takes the jolt */
+function _fpBlow(step, material, S) {
+  if (material) _fpMark(S.enemies.some((e) => e.dead));
+  if (reducedCombatMotion) return;
+  _fpV.kickV -= material ? (step.heavy ? 1.5 : 0.7) : 0.25;
+  _fpV.rollV += (step.heavy ? 0 : _swing.index ? -0.55 : 0.55) * (material ? 1 : 0.5);
+}
+// The body out of the picture for one draw: just before each of its meshes is drawn its material
+// is told to write nothing, and just after to write again. (Not hidden: a hidden mesh casts no
+// shadow, and the tape would record it gone. Not another material: that would be a shader to
+// build in the middle of a run. The arms wear the same material and are drawn as they are.)
+const _fpHid = [];
+function _fpMute() { const m = this.material; m._fpC = m.colorWrite; m._fpD = m.depthWrite; m.colorWrite = false; m.depthWrite = false; }
+function _fpUnmute() { const m = this.material; m.colorWrite = m._fpC; m.depthWrite = m._fpD; }
+function _fpBodyHide() {
+  if (_fpArms) _fpArms.mesh.visible = _fpOn && !kcam.driving;
+  _fpHid.length = 0;
+  if (!state.kaiju || !(kcam.eyes || (_fpOn && !kcam.driving))) return false;
+  state.kaiju.root.traverse((o) => {
+    if (!o.isMesh || !o.material || Array.isArray(o.material)) return;
+    _fpHid.push(o, o.onBeforeRender, o.onAfterRender);
+    o.onBeforeRender = _fpMute; o.onAfterRender = _fpUnmute;
+  });
+  return true;
+}
+function _fpBodyShow() { for (let i = 0; i < _fpHid.length; i += 3) { _fpHid[i].onBeforeRender = _fpHid[i + 1]; _fpHid[i].onAfterRender = _fpHid[i + 2]; } }
+function _fpLeave() {
+  _fpOn = false;
+  if (_fpArms) _fpArms.mesh.visible = false;
+  document.getElementById('fp-reticle')?.classList.remove('on');
+  document.body.classList.remove('fp-view');
+  state.pitch = THREE.MathUtils.clamp(state.pitch, -0.6, 0.4);
+}
+/** The arms of this kaiju (made behind the loading screen: 20-50 ms that a change of view would show) */
+function _fpBuild(k) {
+  if (!k.glb || _fpArmsOf === k.glb) return;
+  if (_fpArms) _fpArms.dispose();
+  _fpArmsOf = k.glb; _fpArms = createFpArms(k.glb);
+  if (_fpArms) { scene.add(_fpArms.mesh); _fpArms.reset(); }
+}
+/** The arms go with the scene (a restart, another fighter) */
+function _fpDrop() { _fpLeave(); if (_fpArms) _fpArms.dispose(); _fpArms = null; _fpArmsOf = null; }
+function _setCamView(v) {
+  if (v === _camView) return;
+  settings.set('camView', v); // (applies through _applySettings, and stays for the next run)
+  _camView = v === 'first' ? 'first' : 'third';
+  toastMini(_camView === 'first' ? 'FIRST PERSON' : 'THIRD PERSON');
+}
+function _viewTick() {
+  if (_mode !== MODES.waves || lone || duel || wrestling || localMatch || onlineSession || state.gameOver) return;
+  const [a, b] = controls.kb('view');
+  if ((a !== null && _keyHit[a]) || (b !== null && _keyHit[b]) || padInput.pressed.view) _setCamView(_camView === 'first' ? 'third' : 'first');
+}
+// ---- KAIJU CAM (src/kaijuCam): the run taped as it is played, its highlights behind the result
+// screen, and the replay theater (WATCH REPLAY): any moment of the run, from any camera.
+// Havoc on its own (no duel, match, online or lone soldier); phones on LOW leave it off.
+const _kcQ = new StructureRayQuery(), _kcRay = new THREE.Ray();
+const _kcMovers = {
+  cars: new Map(), civs: new Map(), debris: new Set(), _c: [], _v: [], _d: [],
+  // (stand-ins that are never dead: a car blown up at the end of the run still drew earlier on)
+  proxy(map, item) { let p = map.get(item); if (!p) map.set(item, p = Object.create(item, { dead: { value: false, writable: true } })); return p; },
+  carList() { this._c.length = 0; for (const p of this.cars.values()) this._c.push(p); return this._c; },
+  civList() { this._v.length = 0; for (const p of this.civs.values()) this._v.push(p); return this._v; },
+  debrisList() { this._d.length = 0; for (const d of this.debris) this._d.push(d); return this._d; },
+};
+const _kcTaped = new WeakSet();
+let _kcCam = false; // (Kaiju Cam framed last frame)
+function _kcForget() { _kcMovers.cars.clear(); _kcMovers.civs.clear(); _kcMovers.debris.clear(); }
+// (SETTINGS · Kaiju Cam; ?kcam=0 in the address turns it off for a session)
+const _KC_OFF = /[?&]kcam=0\b/.test(location.search);
+function _kcEligible() {
+  return !_KC_OFF && settings.get('kaijuCam') !== false && _mode === MODES.waves && !lone && !duel && !onlineSession && !localMatch && !wrestling && !(isMobile && Q_LOW);
+}
+function _kcBegin() {
+  _kcForget();
+  for (const b of world.buildings) b.__kcH = Math.max(b.h || 0, b._h0 || 0);
+  kcam.begin();
+}
+/** Is p inside a building as it stood at the start of the run (a replay camera must not be) */
+function _kcInside(p) {
+  let inside = false;
+  world.buildingGrid?.forEachNear(p.x, p.z, 40, (b) => {
+    if (inside) return;
+    const h = b.__kcH ?? b.h ?? 0;
+    if (p.y > h + 3) return;
+    if (Math.abs(p.x - b.x) < b.w / 2 + 3 && Math.abs(p.z - b.z) < b.d / 2 + 3) inside = true;
+  });
+  return inside;
+}
+function _kcClear(a, b) {
+  const d = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
+  if (d < 1) return true;
+  _kcRay.origin.set(a.x, a.y, a.z); _kcRay.direction.set((b.x - a.x) / d, (b.y - a.y) / d, (b.z - a.z) / d);
+  return !_kcQ.nearest(world, _kcRay, Math.max(1, d - 6), true, 1);
+}
+const kcam = createKaijuCam({
+  scene, camera, canvas: renderer.domElement, mobile: isMobile,
+  kaiju: () => state.kaiju,
+  // (redrawn from other state every frame, or played again from their emissions: the sims below)
+  excluded: (o) => !!(o.userData && (o.userData.carBatch || o.userData.rubblePool || o.userData.kcDerived || o.userData.grit || o.userData.vfxPool)),
+  focus: () => state.kaiju?.root.position || null,
+  sims: [
+    { id: 'grit', window: 3.4, reset: resetGrit, emit: (a) => emitGrit(scene, a[0], a[1], a[2]), tick: (dt, now) => tickGrit(now) },
+    { id: 'spark', window: 1.6, reset: resetParticles, emit: (a) => _vfxEmit(world, a[0], a[1], a[2]), tick: (dt) => _vfxTick(dt) },
+  ],
+  insideBuilding: _kcInside, clear: _kcClear,
+  worldTime: (t) => { if (t !== undefined) world.time = t; return world.time; },
+  extraArrays: (tape) => {
+    // (the traffic and the crowd: taped every few samples, blended between: kcMinor)
+    for (const c of state.cars) { _kcMovers.proxy(_kcMovers.cars, c); if (c.root) c.root.userData.kcMinor = true; }
+    for (const c of state.civilians) { _kcMovers.proxy(_kcMovers.civs, c); if (c.root) c.root.userData.kcMinor = true; }
+    for (const d of world.debris) _kcMovers.debris.add(d);
+    // the rubble pools are drawn from their sets (city.js cullRubble): tape the sets
+    rubbleTapeSets((set) => {
+      if (_kcTaped.has(set)) return;
+      _kcTaped.add(set);
+      tape.array({ set, k: 'at' }, () => set.at);
+      for (let p = 0; p < set.all.length; p++) tape.array({ set, p }, () => set.all[p]);
+      tape.channel(3, (o) => { o[0] = set.count; o[1] = set.next; o[2] = set.room; }, (v) => { set.count = v[0]; set.next = v[1]; set.room = v[2]; });
+    });
+    // the sky's clock, the water's ripples and wake, the festival crowd
+    tape.uniforms(skyMat.uniforms);
+    if (world.water?.uniforms) tape.uniforms(world.water.uniforms);
+    const F = festivalTapeTargets();
+    if (F && !_kcTaped.has(F)) {
+      _kcTaped.add(F);
+      tape.array(F, () => F.transforms); tape.array(F.deaths, () => F.deaths);
+      tape.channel(1, (o) => { o[0] = F.time.value; }, (v) => { F.time.value = v[0]; });
+    }
+  },
+  afterView: () => markRubbleDirty(),
+  onOpen: (open) => {
+    document.getElementById('gameover')?.classList.toggle('kc-away', open);
+    if (open) document.exitPointerLock?.();
+  },
+  t: (s) => i18n.t(s),
+});
+// (the particle pools hear their emissions; copies, the callers reuse their vectors)
+const _kcArgs = (at, n, o) => [{ x: at.x, y: at.y, z: at.z }, n, o ? { ...o, color: o.color?.isColor ? o.color.clone() : o.color, dir: o.dir ? { x: o.dir.x, z: o.dir.z } : undefined } : {}];
+setGritRecorder((at, n, o) => { if (kcam.recording) kcam.simEvent('grit', _kcArgs(at, n, o)); });
+setParticleRecorder((at, n, o) => { if (kcam.recording) kcam.simEvent('spark', _kcArgs(at, n, o)); });
+/** The result screen while Kaiju Cam has something: the highlights behind it, WATCH REPLAY on it */
+function _kcResultScreen() {
+  const go = document.getElementById('gameover');
+  if (!go) return;
+  const reel = kcam.phase === 'reel' || kcam.phase === 'theater';
+  go.classList.toggle('kc-behind', reel);
+  const btn = document.getElementById('goReplayBtn');
+  if (btn) btn.hidden = !kcam.hasReplay;
+}
+document.getElementById('goReplayBtn')?.addEventListener('click', () => kcam.openTheater());
+
+const _fpS = { swing: null, grab: '', beam: 0, roar: 0, charge: 0, ult: 0, leap: 0, phase: 0, move: 0, sprint: 0, turn: 0, time: 0 };
+const _fpSwing = { index: 0, kind: 'mid', t: 0, windup: 0.15, total: 0.5 };
+function _firstPersonCam(k, dt) {
+  const want = _camView === 'first' && _mode === MODES.waves && !lone && !duel && !wrestling && !localMatch && !state.gameOver && !!k.glb;
+  if (want !== _fpOn) {
+    if (!want) _fpLeave();
+    _fpOn = want; _fpInit = false;
+    camera.near = want ? FP_NEAR : 0.5; camera.fov = CAM_FOV; camera.updateProjectionMatrix();
+    _camRigNow = null; // (back in third person the chase cam eases in from where the eyes were)
+  }
+  if (!want) return false;
+  _fpFrame++;
+  _fpBuild(k);
+  const V = _fpV, tall = k._camH || CAM_REF_TALL, rp = k.root.position, sinY = Math.sin(state.yaw), cosY = Math.cos(state.yaw);
+  const stop = state.paused ? 0 : dt; // (a pause holds the view still)
+  V.time += stop;
+  // ---- the eyes: over the feet, as far ahead and as high as the head is on the whole
+  k.head.getWorldPosition(_fpHead);
+  const ahead = THREE.MathUtils.clamp((_fpHead.x - rp.x) * sinY + (_fpHead.z - rp.z) * cosY, 0, tall * 0.35) + tall * FP_AHEAD;
+  const up = THREE.MathUtils.clamp(_fpHead.y - rp.y, tall * 0.55, tall) + tall * FP_UP;
+  if (!_fpInit) { V.ahead = ahead; V.up = up; V.yaw = state.yaw; V.turn = 0; _fpArms?.reset(); _fpInit = true; }
+  const slow = 1 - Math.exp(-stop * 2.2);
+  V.ahead += (ahead - V.ahead) * slow; V.up += (up - V.up) * slow;
+  // the stride: down onto each foot as it lands, and a little from side to side
+  const speed = Math.hypot(state.vel.x, state.vel.z), moving = speed > 1, sprint = moving && (actDown('sprint') || touchInput.sprint || padInput.sprint);
+  const ease = 1 - Math.exp(-stop * 7);
+  V.move += ((moving ? 1 : 0) - V.move) * ease; V.sprint += ((sprint ? 1 : 0) - V.sprint) * ease;
+  const bob = reducedCombatMotion ? 0 : tall * 0.011 * V.move * (1 + V.sprint * 0.5), ph = state.walkPhase || 0;
+  const down = Math.abs(Math.cos(ph)), dip = down * down * down;
+  // (a wall between the body and the eyes: they stay on this side of it)
+  _fpWall.origin.set(rp.x, rp.y + V.up, rp.z); _fpWall.direction.set(sinY, 0, cosY);
+  const wall = _fpWallQ.nearest(world, _fpWall, V.ahead + 1.5, true, 0), out = wall ? Math.max(0, wall.distance - 1.5) : V.ahead;
+  _fpEye.set(rp.x + sinY * out - cosY * Math.sin(ph) * bob * 0.6, rp.y + V.up - dip * bob, rp.z + cosY * out + sinY * Math.sin(ph) * bob * 0.6);
+  camera.position.copy(_fpEye);
+  if (world._shakeTime > 0) {
+    if (!state.paused) {
+      camera.position.x += (Math.random() - 0.5) * world._shakeMag * 0.9;
+      camera.position.y += (Math.random() - 0.5) * world._shakeMag * 0.9;
+      camera.position.z += (Math.random() - 0.5) * world._shakeMag * 0.9;
+      world._shakeTime -= dt;
+    }
+    if (world._shakeTime <= 0) world._shakeMag = 0;
+  }
+  // ---- the jolt of a blow: two springs
+  const h = Math.min(stop, 0.033);
+  V.kickV += (-V.kick * 190 - V.kickV * 17) * h; V.kick += V.kickV * h;
+  V.rollV += (-V.roll * 170 - V.rollV * 16) * h; V.roll += V.rollV * h;
+  camera.rotation.set(THREE.MathUtils.clamp(state.pitch + V.kick, -1.5, 1.5), state.yaw + Math.PI, V.roll, 'YXZ');
+  // a run widens the view a touch
+  V.fov += ((sprint && !reducedCombatMotion ? 7 : 0) - V.fov) * ease;
+  const fov = CAM_FOV + V.fov;
+  if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
+  camera.updateMatrixWorld();
+  camera.getWorldDirection(_fpFwd); _fpUp.setFromMatrixColumn(camera.matrixWorld, 1);
+  _fpMouthObj.position.copy(camera.position).addScaledVector(_fpFwd, 13).addScaledVector(_fpUp, -7); _fpMouthObj.updateMatrixWorld(true);
+  // ---- the arms
+  if (stop > 0) {
+    const turned = Math.atan2(Math.sin(state.yaw - V.yaw), Math.cos(state.yaw - V.yaw)) / stop;
+    V.yaw = state.yaw; V.turn += (turned - V.turn) * (1 - Math.exp(-stop * 12));
+  }
+  if (_fpArms) {
+    if (_fpArms.mesh.parent !== scene) scene.add(_fpArms.mesh);
+    const S = _fpS, C = _combo.state, g = _grab.state.phase;
+    S.swing = null;
+    if (C.swinging && C.cur) { S.swing = _fpSwing; _fpSwing.index = _swing.index; _fpSwing.kind = _swing.kind; _fpSwing.t = C.t; _fpSwing.windup = C.cur.windup; _fpSwing.total = C.cur.total; }
+    S.grab = g === 'lift' || g === 'hold' || g === 'windup' ? g : '';
+    const ult = state.cooldowns.ult || 0, on = (v, w) => Math.min(1, (v || 0) / w);
+    S.beam = on(state._beamStanceT, 0.25); S.roar = on(state._roarStanceT, 0.25); S.charge = on(state._chargeStanceT, 0.2);
+    S.ult = _cast.t < 1.1 && ult > 0 && _cast.peak === _CAST.ult.glow ? 1 : 0;
+    S.leap = (state._stompJumpT || 0) > 0 ? 1 : 0;
+    S.phase = ph; S.move = V.move; S.sprint = V.sprint; S.turn = V.turn; S.time = V.time;
+    _fpArms.update(stop, camera, S);
+  }
+  // ---- the reticle: lit when a blow would land, red on a unit
+  let el = document.getElementById('fp-reticle');
+  if (!el) { el = document.createElement('div'); el.id = 'fp-reticle'; el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); }
+  const T = _fpTarget(420), near = Math.hypot(T.point.x - rp.x, T.point.z - rp.z) <= 41;
+  el.classList.toggle('on', !state.paused);
+  document.body.classList.add('fp-view');
+  el.classList.toggle('foe', !!T.enemy); el.classList.toggle('reach', near && (!!T.enemy || !!T.building));
+  return true;
+}
 /** This frame's world.shake offset for a camera that replaces the chase cam
  *  (which applies it itself); spends the shake timer the same way. */
 function shakeOffset(out) {
@@ -8545,6 +8930,7 @@ function shakeOffset(out) {
  *  camera override (a fight cam is not behind the kaiju) the kaiju's facing. */
 function _aimDir(out) {
   if (_camOverridden) return out.set(Math.sin(state.yaw), -0.12, Math.cos(state.yaw)).normalize();
+  if (_fpOn) return camera.getWorldDirection(out); // (first person: exactly where the eyes look)
   if (CAM_RIGS[_camRigNow]?.shoulder) {
     // The shoulder rigs look up the street, and a beam along that line would clear every
     // tank. It keeps the line it always had: the far boom's forward for this yaw and pitch.
@@ -8844,10 +9230,12 @@ const _flight = createFlight({
       const bonus = (swat ? 300 : 200) + (hit.felled ? 300 : 0);
       addScore(bonus); addRage(swat ? 6 : 4);
       toastMini(`${i18n.t(hit.felled ? 'DEMOLISHED' : swat ? 'CRASH LANDING' : 'DIRECT HIT')} · +${Math.floor(bonus * comboMult())}`, 'good');
+      kcam.moment(hit.felled ? 'demolished' : swat ? 'crash' : 'impact', hit.b.x, Math.max(6, (hit.b._h0 || hit.b.h || 0) * 0.5), hit.b.z, hit.felled ? 1.5 : 1);
       if (hit.felled) hitStop(0.05);
     } else if (hit.kind === 'unit' && hit.unit) {
       addScore(400); addRage(6);
       toastMini(`${i18n.t(swat ? 'MIDAIR COLLISION' : 'BULLSEYE')} · +${Math.floor(400 * comboMult())}`, 'good');
+      { const p = hit.unit.root?.position; if (p) kcam.moment('impact', p.x, p.y + 4, p.z, 1, swat ? 'MIDAIR COLLISION' : 'BULLSEYE'); }
       hitStop(0.05);
     } else if (hit.kills > 0 && !swat) toastMini(`${i18n.t('DIRECT HIT')} · ${hit.kills}`, 'good');
   },
@@ -8881,12 +9269,14 @@ const _grab = createGrabThrow({
   world, scene, flight: _flight,
   kaiju: () => state.kaiju, yaw: () => state.yaw, scale: () => state.monsterCfg?.stats.scale || 1,
   aim: (out) => _aimDir(out),
+  // (first person: what is held is held up in the view, and the hand goes for what the eyes are on)
+  handAt: (out, r) => _fpOn && _fpHand(out, r), focus: () => (_fpOn ? _fpTarget(120).point : null),
   cars: () => state.cars,
   heap: nearestRubbleHeap,
   rubble: makeRubbleChunk,
   piece: (x, z, reach) => (onlineSession ? null : nearestPiece(x, z, reach)),
   // (a throw is helped onto a unit near the aim: ~17 degrees for aircraft, ~23 for ground units)
-  assist: (origin, dir) => { const e = _assistTarget(origin, dir, 0.3, 190, false, 0.4); return e && e !== _rivalView ? e : null; },
+  assist: (origin, dir) => { if (_fpOn) return _fpThrowAt(); const e = _assistTarget(origin, dir, 0.3, 190, false, 0.4); return e && e !== _rivalView ? e : null; },
   oneShot: (names, fade, ts, opts) => kaijuOneShot(names, fade, ts, opts),
   wake: wakeUnit,
   onEvent(name, item) {
@@ -8913,7 +9303,8 @@ function _grabTick(dt, on) {
   const smash = _attackHeld(), smashHit = smash && !_grabSmashWas; // (a fresh press of SMASH throws: one held since before the grab does not)
   _grabSmashWas = smash;
   _grab.update(dt, { press: _grabPressed(), smash: smashHit, active });
-  const t = _grab.target;
+  let t = _grab.target;
+  if (t && _fpOn) { const p = _fpTarget(420).point; if (Math.hypot(t.x - p.x, t.z - p.z) > (t.r || 0) + 14) t = null; } // (first person: what the eyes are on; GRAB itself still takes what is nearest)
   _grabShow(_grab.state.phase === 'hold' ? 'THROW' : t ? 'GRAB ' + (_GRAB_NAMES[t.kind] || '') : '');
 }
 // The contextual prompt (keyboard / pad: a key cap and a word by the reticle; touch: the button appears)
@@ -9640,6 +10031,9 @@ if (window.__qa) {
     slowMo: (scale, sec, prio) => slowMo(scale, sec, prio),
     time: () => ({ now: world.time, dt: _lastDt, frozen: performance.now() < _hitStopUntil, slow: performance.now() < state.slowMoUntil ? state.slowMoScale : 1, slowPrio: _slowPrio }),
     camOverride: (fn) => setCameraOverride(fn),
+    kcam: () => kcam,
+    fp: () => ({ on: _fpOn, arms: _fpArms, target: _fpOn ? _fpTarget(420) : null, eye: _fpEye, bodyHidden: _fpHid.length / 3 }),
+    kcamWhy: () => ({ on: !_KC_OFF && settings.get('kaijuCam') !== false, waves: _mode === MODES.waves, lone: !!lone, duel: !!duel, online: !!onlineSession, local: !!localMatch, wr: !!wrestling, mobileLow: !!(isMobile && Q_LOW), starting: !!_startingGame, over: !!state.gameOver, paused: !!state.paused }),
     camRigs: CAM_RIGS, // the chase cam's framings, tunable live
     camRig: (key) => { if (CAM_RIGS[key]) _camRigKey = key; return _camRigNow; },
     hurt: (amount, raw = true) => hurtPlayer(amount, { raw }),
@@ -9751,6 +10145,7 @@ function tick(now) {
       else if (onlineSession) { if(onlineSession.seat===1) { const real = frameSeconds(dtRaw); updatePlayer(dt,real); _mode.update(dt,real); updateWorldEffects(real * (onlineSession.snapshot?.timeScale ?? 1)); } else _mode.updateIdle(dtReal); }
       else { updatePlayer(dt); if (!state.paused && !state.gameOver) updateWorld(dt, dtReal); }
       if (!_startingGame && !state.paused && !state.gameOver) challengeMode?.update(Math.max(0, dtRaw));
+      if (!_startingGame && !state.gameOver && _kcEligible()) { if (kcam.phase === 'idle') _kcBegin(); kcam.frame(dt); }
       _dynResTick(dtRaw);
     }
     updateCamera(Math.min(.1,dtRaw));
@@ -9758,13 +10153,18 @@ function tick(now) {
     // Minimap is a full canvas redraw; ~15Hz is plenty
     if (now - (state._lastMini || 0) > 66) { drawMinimap(); state._lastMini = now; }
   } else if (state.kaiju) {
+    // KAIJU CAM: once the run is over its highlights play behind the result screen (and the
+    // replay theater over it); while they do, they own the scene
+    const kcDrive = state.gameOver && kcam.update(dtRaw);
+    if (state.gameOver) _kcResultScreen();
     // Keep victory and defeat animations playing after the simulation stops.
-    if (!onlineSession && state.kaiju.mixer && (state.gameOver || !state.paused)) {
+    if (!kcDrive && !onlineSession && state.kaiju.mixer && (state.gameOver || !state.paused)) {
       state.kaiju.mixer.update(Math.min(0.05, dtRaw));
+      state.kaiju.glb?.tailMotion?.(Math.min(0.05, dtRaw));
       if (state._topple) _updateTopple(Math.min(0.05, dtRaw));
     }
     const idleReal = onlineSession?.seat === 1 ? frameSeconds(dtRaw) : dtReal;
-    _mode.updateIdle(idleReal); // the mode's actors and online replica keep up with elapsed time
+    if (!kcDrive) _mode.updateIdle(idleReal); // the mode's actors and online replica keep up with elapsed time
     if (onlineSession?.seat === 1 && !state.gameOver && !loadingUp) {
       updateWorldEffects(idleReal * (onlineSession.snapshot?.timeScale ?? 1));
       skyMat.uniforms.time.value = world.time;
@@ -9839,7 +10239,8 @@ function tick(now) {
       _shadowFrame = 0;
       renderer.shadowMap.needsUpdate = true;
     }
-    _batchSets[0][0] = state.cars; _batchSets[1][0] = world.debris; _batchSets[2][0] = state.civilians;
+    if (kcam.driving) { _batchSets[0][0] = _kcMovers.carList(); _batchSets[1][0] = _kcMovers.debrisList(); _batchSets[2][0] = _kcMovers.civList(); }
+    else { _batchSets[0][0] = state.cars; _batchSets[1][0] = world.debris; _batchSets[2][0] = state.civilians; }
     batchMovers(_batchSets, scene, camera);
     cullRubble(camera);
     cullFestivalCrowd(camera);
@@ -9847,10 +10248,11 @@ function tick(now) {
     _viewPM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     _viewFrustum.setFromProjectionMatrix(_viewPM);
     world.viewFrustum = _viewFrustum;
-    cullMilitary(world.enemies, _viewFrustum, camera.position, sun);
-    _flushTracers();
+    if (!kcam.driving) { cullMilitary(world.enemies, _viewFrustum, camera.position, sun); _flushTracers(); }
+    const bare = _fpBodyHide();
     if (composer) composer.render();
     else renderer.render(scene, camera);
+    if (bare) _fpBodyShow();
   }
   requestAnimationFrame(tick);
 }

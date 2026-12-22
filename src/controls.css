@@ -324,3 +324,27 @@ body:not(.touch) #powers { zoom: var(--hud-scale, 1); }
   .cx-titles h2 { font-size: 40px; }
   .cx-tab { padding: 8px 12px; font-size: 15px; letter-spacing: 2px; }
 }
+
+/* First person (SETTINGS · camera view): where the blows and the powers land. Faint on nothing,
+   lit when a blow would reach what it is on, red on a unit; the ring snaps in on a hit, red and wide on a kill. */
+#fp-reticle { position: fixed; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; pointer-events: none; z-index: 40; display: none; opacity: 0.6; transition: opacity 0.12s; --rc: 255, 236, 200; }
+#fp-reticle.on { display: block; }
+#fp-reticle.reach { opacity: 1; --rc: 255, 196, 84; }
+#fp-reticle.foe { opacity: 0.9; --rc: 255, 74, 60; }
+#fp-reticle.foe.reach { opacity: 1; }
+#fp-reticle::before { content: ''; position: absolute; inset: 13px; border-radius: 50%; background: rgb(var(--rc)); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 0 0 0 rgb(var(--rc)); }
+#fp-reticle.reach::before { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 0 0 8px rgba(0, 0, 0, 0), 0 0 6px rgba(0, 0, 0, 0.6); }
+#fp-reticle::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; border: 2px solid rgba(var(--rc), 0.85); filter: drop-shadow(0 0 1px #000); transform: scale(1); transition: transform 0.12s; }
+#fp-reticle.reach::after { transform: scale(0.8); }
+#fp-reticle.hit::after { animation: fpHit 0.18s ease-out; }
+#fp-reticle.kill::after { animation: fpKill 0.3s ease-out; }
+@keyframes fpHit { 0% { transform: scale(1.7); border-color: #fff; } }
+@keyframes fpKill { 0% { transform: scale(2.3); border-color: #ff3b2e; border-width: 4px; } 60% { border-color: #ff3b2e; } }
+
+/* First person: where a shot came from is an arc of the ring round the reticle (the chevrons
+   stood among the claws like broken polygons), and the grab prompt sits under the reticle. */
+body.fp-view .dmg-ind { width: min(44vh, 420px); height: min(44vh, 420px); }
+body.fp-view .dmg-ind::before { inset: 0; left: 0; top: 0; transform: none; border: 0; border-radius: 50%; background: conic-gradient(from -30deg, transparent 0deg, rgba(255, 58, 46, 0.95) 30deg, transparent 60deg); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 11px), #000 calc(100% - 8px), #000 calc(100% - 3px), transparent 100%); mask: radial-gradient(farthest-side, transparent calc(100% - 11px), #000 calc(100% - 8px), #000 calc(100% - 3px), transparent 100%); }
+body.fp-view .dmg-ind.warn::before { border: 0; background: conic-gradient(from -44deg, transparent 0deg, rgba(255, 160, 40, 1) 44deg, transparent 88deg); }
+body.fp-view .dmg-ind::after { display: none; }
+body.fp-view #grab-prompt { bottom: auto; top: calc(50% + 34px); font-size: 13px; background: rgba(10, 8, 12, 0.5); }

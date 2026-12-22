@@ -5393,6 +5393,10 @@ function _growRubble(pool, n) {
 const _rubFr = new THREE.Frustum();
 const _rubPM = new THREE.Matrix4();
 const _rubLastPM = new THREE.Matrix4();
+/** Kaiju Cam: every rubble set (the arrays the culled pools are drawn from) */
+export function rubbleTapeSets(fn) { for (const pool of _rubblePools.values()) for (const set of pool.sets.values()) fn(set); }
+/** Kaiju Cam: the sets were set to another moment, draw them again */
+export function markRubbleDirty() { for (const pool of _rubblePools.values()) pool.dirty = true; }
 export function cullRubble(camera, all = false) {
   if (!_rubblePools.size) return;
   camera.updateMatrixWorld();

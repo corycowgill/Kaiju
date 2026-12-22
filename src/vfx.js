@@ -280,8 +280,14 @@ function _ensurePool(scene) {
 // o: { speed:[min,max], up:[min,max] (vertical speed), spread (0..1 of
 //      horizontal speed), gravity, life:[min,max], size, color (hex),
 //      hdr (colour multiplier) }
+let _pRec = null;
+/** Kaiju Cam: fn(pos, n, o) hears every emission (the replay emits them again) */
+export function setParticleRecorder(fn) { _pRec = fn || null; }
+/** Kaiju Cam: no particles in flight (the replay starts its own) */
+export function resetParticles() { _pCount = 0; if (_pIM) _pIM.count = 0; }
 export function emitParticles(world, pos, n, o) {
   if (!world || !world.scene || n <= 0) return;
+  if (_pRec) _pRec(pos, n, o);
   _ensurePool(world.scene);
   _pTmpCol.set(o.color !== undefined ? o.color : 0xffcc66).multiplyScalar(o.hdr || 2.0);
   const sp = o.speed || [2, 6], up = o.up || [2, 8], life = o.life || [0.5, 0.8];

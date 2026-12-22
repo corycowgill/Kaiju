@@ -65,12 +65,12 @@ export async function loadFestivalPeople() {
         let mesh; gltf.scene.traverse(o => { if (o.isSkinnedMesh) mesh = o; });
         if (!mesh || mesh.skeleton.bones.length !== baked.bones) throw new Error(`Invalid festival rig: ${id}`);
         mesh.geometry.userData.shared = true;
-        mesh.material.map.anisotropy = 4;
+        if (mesh.material.map) mesh.material.map.anisotropy = 4; // (a texture that failed to load leaves no map: the person draws untextured)
         mesh.skeleton.dispose();
         return { geometry: mesh.geometry, material: mesh.material };
       });
       for (let lod = 1; lod < result.length; lod++) {
-        result[lod].material.map.dispose();
+        result[lod].material.map?.dispose();
         result[lod].material.map = result[0].material.map;
       }
       return result;
@@ -229,6 +229,8 @@ const VIEW_TURN = 0.15, VIEW_MOVE = 6; // rad, u: how far the camera may go befo
 let live = null;
 /** game.js, right before each frame is drawn: the festival crowd's batches hold what the camera can see. */
 export function cullFestivalCrowd(camera) { if (live && live.parent) live.cull(camera); }
+/** Kaiju Cam: the live crowd's logical arrays and clock, or null */
+export function festivalTapeTargets() { return live && live.parent ? live.userData.tape || null : null; }
 
 /** Logical instances retain stable IDs for steering/hits. Visible instances are
  * compacted into 27 model/LOD batches, with no per-attendee Object3D or mixer. */
@@ -259,6 +261,7 @@ export function createFestivalPeople(count, time, opts = {}) {
       const mesh = new THREE.InstancedMesh(geometry, animatedMaterial(template.material, time, opts.arena || null), capacity);
       mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       mesh.frustumCulled = false; mesh.count = 0; mesh.name = 'festival_GLB';
+      mesh.userData.kcDerived = true; // (redrawn from the logical arrays every frame: Kaiju Cam tapes those)
       mesh.receiveShadow=true;
       group.add(mesh); return mesh;
     }));
@@ -282,7 +285,7 @@ export function createFestivalPeople(count, time, opts = {}) {
     transparent:true,depthWrite:false,fog:true,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,
   });
   const contactLimit=isMobile?(Q_LOW?0:96):256;
-  const contacts=new THREE.InstancedMesh(contactGeometry,contactMaterial,Math.max(1,contactLimit));contacts.name='festival_contacts';contacts.count=0;contacts.frustumCulled=false;
+  const contacts=new THREE.InstancedMesh(contactGeometry,contactMaterial,Math.max(1,contactLimit));contacts.name='festival_contacts';contacts.count=0;contacts.frustumCulled=false;contacts.userData.kcDerived=true;
   contacts.instanceMatrix.setUsage(THREE.DynamicDrawUsage);group.add(contacts);
   const matrix = new THREE.Matrix4(),contactPose=new THREE.Object3D();
   // What sync decided for each person (its batch, or none) and their death times then; the batches
@@ -381,6 +384,7 @@ export function createFestivalPeople(count, time, opts = {}) {
     fill(view.frustum);
   };
   live = group;
+  group.userData.tape = { transforms, deaths, time }; // (Kaiju Cam: what the crowd's batches are drawn from)
   group.userData.festivalPeople = true;
   group.addEventListener('removed', () => {
     if (live === group) live = null;

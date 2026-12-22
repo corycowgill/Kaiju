@@ -18,6 +18,7 @@ export const ACTIONS = Object.freeze([
   { id: 'back', name: 'MOVE BACK', short: 'BACK', group: 'MOVEMENT', kb: ['KeyS', null], pad: null },
   { id: 'left', name: 'MOVE LEFT', short: 'LEFT', group: 'MOVEMENT', kb: ['KeyA', null], pad: null },
   { id: 'right', name: 'MOVE RIGHT', short: 'RIGHT', group: 'MOVEMENT', kb: ['KeyD', null], pad: null },
+  { id: 'view', name: 'CAMERA VIEW', short: 'VIEW', group: 'MOVEMENT', kb: ['KeyV', null], pad: [10, null] },
   { id: 'sprint', name: 'SPRINT', short: 'SPRINT', group: 'MOVEMENT', kb: ['ShiftLeft', 'ShiftRight'], pad: [4, 6] },
   { id: 'melee', name: 'SMASH', short: 'SMASH', group: 'COMBAT', kb: ['Mouse0', null], pad: [0, null] },
   { id: 'stomp', name: 'STOMP', short: 'STOMP', group: 'COMBAT', kb: ['Space', null], pad: [5, null] },

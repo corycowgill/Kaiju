@@ -37,8 +37,12 @@ function _ensure(scene) {
 /** n shards at `at` (spread: how far round it they start). o: { speed: [min, max] outward,
  *  up: [min, max], dir: { x, z } bias (unit), size: [min, max] u, color: a THREE.Color or
  *  0xRRGGBB (stone), life: s }. Scaled by the quality tier. */
+let _rec = null;
+/** Kaiju Cam: fn(at, n, o) hears every throw (the replay throws them again) */
+export function setGritRecorder(fn) { _rec = fn || null; }
 export function emitGrit(scene, at, n, o = {}) {
   if (!scene || n <= 0) return;
+  if (_rec) _rec(at, n, o);
   _ensure(scene);
   n = Math.max(1, Math.round(n * Math.max(0.25, PMUL)));
   const sp = o.speed || [1, 5], up = o.up || [0, 4], sz = o.size || [0.1, 0.3], spread = o.spread || 0, life = o.life || 2.2;

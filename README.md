@@ -6,7 +6,7 @@
 
 A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio that lets the model cook, then eats whatever comes out of the oven.
 
-Current build: **v1.30.8** (`index.html` import map; `src/game.js` logs it on boot).
+Current build: **v1.30.15** (`index.html` import map; `src/game.js` logs it on boot).
 
 ---
 
