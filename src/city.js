@@ -5916,7 +5916,9 @@ function _dressAll(scene, entries, level) {
   for (const e of entries) if (e.tiles || ((e.landmark || e.building.landmarkId) && !plain(e)) || e.building.fest || e.building.isBridge || e.building.isFence || !e.building._glbSlots) no.add(e.building);
   const taken = new Map();
   for (const e of entries) if (e.building._roofAt) { taken.set(e.building, e.building._roofAt); delete e.building._roofAt; }
-  const list = jobs.filter((j) => !no.has(j.b)); for (const j of list) { j.taken = taken.get(j.b); j.roofOnly = roofOnly.has(j.b); }
+  const list = jobs.filter((j) => !no.has(j.b)); // (tools/chicago_kit's fronts have their shops and signs drawn on them: no others over those)
+  const own = (s) => { if (s.userData.ownShops === undefined) { s.userData.ownShops = false; s.traverse((o) => { if (o.isMesh && /^gen_low3_/.test(o.material.name || '')) s.userData.ownShops = true; }); } return s.userData.ownShops; };
+  for (const j of list) { j.taken = taken.get(j.b); j.roofOnly = roofOnly.has(j.b) || own(j.scene); }
   // (what stands where, by squares of 16: the buildings' own grid is of centres, and has to look as far as the widest)
   const at = new Map(), Q = 16, key = (i, k) => i * 8192 + k;
   for (const { building: o } of entries) {
@@ -5982,11 +5984,22 @@ function _placeRoofKit(entry) {
 // Repeat-fill never uses these (a row of them reads as residential)
 const FILL_NO_REPEAT = /brick_hotel/;
 
+// What has been put where by the lot fill, by squares of FILL_NEAR (entry.vary)
+const FILL_NEAR = 24;
+let _fillSeen = new Map();
+const _fillKey = (x, z) => Math.floor(x / FILL_NEAR) * 8192 + Math.floor(z / FILL_NEAR);
+function _fillCount(u, x, z) {
+  let n = 0;
+  for (let i = -1; i <= 1; i++) for (let k = -1; k <= 1; k++) for (const s of _fillSeen.get(_fillKey(x + i * FILL_NEAR, z + k * FILL_NEAR)) || []) if (s.u === u && Math.hypot(s.x - x, s.z - z) < FILL_NEAR) n++;
+  return n;
+}
+function _fillNote(u, x, z) { const k = _fillKey(x, z), l = _fillSeen.get(k); if (l) l.push({ u, x, z }); else _fillSeen.set(k, [{ u, x, z }]); }
+
 /** Generic lot fill (entry.fill): the kit piece whose plan best covers the
  *  lot at the block height, fitted non-uniformly within +-25% in plan; a lot
  *  no single piece covers is cut along its long side into 2-4 frontage
  *  cells, each its own best-fitting piece (never the same as its neighbour)
- *  butted edge to edge, all one building. */
+ *  butted edge to edge, all one building. entry.vary: a piece counts for less the more of it stand close by. */
 function _placeFillGLB(entry, scene) {
   const b = entry.building;
   if (b.destroyed) return;
@@ -6012,12 +6025,12 @@ function _placeFillGLB(entry, scene) {
     return Math.min(w, fw * 1.25 / k) * Math.min(d, fd * 1.25 / k) / (w * d) / Math.sqrt(k);
   };
   const best = (w, d, not, list = urls) => {
-    const c = list.filter((u) => u !== not).map((u) => [u, cover(u, w, d)]).sort((x, y) => y[1] - x[1]);
-    const top = c.filter((x) => x[1] >= c[0][1] * 0.92); // near-ties: vary
+    const c = list.filter((u) => u !== not).map((u) => { const k = cover(u, w, d); return [u, k, entry.vary ? k * 0.7 ** Math.min(4, _fillCount(u, b.x, b.z)) : k]; }).sort((x, y) => y[2] - x[2]);
+    const top = c.filter((x) => x[2] >= c[0][2] * 0.92); // near-ties: vary
     return top[Math.floor(Math.random() * top.length)] || c[0];
   };
   const [u0, c0] = best(W, D, null);
-  if (c0 >= 0.75 || W * D < 12) { placeBuildingGLB(u0, h, b, scene, W, D, rotY, 1.25, false, lot); return; }
+  if (c0 >= 0.75 || W * D < 12) { if (entry.vary) _fillNote(u0, b.x, b.z); placeBuildingGLB(u0, h, b, scene, W, D, rotY, 1.25, false, lot); return; }
   const alongX = W >= D, len = alongX ? W : D, dep = alongX ? D : W;
   const [pw, , pd] = dim.get(u0), plong = (alongX ? pw : pd) * h / dim.get(u0)[1];
   const n = Math.max(2, Math.min(4, Math.round(len / Math.max(plong * 1.1, 1e-3))));
@@ -6049,6 +6062,7 @@ function _placeFillGLB(entry, scene) {
     const tx = b.x + (lot ? ox * ca + oz * sa : ox), tz = b.z + (lot ? -ox * sa + oz * ca : oz);
     c.position.set(tx - (bx.min.x + bx.max.x) / 2, -bx.min.y, tz - (bx.min.z + bx.max.z) / 2);
     cells.push(P);
+    if (entry.vary) _fillNote(uu, b.x, b.z);
   }
   b.w = lot ? entry.maxW : W; b.d = lot ? entry.maxD : D; b.h = h;
   b._grid?.expandBounds(b);
@@ -6093,7 +6107,7 @@ const BLDG_TILE = 120;
 // A level with many low-poly generic GLBs (Chicago's kit, 56-272 tris each)
 // batches into bigger tiles: draws scale with templates x tiles, triangles
 // barely matter. buildCity resets it per level.
-let _bldgTile = BLDG_TILE;
+let _bldgTile = BLDG_TILE, _lodEdge = 0;
 const _glbBuckets = new Map();
 function _buildGLBBuildingInstances(scene) {
   const lodPairs = [], farHeroes = [];
@@ -6125,7 +6139,11 @@ function _buildGLBBuildingInstances(scene) {
     if (ims.length === 2) {
       ims[1].visible = false;
       ims[1].userData.lodFar = true; // (wrestling/carve.js: a building's far twins are skipped when it is redrawn in pieces)
-      lodPairs.push({ near: ims[0], far: ims[1], center: ims[0].boundingSphere.center });
+      // (a tile as wide as Chicago's is full of buildings hundreds of units from its middle: by that distance alone the far
+      // twin stood in for one right in front of the camera. A level whose models
+      // are light enough asks for them in full until so far past the tile's edge: setBuildingTile)
+      const { center, radius } = ims[0].boundingSphere;
+      lodPairs.push({ near: ims[0], far: ims[1], center, dist2: _lodEdge ? Math.max(LOD1_DIST, radius + _lodEdge) ** 2 : 0 });
       const tris = (g) => (g.index ? g.index.count : g.attributes.position.count) / 3;
       if (b.cast && !Array.isArray(b.material) && b.material.side === THREE.FrontSide && tris(geoms[1]) * 2 <= tris(geoms[0])) shadowTwins.push({ near: ims[0], far: ims[1], on: false });
     }
@@ -6227,6 +6245,7 @@ function _revealProceduralBody(b) {
 /** Called after templates load to clone + place every queued building. */
 export function flushPendingGLBBuildings(scene) {
   let swapped = 0, boxed = 0;
+  _fillSeen = new Map();
   _dress = Q_HIGH && !isMobile && _pendingGLBBuildings.length ? [] : null;
   for (const entry of _pendingGLBBuildings) {
     let url = entry.url;
@@ -6280,7 +6299,7 @@ export function buildCity(scene, world, opts = {}) {
   _carNet = null;
   _carLevel = _usLevel(opts.level) ? opts.level : 'tokyo';
   // Chicago: zelkova only (elm-like summer green; the ginkgo read neon yellow)
-  _bldgTile = BLDG_TILE;
+  _bldgTile = BLDG_TILE; _lodEdge = 0;
   _farAtlasURL = null;
   // (DC: the same; its cherry trees round the Tidal Basin are its own landscape's)
   const usTrees = _usLevel(opts.level);
@@ -7061,7 +7080,8 @@ const CITY_KIT = {
   wornPaintTex: () => _wornPaintTex || (_wornPaintTex = _makeWornPaintTexture()),
   queueGLB: (entry) => _pendingGLBBuildings.push(entry),
   onTemplatesReady: (fn) => _flushHooks.push(fn),
-  setBuildingTile: (t) => { _bldgTile = t; },
+  /** t: the side of a tile; edge: its buildings are drawn in full until the camera is that far past its edge (0: by its middle). */
+  setBuildingTile: (t, edge = 0) => { _bldgTile = t; _lodEdge = edge; },
   /** The level's far atlas for one-off heroes (see _buildFarHeroProxies); null for none. */
   setFarAtlas: (url) => { _farAtlasURL = url; },
   hasTemplate: (url) => _glbTemplates.has(url),

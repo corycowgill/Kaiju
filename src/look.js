@@ -310,6 +310,9 @@ const ALBEDO = `
             vec2 cs = brick ? vec2( 0.15, 0.05 ) : vec2( 0.62, 0.33 );
             // (not over the windows painted on it: they are not the wall's colour)
             float on = brick ? smoothstep( 1.12, 1.4, ( diffuseColor.r + 0.004 ) / ( diffuseColor.b + 0.004 ) ) : 1.0;
+            #ifdef USE_AOMAP
+              on *= step( 0.5, aoMapIntensity - 10.0 * lkCls ); // (setOwnMasonry)
+            #endif
             float jw = brick ? 0.007 : 0.008, vis = on * ( 1.0 - smoothstep( cs.y * 0.16, cs.y * 0.42, lkPx ) );
             if ( vis > 0.0 ) {
               vec2 g = q / cs; float row = floor( g.y ); g.x += 0.5 * mod( row, 2.0 );
@@ -853,6 +856,10 @@ export function setKaijuGlow(root, colorHex, k) {
   _gc.setHex(colorHex);
   set4(slot ? IDX.GLOWB : IDX.GLOWA, _gc.r, _gc.g, _gc.b, k);
 }
+
+/** A front whose picture has its own bricks and joints (Chicago's kit): the wall detail draws no others over them. Its
+ *  AO map is the shared white one, so how strong that is means nothing: 0 there says so to the shader. */
+export function setOwnMasonry(m) { if (m && m.isMeshStandardMaterial) m.aoMapIntensity -= m.aoMapIntensity % 10; }
 
 /** Give a standard material a look class. The class is stored in the tens of
  *  aoMapIntensity: every GLB material carries an AO map slot (the shared

@@ -7,6 +7,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { chicagoGround, chicagoFacade, configureChicagoWear, tickChicagoMaterials } from './chicagoMaterials.js';
+import { setOwnMasonry } from '../look.js';
 import { createChicagoTrees, planParkGroves } from './chicagoLandscape.js';
 import { isMobile, Q_HIGH } from '../quality.js';
 import { buildHarbor, splashPool } from './chicago_harbor.js';
@@ -204,22 +205,41 @@ const CHICAGO_GENERIC_GLBS = [
   // commercial types only: no greystones, walk-ups or courtyard flats in the Loop
   // brick_shop v2: 17 x 13.9 m, 13.7 m tall commercial (was an 8 x 20 m
   // row lot): only on blocks up to 4u so it isn't blown up to a giant shop
-  { file: 'gen_low2_brick_shop.glb', bucket: 'low', maxH: 4, ready: true },
-  { file: 'gen_low2_terracotta_comm.glb', bucket: 'low', ready: true },
-  { file: 'gen_low2_warehouse.glb', bucket: 'low', share: 0.6, ready: true },
-  { file: 'gen_low2_modern_mid.glb', bucket: 'low', ready: true },
+  { file: 'gen_low2_brick_shop.glb', bucket: 'low', hM: 13.7, maxH: 4, ready: true },
+  { file: 'gen_low2_terracotta_comm.glb', bucket: 'low', hM: 17.7, ready: true },
+  { file: 'gen_low2_warehouse.glb', bucket: 'low', hM: 41, share: 0.6, ready: true },
+  { file: 'gen_low2_modern_mid.glb', bucket: 'low', hM: 23, ready: true },
   // TRELLIS downtown commercial low-rise (artist-3d / cloud-3d). maxH (u):
   // only on blocks up to that height (a 5 m strip scaled up to a 30 m block
   // reads as a giant)
-  { file: 'gen_low2_bank.glb', bucket: 'low', ready: true },
-  { file: 'gen_low2_loft.glb', bucket: 'low', ready: true },
-  { file: 'gen_low2_chicago_school.glb', bucket: 'low', ready: true }, // cream Chicago School office, 30 m
-  { file: 'gen_low2_garage_retail.glb', bucket: 'low', maxH: 4, ready: true },
-  { file: 'gen_low2_retail_strip.glb', bucket: 'low', maxH: 3, share: 2, ready: true }, // weighted up: only ~40 blocks are low enough
-  { file: 'gen_low_brick_loft.glb', bucket: 'short', ready: true },
-  { file: 'gen_low_limestone_block.glb', bucket: 'short', ready: true },
-  { file: 'gen_low_terracotta_office.glb', bucket: 'short', ready: true },
-  { file: 'gen_short_brick_hotel.glb', bucket: 'short', ready: true },
+  { file: 'gen_low2_bank.glb', bucket: 'low', hM: 11, ready: true },
+  { file: 'gen_low2_loft.glb', bucket: 'low', hM: 22, ready: true },
+  { file: 'gen_low2_chicago_school.glb', bucket: 'low', hM: 30, ready: true }, // cream Chicago School office, 30 m
+  { file: 'gen_low2_garage_retail.glb', bucket: 'low', hM: 11, maxH: 4, ready: true },
+  { file: 'gen_low2_retail_strip.glb', bucket: 'low', hM: 5, maxH: 3, share: 2, ready: true }, // weighted up: only ~40 blocks are low enough
+  // gen_low3_*: tools/chicago_kit, street types of one to six storeys (hM: how tall it is in life, metres. Lots here
+  // are mostly 5 to 15 m tall, and a 30 m model shrunk to one had doors a child's size: _fillPool goes by it). One to
+  // three hundred triangles each: no far twins
+  { file: 'gen_low3_corner_store.glb', bucket: 'low', hM: 6.2, maxH: 2, ready: true },
+  { file: 'gen_low3_auto_garage.glb', bucket: 'low', hM: 6.5, maxH: 2, ready: true },
+  { file: 'gen_low3_sawtooth.glb', bucket: 'low', hM: 8.4, maxH: 2.6, ready: true },
+  { file: 'gen_low3_workshop.glb', bucket: 'low', hM: 10.4, maxH: 3.2, ready: true },
+  { file: 'gen_low3_deco_shops.glb', bucket: 'low', hM: 10.6, maxH: 3.2, ready: true },
+  { file: 'gen_low3_greystone_shop.glb', bucket: 'low', hM: 13, maxH: 4, ready: true },
+  { file: 'gen_low3_fulton_market.glb', bucket: 'low', hM: 13, maxH: 4, ready: true },
+  { file: 'gen_low3_italianate_row.glb', bucket: 'low', hM: 13.3, maxH: 4, ready: true },
+  { file: 'gen_low3_glass_store.glb', bucket: 'low', hM: 13.6, maxH: 4, ready: true },
+  { file: 'gen_low3_tavern.glb', bucket: 'low', hM: 13.9, maxH: 4, ready: true },
+  { file: 'gen_low3_motor_row.glb', bucket: 'low', hM: 14.9, maxH: 4.5, ready: true },
+  { file: 'gen_low3_infill_flats.glb', bucket: 'low', hM: 17.4, ready: true },
+  { file: 'gen_low3_panel_office.glb', bucket: 'low', hM: 17.7, ready: true },
+  { file: 'gen_low3_brutalist.glb', bucket: 'low', hM: 24.8, ready: true },
+  { file: 'gen_low3_romanesque.glb', bucket: 'low', hM: 25, ready: true },
+  { file: 'gen_low3_printers_loft.glb', bucket: 'low', hM: 30.3, ready: true },
+  { file: 'gen_low_brick_loft.glb', bucket: 'short', hM: 24, ready: true },
+  { file: 'gen_low_limestone_block.glb', bucket: 'short', hM: 25, ready: true },
+  { file: 'gen_low_terracotta_office.glb', bucket: 'short', hM: 29, ready: true },
+  { file: 'gen_short_brick_hotel.glb', bucket: 'short', hM: 67.5, ready: true },
   // trueM [w, h, d]: only on lots within +-25% of the deck's true size (it
   // was picked for big blocks and blown up 2.5-3x); bigger lots take others
   { file: 'parking_deck.glb', bucket: 'low', share: 0.4, trueM: [76, 20.3, 40], ready: true },
@@ -319,13 +339,20 @@ function _pool(bucket) {
   return own.length ? own : TOKYO_GENERIC[bucket].map((n) => `./assets/buildings/${n}.glb`);
 }
 // The kit pieces a merged townhouse run (src row_merge) may use
-const ROW_BRICK = /gen_low2_(brick_shop|terracotta_comm|chicago_school|loft|retail_strip|warehouse)\.glb$/;
+const ROW_BRICK = /gen_low2_(brick_shop|terracotta_comm|chicago_school|loft|retail_strip|warehouse)\.glb$|gen_low3_(italianate_row|greystone_shop|tavern|workshop|corner_store|deco_shops|romanesque|printers_loft)\.glb$/;
 /** Fill candidates for a lot of height h: its bucket's kit plus the wider
- *  low-rise commercial pieces (any whose maxH allows the height). */
-function _fillPool(h) {
+ *  low-rise commercial pieces (any whose maxH allows the height). Of those, the ones about that tall in life; of those,
+ *  the ones that don't stand next door already (avoid); and of those a hand of FILL_HAND dealt for this lot: the piece that
+ *  covers it best is taken (city.js _placeFillGLB), and out of them all that was the same few every time. sc: units a metre */
+const FILL_HAND = 7;
+function _fillPool(h, avoid = null, sc = 0.2) {
   const b = _ownBucket(_bucket(h));
-  return CHICAGO_GENERIC_GLBS.filter((g) => _genericOK(g) && (g.bucket === b || g.bucket === 'low' || g.bucket === 'short') && (!g.maxH || h <= g.maxH * 1.5) && g.file !== 'parking_deck.glb')
-    .map((g) => CHI_BASE + g.file);
+  const all = CHICAGO_GENERIC_GLBS.filter((g) => _genericOK(g) && (g.bucket === b || g.bucket === 'low' || g.bucket === 'short') && (!g.maxH || h <= g.maxH * 1.5) && g.file !== 'parking_deck.glb');
+  const least = (list, from, n) => (list.length >= n ? list : from);
+  const near = least(all.filter((g) => !g.hM || (h / (g.hM * sc) > 0.62 && h / (g.hM * sc) < 1.5)), all, 4);
+  const hand = least(near.filter((g) => !avoid?.has(CHI_BASE + g.file)), near, 4).map((g) => CHI_BASE + g.file);
+  for (let i = hand.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [hand[i], hand[k]] = [hand[k], hand[i]]; }
+  return hand.slice(0, FILL_HAND);
 }
 /** A piece with trueM ([w, h, d] metres) fits a w x d x h lot (u; sc u/m)
  *  only within +-25% of that size, either way round in plan */
@@ -398,7 +425,7 @@ export function chicagoLod1GLBs() {
   return [...CHICAGO_LANDMARK_GLBS.filter((g) => g.ready && g.lod1 !== false).map((g) => CHI_BASE + g.file),
     ...Object.keys(CHICAGO_KIT_GLBS).filter((id) => !(isMobile && CHICAGO_KIT_GLBS[id].desktopOnly)).map(_kit).filter(Boolean),
     ...CHICAGO_PROP_GLBS.filter((p) => p.ready).map((p) => CHI_PROP_BASE + p.file),
-    ...CHICAGO_GENERIC_GLBS.filter(_genericOK).map((g) => CHI_BASE + g.file),
+    ...CHICAGO_GENERIC_GLBS.filter((g) => _genericOK(g) && !/^gen_low3_/.test(g.file)).map((g) => CHI_BASE + g.file),
     ...CHICAGO_VEHICLE_GLBS.filter((v) => v.ready).map((v) => v.url), ...festBuildingGLBs()];
 }
 
@@ -1462,13 +1489,13 @@ export function buildChicago(scene, world, opts, K) {
   // (perf) phone LOW: one tile for the whole map, one draw per kit part (the quadrants cost ~90 of its 450-draw
   // budget; every generic building is drawn when any is in view, a few hundred thousand tris at most)
   // (phone MED too: its 440 tiles split the same four ways, ~100 of its 450 draws for the kit)
-  K.setBuildingTile(!glb || lite ? Infinity : 400); // desktop 400 since the street-wall split
+  K.setBuildingTile(!glb || lite ? Infinity : 400, !glb || lite ? 0 : 50); // desktop 400 since the street-wall split
   const B = L.bounds;
   const animators = [];
   const makeParkTree=createChicagoTrees(K,lite,glb);
   K.onTemplatesReady((sc,get)=>{
     for(const def of CHICAGO_GENERIC_GLBS)if(_genericOK(def))get(CHI_BASE+def.file)?.traverse(o=>{
-      if(o.isMesh)for(const material of [].concat(o.material))chicagoFacade(material,def.file);
+      if(o.isMesh)for(const material of [].concat(o.material)){chicagoFacade(material,def.file);if(/^gen_low[23]_/.test(def.file))setOwnMasonry(material);}
     });
   });
   const surfaceWear=configureChicagoWear(L.fest,L.paths,lite);
@@ -2210,9 +2237,10 @@ export function buildChicago(scene, world, opts, K) {
     // Merged townhouse runs (row_merge) take only the brick / terracotta
     // commercial pieces: the garage and parking-deck roofs made the river
     // banks a field of pale garages
-    let fillPool = fill ? _fillPool(o.h) : pool;
+    let fillPool = fill ? _fillPool(o.h, avoid, L.scale || 0.2) : pool;
+    if (fill && !fillPool.includes(url)) url = fillPool[0]; // (it is one of the hand too: city.js looks at both)
     if (o.rowMerge) {
-      const brick = _fillPool(o.h).filter((u) => ROW_BRICK.test(u));
+      const brick = fillPool.filter((u) => ROW_BRICK.test(u));
       if (brick.length) {
         fillPool = brick;
         if (!ROW_BRICK.test(url)) url = brick[Math.floor(Math.random() * brick.length)];
@@ -2224,7 +2252,7 @@ export function buildChicago(scene, world, opts, K) {
     // Kit pieces stretch up to 1.3x per axis to fill the footprint (artist-
     // approved); low / short fill pieces up to 1.6x in plan (never taller
     // than the block), then repeat across what's left
-    K.queueGLB({ url, h: o.h, building: b, maxW: aw, maxD: ad, rotY: o.rotY || 0, pool: fillPool, stretch: 1.3, fill });
+    K.queueGLB({ url, h: o.h, building: b, maxW: aw, maxD: ad, rotY: o.rotY || 0, pool: fillPool, stretch: 1.3, fill, vary: true });
   };
   // Every block on every tier: phones used to skip 40% of the blocks under
   // 16u (~110 empty grey lots in the Loop), but the kit is instanced per

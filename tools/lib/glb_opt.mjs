@@ -57,6 +57,8 @@ const FLOORS = [
   [/^buildings\/tokyo\/tokyo_(house|zakkyo|apartment|lowrise|midrise|warehouse|glassslab|glasstower)_[a-h](_lod1)?\.glb$/, 1024],
   [/^buildings\/sf\/(?!sf_|debris_)[a-z0-9_]+?(_lod1)?\.glb$/, 512],
   [/^buildings\/sf\/sf_(victorian|brick|warehouse|lowrise|midrise|apartment|glassslab|glasstower)_[a-h](_lod1)?\.glb$/, 1024],
+  // Chicago's own kit (tools/chicago_kit): fronts drawn at 20 to 34 pixels a metre
+  [/^buildings\/chicago\/gen_low3_[a-z_]+?(_lod1)?\.glb$/, 1024],
   // DC headline landmarks (tiling stone / facade maps, seen close at kaiju-eye): dc-design
   [/^buildings\/dc\/(us_capitol|white_house|lincoln_memorial|jefferson_memorial|washington_monument)(_lod1)?\.glb$/, 1024],
   [/^buildings\/dc\/(smithsonian_castle|natural_history_museum|air_and_space_museum|national_gallery_west|national_gallery_east|nmaahc|hirshhorn_museum|wwii_memorial|national_archives|old_post_office|treasury_building|supreme_court|library_of_congress|eeob|nmah|nmai)(_lod1)?\.glb$/, 512],

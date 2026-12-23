@@ -6,7 +6,7 @@
 
 A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio that lets the model cook, then eats whatever comes out of the oven.
 
-Current build: **v1.30.22** (`index.html` import map; `src/game.js` logs it on boot).
+Current build: **v1.30.23** (`index.html` import map; `src/game.js` logs it on boot).
 
 ---
 
@@ -436,6 +436,11 @@ building is whole, 2.7 times over.
   of falling pieces are made 3 ms at a time, and only the cells of the mask that changed are worked out again.
   `node tools/perf_bench.mjs --real --hitch 8` plays the same fight on the machine's own graphics card and names
   what each of the longest frames was spent on.
+- **Chicago's shared buildings.** `tools/chicago_kit` makes sixteen street types (a corner shop, a market house, a motor
+  showroom, a sawtooth works, a printers' loft...) in Blender: each is written in metres in `buildings.py`, modelled
+  with its windows, cornices and shopfronts, and baked onto a light mesh of one to three hundred triangles, one draw.
+  `chicago.js` deals each lot a hand of models about its own height (`hM`, `_fillPool`), and the lot fill counts what
+  stands close by against a model (`entry.vary` in `city.js`), so a street is not the same front ten times over.
 - **What stands on it.** On desktop HIGH `src/roofKit.js` dresses every ordinary building as the city is built: air
   conditioners, stair heads, vents, dishes, skylights, cooling towers, decks and railings on its flat roofs; shopfronts,
   signs and wall units where a wall faces a street. Where they go is read from the model itself, which ones from the
