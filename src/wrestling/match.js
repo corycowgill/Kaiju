@@ -13,7 +13,7 @@
 // a three count that cannot be kicked out of.
 import { EV } from './events.js';
 import { FINISHERS } from './grapple.js';
-import { placeText } from './venue.js';
+import { placeText, theName } from './venue.js';
 
 /** Match tuning. */
 /** The solo rival's level (ctx.aiLevel, the menu's AI LEVEL): medium is the game as tuned.
@@ -89,7 +89,8 @@ const fmt = (s, a, b) => s.replace('{0}', a || '').replace('{1}', b || '');
 /** @returns {{ state, start, update, updateIdle, gameOverText, end, dispose }} */
 export function createMatch(ctx, W) {
   /** Live match state (read-only for other modules; HUD polls it). */
-  const s = { phase: 'idle', fall: 0, playerFalls: 0, rivalFalls: 0, bestOf: MATCH.bestOf, time: 0, defense: 0, winner: '', by: '', difficulty: 0 };
+  const s = { phase: 'idle', fall: 0, playerFalls: 0, rivalFalls: 0, bestOf: MATCH.bestOf, time: 0, defense: 0, winner: '', by: '', difficulty: 0,
+    next: '' };   // next: the challenger a DEFEND THE TITLE brings (set when the title match is won)
   const bus = W.bus;
   const offs = [];
   // sequencing
@@ -102,6 +103,16 @@ export function createMatch(ctx, W) {
   const prompts = { grab: false, pickup: false, pin: false, kickout: false, escape: false, finisher: false, skip: false, getup: false, comeback: false };
   const rallied = { player: false, rival: false }; // the crowd has noticed this fall's comeback chance
   const corner = { px: 0, pz: 0, rx: 0, rz: 0 };
+  // Who has already lost to the champion this reign: the next challenger is one of the others, at random
+  // (it was always the first in the list that had not just been beaten: the same two came by turns)
+  const beaten = new Set();
+  function pickChallenger() {
+    beaten.add(W.rival.key);
+    const keys = Object.keys(ctx.MONSTERS || {}).filter((k) => k !== W.player.key);
+    let left = keys.filter((k) => !beaten.has(k));
+    if (!left.length) { beaten.clear(); beaten.add(W.rival.key); left = keys.filter((k) => k !== W.rival.key); } // (the whole roster beaten: round again)
+    return left.length ? pick(left) : '';
+  }
   const ent = { x0: 0, x1: 0, z: 0, py: 0 };
 
   function setPhase(phase) {
@@ -379,6 +390,7 @@ export function createMatch(ctx, W) {
     bus.emit(name);
     if (ctx.tutorial) callout('TRAINING COMPLETE', 'result', 'player', `${W.player.name} · READY FOR THE TITLE MATCH`);
     else if (winner === 'player') {
+      s.next = pickChallenger();
       ctx.addScore(Math.round(MATCH.scoreMatch * (1 + 0.5 * s.defense)));
       callout(s.defense > 0 ? 'AND STILL...' : 'AND NEW...', 'result', 'player', `${W.player.name} · CHICAGO HEAVYWEIGHT CHAMPION`);
     } else callout(s.defense > 0 ? 'AND NEW...' : 'AND STILL...', 'result', 'rival', `${W.rival.name} · CHICAGO HEAVYWEIGHT CHAMPION`);
@@ -392,10 +404,7 @@ export function createMatch(ctx, W) {
     // Up off the cover, beside the body
     const o = f.opponent;
     if (f.state === 'pinning' || f.root.rotation.x !== 0) {
-      o.mid(_p);
-      const y = o.root.rotation.y + Math.PI / 2, d = f.radius + 10;
-      f.root.position.set(_p.x + Math.sin(y) * d, -f.sink, _p.z + Math.cos(y) * d);
-      f.root.rotation.set(0, y + Math.PI, 0);
+      W.grapple.besideBody(f, o, 0.35);
       if (f.isPlayer) ctx.player.yaw = f.root.rotation.y;
     }
     direct(f, anim);
@@ -540,7 +549,7 @@ export function createMatch(ctx, W) {
     prompt('pickup', ground); prompt('pin', ground);
     prompt('grab', fight && !ground && p.canAct && foe.hittable && p.gapTo(foe) <= 9 && p.facing(foe, 1.0));
     prompt('kickout', g.pin.active && g.pin.V === p && !g.pin.forced && !g.pin.done);
-    prompt('escape', g.hold.active && g.hold.V === p && !g.hold.locked && g.hold.phase !== 'sig'); // (a signature move cannot be escaped)
+    prompt('escape', g.breakable(p)); // (a signature, a suplex or a slam on its way down cannot be escaped: no BREAK FREE! over those)
     prompt('getup', fight && p.state === 'downed' && !p.held && p.falling <= 0);
     // The comeback is on offer: the crowd tries to rally the player (the rival's, it dreads)
     const ready = fight && p.comebackReady;
@@ -628,8 +637,8 @@ export function createMatch(ctx, W) {
     });
     on(EV.BUILDING_IMPACT, (e) => {
       if (W.spots && W.spots.building && W.spots.building(e.building)) return; // a set piece (spots.js) calls its own
-      if (e.name) {
-        callout(`THROUGH THE ${e.name.toUpperCase()}!`, 'landmark', e.by, e.count > 1 ? `${e.count} BUILDINGS` : '');
+      if (e.name && e.big) {
+        callout(`THROUGH ${theName(e.name)}!`, 'landmark', e.by, e.count > 1 ? `${e.count} BUILDINGS` : '');
         pop('pop', 1, e.x, e.z);
         say('landmark', 'shock', e.name.toUpperCase(), '', true);
       } else {
@@ -663,7 +672,7 @@ export function createMatch(ctx, W) {
   const api = {
     state: s,
     start() {
-      s.defense = 0; swapping = false;
+      s.defense = 0; s.next = ''; beaten.clear(); swapping = false;
       heat = 0.25; heatWas = 0.25; heatT = 0; lineT = 0; promptT = 0;
       for (const id in prompts) prompts[id] = false;
       s.phase = 'idle';
@@ -704,8 +713,7 @@ export function createMatch(ctx, W) {
     defend() {
       if (ctx.tour || ctx.local?.enabled || W.online || ctx.tutorial) return false; // city progression is owned by the campaign board
       if (swapping || s.phase !== 'over' || s.winner !== 'player') return false;
-      const keys = Object.keys(ctx.MONSTERS || {}).filter((k) => k !== W.player.key && k !== W.rival.key);
-      const key = keys[0];
+      const key = s.next || pickChallenger(); // (the one the button named)
       if (!key || !W.swapRival) return false;
       if (ctx.continueRun && reported) ctx.continueRun();
       swapping = true;

@@ -219,18 +219,18 @@ export function createChicagoTrees(K, lite = false, glb = true) {
 // Deterministic edge groves leave the centre of each lawn and all festival,
 // road, landmark and path exclusions open. Generation runs only at city build.
 export function planParkGroves(parks,allowed,lite=false) {
-  const points=[],occupied=new Set(),cap=lite?64:150;
+  const points=[],occupied=new Set(),cap=lite?90:260;
   for(const park of parks) {
     if(!/grant park|museum campus/i.test(park.name||'') || park.kind==='plaza' || park.kind==='beach')continue;
     const poly=park.polygon;if(poly.length<3)continue;
     const xs=poly.map(p=>p[0]),zs=poly.map(p=>p[1]);
     const x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs);
-    for(let x=x0+3;x<x1-2;x+=5.6)for(let z=z0+3;z<z1-2;z+=5.6) {
+    for(let x=x0+3;x<x1-2;x+=4.2)for(let z=z0+3;z<z1-2;z+=4.2) {
       if(points.length>=cap)return points;
       if(Math.min(x-x0,x1-x,z-z0,z1-z)>6.5)continue;
       if(hash(Math.floor(x/12),Math.floor(z/12))<.28)continue;
       const px=x+(hash(x,z)-.5)*1.5,pz=z+(hash(z,x)-.5)*1.5;
-      const key=Math.round(px/4)+':'+Math.round(pz/4);
+      const key=Math.round(px/3)+':'+Math.round(pz/3);
       if(occupied.has(key)||!allowed(px,pz,park))continue;
       occupied.add(key);points.push({x:px,z:pz,scale:.82+hash(px,pz)*.23});
     }

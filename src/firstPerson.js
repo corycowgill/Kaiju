@@ -63,7 +63,7 @@ export function blowPose(keys, t, windup, total, rest, out) {
 /**
  * Where the hands want to be. s: {
  *   swing: null | { index, kind ('mid' | 'low' | 'air'), t, windup, total },
- *   grab: '' | 'lift' | 'hold' | 'windup', beam, roar, charge, ult, leap (0..1 strengths),
+ *   grab: '' | 'lift' | 'hold' | 'windup', lifted (0..1 through the lift), beam, roar, charge, ult, leap (0..1 strengths),
  *   phase (the walk cycle, rad), move (0..1), sprint (0..1), turn (yaw rate, rad/s), time }
  * out: { L: [7], R: [7], fast } (fast: follow at once, a blow is on)
  */
@@ -84,7 +84,7 @@ export function armTargets(s, out) {
   if (s.roar > 0) { stance(ROAR, s.roar); const q = s.roar * 0.22; R[0] += Math.sin((s.time || 0) * 47) * q; L[1] += Math.sin((s.time || 0) * 53) * q; }
   stance(ULT, s.ult || 0);
   out.fast = false;
-  if (s.grab === 'lift') mix(R, REACHOUT, 1, R);
+  if (s.grab === 'lift') mix(REACHOUT, HOLD, ease(clamp01((s.lifted || 0) * 1.35)), R); // (the thing comes up on the palm, not on its own)
   else if (s.grab === 'hold') mix(R, HOLD, 1, R);
   else if (s.grab === 'windup') mix(R, COCKED, 1, R);
   if (s.swing) {

@@ -18,6 +18,7 @@ const SPEEDS = [0.25, 0.5, 1, 2, 4];
 const MODES = [
   ['director', 'DIRECTOR'], ['orbit', 'ORBIT'], ['free', 'FREE CAM'], ['chase', 'CHASE'], ['eyes', 'KAIJU EYES'],
 ];
+const HELP = 'SPACE play · ←/→ seek · [ ] highlights · 1-5 cameras · drag orbit · WASD QE fly (free cam) · H hide';
 const fmt = (s) => { s = Math.max(0, s); const m = Math.floor(s / 60), r = Math.floor(s % 60); return `${m}:${String(r).padStart(2, '0')}`; };
 
 /**
@@ -168,8 +169,9 @@ export function createKaijuCam(deps) {
     deps.afterView?.();
     return true;
   }
-  function poseFromShot(shot, t) {
-    const k = deps.kaiju(), r = k ? k.root : null;
+  /** ahead: the scene does not stand at t yet (a rewind takes some frames): by the taped track, so the camera is in its place meanwhile */
+  function poseFromShot(shot, t, ahead = false) {
+    const k = ahead ? null : deps.kaiju(), r = k ? k.root : null;
     const kp = r ? { x: r.position.x, y: r.position.y, z: r.position.z, yaw: r.rotation.y } : (kaijuAt(t) || { x: 0, y: 0, z: 0, yaw: 0 });
     shotPose(shot, t, kp, _o);
     cam.pos.set(_o.pos.x, Math.max(2, _o.pos.y), _o.pos.z);
@@ -186,6 +188,7 @@ export function createKaijuCam(deps) {
     deps.onDrive?.();
     ri = 0; rt = reel[0].t0; shots = planClip(reel[0]); hold = 0;
     cam.on = true; cam.fov = 50;
+    poseFromShot(shots[0], rt, true); // (it stood at the middle of the map, on the ground, while the tape rewound)
     ui.reel(true); ui.title(reel[0]);
   }
   function stepReel(dtReal) {
@@ -218,7 +221,8 @@ export function createKaijuCam(deps) {
     const k = deps.kaiju();
     if (k) { th.free.p.copy(k.root.position).add(new THREE.Vector3(-60, 45, -60)); th.free.yaw = Math.PI * 0.25; }
     cam.on = true; cam.fov = 60;
-    ui.reel(false); ui.theater(true);
+    poseFromShot({ kind: 'chase', back: kaijuTall() * 1.6, up: kaijuTall() * 0.9, ly: kaijuTall() * 0.4, t0: 0, t1: 1 }, th.t, true);
+    ui.reel(false); ui.theater(true); ui.slow(false);
     deps.onOpen?.(true);
   }
   function closeTheater() {
@@ -244,8 +248,10 @@ export function createKaijuCam(deps) {
   function stepTheater(dtReal) {
     const c = clips.find((x) => th.t >= x.t0 && th.t <= x.t1) || null;
     if (!viewAt(th.t)) { ui.time(th.t, c); return; }
+    // (SLOW MOTION says what is on the screen: it kept whatever the highlights had said last, all through the theater)
+    const slow = th.mode === 'director' && c ? clipRate(c, th.t) : 1;
+    ui.slow(th.playing && slow * th.speed < 0.9);
     if (th.playing) {
-      const slow = th.mode === 'director' && c ? clipRate(c, th.t) : 1;
       th.t += dtReal * th.speed * slow * (th.speed > 1 && c && th.mode === 'director' ? 0.5 : 1);
       if (th.t >= tape.t1) { th.t = tape.t1; th.playing = false; }
       viewAt(th.t);
@@ -462,11 +468,11 @@ function makeUI(T, on) {
     <div class="kc-flash"></div>
     <div class="kc-badge"><span class="kc-rec"></span><b>KAIJU CAM</b><span class="kc-sep">·</span><span class="kc-kind"></span></div>
     <div class="kc-call"><div class="kc-call-t"></div><div class="kc-call-s"></div></div>
-    <div class="kc-slow">SLOW MOTION</div>
-    <div class="kc-busy">REWINDING…</div>
+    <div class="kc-slow">${T('SLOW MOTION')}</div>
+    <div class="kc-busy">${T('REWINDING…')}</div>
     <div class="kc-th">
       <div class="kc-top">
-        <div class="kc-logo"><span class="kc-rec"></span><b>KAIJU CAM</b> <span>REPLAY</span></div>
+        <div class="kc-logo"><span class="kc-rec"></span><b>KAIJU CAM</b> <span>${T('REPLAY')}</span></div>
         <div class="kc-modes"></div>
         <button class="kc-btn kc-exit" type="button">✕ ${T('BACK')}</button>
       </div>
@@ -481,7 +487,7 @@ function makeUI(T, on) {
           <span class="kc-speeds"></span>
           <button class="kc-btn kc-hide" type="button" title="H">${T('HIDE')}</button>
         </div>
-        <div class="kc-help">${T('SPACE play · ←/→ seek · [ ] highlights · 1-5 cameras · drag orbit · WASD QE fly (free cam) · H hide')}</div>
+        <div class="kc-help">${T(HELP)}</div>
       </div>
     </div>`;
   document.body.appendChild(root);
@@ -508,9 +514,16 @@ function makeUI(T, on) {
   line.addEventListener('pointermove', (e) => { if (scrubbing) scrub(e); });
   line.addEventListener('pointerup', () => { scrubbing = false; });
   let marked = -1, lastSec = -1;
+  /** The fixed words, in the language of the moment (it can be changed between two runs of one visit) */
+  function words() {
+    for (const [s, t] of [['.kc-slow', 'SLOW MOTION'], ['.kc-busy', 'REWINDING…'], ['.kc-logo span:last-child', 'REPLAY'], ['.kc-hide', 'HIDE'], ['.kc-help', HELP]]) $(s).textContent = T(t);
+    $('.kc-exit').textContent = '✕ ' + T('BACK');
+    for (const [id, name] of MODES) modes.querySelector(`[data-mode="${id}"]`).textContent = T(name);
+  }
   const api = {
-    reel(onR) { root.classList.toggle('kc-reel-on', !!onR); },
+    reel(onR) { if (onR) words(); root.classList.toggle('kc-reel-on', !!onR); },
     theater(onT) {
+      if (onT) words();
       root.classList.toggle('kc-th-on', !!onT);
       root.classList.remove('kc-noui');
       if (onT) { marked = -1; api.mode('director'); api.speed(1); }

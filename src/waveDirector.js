@@ -26,7 +26,7 @@ export const NEW_KINDS = Object.freeze(['jugg', 'drone', 'barrage', 'emp']);
 const F = 0, L = Math.PI / 2, R = -Math.PI / 2, B = Math.PI, FL = Math.PI / 4, FR = -Math.PI / 4, BL = Math.PI * 0.75, BR = -Math.PI * 0.75;
 // How far from the kaiju a formation's head arrives, and how far apart its units stand
 const RANGE = { tank: 150, jugg: 188, mech: 158, arty: 238, emp: 170, soldier: 112, heli: 176, barrage: 205, jet: 232, drone: 150 };
-const SPACING = { tank: 13, jugg: 19, mech: 15, arty: 17, emp: 18, soldier: 24, heli: 14, barrage: 26, jet: 11, drone: 7 };
+const SPACING = { tank: 7.5, jugg: 12, mech: 11, arty: 10, emp: 10, soldier: 13, heli: 10, barrage: 18, jet: 10, drone: 5 };
 // The most of one kind a single drop may hold, whatever the wave (frame time, and the fight staying readable)
 export const KIND_CAP = Object.freeze({ tank: 30, jugg: 6, mech: 12, arty: 9, emp: 4, soldier: 8, heli: 14, barrage: 5, jet: 10, drone: 24 });
 

@@ -10,6 +10,8 @@
 import * as THREE from 'three';
 import vfx, { flipTexture, placeScorch, acquirePooledLight, loadSheets } from './vfx.js';
 import { puffs, trail, randStable as rs, releasePowerPart, takePowerPart } from './powerVfx.js';
+import { matterShape } from './powerMatter.js';
+import { fxStar, fxEye } from './fxBatch.js';
 import { QUALITY_PROFILE, isMobile } from './quality.js';
 
 const TAU = Math.PI * 2, PI = Math.PI;
@@ -38,8 +40,10 @@ class KaijuFx {
   constructor(world, group, life) {
     this.world = world; this.mesh = group; this.life = life; this.maxLife = life;
     this.T = 0; this.dead = false; this.layers = []; this.onEnd = [];
+    // its solid pieces (rock, ice, crystal, root, scrap): how big they are, and when they go back into the ground
+    this.solid = 1; this.solidEnd = Infinity;
   }
-  start() { this.world.scene.add(this.mesh); for (const f of this.layers) f(0, 0); return this; }
+  start() { this.world.scene.add(this.mesh); this.mesh.updateMatrixWorld(true); for (const f of this.layers) f(0, 0); return this; }
   tick(dt) {
     if (this.dead) return;
     this.T += dt; this.life -= dt;
@@ -88,73 +92,33 @@ function cloud(fx, parent, n, opts, fn) {
   });
   return p;
 }
-const glow = (color) => ({ hot: true, color });
+const glow = (color) => ({ hot: true, ember: true, color }); // (specks: sparks, embers, drops of light)
+const ball = (color) => ({ hot: true, color });              // (a soft ball of light)
 const smoke = (color, textureWeight = 1) => ({ sheet: 'smoke_plume_8x8', color, textureWeight });
 const fire = (color) => ({ sheet: 'fire_loop_8x8', color, additive: true });
+const flare = (color) => ({ sheet: 'fire_loop_8x8', color, additive: true, textureWeight: 0 }); // (flame of a colour of its own: the sheet's is orange whatever it is tinted)
+const spray = (color, textureWeight = 0.3) => ({ sheet: 'smoke_plume_8x8', color, textureWeight }); // (water and snow in the air: the plume sheet alone is grey smoke)
 const burst = (color) => ({ sheet: 'energy_burst_8x8', color, additive: true });
 const dust = (color) => ({ sheet: 'dust_burst_8x8', color, textureWeight: 0.6 });
+const DUST = 0xd6cdbd; // the street's own (the sheet is tan already: tinted brown it was mud)
 
-// Solid matter: unit shapes (base at the origin, growing along +y) shared by every spawn
-const _geo = {}, _geoHot = {};
-function geo(name) {
-  if (_geo[name]) return _geo[name];
-  let g;
-  if (name === 'rock') g = new THREE.DodecahedronGeometry(1, 0);
-  else if (name === 'spike') {
-    // A craggy spire rather than a clean cone: rings of six, each vertex pushed in or out,
-    // the rings drifting off the axis so it rises a little crooked
-    g = new THREE.ConeGeometry(1, 1, 6, 6); g.translate(0, 0.5, 0);
-    const pos = g.attributes.position;
-    for (let i = 0; i < pos.count; i++) {
-      const y = pos.getY(i), x = pos.getX(i), z = pos.getZ(i), r = Math.hypot(x, z);
-      if (r < 1e-5) continue; // (tip and the cap's centre)
-      // keyed on position, so the seam's doubled vertices and the cap's rim stay welded
-      const ring = Math.round(y * 6), spoke = Math.round((Math.atan2(z, x) / TAU + 1) * 6) % 6, key = ring * 6 + spoke;
-      const k = (y > 0.01 ? Math.pow(1 - y, 0.82) / Math.max(1e-5, 1 - y) : 1) * rs(key + 31, 0.74, 1.22);
-      pos.setXYZ(i, x * k + Math.sin(ring * 1.9) * 0.07 * y, y + (ring > 0 && ring < 6 ? rs(key + 57, -0.05, 0.05) : 0), z * k + Math.cos(ring * 2.7) * 0.07 * y);
-    }
-  }
-  else if (name === 'thorn') g = new THREE.ConeGeometry(0.5, 1, 5);
-  else if (name === 'plate') g = new THREE.BoxGeometry(1, 0.14, 0.72);
-  else if (name === 'crystal') {
-    g = new THREE.LatheGeometry([new THREE.Vector2(0, 0), new THREE.Vector2(0.42, 0.06), new THREE.Vector2(0.5, 0.68), new THREE.Vector2(0, 1)], 6);
-  } else if (name === 'root') {
-    // A tapered tube that rises and curls over toward +z
-    const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(0, -0.1, 0), new THREE.Vector3(0, 0.75, -0.05), new THREE.Vector3(0, 0.98, 0.5));
-    g = new THREE.TubeGeometry(curve, 12, 0.2, 6, false);
-    const pos = g.attributes.position, c = new THREE.Vector3(), v = new THREE.Vector3();
-    for (let s = 0; s <= 12; s++) {
-      const u = s / 12, k = 1 - 0.88 * u;
-      curve.getPoint(u, c);
-      for (let r = 0; r <= 6; r++) {
-        const i = s * 7 + r;
-        v.fromBufferAttribute(pos, i).sub(c).multiplyScalar(k).add(c);
-        pos.setXYZ(i, v.x, v.y, v.z);
-      }
-    }
-    g.computeVertexNormals();
-  }
-  // Form without a key light (dusk, night, the shade of a street): faceted shapes get flat
-  // facets, each a touch lighter or darker than the next, and every shape runs from a dark
-  // foot to a pale tip. Vertex colours, so the instances still share one material.
-  if (name !== 'root' && g.index) { const flat = g.toNonIndexed(); g.dispose(); g = flat; g.computeVertexNormals(); }
-  g.computeBoundingBox();
-  const P = g.attributes.position, y0 = g.boundingBox.min.y, yh = Math.max(1e-6, g.boundingBox.max.y - y0), col = new Float32Array(P.count * 3);
-  for (let i = 0; i < P.count; i++) {
-    const t = (P.getY(i) - y0) / yh, face = name === 'root' ? 0.92 + 0.16 * (Math.floor(t * 9) % 2) : 0.82 + 0.36 * rs(Math.floor(i / 3) + 17, 0, 1);
-    const v = (0.5 + 0.8 * t) * face;
-    col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = v;
-  }
-  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  g.userData.keep = g.userData.shared = true;
-  // (the same shape with white at its foot fading to black a third of the way up: drawn
-  // additively in the element's hot colour over a piece, it is the glow where it left the ground)
-  const hot = g.clone(), hc = hot.attributes.color;
-  for (let i = 0; i < P.count; i++) { const t = (P.getY(i) - y0) / yh, v = 0.8 * Math.pow(Math.max(0, 1 - t / 0.42), 2); hc.setXYZ(i, v, v, v); }
-  hot.userData.keep = hot.userData.shared = true;
-  _geoHot[name] = hot;
-  return (_geo[name] = g);
+// ---- What the camera must see past: the pieces that stand up out of the ground, and what flies by the lens
+const _at = new THREE.Vector3();
+/** The share of its height h a piece standing at (x, z) may keep, so it does not hide the kaiju from the player: under the
+ *  line from the lens to its knees. (An ultimate's spires and roots stood between the two like a fence.) */
+function headroom(x, z, h) {
+  if (!(fxStar.w > 0) || !(h > 0)) return 1;
+  const dx = fxStar.x - fxEye.x, dz = fxStar.z - fxEye.z, L = Math.hypot(dx, dz);
+  if (L < 14) return 1; // (seen through its own eyes)
+  const px = x - fxEye.x, pz = z - fxEye.z, u = (px * dx + pz * dz) / (L * L);
+  if (u < -0.15 || u > 0.93) return 1;
+  const off = Math.abs(px * dz - pz * dx) / L, half = 6 + 7 * cl(u), k = sm((off - half - h * 0.18) / 9);
+  if (k >= 1) return 1;
+  const room = Math.max(2.5, (fxEye.y + (7 - fxEye.y) * cl(u)) * 0.72);
+  return room >= h ? 1 : k + (1 - k) * room / h;
 }
+/** ...and of its size a piece that flies past the lens. */
+const pastLens = (p, size) => sm((p.distanceTo(fxEye) - size * 1.4 - 5) / 12);
 const _matterMats = new Map(); // look -> its material (shared by every piece that has it)
 let _staging = false;          // inside the 'kaijuPowers' prewarm builder (see shards)
 const _STAND_IN = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1), _STAND_IN_N = new THREE.DataTexture(new Uint8Array([128, 128, 255, 255]), 1, 1);
@@ -163,14 +127,15 @@ const _o = new THREE.Object3D();
 _o.rotation.order = 'YXZ';
 /** Instanced solid pieces; fn poses _o per piece (scale 0 = hidden). mat.heat: the colour
  *  each piece glows at its foot (a second, additive mesh on the same poses). */
-function shards(fx, parent, shape, n, { heat = null, tex = null, gain = 1, ...mat }, fn) {
+function shards(fx, parent, shape, n, { heat = null, tex = null, gain = 1, tone = null, stands = false, bare = false, ...mat }, fn) {
   const k = count(n), spec = JSON.stringify(mat);
   // (its surface tile, once loaded: the tile carries the colour, so the material only scales it)
   let map = tex && flipTexture(`matter_${tex}_color`, !_staging), normalMap = tex && flipTexture(`matter_${tex}_normal`, !_staging);
+  if (bare && map) map = _STAND_IN; // (its colour is in the shape itself: only the tile's pits and scratches are wanted)
   // (the effect-set prewarm stages every element, also those whose tiles are not loaded, as they
   // load with their kaiju: a 1x1 stand-in in each slot gives the same program without the download)
   if (_staging && tex && !map) { map = _STAND_IN; normalMap = _STAND_IN_N; }
-  if (map) { mat.map = map; mat.color = new THREE.Color().setScalar(gain); if (normalMap) { mat.normalMap = normalMap; mat.normalScale = new THREE.Vector2(1.4, 1.4); } }
+  if (map) { mat.map = map; mat.color = tone ? new THREE.Color(tone[0], tone[1], tone[2]).multiplyScalar(gain) : new THREE.Color().setScalar(gain); if (normalMap) { mat.normalMap = normalMap; mat.normalScale = new THREE.Vector2(1.4, 1.4); } }
   // (pooled like the puff layers, with one material per kind: a new material has its program
   // looked up from scratch on its first draw, in the very frame the power goes off)
   const look = `${spec}|${gain}|${map ? tex : ''}|${!!normalMap}`, key = `matter|${shape}|${k}|${look}`;
@@ -178,23 +143,23 @@ function shards(fx, parent, shape, n, { heat = null, tex = null, gain = 1, ...ma
   if (!mesh) {
     const m = _matterMats.get(look) || new THREE.MeshStandardMaterial({ ...mat, vertexColors: true });
     _matterMats.set(look, m); m.userData.shared = true;
-    mesh = new THREE.InstancedMesh(geo(shape), m, k);
+    mesh = new THREE.InstancedMesh(matterShape(shape).geo, m, k);
     mesh.frustumCulled = false;
     mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     mesh.name = 'kaiju_power_matter'; mesh.userData.poolKey = key; mesh.userData.vfxPool = true; // (game.js's teardown keeps its buffer)
   }
   // (a material staged with the stand-ins takes its real tiles the first time they are there:
   // a texture swap, same program)
-  if (map && map !== _STAND_IN && mesh.material.map === _STAND_IN) mesh.material.map = map;
+  if (map && map !== _STAND_IN && mesh.material.map === _STAND_IN && !bare) mesh.material.map = map;
   if (normalMap && normalMap !== _STAND_IN_N && mesh.material.normalMap === _STAND_IN_N) mesh.material.normalMap = normalMap;
   let glowMesh = null;
-  if (heat != null) {
+  if (heat != null && matterShape(shape).hot) {
     const hot = `heat|${heat}`;
     const m = _matterMats.get(hot) || new THREE.MeshBasicMaterial({ color: heat, vertexColors: true, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, fog: false });
     _matterMats.set(hot, m); m.userData.shared = true;
     // (a new mesh each time, over the pooled one's matrices: three draws what is equally far in the
     // order it was made, and the glow goes over the power's smoke, whose layers come from the pool)
-    glowMesh = new THREE.InstancedMesh(_geoHot[shape], m, 0);
+    glowMesh = new THREE.InstancedMesh(matterShape(shape).hot, m, 0);
     glowMesh.count = k;
     glowMesh.frustumCulled = false;
     glowMesh.name = 'kaiju_power_matter_heat';
@@ -207,6 +172,12 @@ function shards(fx, parent, shape, n, { heat = null, tex = null, gain = 1, ...ma
     for (let i = 0; i < k; i++) {
       _o.position.set(0, 0, 0); _o.rotation.set(0, 0, 0); _o.scale.set(1e-4, 1e-4, 1e-4);
       fn(i, T, _o, k);
+      if (_o.scale.y > 2e-4) {
+        _at.copy(_o.position).applyMatrix4(parent.matrixWorld);
+        const c = stands ? headroom(_at.x, _at.z, _o.scale.y) : pastLens(_at, _o.scale.y);
+        if (c < 1) { if (stands) _o.position.y *= c; _o.scale.multiplyScalar(Math.max(1e-4, c)); }
+      }
+      if (fx.solid < 1 || T > fx.solidEnd) { const s = fx.solid * (1 - sm((T - fx.solidEnd) / 0.35)); _o.position.y *= s; _o.scale.multiplyScalar(Math.max(1e-4, s)); }
       _o.updateMatrix();
       mesh.setMatrixAt(i, _o.matrix);
     }
@@ -219,14 +190,65 @@ function at(fx, t, fn) {
   let done = false;
   fx.layers.push((T) => { if (!done && T >= t) { done = true; fn(); } });
 }
-/** A piece that bursts out of the ground at (x, z), leaning out along yaw a,
- *  stands, then sinks back: grow from t0 over `rise`, gone by t1. */
+/** A piece that comes up whole out of the ground at (x, z), leaning out along yaw a, stands, then goes back into it: up from
+ *  t0 over `rise`, gone by t1. Its shape goes on below the ground (powerMatter.js), and the more it leans the deeper it is
+ *  set, so its foot is never seen. (It grew from nothing on a flat foot, and a lean lifted half of that into the air.) */
 function erupt(o, x, z, a, tilt, w, h, T, t0, rise, t1, sink = 0.5) {
   if (T < t0 || T > t1) return;
-  const g = sm((T - t0) / rise), s = 1 - sm((T - (t1 - sink)) / sink);
-  o.position.set(x, -h * 0.35 * (1 - g) - h * 0.6 * (1 - s), z);
+  const u = cl((T - t0) / rise), g = 1 - (1 - u) * (1 - u) * (1 - u), s = sm((T - (t1 - sink)) / sink), over = Math.sin(cl((T - t0) / (rise * 2.4)) * PI) * 0.05;
+  o.position.set(x, -w * 0.3 * Math.sin(Math.abs(tilt)) - h * (1.08 * (1 - g) + 1.08 * s * s - over), z);
   o.rotation.y = a; o.rotation.x = tilt;
-  o.scale.set(w * (0.4 + 0.6 * g), h * g, w * (0.4 + 0.6 * g));
+  o.scale.set(w, h, w);
+}
+/** The street where such pieces break through it: dust off each foot (spray, where that is water) and bits of it thrown up. */
+function breach(fx, g, pts, { tint = DUST, per = 2, chips = 0, mat = BASALT, foot = 0.42 } = {}) { // (foot: how far out its shape meets the ground, of its width)
+  const w = fx.world, wet = typeof w.isWater === 'function' ? w.isWater : null;
+  g.updateMatrixWorld(true);
+  const sea = pts.map((q) => { if (!wet || !q) return false; _at.set(q.x, 0, q.z).applyMatrix4(g.matrixWorld); return !!wet(_at.x, _at.z); });
+  const p = cloud(fx, g, pts.length * per, { sheet: 'dust_burst_8x8', color: tint, textureWeight: 0.55 }, (i, T, p) => {
+    const q = pts[i % pts.length], age = T - (q ? q.d : 9e9) - rs(i, 0, 0.07);
+    if (age < 0) return;
+    const a = i * 2.399, r = (q.w * 0.8 + 1) * (0.5 + 1.1 * (1 - Math.exp(-age * 3.2)));
+    p.w = q.w * 1.7 + 2.5 + age * 6; p.h = p.w * 0.8;
+    p.x = q.x + Math.sin(a) * r; p.z = q.z + Math.cos(a) * r; p.y = p.h * 0.32 + age * (sea[i % pts.length] ? 5 : 2.6);
+    p.r = rs(i, -0.5, 0.5); p.f = Math.min(62, 8 + age * 36); p.o = Math.min(1, age * 14) * cl(1 - age / 1.7) * 0.62;
+  });
+  for (let i = 0; i < p.n; i++) if (sea[i % pts.length]) p.tint(i, 0xd8ecff, 1.7); // (the dust sheet is tan: turned to white)
+  // (and the water stays broken round each foot for as long as it stands: they were cut off clean where they met the sea)
+  const wade = pts.filter((q, i) => q && sea[i]);
+  if (wade.length) cloud(fx, g, wade.length * (foot > 0.6 ? 6 : 4), { sheet: 'smoke_plume_8x8', color: 0xeaf4f8, textureWeight: 0.45 }, (i, T, p) => {
+    const q = wade[i % wade.length], age = T - q.d;
+    if (age < 0) return;
+    const a = i * 2.399, wash = 1 + 0.16 * Math.sin(age * 3.1 + i * 1.7), k = headroom(g.position.x + q.x, g.position.z + q.z, q.h);
+    p.x = q.x + Math.sin(a) * q.w * foot * wash * k; p.z = q.z + Math.cos(a) * q.w * foot * wash * k;
+    p.w = (q.w * (0.4 + foot * 0.85) + 1.4) * wash * k; p.h = p.w * 0.42; p.y = p.h * 0.22; p.r = rs(i, -0.25, 0.25); p.f = 16 + (i * 7 + age * 5) % 30;
+    p.o = Math.min(1, age * 7) * 0.62 * (1 - sm((T - Math.min(fx.solidEnd, fx.maxLife - 1.5)) / 0.8));
+  });
+  let n = 0;
+  sea.forEach((on, i) => { if (on && n++ < 5) at(fx, pts[i].d, () => { _at.set(pts[i].x, 0, pts[i].z).applyMatrix4(g.matrixWorld); w.water?.splash?.(_at.x, _at.z, 2, 'power'); w.water?.ripple?.(_at.x, _at.z, 0.9); }); });
+  if (chips) shards(fx, g, 'slab', chips, mat, (i, T, o) => {
+    const q = pts[i % pts.length], age = T - q.d - 0.02;
+    if (age < 0 || sea[i % pts.length]) return;
+    const t = Math.min(age, 1.5), a = i * 2.399;
+    arc(o.position, a, rs(i, 4, 13), rs(i + 9, 9, 22), 0.4, 34, t);
+    o.position.x += q.x; o.position.z += q.z;
+    o.rotation.set(t * rs(i, 3, 8) + i, t * 4 + i * 2, t * rs(i + 5, -4, 4));
+    o.scale.setScalar(rs(i + 3, 0.7, 2) * (1 - sm((age - 1.7) / 0.5)));
+  });
+}
+/** How long the body takes to run a charge of length L (game.js: DASH): what a charge leaves behind it keeps pace. */
+const dashTime = (L) => Math.min(0.55, L / 95 + 0.06);
+/** The air it tore through: strands of colour drawn out behind a charge, each its own length and none of them straight,
+ *  in two ribbons (colours a and b). (Three rods of light, end to end.) */
+function slipstream(fx, g, L, run, a, b, w = 1.9) {
+  const lines = [[], []];
+  for (let k = 0; k < 8; k++) {
+    const pts = [], z0 = L * rs(k + 3, -0.05, 0.5), z1 = L * rs(k + 13, 0.72, 1.02), r = rs(k + 23, 3.5, 8), h = rs(k + 33, 3, 21), a0 = rs(k + 43, 0, TAU);
+    for (let i = 0; i <= 14; i++) { const u = i / 14, q = a0 + u * rs(k + 53, -1.6, 1.6); pts.push([Math.sin(q) * r * (0.45 + 0.55 * u) + Math.sin(u * 6 + k) * 0.8, h + Math.cos(q) * 3.4 + (1 - u) * rs(k + 63, -3, 3) + Math.sin(u * 5 + k * 2) * 0.7, z0 + (z1 - z0) * u]); }
+    lines[k % 2].push(pts);
+  }
+  ribbon(fx, g, lines[0], a, w, { rise: run, hold: 0.18, fade: 0.45, op: 0.7, energy: 0.8 });
+  ribbon(fx, g, lines[1], b, w * 0.75, { rise: run, hold: 0.18, fade: 0.4, op: 0.7, energy: 0.9 });
 }
 /** Ballistic point: launched at t0 from (0,y0,0) with radial speed v along a, up speed u. */
 function arc(Pt, a, v, u, y0, g, t) {
@@ -266,9 +288,9 @@ const lightning = (world, a, b, color, life = 0.4, segs = 10) => {
 // g is the effect's root group: beams along +z from the mouth; the rest at ground level
 // (charge along +z from where the dash started). Lifetimes are the fx's.
 
-const MAGMA = { core: 0xfff1c0, hot: 0xffa040, magma: 0xff5a1e, deep: 0xb8200c, crust: 0x2b1d17, ash: 0x463a35 };
-const BASALT = { tex: 'basalt', gain: 3.2, color: 0x5a4c46, roughness: 0.9, metalness: 0.05, emissive: 0xff4a12, emissiveIntensity: 0.012 };
-const BASALT_HOT = { ...BASALT, heat: 0xff5a1e };
+const MAGMA = { core: 0xfff1c0, hot: 0xffa040, magma: 0xff5a1e, deep: 0xb8200c, crust: 0x2b1d17, ash: 0xa3968c, soot: 0x6f655e };
+const BASALT = { tex: 'basalt', gain: 2.5, tone: [1.06, 1, 0.94], color: 0x5a4c46, roughness: 0.92, metalness: 0.02, emissive: 0xff4a12, emissiveIntensity: 0.008 };
+const BASALT_HOT = { ...BASALT, heat: 0xff6a22, stands: true };
 const cinder = {
   life: { beam: 1.7, impact: 2.6, roar: 3.0, charge: 2.4, ult: 4.4 },
   beam(fx, g, L) {
@@ -286,17 +308,17 @@ const cinder = {
       p.o = env(T, born, born + 0.06, 0.62, 1.05) * 0.85;
     });
     // molten globs streaming down the jet
-    cloud(fx, g, 46, glow(MAGMA.hot), (i, T, p) => {
-      const ph = (T * 1.9 + i * 0.618) % 1, a = i * 2.4, r = 1 + 2.8 * ph;
-      p.x = Math.sin(a) * r; p.y = y(ph) + Math.cos(a) * r; p.z = ph * L;
-      p.w = p.h = 1.4 + rs(i, 0, 1.6); p.o = env(T, 0, 0.05, 0.6, 0.95) * 0.9;
+    cloud(fx, g, 60, glow(MAGMA.hot), (i, T, p) => {
+      const ph = (T * rs(i + 7, 1.5, 2.3) + rs(i + 3, 0, 1)) % 1, a = i * 2.4, r = 0.8 + rs(i + 5, 1, 4.4) * ph;
+      p.x = Math.sin(a) * r; p.y = y(ph) + Math.cos(a) * r - 3 * ph * ph; p.z = ph * L;
+      p.w = p.h = 0.9 + rs(i, 0, 1.7); p.o = env(T, 0, 0.05, 0.6, 0.95) * 0.9;
     });
     // ash and smoke boiling off it
-    cloud(fx, g, 26, smoke(MAGMA.ash), (i, T, p, n) => {
-      const u = (i + 0.5) / n, age = T - u * 0.12;
+    cloud(fx, g, 40, smoke(MAGMA.ash), (i, T, p, n) => {
+      const u = (i + rs(i, 0, 1)) / n, age = T - 0.06 - u * 0.12 - rs(i + 2, 0, 0.16), k = rs(i + 6, 0.6, 1.5);
       if (age < 0) return;
-      p.x = Math.sin(i * 3.1) * (1 + age * 3); p.y = y(u) + 2 + age * 7; p.z = u * L;
-      p.w = p.h = 4 + age * 7; p.f = Math.min(62, 6 + age * 30); p.o = Math.min(1, age * 6) * cl((1.7 - T) / 0.9) * 0.5;
+      p.x = Math.sin(i * 3.1) * (1 + age * 4) * k; p.y = y(u) + 1 + age * (3 + 5 * k); p.z = u * L + rs(i + 9, -2, 2);
+      p.w = p.h = (3 + age * 8) * k; p.f = Math.min(62, 6 + age * 30); p.o = Math.min(1, age * 6) * cl((1.7 - T) / 0.9) * 0.4;
     });
     // drips falling out of it
     cloud(fx, g, 20, glow(MAGMA.magma), (i, T, p, n) => {
@@ -314,7 +336,7 @@ const cinder = {
       arc(p, a, rs(i, 5, 15) * s, rs(i, 10, 24) * Math.sqrt(s), 1, 34, t);
       p.w = p.h = rs(i, 0.8, 1.9) * Math.sqrt(s); p.o = cl(1 - T / 1.7) * 0.95;
     });
-    cloud(fx, g, 10, fire(0xff7a2a), (i, T, p) => {
+    cloud(fx, g, 10, fire(0xff9a50), (i, T, p) => {
       const a = i * 2.399, r = rs(i, 0.2, 0.55) * e;
       p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 1.2 * s;
       p.w = 5 * s; p.h = 3.6 * s; p.f = (T * 30 + i * 7) % 63; p.o = env(T, 0, 0.1, 1.4, 2.5) * 0.75;
@@ -329,30 +351,36 @@ const cinder = {
       const t = Math.min(T, 1.4), a = i * 2.399 + 0.4;
       arc(o.position, a, rs(i, 4, 11) * s, rs(i, 9, 20) * Math.sqrt(s), 1, 34, t);
       o.rotation.set(T * 5 + i, T * 3 + i * 2, 0);
-      o.scale.setScalar(rs(i, 0.7, 1.7) * Math.sqrt(s) * (1 - sm((T - 2) / 0.6)));
+      o.scale.setScalar(rs(i, 0.4, 1.2) * Math.sqrt(s) * (1 - sm((T - 2) / 0.6)));
     });
-    if (e >= 20) cinder.spikes(fx, g, 9, e * 0.25, e * 0.75, e * 0.55, 0, 0.05, 2.0);
+    if (e >= 20) cinder.spikes(fx, g, 6, e * 0.3, e * 0.85, e * 0.42, 0, 0.05, 2.0);
   },
-  // basalt columns punched up through the street
+  // basalt columns punched up through the street, a stand of them at a time
   spikes(fx, g, n, r0, r1, h, t0, spread, t1) {
-    shards(fx, g, 'spike', n, BASALT_HOT, (i, T, o) => {
-      const a = i * 2.399 + 0.3, r = rs(i, r0, r1), d = t0 + (r / r1) * spread * 4;
-      erupt(o, Math.sin(a) * r, Math.cos(a) * r, a, rs(i, 0.2, 0.55), rs(i, 0.16, 0.26) * h, rs(i, 0.6, 1) * h, T, d, 0.16, t1 + d * 0.5);
+    const pts = Array.from({ length: n }, (_, i) => {
+      const a = (i + rs(i + 3, -0.4, 0.4)) * 2.399 + 0.3, r = r0 + (r1 - r0) * Math.sqrt((i + 0.5) / n) * rs(i + 9, 0.9, 1.08), hh = rs(i, 0.5, 1) * h;
+      return { x: Math.sin(a) * r, z: Math.cos(a) * r, a, tilt: rs(i, 0.02, 0.22), h: hh, w: hh * rs(i + 5, 0.3, 0.42), d: t0 + (r / r1) * spread * 4 };
     });
+    breach(fx, g, pts, { chips: Math.min(26, n * 2), foot: 1.05 });
+    shards(fx, g, 'spike', n, BASALT_HOT, (i, T, o) => { const q = pts[i]; if (q) erupt(o, q.x, q.z, q.a, q.tilt, q.w, q.h, T, q.d, 0.17, t1 + q.d * 0.5); });
   },
   // (given the world, a crack stops at the water's edge: the ground it splits ends there)
+  // (each wanders, doubles back a little and gives out where it likes: they were straight pieces of a wheel, lit like tubes)
   cracks(fx, g, n, R, t0, w, c1 = MAGMA.hot, c2 = MAGMA.magma, world = null) {
-    const lines = [[], []];
-    for (let k = 0; k < n; k++) {
-      const a = (k / n) * TAU + rs(k, -0.25, 0.25), pts = [];
-      for (let j = 0; j <= 10; j++) {
-        const r = (j / 10) * R * rs(k + 7, 0.75, 1), b = a + Math.sin(j * 2.1 + k) * 0.07;
-        if (j && world?.isWater?.(g.position.x + Math.sin(b) * r, g.position.z + Math.cos(b) * r)) break;
-        pts.push([Math.sin(b) * r, 0.5, Math.cos(b) * r]);
+    const lines = [[], []], M = Math.round(n * 1.6), N = 22;
+    for (let k = 0; k < M; k++) {
+      const pts = [], full = k % 3 !== 2, a0 = (k / M) * TAU + rs(k, -0.2, 0.2), end = R * (full ? rs(k + 7, 0.7, 1) : rs(k + 7, 0.3, 0.55));
+      let turn = 0;
+      for (let j = 0; j <= N; j++) {
+        const u = j / N, r = 1.5 + u * end;
+        turn = turn * 0.72 + rs(k * 29 + j, -0.09, 0.09); // (a random walk: kinks at every size)
+        const b = a0 + turn * Math.min(1, 14 / r + 0.45) + Math.sin(u * 5 + k * 2) * 0.12 * u, x = Math.sin(b) * r, z = Math.cos(b) * r;
+        if (j && world?.isWater?.(g.position.x + x, g.position.z + z)) break;
+        pts.push([x, 0.35, z]);
       }
       if (pts.length > 2) lines[k % 2].push(pts);
     }
-    for (let k = 0; k < 2; k++) if (lines[k].length) ribbon(fx, g, lines[k], k ? c2 : c1, w, { t0, rise: 0.35, hold: 1.3, fade: 0.9, op: 0.9 });
+    for (let k = 0; k < 2; k++) if (lines[k].length) ribbon(fx, g, lines[k], k ? c2 : c1, w * 0.55, { t0, rise: 0.35, hold: 1.3, fade: 0.9, op: 0.85, scroll: 0.12, energy: 0.55 });
   },
   roar(fx, g, R, world) {
     at(fx, 0, () => { world.spawnExplosion?.(g.position.clone().setY(4), 1.8); world.spawnShockwave?.(g.position.clone(), MAGMA.magma, R); });
@@ -364,48 +392,50 @@ const cinder = {
       const q = gr[i % K], j = Math.floor(i / K), age = T - q.d - j * 0.05;
       if (age < 0) return;
       p.x = Math.sin(q.a) * q.r; p.z = Math.cos(q.a) * q.r;
-      p.y = 3 + j * 6 + age * 14; p.w = p.h = 9 - j + age * 4; p.f = (T * 34 + i * 5) % 63;
-      p.o = env(age, 0, 0.08, 0.8, 1.5) * 0.9;
+      // (a fountain stands on the ground and gives out at its top: these blew away over the roofs as pink rags)
+      const up = 1 - Math.exp(-age * 5);
+      p.y = 2.6 + j * 3.1 * up; p.w = 7.5 - j * 0.9 + age * 2; p.h = (9 - j * 0.8) * (0.5 + 0.5 * up); p.r = rs(i, -0.25, 0.25); p.f = (T * 34 + i * 5) % 63;
+      p.o = env(age, 0, 0.08, 0.6 - j * 0.05, 1.25 - j * 0.1) * 0.9;
     });
     cloud(fx, g, K * 5, glow(MAGMA.hot), (i, T, p) => {
       const q = gr[i % K], age = T - q.d;
       if (age < 0) return;
       const t = Math.min(age, 1.8);
-      arc(p, q.a + rs(i, -0.6, 0.6), rs(i, 2, 9), rs(i, 18, 34), 1, 30, t);
+      arc(p, i * 2.4, rs(i, 2, 9), rs(i, 18, 34), 1, 30, t);
       p.x += Math.sin(q.a) * q.r; p.z += Math.cos(q.a) * q.r;
-      p.w = p.h = rs(i, 1.2, 2.4); p.o = cl(1 - age / 1.9);
+      p.w = p.h = rs(i, 1, 2.6); p.o = cl(1 - age / 1.9);
     });
     cloud(fx, g, 32, smoke(MAGMA.ash), (i, T, p) => {
       const a = i * 2.399, age = T - 0.1;
       if (age < 0) return;
       const r = R * (1 - Math.exp(-age * 2.4)) * rs(i, 0.5, 1);
       p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 4 + age * 8;
-      p.w = p.h = 10 + age * 6; p.f = Math.min(62, 10 + age * 20); p.o = Math.min(1, age * 4) * cl((3 - T) / 1.3) * 0.55;
+      p.w = p.h = 9 + age * 6; p.f = Math.min(62, 10 + age * 20); p.o = Math.min(1, age * 4) * cl((3 - T) / 1.3) * 0.42;
     });
-    cinder.spikes(fx, g, 12, R * 0.3, R * 0.95, 20, 0.05, 0.1, 2.1);
+    cinder.spikes(fx, g, 12, R * 0.32, R * 0.95, 15, 0.05, 0.1, 2.1);
   },
   charge(fx, g, L) {
-    ribbon(fx, g, [[[-5, 6, -2], [-3, 6, L * 0.5], [0, 6, L]], [[0, 15, -2], [0, 15, L * 0.5], [0, 15, L]]], MAGMA.magma, 6, { rise: 0.22, hold: 0.4, fade: 0.6, op: 0.9 });
-    ribbon(fx, g, [[5, 9, -2], [3, 9, L * 0.5], [0, 9, L]], MAGMA.hot, 4, { rise: 0.22, hold: 0.4, fade: 0.6, op: 0.9 });
+    const run = dashTime(L);
+    slipstream(fx, g, L, run, MAGMA.magma, MAGMA.hot, 2.6);
     // a molten scar where it ran
     cloud(fx, g, 16, fire(0xff6a20), (i, T, p, n) => {
-      const z = ((i + 0.5) / n) * L, t0 = (z / L) * 0.22;
+      const z = ((i + 0.5) / n) * L, t0 = (z / L) * run;
       p.x = Math.sin(i * 2.7) * 3; p.z = z; p.y = 1.2;
       p.w = 10; p.h = 6; p.f = (T * 30 + i * 11) % 63; p.o = env(T, t0, t0 + 0.05, 1.3, 2.3) * 0.9;
     });
     cloud(fx, g, 22, smoke(MAGMA.ash), (i, T, p, n) => {
-      const z = ((i + 0.5) / n) * L, age = T - (z / L) * 0.22;
+      const z = ((i + 0.5) / n) * L, age = T - (z / L) * run;
       if (age < 0) return;
       p.x = Math.sin(i * 2.1) * (3 + age * 4); p.z = z; p.y = 3 + age * 6;
       p.w = p.h = 6 + age * 6; p.f = Math.min(62, 8 + age * 24); p.o = Math.min(1, age * 5) * cl((2.4 - T) / 1.1) * 0.5;
     });
     shards(fx, g, 'rock', 14, BASALT, (i, T, o, n) => {
-      const z = ((i + 0.5) / n) * L, age = T - (z / L) * 0.22;
+      const z = ((i + 0.5) / n) * L, age = T - (z / L) * run;
       if (age < 0) return;
       const t = Math.min(age, 1.3), side = i % 2 ? 1 : -1;
       o.position.set(side * (4 + rs(i, 6, 14) * t), Math.max(0.5, 2 + rs(i, 12, 22) * t - 17 * t * t), z + rs(i, 0, 8) * t);
       o.rotation.set(T * 6 + i, T * 4, 0);
-      o.scale.setScalar(rs(i, 0.8, 1.8) * (1 - sm((T - 1.8) / 0.5)));
+      o.scale.setScalar(rs(i, 0.5, 1.3) * (1 - sm((T - 1.8) / 0.5)));
     });
   },
   ult(fx, g, R, world) {
@@ -418,33 +448,39 @@ const cinder = {
       p.x = Math.sin(a) * (3 + age * 2); p.z = Math.cos(a) * (3 + age * 2); p.y = 6 + age * 26;
       p.w = p.h = 14 + age * 6; p.f = (T * 30 + i * 7) % 63; p.o = env(age, 0, 0.1, 1.2, 2.2) * 0.95;
     });
-    cloud(fx, g, 60, smoke(0x3a302c), (i, T, p) => {
-      const crown = i % 3 !== 0, d = rs(i, 0.15, 0.6), age = T - d;
+    // (it climbs out of the vent and rolls over at its top: the crown used to be there from the start, black balls in the sky)
+    cloud(fx, g, 64, smoke(MAGMA.soot), (i, T, p) => {
+      const born = (i / 64) * 1.5, age = T - 0.12 - born;
       if (age < 0) return;
-      const a = i * 2.399 + age * 0.2, r = crown ? 8 + age * 12 : 4;
-      p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = crown ? 40 + age * 14 + Math.sin(a * 3) * 6 : 8 + (i / 60) * age * 40;
-      p.w = p.h = (crown ? 18 : 12) + age * 8; p.f = Math.min(62, 6 + age * 16);
-      p.o = Math.min(1, age * 3) * cl((4.4 - T) / 1.6) * 0.55;
+      const up = 1 - Math.exp(-age * 1.5), k = rs(i, 0.7, 1.3), roll = Math.max(0, up - 0.45) / 0.55, a = i * 2.399 + age * 0.35;
+      const r = 2 + 5 * k * age + roll * roll * 24 * k;
+      p.x = Math.sin(a) * r + age * 1.5; p.z = Math.cos(a) * r; p.y = 5 + up * (52 + 12 * k) - roll * roll * 7 * (k - 0.6);
+      p.w = p.h = (9 + 17 * up + 3 * age) * k; p.f = Math.min(62, 5 + age * 18);
+      p.o = Math.min(1, age * 4) * cl((4.4 - T) / 1.6) * 0.6;
     });
-    // lava bombs raining over the whole radius; each one bursts where it lands
-    const NB = 28, bombs = Array.from({ length: NB }, (_, k) => ({ a: rs(k, 0, TAU), r: R * rs(k + 3, 0.25, 0.95), d: rs(k + 9, 0.1, 1.0), fl: rs(k + 5, 0.9, 1.5), h: rs(k + 2, 40, 75), hit: false }));
+    // lava bombs thrown over the whole radius, each with its fire and smoke behind it; it bursts where it lands
+    const NB = isMobile ? 12 : 22, bombs = Array.from({ length: NB }, (_, k) => ({ a: rs(k, 0, TAU), r: R * rs(k + 3, 0.25, 0.95), d: rs(k + 9, 0.1, 1.0), fl: rs(k + 5, 1.0, 1.6), h: rs(k + 2, 40, 75), hit: false }));
     let booms = 0;
-    cloud(fx, g, NB, glow(MAGMA.hot), (i, T, p) => {
-      const b = bombs[i], u = (T - b.d) / b.fl;
+    const path = (b, u, out) => { out.x = Math.sin(b.a) * b.r * u; out.z = Math.cos(b.a) * b.r * u; out.y = 20 + 4 * b.h * u * (1 - u) - 20 * u; };
+    shards(fx, g, 'bomb', NB, { ...BASALT, heat: 0xff7a2a }, (i, T, o) => {
+      const b = bombs[i], u = b ? (T - b.d) / b.fl : -1;
       if (u < 0 || u > 1) {
         if (u > 1 && !b.hit) { b.hit = true; if (booms++ < (isMobile ? 4 : 9)) world.spawnExplosion?.(new THREE.Vector3(Math.sin(b.a) * b.r, 0.5, Math.cos(b.a) * b.r).add(g.position), 0.9); }
         return;
       }
-      p.x = Math.sin(b.a) * b.r * u; p.z = Math.cos(b.a) * b.r * u; p.y = 20 + 4 * b.h * u * (1 - u) - 20 * u;
-      p.w = p.h = 3.4; p.o = 1;
+      path(b, u, o.position); o.rotation.set(T * 6 + i, T * 4 + i * 2, 0); o.scale.setScalar(rs(i + 30, 0.7, 1.5));
     });
-    cloud(fx, g, NB * 2, glow(MAGMA.magma), (i, T, p) => {
-      const b = bombs[i % NB], u = (T - b.d - 0.05 * (1 + (i >= NB))) / b.fl;
+    cloud(fx, g, NB * 4, fire(0xffa860), (i, T, p) => {
+      const b = bombs[i % NB], j = Math.floor(i / NB), u = (T - b.d - 0.028 * j) / b.fl;
       if (u < 0 || u > 1) return;
-      p.x = Math.sin(b.a) * b.r * u; p.z = Math.cos(b.a) * b.r * u; p.y = 20 + 4 * b.h * u * (1 - u) - 20 * u;
-      p.w = p.h = 2.2; p.o = 0.6;
+      path(b, u, p); p.w = p.h = 4.4 - j * 0.7; p.r = i * 1.7; p.f = (T * 40 + i * 9) % 63; p.o = 0.95 - j * 0.18;
     });
-    cinder.spikes(fx, g, 30, R * 0.2, R * 0.95, 34, 0.1, 0.18, 3.2);
+    cloud(fx, g, NB * 6, smoke(MAGMA.soot), (i, T, p) => {
+      const b = bombs[i % NB], j = Math.floor(i / NB), at0 = b.d + 0.06 + j * b.fl * 0.15, age = T - at0;
+      if (age < 0 || at0 > b.d + b.fl) return;
+      path(b, (at0 - b.d) / b.fl, p); p.y += age * 3; p.w = p.h = 2.4 + age * 6; p.f = Math.min(62, 8 + age * 30); p.o = cl(1 - age / 1.1) * 0.42;
+    });
+    cinder.spikes(fx, g, 24, R * 0.24, R * 0.97, 24, 0.1, 0.18, 3.2);
   },
 };
 
@@ -462,17 +498,18 @@ const brine = {
       const m = ribbon(fx, g, pts, k ? SEA.lum : SEA.foam, 1.3, { rise: 0.12, hold: 0.42, fade: 0.4, op: 0.9 });
       fx.layers.push((T) => { m.rotation.z = T * 9 * (k ? 1 : -1); });
     }
-    cloud(fx, g, 30, smoke(SEA.foam, 0.9), (i, T, p, n) => {
-      const u = (i + 0.5) / n, age = T - u * 0.1;
+    cloud(fx, g, 44, spray(SEA.foam), (i, T, p, n) => {
+      const u = (i + rs(i, 0, 1)) / n, age = T - u * 0.1 - rs(i + 4, 0, 0.12);
       if (age < 0) return;
       const a = i * 2.399, r = 1 + age * 7;
       p.x = Math.sin(a) * r; p.y = Math.cos(a) * r * 0.6 + age * 3; p.z = u * L + age * 10;
-      p.w = p.h = 3 + age * 8; p.f = Math.min(62, 4 + age * 40); p.o = Math.min(1, age * 8) * cl((1.4 - T) / 0.7) * 0.42;
+      p.w = p.h = (2.4 + age * 8) * rs(i + 8, 0.7, 1.4); p.f = Math.min(62, 4 + age * 40); p.o = Math.min(1, age * 8) * cl((1.4 - T) / 0.7) * 0.36;
     });
-    cloud(fx, g, 44, glow(SEA.foam), (i, T, p) => {
-      const ph = (T * 3.1 + i * 0.618) % 1, a = i * 2.4, r = 1 + 2.5 * rs(i, 0, 1);
-      p.x = Math.sin(a) * r; p.y = Math.cos(a) * r; p.z = ph * L;
-      p.w = 0.5; p.h = 2.2; p.r = a; p.o = env(T, 0, 0.04, 0.5, 0.8) * 0.85;
+    cloud(fx, g, 60, glow(SEA.foam), (i, T, p) => {
+      // (drops torn off the jet, falling away from it: they were a comb of little sticks all along it)
+      const u = rs(i + 5, 0, 1), ph = (T * 1.6 + rs(i, 0, 1)) % 1, a = i * 2.4, r = 1.2 + 6 * ph * rs(i + 11, 0.4, 1);
+      p.x = Math.sin(a) * r; p.y = Math.cos(a) * r - 5 * ph * ph; p.z = Math.min(L, u * L + ph * 22);
+      p.w = p.h = rs(i + 2, 0.6, 1.4); p.o = env(T, 0, 0.04, 0.5, 0.8) * 0.85;
     });
     cloud(fx, g, 18, glow(SEA.lum), (i, T, p, n) => {
       const u = (i + 0.5) / n, a = i * 2.399 + T * 1.5;
@@ -483,54 +520,78 @@ const brine = {
   impact(fx, g, e) {
     const s = e / 16;
     cloud(fx, g, 1, burst(SEA.teal), (i, T, p) => { p.y = 3 * s; p.w = p.h = 18 * s; p.f = Math.min(63, T * 70); p.o = cl(1 - T / 0.8); });
-    cloud(fx, g, 26, smoke(SEA.foam, 0.9), (i, T, p) => {
+    cloud(fx, g, 30, spray(SEA.foam), (i, T, p) => {
       const a = i * 2.399, t = Math.min(T, 1.6);
       arc(p, a, rs(i, 3, 9) * s, rs(i, 14, 28) * Math.sqrt(s), 1, 22, t);
-      p.w = p.h = (3 + T * 6) * s; p.f = Math.min(62, T * 40); p.o = Math.min(1, T * 12) * cl((2.2 - T) / 1) * 0.55;
+      p.w = p.h = (3 + T * 6) * s * rs(i + 5, 0.7, 1.2); p.y += p.h * 0.3; p.f = Math.min(62, T * 40); p.o = Math.min(1, T * 12) * cl((2.2 - T) / 1) * 0.5;
     });
-    cloud(fx, g, 34, glow(SEA.foam), (i, T, p) => {
+    cloud(fx, g, 50, glow(SEA.foam), (i, T, p) => {
       const a = i * 2.399, t = Math.min(T, 1.4);
       arc(p, a, rs(i, 4, 14) * s, rs(i, 12, 30) * Math.sqrt(s), 1, 30, t);
-      p.w = 0.6 * Math.sqrt(s); p.h = 1.6 * Math.sqrt(s); p.o = cl(1 - T / 1.4);
+      p.w = p.h = rs(i + 3, 0.6, 1.5) * Math.sqrt(s); p.o = cl(1 - T / 1.4);
     });
     // a ring of spray running out along the ground
-    cloud(fx, g, 22, smoke(0xc4ece9, 0.9), (i, T, p) => {
-      const a = (i / 22) * TAU, r = e * (0.3 + 0.9 * (1 - Math.exp(-T * 3)));
-      p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 2 * s + T * 2;
-      p.w = 6 * s; p.h = 4 * s; p.f = Math.min(62, T * 30); p.o = cl(1 - T / 1.6) * 0.5;
+    cloud(fx, g, 34, spray(0xe6f6f5), (i, T, p, n) => {
+      const a = (i + rs(i, -0.4, 0.4)) / n * TAU, r = e * (0.3 + 0.9 * (1 - Math.exp(-T * 3))) * rs(i + 7, 0.85, 1.05);
+      p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.w = Math.max(5 * s, r * TAU / n * 2); p.h = p.w * 0.7; p.y = p.h * 0.36 + T * 1.5;
+      p.r = rs(i, -0.4, 0.4); p.f = Math.min(62, T * 30); p.o = Math.min(1, T * 16) * cl(1 - T / 1.6) * 0.5;
     });
     if (e >= 20) brine.spout(fx, g, 0, e * 1.6, 1.6);
   },
-  // a column of water thrown straight up
+  // a column of water thrown straight up, opening at its top and coming down round itself
   spout(fx, g, t0, H, dur) {
-    cloud(fx, g, 26, smoke(SEA.foam, 0.9), (i, T, p) => {
-      const age = T - t0 - (i % 6) * 0.03;
-      if (age < 0) return;
-      const u = i / 26, top = Math.min(1, age * 3) * H * u, fall = Math.max(0, age - dur * 0.5) * 10;
-      p.x = Math.sin(i * 2.4) * (2 + age * 2); p.z = Math.cos(i * 2.4) * (2 + age * 2); p.y = Math.max(1, top - fall);
-      p.w = p.h = 7 + age * 4; p.f = Math.min(62, age * 30); p.o = env(age, 0, 0.1, dur * 0.6, dur) * 0.7;
+    const G = 46, v0 = Math.sqrt(2 * G * H), up = v0 / G;
+    cloud(fx, g, 90, spray(SEA.foam), (i, T, p, n) => {
+      const age = T - t0 - (i / n) * dur * 0.55;
+      if (age < 0 || age > up * 2) return;
+      const k = rs(i, 0.55, 1), y = v0 * Math.sqrt(k) * age - 0.5 * G * age * age;
+      if (y < -1) return;
+      const a = i * 2.399, r = 1 + rs(i + 5, 1.2, 5) * age * age;
+      p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = Math.max(1.5, y); p.r = rs(i, -0.2, 0.2);
+      // (drawn out the way it flies, and thinning as it comes down: a column of water, not of steam)
+      p.w = 3 + age * 3.4; p.h = p.w * (1.2 + 0.9 * Math.abs(v0 - G * age) / v0); p.f = Math.min(62, 6 + age * 26); p.o = Math.min(1, age * 9) * cl((up * 2 - age) / (up * 1.3)) * 0.55;
+    });
+    cloud(fx, g, 50, glow(SEA.foam), (i, T, p, n) => {
+      const age = T - t0 - (i / n) * dur * 0.5;
+      if (age < 0 || age > 2) return;
+      arc(p, i * 2.399, rs(i + 5, 2, 9), v0 * rs(i, 0.6, 1.05), 1, G, age);
+      p.w = p.h = rs(i, 0.8, 1.8); p.o = p.y > 0.4 ? cl(2 - age) : 0;
     });
   },
+  // A wall of water running out: a broken crest over a foaming foot that never leaves the ground, thrown spray above it.
+  // (Three rings of separate grey puffs at three heights: balls of smoke that hung in the air.)
   ringWave(fx, g, R, t0, dur, h) {
-    cloud(fx, g, 72, smoke(SEA.foam, 0.9), (i, T, p) => {
+    const front = (age) => R * (1 - Math.pow(1 - cl(age / dur), 2.2));
+    cloud(fx, g, 168, spray(SEA.foam, 0.22), (i, T, p, n) => {
       const age = T - t0;
       if (age < 0) return;
-      const layer = i % 3, a = (i / 72) * TAU * 3 + layer, r = R * (1 - Math.pow(1 - cl(age / dur), 2.2));
-      p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 2 + layer * h * 0.35 + Math.sin(cl(age / dur) * PI) * h * 0.3;
-      p.w = 15 + layer * 3; p.h = 11 + layer * 3; p.f = Math.min(62, age * 34); p.o = env(age, 0, 0.08, dur * 0.55, dur) * 0.6;
+      const rank = i % 4, m = n / 4, up = Math.sin(cl(age / dur) * PI * 0.92 + 0.18), a = ((i - rank) / 4 + rs(i, -0.5, 0.5)) / m * TAU + rank * 0.4;
+      const lag = rank === 3 ? 0.09 : rank * 0.035, r = Math.max(0.5, front(age - lag) * rs(i + 9, 0.95, 1.03));
+      const gap = r * TAU / m, size = Math.min(15, Math.max(4.5, gap * 1.9)) * rs(i + 4, 0.8, 1.25);
+      p.x = Math.sin(a) * r; p.z = Math.cos(a) * r;
+      p.w = size * (rank === 3 ? 1.6 : 1.2); p.h = size * (rank === 3 ? 0.7 : 1);
+      p.y = rank === 3 ? p.h * 0.3 : p.h * 0.3 + rank * h * 0.17 * up * rs(i + 6, 0.6, 1.3);
+      p.r = rs(i + 2, -0.6, 0.6); p.f = Math.min(62, 4 + age * 34); p.o = env(age, 0, 0.08, dur * 0.5, dur * 1.1) * [0.55, 0.42, 0.3, 0.4][rank];
+    });
+    cloud(fx, g, 70, glow(SEA.foam), (i, T, p) => {
+      const a = i * 2.399, born = rs(i + 3, 0, dur * 0.7), age = T - t0 - born;
+      if (age < 0 || age > 1.1) return;
+      const r = front(born) + rs(i + 5, 8, 26) * age;
+      p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 1 + h * 0.3 + rs(i + 7, 6, 18) * age - 17 * age * age;
+      p.w = p.h = rs(i, 0.7, 1.7); p.o = p.y > 0.3 ? cl(1.1 - age) : 0;
     });
     for (let k = 0; k < 2; k++) {
-      const m = ribbon(fx, g, circlePts(48, 1, 0.6), k ? SEA.lum : SEA.teal, 2.2, { t0: t0 + k * 0.08, rise: 0.01, hold: dur * 0.5, fade: dur * 0.5, op: 0.85 });
-      fx.layers.push((T) => { const r = Math.max(0.01, R * (1 - Math.pow(1 - cl((T - t0 - k * 0.08) / dur), 2.2))); m.scale.set(r, 1, r); });
+      const m = ribbon(fx, g, circlePts(48, 1, 0.6), k ? SEA.lum : SEA.teal, 3, { t0: t0 + k * 0.08, rise: 0.01, hold: dur * 0.35, fade: dur * 0.5, op: 0.6 });
+      fx.layers.push((T) => { const r = Math.max(0.01, front(T - t0 - k * 0.08)); m.scale.set(r, 1, r); });
     }
   },
   roar(fx, g, R, world) {
     at(fx, 0.28, () => world.spawnShockwave?.(g.position.clone(), SEA.teal, R));
     // the water pulled in, then the pressure released
-    cloud(fx, g, 24, smoke(SEA.foam, 0.9), (i, T, p) => {
-      const a = (i / 24) * TAU + T * 2, r = R * 0.55 * (1 - cl(T / 0.3));
-      p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 3 + (i % 3) * 3;
-      p.w = p.h = 6; p.f = 10 + T * 30; p.o = env(T, 0, 0.06, 0.22, 0.32) * 0.55;
+    cloud(fx, g, 44, spray(SEA.foam), (i, T, p, n) => {
+      const a = (i + rs(i, -0.5, 0.5)) / n * TAU + T * 3, r = R * rs(i + 5, 0.35, 0.6) * (1 - cl(T / 0.3));
+      p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 1.8 + (i % 3) * 1.6;
+      p.w = 8; p.h = 4.4; p.r = rs(i, -0.4, 0.4); p.f = 10 + T * 30; p.o = env(T, 0, 0.06, 0.22, 0.32) * 0.55;
     });
     cloud(fx, g, 1, burst(SEA.teal), (i, T, p) => { p.y = 10; p.w = p.h = 46; p.f = Math.min(63, Math.max(0, T - 0.26) * 60); p.o = env(T, 0.26, 0.3, 0.5, 1.1); });
     brine.ringWave(fx, g, R, 0.28, 1.4, 22);
@@ -539,28 +600,29 @@ const brine = {
       if (age < 0) return;
       const r = R * rs(i, 0.2, 1) * cl(age * 1.5);
       p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 2 + rs(i, 0, 14) + age * 3;
-      p.w = p.h = 1.4; p.o = env(age, 0, 0.1, 1.2, 2) * (0.6 + 0.4 * Math.sin(T * 10 + i));
+      p.w = p.h = 1.7; p.o = env(age, 0, 0.1, 1.2, 2) * (0.6 + 0.4 * Math.sin(T * 10 + i));
     });
   },
   charge(fx, g, L) {
+    const run = dashTime(L);
     for (let k = 0; k < 2; k++) {
       const pts = [];
       for (let i = 0; i <= 60; i++) { const u = i / 60, a = u * 8 + k * PI; pts.push([Math.sin(a) * 6, 9 + Math.cos(a) * 6, u * L]); }
-      ribbon(fx, g, pts, k ? SEA.lum : SEA.foam, 3, { rise: 0.24, hold: 0.45, fade: 0.6, op: 0.95 });
+      ribbon(fx, g, pts, k ? SEA.lum : SEA.foam, 3, { rise: run, hold: 0.45, fade: 0.6, op: 0.95 });
     }
-    ribbon(fx, g, [[0, 9, 0], [0, 9, L]], SEA.teal, 8, { rise: 0.24, hold: 0.4, fade: 0.5, op: 0.65 });
+    ribbon(fx, g, [[0, 9, 0], [0, 9, L]], SEA.teal, 8, { rise: run, hold: 0.4, fade: 0.5, op: 0.65 });
     // spray thrown off both sides of the wake
-    cloud(fx, g, 34, smoke(SEA.foam, 0.9), (i, T, p, n) => {
-      const z = ((i >> 1) / (n >> 1)) * L, age = T - (z / L) * 0.24, side = i % 2 ? 1 : -1;
+    cloud(fx, g, 56, spray(SEA.foam), (i, T, p, n) => {
+      const z = ((i >> 1) + rs(i, 0, 1)) / (n >> 1) * L, age = T - (z / L) * run, side = i % 2 ? 1 : -1, k = rs(i + 5, 0.6, 1.3);
       if (age < 0) return;
-      p.x = side * (5 + age * 9); p.z = z; p.y = 2 + age * 10 - 6 * age * age;
-      p.w = p.h = 5 + age * 6; p.f = Math.min(62, age * 36); p.o = Math.min(1, age * 10) * cl((1.6 - T) / 0.7) * 0.55;
+      p.w = p.h = (3.5 + age * 7) * k;
+      p.x = side * (4 + age * 10 * k); p.z = z; p.y = p.h * 0.34 + (age * 12 - 9 * age * age) * k; p.f = Math.min(62, age * 36); p.o = Math.min(1, age * 10) * cl((1.6 - T) / 0.7) * 0.55;
     });
     cloud(fx, g, 30, glow(SEA.foam), (i, T, p, n) => {
-      const z = (i / n) * L, age = T - (z / L) * 0.24;
+      const z = (i / n) * L, age = T - (z / L) * run;
       if (age < 0 || age > 1) return;
       arc(p, (i % 2 ? 1 : -1) * rs(i, 1.1, 2), rs(i, 6, 14), rs(i, 10, 18), 3, 30, age);
-      p.z += z; p.w = 0.9; p.h = 2.6; p.o = 1 - age;
+      p.z += z; p.w = p.h = rs(i, 0.8, 1.8); p.o = 1 - age;
     });
   },
   ult(fx, g, R, world) {
@@ -572,17 +634,18 @@ const brine = {
       lines[k % 2].push(pts);
     }
     for (let k = 0; k < 2; k++) {
-      const m = ribbon(fx, g, lines[k], k ? SEA.teal : SEA.lum, 3.6, { rise: 0.35, hold: 1.4, fade: 0.4, op: 0.9 });
+      const m = ribbon(fx, g, lines[k], k ? SEA.teal : SEA.foam, 3.6, { rise: 0.35, hold: 1.4, fade: 0.4, op: 0.5, energy: 0.4 });
       fx.layers.push((T) => { m.rotation.y = -T * 1.8; const s = 1 - 0.75 * sm(T / 1.9); m.scale.set(s, 1, s); });
     }
-    cloud(fx, g, 56, smoke(SEA.foam, 0.9), (i, T, p) => {
-      const u = rs(i, 0.15, 1), a = i * 2.399 + T * (2.6 - u), r = R * u * (1 - 0.7 * sm(T / 1.9));
-      p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 2 + (i % 4) * 3;
-      p.w = p.h = 8 + (i % 3) * 3; p.f = (10 + T * 18) % 62; p.o = env(T, 0, 0.3, 1.7, 2.1) * 0.55;
+    // (the foam lies along its arms and is drawn in with them)
+    cloud(fx, g, 132, spray(SEA.foam, 0.22), (i, T, p, n) => {
+      const m = Math.ceil(n / arms), u = (Math.floor(i / arms) + rs(i, 0, 1)) / m, a = ((i % arms) / arms) * TAU + u * 4.2 - T * 1.8 + rs(i + 3, -0.1, 0.1), r = R * u * (1 - 0.75 * sm(T / 1.9)) + rs(i + 7, -2, 2);
+      p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.w = rs(i + 5, 5, 10) * (0.6 + 0.5 * u); p.h = p.w * 0.55; p.y = p.h * 0.36 + (1 - u) * 5 * sm(T / 1.8) * rs(i + 9, 0.2, 1);
+      p.r = rs(i, -0.4, 0.4); p.f = (10 + T * 14 + i * 5) % 62; p.o = env(T, u * 0.3, u * 0.3 + 0.2, 1.7, 2.05) * 0.5;
     });
-    brine.spout(fx, g, 1.5, 85, 2.4);
+    brine.spout(fx, g, 1.5, 58, 2.2);
     at(fx, 1.9, () => { world.spawnShockwave?.(g.position.clone(), SEA.teal, R * 1.05); world.shake?.(1.6, 0.6); });
-    brine.ringWave(fx, g, R * 1.05, 1.9, 1.6, 30);
+    brine.ringWave(fx, g, R * 1.05, 1.9, 1.7, 26);
     cloud(fx, g, 60, glow(SEA.lum), (i, T, p) => {
       const u = rs(i, 0.1, 1), a = i * 2.399 + T * (3 - u * 1.5), r = T < 1.9 ? R * u * (1 - 0.8 * sm(T / 1.9)) : R * u * (0.2 + 0.9 * sm((T - 1.9) / 1.2));
       p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 2 + rs(i, 0, 20);
@@ -592,22 +655,23 @@ const brine = {
 };
 
 const ICE = { core: 0xffffff, pale: 0xd9f1ff, blue: 0x73baff, deep: 0x2f6fd0, snow: 0xf2f8ff };
-const ICEMAT = { tex: 'ice', gain: 1, color: 0xcdeeff, roughness: 0.12, metalness: 0.1, emissive: 0x3d8fd8, emissiveIntensity: 0.12, heat: 0x2f6fd0 };
+const ICEMAT = { tex: 'ice', gain: 0.92, tone: [0.8, 0.95, 1.08], color: 0xcdeeff, roughness: 0.1, metalness: 0.06, emissive: 0x2f7fc0, emissiveIntensity: 0.05, heat: 0x3f8fd0, stands: true };
 const rime = {
   life: { beam: 2.8, impact: 2.8, roar: 3.2, charge: 3.0, ult: 4.8 },
   // ice spires out of the ground (in g's frame), each leaning out from (cx, cz)
   spires(fx, g, pts, o2) {
-    const { rise = 0.14, t1 = 2.3, sink = 0.5, mat = ICEMAT } = o2;
+    const { rise = 0.16, t1 = 2.3, sink = 0.5, mat = ICEMAT } = o2;
+    breach(fx, g, pts, { tint: 0xf0f6fb, foot: 0.8 });
     shards(fx, g, 'crystal', pts.length, mat, (i, T, o) => {
       const q = pts[i];
       if (!q) return;
-      erupt(o, q.x, q.z, q.a, q.tilt, q.w, q.h, T, q.d, rise, t1 + q.d * 0.4, sink);
+      erupt(o, q.x, q.z, q.a + i, q.tilt * Math.cos(i), q.w, q.h, T, q.d, rise, t1 + q.d * 0.4, sink);
     });
   },
   ring(n, r0, r1, h0, h1, d0, dPer, seed = 0) {
     return Array.from({ length: n }, (_, i) => {
       const a = rs(i + seed, 0, TAU), r = rs(i + seed + 11, r0, r1), h = rs(i + seed + 3, h0, h1);
-      return { x: Math.sin(a) * r, z: Math.cos(a) * r, a, tilt: rs(i + seed + 5, 0.15, 0.6), w: h * rs(i + 4, 0.22, 0.34), h, d: d0 + (r / Math.max(1, r1)) * dPer };
+      return { x: Math.sin(a) * r, z: Math.cos(a) * r, a, tilt: rs(i + seed + 5, 0.02, 0.2), w: h * rs(i + 4, 0.36, 0.5), h, d: d0 + (r / Math.max(1, r1)) * dPer };
     });
   },
   beam(fx, g, L, world, origin, dir) {
@@ -617,14 +681,14 @@ const rime = {
     cloud(fx, g, 34, glow(ICE.snow), (i, T, p) => {
       const ph = (T * 1.4 + i * 0.618) % 1, a = i * 2.4 + T * 4, r = 2 + 3 * rs(i, 0, 1);
       p.x = Math.sin(a) * r; p.y = Math.cos(a) * r; p.z = ph * L;
-      p.w = p.h = 0.9 + 0.6 * Math.sin(T * 20 + i); p.o = env(T, 0, 0.05, 0.6, 1.0) * 0.9;
+      p.w = p.h = 1.2 + 0.6 * Math.sin(T * 20 + i); p.o = env(T, 0, 0.05, 0.6, 1.0) * 0.9;
     });
     // frost vapour hanging where it passed
-    cloud(fx, g, 28, smoke(ICE.pale, 0.55), (i, T, p, n) => {
-      const u = (i + 0.5) / n, age = T - u * 0.11;
+    cloud(fx, g, 44, spray(ICE.pale), (i, T, p, n) => {
+      const u = (i + rs(i, 0, 1)) / n, age = T - u * 0.11 - rs(i + 3, 0, 0.1);
       if (age < 0) return;
       p.x = Math.sin(i * 3.3) * (1.5 + age * 2.5); p.y = Math.cos(i * 2.1) * (1 + age) - age * 2; p.z = u * L;
-      p.w = p.h = 4 + age * 4; p.f = Math.min(62, 6 + age * 18); p.o = Math.min(1, age * 6) * cl((2.8 - T) / 1.4) * 0.45;
+      p.w = p.h = (3 + age * 4) * rs(i + 6, 0.7, 1.4); p.f = Math.min(62, 6 + age * 18); p.o = Math.min(1, age * 6) * cl((2.8 - T) / 1.4) * 0.34;
     });
     // and a line of ice spikes grown up out of the street beneath it
     const ground = new THREE.Group();
@@ -632,16 +696,16 @@ const rime = {
     const yaw = Math.atan2(dir.x, dir.z), flat = Math.hypot(dir.x, dir.z) || 1, pts = [];
     for (let i = 0; i < 16; i++) {
       const u = 0.12 + (i / 16) * 0.88, along = u * L * flat, side = (i % 2 ? 1 : -1) * rs(i, 2, 7);
-      const h = rs(i + 2, 7, 15) * (0.6 + 0.4 * u);
-      pts.push({ x: Math.sin(yaw) * along + Math.cos(yaw) * side, z: Math.cos(yaw) * along - Math.sin(yaw) * side, a: yaw + (side > 0 ? PI / 2 : -PI / 2), tilt: rs(i, 0.2, 0.5), w: h * 0.3, h, d: u * 0.12 });
+      const h = rs(i + 2, 5, 11) * (0.6 + 0.4 * u);
+      pts.push({ x: Math.sin(yaw) * along + Math.cos(yaw) * side, z: Math.cos(yaw) * along - Math.sin(yaw) * side, a: yaw + (side > 0 ? PI / 2 : -PI / 2), tilt: rs(i, 0.02, 0.2), w: h * 0.42, h, d: u * 0.12 });
     }
     fx.mesh.add(ground); // (the effect's root: world space)
     rime.spires(fx, ground, pts, { t1: 2.2, sink: 0.6 });
   },
   impact(fx, g, e) {
     const s = e / 16;
-    rime.spires(fx, g, rime.ring(e >= 20 ? 14 : 9, 0.5, e * 0.7, 5 * s, 11 * s, 0, 0.12), { t1: 2.1 });
-    cloud(fx, g, 20, smoke(ICE.pale, 0.5), (i, T, p) => {
+    rime.spires(fx, g, rime.ring(e >= 20 ? 11 : 7, e * 0.12, e * 0.75, 4 * s, 8.5 * s, 0, 0.12), { t1: 2.1 });
+    cloud(fx, g, 24, spray(ICE.pale), (i, T, p) => {
       const a = i * 2.399, r = e * (0.2 + 0.8 * (1 - Math.exp(-T * 3))) * rs(i, 0.4, 1);
       p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 2 + T * 3;
       p.w = p.h = (5 + T * 5) * s; p.f = Math.min(62, T * 24); p.o = Math.min(1, T * 10) * cl((2.6 - T) / 1.2) * 0.5;
@@ -649,67 +713,70 @@ const rime = {
     cloud(fx, g, 28, glow(ICE.snow), (i, T, p) => {
       const t = Math.min(T, 1.5);
       arc(p, i * 2.399, rs(i, 4, 12) * s, rs(i, 8, 22) * Math.sqrt(s), 1, 26, t);
-      p.w = p.h = 0.9 * Math.sqrt(s); p.o = cl(1 - T / 1.6) * (0.6 + 0.4 * Math.sin(T * 25 + i));
+      p.w = p.h = 1.3 * Math.sqrt(s); p.o = cl(1 - T / 1.6) * (0.6 + 0.4 * Math.sin(T * 25 + i));
     });
     cloud(fx, g, 1, burst(ICE.blue), (i, T, p) => { p.y = 4 * s; p.w = p.h = 16 * s; p.f = Math.min(63, T * 70); p.o = cl(1 - T / 0.8); });
   },
   blizzard(fx, g, R, t0, dur, n, h) {
-    cloud(fx, g, n, smoke(ICE.snow, 0.6), (i, T, p) => {
-      const age = T - t0;
+    // (driven snow: long low drifts turning round it, not clouds of grey smoke on three floors)
+    cloud(fx, g, Math.round(n * 1.7), spray(ICE.snow, 0.25), (i, T, p) => {
+      const age = T - t0 - rs(i + 2, 0, 0.25);
       if (age < 0) return;
-      const layer = i % 3, f = 1 - Math.pow(1 - cl(age / dur), 2), a = i * 2.399 + age * 1.3, r = R * f * rs(i, 0.75, 1.05);
-      p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 3 + layer * h * 0.35;
-      p.w = p.h = 11 + layer * 3 + age * 3; p.f = Math.min(62, 8 + age * 18); p.o = env(age, 0, 0.12, dur * 0.7, dur * 1.25) * 0.55;
+      const f = 1 - Math.pow(1 - cl(age / dur), 2), k = Math.pow(rs(i + 5, 0, 1), 1.8), a = i * 2.399 + age * (1.7 - k), r = R * f * Math.sqrt(rs(i, 0.12, 1.1));
+      p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.w = rs(i + 7, 9, 17) + age * 4; p.h = p.w * rs(i + 8, 0.34, 0.6);
+      p.y = p.h * 0.4 + k * h; p.r = rs(i + 9, -0.25, 0.25);
+      p.f = Math.min(62, 8 + age * 18); p.o = env(age, 0, 0.15, dur * 0.7, dur * 1.25) * 0.36;
     });
-    cloud(fx, g, n, glow(ICE.snow), (i, T, p) => {
+    cloud(fx, g, n * 3, glow(ICE.snow), (i, T, p) => {
       const age = T - t0;
       if (age < 0) return;
-      const a = i * 2.399 + age * 2.2, r = R * cl(age / dur) * rs(i, 0.3, 1.05);
-      p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = rs(i, 1, h * 1.2);
-      p.w = p.h = 0.9; p.o = env(age, 0, 0.1, dur, dur * 1.3);
+      const a = i * 2.399 + age * 2.2, r = R * cl(age / dur + 0.15) * rs(i, 0.2, 1.05);
+      p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = Math.max(0.3, rs(i, 1, h * 1.3) - age * 3 + Math.sin(age * 5 + i));
+      p.w = p.h = rs(i + 3, 0.7, 1.5); p.o = env(age, 0, 0.1, dur, dur * 1.3);
     });
   },
   roar(fx, g, R) {
     cloud(fx, g, 1, burst(ICE.blue), (i, T, p) => { p.y = 10; p.w = p.h = 40; p.f = Math.min(63, T * 60); p.o = cl(1 - T / 1); });
     rime.blizzard(fx, g, R, 0, 1.6, 54, 20);
-    rime.spires(fx, g, rime.ring(22, R * 0.3, R * 0.95, 7, 16, 0.05, 0.5, 4), { t1: 2.5 });
+    rime.spires(fx, g, rime.ring(20, R * 0.3, R * 0.95, 5.5, 12, 0.05, 0.5, 4), { t1: 2.5 });
     const m = ribbon(fx, g, circlePts(48, 1, 0.6), ICE.pale, 2.6, { rise: 0.01, hold: 0.8, fade: 0.8, op: 0.8 });
     fx.layers.push((T) => { const r = Math.max(0.01, R * (1 - Math.pow(1 - cl(T / 1.2), 2))); m.scale.set(r, 1, r); });
   },
   charge(fx, g, L) {
+    const run = dashTime(L);
     const pts = [];
     for (let i = 0; i < 18; i++) {
-      const z = ((i >> 1) / 9) * L + 4, side = i % 2 ? 1 : -1, h = rs(i, 7, 15);
-      pts.push({ x: side * rs(i + 1, 6, 11), z, a: side * PI / 2, tilt: rs(i, 0.3, 0.6), w: h * 0.3, h, d: (z / L) * 0.22 });
+      const z = ((i >> 1) / 9) * L + 4, side = i % 2 ? 1 : -1, h = rs(i, 5, 11);
+      pts.push({ x: side * rs(i + 1, 6, 12), z: z + rs(i + 6, -1.5, 1.5), a: side * PI / 2, tilt: rs(i, 0.05, 0.25), w: h * 0.42, h, d: (z / L) * run });
     }
     rime.spires(fx, g, pts, { t1: 2.4, sink: 0.6 });
-    ribbon(fx, g, [[[-4, 7, -3], [-4, 7, L]], [[0, 17, -3], [0, 17, L]]], ICE.pale, 4, { rise: 0.22, hold: 0.4, fade: 0.55, op: 0.9 });
-    ribbon(fx, g, [[4, 12, -3], [4, 12, L]], ICE.blue, 4, { rise: 0.22, hold: 0.4, fade: 0.55, op: 0.9 });
-    cloud(fx, g, 30, smoke(ICE.snow, 0.6), (i, T, p, n) => {
-      const z = (i / n) * L, age = T - (z / L) * 0.22, side = i % 2 ? 1 : -1;
+    slipstream(fx, g, L, run, ICE.pale, ICE.blue);
+    cloud(fx, g, 48, spray(ICE.snow), (i, T, p, n) => {
+      const z = (i + rs(i, 0, 1)) / n * L, age = T - (z / L) * run, side = i % 2 ? 1 : -1, k = rs(i + 4, 0.6, 1.3);
       if (age < 0) return;
-      p.x = side * (4 + age * 7); p.z = z; p.y = 2 + age * 5;
-      p.w = p.h = 6 + age * 5; p.f = Math.min(62, 6 + age * 20); p.o = Math.min(1, age * 8) * cl((2.8 - T) / 1.2) * 0.5;
+      p.w = p.h = (4.5 + age * 5) * k;
+      p.x = side * (4 + age * 7 * k); p.z = z; p.y = p.h * 0.36 + age * 3 * k;
+      p.f = Math.min(62, 6 + age * 20); p.o = Math.min(1, age * 8) * cl((2.8 - T) / 1.2) * 0.42;
     });
   },
   ult(fx, g, R, world) {
     at(fx, 0, () => world.spawnShockwave?.(g.position.clone(), ICE.blue, R));
     cloud(fx, g, 1, burst(ICE.pale), (i, T, p) => { p.y = 16; p.w = p.h = 80; p.f = Math.min(63, T * 50); p.o = cl(1 - T / 1.3); });
     // three waves of glacier spires, each further out and taller
-    rime.spires(fx, g, [...rime.ring(14, R * 0.15, R * 0.4, 14, 26, 0.05, 0.25, 1), ...rime.ring(16, R * 0.4, R * 0.7, 18, 34, 0.35, 0.35, 21),
-      ...rime.ring(16, R * 0.7, R, 20, 40, 0.7, 0.4, 41)], { t1: 3.4, sink: 0.7, rise: 0.2 });
-    rime.blizzard(fx, g, R * 1.05, 0.1, 2.6, 70, 34);
-    cloud(fx, g, 30, smoke(ICE.pale, 0.55), (i, T, p) => {
+    rime.spires(fx, g, [...rime.ring(9, R * 0.2, R * 0.4, 9, 16, 0.05, 0.25, 1), ...rime.ring(12, R * 0.4, R * 0.7, 12, 21, 0.35, 0.35, 21),
+      ...rime.ring(13, R * 0.7, R, 14, 26, 0.7, 0.4, 41)], { t1: 3.4, sink: 0.7, rise: 0.2 });
+    rime.blizzard(fx, g, R * 1.05, 0.1, 2.6, 80, 30);
+    cloud(fx, g, 40, spray(ICE.pale), (i, T, p) => {
       const a = i * 2.399, r = R * rs(i, 0.1, 1);
-      p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 2;
-      p.w = 18; p.h = 7; p.f = (10 + T * 10) % 62; p.o = env(T, 0.4 + (r / R) * 0.8, 1.2 + (r / R) * 0.8, 3.6, 4.8) * 0.45;
+      p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 2.4;
+      p.w = 18; p.h = 6; p.r = rs(i, -0.1, 0.1); p.f = (10 + T * 10) % 62; p.o = env(T, 0.4 + (r / R) * 0.8, 1.2 + (r / R) * 0.8, 3.6, 4.8) * 0.45;
     });
   },
 };
 
 const PRISM = { violet: 0xbe62ff, pink: 0xff6ad5, cyan: 0x6ae8ff, white: 0xf6e2ff, deep: 0x7a2fd0 };
 const RAINBOW = [PRISM.violet, PRISM.pink, PRISM.cyan, PRISM.white, 0xffd36a];
-const AMETHYST = { tex: 'amethyst', gain: 1.5, color: 0x8a52d6, roughness: 0.18, metalness: 0.3, emissive: 0x7a2fd0, emissiveIntensity: 0.14, heat: 0xbe62ff };
+const AMETHYST = { tex: 'amethyst', gain: 1.35, tone: [1.08, 0.92, 1.1], color: 0x8a52d6, roughness: 0.14, metalness: 0.12, emissive: 0x7a2fd0, emissiveIntensity: 0.06, heat: 0xb050ff, stands: true };
 const vesp = {
   life: { beam: 1.2, impact: 2.0, roar: 2.4, charge: 1.4, ult: 3.8 },
   // scythe crescents, baked into one mesh per colour: each [r, span, roll, dx, dy, dz, upright]
@@ -722,6 +789,17 @@ const vesp = {
     }
     const w = list[0][0];
     return [ribbon(fx, parent, outer, c1, w * 0.3, o), ribbon(fx, parent, inner, c2, w * 0.09, o)];
+  },
+  // clumps of amethyst broken up through the street
+  gems(fx, g, pts, t1, sink = 0.5) {
+    breach(fx, g, pts, { foot: 0.7 });
+    shards(fx, g, 'gem', pts.length, AMETHYST, (i, T, o) => { const q = pts[i]; if (q) erupt(o, q.x, q.z, q.a + i, q.tilt, q.w, q.h, T, q.d, 0.14, t1 + q.d * 0.3, sink); });
+  },
+  ring(n, r0, r1, h0, h1, d0, dPer) {
+    return Array.from({ length: n }, (_, i) => {
+      const a = (i + rs(i, -0.4, 0.4)) * 2.399, r = r0 + (r1 - r0) * Math.sqrt((i + 0.5) / n) * rs(i + 3, 0.9, 1.06), h = rs(i + 6, h0, h1);
+      return { x: Math.sin(a) * r, z: Math.cos(a) * r, a, tilt: rs(i + 9, -0.16, 0.16), h, w: h * rs(i + 12, 0.36, 0.5), d: d0 + (r / Math.max(1, r1)) * dPer };
+    });
   },
   glints(fx, g, n, fn) {
     const p = cloud(fx, g, n, glow(0xffffff), fn);
@@ -747,10 +825,7 @@ const vesp = {
   },
   impact(fx, g, e) {
     const s = e / 16;
-    shards(fx, g, 'crystal', e >= 20 ? 13 : 9, AMETHYST, (i, T, o) => {
-      const a = i * 2.399, r = rs(i, 0.1, 0.55) * e, h = rs(i, 5, 11) * s;
-      erupt(o, Math.sin(a) * r, Math.cos(a) * r, a, rs(i, 0.25, 0.7), h * 0.32, h, T, (r / e) * 0.1, 0.1, 1.7);
-    });
+    vesp.gems(fx, g, vesp.ring(e >= 20 ? 9 : 6, e * 0.12, e * 0.62, 4 * s, 9 * s, 0, 0.1), 1.7);
     // an X of two blades through the hit
     vesp.blades(fx, g, [[10 * s, 2.2, 0.8, 0, 9 * s, 0, true], [10 * s, 2.2, -0.8, 0, 9 * s, 0, true]], PRISM.pink, PRISM.white, { rise: 0.08, hold: 0.2, fade: 0.3 });
     vesp.glints(fx, g, 30, (i, T, p) => {
@@ -782,28 +857,25 @@ const vesp = {
     at(fx, 0, () => world.spawnShockwave?.(g.position.clone(), PRISM.violet, R));
     vesp.bladeRing(fx, g, 6, 5, R, 0, 1.1, 3, PRISM.violet);
     vesp.bladeRing(fx, g, 5, 12, R * 0.85, 0.08, 1.1, -3.6, PRISM.pink);
-    shards(fx, g, 'crystal', 18, AMETHYST, (i, T, o) => {
-      const a = rs(i, 0, TAU), r = rs(i + 3, 0.3, 0.95) * R, h = rs(i, 8, 16);
-      erupt(o, Math.sin(a) * r, Math.cos(a) * r, a, rs(i, 0.2, 0.55), h * 0.3, h, T, (r / R) * 0.5, 0.1, 2.0);
-    });
+    vesp.gems(fx, g, vesp.ring(16, R * 0.3, R * 0.95, 6, 12, 0, 0.5), 2.0);
     vesp.glints(fx, g, 50, (i, T, p) => {
       const a = i * 2.399 + T * 2, r = R * rs(i, 0.1, 1) * cl(T * 1.4);
       p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = rs(i, 2, 18);
       p.w = p.h = 1.4 * (0.4 + 0.6 * Math.abs(Math.sin(T * 24 + i))); p.o = env(T, 0, 0.1, 1.5, 2.3);
     });
-    cloud(fx, g, 24, smoke(0xd8c4ff, 0.4), (i, T, p) => {
-      const a = (i / 24) * TAU, r = R * (1 - Math.pow(1 - cl(T / 1.2), 2));
-      p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 3;
-      p.w = 10; p.h = 5; p.f = Math.min(62, T * 40); p.o = cl(1 - T / 1.3) * 0.35;
+    cloud(fx, g, 44, spray(0xe0d2f4, 0.4), (i, T, p, n) => {
+      const a = (i + rs(i, -0.4, 0.4)) / n * TAU, r = R * (1 - Math.pow(1 - cl(T / 1.2), 2)) * rs(i + 4, 0.92, 1.04);
+      p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 2.4; p.r = rs(i, -0.3, 0.3);
+      p.w = Math.max(7, r * TAU / n * 1.8); p.h = 6; p.f = Math.min(62, T * 40); p.o = cl(1 - T / 1.3) * 0.35;
     });
   },
   charge(fx, g, L) {
-    ribbon(fx, g, [[[-3, 6, -4], [-3, 6, L]], [[3, 11, -4], [3, 11, L]]], PRISM.pink, 3.4, { rise: 0.16, hold: 0.35, fade: 0.5, op: 0.9 });
-    ribbon(fx, g, [[0, 16, -4], [0, 16, L]], PRISM.cyan, 3.4, { rise: 0.16, hold: 0.35, fade: 0.5, op: 0.9 });
+    const run = dashTime(L);
+    slipstream(fx, g, L, run, PRISM.pink, PRISM.cyan);
     // an X slashed through the air at the end of the dash
     vesp.blades(fx, g, [[16, 2.4, 0.75, 0, 14, L * 0.85, true], [16, 2.4, -0.75, 0, 14, L * 0.85, true]], PRISM.violet, PRISM.white, { t0: 0.12, rise: 0.08, hold: 0.4, fade: 0.45 });
     vesp.glints(fx, g, 30, (i, T, p, n) => {
-      const z = (i / n) * L, age = T - (z / L) * 0.16;
+      const z = (i / n) * L, age = T - (z / L) * run;
       if (age < 0) return;
       p.x = Math.sin(i * 2.4) * (3 + age * 6); p.y = 3 + rs(i, 0, 16) + age * 3; p.z = z;
       p.w = p.h = 1.8; p.o = cl(1 - age / 1);
@@ -813,13 +885,9 @@ const vesp = {
     at(fx, 0, () => world.spawnShockwave?.(g.position.clone(), PRISM.violet, R));
     // a tornado of blades thrown out over the radius
     vesp.bladeRing(fx, g, 6, 5, R, 0, 2.6, 4.2, PRISM.violet);
-    vesp.bladeRing(fx, g, 5, 16, R * 0.8, 0.15, 2.6, -5, PRISM.pink);
-    vesp.bladeRing(fx, g, 4, 28, R * 0.6, 0.3, 2.6, 6, PRISM.cyan);
-    vesp.bladeRing(fx, g, 3, 40, R * 0.4, 0.45, 2.6, -7, PRISM.violet);
-    shards(fx, g, 'crystal', 30, AMETHYST, (i, T, o) => {
-      const a = rs(i, 0, TAU), r = rs(i + 3, 0.15, 0.95) * R, h = rs(i, 12, 30);
-      erupt(o, Math.sin(a) * r, Math.cos(a) * r, a, rs(i, 0.15, 0.45), h * 0.28, h, T, 0.2 + (r / R) * 1.2, 0.12, 3.2, 0.6);
-    });
+    vesp.bladeRing(fx, g, 5, 13, R * 0.75, 0.15, 2.6, -5, PRISM.pink);
+    vesp.bladeRing(fx, g, 4, 27, R * 0.3, 0.3, 2.6, 6, PRISM.cyan); // (no wider: the camera stands at half the radius)
+    vesp.gems(fx, g, vesp.ring(26, R * 0.2, R * 0.97, 9, 21, 0.2, 1.1), 3.1, 0.6);
     vesp.glints(fx, g, 90, (i, T, p) => {
       const u = rs(i, 0.05, 1), a = i * 2.399 + T * (5 - 3 * u), r = R * u * cl(T / 2);
       p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = rs(i, 2, 44);
@@ -830,33 +898,24 @@ const vesp = {
 };
 
 const WOOD = { leaf: 0xa4c653, glow: 0xe4ff8c, moss: 0x7aa233, spore: 0xd9ff7a, earth: 0x8c7454 };
-const ROOT = { tex: 'bark', gain: 1.9, color: 0x7a5a36, roughness: 0.95, metalness: 0, emissive: 0x3f7a12, emissiveIntensity: 0.05, heat: 0x8fd42a };
-const THORN = { tex: 'bark', gain: 2.1, color: 0x8a7040, roughness: 0.8, metalness: 0, emissive: 0x587a14, emissiveIntensity: 0.05 };
+const ROOT = { tex: 'bark', gain: 2.3, color: 0x7a5a36, roughness: 0.95, metalness: 0, emissive: 0x3f7a12, emissiveIntensity: 0.03, heat: 0x7fc424, stands: true };
+const THORN = { tex: 'bark', gain: 2.4, color: 0x8a7040, roughness: 0.8, metalness: 0, emissive: 0x587a14, emissiveIntensity: 0.05 };
 const thorn = {
   life: { beam: 1.6, impact: 2.8, roar: 3.4, charge: 2.8, ult: 4.8 },
-  // roots heaved up out of the ground, curling outward, each with a thorn beside it
+  // roots heaved up out of the ground, clawing outward (their thorns are on them)
   roots(fx, g, pts, t1) {
+    breach(fx, g, pts, { tint: 0xc9b797, chips: Math.min(24, pts.length) });
     shards(fx, g, 'root', pts.length, ROOT, (i, T, o) => {
       const q = pts[i];
       if (!q) return;
-      erupt(o, q.x, q.z, q.a, 0, q.w, q.h, T, q.d, 0.22, t1 + q.d * 0.4, 0.6);
-      o.scale.z = o.scale.y * 0.9;
-    });
-    shards(fx, g, 'spike', pts.length, THORN, (i, T, o) => {
-      const q = pts[i];
-      if (!q) return;
-      erupt(o, q.x + Math.cos(q.a) * q.w * 0.8, q.z - Math.sin(q.a) * q.w * 0.8, q.a, 0.5, q.w * 0.22, q.h * 0.55, T, q.d + 0.06, 0.12, t1 + q.d * 0.4, 0.5);
-    });
-    cloud(fx, g, Math.min(30, pts.length), dust(WOOD.earth), (i, T, p) => {
-      const q = pts[i % pts.length], age = T - q.d;
-      if (!q || age < 0) return;
-      p.x = q.x; p.z = q.z; p.y = 1 + age * 3; p.w = p.h = q.w * 1.6 + age * 6; p.f = Math.min(62, age * 40); p.o = cl(1 - age / 1.4) * 0.6;
+      const lash = T > q.d ? Math.exp(-(T - q.d) * 3.2) * Math.sin((T - q.d) * 13 + i) * 0.16 : 0; // (it whips as it comes up)
+      erupt(o, q.x, q.z, q.a + rs(i + 4, -0.5, 0.5), rs(i + 8, -0.08, 0.16) + lash, q.h, q.h, T, q.d, 0.24, t1 + q.d * 0.4, 0.6);
     });
   },
   ring(n, r0, r1, h0, h1, d0, dPer, seed = 0) {
     return Array.from({ length: n }, (_, i) => {
       const a = rs(i + seed, 0, TAU), r = rs(i + seed + 7, r0, r1), h = rs(i + seed + 2, h0, h1);
-      return { x: Math.sin(a) * r, z: Math.cos(a) * r, a, w: h * 0.42, h, d: d0 + (r / Math.max(1, r1)) * dPer };
+      return { x: Math.sin(a) * r, z: Math.cos(a) * r, a, w: h * 0.26, h, d: d0 + (r / Math.max(1, r1)) * dPer };
     });
   },
   spores(fx, g, n, R, t0, life, hMax) {
@@ -865,7 +924,7 @@ const thorn = {
       if (age < 0) return;
       const a = i * 2.399 + age * 0.6, r = R * rs(i + 1, 0.1, 1);
       p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 2 + age * rs(i, 3, 9) + Math.sin(age * 3 + i) * 1.5;
-      p.w = p.h = 1.1 + Math.sin(T * 6 + i) * 0.3; p.o = env(age, 0, 0.2, life * 0.7, life) * 0.85;
+      p.w = p.h = 1.5 + Math.sin(T * 6 + i) * 0.4; p.o = env(age, 0, 0.2, life * 0.7, life) * 0.85;
       if (p.y > hMax) p.o = 0;
     });
   },
@@ -884,7 +943,7 @@ const thorn = {
       if (!tip(i, T, o.position)) return;
       o.rotation.x = PI / 2;
       const s = rs(i, 0.8, 1.3);
-      o.scale.set(2.4 * s, 15 * s, 2.4 * s);
+      o.scale.set(1.7 * s, 11 * s, 1.7 * s);
     });
     // spore wakes behind each thorn
     cloud(fx, g, N * 3, glow(WOOD.spore), (i, T, p) => {
@@ -900,7 +959,7 @@ const thorn = {
   },
   impact(fx, g, e) {
     const s = e / 16, big = e >= 20;
-    thorn.roots(fx, g, thorn.ring(big ? 9 : 6, e * 0.1, e * 0.6, 6 * s, 13 * s, 0, 0.12), 2.0);
+    thorn.roots(fx, g, thorn.ring(big ? 9 : 6, e * 0.12, e * 0.66, 5 * s, 10 * s, 0, 0.12), 2.0);
     thorn.spores(fx, g, 24, e * 0.6, 0, 2.2, 30);
     cloud(fx, g, 16, dust(0x8f7a58), (i, T, p) => {
       const a = i * 2.399, r = e * (0.2 + 0.8 * (1 - Math.exp(-T * 3))) * rs(i, 0.5, 1);
@@ -910,27 +969,28 @@ const thorn = {
   },
   roar(fx, g, R, world) {
     at(fx, 0, () => world.spawnShockwave?.(g.position.clone(), WOOD.leaf, R));
-    cinder.cracks(fx, g, 10, R, 0, 2.4, WOOD.glow, WOOD.leaf, world);
+    cinder.cracks(fx, g, 10, R, 0, 2, WOOD.leaf, WOOD.moss, world);
     cloud(fx, g, 1, burst(WOOD.leaf), (i, T, p) => { p.y = 8; p.w = p.h = 44; p.f = Math.min(63, T * 60); p.o = cl(1 - T / 1); });
-    thorn.roots(fx, g, thorn.ring(24, R * 0.2, R * 0.95, 13, 26, 0.04, 0.6, 3), 2.6);
+    thorn.roots(fx, g, thorn.ring(26, R * 0.26, R * 0.95, 9, 18, 0.04, 0.6, 3), 2.6);
     thorn.spores(fx, g, 44, R, 0.1, 2.8, 40);
-    cloud(fx, g, 30, dust(0x9cb565), (i, T, p) => {
-      const a = i * 2.399 + T * 0.8, r = R * rs(i, 0.2, 1) * cl(T * 1.6);
-      p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 4 + rs(i, 0, 12) - T * 2;
-      p.w = p.h = 2.2; p.r = T * 5 + i; p.f = 20; p.o = env(T, 0.1, 0.3, 1.8, 2.8) * 0.8;
+    // (leaves whirled up with it)
+    cloud(fx, g, 60, spray(0x86a63e, 0), (i, T, p) => {
+      const a = i * 2.399 + T * 1.1, r = R * rs(i, 0.2, 1) * cl(T * 1.6);
+      p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = Math.max(0.6, 3 + rs(i + 2, 0, 14) - T * 2 + Math.sin(T * 5 + i));
+      p.w = 0.7; p.h = 0.35 + 0.4 * Math.abs(Math.sin(T * 9 + i)); p.r = T * 5 + i; p.f = 20; p.o = env(T, 0.1, 0.3, 1.8, 2.8) * 0.8;
     });
   },
   charge(fx, g, L) {
+    const run = dashTime(L);
     const pts = [];
     for (let i = 0; i < 16; i++) {
-      const z = ((i >> 1) / 8) * L + 3, side = i % 2 ? 1 : -1, h = rs(i, 9, 17);
-      pts.push({ x: side * rs(i + 1, 6, 10), z, a: side * PI / 2 + rs(i, -0.4, 0.4), w: h * 0.42, h, d: (z / L) * 0.24 });
+      const z = ((i >> 1) / 8) * L + 3, side = i % 2 ? 1 : -1, h = rs(i, 7, 13);
+      pts.push({ x: side * rs(i + 1, 6, 11), z, a: side * PI / 2 + rs(i, -0.6, 0.6), w: h * 0.26, h, d: (z / L) * run });
     }
     thorn.roots(fx, g, pts, 2.2);
-    ribbon(fx, g, [[[-4, 6, -3], [-4, 6, L]], [[0, 16, -3], [0, 16, L]]], WOOD.leaf, 3.6, { rise: 0.24, hold: 0.4, fade: 0.55, op: 0.9 });
-    ribbon(fx, g, [[4, 11, -3], [4, 11, L]], WOOD.glow, 3.6, { rise: 0.24, hold: 0.4, fade: 0.55, op: 0.9 });
+    slipstream(fx, g, L, run, WOOD.leaf, WOOD.glow);
     cloud(fx, g, 24, dust(0x8f7a58), (i, T, p, n) => {
-      const z = (i / n) * L, age = T - (z / L) * 0.24;
+      const z = (i / n) * L, age = T - (z / L) * run;
       if (age < 0) return;
       p.x = Math.sin(i * 2.4) * (3 + age * 6); p.z = z; p.y = 2 + age * 4;
       p.w = p.h = 6 + age * 6; p.f = Math.min(62, age * 34); p.o = cl(1 - age / 1.6) * 0.55;
@@ -939,11 +999,11 @@ const thorn = {
   ult(fx, g, R, world) {
     at(fx, 0, () => world.spawnShockwave?.(g.position.clone(), WOOD.leaf, R));
     // a forest torn up out of the city
-    cinder.cracks(fx, g, 16, R, 0.05, 3, WOOD.glow, WOOD.leaf, world);
+    cinder.cracks(fx, g, 14, R, 0.05, 2.4, WOOD.leaf, WOOD.moss, world);
     cloud(fx, g, 1, burst(WOOD.leaf), (i, T, p) => { p.y = 14; p.w = p.h = 80; p.f = Math.min(63, T * 50); p.o = cl(1 - T / 1.2); });
-    thorn.roots(fx, g, [...thorn.ring(16, R * 0.12, R * 0.45, 22, 36, 0.05, 0.4, 1), ...thorn.ring(22, R * 0.45, R, 26, 44, 0.45, 0.8, 31)], 3.4);
+    thorn.roots(fx, g, [...thorn.ring(14, R * 0.18, R * 0.45, 14, 24, 0.05, 0.4, 1), ...thorn.ring(24, R * 0.45, R, 16, 30, 0.45, 0.8, 31)], 3.4);
     thorn.spores(fx, g, 80, R, 0.2, 3.8, 60);
-    cloud(fx, g, 34, smoke(0x8fb055, 0.5), (i, T, p) => {
+    cloud(fx, g, 34, spray(0xb9c98f, 0.4), (i, T, p) => {
       const a = i * 2.399, r = R * rs(i, 0.1, 1), age = T - 0.3 - (r / R) * 0.8;
       if (age < 0) return;
       p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 6 + age * 6;
@@ -953,7 +1013,12 @@ const thorn = {
 };
 
 const IRON = { pink: 0xff6589, hot: 0xffd0ac, copper: 0xefad72, spark: 0xffc27a, arc: 0xff8fc0 };
-const SCRAP = { tex: 'iron', gain: 2.2, color: 0xa39c94, roughness: 0.42, metalness: 0.85, emissive: 0x4a0c1c, emissiveIntensity: 0.12 };
+const SCRAP = { tex: 'iron', bare: true, gain: 1.5, color: 0xa39c94, roughness: 0.46, metalness: 0.5, emissive: 0x4a0c1c, emissiveIntensity: 0.03 };
+/** n pieces of torn steel in three kinds (girders, sheets, wads of wreckage), posed by fn as one lot: fn(i, T, o). */
+function scrap(fx, g, n, fn) {
+  const kinds = isMobile || n < 9 ? [['sheet', 1.15], ['girder', 1.7]] : [['sheet', 1.15], ['girder', 1.8], ['wad', 0.8]];
+  kinds.forEach(([shape, size], k) => shards(fx, g, shape, Math.ceil(n / kinds.length), SCRAP, (i, T, o) => { fn(i * kinds.length + k, T, o); o.scale.multiplyScalar(size); }));
+}
 const ferr = {
   life: { beam: 1.2, impact: 2.2, roar: 2.6, charge: 1.6, ult: 4.4 },
   sparks(fx, g, n, s, t0 = 0) {
@@ -962,7 +1027,7 @@ const ferr = {
       if (age < 0) return;
       const t = Math.min(age, 1.2);
       arc(p, i * 2.399, rs(i, 6, 18) * s, rs(i, 6, 22) * Math.sqrt(s), 2, 34, t);
-      p.w = 0.35 * Math.sqrt(s); p.h = 2.4 * Math.sqrt(s); p.r = i; p.o = cl(1 - age / rs(i, 0.5, 1.2));
+      p.w = p.h = rs(i + 6, 0.7, 1.7) * Math.sqrt(s); p.o = cl(1 - age / rs(i, 0.5, 1.2));
     });
   },
   beam(fx, g, L, world, origin, dir) {
@@ -972,25 +1037,25 @@ const ferr = {
     // the rails: coil rings strung out along the shot, flashing in sequence
     const NR = 12, rings = [[], []];
     for (let k = 0; k < NR; k++) {
-      const z = ((k + 0.5) / NR) * L * 0.9, r = 3.5 + (k % 3);
-      rings[k % 2].push(circlePts(20, r, 0).map(([x, , y]) => [x, y, z]));
+      const z = Math.pow((k + 0.5) / NR, 1.4) * L * 0.95, r = 2.6 + (k % 3) * 0.8;
+      rings[k % 2].push(circlePts(30, r, 0).map(([x, , y]) => [x, y, z]));
     }
     for (let k = 0; k < 2; k++) {
-      const m = ribbon(fx, g, rings[k], k ? IRON.copper : IRON.pink, 1.6, { t0: k * 0.04, rise: 0.02, hold: 0.4, fade: 0.45, op: 0.95 });
-      fx.layers.push((T) => { const sc = 1 + T * 2.5; m.scale.set(sc, sc, 1); });
+      const m = ribbon(fx, g, rings[k], k ? IRON.copper : IRON.pink, 0.9, { t0: k * 0.04, rise: 0.02, hold: 0.1, fade: 0.3, op: 0.8 });
+      fx.layers.push((T) => { const sc = 1 + T * 1.6; m.scale.set(sc, sc, 1); });
     }
     // scrap slugs fired down the rail
-    shards(fx, g, 'plate', 10, SCRAP, (i, T, o) => {
+    scrap(fx, g, 10, (i, T, o) => {
       const z = Math.max(0, T - i * 0.025) * 420;
       if (z > L || T < i * 0.025) return;
       o.position.set(Math.sin(i * 2.4) * 1.5, Math.cos(i * 2.4) * 1.5, z);
       o.rotation.set(T * 30 + i, T * 20, i);
-      o.scale.setScalar(rs(i, 1.6, 2.6));
+      o.scale.setScalar(rs(i, 1.2, 2.2));
     });
     cloud(fx, g, 36, glow(IRON.spark), (i, T, p) => {
       const u = rs(i, 0, 1), age = T - u * 0.06, t = Math.min(Math.max(0, age), 0.8), a = i * 2.399;
       p.x = Math.sin(a) * rs(i, 4, 14) * t; p.y = Math.cos(a) * rs(i, 4, 14) * t - 10 * t * t; p.z = u * L;
-      p.w = 0.45; p.h = 2.6; p.r = a; p.o = age < 0 ? 0 : cl(1 - age / 0.8);
+      p.w = p.h = rs(i + 4, 0.8, 1.7); p.o = age < 0 ? 0 : cl(1 - age / 0.8);
     });
     at(fx, 0.02, () => {
       _w.copy(dir).normalize();
@@ -1012,11 +1077,11 @@ const ferr = {
     });
     ferr.sparks(fx, g, 40, s);
     if (e >= 20) ferr.field(fx, g, 8, e * 1.5, e * 0.8, 0, 0.5, IRON.pink, IRON.copper);
-    shards(fx, g, 'plate', e >= 20 ? 16 : 10, SCRAP, (i, T, o) => {
+    scrap(fx, g, e >= 20 ? 18 : 10, (i, T, o) => {
       const t = Math.min(T, 1.5);
       arc(o.position, i * 2.399, rs(i, 5, 14) * s, rs(i, 8, 20) * Math.sqrt(s), 1, 30, t);
       o.rotation.set(T * 7 + i, T * 5 + i, i);
-      o.scale.setScalar(rs(i, 2, 4) * Math.sqrt(s) * (1 - sm((T - 1.7) / 0.5)));
+      o.scale.setScalar(rs(i, 1.2, 2.6) * Math.sqrt(s) * (1 - sm((T - 1.7) / 0.5)));
     });
     cloud(fx, g, 1, burst(IRON.pink), (i, T, p) => { p.y = 3 * s; p.w = p.h = 15 * s; p.f = Math.min(63, T * 70); p.o = cl(1 - T / 0.7); });
   },
@@ -1026,13 +1091,14 @@ const ferr = {
     for (let k = 0; k < n; k++) {
       const a = (k / n) * TAU, pts = [];
       for (let i = 0; i <= 24; i++) {
-        const u = i / 24, r = R * u, y = 6 + H * Math.sin(PI * u) * (1 - u * 0.35) - 6 * u;
-        pts.push([Math.sin(a) * r, Math.max(0.5, y), Math.cos(a) * r]);
+        // (out of its chest, and each loop its own size: they were one neat fountain out of its feet)
+        const u = i / 24, r = R * rs(k + 40, 0.55, 1.05) * u, y = 15 + H * rs(k + 50, 0.6, 1.15) * Math.sin(PI * u) * (1 - u * 0.35) - 15 * u, b = a + rs(k + 60, -0.5, 0.5) * u;
+        pts.push([Math.sin(b) * r, Math.max(0.5, y), Math.cos(b) * r]);
       }
       lines[k % 2].push(pts);
     }
     for (let k = 0; k < 2; k++) {
-      const m = ribbon(fx, g, lines[k], k ? c1 : c2, 1.8, { t0, rise: 0.25, hold, fade: 0.4, op: 0.9, scroll: 3 });
+      const m = ribbon(fx, g, lines[k], k ? c1 : c2, 1.1, { t0, rise: 0.25, hold, fade: 0.4, op: 0.6, scroll: 3, energy: 0.7 });
       fx.layers.push((T) => { m.rotation.y = (T - t0) * 0.4; });
     }
   },
@@ -1046,8 +1112,8 @@ const ferr = {
     });
     ferr.field(fx, g, 10, R * 0.85, 26, 0, 0.9, IRON.pink, IRON.copper);
     // scrap dragged up off the street, held in orbit, then thrown out
-    shards(fx, g, 'plate', 30, SCRAP, (i, T, o) => {
-      const a0 = rs(i, 0, TAU), r0 = R * rs(i + 1, 0.3, 0.75), lift = rs(i + 2, 8, 22), sz = rs(i + 3, 3, 5.5);
+    scrap(fx, g, 42, (i, T, o) => {
+      const a0 = rs(i, 0, TAU), r0 = R * rs(i + 1, 0.3, 0.75), lift = rs(i + 2, 6, 22), sz = 1.2 + 2.6 * Math.pow(rs(i + 3, 0, 1), 2);
       if (T < 0.8) {
         const k = sm(T / 0.5), a = a0 + T * 2.4, r = r0 * (1 - 0.35 * k);
         o.position.set(Math.sin(a) * r, 0.5 + lift * k, Math.cos(a) * r);
@@ -1061,26 +1127,27 @@ const ferr = {
     cloud(fx, g, 46, glow(IRON.spark), (i, T, p) => {
       const a = i * 2.399 + T * 2.4, r = R * rs(i, 0.15, 0.8), y = rs(i, 2, 22);
       p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = y;
-      p.w = 0.35; p.h = 1.8; p.r = a; p.o = env(T, 0, 0.1, 0.8, 1.4) * Math.abs(Math.sin(T * 25 + i));
+      p.w = p.h = rs(i + 6, 0.8, 1.7); p.o = env(T, 0, 0.1, 0.8, 1.4) * Math.abs(Math.sin(T * 25 + i));
     });
   },
   charge(fx, g, L) {
+    const run = dashTime(L);
     const pts = [];
     for (let i = 0; i <= 90; i++) { const u = i / 90, a = u * L * 0.3; pts.push([Math.sin(a) * 7, 8 + Math.cos(a) * 7, u * L]); }
-    ribbon(fx, g, pts, IRON.pink, 3, { rise: 0.2, hold: 0.45, fade: 0.55, op: 0.95 });
-    ribbon(fx, g, [[0, 8, -3], [0, 8, L]], IRON.hot, 7, { rise: 0.2, hold: 0.4, fade: 0.5, op: 0.65 });
+    ribbon(fx, g, pts, IRON.pink, 3, { rise: run, hold: 0.45, fade: 0.55, op: 0.95 });
+    ribbon(fx, g, [[0, 8, -3], [0, 8, L]], IRON.hot, 7, { rise: run, hold: 0.4, fade: 0.5, op: 0.65 });
     cloud(fx, g, 40, glow(IRON.spark), (i, T, p, n) => {
-      const z = (i / n) * L, age = T - (z / L) * 0.2;
+      const z = (i / n) * L, age = T - (z / L) * run;
       if (age < 0 || age > 1) return;
       arc(p, (i % 2 ? 1 : -1) * rs(i, 1.2, 2.2), rs(i, 8, 18), rs(i, 6, 14), 1, 30, age);
-      p.z += z; p.w = 0.5; p.h = 2.8; p.r = i; p.o = 1 - age;
+      p.z += z; p.w = p.h = rs(i + 6, 0.8, 1.7); p.o = 1 - age;
     });
-    shards(fx, g, 'plate', 10, SCRAP, (i, T, o, n) => {
-      const z = (i / n) * L, age = T - (z / L) * 0.2;
+    scrap(fx, g, 12, (i, T, o) => {
+      const z = (i / 12) * L, age = T - (z / L) * run;
       if (age < 0) return;
       const t = Math.min(age, 1.1);
       arc(o.position, (i % 2 ? 1 : -1) * rs(i, 1, 2), rs(i, 6, 14), rs(i, 8, 16), 1, 30, t);
-      o.position.z += z; o.rotation.set(T * 8 + i, T * 5, 0); o.scale.setScalar(rs(i, 2.2, 3.6) * (1 - sm((T - 1.2) / 0.4)));
+      o.position.z += z; o.rotation.set(T * 8 + i, T * 5, 0); o.scale.setScalar(rs(i, 1.2, 2.4) * (1 - sm((T - 1.2) / 0.4)));
     });
   },
   ult(fx, g, R, world) {
@@ -1093,8 +1160,8 @@ const ferr = {
     });
     ferr.field(fx, g, 14, R * 0.9, 50, 0, 2.6, IRON.pink, IRON.copper);
     at(fx, 2.7, () => { world.spawnShockwave?.(g.position.clone(), IRON.pink, R); world.shake?.(1.5, 0.6); });
-    shards(fx, g, 'plate', 64, SCRAP, (i, T, o) => {
-      const u = rs(i, 0, 1), a0 = rs(i + 1, 0, TAU), sz = rs(i + 3, 2.2, 5.5);
+    scrap(fx, g, 96, (i, T, o) => {
+      const u = rs(i, 0, 1), a0 = rs(i + 1, 0, TAU), sz = 1.1 + 3.1 * Math.pow(rs(i + 3, 0, 1), 2.4);
       const rr = 14 + u * R * 0.7, y = 4 + u * 50 + Math.sin(T * 2 + i) * 3;
       if (T < 2.7) {
         const k = sm(T / 0.8), a = a0 + T * (3.2 - 1.8 * u);
@@ -1109,7 +1176,7 @@ const ferr = {
     cloud(fx, g, 70, glow(IRON.spark), (i, T, p) => {
       const u = rs(i, 0, 1), a = i * 2.399 + T * (3.2 - 1.8 * u), r = 14 + u * R * 0.7;
       p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 4 + u * 50;
-      p.w = 0.4; p.h = 2.2; p.r = a; p.o = env(T, 0.3, 0.5, 2.6, 3) * Math.abs(Math.sin(T * 20 + i));
+      p.w = p.h = rs(i + 6, 0.8, 1.9); p.o = env(T, 0.3, 0.5, 2.6, 3) * Math.abs(Math.sin(T * 20 + i));
     });
     ferr.sparks(fx, g, 50, 3.5, 2.7);
   },
@@ -1161,15 +1228,17 @@ const AFTER_LIFE = 7.5;
 // to a low ember glow, then fading with its stain. One pooled quad each, one program.
 const DECALS = {
   cindervault: { tex: 'cinder', stain: 0x0b0705, op: 0.9, hot: 3.2, ember: 0.3, cool: 4.5 },
-  brineveil: { tex: 'brine', stain: 0x08181c, op: 0.62, hot: 1.7, ember: 0.4, cool: 6 },
+  brineveil: { tex: 'brine', stain: 0x08181c, op: 0.62, hot: 1.0, ember: 0.35, cool: 5, warp: 0.16, broken: 1 },
   rimehorn: { tex: 'rime', stain: 0xb4cce0, op: 0.38, hot: 0.75, ember: 0.3, cool: 7 },
-  vesperax: { tex: 'vesp', stain: 0x10071a, op: 0.72, hot: 1.6, ember: 0.28, cool: 4 },
+  vesperax: { tex: 'vesp', stain: 0x10071a, op: 0.72, hot: 1.5, ember: 0.28, cool: 4, core: 1, warp: 0.05 },
   thornwake: { tex: 'thorn', stain: 0x161006, op: 0.8, hot: 1.5, ember: 0.6, cool: 8 },
   ferrumaw: { tex: 'ferr', stain: 0x0d0b0c, op: 0.72, hot: 2.4, ember: 0.3, cool: 4 },
+  // (core: how much of the pattern's white-hot middle is taken out, warp / broken: how far it is pushed out of true and
+  //  torn, which vesp's disc of light and brine's three neat hexagons of foam needed)
   // (the three originals borrow a pattern, in their own colour)
-  gojira: { tex: 'cinder', tint: 0x7dff8c, stain: 0x070b06, op: 0.9, hot: 3, ember: 0.3, cool: 5 },
-  ghidorah: { tex: 'vesp', tint: 0x9fe8ff, stain: 0x080c12, op: 0.75, hot: 2.6, ember: 0.25, cool: 3.5 },
-  mecha: { tex: 'cinder', stain: 0x0b0705, op: 0.9, hot: 2.8, ember: 0.25, cool: 4 },
+  gojira: { tex: 'cinder', tint: 0x7dff8c, stain: 0x070b06, op: 0.9, hot: 2.1, ember: 0.28, cool: 4, core: 0.5 },
+  ghidorah: { tex: 'vesp', tint: 0x7fd8ff, stain: 0x080c12, op: 0.75, hot: 1.9, ember: 0.22, cool: 3.2, core: 1, warp: 0.05 },
+  mecha: { tex: 'cinder', stain: 0x0b0705, op: 0.9, hot: 2.2, ember: 0.22, cool: 3.4, core: 0.4 },
 };
 // The sheets a kaiju's powers draw with: its mark (DECALS) and the surface tiles of the matter
 // its moves throw up (the `tex` of BASALT, ICEMAT, AMETHYST, ROOT / THORN, SCRAP above; gojira's
@@ -1198,6 +1267,7 @@ void main() {
 const _DECAL_FS = `
 uniform sampler2D map; uniform vec3 stain; uniform vec3 tint; uniform float mono;
 uniform float reveal; uniform float glow; uniform float cool; uniform float stainOp; uniform float time;
+uniform vec3 wear; uniform float seed; // (core, warp, broken: see DECALS)
 varying vec2 vUv; varying float vLand;
 #include <fog_pars_fragment>
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -1208,7 +1278,10 @@ float noise(vec2 p) {
 void main() {
  vec2 p = vUv * 2.0 - 1.0;
  float r = length(p);
- vec4 t = texture2D(map, vUv);
+ vec2 off = (vec2(noise(p * 2.3 + seed), noise(p * 2.3 + seed + 17.0)) - 0.5) * 1.4 + (vec2(noise(p * 6.1 + seed), noise(p * 6.1 + seed + 31.0)) - 0.5) * 0.5;
+ vec4 t = texture2D(map, clamp(vUv + off * wear.y * (1.0 - smoothstep(0.7, 1.0, r)), 0.0, 1.0));
+ t *= mix(1.0, smoothstep(0.3, 0.62, noise(p * 7.0 + seed * 2.0) * 0.65 + noise(p * 17.0) * 0.35), wear.z);
+ t.rgb *= mix(1.0, 0.03 + 0.97 * smoothstep(0.14, 0.46, r + (noise(p * 9.0 + seed) - 0.5) * 0.26), wear.x);
  // the mark spreads from the centre, its leading edge the hottest and a little ragged
  float edge = reveal + (noise(p * 5.0) - 0.5) * 0.16;
  // (nothing burns into open water: the mark stops at the shore)
@@ -1220,7 +1293,10 @@ void main() {
  float breathe = 0.82 + 0.36 * noise(p * 7.0 + vec2(time * 0.7, -time * 0.45));
  float heat = glow * mix(1.0, clamp(1.25 - r * 1.1, 0.0, 1.0), cool) * breathe * (1.0 + 2.5 * front);
  float a = t.a * stainOp * shown;
- vec3 rgb = stain * (0.75 + 0.5 * lum) * a + pattern * heat * shown;
+ // (its hottest parts keep their colour: at three times white the middle of a mark was a flat white pool)
+ vec3 hot = pattern * heat * shown; float peak = max(hot.r, max(hot.g, hot.b));
+ if (peak > 0.7) hot *= (0.7 + 0.95 * (1.0 - exp(-(peak - 0.7) / 0.95))) / peak;
+ vec3 rgb = stain * (0.75 + 0.5 * lum) * a + hot;
  #ifdef USE_FOG
   #ifdef FOG_EXP2
    float f = 1.0 - exp(-fogDensity * fogDensity * vFogDepth * vFogDepth);
@@ -1242,7 +1318,7 @@ function _decalMesh() {
   const mat = new THREE.ShaderMaterial({
     uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
       map: { value: null }, stain: { value: new THREE.Color() }, tint: { value: new THREE.Color() }, mono: { value: 0 },
-      reveal: { value: 0 }, glow: { value: 0 }, cool: { value: 0 }, stainOp: { value: 0 }, time: { value: 0 },
+      reveal: { value: 0 }, glow: { value: 0 }, cool: { value: 0 }, stainOp: { value: 0 }, time: { value: 0 }, wear: { value: new THREE.Vector3() }, seed: { value: 0 },
     }]),
     vertexShader: _DECAL_VS, fragmentShader: _DECAL_FS, fog: true,
     transparent: true, premultipliedAlpha: true, depthWrite: false, toneMapped: false,
@@ -1271,6 +1347,7 @@ function placePowerDecal(world, variant, pos, R, strength = 1, spread = 0.45) {
   const u = d.mesh.material.uniforms;
   Object.assign(d, { on: true, variant, D, R, strength, spread, age: 0, heatAge: 0 });
   u.map.value = map; u.stain.value.setHex(D.stain); u.tint.value.setHex(D.tint ?? 0xffffff); u.mono.value = D.tint != null ? 1 : 0;
+  u.wear.value.set(D.core || 0, D.warp || 0, D.broken || 0); u.seed.value = (_decalNext * 7.31) % 50;
   // (stacked a hair apart so two marks over each other never fight for the same depth)
   d.mesh.position.set(pos.x, 0.14 + (_decalNext % 16) * 0.006, pos.z);
   d.mesh.rotation.y = yaw;
@@ -1328,15 +1405,21 @@ export function livePowerDecals() { return _decals.filter((d) => d.on); }
 function linger(fx, g, R, A, world, t0 = 0) {
   const r = Math.min(R, 110) * 0.6, end = t0 + AFTER_LIFE, live = (T) => env(T, t0, t0 + 1.2, end - 2.6, end);
   // (wide, low, level wisps that sit on the street: a big square card would cut into it)
-  cloud(fx, g, 30, smoke(A.haze, 0.8), (i, T, p) => {
+  // (over water it is mist, thin and drawn out: soot and road dust lay on the lake in brown patches)
+  const wet = new Uint8Array(30), mist = cloud(fx, g, 30, smoke(A.haze, 0.8), (i, T, p) => {
     const age = T - t0 - rs(i, 0, 1.2);
     if (age < 0) return;
     const a = i * 2.399 + age * 0.04, d = r * Math.sqrt(rs(i + 3, 0.02, 1)) + age * 1.1;
     p.h = rs(i + 5, 5, 9) + age * 0.5; p.w = p.h * rs(i + 6, 1.8, 2.6);
+    if (wet[i]) { p.h *= 0.6; p.w *= 1.9; }
     p.x = Math.sin(a) * d; p.z = Math.cos(a) * d; p.y = p.h * 0.56 + rs(i + 7, 0, 3) + age * 0.5;
     p.r = rs(i + 8, -0.12, 0.12); p.f = Math.min(62, 22 + age * 4);
-    p.o = live(T) * Math.min(1, age) * A.hazeOp;
+    p.o = live(T) * Math.min(1, age) * (wet[i] ? 0.11 : A.hazeOp);
   });
+  if (typeof world?.isWater === 'function') {
+    g.updateMatrixWorld(true);
+    for (let i = 0; i < mist.n; i++) { const a = i * 2.399, d = r * Math.sqrt(rs(i + 3, 0.02, 1)); _at.set(Math.sin(a) * d, 0, Math.cos(a) * d).applyMatrix4(g.matrixWorld); if (world.isWater(_at.x, _at.z)) { wet[i] = 1; mist.tint(i, 0xdcebf2, 1.15); } }
+  }
   const H = A.rise < 0 ? 46 : 30, loop = H / Math.abs(A.rise);
   for (let k = 0; k < A.motes.length; k++) {
     cloud(fx, g, Math.round(110 / A.motes.length), glow(A.motes[k]), (i, T, p) => {
@@ -1378,6 +1461,7 @@ export function spawnPowerAftermath(world, variant, pos, R, delay = 1.6) {
   root.name = `${variant}_after`;
   root.add(g);
   const fx = new KaijuFx(world, root, delay + AFTER_LIFE);
+  ORIGINALS[variant]?.ult?.(fx, g, R, world);
   linger(fx, g, R, A, world, delay);
   flash(fx, world, g, 40, A.light, 520, Math.min(170, R * 1.2), 0, 0.12, 0.5, 1.8);
   placePowerDecal(world, variant, p, Math.min(R, 110) * 0.62, 1, 0.9);
@@ -1398,52 +1482,67 @@ const ORIGINALS = {
     // PRIMAL ROAR: the street splits and throws its dust and stone up in a ring
     roar(fx, g, R, world) {
       cinder.cracks(fx, g, 10, R * 0.8, 0.02, 3.4, 0xe6ffe0, 0x2aff6a, world);
-      // (dust and stone come up off the street only: a burst that would land on water is pulled in to the feet)
-      const K = 10, ring = Array.from({ length: K }, (_, k) => ({ a: (k / K) * TAU + rs(k + 40, -0.3, 0.3), r: R * rs(k + 41, 0.3, 0.85) }));
-      if (world?.isWater) for (const q of ring) if (world.isWater(g.position.x + Math.sin(q.a) * q.r, g.position.z + Math.cos(q.a) * q.r)) q.r = R * 0.08;
-      cloud(fx, g, K * 4, dust(0x9a8468), (i, T, p) => {
-        const q = ring[i % K], j = Math.floor(i / K), age = T - 0.04 - (q.r / R) * 0.35 - j * 0.04;
+      // (dust and stone come up off the street, spray off the water: what would have landed in the lake used to come up in
+      //  a heap round his feet, dust and stones out of the water)
+      const K = 10, ring = Array.from({ length: K }, (_, k) => ({ a: (k / K) * TAU + rs(k + 40, -0.3, 0.3), r: R * rs(k + 41, 0.3, 0.85), wet: false }));
+      if (world?.isWater) for (const q of ring) q.wet = !!world.isWater(g.position.x + Math.sin(q.a) * q.r, g.position.z + Math.cos(q.a) * q.r);
+      // (spread over the street about each burst, and the street's own colour: ten brown pillars stood round it)
+      const burstOf = (sea) => (i, T, p) => {
+        const q = ring[i % K]; if (q.wet !== sea) return;
+        const j = Math.floor(i / K), k = rs(i + 11, 0, 1), age = T - 0.04 - (q.r / R) * 0.35 - j * 0.02;
         if (age < 0) return;
-        p.x = Math.sin(q.a) * q.r; p.z = Math.cos(q.a) * q.r; p.y = 3 + j * 5 + age * 9;
-        p.w = p.h = 15 + j * 3 + age * 12; p.f = Math.min(62, age * 46); p.o = env(age, 0, 0.06, 0.8, 1.7) * 0.85;
-      });
-      shards(fx, g, 'rock', 16, BASALT, (i, T, o) => {
-        const q = ring[i % K], age = T - 0.05 - (q.r / R) * 0.35;
-        if (age < 0) return;
-        const t = Math.min(age, 1.5);
-        arc(o.position, q.a + rs(i, -0.5, 0.5), rs(i, 3, 10), rs(i + 9, 16, 30), 1, 34, t);
+        const a = i * 2.399, r = (1.5 + 8 * k) * (0.4 + 0.9 * (1 - Math.exp(-age * 3)));
+        p.w = 6 + 5 * (1 - k) + age * 9; p.h = p.w * 0.85; p.r = rs(i, -0.6, 0.6);
+        p.x = Math.sin(q.a) * q.r + Math.sin(a) * r; p.z = Math.cos(q.a) * q.r + Math.cos(a) * r; p.y = p.h * 0.34 + (1 - k) * (12 * (1 - Math.exp(-age * 2.6)) - age * 1.5);
+        p.f = Math.min(62, 4 + age * 40); p.o = env(age, 0, 0.06, 0.5, 1.6) * 0.5;
+      };
+      if (ring.some((q) => !q.wet)) cloud(fx, g, K * 9, dust(DUST), burstOf(false));
+      if (ring.some((q) => q.wet)) cloud(fx, g, K * 9, spray(SEA.foam), burstOf(true));
+      // slabs of the street and what was under it, thrown up and falling back
+      const thrown = (fall, n0, lo, hi) => (i, T, o) => {
+        const q = ring[(i + n0) % K], age = T - 0.05 - (q.r / R) * 0.35;
+        if (age < 0 || q.wet) return;
+        const t = Math.min(age, fall), s = lo + (hi - lo) * Math.pow(rs(i + n0, 0, 1), 2);
+        arc(o.position, i * 2.399, rs(i + n0, 2, 9), rs(i + n0 + 9, 11, 27), 0.5, 34, t);
         o.position.x += Math.sin(q.a) * q.r; o.position.z += Math.cos(q.a) * q.r;
-        o.rotation.set(T * 5 + i, T * 3 + i * 2, 0);
-        o.scale.setScalar(rs(i, 1.6, 3.4) * (1 - sm((T - 1.9) / 0.5)));
-      });
+        o.rotation.set(t * rs(i, 2, 6) + i, t * 3 + i * 2, t * rs(i + 3, -4, 4));
+        o.scale.setScalar(s * (1 - sm((T - 1.9) / 0.5)));
+      };
+      shards(fx, g, 'slab', 34, BASALT, thrown(1.6, 0, 1.4, 4.4));
+      shards(fx, g, 'rock', 22, BASALT, thrown(1.6, 50, 0.3, 1.1));
     },
     // TAIL SWEEP: the tail's arc behind it, in dust, stone and a green edge of light
     charge(fx, g) {
       const R = 24, a0 = PI * 0.5, a1 = PI * 1.5;
       ribbon(fx, g, [circle(R, 5, a0, a1), circle(R - 3, 8, a0, a1)], 0x8cff9a, 6, { rise: 0.26, hold: 0.25, fade: 0.6, op: 0.95 });
       ribbon(fx, g, circle(R - 1.5, 6.5, a0, a1), 0xf2fff0, 3, { rise: 0.26, hold: 0.2, fade: 0.5 });
-      cloud(fx, g, 26, dust(0x9a8468), (i, T, p, n) => {
-        const u = (i + 0.5) / n, a = a0 + (a1 - a0) * u, age = T - u * 0.26;
+      cloud(fx, g, 64, dust(DUST), (i, T, p, n) => {
+        const u = (i + rs(i, 0, 1)) / n, a = a0 + (a1 - a0) * u, age = T - u * 0.26, k = rs(i + 5, 0, 1);
         if (age < 0) return;
-        const r = R * rs(i, 0.75, 1.1) + age * 9;
-        p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = 2.5 + age * 6;
-        p.w = p.h = 13 + age * 13; p.f = Math.min(62, age * 40); p.o = env(age, 0, 0.05, 0.8, 1.8) * 0.85;
+        const r = R * rs(i, 0.72, 1.12) + age * (5 + 9 * k);
+        p.w = (6 + age * 10) * (0.7 + 0.6 * k); p.h = p.w * 0.8; p.r = rs(i + 2, -0.5, 0.5);
+        p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = p.h * 0.34 + age * 5 * (1 - k);
+        p.f = Math.min(62, 4 + age * 38); p.o = env(age, 0, 0.05, 0.6, 1.8) * 0.5;
       });
-      shards(fx, g, 'rock', 14, BASALT, (i, T, o, n) => {
+      shards(fx, g, 'slab', 26, BASALT, (i, T, o, n) => {
         const u = (i + 0.5) / n, a = a0 + (a1 - a0) * u, age = T - u * 0.26;
         if (age < 0) return;
         const t = Math.min(age, 1.4), r = R + rs(i, 6, 24) * t;
         o.position.set(Math.sin(a) * r, Math.max(0.5, 2 + rs(i + 3, 10, 22) * t - 17 * t * t), Math.cos(a) * r);
         o.rotation.set(T * 6 + i, T * 4, 0);
-        o.scale.setScalar(rs(i, 1.4, 3) * (1 - sm((T - 1.7) / 0.4)));
+        o.scale.setScalar((1.1 + 2.6 * Math.pow(rs(i, 0, 1), 2)) * (1 - sm((T - 1.7) / 0.4)));
       });
     },
   },
   ghidorah: {
     // VOLT BEAM: two cores wound round each other inside the forks, shedding sparks
     beam(fx, g, L) {
-      ribbon(fx, g, helix(L, 1.5, L / 34, 0), 0xf4ffff, 4, { rise: 0.07, hold: 0.45, fade: 0.5, energy: 1.6, scroll: 3 });
-      ribbon(fx, g, helix(L, 1.5, L / 34, PI), 0x5fe3ff, 3.4, { rise: 0.07, hold: 0.45, fade: 0.5, energy: 1.4, scroll: 3 });
+      // (enough points to the turn: at four they were zigzags) and one straight core, so there is a beam for them to wind round
+      const turns = L / 38, n = Math.min(150, Math.max(24, Math.round(turns * 14)));
+      ribbon(fx, g, [[0, 0, 0], [0, 0, L]], 0x3fbdf0, 9, { rise: 0.06, hold: 0.45, fade: 0.5, op: 0.5 });
+      ribbon(fx, g, [[0, 0, 0], [0, 0, L]], 0xe6fbff, 2.6, { rise: 0.06, hold: 0.42, fade: 0.4, energy: 1.6 });
+      ribbon(fx, g, helix(L, 2.2, turns, 0, n), 0xbdf2ff, 2.6, { rise: 0.07, hold: 0.45, fade: 0.5, energy: 1.6, scroll: 3 });
+      ribbon(fx, g, helix(L, 2.2, turns, PI, n), 0x5fe3ff, 2.6, { rise: 0.07, hold: 0.45, fade: 0.5, energy: 1.4, scroll: 3 });
       cloud(fx, g, 34, glow(0xd2f8ff), (i, T, p, n) => {
         const z = ((i + 0.5) / n) * L, age = T - 0.04 - (z / L) * 0.07, a = rs(i, 0, TAU);
         if (age < 0) return;
@@ -1453,63 +1552,75 @@ const ORIGINALS = {
       });
     },
     // STORM CRY: a thunderhead turning overhead that strikes the ground around it, and its rain
-    roar(fx, g, R, world) {
-      const H = 46;
-      cloud(fx, g, 30, smoke(0xa8b8cc, 0.7), (i, T, p) => {
-        const a = i * 2.399 + T * 0.35, r = R * rs(i, 0.12, 0.72);
-        p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = H + rs(i + 3, -5, 6);
-        p.w = rs(i + 4, 30, 46); p.h = p.w * 0.62; p.f = 20 + ((T * 6 + i * 7) % 30); p.o = env(T, 0, 0.3, 1.9, 2.8) * 0.9;
+    roar(fx, g, R, world) { ORIGINALS.ghidorah.storm(fx, g, R, world, 46, isMobile ? 4 : 8, 1.45); },
+    // THUNDERSTORM: the same sky, wider and darker, and for twice as long
+    ult(fx, g, R, world) { ORIGINALS.ghidorah.storm(fx, g, R, world, 60, isMobile ? 8 : 20, 2.7); },
+    storm(fx, g, R, world, H, strikes, dur) {
+      const end = dur + 1.3, on = (T) => env(T, 0, 0.35, end - 0.9, end);
+      // (a dark, flat underside with paler heads above it, drawn together out of clear air: it was a few grey smears)
+      cloud(fx, g, 64, smoke(0xc4d0de, 0.85), (i, T, p, n) => {
+        const k = i / n, a = i * 2.399 + T * 0.3, r = R * Math.sqrt(k + 0.02) * 0.95 * (1.35 - 0.35 * sm(T / 0.5)), top = i % 3 === 0;
+        p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = H + (top ? rs(i + 3, 5, 13) * (1.2 - k) : rs(i + 3, -3, 3));
+        p.w = rs(i + 4, 0.42, 0.68) * R * 0.95; p.h = p.w * (top ? 0.72 : 0.42); p.r = rs(i + 6, -0.18, 0.18); p.f = 22 + ((T * 5 + i * 7) % 30); p.o = on(T) * (top ? 0.75 : 0.8);
       });
-      cloud(fx, g, 8, glow(0xcfefff), (i, T, p) => {
+      const strike = Array.from({ length: strikes }, (_, k) => 0.12 + (k / strikes) * dur + rs(k + 77, 0, 0.08));
+      cloud(fx, g, 9, ball(0xcfefff), (i, T, p) => {
         // (the cloud lit from inside as each strike goes)
-        const a = i * 2.399, r = R * rs(i + 20, 0.1, 0.55), k = Math.max(0, Math.sin(T * 9 + i * 2.1));
-        p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = H - 2; p.w = p.h = 36; p.o = env(T, 0.1, 0.3, 1.8, 2.4) * k * k * 0.5;
+        const a = i * 2.399, r = R * rs(i + 20, 0.1, 0.7);
+        let k = 0;
+        for (let s = i % 3; s < strikes; s += 3) if (T >= strike[s]) k = Math.max(k, Math.exp(-(T - strike[s]) * 9));
+        p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = H - 1; p.w = R * 0.75; p.h = R * 0.4; p.o = on(T) * k * 0.55;
       });
-      const strikes = isMobile ? 4 : 7;
       for (let k = 0; k < strikes; k++) {
-        const a = rs(k + 60, 0, TAU), r = R * rs(k + 61, 0.25, 0.9), t0 = 0.12 + (k / strikes) * 1.45;
+        const a = rs(k + 60, 0, TAU), r = R * rs(k + 61, 0.25, 0.95), t0 = strike[k];
         const x = Math.sin(a) * r, z = Math.cos(a) * r;
-        at(fx, t0, () => lightning(world, new THREE.Vector3(x * 0.6, H - 4, z * 0.6).add(g.position), new THREE.Vector3(x, 0.6, z).add(g.position), 0xbff2ff, 0.3, 9));
-        cloud(fx, g, 7, glow(0xeaffff), (i, T, p) => {
+        at(fx, t0, () => lightning(world, new THREE.Vector3(x * 0.6, H - 4, z * 0.6).add(g.position), new THREE.Vector3(x, 0.6, z).add(g.position), 0xbff2ff, 0.34, 9));
+        cloud(fx, g, 12, glow(0xeaffff), (i, T, p) => {
           const age = T - t0;
           if (age < 0 || age > 0.7) return;
           arc(p, rs(i + k * 9, 0, TAU), rs(i + k, 6, 16), rs(i + k * 3, 8, 18), 0.6, 40, age);
-          p.x += x; p.z += z; p.w = p.h = rs(i, 1.4, 2.8); p.o = cl(1 - age / 0.7);
+          p.x += x; p.z += z; p.w = p.h = i ? rs(i, 1, 2.4) : 14 * (1 - age); p.o = cl(1 - age / 0.7) * (i ? 1 : 0.8);
         });
       }
-      cloud(fx, g, 44, glow(0x9fd8ff), (i, T, p) => {
-        const a = rs(i + 80, 0, TAU), r = R * 0.8 * Math.sqrt(rs(i + 81, 0.02, 1)), u = (T * 1.5 + rs(i + 82, 0, 1)) % 1;
+      cloud(fx, g, 150, spray(0xc6dcea, 0), (i, T, p) => {
+        const a = rs(i + 80, 0, TAU), r = R * 0.9 * Math.sqrt(rs(i + 81, 0.02, 1)), u = (T * 2.1 + rs(i + 82, 0, 1)) % 1;
         p.x = Math.sin(a) * r + u * 3; p.z = Math.cos(a) * r; p.y = (H - 6) * (1 - u) + 0.5;
-        p.w = 0.5; p.h = 4; p.r = 0.12; p.o = env(T, 0.2, 0.5, 2, 2.7) * 0.7;
+        p.w = 0.22; p.h = 5; p.r = 0.07; p.f = 9; p.o = on(T) * cl(T * 2 - 0.4) * 0.5;
       });
     },
     // THUNDER SLAM: the dash leaves its own lightning hanging in the air, and sparks on the street
     charge(fx, g, L) {
-      const jag = (y, seed) => Array.from({ length: 11 }, (_, k) => [rs(seed + k, -3.5, 3.5) * (k % 10 ? 1 : 0), y + rs(seed + k * 3, -2, 2), (k / 10) * L]);
-      ribbon(fx, g, [jag(8, 1), jag(19, 30)], 0x5fe3ff, 5, { rise: 0.18, hold: 0.6, fade: 0.9, energy: 1.6, scroll: 3 });
-      ribbon(fx, g, jag(13, 60), 0xf4ffff, 3.4, { rise: 0.18, hold: 0.55, fade: 0.8, energy: 1.8, scroll: 3 });
+      const run = dashTime(L);
+      // (real bolts that strike and strike again along the way it came, not three painted zigzags)
+      for (let k = 0; k < (isMobile ? 3 : 5); k++) at(fx, run * (0.25 + k * 0.17), () => {
+        g.updateMatrixWorld(true);
+        const y = 5 + k * 4, a = new THREE.Vector3(rs(k, -4, 4), y, -1).applyMatrix4(g.matrixWorld), b = new THREE.Vector3(rs(k + 5, -4, 4), y + rs(k + 9, -3, 3), L * (0.62 + k * 0.09)).applyMatrix4(g.matrixWorld);
+        lightning(fx.world, a, b, k % 2 ? 0x5fe3ff : 0xbff2ff, 0.55 + 0.1 * k);
+      });
+      slipstream(fx, g, L, run, 0x5fe3ff, 0xbdf2ff, 1.5);
       cloud(fx, g, 30, glow(0xd2f8ff), (i, T, p, n) => {
-        const z = ((i + 0.5) / n) * L, age = T - (z / L) * 0.18;
+        const z = ((i + 0.5) / n) * L, age = T - (z / L) * run;
         if (age < 0 || age > 1.6) return;
         p.x = rs(i, -7, 7) * (0.4 + age); p.z = z + rs(i + 4, -2, 2); p.y = Math.max(0.4, rs(i + 5, 1, 12) + rs(i + 6, 2, 9) * age - 16 * age * age);
         p.w = p.h = rs(i + 7, 1, 2.4) * (0.5 + 0.5 * Math.sin(T * 34 + i)); p.o = cl(1.6 - age);
       });
       cloud(fx, g, 14, smoke(0xb8dcec, 0.7), (i, T, p, n) => {
-        const z = ((i + 0.5) / n) * L, age = T - (z / L) * 0.18;
+        const z = ((i + 0.5) / n) * L, age = T - (z / L) * run;
         if (age < 0) return;
         p.x = Math.sin(i * 2.1) * (2 + age * 4); p.z = z; p.y = 4 + age * 5;
-        p.w = p.h = 7 + age * 7; p.f = Math.min(62, 10 + age * 26); p.o = Math.min(1, age * 5) * cl((2.1 - T) / 1) * 0.5;
+        p.w = p.h = 7 + age * 7; p.f = Math.min(62, 10 + age * 26); p.o = Math.min(1, age * 5) * cl((2.1 - T) / 1) * 0.36;
       });
     },
   },
   mecha: {
     // PLASMA CANNON: the muzzle's flash and collar, a coil of containment round the shot, heat off the barrel
     beam(fx, g, L) {
-      const C = Math.min(L, 80);
-      ribbon(fx, g, helix(C, 2.6, C / 16, 0, 30), 0xffd9a0, 2.2, { rise: 0.08, hold: 0.45, fade: 0.45, energy: 1.4, scroll: 4 });
-      ribbon(fx, g, [circle(4.2, 0, 0, TAU, 20).map(([x, , z]) => [x, z, 1.5]), circle(6.5, 0, 0, TAU, 20).map(([x, , z]) => [x, z, 5])], 0xffb060, 2.6, { rise: 0.05, hold: 0.25, fade: 0.4, energy: 1.5 });
+      // (its containment went round it in a coil of thirty points: a zigzag wider than the shot. What is left of it is the
+      //  collar the shot blows off the muzzle)
+      const hoops = ribbon(fx, g, circle(3.2, 0, 0, TAU, 28).map(([x, , z]) => [x, z, 2]), 0xffb0b0, 1.3, { rise: 0.03, hold: 0.06, fade: 0.26, energy: 1.5, op: 0.8 });
+      fx.layers.push((T) => { const k = 1 + T * 4; hoops.scale.set(k, k, 1 + T * 3); });
       cloud(fx, g, 6, burst(0xffc890), (i, T, p) => {
-        p.z = 1 + i * 0.8; p.w = p.h = (11 + i * 3.2) * (0.5 + T * 4); p.f = Math.min(62, T * 150 + i * 4); p.o = cl(1 - T / 0.4) * 0.9;
+        p.z = 1 + i * 0.8; p.w = p.h = (7 + i * 1.8) * (0.5 + T * 4); p.f = Math.min(62, T * 150 + i * 4); p.o = cl(1 - T / 0.4) * 0.9;
       });
       cloud(fx, g, 12, smoke(0xa49a92, 0.8), (i, T, p) => {
         const age = T - 0.12 - i * 0.03;
@@ -1527,11 +1638,11 @@ const ORIGINALS = {
         p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.y = rs(i + 4, 16, 30) + age * 5;
         p.w = p.h = 11 + age * 11; p.f = Math.min(62, 6 + age * 26); p.o = Math.min(1, age * 7) * cl((2.2 - T) / 1.2) * 0.42;
       });
-      cloud(fx, g, 10, fire(0xffa050), (i, T, p) => {
+      cloud(fx, g, 10, fire(0xffb070), (i, T, p) => {
         const a = i * 2.399 + 0.6, age = T - rs(i + 10, 0, 0.2);
         if (age < 0 || age > 0.6) return;
         p.x = Math.sin(a) * 6; p.z = Math.cos(a) * 6; p.y = rs(i + 11, 18, 28);
-        p.w = p.h = 10 + age * 12; p.f = (T * 40 + i * 9) % 63; p.o = cl(1 - age / 0.7) * 0.95;
+        p.w = p.h = 6 + age * 9; p.f = (T * 40 + i * 9) % 63; p.o = cl(1 - age / 0.7) * 0.95;
       });
       cloud(fx, g, 30, glow(0xffc27a), (i, T, p) => {
         const age = T - rs(i + 20, 0, 0.3);
@@ -1539,7 +1650,7 @@ const ORIGINALS = {
         arc(p, rs(i + 21, 0, TAU), rs(i + 22, 4, 14), rs(i + 23, 2, 12), rs(i + 24, 16, 28), 30, age);
         p.w = p.h = rs(i + 25, 0.9, 2); p.o = cl(1.6 - age) * 0.9;
       });
-      cloud(fx, g, 20, dust(0x8c8078), (i, T, p) => {
+      cloud(fx, g, 34, dust(DUST), (i, T, p) => {
         const a = i * 2.399, age = T - 0.05;
         if (age < 0) return;
         const r = Math.min(R * 0.5, 8 + age * 46) * rs(i + 30, 0.7, 1);
@@ -1549,21 +1660,22 @@ const ORIGINALS = {
     },
     // ROCKET DASH: the burn it rode in on: flame, exhaust, a scorched line and sparks off the street
     charge(fx, g, L) {
-      ribbon(fx, g, [[[-2.2, 0.6, 0], [-2.2, 0.6, L]], [[2.2, 0.6, 0], [2.2, 0.6, L]]], 0xff8a3a, 3.4, { rise: 0.18, hold: 0.9, fade: 1, op: 0.9 });
-      cloud(fx, g, 18, fire(0x8ccaff), (i, T, p, n) => {
-        const z = ((i + 0.5) / n) * L, age = T - (z / L) * 0.18;
+      const run = dashTime(L);
+      ribbon(fx, g, [[[-2.2, 0.6, 0], [-2.2, 0.6, L]], [[2.2, 0.6, 0], [2.2, 0.6, L]]], 0xff8a3a, 3.4, { rise: run, hold: 0.9, fade: 1, op: 0.9 });
+      cloud(fx, g, 26, flare(0x6fb4ff), (i, T, p, n) => {
+        const z = ((i + 0.5) / n) * L, age = T - (z / L) * run;
         if (age < 0 || age > 1.3) return;
         p.x = Math.sin(i * 2.7) * 2.5; p.z = z; p.y = 9 + rs(i, -3, 3);
-        p.w = p.h = 15 - age * 5; p.f = (T * 36 + i * 11) % 63; p.o = cl(1.3 - age) * 0.95;
+        p.w = p.h = (11 - age * 4) * rs(i + 5, 0.7, 1.2); p.f = (T * 90 + i * 11) % 63; p.o = cl(1.1 - age) * 0.8;
       });
       cloud(fx, g, 16, smoke(0xd0c8c0, 0.55), (i, T, p, n) => {
-        const z = ((i + 0.5) / n) * L, age = T - (z / L) * 0.18 - 0.08;
+        const z = ((i + 0.5) / n) * L, age = T - (z / L) * run - 0.08;
         if (age < 0) return;
         p.x = Math.sin(i * 2.1) * (3 + age * 5); p.z = z; p.y = 6 + age * 7;
         p.w = p.h = 11 + age * 11; p.f = Math.min(62, 8 + age * 24); p.o = Math.min(1, age * 5) * cl((2.3 - T) / 1.1) * 0.45;
       });
       cloud(fx, g, 26, glow(0xffc27a), (i, T, p, n) => {
-        const z = ((i + 0.5) / n) * L, age = T - (z / L) * 0.18;
+        const z = ((i + 0.5) / n) * L, age = T - (z / L) * run;
         if (age < 0 || age > 1.5) return;
         const side = i % 2 ? 1 : -1;
         p.x = side * (2.2 + rs(i, 3, 12) * age); p.z = z + rs(i + 2, 0, 6) * age; p.y = Math.max(0.3, 0.6 + rs(i + 3, 5, 13) * age - 15 * age * age);
@@ -1648,6 +1760,8 @@ function dress(fx, g, move, extent, variant, world, stub) {
  * 'charge' (position = where the dash started, direction = the dash, extent = its length),
  * 'roar' / 'ult' (position = the kaiju's feet, extent = radius), 'impact' (position = the hit point,
  * extent = its size: ~16 for a beam, 25-40 for a charge or a slam). False for any other kaiju.
+ * match: a title match move, filmed from the ground among them: the pieces that stand up out of the ground are half as
+ * big and gone again after a second and a bit (spires taller than the kaiju stood between the lens and the cover).
  */
 export function spawnKaijuPower(world, cfg, move, position, opts) {
   const fx = build(world, cfg, move, position, opts);
@@ -1659,6 +1773,8 @@ export function spawnKaijuPower(world, cfg, move, position, opts) {
   return true;
 }
 const _live = [], MAX_LIVE = 24;
+/** Whatever solid pieces still stand sink away now (the title match: a hold, a cover or a finisher begins among them). */
+export function settleKaijuPowers() { for (const fx of _live) if (fx.solidEnd > fx.T) fx.solidEnd = fx.T; }
 /** Tick the live powers (game.js, next to updateAtomicBlasts). */
 export function updateKaijuPowers(dt) {
   for (let i = _live.length - 1; i >= 0; i--) {
@@ -1674,10 +1790,10 @@ export function resetKaijuPowers() {
   _live.length = 0;
   _dropDecals();
 }
-/** The live powers (tests, QA). */
+/** The live powers (tests, QA; game.js keeps a beam at the mouth it comes from). */
 export function liveKaijuPowers() { return _live; }
 
-function build(world, cfg, move, position, { direction, extent } = {}) {
+function build(world, cfg, move, position, { direction, extent, match } = {}) {
   const E = ELEMENTS[cfg?.variant];
   if (!E || !E[move] || !world?.scene || !world.effects || !(extent > 0.01)) return null;
   const directional = move === 'beam' || move === 'charge';
@@ -1696,6 +1812,8 @@ function build(world, cfg, move, position, { direction, extent } = {}) {
   root.name = `${cfg.variant}_${move}`;
   root.add(g);
   const fx = new KaijuFx(world, root, E.life[move]);
+  if (match) { fx.solid = 0.5; fx.solidEnd = 1.3; }
+  if (move === 'beam') fx.rides = g; // (what goes along with the mouth: the ice it grows out of the street stays there)
   E[move](fx, g, Math.min(extent, 420), world, position, direction);
   dress(fx, g, move, Math.min(extent, 420), cfg.variant, world, false);
   return fx.start();

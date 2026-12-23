@@ -12,9 +12,9 @@ import * as THREE from 'three';
 
 export const HERO_KINDS = ['steel', 'slab', 'stairs', 'tank', 'column'];
 let VARIANTS = 2;
-let CAP = 44;     // of one variant at once (the oldest is taken for the next)
+let CAP = 90;     // of one variant at once (the oldest is taken for the next)
 /** Fewer of them on a phone (city.js says which, before the first is made; this module asks nothing of the page, so node can run it). */
-export function configureHero(mobile) { if (!_sets.size) { VARIANTS = mobile ? 1 : 2; CAP = mobile ? 10 : 44; } }
+export function configureHero(mobile) { if (!_sets.size) { VARIANTS = mobile ? 1 : 2; CAP = mobile ? 16 : 90; } }
 
 // ---- a little geometry kit: flat triangles with a colour each
 function _rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }

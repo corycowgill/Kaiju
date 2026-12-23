@@ -546,7 +546,10 @@ export function createSfHills(B, water = [], opts = {}) {
   const C_WOOD = new THREE.Color(0xa6a67e), C_HOOD = new THREE.Color(0xffffff); // (wood: the open tops, dry grass and scrub)
   const pos = [], col = [], uv = [], idx = [];
   const cc = new THREE.Color(), n = new THREE.Vector3();
-  for (const [, cx, cz, rx, rz] of HILLS) {
+  for (const [name, cx, cz, rx, rz] of HILLS) {
+    // (nobody lives on the headland across the Golden Gate or on Yerba Buena: dry grass, one tone of the tile, and what grows
+    //  on them stands: sf.js. They were sown with the city's little roofs)
+    const bare = /Marin|Yerba/.test(name), gold = new THREE.Color(1.5, 1.32, 0.88), scrub = new THREE.Color(0.86, 0.95, 0.6);
     const R = Math.max(rx, rz) * 1.05, nx = Math.ceil(2 * R / cell), base = pos.length / 3, H = [];
     for (let j = 0; j <= nx; j++) for (let i = 0; i <= nx; i++) {
       const x = cx - R + i * cell, z = cz - R + j * cell, h = sfHillHeight(x, z, B);
@@ -561,7 +564,8 @@ export function createSfHills(B, water = [], opts = {}) {
       // steep flanks and the greenbelt noise go to woods (the texture's roofs darken into canopy)
       const steep = 1 - n.y, w = Math.min(1, Math.max(0, (woodsAt(x, z) - 0.62) * 4 + steep * 9));
       cc.copy(C_HOOD).lerp(C_WOOD, w).multiplyScalar(shade * (1 - 0.18 * w));
-      pos.push(x, h + 0.08, z); col.push(cc.r, cc.g, cc.b); uv.push(x / HILL_TILE, z / HILL_TILE);
+      if (bare) cc.copy(gold).lerp(scrub, Math.min(1, w * 0.8 + 0.5 * vnoise(Math.round(x / 7) & 255, Math.round(z / 7) & 255, 8, 5, 256))).multiplyScalar(shade);
+      pos.push(x, h + 0.08, z); col.push(cc.r, cc.g, cc.b); uv.push(bare ? 0.2 : x / HILL_TILE, bare ? 0.165 : z / HILL_TILE);
     }
     for (let j = 0; j < nx; j++) for (let i = 0; i < nx; i++) {
       const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1;

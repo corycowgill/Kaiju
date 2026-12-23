@@ -23,7 +23,7 @@ export function createSettingsUI(settings, hooks = {}) {
   dialog.setAttribute('aria-labelledby', 'st-title');
   dialog.innerHTML = `<div class="cx-bg" aria-hidden="true"></div>
   <header class="cx-head">
-    <div class="cx-titles"><p class="cx-kicker">${tr('SETUP')} · 設定</p><h2 id="st-title">${tr('SETTINGS')}</h2></div>
+    <div class="cx-titles"><p class="cx-kicker">${tr('SETUP')}<span class="jp"> · 設定</span></p><h2 id="st-title">${tr('SETTINGS')}</h2></div>
     <div class="cx-tabs st-tabs" role="tablist">
       <span class="cx-bump" data-pad-btn="LB">LB</span>
       ${SETTING_TABS.map((t) => `<button type="button" role="tab" class="cx-tab st-tab" data-tab="${t}"><span aria-hidden="true">${TAB_ICON[t]}</span> ${tr(t)}</button>`).join('')}

@@ -29,7 +29,7 @@ function _dustTexture() {
 }
 function _crackTexture() {
   // A star of jagged cracks from the middle, branching, thinning out toward the edge
-  const W = 128, a = new Float32Array(W * W);
+  const W = 256, a = new Float32Array(W * W);
   let seed = 5;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   const line = (x0, y0, ang, len, w, depth) => {
@@ -44,12 +44,12 @@ function _crackTexture() {
         const d = Math.hypot(ox, oy), v = Math.max(0, 1 - d / ww);
         a[py * W + px] = Math.max(a[py * W + px], v);
       }
-      if (depth < 2 && rnd() < 0.06) line(x, y, ang + (rnd() < 0.5 ? -1 : 1) * (0.5 + rnd() * 0.6), (len - s) * 0.6, ww * 0.7, depth + 1);
+      if (depth < 2 && rnd() < 0.035) line(x, y, ang + (rnd() < 0.5 ? -1 : 1) * (0.5 + rnd() * 0.6), (len - s) * 0.6, ww * 0.7, depth + 1);
     }
   };
-  for (let k = 0; k < 9; k++) line(W / 2, W / 2, k / 9 * Math.PI * 2 + rnd() * 0.5, 40 + rnd() * 22, 2.4, 0);
+  for (let k = 0; k < 11; k++) line(W / 2, W / 2, k / 11 * Math.PI * 2 + rnd() * 0.5, 70 + rnd() * 50, 2.2, 0);
   const px = new Uint8Array(W * W * 4);
-  for (let i = 0; i < W * W; i++) { px[i * 4] = px[i * 4 + 1] = px[i * 4 + 2] = 10; px[i * 4 + 3] = Math.round(Math.min(1, a[i]) * 235); }
+  for (let i = 0; i < W * W; i++) { px[i * 4] = 26; px[i * 4 + 1] = 24; px[i * 4 + 2] = 21; px[i * 4 + 3] = Math.round(Math.min(1, a[i]) * 165); }
   const t = new THREE.DataTexture(px, W, W, THREE.RGBAFormat);
   t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true;
   return t;
@@ -83,19 +83,35 @@ function _place(p, x, z, r, y, color) {
   p.im.count = p.count;
 }
 /** Pale dust over radius r round (x, z), toward the building's stone (a THREE.Color, or null). */
+let _wet = null;
+/** The city's water test: dust lies on the ground, not on a river (it lay there as a brown pane, cut off straight where
+ *  one stretch of the water's surface met the next). */
+export function setGroundWater(fn) { _wet = fn || null; }
+function _dry(x, z, r) {
+  if (!_wet) return r;
+  if (_wet(x, z)) return 0;
+  for (; r > 2; r *= 0.7) {
+    let n = 0;
+    for (let k = 0; k < 8 && !n; k++) for (const q of [1, 0.55]) if (_wet(x + Math.cos(k * 0.785) * r * q * 0.8, z + Math.sin(k * 0.785) * r * q * 0.8)) { n++; break; }
+    if (!n) return r;
+  }
+  return 0;
+}
 export function addGroundDust(scene, x, z, r, stone = null) {
+  r = _dry(x, z, r);
   if (!scene || !(r > 0)) return;
   _ensure(scene);
-  _col.setRGB(0.8, 0.77, 0.72);
-  if (stone) _col.lerp(stone, 0.25);
+  _col.setRGB(0.36, 0.33, 0.29); // (the grey-brown of ground concrete and brick: paler, it lay on the streets like snow)
+  if (stone) _col.lerp(stone, 0.15);
   _place(_dust, x, z, r, 0.09, _col.multiplyScalar(_rnd(0.9, 1.05)));
 }
 /** Pale dust the shape of a lot: w x d about (x, z), turned by rot (three's rotation.y), toward the building's stone. */
 export function addGroundStain(scene, x, z, w, d, rot = 0, stone = null) {
+  { const r = Math.max(w, d) / 2, k = _dry(x, z, r) / r; w *= k; d *= k; }
   if (!scene || !(w > 0 && d > 0)) return;
   _ensure(scene);
-  _col.setRGB(0.8, 0.77, 0.72);
-  if (stone) _col.lerp(stone, 0.3);
+  _col.setRGB(0.36, 0.33, 0.29);
+  if (stone) _col.lerp(stone, 0.15);
   const p = _dust, i = p.next;
   p.next = (p.next + 1) % p.cap;
   p.count = Math.min(p.cap, p.count + 1);
@@ -109,7 +125,7 @@ export function addGroundStain(scene, x, z, w, d, rot = 0, stone = null) {
 export function addGroundCracks(scene, x, z, r) {
   if (!scene || !(r > 0)) return;
   _ensure(scene);
-  _place(_crack, x, z, r, 0.1, null);
+  _place(_crack, x, z, Math.min(9, r * 0.7), 0.1, null); // (wider, they lay across the block like the shadow of a tree)
 }
 /** For the loading screen's warm frame; returns how to take them off. */
 export function stageGroundMarks(stage) {

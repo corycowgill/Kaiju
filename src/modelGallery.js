@@ -8,17 +8,22 @@ import { MONSTERS } from './monsters.js';
 const exhibits = [
   ...Object.values(MONSTERS).map(({ name, model, galleryDescription, description }) =>
     ['Kaiju', name, model, galleryDescription || description]),
-  ['Military', 'Type 10 Tank', 'military/tank_type10.glb', 'Its crew was told to aim for the knees. From down here, everything looks like a knee.'],
-  ['Military', 'Attack Helicopter', 'military/attack_helicopter.glb', 'The pilot signed up for aerial surveillance. Nobody mentioned the target could surveil back at eye level.'],
-  ['Military', 'Fighter Jet', 'enemies/jet.glb', 'Fast enough to break the sound barrier. Still too slow to escape the third-act budget.'],
-  ['Military', 'Self-Propelled Artillery', 'military/artillery_spg.glb', 'Fires from a safe distance, as determined by a committee that has never seen a kaiju take a step.'],
+  ['Military', 'Main Battle Tank', 'military/tank.glb', 'Its crew was told to aim for the knees. From down here, everything looks like a knee.'],
+  ['Military', 'Juggernaut', 'military/juggernaut.glb', 'Two guns, one reactor, and armor thick enough to be stepped on slowly.'],
+  ['Military', 'Self-Propelled Howitzer', 'military/howitzer.glb', 'Fires from a safe distance, as determined by a committee that has never seen a kaiju take a step.'],
+  ['Military', 'Shock Truck', 'military/shock_truck.glb', 'A lightning rod with eight wheels and a driver who did not read the job listing closely.'],
+  ['Military', 'Attack Helicopter', 'military/gunship.glb', 'The pilot signed up for aerial surveillance. Nobody mentioned the target could surveil back at eye level.'],
+  ['Military', 'Missile Gunship', 'military/missile_carrier.glb', 'Twelve rockets, two rotors, and a strict policy of staying out of arm\'s reach.'],
+  ['Military', 'Kamikaze Drone', 'military/drone.glb', 'Has completed zero missions twice. The warranty was never going to matter.'],
+  ['Military', 'Strike Fighter', 'military/fighter.glb', 'Fast enough to break the sound barrier. Still too slow to escape the third-act budget.'],
+  ['Military', 'Dreadnought', 'military/dreadnought.glb', 'When the budget said tank or battleship, someone circled both.'],
   ['Military', 'Rifle Infantry', 'enemies/soldier/soldier.glb', 'Issued one rifle, two magazines, and a very optimistic briefing about the weak spot.'],
   ['Military', 'Combat Mech', 'enemies/mech/mech.glb', 'Humanity put legs on a tank and called it progress. The tank would like its treads back.'],
   ['Military', 'Mega-Mech ZX', 'enemies/mech/mech.glb', 'The red paint means it is the final boss. The second cannon means someone approved the sequel.'],
   ['Civilians', 'City Pedestrian', 'enemies/pedestrian/pedestrian.glb', 'Walked to work to avoid traffic. Technically, the road is now completely clear.'],
   ['First-person kits', 'Infantry Rifle', 'viewmodels/infantry_view.glb', 'Comfortable grip, crisp sights, and a magazine designed by someone who assumed the target would be smaller.'],
-  ['First-person kits', 'Tank Station', 'viewmodels/tank_view.glb', 'Everything you need to fight a monster from inside a steel box. The cup holder was cut for armor.'],
-  ['First-person kits', 'Helicopter Cockpit', 'viewmodels/helicopter_view.glb', 'The instruments say pull up. The windshield says there is a dragon. Both are correct.'],
+  // (Not here: the tank's and the helicopter's insides, viewmodels/tank_view.glb and helicopter_view.glb. They are built to be
+  //  seen from the seat, their instruments drawn by the Lone Soldier mode: from outside they are bare green boxes)
 ];
 
 const festivalGuests = [
@@ -56,6 +61,17 @@ function releaseModel(model) {
   for (const resource of resources) resource.dispose();
 }
 
+// The festival's guests carry no clips of their own: the crowd's are in one file (levels/festivalPeople.js), a skeleton they all share
+const CROWD_CLIPS = ['You_Groove', 'Agree_Gesture', 'All_Night_Dance'];
+let crowdClips = null;
+async function festivalClip(file) {
+  const n = Number(/person_(\d+)_near/.exec(file)?.[1]);
+  if (!n) return null;
+  crowdClips ??= cachedFetch('./assets/enemies/festival/animations.glb').then((bytes) => withParseSlot(() => loader.parseAsync(bytes, './assets/enemies/festival/'))).then((gltf) => gltf.animations);
+  try { const clips = await crowdClips; return clips.find((c) => c.name === CROWD_CLIPS[n % CROWD_CLIPS.length]) || null; }
+  catch (e) { crowdClips = null; return null; } // (it stands as it was modelled)
+}
+
 async function loadExhibit(file, name) {
   const url = './assets/' + file;
   const bytes = await cachedFetch(url);
@@ -71,7 +87,7 @@ async function loadExhibit(file, name) {
     });
   }
   const clip = gltf.animations.find(animation => /^(Animation_)?Alert(_withSkin)?$/i.test(animation.name))
-    || gltf.animations.find(animation => /idle/i.test(animation.name));
+    || gltf.animations.find(animation => /idle/i.test(animation.name)) || await festivalClip(file);
   const mixer = clip ? new THREE.AnimationMixer(root) : null;
   if (mixer) {
     mixer.clipAction(clip).play();
@@ -186,6 +202,12 @@ export function createModelGallery(dialog) {
       select();
     });
   }
+  // (left and right step through the models, as they do on a pad; the list keeps its own keys)
+  dialog.addEventListener('keydown', (e) => {
+    const step = { ArrowLeft: '-1', ArrowRight: '1' }[e.key];
+    if (!step || /^(SELECT|INPUT)$/.test(e.target.tagName)) return;
+    e.preventDefault(); dialog.querySelector(`[data-gallery-step="${step}"]`).click();
+  });
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
     ++revision;

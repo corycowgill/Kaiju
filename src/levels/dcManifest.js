@@ -38,7 +38,7 @@ export const DC_LANDMARK_GLBS = [
   { id: 'usbg_conservatory', file: 'usbg_conservatory.glb', trueHeightM: 24.4, face: 'north', ready: true }, // tier B
   { id: 'union_station', file: 'union_station.glb', trueHeightM: 29.0, face: 'south', stone: 0xd0ccc2, ready: true }, // tier B
   { id: 'kennedy_center', file: 'kennedy_center.glb', trueHeightM: 32.0, face: 'west', stone: 0xdcd8ce, ready: true }, // tier B
-  { id: 'watergate', file: 'watergate.glb', trueHeightM: 42.0, face: 'west', stone: 0xc9c4b8, ready: true }, // tier B
+  { id: 'watergate', file: 'watergate.glb', trueHeightM: 42.0, face: 'west', stone: 0xc9c4b8, ready: false /* (its wings do not follow the site's plan: dcMemorials.js) */ }, // tier B
   { id: 'fbi_hoover', file: 'fbi_hoover.glb', trueHeightM: 49.0, face: 'south', ready: true }, // tier B
   { id: 'holocaust_museum', file: 'holocaust_museum.glb', trueHeightM: 24.0, face: 'east', ready: true }, // tier B
   { id: 'grant_memorial', file: 'grant_memorial.glb', trueHeightM: 13.0, face: 'west', ready: true }, // tier B
@@ -103,6 +103,29 @@ export const DC_GENERIC_GLBS = [
   { file: 'dc_office_glass_a.glb', bucket: 'short', trueM: [45.1, 44, 33.1], stone: 0xcdbfa4, ready: true },
   { file: 'dc_office_glass_b.glb', bucket: 'short', trueM: [51.8, 44.6, 31.8], stone: 0xcdbfa4, ready: true },
   { file: 'dc_office_glass_c.glb', bucket: 'short', trueM: [40, 42.8, 36], stone: 0xcdbfa4, ready: true },
+];
+
+// Houses and shops of one to four storeys, for the lots the kit above has nothing for (its smallest office is 27 m tall; shrunk to
+// a two-storey lot it stood there like a doll's house, ten windows wide and as high as a van). hM: how tall it is in life. New York's and
+// Chicago's own street pieces (tools/street_kit), the ones a Washington row could have; desktopOnly as in their cities
+export const DC_TOWN_GLBS = [
+  { url: './assets/buildings/nyc/nyc_st_federal_pair.glb', hM: 11.2, stone: 0xa4523f, desktopOnly: true },
+  { url: './assets/buildings/nyc/nyc_st_greek_revival_row.glb', hM: 12.7, stone: 0xa4513e },
+  { url: './assets/buildings/nyc/nyc_st_painted_row.glb', hM: 13.9, stone: 0xb8b0a0, desktopOnly: true },
+  { url: './assets/buildings/nyc/nyc_st_limestone_bows.glb', hM: 14.7, stone: 0xcfc3aa },
+  { url: './assets/buildings/nyc/nyc_st_queen_anne_pair.glb', hM: 15.3, stone: 0x9c4433, desktopOnly: true },
+  { url: './assets/buildings/nyc/nyc_st_romanesque_row.glb', hM: 16.2, stone: 0xa9784f, desktopOnly: true },
+  { url: './assets/buildings/nyc/nyc_st_carriage_house.glb', hM: 9.3, stone: 0x9e5642, desktopOnly: true },
+  { url: './assets/buildings/nyc/nyc_st_branch_library.glb', hM: 13.4, share: 0.15, stone: 0xd4cab2, desktopOnly: true },
+  { url: './assets/buildings/nyc/nyc_st_taxpayer_shops.glb', hM: 6.6, stone: 0xb48660 },
+  { url: './assets/buildings/chicago/gen_low3_corner_store.glb', hM: 6.2, stone: 0x8a4a3a },
+  { url: './assets/buildings/chicago/gen_low3_deco_shops.glb', hM: 10.6, stone: 0xcdbfa4 },
+  { url: './assets/buildings/chicago/gen_low3_storefront_flat.glb', hM: 8.8, stone: 0x8a4a3a },
+  { url: './assets/buildings/chicago/gen_low3_eighties_townhouses.glb', hM: 9.7, stone: 0x8a4a3a, desktopOnly: true },
+  { url: './assets/buildings/chicago/gen_low3_italianate_row.glb', hM: 13.3, stone: 0x8a4a3a },
+  { url: './assets/buildings/chicago/gen_low3_second_empire_row.glb', hM: 14.2, stone: 0x8a4a3a, desktopOnly: true },
+  { url: './assets/buildings/chicago/gen_low3_glass_store.glb', hM: 13.6, share: 0.4, stone: 0xa9a397, desktopOnly: true },
+  { url: './assets/buildings/chicago/gen_low2_bank.glb', hM: 11, share: 0.3, stone: 0xcdbfa4 },
 ];
 
 // Street props: { name, file, ready } (front +Z, metres)

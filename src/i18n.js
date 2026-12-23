@@ -4,6 +4,7 @@ import play from './locales/play.js';
 import details from './locales/details.js';
 import templates from './locales/templates.js';
 import trophies from './locales/trophies.js';
+import havoc from './locales/havoc.js';
 import { ACHIEVEMENTS } from './achievements.js';
 
 export const LANGUAGE_KEY = 'kaiju_language_v1';
@@ -21,7 +22,7 @@ function add(source, values) {
   messages.set(key(source), { source, values: Object.fromEntries(codes.slice(1).map((code, i) => [code, values[i]])) });
   for (const value of values) if (!reverse.has(key(value))) reverse.set(key(value), source);
 }
-for (const file of [menu, play, details, templates, online]) for (const row of file.trim().split('\n').filter((row) => row.trim())) {
+for (const file of [menu, play, details, templates, online, havoc]) for (const row of file.trim().split('\n').filter((row) => row.trim())) {
   const [source, ...values] = row.split('|'); add(source, values);
 }
 for (const row of trophies.trim().split('\n').filter((row) => row.trim())) {
@@ -31,12 +32,16 @@ for (const row of trophies.trim().split('\n').filter((row) => row.trim())) {
 }
 export const TRANSLATION_MESSAGES = Object.freeze([...messages.values()]);
 const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// What {key} may stand for: the names of keys, buttons and seats. (It took any words: PRIMAL ROAR was "press PRIMAL to roar", and came out half Spanish.)
+const KEY = String.raw`(?:[^\s·•]|[A-Z0-9]\d|WASD|SPACE|SPC|ESPACIO|MOUSE|[LRM]MB|[LR][TBS123]|Z[LR]|(?:LEFT |RIGHT )?(?:STICK|SHIFT|CTRL|ALT)|D-PAD(?: [↑↓←→])?|ARROWS?|START|SELECT|ENTER|ESC|TAB|BACK|NUM ?\S{1,6}|[↑↓←→]+)`;
+const KEYS = `((?:(?:P[12]|CONTROLLERS?): ?)?${KEY}(?: ?[/+] ?${KEY})*)`;
+const DECOR = /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー・\s]+$/u; // (Japanese set beside a heading as ornament)
 const patterns = TRANSLATION_MESSAGES.filter((m) => /\{\w+\}/.test(m.source)).map((m) => {
   const slots = [...m.source.matchAll(/\{(\w+)\}/g)].map((v) => v[1]);
   const numeric = new Set(['count', 'done', 'total', 'goal', 'time', 'distance']);
   const regex = m.source.split(/(\{\w+\})/).map((part) => {
     const token = /^\{(\w+)\}$/.exec(part);
-    return token ? numeric.has(token[1]) ? '([0-9][0-9\\s.,:%/–—+\\-]*)' : '([^·•]+?)' : escapeRegex(part);
+    return token ? numeric.has(token[1]) ? '([0-9][0-9\\s.,:%/–—+\\-]*)' : token[1] === 'key' ? KEYS : '([^·•]+?)' : escapeRegex(part);
   }).join('');
   return { ...m, slots, regex: new RegExp('^' + regex + '$', 'i') };
 });
@@ -54,7 +59,8 @@ export function createLocalization({ storage } = {}) {
     const original = String(source);
     if (!original.trim() || depth > 8) return original;
     const text = original.trim().replace(/\s+/g, ' ');
-    const canonical = translatedSources.get(text) || (messages.has(key(text)) ? text : reverse.get(key(text))) || text;
+    // (ornament stays ornament: 王者 on the belt was taken for a translation of CHAMPION, and written out over it)
+    const canonical = translatedSources.get(text) || (messages.has(key(text)) || DECOR.test(text) ? text : reverse.get(key(text))) || text;
     const direct = messages.get(key(canonical));
     let result = language === 'en' ? canonical : direct?.values[language];
     if (language !== 'en' && result === undefined) {
@@ -66,11 +72,17 @@ export function createLocalization({ storage } = {}) {
       }
       if (result === undefined) {
         // Separators are structural, not sentence word-by-word translation.
-        const parts = canonical.split(/(\s*[·•]\s*|\s+\/\s+|\s+\+\s+)/);
+        // (the dots first: "0 / 24 MISSIONS" is one piece, not a 0 and "24 MISSIONS")
+        const parts = canonical.split(/[·•]/.test(canonical) ? /(\s*[·•]\s*)/ : /(\s+\/\s+|\s+\+\s+)/);
         if (parts.length > 1) result = parts.map((part, i) => i % 2 ? part : translate(part, depth + 1)).join('');
         else {
-          const wrapper = /^([★✓◆◇⚠︎▶＋+\d\s/.:!–—-]*)([A-Za-z][\s\S]*?)([!→…:.,\s]*)$/.exec(canonical);
-          if (wrapper && (wrapper[1] || wrapper[3]) && wrapper[2] !== canonical) result = wrapper[1] + translate(wrapper[2], depth + 1) + wrapper[3];
+          const wrapper = /^([★✓◆◇⚠☢☄ϟ⚙▶＋+\uFE0E\uFE0F,\d\s/.:!–—-]*)([A-Za-z][\s\S]*?)((?:\s*[×x+]\s?\d[\d,.]*)?[!→…:.,⚠☢☄ϟ★\uFE0E\uFE0F\s]*)$/.exec(canonical);
+          if (wrapper && (wrapper[1] || wrapper[3]) && wrapper[2] !== canonical) {
+            // (a shout is written each language's own way: ¡…! in Spanish, a space before the mark in French, the wide mark in Japanese and Chinese)
+            const shout = wrapper[3].includes('!') && !wrapper[1].includes('!');
+            const tail = !shout || language === 'es' ? wrapper[3] : wrapper[3].replace(/!+/, (m) => language === 'fr' ? '\u00a0' + m : '！'.repeat(m.length));
+            result = wrapper[1] + (shout && language === 'es' ? '¡' : '') + translate(wrapper[2], depth + 1) + tail;
+          }
           else result = canonical;
         }
       }

@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { BuildingGrid } from '../src/buildingGrid.js';
-import { turnToward, initMilitaryMotion, moveMilitary } from '../src/militaryMotion.js';
+import { turnToward, initMilitaryMotion, moveMilitary, updateStreetFlow } from '../src/militaryMotion.js';
+import { createStreetFlow } from '../src/streetFlow.js';
 globalThis.window = { innerWidth: 1440, innerHeight: 900 };
 globalThis.location = { search: '?q=low' };
 globalThis.localStorage = { getItem: () => null };
@@ -44,6 +45,31 @@ test('ground units avoid buildings, rotated footprints, water and boundaries wit
   assert.ok(e.root.position.x <= 15); assert.ok(e.root.position.x > 5);
 });
 
+test('a unit with a block between it and the kaiju finds the way round through the streets', () => {
+  // A walled court, open only on the far side; the kaiju beyond the wall in front of the unit
+  const { world } = arena(); world.bounds = { minX: -100, maxX: 100, minZ: -100, maxZ: 100 };
+  const wall = (x, z, w, d) => ({ x, z, w, d, h: 12, obb: null });
+  world.buildings = [wall(0, 20, 60, 6), wall(-28, 0, 6, 40), wall(28, 0, 6, 40)];
+  for (const b of world.buildings) world.buildingGrid.add(b);
+  world.kaijuPos = new THREE.Vector3(0, 0, 70);
+  const e = { root: new THREE.Group(), type: 'tank' }; initMilitaryMotion(e);
+  let nearest = 999;
+  for (let i = 0; i < 60 * 40; i++) {
+    updateStreetFlow(1 / 60, world);
+    const p = e.root.position, dx = world.kaijuPos.x - p.x, dz = world.kaijuPos.z - p.z, d = Math.hypot(dx, dz);
+    nearest = Math.min(nearest, d);
+    if (d < 36) break;
+    moveMilitary(e, 1 / 60, world, dx / d, dz / d, 9, 1.5);
+    for (const b of world.buildings) assert.ok(Math.abs(p.x - b.x) >= b.w / 2 - .01 || Math.abs(p.z - b.z) >= b.d / 2 - .01, 'not through a wall');
+  }
+  assert.ok(nearest < 36, `got to ${nearest.toFixed(0)} u`);
+  // ...and once the wall in front is down, the map lets it straight through
+  const flow = createStreetFlow(world), settle = () => { for (let i = 0; i < 900; i++) flow.update(1 / 60, 0, 70); };
+  settle(); const round = flow.distance(0, 0);
+  world.buildings[0].destroyed = true; settle();
+  assert.ok(round > 110 && flow.distance(0, 0) < 85, `${round.toFixed(0)} u round, ${flow.distance(0, 0).toFixed(0)} u through`);
+});
+
 test('tanks visibly brace and align before firing rather than firing while snapping to the target', () => {
   const { world, shots } = arena(), e = new Tank(0, 0); world.enemies.push(e); e.cooldown = 0;
   const target = new THREE.Vector3(60, 0, 0); run(e, world, .5, target);
@@ -55,14 +81,14 @@ test('infantry moves while using run-and-shoot, fires bounded two-round bursts, 
   const { world, shots } = arena(), e = new Soldier(0, 0); world.enemies.push(e); e.cooldown = 0;
   run(e, world, .4, new THREE.Vector3(0, 0, 30)); assert.equal(shots.length, 2);
   assert.ok(e.root.position.length() > 0); assert.equal(e._burst, 0);
-  e._burst = 1; run(e, world, 1, new THREE.Vector3(0, 0, 140)); assert.equal(e._burst, 0); assert.ok(e._moveSpeed > 7);
+  e._burst = 1; run(e, world, 1, new THREE.Vector3(0, 0, 140)); assert.equal(e._burst, 0); assert.ok(e._moveSpeed > e.speed * .8);
 });
 
 test('mechs hold their volley pose and their two muzzles follow actor orientation', () => {
   const { world, shots } = arena(), e = new Mech(0, 0); world.enemies.push(e); e.cooldown = 0;
   run(e, world, .5); assert.equal(shots.length, 0); assert.ok(e._attackHold > 0);
   run(e, world, .25); assert.equal(shots.length, 2); assert.ok(e._attackHold > 0);
-  assert.ok(shots[0].p.distanceTo(shots[1].p) > 2);
+  assert.ok(shots[0].p.distanceTo(shots[1].p) > 2.5 * e.root.scale.x);
 });
 
 test('helicopters make a burst pass then break off, with banking and continuous rotor movement', () => {

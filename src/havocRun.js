@@ -81,6 +81,7 @@ export function createHavocMeta(storage) {
   let data;
   try { data = clean(JSON.parse(storage.getItem(HAVOC_META_KEY) || 'null')); } catch { data = clean(null); persistent = false; }
   const sets = new Map(); // city -> Set of landmark names
+  const known = new Map(); // city -> Set of the names that count there now (this session)
   const setOf = (city) => {
     if (!sets.has(city)) sets.set(city, new Set(data.cities[city]?.got || []));
     return sets.get(city);
@@ -116,7 +117,8 @@ export function createHavocMeta(storage) {
       return Math.floor(n);
     },
     /** The named landmarks standing in a city when a run starts there. */
-    setTotal(id, total) {
+    setTotal(id, total, names = null) {
+      if (names) known.set(id, new Set(names)); // (what counts as one has changed before: a name off the list is not in the tally)
       const c = city(id);
       if (Number.isInteger(total) && total > 0 && c.total !== total) { c.total = total; dirty = true; }
     },
@@ -132,8 +134,8 @@ export function createHavocMeta(storage) {
     },
     hasLandmark: (id, name) => setOf(id).has(name),
     progress(id) {
-      const c = data.cities[id];
-      return { done: c ? Math.min(c.got.length, c.total || c.got.length) : 0, total: c ? c.total : 0 };
+      const c = data.cities[id], on = known.get(id);
+      return { done: c ? Math.min(on ? c.got.reduce((n, g) => n + (on.has(g) ? 1 : 0), 0) : c.got.length, c.total || c.got.length) : 0, total: c ? c.total : 0 };
     },
     win(id) { data.wins[id] = (data.wins[id] || 0) + 1; save(); },
     wins: (id) => data.wins[id] || 0,

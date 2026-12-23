@@ -1,0 +1,496 @@
+// The streets of every city, laid by one hand. Each city had its own copy of this, and every copy ran a pavement, a kerb and a
+// centre line down each stretch of avenue without asking what else ran there: across the mouths of the side streets, over the
+// lanes of the avenue's other carriageway, in an X where two avenues met at a slant.
+//
+// The rule now is the map maker's: every street's pavement goes down first, then every kerb, then every carriageway. So
+// whatever pavement one street lays across another lies under that one's asphalt, at any angle, and what is left showing is
+// the edge of the streets taken together. (The ground's textures are laid by world position, chicagoMaterials.js: two
+// carriageways at one height over one another are the same picture.) Paint is the one thing that is measured: a line
+// is drawn where its own street runs clear of the others, and two carriageways side by side are marked as one street.
+import * as THREE from 'three';
+import { LEVEL_KIT as LK } from './chicago.js';
+
+const KERB = 0.14;
+// (over the parks at 0.03 and the paths at 0.04, up to the asphalt's 0.05 that everything on the road is measured from)
+const Y_FREEWAY = 0.036, Y_WALK = 0.041, Y_KERB = 0.0455, Y_ROAD = 0.05, Y_LINE = 0.07, Y_ZEBRA = 0.075;
+const TWIN = Math.cos(Math.PI / 10), SLANT = Math.cos(Math.PI * 0.2); // within 18 degrees: beside each other; within 36: running into each other
+const _key = (p) => Math.round(p[0] * 5) + ':' + Math.round(p[1] * 5);
+const _hash = (cx, cz) => cx * 73856093 ^ cz * 19349663;
+
+/** Ways that only meet each other end to end (the map cuts a street wherever its name or its lanes change) as one line, so
+ *  that its edges are mitred at the bend and its dashes run on: [{ pts, hw, ave, free, road }]. */
+export function chainRoads(roads) {
+  const ends = new Map(), inner = new Set();
+  for (const r of roads) {
+    const n = r.points.length;
+    for (const at of [0, 1]) { const k = _key(r.points[at ? n - 1 : 0]); if (!ends.has(k)) ends.set(k, []); ends.get(k).push([r, at]); }
+    for (let i = 1; i < n - 1; i++) inner.add(_key(r.points[i]));
+  }
+  const used = new Set(), out = [];
+  const like = (a, b) => a.kind === b.kind && !!a.expressway === !!b.expressway && Math.abs(a.width - b.width) < 0.3;
+  for (const r of roads) {
+    if (used.has(r)) continue;
+    used.add(r);
+    let pts = r.points.slice(); const ways = [r];
+    for (const way of [1, 0]) { // on from the last point, then back from the first
+      for (let guard = 0; guard < 400; guard++) {
+        const p = way ? pts[pts.length - 1] : pts[0], k = _key(p), e = ends.get(k);
+        if (!e || e.length !== 2 || inner.has(k)) break;
+        const next = e.find(([q]) => !used.has(q));
+        if (!next || !like(next[0], r)) break;
+        used.add(next[0]); ways.push(next[0]);
+        const q = next[1] === (way ? 0 : 1) ? next[0].points : next[0].points.slice().reverse();
+        pts = way ? [...pts, ...q.slice(1)] : [...q.slice(0, -1), ...pts];
+      }
+    }
+    pts = pts.filter((p, i) => !i || Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) > 0.02);
+    if (pts.length < 2) continue;
+    out.push({ id: out.length, pts, hw: r.width / 2, kind: r.kind, free: !!r.expressway, ave: !r.expressway && r.kind !== 'minor' && r.kind !== 'alley', road: r, roads: ways });
+  }
+  return out;
+}
+
+/** The chains' pieces in cells, for the two questions asked along every street: what runs beside it, what runs across it. */
+class Pieces {
+  constructor(chains, reach, decks = null) {
+    this.C = 12; this.cells = new Map();
+    for (const c of chains) for (let pts = decks && decks.carries(c) ? _resample(c.pts, 3) : c.pts, i = 0; i + 1 < pts.length; i++) {
+      const [ax, az] = pts[i], [bx, bz] = pts[i + 1], len = Math.hypot(bx - ax, bz - az) || 1e-6, T = c.hw + reach;
+      const s = { c, ax, az, dx: (bx - ax) / len, dz: (bz - az) / len, len, h: decks ? decks.under(c, (ax + bx) / 2, (az + bz) / 2)?.h || 0 : 0 };
+      const x0 = Math.floor((Math.min(ax, bx) - T) / this.C), x1 = Math.floor((Math.max(ax, bx) + T) / this.C);
+      const z0 = Math.floor((Math.min(az, bz) - T) / this.C), z1 = Math.floor((Math.max(az, bz) + T) / this.C);
+      for (let cx = x0; cx <= x1; cx++) for (let cz = z0; cz <= z1; cz++) {
+        const k = _hash(cx, cz); let l = this.cells.get(k);
+        if (!l) this.cells.set(k, l = []);
+        l.push(s);
+      }
+    }
+  }
+  near(x, z) { return this.cells.get(_hash(Math.floor(x / this.C), Math.floor(z / this.C))) || _none; }
+}
+const _none = [];
+
+/** pts cut into pieces of about `step`, the corners kept. */
+function _resample(pts, step) {
+  const out = [pts[0]];
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], k = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / step));
+    for (let j = 1; j <= k; j++) out.push([a[0] + (b[0] - a[0]) * j / k, a[1] + (b[1] - a[1]) * j / k]);
+  }
+  return out;
+}
+/** pts without the points that lie on the line between their neighbours. */
+function _straighten(pts) {
+  const out = [pts[0]];
+  for (let i = 1; i < pts.length - 1; i++) {
+    const a = out[out.length - 1], p = pts[i], b = pts[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    if (Math.abs((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])) / l > 0.012) out.push(p);
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+/** pts carried on by `by` past both ends. */
+function _grow(pts, by) {
+  const n = pts.length, on = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [b[0] + (b[0] - a[0]) / l * by, b[1] + (b[1] - a[1]) / l * by]; };
+  return [on(pts[1], pts[0]), ...pts.slice(1, -1), on(pts[n - 2], pts[n - 1])];
+}
+
+/**
+ * Lays the streets and their paint into the level's batches.
+ * o: K (city.js CITY_KIT), scene, roads ([{ kind, expressway, width, points }]), addBatch(geometry, material, shadow), swMat, asphalt,
+ * M (LEVEL_KIT.mats()), swTile, sw (how wide a pavement), majorW (from here up an avenue has a double centre line and lanes),
+ * paved(x, z) (optional: closed to cars, laid with paving and left unmarked), freeways ('dressed' | 'plain' | 'none'),
+ * decks (optional, bridges.js: what lies on a bridge is laid at its height and handed over to it; with the chains it was made from).
+ * Returns { on(x, z, pad): on a carriageway; signal(net, node, w): where a mast stands }.
+ */
+export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile = 3, sw = 1.2, majorW = 6.9, minorW = 4, paved = null, freeways = 'plain', chains = chainRoads(roads), decks = null }) {
+  const { ribbon, quadAlong, geom } = LK;
+  const idx = new Pieces(chains, 0.6, decks), wide = new Pieces(chains.filter((c) => c.ave || c.free), 7.6, decks), on = LK.roadIndex(roads, 0, 2);
+  const uv = 1 / swTile, streets = chains.filter((c) => !c.free), free = chains.filter((c) => c.free);
+  // (a deck is one mesh a length: what the street lays on it goes to it in the deck's own tones. c: the street at work; what
+  //  only passes under a bridge stays where it is)
+  let cur = null;
+  const TONE = decks ? decks.tone : {}, up = (x, z, pad = 0) => (decks && cur ? decks.under(cur, x, z, pad) : null);
+  const onDeck = (pts) => pts.some((p) => up(p[0], p[1]));
+  /** What of a ribbon lies on a deck goes to the deck; the rest of it comes back as geometry (or null). */
+  const split = (P, o0, o1, y, tone) => {
+    const g = ribbon(P, o0, o1, y, uv), a = g.attributes.position.array, u = g.attributes.uv.array, out = [[], [], []]; g.dispose();
+    for (let i = 0; i + 1 < P.length; i++) {
+      const k = i * 6, f = up((P[i][0] + P[i + 1][0]) / 2, (P[i][1] + P[i + 1][1]) / 2);
+      if (f) { decks.face([0, 3, 9, 6].map((o) => [a[k + o], a[k + o + 1], a[k + o + 2]]), tone, f); continue; }
+      const v = out[0].length / 3;
+      out[0].push(...a.subarray(k, k + 12)); out[1].push(...u.subarray(i * 4, i * 4 + 8)); out[2].push(v, v + 1, v + 2, v + 1, v + 3, v + 2);
+    }
+    return out[2].length ? geom(...out) : null;
+  };
+  const lay = (pts, hw, y, mat, shadow = true) => {
+    const P = decks && decks.carries(cur) ? _resample(pts, 1.5) : null;
+    if (!P || !onDeck(P)) { addBatch(ribbon(pts, -hw, hw, y, uv), mat, shadow); return; }
+    const g = split(_resample(pts, 0.5), -hw, hw, y, mat === asphalt ? TONE.road : mat === swMat ? TONE.walk : TONE.kerb);
+    if (g) addBatch(g, mat, shadow);
+  };
+
+  // ---- pavement, kerb, carriageway ----
+  for (const c of streets) {
+    cur = c;
+    // (inside a fairground there is no street, only paving: a side street's pavement ends at the fence)
+    const parts = paved ? splitBy(c.pts, paved) : [[c.pts, false]];
+    for (const [pts, inside] of parts) {
+      if (pts.length < 2) continue;
+      if (c.kind !== 'alley' && !(inside && c.kind === 'minor')) {
+        lay(_grow(pts, sw), c.hw + sw, Y_WALK, swMat);
+        lay(_grow(pts, KERB), c.hw + KERB, Y_KERB, M.curb);
+      }
+      lay(pts, c.hw, inside ? Y_ROAD - 0.002 : Y_ROAD, inside ? swMat : asphalt);
+    }
+  }
+  // Where streets meet: the notch outside a bend is filled, the corners of the pavements are cut back for the turning wheel
+  const walk = [[], [], []], kerb = [[], [], []], tar = [[], [], []];
+  const poly = ([pos, u, ix], pts, y) => { const v = pos.length / 3; for (const [x, z] of pts) { pos.push(x, y, z); u.push(x * uv, z * uv); } for (let i = 1; i + 1 < pts.length; i++) ix.push(v, v + i + 1, v + i); };
+  const nodes = new Map();
+  for (const c of streets) {
+    if (c.kind === 'alley') continue;
+    for (let i = 0; i < c.pts.length; i++) {
+      const k = _key(c.pts[i]); let n = nodes.get(k);
+      if (!n) nodes.set(k, n = { p: c.pts[i], rays: [], ends: 0 });
+      for (const j of [i - 1, i + 1]) {
+        const q = c.pts[j]; if (!q) continue;
+        const l = Math.hypot(q[0] - c.pts[i][0], q[1] - c.pts[i][1]) || 1;
+        n.rays.push({ a: Math.atan2(q[1] - c.pts[i][1], q[0] - c.pts[i][0]), dx: (q[0] - c.pts[i][0]) / l, dz: (q[1] - c.pts[i][1]) / l, hw: c.hw, len: l });
+      }
+      if (i === 0 || i === c.pts.length - 1) n.ends++;
+    }
+  }
+  for (const n of nodes.values()) {
+    if (n.rays.length < 3 && !(n.ends && n.rays.length === 2)) continue;
+    if (paved && paved(n.p[0], n.p[1])) continue;
+    const through = Math.max(0, ...n.rays.map((a) => Math.max(0, ...n.rays.map((b) => (a !== b && a.dx * b.dx + a.dz * b.dz < -0.96 ? Math.min(a.hw, b.hw) : 0)))));
+    const most = Math.max(...n.rays.map((r) => r.hw));
+    if (n.ends && most > through + 0.3) {
+      const disc = (r) => Array.from({ length: 12 }, (_, i) => [n.p[0] + Math.cos(i * Math.PI / 6) * r, n.p[1] + Math.sin(i * Math.PI / 6) * r]);
+      poly(walk, disc(most + sw), Y_WALK); poly(kerb, disc(most + KERB), Y_KERB); poly(tar, disc(most), Y_ROAD);
+    }
+    if (n.rays.length < 3) continue;
+    const rays = n.rays.slice().sort((a, b) => a.a - b.a);
+    for (let i = 0; i < rays.length; i++) {
+      const a = rays[i], b = rays[(i + 1) % rays.length], turn = ((b.a - a.a) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      if (turn < 0.7 || turn > 2.6) continue;
+      // a's edge on the side of b, and b's on the side of a: they cross at s along a, t along b
+      const px = n.p[0] - a.dz * a.hw, pz = n.p[1] + a.dx * a.hw, qx = n.p[0] + b.dz * b.hw, qz = n.p[1] - b.dx * b.hw, D = a.dx * b.dz - a.dz * b.dx;
+      const s = ((qx - px) * b.dz - (qz - pz) * b.dx) / D, X = [px + a.dx * s, pz + a.dz * s], t = (X[0] - qx) * b.dx + (X[1] - qz) * b.dz;
+      const r = Math.min(0.85, a.len - s - 0.4, b.len - t - 0.4);
+      if (!(s > 0 && t > 0 && r > 0.3)) continue;
+      const cut = (q) => [X, [X[0] + a.dx * q, X[1] + a.dz * q], [X[0] + b.dx * q, X[1] + b.dz * q]];
+      poly(kerb, cut(r + KERB * 1.7), Y_KERB); poly(tar, cut(r), Y_ROAD);
+    }
+  }
+  // (a scrap of pavement no bigger than a car, asphalt all round it, is no island: it lay in the middle of a junction like a dropped slab)
+  const inLanes = LK.roadIndex(streets.map((c) => ({ width: c.hw * 2, points: c.pts })), 0, 0), lane = (x, z) => inLanes(x, z, 0), filled = [];
+  for (const c of streets) for (let i = 0; i + 1 < c.pts.length; i++) {
+    const [ax, az] = c.pts[i], [bx, bz] = c.pts[i + 1], l = Math.hypot(bx - ax, bz - az) || 1e-6, dx = (bx - ax) / l, dz = (bz - az) / l;
+    let many = false;
+    for (let t = 0.15, n = 0; t < l; t += 0.3, n++) for (const s of [-1, 1]) {
+      if (s < 0 && n % 8 === 0) many = idx.near(ax + dx * t, az + dz * t).some((q) => q.c !== c && !q.c.free);
+      if (!many) continue;
+      const ox = -dz * s, oz = dx * s, x = ax + dx * t + ox * (c.hw + 0.04), z = az + dz * t + oz * (c.hw + 0.04);
+      if (!lane(x + ox * 1.5, z + oz * 1.5) && !lane(x + ox * 0.8, z + oz * 0.8)) continue; // (nearly always)
+      if (lane(x, z) || (paved && paved(x, z)) || (decks && decks.at(x, z)) || filled.some((p) => Math.hypot(p[0] - x, p[1] - z) < 0.5)) continue;
+      const rim = [];
+      for (let k = 0; k < 12; k++) {
+        const ux = Math.cos(k * Math.PI / 6), uz = Math.sin(k * Math.PI / 6), q = [0.4, 0.8, 1.2, 1.6].find((r) => lane(x + ux * r, z + uz * r));
+        if (!q) break;
+        rim.push([x + ux * (q + 0.15), z + uz * (q + 0.15)]);
+      }
+      if (rim.length === 12) { filled.push([x, z]); poly(tar, rim, Y_ROAD); }
+    }
+  }
+  for (const [g, mat] of [[walk, swMat], [kerb, M.curb], [tar, asphalt]]) if (g[0].length) addBatch(geom(...g), mat);
+
+  // ---- paint ----
+  const yel = [[], [], []], wht = [[], [], []], zeb = [[], [], []];
+  const strip = (to, pts, off, half, y = Y_LINE) => {
+    const P = decks && decks.carries(cur) ? _resample(pts, 1.5) : null, high = P && onDeck(P);
+    const g = high ? split(_resample(pts, 0.5), off - half, off + half, y, to === yel ? TONE.yellow : TONE.white) : ribbon(pts, off - half, off + half, y), v = to[0].length / 3;
+    if (!g) return;
+    to[0].push(...g.attributes.position.array); to[1].push(...g.attributes.uv.array);
+    for (const i of g.index.array) to[2].push(i + v);
+    g.dispose();
+  };
+  /** One dash or bar of paint, l long and w wide. */
+  const dab = (to, x, z, dx, dz, l, w, y) => {
+    const f = up(x, z);
+    if (!f) { quadAlong(to[0], to[1], to[2], x, z, dx, dz, l, w, y); return; }
+    const at = (a, b) => [x + dx * a * l / 2 - dz * b * w / 2, y, z + dz * a * l / 2 + dx * b * w / 2];
+    decks.face([at(-1, -1), at(-1, 1), at(1, 1), at(1, -1)], to === yel ? TONE.yellow : TONE.white, f);
+  };
+  /** What street but c's own (and those marked as one with it) covers (x, z), going (dx, dz): 0 none, 1 a side street,
+   *  2 an avenue across, 3 an avenue at a slant. (A freeway passes under it.) */
+  const across = (x, z, dx, dz, c, twins, pad = 0, h = 0) => {
+    let top = 0;
+    for (const s of idx.near(x, z)) {
+      if (s.c === c || s.c.free || Math.abs(s.h - h) > 0.9 || (twins && twins.includes(s.c))) continue;
+      const rx = x - s.ax, rz = z - s.az, t = rx * s.dx + rz * s.dz;
+      if (t < -0.05 || t > s.len + 0.05 || Math.abs(rz * s.dx - rx * s.dz) > s.c.hw + pad) continue;
+      const cos = Math.abs(dx * s.dx + dz * s.dz);
+      const v = !s.c.ave ? 1 : cos > SLANT ? 3 : 2;
+      if (v === 2) return 2;
+      if (v > top) top = v;
+    }
+    return top;
+  };
+  // The carriageways beside a point of c, as one street: which of them, where its middle is (off c's own line, to the
+  // right), half its width, and whether it is c that marks it (the one nearest the middle does)
+  const bundle = (c, x, z, dx, dz, h = 0) => {
+    let L = -c.hw, R = c.hw, twins = null; const beside = [];
+    for (const s of wide.near(x, z)) {
+      if (s.c === c || s.c.free !== c.free || Math.abs(s.h - h) > 0.9 || Math.abs(dx * s.dx + dz * s.dz) < TWIN) continue;
+      const rx = s.ax - x, rz = s.az - z, t = -(rx * s.dx + rz * s.dz);
+      if (t < 0 || t > s.len) continue;
+      const d = -(rx + s.dx * t) * dz + (rz + s.dz * t) * dx, was = beside.find((b) => b.c === s.c);
+      if (!was) beside.push({ c: s.c, d }); else if (Math.abs(d) < Math.abs(was.d)) was.d = d;
+    }
+    const lap = 0.2; // (lanes that only touch stay two streets)
+    for (let more = beside.length > 0; more;) {
+      more = false;
+      for (const b of beside) {
+        if (b.in || b.d - b.c.hw > R - lap || b.d + b.c.hw < L + lap) continue;
+        b.in = more = true; L = Math.min(L, b.d - b.c.hw); R = Math.max(R, b.d + b.c.hw); (twins = twins || []).push(b.c);
+      }
+    }
+    const mid = (L + R) / 2;
+    let own = true, two = false;
+    for (const b of beside) if (b.in) { const e = Math.abs(b.d - mid) - Math.abs(mid); if (e < -0.05 || (e < 0.05 && b.c.id < c.id)) own = false; if (Math.abs(b.d) > 1.2) two = true; }
+    return { twins, mid, half: (R - L) / 2, own, two };
+  };
+  const right = (p, dx, dz, o) => [p[0] - dz * o, p[1] + dx * o];
+  /** The stretches of c that are clear, as [{ pts (its middle), n (pieces), half, two, from, to }]: from / to say what ends it. */
+  const stretches = (c, step) => {
+    const P = _resample(c.pts, step), out = []; let run = null, was = 'end';
+    const shut = (why) => { if (run) { run.to = why; out.push(run); run = null; } was = why; };
+    for (let i = 0; i + 1 < P.length; i++) {
+      const a = P[i], b = P[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1e-6, dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l;
+      const x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2;
+      if (paved && paved(x, z)) { shut('paved'); continue; }
+      const h = decks ? decks.under(c, x, z)?.h || 0 : 0, u = bundle(c, x, z, dx, dz, h);
+      if (!u.own) { shut('other'); continue; }
+      let hit = 0;
+      for (const o of [u.mid, u.mid - u.half + 0.4, u.mid + u.half - 0.4]) { const v = across(x - dz * o, z + dx * o, dx, dz, c, u.twins, 0, h); if (v === 2) { hit = 2; break; } if (v > hit) hit = v; }
+      if (hit >= 2) { shut(hit === 2 ? 'junction' : 'slant'); continue; }
+      if (run && (Math.abs(u.mid - run.mid) > 0.3 || Math.abs(u.half - run.half) > 0.5 || u.two !== run.two)) shut('other');
+      if (!run) run = { pts: [right(a, dx, dz, u.mid)], from: was, mid: u.mid, half: u.half, two: u.two, twins: u.twins };
+      run.pts.push(right(b, dx, dz, u.mid)); run.mid = u.mid; run.half = u.half;
+    }
+    shut('end');
+    return out;
+  };
+  /** Walks pts and calls each(x, z, dx, dz, t) every `every` from `from` to `to` (u along it). */
+  const along = (pts, from, to, every, each) => {
+    let s = 0, t = from;
+    for (let i = 0; i + 1 < pts.length && t <= to; i++) {
+      const [ax, az] = pts[i], [bx, bz] = pts[i + 1], l = Math.hypot(bx - ax, bz - az); if (l < 1e-6) continue;
+      const dx = (bx - ax) / l, dz = (bz - az) / l;
+      for (; t <= s + l + 1e-6 && t <= to; t += every) each(ax + dx * (t - s), az + dz * (t - s), dx, dz, t);
+      s += l;
+    }
+  };
+  const length = (pts) => { let s = 0; for (let i = 1; i < pts.length; i++) s += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return s; };
+  /** pts from `from` to `to` along it. */
+  const cut = (pts, from, to) => {
+    const out = []; let s = 0;
+    for (let i = 0; i + 1 < pts.length; i++) {
+      const a = pts[i], b = pts[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 1e-6) continue;
+      const at = (t) => [a[0] + (b[0] - a[0]) * (t - s) / l, a[1] + (b[1] - a[1]) * (t - s) / l];
+      if (s + l > from && s < to) { if (!out.length) out.push(at(Math.max(s, from))); out.push(at(Math.min(s + l, to))); }
+      s += l;
+    }
+    return out;
+  };
+  const LW = 0.1, DASH = 1.8, GAP = 3.2, WALK = 1.3;
+  for (const c of streets) {
+    if (!c.ave || c.hw * 2 < minorW) continue;
+    cur = c;
+    for (const q of stretches(c, 0.6)) {
+      const len = length(q.pts), A = q.from === 'junction', B = q.to === 'junction';
+      if (len < (A && B ? 5.5 : A || B ? 3 : 0.8)) continue; // (between the two carriageways of a street it crosses)
+      const pts = _straighten(q.pts), t0 = A ? WALK + 0.75 : 0, t1 = len - (B ? WALK + 0.75 : 0);
+      // Zebra crossings before each junction, square to the street and clear of the other's lanes at any angle
+      for (const t of [A && 0.2 + WALK / 2, B && len - 0.2 - WALK / 2]) {
+        if (!t || c.road.noZebra) continue; // (a tunnel's mouth: nobody crosses there)
+        along(pts, t, t, 1, (x, z, dx, dz) => {
+          const w = q.half * 2 - 0.5, n = Math.max(3, Math.floor(w / 0.5));
+          for (let k = 0; k < n; k++) { const o = -w / 2 + (k + 0.5) * w / n; dab(zeb, x - dz * o, z + dx * o, dx, dz, WALK, 0.25, Y_ZEBRA); }
+        });
+      }
+      if (t1 - t0 < 1.5) continue;
+      if (q.half * 2 >= majorW) {
+        // Double yellow down the middle (it opens where a side street crosses right through), white dashes between the lanes
+        const body = cut(pts, t0, t1), gaps = [];
+        along(body, 0.3, t1 - t0, 0.6, (x, z, dx, dz, t) => { const h = up(x, z)?.h || 0; if (across(x - dz * 0.5, z + dx * 0.5, dx, dz, c, q.twins, 0, h) && across(x + dz * 0.5, z - dx * 0.5, dx, dz, c, q.twins, 0, h)) gaps.push(t); });
+        let from = 0;
+        const line = (a, b) => { if (b - a > 0.8) { const p = _straighten(cut(body, a, b)); for (const o of [-LW * 1.4, LW * 1.4]) strip(yel, p, o, LW / 2); } };
+        for (const g of gaps) { line(from, g - 0.3); from = g + 0.3; }
+        line(from, t1 - t0);
+        const lanes = Math.max(2, Math.round(q.half / 1.95));
+        for (const side of [-1, 1]) for (let k = 1; k < lanes; k++) {
+          const o = side * q.half * k / lanes;
+          along(body, 1 + DASH / 2, t1 - t0 - DASH / 2, DASH + GAP + 1, (x, z, dx, dz) => {
+            const px = x - dz * o, pz = z + dx * o;
+            if (!across(px, pz, dx, dz, c, q.twins, 0.4, up(x, z)?.h || 0)) dab(wht, px, pz, dx, dz, DASH, LW * 0.85, Y_LINE);
+          });
+        }
+      } else dashes(c, pts, t0 + 0.5, t1);
+    }
+  }
+  // Side streets: a dashed yellow line along the stretches that no other street touches
+  function dashes(c, pts, from, to) {
+    along(pts, from + DASH / 2, to - DASH / 2, DASH + GAP, (x, z, dx, dz) => {
+      for (const t of [-DASH / 2 - 0.4, 0, DASH / 2 + 0.4]) for (const o of [-0.9, 0.9]) if (idxOther(x + dx * t - dz * o, z + dz * t + dx * o, c)) return;
+      dab(yel, x, z, dx, dz, DASH, LW * 1.1, Y_LINE);
+    });
+  }
+  function idxOther(x, z, c) {
+    for (const s of idx.near(x, z)) {
+      if (s.c === c || s.c.free) continue;
+      const rx = x - s.ax, rz = z - s.az, t = Math.max(0, Math.min(s.len, rx * s.dx + rz * s.dz));
+      if (Math.hypot(rx - s.dx * t, rz - s.dz * t) < s.c.hw) return true;
+    }
+    return false;
+  }
+  for (const c of streets) if (!c.ave && c.kind !== 'alley' && c.hw * 2 >= minorW) {
+    cur = c;
+    for (const [pts, inside] of paved ? splitBy(c.pts, paved) : [[c.pts, false]]) if (!inside && pts.length > 1) dashes(c, pts, 0.5, length(pts));
+  }
+
+  function beside(x, z, c, twins) {
+    return idx.near(x, z).some((s) => {
+      if (s.c === c || !s.c.free || (twins && twins.includes(s.c))) return false;
+      const rx = x - s.ax, rz = z - s.az, t = rx * s.dx + rz * s.dz;
+      return t > 0 && t < s.len && Math.abs(rz * s.dx - rx * s.dz) < s.c.hw;
+    });
+  }
+
+  // ---- freeways: under the streets that cross them, their own lines, a barrier along the edges and between the two ways ----
+  if (free.length && freeways !== 'none') {
+    const wall = [[], [], []];
+    // a run of concrete barrier 0.9 m high: two faces and a top
+    const barrier = (pts, least = 0.8) => {
+      if (length(pts) < least) return;
+      if (decks && decks.carries(cur)) { // (along a bridge's edge its parapet stands already; down its middle the barrier rides on the deck)
+        const P = _resample(pts, 1.5);
+        if (onDeck(P)) {
+          for (let i = 0; i + 1 < P.length; i++) {
+            const a = P[i], b = P[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, rx = -(b[1] - a[1]) / l * 0.07, rz = (b[0] - a[0]) / l * 0.07, q = (p, s, y) => [p[0] + rx * s, y, p[1] + rz * s];
+            const f = up((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0.5); if (!f) continue;
+            decks.face([q(a, -1, 0.2), q(a, 1, 0.2), q(b, 1, 0.2), q(b, -1, 0.2)], TONE.kerb, f);
+            decks.face([q(a, 1, 0.2), q(a, 1, 0.0), q(b, 1, 0.0), q(b, 1, 0.2)], TONE.walk, f); decks.face([q(a, -1, 0.0), q(a, -1, 0.2), q(b, -1, 0.2), q(b, -1, 0.0)], TONE.walk, f);
+          }
+          return;
+        }
+      }
+      const p = _straighten(pts), g = ribbon(p, -0.07, 0.07, 0.2), a = g.attributes.position.array, n = p.length;
+      const [pos, u, ix] = wall, v = pos.length / 3;
+      pos.push(...a); u.push(...g.attributes.uv.array); for (const i of g.index.array) ix.push(i + v);
+      for (const s of [0, 1]) for (let i = 0; i + 1 < n; i++) {
+        const w = pos.length / 3, k = (i * 2 + s) * 3, m = k + 6;
+        pos.push(a[k], 0.02, a[k + 2], a[m], 0.02, a[m + 2], a[m], 0.2, a[m + 2], a[k], 0.2, a[k + 2]);
+        u.push(0, 0, 1, 0, 1, 0.1, 0, 0.1);
+        if (s) ix.push(w, w + 1, w + 2, w, w + 2, w + 3); else ix.push(w, w + 2, w + 1, w, w + 3, w + 2);
+      }
+      g.dispose();
+    };
+    for (const c of free) {
+      cur = c;
+      lay(_grow(c.pts, 0.1), c.hw, freeways === 'plain' ? Y_ROAD : Y_FREEWAY, asphalt);
+      if (freeways === 'plain') continue;
+      // (where a ramp comes out into a street its mouth lies as high as the street, over that street's pavement)
+      for (const end of [0, 1]) {
+        const p = end ? c.pts[c.pts.length - 1] : c.pts[0];
+        const into = idx.near(p[0], p[1]).find((s) => { if (s.c.free) return false; const t = Math.max(0, Math.min(s.len, (p[0] - s.ax) * s.dx + (p[1] - s.az) * s.dz)); return Math.hypot(p[0] - s.ax - s.dx * t, p[1] - s.az - s.dz * t) < 0.6; });
+        if (!into) continue;
+        const len = length(c.pts), run = Math.min(len, into.c.hw + sw + 0.6);
+        lay(end ? cut(c.pts, len - run, len) : cut(c.pts, 0, run), c.hw, Y_ROAD, asphalt);
+      }
+    }
+    if (freeways !== 'plain') {
+      const onStreet = LK.roadIndex(streets.map((c) => ({ width: c.hw * 2 + sw * 2, points: c.pts })), 0, 1), onFree = LK.roadIndex(free.map((c) => ({ width: c.hw * 2, points: c.pts })), 0, 1);
+      const runs = (pts, off, ok, done) => { // the parts of the line `off` to the right of pts where ok(x, z)
+        let run = [];
+        const P = _resample(pts, 0.9);
+        const shut = () => { if (run.length > 1) done(run); run = []; };
+        for (let i = 0; i < P.length; i++) {
+          const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, q = right(P[i], (b[0] - a[0]) / l, (b[1] - a[1]) / l, off);
+          if (ok(q[0], q[1])) run.push(q); else shut();
+        }
+        shut();
+      };
+      for (const c of free) {
+        cur = c;
+        for (const s of [-1, 1]) {
+          runs(c.pts, s * (c.hw + 0.12), (x, z) => !onStreet(x, z, 0) && !onFree(x, z, 0) && !up(x, z, 0.3), barrier);
+          runs(c.pts, s * (c.hw - 0.42), (x, z) => !onStreet(x, z, 0) && !onFree(x, z, -0.55), (p) => strip(wht, _straighten(p), 0, LW * 0.45, Y_FREEWAY + 0.02));
+        }
+        for (const q of stretches(c, 0.9)) {
+          const len = length(q.pts); if (len < 2) continue;
+          if (q.two) runs(q.pts, 0, (x, z) => !onStreet(x, z, 0) && !beside(x, z, c, q.twins), (p) => barrier(p, decks && decks.carries(c) && onDeck(p) ? 4 : 18)); // (a shorter piece between two forks lay in the lanes like something dropped there)
+          const lanes = Math.max(2, Math.round(q.half * 2 / 1.75));
+          for (let k = 1; k < lanes; k++) {
+            const o = -q.half + q.half * 2 * k / lanes;
+            if (q.two && Math.abs(o) < 0.6) continue;
+            // (none where another way runs in at a slant: the fork is left bare, as it is)
+            along(q.pts, 1 + DASH / 2, len - DASH / 2, DASH + GAP + 1, (x, z, dx, dz) => { const px = x - dz * o, pz = z + dx * o; if (!onStreet(px, pz, 0.6) && !beside(px, pz, c, q.twins)) dab(wht, px, pz, dx, dz, DASH, LW * 0.85, Y_FREEWAY + 0.02); });
+          }
+        }
+      }
+      if (wall[0].length) { const g = geom(...wall); g.computeVertexNormals(); addBatch(g, M.seawall); }
+    }
+  }
+
+  if (yel[0].length) addBatch(geom(...yel), M.yellow, false);
+  if (wht[0].length) addBatch(geom(...wht), M.whiteLine, false);
+  if (zeb[0].length) {
+    const zm = new THREE.Mesh(geom(...zeb), new THREE.MeshStandardMaterial({
+      color: 0xd9d9d2, roughness: 0.85, map: K.wornPaintTex(), transparent: true, depthWrite: false,
+      polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+    }));
+    zm.receiveShadow = true;
+    zm.matrixAutoUpdate = false; zm.updateMatrix();
+    scene.add(zm);
+  }
+
+  return {
+    on: (x, z, pad = 0) => on(x, z, pad),
+    /** Where a signal mast stands at a junction: at the kerb on the left of the traffic coming in by one of its avenues,
+     *  its arm over their lanes: [x, z, ry], or null when every such corner is in some other street's lanes. */
+    signal(net, node, w0 = majorW) {
+      const ni = net.nodes.indexOf(node);
+      for (const ei of node.edges) {
+        const e = net.edges[ei], w = e.laneOff * 4;
+        if (w < w0) continue;
+        const ux = e.a === ni ? e.dx : -e.dx, uz = e.a === ni ? e.dz : -e.dz, side = w / 2 + 0.35;
+        for (const back of [w / 2 + sw * 1.2, w / 2 + sw * 1.2 + 2, w / 2 + sw * 1.2 + 4]) {
+          const x = node.x + ux * back - uz * side, z = node.z + uz * back + ux * side;
+          if (!on(x, z, 0.1)) return [x, z, Math.atan2(ux, uz)];
+        }
+      }
+      return null;
+    },
+  };
+}
+
+/** (pts) => its stretches that are not on a freeway: the map's footpaths go over and under them, and were drawn across the lanes. */
+export function offFreeways(roads) {
+  const ways = roads.filter((r) => r.expressway), on = LK.roadIndex(ways, 0, 1);
+  return (pts) => (!ways.length ? [pts] : splitBy(pts, (x, z) => on(x, z, 0.2), 0.5).filter(([p, inside]) => !inside && p.length > 1).map(([p]) => p));
+}
+
+/** pts cut where test(x, z) changes: [[pts, inside], ...], the pieces sharing their ends. */
+export function splitBy(pts, test, step = 2) {
+  const out = []; let run = [], was = null;
+  for (const p of _resample(pts, step)) {
+    const now = !!test(p[0], p[1]);
+    if (was !== null && now !== was) { run.push(p); out.push([_straighten(run), was]); run = []; }
+    was = now; run.push(p);
+  }
+  if (run.length > 1) out.push([_straighten(run), was]);
+  return out;
+}

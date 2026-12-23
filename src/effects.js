@@ -341,9 +341,9 @@ export function _makeHitPulseLegacy(world, pos, color = 0xffffff) {
 
 // Public makeMuzzleFlash shim. Routes through vfx.spawn for the shader-based
 // flash in src/vfx.js, with the legacy fallback preserved.
-export function makeMuzzleFlash(world, pos, scale = 0.5) {
+export function makeMuzzleFlash(world, pos, scale = 0.5, dir = null) {
   if (LEGACY_VFX) return _makeMuzzleFlashLegacy(world, pos, scale);
-  const e = vfx.spawn('muzzleFlash', { world, pos, args: [scale] });
+  const e = vfx.spawn('muzzleFlash', { world, pos, args: [scale, dir] });
   return e || _makeMuzzleFlashLegacy(world, pos, scale);
 }
 
@@ -365,9 +365,9 @@ export function _makeMuzzleFlashLegacy(world, pos, scale = 0.5) {
 
 // Public makeSmokePuff shim. Routes through vfx.spawn for the shader-based
 // billowy puff in src/vfx.js, with the legacy fallback preserved.
-export function makeSmokePuff(world, pos, scale = 1.0) {
+export function makeSmokePuff(world, pos, scale = 1.0, trail = false) {
   if (LEGACY_VFX) return _makeSmokePuffLegacy(world, pos, scale);
-  const e = vfx.spawn('smokePuff', { world, pos, args: [scale] });
+  const e = vfx.spawn('smokePuff', { world, pos, args: [scale, trail] });
   return e || _makeSmokePuffLegacy(world, pos, scale);
 }
 

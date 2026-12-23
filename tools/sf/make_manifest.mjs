@@ -44,7 +44,7 @@ const PROPS = /^sf_(streetlamp|streetlamp_cobra|traffic_signal|hydrant|bus_shelt
 // One model, several sites
 const MULTI = {
   'embarcadero_center.glb': /^embarcadero_center_\d$/, 'infinity_towers.glb': /^infinity_tower_\d$/, 'war_memorial.glb': /^war_memorial_/,
-  'embarcadero_pier_shed.glb': /^pier_\d+$/,
+  'embarcadero_pier_shed.glb': /^pier_(?!39$)\d+$/, // (Pier 39 has a model of its own)
 };
 // Style words a lot's style matches on (sf.js STYLE_OK), by the piece's family
 const STYLE = { victorian: 'victorian lowrise', brick: 'brick masonry', warehouse: 'warehouse brick', lowrise: 'lowrise', midrise: 'midrise concrete', apartment: 'apartment midrise', glassslab: 'glassslab glass', glasstower: 'glasstower glass' };

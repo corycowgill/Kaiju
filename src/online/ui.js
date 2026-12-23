@@ -201,7 +201,8 @@ export function createOnlineUI({ monsters, profile, onLoad, onLeave, i18n }) {
       const hit = (i) => pad.buttons[i]?.pressed && !padPrev[i];
       padCool = Math.max(0, padCool - dt);
       const targets = [...dialog.querySelectorAll('button,input,select,summary')].filter(
-        (el) => el.getClientRects().length && !el.disabled,
+        // (what is folded away under CONNECTION SETTINGS cannot take the focus: the cursor never got past it)
+        (el) => el.getClientRects().length && !el.disabled && (el.tagName === 'SUMMARY' || !el.closest('details:not([open])')),
       );
       const focused = document.activeElement,
         index = Math.max(0, targets.indexOf(focused));

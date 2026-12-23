@@ -146,7 +146,8 @@ let _writes = true;
 
 function _withTimeout(p, ms, what) {
   let t;
-  return Promise.race([p, new Promise((_, rej) => { t = setTimeout(() => rej(new Error(`${what} timed out`)), ms); })])
+  // (a page held up building a city hears of the timer and of the answer in the same breath: the answer gets a moment more)
+  return Promise.race([p, new Promise((_, rej) => { t = setTimeout(() => { t = setTimeout(() => rej(new Error(`${what} timed out`)), 300); }, ms); })])
     .finally(() => clearTimeout(t));
 }
 
@@ -163,6 +164,24 @@ function _limiter(max) {
 }
 const _fetchSlot = _limiter(MAX_FETCHES);
 const _parseSlot = _limiter(MAX_PARSES);
+// A file goes to the store the moment it is here (put() takes its copy at once: held back, a sound's bytes are gone, the
+// decoder takes them). How long that takes says little on a first visit: a city is hundreds of files at once behind a
+// page busy building it. One of them over its eight seconds ended caching for the visit, and the rest of the city was
+// fetched anew the next time. Only a store that has gone quiet altogether is given up.
+const WRITE_WAIT_MS = 45000, WRITES_MAX = isMobile ? 60 : 3000;
+let _writing = 0, _wroteAt = 0;
+function _store(key, value) {
+  if (_writing >= WRITES_MAX) return; // (left for the next visit)
+  const t0 = performance.now(), fail = (e) => {
+    _writing--;
+    if (!_writes || (/timed out/.test(e.message || '') && _wroteAt > t0 + 5000)) return;
+    console.warn('[AssetCache] Failed to store:', key, e.message || e.name, '- disabling cache writes');
+    _writes = false;
+  };
+  _writing++;
+  try { _withTimeout(_idbPut(STORE_NAME, key, value), WRITE_WAIT_MS, 'IDB put').then(() => { _writing--; _wroteAt = performance.now(); }, fail); }
+  catch (e) { fail(e); } // transaction() threw synchronously (closed DB)
+}
 /** Run fn (e.g. a GLTFLoader.parse) inside the global parse-concurrency limit. */
 export function withParseSlot(fn) { return _parseSlot(fn); }
 
@@ -255,16 +274,9 @@ export async function cachedFetch(url, opts = {}) {
   const buf = await _fetchSlot(() => _networkFetch(netURL));
 
   // Store in background (don't block the return). On iOS Safari the quota is
-  // limited and puts can fail or abort; any failure just stops cache writes.
+  // limited and puts can fail or abort; a failure just stops cache writes (_store).
   if (_writes && _db) {
-    try {
-      _withTimeout(_idbPut(STORE_NAME, key, { tag, buf }), IDB_TIMEOUT_MS * 2, 'IDB put').catch((e) => {
-        console.warn('[AssetCache] Failed to store:', key, e.message || e.name, '- disabling cache writes');
-        _writes = false;
-      });
-    } catch (e) {
-      _writes = false; // transaction() threw synchronously (closed DB)
-    }
+    _store(key, { tag, buf });
   }
 
   return buf;

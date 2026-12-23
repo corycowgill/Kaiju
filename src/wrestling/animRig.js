@@ -30,9 +30,10 @@ import * as THREE from 'three';
  *  - Tridon: a real tail chain Tail -> Tail06 under Hips; no wings (the
  *    clavicles stay still); the centre head is on Head and the side heads
  *    hang on their own neck chains (NeckL.. / NeckR.. under Spine).
- *  - Mechra: a real tail chain Tail -> Tail02 -> Tail03 from the pelvis. */
+ *  - Mechra: a real tail chain Tail -> Tail02 -> Tail03 from the pelvis.
+ *  - dig: how much of the back goes into the mat when it lies on it (share of the skin; Gorrak's coat of spikes, not its body, would rest there). */
 const QUIRKS = {
-  godzilla: { headOnNeck: true, tailBone: '', wings: 0.3, tailLen: 6, name: 'Gorrak' },
+  godzilla: { headOnNeck: true, tailBone: '', dig: 0.14, wings: 0.3, tailLen: 6, name: 'Gorrak' },
   ghidorah: { headOnNeck: false, tailBone: 'Tail', wings: 0, clav: 0.25, tailLen: 27, name: 'Tridon' },
   mecha:    { headOnNeck: false, tailBone: 'Tail', wings: 0.4, tailLen: 33, name: 'Mechra' },
 };
@@ -84,8 +85,11 @@ export function buildRig(key, rest) {
     // ---- arm: Arm -> ForeArm -> Hand ----
     const A = chain(rest, side + 'Arm', side + 'ForeArm', side + 'Hand');
     const u0 = rest.wp[A.b].clone().sub(rest.wp[A.a]), f0 = rest.wp[A.c].clone().sub(rest.wp[A.b]);
-    const n0 = new THREE.Vector3().crossVectors(u0, f0);
-    if (n0.length() < 0.05 * u0.length() * f0.length()) n0.set(0, 0, sign);   // straight at bind: hinge about a fixed axis
+    // The elbow's hinge: the arm folds forward, whatever little bend it has as it stands in the bind pose. (That bend
+    // was read as the hinge: a quarter turn off on five of the nine, and on Ferrumaw half a turn, so his upper arms
+    // were wrung about their length in every pose made here and the skin at the shoulder stood out in panels.)
+    const n0 = new THREE.Vector3().crossVectors(u0, _Z);
+    if (n0.length() < 0.05 * u0.length()) n0.set(0, -sign, 0);   // (an arm straight out ahead)
     R.arm[s] = { sign, iSh: I[side + 'Shoulder'], iUp: A.a, iLo: A.b, iEnd: A.c, l1: u0.length(), l2: f0.length(), len: u0.length() + f0.length(),
       qU0inv: frameQuat(new THREE.Quaternion(), u0, n0).invert(), qF0inv: frameQuat(new THREE.Quaternion(), f0, n0).invert() };
     // ---- leg: UpLeg -> Leg -> Foot ----
@@ -109,6 +113,9 @@ export function buildRig(key, rest) {
       qU0inv: frameQuat(new THREE.Quaternion(), lu0, ln0).invert(), qF0inv: frameQuat(new THREE.Quaternion(), lf0, ln0).invert() };
   }
   for (let s = 0; s < 2; s++) { const G = R.leg[1], t = rest.wp[G.iToe]; R.leg[s].toe = Math.hypot(t.x - G.ankle0.x, t.z - G.ankle0.z) + 1.2; }
+  // the bones that hang on the tail bone, parents first
+  R.tailRest = [];
+  if (R.iTail >= 0) for (let i = 0; i < n; i++) if (rest.parent[i] === R.iTail || R.tailRest.includes(rest.parent[i])) R.tailRest.push(i);
   R.armLen = (R.arm[0].len + R.arm[1].len) / 2;
   R.legLen = R.leg[1].len;
   R.shoulderY = rest.wp[R.arm[0].iUp].y;
@@ -311,6 +318,9 @@ export function solvePose(R, P, outQ, outHip, outScale) {
   }
   if (R.iTail >= 0 && !R.leg[0].kneeOnly && !R.leg[1].kneeOnly) {
     const i = R.iTail; refresh(i); setLocal(i, P.tlp, P.tly, P.tlr);
+    // ...and the rest of the chain with it. (Only the first joint turned, and the others were turned back to where the hips
+    // had them: lying down, with the tail swung to the side, Mechra's went on straight down through the mat for 22 u)
+    for (const j of R.tailRest) { refresh(j); D[j].copy(D[par[j]]); }
   }
   if (outQ) {
     for (let i = 0; i < R.n; i++) {

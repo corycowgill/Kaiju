@@ -475,10 +475,22 @@ function _makeLed(T) {
     cx.save();
     cx.beginPath(); cx.rect(0, 261, 448, 54); cx.clip();
     cx.font = FONT(40); cx.textAlign = 'left';
-    if (!S.tickW) S.tickW = Math.max(200, cx.measureText(S.ticker).width || 900);
-    const off = (t * 70) % S.tickW;
+    // (every board on the stands shows this one strip, side by side: a line fills the strip a whole number of times, so it runs
+    //  on from board to board, where a longer text was cut in the middle of a word at each. One line after the other, 5 s each)
+    const at = t / 5;
+    if (S.tickW !== 1 + Math.floor(at)) {   // (measured again for each line: the board's own font may come late)
+      S.tickW = 1 + Math.floor(at); S.lines = [];
+      const add = (s) => {
+        const words = s.split(/\s+/), w = cx.measureText(s + '  ★  ').width || 300;
+        if (w > 640 && words.length > 1) { const h = Math.ceil(words.length / 2); add(words.slice(0, h).join(' ')); add(words.slice(h).join(' ')); return; }
+        const n = Math.max(1, Math.round(448 / w)); S.lines.push({ s: s + '  ★  ', step: 448 / n, k: 448 / n / w });
+      };
+      for (const s of S.ticker.split('★')) if (s.trim()) add(s.trim());
+    }
+    const L = S.lines[Math.floor(at) % S.lines.length], into = (at % 1) * 5, roll = into < 0.3 ? 1 - into / 0.3 : into > 4.7 ? -(into - 4.7) / 0.3 : 0;
     cx.fillStyle = fl > 0.3 ? '#fff' : '#ffe9b8';
-    for (let x = -off; x < 448; x += S.tickW) cx.fillText(S.ticker, x, 290);
+    for (let x = -((t * 60) % L.step); x < 448; x += L.step) { cx.setTransform(L.k, 0, 0, 1, x, 290 + roll * 56); cx.fillText(L.s, 0, 0); }
+    cx.setTransform(1, 0, 0, 1, 0, 0);
     cx.restore();
     // dead panel
     cx.fillStyle = '#020304'; cx.fillRect(448, 256, 64, 64);
@@ -536,8 +548,9 @@ function _getAssets(tier) {
   const dot = _canvas(32, 32);
   {
     const cx = dot.getContext('2d'), g = cx.createRadialGradient(16, 16, 0, 16, 16, 16);
-    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.25, 'rgba(255,255,255,0.6)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.14, 'rgba(255,255,255,0.7)'); g.addColorStop(0.4, 'rgba(255,255,255,0.1)'); g.addColorStop(1, 'rgba(255,255,255,0)');
     cx.fillStyle = g; cx.fillRect(0, 0, 32, 32);
+    cx.fillStyle = 'rgba(255,255,255,0.35)'; cx.fillRect(4, 15.5, 24, 1); cx.fillRect(15.5, 4, 1, 24);   // (a glint: a wide soft dot bloomed into a white ball)
   }
   const A = {
     tier, title: SITE.title, flag: SITE.flag, T, atlas, atlasE, matTex, led,
@@ -546,7 +559,7 @@ function _getAssets(tier) {
     mMat: std({ map: matTex, roughness: 0.92, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
     mScreen: std({ map: led.tex, emissiveMap: led.tex, emissive: 0xffffff, emissiveIntensity: 1.25, roughness: 0.5 }),
     mBeam: _beamMaterial(),
-    mFlash: new THREE.PointsMaterial({ size: 2.2, sizeAttenuation: true, map: new THREE.CanvasTexture(dot), color: new THREE.Color(3.2, 3.2, 3.6), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }),
+    mFlash: new THREE.PointsMaterial({ size: 1.7, sizeAttenuation: true, map: new THREE.CanvasTexture(dot), color: new THREE.Color(1.5, 1.5, 1.7), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }),
     mRope: _ropeMaterial(), mPool: _poolMaterial(T),
     crowdU: festCrowdUniforms(),
   };
@@ -710,9 +723,11 @@ function _beamMaterial() {
       varying vec3 vC, vN, vV;
       varying float vL;
       void main() {
-        float d = length(vV);
-        float f = abs(dot(normalize(vN), vV / d));
-        float a = f * f * f * pow(1.0 - vL, 1.3) * smoothstep(0.0, 0.06, vL) * smoothstep(14.0, 70.0, d);
+        float d = max(length(vV), 1e-3);
+        float f = min(abs(dot(vN, vV)) / (d * max(length(vN), 1e-4)), 1.0);
+        // (vL runs a little past 1 at a smoothed edge: the root of less than nothing is not a number, and one of those
+        //  in the glow pass blacked out the whole match)
+        float a = f * f * f * pow(max(1.0 - vL, 0.0), 1.3) * smoothstep(0.0, 0.06, vL) * smoothstep(14.0, 70.0, d);
         gl_FragColor = vec4(vC * a, 1.0);
       }`,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
@@ -1311,8 +1326,8 @@ export function buildArena(scene, world, o) {
     if (people) {
       const pts = new Float32Array(count * 2), by = new Float32Array(count), yaw = new Float32Array(count), sc = new Float32Array(count);
       const motion = new THREE.InstancedBufferAttribute(new Float32Array(count * 3), 3);
-      // (a spectator of the old kind stood 1.25 u at scale 1: the people are sized to stand as tall, a little over)
-      const fit = 1.38 / festivalPersonHeight();
+      // (a spectator of the old kind stood 1.25 u at scale 1: the people are sized to stand as tall)
+      const fit = 1.2 / festivalPersonHeight();
       for (let i = 0; i < count; i++) {
         pts[i * 2] = seats[i * 4]; pts[i * 2 + 1] = seats[i * 4 + 1]; by[i] = seats[i * 4 + 2];
         yaw[i] = Math.atan2(cx - pts[i * 2], cz - pts[i * 2 + 1]) + (Math.random() - 0.5) * 0.5;

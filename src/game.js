@@ -1,11 +1,12 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.30.23', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.30.26', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
 import { firstPersonEnvironment, lightFirstPerson, followSoldierShadow, applyEnvironmentStrength, soldierSunExposure } from './firstPersonLighting.js';
 import { resolveStructureContact, obbTouch, obbPush } from './buildingCollision.js';
 import { StructureRayQuery, cameraFollowAlpha } from './structureRayQuery.js';
+import { createChaseCamera } from './chaseCamera.js';
 window.__dbg && window.__dbg('DBG · three imported OK');
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -17,14 +18,15 @@ import { MONSTERS, buildKaiju, renderMonsterPreviews } from './monsters.js';
 import { loadKaijuModel } from './kaijuLoader.js';
 import { KaijuDuelRival, duelHealth, findDuelSpawns } from './kaijuDuel.js';
 import { KaijuWrestling } from './kaijuWrestling.js';
-import { stInnerView, Building, buildCity, spawnCars, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, releaseLevels, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, rubbleTapeSets, markRubbleDirty } from './city.js';
+import { stInnerView, Building, buildCity, spawnCars, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, releaseLevels, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, forEachPieceNear, rubbleTapeSets, markRubbleDirty } from './city.js';
 import { createKaijuCam } from './kaijuCam/kaijuCam.js';
 import { createFpArms } from './firstPerson.js';
 import { Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought, BOSS_GLOW_COLOR, loadEnemyTemplates, cullMilitary, wakeUnit } from './enemies.js';
 import { createFlight, pickFlingYaw } from './flungWreck.js';
-import { createGrabThrow } from './grabThrow.js';
+import { createGrabThrow, GRAB } from './grabThrow.js';
 import { nearestRubbleHeap } from './rubbleHeap.js';
-import { prepareMilitaryNavigation } from './militaryMotion.js';
+import { prepareMilitaryNavigation, roofAt, updateStreetFlow } from './militaryMotion.js';
+import { updateContactShadows, stageContactShadow } from './contactShadow.js';
 import * as legacyEffects from './effects.js';
 import {
   Effect, finishEffect, makeExplosion, makeSparks, makeShockwave,
@@ -42,10 +44,10 @@ import { batchCars, batchMovers, resetMoverBatches } from './carBatch.js';
 import { cutLightCost, installFastDraw } from './renderPerf.js';
 import { createResolutionState, resolutionForFrame, stepOnlineFrame, frameSeconds } from './framePerformance.js';
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
-import { KAIJU_POWERS, spawnKaijuPower, spawnPowerAftermath, spawnPowerAccent, updateKaijuPowers, resetKaijuPowers, stagePowerDecals, ensurePowerArt } from './kaijuPowers.js';
+import { KAIJU_POWERS, spawnKaijuPower, spawnPowerAftermath, spawnPowerAccent, updateKaijuPowers, resetKaijuPowers, liveKaijuPowers, stagePowerDecals, ensurePowerArt } from './kaijuPowers.js';
 import { releasePowerPart, warmPowerPool } from './powerVfx.js';
 import { bindWater, wadeSpeedMult, wadeSink, updateWading, footfall as waterFootfall, impact as waterImpact, boatSunk, waterDepth } from './waterPlay.js';
-import vfx, { listBuilders, resetPooledLights, flipbookWarmMeshes, effectTextures, flipbooksReady, emitParticles as _vfxEmit, tickParticles as _vfxTick, resetParticles, setParticleRecorder } from './vfx.js';
+import vfx, { listBuilders, resetPooledLights, flipbookWarmMeshes, effectTextures, flipbooksReady, emitParticles as _vfxEmit, tickParticles as _vfxTick, resetParticles, setParticleRecorder, warnMark, landingMark, landingClock, landingDone, shellCore } from './vfx.js';
 import { emitGrit, tickGrit, resetGrit, setGritRecorder } from './grit.js';
 import { createLocalMatch } from './localMultiplayer.js';
 import { createOnlineUI } from './online/ui.js';
@@ -67,7 +69,7 @@ import { createControls, keyLabel, TOUCH_SCALE } from './controls.js';
 import { createControlsUI, renderDeviceCard, renderMenuPanel } from './controlsUI.js';
 import { createSettings } from './settings.js';
 import { createSettingsUI } from './settingsUI.js';
-import { createHavocChallenges } from './havocChallenges.js';
+import { createHavocChallenges, CHALLENGE_NAMES } from './havocChallenges.js';
 import { wavePlan, placeGroup, pickAxis, AIR_KINDS } from './waveDirector.js';
 import { VARIANT_CLASSES } from './enemyVariants.js';
 import { createHavocMeta, PERKS, FINAL_WAVE, threatStage, stageStarts, eliteCount, dnaForRun, HAVOC_LEVELS, havocLevel } from './havocRun.js';
@@ -76,10 +78,13 @@ import { createHavocChallengeMode, missionClock } from './havocChallengeMode.js'
 import { prebakeAnims } from './wrestling/anims.js';
 import { COMBO, createCombo, createHitStopBudget, createHitReact, attackKind, targetClass, impactMaterial, isArmored } from './meleeCombo.js';
 import { prebakeMeleeClips, playMeleeSwing, applyHitTilt } from './meleeAnims.js';
+import { prebakeActs, playAct, breathMouth, aimHead, twistSpine, unpose, sweepTurn, diesOnItsFace, LEAP, DASH, SWEEP } from './kaijuActs.js';
 import { createScorePops } from './hitFeedback.js';
 import { createBashes } from './buildingBash.js';
 import { matchVoiceIds } from './wrestling/commentary.js';
 import { isQuietPlace } from './quietPlaces.js';
+import { placeTitle } from './placeNames.js';
+import { lightShaftMaterial } from './lightShaft.js';
 import { DC_LOOK } from './levels/dcLook.js';
 import { NYC_LOOK } from './levels/nycLook.js';
 import { SEATTLE_LOOK } from './levels/seattleLook.js';
@@ -209,6 +214,7 @@ document.querySelectorAll('#quality-picker a, #quality-picker-pause a').forEach(
   const pick = (e) => {
     e.preventDefault();
     const tier = a.getAttribute('href').replace('?q=', '');
+    if (tier === QUALITY) return; // (the one it runs at: pressing it in the pause sheet threw the run away for nothing, unasked)
     // In the pause sheet the run would be thrown away by the reload: the first press only warns
     // (the sheet's hint line says what will happen), a second press of the same tier within 4 s goes
     if (a.closest('#quality-picker-pause') && state.kaiju && !state.gameOver && tier !== QUALITY) {
@@ -221,7 +227,7 @@ document.querySelectorAll('#quality-picker a, #quality-picker-pause a').forEach(
         return;
       }
     }
-    setQualityAndReload(tier);
+    _reloadAt(tier);
   };
   a.addEventListener('click', pick);
   a.addEventListener('touchend', pick);
@@ -439,7 +445,7 @@ renderer.domElement.addEventListener('webglcontextlost', (e) => {
   if (losses > 2) { toast('GRAPHICS CRASHED · TRY GRAPHICS: LOW', 'bad'); return; }
   const next = isMobile ? (Q_HIGH ? 'med' : 'low') : QUALITY;
   toast(isMobile ? `OUT OF GRAPHICS MEMORY · RELOADING ON ${next.toUpperCase()}` : 'GRAPHICS RESET · RELOADING', 'bad');
-  setTimeout(() => setQualityAndReload(next), 1800);
+  setTimeout(() => _reloadAt(next), 1800);
 });
 
 const scene = new THREE.Scene();
@@ -627,6 +633,13 @@ if (RP.post) {
   // Composer supplies drawing-buffer dimensions. Keep bloom at its existing
   // CSS-sized budget here, rather than allocating a full-sized target first
   // and immediately resizing it again in fitRenderer().
+  // A pixel that is not a number (an effect's bad edge, a model's bad corner) is spread by the blur over the whole picture:
+  // black. None of them goes into it
+  {
+    const m = bloomPass.materialHighPassFilter, a = 'vec4 texel = texture2D( tDiffuse, vUv );';
+    if (m && m.fragmentShader.includes(a)) { m.fragmentShader = m.fragmentShader.replace(a, a + '\n\t\t\tif ( ! ( dot( abs( texel ), vec4( 1.0 ) ) < 1e6 ) ) texel = vec4( 0.0 );'); m.needsUpdate = true; }
+    else console.warn('[bloom] its threshold shader has changed: no guard');
+  }
   const resizeBloom=bloomPass.setSize.bind(bloomPass);
   bloomPass.setSize=(w,h)=>resizeBloom(w/_curPR*RP.bloomScale,h/_curPR*RP.bloomScale);
   composer.addPass(bloomPass);
@@ -651,7 +664,7 @@ if (RP.post) {
       // frame muddy and noisy and smeared thin geometry with colour fringes.
       vignette: { value: Q_HIGH ? 0.35 : 0.28 },
       grain:    { value: Q_HIGH ? 0.018 : 0.012 },
-      ca:       { value: Q_HIGH ? 0.0010 : 0.0006 },
+      ca:       { value: Q_HIGH ? 0.0005 : 0.0003 }, // (at 0.001 every road marking and wire had a red and a green edge)
       // Sun screen position is fed each frame from a world-space sun dir.
       sunPos:   { value: new THREE.Vector2(0.85, 0.62) },
       // God-ray strength + sample density. HIGH does 12 samples; MED 6.
@@ -692,8 +705,11 @@ if (RP.post) {
         uniform float gradeMix;
         uniform vec3 shadowTint, highTint;
         varying vec2 vUv;
+        // (no sine: at a screen's coordinates its precision ran out, and the grain was a weave)
         float hash(vec2 p, float t) {
-          return fract(sin(dot(p, vec2(127.1, 311.7)) + t * 27.13) * 43758.5453);
+          vec3 q = fract(vec3(p.xyx) * 0.1031 + fract(t * 0.713) * 7.31);
+          q += dot(q, q.yzx + 33.33);
+          return fract((q.x + q.y) * q.z);
         }
         // Synthwave-dusk grade: lift shadows toward magenta, warm
         // highlights toward gold, slight contrast push.
@@ -733,7 +749,7 @@ if (RP.post) {
           // Film grain
           #ifdef USE_GRAIN
           float n = hash(gl_FragCoord.xy, time) - 0.5;
-          col += n * grain;
+          col += n * grain * (0.12 + 1.1 * sqrt(max(dot(col, vec3(0.3333)), 0.0))); // (film's: least in the shadows, which it used to cover)
           #endif
 
           gl_FragColor = vec4(col, 1.0);
@@ -884,14 +900,32 @@ const skyMat = new THREE.ShaderMaterial({
       // Cheap nebula tint -- single sin wave instead of fbm
       col += nebula * vec3(0.12, 0.04, 0.22) * sin(d.x * 3.0 + d.z * 2.5 + time * 0.05) * smoothstep(0.1, 0.6, h) * 0.5;
       // Stars
-      vec2 p = d.xz * 1200.0;
-      float s = hash(floor(p));
-      if (h > 0.18 && s > 0.9965) col += nebula * vec3(0.9, 0.95, 1.0) * (s - 0.9965) * 280.0;
+      // (as look.js draws them: a point a pixel or two wide somewhere in its cell, none where the dusk is still bright.
+      // Whole cells were lit: it rained white dashes over a pink sky)
+      if (h > 0.2) {
+        vec2 g = d.xz / (h + 0.5) * 150.0, c = floor(g), o = vec2(hash(c + 3.1), hash(c + 9.7)) * 0.7 + 0.15;
+        float s = hash(c), b = hash(c + 21.3);
+        vec2 gx = dFdx(g), gy = dFdy(g), e = fract(g) - o; float dt = gx.x * gy.y - gx.y * gy.x;
+        vec2 q = vec2(e.x * gy.y - e.y * gy.x, e.y * gx.x - e.x * gx.y) / (abs(dt) < 1e-7 ? 1e-7 : dt);
+        float dot1 = 1.0 - smoothstep(0.35 + 0.5 * b, 0.95 + 0.7 * b, length(q));
+        col += nebula * mix(vec3(1.0, 0.86, 0.7), vec3(0.74, 0.84, 1.0), b) * (step(0.95, s) * dot1 * (0.08 + 0.9 * b * b * b * b) * 1.4 * smoothstep(0.34, 0.8, h));
+      }
       // Moon halo
       vec3 moonDir = normalize(vec3(0.4, 0.6, -0.5));
       float md = dot(d, moonDir);
-      col += nebula * vec3(1.0, 0.95, 0.82) * smoothstep(0.997, 1.0, md);
-      col += nebula * vec3(0.6, 0.5, 0.45) * smoothstep(0.985, 0.998, md) * 0.4;
+      if (nebula > 0.0 && md > 0.9) {
+        // (a disc with its seas and a thin glow round it: it was a white blur)
+        vec3 mu = normalize(cross(vec3(0.0, 1.0, 0.0), moonDir)), mv = cross(moonDir, mu);
+        vec2 m = vec2(dot(d, mu), dot(d, mv)) / 0.036; float r = length(m), px = fwidth(r);
+        vec2 q = m * 2.1 + 7.0, qi = floor(q), qf = fract(q); qf = qf * qf * (3.0 - 2.0 * qf);
+        float sea = mix(mix(hash(qi), hash(qi + vec2(1.0, 0.0)), qf.x), mix(hash(qi + vec2(0.0, 1.0)), hash(qi + vec2(1.0, 1.0)), qf.x), qf.y);
+        q = m * 5.3 + 3.0; qi = floor(q); qf = fract(q); qf = qf * qf * (3.0 - 2.0 * qf);
+        sea = sea * 0.7 + 0.3 * mix(mix(hash(qi), hash(qi + vec2(1.0, 0.0)), qf.x), mix(hash(qi + vec2(0.0, 1.0)), hash(qi + vec2(1.0, 1.0)), qf.x), qf.y);
+        vec3 face = vec3(1.0, 0.95, 0.84) * mix(0.62, 1.12, smoothstep(0.32, 0.62, sea)) * (0.86 + 0.14 * sqrt(max(0.0, 1.0 - r * r)));
+        col = mix(col, face, nebula * (1.0 - smoothstep(1.0 - px, 1.0 + px, r)));
+        col += nebula * vec3(0.55, 0.46, 0.5) * (0.34 * exp(-max(0.0, r - 1.0) * 1.5) + 0.12 * exp(-max(0.0, r - 1.0) * 0.4)) * step(1.0, r);
+      }
+      col = max(col, nebula * vec3(0.016, 0.013, 0.055)); // (never quite black overhead)
       // Off-screen sun rim
       float sd = max(0.0, dot(d, sunDir));
       col += sunRim * pow(sd, 16.0) * 0.6;
@@ -973,7 +1007,7 @@ if (Q_HIGH) _captureEnv();
 // Enemy fire is drawn as a tracer: a bright stretched core with a glowing streak behind it,
 // pointed along its flight (it was a 0.35 u sphere: a dot at any distance). One shared core
 // and one shared streak geometry; per weapon a core colour, a streak colour and the lengths.
-const SHARED_SHELL_GEOM = new THREE.SphereGeometry(0.35, 8, 6);
+const SHELL_CORE = shellCore(), SHARED_SHELL_GEOM = SHELL_CORE.geometry; // (radius 1)
 // (two crossed quads, 1 u wide, running from z = 0 back to z = -1; v = 0 at the head)
 const SHARED_TRAIL_GEOM = (() => {
   const g = new THREE.BufferGeometry();
@@ -991,7 +1025,8 @@ markShared(SHARED_SHELL_GEOM, SHARED_TRAIL_GEOM);
 const TRAIL_TEX = (() => {
   const W = 16, H = 64, d = new Uint8Array(W * H * 4);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const across = 1 - Math.abs((x + .5) / W * 2 - 1), along = 1 - (y + .5) / H;
+    // (its head is round, inside the core: it began with a straight edge across the sky)
+    const v = (y + .5) / H, round = Math.sqrt(1 - Math.pow(Math.max(0, 1 - v / .13), 2)), across = Math.max(0, 1 - Math.abs((x + .5) / W * 2 - 1) / round), along = (1 - v) * Math.min(1, .25 + v / .1);
     const a = Math.pow(across, 1.6) * Math.pow(along, 1.4) * 255, k = (y * W + x) * 4;
     d[k] = d[k + 1] = d[k + 2] = a; d[k + 3] = 255;
   }
@@ -1003,16 +1038,16 @@ const _trailMat = (color) => new THREE.MeshBasicMaterial({ color, map: TRAIL_TEX
 // size: core radius; len: how far the core is stretched along its flight; trail / wide: the
 // streak's length and width (u); smoke: seconds between smoke puffs left behind (rockets)
 const SHELL_PROFILES = {
-  tank:   { speed: 80,  damage: 9,  size: 0.42, len: 4.5, trail: 15, wide: 1.5, mat: new THREE.MeshBasicMaterial({ color: 0xffc070 }), glow: _trailMat(0xff8a30) },
-  heli:   { speed: 90,  damage: 6,  size: 0.26, len: 5.0, trail: 11, wide: 0.9, mat: new THREE.MeshBasicMaterial({ color: 0xfff0b0 }), glow: _trailMat(0xffc850) },
-  mech:   { speed: 70,  damage: 20, size: 0.50, len: 3.6, trail: 13, wide: 1.9, smoke: .07, mat: new THREE.MeshBasicMaterial({ color: 0xffa060 }), glow: _trailMat(0xff6a28) },
-  jet:    { speed: 110, damage: 7,  size: 0.30, len: 5.5, trail: 14, wide: 1.1, mat: new THREE.MeshBasicMaterial({ color: 0xff9070 }), glow: _trailMat(0xff4a2a) }, // was 11 @ 0.4 s strafe cadence
-  rifle:  { speed: 140, damage: 2,  size: 0.13, len: 6.0, trail: 7,  wide: 0.45, mat: new THREE.MeshBasicMaterial({ color: 0xfff4d8 }), glow: _trailMat(0xffd890) },
-  boss:   { speed: 75,  damage: 14, size: 0.95, len: 2.6, trail: 18, wide: 3.2, smoke: .08, mat: new THREE.MeshBasicMaterial({ color: 0xff6050 }), glow: _trailMat(0xff2a1a) }, // was 32 / 0.55: telegraphed now, bigger + readable
+  tank:   { speed: 80,  damage: 9,  size: 0.26, len: 3.2, trail: 10, wide: 0.9, mat: new THREE.MeshBasicMaterial({ color: 0xffc070 }), glow: _trailMat(0xff8a30) },
+  heli:   { speed: 90,  damage: 6,  size: 0.17, len: 3.6, trail: 8,  wide: 0.6, mat: new THREE.MeshBasicMaterial({ color: 0xfff0b0 }), glow: _trailMat(0xffc850) },
+  mech:   { speed: 70,  damage: 20, size: 0.34, len: 2.8, trail: 10, wide: 1.25, smoke: .07, mat: new THREE.MeshBasicMaterial({ color: 0xffa060 }), glow: _trailMat(0xff6a28) },
+  jet:    { speed: 110, damage: 7,  size: 0.20, len: 4.0, trail: 10, wide: 0.7, mat: new THREE.MeshBasicMaterial({ color: 0xff9070 }), glow: _trailMat(0xff4a2a) }, // was 11 @ 0.4 s strafe cadence
+  rifle:  { speed: 140, damage: 2,  size: 0.07, len: 3.6, trail: 5,  wide: 0.24, mat: new THREE.MeshBasicMaterial({ color: 0xfff4d8 }), glow: _trailMat(0xffd890) },
+  boss:   { speed: 75,  damage: 14, size: 0.62, len: 2.2, trail: 13, wide: 2.0, smoke: .08, mat: new THREE.MeshBasicMaterial({ color: 0xff6050 }), glow: _trailMat(0xff2a1a) }, // was 32 / 0.55: telegraphed now, bigger + readable
   // a helicopter's rocket (later waves): slower than its gun, hits like two tank shells
-  rocket: { speed: 62,  damage: 13, size: 0.40, len: 3.4, trail: 12, wide: 1.6, smoke: .06, mat: new THREE.MeshBasicMaterial({ color: 0xffb070 }), glow: _trailMat(0xff7030) },
+  rocket: { speed: 62,  damage: 13, size: 0.24, len: 2.4, trail: 8,  wide: 0.95, smoke: .06, mat: new THREE.MeshBasicMaterial({ color: 0xffb070 }), glow: _trailMat(0xff7030) },
   // artillery (its own ballistic loop, state.artyShells): drawn the same way
-  arty:   { speed: 0,   damage: 25, size: 0.55, len: 3.0, trail: 16, wide: 2.2, smoke: .1, mat: new THREE.MeshBasicMaterial({ color: 0xffb060 }), glow: _trailMat(0xff7a2a) },
+  arty:   { speed: 0,   damage: 25, size: 0.36, len: 2.4, trail: 11, wide: 1.35, smoke: .1, mat: new THREE.MeshBasicMaterial({ color: 0xffb060 }), glow: _trailMat(0xff7a2a) },
 };
 // Push the colours into HDR (>1) so they cross the bloom threshold and read as glowing tracers
 for (const p of Object.values(SHELL_PROFILES)) { p.mat.color.multiplyScalar(2.6); p.glow.color.multiplyScalar(1.9); }
@@ -1033,9 +1068,9 @@ let _tracerCores = null, _tracerTrails = null;
 const _trM = new THREE.Matrix4(), _trS = new THREE.Vector3(), _trT = new THREE.Matrix4();
 function _makeTracers() {
   if (!_tracerCores) {
-    _tracerCores = new THREE.InstancedMesh(SHARED_SHELL_GEOM, new THREE.MeshBasicMaterial({ color: 0xffffff }), TRACER_MAX);
+    _tracerCores = new THREE.InstancedMesh(SHARED_SHELL_GEOM, SHELL_CORE.material, TRACER_MAX);
     _tracerTrails = new THREE.InstancedMesh(SHARED_TRAIL_GEOM, _trailMat(0xffffff), TRACER_MAX);
-    _tracerTrails.renderOrder = 3;
+    _tracerTrails.renderOrder = 3; _tracerCores.renderOrder = 4;
     for (const im of [_tracerCores, _tracerTrails]) {
       im.userData.vfxPool = true; // (kept across restarts: _teardownScene must not free their buffers)
       im.frustumCulled = false; im.castShadow = im.receiveShadow = false;
@@ -1061,11 +1096,15 @@ function _flushTracers() {
       const g = s.mesh, p = g.userData.profile;
       if (!p) continue;
       g.updateMatrix();
-      const c = p.size / 0.35;
+      // (never thicker than 3 % of its distance: a boss's shell passing the lens was a disc as big as a car)
+      const c = Math.min(p.size, 0.016 * g.position.distanceTo(camera.position)), wide = p.wide * c / p.size;
+      // (no longer than it has flown: the streak of a shell just fired ran back through the gun and out behind it)
+      if (s._x0 === undefined) { s._x0 = g.position.x; s._y0 = g.position.y; s._z0 = g.position.z; }
+      const trail = Math.min(p.trail, 0.05 + Math.hypot(g.position.x - s._x0, g.position.y - s._y0, g.position.z - s._z0));
       _tracerCores.setMatrixAt(k, _trM.copy(g.matrix).scale(_trS.set(c, c, c * p.len)));
       _tracerCores.setColorAt(k, p.mat.color);
-      _trT.makeTranslation(0, 0, p.size * p.len * .6);
-      _tracerTrails.setMatrixAt(k, _trM.copy(g.matrix).multiply(_trT).scale(_trS.set(p.wide, p.wide, p.trail)));
+      _trT.makeTranslation(0, 0, c * p.len * .75);
+      _tracerTrails.setMatrixAt(k, _trM.copy(g.matrix).multiply(_trT).scale(_trS.set(wide, wide, trail)));
       _tracerTrails.setColorAt(k, p.glow.color);
       k++;
     }
@@ -1139,20 +1178,8 @@ function hurtKaiju(amount) {
 // Boss ground-pound warning: a red disc that grows to the blast radius over
 // `delay` seconds (pulsing faster near the end) plus a bright rim ring,
 // so the player can read where the slam lands and step out in time.
-const _G_TELE_DISC = new THREE.CircleGeometry(1, 48).rotateX(-Math.PI / 2);
-const _G_TELE_RING = new THREE.RingGeometry(0.94, 1.0, 64).rotateX(-Math.PI / 2);
-markShared(_G_TELE_DISC, _G_TELE_RING);
 function _spawnBossTelegraph(pos, radius, delay) {
-  const g = new THREE.Group();
-  g.position.set(pos.x, 0.2, pos.z);
-  const discMat = new THREE.MeshBasicMaterial({ color: 0xff2020, transparent: true, opacity: 0.0,
-    depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -8 });
-  const ringMat = new THREE.MeshBasicMaterial({ color: 0xff5040, transparent: true, opacity: 0.9,
-    depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -8 });
-  const disc = new THREE.Mesh(_G_TELE_DISC, discMat);
-  const ring = new THREE.Mesh(_G_TELE_RING, ringMat);
-  ring.scale.setScalar(radius);
-  g.add(disc, ring);
+  const g = warnMark(pos.x, pos.z, radius, 0xff3a2c, true); // (over rubble too: see warnMark)
   scene.add(g);
   let t = 0;
   return {
@@ -1160,18 +1187,15 @@ function _spawnBossTelegraph(pos, radius, delay) {
     tick(dt) {
       t += dt;
       const k = Math.min(1, t / delay);
-      disc.scale.setScalar(Math.max(0.01, radius * k));
       const pulse = 0.5 + 0.5 * Math.sin(t * (8 + 14 * k));
-      discMat.opacity = 0.12 + 0.22 * k * pulse;
-      ringMat.opacity = 0.55 + 0.45 * pulse;
+      g.warn.uT.value = k; g.warn.opacity.value = 0.6 + 0.4 * pulse;
       if (t >= delay) this.cancel();
     },
     cancel() {
       if (this.dead) return;
       this.dead = true;
       scene.remove(g);
-      discMat.dispose();
-      ringMat.dispose();
+      g.material.dispose();
     },
   };
 }
@@ -1185,7 +1209,11 @@ function _shellHitsBuilding(p) {
   // (the grid files a building under its middle: a wide one reaches 34 u beyond its own cell)
   grid.forEachNear(p.x, p.z, 34, (b) => {
     if (_shellHitB.b || b.destroyed || p.y > b.h) return;
-    if (Math.abs(p.x - b.x) < b.w / 2 && Math.abs(p.z - b.z) < b.d / 2) _shellHitB.b = b;
+    const dx = p.x - b.x, dz = p.z - b.z;
+    if (Math.abs(dx) >= b.w / 2 || Math.abs(dz) >= b.d / 2) return;
+    // (a turned one: its own walls, not the upright box round it. One shell in eight burst in clear air beside a house)
+    if (b.obb && (Math.abs(dx * b.obb.c - dz * b.obb.s) >= b.obb.hw || Math.abs(dx * b.obb.s + dz * b.obb.c) >= b.obb.hd)) return;
+    _shellHitB.b = b;
   });
   return _shellHitB.b;
 }
@@ -1213,6 +1241,18 @@ const _beamBoxHit = new THREE.Vector3();
 // whose footprint AABB the ray enters within maxDist as { b, d }, writing
 // the entry point into outPoint, or null. Boxes containing the ray origin
 // are skipped (kaiju standing in a tower's footprint).
+/** Where a ray enters a building's walls (out), or null (from inside it too). A turned one is met in its own frame: the
+ *  upright box round it is half again its size, and beams burst in the open air beside it. */
+const _lotRay = new THREE.Ray();
+function _rayLot(ray, b, out) {
+  const ob = b.obb, hw = ob ? ob.hw : b.w / 2, hd = ob ? ob.hd : b.d / 2, c = ob ? ob.c : 1, s = ob ? ob.s : 0;
+  const ox = ray.origin.x - b.x, oz = ray.origin.z - b.z, dx = ray.direction.x, dz = ray.direction.z;
+  _lotRay.origin.set(ox * c - oz * s, ray.origin.y, ox * s + oz * c); _lotRay.direction.set(dx * c - dz * s, ray.direction.y, dx * s + dz * c);
+  _beamBox.min.set(-hw, 0, -hd); _beamBox.max.set(hw, b.h, hd);
+  if (_beamBox.containsPoint(_lotRay.origin) || !_lotRay.intersectBox(_beamBox, out)) return null;
+  const x = out.x, z = out.z;
+  return out.set(b.x + x * c + z * s, out.y, b.z - x * s + z * c);
+}
 function _rayNearestGLBBuilding(ray, maxDist, outPoint) {
   const grid = world.buildingGrid;
   if (!grid) return null;
@@ -1221,10 +1261,7 @@ function _rayNearestGLBBuilding(ray, maxDist, outPoint) {
   const mz = ray.origin.z + ray.direction.z * maxDist * 0.5;
   grid.forEachNear(mx, mz, maxDist * 0.5 + 30, (b) => {
     if (b.destroyed || !b.customMesh) return;
-    _beamBox.min.set(b.x - b.w / 2, 0, b.z - b.d / 2);
-    _beamBox.max.set(b.x + b.w / 2, b.h, b.z + b.d / 2);
-    if (_beamBox.containsPoint(ray.origin)) return;
-    if (ray.intersectBox(_beamBox, _tmpV3)) {
+    if (_rayLot(ray, b, _tmpV3)) {
       const d = _tmpV3.distanceTo(ray.origin);
       if (d < maxDist && (!best || d < best.d)) { best = { b, d }; outPoint.copy(_tmpV3); }
     }
@@ -1241,11 +1278,8 @@ function _rayGLBBuildingsAll(ray, maxDist) {
   const mz = ray.origin.z + ray.direction.z * maxDist * 0.5;
   grid.forEachNear(mx, mz, maxDist * 0.5 + 30, (b) => {
     if (b.destroyed || !b.customMesh) return;
-    _beamBox.min.set(b.x - b.w / 2, 0, b.z - b.d / 2);
-    _beamBox.max.set(b.x + b.w / 2, b.h, b.z + b.d / 2);
-    if (_beamBox.containsPoint(ray.origin)) return;
     const p = new THREE.Vector3();
-    if (ray.intersectBox(_beamBox, p)) {
+    if (_rayLot(ray, b, p)) {
       const d = p.distanceTo(ray.origin);
       if (d < maxDist) out.push({ b, d, point: p });
     }
@@ -1296,15 +1330,18 @@ const world = {
   },
   spawnSparks: function (pos, n) { if (this._fxRoom()) this.effects.push(makeSparks(this, pos, n)); },
   spawnShockwave: function (pos, color, r) { this.effects.push(makeShockwave(this, pos, color, r)); },
-  spawnMuzzleFlash: function (pos, s) { if (this._fxRoom()) this.effects.push(makeMuzzleFlash(this, pos, s)); },
-  spawnSmoke: function (pos, s) { if (this._fxRoom()) this.effects.push(makeSmokePuff(this, pos, s)); },
+  spawnMuzzleFlash: function (pos, s, dir = null) { if (this._fxRoom()) this.effects.push(makeMuzzleFlash(this, pos, s, dir)); }, // (dir: the way the shot goes)
+  spawnSmoke: function (pos, s, trail = false) { if (this._fxRoom()) this.effects.push(makeSmokePuff(this, pos, s, trail)); },
   spawnHitPulse: function (pos, color) { if (this._fxRoom()) this.effects.push(makeHitPulse(this, pos, color)); },
   spawnDustBurst: function (pos, r, n = 8) { if (this._fxRoom()) this.effects.push(makeDustBurst(this, pos, r, n)); },
   // Glass glinting off a breaking facade (the shared glowing particles: one draw for all of them)
   spawnGlass: function (pos, n = 5) { vfx.emitParticles(this, pos, Math.max(1, Math.round(n * (QUALITY_PROFILE.particleMul || 1))), { speed: [2, 8], up: [-1, 5], gravity: 24, life: [0.6, 1.3], size: 0.09, color: 0xd6f0ff, hdr: 1.6 }); },
   // A burst water main's spray (city.js set pieces): the shared particles, pale and soft
-  spawnWater: function (pos, n = 10) { vfx.emitParticles(this, pos, Math.max(2, Math.round(n * (QUALITY_PROFILE.particleMul || 1))), { speed: [0.6, 2.4], up: [13, 20], gravity: 22, life: [0.8, 1.4], size: 0.24, color: 0xdff2ff, hdr: 0.9 }); },
+  spawnWater: function (pos, n = 16) { vfx.emitParticles(this, pos, Math.max(2, Math.round(n * (QUALITY_PROFILE.particleMul || 1))), { speed: [0.5, 2.6], up: [11, 20], gravity: 22, life: [0.7, 1.4], size: 0.085, color: 0xcfe6f2, hdr: 0.55 }); if (Math.random() < 0.5) this.spawnTrackDust?.(pos, 2.2, 0xe4f1f6); },
   // The pale haze a big collapse leaves over the street (vfx.js dustHaze: nothing when over its cap)
+  // (from under a vehicle's tracks, or smoke off a gun: one card each, with a cap of their own)
+  spawnTrackDust: function (pos, size, tint) { if (this._fxRoom()) { const e = vfx.spawn('trackDust', { world: this, pos, args: [size, tint] }); if (e) this.effects.push(e); } },
+  spawnWreckFire: function (pos, life, size) { if (this._fxRoom()) { const e = vfx.spawn('wreckFire', { world: this, pos, args: [life, size] }); if (e) { e.wreck = true; this.effects.push(e); } } }, // (burns as long as its wreck lies there, whatever the cap)
   spawnDustHaze: function (pos, r, life = 8) { if (this._fxRoom()) { const e = vfx.spawn('dustHaze', { world: this, pos, args: [r, life] }); if (e) this.effects.push(e); } },
   spawnSmokeColumn: function (pos, height) { if (this._fxRoom()) this.effects.push(makeSmokeColumn(this, pos, height)); },
   spawnBeam: function (origin, dir, len, color, glow) {
@@ -1817,6 +1854,7 @@ function _refreshControlsPanels() {
   if (ls?.classList.contains('visible')) renderDeviceCard(document.getElementById('ld-controls'), controls);
 }
 controls.onChange(_refreshControlsPanels);
+i18n.subscribe(_refreshControlsPanels); // (the picture's own words kept the old language)
 for (const el of document.querySelectorAll('[data-open-controls]')) el.addEventListener('click', () => controlsUI.open());
 // The SETTINGS screen (settingsUI.js) and what each setting changes in the running game
 let _settingsWasPaused = false;
@@ -1839,7 +1877,7 @@ const settingsUI = createSettingsUI(settings, {
   quality: {
     get: () => QUALITY,
     // (a run in progress is thrown away by the reload: the first press only warns)
-    set(tier, confirmed) { if (!confirmed) return state.kaiju && !state.gameOver ? 'confirm' : 'confirm-menu'; setQualityAndReload(tier); return 'reload'; },
+    set(tier, confirmed) { if (!confirmed) return state.kaiju && !state.gameOver ? 'confirm' : 'confirm-menu'; _reloadAt(tier); return 'reload'; },
   },
   language: { get: () => i18n.getLanguage(), set: (code) => { try { i18n.setLanguage(code); } catch (e) { /* unsupported */ } profileUI.refresh?.(); } },
 });
@@ -1861,7 +1899,8 @@ settings.onChange(_applySettings);
 _applySettings();
 _refreshControlsPanels();
 // The loading screen's device card is drawn whenever the screen comes up
-new MutationObserver(() => { const ls = document.getElementById('loading-screen'); if (ls.classList.contains('visible')) renderDeviceCard(document.getElementById('ld-controls'), controls); })
+let _loadGoneAt = -1e9; // when the loading screen last went away
+new MutationObserver(() => { const ls = document.getElementById('loading-screen'); if (!ls.classList.contains('visible')) _loadGoneAt = performance.now(); else renderDeviceCard(document.getElementById('ld-controls'), controls); })
   .observe(document.getElementById('loading-screen'), { attributes: true, attributeFilter: ['class'] });
 window.addEventListener('pagehide', () => cityChallenges.flush());
 window.addEventListener('pagehide', () => championshipTour.flush());
@@ -2149,6 +2188,10 @@ window.addEventListener('gamepaddisconnected', () => {
 // only on the upgrade modal), navigates with D-pad / left-stick, confirms
 // with A, and launches with Start.
 const _menuPad = { focused: -1, cool: 0, prevDown: {}, prevAxis: 0 };
+/** What the pad holds down now is not a new press for the menu. */
+function _padHeld() {
+  for (const p of navigator.getGamepads?.() || []) if (p?.connected) { for (let i = 0; i < p.buttons.length; i++) _menuPad.prevDown[i] = !!p.buttons[i]?.pressed; return; }
+}
 function _menuVisible() {
   return !document.getElementById('menu').classList.contains('hidden');
 }
@@ -2578,13 +2621,25 @@ document.getElementById('gameover')?.addEventListener('click', (e) => {
   if (performance.now() - _goShownAt < 1000) { e.stopPropagation(); e.preventDefault(); }
 }, true);
 document.getElementById('goRetryBtn')?.addEventListener('click', _playAgain);
+/** A run walked away from (quit, or a reload for another graphics quality) has still earned what it earned: its DNA and
+ *  its score are paid out. Returns what _havocRunFinish does, null outside a Havoc run. */
+function _payRun() {
+  const end = state.run && !state.gameOver ? _havocRunFinish(false) : null;
+  if (end) trySetHighScore(state.score);
+  return end;
+}
+/** Changes the graphics quality: the page reloads, so a run in progress is paid out and entered in the history first. */
+function _reloadAt(tier) {
+  _payRun();
+  if (state.kaiju && !state.gameOver) playerHistory.finish('left', { score: state.score, wave: state.wave });
+  flushPlayer();
+  setQualityAndReload(tier);
+}
 document.getElementById('quit-btn')?.addEventListener('click', () => {
   if (!state.kaiju || state.gameOver) return;
   state.paused = false;
   audio.stopMusic();
-  // (a run walked away from has still earned what it earned: its DNA and its score went with it, without a word)
-  const end = state.run ? _havocRunFinish(false) : null;
-  if (end) trySetHighScore(state.score);
+  const end = _payRun();
   _hideRunHUD();
   restartInPlace();
   if (end) { _labRefresh(); if (end.dna > 0) toast(`+${end.dna.toLocaleString()} DNA`, 'good'); }
@@ -2742,7 +2797,7 @@ function _syncDeployment() {
   document.getElementById('havoc-level-label').hidden = modePicker.value !== 'havoc';
   document.getElementById('local-devices-label').hidden = !local;
   document.getElementById('local-menu-help').hidden = !local;
-  document.querySelector('#vs-rival-label > span').textContent = local ? 'PLAYER 2 · 相手' : 'AI RIVAL · 相手';
+  document.getElementById('vs-rival-name').textContent = local ? 'PLAYER 2' : 'AI RIVAL';
   // The Title Match is staged in Chicago's arena: picking it moves the menu there
   if (title && !LEVELS[selectedLevel].arena) {
     const lv = Object.keys(LEVELS).find((k) => LEVELS[k].arena);
@@ -2756,7 +2811,7 @@ function _syncDeployment() {
   if (training) document.getElementById('title-menu-help').textContent = 'A training session with a partner who will not fight back. Seventeen short lessons: strikes, blocks, reversals, grapples, powers, the finisher and the pin. Nothing is recorded.';
   document.getElementById('lone-role-label').hidden = !active;
   document.getElementById('lone-menu-help').hidden = !active;
-  document.getElementById('startBtn').textContent = active ? 'DEPLOY · LONE SOLDIER' : vs ? 'FIGHT · VS' : title ? 'RING THE BELL · TITLE MATCH' : 'UNLEASH HAVOC';
+  document.getElementById('startBtn').textContent = active ? 'DEPLOY · LONE SOLDIER' : vs ? 'FIGHT · VS' : title ? 'RING THE BELL' : 'UNLEASH HAVOC'; // (the mode stands beside the button: with it on the button too, Spanish ran off the screen)
   document.getElementById('menu').classList.toggle('soldier-deployment',active);
   document.querySelector('#menu .starring').textContent=active?'CHOOSE YOUR OPPONENT':vs||title?'CHOOSE YOUR FIGHTER':'CHOOSE YOUR KAIJU';
   document.querySelector('#rotate-hint .rh-sub').textContent=active?'Move with your left thumb · Look and fire with your right':'Kaiju Havoc plays sideways: one thumb moves, the other smashes';
@@ -2769,12 +2824,12 @@ function _syncDeployment() {
   document.getElementById('menu').classList.toggle('fixed-controls', !!fixedHint);
   const monster=MONSTERS[state.monsterKey],role=document.getElementById('lone-role').selectedOptions[0]?.textContent.split(' · ')[0];
   if (local) {
-    document.getElementById('startBtn').textContent = title ? 'FIGHT · LOCAL WRESTLING' : 'FIGHT · LOCAL BRAWL';
+    document.getElementById('startBtn').textContent = 'FIGHT';
     if (vs) document.getElementById('vs-menu-help').textContent = 'Local brawl: one fall decides it. Fight in the city ring, grapple and pin, or knock your opponent out.';
   } else document.getElementById('vs-menu-help').textContent = 'Two Kaiju Enter, One Kaiju Leaves. Punch, grapple, and throw your rival through the city.';
   const matchup = (vs || local) && monster ? `${monster.name} vs ${MONSTERS[rivalKey(state.monsterKey)].name}` : null;
   document.getElementById('deployment-selection').innerHTML=monster
-    ? `${matchup || `${active?`${role} vs `:''}${monster.name}`} · ${_lvName(selectedLevel)}${title ? ' · TITLE MATCH' : ''}`
+    ? `${matchup || `${active?`${role} vs `:''}${monster.name}`} · ${_lvName(selectedLevel)}${local ? title ? ' · LOCAL WRESTLING' : ' · LOCAL BRAWL' : title ? ' · TITLE MATCH' : ''}`
     : active?'CHOOSE YOUR OPPONENT':'CHOOSE YOUR KAIJU';
   _menuSyncMode();
 }
@@ -3542,7 +3597,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   if (kaijuRoot) stage.add(kaijuRoot);
   if (rivalRoot) stage.add(rivalRoot); // a second kaiju staged like the first
   const stagedEnemies = [];
-  for (const C of [Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought]) {
+  for (const C of [Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought, ...Object.values(VARIANT_CLASSES)]) {
     try { const r = new C(0, 0).root; stagedEnemies.push(r); stage.add(r); } catch (e) {
       warnOnce('prewarm|' + C.name, `[prewarm] ${C.name} not prewarmed (template missing?):`, e.message);
     }
@@ -3554,13 +3609,14 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   // every batch) and the rubble pools (city.js stageDestruction). The first
   // collapse of a run linked their instanced variants and made their buffers.
   let destr = null;
+  const unshade = stageContactShadow(stage);
   try { destr = stageDestruction(stage, scene, world.buildings); } catch (e) { warnOnce('prewarm|debris', '[prewarm] debris not prewarmed:', e); }
   for (const t of ['hp', 'rage', 'score']) stage.add(new Pickup(t, 0, 0, 0).root); // the first building's drop
   // ...the artillery shell, its ground marker and the air-strike ring (made when the first one is
   // fired: their unlit transparent double-sided variant linked mid-run, measured by the up-front
   // loading audit on Tokyo and DC)
   { const m = new THREE.Mesh(new THREE.SphereGeometry(0.4, 6, 6), new THREE.MeshBasicMaterial({ color: 0xffaa44 })); stagedEnemies.push(m); stage.add(m); }
-  { const m = new THREE.Mesh(new THREE.RingGeometry(17.2, 18.0, 48), new THREE.MeshBasicMaterial({ color: 0xff3344, side: THREE.DoubleSide, transparent: true, opacity: 0.6 })); stagedEnemies.push(m); stage.add(m); }
+  { const m = warnMark(0, 0, 18, 0xff3344); stagedEnemies.push(m); stage.add(m); }
   { const m = new THREE.Mesh(new THREE.RingGeometry(18, 22, 32), new THREE.MeshBasicMaterial({ color: 0xff5544, side: THREE.DoubleSide, transparent: true, opacity: 0.7 })); stagedEnemies.push(m); stage.add(m); }
   // ...and every element power of the run's kaiju (player and rival): drawn in the warm frame,
   // then their puff layers and ribbons go to powerVfx's pool, so a power in play reuses them
@@ -3586,7 +3642,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   const lent = [..._makeTracers(), _cmdLinkMesh(), _bountyBeamMesh()];
   for (const o of lent) { o.visible = true; stage.add(o); }
   for (const m of [ELITE_MAT, CMD_MAT]) stage.add(new THREE.Mesh(ELITE_GEOM, m));
-  stage.add(new THREE.Mesh(CMD_RING_GEOM, _cmdRingMat()));
+  stage.add(new THREE.Mesh(CMD_RING_GEOM, _cmdRimMat())); stage.add(new THREE.Mesh(CMD_PULSE_GEOM, _cmdRingMat()));
   try { batchMovers([[spawnCars(stage, 16, 10, 40).concat(destr ? destr.cars : []), (c) => c.root], [destr ? destr.debris : null, (d) => d]], stage, camera, false); } catch (e) { warnOnce('prewarm|cars', '[prewarm] car spawn failed:', e); }
   try { spawnCivilians(stage, 2, 10); } catch (e) { warnOnce('prewarm|civs', '[prewarm] civilian spawn failed:', e); }
   // Gameplay set first: kaiju + enemies, and the whole scene (the GLB
@@ -3700,6 +3756,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
     for (const o of fxCulled) o.frustumCulled = true;
     _vfxWarmLevel = world.level;
   }
+  unshade();
   if (destr) destr.release();
   for (const o of lent) o.removeFromParent(); // (each goes into the scene when it is first used)
   resetKaijuPowers(); // (the staged powers: their parts into the pool; the marks away)
@@ -3765,7 +3822,8 @@ function _watchLateLinks() {
       const path = [];
       for (let o = obj; o && o.parent; o = o.parent) path.push((o.name || o.type) + (Object.keys(o.userData).length ? `{${Object.keys(o.userData).slice(0, 3)}}` : ''));
       const p = renderer.info.programs[renderer.info.programs.length - 1];
-      console.warn(`[prewarm:miss] shader program built in play: ${p.name || p.cacheKey.slice(0, 60)} for ${mat.type}${mat.name ? ':' + mat.name : ''} (side ${mat.side}, map ${!!mat.map}, transparent ${mat.transparent}, instanced ${!!obj.isInstancedMesh}) drawing ${path.slice(0, 4).join(' < ')}`);
+      (window.__missed ||= []).push({ key: p.cacheKey, obj, mat }); // (?debug: for a script to look at)
+      console.warn(`[prewarm:miss] shader program built in play: ${p.name || p.cacheKey.slice(0, 60)} for ${mat.type}${mat.name ? ':' + mat.name : ''} (side ${mat.side}, map ${!!mat.map}, transparent ${mat.transparent}, instanced ${!!obj.isInstancedMesh}, geometry ${geo.name || "?"}, picture ${mat.map?.name || "?"}, shadow ${obj.castShadow} ${obj.receiveShadow}) drawing ${path.slice(0, 4).join(' < ')}`);
     };
   }
   _lateLinkId = last();
@@ -4361,7 +4419,7 @@ async function _startGameInner(key) {
       loadingStatus.textContent = `WARMING UP SHADERS \u2022 ${ready}/${total}`;
     }, rivalKey ? _rivalCache.glb.root : null);
     // Havoc's SMASH swings (meleeAnims.js), baked here so the first blow of a run does not hitch
-    if (_mode.id !== 'wrestling') { try { await prebakeMeleeClips(glb); } catch (e) { warnOnce('prewarm|melee', '[prewarm] melee clip bake failed (bakes on the first swing instead):', e && e.message); } }
+    if (_mode.id !== 'wrestling') { try { await prebakeMeleeClips(glb); await prebakeActs(glb); } catch (e) { warnOnce('prewarm|melee', '[prewarm] melee clip bake failed (bakes on the first swing instead):', e && e.message); } }
     // The match's procedural clips, both kaiju (once per model: see prebakeAnims)
     if (_mode.id === 'wrestling') {
       loadingStatus.textContent = 'REHEARSING THE MATCH';
@@ -4443,9 +4501,9 @@ async function _startGameInner(key) {
   // smaller cap (60 cars, 50 civilians) so the per-frame AI loop stays
   // under budget on weaker GPUs.
   prepareMilitaryNavigation(world);
-  state.cars = spawnCars(scene, isMobile ? 40 : 200, 380, isMobile ? 48 : 40);
+  state.cars = spawnCars(scene, isMobile ? 60 : 340, 380, isMobile ? 48 : 40);
   // Spawn ambient pedestrians who panic + flee when the kaiju approaches
-  state.civilians = spawnCivilians(scene, isMobile ? 30 : 100, 350);
+  state.civilians = spawnCivilians(scene, isMobile ? 36 : 150, 350);
 
   // Kick off looping background music. Tries assets/music.{mp3,ogg,wav};
   // falls back to a procedural ambient drone if no asset is present.
@@ -4480,7 +4538,24 @@ async function _startGameInner(key) {
   await _preloadUpgradeArt(); // (the upgrade screen's art, decoded before play)
   // Kaijupalooza!'s stage PAs (Chicago): their music fetched (desktop: decoded) before play
   if (world.level === 'chicago') { loadingStatus.textContent = 'SOUNDCHECK'; await audio.stagePreload(); }
-  await _settleGpu([duel && duel.glb && duel.glb.root, lone && camera]); // (perf) the first frame's GPU work, behind the loading screen
+  // (a car in the kaiju's hand is a mesh of its own, not one of the traffic's batches: its shader was built as it was picked up)
+  let handCar = null;
+  try {
+    handCar = spawnCars(scene, 1, 380, 40)[0];
+    if (handCar && state.kaiju) { handCar.root.position.copy(state.kaiju.root.position).add(_tmpV1.set(3, 1, 3)); handCar.root.traverse((o) => { if (o.isMesh) o.castShadow = true; }); }
+  } catch (e) { warnOnce('prewarm|hand', '[prewarm] no car for the hand:', e && e.message); }
+  // (and a hunk of the city's rubble, which it throws the same way)
+  let handRock = null;
+  try { handRock = makeRubbleChunk(1, true); if (handRock && state.kaiju) { handRock.position.copy(state.kaiju.root.position).add(_tmpV1.set(-3, 1, 3)); handRock.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+      // (thrown and fallen, its pieces are drawn as a batch: the shadow of a one-sided batch was a shader of its own too)
+      let one = null; handRock.traverse((o) => { if (o.isMesh && !one && o.material.side === THREE.FrontSide) one = o; });
+      if (one) { const im = new THREE.InstancedMesh(one.geometry, one.material, 1); im.setMatrixAt(0, new THREE.Matrix4().makeScale(0.2, 0.2, 0.2)); im.castShadow = true; handRock.add(im); }
+      scene.add(handRock); } } catch (e) { warnOnce('prewarm|rock', '[prewarm] no rubble for the hand:', e && e.message); }
+  await _settleGpu([duel && duel.glb && duel.glb.root, lone && camera, handCar && handCar.root, handRock]);
+  if (handCar) { handCar.dead = true; handCar.root.removeFromParent(); }
+  handRock?.removeFromParent();
+
+  // (perf) the first frame's GPU work, behind the loading screen
   loadingScreen.classList.remove('visible');
   // Effects not linked behind the menu: phones queue them all now, desktop
   // links them one at a time after the first frames
@@ -4605,6 +4680,10 @@ function _fitText(sel, minPx, together, boxSel) { // boxSel: the ancestor that m
     });
   }
 }
+// The fighter screen's side panel fades out at its foot while there is more of it below
+const _fsSide = document.querySelector('#menu .fs-side');
+function _sideMore() { _fsSide.classList.toggle('more', _fsSide.scrollHeight - _fsSide.clientHeight - _fsSide.scrollTop > 12); }
+_fsSide.addEventListener('scroll', _sideMore, { passive: true });
 let _fitTextQueued = false;
 function _fitTextSoon() {
   if (_fitTextQueued) return;
@@ -4614,6 +4693,7 @@ function _fitTextSoon() {
     _fitText('#levelCards .level-card b', 9, true);
     _fitText('#powers .power .name', 7.5, false);
     _fitText('#menu .mn-head b', 16, false, '.mn-head'); // the step's title gives way before the mode chip runs off the screen
+    _sideMore();
   });
 }
 for (const head of document.querySelectorAll('#menu .mn-head')) new MutationObserver(_fitTextSoon).observe(head, { childList: true, subtree: true, characterData: true });
@@ -4622,7 +4702,12 @@ document.fonts?.addEventListener?.('loadingdone', _fitTextSoon);
 i18n.subscribe(() => setTimeout(_fitTextSoon, 0)); // (after the page's text has been swapped)
 new MutationObserver(_fitTextSoon).observe(document.getElementById('levelCards'), { childList: true, subtree: true, characterData: true });
 new MutationObserver(_fitTextSoon).observe(document.getElementById('powers'), { childList: true }); // (the bar rebuilt; not its cooldown ticks)
-new MutationObserver(_fitTextSoon).observe(document.getElementById('menu'), { attributes: true, attributeFilter: ['data-step', 'data-mode'] });
+new MutationObserver(_fitTextSoon).observe(document.getElementById('menu'), { attributes: true, attributeFilter: ['data-step', 'data-mode', 'class'] });
+/** The word under a power's button on a phone: the last of its name in English; in another language what kind of power it is (half a name cannot be translated). */
+function _powerShort(id, name) {
+  return id === 'ult' ? 'ULT' : i18n.getLanguage() === 'en' ? name.trim().split(/\s+/).pop() : id.toUpperCase();
+}
+i18n.subscribe(() => { for (const id of ['beam', 'roar', 'charge']) { const w = hudRefs.pw[id], m = state.monsterCfg?.[id]; if (w && m) w.querySelector('.lbl').textContent = _powerShort(id, m.name); } });
 function buildPowersBar() {
   const cfg = state.monsterCfg;
   const bar = document.getElementById('powers');
@@ -4640,7 +4725,7 @@ function buildPowersBar() {
   ];
   for (const it of items) {
     it.key = _powerKey(it.id); it.pad = _powerPad(it.id);
-    it.short = it.id === 'ult' ? 'ULT' : it.name.trim().split(/\s+/).pop();
+    it.short = _powerShort(it.id, it.name);
     const w = document.createElement('div');
     w.className = 'power-wrap ' + it.id;
     w.innerHTML = `${it.id === 'ult' ? '<div class="u-ring"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg></div>' : ''}
@@ -4789,11 +4874,37 @@ function updateHUD() {
 }
 
 // ------------------------- Messages / waves -------------------------
+// The middle of the screen holds one title at a time. A wave's banner and an ultimate's name take it at once and
+// put away what stands there; a landmark's fall waits its turn; a run of buildings is only called when it is free.
+const _centre = { until: 0, hide: null, small: false };
+function _centreTake(seconds, hide, small = false) {
+  const h = _centre.hide;
+  _centre.hide = null;
+  if (h && performance.now() < _centre.until) h();
+  _centre.until = performance.now() + seconds * 1000;
+  _centre.hide = hide; _centre.small = small;
+}
+const _centreBusy = () => !_centre.small && performance.now() < _centre.until; // (a run of buildings' call holds nobody up)
+/** The width a centred title may take: clear of the map, the cards under it and the feed. */
+function _titleRoom() {
+  const w = window.innerWidth;
+  if (document.body.classList.contains('touch')) return w - 2 * 158; // (a phone's arc of buttons comes in from the right: a long name went on under them)
+  return w > 950 ? Math.min(w * 0.86, w - 2 * 372) : w * 0.86;
+}
+/** Shrinks a one-line title that is wider than its room. set(px) applies the size (null: the style's own). */
+function _fitTitle(node, set) {
+  set(null);
+  const wide = node.offsetWidth, room = _titleRoom();
+  if (wide > room) set(parseFloat(getComputedStyle(node).fontSize) * room / wide);
+}
 let messageTimeout = null;
 function showMessage(text, duration = 1.8) {
   const el = document.getElementById('message');
   if (!text) { el.classList.remove('show'); el.textContent = ''; return; }
-  el.textContent = text;
+  _centreTake(duration > 0 ? duration + 0.2 : 60, () => { clearTimeout(messageTimeout); el.classList.add('cut'); el.classList.remove('show'); });
+  el.classList.remove('cut');
+  el.textContent = i18n.t(text); // (translated before it is measured: the page's own translator comes after, and Spanish ran off the sides)
+  _fitTitle(el, (px) => { el.style.fontSize = px ? px.toFixed(1) + 'px' : ''; });
   el.classList.add('show');
   if (messageTimeout) clearTimeout(messageTimeout);
   if (duration > 0) {
@@ -4807,7 +4918,9 @@ function toast(text, kind = '') {
   const inRun = hudRefs.hudToasts && hudRefs.hud && !hudRefs.hud.classList.contains('hidden');
   const wrap = inRun ? hudRefs.hudToasts : document.getElementById('toasts');
   if (!wrap) return;
+  for (const c of wrap.children) if (c._said === text) return; // (it is up already: two strikes at once were two pills)
   const el = document.createElement('div');
+  el._said = text;
   el.className = 'toast' + (kind ? ' ' + kind : '');
   el.textContent = text;
   wrap.appendChild(el);
@@ -4818,36 +4931,58 @@ function toast(text, kind = '') {
 // connect/disconnect). Same kind suffix ('good' / 'bad') applies.
 // Reserve toast() for big game events that genuinely warrant a center
 // banner.
-function toastMini(text, kind = '') {
+// The same news again (another landmark for the list, another gas main) goes into the line that is already up,
+// counted; the feed never holds more than MINI_MAX lines, the oldest giving way.
+// kind 'hint': how to fight what has just turned up. It wraps instead of being cut, stays long enough to be read
+// and is not pushed out by the score lines under it.
+const MINI_MAX = 5, MINI_MS = 2200, HINT_MS = 6000, _feed = [];
+function _miniDrop(m) {
+  const i = _feed.indexOf(m);
+  if (i >= 0) _feed.splice(i, 1);
+  clearTimeout(m.timer);
+  m.el.classList.add('out');
+  setTimeout(() => m.el.remove(), 320);
+}
+function toastMini(text, kind = '', group = '') {
   const wrap = document.getElementById('mini-toasts');
   if (!wrap) return;
-  const el = document.createElement('div');
-  el.className = 'mini-toast' + (kind ? ' ' + kind : '');
-  el.textContent = text;
-  wrap.appendChild(el);
-  setTimeout(() => el.remove(), 2200);
+  const key = group || String(text).replace(/[\d.,+×]+/g, '#');
+  let m = _feed.find((x) => x.key === key && x.el.isConnected);
+  if (m) {
+    m.n++;
+    // (a line that counts by itself, "12 / 577", shows its newest count; any other says how many times)
+    m.el.textContent = group || / \/ /.test(text) ? text : `${text} ×${m.n}`;
+    clearTimeout(m.timer);
+  } else {
+    while (_feed.length >= (touchUI ? 3 : MINI_MAX)) { const at = Math.max(0, _feed.findIndex((x) => !x.hint)), old = _feed.splice(at, 1)[0]; clearTimeout(old.timer); old.el.remove(); } // (at once: a dozen fading out together were a list again. A phone's GRAB button is under the third line)
+    const el = document.createElement('div');
+    el.className = 'mini-toast' + (kind ? ' ' + kind : '');
+    el.textContent = /\bhint\b/.test(kind) ? text.replace(/ · /g, '\u00a0· ') : text; // (a hint of two lines breaks after the dot, not before it)
+    wrap.appendChild(el);
+    _feed.push(m = { key, el, n: 1, timer: 0, hint: /\bhint\b/.test(kind) });
+  }
+  m.timer = setTimeout(() => _miniDrop(m), m.hint ? HINT_MS : MINI_MS);
 }
 // Havoc callouts: the title match's callout (index.html .wr-call, src/wrestling/hud.js) for wave mode.
-// tier 'move' | 'landmark'; pre: the small line above ("DOWN GOES"); sub: the small line below.
-const HV_CALL_DUR = { move: 1.25, landmark: 1.9 };
+// tier 'move' | 'news' | 'landmark'; pre: the small line above ("DOWN GOES"); sub: the small line below.
+const HV_CALL_DUR = { move: 1.25, news: 1.7, landmark: 1.9 };
 let _hvCalls = null;
 function havocCallout(text, sub = '', tier = 'move', pre = '') {
   if (!_hvCalls) { const w = document.getElementById('hv-calls'); _hvCalls = w && w.children ? Array.from(w.children) : []; }
   if (!_hvCalls.length || !text) return;
   const now = performance.now();
   // a landmark owns the screen while it is up
-  if (tier !== 'landmark' && _hvCalls.some((c) => c._tier === 'landmark' && c._until > now + 250)) return;
+  if (tier !== 'landmark' && (_centreBusy() || _hvCalls.some((c) => c._tier === 'landmark' && c._until > now + 250))) return;
   const node = _hvCalls[tier === 'landmark' ? 1 : 0] || _hvCalls[0];
   const ms = (HV_CALL_DUR[tier] || HV_CALL_DUR.move) * 1000;
   node._tier = tier; node._until = now + ms;
   node.className = 'wr-call' + (tier === 'landmark' ? ' t-landmark' : '');
-  node.children[0].textContent = pre; node.children[1].textContent = text; node.children[2].textContent = sub;
+  node.children[0].textContent = i18n.t(pre); node.children[1].textContent = i18n.t(text); node.children[2].textContent = i18n.t(sub);
   if (node._anim) node._anim.cancel();
   if (tier === 'landmark') { const m = _hvCalls[0]; if (m !== node && m._anim) { m._anim.cancel(); m._until = 0; } }
-  // (a long name - TAKESHIBA PASSENGER SHIP TERMINAL! - ran off both sides)
-  node.style.removeProperty('--fs');
-  const wide = node.children[1].offsetWidth, room = window.innerWidth * 0.86;
-  if (wide > room) node.style.setProperty('--fs', (parseFloat(getComputedStyle(node.children[1]).fontSize) * room / wide).toFixed(1) + 'px');
+  // (a long name - TAKESHIBA PASSENGER SHIP TERMINAL! - ran off both sides, and under the map)
+  _fitTitle(node.children[1], (px) => { if (px) node.style.setProperty('--fs', px.toFixed(1) + 'px'); else node.style.removeProperty('--fs'); });
+  _centreTake(ms / 1000, () => { node._anim?.cancel(); node._until = 0; }, tier === 'move');
   if (!node.animate) return;
   node._anim = node.animate(_reducedMotion() ? [{ opacity: 1 }, { opacity: 1, offset: 0.85 }, { opacity: 0 }] : [
     { opacity: 0, transform: 'scale(1.8)' },
@@ -4858,6 +4993,32 @@ function havocCallout(text, sub = '', tier = 'move', pre = '') {
     { opacity: 0, transform: 'translateY(-10px) scale(1.02)' },
   ], { duration: ms, easing: 'linear', fill: 'none' });
 }
+// News that must not be missed (a new unit, a bounty, an evolution) holds the middle of the screen while it is up, and
+// waits for it: NEW THREAT fell due while the wave's own banner still stood there, and was dropped in every wave.
+const _hvNews = { queue: [], timer: 0 };
+function havocNews(text, sub = '', pre = '', still = null) {
+  _hvNews.queue.push({ text, sub, pre, still, by: performance.now() + 9000 });
+  if (!_hvNews.timer) _newsNext();
+}
+function _newsNext() {
+  const N = _hvNews, now = performance.now();
+  N.timer = 0;
+  if (state.gameOver || !state.kaiju) { N.queue.length = 0; return; }
+  if (state.paused) { for (const q of N.queue) q.by += 300; N.timer = setTimeout(_newsNext, 300); return; }
+  while (N.queue.length && (N.queue[0].by < now || (N.queue[0].still && !N.queue[0].still()))) N.queue.shift(); // (no longer news)
+  if (!N.queue.length) return;
+  if (!_centreBusy()) { const q = N.queue.shift(); havocCallout(q.text, q.sub, 'news', q.pre); if (!N.queue.length) return; }
+  N.timer = setTimeout(_newsNext, Math.max(100, _centre.until - now + 120));
+}
+/** Every title and call down, and none left waiting: a hand of cards comes up, or the run is over. */
+function _callsDown() {
+  clearTimeout(_hvLandmarks.timer); _hvLandmarks.timer = 0; _hvLandmarks.busyUntil = 0; _hvLandmarks.queue.length = 0;
+  clearTimeout(_hvNews.timer); _hvNews.timer = 0; _hvNews.queue.length = 0;
+  for (const c of _hvCalls || []) { c._anim?.cancel(); c._until = 0; }
+  const h = _centre.hide; _centre.hide = null;
+  if (h && performance.now() < _centre.until) h();
+  _centre.until = 0;
+}
 const _reducedMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 // What the kaiju brings down in wave mode: a landmark by name, a tower, and a run of buildings one after another
 const HV_RUN = { gap: 1.7, steps: [3, 5, 8, 12, 18, 25, 40], words: ['', '', 'RAMPAGE', 'DEMOLITION', 'CITY BLOCK GONE', 'UNSTOPPABLE', 'TOTAL HAVOC'] };
@@ -4865,25 +5026,44 @@ const _hvRun = { n: 0, t: -99 };
 // Landmark callouts take turns: one is shown in full, then a pause, then the next. Several
 // falling within a second or two (a beam down a street of named buildings) wait in line, and
 // when more than one is waiting they are announced together as a count, not one after another.
-const HV_LANDMARK_GAP = 0.9; // seconds between one landmark callout ending and the next starting
+const HV_LANDMARK_GAP = 2.4; // seconds between one landmark callout ending and the next starting
 const _hvLandmarks = { queue: [], busyUntil: 0, timer: 0 };
-function landmarkCallout(name) {
+function landmarkCallout(name, h = 0, prize = '') { // prize: this one was the bounty, and what it paid (it goes first, and does not wait out the pause)
   const L = _hvLandmarks;
-  L.queue.push(name);
+  L.queue.push([name, h, prize]);
+  if (prize) { clearTimeout(L.timer); L.timer = 0; L.busyUntil = 0; }
   if (L.timer) return;
   const next = () => {
     L.timer = 0;
     if (!L.queue.length) return;
-    const names = L.queue.splice(0);
-    if (names.length === 1) havocCallout(names[0].toUpperCase() + '!', 'LANDMARK DESTROYED', 'landmark', 'DOWN GOES');
-    else havocCallout(`${names.length} LANDMARKS!`, names.slice(0, 2).join(' · ').toUpperCase() + (names.length > 2 ? ` +${names.length - 2}` : ''), 'landmark', 'DOWN GO');
+    // (a wave's banner or an ultimate's name is up: after it)
+    if (_centreBusy()) { L.timer = setTimeout(next, _centre.until - performance.now() + 250); return; }
+    const won = L.queue.findIndex((q) => q[2]);
+    if (won >= 0) L.queue = [L.queue[won]]; // (what else came down with it is in the count at the top)
+    const paid = won >= 0 ? L.queue[0][2] : '';
+    const names = L.queue.splice(0).sort((a, b) => b[1] - a[1]).map((q) => q[0]);   // (the tallest are named)
+    if (paid) havocCallout(names[0].toUpperCase() + '!', paid, 'landmark', 'BOUNTY CLAIMED');
+    else if (names.length === 1) havocCallout(names[0].toUpperCase() + '!', 'LANDMARK DESTROYED', 'landmark', 'DOWN GOES');
+    // (an ultimate in Seattle brought down 44 named places at once: a few are landmarks, dozens are buildings)
+    else havocCallout(names.length > 4 ? `${names.length} BUILDINGS!` : `${names.length} LANDMARKS!`, names.slice(0, 2).join(' · ').toUpperCase() + (names.length > 2 ? ` +${names.length - 2}` : ''), 'landmark', 'DOWN GO');
     L.busyUntil = performance.now() + ((HV_CALL_DUR.landmark || HV_CALL_DUR.move) + HV_LANDMARK_GAP) * 1000;
     L.timer = setTimeout(next, L.busyUntil - performance.now());
   };
   const wait = L.busyUntil - performance.now();
   if (wait > 0) L.timer = setTimeout(next, wait); else next();
 }
-function havocBuildingCall(b) {
+/** A landmark to shout about, to hunt and to count: one of the city's own (its layout names them), or a tower with a name of
+ *  its own. (San Francisco and Seattle know nearly every building by name: DOWN GOES DAN'S BELLTOWN GROCERY! So does Chicago,
+ *  whose map buildings are marked fromMap: 559 landmarks, HERO COFFEE BAR and CHICAGO HOUSING AUTH among them.) */
+const KNOWN_LOW = /^(Chicago City Hall|(Monadnock|Auditorium|Marquette|Fine Arts) Building|Symphony Center|Old Chicago Post Office|Sullivan Center|Macy's)$/;
+function isLandmark(b) {
+  if (!b || !b.landmarkId || /^block_/.test(b.landmarkId) || !b.landmarkName) return false; // (no name: a landmark's rear wing, a playground's climbing wall)
+  if (!b.fromMap && !/heroes\//.test(b.glbUrl || '')) return true;
+  if (b.fromMap && KNOWN_LOW.test(b.landmarkName || '')) return true;
+  const h = b._h0 || b.h || 0;
+  return h >= 45 || (h >= 24 && !/^\d/.test(b.landmarkName || ''));
+}
+function havocBuildingCall(b, bounty = false) { // bounty: _bountyClaimed calls it out
   // (an unnamed block that has its own model is a tower, not a landmark to announce)
   const name = /^block_/.test(b.landmarkId || '') ? '' : landmarkName(b);
   const t = world.time || 0;
@@ -4891,20 +5071,35 @@ function havocBuildingCall(b) {
   _hvRun.t = t;
   if (isQuietPlace(b)) return; // (a memorial falls without a banner, not even TOWER DOWN)
   const by = Math.max(6, (b._h0 || b.h || 0) * 0.5), bsize = ((b._h0 || b.h || 0) + Math.max(b.w, b.d)) / 110;
-  if (name) { landmarkCallout(name); kcam.moment('landmark', b.x, by, b.z, Math.max(0.8, bsize), name.toUpperCase() + '!'); return; }
+  // (the cities know hundreds of places by name: one of the skyline's own, or a tall one, gets the middle of the
+  //  screen; the rest go by in the feed)
+  if (name && !isLandmark(b)) { if (!bounty) _nameFeed(name); kcam.moment('building', b.x, by, b.z, bsize); return; }
+  if (name) { if (!bounty) landmarkCallout(name, b._h0 || b.h || 0); kcam.moment('landmark', b.x, by, b.z, Math.max(0.8, bsize), name.toUpperCase() + '!'); return; }
   const i = HV_RUN.steps.indexOf(_hvRun.n);
-  if (i >= 0) havocCallout(`${_hvRun.n} BUILDINGS!`, HV_RUN.words[i]);
+  if (bounty) { /* its own call */ } else if (i >= 0) havocCallout(`${_hvRun.n} BUILDINGS!`, HV_RUN.words[i]);
   else if (_hvRun.n === 1 && b.h >= 40 && !b.fest) havocCallout('TOWER DOWN!');
   // (Kaiju Cam: a tall one is its own moment, every fall counts towards a busy clip)
   if ((b._h0 || b.h || 0) >= 40 && !b.fest) kcam.moment('tower', b.x, by, b.z, bsize);
   else kcam.moment('building', b.x, by, b.z, bsize);
   if (i >= 2) kcam.moment('rampage', b.x, by, b.z, Math.min(2, _hvRun.n / 12), `${_hvRun.n} BUILDINGS!`);
 }
+// A named place that is not one of the skyline's: one line of the feed, the newest name (and how many more)
+let _nameFeedN = 0, _nameFeedAt = -9;
+function _nameFeed(name) {
+  const t = performance.now() / 1000;
+  _nameFeedN = t - _nameFeedAt < 2 ? _nameFeedN + 1 : 1; _nameFeedAt = t;
+  toastMini('DOWN · ' + name.toUpperCase() + (_nameFeedN > 1 ? ` +${_nameFeedN - 1}` : ''), '', 'place');
+}
+let _bannerTimer = 0;
 function showWaveBanner(text, sub) {
   const el = document.getElementById('wave-banner');
-  el.innerHTML = text + (sub ? `<small>${sub}</small>` : '');
+  _centreTake(2.7, () => { clearTimeout(_bannerTimer); el.classList.add('cut'); el.classList.remove('show'); });
+  el.classList.remove('cut');
+  el.innerHTML = i18n.t(text) + (sub ? `<small>${i18n.t(sub)}</small>` : '');
+  _fitTitle(el, (px) => { el.style.fontSize = px ? px.toFixed(1) + 'px' : ''; });
   el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 2400);
+  clearTimeout(_bannerTimer);
+  _bannerTimer = setTimeout(() => el.classList.remove('show'), 2400);
 }
 
 // reinforce: a second drop into the wave already running (no new objective, banner or boss).
@@ -4925,7 +5120,15 @@ function startWave(n, reinforce = false) {
     { kind: 'tanks',     label: 'DESTROY', noun: 'TANKS',     goal: Math.max(2, Math.min(8, 2 + Math.floor(n * 0.8))) },
     { kind: 'cars',      label: 'CRUSH',   noun: 'CARS',      goal: 3 + Math.min(6, Math.floor(n * 0.7)) },
   ];
-  const oc = OBJ_KINDS[Math.floor(Math.random() * OBJ_KINDS.length)];
+  // (only what is still there to be had, three times over: SMASH 12 BUILDINGS stood at 0 / 12 through a wave in a city already flat)
+  const there = { buildings: 0, civilians: 0, cars: 0, tanks: wavePlan(n, { count: _hv().count }).totals.tank || 0 };
+  { const kp = state.kaiju.root.position;
+    for (const b of world.buildings) if (!b.destroyed && !b.isBridge && !b.isFence && !b.indestructible && (b.x - kp.x) ** 2 + (b.z - kp.z) ** 2 < 300 * 300) there.buildings++;
+    for (const c of state.civilians) if (!c.dead) there.civilians++;
+    for (const c of state.cars) if (!c.dead) there.cars++; }
+  const enough = (o) => there[o.kind] / (o.kind === 'tanks' ? Math.min(2, o.goal) : 3 * o.goal);
+  const fair = OBJ_KINDS.filter((o) => enough(o) >= 1);
+  const oc = fair.length ? fair[Math.floor(Math.random() * fair.length)] : OBJ_KINDS.reduce((a, o) => (enough(o) > enough(a) ? o : a));
   state.waveObjective.kind = oc.kind;
   state.waveObjective.label = oc.label;
   state.waveObjective.noun  = oc.noun;
@@ -4952,8 +5155,8 @@ function startWave(n, reinforce = false) {
     audio.waveStart();
   } else if (isBossWave) {
     showWaveBanner(waveName, run && n === FINAL_WAVE ? 'THE DREADNOUGHT · BREAK IT AND THE CITY IS YOURS' : 'BOSS APPROACHING');
-    if (run && n === FINAL_WAVE) later(5, () => { toastMini('ITS TURRET CANNOT TURN ALL THE WAY ROUND · GET BEHIND IT', 'good'); });
-    toast('⚠\uFE0E BOSS WAVE ⚠\uFE0E', 'bad');
+    if (run && n === FINAL_WAVE) later(5, () => { toastMini('ITS TURRET CANNOT TURN ALL THE WAY ROUND · GET BEHIND IT', 'good hint'); });
+    if (!run) toast('⚠\uFE0E BOSS WAVE ⚠\uFE0E', 'bad'); // (the banner says it: under a boss bar, two chips and a reward's line this one lay behind FINAL WAVE)
     if (run && stageStarts(n)) later(2.6, () => toast(`${stage.tag} · ${stage.name}${n - _hv().late === 4 ? ' · ELITES DEPLOYED · THEY WILL REINFORCE' : ''}`, 'bad'));
     else if (run && n - _hv().late === 4) later(2.6, () => toast('ELITES DEPLOYED · THEY WILL REINFORCE', 'bad'));
     audio.bossSpawn();
@@ -4963,8 +5166,8 @@ function startWave(n, reinforce = false) {
     else if (run && n - _hv().late === 4) toast('ELITES DEPLOYED · THEY WILL REINFORCE', 'bad');
     audio.waveStart();
     // Something the run has not shown yet: named as the banner clears, and how to fight it a moment later
-    if (plan.intro) later(2.5, () => { if (state.wave === n) havocCallout(plan.intro, '', 'move', 'NEW THREAT'); });
-    if (plan.hint) later(4.3, () => { if (state.wave === n) toastMini(plan.hint, 'bad'); });
+    if (plan.intro) later(2.5, () => { if (state.wave === n) havocNews(plan.intro, '', 'NEW THREAT', () => state.wave === n && state.inWave); });
+    if (plan.hint) later(4.6, () => { if (state.wave === n) toastMini(plan.hint, 'bad hint'); });
   }
 
   const enemies = world.enemies;
@@ -4984,12 +5187,15 @@ function startWave(n, reinforce = false) {
       && (air || !world.isWater || !world.isWater(x, z))
     : x * x + z * z <= maxSpawnR * maxSpawnR);
   function spawnPos(radius, air) {
-    for (let attempt = 0; attempt < (bd ? 24 : 8); attempt++) {
+    let dry = null;
+    for (let attempt = 0; attempt < (bd ? 40 : 12); attempt++) {
       const a = Math.random() * Math.PI * 2;
-      const x = kpos.x + Math.cos(a) * radius * (bd && attempt >= 8 ? 0.5 + Math.random() * 0.5 : 1);
-      const z = kpos.z + Math.sin(a) * radius * (bd && attempt >= 8 ? 0.5 + Math.random() * 0.5 : 1);
-      if (spawnOK(x, z, air)) return [x, z];
+      const far = bd && attempt >= 8 ? 0.5 + Math.random() * 0.75 : 1, x = kpos.x + Math.cos(a) * radius * far, z = kpos.z + Math.sin(a) * radius * far;
+      if (!spawnOK(x, z, air)) continue;
+      if (air || openAt(x, z)) return [x, z];
+      if (!dry) dry = [x, z]; // (dry, but in a building: only if nothing better turns up)
     }
+    if (dry) return dry;
     if (bd) {
       // Kaiju out on the lake or hugging an edge: drop it at a random land
       // spawn point of the level instead
@@ -5013,7 +5219,7 @@ function startWave(n, reinforce = false) {
   // The side this wave's main force arrives from (a reinforcement keeps its wave's axis: the plan turns it about),
   // and where a formation may stand: inside the city, on land, and clear of buildings
   const openAt = (x, z) => {
-    for (const [ox, oz] of [[0, 0], [3.5, 0], [-3.5, 0], [0, 3.5], [0, -3.5]]) if (_shellHitsBuilding(_tmpV1.set(x + ox, 1, z + oz))) return false;
+    for (const [ox, oz] of [[0, 0], [2, 0], [-2, 0], [0, 2], [0, -2]]) if (_shellHitsBuilding(_tmpV1.set(x + ox, 1, z + oz))) return false;
     return true;
   };
   const place = { kx: kpos.x, kz: kpos.z, ok: spawnOK, free: openAt,
@@ -5051,20 +5257,24 @@ function startWave(n, reinforce = false) {
       if (grp.kind === 'soldier') {
         // (a place in the line is a squad of five; an ambush squad brings a rocket man)
         for (let i = 0; i < 5; i++) {
-          const sol = put(new Soldier(x + (Math.random() - 0.5) * 8, z + (Math.random() - 0.5) * 8));
-          if (grp.rpg && i === 0) { sol.rpg = true; sol.root.scale.multiplyScalar(1.25); }
+          // (each on dry, open ground: a squad by the shore had men standing in the river)
+          let sx = x, sz = z;
+          for (let a = 0; a < 8; a++) { const tx = x + (Math.random() - 0.5) * 5, tz = z + (Math.random() - 0.5) * 5; if (spawnOK(tx, tz, false) && openAt(tx, tz)) { sx = tx; sz = tz; break; } }
+          const sol = put(new Soldier(sx + i * 0.02, sz));
+          if (grp.rpg && i === 0) { sol.rpg = true; sol.root.scale.multiplyScalar(1.12); }
         }
         continue;
       }
       const e = put(new KIND[grp.kind](x, z));
       if (grp.kind === 'mech') markShadowCaster(e.root);
       e.root.rotation.y = Math.atan2(kpos.x - x, kpos.z - z); // (they arrive facing the kaiju)
+      if (air) { const roof = roofAt(world, x, z, 6); if (roof + 6 > e.root.position.y) e.root.position.y = roof + 6; } // (over the towers, not in one)
       if (e.passDir) e.passDir.set(kpos.x - x, 0, kpos.z - z).normalize();
       if (!lead) lead = e;
       else if (grp.form === 'wing' || grp.form === 'pair') {
         // Wingmen: a slot off the leader's tail, its circle and its gun run (enemies.js Helicopter / Jet)
         e._lead = lead; e._slotX = s.slot.x; e._slotZ = s.slot.z; e._slotI = s.index; e._side = lead._side;
-        e.altitude = lead.altitude + s.index * 1.2; e.root.position.y = e.altitude;
+        e.altitude = lead.altitude + s.index * 1.2; e.root.position.y = Math.max(e.altitude, roofAt(world, x, z, 6) + 6);
       } else if (grp.form === 'swarm') { e._side = lead._side; e._armT = lead._armT + s.index * 0.75; } // (one circle, and they peel off into their dives one by one)
     }
   }
@@ -5092,15 +5302,15 @@ function startWave(n, reinforce = false) {
     let sq = 0, jt = 0;
     for (let i = spawn0; i < enemies.length; i++) {
       const e = enemies[i];
-      if (e.type === 'soldier' && n - late >= 5 && sq++ % 5 === 0 && sq <= 30 && !e.rpg) { e.rpg = true; e.root.scale.multiplyScalar(1.25); }
+      if (e.type === 'soldier' && n - late >= 5 && sq++ % 5 === 0 && sq <= 30 && !e.rpg) { e.rpg = true; e.root.scale.multiplyScalar(1.12); }
       if (e.type === 'jet' && n - late >= 6 && jt++ % 2 === 0) e.bomber = true;
     }
-    if (!reinforce && (n - late === 5 || n - late === 6)) later(5.2, () => { toastMini(n - late === 5 ? 'ROCKET TEAMS IN THE INFANTRY' : 'STRIKE JETS · WATCH THE GROUND RINGS', 'bad'); });
+    if (!reinforce && (n - late === 5 || n - late === 6)) later(5.2, () => { toastMini(n - late === 5 ? 'ROCKET TEAMS IN THE INFANTRY' : 'STRIKE JETS · WATCH THE GROUND RINGS', 'bad hint'); });
     // A command tank (wave 3 on, two from wave 9): units near it reload faster until it is destroyed
     if (!reinforce && n - late >= 3) {
       const tanks = enemies.filter((e, i) => i >= spawn0 && e.type === 'tank' && !e.elite && !e.variant);
       for (const e of tanks.slice(0, n - late >= 9 ? 2 : 1)) _makeCommander(e);
-      if (n - late === 3 && tanks.length) later(3.5, () => { toastMini('COMMAND TANK ON THE FIELD · GOLD MARKER · KILL IT FIRST', 'bad'); });
+      if (n - late === 3 && tanks.length) later(3.5, () => { toastMini('COMMAND TANK ON THE FIELD · GOLD MARKER · KILL IT FIRST', 'bad hint'); });
     }
     run.spawned = reinforce ? run.spawned : enemies.length;
   }
@@ -5255,9 +5465,9 @@ world.onBossKilled = () => {
   world.shake(2.0, 1.0);
   // Flex after boss kill
   if (state.kaiju && state.kaiju.glb) {
-    const v = state.monsterCfg.variant;
-    const anim = v === 'ghidorah' ? 'cheer' : v === 'mecha' ? 'shrug' : 'flex';
-    kaijuOneShot([anim, 'skill2'], 0.2, 1, { commit: 0.5 });
+    // (Mechra shrugged, and those without a flex cast a spell)
+    const anim = { ghidorah: 'cheer', gojira: 'none' }[state.monsterCfg.variant] || 'flex';
+    if (!kaijuOneShot([anim], 0.2, 1, { commit: 0.5 })) _cheer(0.2, { commit: 0.5 });
   }
 };
 world.onBossSlam = () => {
@@ -5394,7 +5604,8 @@ world.onBuildingDestroyed = (b) => {
   if (_dmgSrc) { audio.collapse(); return; }
   state.buildingsDestroyed++;
   achievements.havoc('building', b);
-  if (_mode.id !== 'wrestling') havocBuildingCall(b); // (the title match calls its own: spots.js, match.js)
+  const bounty = !!state.run?.bounty && !state.gameOver && (state.run.bounty.target === b || _checklistName(b) === state.run.bounty.name);
+  if (_mode.id !== 'wrestling') havocBuildingCall(b, bounty); // (the title match calls its own: spots.js, match.js)
   audio.collapse();
   progressObjective('buildings');
   const base = Math.floor(b.maxHp * 1.5);
@@ -5411,13 +5622,16 @@ world.onBuildingDestroyed = (b) => {
       const pr = havocMeta.progress(run.city);
       if (!isQuietPlace(b)) toastMini(`NEW LANDMARK · ${pr.done} / ${pr.total}`, 'good'); // (counted, not cheered)
     }
-    if (run.bounty && (run.bounty.target === b || name && name === run.bounty.name)) _bountyClaimed();
+    if (bounty) _bountyClaimed();
     // Chain Reaction: the collapse is a bomb (its own blast does not chain on)
     // (queued: this runs inside the hit that felled the building. _havocRunUpdate sets it off)
-    if (state.upgrades.chain && !_chainBlast && run.blasts.length < 8) run.blasts.push(b.group.position.clone());
+    // Only what the player's own blow brought down goes off. (What a blast sets alight, tips over or crushes comes down
+    // seconds later: each of those went off too, and one card levelled Chicago in twenty seconds, 3,600 buildings.)
+    if (state.upgrades.chain && !_chainBlast && world.time - (b._ownBlow ?? -99) < 3 && run.blasts.length < 3) run.blasts.push(b.group.position.clone());
   }
 };
 let _chainBlast = false;
+const OWN_BLOWS = new Set(['melee', 'stomp', 'charge', 'roar', 'ult', 'atomic']); // (damageInRadius kinds that are the player's own blow, not a consequence)
 // A building's fall (city.js _startFall): a big one the player brought down holds the moment as
 // it starts to go, and lands with a second boom. size 0..1: a shop .. a skyscraper.
 let _bigFallAt = -10;
@@ -5602,7 +5816,7 @@ world.onMilitaryHit = (enemy, damage, killed) => {
   }
   if (now - (enemy._lastImpactAt ?? -Infinity) < 100 && !killed) return;
   enemy._lastImpactAt = now;
-  _tmpV1.copy(enemy.root.position); _tmpV1.y += enemy.type === 'boss' ? 9 : enemy.type === 'mech' ? 5 : enemy.type === 'soldier' ? 1 : 2;
+  _tmpV1.copy(enemy.root.position); _tmpV1.y += enemy.type === 'boss' ? 9 : enemy.type === 'mech' ? 3.7 : enemy.type === 'soldier' ? 0.45 : 1;
   world.spawnHitPulse(_tmpV1, killed ? 0xffcc66 : enemy.armored ? 0x99dfff : 0xffffff);
   world.spawnSparks(_tmpV1, enemy.armored ? 6 : 3);
 };
@@ -5623,25 +5837,17 @@ world.spawnArtilleryShell = (origin, target) => {
   // Compute initial velocity to hit target after T seconds
   const T = 2.4;
   const g = 30;
+  // Ground marker at predicted impact (a shared one may lie a few u off: the shell comes down where the mark is)
+  const ring = landingMark(scene, target.x, target.z, 18, 0xff3344);
+  target = new THREE.Vector3(ring.position.x, target.y, ring.position.z);
   const vx = (target.x - origin.x) / T;
   const vz = (target.z - origin.z) / T;
   const vy = (target.y - origin.y) / T + 0.5 * g * T;
   const m = makeTracer(SHELL_PROFILES.arty, origin, _tmpV3.set(vx, vy, vz));
 
-  // Ground marker at predicted impact
-  const ring = new THREE.Mesh(
-    new THREE.RingGeometry(17.2, 18.0, 48),
-    new THREE.MeshBasicMaterial({ color: 0xff3344, side: THREE.DoubleSide, transparent: true, opacity: 0.6 })
-  );
-  ring.rotation.x = -Math.PI / 2;
-  ring.position.set(target.x, 0.3, target.z);
-  const countdown = new THREE.Mesh(ring.geometry, ring.material.clone());
-  countdown.material.opacity = .35; ring.add(countdown);
-  scene.add(ring);
-
   state.artyShells.push({
     mesh: m, ring, vel: new THREE.Vector3(vx, vy, vz),
-    target: target.clone(), life: T + 1.0, damage: 25, gravity: g,
+    target, life: T + 1.0, damage: 25, gravity: g,
   });
 };
 
@@ -5650,17 +5856,20 @@ world.spawnArtilleryShell = (origin, target) => {
 //   keepPose (the mode has posed the kaiju: no death / dance clip from here) }
 function gameOver(victory, text) {
   if (state.gameOver) return;
+  _callsDown();
   if (challengeRun && !challengeRun.result) challengeMode?.finishFromGameOver();
-  playerHistory.finish(victory ? 'won' : 'lost', { score: state.score, wave: state.wave,
+  const won = victory || !!state.run?.won; // (the city fell at wave 12: a kaiju that dies in the endless rampage after it is still its conqueror)
+  playerHistory.finish(won ? 'won' : 'lost', { score: state.score, wave: state.wave,
     ...(challengeRun?.result ? { seconds: challengeRun.result.time, medal: challengeRun.result.medal } : {}) });
   achievements.havoc('score', state.score);
   achievements.flush();
   if (achievements.mode === 'havoc') achievements.endRun();
   state.gameOver = true;
+  state._afterT = _mode === MODES.waves && !onlineSession && !lone && !duel ? AFTERMATH : 0;
   if (_fpOn) _fpLeave();
   if (_grabReady && _grab.held) { // (it falls from a dead hand: it used to hang where the hand had been)
     const { root, own } = _grab.held;
-    _grab.reset(); _grabShow('');
+    _grab.reset(true); _grabShow('');
     if (!own && root) { root.position.y = 0; root.rotation.set(0, root.rotation.y, 0); }
   }
   if ((state._stompJumpT || 0) > 0) { state._stompJumpT = state._stompJumpD = 0; state._deadFall = 0; } // (in the air: it comes down, _deadFallTick)
@@ -5674,12 +5883,12 @@ function gameOver(victory, text) {
     const glb = state.kaiju.glb;
     if (lone ? !victory : victory) {
       // As a one-shot so per-frame locomotion 'idle' can't override it.
-      kaijuOneShot(['dance'], 0.3);
+      _cheer(0.3);
     } else {
       // Every bundled kaiju has a death anim (hold: stay on the final frame).
       // A rig without one gets a procedural topple instead of
       // standing upright on a stomp end-frame.
-      if (!kaijuOneShot(['death', 'dead'], 0.2, 1, { hold: true })) {
+      if (!(diesOnItsFace(glb) && playAct(glb, 'h_death', 0.2, { hold: true })) && !kaijuOneShot(['death', 'dead'], 0.2, 1, { hold: true })) {
         kaijuOneShot(['stomp'], 0.2, 1.6, { hold: true });
         state._topple = { t: 0, side: Math.random() < 0.5 ? 1 : -1, landed: false };
       }
@@ -5697,7 +5906,7 @@ function gameOver(victory, text) {
       waveLabel: 'Mission Time', waveValue: missionClock(Math.floor(r.time)) };
     goEl.classList.add('hc-result');
     const detail = document.getElementById('hc-result'); detail.hidden = false;
-    detail.textContent = `${r.personalBest ? '★ NEW PERSONAL BEST · ' : ''}${r.best.bestTime === null ? 'NO RECORD YET' : 'BEST ' + missionClock(Math.floor(r.best.bestTime))} · ${cityChallenges.persistent ? 'MEDALS SAVED' : 'SESSION PROGRESS ONLY'}`;
+    detail.textContent = `${r.personalBest ? '★ NEW PERSONAL BEST · ' : ''}${r.best.bestTime === null ? 'NO RECORD YET' : 'BEST ' + missionClock(Math.floor(r.best.bestTime))}${!cityChallenges.persistent ? ' · SESSION PROGRESS ONLY' : r.medal ? ' · MEDALS SAVED' : ''}`;
     document.getElementById('hc-next-btn').hidden = false;
     if (r.won) audio.achievement(r.medal === 3 ? 'gold' : r.medal === 2 ? 'silver' : 'bronze');
   }
@@ -5727,10 +5936,10 @@ function gameOver(victory, text) {
       waveLabel: 'Falls · P1 – P2', waveValue: `${m.playerFalls} – ${m.rivalFalls}` };
   }
   document.getElementById('goTitle').textContent = (text && text.title)
-    || (victory ? `${LEVELS[world.level || 'tokyo'].name} FALLS` : 'DEFEATED');
+    || (victory ? `${LEVELS[world.level || 'tokyo'].name} FALLS` : won ? 'CITY CONQUERED' : 'DEFEATED');
   document.getElementById('goSubtitle').textContent = (text && text.subtitle) || (victory
     ? 'The kaiju reigns supreme.'
-    : 'The military has prevailed...');
+    : won ? `Fell on wave ${state.wave} of the endless rampage.` : 'The military has prevailed...');
   if (duel) {
     if (!victory) duel.glb.playOnce('dance', .3);
     const winner = victory ? state.monsterCfg.name : duel.config.name;
@@ -5738,8 +5947,7 @@ function gameOver(victory, text) {
     document.getElementById('goTitle').textContent = `${winner.toUpperCase()} WINS`;
     document.getElementById('goSubtitle').textContent = `${loser} went down in ${LEVELS[world.level || 'tokyo'].name}.`;
   }
-  if (victory) goEl.classList.add('victory');
-  else goEl.classList.remove('victory');
+  goEl.classList.toggle('victory', won);
   audio.gameOver();
   audio.stopMusic();
   const isNewHigh = !duel && !localMatch && !onlineSession && !tutorialRun && trySetHighScore(state.score);
@@ -5761,6 +5969,7 @@ function gameOver(victory, text) {
   const mins = Math.floor(state.elapsedTime / 60);
   const secs = Math.floor(state.elapsedTime % 60);
   document.getElementById('finalTime').textContent = mins + ':' + String(secs).padStart(2, '0');
+  document.getElementById('goTimeRow').hidden = !!challengeRun; // (a mission's own time is there already)
   { const row = document.getElementById('goDnaRow'), lm = document.getElementById('goLandmarkRow');
     if (row) row.hidden = !runEnd;
     if (lm) lm.hidden = !runEnd || !runEnd.total;
@@ -5814,12 +6023,15 @@ function damageInRadius(center, radius, amount, isAerialAlso = true, isTrample =
         const fist = kind === 'melee' && !other && _fistAim.on, ax = fist ? center.x + _fistAim.x : center.x, az = fist ? center.z + _fistAim.z : center.z;
         _tmpV1.set(Math.max(bx - b.w / 2, Math.min(bx + b.w / 2, ax)), Math.max(1, fist ? Math.min(b.h * 0.72, _fistAim.y) : Math.min(b.h, center.y)), Math.max(bz - b.d / 2, Math.min(bz + b.d / 2, az)));
         const before = b.hp;
+        if (!other && !_chainBlast && OWN_BLOWS.has(kind)) b._ownBlow = world.time;
         b.damage(masonry, _tmpV1, world, { r: Math.max(3, Math.min(10, radius * 0.35)) });
         if (bash) _bashLand(b, before);
       }
     });
     if (bash) _bashFeel();
   }
+  // (and what stands in the street: trees, lamps, parked cars. Not the festival's in a title match)
+  if (kind !== 'military' && _mode.id !== 'wrestling' && center.y < 24) world.fellProps?.(center.x, center.z, isTrample ? 5 : radius * (kind === 'melee' ? 0.62 : kind === 'roar' ? 0.5 : 0.8));
   // Damage enemies
   let militaryContacts = 0, armoredContact = false;
   for (let i = 0; i < world.enemies.length; i++) {
@@ -5985,6 +6197,12 @@ function kaijuOneShot(names, fade = 0.15, timeScale = 1, opts) {
   return false;
 }
 
+/** The victory pose. (Gorrak's model has none, only a second idle under that name: his is the title match's.) */
+function _cheer(fade, opts) {
+  if (state.monsterCfg?.variant === 'gojira' && playAct(state.kaiju?.glb, 'h_win', fade, opts)) return true;
+  return kaijuOneShot(['dance'], fade, 1, opts);
+}
+
 // Gorrak's atomic breath detonation (atomicBlast.js calls this at the
 // detonation instant, when the bolt arrives). Radial damage with
 // falloff: the core flattens what it touches, the outer ring softens.
@@ -6012,6 +6230,56 @@ function _atomicDetonate(pos) {
 
 const atomicCoverQuery = new StructureRayQuery();
 
+// ---- the mouth, and what comes out of it ----
+/** Where the player's mouth is now. */
+function _mouthAt(out) {
+  const k = state.kaiju;
+  if (k.glb?.mouth) return k.glb.mouth.getWorldPosition(out);
+  k.head.getWorldPosition(out); out.y += 1;
+  return out.addScaledVector(_fwd.set(Math.sin(state.yaw), 0, Math.cos(state.yaw)), 5.5);
+}
+/** Where it will be in a tenth of a second, when the head is out over the aim: a beam starts there. */
+function _breathFrom(out) {
+  const k = state.kaiju, m = k.glb && breathMouth(k.glb);
+  if (!m) return _mouthAt(out);
+  const s = k.root.scale.x, sy = Math.sin(state.yaw), cy = Math.cos(state.yaw), p = k.root.position;
+  return out.set(p.x + (m.x * cy + m.z * sy) * s, p.y + m.y * s, p.z + (m.z * cy - m.x * sy) * s);
+}
+// The head is held on dir for sec seconds, and what was just let go from the mouth (ride) goes along with it: the
+// kaiju walks on and turns while the beam burns, and the beam used to stay behind in the air
+const _breath = { t: 0, sec: 0, dir: new THREE.Vector3(0, 0, 1), ride: [], from: new THREE.Vector3(), moved: new THREE.Vector3(), eye: null };
+function _breathAim(dir, sec) { _breath.t = 0; _breath.sec = sec; _breath.dir.copy(dir).normalize(); _breath.ride.length = 0; }
+/** Everything spawned since the marks (_live powers, world.effects) hangs on the mouth. */
+function _breathRide(origin, powers, effects) {
+  _breath.from.copy(origin); _breath.moved.set(0, 0, 0); _breath.eye = _fpOn ? _fpEye.clone() : null;
+  const L = liveKaijuPowers();
+  for (let i = Math.max(0, powers); i < L.length; i++) _breath.ride.push(L[i]);
+  for (let i = effects; i < world.effects.length; i++) _breath.ride.push(world.effects[i]);
+}
+/** The run is over: the turned waist, the head on its aim and the arm that held something up go back into the clip (they went in one frame). */
+function _easeOff(k, dt) {
+  state._twist = (state._twist || 0) * Math.exp(-dt * 9);
+  twistSpine(k.glb, state._twist);
+  if (_breath.sec > 0) { _breath.t = Math.max(_breath.t, _breath.sec); _breathTick(k, dt); }
+  if (_grabReady) _grab.lower(dt);
+}
+function _breathTick(k, dt) {
+  const B = _breath;
+  if (!(B.sec > 0)) return;
+  B.t += dt;
+  if (B.t >= B.sec + 0.3 || !k.glb) { B.sec = 0; B.ride.length = 0; return; }
+  aimHead(k.glb, B.dir, THREE.MathUtils.smoothstep(B.t, 0, 0.12) * (1 - THREE.MathUtils.smoothstep(B.t, B.sec, B.sec + 0.3)));
+  if (!B.ride.length || B.eye) return;
+  const u = THREE.MathUtils.smoothstep(B.t, 0.06, 0.2);
+  _breathCarry(_tmpV1.copy(_mouthAt(_tmpV2)).sub(B.from).multiplyScalar(u));
+}
+/** What rides on the mouth stands this far from where it was let go. (First person: as far as the eyes have gone, _firstPersonCam.) */
+function _breathCarry(by) {
+  const B = _breath;
+  _tmpV2.copy(by).sub(B.moved); B.moved.copy(by);
+  for (const e of B.ride) if (!e.dead && e.mesh?.parent) (e.rides || e.mesh).position.add(_tmpV2);
+}
+
 function beginAtomicBreath(cfg) {
   const kaiju = state.kaiju;
   const origin = new THREE.Vector3();
@@ -6020,17 +6288,18 @@ function beginAtomicBreath(cfg) {
   const ray = new THREE.Ray(origin, dir);
   let building, enemy;
   const damage = cfg.damage * playerMight();
+  let sent = null; // (first person: where the eyes were as it left)
   const getMouth = (point) => {
+    if (_fpOn && sent) { point.copy(origin).add(_fpEye).sub(sent); return; }
     if (_fpOn) { _fpMouth(point, aim); dir.copy(aim); return; } // (the eyes may still move while it gathers)
-    kaiju.head.getWorldPosition(point);
-    point.y += 1;
-    point.addScaledVector(dir, 5.5);
+    _mouthAt(point);
   };
+  _breathAim(aim, 1.1);
   getMouth(origin);
 
   fireAtomicBreath(scene, origin, dir, ATOMIC_RANGE, cfg.color, pos => {
     if (state.gameOver || state.kaiju !== kaiju) return;
-    if (building && !building.destroyed) building.damage(damage, pos, world);
+    if (building && !building.destroyed) { building._ownBlow = world.time; building.damage(damage, pos, world); }
     if (enemy && !enemy.dead) {
       _tmpV1.copy(enemy.root.position);
       _tmpV1.y += enemy.aimY || 3;
@@ -6038,14 +6307,16 @@ function beginAtomicBreath(cfg) {
     }
     _atomicDetonate(pos);
   }, {
-    kaijuRoot: kaiju.root, world, getMouth,
+    kaijuRoot: kaiju.root, world, getMouth, follow: !!kaiju.glb, first: _fpOn, // (seen from behind its own teeth: thinner, or it is all there is to see)
     onRelease() {
       getMouth(origin);
+      sent = _fpOn ? _fpEye.clone() : null;
       const target = _fpOn ? _fpTarget(ATOMIC_RANGE).enemy : _assistTarget(origin, aim, .25, ATOMIC_RANGE, false, .35);
       if (target) {
         dir.copy(target.root.position);
         dir.y += target.aimY || 3;
         dir.sub(origin).normalize();
+        _breathAim(dir, 1.1);
       }
 
       let distance = ATOMIC_RANGE;
@@ -6101,7 +6372,7 @@ function castPresence(kind, colorHex) {
   const c = _CAST[kind];
   if (!c || !state.kaiju) return;
   _cast.hex = colorHex; _cast.peak = c.glow; _cast.t = 0; _cast.hold = c.hold; _cast.fade = c.fade;
-  if (c.gather && state.kaiju.head) world.spawnKaijuCharge(_fpOn ? _fpMouthObj : state.kaiju.head, c.gather, colorHex, true);
+  if (c.gather && state.kaiju.head) world.spawnKaijuCharge(_fpOn ? _fpMouthObj : state.kaiju.glb?.mouth || state.kaiju.head, c.gather, colorHex, true);
   // (a still frame for those who ask for less motion: the glow stays, the lens does not kick)
   if (!reducedCombatMotion && c.punch > _cast.punch) { _cast.punch = c.punch; _cast.punchT = 0; }
 }
@@ -6127,7 +6398,7 @@ function updateCastPresence(dt) {
       if (ready > g) { g = ready; hex = state.monsterCfg.beam.glow ?? state.monsterCfg.beam.color; }
     }
     g = Math.round(g * 50) / 50;
-    if (g !== _cast.shown || (g > 0 && hex !== _cast.shownHex)) { _cast.shown = g; _cast.shownHex = hex; setKaijuGlow(k.root, hex, g); }
+    if (g !== _cast.shown || (g > 0 && hex !== _cast.shownHex)) { _cast.shown = g; _cast.shownHex = hex; setKaijuGlow(k.root, hex, _fpOn ? g * 0.3 : g); } // (its own arms, close to the eye, are mostly edge)
   }
   const U = window.__cinePass && window.__cinePass.uniforms;
   if (U && U.ca && U.vignette) {
@@ -6157,7 +6428,9 @@ function fireBeam() {
   castPresence('beam', cfg.glow ?? cfg.color);
 
   state._beamStanceT = 0.6; // pose: head leans forward, jaw opens
-  if (state.kaiju.glb) {
+  // The head goes out over the aim and stays on it while the beam burns (kaijuActs.js; the models' own casts swung it
+  // away, and the beam hung in the air beside it)
+  if (state.kaiju.glb && !playAct(state.kaiju.glb, atomic ? 'h_breath' : 'h_beam', 0.08, { commit: atomic ? 1.25 : 0.95 })) {
     const v = state.monsterCfg.variant;
     const anim = v === 'ghidorah' ? 'cast1' : v === 'mecha' ? 'cast1' : 'skill1';
     kaijuOneShot([anim, 'skill1'], 0.15, 1.3, { commit: 0.6 });
@@ -6166,11 +6439,9 @@ function fireBeam() {
     beginAtomicBreath(cfg);
     return;
   }
-  state.kaiju.head.getWorldPosition(_beamOrigin);
-  _beamOrigin.y += 1;
-  // direction = camera forward, biased horizontally toward enemies
+  // direction = camera forward, biased horizontally toward enemies; from where the mouth is in that pose
   if (_fpOn) _fpMouth(_beamOrigin, _beamDir);
-  else { _aimDir(_beamDir); _beamOrigin.addScaledVector(_beamDir, 5.5); }
+  else { _aimDir(_beamDir); _breathFrom(_beamOrigin); }
 
   const length = profile?.range ?? 260;
   // Snap onto an enemy near the aim (horizontal angle only): ground units
@@ -6183,6 +6454,7 @@ function fireBeam() {
     _tmpV1.copy(tgt.root.position); _tmpV1.y += tgt.aimY || 3; // (a kaiju-sized target: its chest)
     _beamDir.subVectors(_tmpV1, _beamOrigin).normalize();
   }
+  _breathAim(_beamDir, 0.85);
 
   world.shake(0.3, 0.4);
   audio.beam();
@@ -6236,6 +6508,7 @@ function fireBeam() {
     _beamImpact.copy(_beamOrigin).addScaledVector(_beamDir, groundDist).setY(0);
   }
   const visualLength = Math.max(1, impactDist);
+  const ridePowers = liveKaijuPowers().length, rideEffects = world.effects.length;
   if (profile) {
     world.spawnKaijuPower(state.monsterCfg, 'beam', _beamOrigin, { direction: _beamDir, extent: visualLength });
   }
@@ -6281,6 +6554,7 @@ function fireBeam() {
       world.effects.push(makeChainLightning(world, fromP, toP, cfg.color, 1.0, 8));
     }
   }
+  _breathRide(_beamOrigin, ridePowers, rideEffects);
 
   if (impactDist < length) {
     if (_beamImpact.y < 1.5) waterImpact(world, _beamImpact.x, _beamImpact.z, 2, 'beam');
@@ -6335,13 +6609,14 @@ function fireRoar() {
   state.cooldowns.roar = 5.0;
   castPresence('roar', cfg.color);
   state._roarStanceT = 0.7; // pose: head tilts BACK, jaw wide open
-  if (state.kaiju.glb) {
+  if (state.kaiju.glb && !playAct(state.kaiju.glb, 'h_roar', 0.08, { commit: 0.8 })) {
     const v = state.monsterCfg.variant;
     const anim = profile ? 'skill2' : v === 'ghidorah' || v === 'mecha' ? 'cast2' : 'tantrum';
     kaijuOneShot([anim, 'skill2'], 0.15, 1.2, { commit: 0.7 });
   }
 
   const center = state.kaiju.root.position.clone();
+  if (state._stompJumpT > 0) center.y = 0; // (in the middle of a stomp's leap: it is the street that answers, not the air under it)
   if (!world.spawnKaijuPower(state.monsterCfg, 'roar', center, { extent: cfg.radius })) {
     world.spawnShockwave(center, cfg.color, cfg.radius);
     spawnPowerAccent(world, variant, 'roar', center, cfg.radius);
@@ -6361,9 +6636,8 @@ function fireRoar() {
   // Universal "this is literally a roar" visuals: head-locked breath cone
   // pointing where the camera looks, plus 3 expanding pressure rings so it
   // reads as a sonic blast even from a distance.
-  const roarHead = state.kaiju.head;
   const roarHeadPos = new THREE.Vector3();
-  roarHead.getWorldPosition(roarHeadPos);
+  if (_fpOn || !state.kaiju.glb) state.kaiju.head.getWorldPosition(roarHeadPos); else _breathFrom(roarHeadPos);
   const roarDir = new THREE.Vector3(Math.sin(state.yaw), 0.05, Math.cos(state.yaw));
   if (!profile && variant !== 'mecha') {
     world.effects.push(makeSoundWaveRings(world, roarHeadPos, cfg.color, 3, cfg.radius * 0.95, 1.4));
@@ -6418,7 +6692,7 @@ function fireCharge() {
   state.cooldowns.charge = 6.0;
   castPresence('charge', state.monsterCfg.charge.color);
   state._chargeStanceT = 0.45; // pose: deep forward lean, head down
-  if (state.kaiju.glb) {
+  if (state.kaiju.glb && !playAct(state.kaiju.glb, variant === 'gojira' ? 'h_sweep' : 'h_dash', 0.07, { commit: 0.8 })) {
     const v = state.monsterCfg.variant;
     const anim = profile || v === 'ghidorah' || v === 'mecha' ? 'skill3' : 'stomp';
     kaijuOneShot([anim, 'stomp'], 0.15, 1.2, { commit: 0.45 });
@@ -6433,13 +6707,24 @@ function fireCharge() {
   // tip's world position each frame and applies damage along its path.
   if (variant === 'gojira') {
     if (state.kaiju.glb) {
-      // GLB model: apply tail sweep damage directly (animation handles visuals)
-      const sweepCenter = state.kaiju.root.position.clone().addScaledVector(forward, -11);
-      damageInRadius(sweepCenter, 25 * POWER_RADIUS, cfg.damage, false, false, 'charge');
-      world.spawnShockwave(sweepCenter, cfg.color, 28 * POWER_RADIUS);
-      world.shake(0.8, 0.4);
-      world.effects.push(makeTailSweep(world, state.kaiju.root.position, state.yaw, cfg.color));
-      spawnPowerAccent(world, variant, 'charge', state.kaiju.root.position, 25 * POWER_RADIUS, forward);
+      // GLB model: he plants his feet and turns his whole body through the lash (updatePlayer: sweepTurn), and what is
+      // behind him is hit as the tail comes round (it all went off on the press, round a tail that hung still)
+      state._sweep = { t: 0, yaw: state.yaw, hit: false };
+      later(SWEEP.wind, () => {
+        const S = state._sweep, k = state.kaiju;
+        if (!S || !k) return;
+        const at = k.root.position, f = _fwd.set(Math.sin(S.yaw), 0, Math.cos(S.yaw));
+        world.effects.push(makeTailSweep(world, at, S.yaw, cfg.color));
+        spawnPowerAccent(world, variant, 'charge', at, 25 * POWER_RADIUS, f);
+      });
+      later(SWEEP.wind + SWEEP.whip * 0.5, () => {
+        const S = state._sweep, k = state.kaiju;
+        if (!S || !k) return;
+        const sweepCenter = new THREE.Vector3(Math.sin(S.yaw), 0, Math.cos(S.yaw)).multiplyScalar(-11).add(k.root.position);
+        damageInRadius(sweepCenter, 25 * POWER_RADIUS, cfg.damage, false, false, 'charge');
+        world.spawnShockwave(sweepCenter, cfg.color, 28 * POWER_RADIUS);
+        world.shake(0.8, 0.4);
+      });
     } else {
       state._tailSwingT     = 0.75;
       state._tailSwingD     = 0.75;
@@ -6466,18 +6751,34 @@ function fireCharge() {
       const hit = resolveBuildingCollisions(rootPos, .5 / steps);
       if (hit && !hit.destroyed) break;
     }
-    const cone = startPos.clone().lerp(rootPos, .53);
-    damageInRadius(cone, profile.impact, cfg.damage, false, false, 'charge');
   } else {
-    const cone = startPos.clone().addScaledVector(forward, 17);
-    damageInRadius(cone, 28 * POWER_RADIUS, cfg.damage, false, false, 'charge');
     rootPos.addScaledVector(forward, dash);
     resolveBuildingCollisions(rootPos, 0.5);
+    const bd = world.bounds;
+    if (bd) { rootPos.x = THREE.MathUtils.clamp(rootPos.x, bd.minX, bd.maxX); rootPos.z = THREE.MathUtils.clamp(rootPos.z, bd.minZ, bd.maxZ); }
   }
   const endPos = state.kaiju.root.position.clone();
-  world.spawnShockwave(endPos, cfg.color, profile?.impact ?? 32 * POWER_RADIUS);
-  world.shake(0.7, 0.4);
-  damageInRadius(endPos, profile ? profile.impact * .9 : 25 * POWER_RADIUS, cfg.damage * 0.5, false, false, 'charge');
+  if (state._stompJumpT > 0) startPos.y = endPos.y = 0; // (its trail and its blow lie on the street)
+  // The way is clear and its end known: the body now covers it on its feet (_dashTick; it used to be there on the next
+  // frame, and then ran on the spot). What it runs into is hit as it gets there.
+  const cone = profile ? startPos.clone().lerp(endPos, .53) : startPos.clone().addScaledVector(forward, 17);
+  _dashStart(startPos, endPos, {
+    mid: () => damageInRadius(cone, profile ? profile.impact : 28 * POWER_RADIUS, cfg.damage, false, false, 'charge'),
+    end: () => {
+      world.spawnShockwave(endPos, cfg.color, profile?.impact ?? 32 * POWER_RADIUS);
+      world.shake(0.7, 0.4);
+      damageInRadius(endPos, profile ? profile.impact * .9 : 25 * POWER_RADIUS, cfg.damage * 0.5, false, false, 'charge');
+      if (profile) world.spawnKaijuPower(state.monsterCfg, 'impact', endPos, { extent: profile.impact });
+      if (variant === 'ghidorah') {
+        // THUNDER SLAM: an electric-cyan crescent slash at the end of the dash plus
+        // a crackling fan off each side (the shared slash / flap effects in cfg.color).
+        const yaw = Math.atan2(forward.x, forward.z);
+        world.effects.push(makeWingSlash(world, endPos, yaw, cfg.color));
+        world.effects.push(makeWingFlap(world, endPos, -1, cfg.color));
+        world.effects.push(makeWingFlap(world, endPos,  1, cfg.color));
+      }
+    },
+  });
   audio.charge();
 
   // Universal motion read: 10 wind streaks fanning forward from the dash
@@ -6486,7 +6787,6 @@ function fireCharge() {
   if (profile) {
     const path = endPos.clone().sub(startPos);
     world.spawnKaijuPower(state.monsterCfg, 'charge', startPos, { direction: path, extent: Math.max(8, path.length()) });
-    world.spawnKaijuPower(state.monsterCfg, 'impact', endPos, { extent: profile.impact });
   } else {
     world.effects.push(makeWindStreaks(world, streakOrigin, forward, 0xffffff, 10));
     const path = endPos.clone().sub(startPos);
@@ -6494,17 +6794,35 @@ function fireCharge() {
   }
 
   // Per-variant signature trail
-  if (variant === 'ghidorah') {
-    // THUNDER SLAM: an electric-cyan crescent slash at the end of the dash plus
-    // a crackling fan off each side (the shared slash / flap effects in cfg.color).
-    world.effects.push(makeWingSlash(world, endPos, state.yaw, cfg.color));
-    world.effects.push(makeWingFlap(world, endPos, -1, cfg.color));
-    world.effects.push(makeWingFlap(world, endPos,  1, cfg.color));
-  } else if (variant === 'mecha') {
+  if (variant === 'mecha') {
     // ROCKET DASH: blue afterburner cone behind the dash path
     const trail = makeAfterburnerTrail(world, startPos, endPos, cfg.color);
     if (trail) world.effects.push(trail);
   }
+}
+
+// ---- the charge's run ----
+/** Run the player from a to b (the ground between is already clear); on.mid() on the way, on.end() there. */
+function _dashStart(a, b, on) {
+  const dx = b.x - a.x, dz = b.z - a.z, len = Math.hypot(dx, dz);
+  state._dash = { x: a.x, z: a.z, dx: len > .01 ? dx / len : Math.sin(state.yaw), dz: len > .01 ? dz / len : Math.cos(state.yaw), len, s: 0, on, end: b, skid: false };
+  state.kaiju.root.position.x = a.x; state.kaiju.root.position.z = a.z;
+  state.vel.set(0, 0, 0);
+}
+function _dashTick(k, dt) {
+  const D = state._dash, left = D.len - D.s;
+  if (left < DASH.brake && !D.skid) { D.skid = true; if (!(state._stompJumpT > 0)) playAct(k.glb, 'h_skid', 0.09, { commit: 0.34 }); } // (in the air of a stomp there is nothing to skid on)
+  D.s = Math.min(D.len, D.s + (DASH.stop + (DASH.speed - DASH.stop) * Math.min(1, left / DASH.brake)) * dt);
+  const p = k.root.position, x = p.x = D.x + D.dx * D.s, z = p.z = D.z + D.dz * D.s;
+  resolveBigEnemyCollisions(p);
+  resolveRivalCollision(p);
+  if (p.x !== x || p.z !== z) { D.len = D.s; D.end.x = p.x; D.end.z = p.z; } // (a war mech, the boss: it ends against them)
+  if (D.on.mid && D.s >= D.len * .4) { const f = D.on.mid; D.on.mid = null; f(); }
+  if (D.s < D.len) return;
+  state._dash = null;
+  state.vel.set(D.dx * DASH.stop, 0, D.dz * DASH.stop); // (what is left of it runs out over the skid)
+  D.on.end();
+  if (!waterImpact(world, p.x, p.z, 1, 'stomp')) world.effects.push(makeDustBurst(world, p, 12, 8));
 }
 
 function fireStomp() {
@@ -6519,12 +6837,12 @@ function fireStomp() {
   // at the apex's down-leg in updateKaijuAnim when the jump phase lands.
   // _stompJumpT is total airtime, _stompJumpD is total airtime (constant
   // for normalizing) and _stompImpacted prevents double-impact.
-  state._stompJumpT = 0.55;
-  state._stompJumpD = 0.55;
+  state._stompJumpT = LEAP.land;
+  state._stompJumpD = LEAP.land;
   state._stompImpacted = false;
-  // Jump clip squashed to the 0.55 s airtime + ~0.45 s landing (Gorrak's
-  // Basic_Jump is 5.9 s). Mechra has no jump: Angry_Stomp at 2.2x.
-  if (!kaijuOneShot(['jump'], 0.1, 1, { duration: 1.0 })) {
+  // (LEAP: down for 0.08 s, off the ground, and down again at 0.55. The models' jump clips have a leap of their own of up
+  // to 38 u and were squeezed to a second: on top of this one the body blinked to twice the height, upside down)
+  if (!playAct(state.kaiju.glb, 'h_leap', 0.05, { commit: 0.78 }) && !kaijuOneShot(['jump'], 0.1, 1, { duration: 1.0 })) {
     kaijuOneShot(['stomp'], 0.1, 2.2, { commit: 0.9 });
   }
   audio.charge && audio.charge(); // launch whoosh
@@ -6560,21 +6878,22 @@ function fireUltimate() {
   toast('ULTIMATE UNLEASHED!', 'good');
   showMessage(cfg.ultimateName || '!!! KAIJU FURY !!!', 1.4);
   audio.ult();
-  if (state.kaiju.glb) {
+  // (every model's own was somebody else's clip: two of them threw a backflip and got up off their backs)
+  if (state.kaiju.glb && !playAct(state.kaiju.glb, 'h_ult', 0.1, { commit: 1.1 })) {
     const v = state.monsterCfg.variant;
     const anim = profile || v === 'ghidorah' || v === 'mecha' ? 'cast3' : 'stomp2';
     kaijuOneShot([anim, 'stomp', 'skill2'], 0.1, 1.2, { commit: 1.0 });
   }
   slowMo(0.45, 0.5);
 
-  const head = state.kaiju.head;
   const origin = new THREE.Vector3();
-  head.getWorldPosition(origin);
   const dir = _aimDir(new THREE.Vector3());
-  origin.addScaledVector(dir, 7.0);
+  if (_fpOn || !state.kaiju.glb) { state.kaiju.head.getWorldPosition(origin); origin.addScaledVector(dir, 7.0); }
+  else _breathFrom(origin);
 
   world.shake(2.5, 1.4);
   const center = state.kaiju.root.position.clone();
+  if (state._stompJumpT > 0) center.y = 0;
   damageInRadius(center, profile?.ult ?? 130 * POWER_RADIUS, 250, true, false, 'ult');
   waterImpact(world, center.x, center.z, 3, 'ult');
   if (profile) {
@@ -6679,6 +6998,7 @@ function fireUltimate() {
     const { b, point } = cands[i];
     if (b.destroyed || pierced.has(b)) continue;
     pierced.add(b);
+    b._ownBlow = world.time;
     b.damage(450 * playerMight(), point, world);
     world.spawnExplosion(point, 1.4);
   }
@@ -6909,7 +7229,9 @@ function _meleeReset() {
   _combo.reset(); _stopBudget.reset(); _react.reset(); _scorePops.clear();
   _bashes.reset(); _bashOf = _bashTop = null;
   _swat.t = 0; _reactDmg = 0; _reactFresh = false;
-  if (state.kaiju?.glb) applyHitTilt(state.kaiju.glb, 0, 0);
+  state._dash = state._sweep = null; state._twist = 0;
+  _breath.sec = 0; _breath.ride.length = 0;
+  if (state.kaiju?.glb) { unpose(state.kaiju.glb); applyHitTilt(state.kaiju.glb, 0, 0); }
 }
 
 // ---- The kaiju's own reaction to being shot (src/meleeCombo.js createHitReact) ----
@@ -7159,7 +7481,12 @@ function updatePlayer(dt, lookDt = 1 / 60) {
   const _px = k.root.position.x, _pz = k.root.position.z;
   if (ext) {
     state.vel.x = 0; state.vel.z = 0;
+    state._dash = state._sweep = null; // (taken over in the middle of it: it ends there)
+  } else if (state._dash) {
+    _dashTick(k, dt);
+    crushUnderfoot();
   } else {
+  if (state._sweep && state._sweep.t < SWEEP.wind + SWEEP.whip) state.vel.multiplyScalar(Math.exp(-dt / .05)); // (his feet planted)
   k.root.position.x += state.vel.x * dt;
   k.root.position.z += state.vel.z * dt;
   resolveBuildingCollisions(k.root.position, dt);
@@ -7176,7 +7503,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
   }
 
   // ============== Animation ==============
-  const moving = !ext && speed > 0 && move.lengthSq() > 0;
+  const moving = !ext && !state._dash && speed > 0 && move.lengthSq() > 0;
   // The ground actually covered this frame (walls, wading and upgrades included), eased:
   // the walk cycle below plays at this pace, not at the pace the stick asked for.
   if (dt > 1e-5) {
@@ -7188,6 +7515,9 @@ function updatePlayer(dt, lookDt = 1 / 60) {
   if (k.glb) {
     const glb = k.glb;
     // Update the animation mixer, then the tail's follow-through on top of the clip
+    // (what was laid over it last frame comes off first: the head on its aim, the turned waist, the carrying arm)
+    unpose(glb);
+    glb.stepLayers?.(dt, moving);
     glb.mixer.update(dt);
     glb.tailMotion?.(dt);
 
@@ -7200,16 +7530,32 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     // (sticky: a stick held between back and sideways does not swing the body round and round)
     const backingUp = moving && mz < 0 && Math.abs(mz) >= Math.abs(mx) * (state._backing ? .6 : 1);
     state._backing = backingUp;
-    if (ext) { /* an outside system owns the root's facing */ }
+    // (a swing, a breath, a throw: the legs walk on the way they were going, and from the waist up it turns to the aim)
+    const acting = !!glb.acting, TWIST = 1.15;
+    const swept = state._sweep;
+    if (swept) {
+      swept.t += dt;
+      k.root.rotation.y = swept.yaw + sweepTurn(swept.t);
+      if (swept.t >= SWEEP.wind + SWEEP.whip + SWEEP.back) state._sweep = null;
+    }
+    if (ext || swept) { /* an outside system owns the root's facing; the sweep turns him itself */ }
+    else if (state._dash || glb.currentName === 'h_dash') { const D = state._dash; if (D) k.root.rotation.y = Math.atan2(D.dx, D.dz); }
     else if (!free || k._faceInit !== true) { k.root.rotation.y = state.yaw; k._faceInit = true; state._bodyYawRate = 0; }
     else {
       const stepping = moving && !glb.oneShotActive, sign = backingUp ? -1 : 1;
-      const want = stepping ? Math.atan2(move.x * sign, move.z * sign) : state.yaw;
+      let want = stepping ? Math.atan2(move.x * sign, move.z * sign) : state.yaw;
+      if (stepping && acting) { const off = Math.atan2(Math.sin(want - state.yaw), Math.cos(want - state.yaw)); want = state.yaw + THREE.MathUtils.clamp(off, -TWIST, TWIST); }
       const cur = k.root.rotation.y, d = Math.atan2(Math.sin(want - cur), Math.cos(want - cur));
-      const turn = Math.sign(d) * Math.min(Math.abs(d), (glb.oneShotActive ? FACE_RATE_ATTACK : FACE_RATE) * dt);
+      const turn = Math.sign(d) * Math.min(Math.abs(d), (glb.oneShotActive || acting && !stepping ? FACE_RATE_ATTACK : FACE_RATE) * dt);
       k.root.rotation.y = cur + turn;
       // (eased: the mouse turns the aim on some frames and not on others)
       if (dt > 1e-5) state._bodyYawRate = (state._bodyYawRate || 0) + (turn / dt - (state._bodyYawRate || 0)) * (1 - Math.exp(-dt / 0.15));
+    }
+    {
+      const off = acting && free && !swept ? Math.atan2(Math.sin(state.yaw - k.root.rotation.y), Math.cos(state.yaw - k.root.rotation.y)) : 0;
+      state._twist = (state._twist || 0) + (THREE.MathUtils.clamp(off, -TWIST, TWIST) - (state._twist || 0)) * (1 - Math.exp(-dt * 15));
+      twistSpine(glb, state._twist);
+      _breathTick(k, dt);
     }
     state._locoHoldT = Math.max(0, (state._locoHoldT || 0) - dt);
 
@@ -7224,11 +7570,11 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     if (moving) {
       const sprint = actDown('sprint') || touchInput.sprint || padInput.sprint;
       const back = backingUp && (free || mecha);
-      if (back) loco = mecha && glb.actions.walkBackIP ? 'walkBackIP' : 'walk';
+      if (back) loco = 'walk'; // (backwards)
       else loco = sprint && glb.actions.run ? 'run' : 'walk';
       fade = mecha ? .2 : .25;
       const nominal = state.monsterCfg.stats.speed * 18 * (loco === 'run' ? 1.78 : 1);
-      const pace = THREE.MathUtils.clamp((state._groundSpeed || 0) / nominal, .35, 1.35);
+      const pace = THREE.MathUtils.clamp((state._groundSpeed || 0) / nominal * 18 / k.root.scale.x, .35, 1.35); // (grown by APEX FORM, it takes longer steps)
       rate = THREE.MathUtils.clamp(locoRate(state.monsterCfg, loco) * pace, .3, 2) * (back && loco === 'walk' ? -1 : 1);
     } else {
       loco = 'idle'; fade = 0.3;
@@ -7246,7 +7592,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     // turning, and stand still when it is not
     {
       const yr = Math.abs(state._bodyYawRate || 0);
-      const want = free && !moving && !glb.oneShotActive ? THREE.MathUtils.clamp((yr - .4) / 1.6, 0, 1) * .5 : 0;
+      const want = free && !moving && !glb.oneShotActive && !acting ? THREE.MathUtils.clamp((yr - .4) / 1.6, 0, 1) * .5 : 0;
       state._shuffle = (state._shuffle || 0) + (want - (state._shuffle || 0)) * (1 - Math.exp(-dt / 0.12));
       glb.overlay('walk', state._shuffle > .03 ? state._shuffle : 0, Math.min(1.3, .6 + .2 * yr));
     }
@@ -7257,8 +7603,8 @@ function updatePlayer(dt, lookDt = 1 / 60) {
       // Taken over mid-jump: the jump is over, its landing blast with it
       state._stompJumpT = 0; state._stompJumpD = 0;
     } else if (state._stompJumpT > 0) {
-      const dur = state._stompJumpD || 0.55;
-      const t = 1 - state._stompJumpT / dur;
+      const dur = (state._stompJumpD || LEAP.land) - LEAP.crouch;
+      const t = Math.max(0, 1 - state._stompJumpT / dur); // (it gathers itself first)
       const JUMP_PEAK_H = 28;
       k.root.position.y = JUMP_PEAK_H * 4 * t * (1 - t);
     } else {
@@ -7551,9 +7897,9 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     if (C.ult && (actDown('ult') || padInput.pressed.ult)) { _powerAsked('ult'); fireUltimate(); }
     if (actDown('stomp') || padInput.pressed.stomp) { _powerAsked('stomp'); fireStomp(); }
   }
-  _grabTick(dt, !ext && C.melee && !_onlineInputBlocked); // (GRAB / THROW: after the mixer, it raises the carrying arm)
+  _grabTick(dt, !ext && C.melee && !_onlineInputBlocked && !state._dash); // (GRAB / THROW: after the mixer, it raises the carrying arm)
   _viewTick();
-  _meleeTick(dt, !ext && C.melee && !_onlineInputBlocked && !_grab.busy() && _attackHeld());
+  _meleeTick(dt, !ext && C.melee && !_onlineInputBlocked && !_grab.busy() && !state._dash && !state._sweep && _attackHeld());
   _reactTick(dt, k, ext);
   if (padInput.pressed.pause) togglePause();
 }
@@ -7565,13 +7911,22 @@ function updatePlayer(dt, lookDt = 1 / 60) {
 // chevron keeps tracking the source while the player turns.
 const _dmgInd = [];
 const DMG_IND_LIFE = 1.6;
+const _indAngle = (dx, dz) => { camera.getWorldDirection(_tmpV1); return Math.atan2(dx * -_tmpV1.z + dz * _tmpV1.x, dx * _tmpV1.x + dz * _tmpV1.z); };
 function addDamageIndicator(srcX, srcZ) {
   _reactX = srcX; _reactZ = srcZ; _reactFresh = true; // (which way the hit rocks the kaiju)
   const root = document.getElementById('dmg-indicators');
-  if (!root) return;
+  if (!root || !state.kaiju) return;
+  // Whoever is in the picture needs no arrow; two from the same side share one
+  const kp = state.kaiju.root.position, a = _indAngle(srcX - kp.x, srcZ - kp.z);
+  if (Math.abs(a) < 0.62) return;
+  for (const d of _dmgInd) {
+    if (d.t <= 0) continue;
+    const da = Math.abs(((a - _indAngle(d.x - kp.x, d.z - kp.z) + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
+    if (da < 0.6) { d.x = srcX; d.z = srcZ; d.t = DMG_IND_LIFE; return; }
+  }
   let ind = _dmgInd.find((d) => d.t <= 0);
   if (!ind) {
-    if (_dmgInd.length >= 6) ind = _dmgInd.reduce((a, b) => (a.t < b.t ? a : b));
+    if (_dmgInd.length >= 3) ind = _dmgInd.reduce((a, b) => (a.t < b.t ? a : b));
     else {
       const el = document.createElement('div');
       el.className = 'dmg-ind';
@@ -7621,7 +7976,7 @@ world.onBossPhase = (boss) => {
 };
 world.onBossWindup = (kind, boss, dur) => {
   addWarnIndicator(boss, dur);
-  if (kind === 'rain') toastMini('ROCKET RAIN · WATCH THE RINGS', 'bad');
+  if (kind === 'rain') toastMini('ROCKET RAIN · WATCH THE RINGS', 'bad hint');
   if (kind === 'volley') { if (typeof audio.bossWindup === 'function') audio.bossWindup(); }
   else if (typeof audio.bossSlamWarn === 'function') audio.bossSlamWarn();
 };
@@ -7659,6 +8014,11 @@ function _camClearDist(origin, dir, desiredDist, minDist = 11) {
   const hit = _clearQuery.nearest(world, _clearRay, desiredDist + 2, true, .1);
   return hit && hit.distance < desiredDist ? Math.max(minDist, hit.distance - 1.5) : desiredDist;
 }
+// Havoc's boom between buildings (chaseCamera.js); in the open it stands where the rig puts it
+const _chase = createChaseCamera();
+const _chaseArm = { sin: 0, cos: 1, back: 40, up: 0, side: 0, vx: 0, vz: 0, girth: 12, crown: 12 };
+const _camSee = new THREE.Vector3();
+let _chasing = false;
 // dt: real seconds since the last frame (clamped), also handed to a mode's camera
 function updateCamera(dt=1/60) {
   if (lone) { lone.cameraUpdate(); return; }
@@ -7672,9 +8032,11 @@ function updateCamera(dt=1/60) {
   if (kcam.applyCamera(camera)) { _kcCam = true; return; } // (the highlights and the replay theater frame their own shots)
   if (_kcCam) { _kcCam = false; _fpLeave(); camera.near = 0.5; camera.fov = CAM_FOV; camera.updateProjectionMatrix(); }
   if (localMatch && _wr?.W.running) {
-    frameLocalPlayers(camera, _wr.W.player, _wr.W.rival);
+    frameLocalPlayers(camera, _wr.W.player, _wr.W.rival, _wr.W.cam.hidden, dt);
     for (const [i, f] of [_wr.W.player, _wr.W.rival].entries()) {
-      localSeatPoint.copy(f.pos); localSeatPoint.y += f.height + 5; localSeatPoint.project(camera);
+      // (over the body: one on its back lies 13 u behind its feet, and low)
+      if (f.lying) f.mid(localSeatPoint).setY(16); else { localSeatPoint.copy(f.pos); localSeatPoint.y += f.height + 5; }
+      localSeatPoint.project(camera);
       const label = document.getElementById('local-marker-' + i);
       label.style.left = `${(localSeatPoint.x + 1) * 50}%`; label.style.top = `${(1 - localSeatPoint.y) * 50}%`;
     }
@@ -7744,29 +8106,37 @@ function updateCamera(dt=1/60) {
     _camOffset.set(z * grapple.cameraSide - x * .16, .49,
       -x * grapple.cameraSide - z * .16).normalize();
   }
+  const target = _camTarget, chase = _chasing = _mode === MODES.waves && !duel && !wrestling && !paired;
+  if (chase) {
+    const A = _chaseArm, tall = k._camH || CAM_REF_TALL, rp = k.root.position;
+    A.sin = sinY; A.cos = cosY; A.side = side;
+    A.up = _camOffset.y * desiredDist;
+    A.back = Math.sqrt(Math.max(1, desiredDist * desiredDist - A.up * A.up - side * side));
+    A.vx = state.vel.x; A.vz = state.vel.z;
+    A.girth = fightRadius(state.monsterKey) + 1; A.crown = Math.max(4, rp.y + tall - _camHead.y); A.body = collideRadius(state.monsterKey);
+    if (_camRigBlend === 0) _chase.reset();
+    _chase.solve(world.buildingGrid, _camHead, A, dt, target);
+  } else {
   let dist = desiredDist;
   _camRay.set(_camHead, _camOffset);
   const obstruction=_cameraQuery.nearest(world,_camRay,desiredDist+2,true,.1);
   if(obstruction&&obstruction.distance<dist)dist=Math.max(11,obstruction.distance-1.5);
 
-  _camTarget.copy(_camHead).addScaledVector(_camOffset, dist);
-  const target = _camTarget;
+  target.copy(_camHead).addScaledVector(_camOffset, dist);
   // Don't let the occlusion pull-in park the camera inside the kaiju's own
   // body (Tridon's wings filled the screen in melee against the boss).
   // If the target lands within the body cylinder, lift it over the
   // shoulders instead, easing so the move isn't a snap.
-  // (the shoulder rigs stand inside that cylinder by design: for them this is only for a
-  // camera a wall has pushed in, which also rises as it closes so the back never fills the frame)
-  if (k._camR && (!rig.shoulder || dist < desiredDist - .01)) {
+  if (k._camR) {
     const rp = k.root.position;
     const r = k._camR + 3;
     const top = rp.y + k._camH + 4;
-    if (rig.shoulder) { const f = 1 - dist / desiredDist; target.y += Math.max(0, top - target.y) * Math.min(1, f * 1.6); }
     const hx = target.x - rp.x, hz = target.z - rp.z;
     if (hx * hx + hz * hz < r * r && target.y < top) {
       const inside = 1 - Math.sqrt(hx * hx + hz * hz) / r; // 0 at edge, 1 at axis
       target.y = Math.max(target.y, target.y + (top - target.y) * Math.min(1, 0.6 + inside));
     }
+  }
   }
   // Camera shake
   if (world._shakeTime > 0 && !state.paused) {
@@ -7777,12 +8147,16 @@ function updateCamera(dt=1/60) {
     if (world._shakeTime <= 0) world._shakeMag = 0;
   }
   camera.position.lerp(target, cameraFollowAlpha(dt));
+  if (chase) _chase.settle(_camHead, camera.position, Math.max(_chaseArm.girth, _chaseArm.crown) + 5);
   _camLook.copy(_camHead);
   if (!paired) {
     // The look point: down the facing, where the beam goes, so the middle of the screen is
     // what the kaiju is aimed at (the far rig looks at the head itself)
-    _camLook.x += sinY * rig.ahead; _camLook.z += cosY * rig.ahead;
-    _camLook.y += rig.lift + state.pitch * rig.pitchLook;
+    // (from a raised boom, nearer and lower: the kaiju and the street before it)
+    const up = chase ? _chase.raised : 0, ahead = rig.ahead + (Math.min(rig.ahead, 30) - rig.ahead) * up;
+    _camLook.x += sinY * ahead; _camLook.z += cosY * ahead;
+    _camLook.y += rig.lift * (1 - up) + state.pitch * rig.pitchLook - 14 * up * (rig.shoulder ? 1 : 0);
+    if (chase) _camKeepIn(k, _camLook);
   }
   // A change of rig (the setting, the wheel) eases the look point over instead of snapping it
   if (_camRigBlend < 1) {
@@ -7791,6 +8165,15 @@ function updateCamera(dt=1/60) {
   }
   _camLookPrev.copy(_camLook);
   camera.lookAt(_camLook);
+}
+
+/** Lower the look point until the kaiju's shoulders are inside the picture (in the open they always are). */
+function _camKeepIn(k, look) {
+  const rp = k.root.position, c = camera.position, tall = k._camH || CAM_REF_TALL;
+  _camSee.set(rp.x, rp.y + tall * 0.62, rp.z).sub(c);
+  const flat = Math.hypot(_camSee.x, _camSee.z), body = Math.atan2(_camSee.y, flat), lim = body + THREE.MathUtils.degToRad(camera.fov) * 0.5 * 0.62;
+  const lx = look.x - c.x, lz = look.z - c.z, l = Math.hypot(lx, lz), at = Math.atan2(look.y - c.y, l);
+  if (at > lim) look.y = c.y + Math.tan(Math.max(-1.45, lim)) * l;
 }
 
 // ------------------------- World tick -------------------------
@@ -7840,6 +8223,7 @@ function _debrisWall(d, u) {
 function updateWorldEffects(dt) {
   world._fxSpawned = 0;
   world._dbSpawned = 0;
+  if (state.kaiju) updateContactShadows(scene, state.kaiju.root.position.x, state.kaiju.root.position.z, world.enemies, state.cars || [], state.civilians || []);
   // Shared instanced sparks/shrapnel/embers (one draw for all of them).
   vfx.tickParticles(dt);
   // Effects
@@ -7855,7 +8239,7 @@ function updateWorldEffects(dt) {
     // (a thrown tank and a swatted jet are in this list too: they fly on, or they went out in mid-air with no crash)
     let drop = world.effects.length - MAX_EFFECTS, n = 0;
     for (const e of world.effects) {
-      if (drop > 0 && !e.flung && !e.wreck) { drop--; finishEffect(e); } // (ends it through its own cleanup: sprites, layers, pooled lights)
+      if (drop > 0 && !e.flung && !e.wreck && !e.keep) { drop--; finishEffect(e); } // (ends it through its own cleanup: sprites, layers, pooled lights)
       else world.effects[n++] = e;
     }
     world.effects.length = n;
@@ -7931,6 +8315,39 @@ function later(sec, fn) { _soon.push({ t: sec, fn }); }
 function _tickSoon(dt) {
   for (let i = 0; i < _soon.length; i++) { const j = _soon[i]; if ((j.t -= dt) <= 0) { _soon.splice(i--, 1); j.fn(); } }
 }
+// The seconds between the end of a Havoc run and its highlights: what is in the air comes down, burns out, falls over,
+// and the units fight on. (Everything used to stop with the run: a beam half burnt, its flash and the smoke hung there
+// while the kaiju fell, and the last highlight filmed it.) Nobody's doing any more: it scores for no one.
+const AFTERMATH = 8; // s, where no highlights take over
+function _aftermath(dt) {
+  world.time += dt;
+  skyMat.uniforms.time.value = world.time;
+  const kpos = state.kaiju.root.position, was = _dmgSrc, score = state.score;
+  _dmgSrc = 'env';
+  try {
+    updateWorldEffects(dt);
+    for (const e of world.enemies) if (!e.dead && !(e._stunT > 0)) e.update(dt, world, kpos);
+    for (let i = world.shells.length - 1; i >= 0; i--) {
+      const s = world.shells[i], p = s.mesh.position.addScaledVector(s.vel, dt);
+      if ((s.life -= dt) > 0 && p.y > 0 && p.distanceTo(kpos) > 6 && !_shellHitsBuilding(p)) continue;
+      world.spawnExplosion(p.clone(), 0.4);
+      scene.remove(s.mesh);
+      world.shells.splice(i, 1);
+    }
+    for (let i = state.artyShells.length - 1; i >= 0; i--) {
+      const s = state.artyShells[i];
+      s.vel.y -= s.gravity * dt;
+      s.mesh.position.addScaledVector(s.vel, dt);
+      if ((s.life -= dt) > 0 && s.mesh.position.y > 0) continue;
+      world.spawnExplosion(s.target.clone().setY(0), 1.5);
+      scene.remove(s.mesh);
+      if (s.ring) landingDone(s.ring);
+      disposeInstance(s.mesh);
+      state.artyShells.splice(i, 1);
+    }
+    if (world.cityAnimators) for (const a of world.cityAnimators) a.update(dt, world.time);
+  } finally { _dmgSrc = was; state.score = score; } // (a blast of the player's own still going off has its source with it)
+}
 function updateWorld(dt, dtReal = dt) {
   if (state.paused || state.gameOver) return;
   _tickSoon(dt);
@@ -7947,7 +8364,7 @@ function updateWorld(dt, dtReal = dt) {
       e._stunT -= dt;
       if ((e._stunFx = (e._stunFx || 0) - dt) <= 0) {
         e._stunFx = 0.42 + (e._unitId || 0) % 5 * 0.04;
-        _stunAt.copy(e.root.position); _stunAt.y += e.type === 'mech' ? 9 : e.type === 'boss' ? 14 : e.type === 'soldier' ? 2 : 3.2;
+        _stunAt.copy(e.root.position); _stunAt.y += e.type === 'mech' ? 6.8 : e.type === 'boss' ? 14 : e.type === 'soldier' ? 1.1 : 1.9;
         _stunAt.x += (Math.random() - 0.5) * 2.4; _stunAt.z += (Math.random() - 0.5) * 2.4;
         world.spawnHitPulse(_stunAt, 0x9fe8ff); world.spawnSparks(_stunAt.clone(), 4);
       }
@@ -7967,7 +8384,7 @@ function updateWorld(dt, dtReal = dt) {
     const s = world.shells[i];
     s.mesh.position.addScaledVector(s.vel, dt);
     s.life -= dt;
-    if (s.smoke) { s.smokeT -= dt; if (s.smokeT <= 0) { s.smokeT = s.smoke; world.spawnSmoke(s.mesh.position.clone(), 0.55); } } // (a rocket's smoke trail)
+    if (s.smoke) { s.smokeT -= dt; if (s.smokeT <= 0) { s.smokeT = s.smoke; world.spawnSmoke(s.mesh.position.clone(), 0.42, true); } } // (a rocket's smoke trail)
     // Hit kaiju?
     if (state.kaiju) {
       if (s.mesh.position.distanceTo(_tmpV3) < 5) {
@@ -8056,6 +8473,7 @@ function updateWorld(dt, dtReal = dt) {
   // ----- City animators (pigeon flocks etc.) -----
   if (world.cityAnimators) {
     world.kaijuPos = state.kaiju ? state.kaiju.root.position : null; // L train stomp test
+    if (world.enemies.length) updateStreetFlow(dt, world);
     // The level's boats and trains know one kaiju position: with a rival
     // kaiju on the ground, the two take quarter-second turns being it (and
     // what the rival wrecks is not the player's score)
@@ -8078,8 +8496,8 @@ function updateWorld(dt, dtReal = dt) {
     const bd = world.bounds;
     const edgeDist = Math.min(kx - bd.minX, bd.maxX - kx, kz - bd.minZ, bd.maxZ - kz);
     const closeness = Math.max(0, (60 - edgeDist) / 60); // 0 beyond 60u from the edge, 1 at limit
-    const pulse = 0.5 + 0.5 * Math.sin(world.time * 6);
-    window.__barrier.mat.opacity = closeness * (0.18 + 0.20 * pulse);
+    const pulse = 0.5 + 0.5 * Math.sin(world.time * 3);
+    if (window.__barrier.update) window.__barrier.update(kx, kz, closeness * (0.8 + 0.2 * pulse), world.time); else window.__barrier.mat.opacity = closeness * (0.18 + 0.20 * pulse);
     window.__barrier.mesh.visible = closeness > 0; // (fully clear, it still drew: both its sides, each with its program looked up again)
   }
 
@@ -8100,13 +8518,13 @@ function updateWorld(dt, dtReal = dt) {
   // Trickle-respawn -- target population caps. Spawn rate scales with
   // the deficit so a big rampage triggers a flood of fresh civilians/
   // cars rather than a slow trickle.
-  const civCap = isMobile ? 28 : 90;
+  const civCap = isMobile ? 34 : 135; // (what a run starts with, or nearly: the streets thinned out to half)
   const civDeficit = Math.max(0, civCap - state.civilians.length);
   if (civDeficit > 0 && Math.random() < dt * Math.min(8, civDeficit * 0.35)) {
     const news = spawnCivilians(scene, 1, 350);
     state.civilians.push(...news);
   }
-  const carCap = isMobile ? 38 : 180;
+  const carCap = isMobile ? 55 : 300;
   const carDeficit = Math.max(0, carCap - state.cars.length);
   if (carDeficit > 0 && Math.random() < dt * Math.min(10, carDeficit * 0.3)) {
     const news = spawnCars(scene, 1, 380, isMobile ? 48 : 40);
@@ -8123,8 +8541,7 @@ function updateWorld(dt, dtReal = dt) {
     // Pulse the marker
     if (s.ring) {
       const t01 = 1 - Math.max(0, s.life - 1.0) / 2.4;
-      s.ring.material.opacity = 0.6 + Math.sin(world.time * 8) * 0.2;
-      s.ring.children[0]?.scale.setScalar(Math.max(.03, 1 - t01));
+      landingClock(s.ring, world.time, t01, 0.7 + Math.sin(world.time * 8) * 0.2);
     }
     if (s.mesh.position.y <= 0 || s.life <= 0) {
       const impact = s.target.clone().setY(0);
@@ -8139,8 +8556,8 @@ function updateWorld(dt, dtReal = dt) {
         addDamageIndicator(impact.x, impact.z);
       }
       scene.remove(s.mesh);
-      if (s.ring) scene.remove(s.ring);
-      disposeInstance(s.mesh); if (s.ring) disposeInstance(s.ring);
+      if (s.ring) landingDone(s.ring);
+      disposeInstance(s.mesh);
       state.artyShells.splice(i, 1);
     }
   }
@@ -8156,7 +8573,7 @@ function updateWorld(dt, dtReal = dt) {
   for (let i = state.airstrikes.length - 1; i >= 0; i--) {
     const a = state.airstrikes[i];
     a.timer -= dt;
-    a.ring.material.opacity = 0.4 + Math.sin(world.time * 10) * 0.4;
+    landingClock(a.ring, world.time, 1 - Math.max(0, a.timer) / 2.2, 0.6 + Math.sin(world.time * 10) * 0.35);
     if (a.timer <= 0) {
       // Drop bombs in sequence
       const impact = new THREE.Vector3(a.x, 0, a.z);
@@ -8168,8 +8585,7 @@ function updateWorld(dt, dtReal = dt) {
       if (dx * dx + dz * dz < 22 * 22) {
         hurtKaiju(40);
       }
-      scene.remove(a.ring);
-      disposeInstance(a.ring);
+      landingDone(a.ring);
       state.airstrikes.splice(i, 1);
     }
   }
@@ -8180,14 +8596,8 @@ function spawnAirStrike() {
   // Lead the player slightly
   const leadX = kpos.x + state.vel.x * 0.6 + (Math.random() - 0.5) * 30;
   const leadZ = kpos.z + state.vel.z * 0.6 + (Math.random() - 0.5) * 30;
-  const ring = new THREE.Mesh(
-    new THREE.RingGeometry(18, 22, 32),
-    new THREE.MeshBasicMaterial({ color: 0xff5544, side: THREE.DoubleSide, transparent: true, opacity: 0.7 })
-  );
-  ring.rotation.x = -Math.PI / 2;
-  ring.position.set(leadX, 0.3, leadZ);
-  scene.add(ring);
-  state.airstrikes.push({ x: leadX, z: leadZ, ring, timer: 2.2 });
+  const ring = landingMark(scene, leadX, leadZ, 22, 0xff5544);
+  state.airstrikes.push({ x: ring.position.x, z: ring.position.z, ring, timer: 2.2 });
   toast('⚠\uFE0E AIR STRIKE INCOMING ⚠\uFE0E', 'bad');
 }
 
@@ -8236,6 +8646,29 @@ function _miniLayer(scale) {
       }
       c.fill('evenodd');
     }
+    // (past the play area's edge the outlines stop, and half the map was black in the middle of the Bay: the wide waters go on
+    //  from where they cross the edge, fading; a creek or a slip between two piers does not)
+    const inRing = (x, z, P) => { let r = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) r = !r; } return r; };
+    const isWet = (x, z) => world.mapWater.some((w) => inRing(x, z, w.polygon) && !(w.holes || []).some((h) => inRing(x, z, h)));
+    const STEP = 5, bx0 = (bd.minX - x0) * scale, bx1 = (bd.maxX - x0) * scale, bz0 = (bd.minZ - z0) * scale, bz1 = (bd.maxZ - z0) * scale;
+    for (const [side, from, to, at, far] of [['x', bd.minZ, bd.maxZ, bd.minX + 4, 0], ['x', bd.minZ, bd.maxZ, bd.maxX - 4, cw], ['z', bd.minX, bd.maxX, bd.minZ + 4, 0], ['z', bd.minX, bd.maxX, bd.maxZ - 4, chh]]) {
+      const runs = [];
+      for (let v = from + STEP / 2; v < to; v += STEP) {
+        if (!(side === 'x' ? isWet(at, v) : isWet(v, at))) continue;
+        const last = runs[runs.length - 1];
+        if (last && v - last[1] < 26) last[1] = v; else runs.push([v, v]);
+      }
+      const edge = side === 'x' ? (far ? bx1 : bx0) : (far ? bz1 : bz0), g = side === 'x' ? c.createLinearGradient(edge, 0, far, 0) : c.createLinearGradient(0, edge, 0, far);
+      g.addColorStop(0, 'rgba(47, 127, 201, 0.8)'); g.addColorStop(1, 'rgba(47, 127, 201, 0.3)'); c.fillStyle = g;
+      for (let [a, b] of runs) {
+        if (b - a < 34) continue;
+        // (a shore that reaches the corner goes on round it)
+        const o = side === 'x' ? z0 : x0, end = side === 'x' ? chh : cw, spread = side === 'x';
+        const p = spread && a - from < 12 ? 0 : (a - STEP / 2 - o) * scale, q = spread && to - b < 12 ? end : (b + STEP / 2 - o) * scale;
+        if (side === 'x') { c.clearRect(Math.min(edge, far), p, Math.abs(far - edge), q - p); c.fillRect(Math.min(edge, far), p, Math.abs(far - edge), q - p); }
+        else { c.clearRect(p, Math.min(edge, far), q - p, Math.abs(far - edge)); c.fillRect(p, Math.min(edge, far), q - p, Math.abs(far - edge)); }
+      }
+    }
   }
   if (wk) c.drawImage(_miniWater.canvas, 0, 0);
   // The play area's edge
@@ -8248,7 +8681,7 @@ function _miniLayer(scale) {
     const turned = Math.abs(Math.sin(b.group.rotation.y)) > 0.7071;
     const w = Math.max(2, Math.round(((turned ? b.d : b.w) || 8) * scale) - 1), d = Math.max(2, Math.round(((turned ? b.w : b.d) || 8) * scale) - 1);
     const x = Math.round((b.group.position.x - x0) * scale - w / 2), y = Math.round((b.group.position.z - z0) * scale - d / 2);
-    c.fillStyle = b.landmarkId ? '#ffcf5a' : b.h > 70 ? '#e6ebf5' : b.h > 28 ? '#b4bccb' : '#8b94a6';
+    c.fillStyle = isLandmark(b) ? '#ffcf5a' : b.h > 70 ? '#e6ebf5' : b.h > 28 ? '#b4bccb' : '#8b94a6';
     c.fillRect(x, y, w, d);
     b._miniDot = [x, y, w, d];
   }
@@ -8459,6 +8892,7 @@ function _hudPrewarmBegin() {
     for (const el of extra) el.remove();
     hud.style.removeProperty('opacity'); powers.style.removeProperty('opacity');
     for (const id of ['hud-toasts', 'mini-toasts']) { const w = $(id); if (w) w.innerHTML = ''; }
+    for (const m of _feed.splice(0)) clearTimeout(m.timer);
     hud.classList.add('hidden');
     powers.classList.add('hidden');
     for (const id of touchIds) $(id)?.classList.add('hidden');
@@ -8677,6 +9111,7 @@ async function _hudPrewarmEnd() {
 // title: the heading (default: the between-wave upgrade heading).
 const UPGRADE_TITLE = 'CHOOSE A POWER <span class="jp-sub">強化</span>';
 function offerCards(picks, onPick, title = UPGRADE_TITLE) {
+  _callsDown();
   state.upgradePending = true;
   state.paused = true;
   document.exitPointerLock?.();
@@ -8691,7 +9126,8 @@ function offerCards(picks, onPick, title = UPGRADE_TITLE) {
     const card = document.createElement('div');
     _fillUpgradeCard(card, u);
     const choose = () => {
-      if (!state.upgradePending || performance.now() - shown < 400) return; // (a press from the fight is not a choice)
+      if (!state.upgradePending || performance.now() - Math.max(shown, _loadGoneAt) < 400) return; // (a press from the fight is not a choice)
+      if (_loadingScreenEl?.classList.contains('visible')) return; // (nor one made at the loading screen: HEAD START's hand is dealt behind it)
       document.getElementById('upgrade-modal').style.display = 'none';
       state.upgradePending = false;
       state.paused = false;
@@ -8779,6 +9215,7 @@ _labDialog?.addEventListener('keydown', (e) => {
     _labAt = 0; dlg.showModal(); _labRefresh();
     // (first row the player can afford, else the top)
     const can = _labButtons().findIndex((b) => !b.disabled && b.type !== 'submit'); if (can > 0) _labFocus(can);
+    dlg.scrollTop = 0; // (the browser gives the first button that works the focus, BACK at the foot while nothing can be bought: a phone opened on the end of the list)
   });
   _labRefresh(); }
 
@@ -8892,6 +9329,10 @@ function _fpHand(out, r = 3) {
   const far = 5.2 + Math.min(4.5, r) * 2;
   camera.getWorldDirection(_fpFwd); _fpUp.setFromMatrixColumn(camera.matrixWorld, 1); _fpSide.setFromMatrixColumn(camera.matrixWorld, 0);
   out.copy(camera.position).addScaledVector(_fpFwd, far).addScaledVector(_fpSide, far * 0.5).addScaledVector(_fpUp, -far * 0.2 - r * 0.5);
+  if (_grab.state.phase === 'windup') { // (it goes back with the hand: firstPerson.js HOLD to COCKED)
+    const u = Math.min(1, _grab.state.t / GRAB.windup);
+    out.addScaledVector(_fpSide, 1.8 * u).addScaledVector(_fpUp, 2.4 * u).addScaledVector(_fpFwd, -2.6 * u);
+  }
   return true;
 }
 const _fpThrow = { root: { position: new THREE.Vector3() }, aimY: 1e-3 };
@@ -9063,7 +9504,12 @@ const kcam = createKaijuCam({
   ],
   insideBuilding: _kcInside, clear: _kcClear,
   // (units out of the player's view were asleep, their matrices held: awake, all of them, the dead too)
-  onDrive: () => { for (const e of _kcMovers.units) if (e._asleep) wakeUnit(e); },
+  // (and the markers the player fights by stay out of the film: an elite's red diamond and a command tank's rings hung in it, as wide as a house up close)
+  onDrive: () => {
+    for (const e of _kcMovers.units) { if (e._asleep) wakeUnit(e); if (e._flag) e._flag.visible = false; if (e._cmdRim) e._cmdRim.visible = e._cmdPulse.visible = false; }
+    for (const o of scene.children) if (o.name === 'warning') o.visible = false; // (the last shells' marks, left standing when the run ended: a red ring round the feet all through the highlights)
+    if (_cmdLinks) _cmdLinks.visible = false;
+  },
   worldTime: (t) => { if (t !== undefined) world.time = t; return world.time; },
   extraArrays: (tape) => {
     // (the traffic and the crowd: taped every few samples, blended between: kcMinor)
@@ -9112,7 +9558,7 @@ function _kcResultScreen() {
 }
 document.getElementById('goReplayBtn')?.addEventListener('click', () => kcam.openTheater());
 
-const _fpS = { swing: null, grab: '', beam: 0, roar: 0, charge: 0, ult: 0, leap: 0, phase: 0, move: 0, sprint: 0, turn: 0, time: 0 };
+const _fpS = { swing: null, grab: '', lifted: 0, beam: 0, roar: 0, charge: 0, ult: 0, leap: 0, phase: 0, move: 0, sprint: 0, turn: 0, time: 0 };
 const _fpSwing = { index: 0, kind: 'mid', t: 0, windup: 0.15, total: 0.5 };
 function _firstPersonCam(k, dt) {
   const want = _camView === 'first' && _mode === MODES.waves && !lone && !duel && !wrestling && !localMatch && !state.gameOver && !!k.glb;
@@ -9146,6 +9592,7 @@ function _firstPersonCam(k, dt) {
   const wall = _fpWallQ.nearest(world, _fpWall, V.ahead + 1.5, true, 0), out = wall ? Math.max(0, wall.distance - 1.5) : V.ahead;
   _fpEye.set(rp.x + sinY * out - cosY * Math.sin(ph) * bob * 0.6, rp.y + V.up - dip * bob, rp.z + cosY * out + sinY * Math.sin(ph) * bob * 0.6);
   camera.position.copy(_fpEye);
+  if (_breath.eye && _breath.ride.length) _breathCarry(_tmpV1.copy(_fpEye).sub(_breath.eye)); // (the beam goes along: it used to stay behind)
   if (world._shakeTime > 0) {
     if (!state.paused) {
       camera.position.x += (Math.random() - 0.5) * world._shakeMag * 0.9;
@@ -9177,7 +9624,7 @@ function _firstPersonCam(k, dt) {
     const S = _fpS, C = _combo.state, g = _grab.state.phase;
     S.swing = null;
     if (C.swinging && C.cur) { S.swing = _fpSwing; _fpSwing.index = _swing.index; _fpSwing.kind = _swing.kind; _fpSwing.t = C.t; _fpSwing.windup = C.cur.windup; _fpSwing.total = C.cur.total; }
-    S.grab = g === 'lift' || g === 'hold' || g === 'windup' ? g : '';
+    S.grab = g === 'lift' || g === 'hold' || g === 'windup' ? g : ''; S.lifted = _grab.lifted;
     const ult = state.cooldowns.ult || 0, on = (v, w) => Math.min(1, (v || 0) / w);
     S.beam = on(state._beamStanceT, 0.25); S.roar = on(state._roarStanceT, 0.25); S.charge = on(state._chargeStanceT, 0.2);
     S.ult = _cast.t < 1.1 && ult > 0 && _cast.peak === _CAST.ult.glow ? 1 : 0;
@@ -9208,7 +9655,7 @@ function shakeOffset(out) {
 function _aimDir(out) {
   if (_camOverridden) return out.set(Math.sin(state.yaw), -0.12, Math.cos(state.yaw)).normalize();
   if (_fpOn) return camera.getWorldDirection(out); // (first person: exactly where the eyes look)
-  if (CAM_RIGS[_camRigNow]?.shoulder) {
+  if (CAM_RIGS[_camRigNow]?.shoulder || _chasing) { // (_chasing: between towers the far boom is raised as well, and looks down)
     // The shoulder rigs look up the street, and a beam along that line would clear every
     // tank. It keeps the line it always had: the far boom's forward for this yaw and pitch.
     const f = CAM_RIGS.far, t = (f.up - state.pitch * f.pitchCam) / f.len, h = f.len / Math.sqrt(1 + t * t);
@@ -9249,7 +9696,7 @@ function locoRate(cfg, loco) {
   const clip = cfg.stride?.[loco];
   if (!clip) return 1;
   const ground = cfg.stats.speed * (loco === 'run' ? 1.78 : 1);
-  return Math.min(1.8, Math.max(0.7, ground / clip));
+  return Math.min(2.2, Math.max(0.45, ground / clip)); // (a run no slower than 0.7 of its pace ran on the spot under a body going half as fast)
 }
 // Kaiju-vs-kaiju spacing: the models' real girth (torso, not wings or tail),
 // against which KAIJU_BODY_RADIUS (8.1, building collision) lets two of them
@@ -9399,11 +9846,14 @@ function resolveBodyVsBuildings(pos, radius, dt, wearDps = 35, src = 'player') {
 function damageBuilding(b, amount, point, src = 'player') {
   const was = _dmgSrc;
   _dmgSrc = _otherSrc(src);
+  if (!_dmgSrc) b._ownBlow = world.time;
   const r = b.damage(amount, point || null, world);
   _dmgSrc = was;
   return r;
 }
 /** Whose doing whatever happens now is, for something that will be finished a frame or two later (city.js _stDefer) */
+world.buildingHit = (p) => _shellHitsBuilding(p); // (the standing building p is in, or null)
+world.damageBuilding = (b, amount, point) => damageBuilding(b, amount, point, 'env'); // (by nobody's hand: what falls out of the sky)
 world.asNow = () => { const src = _dmgSrc; return (fn) => { const was = _dmgSrc; _dmgSrc = src; try { fn(); } finally { _dmgSrc = was; } }; };
 function collapseBuilding(b, src = 'player') {
   if (b.destroyed) return;
@@ -9469,9 +9919,9 @@ function landmarkName(b) {
   return isQuietPlace(b) ? '' : _placeName(b);
 }
 function _placeName(b) {
-  if (!b || !b.landmarkId) return '';
+  if (!b || !b.landmarkId || /^block_/.test(b.landmarkId)) return ''; // (a tower with a model of its own and no name: its file's id was called out in the title match)
   if (b._lmName === undefined) {
-    b._lmName = b.landmarkName ? b.landmarkName.replace(/\s*\(.*\)\s*$/, '')
+    b._lmName = b.landmarkName ? placeTitle(b.landmarkName, { foreign: /^(ja|zh)/.test(i18n.getLanguage()) }) // (map data: not every name is one to shout)
       : b.landmarkId.replace(/_(rear|twin)$/, '').replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
   }
   return b._lmName;
@@ -9560,7 +10010,8 @@ const _grab = createGrabThrow({
   piece: (x, z, reach) => (onlineSession ? null : nearestPiece(x, z, reach)),
   // (a throw is helped onto a unit near the aim: ~17 degrees for aircraft, ~23 for ground units)
   assist: (origin, dir) => { if (_fpOn) return _fpThrowAt(); const e = _assistTarget(origin, dir, 0.3, 190, false, 0.4); return e && e !== _rivalView ? e : null; },
-  oneShot: (names, fade, ts, opts) => kaijuOneShot(names, fade, ts, opts),
+  act: (what) => (what === 'grab' ? playAct(state.kaiju?.glb, 'h_grab', 0.08, { commit: 0.4 })
+    : playAct(state.kaiju?.glb, 'h_throw', 0.05, { commit: 0.45 }) || kaijuOneShot(['punch', 'meleePunch'], 0.08, 1.7, { commit: 0.4, restart: true })),
   wake: wakeUnit,
   onEvent(name, item) {
     if (name === 'grab') { audio.meleeImpact('punch', 0.6); rumble(0.4, 0.3, 90); world.shake(0.15, 0.15); }
@@ -9629,12 +10080,12 @@ function spawnRunIn(kind, count = 1, o) {
     for (let a = 0; a < 20 && !ok; a++) {
       const ang = Math.random() * Math.PI * 2, r = rMin + Math.random() * (rMax - rMin);
       x = cx + Math.cos(ang) * r; z = cz + Math.sin(ang) * r;
-      ok = x > bd.minX + m && x < bd.maxX - m && z > bd.minZ + m && z < bd.maxZ - m && (air || !world.isWater || !world.isWater(x, z));
+      ok = x > bd.minX + m && x < bd.maxX - m && z > bd.minZ + m && z < bd.maxZ - m && (air || !world.isWater || !world.isWater(x, z)) && (air || a > 14 || !_shellHitsBuilding(_tmpV1.set(x, 1, z)));
     }
     if (!ok) { const p = world.landPoint ? world.landPoint() : [world.center.x, world.center.z]; x = p[0]; z = p[1]; }
     const e = new C(x, z);
     if (kind === 'mech' || kind === 'boss') markShadowCaster(e.root);
-    if (kind === 'boss') { state.boss = e; document.getElementById('boss-bar').style.display = 'block'; audio.bossSpawn(); }
+    if (kind === 'boss') { state.boss = e; bossName.textContent = militaryBossName; /* (it kept the name of the last run's boss) */ document.getElementById('boss-bar').style.display = 'block'; audio.bossSpawn(); }
     e._tgtRival = !!(o && o.target === 'rival');
     scene.add(e.root);
     world.enemies.push(e);
@@ -9737,7 +10188,7 @@ const ctx = {
   },
   // buildings and the map
   resolveBuildingCollisions: resolveBodyVsBuildings,
-  forEachBuildingNear, sweepBuildings, buildingAt, damageBuilding, collapseBuilding, landmarkName,
+  forEachBuildingNear, sweepBuildings, buildingAt, damageBuilding, collapseBuilding, landmarkName, isLandmark, nameFeed: _nameFeed, forEachPieceNear,
   clampToBounds(pos) {
     const bd = world.bounds;
     pos.x = THREE.MathUtils.clamp(pos.x, bd.minX, bd.maxX);
@@ -9832,9 +10283,11 @@ function challengePowerAllowed(power) {
 }
 function startCityChallenge() {
   const run = challengeRun, mission = run.mission;
-  state.inWave = false; state.rage = 100; state.upgrades.rageGainMult = 3;
+  // (one power's worth of rage to begin with: with the ultimate in hand from the first second, and the targets side by side,
+  // one press won most missions. A Power Trial keeps its full bar: it may use only the one power it is about)
+  state.inWave = false; state.rage = mission.kind === 'trial' ? 100 : 40; state.upgrades.rageGainMult = mission.kind === 'trial' ? 3 : 1.5;
   document.getElementById('wave-objective').style.display = 'none';
-  challengeMode = createHavocChallengeMode({ mission, scene, world, state,
+  challengeMode = createHavocChallengeMode({ mission, scene, world, state, camera,
     onStart() { cityChallenges.start(run.ticket); },
     onWave(index, siege) {
       state.wave = 1 + mission.rank + index;
@@ -9874,7 +10327,7 @@ function _wavesUpdate(dt = 0) {
     const wr = state.run, wn = state.wave, boss = wn % 4 === 0;
     const swift = !!wr && !retreated && wr.waveT <= 50 + wn * 9 + (boss ? 45 : 0);
     const clean = !!wr && !retreated && (wr.waveHurt || 0) < state.maxHp * 0.1;
-    later(1.8, () => {
+    later(boss ? 4.4 : 1.8, () => { // (a boss is seen to fall first: the cards came up over it)
       state.score += 1000;
       state.hp = Math.min(state.maxHp, state.hp + 30);
       if ((swift || clean) && state.kaiju) { const kp = state.kaiju.root.position.clone(); world.spawnShockwave(kp, clean ? 0x7dffb0 : 0xffd24a, 60); if (swift && clean) world.spawnShockwave(kp.clone(), 0xffd24a, 90); }
@@ -9887,7 +10340,7 @@ function _wavesUpdate(dt = 0) {
     showMessage(retreated ? 'THEY RETREAT · WAVE CLEARED · +1000' : 'WAVE CLEARED · +1000', 2.0);
     // Victory dance on wave clear
     // (one-shot lock, commit 0: dances while standing, moving cuts it off)
-    kaijuOneShot(['dance'], 0.3, 1, { commit: 0 });
+    _cheer(0.3, { commit: 0 });
   }
 }
 
@@ -9922,7 +10375,7 @@ function _havocRunStart() {
     taken: new Set(), evos: new Set(), endless: false, stragT: -1, retreated: false, reinforced: false, spawned: 0, auraT: 0, blasts: [], paid: false };
   const names = new Set();
   for (const b of world.buildings || []) { const n = _checklistName(b); if (n && !b.destroyed) names.add(n); }
-  havocMeta.setTotal(lv, names.size);
+  havocMeta.setTotal(lv, names.size, names);
   // Starting perks from the Evolution Lab
   const hide = havocMeta.perkLevel('hide'), claws = havocMeta.perkLevel('claws'), fury = havocMeta.perkLevel('fury');
   if (hide) { state.maxHp = Math.round(state.maxHp * (1 + 0.1 * hide)); state.hp = state.maxHp; }
@@ -9933,7 +10386,7 @@ function _havocRunStart() {
 }
 /** The name a building is listed under in the city's landmark checklist ('' = not a landmark). */
 function _checklistName(b) {
-  return b && b.landmarkId && !/^block_/.test(b.landmarkId) ? _placeName(b) : '';
+  return isLandmark(b) ? _placeName(b) : '';
 }
 function _afterWave(n) {
   const run = state.run;
@@ -9941,7 +10394,7 @@ function _afterWave(n) {
   const evolve = () => {
     const left = EVOLUTIONS.filter((e) => !run.evos.has(e.id));
     if (!left.length) return upgrades();
-    offerCards(_pickRandom(left, 3), (e) => { run.evos.add(e.id); havocCallout('EVOLVED', e.name); upgrades(); },
+    offerCards(_pickRandom(left, 3), (e) => { run.evos.add(e.id); offerUpgrades(() => { startWave(state.wave + 1); havocNews(e.name + '!', '', 'EVOLVED'); }); }, // (called out once the cards are gone: it played behind the next hand)
       'EVOLUTION <span class="jp-sub">進化</span>');
   };
   if (!run) return upgrades();
@@ -9951,7 +10404,7 @@ function _afterWave(n) {
     const prize = Math.round(400 * run.diff.dna);
     return offerCards([
       { img: './assets/ui/upgrades/claim.webp', icon: '👑', ac: '#ffd24a', name: `CLAIM ${city}`, desc: `End the run as its conqueror · +${prize} DNA`,
-        apply: () => gameOver(true, { subtitle: `${state.monsterCfg.name} broke the last line. ${city} is yours.` }) },
+        apply: () => gameOver(true, { subtitle: `${state.monsterCfg.name} broke the last line. ${CHALLENGE_NAMES[run.city] || city} is yours.` }) },
       { img: './assets/ui/upgrades/endless.webp', icon: '♾️', ac: '#ff3355', name: 'ENDLESS RAMPAGE', desc: `The city is yours either way (+${prize} DNA). They will never stop coming.`,
         apply: () => { run.endless = true; } },
     ], () => evolve(), `${city} HAS FALLEN <span class="jp-sub">勝利</span>`);
@@ -9970,8 +10423,8 @@ function _bountyClear() {
 }
 function _bountyBeamMesh() {
   if (!_bountyBeam) {
-    _bountyBeam = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 600, 10, 1, true),
-      new THREE.MeshBasicMaterial({ color: 0xffd24a, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+    // A shaft of light: a soft-edged card that turns to face the player (lightShaft.js; it was a cylinder: a solid pillar with hard sides)
+    _bountyBeam = new THREE.Mesh(new THREE.PlaneGeometry(9, 380).translate(0, -110, 0), lightShaftMaterial(0xffd24a));
     _bountyBeam.frustumCulled = false;
     _bountyBeam.userData.kcDerived = true; // (a marker for the player: Kaiju Cam leaves it out)
   }
@@ -9997,8 +10450,7 @@ function _bountyStart() {
   run.bounty = { target: c.b, name: c.name, t: 26 + c.d / 9, total: 26 + c.d / 9 };
   _bountyBeamMesh().position.set(c.b.group.position.x, 300, c.b.group.position.z);
   scene.add(_bountyBeam);
-  havocCallout('BOUNTY', c.name.toUpperCase());
-  toast(`BOUNTY · ${c.name.toUpperCase()} · FOLLOW THE BEAM`, 'good');
+  havocNews(c.name.toUpperCase(), 'FOLLOW THE BEAM', 'BOUNTY', () => run.bounty?.target === c.b); // (and the chip at the top: a toast said it a third time, across both of them on a phone)
   audio.tone(520, 0.12); audio.tone(780, 0.18);
   _bountyChipT = 0;
 }
@@ -10009,7 +10461,9 @@ function _bountyClaimed() {
   const pay = 1500 * Math.max(1, state.wave);
   state.score += pay;
   state.rage = state.maxRage;
-  havocCallout('BOUNTY CLAIMED', `+${pay.toLocaleString()} · FULL RAGE · EXTRA UPGRADE`);
+  // (in the landmarks' own line, with its name: a tall bounty's DOWN GOES went up first, and that it had paid was never said)
+  landmarkCallout(b.name, b.target._h0 || b.target.h || 0, `+${pay.toLocaleString()} · FULL RAGE · EXTRA UPGRADE`);
+  toast(`BOUNTY CLAIMED · +${pay.toLocaleString()}`, 'good');
   audio.tone(660, 0.1); audio.tone(990, 0.2);
   slowMo(0.35, 0.5);
 }
@@ -10032,7 +10486,8 @@ function _havocRunUpdate(dt) {
     if (bo.target.destroyed) _bountyClaimed(); // (brought down by something that is not the player's hit)
     else if (bo.t <= 0) { _bountyClear(); toast(`BOUNTY LOST · ${bo.name.toUpperCase()}`, 'bad'); }
     else {
-      _bountyBeam.material.opacity = 0.3 + 0.15 * Math.sin(world.time * 5);
+      _bountyBeam.material.opacity = 0.8 + 0.2 * Math.sin(world.time * 5);
+      _bountyBeam.rotation.y = Math.atan2(camera.position.x - _bountyBeam.position.x, camera.position.z - _bountyBeam.position.z);
       if ((_bountyChipT -= dt) <= 0) {
         _bountyChipT = 0.2;
         const chip = document.getElementById('bounty-chip'), kp = state.kaiju.root.position, tp = bo.target.group.position;
@@ -10082,11 +10537,7 @@ function _havocRunUpdate(dt) {
         e.root.parent && e.root.parent.remove(e.root);
         disposeInstance(e.root);
         run.retreated = true;
-      } else if (e.type === 'tank' || e.type === 'mech' || e.type === 'soldier' || e.type === 'artillery') {
-        // Ground units drive straight at the kaiju on top of their own steering
-        const dx = kp.x - e.root.position.x, dz = kp.z - e.root.position.z, d = Math.hypot(dx, dz);
-        if (d > 55) { e.root.position.x += dx / d * 11 * dt; e.root.position.z += dz / d * 11 * dt; }
-      }
+      } // (while _rush is set they come straight at the kaiju, round what is in the way: militaryMotion.js)
     }
   } else if (live > few) run.stragT = -1;
 }
@@ -10096,7 +10547,7 @@ function _havocRunUpdate(dt) {
 const ELITE_NAMES = { tank: 'SIEGE TANK', heli: 'GUNSHIP', mech: 'WAR MECH' };
 const _elFrom = new THREE.Vector3(), _elTo = new THREE.Vector3(), _elDir = new THREE.Vector3();
 function _eliteAim(e, kp, spreadYaw = 0) {
-  if (e._muzzle) e._muzzle.getWorldPosition(_elFrom); else _elFrom.copy(e.root.position).setY(e.root.position.y + (e.type === 'mech' ? 9 : e.type === 'boss' ? 13 : 3));
+  if (e._muzzle) e._muzzle.getWorldPosition(_elFrom); else _elFrom.copy(e.root.position).setY(e.root.position.y + (e.type === 'mech' ? 5 : e.type === 'boss' ? 13 : 1.4));
   _elDir.set(kp.x, kp.y * 0.5 + 8, kp.z).sub(_elFrom).normalize();
   if (spreadYaw) _elDir.applyAxisAngle(THREE.Object3D.DEFAULT_UP, spreadYaw);
 }
@@ -10106,7 +10557,7 @@ function _eliteAttacks(dt) {
     if (e.dead || !(e.elite || e.mk2) || e._stunT > 0) continue;
     const d = Math.hypot(kp.x - e.root.position.x, kp.z - e.root.position.z);
     // (a burst in progress)
-    if (e._burst > 0 && (e._burstT -= dt) <= 0) { e._burst--; e._burstT = 0.17; _eliteAim(e, kp); world.spawnShell(_elFrom, _elDir, 'tank'); world.spawnMuzzleFlash(_elFrom, 0.5); }
+    if (e._burst > 0 && (e._burstT -= dt) <= 0) { e._burst--; e._burstT = 0.17; _eliteAim(e, kp); world.spawnShell(_elFrom, _elDir, 'tank'); world.spawnMuzzleFlash(_elFrom, 0.5, _elDir); }
     if (e._eliteT === undefined) e._eliteT = 3 + Math.random() * 4;
     if ((e._eliteT -= dt) > 0) continue;
     // Every special attack is announced: red flashes at the muzzle for 0.6 s, then it comes
@@ -10146,34 +10597,53 @@ function _eliteAttacks(dt) {
 const CMD_MAT = new THREE.MeshBasicMaterial({ color: 0xffc83a, fog: false });
 const CMD_RANGE = 85;
 // The orders themselves: a thin gold line from each command tank to every unit it is driving
-const CMD_LINKS = 28;
+const CMD_LINKS = isMobile ? 14 : 28;
 let _cmdLinks = null;
 function _cmdLinkMesh() {
   if (_cmdLinks) return _cmdLinks;
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(CMD_LINKS * 6), 3).setUsage(THREE.DynamicDrawUsage));
-  _cmdLinks = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xffc83a, fog: false, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false }));
+  _cmdLinks = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xffc83a, fog: false, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false }));
   _cmdLinks.frustumCulled = false; _cmdLinks.renderOrder = 3; _cmdLinks.visible = false;
+  _cmdLinks.userData.kcDerived = true; // (a marker: not on Kaiju Cam's tape, see onDrive)
   return _cmdLinks;
 }
-// Its reach, drawn on the street: a gold rim at the range, and a pulse that runs out to it
-const CMD_RING_GEOM = new THREE.RingGeometry(0.958, 1, 72).rotateX(-Math.PI / 2);
-const CMD_PULSE_GEOM = new THREE.RingGeometry(0.86, 1, 72).rotateX(-Math.PI / 2);
+// Its reach, drawn on the street: a gold rim at the range, and a pulse that runs out to it.
+// The rim is a thin line, thinner still to nothing close to the lens, and not drawn inside another command tank's
+// reach: together they have one outline. (Each was a band 1.4 u wide, crossing the others: gold hoops all over the
+// ground, and on a phone the nearest was as wide as a street.)
+const CMD_RING_GEOM = new THREE.RingGeometry(0.97, 1.012, 96).rotateX(-Math.PI / 2);
+const _cmdAts = { value: Array.from({ length: 6 }, () => new THREE.Vector3()) }; // (x, z, 1 if there is one)
+const _cmdRimMat = () => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: { color: { value: new THREE.Color(0xffc83a) }, opacity: { value: 0.5 }, uAt: _cmdAts, uReach: { value: CMD_RANGE } },
+  vertexShader: `varying vec2 vW, vC; varying float vD;
+    void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xz; vC = modelMatrix[3].xz; vD = distance(w.xyz, cameraPosition); gl_Position = projectionMatrix * viewMatrix * w; }`,
+  fragmentShader: `uniform vec3 color, uAt[6]; uniform float opacity, uReach; varying vec2 vW, vC; varying float vD;
+    void main() {
+      float d = distance(vW, vC), e = fwidth(d) + 0.05, a = smoothstep(0.26 + e, 0.26, abs(d - uReach + 0.4)) * smoothstep(12.0, 60.0, vD);
+      for (int i = 0; i < 6; i++) if (uAt[i].z > 0.5 && distance(vC, uAt[i].xy) > 1.0 && distance(vW, uAt[i].xy) < uReach - 0.5) a = 0.0;
+      if (a < 0.004) discard;
+      gl_FragColor = vec4(color, a * opacity);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }` });
+const CMD_PULSE_GEOM = new THREE.RingGeometry(0.98, 1, 96).rotateX(-Math.PI / 2);
 CMD_RING_GEOM.userData.shared = CMD_PULSE_GEOM.userData.shared = true;
 const _cmdRingMat = () => new THREE.MeshBasicMaterial({ color: 0xffc83a, fog: false, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false });
 function _makeCommander(e) {
   e.commander = true;
   (state.run.cmds ||= []).push(e);
   e.maxHp = Math.round(e.maxHp * 1.8); e.hp = e.maxHp;
-  e.root.scale.multiplyScalar(1.2);
+  e.root.scale.multiplyScalar(1.15);
   const flag = new THREE.Mesh(ELITE_GEOM, CMD_MAT);
-  flag.position.y = 7; flag.scale.set(1.3, 2, 1.3);
-  e.root.add(flag);
+  flag.position.y = 7.5; flag.scale.set(1.5, 2.4, 1.5);
+  e.root.add(flag); e._flag = flag;
   const k = CMD_RANGE / e.root.scale.x;
-  const rim = new THREE.Mesh(CMD_RING_GEOM, _cmdRingMat()), pulse = new THREE.Mesh(CMD_PULSE_GEOM, _cmdRingMat());
+  const rim = new THREE.Mesh(CMD_RING_GEOM, _cmdRimMat()), pulse = new THREE.Mesh(CMD_PULSE_GEOM, _cmdRingMat());
   rim.scale.set(k, 1, k); rim.position.y = pulse.position.y = 0.45 / e.root.scale.x;
   rim.renderOrder = pulse.renderOrder = 3;
   rim.castShadow = pulse.castShadow = false;
+  flag.userData.kcDerived = rim.userData.kcDerived = pulse.userData.kcDerived = true;
   e.root.add(rim, pulse);
   e._cmdRim = rim; e._cmdPulse = pulse; e._cmdK = k;
 }
@@ -10192,9 +10662,9 @@ function _commandTanks(dt) {
       // (the rim breathes; the pulse runs out from the hull every 1.6 s and fades as it arrives)
       const u = (world.time / 1.6 + (e._unitId || 0) * 0.37) % 1;
       e._cmdRim.visible = e._cmdPulse.visible = true;
-      e._cmdRim.material.opacity = 0.7 + 0.2 * Math.sin(world.time * 3);
+      e._cmdRim.material.uniforms.opacity.value = 0.42 + 0.12 * Math.sin(world.time * 3);
       e._cmdPulse.scale.set(e._cmdK * (0.06 + 0.94 * u), 1, e._cmdK * (0.06 + 0.94 * u));
-      e._cmdPulse.material.opacity = 0.8 * (1 - u) * (1 - u);
+      e._cmdPulse.material.opacity = 0.32 * (1 - u) * (1 - u);
       continue;
     }
     if (e._cmdDone) continue;
@@ -10209,7 +10679,7 @@ function _commandTanks(dt) {
       if (o.dead || o.type === 'boss' || Math.hypot(o.root.position.x - e._cmdAt.x, o.root.position.z - e._cmdAt.z) > CMD_RANGE) continue;
       o._stunT = Math.max(o._stunT || 0, 3);
       // (each unit that loses its orders shorts out where it stands)
-      _tmpV3.copy(o.root.position); _tmpV3.y += o.type === 'mech' ? 8 : 3;
+      _tmpV3.copy(o.root.position); _tmpV3.y += o.type === 'mech' ? 5.6 : 1.4;
       world.spawnHitPulse(_tmpV3, 0xffc83a); world.spawnSparks(_tmpV3.clone(), 10);
     }
     // (the tank goes up harder than a line tank, and the ring it drew runs out to its full range)
@@ -10219,12 +10689,13 @@ function _commandTanks(dt) {
     world.spawnSmokeColumn?.(at, 26);
     world.shake?.(0.7, 0.4);
     addScore(600); addRage(10);
-    havocCallout('COMMAND TANK DOWN', 'THEIR LINE BREAKS');
+    havocNews('COMMAND TANK DOWN', 'THEIR LINE BREAKS');
   }
+  for (let i = 0; i < _cmdAts.value.length; i++) { const c = _cmds[i]; if (c) _cmdAts.value[i].set(c.root.position.x, c.root.position.z, 1); else _cmdAts.value[i].z = 0; }
   const links = _cmdLinkMesh();
   if (!_cmds.length) { links.visible = false; return; }
   if (links.parent !== scene) scene.add(links);
-  const pos = links.geometry.attributes.position, lift = (o) => (o.type === 'mech' ? 8 : o.type === 'heli' || o.type === 'jet' ? 0 : 3);
+  const pos = links.geometry.attributes.position, lift = (o) => (o.type === 'mech' ? 5.6 : o.type === 'heli' || o.type === 'jet' ? 0 : 1.4);
   let n = 0;
   for (const o of world.enemies) {
     if (o.dead || o.commander || o._stunT > 0 || typeof o.cooldown !== 'number') continue;
@@ -10232,7 +10703,7 @@ function _commandTanks(dt) {
       if (Math.hypot(o.root.position.x - c.root.position.x, o.root.position.z - c.root.position.z) > CMD_RANGE) continue;
       o.cooldown -= dt * 0.6;
       if (n < CMD_LINKS) {
-        pos.setXYZ(n * 2, c.root.position.x, c.root.position.y + 8, c.root.position.z);
+        pos.setXYZ(n * 2, c.root.position.x, c.root.position.y + 4.4, c.root.position.z);
         pos.setXYZ(n * 2 + 1, o.root.position.x, o.root.position.y + lift(o), o.root.position.z);
         n++;
       }
@@ -10241,7 +10712,7 @@ function _commandTanks(dt) {
   }
   links.geometry.setDrawRange(0, n * 2); pos.needsUpdate = true;
   links.visible = n > 0;
-  links.material.opacity = 0.6 + 0.25 * Math.sin(world.time * 5);
+  links.material.opacity = 0.34 + 0.12 * Math.sin(world.time * 5); // (thin: it is a hint, 28 of them crossed out the street)
 }
 /** Marks a spawned unit as an elite: tougher, bigger, flagged, and worth a drop. */
 const ELITE_GEOM = new THREE.OctahedronGeometry(0.9);
@@ -10251,10 +10722,12 @@ function _makeElite(e) {
   e.elite = true;
   e.maxHp = Math.round(e.maxHp * 2.4); e.hp = e.maxHp;
   if (e.shootRange) e.shootRange *= 1.15;
-  e.root.scale.multiplyScalar(1.3);
+  e.root.scale.multiplyScalar(1.2);
   const flag = new THREE.Mesh(ELITE_GEOM, ELITE_MAT);
-  flag.position.y = e.type === 'mech' ? 13 : e.type === 'heli' ? 5 : 6;
-  e.root.add(flag);
+  flag.position.y = e.type === 'mech' ? 12 : e.type === 'heli' ? 5 : 6;
+  flag.scale.setScalar(e.type === 'mech' ? 1 : 1.35);
+  flag.userData.kcDerived = true;
+  e.root.add(flag); e._flag = flag; // (off when it is a wreck: enemies.js)
 }
 /** End-of-run bookkeeping: DNA for the lab and the checklist written out. Returns what to show. */
 function _havocRunFinish(victory) {
@@ -10328,7 +10801,7 @@ if (window.__qa) {
     // SMASH: melee() the combo and the reaction as they stand; holdMelee(on) holds the button;
     // hitFrom(amount, x, z) a shot from (x, z), through the wave scaling like a shell
     melee: () => ({ next: _combo.next, swinging: _combo.swinging, t: _combo.state.t, landed: _combo.state.landed, kind: _swing.kind, index: _swing.index,
-      clip: state.kaiju?.glb?.currentName, react: { x: _react.tiltX, z: _react.tiltZ, last: _react.last, move: _react.moveScale, active: _react.active } }),
+      clip: state.kaiju?.glb?.actName || state.kaiju?.glb?.currentName, react: { x: _react.tiltX, z: _react.tiltZ, last: _react.last, move: _react.moveScale, active: _react.active } }),
     holdMelee: (on) => { touchInput.attackHeld = !!on; },
     hitFrom: (amount, x, z) => { const d = hurtKaiju(amount); addDamageIndicator(x, z); return d; },
     slowMo: (scale, sec, prio) => slowMo(scale, sec, prio),
@@ -10467,10 +10940,14 @@ function tick(now) {
     // replay theater over it); while they do, they own the scene
     const kcDrive = state.gameOver && kcam.update(dtRaw);
     if (state.gameOver) _kcResultScreen();
+    if (kcDrive) state._afterT = 0;
+    else if (state.gameOver && state._afterT > 0) { state._afterT -= dtReal; _aftermath(dt); }
     // Keep victory and defeat animations playing after the simulation stops.
     if (!kcDrive && !onlineSession && state.kaiju.mixer && (state.gameOver || !state.paused)) {
+      if (state.gameOver) unpose(state.kaiju.glb);
       state.kaiju.mixer.update(Math.min(0.05, dtRaw));
       state.kaiju.glb?.tailMotion?.(Math.min(0.05, dtRaw));
+      if (state.gameOver && state.kaiju.glb) _easeOff(state.kaiju, Math.min(0.05, dtRaw));
       if (state._topple) _updateTopple(Math.min(0.05, dtRaw));
       if (state._deadFall != null) { // (it died, or won, in the middle of a stomp's leap)
         const p = state.kaiju.root.position, h = Math.min(0.05, dtRaw), floor = -wadeSink();
@@ -10492,7 +10969,7 @@ function tick(now) {
   clearFrameEdges();
   // Menu navigation (gamepad) -- runs whenever the menu or upgrade modal
   // is on screen, regardless of paused/gameOver state.
-  const trophyWasOpen = trophyUI.isOpen || tourUI.isOpen || challengeUI.isOpen || profileUI.isOpen || controlsUI.isOpen || settingsUI.isOpen;
+  const trophyWasOpen = trophyUI.isOpen || tourUI.isOpen || challengeUI.isOpen || profileUI.isOpen || controlsUI.isOpen || settingsUI.isOpen || onlineUI.isOpen;
   trophyUI.update(dtRaw, !_startingGame && !_loadingScreenEl?.classList.contains('visible'));
   tourUI.update(dtRaw);
   challengeUI.update(dtRaw);
@@ -10502,6 +10979,7 @@ function tick(now) {
   onlineUI.update(dtRaw);
   challengeMode?.pause(state.paused || state.gameOver || _startingGame);
   if (!trophyWasOpen) pollMenuGamepad(dtRaw);
+  else if (!onlineUI.isOpen) _padHeld(); // (the press that closed it is not a new one for the menu behind: B out of ONLINE MULTIPLAYER went back to the title as well)
   // Look layer (look.js): the slide toward dusk advances with play time; the
   // kaiju positions feed the analytic shadows. The ultimate's additive domes
   // fill the frame for ~2 s after it fires (its 20 s cooldown is the clock):

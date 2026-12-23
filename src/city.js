@@ -8,8 +8,10 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { cachedFetch, cachedBlobURL, normalizeGLTFMaterials, canonMaterialMaps, disposeInstance, assetURL, withParseSlot, reportLoadError, isCodeBug, setKTX2Enabled, markShared } from './assetCache.js';
 import { isMobile, Q_LOW, Q_HIGH } from './quality.js';
+import { CAR_UPM, PERSON_H } from './scale.js';
 import { dressBuildings } from './roofKit.js';
 import { buildChicago, loadChicagoLayout, chicagoBuildingGLBs, chicagoPropGLBs, chicagoVehicleGLBs, chicagoLod1GLBs } from './levels/chicago.js';
+import { tipLeaves } from './levels/bridges.js';
 import { buildDc, loadDcLayout, dcBuildingGLBs, dcPropGLBs, dcVehicleGLBs, dcLod1GLBs } from './levels/dc.js';
 import { DC_DEBRIS_GLBS } from './levels/dcManifest.js';
 import { buildNyc, loadNycLayout, nycBuildingGLBs, nycPropGLBs, nycVehicleGLBs, nycLod1GLBs } from './levels/nyc.js';
@@ -23,10 +25,12 @@ import { TOKYO_DEBRIS_GLBS } from './levels/tokyoManifest.js';
 import { setArenaSite } from './levels/chicago_arena.js';
 import { carveUniforms, carveCloneMat, carveDepthMat } from './wrestling/carve.js';
 import { originalMatrix, rememberBuilding } from './online/buildings.js';
-import { addRubbleHeap, updateRubbleHeaps, stageRubbleHeaps, addRuinCap } from './rubbleHeap.js';
+import { addRubbleHeap, updateRubbleHeaps, stageRubbleHeaps, addRuinCap, heapTopAt } from './rubbleHeap.js';
+import { dustyMaterial } from './rubbleLook.js';
+import { resetFallingProps, addFallingProp, fellProps, tickFallingProps } from './propFall.js';
 import { emitGrit, tickGrit, resetGrit, stageGrit } from './grit.js';
 import { roomSpace, ROOM_LODS, planRooms, fillRooms, trimRooms, roomsTick, roomMaterial, roomStub, loadRoomAtlas, dropRoomMaterial, ROOM_ATLAS } from './buildingInteriors.js';
-import { addGroundDust, addGroundCracks, addGroundStain, stageGroundMarks } from './groundMarks.js';
+import { addGroundDust, addGroundCracks, addGroundStain, stageGroundMarks, setGroundWater } from './groundMarks.js';
 import { trimClips, hideBones } from './enemies.js';
 import { createStructure, strike, settle, fail, allocId, stressOf, crushCells, crushOf, freeChunk, splitChunk, groupsOf, shardsOf, boxesOf, bodyBoxesOf, massOf, integrity, standingLevels, shownId, columnStands, crushEnergy } from './structure.js';
 import { createChunkWorld, loadChunkPhysics, chunkPhysicsReady, GRAVITY } from './chunkPhysics.js';
@@ -285,6 +289,7 @@ function _floatGeom(g) {
 function _attachLod1(url, scene) {
   if (!LOD1_READY.has(url)) return Promise.resolve();
   return _cachedGLB(url.replace(/\.glb$/, '_lod1.glb')).then((gltf) => {
+    tipLeaves(url, gltf.scene);
     const m0 = [], m1 = [];
     scene.traverse((o) => { if (o.isMesh) m0.push(o); });
     gltf.scene.traverse((o) => { if (o.isMesh) m1.push(o); });
@@ -453,26 +458,33 @@ function _instanceStaticClones(scene, tile = BATCH_TILE, lodDist = LOD1_DIST, sm
   scene.updateMatrixWorld(true);
   const clones = [];
   scene.traverse((o) => { if (o.userData.instance) clones.push(o); });
-  const buckets = new Map();
+  const buckets = new Map(), props = [];
   for (const c of clones) {
     // userData.instanceTile: a coarser tile for one kind (lot cars: many
     // small copies spread thin, where 120u tiles cost a draw each)
     const t = c.userData.instanceTile || tile;
+    const prop = { parts: [], box: new THREE.Box3() }; // (what of it to tip over: propFall.js)
     c.traverse((m) => {
       if (!m.isMesh) return;
       const e = m.matrixWorld.elements;
       // (t Infinity: one tile for the whole map; a finite one splits at the origin's axes at least)
       const key = `${m.geometry.uuid}|${m.material.uuid}|${t}:${t === Infinity ? 'all' : Math.floor(e[12] / t) + ',' + Math.floor(e[14] / t)}`;
       let b = buckets.get(key);
-      if (!b) buckets.set(key, b = { geometry: m.geometry, material: m.material, recv: m.receiveShadow, lodDistance:c.userData.instanceLodDistance, matrices: [] });
+      if (!b) buckets.set(key, b = { geometry: m.geometry, material: m.material, recv: m.receiveShadow, lodDistance:c.userData.instanceLodDistance, light: c.userData.instanceLight, matrices: [] });
       b.matrices.push(m.matrixWorld.clone());
+      (b.owners || (b.owners = [])).push(prop);
+      if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+      prop.box.union(_propBox.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld));
     });
+    if (!prop.box.isEmpty()) props.push([c, prop]);
   }
   _removeChildren(new Set(clones));
   const lodPairs = [];
   for (const b of buckets.values()) {
     const cull2 = smallCull ? _smallCullDist2(b, smallCull) : 0;
-    const ims = [b.geometry, _lod1ByGeom.get(b.geometry)].filter(Boolean).map((geom) => {
+    // (light: small enough for its light model to be its only one, parked cars: a draw and a buffer fewer a tile)
+    const light = _lod1ByGeom.get(b.geometry);
+    const ims = (b.light && light ? [light] : [b.geometry, light]).filter(Boolean).map((geom) => {
       const im = new THREE.InstancedMesh(_ownVAO(geom), b.material, b.matrices.length);
       b.matrices.forEach((mat, i) => im.setMatrixAt(i, mat));
       // Small static props (trees, parked cars, street props) don't cast: the
@@ -492,7 +504,7 @@ function _instanceStaticClones(scene, tile = BATCH_TILE, lodDist = LOD1_DIST, sm
     // tile is past _LOD2_DIST they are a few pixels tall, and a model
     // rebuilt on a coarse grid draws the same pixels
     let far2 = null;
-    if (tile !== Infinity && !cull2) { // (phones hide these props sooner than this: smallCull)
+    if (tile !== Infinity && !cull2 && !b.light) { // (phones hide these props sooner than this: smallCull)
       const g2 = _coarseTwin(ims[ims.length - 1].geometry, b.matrices);
       if (g2) {
         far2 = new THREE.InstancedMesh(_ownVAO(g2), b.material, b.matrices.length);
@@ -503,18 +515,30 @@ function _instanceStaticClones(scene, tile = BATCH_TILE, lodDist = LOD1_DIST, sm
         scene.add(far2);
       }
     }
+    { const all = far2 ? [...ims, far2] : ims; b.owners.forEach((p, i) => p.parts.push({ ims: all, i })); }
     if (ims.length === 2 || cull2 || far2) {
       const bs = ims[0].boundingSphere;
-      lodPairs.push({ near: ims[0], far: ims[1] || null, far2, far2d2: (_LOD2_DIST + bs.radius) ** 2, center: bs.center, dist2:b.lodDistance?b.lodDistance*b.lodDistance:0, cull2: cull2 && (Math.sqrt(cull2) + bs.radius) ** 2 });
+      lodPairs.push({ near: ims[0], far: ims[1] || null, far2, far2d2: (_LOD2_DIST * (far2?.geometry.userData.lod2 || 1) + bs.radius) ** 2, center: bs.center, dist2:b.lodDistance?b.lodDistance*b.lodDistance:0, cull2: cull2 && (Math.sqrt(cull2) + bs.radius) ** 2 });
     }
   }
   if (lodPairs.length) _makeLodController(scene, lodPairs, lodDist);
+  for (const [c, p] of props) {
+    const h = p.box.max.y - p.box.min.y, e = c.matrixWorld.elements;
+    // (its foot: where it was placed, or, for a piece that carries its place in its parts, the middle of it)
+    const fx = e[12], fz = e[14], own = fx > p.box.min.x - 0.6 && fx < p.box.max.x + 0.6 && fz > p.box.min.z - 0.6 && fz < p.box.max.z + 0.6;
+    // (what stands on the ground, and no taller than a big tree: San Francisco's redwoods and Seattle's firs, over 6 u, stood in the blast)
+    const long = Math.max(p.box.max.x - p.box.min.x, p.box.max.z - p.box.min.z);
+    if (h > 0.12 && (h < 6 || (h < 10 && long <= h * 1.25)) && p.box.min.y < 0.5) addFallingProp(own ? fx : (p.box.min.x + p.box.max.x) / 2, own ? fz : (p.box.min.z + p.box.max.z) / 2, h, long, p.parts);
+  }
 }
+const _propBox = new THREE.Box3();
 
 // Past this distance to a tile's nearest edge its small props draw their
 // coarse twin: a 1.5 u car is under 4 px tall on a 1080p view there, and the
 // twin's 0.5 u grid is about a pixel
 const _LOD2_DIST = 300, _LOD2_CELL = 0.5, _LOD2_MAXH = 3.6, _LOD2_MIN_TRIS = 150;
+// (a smaller thing sooner, on a finer grid: a car is half a unit tall)
+const _lod2Of = (tall) => Math.max(0.3, Math.min(1, tall / 1.5));
 const _coarseTwins = new WeakMap(); // geometry -> twin, or null when not worth it
 const _c2box = new THREE.Box3(), _c2v = new THREE.Vector3(), _c2n = new THREE.Vector3();
 /** The geometry rebuilt on a grid of _LOD2_CELL world units (vertex
@@ -532,7 +556,7 @@ function _coarseTwin(geom, matrices) {
   _c2box.copy(geom.boundingBox).applyMatrix4(matrices[0]);
   const tall = _c2box.max.y - _c2box.min.y;
   if (n / 3 >= _LOD2_MIN_TRIS && tall < _LOD2_MAXH && scale > 0 && !Object.keys(geom.morphAttributes).length) {
-    const cell = _LOD2_CELL / scale, min = geom.boundingBox.min;
+    const cell = _LOD2_CELL * _lod2Of(tall) / scale, min = geom.boundingBox.min;
     const cells = new Map(), verts = new Map(), cellOf = new Int32Array(pos.count), vertOf = new Int32Array(pos.count);
     const sum = [], vcell = [], vuv = [], vnor = [], vcol = [];
     for (let i = 0; i < pos.count; i++) {
@@ -592,6 +616,7 @@ function _coarseTwin(geom, matrices) {
       } else g.dispose();
     }
   }
+  if (out) out.userData.lod2 = _lod2Of(tall);
   _coarseTwins.set(geom, out);
   return out;
 }
@@ -1412,19 +1437,34 @@ export class Building {
     // (the pile is as big as the lot: a pair of pieces for a kiosk, nine across a city block)
     // A low building lies crushed on its own lot (_startFall squash): a few smaller pieces at its feet
     const ruin = !!(fall && fall.ruin), big = Math.max(this.w, this.d);
-    const rubbleCount = festival ? 2 : ruin ? THREE.MathUtils.clamp(1 + Math.round(this.w * this.d / 60), 2, 4)
-      : THREE.MathUtils.clamp(2 + Math.round(this.w * this.d / 110) + Math.floor(_rnd() * 2), 3, 9);
+    const rubbleCount = festival ? 2 : ruin ? THREE.MathUtils.clamp(2 + Math.round(this.w * this.d / 40), 3, 6)
+      : THREE.MathUtils.clamp(4 + Math.round(this.w * this.d / 42) + Math.floor(_rnd() * 2), 5, 16);
     // (no piece bigger than the building it came from: a 2 u shop used to leave 2.5 u slabs)
-    const rubMin = Math.min(2.5, Math.max(0.5, big * 0.3));
+    const rubMin = Math.min(1.1, Math.max(0.4, big * 0.18));
+    _builtH = this._h0 || this.h || 0;
+    if (world) { _waterAt = world.isWater || null; setGroundWater(_waterAt); if (!festival) fellProps(this.group.position.x, this.group.position.z, Math.max(this.w, this.d) * 0.5 + Math.min(6, 1 + this.h * 0.12)); }
+    // The heap of its own floors, rising as it comes down into it (rubbleHeap.js): the pieces lie on it.
+    // (Not a crushed low one: it lies there itself. Not a bridge, nor anything over water.)
+    if (world && world.scene && !festival && !ruin && !this.isBridge && this.h >= _SQUASH_H
+        && !(world.isWater && world.isWater(this.group.position.x, this.group.position.z))) {
+      // (the mound lies as the lot lies, turned with it; under a building that came down in pieces it is their bed)
+      const ob = this.obb;
+      addRubbleHeap(world.scene, st ? st.x : this.group.position.x, st ? st.z : this.group.position.z, st ? st.W : ob ? ob.hw * 2 : this.w, st ? st.D : ob ? ob.hd * 2 : this.d, st ? st.H : this.h, _tintOf(this),
+        typeof world.time === 'number' ? world.time : 0, fall ? fall.T * 0.9 + 0.25 : 0.4, st ? st.rot : ob ? Math.atan2(ob.s, ob.c) : 0, st ? 0.55 : 1);
+    }
     for (let i = 0; i < rubbleCount && world; i++) {
-      const rubSize = THREE.MathUtils.clamp(big * (ruin ? rand(0.18, 0.32) : rand(0.15, 0.3)), rubMin, 9);
+      // (nor thicker than a low one is high: lumps of 3.6 u lay round walls of 0.8)
+      const rubSize = Math.min(THREE.MathUtils.clamp(big * (ruin ? rand(0.1, 0.22) : rand(0.06, 0.15)), rubMin, 3.6), ruin ? Math.max(0.3, 1.3 * this.h) : 3.6);
       // (a crushed one's pieces lie along its walls, not under it, and one on its caved-in roof)
       const onTop = ruin && i === 0, ra = rand(0, Math.PI * 2);
-      const rx = onTop ? rand(-0.2, 0.2) * this.w : ruin ? Math.cos(ra) * (this.w * 0.55 + rubSize * 0.3) : rand(-this.w / 2.7, this.w / 2.7),
-        rz = onTop ? rand(-0.2, 0.2) * this.d : ruin ? Math.sin(ra) * (this.d * 0.55 + rubSize * 0.3) : rand(-this.d / 2.7, this.d / 2.7);
+      // (in the lot's own frame: the upright box round a turned one reaches over its neighbours and the water)
+      const ob = this.obb, lw = ob ? ob.hw * 2 : this.w, ld = ob ? ob.hd * 2 : this.d;
+      const lx = onTop ? rand(-0.2, 0.2) * lw : ruin ? Math.cos(ra) * (lw * 0.55 + rubSize * 0.3) : rand(-lw / 2.7, lw / 2.7),
+        lz = onTop ? rand(-0.2, 0.2) * ld : ruin ? Math.sin(ra) * (ld * 0.55 + rubSize * 0.3) : rand(-ld / 2.7, ld / 2.7);
+      const rx = ob ? lx * ob.c + lz * ob.s : lx, rz = ob ? -lx * ob.s + lz * ob.c : lz;
       if (useGLBDebris && _placeRubbleInstanced(world.scene, onTop ? rubSize * 0.8 : rubSize, _tintOf(this),
           this.group.position.x + rx,
-          onTop ? this.h * fall.flat * 0.85 : rubSize * 0.15,
+          onTop ? this.h * fall.flat * 0.8 : heapTopAt(this.group.position.x + rx, this.group.position.z + rz),
           this.group.position.z + rz,
           rand(-0.2, 0.2), rand(0, Math.PI), rand(-0.2, 0.2))) {
         continue;
@@ -1440,15 +1480,6 @@ export class Building {
         rand(-0.2, 0.2), rand(0, Math.PI), rand(-0.2, 0.2));
     }
 
-    // ...and the heap of its own floors, rising as it comes down into it (rubbleHeap.js).
-    // (Not a crushed low one: it lies there itself. Not a bridge, nor anything over water.)
-    if (world && world.scene && !festival && !ruin && !this.isBridge && this.h >= _SQUASH_H
-        && !(world.isWater && world.isWater(this.group.position.x, this.group.position.z))) {
-      // (the mound lies as the lot lies, turned with it; under a building that came down in pieces it is their bed)
-      const ob = this.obb;
-      addRubbleHeap(world.scene, st ? st.x : this.group.position.x, st ? st.z : this.group.position.z, st ? st.W : ob ? ob.hw * 2 : this.w, st ? st.D : ob ? ob.hd * 2 : this.d, st ? st.H : this.h, _tintOf(this),
-        typeof world.time === 'number' ? world.time : 0, fall ? fall.T * 0.9 + 0.25 : 0.4, st ? st.rot : ob ? Math.atan2(ob.s, ob.c) : 0, st ? 0.55 : 1);
-    }
     if (world) _setPieces(world, this);
     if (world) {
       if (fall && fall.struct) {
@@ -1666,7 +1697,7 @@ function _throwChunks(world, j, n, y0, y1, up, ax, az, out = 1, sizes = null) {
     // Capped in world units so wide GLB footprints don't throw kaiju-sized chunks
     // (sizes: [min, max] u, for a low building's crumbs)
     const targetSize = sizes ? vrand(sizes[0], sizes[1]) : useGLBDebris
-      ? THREE.MathUtils.clamp(big * vrand(0.05, 0.15) * tall, 1.0, 7)
+      ? THREE.MathUtils.clamp(big * vrand(0.04, 0.12) * tall, 0.8, 4.5)
       : big * vrand(0.25, 0.65);
     let m;
     if (useGLBDebris) m = _cloneDebris(targetSize, _pickDebrisTemplate(j.tint, true));
@@ -1996,7 +2027,8 @@ function _startFall(world, b) {
     _readyNear(near);
     // A tower leaves its foot standing (docs/destruction-plan.md 2.3): band 0 is its lowest 10-22 %, it is never
     // crushed or broken, it stands through the fall and stays for good as wreckage (_endFall, _bakeWreck)
-    const stumpH = b.h >= _STUMP_H && K >= 4 && (!isMobile || b.h >= 50) && _rnd() < 0.75 && _fallTris(f) ? b.h * rand(0.1, 0.22) : 0;
+    // (a span of a bridge has none: the heap on its stump hung over the bay, as long as the span)
+    const stumpH = b.h >= _STUMP_H && !b.hangs && K >= 4 && (!isMobile || b.h >= 50) && _rnd() < 0.75 && _fallTris(f) ? b.h * rand(0.1, 0.22) : 0;
     const cutAt = (i) => (i <= 0 ? 0 : i >= K ? b.h : stumpH ? stumpH + (b.h - stumpH) * (i - 1) / (K - 1) : b.h * i / K);
     for (let i = 0; i < K; i++) {
       const y0 = cutAt(i), y1 = cutAt(i + 1);
@@ -2033,10 +2065,17 @@ function _startFall(world, b) {
     f.T = f.ruin ? 0.42 + Math.min(0.45, b.h * 0.07) : 0.9 + Math.min(1.1, b.h / 45);
     // (a ruin keeps ~1.5 u of itself above its foot, at most 70 % of it: the lot under it may be
     // raised, a curb or a pier deck 0.8 u up, and a 2.8 u shed crushed to a quarter went under the deck)
-    f.flat = f.ruin ? Math.max(rand(0.2, 0.32), Math.min(0.7, 1.5 / b.h)) : THREE.MathUtils.clamp(3.2 / b.h, 0.03, 0.16);
+    // (on the ground a very low one goes further down: a cottage of 1.2 u kept its walls, windows and roof)
+    f.flat = f.ruin ? Math.max(rand(0.2, 0.32), Math.min(0.7, 1.5 / b.h, b.onWater ? 1 : 0.15 + 0.2 * b.h)) : THREE.MathUtils.clamp(3.2 / b.h, 0.03, 0.16);
     f.splay = f.ruin ? rand(1.05, 1.14) : 1.03;
     f.lean = rand(0.08, 0.26) * (_rnd() < 0.8 ? 1 : -1);
     f.roll = rand(0.04, 0.14) * (_rnd() < 0.5 ? 1 : -1);   // (and a little about the other axis: crumpled, not tipped as a block)
+    if (f.ruin) {
+      // (no further than lifts its edge by some of its own height: the walls of the FDR Memorial, 45 u long and 0.8 high,
+      // stood up on end, five units into the sky)
+      const most = 0.8 * b.h / Math.max(b.w, b.d, 0.1);
+      f.lean = THREE.MathUtils.clamp(f.lean, -most, most); f.roll = THREE.MathUtils.clamp(f.roll, -most, most);
+    }
     f.twist = rand(-0.12, 0.12);
     f.bed = f.ruin ? rand(0.03, 0.12) : 0;
     if (flatNow) {
@@ -2187,14 +2226,25 @@ function _squashMatrix(f, out, s, splay, lean, roll, twist, drift, bed) {
 function _ruinCap(f) {
   if (f.capped || !f.scene) return;
   f.capped = true;
+  // (a statue on its pedestal has no roof to fall in: the slabs lay in the air round Garfield's waist)
+  if (f.b && f.b.landmarkId && Math.max(f.w, f.d) < 2) return;
   _squashMatrix(f, _fM, f.flat, f.splay, f.lean, f.roll, f.twist, Math.min(0.6, f.w * 0.04), f.bed);
-  const capH = THREE.MathUtils.clamp(Math.min(f.w, f.d) * 0.09, 0.3, 0.8) * rand(0.8, 1.2);
+  // (as the lot lies, turned with it, in sheets of a dozen units: one stretched over the upright box round a turned pier
+  // shed lay half across the Hudson, its slabs as long as a street is wide)
+  const ob = f.b && f.b.obb, W = ob ? ob.hw * 2 : f.w, D = ob ? ob.hd * 2 : f.d, rot = ob ? Math.atan2(ob.s, ob.c) : 0, pose = _capPose.copy(_fM);
+  const nx = THREE.MathUtils.clamp(Math.round(W / 12), 1, 5), nz = THREE.MathUtils.clamp(Math.round(D / 12), 1, 5), wet = _waterAt && f.b && !f.b.onWater ? _waterAt : null;
   // (the unit mound on its roof: the pose squashes y by flat, so the cap is made that much taller first)
-  // (the lot's own shape: the footprint's axes are the world's, the mound turned end for end at random)
-  _fM.multiply(_fM2.makeTranslation(f.x, f.h - 0.05, f.z)).multiply(_fM2.makeRotationY(_rnd() < 0.5 ? 0 : Math.PI))
-    .multiply(_fM2.makeScale(f.w * rand(0.82, 0.96), capH / Math.max(0.05, f.flat), f.d * rand(0.82, 0.96)));
-  addRuinCap(f.scene, _fM, f.tint);
+  // (well under the top of the model: that is the tip of its sign or its chimney, and the slabs hung in the air there)
+  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
+    const u = ((i + 0.5) / nx - 0.5) * W, v = ((j + 0.5) / nz - 0.5) * D, c = Math.cos(rot), s = Math.sin(rot), x = f.x + c * u + s * v, z = f.z - s * u + c * v;
+    if (wet && wet(x, z)) continue;
+    const capH = THREE.MathUtils.clamp(Math.min(W, D) * 0.09, 0.3, 0.8) * rand(0.8, 1.2);
+    _fM.copy(pose).multiply(_fM2.makeTranslation(x, f.h * 0.8, z)).multiply(_fM2.makeRotationY(rot + (_rnd() < 0.5 ? 0 : Math.PI)))
+      .multiply(_fM2.makeScale(W / nx * rand(0.7, 0.82), capH / Math.max(0.05, f.flat), D / nz * rand(0.7, 0.82)));
+    addRuinCap(f.scene, _fM, f.tint);
+  }
 }
+const _capPose = new THREE.Matrix4();
 function _updateSquash(world, f, t) {
   const u = Math.min(1, t / f.T);
   // A jolt (the first 15 %), the roof gives and the walls go, then a small over-squash as it lands and comes back
@@ -2289,7 +2339,7 @@ function _breakBand(world, f, band, M, lying = false) {
       A: new THREE.Matrix4().makeTranslation(-pc.x, -pc.y, -pc.z).multiply(M), rest: Math.max(0.8, Math.min(band.hgt, cw, cd) * rand(0.28, 0.42)), hits: 0 };
     for (const s of f.near) {
       const im = _takePiece(s), U = im.userData.carve;
-      U.uCarveMode.value = 2; U.uCarveGlow.value = 0.9;
+      U.uCarveMode.value = 2.25; U.uCarveGlow.value = 0.9; // (a block of a storey or two: soot five units deep left it black all through)
       U.uCarveMin.value[0].copy(bmin); U.uCarveMax.value[0].copy(bmax);
       f.holes.forEach((h, j) => { U.uCarveMin.value[j + 1].copy(h.min); U.uCarveMax.value[j + 1].copy(h.max); });
       im.frustumCulled = false; im.userData.fallBand = true;
@@ -2836,6 +2886,22 @@ function _addFire(world, x, y, z, size, dur, owner = null) {
   _fires.push(f);
   return f;
 }
+/** The fires in st whose wall is gone: down to the rubble with some, out with the rest. (They burned on in mid-air.) */
+function _stFires(world, st) {
+  if (!st.lit) return;
+  const S = st.S;
+  for (const f of _fires) {
+    if (f.owner !== st || f.y < 1.2) continue;
+    const l = _stLocal(st, f.x, f.y, f.z, _stL), ix = Math.floor(l[0] / st.sx), iz = Math.floor(l[2] / st.sz), iy = Math.floor(f.y / st.sy);
+    let held = false;
+    if (!st.down) for (let y = Math.max(0, iy - 1); y <= Math.min(st.ny - 1, iy + 1) && !held; y++) for (let z = Math.max(0, iz - 1); z <= Math.min(st.nz - 1, iz + 1) && !held; z++) for (let x = Math.max(0, ix - 1); x <= Math.min(st.nx - 1, ix + 1); x++) {
+      const i = x + st.nx * (z + st.nz * y);
+      if (S.solid[i] && S.id[i] === 1) { held = true; break; }
+    }
+    if (held) continue;
+    if (Math.random() < 0.5 && !(world.isWater && world.isWater(f.x, f.z))) f.y = Math.max(0.2, heapTopAt(f.x, f.z) * 0.9); else f.t1 = Math.min(f.t1, world.time + 0.35);
+  }
+}
 function _dropFires() {
   _fires.length = 0;
   if (_fireIM) { _fireIM.parent && _fireIM.parent.remove(_fireIM); _fireIM.geometry.dispose(); _fireIM.material.dispose(); _fireIM.dispose(); _fireIM = null; }
@@ -2955,7 +3021,7 @@ function _pickKeepers(f) {
   }
   let n = Math.min(all, _WRECK_BLOCKS, Math.max(2, Math.ceil(all * 0.5)));
   const kept = [];
-  for (let r = 0; n > 0 && r < 9; r++) for (const ks of per) if (n > 0 && ks[r]) { ks[r].keep = true; ks[r].keepSink = ks[r].rest * 0.3 + 0.15; kept.push(ks[r]); n--; }
+  for (let r = 0; n > 0 && r < 9; r++) for (const ks of per) if (n > 0 && ks[r]) { ks[r].keep = true; ks[r].keepSink = ks[r].rest * rand(0.45, 0.85) + 0.2; kept.push(ks[r]); n--; }
   // Some of it burns for a while: more of a tower's than of a shop's, less when the whole street is coming down
   let fires = f.size >= 0.7 ? 3 : f.size >= 0.3 ? 2 : _rnd() < 0.5 ? 1 : 0;
   if (_falls.length > 10) fires = Math.min(fires, 1);
@@ -2988,7 +3054,7 @@ function _clipPoly(p, axis, sign, v) {
   return q;
 }
 const _noPoly = { n: 0, a: new Float64Array(0) };
-const _WRECK_CHAR = 2.2;   // u from a break over which the wreckage is charred
+const _WRECK_CHAR = 0.9;   // u from a break over which the wreckage is charred
 const _wreckMats = new Map();   // a building material -> its copy that takes the wreckage's vertex colours (the char)
 const _wreckOff = carveUniforms();
 _wreckOff.uCarveMode.value = 3; _wreckOff.uCarveGlow.value = 0.7;   // (the tear shader's wreckage look: sooted, greyed, a few embers)
@@ -3016,6 +3082,7 @@ function _makeScorches(scene) {
   }
 }
 function _scorchAt(scene, x, z, r) {
+  if (_waterAt && _waterAt(x, z)) return -1; // (water does not burn black: there was soot all over the bay round a fallen bridge)
   _makeScorches(scene);
   if (!_scorch.free.length) return -1;
   _scorch.im.visible = true;
@@ -3033,7 +3100,7 @@ function _dropScorch() {
 }
 function _wreckMat(src) {
   let m = _wreckMats.get(src);
-  if (!m) { m = carveCloneMat(src, _wreckOff); m.vertexColors = true; _wreckMats.set(src, m); }
+  if (!m) { m = carveCloneMat(src, _wreckOff); m.vertexColors = true; if (m.emissiveMap) m.emissiveIntensity *= 0.04; /* (no lights on in a wreck) */ _wreckMats.set(src, m); }
   return m;
 }
 const _bakes = [];   // { f, keep, gen }: wreckage being merged, a few milliseconds a frame
@@ -3094,7 +3161,7 @@ function _cutTriangle(V, a, b, c, cuts, holes, X, NM) {
     for (let o = 0; o < m * _PST; o += _PST) {
       let d = _WRECK_CHAR;
       for (const [ax, sg, at] of cuts) d = Math.min(d, (q[o + ax] - at) * sg);
-      const u = Math.max(0, d / _WRECK_CHAR), sh = 0.2 + 0.8 * u * u * (3 - 2 * u);
+      const u = Math.max(0, d / _WRECK_CHAR), sh = 0.42 + 0.58 * u * u * (3 - 2 * u); // (0.2 over two units: a block cut on five sides was a black box)
       _fV.set(q[o], q[o + 1], q[o + 2]).applyMatrix4(X); _wkV[o] = _fV.x; _wkV[o + 1] = _fV.y; _wkV[o + 2] = _fV.z;
       _fV.set(q[o + 3], q[o + 4], q[o + 5]).applyMatrix3(NM).normalize(); _wkV[o + 3] = _fV.x; _wkV[o + 4] = _fV.y; _wkV[o + 5] = _fV.z;
       _wkV[o + 6] = q[o + 6]; _wkV[o + 7] = q[o + 7];
@@ -3181,10 +3248,10 @@ function* _bakeWreck(f, keep) {
   for (const k of keep) { cx += k.p.x / keep.length; cz += k.p.z / keep.length; }
   for (const k of keep) {
     far = Math.max(far, Math.hypot(k.p.x - cx, k.p.z - cz) + k.rest * 1.6);
-    if (heaps >= 8 || !_debrisTemplates.length || f.b.fest) continue;
-    for (let j = 0; j < 2; j++, heaps++) {
-      const sz = THREE.MathUtils.clamp(k.rest * rand(0.9, 1.6), 1.6, 5.5), a = rand(0, Math.PI * 2), r = k.rest * rand(0.9, 1.7);
-      _placeRubbleInstanced(f.scene, sz, f.tint, k.p.x + Math.cos(a) * r, sz * 0.14, k.p.z + Math.sin(a) * r, rand(-0.3, 0.3), rand(0, Math.PI * 2), rand(-0.3, 0.3));
+    if (heaps >= 20 || !_debrisTemplates.length || f.b.fest) continue;
+    for (let j = 0; j < 5; j++, heaps++) {
+      const sz = THREE.MathUtils.clamp(k.rest * rand(0.45, 0.95), 0.8, 3), a = rand(0, Math.PI * 2), r = k.rest * rand(0.8, 1.8), px = k.p.x + Math.cos(a) * r, pz = k.p.z + Math.sin(a) * r;
+      _placeRubbleInstanced(f.scene, sz, f.tint, px, heapTopAt(px, pz), pz, rand(-0.3, 0.3), rand(0, Math.PI * 2), rand(-0.3, 0.3));
     }
   }
   rec.scorch = _scorchAt(f.scene, cx, cz, THREE.MathUtils.clamp(far * 1.15, 4, 60));
@@ -3408,7 +3475,7 @@ function _stHide(sl, back = false) {
  *  tower hit from across the river: the structure draws copies of it all the same.) */
 function _stMay(world, b, low) {
   if (world.noStructure || world.noCrownSnap === true || !world.scene || typeof world.time !== 'number') return null;
-  if (b.fest || b.isFence || b._wound || b._crownCut || !(b.h >= (low ? _ST_MIN_H : _SQUASH_H))) return null;
+  if (b.fest || b.isFence || b.comesDownWhole || b._wound || b._crownCut || !(b.h >= (low ? _ST_MIN_H : _SQUASH_H))) return null;
   const own = b._glbSlots && b._glbSlots.length ? null : _stOwnSlots(b);
   if (!own && !(b._glbSlots && b._glbSlots.length)) return null;
   const near0 = own || b._glbSlots.filter((s) => !s.im.userData.lodFar);
@@ -3466,7 +3533,8 @@ function _structMake(world, b, own, near0) {
   // Where there is building in each cell: four points of it against the model's outline at its level
   const solid = new Uint8Array(N), fill = new Uint8Array(N).fill(4);
   // (hollow: there are no rooms in it: a bridge, a wheel or a pavilion, a lattice the slices make nothing of)
-  let hollow = !!b.isBridge || !!own || (b.h < _SQUASH_H && !!b.landmarkId);
+  // (nor in a landmark that is a bridge: flats with wallpaper and floors stood in the Queensboro's granite pier when it was down)
+  let hollow = !!b.isBridge || !!own || (b.h < _SQUASH_H && !!b.landmarkId) || /(^|_)bridge(_|$)/.test(b.landmarkId || '');
   if (tris) {
     let low = 0;
     for (let iy = 0; iy < ny; iy++) {
@@ -3588,6 +3656,7 @@ function _stMat(st, k) {
 function _stMesh(st, k, id, geo, at) {
   const m = _stMat(st, k), room = k < 0;
   let im = _stBlank[room ? 1 : 0].pop();
+  if (im && room) _stInnerAll.add(im); // (a spare from the last run: the new city's list does not know it, and its rooms were empty in the replay)
   if (!im) { im = new THREE.InstancedMesh(geo, m.mat, 1); im.matrixAutoUpdate = false; im.userData.stShared = true; if (room) { im.userData.structInner = true; _stInnerAll.add(im); } }
   im.geometry = geo; im.material = m.mat; im.instanceMatrix = at; im.boundingSphere = null;
   im.userData.carve = m.U; im.userData.fallDamage = true; im.userData.structId = id;
@@ -3891,7 +3960,7 @@ function _stFoot(world, st) {
   const top = THREE.MathUtils.clamp(0.9 + 0.05 * Math.min(st.W, st.D), 1.1, 2.0), R = Math.hypot(st.W, st.D) / 2 + Math.max(2, 0.15 * Math.max(st.W, st.D));
   const set = (im) => {
     const U = im.userData.carve;
-    U.uCarveMode.value = 2; U.uCarveGlow.value = 0.45; U.uCarveMask.value = null;
+    U.uCarveMode.value = 2.25; U.uCarveGlow.value = 0.45; U.uCarveMask.value = null;
     U.uCarveMin.value[0].set(st.x - R, -_FBIG, st.z - R); U.uCarveMax.value[0].set(st.x + R, top, st.z + R);
     im.material.polygonOffset = true; im.material.polygonOffsetFactor = 1; im.material.polygonOffsetUnits = 2;
     im.frustumCulled = false; im.userData.fallDamage = true; im.userData.structId = 255;
@@ -3909,8 +3978,8 @@ function _stFoot(world, st) {
 function _stRubble(world, st, x, z, size) {
   if (st.rub >= (isMobile ? 6 : 34) || !world.scene || (world.isWater && world.isWater(x, z))) return;
   st.rub++;
-  const s = THREE.MathUtils.clamp(size * vrand(0.7, 1.25), 0.8, 5), jx = vrand(-0.5, 0.5) * size, jz = vrand(-0.5, 0.5) * size;
-  if (_debrisTemplates.length && _placeRubbleInstanced(world.scene, s, st.tint, x + jx, s * 0.15, z + jz, vrand(-0.25, 0.25), vrand(0, Math.PI), vrand(-0.25, 0.25))) return;
+  const s = THREE.MathUtils.clamp(size * vrand(0.4, 0.8), 0.6, 3), jx = vrand(-0.5, 0.5) * size, jz = vrand(-0.5, 0.5) * size;
+  if (_debrisTemplates.length && _placeRubbleInstanced(world.scene, s, st.tint, x + jx, heapTopAt(x + jx, z + jz), z + jz, vrand(-0.25, 0.25), vrand(0, Math.PI), vrand(-0.25, 0.25))) return;
   _placeBoxRubble(world.scene, st.color, s, s * 0.45, s * 0.8, x + jx, s * 0.2, z + jz, vrand(-0.2, 0.2), vrand(0, Math.PI), vrand(-0.2, 0.2));
 }
 /** Among the rubble where part of st was crushed, something of what a building is made of (heroDebris.js): by what
@@ -3925,8 +3994,13 @@ function _stHero(world, st, x, z, crushed) {
   else if (st.heroStairs < 2 && crushed.some((i) => S.str[i] > 1.5)) { kind = 'stairs'; st.heroStairs++; }
   else { const r = Math.random(); kind = S.type === 'frame' ? (r < 0.45 ? 'steel' : r < 0.8 ? 'slab' : 'column') : (r < 0.6 ? 'slab' : r < 0.85 ? 'column' : 'steel'); }
   st.hero++;
-  const j = st.sx * 0.6, sc = THREE.MathUtils.clamp(Math.min(st.W, st.D) / 9, 0.55, 1.25) * vrand(0.85, 1.15);
-  placeHero(world.scene, kind, x + vrand(-j, j), vrand(0, 0.2), z + vrand(-j, j), vrand(0, Math.PI * 2), vrand(-0.14, 0.14), sc, st.color);
+  const j = st.sx * 0.6, sc = THREE.MathUtils.clamp(Math.min(st.W, st.D) / 9, 0.55, 1.25) * 0.42;
+  // (a tank is two units across, a column two and a half long: they were three times that, a water tank the size of a house;
+  // several for one, then, lying on what fell with them)
+  for (let k = kind === 'tank' || kind === 'stairs' ? 1 : isMobile ? 1 : 3; k > 0; k--) {
+    const hx = x + vrand(-j, j) * 1.4, hz = z + vrand(-j, j) * 1.4;
+    placeHero(world.scene, kind, hx, heapTopAt(hx, hz) * 0.9 + vrand(0, 0.15), hz, vrand(0, Math.PI * 2), vrand(-0.2, 0.2), sc * vrand(0.8, 1.25), st.color);
+  }
 }
 /** Cars that stood at the kerb when it came down: crushed flat, half under what fell (the city's own car models,
  *  pressed down and askew; a dozen in all, the oldest taken away for the next). */
@@ -4314,7 +4388,7 @@ function _stSolve(world, st, struck, failNow = false, blow = 0) {
     _stSpill(world, st, at, 10 + Math.min(34, n * 7), { x: ox / ol, z: oz / ol });
     if (!st.down && world.scene) woundAt(world.time, at.x, at.y, at.z, ox / ol, oz / ol, st.sx * (0.8 + 0.12 * Math.min(8, n)), st.color, !!st.inner);
     _stDebris(world, st, at.clone(), Math.min(isMobile ? 2 : 9, 2 + n), ox / ol, oz / ol, 10, st.sx * 0.6);
-    if (Math.random() < 0.12 * Math.min(3, n)) _addFire(world, at.x, Math.max(0.5, at.y - st.sy * 0.4), at.z, THREE.MathUtils.clamp(st.sx * 0.5, 1.0, 2.6), rand(8, 14), st);
+    if (Math.random() < 0.12 * Math.min(3, n)) st.lit = true, _addFire(world, at.x, Math.max(0.5, at.y - st.sy * 0.4), at.z, THREE.MathUtils.clamp(st.sx * 0.5, 1.0, 2.6), rand(8, 14), st);
   }
   if (r.crushed.length) {
     // Given way under the load: dust blown out at that level, grit, a jolt
@@ -4332,6 +4406,7 @@ function _stSolve(world, st, struck, failNow = false, blow = 0) {
     const p = _stFineAt(st, ch.cells[0], _stP), ox = p.x - st.x, oz = p.z - st.z, ol = Math.hypot(ox, oz) || 1, sp = vrand(6, 11), side = vrand(-3, 3);
     _stSpawn(world, st, ch.id, ch.cells, null, [ox / ol * sp - oz / ol * side, vrand(3, 8), oz / ol * sp + ox / ol * side], true, 0.7);
   }
+  _stFires(world, st);
   const engine = _chunkWorld ? _chunkWorld.engine === 'rapier' : chunkPhysicsReady() && !isMobile;
   for (const ch of r.chunks) {
     const info = massOf(S, ch.cells), span = Math.round((info.max[1] - info.min[1]) / st.sy), big = ch.cells.length;
@@ -4408,7 +4483,7 @@ function _stCollapse(world, b, st) {
       _stRefresh(world, st);
     }
   }
-  st.down = true; st.downT = world.time;
+  st.down = true; st.downT = world.time; _stFires(world, st);
   ruinDown(world.time, st.x, st.z, Math.hypot(st.W, st.D) * 0.5, st.H, !!st.inner);
   _stFoot(world, st);
   if (world.scene && !(world.isWater && world.isWater(st.x, st.z))) {
@@ -4599,6 +4674,7 @@ function _stHit(world, h, now) {
   // a cell and being made again at each shiver. Nor is a piece made again more than a few times a second.)
   if (spec <= 5 && !spent) return;
   if (now - rec.t0 < 0.12 && now >= rec.t0) return;
+  if (rec.hits > 90 && spec < 60 * (1 + rec.hits / 200)) return; // (nor one that has been shaking there for a while)
   _stBreak(world, rec, h, E, spent, before, spec, now);
 }
 /** A piece lands on what stands of T with `budget` of energy to spend there: the cells under it are crushed while
@@ -5123,6 +5199,16 @@ export function nearestPiece(x, z, reach) {
     return root;
   } };
 }
+/** The broken pieces lying within r of (x, z): cb(x, y, z, size), size the radius about its middle. (The title match's
+ *  camera keeps out from among them: they lie well outside the lot of the building they came from.) */
+export function forEachPieceNear(x, z, r, cb) {
+  for (const rec of _stRecs) {
+    const b = rec.body;
+    if (!b || rec.dead || rec.held || rec.fade >= 0 || rec.restT < 0) continue;
+    const dx = b.x - x, dz = b.z - z;
+    if (dx * dx + dz * dz < (r + rec.r) * (r + rec.r)) cb(b.x, b.y, b.z, rec.r);
+  }
+}
 /** The pieces still moving, for tests: [{ y, speed, mass, age, held }]. */
 export function getStructMoving(now = 0) {
   return _stRecs.filter((r) => !r.dead && r.body && r.restT < 0 && r.fade < 0).map((r) => ({ y: +r.body.y.toFixed(1), speed: +Math.hypot(r.body.vx, r.body.vy, r.body.vz).toFixed(2), mass: +r.mass.toFixed(1), age: +(now - r.t0).toFixed(1), hits: r.hits, held: !!(_chunkWorld && _chunkWorld.held(r.body)) }));
@@ -5134,6 +5220,7 @@ export function structOf(b) {
 }
 
 /** Once a frame (a city animator): every fall, on game time. */
+let _propNow = 0;
 function _updateFalls(world) {
   const now = typeof world.time === 'number' ? world.time : 0;
   for (let i = _falls.length - 1; i >= 0; i--) {
@@ -5148,6 +5235,7 @@ function _updateFalls(world) {
   _updateMains(world, now);
   _wreckFiresSpread(world, now);
   tickGrit(now);
+  tickFallingProps(Math.min(0.1, Math.max(0, now - _propNow))); _propNow = now;
   tickRuinFx(world, now);
   updateRubbleHeaps(now);
   _updateWrecks(now);
@@ -5192,7 +5280,7 @@ function _stageFalls(stage, scene, buildings) {
   const t0 = performance.now(), pieces = [], wrecks = [], tagged = [], seen = new Set(), made = new Map();
   const wreckG = new THREE.BufferGeometry();   // (as _bakeWreck makes them)
   for (const [k, n] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 3]]) wreckG.setAttribute(k, new THREE.Float32BufferAttribute(new Float32Array(3 * n), n));
-  for (const b of buildings) for (const sl of b._glbSlots || []) {
+  for (const b of buildings) for (const sl of b._glbSlots || b._warmSlots || []) { // (_warmSlots: levels/oneMesh.js)
     if (sl.im.isKit) { if (seen.has('kit')) continue; seen.add('kit'); } // (each building has its own, all alike, and it is only made when asked for)
     const { material: mat, geometry: g } = sl.im;
     if (seen.has(sl.im) || sl.im.userData.lodFar || !mat || Array.isArray(mat)) continue;
@@ -5304,6 +5392,7 @@ export function loadBuildingTemplates(onProgress, level = 'tokyo') {
     loadOnce(url).then((gltf) => {
       const s = gltf.scene;
       s.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+      tipLeaves(url, s);
       _glbTemplates.set(url, { scene: s, box: new THREE.Box3().setFromObject(s) });
       loaded++;
       if (onProgress) onProgress(loaded, total, url.split('/').pop().replace('.glb', ''));
@@ -5346,7 +5435,7 @@ export function releaseLevels(keep) {
     const t = _debrisTemplates[i];
     if (t.set === 'default' || keep.includes(t.set)) continue;
     _debrisTemplates.splice(i, 1);
-    for (const u of LEVEL_DEBRIS[t.set]) _debrisLoaded.delete(u);
+    for (const u of LEVEL_DEBRIS[t.set]) _debrisLoaded.delete(t.set + '|' + u);
     for (const k of [t, ...(_tinted.get(t)?.values() || [])]) {
       _debrisPool.delete(k);
       for (const { im } of _rubblePools.get(k)?.parts || []) { im.removeFromParent(); im.dispose(); }
@@ -5381,7 +5470,10 @@ const _debrisTemplates = [];  // array of { scene, box, set } after loading
 // A level's own debris (DC: marble and limestone chunks), used there instead of
 // the concrete / rebar kit; set by buildCity
 const LEVEL_DEBRIS = Object.fromEntries(Object.entries(MAP_LEVELS).filter(([, v]) => v.debris.length).map(([k, v]) => [k, v.debris]));
-const _debrisLoaded = new Set(); // urls requested
+// (Chicago is of brick, limestone and steel as New York is, and shares its pieces: the plain kit's painted concrete and
+// blue glass lay about the Loop like slices of cake)
+LEVEL_DEBRIS.chicago = NYC_DEBRIS_GLBS.filter((u) => !/glazed/.test(u));
+const _debrisLoaded = new Set(); // set|url requested (two levels may share a piece)
 let _debrisSet = 'default';
 // Phone LOW's procedural chunks and rubble take the building's colour; a
 // level may tint them instead (DC: stone, not brick / glass)
@@ -5390,7 +5482,7 @@ let _boxDebrisTint = null;
 /** The shared debris kit, plus the level's own (call again for a level picked later). */
 export async function loadDebrisTemplates(level = 'tokyo') {
   if (!isMobile) loadRoomAtlas('./' + ROOM_ATLAS);   // (the picture of what is inside buildings: not waited for)
-  if (!_debrisLoaded.has(DEBRIS_GLBS[0])) {
+  if (!_debrisLoaded.has('default|' + DEBRIS_GLBS[0])) {
     await Promise.all([_loadDebrisList(DEBRIS_GLBS), loadHeldRubble()]);
     if (!_debrisTemplates.some((t) => t.set === 'default')) await _loadDebrisList(DEBRIS_GLBS_FALLBACK);
   }
@@ -5398,14 +5490,14 @@ export async function loadDebrisTemplates(level = 'tokyo') {
 }
 
 function _loadDebrisList(list, set = 'default') {
-  list = list.filter((u) => !_debrisLoaded.has(u));
-  for (const u of list) _debrisLoaded.add(u);
+  list = list.filter((u) => !_debrisLoaded.has(set + '|' + u));
+  for (const u of list) _debrisLoaded.add(set + '|' + u);
   return Promise.all(list.map((url) =>
     _cachedGLB(url).then((gltf) => {
       const s = gltf.scene;
       s.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
       // (the plain concrete of the shared kit takes a building's stone in flight: _pickDebrisTemplate)
-      _debrisTemplates.push({ scene: s, box: new THREE.Box3().setFromObject(s), set, stone: /concrete|rebar_slab|chunk|slab/.test(url) });
+      _debrisTemplates.push({ scene: s, box: new THREE.Box3().setFromObject(s), set, low: /brick|wood|siding|victorian|planks|roof_tiles/.test(url), tall: /curtain|steel_beam|balcony|concrete_slab/.test(url), stone: /concrete|rebar_slab|chunk|slab/.test(url) });
     }).catch((err) => {
       reportLoadError('DebrisGLB', url, err);
     })
@@ -5415,11 +5507,13 @@ function _loadDebrisList(list, set = 'default') {
 /** A debris template for the level in play; tint (0xRRGGBB, a level's own
  *  kit only): the fallen building's stone, as a tinted copy of the template
  *  (made once per template and stone: same program, its own material). */
+let _builtH = 0; // (how tall the building was that is coming down: brick and timber of a house, glass and steel of a tower)
 function _pickDebrisTemplate(tint = null, flying = false) {
   if (_debrisTemplates.length === 0) return null;
   const own = _debrisTemplates.filter((t) => t.set === _debrisSet);
   const list = own.length ? own : _debrisTemplates.filter((t) => t.set === 'default');
-  const tpl = list[Math.floor(Math.random() * list.length)] || null;
+  let tpl = list[Math.floor(Math.random() * list.length)] || null;
+  for (let k = 0; k < 3 && tpl && _builtH && (_builtH > 13 ? tpl.low : _builtH < 7 ? tpl.tall : false); k++) tpl = list[Math.floor(Math.random() * list.length)];
   if (!tpl || tint == null) return tpl;
   if (tpl.set !== 'default') return _tintedDebris(tpl, tint);
   // The shared kit: its concrete takes the building's stone while it flies (a few stones per
@@ -5501,7 +5595,7 @@ export function loadHeldRubble() {
  *  centred on its origin and about 2 x radius across, with a lesser piece or two bedded into
  *  it so no two are alike. Null until loadHeldRubble() has a model (the caller has a
  *  stand-in). Its own clones; geometry and materials are the templates'. */
-export function makeRubbleChunk(radius) {
+export function makeRubbleChunk(radius, every = false) { // (every: one of each kind there is, for the warm-up)
   if (!_heldRubble.length) return null;
   const pick = () => _heldRubble[Math.floor(Math.random() * _heldRubble.length)];
   const group = new THREE.Group(), _sz = new THREE.Vector3(), _c = new THREE.Vector3();
@@ -5517,6 +5611,7 @@ export function makeRubbleChunk(radius) {
     group.add(holder);
   };
   const r = radius;
+  if (every) { for (const t of _heldRubble) piece(t, r, 0, 0, 0); return group; }
   piece(pick(), r * 2.1, 0, 0, 0);
   const n = 2 + (Math.random() < 0.5 ? 1 : 0);
   for (let k = 0; k < n; k++) {
@@ -5569,7 +5664,7 @@ function _placeBoxRubble(scene, color, w, h, d, x, y, z, rx, ry, rz) {
     // Permanent + low: receive shadows only (no shadow-pass draw).
     im.castShadow = false; im.receiveShadow = true;
     im.frustumCulled = false; // instances span the whole city
-    im.userData.rubblePool = true;
+    im.userData.rubblePool = true; im.userData.vfxPool = true; // (kept through a restart: game.js _teardownScene)
     R = _boxRubble = { im, next: 0 };
   }
   if (R.im.parent !== scene) { R.next = 0; R.im.count = 0; scene.add(R.im); } // new city / after a restart swept it
@@ -5599,7 +5694,7 @@ function _placeBoxRubble(scene, color, w, h, d, x, y, z, rx, ry, rz) {
 // the InstancedMeshes each frame (late game: ~960 pieces of ~4k tris
 // city-wide, mostly off screen). After an in-place restart sweeps the IMs
 // out of the scene, the next placement re-adds them with their sets empty.
-const RUBBLE_CAP = 240; // instances per template and stone (oldest overwritten)
+const RUBBLE_CAP = 400; // instances per template and stone (oldest overwritten)
 const _rubblePools = new Map(); // tpl -> { parts: [{ im, local }], sets: Map(stone | null -> { k, next, count, at, all }), cap }
 const _rubM = new THREE.Matrix4();
 const _rubQ = new THREE.Quaternion();
@@ -5615,14 +5710,15 @@ function _rubblePool(tpl, scene) {
     const parts = [];
     tpl.scene.traverse((o) => {
       if (!o.isMesh) return;
-      const im = new THREE.InstancedMesh(o.geometry, o.material.clone(), RUBBLE_CAP);
+      const name = o.material.name || '', tile = /brick/.test(name) && o.material.normalMap ? 3 : /limestone|sandstone|terracotta|marble/.test(name) && !/flutes/.test(name) ? 2 : 1;
+      const im = new THREE.InstancedMesh(o.geometry, dustyMaterial(o.material.clone(), { tile }), RUBBLE_CAP);
       im.count = 0;
       im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       if (tpl.set !== 'default') (im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(RUBBLE_CAP * 3), 3)).setUsage(THREE.DynamicDrawUsage);
       im.castShadow = false;   // permanent, low and static: receive only
       im.receiveShadow = true;
       im.frustumCulled = false; // instances span the whole city
-      im.userData.rubblePool = true;
+      im.userData.rubblePool = true; im.userData.vfxPool = true; // (as the box pieces: freed by a restart, its geometry's vertex array went on drawing the last run's places)
       parts.push({ im, local: o.matrixWorld.clone() });
     });
     // Bounding sphere of the whole template, for the per-instance cull
@@ -5651,10 +5747,28 @@ function _rubbleSet(pool, tint) {
   }
   return set;
 }
-/** Place one rubble piece (instanced). Returns false if no template. */
+/** How a piece comes to rest: a thin one (a length of wall, a slab, a window bay) on its face, now and then propped at an
+ *  angle; a block or a beam any way up. Writes _rubQ from the turn asked for; returns how far its lowest point is under
+ *  its origin (for a piece of scale 1). They used to stand on their feet as modelled: the ruins were full of upright walls. */
+let _waterAt = null; // (the city's own test, set as something falls)
+const _layQ = new THREE.Quaternion(), _layE = new THREE.Euler(), _layS = new THREE.Vector3(), _layV = new THREE.Vector3();
+function _layPiece(tpl, rx, ry, rz) {
+  const s = tpl.box.getSize(_layS), thin = Math.min(s.x, s.y, s.z), mid = s.x + s.y + s.z - thin - Math.max(s.x, s.y, s.z);
+  const lean = Math.random() < 0.78 ? rand(-0.22, 0.22) : rand(0.4, 0.95) * (Math.random() < 0.5 ? -1 : 1), over = Math.random() < 0.5 ? 1 : -1;
+  if (thin < mid * 0.45 && thin === s.z) _layE.set(over * Math.PI / 2 + lean, 0, 0);
+  else if (thin < mid * 0.45 && thin === s.x) _layE.set(0, 0, over * Math.PI / 2 + lean);
+  else if (thin < mid * 0.45) _layE.set(lean, 0, rand(-0.25, 0.25));
+  else _layE.set(rand(-0.7, 0.7), 0, rand(-0.7, 0.7));
+  _rubQ.setFromEuler(_rubE.set(rx, ry, rz)).multiply(_layQ.setFromEuler(_layE));
+  let low = Infinity, top = -Infinity;
+  for (let i = 0; i < 8; i++) { _layV.set(i & 1 ? tpl.box.max.x : tpl.box.min.x, i & 2 ? tpl.box.max.y : tpl.box.min.y, i & 4 ? tpl.box.max.z : tpl.box.min.z).applyQuaternion(_rubQ); low = Math.min(low, _layV.y); top = Math.max(top, _layV.y); }
+  return low + (top - low) * 0.12; // (bedded in a little)
+}
+/** Place one rubble piece (instanced) resting at height y. Returns false if no template. */
 function _placeRubbleInstanced(scene, targetSize, tint, x, y, z, rx, ry, rz) {
   const tpl = _pickDebrisTemplate();
   if (!tpl) return false;
+  if (_waterAt && _waterAt(x, z)) return true; // (it sank)
   const rawSize = Math.max(
     tpl.box.max.x - tpl.box.min.x,
     tpl.box.max.y - tpl.box.min.y,
@@ -5663,8 +5777,7 @@ function _placeRubbleInstanced(scene, targetSize, tint, x, y, z, rx, ry, rz) {
   const sc = rawSize > 0 ? targetSize / rawSize : 1;
   // (the shared kit's rubble stays as it is: _pickDebrisTemplate)
   const pool = _rubblePool(tpl, scene), set = _rubbleSet(pool, tpl.set === 'default' ? null : tint ?? null);
-  _rubQ.setFromEuler(_rubE.set(rx, ry, rz));
-  _rubM.compose(_rubP.set(x, y, z), _rubQ, _rubS.setScalar(sc));
+  _rubM.compose(_rubP.set(x, y - _layPiece(tpl, rx, ry, rz) * sc, z), _rubQ, _rubS.setScalar(sc));
   const idx = set.next;
   set.next = (set.next + 1) % RUBBLE_CAP;
   set.count = Math.min(RUBBLE_CAP, Math.max(set.count, idx + 1));
@@ -5892,7 +6005,7 @@ function placeBuildingGLB(url, targetHeight, building, scene, maxW, maxD, rotY, 
   building.w = boxScaled.max.x - boxScaled.min.x;
   building.d = boxScaled.max.z - boxScaled.min.z;
   building._grid?.expandBounds(building);
-  building.h = boxScaled.max.y - boxScaled.min.y;
+  building.h = boxScaled.max.y - boxScaled.min.y + (y0 || 0); // (its top over the ground: one on a pier stands on the boards)
 
   // (y0: the model's origin goes to that height as it is, e.g. a ship's waterline on the river)
   const yOffset = y0 != null ? y0 : Math.abs(boxScaled.min.y) > 0.5 ? -boxScaled.min.y : 0;
@@ -5913,11 +6026,11 @@ function _dressAll(scene, entries, level) {
   // blocks and towers made from the maps, farSlot, get their roofs, and those without a name of their own shops as well)
   const no = new Set(), roofOnly = new Set(), plain = (e) => e.building.farSlot && !/church|cathedral|synagogue|temple|chapel|memorial|monument|museum|library|bridge|pier|stadium|theat(er|re)|station/i.test(e.url);
   for (const e of entries) if (plain(e) && !/\/block_[^/]*$/.test(e.url)) roofOnly.add(e.building);
-  for (const e of entries) if (e.tiles || ((e.landmark || e.building.landmarkId) && !plain(e)) || e.building.fest || e.building.isBridge || e.building.isFence || !e.building._glbSlots) no.add(e.building);
+  for (const e of entries) if (e.tiles || ((e.landmark || e.building.landmarkId) && !plain(e)) || e.building.fest || e.building.undressed || e.building.isBridge || e.building.isFence || !e.building._glbSlots) no.add(e.building);
   const taken = new Map();
   for (const e of entries) if (e.building._roofAt) { taken.set(e.building, e.building._roofAt); delete e.building._roofAt; }
-  const list = jobs.filter((j) => !no.has(j.b)); // (tools/chicago_kit's fronts have their shops and signs drawn on them: no others over those)
-  const own = (s) => { if (s.userData.ownShops === undefined) { s.userData.ownShops = false; s.traverse((o) => { if (o.isMesh && /^gen_low3_/.test(o.material.name || '')) s.userData.ownShops = true; }); } return s.userData.ownShops; };
+  const list = jobs.filter((j) => !no.has(j.b)); // (tools/street_kit's fronts have their shops and signs drawn on them: no others over those)
+  const own = (s) => { if (s.userData.ownShops === undefined) { s.userData.ownShops = false; s.traverse((o) => { if (o.isMesh && /^(gen_low3|nyc_st)_/.test(o.material.name || '')) s.userData.ownShops = true; }); } return s.userData.ownShops; };
   for (const j of list) { j.taken = taken.get(j.b); j.roofOnly = roofOnly.has(j.b) || own(j.scene); }
   // (what stands where, by squares of 16: the buildings' own grid is of centres, and has to look as far as the widest)
   const at = new Map(), Q = 16, key = (i, k) => i * 8192 + k;
@@ -5940,14 +6053,18 @@ function _dressAll(scene, entries, level) {
 
 /** Every mesh of a placed building ([{ node, matrix }] from _Placed.nodes,
  *  world matrices) becomes a pending instance slot of the building. */
+let _standing = null; // (what was placed last, for what goes on its roof: _placeRoofKit)
 function _bucketGLBNodes(nodes, url, building, append = false) {
-  if (!append) building._glbSlots = [];
+  if (!append) { building._glbSlots = []; _standing = { building, nodes }; }
   for (const { node: m, matrix } of nodes) {
     if (!m.isMesh) continue;
     const e = matrix.elements;
     // building.glbBucket: a compact group (a festival) batches as one tile
     // (_bldgTile Infinity: the whole map is one tile; a finite one splits at the origin's axes at least)
-    const tile = building.glbBucket || (_bldgTile === Infinity ? 'all' : `${Math.floor(e[12] / _bldgTile)},${Math.floor(e[14] / _bldgTile)}`);
+    // (a model of a few hundred triangles with no far twin, tools/street_kit's: a draw a tile costs more than the triangles
+    // it leaves out, so it has tiles of its own, _lightTile)
+    const g = m.geometry, light = _lightTile && !_lod1ByGeom.has(g) && (g.index ? g.index.count : g.attributes.position.count) <= 1500, side = light ? _lightTile : _bldgTile;
+    const tile = building.glbBucket || (side === Infinity ? 'all' : `${Math.floor(e[12] / side)},${Math.floor(e[14] / side)}`);
     const key = `${m.geometry.uuid}|${m.material.uuid}|${tile}`;
     let b = _glbBuckets.get(key);
     if (!b) _glbBuckets.set(key, b = { geometry: m.geometry, material: m.material, cast: m.castShadow, recv: m.receiveShadow, items: [], lod1Only: !!building.lod1Only });
@@ -5958,23 +6075,60 @@ function _bucketGLBNodes(nodes, url, building, append = false) {
   building.glbUrl = url; // what stands there (smoke_test: no procedural fallbacks)
 }
 
+const _KIT_FEET = [[0, 0], [-1, -1], [1, -1], [1, 1], [-1, 1], [0, -1], [1, 0], [0, 1], [-1, 0]];
+/** (x, z) => how high the placed model's topmost face lies there, 0 beside it. */
+function _roofUnder(nodes) {
+  const T = [], v = new THREE.Vector3();
+  for (const { node, matrix } of nodes) {
+    if (!node.isMesh) continue;
+    const P = node.geometry.attributes.position, ix = node.geometry.index, W = new Float32Array(P.count * 3);
+    for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(matrix); W[i * 3] = v.x; W[i * 3 + 1] = v.y; W[i * 3 + 2] = v.z; }
+    T.push({ W, ix: ix ? ix.array : null, n: ix ? ix.count : P.count });
+  }
+  return (x, z) => {
+    let top = 0;
+    for (const { W, ix, n } of T) for (let i = 0; i + 2 < n; i += 3) {
+      const a = (ix ? ix[i] : i) * 3, b = (ix ? ix[i + 1] : i + 1) * 3, c = (ix ? ix[i + 2] : i + 2) * 3;
+      if (W[a + 1] <= top && W[b + 1] <= top && W[c + 1] <= top) continue;
+      const ux = W[b] - W[a], uz = W[b + 2] - W[a + 2], wx = W[c] - W[a], wz = W[c + 2] - W[a + 2], D = ux * wz - wx * uz;
+      if (Math.abs(D) < 1e-8) continue;
+      const px = x - W[a], pz = z - W[a + 2], s = (px * wz - wx * pz) / D, t = (ux * pz - px * uz) / D;
+      if (s < 0 || t < 0 || s + t > 1) continue;
+      const y = W[a + 1] + s * (W[b + 1] - W[a + 1]) + t * (W[c + 1] - W[a + 1]);
+      if (y > top) top = y;
+    }
+    return top;
+  };
+}
+
 /** Rooftop kit on a placed building (entry.roof: [{ url, fx, fz, ry, s }], NYC's
  *  water tanks): each piece at true scale s, at (fx, fz) of the lot's half
- *  sizes in its own frame (entry.lot, else the axis box), on the roof (the
- *  placed model's top less 2%), instanced with the building's own slots so it
- *  falls with it. */
+ *  sizes in its own frame (entry.lot, else the axis box), or as near to that as
+ *  the roof is flat under all of it, instanced with the building's own slots so
+ *  it falls with it. (It stood at the model's top less 2%: over a flat roof with
+ *  a lift house or a mast on it that is metres up in the air.) */
 function _placeRoofKit(entry) {
   const b = entry.building;
   if (b.destroyed || !b._glbSlots || !entry.roof) return;
   const r = entry.lot ? entry.rotY || 0 : 0, c = Math.cos(r), sn = Math.sin(r);
   const hw = (entry.lot ? entry.lot.w : b.w) / 2, hd = (entry.lot ? entry.lot.d : b.d) / 2;
+  const roof = _standing && _standing.building === b ? _roofUnder(_standing.nodes) : null;
+  if (!roof) return;
   for (const k of entry.roof) {
     const tpl = _glbTemplates.get(k.url);
     if (!tpl) continue;
-    const P = new _Placed(tpl.scene), top = P.top;
-    const lx = k.fx * hw, lz = k.fz * hd;
-    top.position.set(b.x + lx * c + lz * sn, b.h * 0.98, b.z - lx * sn + lz * c);
-    top.rotation.y = r + (k.ry || 0);
+    const P = new _Placed(tpl.scene), top = P.top, turn = r + (k.ry || 0), ct = Math.cos(turn), st = Math.sin(turn);
+    const hx = (tpl.box.max.x - tpl.box.min.x) / 2 * (k.s || 1) * 0.85, hz = (tpl.box.max.z - tpl.box.min.z) / 2 * (k.s || 1) * 0.85;
+    let at = null;
+    for (const [fx, fz] of [[k.fx, k.fz], [k.fx * 0.6, k.fz * 0.6], [-k.fx, k.fz], [k.fx, -k.fz], [-k.fx, -k.fz], [0, 0], [0.4, 0], [-0.4, 0], [0, 0.4], [0, -0.4]]) {
+      const lx = fx * hw, lz = fz * hd, x = b.x + lx * c + lz * sn, z = b.z - lx * sn + lz * c;
+      let lo = Infinity, hi = -Infinity;
+      for (const [u, v] of _KIT_FEET) { const y = roof(x + u * hx * ct + v * hz * st, z - u * hx * st + v * hz * ct); if (y < lo) lo = y; if (y > hi) hi = y; }
+      if (lo > 1 && hi - lo < 0.12) { at = [x, hi - 0.02, z]; break; }
+    }
+    if (!at) continue; // (no room for it up there)
+    top.position.set(at[0], at[1], at[2]);
+    top.rotation.y = turn;
     top.scale.setScalar(k.s || 1);
     _bucketGLBNodes(P.nodes(), k.url, b, true);
     if (_dress) (b._roofAt || (b._roofAt = [])).push({ x: top.position.x, z: top.position.z, r: Math.max(tpl.box.max.x - tpl.box.min.x, tpl.box.max.z - tpl.box.min.z) / 2 * (k.s || 1) + 0.15 });
@@ -5999,7 +6153,8 @@ function _fillNote(u, x, z) { const k = _fillKey(x, z), l = _fillSeen.get(k); if
  *  lot at the block height, fitted non-uniformly within +-25% in plan; a lot
  *  no single piece covers is cut along its long side into 2-4 frontage
  *  cells, each its own best-fitting piece (never the same as its neighbour)
- *  butted edge to edge, all one building. entry.vary: a piece counts for less the more of it stand close by. */
+ *  butted edge to edge, all one building. entry.vary: a piece counts for less the more of it stand close by.
+ *  entry.split: this share of the lots is cut for a narrow piece even where a wide one would fill it (a row of tenements). */
 function _placeFillGLB(entry, scene) {
   const b = entry.building;
   if (b.destroyed) return;
@@ -6029,11 +6184,13 @@ function _placeFillGLB(entry, scene) {
     const top = c.filter((x) => x[2] >= c[0][2] * 0.92); // near-ties: vary
     return top[Math.floor(Math.random() * top.length)] || c[0];
   };
-  const [u0, c0] = best(W, D, null);
-  if (c0 >= 0.75 || W * D < 12) { if (entry.vary) _fillNote(u0, b.x, b.z); placeBuildingGLB(u0, h, b, scene, W, D, rotY, 1.25, false, lot); return; }
   const alongX = W >= D, len = alongX ? W : D, dep = alongX ? D : W;
-  const [pw, , pd] = dim.get(u0), plong = (alongX ? pw : pd) * h / dim.get(u0)[1];
-  const n = Math.max(2, Math.min(4, Math.round(len / Math.max(plong * 1.1, 1e-3))));
+  const wide = (u) => { const [pw, ph, pd] = dim.get(u); return (alongX ? pw : pd) * h / ph; };
+  const narrow = entry.split && alongX !== quarter && Math.random() < entry.split ? urls.filter((u) => wide(u) < len / 1.7) : [];
+  const slim = narrow[Math.floor(Math.random() * narrow.length)];
+  const [u0, c0] = slim ? [slim, 0] : best(W, D, null);
+  if (c0 >= 0.75 || W * D < 12) { if (entry.vary) _fillNote(u0, b.x, b.z); placeBuildingGLB(u0, h, b, scene, W, D, rotY, 1.25, false, lot, entry.y0 ?? null); return; }
+  const n = Math.max(2, Math.min(4, Math.round(len / Math.max(wide(u0) * 1.1, 1e-3))));
   const cl = len / n;
   // The cells' clones sat under an identity Group: its matrixWorld is the
   // identity, so each cell's nodes are walked under that
@@ -6060,11 +6217,11 @@ function _placeFillGLB(entry, scene) {
     const off = -len / 2 + (i + 0.5) * cl;
     const ox = alongX ? off : 0, oz = alongX ? 0 : off;
     const tx = b.x + (lot ? ox * ca + oz * sa : ox), tz = b.z + (lot ? -ox * sa + oz * ca : oz);
-    c.position.set(tx - (bx.min.x + bx.max.x) / 2, -bx.min.y, tz - (bx.min.z + bx.max.z) / 2);
+    c.position.set(tx - (bx.min.x + bx.max.x) / 2, (entry.y0 || 0) - bx.min.y, tz - (bx.min.z + bx.max.z) / 2);
     cells.push(P);
     if (entry.vary) _fillNote(uu, b.x, b.z);
   }
-  b.w = lot ? entry.maxW : W; b.d = lot ? entry.maxD : D; b.h = h;
+  b.w = lot ? entry.maxW : W; b.d = lot ? entry.maxD : D; b.h = h + (entry.y0 || 0);
   b._grid?.expandBounds(b);
   _bucketGLBNodes(cells.flatMap((P) => P.nodes(rootW)), u0, b);
   if (_dress) for (const P of cells) _dress.push({ b, url: P.tpl.uuid, scene: P.tpl, m: P.top.matrix.clone() });
@@ -6107,7 +6264,7 @@ const BLDG_TILE = 120;
 // A level with many low-poly generic GLBs (Chicago's kit, 56-272 tris each)
 // batches into bigger tiles: draws scale with templates x tiles, triangles
 // barely matter. buildCity resets it per level.
-let _bldgTile = BLDG_TILE, _lodEdge = 0;
+let _bldgTile = BLDG_TILE, _lodEdge = 0, _lightTile = 0;
 const _glbBuckets = new Map();
 function _buildGLBBuildingInstances(scene) {
   const lodPairs = [], farHeroes = [];
@@ -6249,6 +6406,12 @@ export function flushPendingGLBBuildings(scene) {
   _dress = Q_HIGH && !isMobile && _pendingGLBBuildings.length ? [] : null;
   for (const entry of _pendingGLBBuildings) {
     let url = entry.url;
+    // (make: a model cut from another's, once that has loaded; in units already, so at its own height)
+    if (entry.make && !_glbTemplates.has(url)) {
+      const made = entry.make((u) => _glbTemplates.get(u)?.scene || null);
+      if (made) { CITY_KIT.registerTemplate(url, made); }
+    }
+    if (entry.make && _glbTemplates.has(url)) { const t = _glbTemplates.get(url).box; entry.h = t.max.y - t.min.y; }
     if (!_glbTemplates.has(url)) {
       // Landmarks keep their silhouette as a box; generic blocks borrow another model
       url = entry.landmark ? null : _fallbackBuildingGLB(entry.h, entry.pool);
@@ -6261,12 +6424,14 @@ export function flushPendingGLBBuildings(scene) {
       _placeRoofKit(entry);
     } else if (url) {
       placeBuildingGLB(url, entry.h, entry.building, scene, entry.maxW || 0, entry.maxD || 0, entry.rotY || 0, entry.stretch || 1, !!entry.atOrigin, entry.lot || null, entry.y0 ?? null);
+      if (entry.make && !entry.building.destroyed) { const t = _glbTemplates.get(url).box; entry.building.h = t.max.y; entry.building.hangs = t.min.y > 1; } // (a part may hang high up, a bridge's span: its top, not its depth)
       _placeRoofKit(entry);
     } else if (!entry.building.destroyed) {
       _revealProceduralBody(entry.building);
       boxed++;
     }
   }
+  _standing = null;
   _buildGLBBuildingInstances(scene);
   _dressAll(scene, _pendingGLBBuildings, _carLevel);
   // Level code that needs a parsed template itself (e.g. Chicago tiling its L
@@ -6294,12 +6459,13 @@ export function buildCity(scene, world, opts = {}) {
   if (scene.userData.camHooks) scene.userData.camHooks.length = 0;
   _glbBuckets.clear();
   _releaseVAOCopies();
+  resetFallingProps(world); world.fellProps = fellProps; // (trees, lamps, parked cars: propFall.js)
   _windowQueue = [];
   _pedCfg = null;
   _carNet = null;
   _carLevel = _usLevel(opts.level) ? opts.level : 'tokyo';
   // Chicago: zelkova only (elm-like summer green; the ginkgo read neon yellow)
-  _bldgTile = BLDG_TILE; _lodEdge = 0;
+  _bldgTile = BLDG_TILE; _lodEdge = 0; _lightTile = 0;
   _farAtlasURL = null;
   // (DC: the same; its cherry trees round the Tidal Basin are its own landscape's)
   const usTrees = _usLevel(opts.level);
@@ -6387,8 +6553,8 @@ const CAR_COLORS = [0xff3344, 0x33aaff, 0xffcc33, 0xffffff, 0x222222, 0x44aa66, 
 
 // --------------- GLB car templates ---------------
 // v2 Japanese vehicles: front faces +Z, bottom-centre origin, real-world metres
-// (len). Clones are scaled by CAR_UNITS_PER_M so a bus stays ~3x a kei van.
-// parked:false keeps long vehicles out of the 6u-spaced kerbside parking rows.
+// (len). Clones are scaled by CAR_UPM (scale.js), so a bus stays ~3x a kei van.
+// parked:false keeps long vehicles out of the kerbside parking rows.
 // weight = relative share of moving traffic (bus ≈ 6%).
 // levels: the levels whose traffic uses it (default: every level).
 // (every level's traffic comes from its own manifest; Chicago's US fleet is shared by the US levels)
@@ -6398,12 +6564,20 @@ const CAR_GLBS_FALLBACK = [
   { url: './assets/cars/car_1.glb' },
   { url: './assets/cars/car_2.glb' },
 ];
-const CAR_UNITS_PER_M = 3.6 / 4.5; // a 4.5m sedan matches the old 3.6u car
+// How far over the street a car's own origin stands
+const ROAD_Y = 0.27;
+/** Where a lane runs from the middle of its street: each side has as many as fit it, the kerb's own (parked cars) left out. */
+function laneOffset(e, lane) {
+  const half = e.laneOff * 2;
+  if (half < 2) return half * 0.42;
+  const room = half - 0.75, n = Math.min(4, Math.max(1, Math.floor(room / 0.78)));
+  return (Math.min(n - 1, Math.floor(lane * n)) + 0.5) * room / n;
+}
 const _carTemplates = []; // array of { scene, box, len, parked } after loading
 
-/** Car clone length in world units (old templates have no len: fixed 3.6u). */
+/** Car clone length in world units (old templates have no len: a 4.5 m sedan). */
 function _carTargetLen(tpl) {
-  return tpl.len ? tpl.len * CAR_UNITS_PER_M : 3.6;
+  return (tpl.len || 4.5) * CAR_UPM;
 }
 
 const _carLoading = new Set(); // urls requested (each vehicle loads once)
@@ -6426,7 +6600,7 @@ function _loadCarList(list, onProgress) {
       }
       // albedo: a per-model base-colour scale (a white body over a level's bloom threshold)
       if (def.albedo) s.traverse((o) => { if (o.isMesh && o.material.color) o.material.color.multiplyScalar(def.albedo); });
-      _carTemplates.push({ url: def.url, scene: s, box: new THREE.Box3().setFromObject(s), len: def.len, parked: def.parked !== false, weight: def.weight || 1, levels: def.levels, minRoadW: def.minRoadW, lightBar: !!def.lightBar, flash: _flashMats(s) });
+      _carTemplates.push({ url: def.url, scene: s, box: new THREE.Box3().setFromObject(s), len: def.len, parked: def.parked !== false, kerb: !!def.kerb, paints: def.paints || null, weight: def.weight ?? 1, levels: def.levels, minRoadW: def.minRoadW, lightBar: !!def.lightBar, flash: _flashMats(s) });
       if (onProgress) onProgress(idx + 1, list.length, def.url.split('/').pop().replace('.glb', ''));
       return _attachLod1(def.url, s);
     }).catch((err) => {
@@ -6436,14 +6610,41 @@ function _loadCarList(list, onProgress) {
   ));
 }
 
+// The paints a model comes in (its own colour times these; none: as it is). A model listed here is what stands parked.
+const CAR_PAINTS = [
+  [/sf_hatch_ev\./, [0xffffff, 0xc23a30, 0x4a4d54, 0x4c7fb8, 0x6f9a78]], [/sf_sedan\./, [0xffffff, 0xd8c39a, 0x9c3a34, 0x54585f]], [/sf_suv\./, [0xffffff]],
+  [/tokyo_sedan\./, [0xffffff, 0x3c3f45, 0xa8adb4]], [/tokyo_kei_car\./, [0xffffff, 0xffb9a8]], [/tokyo_kei_van\./, [0xffffff, 0x9fb4c4]], [/tokyo_minivan\./, [0xffffff]],
+];
+const _painted = new Map(); // `${material.uuid}|${paint}` -> the material in that paint
+function _paintCar(group, paints) {
+  const hex = paints[Math.floor(Math.random() * paints.length)];
+  if (hex === 0xffffff) return;
+  group.traverse((o) => {
+    if (!o.isMesh || !o.material || Array.isArray(o.material)) return;
+    const key = o.material.uuid + '|' + hex;
+    let m = _painted.get(key);
+    if (!m) { m = o.material.clone(); m.name = o.material.name; m.color.multiply(new THREE.Color(hex)); m.userData.shared = true; _painted.set(key, m); }
+    o.material = m;
+  });
+}
+
 /** The level's vehicle defs (shared v2 vehicles plus the level's own). */
 function _levelCars(level) {
   // DC drives Chicago's US fleet (less the CTA bus) plus its own; tagging
   // both levels on the shared templates leaves Chicago's traffic as it was
   // (NYC the same)
-  const us = chicagoVehicleGLBs().map((v) => ({ ...v, levels: /cta_bus/.test(v.url) ? ['chicago'] : ['chicago', ...Object.keys(MAP_LEVELS).filter((k) => k !== 'tokyo')] }));
-  const own = level === 'chicago' ? us : MAP_LEVELS[level] ? [...us.filter((v) => v.levels.includes(level)), ...MAP_LEVELS[level].vehicles()] : [];
-  return [...CAR_GLBS.filter((d) => !d.levels || d.levels.includes(level)), ...own];
+  // (its three scanned saloons are out: what a private car looks like is San Francisco's three clean models in the paints
+  // below, in every American city. A quarter of the triangles, and a street of cars is not three cars over and over)
+  const american = ['chicago', ...Object.keys(MAP_LEVELS).filter((k) => k !== 'tokyo')];
+  const us = chicagoVehicleGLBs().filter((v) => !/sedan_(red|blue|silver)/.test(v.url)).map((v) => ({ ...v, levels: /cta_bus/.test(v.url) ? ['chicago'] : american }));
+  const private_ = sfVehicleGLBs().filter((v) => /sf_(hatch_ev|sedan|suv)\./.test(v.url)).map((v) => ({ ...v, levels: american }));
+  const own = level === 'chicago' ? [...us, ...private_] : MAP_LEVELS[level] ? [...us.filter((v) => v.levels.includes(level)), ...(level === 'tokyo' ? [] : private_), ...MAP_LEVELS[level].vehicles()] : [];
+  const all = new Map();
+  for (const d of [...CAR_GLBS.filter((d) => !d.levels || d.levels.includes(level)), ...own]) {
+    const paints = CAR_PAINTS.find(([re]) => re.test(d.url));
+    if (!all.has(d.url)) all.set(d.url, paints ? { ...d, kerb: true, paints: paints[1] } : d);
+  }
+  return [...all.values()];
 }
 
 /** Load the level's car GLB templates. Call once at startup (and again for a level picked later). */
@@ -6483,11 +6684,11 @@ export class Car {
   constructor(x, z, axis /* 'x' or 'z' */, dir /* +1/-1 */, model = null /* a _carTemplates entry: this one, not a weighted pick */) {
     this.dead = false;
     this.axis = axis; this.dir = dir;
-    this.speed = 12 + Math.random() * 8;
+    this.speed = 4.6 + Math.random() * 3.2; // (13 to 22 m/s, at a car's own size)
     this.cruise = this.speed; // the speed it eases back to behind a clear road
-    this.len = 3.6; // length (u) for following gaps; GLB cars set their own
+    this.len = 4.5 * CAR_UPM; // length (u) for following gaps; GLB cars set their own
     const root = new THREE.Group();
-    root.position.set(x, 0.6, z);
+    root.position.set(x, ROAD_Y, z);
 
     const tpls = _carTemplates.filter(_carFor);
     if (tpls.length > 0) {
@@ -6497,18 +6698,19 @@ export class Car {
       for (const t of tpls) { pick -= t.weight; if (pick < 0) { tpl = t; break; } }
       if (model) tpl = model;
       const clone = _cloneCarScene(tpl);
+      if (tpl.paints) _paintCar(clone, tpl.paints);
       // Long vehicles (buses, 10 m+; or a model's own minRoadW) keep to the
       // major streets: Loop bus routes run on State, Michigan, Madison,
       // Jackson... not 4.5u side streets
       this.minRoadW = tpl.minRoadW ?? (tpl.len && tpl.len >= 10 ? 6.5 : 0);
       const size = tpl.box.getSize(new THREE.Vector3());
-      const targetLen = _carTargetLen(tpl); // old cars: ~3.6u to match procedural size
+      const targetLen = _carTargetLen(tpl);
       this.len = targetLen;
       const s = targetLen / Math.max(size.x, size.y, size.z);
       clone.scale.setScalar(s);
       clone.updateMatrixWorld(true);
       const cloneBox = new THREE.Box3().setFromObject(clone);
-      clone.position.y = -cloneBox.min.y - 0.6; // sit on road surface
+      clone.position.y = -cloneBox.min.y - ROAD_Y; // sit on road surface
       root.add(clone);
       if (tpl.flash) this._flash = tpl.flash; // the model's own lenses: flash them
       else if (tpl.lightBar) {
@@ -6517,7 +6719,7 @@ export class Car {
         const cl = targetLen;
         const lb = new THREE.Mesh(_lightBarGeom || (_lightBarGeom = markSharedGeom(new THREE.BoxGeometry(1, 1, 1))), _lightBarMat);
         lb.scale.set(cl * 0.28, cl * 0.035, cl * 0.07);
-        lb.position.set(0, cloneBox.max.y - cloneBox.min.y - 0.6 + cl * 0.015, -cl * 0.04);
+        lb.position.set(0, cloneBox.max.y - cloneBox.min.y - ROAD_Y + cl * 0.015, -cl * 0.04);
         root.add(lb);
         this._lightBar = true;
       }
@@ -6550,6 +6752,7 @@ export class Car {
       const hl = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.2, 0.1), lightMat);
       hl.position.set(-0.45, 0.0, 1.7); root.add(hl);
       const hr = hl.clone(); hr.position.x = 0.45; root.add(hr);
+      for (const m of root.children) { m.position.y += 0.65; m.position.multiplyScalar(CAR_UPM / 0.8); m.position.y -= ROAD_Y; m.scale.multiplyScalar(CAR_UPM / 0.8); } // (its boxes are drawn at 0.8 units a metre)
     }
 
     if (axis === 'x') root.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
@@ -6563,6 +6766,7 @@ export class Car {
   _placeOnNet(net, ei, from, t) {
     this.net = net;
     this.edge = ei;
+    this.lane = this.minRoadW ? 0 : Math.random(); // (which of its side's lanes: laneOffset)
     this.from = from;
     this.t = t;
     this._occupy(ei);
@@ -6597,7 +6801,7 @@ export class Car {
     for (let i = list.length - 1; i >= 0; i--) {
       const c = list[i];
       if (c.dead || now - c._seen > 500) { list.splice(i, 1); if (c !== this && !c.dead) c._occEdge = undefined; continue; }
-      if (c === this || c.from !== this.from || c.t <= this.t) continue;
+      if (c === this || c.from !== this.from || c.lane !== this.lane || c.t <= this.t) continue;
       if (c.t - this.t < gap) { gap = c.t - this.t; lead = c; }
     }
     let v = this.cruise;
@@ -6608,28 +6812,49 @@ export class Car {
     this.speed += (v - this.speed) * Math.min(1, dt * 4);
   }
 
-  _netPose() {
+  _netPose(moved = 0) {
     const e = this.net.edges[this.edge];
     const a = this.net.nodes[this.from];
     const sgn = this.from === e.a ? 1 : -1;
     const dx = e.dx * sgn, dz = e.dz * sgn;
     // Right-hand traffic: the lane centre sits a quarter road width to the
     // right of the centreline ((-dz, dx) is "right" of heading (dx, dz)).
-    const off = e.laneOff;
-    this.root.position.set(a.x + dx * this.t - dz * off, this.root.position.y, a.z + dz * this.t + dx * off);
-    // (a car faces along its edge until it turns off it: setting an angle, even the same one, works
-    // out the quaternion again)
+    const off = laneOffset(e, this.lane), p = this.root.position;
+    const x = a.x + dx * this.t - dz * off, z = a.z + dz * this.t + dx * off;
+    // On a bridge (levels/bridges.js): up on its deck, and nosing up and down its ramps
+    if (e.deck) {
+      const y = e.deck.lift(x, z), n = this.len * 0.4;
+      p.y = ROAD_Y + y; this.root.rotation.order = 'YXZ'; this.root.rotation.x = Math.atan2(e.deck.lift(x - dx * n, z - dz * n) - e.deck.lift(x + dx * n, z + dz * n), n * 2);
+      this._up = true;
+    } else if (this._up) { p.y = ROAD_Y; this.root.rotation.x = 0; this._up = false; }
+    // Off one street into the next: from where it was, round the corner, over a couple of its own lengths (it used to be
+    // in the new lane, and facing along it, from one frame to the next)
     if (this._posedEdge !== e || this._posedFrom !== this.from) {
-      this._posedEdge = e; this._posedFrom = this.from;
-      this.root.rotation.y = Math.atan2(dx, dz);
+      const yaw = Math.atan2(dx, dz);
+      if (this._posedEdge && Math.hypot(p.x - x, p.z - z) < 12) { this._cutX = p.x - x; this._cutZ = p.z - z; this._cutYaw = Math.atan2(Math.sin(this.root.rotation.y - yaw), Math.cos(this.root.rotation.y - yaw)); this._cut = 1; }
+      this._posedEdge = e; this._posedFrom = this.from; this._yaw = yaw;
+      if (!(this._cut > 0)) this.root.rotation.y = yaw;
     }
+    if (this._cut > 0) {
+      this._cut = Math.max(0, this._cut - moved / Math.max(1.4, this.len * 0.9, Math.hypot(this._cutX, this._cutZ) * 1.3));
+      const k = this._cut * this._cut * (3 - 2 * this._cut);
+      p.x = x + this._cutX * k; p.z = z + this._cutZ * k;
+      this.root.rotation.y = this._yaw + this._cutYaw * k;
+      return;
+    }
+    p.x = x; p.z = z;
   }
 
   _updateNet(dt) {
     const net = this.net;
     this._follow(dt);
-    this.t += this.speed * dt;
     let e = net.edges[this.edge];
+    // (a length of its bridge has come down: back the way it came)
+    if (e.deck && e.deck.broken) {
+      const p = this.root.position, s = this.from === e.a ? 1 : -1, d = this.speed * dt + this.len * 1.2;
+      if (e.deck.gone(p.x + e.dx * s * d, p.z + e.dz * s * d)) { this.t = e.len - this.t; this.from = this.from === e.a ? e.b : e.a; }
+    }
+    this.t += this.speed * dt;
     let guard = 0;
     while (this.t > e.len && guard++ < 4) {
       this.t -= e.len;
@@ -6647,12 +6872,17 @@ export class Car {
       e = net.edges[next];
     }
     if (this._occEdge !== this.edge) this._occupy(this.edge);
-    this._netPose();
+    this._netPose(this.speed * dt);
   }
 
   update(dt, world, kaijuPos, cityRadius, blockSize) {
     if (this.dead) return;
     if (this.net) {
+      // (a car far down the map moves every fourth frame, the four together: there it is a few pixels long)
+      const far = (this.root.position.x - kaijuPos.x) ** 2 + (this.root.position.z - kaijuPos.z) ** 2 > 210 * 210;
+      this._late = (this._late || 0) + dt;
+      if (far && (this._beat = (this._beat || 0) + 1) % 4) return;
+      dt = this._late; this._late = 0;
       this._updateNet(dt);
       this._afterMove(world, kaijuPos);
       return;
@@ -6702,6 +6932,8 @@ export class Car {
   }
 
   _afterMove(world, kaijuPos) {
+    // (the length of bridge it was on has come down)
+    if (this._up && this.net && this.net.edges[this.edge].deck?.broken && this.net.edges[this.edge].deck.gone(this.root.position.x, this.root.position.z)) { this.explode(world); return; }
     if (this._lightBar) _lightBarMat.emissive.setHex(((performance.now() / 250) | 0) % 2 ? 0x2050ff : 0xff2020);
     if (this._flash) {
       const on = ((performance.now() / 250) | 0) % 2;
@@ -6727,7 +6959,7 @@ export class Car {
   explode(world) {
     if (this.dead) return;
     this.dead = true;
-    world.spawnExplosion(this.root.position.clone().setY(1), 0.7);
+    world.spawnExplosion(this.root.position.clone().setY(0.5), 0.45);
     world.tremble?.(0.15, 0.15);
     this.root.parent && this.root.parent.remove(this.root);
     world.onCarDestroyed?.();
@@ -6776,6 +7008,7 @@ export function spawnCars(scene, count, cityRadius = 380, blockSize = 36) {
       // Edge picked by length, so traffic density is even along the roads
       let r = Math.random() * net.total, ei = 0;
       while (ei < net.edges.length - 1 && r > net.edges[ei].len) { r -= net.edges[ei].len; ei++; }
+      if (net.edges[ei].deck?.broken) ei = Math.max(0, net.edges.findIndex((q) => !q.deck)); // (not out over a broken bridge)
       let e = net.edges[ei];
       const c = new Car(0, 0, 'z', 1);
       if (c.minRoadW && e.laneOff * 4 < c.minRoadW) {
@@ -6805,7 +7038,7 @@ export function spawnCars(scene, count, cityRadius = 380, blockSize = 36) {
 }
 
 // -------------------- Civilians --------------------
-// Tiny 2u-tall pedestrians who wander the city. They panic and sprint away
+// Pedestrians, a storey tall (scale.js), who wander the city. They panic and sprint away
 // when the kaiju is within 30u, and instantly die if the kaiju is within
 // 3u. Each squashed civilian fires world.onCivilianStomped() (small score
 // + rage bonus). Pure ambient flavour -- not registered with the spatial
@@ -6830,7 +7063,7 @@ export async function loadPedestrianTemplates(onProgress) {
   try {
     const gltf = await _cachedGLB(PED_FILE);
     scene = gltf.scene;
-    scene.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = true; } }); // ~2u tall: no shadow pass
+    scene.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = true; } }); // (small: no shadow pass)
     trimClips(scene, gltf.animations);
     hideBones(scene);
     const clips = new Map(gltf.animations.map((c) => [c.name, c]));
@@ -6866,7 +7099,7 @@ const _civSphere = new THREE.Sphere(), _civCenter = new THREE.Vector3();
 export class Civilian {
   constructor(x, z) {
     this.dead = false;
-    this.speed = 4 + Math.random() * 2;
+    this.speed = PERSON_H * (0.7 + Math.random() * 0.45); // (a walk: 0.75 of his height a second is the clip's own pace)
     this.heading = Math.random() * Math.PI * 2;
     this.headingChangeT = 1 + Math.random() * 2;
     this._currentAnim = '';
@@ -6878,9 +7111,7 @@ export class Civilian {
     if (ped) {
       const box = new THREE.Box3().setFromObject(ped.root);
       const size = box.getSize(new THREE.Vector3());
-      // Same height as soldiers. (The old 0.9 was measured against an unposed
-      // clone, so civilians actually rendered ~3.8u tall.)
-      const targetH = 2.0;
+      const targetH = PERSON_H * (0.92 + Math.random() * 0.14);
       const s = targetH / size.y;
       ped.root.scale.setScalar(s);
       box.setFromObject(ped.root);
@@ -6906,6 +7137,7 @@ export class Civilian {
       this.legL = legL; this.legR = legR;
       const torso = new THREE.Mesh(fb.torsoGeom, fb.torsoMat);
       torso.position.y = 1.05; root.add(torso);
+      root.scale.setScalar(PERSON_H / 1.4);
       this.walkPhase = Math.random() * Math.PI * 2;
     }
 
@@ -6926,7 +7158,7 @@ export class Civilian {
     const dz = kaijuPos.z - myPos.z;
     const distSq = dx * dx + dz * dz;
     // Skinned-mixer ticks are the civilians' main per-frame cost. Beyond
-    // ~120u a pedestrian is a few pixels tall, so tick its mixer at 1/4
+    // ~70u a pedestrian is a few pixels tall, so tick its mixer at 1/4
     // rate with the accumulated dt (same pose timing, a quarter of the work).
     // Out of the last frame's view (world.viewFrustum, with a margin), or
     // past the phones' draw distance (_farHidden, carBatch), it isn't drawn
@@ -6935,8 +7167,8 @@ export class Civilian {
       this._mixDt = (this._mixDt || 0) + dt;
       this._mixSkip = (this._mixSkip || 0) + 1;
       const fr = world.viewFrustum;
-      const inView = !this._farHidden && (!(fr instanceof THREE.Frustum) || fr.intersectsSphere(_civSphere.set(_civCenter.set(myPos.x, myPos.y + 1, myPos.z), 4)));
-      if (!this._mixed || (inView && (distSq < 120 * 120 || this._mixSkip >= 4))) {
+      const inView = !this._farHidden && (!(fr instanceof THREE.Frustum) || fr.intersectsSphere(_civSphere.set(_civCenter.set(myPos.x, myPos.y + 0.5, myPos.z), 2)));
+      if (!this._mixed || (inView && (distSq < 70 * 70 || this._mixSkip >= 4))) {
         this._mixed = true; // always posed once (no bind pose on its first frame in view)
         this.mixer.update(this._mixDt);
         this._mixDt = 0; this._mixSkip = 0;
@@ -6951,7 +7183,7 @@ export class Civilian {
     if (distSq < 900) { // 30u panic radius
       const d = Math.sqrt(distSq) || 1;
       this.heading = Math.atan2(-dx / d, -dz / d);
-      speed *= 2.6;
+      speed *= 4.6; // (for his life: the sprint at nearly twice its pace)
       panicking = true;
     } else {
       this.headingChangeT -= dt;
@@ -6994,6 +7226,8 @@ export class Civilian {
     // Animate: walk normally, run/sprint when panicking
     if (this._actions) {
       this._playAnim(panicking ? (this._actions.sprint ? 'sprint' : 'run') : 'walk');
+      const a = this._actions[this._currentAnim], rate = speed / ((this._currentAnim === 'walk' ? 0.75 : 2.16) * PERSON_H); // (his feet stay where they are put down)
+      if (a && a._kcRate !== rate) { a._kcRate = rate; a.setEffectiveTimeScale(rate); }
     } else if (this.legL) {
       this.walkPhase += dt * (panicking ? 18 : 8);
       const sw = Math.sin(this.walkPhase) * 0.5;
@@ -7080,8 +7314,10 @@ const CITY_KIT = {
   wornPaintTex: () => _wornPaintTex || (_wornPaintTex = _makeWornPaintTexture()),
   queueGLB: (entry) => _pendingGLBBuildings.push(entry),
   onTemplatesReady: (fn) => _flushHooks.push(fn),
-  /** t: the side of a tile; edge: its buildings are drawn in full until the camera is that far past its edge (0: by its middle). */
-  setBuildingTile: (t, edge = 0) => { _bldgTile = t; _lodEdge = edge; },
+  floatGeom: _floatGeom,   // (a packed model's geometry as plain floats: before a matrix is baked into it)
+  /** t: the side of a tile; edge: its buildings are drawn in full until the camera is that far past its edge (0: by its middle);
+   *  light: the side of a tile for the light models (0: t). */
+  setBuildingTile: (t, edge = 0, light = 0) => { _bldgTile = t; _lodEdge = edge; _lightTile = light; },
   /** The level's far atlas for one-off heroes (see _buildFarHeroProxies); null for none. */
   setFarAtlas: (url) => { _farAtlasURL = url; },
   hasTemplate: (url) => _glbTemplates.has(url),
@@ -7096,10 +7332,12 @@ const CITY_KIT = {
   buildRoadNet,
   /** A parked car (random level-appropriate template) at x, z facing yaw, tagged for instancing; null if none loaded. */
   makeParkedCar: (x, z, yaw) => {
-    const parkable = _carTemplates.filter((t) => t.parked && _carFor(t));
+    const all = _carTemplates.filter((t) => t.parked && _carFor(t)), kerb = all.filter((t) => t.kerb), parkable = kerb.length ? kerb : all;
     if (!parkable.length) return null;
-    const tpl = parkable[Math.floor(Math.random() * parkable.length)];
+    let pick = Math.random() * parkable.reduce((s, t) => s + t.weight, 0), tpl = parkable[0];
+    for (const t of parkable) { pick -= t.weight; if (pick < 0) { tpl = t; break; } }
     const clone = _cloneCarScene(tpl);
+    if (tpl.paints) _paintCar(clone, tpl.paints);
     const size = tpl.box.getSize(new THREE.Vector3());
     clone.scale.setScalar(_carTargetLen(tpl) / Math.max(size.x, size.y, size.z));
     clone.updateMatrixWorld(true);

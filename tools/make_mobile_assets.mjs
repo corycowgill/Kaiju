@@ -48,8 +48,8 @@ function walk(dir, rel = '') {
   return out;
 }
 
-// (with a filter: what is listed already and doesn't match it is kept as it is)
-const variants = filter ? [...(await import(`file://${REPO}/src/mobileAssets.js`)).MOBILE_VARIANTS].filter((r) => !filter.test(r)) : [];
+// (with a filter: what is listed already and doesn't match it is kept as it is, unless it is gone)
+const variants = filter ? [...(await import(`file://${REPO}/src/mobileAssets.js`)).MOBILE_VARIANTS].filter((r) => !filter.test(r) && fs.existsSync(`${A}/${r}`)) : [];
 let before = 0, after = 0;
 for (const rel of walk(A).filter((r) => r.endsWith('.glb') && (!filter || filter.test(r))).sort()) {
   if (PINNED.has(rel)) {

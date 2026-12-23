@@ -6,7 +6,7 @@
 #trophy-room *, #trophy-room button, #trophy-room input, #trophy-room select { touch-action: pan-y; }
 .trophy-header { display: flex; align-items: center; gap: 20px; flex: none; }
 .trophy-hero { width: 96px; height: 96px; }
-.trophy-eyebrow { color: #f4c772; font-size: 10px; font-weight: 700; letter-spacing: 3px; }
+.trophy-eyebrow { color: #f4c772; font-size: var(--fs-note2); font-weight: 700; letter-spacing: 3px; }
 .trophy-eyebrow span { color: #8d97aa; }
 #trophy-room h2 { margin: 2px 0; color: #fff1d4; font: 48px/1.1 'Bebas Neue', Impact, sans-serif; letter-spacing: 3px; }
 .trophy-intro { color: #a1adc0; font-size: 12px; }
@@ -14,13 +14,14 @@
 #trophy-room button { padding: 8px 13px; cursor: pointer; }
 #trophy-room button:hover { background: #283044; border-color: #d1ad68; }
 #trophy-room :focus-visible { outline: 2px solid #f4c772; outline-offset: 3px; }
-#trophy-room .trophy-close { margin-left: auto; align-self: flex-start; white-space: nowrap; font-size: 10px; letter-spacing: 1px; }
+#trophy-room .trophy-close { margin-left: auto; align-self: flex-start; white-space: nowrap; font-size: var(--fs-note2); letter-spacing: 1px; }
 .trophy-close kbd { margin-left: 8px; padding: 2px 4px; background: #ffffff12; color: #b0bed1; border-radius: 3px; }
 .trophy-summary { display: flex; flex: none; gap: 40px; padding: 16px 24px; background: #ffffff04; border: 1px solid #ffffff14; border-radius: 10px; }
 .trophy-summary > div { display: flex; flex-direction: column; }
+.trophy-summary b { white-space: nowrap; }
 .trophy-summary b { font: 32px/1.2 'Bebas Neue', Impact, sans-serif; letter-spacing: 1px; color: #f4c772; }
 .trophy-summary small { color: #77849a; font-size: 21px; }
-.trophy-summary span { color: #94a1b5; font-size: 9px; letter-spacing: 1.5px; }
+.trophy-summary span { color: #94a1b5; font-size: var(--fs-note); letter-spacing: 1.5px; }
 .trophy-summary .trophy-completion { margin-left: auto; width: 38%; }
 #trophy-room progress { display: block; appearance: none; -webkit-appearance: none; width: 100%; height: 4px; border: 0; border-radius: 8px; overflow: hidden; background: #2a3343; color: var(--tr-accent); }
 #trophy-room progress::-webkit-progress-bar { background: #2a3343; border-radius: 8px; }
@@ -29,14 +30,14 @@
 .trophy-completion progress { margin-top: 10px; }
 .trophy-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; flex: none; }
 .trophy-filters, .trophy-search-tools { display: flex; gap: 6px; }
-#trophy-room .trophy-filters button { font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+#trophy-room .trophy-filters button { font-size: var(--fs-note2); font-weight: 700; letter-spacing: 1px; }
 .trophy-filters button span { color: #8291a8; margin-left: 5px; }
 #trophy-room .trophy-filters [aria-pressed='true'] { background: #e8bf73; border-color: #e8bf73; color: #161822; }
 .trophy-filters [aria-pressed='true'] span { color: #624d28; }
 #trophy-room input { padding: 8px 12px; width: 190px; user-select: text; -webkit-user-select: text; }
-#trophy-room select { padding: 8px 10px; font-size: 11px; }
+#trophy-room select { padding: 8px 10px; font-size: var(--fs-note2); }
 #trophy-room input::placeholder { color: #8996ab; }
-.trophy-results { color: #8996ac; font-size: 10px; letter-spacing: 1px; margin: -8px 0 -10px; flex: none; }
+.trophy-results { color: #8996ac; font-size: var(--fs-note2); letter-spacing: 1px; margin: -8px 0 -10px; flex: none; }
 .trophy-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; overflow-y: auto; min-height: 0; padding: 2px 6px 10px 2px; scrollbar-color: #586278 #121826; align-content: start; overscroll-behavior: contain; }
 .trophy-card { --tr-accent: #d3a27c; min-width: 0; border: 1px solid #2a3444; border-radius: 10px; background: linear-gradient(145deg, #19212e, #111723); padding: 14px; display: flex; flex-direction: column; }
 .trophy-card.earned { border-color: color-mix(in srgb, var(--tr-accent) 45%, #293044); background: linear-gradient(145deg, #262a30, #131b27); }
@@ -48,17 +49,17 @@
 .trophy-card-top > div { min-width: 0; }
 .trophy-card .trophy-art { width: 68px; height: 68px; }
 .trophy-card.locked .trophy-art { filter: grayscale(.85); opacity: .5; }
-.trophy-category { display: block; color: #8493aa; font-size: 8px; letter-spacing: 1.4px; }
+.trophy-category { display: block; color: #8493aa; font-size: var(--fs-note); letter-spacing: 1.4px; }
 #trophy-room h3 { font-size: 15px; color: #f0ece4; font-weight: 700; line-height: 1.4; margin: 3px 0; }
-.trophy-tier { font-size: 9px; text-transform: uppercase; letter-spacing: 1px; color: var(--tr-accent); }
+.trophy-tier { font-size: var(--fs-note); text-transform: uppercase; letter-spacing: 1px; color: var(--tr-accent); }
 .trophy-tier i { font-style: normal; color: #626c7c; }
 .trophy-state { margin-left: auto; align-self: flex-start; color: #5b687a; font-size: 15px; }
 .earned .trophy-state { color: var(--tr-accent); }
-.trophy-description { color: #a6b2c4; font-size: 11px; line-height: 1.65; margin: 12px 0 18px; flex: 1; }
-.trophy-progress-label { display: flex; gap: 6px; justify-content: space-between; align-items: baseline; font-size: 8px; letter-spacing: .7px; color: #8895ab; margin: 0 0 7px; }
+.trophy-description { color: #a6b2c4; font-size: var(--fs-note2); line-height: 1.65; margin: 12px 0 18px; flex: 1; }
+.trophy-progress-label { display: flex; gap: 6px; justify-content: space-between; align-items: baseline; font-size: var(--fs-note); letter-spacing: .7px; color: #8895ab; margin: 0 0 7px; }
 .trophy-progress-label b { color: #bfcbda; font-weight: 500; white-space: nowrap; }
 .earned .trophy-progress-label b { color: var(--tr-accent); }
-.trophy-footer { display: flex; flex: none; justify-content: space-between; gap: 14px; font-size: 9px; color: #7d8b9f; letter-spacing: .5px; }
+.trophy-footer { display: flex; flex: none; justify-content: space-between; gap: 14px; font-size: var(--fs-note); color: #7d8b9f; letter-spacing: .5px; }
 .trophy-empty { grid-column: 1 / -1; padding: 60px 20px; text-align: center; color: #c6d0df; }
 .trophy-empty p { margin-top: 6px; font-size: 12px; color: #8e9bb0; }
 [data-trophy-count] { font-size: .8em; opacity: .7; margin-left: 8px; }
@@ -67,17 +68,20 @@
 #achievement-toast.visible { opacity: 1; transform: translate(-50%, 0); }
 /* In a run: under the minimap, off the objective and the callouts that own the top centre (phones: the slim strip below) */
 @media (min-width: 951px) and (min-height: 551px) {
-  #menu.hidden ~ #achievement-toast { left: auto; right: max(16px, env(safe-area-inset-right)); top: 262px; width: 330px; gap: 10px; padding: 8px 12px 11px 8px; transform: translate(115%, 0); }
+  #menu.hidden ~ #achievement-toast { left: auto; right: max(16px, env(safe-area-inset-right)); top: 330px; width: 330px; gap: 10px; padding: 8px 12px 11px 8px; transform: translate(115%, 0); }
   #menu.hidden ~ #achievement-toast.visible { transform: translate(0, 0); }
+  #upgrade-modal[style*="flex"] ~ #achievement-toast { top: 14px; } /* (a hand of cards is up: over them, not on the third one's name) */
   #menu.hidden ~ #achievement-toast .trophy-art { width: 50px; height: 50px; }
   #menu.hidden ~ #achievement-toast strong { font-size: 17px; }
+  #menu.hidden ~ #achievement-toast .achievement-toast-eyebrow { letter-spacing: 0.8px; }
 }
 #achievement-toast .trophy-art { width: 74px; height: 74px; }
 .achievement-toast-copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
-.achievement-toast-eyebrow { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; color: var(--tr-accent); }
-.achievement-toast-eyebrow b { white-space: nowrap; opacity: .75; font-size: 8px; margin-left: 4px; }
+.achievement-toast-eyebrow { font-size: var(--fs-note); font-weight: 700; letter-spacing: 1.5px; color: var(--tr-accent); }
+.achievement-toast-eyebrow { white-space: nowrap; }
+.achievement-toast-eyebrow b { opacity: .75; font-size: var(--fs-note); margin-left: 4px; }
 .achievement-toast-copy strong { font-size: 20px; font-weight: 700; line-height: 1.2; color: #fff5dc; }
-.achievement-toast-description { font-size: 10px; line-height: 1.5; color: #aab9ce; }
+.achievement-toast-description { font-size: var(--fs-note2); line-height: 1.5; color: #aab9ce; }
 .achievement-toast-check { color: var(--tr-accent); font-size: 22px; }
 .achievement-toast-timer { position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--tr-accent); transform-origin: left; }
 #achievement-toast.visible .achievement-toast-timer { animation: trophy-toast-timer 4.8s linear both; }
@@ -95,23 +99,23 @@
   .trophy-header { gap: 10px; }
   .trophy-hero { width: 52px; height: 52px; }
   #trophy-room h2 { font-size: 30px; letter-spacing: 2px; }
-  .trophy-eyebrow { font-size: 7px; letter-spacing: 1.5px; }
-  .trophy-intro { font-size: 9px; }
-  #trophy-room .trophy-close { padding: 7px; font-size: 8px; }
+  .trophy-eyebrow { font-size: var(--fs-note); letter-spacing: 1.5px; }
+  .trophy-intro { font-size: var(--fs-note); }
+  #trophy-room .trophy-close { padding: 7px; font-size: var(--fs-note); }
   .trophy-close kbd { display: none; }
   .trophy-summary { gap: 16px; padding: 12px; }
   .trophy-summary b { font-size: 27px; }
-  .trophy-summary span { font-size: 7px; letter-spacing: .5px; }
+  .trophy-summary span { font-size: var(--fs-note); letter-spacing: .5px; }
   .trophy-summary .trophy-completion { width: 30%; }
   .trophy-summary small { font-size: 17px; }
   .trophy-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .trophy-filters { width: 100%; }
-  #trophy-room .trophy-filters button { flex: 1; padding: 6px; font-size: 9px; letter-spacing: .4px; }
+  #trophy-room .trophy-filters button { flex: 1; padding: 6px; font-size: var(--fs-note); letter-spacing: .4px; }
   .trophy-filters button span { margin-left: 2px; }
-  .trophy-footer { font-size: 8px; }
+  .trophy-footer { font-size: var(--fs-note); }
   .trophy-footer > span:last-child { display: none; }
   .achievement-toast-copy strong { font-size: 17px; }
-  .achievement-toast-eyebrow { font-size: 7px; letter-spacing: .8px; }
+  .achievement-toast-eyebrow { font-size: var(--fs-note); letter-spacing: .8px; }
   #achievement-toast { gap: 10px; padding: 10px; }
   #achievement-toast .trophy-art { width: 60px; height: 60px; }
 }
@@ -128,7 +132,11 @@
   .trophy-completion progress { margin: 0; }
   #trophy-room button, #trophy-room input, #trophy-room select { min-height: 34px; }
   .trophy-tools { gap: 6px; }
-  .trophy-results { margin: 0; }
+  .trophy-results, .trophy-footer { display: none; } /* (the cards had 65 px of a 375 px screen: less than one card) */
+  .trophy-search-tools { min-width: 0; }
+  #trophy-room .trophy-filters button { padding-inline: 9px; }
+  #trophy-room #trophy-search { flex: 1 1 90px; width: 0; min-width: 0; }
+  .trophy-tools { flex-wrap: nowrap; }
   #achievement-toast { top: max(8px, env(safe-area-inset-top)); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -145,7 +153,13 @@
   #achievement-toast.visible { transform: translate(0, 0); }
   #achievement-toast .trophy-art { width: 28px; height: 28px; }
   .achievement-toast-copy { gap: 1px; }
-  .achievement-toast-eyebrow { font-size: 6.5px; letter-spacing: .6px; }
-  .achievement-toast-copy strong { font-size: 11.5px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #menu.hidden ~ #achievement-toast .achievement-toast-eyebrow, .achievement-toast-eyebrow { font-size: 8px; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .achievement-toast-copy strong { font-size: 12.5px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .achievement-toast-description, .achievement-toast-check { display: none; }
+  /* (in a run: between the score and the ultimate, clear of the map, the chips and the pause button it used to lie on) */
+  #menu.hidden ~ #achievement-toast { top: calc(max(8px, env(safe-area-inset-top)) + 75px); max-width: min(230px, 31vw); }
+  body.hc-run #menu.hidden ~ #achievement-toast { top: calc(max(8px, env(safe-area-inset-top)) + 88px); } /* (a mission's map hangs further to the right) */
+  #upgrade-modal[style*="flex"] ~ #achievement-toast { top: max(6px, env(safe-area-inset-top)); }
+  #menu.hidden ~ #pause-menu:not(.hidden) ~ #achievement-toast { top: max(6px, env(safe-area-inset-top)); } /* (it lay on the pause's SETTINGS button) */
+  #gameover.kc-behind:not(.hidden) ~ #achievement-toast { top: calc(7vh + 70px); } /* (over the highlights: under Kaiju Cam's own line) */
 }

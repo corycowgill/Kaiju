@@ -90,11 +90,11 @@ export const NYC_LANDMARK_GLBS = [
   { id: 'pulitzer_fountain', file: 'pulitzer_fountain.glb', trueHeightM: 9.0, face: 'west', stone: 0xc8c4bc, ready: true }, // 19 m round basin; Grand Army Plaza
   { id: 'sherman_monument', file: 'sherman_monument.glb', trueHeightM: 8.7, face: 'south', stone: 0xb08a40, ready: true }, // 7 x 5 m gilded equestrian on its pink granite pedestal
   { id: 'bethesda_terrace', file: 'bethesda_terrace.glb', trueHeightM: 8.1, face: 'north', stone: 0xc0a888, ready: true }, // 60 x 69 m terrace, arcade and the Angel fountain; +Z the Lake
-  { id: 'wollman_rink', file: 'wollman_rink.glb', trueHeightM: 9.5, face: 'south', stone: 0xd0d4d8, ready: true }, // 70 x 50 m rink with its pavilion; +Z the skyline side
+  { id: 'wollman_rink', file: 'wollman_rink.glb', trueHeightM: 9.5, face: 'south', y0: 0.3, stone: 0xd0d4d8, ready: true }, // 70 x 50 m rink with its pavilion; +Z the skyline side
   { id: 'gapstow_bridge', file: 'gapstow_bridge.glb', trueHeightM: 4.2, face: 'north', stone: 0x8a8680, ready: true }, // 23 x 6 m schist arch over the Pond
   { id: 'tavern_on_the_green', file: 'tavern_on_the_green.glb', trueHeightM: 14.2, face: 'west', stone: 0x8a4a3a, ready: true }, // 57 x 55 m; +Z Central Park West
   { id: 'central_park_zoo', file: 'central_park_zoo.glb', trueHeightM: 18.9, face: 'west', stone: 0x8a5a48, ready: true }, // 118 x 117 m incl. the sea-lion pool court
-  { id: 'pepsi_cola_sign', file: 'pepsi_cola_sign.glb', trueHeightM: 17.2, face: 'west', stone: 0x8a2420, ready: true }, // 38 m steel-frame sign on the LIC shore reading QUEENS COLA (invented); +Z faces Manhattan
+  { id: 'pepsi_cola_sign', file: 'pepsi_cola_sign.glb', trueHeightM: 17.2, face: 'west', offsetM: [33, 17.5], stone: 0x8a2420, ready: true }, // 38 m steel-frame sign on the LIC shore reading QUEENS COLA (invented); +Z faces Manhattan
   { id: 'apple_cube', file: 'apple_cube.glb', trueHeightM: 10.3, face: 'west', stone: 0xc0ccd4, ready: true }, // 14 m glass cube entrance (no logo), Fifth Ave GM plaza
   { id: 'roosevelt_island_tramway', file: 'roosevelt_island_tramway.glb', trueHeightM: 76.1, face: 'east', stone: 0x808890, ready: true }, // tower + red cabin, 76 m
   { id: 'new_york_life_clock_paramount', file: 'new_york_life_clock_paramount.glb', trueHeightM: 8.5, face: 'north', stone: 0xb8b4a8, ready: true }, // small bell-ringer clock monument
@@ -113,6 +113,59 @@ export const NYC_GENERIC_GLBS = [
   { file: 'nyc_tenement_c.glb', bucket: 'low', style: 'tenement', trueM: [8.8, 28.6, 21.9], stone: 0x8a4a3a, ready: true },
   { file: 'nyc_brownstone_a.glb', bucket: 'low', style: 'brownstone', trueM: [19.2, 15.2, 18.5], maxH: 4.5, stone: 0x6e4a3a, ready: true },
   { file: 'nyc_brownstone_b.glb', bucket: 'low', style: 'brownstone', trueM: [13.9, 18.5, 19.5], maxH: 5.0, stone: 0x6e4a3a, ready: true },
+  // tools/street_kit (newyork.py): fifty-one of them, light enough to need no far twins. `on`: the kind of street it stands on
+  // (row houses, mansions and schools on the side streets; theatres and rows of shops on the avenues)
+  { file: 'nyc_st_brownstone_stoops.glb', bucket: 'low', style: 'brownstone', trueM: [13.2, 15.1, 18.5], on: 'street', stone: 0x7a5140, lod1: false, ready: true },
+  { file: 'nyc_st_brownstone_trio.glb', bucket: 'low', style: 'brownstone', trueM: [18.6, 14.9, 18.4], on: 'street', stone: 0x7a5140, lod1: false, ready: true },
+  { file: 'nyc_st_neo_grec_row.glb', bucket: 'low', style: 'brownstone', trueM: [17.7, 14.7, 19.4], on: 'street', stone: 0x7c6250, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_queen_anne_pair.glb', bucket: 'low', style: 'brownstone', trueM: [12.8, 15.3, 18.3], on: 'street', stone: 0x9c4433, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_romanesque_row.glb', bucket: 'low', style: 'brownstone', trueM: [18.6, 16.2, 19], on: 'street', stone: 0xa9784f, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_limestone_bows.glb', bucket: 'low', style: 'brownstone limestone', trueM: [18.9, 14.7, 19.7], on: 'street', stone: 0xcfc3aa, lod1: false, ready: true },
+  { file: 'nyc_st_federal_pair.glb', bucket: 'low', style: 'brownstone', trueM: [13.1, 11.2, 14.1], on: 'street', share: 0.6, stone: 0xa4523f, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_greek_revival_row.glb', bucket: 'low', style: 'brownstone', trueM: [18, 12.7, 16.9], on: 'street', stone: 0xa4513e, lod1: false, ready: true },
+  { file: 'nyc_st_english_basement.glb', bucket: 'low', style: 'brownstone limestone', trueM: [13.6, 18.1, 19.4], on: 'street', stone: 0xcfc3aa, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_painted_row.glb', bucket: 'low', style: 'brownstone', trueM: [23.2, 13.9, 17.1], on: 'street', stone: 0xb8b0a0, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_tenement_deli.glb', bucket: 'low', style: 'tenement', trueM: [7.8, 18.6, 22], stone: 0xa14a38, lod1: false, ready: true },
+  { file: 'nyc_st_tenement_laundry.glb', bucket: 'low', style: 'tenement', trueM: [7.8, 18.6, 22], stone: 0xcdb48a, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_tenement_pair.glb', bucket: 'low', style: 'tenement', trueM: [15.4, 18.6, 23], stone: 0xa9553f, lod1: false, ready: true },
+  { file: 'nyc_st_tenement_four.glb', bucket: 'low', style: 'tenement', trueM: [30.4, 21.6, 22], stone: 0x9c4837, lod1: false, ready: true },
+  { file: 'nyc_st_new_law_buff.glb', bucket: 'low', style: 'tenement prewar', trueM: [15.4, 21.4, 26], stone: 0xd0b78c, lod1: false, ready: true },
+  { file: 'nyc_st_new_law_corner.glb', bucket: 'low', style: 'tenement', trueM: [16, 25.4, 25.1], on: 'avenue', stone: 0xa24d3a, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_irish_pub.glb', bucket: 'low', style: 'tenement', trueM: [7.8, 15.8, 20.2], stone: 0x96503c, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_corner_bodega.glb', bucket: 'low', style: 'tenement', trueM: [12.2, 15.2, 20.2], on: 'avenue', stone: 0xb07a58, lod1: false, ready: true },
+  { file: 'nyc_st_tenement_terracotta.glb', bucket: 'low', style: 'tenement prewar', trueM: [11.8, 21.7, 25], stone: 0xa33e2f, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_budget_hotel.glb', bucket: 'low', style: 'tenement', trueM: [7.8, 21.2, 23.6], stone: 0xa9a79f, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_tenement_tank.glb', bucket: 'low', style: 'tenement', trueM: [15.4, 25.1, 25], stone: 0x8c4535, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_court_apartments.glb', bucket: 'low', style: 'prewar', trueM: [30, 26.4, 26], on: 'street', share: 0.6, stone: 0xc39a70, lod1: false, ready: true },
+  { file: 'nyc_st_tudor_flats.glb', bucket: 'low', style: 'prewar', trueM: [24, 26.4, 22.3], on: 'street', stone: 0x9a5a44, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_deco_flats.glb', bucket: 'low', style: 'prewar deco', trueM: [24, 26.4, 23.3], stone: 0xd6be94, lod1: false, ready: true },
+  { file: 'nyc_st_georgian_flats.glb', bucket: 'low', style: 'prewar', trueM: [21, 26.4, 27], stone: 0x9d4a39, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_beaux_arts_flats.glb', bucket: 'low', style: 'prewar limestone', trueM: [20, 26.2, 22.8], stone: 0xd3c8b0, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_artists_studios.glb', bucket: 'low', style: 'prewar tenement', trueM: [18, 30.8, 22.4], on: 'street', stone: 0x7c4636, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_apartment_hotel.glb', bucket: 'low', style: 'prewar', trueM: [18, 35.7, 28], on: 'avenue', stone: 0xb9825e, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_iron_white.glb', bucket: 'low', style: 'tenement prewar', trueM: [11.6, 27.6, 27.9], stone: 0xe6e2d6, lod1: false, ready: true },
+  { file: 'nyc_st_iron_green.glb', bucket: 'low', style: 'tenement prewar', trueM: [15, 30.6, 28], stone: 0x7f9384, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_iron_mansard.glb', bucket: 'low', style: 'tenement prewar', trueM: [15, 25.5, 26.9], stone: 0xd8c9a6, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_garment_loft.glb', bucket: 'low', style: 'tenement prewar', trueM: [22, 38.4, 30], stone: 0xc4a075, lod1: false, ready: true },
+  { file: 'nyc_st_brick_loft.glb', bucket: 'low', style: 'tenement prewar', trueM: [18, 34.7, 28.9], stone: 0x994735, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_store_loft.glb', bucket: 'low', style: 'prewar limestone', trueM: [11.8, 34.3, 29.1], on: 'avenue', stone: 0xd2c6ab, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_chelsea_warehouse.glb', bucket: 'low', style: 'tenement prewar', trueM: [28, 29.2, 26.3], share: 0.35, stone: 0x8d4634, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_beaux_arts_mansion.glb', bucket: 'low', style: 'limestone brownstone', trueM: [13, 21.2, 22.5], on: 'street', share: 0.4, stone: 0xd9cfba, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_marble_townhouse.glb', bucket: 'low', style: 'limestone brownstone', trueM: [8.4, 20.4, 22.2], on: 'street', stone: 0xe6e2d8, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_georgian_mansion.glb', bucket: 'low', style: 'limestone brownstone', trueM: [16, 16, 21.6], on: 'street', share: 0.3, stone: 0xa04b3a, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_broadway_theatre.glb', bucket: 'low', style: 'tenement prewar', trueM: [27, 22.6, 30.6], share: 0.1, stone: 0xc2976c, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_firehouse.glb', bucket: 'low', style: 'tenement', trueM: [8.6, 15.8, 24.2], on: 'street', share: 0.2, stone: 0xa04a38, lod1: false, ready: true },
+  { file: 'nyc_st_carriage_house.glb', bucket: 'low', style: 'tenement brownstone', trueM: [8, 9.3, 18.3], on: 'street', stone: 0x9e5642, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_parking_garage.glb', bucket: 'low', style: 'tenement prewar whitebrick glassslab', trueM: [23, 17.6, 28.8], share: 0.15, stone: 0xb98d63, lod1: false, ready: true },
+  { file: 'nyc_st_taxpayer_shops.glb', bucket: 'low', style: 'tenement prewar whitebrick glassslab', trueM: [23, 6.6, 18.1], on: 'avenue', share: 0.7, stone: 0xb48660, lod1: false, ready: true },
+  { file: 'nyc_st_newsstand.glb', bucket: 'low', style: 'tenement prewar whitebrick glassslab', trueM: [5.2, 2.9, 4.1], maxH: 0.9, stone: 0x1f4a36, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_diner.glb', bucket: 'low', style: 'tenement whitebrick glassslab', trueM: [15, 5.8, 9.8], on: 'avenue', share: 0.4, stone: 0xc6cbcd, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_public_school.glb', bucket: 'low', style: 'tenement prewar whitebrick', trueM: [32, 21.7, 22], on: 'street', share: 0.1, stone: 0xa9654c, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_branch_library.glb', bucket: 'low', style: 'tenement prewar whitebrick', trueM: [15.5, 13.4, 22.5], on: 'street', share: 0.12, stone: 0xd4cab2, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_white_brick_flats.glb', bucket: 'low', style: 'whitebrick glassslab', trueM: [25, 25, 23.2], share: 0.6, stone: 0xdedbd0, lod1: false, ready: true },
+  { file: 'nyc_st_glass_condo.glb', bucket: 'low', style: 'whitebrick glassslab tenement', trueM: [15, 26.1, 23.3], stone: 0x4d4a4a, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_chelsea_gallery.glb', bucket: 'low', style: 'whitebrick glassslab tenement', trueM: [15, 12.6, 23], on: 'street', share: 0.3, stone: 0xa8a59e, desktopOnly: true, lod1: false, ready: true },
+  { file: 'nyc_st_supermarket.glb', bucket: 'low', style: 'whitebrick glassslab tenement', trueM: [24, 8.1, 25.4], on: 'avenue', share: 0.2, stone: 0xc9ab80, desktopOnly: true, lod1: false, ready: true },
   { file: 'nyc_prewar_a.glb', bucket: 'short', style: 'prewar', trueM: [31.8, 51.5, 27.9], stone: 0x9a6a50, ready: true },
   { file: 'nyc_prewar_b.glb', bucket: 'short', style: 'prewar', trueM: [25.4, 67.5, 31.9], stone: 0x9a6a50, ready: true },
   { file: 'nyc_prewar_c.glb', bucket: 'short', style: 'prewar', trueM: [37.0, 52.5, 31.0], stone: 0x9a6a50, ready: true },
@@ -178,6 +231,32 @@ export const NYC_KIT_GLBS = {
   // USS Maine Monument at Merchants' Gate (the park corner of Columbus Circle, north-east of the circle): 26 x 21 m,
   // pylon to 22.3 m, +Z the fountain side facing the circle (true size, place exact)
   maine_monument: { file: 'maine_monument.glb', heightM: 22.3, ready: true },
+};
+
+// What stands on the river piers. The layout has their buildings as plain outlines (and the T- and L-shaped ones as one box
+// that reaches out over the water): the cruise terminals of Piers 88, 90 and 92, the Chelsea Piers' arched sheds and the
+// small ferry houses are placed here by hand, at the outlines' own places. Each piece: [kind, x, z, length, width, height],
+// the length running out along the pier; kind null: an ordinary building of the lot's own style (the head house on the
+// street). An empty list: nothing (b1944 is the hull of the Intrepid, which has a model of its own).
+const SF_BASE = './assets/buildings/sf/';
+export const NYC_PIER_GLBS = {
+  terminal: { url: SF_BASE + 'pier_27_cruise_terminal.glb', stretch: 2.1, along: 'x' }, // 197 x 18 x 41.5 m, glass along +Z
+  shed: { url: SF_BASE + 'embarcadero_pier_shed.glb', stretch: 2.2, along: 'z' }, // 45 x 14 x 180 m, its arched head on +Z
+  house: { url: SF_BASE + 'sf_warehouse_c.glb', stretch: 1.5, along: 'x' }, // 36.5 x 8.3 x 24 m
+};
+export const NYC_PIER_LOTS = {
+  b1944: [], fill_b24: [], b2490: [],
+  b2448: [['terminal', -268, -136.9, 61.9, 7.1, 3.3]], b2516: [['terminal', -283.5, -109, 61.9, 7.1, 3.1]],
+  b2544: [['terminal', -258.7, -168.4, 44, 7.1, 3]], b2577: [['house', -232.4, -153.8, 13, 7.1, 2.2]],
+  b1912: [['shed', -203.5, -266.5, 40.9, 6.4, 3]],
+  b2252: [['shed', -246.9, -191.3, 45.7, 7.65, 3], [null, -224.4, -173.8, 10.65, 35.7, 3.7]],
+  b1864: [['shed', -453.6, 330.5, 22, 7.3, 2.6], [null, -436, 332.6, 13.3, 23.1, 4.6]],
+  b1888: [['shed', -452, 307.6, 25, 7.2, 2.6], [null, -432.8, 309.6, 13.3, 23.4, 4.8]],
+  b2018: [[null, -439.2, 355.5, 13.3, 23, 4.3]],
+  b2689: [['shed', -383.6, 52.6, 39.1, 13.5, 2.8]],
+  b2682: [['house', -199.9, -248.3, 6, 3, 1.4]], b2687: [['house', -279.1, -67, 8.9, 5, 1.9]],
+  b2706: [['house', -313.4, -56.2, 6, 3, 1.4]], b2736: [['house', -312.7, -28.3, 4.9, 3.4, 1.4]],
+  b2772: [['house', -431.7, 203.2, 5.3, 3.3, 1.4]], b2789: [['house', -297.8, -35.4, 7, 4.1, 1.5]],
 };
 
 // Debris for wrecked NYC buildings (urls), used instead of the shared concrete kit when listed.

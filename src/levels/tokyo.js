@@ -14,6 +14,12 @@ import { tokyoGround, tokyoFacade, tickTokyoMaterials, createTokyoTrees, tokyoWa
 import { createTokyoHills, tokyoHillHeight } from './tokyoLandscape.js';
 import { configureChicagoWear } from './chicagoMaterials.js';
 import { isMobile } from '../quality.js';
+import { furnitureUPM } from '../scale.js';
+import { parkCars } from './parkedCars.js';
+import { outskirtBlocks, outskirtTrees } from './outskirts.js';
+import { horizonMesh, outerGround } from './horizon.js';
+import { settleLots, cellTaken, cellOffRoad } from './lots.js';
+import { pierDecks, PIER_Y } from './piers.js';
 import { assetURL } from '../assetCache.js';
 import { splashPool } from './chicago_harbor.js';
 import { bakeShoreField, makeWaterMaterial, waterUniforms, waterFX } from './chicago_water.js';
@@ -48,7 +54,8 @@ export async function loadTokyoLayout() {
   const raw = await r.json();
   // (the Shuto Expressway's tunnels - the C1 under the palace moats and Yaesu - are below the street: not drawn)
   raw.roads = (raw.roads || []).filter((r) => !(r.expressway && r.tunnel));
-  _layout = LK.normalizeLayout(raw, STREET_MIN || undefined);
+  // (least: the map's sheds, flues and slivers of lots. A block of flats squeezed onto one stood there as a doll's house)
+  _layout = LK.normalizeLayout(raw, { ...STREET_MIN, least: { side: 1.6, h: 1.1 } });
   const pt = (p) => (p ? { x: +p.x, z: +p.z, rot: p.rot !== undefined ? +p.rot : undefined } : null);
   // Layout extras (DC's): the ring site, VS spawns, the Lone Soldier start, wave entry points
   // (ring east / west: runway and west screens pulled in, u; gate: false drops the entrance gateway)
@@ -68,6 +75,8 @@ export async function loadTokyoLayout() {
   // (and a lot's district: the signage dresses the commercial blocks of Ginza, Shimbashi and Yurakucho)
   const zoneOf = new Map((raw.buildings || []).filter((o) => o.zone).map((o) => [o.id, o.zone]));
   for (const o of _layout.buildings) if (zoneOf.has(o.id)) o.zone = zoneOf.get(o.id);
+  // (what stands in a landmark, or whole in another lot, is not built: lots.js)
+  _layout.buildings = settleLots(_layout, { made: () => true, keep: (o) => o.podiumOf, slim: 5 }); // (pencil buildings are as slim as that)
   _layout.approaches = (raw.approaches || []).map((p) => (Array.isArray(p) ? [+p[0], +p[1]] : [+p.x, +p.z]));
   // Optional: the parks are scattered procedurally without it (meta.trees
   // false: no survey, no fetch and no 404)
@@ -503,13 +512,23 @@ export function buildTokyo(scene, world, opts, K) {
       }
     }
   };
-  for (const w of L.water) fill(w.polygon, 1);
-  for (const w of L.water) for (const h of w.holes) fill(h, 0);
+  // (the largest first, each with its holes: a canal through an island lies in a hole of the bay, and was dry land to all but
+  //  the eye: no waves on it, no splash, letterboxes set down in it)
+  const wide = (p) => Math.abs(p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0));
+  for (const w of [...L.water].sort((a, b) => wide(b.polygon) - wide(a.polygon))) { fill(w.polygon, 1); for (const h of w.holes) fill(h, 0); }
   const isWater = (x, z) => {
     const i = Math.floor((x - wx0) / waterCell), j = Math.floor((z - wz0) / waterCell);
     if (i < 0 || j < 0 || i >= wcx || j >= wcz) return false;
     return waterGrid[i * wcz + j] === 1;
   };
+  // (isWater goes by squares of 4 u: along a shore that is up to 4 u out. For what stands at the water's edge, the shore itself)
+  const inWater = (x, z) => {
+    if (![[0, 0], [4, 0], [-4, 0], [0, 4], [0, -4], [3, 3], [-3, 3], [3, -3], [-3, -3]].some(([a, b]) => isWater(x + a, z + b))) return false;
+    return L.water.some((w) => pointInPoly(x, z, w.polygon) && !w.holes.some((h) => pointInPoly(x, z, h)));
+  };
+  // (and the stone along a quay, a man's knee high: a letterbox or a hydrant on it was buried to the lid)
+  const onQuay = (x, z) => [[0, 0], [4, 0], [-4, 0], [0, 4], [0, -4], [3, 3], [-3, 3], [3, -3], [-3, -3]].some(([a, b]) => isWater(x + a, z + b))
+    && L.water.some((w) => w.kind !== 'pond' && [w.polygon, ...w.holes].some((q) => LK.distToPolyline(x, z, [...q, q[0]]) < 0.8));
   let waterSplash = null;
   // The bay and the lake carry on past the bounds: the surround file's water
   // over the whole fetch area ({ name, polygon, holes }; else the Bay as
@@ -610,121 +629,12 @@ export function buildTokyo(scene, world, opts, K) {
     if (run.length >= 2) netRoads.push({ width: r.width, points: run });
   }
   const net = K.buildRoadNet(netRoads, 0.3);
-  let roadMat = null;
+  let roadMat = null, streets = null;
   {
     const asphalt = roadMat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 });
     tokyoGround(asphalt, 'asphalt');
-    const uvs = 1 / ASPHALT_TILE;
-    const nodeW = new Float32Array(net.nodes.length);
-    for (const e of net.edges) {
-      const w = e.laneOff * 4;
-      nodeW[e.a] = Math.max(nodeW[e.a], w); nodeW[e.b] = Math.max(nodeW[e.b], w);
-    }
-    const yel = [[], [], []], wht = [[], [], []], cross = [[], [], []];
-    for (const r of roads) addBatch(ribbon(r.points, -r.width / 2, r.width / 2, 0.05, uvs), asphalt);
-    const lw = 0.1, dash = 1.8, gap = 3.2, cb = 0.1;
-    for (const e of net.edges) {
-      const A = net.nodes[e.a], Bn = net.nodes[e.b];
-      const w = e.laneOff * 4;
-      const tA = A.edges.length >= 3 ? nodeW[e.a] / 2 + SIDEWALK_W : 0;
-      const tB = Bn.edges.length >= 3 ? nodeW[e.b] / 2 + SIDEWALK_W : 0;
-      const len = e.len - tA - tB;
-      if (len <= 0.5) continue;
-      const p0 = [A.x + e.dx * tA, A.z + e.dz * tA], p1 = [Bn.x - e.dx * tB, Bn.z - e.dz * tB];
-      for (const s of [-1, 1]) {
-        addBatch(ribbon([p0, p1], s > 0 ? w / 2 : -w / 2 - SIDEWALK_W, s > 0 ? w / 2 + SIDEWALK_W : -w / 2, 0.09, 1 / SW_TILE), swMat);
-        addBatch(ribbon([p0, p1], s > 0 ? w / 2 - cb : -w / 2 - cb, s > 0 ? w / 2 + cb : -w / 2 + cb, 0.1), M.curb);
-      }
-      const cx = (p0[0] + p1[0]) / 2, cz = (p0[1] + p1[1]) / 2;
-      if (w >= MAJOR_W) {
-        for (const o of [-lw * 1.4, lw * 1.4]) quadAlong(yel[0], yel[1], yel[2], cx - e.dz * o, cz + e.dx * o, e.dx, e.dz, len, lw, 0.07);
-        for (const o of [-w / 4, w / 4]) {
-          for (let t = 1; t + dash < len; t += dash + gap + 1) {
-            const px = p0[0] + e.dx * (t + dash / 2) - e.dz * o, pz = p0[1] + e.dz * (t + dash / 2) + e.dx * o;
-            quadAlong(wht[0], wht[1], wht[2], px, pz, e.dx, e.dz, dash, lw * 0.85, 0.07);
-          }
-        }
-      } else if (w >= (STREET_MIN?.minMinor ?? 4.5)) {
-        for (let t = 0.5; t + dash < len; t += dash + gap) {
-          quadAlong(yel[0], yel[1], yel[2], p0[0] + e.dx * (t + dash / 2), p0[1] + e.dz * (t + dash / 2), e.dx, e.dz, dash, lw * 1.1, 0.07);
-        }
-      }
-      for (const [node, sgn, t] of [[A, 1, tA], [Bn, -1, tB]]) {
-        if (node.edges.length < 3) continue;
-        const d0 = t - SIDEWALK_W / 2 - 0.3;
-        const ccx = node.x + e.dx * d0 * sgn, ccz = node.z + e.dz * d0 * sgn;
-        const pitch = 0.5, inset = 0.25;
-        const bars = Math.max(3, Math.floor((w - 2 * inset) / pitch));
-        for (let k = 0; k < bars; k++) {
-          const o = -w / 2 + inset + (k + 0.5) * (w - 2 * inset) / bars;
-          quadAlong(cross[0], cross[1], cross[2], ccx - e.dz * o, ccz + e.dx * o, e.dx, e.dz, 1.3, pitch / 2, 0.075);
-        }
-      }
-    }
-    // Minor streets (not in the car graph): their own sidewalks, curbs and centre line
-    {
-      const onAnyRoad = LK.roadIndex(roads, 0, 0);
-      for (const r of roads) {
-        if (r.kind !== 'minor') continue;
-        const w = r.width, pts = [r.points[0]];
-        for (let i = 1; i < r.points.length; i++) {
-          const a = r.points[i - 1], b = r.points[i], k = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2));
-          for (let j = 1; j <= k; j++) pts.push([a[0] + (b[0] - a[0]) * j / k, a[1] + (b[1] - a[1]) * j / k]);
-        }
-        const keep = [[], []];
-        for (let i = 0; i + 1 < pts.length; i++) {
-          const a = pts[i], b = pts[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-          const dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l, mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
-          const o = w / 2 + SIDEWALK_W / 2;
-          keep[0].push(!onAnyRoad(mx + dz * o, mz - dx * o, 0));
-          keep[1].push(!onAnyRoad(mx - dz * o, mz + dx * o, 0));
-        }
-        keep.forEach((side, si) => {
-          const s = si ? 1 : -1;
-          for (let i = 0; i < side.length;) {
-            if (!side[i]) { i++; continue; }
-            let j = i;
-            while (j < side.length && side[j]) j++;
-            const run = pts.slice(i, j + 1);
-            addBatch(ribbon(run, s > 0 ? w / 2 : -w / 2 - SIDEWALK_W, s > 0 ? w / 2 + SIDEWALK_W : -w / 2, 0.09, 1 / SW_TILE), swMat);
-            addBatch(ribbon(run, s > 0 ? w / 2 - cb : -w / 2 - cb, s > 0 ? w / 2 + cb : -w / 2 + cb, 0.1), M.curb);
-            i = j;
-          }
-        });
-        let t = 0.5;
-        for (let i = 0; i + 1 < pts.length; i++) {
-          const a = pts[i], b = pts[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-          if (keep[0][i] && keep[1][i]) {
-            const dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l;
-            for (; t + dash <= l; t += dash + gap) quadAlong(yel[0], yel[1], yel[2], a[0] + dx * (t + dash / 2), a[1] + dz * (t + dash / 2), dx, dz, dash, lw * 1.1, 0.07);
-          }
-          t = Math.max(0, t - l);
-        }
-      }
-    }
-    const jp = [[], [], []];
-    net.nodes.forEach((n, i) => {
-      if (n.edges.length < 3) return;
-      const e = net.edges[n.edges[0]];
-      quadAlong(jp[0], jp[1], jp[2], n.x, n.z, e.dx, e.dz, nodeW[i] + 0.6, nodeW[i] + 0.6, 0.06);
-    });
-    if (jp[0].length) {
-      const g = LK.geom(...jp);
-      const p = g.attributes.position, uv = g.attributes.uv;
-      for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) * uvs, p.getZ(i) * uvs);
-      addBatch(g, asphalt);
-    }
-    if (yel[0].length) addBatch(LK.geom(...yel), M.yellow, false);
-    if (wht[0].length) addBatch(LK.geom(...wht), M.whiteLine, false);
-    if (cross[0].length) {
-      const cw = new THREE.Mesh(LK.geom(...cross), new THREE.MeshStandardMaterial({
-        color: 0xd9d9d2, roughness: 0.85, map: K.wornPaintTex(), transparent: true, depthWrite: false,
-        polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
-      }));
-      cw.receiveShadow = true;
-      cw.matrixAutoUpdate = false; cw.updateMatrix();
-      scene.add(cw);
-    }
+    // (streets.js: pavements, kerbs, carriageways and paint, the same for every city)
+    streets = LK.layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, majorW: MAJOR_W });
   }
   K.setCarNet(net);
   stats.netEdges = net.edges.length; stats.netMajor = net.edges.filter((e) => e.laneOff * 4 >= MAJOR_W).length;
@@ -740,14 +650,15 @@ export function buildTokyo(scene, world, opts, K) {
   const onLandmark = (x, z) => lmBoxes.some(([lx, lz, hw, hd]) => Math.abs(x - lx) < hw && Math.abs(z - lz) < hd)
     || noTree.some((poly) => pointInPoly(x, z, poly));
   for (const q of L.paths) for (const pts of clipVenue(q.points, 0)) addBatch(ribbon(pts, -Math.max(0.3, q.width / 2), Math.max(0.3, q.width / 2), 0.04), D.gravel);
-  const treeOK = (x, z, poly) => (!poly || pointInPoly(x, z, poly)) && !isWater(x, z) && !onRoad(x, z, 1.2) && !onLandmark(x, z);
+  const inBuilding = LK.lotIndex(L.buildings, 0.25); // (the survey's trees and the map's outlines do not agree everywhere: crowns came up through the roofs)
+  const treeOK = (x, z, poly) => (!poly || pointInPoly(x, z, poly)) && !isWater(x, z) && !onRoad(x, z, 1.2) && !onLandmark(x, z) && !inBuilding(x, z);
   let trees = 0;
   // The surveyed trees, in order until the cap: the park trees and conifers,
   // then the street trees thinned evenly.
   // Instanced (draws by template, not by tree); phone LOW keeps the park.
   // (phones with GLB trees: 2000, the survey's park and evergreen trees first; the VS walk view sat over the 2M budget)
-  const TREE_CAP = L.trees ? (!glb ? 1400 : lite ? 2000 : 7500) : lite ? 260 : 900;
-  const tree = (x, z, s, kind) => { if (trees < TREE_CAP) { scene.add(makeParkTree(x, z, s * PS, kind)); trees++; } };
+  const TREE_CAP = L.trees ? (!glb ? 1400 : lite ? 2000 : 7000) : lite ? 260 : 900;
+  const tree = (x, z, s, kind) => { if (trees < TREE_CAP && !inWater(x, z) && !onQuay(x, z)) { scene.add(makeParkTree(x, z, s * PS, kind)); trees++; } };
   if (L.trees) {
     // (open lawns stay open: the International Fountain lawn, the Mural Amphitheatre, the ring box)
     const meadows = L.parks.filter((p) => OPEN_LAWN.test(p.name)).map((p) => p.polygon);
@@ -810,39 +721,34 @@ export function buildTokyo(scene, world, opts, K) {
     stats.treesDropped = why;
   }
   stats.trees = trees;
-  // The waterfront piers (parks with surface 'pier'): a concrete deck
-  // 0.8u over the water on a dark pile edge, under their sheds
-  const PIER_Y = 0.8, pierDecks = [], pierEdge = [[], [], []];
+  // The waterfront piers (parks with surface 'pier'; piers.js): decks over the water under their sheds, ending at the
+  // pavement of the shore road
   const pierPolys = L.parks.filter((p) => p.surface === 'pier').map((p) => p.polygon);
-  for (const p of L.parks) {
-    if (p.surface !== 'pier') continue;
-    pierDecks.push(polygonGeom(p.polygon, PIER_Y, 1 / SW_TILE));
-    const [pos, , idx] = pierEdge;
-    for (let i = 0; i < p.polygon.length; i++) {
-      const a = p.polygon[i], b = p.polygon[(i + 1) % p.polygon.length], i0 = pos.length / 3;
-      // (both faces, own vertices each: rings come in either winding)
-      for (let k = 0; k < 2; k++) pos.push(a[0], 0, a[1], b[0], 0, b[1], b[0], PIER_Y, b[1], a[0], PIER_Y, a[1]);
-      idx.push(i0, i0 + 1, i0 + 2, i0, i0 + 2, i0 + 3, i0 + 4, i0 + 6, i0 + 5, i0 + 4, i0 + 7, i0 + 6);
-    }
-  }
-  if (pierDecks.length) {
+  const piers = pierDecks({ parks: L.parks, roads: roads.filter((r) => !r.expressway), sw: SIDEWALK_W, tile: 1 / SW_TILE });
+  if (piers) {
     // (tokyo-design's timber deck)
     const deckMat = tokyoGround(new THREE.MeshStandardMaterial({ roughness: 1 }), 'pier');
     deckMat.userData.shared = true;
-    addBatch(mergeGeometries(pierDecks, false), deckMat);
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(pierEdge[0], 3));
-    g.setIndex(pierEdge[2]);
-    g.computeVertexNormals();
-    addBatch(g, D.steelDark);
+    addBatch(piers.deck, deckMat);
+    addBatch(piers.wall, D.steelDark);
   }
+  // (the height a building of w x d stands at: on the boards if most of it is over a deck)
+  const deckUnder = (x, z, w, d, r = 0) => {
+    if (!piers) return undefined;
+    const c = Math.cos(r), sn = Math.sin(r); let n = 0;
+    for (let i = 0; i < 9; i++) { const u = (i % 3 - 1) * w * 0.4, v = (Math.floor(i / 3) - 1) * d * 0.4; if (piers.on(x + u * c + v * sn, z - u * sn + v * c)) n++; }
+    return n >= 5 ? PIER_Y : undefined;
+  };
+  const layers = LK.parkLayers(L.parks);
   for (const p of L.parks) {
     if (p.surface === 'pier') continue;
     const plaza = { parking: roadMat, gravel: D.gravel, paved: plazaMat }[p.surface] || plazaMat;
     const uv = p.kind === 'plaza' && p.surface === 'parking' ? 1 / ASPHALT_TILE : p.surface === 'paved' ? 1 / SW_TILE : 1 / 14;
     const base = p.kind === 'plaza' ? plaza : p.kind === 'lawn' ? lawnMat : grassMat;
-    const lay = !p.fill ? 0 : p.kind === 'plaza' ? 3 : 2;
-    addBatch(polygonGeom(p.polygon, 0.03, uv), lay ? LK.decal(base, lay) : base);
+    // (two layers here, and parking and gravel always the upper: each layer of each surface is a draw, and Tokyo is at its limit)
+    const over = Math.min(2, layers.get(p) || 0);
+    const lay = !p.fill ? (over && (base === roadMat || base === D.gravel) ? 4 : over * 2) : p.kind === 'plaza' ? 3 : 2;
+    addBatch(polygonGeom(p.polygon, 0.03 + lay * 0.0009, uv), lay ? LK.decal(base, lay) : base); // (a hair higher for each layer: at one height the paving of a plaza still broke through its lawn in bars)
     for (const q of p.paths) addBatch(ribbon(q.points, -q.width / 2, q.width / 2, 0.04), D.gravel);
     if (p.kind === 'plaza' || p.kind === 'beach' || L.trees) continue;
     let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
@@ -877,6 +783,9 @@ export function buildTokyo(scene, world, opts, K) {
   };
   const signLots = []; // (the commercial lots as placed, for the signage pass)
   const signLot = (o, b) => { if (o.zone) signLots.push({ b, x: o.x, z: o.z, w: o.w, d: o.d, rotY: o.rotY || 0, h: o.h, style: o.style, zone: o.zone, id: o.id }); };
+  const usedIn = new Map(); // (which house models each part of town has)
+  const offRoad = cellOffRoad(L);
+  const inLandmark = cellTaken(L, () => true);
   const placeBlock = (o) => {
     const color = LK.facadeColor();
     const c = Math.abs(Math.cos(o.rotY || 0)), s = Math.abs(Math.sin(o.rotY || 0));
@@ -895,12 +804,16 @@ export function buildTokyo(scene, world, opts, K) {
       scene.add(b.group); buildings.push(b); grid.add(b);
       b.debrisTint = _stoneOf(own.file);
       orient(b, o.w, o.d, o.rotY);
-      K.queueGLB({ url: TOKYO_BASE + own.file, h: o.h, building: b, maxW: aw, maxD: ad, rotY: o.rotY || 0, stretch: 1.6, lot: lotOf(o.w, o.d, o.rotY) });
+      K.queueGLB({ url: TOKYO_BASE + own.file, h: o.h, building: b, maxW: aw, maxD: ad, rotY: o.rotY || 0, stretch: 1.6, lot: lotOf(o.w, o.d, o.rotY), y0: deckUnder(o.x, o.z, o.w, o.d, o.rotY) });
       signLot(o, b);
       return;
     }
+    // (what stands in the palace grounds is timber and plaster under tiled roofs: the map's plain lots in there came out as
+    // convenience stores, flats and warehouses with their signs lit)
+    const palace = o.zone === 'imperial_palace' && _kitDefs().find((g) => /house_e/.test(g.url))?.url;
+    if (palace) o = { ...o, h: Math.min(o.h, 2.3), style: 'house' };
     const rnd = _seeded(o.id + ':' + Math.round(o.x) + ':' + Math.round(o.z));
-    const url = _pickGeneric(o.h, null, rnd, o.style);
+    const url = palace || _pickGeneric(o.h, null, rnd, o.style);
     if (!url) {
       const b = new K.Building(o.x, o.z, aw, ad, o.h, { color, noDecor: true, noRoofProps: true, windows: { scale: 0.65, faces: lite ? 2 : 4, minH: 2.5 } });
       b.group.matrixAutoUpdate = false; b.group.updateMatrix();
@@ -917,7 +830,8 @@ export function buildTokyo(scene, world, opts, K) {
         for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
           if (nx >= 3 && nz >= 3 && i > 0 && i < nx - 1 && j > 0 && j < nz - 1) continue;
           const u = (i + 0.5) * cw - o.w / 2, v = (j + 0.5) * cd - o.d / 2;
-          placeBlock({ ...o, cell: true, x: o.x + ax[0] * u + az[0] * v, z: o.z + ax[1] * u + az[1] * v, w: cw, d: cd, h: o.h * (0.9 + rnd() * 0.2) });
+          const part = { ...o, cell: true, x: o.x + ax[0] * u + az[0] * v, z: o.z + ax[1] * u + az[1] * v, w: cw, d: cd, h: o.h * (0.9 + rnd() * 0.2) };
+          if (o.podiumOf || !inLandmark(part)) { const p = offRoad(part); if (p) placeBlock(p); }
         }
         return;
       }
@@ -933,7 +847,15 @@ export function buildTokyo(scene, world, opts, K) {
     const cx = Math.floor(o.x / 24), cz = Math.floor(o.z / 24);
     const avoid = new Set();
     for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const u of picked.get((cx + i) + ':' + (cz + j)) || []) avoid.add(u);
-    const pick = _pickGeneric(o.h, avoid, rnd, o.style) || url;
+    // (what fills bare ground takes the models its part of town has already: a house of another make is a draw of its own)
+    const area = Math.floor(o.x / 640) + ':' + Math.floor(o.z / 640), here = usedIn.get(area) || usedIn.set(area, new Set()).get(area);
+    let sized = _sizedDefs(o.h, o.style).map((g) => g.url), pick = _pickGeneric(o.h, avoid, rnd, o.style) || url;
+    if (/^fill_/.test(o.id)) {
+      const known = sized.filter((u) => here.has(u)), fresh = known.filter((u) => !avoid.has(u));
+      if (known.length) { sized = known; pick = (fresh.length ? fresh : known)[Math.floor(rnd() * (fresh.length || known.length))]; }
+    }
+    if (palace) { sized = [palace]; pick = palace; b.undressed = true; }
+    here.add(pick);
     const k = cx + ':' + cz;
     if (!picked.has(k)) picked.set(k, []);
     picked.get(k).push(pick);
@@ -941,10 +863,10 @@ export function buildTokyo(scene, world, opts, K) {
     // (read at the collapse: a fill row may have placed another kit piece than the pick)
     Object.defineProperty(b, 'debrisTint', { get() { return _stoneOf(this.glbUrl || pick); } });
     orient(b, o.w, o.d, o.rotY);
-    K.queueGLB({ url: pick, h: o.h, building: b, maxW: aw, maxD: ad, rotY: o.rotY || 0, pool: _sizedDefs(o.h, o.style).map((g) => g.url), stretch: 1.3, fill, lot: lotOf(o.w, o.d, o.rotY), roof: roofFor(o, rnd) });
+    K.queueGLB({ url: pick, h: o.h, building: b, maxW: aw, maxD: ad, rotY: o.rotY || 0, pool: sized, stretch: 1.3, fill, lot: lotOf(o.w, o.d, o.rotY), y0: deckUnder(o.x, o.z, o.w, o.d, o.rotY), roof: roofFor(o, rnd) });
     signLot(o, b);
   };
-  for (const o of L.buildings) if (!(lite && o.phoneSkip)) placeBlock(o);
+  for (const o of L.buildings) if (!(lite && o.phoneSkip) && !(/^fill_/.test(o.id) && inRingBox(o.x, o.z, 12, 12))) placeBlock(o); // (what tools/infill_layout.mjs put on bare ground gives way to the Title Match's ring)
 
   // ---- landmarks ----
   for (const lm of LMS) {
@@ -971,7 +893,10 @@ export function buildTokyo(scene, world, opts, K) {
       const h = def.trueHeightM * S;
       const url = TOKYO_BASE + def.file;
       // (the model's +Z front: the manifest's compass word, else the layout's own frontDir for the landmark)
-      const rotY = _faceRot(lm.rotY || 0, def.face && def.face !== 'layout' ? def.face : lm.frontDir);
+      // (one without either word was made on its plot's own axes: turned end for end at most. A quarter turn to face the street
+      //  laid eleven towers across their plots, over the pavement and into the house next door)
+      const r0 = lm.rotY || 0, fd = lm.frontDir;
+      const rotY = def.face ? _faceRot(r0, def.face !== 'layout' ? def.face : fd) : fd && Math.sin(r0) * fd[0] + Math.cos(r0) * fd[1] < -0.3 ? r0 + Math.PI : r0;
       b.placedRotY = rotY;
       if (def.shiftM || def.offsetM) {
         // A model whose origin is not its building's centre: the site moves
@@ -982,7 +907,7 @@ export function buildTokyo(scene, world, opts, K) {
         grid.add(b);
       }
       // (a model whose z0 is the waterline sets waterline: true: it sits at the water surface, not lifted to its keel)
-      const y0 = def.waterline ? 0.2 : def.y0 != null ? def.y0 * S : undefined;
+      const y0 = def.waterline ? 0.2 : def.y0 != null ? def.y0 * S : deckUnder(lm.x, lm.z, lm.w, lm.d, lm.rotY);
       if (def.clone) {
         // Own scene graph so its node can turn (the Great Wheel's 'wheel_rotor', about
         // its local spinAxis through the hub: 'x' by default), as Chicago's Navy Pier wheel
@@ -1003,8 +928,11 @@ export function buildTokyo(scene, world, opts, K) {
         b.customMesh = new THREE.Object3D(); // (AABB hit-test marker until placed)
         continue;
       }
+      // (a model turned a quarter to face its street has its length along the lot's width: fitted the wrong way round, a pier's
+      //  shed as long as a block came out as a hut in the middle of its deck)
+      const across = Math.abs(Math.sin(rotY - (lm.rotY || 0))) > 0.7;
       if (def.exact) K.queueGLB({ url, h: def.trueHeightM * S, building: b, maxW: 0, maxD: 0, rotY, landmark: true, atOrigin: !!def.atOrigin, y0 });
-      else if (def.fit === 'footprint') K.queueGLB({ url, h: lm.h * (def.maxH || 1.6), building: b, maxW: aw, maxD: ad, rotY, landmark: true, stretch: def.stretch || 1.3, lot: lotOf(lm.w, lm.d, lm.rotY) });
+      else if (def.fit === 'footprint') K.queueGLB({ url, h: lm.h * (def.maxH || 1.6), building: b, maxW: aw, maxD: ad, rotY, landmark: true, stretch: def.stretch || 1.3, lot: across ? lotOf(lm.d, lm.w, lm.rotY) : lotOf(lm.w, lm.d, lm.rotY), y0 });
       else K.queueGLB({ url, h, building: b, maxW: 0, maxD: 0, rotY, landmark: true, y0 });
       continue;
     }
@@ -1098,7 +1026,7 @@ export function buildTokyo(scene, world, opts, K) {
         t?.traverse((o) => { if (o.isMesh && !mesh) mesh = o; });
         if (!mesh) { if (zk) return; continue; }
         t.updateMatrixWorld(true);
-        const g = mesh.geometry.clone().applyMatrix4(mesh.matrixWorld);
+        const g = K.floatGeom(mesh.geometry).applyMatrix4(mesh.matrixWorld);
         geoms.push({ g, mat: mesh.material });
       }
       const seg = geoms[0];
@@ -1378,14 +1306,6 @@ export function buildTokyo(scene, world, opts, K) {
       g.traverse((o) => { if (o.isMesh) { o.matrixAutoUpdate = false; o.updateMatrix(); o.userData.backdrop = false; } });
       scene.add(g);
     }
-    // The islands' ground (surround islands: the bay's reclaimed land past the bounds)
-    const isl = (L.surround?.islands || []).filter((i) => i.polygon?.length >= 3);
-    if (isl.length) {
-      const land = new THREE.Mesh(mergeGeometries(isl.map((i) => polygonGeom(i.polygon, 0.24, 1 / 14)), false), new THREE.MeshBasicMaterial({ color: 0x8c8a78, fog: true }));
-      land.userData.outerGround = true;
-      land.matrixAutoUpdate = false; land.updateMatrix();
-      scene.add(land);
-    }
   }
 
   // ---- the Title Match venue (wrestling mode only) ----
@@ -1399,7 +1319,7 @@ export function buildTokyo(scene, world, opts, K) {
   const wireSpans = []; // (utility-pole spans down the side streets, for the overhead wires)
   {
     // Tokyo props at true size (manifest heightM x 0.2), Chicago's at their kit height
-    const propH = (name, chi) => { const d = TOKYO_PROP_GLBS.find((p) => p.name === name); return d && d.heightM ? d.heightM * S : chi; };
+    const propH = (name, chi) => { const d = TOKYO_PROP_GLBS.find((p) => p.name === name); return d && d.heightM ? d.heightM * furnitureUPM(d.heightM) : chi; };
     for (const n of ['chi_streetlamp', 'chi_bus_shelter']) {
       K.propScene(n)?.traverse((o) => { if (o.isMesh && o.material.emissiveMap) o.material.emissiveIntensity = 0.08; });
     }
@@ -1414,9 +1334,9 @@ export function buildTokyo(scene, world, opts, K) {
     const own = /^tokyo_/.test(lampName);
     const lampEvery = own ? (lite ? 20 : 8) : lite ? 40 : 24;
     const putLamp = (x, z, ry, pole = false) => {
-      if (isWater(x, z) || onRing(x, z) || inRingBox(x, z)) return false;
+      if (inWater(x, z) || onRing(x, z) || inRingBox(x, z) || streets.on(x, z)) return false; // (a lamp of one street stood in the lanes of the next)
       const name = pole && K.hasProp('tokyo_utility_pole') ? 'tokyo_utility_pole' : market.length && onMarket(x, z) ? 'tokyo_streetlamp_ginza' : lampName;
-      const lamp = hasLamp ? K.cloneProp(name, propH(name, 5.6 * PS)) : LK.makeLamp();
+      const lamp = hasLamp ? K.cloneProp(name, propH(name, 2)) : LK.makeLamp();
       if (!hasLamp) lamp.scale.setScalar(PS);
       lamp.position.set(x, 0, z);
       lamp.rotation.y = ry;
@@ -1466,18 +1386,16 @@ export function buildTokyo(scene, world, opts, K) {
       const cap = lite ? 30 : 180;
       for (const node of net.nodes) {
         if (node.edges.length < 4 || placed.length >= cap) continue;
-        const ni = net.nodes.indexOf(node);
         const e = net.edges[node.edges[0]];
         const w = e.laneOff * 4;
         if (w < MAJOR_W || placed.some(([x, z]) => Math.abs(x - node.x) < (lite ? 30 : 16) && Math.abs(z - node.z) < (lite ? 30 : 16))) continue;
-        const ux = e.a === ni ? e.dx : -e.dx, uz = e.a === ni ? e.dz : -e.dz;
-        const back = w / 2 + SIDEWALK_W * 1.2, side = w / 2 + 0.35;
-        const x = node.x + ux * back - uz * side, z = node.z + uz * back + ux * side;
-        if (onRing(x, z)) continue;
+        const mast = streets.signal(net, node); // (on a corner that is a corner: at a slant the first one was often out in the lanes)
+        if (!mast || isWater(mast[0], mast[1]) || onRing(mast[0], mast[1])) continue;
+        const [x, z, turn] = mast;
         placed.push([node.x, node.z]);
-        const sig = K.cloneProp(sigName, propH(sigName, 6.4 * PS));
+        const sig = K.cloneProp(sigName, propH(sigName, 1.6));
         sig.position.set(x, 0, z);
-        sig.rotation.y = Math.atan2(ux, uz);
+        sig.rotation.y = turn;
         sig.matrixAutoUpdate = false; sig.updateMatrix();
         sig.userData.instance = true;
         scene.add(sig);
@@ -1492,8 +1410,8 @@ export function buildTokyo(scene, world, opts, K) {
       const w = e.laneOff * 4, t = e.len * (0.2 + Math.random() * 0.6), s = Math.random() < 0.5 ? 1 : -1;
       const off = s * (w / 2 + 0.3);
       const x = net.nodes[e.a].x + e.dx * t - e.dz * off, z = net.nodes[e.a].z + e.dz * t + e.dx * off;
-      if (isWater(x, z) || onRing(x, z)) continue;
-      const p = K.hasProp(shelterName) ? K.cloneProp(shelterName, propH(shelterName, 2.6 * PS)) : LK.makeShelter();
+      if (isWater(x, z) || onRing(x, z) || streets.on(x, z)) continue;
+      const p = K.hasProp(shelterName) ? K.cloneProp(shelterName, propH(shelterName, 0.9)) : LK.makeShelter();
       if (!K.hasProp(shelterName)) p.scale.setScalar(PS);
       p.position.set(x, 0, z);
       p.rotation.y = Math.atan2(e.dx, e.dz) + (s > 0 ? -Math.PI / 2 : Math.PI / 2);
@@ -1504,7 +1422,7 @@ export function buildTokyo(scene, world, opts, K) {
     // One prop at true size, instanced (seeded so a run looks the same each time)
     const rng = _seeded('tokyo-dressing');
     const put = (name, x, z, ry) => {
-      if (!K.hasProp(name) || isWater(x, z) || onRing(x, z) || inRingBox(x, z)) return false;
+      if (!K.hasProp(name) || inWater(x, z) || onQuay(x, z) || onRing(x, z) || inRingBox(x, z) || streets.on(x, z)) return false; // (nor out in some other street's lanes)
       const p = K.cloneProp(name, propH(name, 1));
       p.position.set(x, 0, z); p.rotation.y = ry;
       p.matrixAutoUpdate = false; p.updateMatrix();
@@ -1532,55 +1450,10 @@ export function buildTokyo(scene, world, opts, K) {
       const x0 = net.nodes[e.a].x + e.dx * t, z0 = net.nodes[e.a].z + e.dz * t;
       put('tokyo_yatai', x0 - e.dz * sd * (w / 2 + 0.6), z0 + e.dx * sd * (w / 2 + 0.6), Math.atan2(e.dx, e.dz) + (sd > 0 ? -Math.PI / 2 : Math.PI / 2));
     }
-    // Parked cars (the level's traffic templates, instanced): kerbside on the side streets and the
-    // avenues' parking lanes, one every ~6u with gaps, and rows in the surface lots (layout parks
-    // kind plaza / surface parking). Phones: a few, nearer the cap of the draw budget
+    // Parked cars along the kerbs and in the surface lots (parkedCars.js)
     {
-      const capKerb = lite ? 60 : 1300, capLot = lite ? 30 : 700;
-      let kerb = 0, lot = 0;
-      const park = (x, z, yaw) => {
-        if (isWater(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z)) return false;
-        const car = K.makeParkedCar(x, z, yaw);
-        if (!car) return false;
-        scene.add(car);
-        return true;
-      };
-      const kerbRun = (pts, w, chance) => {
-        let acc = 4;
-        for (let i = 0; i + 1 < pts.length && kerb < capKerb; i++) {
-          const [ax, az] = pts[i], [bx, bz] = pts[i + 1], l = Math.hypot(bx - ax, bz - az);
-          if (l < 0.01) continue;
-          const dx = (bx - ax) / l, dz = (bz - az) / l;
-          for (; acc < l - 4 && kerb < capKerb; acc += 6.2) {
-            for (const sd of [-1, 1]) {
-              if (rng() > chance) continue;
-              const off = sd * (w / 2 - 0.55);
-              if (park(ax + dx * acc - dz * off, az + dz * acc + dx * off, Math.atan2(dx, dz) + (rng() < 0.5 ? 0 : Math.PI))) kerb++;
-            }
-          }
-          acc -= l;
-        }
-      };
-      // (the avenues first, so the cap never runs out before the downtown core is dressed; then the side streets)
-      for (const e of net.edges) {
-        const w = e.laneOff * 4, A = net.nodes[e.a], Bn = net.nodes[e.b];
-        if (w < MAJOR_W || e.len < 14) continue;
-        kerbRun([[A.x + e.dx * 4, A.z + e.dz * 4], [Bn.x - e.dx * 4, Bn.z - e.dz * 4]], w, lite ? 0.06 : 0.4);
-      }
-      for (const r of roads) if (r.kind === 'minor') kerbRun(r.points, r.width, lite ? 0.12 : 0.45);
-      for (const p of L.parks) {
-        if (p.surface !== 'parking' || lot >= capLot) continue;
-        let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
-        for (const [x, z] of p.polygon) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
-        const along = x1 - x0 >= z1 - z0; // rows along the lot's long side
-        for (let v = (along ? z0 : x0) + 2.5; v < (along ? z1 : x1) - 2.5 && lot < capLot; v += 6) {
-          for (let u = (along ? x0 : z0) + 1.2; u < (along ? x1 : z1) - 1.2 && lot < capLot; u += 2.3) {
-            const x = along ? u : v, z = along ? v : u;
-            if (!pointInPoly(x, z, p.polygon) || rng() < (lite ? 0.7 : 0.3)) continue;
-            if (park(x, z, (along ? 0 : Math.PI / 2) + (rng() < 0.5 ? 0 : Math.PI))) lot++;
-          }
-        }
-      }
+      const { kerb, lot } = parkCars({ K, scene, rng, net, roads, lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, lite, majorW: MAJOR_W, busy: 0.2, kerbCap: lite ? 70 : 750, lotCap: lite ? 60 : 650, // (hardly anyone parks in a Tokyo street)
+        blocked: (x, z) => isWater(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) });
       stats.parkedKerb = kerb; stats.parkedLots = lot;
       Object.assign(stats, count);
     }
@@ -1606,6 +1479,11 @@ export function buildTokyo(scene, world, opts, K) {
       }
     }
   }
+
+  // The bay's reclaimed land past the bounds (surround islands: polygons standing in the far water), cut at the edge of the
+  // map: laid whole, as one flat olive sheet over the roads' height, it buried the streets, lawns and markings of Nihonbashi,
+  // Toyosu, Ariake and Odaiba. It is ground like the rest out there, with the streets on it (outerGround)
+  const shoals = (L.surround?.islands || []).filter((i) => i.polygon?.length >= 3).flatMap((i) => OUTSIDE.map((region) => clipPoly(i.polygon, region))).filter((q) => q.length >= 3);
 
   // ---- the surround: the city past the bounds (Roppongi and Akasaka, Kanda, Koto's wharves, Shinagawa) ----
   // Out to the ground plane's edge (where the look layer's world-edge fade
@@ -1648,7 +1526,10 @@ export function buildTokyo(scene, world, opts, K) {
     const onGround = (x, z) => x > RX0 && x < RX1 && z > RZ0 && z < RZ1;
     // (phone LOW keeps the towers and the nearer low fabric)
     let k = 0;
-    for (const [x, z, w, d, h, rot, cls] of L.surround.boxes) {
+    // (and plain buildings on the blocks by the edge that the data leaves empty: outskirts.js)
+    const farWet = (x, z) => isWater(x, z) || farWater.some((p) => pointInPoly(x, z, p.polygon) && !p.holes.some((h) => pointInPoly(x, z, h)));
+    const extra = outskirtBlocks(L.surround.boxes, { B, reach: lite ? 90 : 190, A: AX, C: CX, BU, BV, ST, wet: farWet });
+    for (const [x, z, w, d, h, rot, cls] of [...L.surround.boxes, ...extra]) {
       k++;
       if (!onGround(x, z) || inPlay(x, z, 1)) continue;
       const dEdge = Math.max(B.minX - x, x - B.maxX, B.minZ - z, z - B.maxZ, 0);
@@ -1656,6 +1537,7 @@ export function buildTokyo(scene, world, opts, K) {
       const tint = cls === 1 ? pick(h > 30 ? GLASSY : rnd(k * 2.3) < 0.5 ? STONE : GLASSY, k) : cls === 2 ? pick(WOOD, k) : pick(rnd(k * 6.7) < 0.4 ? BRICK : rnd(k * 3.1) < 0.5 ? STONE : WOOD, k * 3);
       addBox(x, z, w, h, d, rot || 0, tint, ROOFS[k % 3], tokyoHillHeight(x, z, B)); // (on tokyo-design's hills)
     }
+    outskirtTrees([...L.surround.boxes, ...extra], { B, reach: lite ? 45 : 80, A: AX, C: CX, BU, BV, ST, wet: (x, z) => isWater(x, z) || (farWater.some((p) => pointInPoly(x, z, p.polygon)) && !shoals.some((q) => pointInPoly(x, z, q))), y0: (x, z) => tokyoHillHeight(x, z, B), green: [0x5d6b44, 0x3b4a30, 0x232a18].map((h) => new THREE.Color(h)), into: { pos, uv, col, idx } });
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
@@ -1689,111 +1571,31 @@ export function buildTokyo(scene, world, opts, K) {
   }
 
   // ---- the horizon: Mount Fuji to the west-south-west over the Tanzawa range, Okutama and Chichibu to the west
-  // and north-west, Mount Tsukuba to the north-east, the Boso hills across the bay ----
-  // Silhouettes with the haze baked into their vertex colours (unlit, no fog), riding with the camera at R0
-  // inside the sky dome, each at about 1.6x its true angular height (heights below are at 1750u, scaled to R0).
-  // Dusk: dark blue-violet ranges against the afterglow, Fuji's cone the tallest thing on the skyline.
-  {
-    const R0 = 1400, HK = R0 / 1750, pos = [], col = [], idx = [];
-    const haze = new THREE.Color(TOKYO_LOOK.statics.bg), cA = new THREE.Color(), cB = new THREE.Color(), cR = new THREE.Color();
-    const rock = new THREE.Color(0x3c4460), forest = new THREE.Color(0x2c3448), snow = new THREE.Color(0xc8cce0);
-    const rnd = _seeded('tokyo-horizon');
-    // range: bearing from north (deg, clockwise) start / end, peaks [bearing, height u, half width deg], snowline (0..1 of the peak), haze 0..1,
-    // base height, ridge noise, the flanks' curve (higher: a volcano's concave slopes)
-    const range = (b0, b1, peaks, snowK, hz, base, noise, flank = 1.3) => {
-      const N = Math.max(8, Math.round((b1 - b0) * 3)), i0 = pos.length / 3;
-      for (let i = 0; i <= N; i++) {
-        const b = b0 + (b1 - b0) * i / N, a = b * Math.PI / 180, x = Math.sin(a) * R0, z = -Math.cos(a) * R0;
-        let y = base;
-        for (const [pb, ph, pw] of peaks) { const t = Math.abs(b - pb) / pw; if (t < 1) y = Math.max(y, ph * (1 - t) ** flank); }
-        y += (rnd() - 0.5) * noise * (y / Math.max(1, base * 3));
-        y *= HK;
-        // three rows: the foot (forest in the haze), the snowline (rock), the ridge (snow above the
-        // snowline, else rock): snow only on the peaks, not a pale curtain down the face
-        const top = Math.max(...peaks.map((p) => p[1])) * HK, sl = Math.min(y, top * snowK);
-        cB.copy(forest).lerp(haze, Math.min(1, hz + 0.25));
-        cR.copy(rock).lerp(haze, hz);
-        cA.copy(y > sl + 0.5 ? snow : rock).lerp(haze, hz);
-        pos.push(x, -12, z, x, sl, z, x, y, z);
-        col.push(cB.r, cB.g, cB.b, cR.r, cR.g, cR.b, cA.r, cA.g, cA.b);
-        if (i) { const j = i0 + i * 3; idx.push(j - 3, j - 2, j, j - 2, j + 1, j, j - 2, j - 1, j + 1, j - 1, j + 2, j + 1); }
-      }
-    };
-    range(228, 262, [[246, 110, 9], [244.5, 96, 4], [247.5, 98, 4]], 0.55, 0.3, 8, 2, 1.9); // Mount Fuji (3,776 m, 97 km): the cone, snow on the upper half
-    range(222, 300, [[232, 34, 8], [252, 44, 9], [268, 40, 8], [284, 46, 9], [296, 36, 6]], 2, 0.4, 12, 6); // Tanzawa and Okutama (~1,500-2,000 m, 50-70 km)
-    range(300, 350, [[312, 30, 9], [330, 24, 9]], 2, 0.5, 8, 4); // Chichibu
-    range(24, 44, [[34, 30, 5], [36.5, 26, 3]], 2, 0.5, 4, 2, 1.5); // Mount Tsukuba (877 m, 62 km): the twin peak
-    range(110, 170, [[128, 18, 12], [150, 22, 10]], 2, 0.5, 6, 3); // the Boso hills across the bay
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-    geo.setIndex(idx);
-    const hz = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, fog: false, side: THREE.DoubleSide }));
-    hz.frustumCulled = false; hz.renderOrder = -1;
-    hz.matrixAutoUpdate = false;
-    hz.name = 'tokyo_horizon';
-    // (three computes the model-view matrix after onBeforeRender: centred on the camera every draw)
-    hz.onBeforeRender = (r, sc0, cam) => { hz.matrixWorld.makeTranslation(cam.matrixWorld.elements[12], 0, cam.matrixWorld.elements[14]); };
-    scene.add(hz);
-  }
+  // and north-west, Mount Tsukuba to the north-east, the Boso hills across the bay: dark against the afterglow ----
+  // (horizon.js; each at about 1.6x its true angular height)
+  scene.add(horizonMesh('tokyo_horizon', [
+    // Mount Fuji (3,776 m, 97 km): the cone, snow on the upper half
+    { from: 230, to: 262, base: 3, rough: 0.1, clear: 0.6, ends: 8, snow: 52, cone: { at: 246, h: 90, half: 9.5, flat: 0.07 } },
+    // Tanzawa and Okutama (~1,500-2,000 m, 50-70 km)
+    { from: 212, to: 308, base: 13, rough: 0.44, clear: 0.56, ends: 14, peaks: [[232, 26, 11], [254, 32, 12], [268, 33, 11], [284, 37, 12], [297, 28, 9]] },
+    { from: 294, to: 356, base: 8, rough: 0.4, clear: 0.42, ends: 14, peaks: [[312, 25, 12], [330, 20, 12]] }, // Chichibu
+    { from: 20, to: 48, base: 2, rough: 0.2, clear: 0.42, ends: 8, peaks: [[33.6, 24, 5], [36.8, 22, 3.6]] }, // Mount Tsukuba (877 m, 62 km): the twin peak
+    { from: 102, to: 178, base: 6, rough: 0.34, clear: 0.42, ends: 16, peaks: [[128, 14, 15], [150, 18, 13]] }, // the Boso hills across the bay
+  ], { rock: 0x343a58, forest: 0x272c44, snow: 0xc8cce0, az: TOKYO_LOOK.az }));
 
-  // ---- outer ground: the street grid, pavement and street trees under the surround ----
-  {
-    // one tile: 2 blocks across by 4 along, mapped on downtown's grid
-    const TV = BV * 2, TU = BU * 4, TS = 512, pv = TS / TV, pu = TS / TU;
-    const cv = document.createElement('canvas'); cv.width = cv.height = TS;
-    const g2 = cv.getContext('2d');
-    g2.fillStyle = '#5e5d5a'; g2.fillRect(0, 0, TS, TS); // asphalt
-    for (let i = 0; i < 2; i++) for (let j = 0; j < 4; j++) {
-      const x0 = (i * BV + ST * 0.5) * pv, y0 = (j * BU + ST * 0.5) * pu, w = (BV - ST) * pv, h = (BU - ST) * pu;
-      g2.fillStyle = '#b4afa6'; g2.fillRect(x0, y0, w, h);                         // sidewalk
-      g2.fillStyle = '#8f8a82'; g2.fillRect(x0 + 1.0 * pv, y0 + 1.0 * pu, w - 2 * pv, h - 2 * pu); // the block
-      g2.fillStyle = '#4c6a44';                                                      // street trees on the kerbs
-      for (let t = 0; t < w; t += 3 * pv) for (const ty of [y0 + 0.5 * pu, y0 + h - 0.5 * pu]) {
-        if (Math.random() < 0.5) { g2.beginPath(); g2.arc(x0 + t, ty, 0.8 * pv, 0, Math.PI * 2); g2.fill(); }
-      }
-    }
-    const tex = new THREE.CanvasTexture(cv);
-    tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 8;
-    const rects = [[RX0, B.minX, RZ0, RZ1], [B.maxX, RX1, RZ0, RZ1], [B.minX, B.maxX, RZ0, B.minZ], [B.minX, B.maxX, B.maxZ, RZ1]];
-    const pos = [], uv = [], idx = [];
-    for (const [x0, x1, z0, z1] of rects) {
-      if (x1 <= x0 || z1 <= z0) continue;
-      const i0 = pos.length / 3;
-      for (const [x, z] of [[x0, z0], [x0, z1], [x1, z1], [x1, z0]]) { pos.push(x, 0.03, z); uv.push(toV(x, z) / TV, -toU(x, z) / TU); }
-      idx.push(i0, i0 + 1, i0 + 2, i0, i0 + 2, i0 + 3);
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-    geo.setIndex(idx);
-    geo.computeBoundingSphere();
-    const outer = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, fog: true }));
-    outer.userData.outerGround = true;
-    outer.matrixAutoUpdate = false; outer.updateMatrix();
-    scene.add(outer);
-  }
+  // ---- outer ground: the street grid under the surround (horizon.js) ----
+  scene.add(outerGround({ rects: [[RX0, B.minX, RZ0, RZ1], [B.maxX, RX1, RZ0, RZ1], [B.minX, B.maxX, RZ0, B.minZ], [B.minX, B.maxX, B.maxZ, RZ1]], islands: shoals, polygonGeom, toU, toV, BU, BV, ST, lawn: '#4c5a3a' }));
 
   // ---- signage and street clutter: Ginza, Shimbashi and Yurakucho's blade signs, rooftop boards, big screens; the wires ----
   {
     const onMajor = LK.roadIndex(roads.filter((r) => r.width >= MAJOR_W), SIDEWALK_W, 2);
-    const signs = buildTokyoSigns(scene, { lots: signLots, onRoad, onMajor, spans: wireSpans, lite, world, stats });
-    animators.push(...signs.animators);
+    // (once the houses stand: a sign hangs on the wall and the roof of the model that is there)
+    const hang = () => animators.push(...buildTokyoSigns(scene, { lots: signLots, onRoad, onMajor, spans: wireSpans, lite, world, stats }).animators);
+    if (glb) K.onTemplatesReady(hang); else hang();
   }
 
   // ---- play-area barrier ----
-  let barrier = null;
-  {
-    const mat = new THREE.MeshBasicMaterial({ color: 0x66ddff, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false });
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(Math.SQRT1_2, Math.SQRT1_2, 22, 4, 1, true), mat);
-    mesh.rotation.y = Math.PI / 4;
-    const holder = new THREE.Group();
-    holder.add(mesh);
-    holder.scale.set(B.maxX - B.minX + 16, 1, B.maxZ - B.minZ + 16);
-    holder.position.set(cxB, 11, czB);
-    scene.add(holder);
-    barrier = { mesh: holder, mat };
-  }
+  const barrier = LK.playLimit(scene, B);
 
   animators.push(K.makePigeonFlock(scene));
   instance();

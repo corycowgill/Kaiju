@@ -132,12 +132,12 @@ export function unitTouched(p, enemies, skip = null) {
 // unit: damage to a unit it hits directly; blast / blastDmg: radius and damage round the impact;
 // boom: explosion size; fire: it burns on the way.
 export const FLING_SPECS = Object.freeze({
-  heli:      { r: 3.2, building: 190, unit: 140, blast: 12, blastDmg: 70,  boom: 1.6, fire: true },
-  jet:       { r: 3.4, building: 260, unit: 180, blast: 14, blastDmg: 90,  boom: 1.9, fire: true },
-  tank:      { r: 3.4, building: 320, unit: 400, blast: 14, blastDmg: 150, boom: 1.8, fire: false },
-  artillery: { r: 3.6, building: 340, unit: 400, blast: 15, blastDmg: 160, boom: 1.9, fire: false },
-  boulder:   { r: 3.0, building: 240, unit: 260, blast: 10, blastDmg: 80,  boom: 0,   fire: false },
-  car:       { r: 1.6, building: 90,  unit: 120, blast: 8,  blastDmg: 60,  boom: 1.0, fire: false },
+  heli:      { r: 2.0, building: 190, unit: 140, blast: 12, blastDmg: 70,  boom: 1.6, fire: true },
+  jet:       { r: 2.4, building: 260, unit: 180, blast: 14, blastDmg: 90,  boom: 1.9, fire: true },
+  tank:      { r: 2.0, building: 320, unit: 400, blast: 14, blastDmg: 150, boom: 1.8, fire: false },
+  artillery: { r: 2.1, building: 340, unit: 400, blast: 15, blastDmg: 160, boom: 1.9, fire: false },
+  boulder:   { r: 2.4, building: 240, unit: 260, blast: 10, blastDmg: 80,  boom: 0,   fire: false },
+  car:       { r: 0.9, building: 90,  unit: 120, blast: 8,  blastDmg: 60,  boom: 1.0, fire: false },
 });
 export const MAX_FLUNG = 8;
 
@@ -214,7 +214,8 @@ export function createFlight(deps) {
       // Tumble: end over end about the axis across its flight, with a roll of its own
       root.rotateOnWorldAxis(this.axis, this.spin * dt);
       if (this.roll) root.rotateY(this.roll * dt);
-      if (this.actor && this.actor.rotor) this.actor.rotor.rotation.y += dt * 9;
+      for (const { r, axis, rate } of this.actor?._rig?.rotors || []) r.rotation[axis] += dt * rate * 0.3;
+      if (this.actor && !this.actor._rig && this.actor.rotor) this.actor.rotor.rotation.y += dt * 9;
       if (!hit && this.t > 0.08) {
         const u = unitTouched(b, world.enemies || [], this.actor);
         if (u) hit = { kind: 'unit', unit: u, b: null, x: b.x, y: b.y, z: b.z };

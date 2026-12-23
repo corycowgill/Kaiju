@@ -134,11 +134,11 @@
 .cx-legend.mini .cx-chip kbd { min-width: 18px; height: 18px; font-size: 11px; padding: 0 4px; }
 .cx-cta { font: 400 14px/1 var(--f-display), sans-serif; letter-spacing: 3px; color: var(--c-gold, #ffcc66); }
 .cx-cta b { font-weight: 400; margin-left: 4px; }
+@media (max-height: 540px) { .cx-cta { letter-spacing: 1.5px; white-space: nowrap; } } /* (in Spanish the arrow stood alone on a second line) */
 @media (max-height: 960px) {
   #menu .fs-side { gap: 8px; }
   #menu .fs-controls { gap: 4px; }
   #menu .fs-controls > .fs-label { display: none; }
-  #menu .fs-controls-btn .cx-cta::before { content: 'CONTROLS · '; color: var(--c-cream, #ffe6c8); }
   #menu .fs-controls-btn { flex-direction: row; align-items: center; justify-content: space-between; padding: 4px 12px; }
   #menu .fs-controls-btn .cx-legend.mini { display: none; }
   #menu .fs-controls-btn .cx-mini-pic { flex: none; width: 86px; }
@@ -266,7 +266,6 @@ body.touch.touch-left:not(.lone-mode) .wr-tb {
   left: calc(var(--safe-l) + var(--sp-3) + var(--smash) / 2 - var(--wr-tb) / 2 - cos(var(--a)) * var(--wr-ring));
 }
 body.touch.touch-left:not(.lone-mode) .wr-ts { left: auto; right: calc(var(--safe-r) + var(--sp-3) + 2px); }
-body.touch #menu .fs-controls-btn .cx-cta::before { content: ''; }
 
 /* ---------- the SETTINGS screen (settingsUI.js; shares the CONTROLS screen's shell) ---------- */
 #settings-dialog .cx-bg::after { content: '設定'; }

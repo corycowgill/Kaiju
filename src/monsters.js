@@ -16,6 +16,8 @@ export const MONSTERS = {
     bg: 'linear-gradient(135deg,#1a3d1a,#0a1f0a)',
     description: 'Reptilian tyrant. Massive HP, devastating atomic breath.',
     stats: { hp: 220, speed: 1.45, melee: 60, scale: 1.0 },
+    stride: { walk: 1.45, run: 2.58 }, // (what the planted foot covers in a second at the clip's own pace, u/18: every gait is made for its own, kaijuActs.js GAITS)
+    mouth: [0, -0.2, 1.4], // (from the head bone, u: to its left, up, ahead: where the breath leaves it)
     color: 0x2d5a2d,
     bellyColor: 0xb8c98a,
     spineColor: 0xddffaa,
@@ -37,6 +39,8 @@ export const MONSTERS = {
     bg: 'linear-gradient(135deg,#1d3a4c,#050f17)',
     description: 'Three-headed storm brute. Faster, electric lightning attacks.',
     stats: { hp: 170, speed: 1.7, melee: 50, scale: 0.95 },
+    stride: { walk: 1.7, run: 3.02 },
+    mouth: [0, -0.5, 6.7],
     color: 0x2fb8e8,
     bellyColor: 0x34404f,
     spineColor: 0x7fe9ff,
@@ -58,7 +62,8 @@ export const MONSTERS = {
     bg: 'linear-gradient(135deg,#3a3a4a,#1a1a2a)',
     description: 'Cybernetic war machine. Armored, missiles and plasma.',
     stats: { hp: 260, speed: 1.25, melee: 70, scale: 1.05 },
-    stride: { walk: 0.42, run: 4.6 },
+    stride: { walk: 1.25, run: 2.22 },
+    mouth: [-0.2, 1.1, 11],
     color: 0x99aabb,
     bellyColor: 0x445566,
     spineColor: 0xff3344,
@@ -78,9 +83,10 @@ export const MONSTERS = {
     description: 'A basalt gorilla with molten seams and fists that crack the ground. Hits hard at close range.',
     bg: 'linear-gradient(135deg,#66331d,#221315)',
     stats: { hp: 248, speed: 1.32, melee: 70, scale: 1.06 },
-    stride: { walk: 0.66, run: 4.99 },
+    stride: { walk: 1.32, run: 2.35 },
+    mouth: [0, 0.1, 5.4],
     fightRadius: 13,
-    look: { gain: 0.8, sat: 0.8, rough: 0.82 },
+    look: { gain: 2.4, sat: 0.85, rough: 0.82 }, // (his hide is the darkest of the nine: at 0.8 he was a black shape with cracks of light at dusk)
     color: 0x413331,
     bellyColor: 0x795347,
     spineColor: 0xff7429,
@@ -101,7 +107,8 @@ export const MONSTERS = {
     description: 'An abyssal angler with a luminous lure and a pressure wave that scatters enemies.',
     bg: 'linear-gradient(135deg,#17545c,#081d2c)',
     stats: { hp: 190, speed: 1.65, melee: 51, scale: 0.95 },
-    stride: { walk: 0.66, run: 4.13 },
+    stride: { walk: 1.65, run: 2.93 },
+    mouth: [0, 0.7, 4.9],
     fightRadius: 11.5,
     look: { gain: 1.0, sat: 1.1, rough: 0.57 },
     color: 0x225a62,
@@ -124,7 +131,8 @@ export const MONSTERS = {
     description: 'A glacier-armored musk ox with enormous horns. Takes heavy punishment and charges through the line.',
     bg: 'linear-gradient(135deg,#355b79,#141d36)',
     stats: { hp: 260, speed: 1.25, melee: 69, scale: 1.08 },
-    stride: { walk: 0.92, run: 5.77 },
+    stride: { walk: 1.25, run: 2.22 },
+    mouth: [0, -0.5, 11.4],
     fightRadius: 13,
     look: { gain: 0.8, sat: 1.0, rough: 0.61 },
     color: 0x627c9b,
@@ -147,7 +155,8 @@ export const MONSTERS = {
     description: 'An amethyst mantis with scythe-like forearms. Closes distance quickly and lands precision strikes.',
     bg: 'linear-gradient(135deg,#563178,#231338)',
     stats: { hp: 170, speed: 1.75, melee: 55, scale: 0.92 },
-    stride: { walk: 0.57, run: 4.39 },
+    stride: { walk: 1.75, run: 3.11 },
+    mouth: [0, 0.6, 2.4],
     fightRadius: 10.5,
     look: { gain: 1.0, sat: 1.0, rough: 0.53 },
     color: 0x61358d,
@@ -170,7 +179,8 @@ export const MONSTERS = {
     description: 'Ancient bark and living roots become a walking siege engine that can rupture an entire block.',
     bg: 'linear-gradient(135deg,#475123,#201c12)',
     stats: { hp: 235, speed: 1.38, melee: 63, scale: 1.03 },
-    stride: { walk: 0.58, run: 5.27 },
+    stride: { walk: 1.38, run: 2.45 },
+    mouth: [0, 0, 4.6],
     fightRadius: 12.5,
     look: { gain: 0.85, sat: 1.25, rough: 0.86 },
     color: 0x544027,
@@ -193,7 +203,8 @@ export const MONSTERS = {
     description: 'A bio-metal pangolin whose magnetic scales pull in scrap and fire it back at railgun speed.',
     bg: 'linear-gradient(135deg,#594957,#241b29)',
     stats: { hp: 228, speed: 1.49, melee: 66, scale: 1.01 },
-    stride: { walk: 0.5, run: 5.34 },
+    stride: { walk: 1.49, run: 2.65 },
+    mouth: [0, -1.7, 8.4],
     fightRadius: 12,
     look: { gain: 1.0, sat: 0.85, rough: 0.48 },
     color: 0x696173,
@@ -231,7 +242,7 @@ function addRimLight(material, hex, strength = 1.6, power = 2.5) {
       `// rim light additive (graphics plan Phase 7)
       {
         float fr = 1.0 - max(0.0, dot(normalize(vNormal), normalize(vViewPosition)));
-        fr = pow(fr, uRimPower);
+        fr = pow(clamp(fr, 0.0, 1.0), uRimPower);
         outgoingLight += uRimColor * fr * uRimStrength;
       }
       #include <opaque_fragment>`

@@ -28,6 +28,7 @@ const PANELS = [['#f4f1e8', '#c8202a'], ['#f4f1e8', '#1d3f9a'], ['#f4f1e8', '#11
 const A = 1024; // atlas size (px)
 const STRIPS = 10, STRIP_W = 64; // vertical strips at x 0..639
 const BOARD_X = 640, BOARD_W = 192, BOARD_H = 48, BOARD_ROWS = 20, BOARDS = 40; // horizontal boards: 2 columns x 20 rows at x 640..1023
+const BACK = [644 / A, 1 - 996 / A, 764 / A, 1 - 966 / A]; // the back of a board: sheet steel on ribs
 const DARK = [1012 / A, 1 - 1012 / A]; // a dark pixel (frames, backs, edges)
 
 function makeCanvas(w, h) {
@@ -83,6 +84,9 @@ function drawAtlas() {
     g.fillRect(x0 + 3, y0 + BOARD_H - 7, BOARD_W - 6, 2);
   }
   g.fillStyle = '#1c1d22'; g.fillRect(1000, 1000, 24, 24);
+  g.fillStyle = '#43464c'; g.fillRect(640, 962, 128, 38);
+  g.fillStyle = '#2d2f35'; for (let x = 640; x < 768; x += 16) g.fillRect(x, 962, 3, 38); g.fillRect(640, 972, 128, 3); g.fillRect(640, 988, 128, 3);
+  g.fillStyle = '#565a61'; for (let x = 643; x < 768; x += 16) g.fillRect(x, 962, 1, 38);
   return c;
 }
 
@@ -142,6 +146,43 @@ class Merge {
   }
 }
 
+/** What a sign hangs on: the walls and the roof of the model that was put on a lot, for lines cast at it. A model fitted to a
+ *  narrow plot is lower and slimmer than the plot says, and signs hung on the plot's box floated over the street. */
+class Fit {
+  constructor(o) {
+    this.o = o; this.tris = null;
+    const all = o.b._glbSlots; if (!all || !all.length) return;
+    const own = all.filter((s) => !s.im.isKit), far = own.filter((s) => s.im.userData.lodFar), use = far.length ? far : own, m = new THREE.Matrix4(), v = new THREE.Vector3(), T = [];
+    for (const s of use) {
+      s.im.getMatrixAt(s.idx, m);
+      const P = s.im.geometry.attributes.position, ix = s.im.geometry.index, n = ix ? ix.count : P.count;
+      for (let i = 0; i < n; i++) { v.fromBufferAttribute(P, ix ? ix.getX(i) : i).applyMatrix4(m); T.push(v.x, v.y, v.z); }
+    }
+    this.tris = T;
+  }
+  /** How far along the line from p in the direction d (unit) it meets the model first, or -1. */
+  cast(px, py, pz, dx, dy, dz, far) {
+    const T = this.tris; let best = far, hit = -1;
+    for (let i = 0; i < T.length; i += 9) {
+      const ax = T[i], ay = T[i + 1], az = T[i + 2], e1x = T[i + 3] - ax, e1y = T[i + 4] - ay, e1z = T[i + 5] - az, e2x = T[i + 6] - ax, e2y = T[i + 7] - ay, e2z = T[i + 8] - az;
+      const hx = dy * e2z - dz * e2y, hy = dz * e2x - dx * e2z, hz = dx * e2y - dy * e2x, a = e1x * hx + e1y * hy + e1z * hz;
+      if (a > -1e-9 && a < 1e-9) continue;
+      const f = 1 / a, sx = px - ax, sy = py - ay, sz = pz - az, u = f * (sx * hx + sy * hy + sz * hz); if (u < 0 || u > 1) continue;
+      const qx = sy * e1z - sz * e1y, qy = sz * e1x - sx * e1z, qz = sx * e1y - sy * e1x, w = f * (dx * qx + dy * qy + dz * qz); if (w < 0 || u + w > 1) continue;
+      const t = f * (e2x * qx + e2y * qy + e2z * qz); if (t > 0 && t < best) { best = t; hit = t; }
+    }
+    return hit;
+  }
+  /** How far out from the lot's middle the wall of face f stands, `along` it at height y; NaN: there is none. */
+  wall(f, along, y) {
+    if (!this.tris) return y < this.o.h ? f.half : NaN;
+    const out = f.half + 3, t = this.cast(this.o.x + f.n[0] * out + f.t[0] * along, y, this.o.z + f.n[1] * out + f.t[1] * along, -f.n[0], 0, -f.n[1], f.half + 3);
+    return t < 0 ? NaN : out - t;
+  }
+  /** The height of the roof over (x, z), NaN beside the model. */
+  roof(x, z) { if (!this.tris) return this.o.h; const t = this.cast(x, 200, z, 0, -1, 0, 200); return t < 0 ? NaN : 200 - t; }
+}
+
 // lots: [{ b (Building), x, z, w, d, rotY, h, style, zone, id }]; onRoad(x, z, pad), onMajor(x, z, pad);
 // spans: the utility-pole wire spans [{ a: [x, z], b: [x, z], across: [ux, uz] }]
 export function buildTokyoSigns(scene, { lots, onRoad, onMajor, spans = [], lite = false, world = null, stats = {} }) {
@@ -171,7 +212,7 @@ export function buildTokyoSigns(scene, { lots, onRoad, onMajor, spans = [], lite
     return all.filter((f) => f.road && f.len >= 1.6);
   };
   const sel = lots.filter((o) => ZONES.has(o.zone) && o.b && o.h >= 2.2);
-  for (const o of sel) o.faces = faces(o);
+  for (const o of sel) { o.faces = faces(o); o.fit = new Fit(o); if (o.fit.tris) o.h = Math.min(o.h, o.b.h); }
 
   // ---- big screens: tall corner blocks over the main crossings, spaced out ----
   const screens = [];
@@ -186,7 +227,10 @@ export function buildTokyoSigns(scene, { lots, onRoad, onMajor, spans = [], lite
       const W = Math.min(f.len * 0.72, 7.5);
       if (W < 2.4) continue;
       const H = W * 0.5, yc = Math.max(3 + H / 2, Math.min(o.h * 0.62, o.h - H / 2 - 0.6));
-      screens.push({ o, f, W, H, yc });
+      // (flat wall behind all of it, or another building has it)
+      const at = [-0.45, 0, 0.45].flatMap((u) => [-0.42, 0.42].map((v) => o.fit.wall(f, u * W, yc + v * H))), out = Math.max(...at);
+      if (!(out - Math.min(...at) < 1.2)) continue;
+      screens.push({ o, f, W, H, yc, out });
       o.hasScreen = true;
     }
   }
@@ -210,28 +254,33 @@ export function buildTokyoSigns(scene, { lots, onRoad, onMajor, spans = [], lite
         const top = Math.min(o.h * (isSmall ? 0.92 : 0.6), y0 + (isSmall ? 3 + R() * 6 : 2 + R() * 4));
         if (top - y0 < 1.2) continue;
         const along = k * Math.max(0, f.len - 0.9);
-        const base = [c[0] + f.t[0] * along, c[1] + f.t[1] * along];
-        const ce = [base[0] + f.n[0] * (0.05 + p / 2), (y0 + top) / 2, base[1] + f.n[1] * (0.05 + p / 2)];
+        // (on the wall that is there, over all of its length: a shorter sign on a lower house, none beside a slimmer one)
+        const foot = o.fit.wall(f, along, y0 + 0.15); let tip = top;
+        while (tip - y0 >= 1.2 && !(Math.abs(o.fit.wall(f, along, tip - 0.15) - foot) < 0.3)) tip -= 0.45;
+        if (!(foot > 0) || tip - y0 < 1.2) continue;
+        const base = [o.x + f.n[0] * (foot + 0.02) + f.t[0] * along, o.z + f.n[1] * (foot + 0.02) + f.t[1] * along];
+        const ce = [base[0] + f.n[0] * (0.05 + p / 2), (y0 + tip) / 2, base[1] + f.n[1] * (0.05 + p / 2)];
         // the texture run: one strip, as many pixels down it as the sign's height needs (no stretching)
-        const s = Math.floor(R() * STRIPS), need = Math.min(A - 8, ((top - y0) / p) * (STRIP_W - 8));
+        const s = Math.floor(R() * STRIPS), need = Math.min(A - 8, ((tip - y0) / p) * (STRIP_W - 8));
         const py = 4 + Math.floor(R() * (A - 8 - need));
         const uv = [(s * STRIP_W + 4) / A, 1 - (py + need) / A, (s * STRIP_W + STRIP_W - 4) / A, 1 - py / A];
         // (box axes: x = out from the wall, z = along the wall: its two big faces carry the strip, read from each side)
         const ax = [f.n[0], 0, f.n[1]], nz = [f.t[0], 0, f.t[1]];
-        M.box(ce, ax, p / 2, (top - y0) / 2, nz, 0.035, { pz: uv, nz: uv });
+        M.box(ce, ax, p / 2, (tip - y0) / 2, nz, 0.035, { pz: uv, nz: uv });
         n.blade++;
       }
       // A lit band over the shopfront (the ground-floor fascia) on the small blocks
       if (isSmall && R() < 0.55) {
         const W = Math.min(f.len * 0.8, 3.2), Hh = W / 4 * 0.55;
         const uv = boardUV(Math.floor(R() * BOARDS));
-        const ce = [c[0] + f.n[0] * 0.06, 0.82, c[1] + f.n[1] * 0.06];
-        M.box(ce, [f.t[0], 0, f.t[1]], W / 2, Hh / 2, [f.n[0], 0, f.n[1]], 0.05, { pz: uv });
+        const at = [-0.45, 0, 0.45].map((u) => o.fit.wall(f, u * W, 0.82)), out = Math.max(...at) + 0.1;
+        const ce = [o.x + f.n[0] * out, 0.82, o.z + f.n[1] * out];
+        if (out - 0.1 - Math.min(...at) < 0.5) M.box(ce, [f.t[0], 0, f.t[1]], W / 2, Hh / 2, [f.n[0], 0, f.n[1]], 0.05, { pz: uv });
       }
     }
     // Rooftop billboard on the street side (zakkyo and the mid-rises, up to ~60 m)
     const f0 = o.faces.slice().sort((a, b) => (b.major - a.major) || (b.len - a.len))[0];
-    if (f0 && !o.hasScreen && n.board < caps.board && (isSmall || isMid) && o.h <= 12 && R() < (isSmall ? 0.55 : 0.35)) {
+    if (f0 && !o.hasScreen && n.board < caps.board && (isSmall || isMid) && o.h <= 12 && R() < (isSmall ? 0.85 : 0.6)) {
       const W = Math.min(f0.len * 0.75, 5.5);
       if (W >= 1.6) {
         const tall = R() < 0.35, Hh = tall ? W / 2 : W / 4;
@@ -239,22 +288,29 @@ export function buildTokyoSigns(scene, { lots, onRoad, onMajor, spans = [], lite
         const uv = boardUV(r, tall ? 2 : 1);
         const inset = Math.min(0.5, (o.faces.length ? f0.half : 1) * 0.3);
         const along = (R() - 0.5) * Math.max(0, f0.len - W - 0.4);
-        const bx = o.x + f0.n[0] * (f0.half - inset) + f0.t[0] * along, bz = o.z + f0.n[1] * (f0.half - inset) + f0.t[1] * along;
-        const leg = 0.35 + R() * 0.3, y0 = o.h + leg;
-        const tA = [f0.t[0], 0, f0.t[1]], nA = [f0.n[0], 0, f0.n[1]];
-        M.box([bx, y0 + Hh / 2, bz], tA, W / 2, Hh / 2, nA, 0.06, { pz: uv });
-        // steel legs and a back strut
-        for (const s of [-0.38, 0.38]) {
-          M.box([bx + f0.t[0] * W * s - f0.n[0] * 0.12, o.h + (leg + Hh * 0.6) / 2, bz + f0.t[1] * W * s - f0.n[1] * 0.12], tA, 0.05, (leg + Hh * 0.6) / 2, nA, 0.05, {});
+        const front = o.fit.wall(f0, along, o.h * 0.7), out = (front > 0 ? front : f0.half) - inset;
+        const bx = o.x + f0.n[0] * out + f0.t[0] * along, bz = o.z + f0.n[1] * out + f0.t[1] * along;
+        // (its legs on the roof that is there; a house that has none under it goes without)
+        const feet = [-0.38, 0.38].map((s) => o.fit.roof(bx + f0.t[0] * W * s - f0.n[0] * 0.12, bz + f0.t[1] * W * s - f0.n[1] * 0.12)), under = o.fit.roof(bx, bz);
+        if (Math.max(...feet, under) - Math.min(...feet, under) < 1.6 && Math.min(...feet) > 1.4) {
+          const leg = 0.35 + R() * 0.3, y0 = Math.max(...feet, under) + leg;
+          const tA = [f0.t[0], 0, f0.t[1]], nA = [f0.n[0], 0, f0.n[1]];
+          // (its back: another tenant's board, or bare steel. It was black, a hole in the sky from the next street)
+          M.box([bx, y0 + Hh / 2, bz], tA, W / 2, Hh / 2, nA, 0.06, { pz: uv, nz: R() < 0.45 ? boardUV(Math.floor(R() * BOARDS)) : BACK });
+          // steel legs and a back strut
+          for (const s of [-0.38, 0.38]) {
+            const y1 = feet[s < 0 ? 0 : 1], tall = y0 - y1 + Hh * 0.6;
+            M.box([bx + f0.t[0] * W * s - f0.n[0] * 0.12, y1 + tall / 2, bz + f0.t[1] * W * s - f0.n[1] * 0.12], tA, 0.05, tall / 2, nA, 0.05, {});
+          }
+          n.board++;
         }
-        n.board++;
       }
     }
     // The screen's frame
     const sc = screens.find((s) => s.o === o);
     if (sc) {
-      const { f, W, H, yc } = sc;
-      const c = [o.x + f.n[0] * (f.half + 0.12), yc, o.z + f.n[1] * (f.half + 0.12)];
+      const { f, W, H, yc, out } = sc;
+      const c = [o.x + f.n[0] * (out + 0.12), yc, o.z + f.n[1] * (out + 0.12)];
       M.box(c, [f.t[0], 0, f.t[1]], W / 2 + 0.12, H / 2 + 0.12, [f.n[0], 0, f.n[1]], 0.1, {});
     }
     M.end();
@@ -271,10 +327,10 @@ export function buildTokyoSigns(scene, { lots, onRoad, onMajor, spans = [], lite
     tex.colorSpace = THREE.SRGBColorSpace;
     const mat = new THREE.MeshBasicMaterial({ map: tex, color: 0xf2f2f2, fog: true });
     screens.forEach((s, i) => {
-      const { o, f, W, H, yc } = s, col = i % 2, row = Math.floor(i / 2) % 4;
+      const { o, f, W, H, yc, out } = s, col = i % 2, row = Math.floor(i / 2) % 4;
       const uv = [(col * 256 + 2) / 512, 1 - (row * 128 + 126) / 512, (col * 256 + 254) / 512, 1 - (row * 128 + 2) / 512];
       SM.begin(o.b);
-      SM.quad([o.x + f.n[0] * (f.half + 0.23), yc, o.z + f.n[1] * (f.half + 0.23)], [f.n[0], 0, f.n[1]], [f.n[1], 0, -f.n[0]], W / 2, [0, 1, 0], H / 2, uv);
+      SM.quad([o.x + f.n[0] * (out + 0.23), yc, o.z + f.n[1] * (out + 0.23)], [f.n[0], 0, f.n[1]], [f.n[1], 0, -f.n[0]], W / 2, [0, 1, 0], H / 2, uv);
       SM.end();
     });
     screenMesh = SM.mesh(mat);

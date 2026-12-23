@@ -127,7 +127,6 @@ View title route →|Ver ruta al título →|Voir le parcours →|王座への�
 Return to match|Volver al combate|Retour au combat|試合に戻る|返回比赛
 Back to contenders|Volver a aspirantes|Retour aux challengers|挑戦者選択に戻る|返回挑战者选择
 Retry|Reintentar|Réessayer|再挑戦|重试
-Replay|Volver a jugar|Rejouer|再プレイ|重玩
 Start mission|Empezar misión|Lancer la mission|ミッション開始|开始任务
 Retry mission|Reintentar misión|Réessayer la mission|ミッション再挑戦|重试任务
 Replay mission|Repetir misión|Rejouer la mission|ミッション再プレイ|重玩任务
@@ -339,6 +338,10 @@ Kaiju carnage|Masacre kaiju|Carnage de kaiju|怪獣大虐殺|怪兽屠杀
 The city survives|La ciudad sobrevive|La ville survit|都市は生き延びた|城市幸存
 Graphics crashed|Fallo de gráficos|Plantage graphique|グラフィックのクラッシュ|图形崩溃
 Could not load the game|No se pudo cargar el juego|Impossible de charger le jeu|ゲームを読み込めませんでした|无法加载游戏
+KEY FWD|ADEL.|AVANT|前進|前进
+KEY BACK|ATRÁS|ARRIÈRE|後退|后退
+KEY LEFT|IZQ.|GAUCHE|左|左
+KEY RIGHT|DER.|DROITE|右|右
 Press again to reload|Pulsa otra vez para recargar|Appuyez encore pour recharger|もう一度押すと再読み込み|再按一次重新加载
 `;
 export default rows;

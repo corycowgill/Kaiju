@@ -124,7 +124,7 @@ test('formations: a column is a file, a wedge and a wing a V behind their leader
 test('placement: formations face the kaiju from their bearing, slide onto open ground, and stay in the city', () => {
   const open = { kx: 10, kz: -20, axis: 0, ok: () => true, free: () => true };
   const col = placeGroup({ kind: 'tank', n: 5, form: 'column', bearing: 0, range: 150 }, open);
-  assert.ok(col.every((s, i) => s.placed && Math.abs(s.x - (10 + 150 + i * 13)) < 1e-9 && Math.abs(s.z + 20) < 1e-9), 'a column stands in file, straight out along the axis');
+  assert.ok(col.every((s, i) => s.placed && Math.abs(s.x - (10 + 150 + i * 7.5)) < 1e-9 && Math.abs(s.z + 20) < 1e-9), 'a column stands in file, straight out along the axis');
   const flank = placeGroup({ kind: 'tank', n: 3, form: 'line', bearing: Math.PI / 2, range: 100 }, open);
   assert.ok(flank.every((s) => Math.abs(s.z - 80) < 1e-9), 'a group on the left bearing stands a quarter turn round');
   // A street 14 u wide along x at z = 18, buildings everywhere else: the column finds it

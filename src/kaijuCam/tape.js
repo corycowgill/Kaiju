@@ -25,6 +25,7 @@
 import * as THREE from 'three';
 
 const OP_NODE = 1, OP_ADD = 2, OP_REM = 3, OP_ARR = 4, OP_VEC = 5;
+const PIECE_MAPS = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap'], PIECE_NUMS = ['opacity', 'emissiveIntensity', 'roughness', 'metalness', 'envMapIntensity', 'aoMapIntensity'];
 const NODE_LEN = 18;               // the comparison: position, rotation, scale (or a matrix 16), visible, instance count
 const NODE_PAY = 12;               // what is kept: position 3, rotation 4, scale 3, visible, instance count
 const FAR2 = 260 * 260;            // a top-level node further than this from the kaiju is sampled a quarter as often
@@ -176,6 +177,9 @@ export function createTape(opts = {}) {
     if (!m || looks.has(m)) return;
     // the numbers a material animates: opacity, colours, emissive, and its numeric uniforms
     const U = m.uniforms ? Object.entries(m.uniforms).filter(([, u]) => u && _numLen(u.value) > 0) : [];
+    // (a broken building's pieces: their materials go round from one building to the next (city.js _stMat), pictures and
+    // all. Not told of it, a replay hung the later building's walls on the one that fell first: shop fronts up a tower)
+    if (m.userData?.stDepth) { regPieceMaterial(m); return; }
     let size = 9; for (const [, u] of U) size += _numLen(u.value);
     const id = regVec(size, (out) => {
       out[0] = m.opacity; out[1] = m.visible ? 1 : 0;
@@ -191,6 +195,23 @@ export function createTape(opts = {}) {
     });
     looks.set(m, id);
     if (m.uniforms) for (const u of Object.values(m.uniforms)) if (u.value?.isDataTexture) regTexture(u.value);
+  }
+  function regPieceMaterial(m) {
+    const T = PIECE_MAPS.length, N = PIECE_NUMS.length;
+    const id = regVec(T + N + 9, (out) => {
+      for (let i = 0; i < T; i++) out[i] = ref(m[PIECE_MAPS[i]] || null);
+      for (let i = 0; i < N; i++) out[T + i] = m[PIECE_NUMS[i]] ?? 0;
+      const k = T + N, c = m.color, e = m.emissive, n = m.normalScale;
+      out[k] = m.visible ? 1 : 0; out[k + 1] = c ? c.r : 0; out[k + 2] = c ? c.g : 0; out[k + 3] = c ? c.b : 0;
+      out[k + 4] = e ? e.r : 0; out[k + 5] = e ? e.g : 0; out[k + 6] = e ? e.b : 0; out[k + 7] = n ? n.x : 0; out[k + 8] = n ? n.y : 0;
+    }, (v) => {
+      for (let i = 0; i < T; i++) { const t = refs[v[i]] || null; if (t && m[PIECE_MAPS[i]]) m[PIECE_MAPS[i]] = t; } // (which maps it has never changes: city.js _pieceKey)
+      for (let i = 0; i < N; i++) if (m[PIECE_NUMS[i]] !== undefined) m[PIECE_NUMS[i]] = v[T + i];
+      const k = T + N;
+      m.visible = v[k] > 0.5; m.color?.setRGB(v[k + 1], v[k + 2], v[k + 3]); m.emissive?.setRGB(v[k + 4], v[k + 5], v[k + 6]); m.normalScale?.set(v[k + 7], v[k + 8]);
+    });
+    vecs[id].refs = T;
+    looks.set(m, id);
   }
   function regCarve(U) {
     if (looks.has(U)) return;

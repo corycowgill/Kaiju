@@ -1166,6 +1166,18 @@ test('memorials that are never called out are real places in the cities, and the
   assert.equal(isQuietPlace(null),false);
 });
 
+test('banners show clean place names: no map codes, garages, second names or schools',async()=>{
+  const {placeTitle}=await import('../src/placeNames.js');
+  for(const [raw,shown] of [['Willis Tower (233 S Wacker)','Willis Tower'],['UPS M43NY 1009',''],['1320',''],['Pier 39 Garage',''],['Building Q',''],['P.S. 267 - East Side Elementary School',''],['Perlmutter Cancer Center',''],
+    ['One57','One57'],['Tower 49','Tower 49'],['1000M','1000M'],['Midtown21','Midtown21'],['520 5th Avenue','520 5th Avenue'],['Michigan Avenue (DuSable) Bridge','Michigan Avenue Bridge'],['Union Manor;Union Arms','Union Manor'],
+    ['The Blackstone, Autograph Collection','The Blackstone'],['Library of Congress, James Madison Building','James Madison Building'],['Optimizely, Inc.',''],['53W53 (MoMA Tower)','MoMA Tower'],['30 Hudson Yards (Edge)','30 Hudson Yards'],['400 Virgnia Ave SW','400 Virginia Ave SW'],['News Corp. Building','News Corp. Building'],
+    ['Saint James Church',''],['Temple Emanu-El',''],['Metropolitan Correctional Center',''],['Ronald McDonald House',''],['Central Union Mission',''],['555 Mission Street','555 Mission Street'],["St. Patrick's Cathedral","St. Patrick's Cathedral"],['',''],[null,'']])assert.equal(placeTitle(raw),shown,String(raw));
+  assert.equal(placeTitle('歌舞伎座'),'');assert.equal(placeTitle('歌舞伎座',{foreign:true}),'歌舞伎座');
+  // the curated landmarks (not the raw map's) all keep a name, but for the schools, hospitals and houses of worship among them
+  const fs=await import('node:fs');
+  for(const city of ['chicago','dc','nyc','sf','seattle','tokyo'])for(const l of JSON.parse(fs.readFileSync(new URL(`../assets/levels/${city}_layout.json`,import.meta.url))).landmarks)if(l.tier&&!/holocaust|synagogue|hospital|church|shrine|jewish|old st\. mary/i.test(l.name))assert.ok(placeTitle(l.name),`${city}: ${l.name} lost its name`);
+});
+
 test('a building stands more plain blows the taller it is, and working on one pays more each time',async()=>{
   const {blowsFor,createBashes}=await import('../src/buildingBash.js');
   let last=0;for(const h of [2.5,6,10,20,45,66,90]){const n=blowsFor(h);assert.ok(n>last,`${h} u: ${n}`);last=n;}

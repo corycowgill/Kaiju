@@ -1,3 +1,5 @@
+import { isQuietPlace } from './quietPlaces.js';
+
 export const CHALLENGE_SAVE_KEY = 'kaiju_city_challenges_v1';
 export const CHALLENGE_CITIES = Object.freeze(['chicago', 'dc', 'nyc', 'seattle', 'sf', 'tokyo']);
 export const CHALLENGE_NAMES = Object.freeze({ chicago: 'Chicago', dc: 'Washington DC', nyc: 'New York City', seattle: 'Seattle', sf: 'San Francisco', tokyo: 'Tokyo' });
@@ -8,16 +10,21 @@ const types = {
   precision: ['Precision Rampage', 'Destroy the gold-marked landmark while keeping all three green-marked buildings standing. The landmark has weakened foundations.'],
   trial: ['Power Trial', 'Destroy every gold-marked target using only melee and the listed power. Marked targets have weakened foundations.'],
 };
+// Seconds for gold and silver, and what each further city adds. Gold is about twice what a script that walks straight from
+// target to target needs (demolition 25-36 s, trial 26-61, siege 31-71, precision 5-15). They were 80 to 185 s: every win was gold.
+const PACE = { demolition: [50, 4, 85, 7], trial: [50, 10, 85, 15], siege: [70, 12, 120, 20], precision: [20, 2, 40, 5] };
 export const CHALLENGES = Object.freeze(CHALLENGE_CITIES.flatMap((city, rank) => CHALLENGE_TYPES.map((kind) => Object.freeze({
   id: `${city}-${kind}`, city, rank, kind, name: types[kind][0], description: types[kind][1],
   goal: kind === 'precision' ? 1 : kind === 'siege' ? 3 : (kind === 'trial' ? 5 : 6) + rank,
   limit: (kind === 'siege' ? 300 : kind === 'precision' ? 210 : 180) + rank * 10,
-  gold: (kind === 'siege' ? 160 : kind === 'precision' ? 85 : 80) + rank * 5,
-  silver: (kind === 'siege' ? 230 : kind === 'precision' ? 140 : 125) + rank * 7,
+  gold: PACE[kind][0] + rank * PACE[kind][1],
+  silver: PACE[kind][2] + rank * PACE[kind][3],
   allowed: kind === 'trial' ? Object.freeze(['melee', ['stomp', 'roar', 'charge', 'beam', 'stomp', 'charge'][rank]]) : null,
 }))));
 const byId = new Map(CHALLENGES.map((m) => [m.id, m]));
 const finite = (n) => typeof n === 'number' && Number.isFinite(n) && n >= 0;
+// The limits the first records were made under: a medal won by them stays won
+const firstMedal = (m, s) => (s <= (m.kind === 'siege' ? 160 : m.kind === 'precision' ? 85 : 80) + m.rank * 5 ? 3 : s <= (m.kind === 'siege' ? 230 : m.kind === 'precision' ? 140 : 125) + m.rank * 7 ? 2 : 1);
 export function challengeMedal(mission, seconds) {
   return !finite(seconds) || seconds >= mission.limit ? 0 : seconds <= mission.gold ? 3 : seconds <= mission.silver ? 2 : 1;
 }
@@ -36,7 +43,7 @@ export function createHavocChallenges({ storage, now = Date.now, onChange = () =
         if (Number.isSafeInteger(r.attempts) && r.attempts >= 0) clean.attempts = Math.min(1000000, r.attempts);
         // Recompute medal from the recorded time; malformed records cannot unlock a city.
         if (finite(r.bestTime) && challengeMedal(m, r.bestTime) > 0) {
-          clean.bestTime = r.bestTime; clean.medal = challengeMedal(m, r.bestTime);
+          clean.bestTime = r.bestTime; clean.medal = Math.max(challengeMedal(m, r.bestTime), Math.min(Number.isInteger(r.medal) ? r.medal : 0, firstMedal(m, r.bestTime)));
           clean.bestScore = finite(r.bestScore) ? Math.min(1e12, r.bestScore) : 0;
           clean.fighter = typeof r.fighter === 'string' ? r.fighter : '';
           clean.at = finite(r.at) ? r.at : 0;
@@ -79,7 +86,7 @@ export function createHavocChallenges({ storage, now = Date.now, onChange = () =
       const mission = byId.get(ticket.id), r = record(ticket.id), medal = result.won ? challengeMedal(mission, result.time) : 0;
       const personalBest = medal > 0 && (r.bestTime === null || result.time < r.bestTime);
       if (medal) {
-        if (personalBest) { r.bestTime = result.time; r.medal = medal; r.fighter = ticket.fighter; r.at = now(); }
+        if (personalBest) { r.bestTime = result.time; r.medal = Math.max(r.medal, medal); r.fighter = ticket.fighter; r.at = now(); }
         r.bestScore = Math.max(r.bestScore, Math.min(1e12, result.score));
       }
       save(); return { ...result, won: medal > 0, medal, personalBest, best: { ...r }, summary: api.summary() };
@@ -94,14 +101,26 @@ export function createHavocChallenges({ storage, now = Date.now, onChange = () =
 export function selectChallengeTargets(mission, buildings, spawn) {
   if (mission.kind === 'siege') return { targets: [], protected: [] };
   const distance = (b, p) => Math.hypot(b.x - p.x, b.z - p.z);
-  const eligible = buildings.filter((b) => !b.destroyed && !b.isBridge && !b.indestructible && finite(b.hp) && b.hp > 0 && b.h >= 8 && distance(b, spawn) >= 28);
+  const eligible = buildings.filter((b) => !b.destroyed && !b.isBridge && !b.isFence && !b.indestructible && !isQuietPlace(b) && finite(b.hp) && b.hp > 0 && b.h >= 8 && distance(b, spawn) >= 28);
   eligible.sort((a, b) => distance(a, spawn) - distance(b, spawn));
-  let targets = eligible.slice(0, mission.goal), protectedBuildings = [];
+  // The nearest ones, but a good walk apart, so that each is a stop of its own (closer together only where the city gives no other:
+  // they were simply the nearest, side by side, and one blow took them all)
+  let targets = [], protectedBuildings = [];
+  for (const apart of [60, 40, 25, 0]) {
+    targets = [];
+    for (const b of eligible) { if (targets.length === mission.goal) break; if (targets.every((t) => distance(b, t) >= apart)) targets.push(b); }
+    if (targets.length === mission.goal) break;
+  }
   if (mission.kind === 'precision') {
-    const landmark = eligible.find((b) => b.landmarkId);
+    const named = eligible.filter((b) => b.landmarkId), known = named.filter((b) => !/^(block|fill)_/.test(b.landmarkId)); // (a place with a name before a block that only has its own model)
+    const landmark = known.find((b) => distance(b, spawn) >= 90) || known[0] || named[0]; // (not the one the kaiju starts beside)
     if (!landmark) throw Error('No destructible landmark available');
     targets = [landmark];
-    protectedBuildings = eligible.filter((b) => b !== landmark).sort((a, b) => distance(a, landmark) - distance(b, landmark)).slice(0, 3);
+    // Its nearest neighbours, but none in the way: walking straight at the landmark trampled one of them
+    const dx = landmark.x - spawn.x, dz = landmark.z - spawn.z, len = Math.hypot(dx, dz) || 1;
+    const inTheWay = (b) => { const t = Math.max(0, Math.min(len, ((b.x - spawn.x) * dx + (b.z - spawn.z) * dz) / len)); return distance(b, { x: spawn.x + dx / len * t, z: spawn.z + dz / len * t }) < Math.hypot(b.w || 0, b.d || 0) / 2 + 14; };
+    const near = eligible.filter((b) => b !== landmark).sort((a, b) => distance(a, landmark) - distance(b, landmark));
+    protectedBuildings = [...near.filter((b) => !inTheWay(b)), ...near.filter(inTheWay)].slice(0, 3);
     if (protectedBuildings.length !== 3) throw Error('Not enough structures to protect');
   }
   if (targets.length !== mission.goal) throw Error('Not enough mission targets');

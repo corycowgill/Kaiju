@@ -13,14 +13,41 @@ import { LEVEL_KIT as LK } from './chicago.js';
 import { nycGround, nycFacade, tickNycMaterials, createNycTrees, nycWater } from './nycMaterials.js';
 import { configureChicagoWear } from './chicagoMaterials.js';
 import { isMobile } from '../quality.js';
+import { furnitureUPM } from '../scale.js';
+import { parkCars } from './parkedCars.js';
+import { crown } from './outskirts.js';
 import { assetURL } from '../assetCache.js';
 import { splashPool } from './chicago_harbor.js';
 import { bakeShoreField, makeWaterMaterial, waterUniforms, waterFX } from './chicago_water.js';
 import { buildArena, arenaNoTree, setArenaSite } from './chicago_arena.js';
 import { setLookLayerKey } from '../look.js';
 import { NYC_LOOK } from './nycLook.js';
-import { NYC_BASE, NYC_LANDMARK_GLBS, NYC_GENERIC_GLBS, NYC_PROP_GLBS, NYC_VEHICLE_GLBS, NYC_KIT_GLBS } from './nycManifest.js';
+import { NYC_BASE, NYC_LANDMARK_GLBS, NYC_GENERIC_GLBS, NYC_PROP_GLBS, NYC_VEHICLE_GLBS, NYC_KIT_GLBS, NYC_PIER_GLBS, NYC_PIER_LOTS } from './nycManifest.js';
 import { NYC_HEROES, NYC_HEROES_FAR } from './nyc_heroes.js';
+import { settleLots } from './lots.js';
+
+let _parkTones = null;
+/** A house of Central Park, w along x and d along z, h to its ridge: brick on a stone foot under a hipped slate roof. */
+function parkHouse(w, d, h, kind) {
+  const tone = (c) => { const m = new THREE.MeshBasicMaterial({ color: c }); m.userData.shared = true; return m; };
+  const T = _parkTones ||= { brick: tone(0x8a5140), stone: tone(0xb3a890), buff: tone(0xa38f72), slate: tone(0x545d60), copper: tone(0x5f8a78), glass: tone(0x25323b), white: tone(0xd6d2c6) };
+  const m = new LK.Massing(), wall = [T.brick, T.buff, T.stone][kind], trim = kind === 2 ? T.white : T.stone, H = h * 0.6;
+  m.box(wall, w, H, d); m.box(trim, w + 0.08, 0.12, d + 0.08); m.box(trim, w + 0.1, 0.07, d + 0.1, 0, H - 0.07);
+  for (const [len, across, turn] of [[w, d, 0], [d, w, 1]]) for (let i = 0, n = Math.max(1, Math.round(len / 0.85)); i < n; i++) for (const e of [-1, 1]) {
+    const u = -len / 2 + (i + 0.5) * len / n, v = e * (across / 2 + 0.01), door = !turn && i === n >> 1, y = door ? 0.12 : H * 0.36, tall = door ? H * 0.62 : H * 0.42, wide = Math.min(door ? 0.42 : 0.34, len / n * 0.6);
+    const put = (mat, a, b, y0, out) => m.box(mat, turn ? out : a, b, turn ? a : out, turn ? v : u, y0, turn ? u : v);
+    put(trim, wide + 0.12, tall + 0.1, y - 0.05, 0.05); put(T.glass, wide, tall, y, 0.08);
+  }
+  // the roof: four slopes to a ridge along the longer side, over the walls a little
+  const [L, W] = w >= d ? [w / 2 + 0.16, d / 2 + 0.16] : [d / 2 + 0.16, w / 2 + 0.16], r = Math.max(0, L - W), R = h - H;
+  const pos = [], idx = [], face = (...p) => { const v = pos.length / 3; for (const q of p) pos.push(...q); for (let i = 2; i < p.length; i++) idx.push(v, v + i - 1, v + i); };
+  face([-L, 0, W], [L, 0, W], [r, R, 0], [-r, R, 0]); face([L, 0, -W], [-L, 0, -W], [-r, R, 0], [r, R, 0]);
+  face([L, 0, W], [L, 0, -W], [r, R, 0]); face([-L, 0, -W], [-L, 0, W], [-r, R, 0]); face([-L, 0, -W], [L, 0, -W], [L, 0, W], [-L, 0, W]);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2)); g.setIndex(idx); g.computeVertexNormals();
+  m.add(kind === 2 ? T.copper : T.slate, g, 0, H, 0, w >= d ? 0 : Math.PI / 2);
+  if (w * d > 12) m.box(wall, 0.34, R + 0.25, 0.34, w >= d ? r * 0.6 : 0, H, w >= d ? 0 : r * 0.6);
+  return m.build();
+}
 
 // Real buildings from tools/chicago_buildings (KAIJU_CITY=nyc): one-off models at true size on their
 // own footprints, each replacing the layout's kit blocks it lists. Desktop only unless marked.
@@ -47,10 +74,17 @@ export async function loadNycLayout() {
   const raw = await r.json();
   if (_HEROES.length) {
     const gone = new Set(_HEROES.flatMap((h) => h.replaces));
+    raw.lots = raw.buildings; // (all of them: what the detail file says of a lot still holds where a model of its own stands on it)
     raw.buildings = raw.buildings.filter((o) => !gone.has(o.id));
     raw.landmarks = [...raw.landmarks, ..._HEROES.map((h) => ({ id: h.id, name: h.name, x: h.x, z: h.z, rot: 0, w: h.w, d: h.d, height: h.height, heightMetres: h.heightMetres, kind: 'building' }))];
   }
-  _layout = LK.normalizeLayout(raw);
+  // (the UN's low library, its outline bent round the Secretariat's foot: as a box it ran right through the tower, two
+  // supermarkets with their red fronts coming out on either side)
+  raw.buildings = raw.buildings.filter((o) => o.id !== 'b2724');
+  _layout = LK.normalizeLayout(raw, { freeway: 5, least: { side: 1.5, h: 1 } });
+  // (what stands in a landmark, or whole in another lot, is not built, and a lot a house wide gets a house: lots.js)
+  const oneOff = new Set(_HEROES.map((h) => h.id));
+  _layout.buildings = settleLots(_layout, { made: (lm) => !oneOff.has(lm.id), keep: (o) => o.podiumOf });
   const pt = (p) => (p ? { x: +p.x, z: +p.z, rot: p.rot !== undefined ? +p.rot : undefined } : null);
   // Layout extras (DC's): the ring site, VS spawns, the Lone Soldier start, wave entry points
   // (ring east / west: runway and west screens pulled in, u; gate: false drops the entrance gateway)
@@ -59,7 +93,7 @@ export async function loadNycLayout() {
   _layout.soldier = pt(raw.soldier);
   _layout.gridRotationDeg = raw.meta?.gridRotationDeg ?? 29;
   _layout.onPier = new Set((raw.buildings || []).filter((o) => o.onPier).map((o) => o.id));
-  _layout.rawBuildings = raw.buildings || []; // (the detail file's sign faces name layout rects)
+  _layout.rawBuildings = raw.lots || raw.buildings || []; // (the detail file's sign faces name layout rects)
   _layout.approaches = (raw.approaches || []).map((p) => (Array.isArray(p) ? [+p[0], +p[1]] : [+p.x, +p.z]));
   // Optional: the parks are scattered procedurally without it (meta.trees
   // false: no survey, no fetch and no 404)
@@ -139,6 +173,20 @@ function _pickGeneric(h, avoid, rnd = Math.random, style = null) {
   for (const g of list) { r -= share(g); if (r < 0) return g.url; }
   return list[list.length - 1]?.url || null;
 }
+/** What a lot h tall may be filled with: a hand of HAND pieces dealt for it by its own stream out of those of its height
+ *  and style, the ones next door (avoid) left out where there are others, and the ones of the other kind of street
+ *  (`on`: row houses stand on the side streets, shops and theatres on the avenues). A rare one (`share`) is thought of
+ *  for that share of the lots only: a city has few theatres, however well one would fill the lot. */
+const HAND = 7;
+function _dealt(h, style, avoid, rnd, frontage) {
+  const least = (list, from, n = 4) => (list.length >= n ? list : from);
+  let l = _sizedDefs(h, style);
+  l = least(l.filter((g) => !g.maxH || h <= g.maxH), l);
+  l = least(l.filter((g) => !g.on || !frontage || g.on === frontage), l);
+  l = least(l.filter((g) => !avoid.has(g.url)), l);
+  l = least(l.filter((g) => rnd() < (g.share ?? 1)), l, 2);
+  return l.map((g) => [g, rnd()]).sort((a, b) => a[1] - b[1]).slice(0, HAND).map(([g]) => g.url);
+}
 // The stone a fallen building's debris and rubble take (city.js tints a
 // level kit's chunks with it): a manifest entry's `stone` (0xRRGGBB) when
 // given, else by the model's name
@@ -191,6 +239,7 @@ export function nycBuildingGLBs() {
     ...NYC_LANDMARK_GLBS.filter((g) => g.ready).map((g) => NYC_BASE + g.file),
     ...Object.keys(NYC_KIT_GLBS).filter((id) => !(isMobile && NYC_KIT_GLBS[id].desktopOnly)).map(_kit).filter(Boolean),
     ..._kitDefs().map((g) => g.url),
+    ...Object.values(NYC_PIER_GLBS).map((g) => g.url),
   ])];
 }
 /** GLB urls with a <name>_lod1.glb twin on disk. */
@@ -198,6 +247,7 @@ export function nycLod1GLBs() {
   return [...NYC_LANDMARK_GLBS.filter((g) => g.ready && g.lod1 !== false).map((g) => NYC_BASE + g.file),
     ...Object.keys(NYC_KIT_GLBS).filter((id) => NYC_KIT_GLBS[id].lod1 !== false).map(_kit).filter(Boolean),
     ...NYC_GENERIC_GLBS.filter((g) => _ok(g) && g.lod1 !== false).map((g) => NYC_BASE + g.file),
+    ...Object.values(NYC_PIER_GLBS).map((g) => g.url),
     ...NYC_PROP_GLBS.filter((p) => p.ready && p.lod1 !== false).map((p) => NYC_BASE + p.file),
     ...NYC_VEHICLE_GLBS.filter((v) => v.ready && v.lod1 !== false).map((v) => v.url)];
 }
@@ -467,9 +517,9 @@ export function buildNyc(scene, world, opts, K) {
   K.setBuildingLite(lite);
   setLookLayerKey('nyc', NYC_LOOK.key, NYC_LOOK.az); // (nyc-design's light: nycLook.js)
   const smallCull = glb && lite ? { px: 3, maxH: 2, keep: /tree|lamp/i } : null;
-  // (instancing tiles twice DC's: Midtown's street furniture is ten kinds on every corner)
-  const instance = () => K.instanceStaticClones(scene, !glb ? Infinity : lite ? 480 : 300, lite ? 185 : 150, smallCull);
-  K.setBuildingTile(!glb || lite ? Infinity : 400);
+  // (instancing tiles four times DC's: Midtown's street furniture is ten kinds on every corner, and a draw each a tile)
+  const instance = () => K.instanceStaticClones(scene, !glb ? Infinity : lite ? 480 : 600, lite ? 185 : 150, smallCull);
+  K.setBuildingTile(!glb || lite ? Infinity : 400, 0, !glb || lite ? 0 : Infinity);
   const B = L.bounds;
   const S = L.scale || 0.2;
   const cxB = (B.minX + B.maxX) / 2, czB = (B.minZ + B.maxZ) / 2;
@@ -642,7 +692,8 @@ export function buildNyc(scene, world, opts, K) {
       }
     }
     if (shore[0].length) addBatch(LK.geom(...shore), M.seawall);
-    const field = bakeShoreField([...L.water, ...farWater.map((p) => ({ kind: 'lake', polygon: p.polygon, holes: p.holes }))], [], { x0: B.minX - 100, z0: B.minZ - 100, x1: B.maxX + 100, z1: B.maxZ + 100 });
+    // (the same rivers past the edge of the map: as a lake they turned another colour there, in a dead straight line)
+    const field = bakeShoreField([...L.water, ...farWater.map((p) => ({ kind: 'river', polygon: p.polygon, holes: p.holes }))], [], { x0: B.minX - 100, z0: B.minZ - 100, x1: B.maxX + 100, z1: B.maxZ + 100 });
     const waterMat = makeWaterMaterial(field);
     for (const wm of waterMeshes) wm.material = waterMat;
     const WU = waterUniforms(waterMat);
@@ -699,121 +750,32 @@ export function buildNyc(scene, world, opts, K) {
     if (run.length >= 2) netRoads.push({ width: r.width, points: run });
   }
   const net = K.buildRoadNet(netRoads, 0.3);
-  let roadMat = null;
+  // ---- the Queensboro Bridge's road: up its approach from Second Avenue and over the river on the model's lower deck ----
+  // (it lay on the river bed, and at the Manhattan end three lanes ran into the anchor pier's bare wall, eight units under the deck)
+  const qb = LMS.find((lm) => lm.id === 'queensboro_bridge'), qbRoad = roads.find((r) => r.id === 'road_qb');
+  let decks = null;
+  if (qb && qbRoad && _landmarkGLB(qb.id)) {
+    const c = Math.cos(qb.rotY), s = -Math.sin(qb.rotY), at = (m) => [qb.x + c * m * S, qb.z + s * m * S];
+    // the model's lower roadway: metres along it from its middle, metres up
+    const DECK = [[-267, 26.6], [-250, 30], [-200, 33.8], [-100, 37.3], [0, 40.6], [100, 41.4], [262, 37.1], [267, 36.9]];
+    const foot = qbRoad.points[3], top = at(-266), len = Math.hypot(top[0] - foot[0], top[1] - foot[1]), N = Math.round(len / 0.75), up = { pts: [], h: [], open: [], hw: 3.68, style: 'arcade', road: qbRoad };
+    const crossing = LK.roadIndex(roads.filter((r) => r !== qbRoad), 1.4, 0);
+    for (let i = 0; i <= N; i++) {
+      const t = i / N, x = foot[0] + (top[0] - foot[0]) * t, z = foot[1] + (top[1] - foot[1]) * t, h = DECK[0][1] * S;
+      const rise = t < 0.18 ? t * t / 0.36 : t > 0.86 ? 0.84 - (1 - t) ** 2 / 0.28 : t - 0.09; // (an eased foot and head, one slope between)
+      up.pts.push([x, z]); up.h.push(h * rise / 0.84); up.open.push(up.h[i] > 2 && crossing(x, z, 0)); // (First Avenue goes under it)
+    }
+    decks = new LK.Decks([up, { pts: DECK.map(([m]) => at(m)), h: DECK.map(([, y]) => y * S), open: DECK.map(() => true), hw: 3.6, drawn: true, road: qbRoad }], nycGround(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 'asphalt'),
+      { walk: [0.334, 0.329, 0.309], kerb: [0.19, 0.165, 0.13], stone: [0.2, 0.18, 0.137] });
+    decks.mark(net);
+  }
+  const onDeck = (x, z, pad = 0) => !!decks && !!decks.at(x, z, null, pad);
+  let roadMat = null, streets = null;
   {
     const asphalt = roadMat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 });
     nycGround(asphalt, 'asphalt');
-    const uvs = 1 / ASPHALT_TILE;
-    const nodeW = new Float32Array(net.nodes.length);
-    for (const e of net.edges) {
-      const w = e.laneOff * 4;
-      nodeW[e.a] = Math.max(nodeW[e.a], w); nodeW[e.b] = Math.max(nodeW[e.b], w);
-    }
-    const yel = [[], [], []], wht = [[], [], []], cross = [[], [], []];
-    for (const r of roads) addBatch(ribbon(r.points, -r.width / 2, r.width / 2, 0.05, uvs), asphalt);
-    const lw = 0.1, dash = 1.8, gap = 3.2, cb = 0.1;
-    for (const e of net.edges) {
-      const A = net.nodes[e.a], Bn = net.nodes[e.b];
-      const w = e.laneOff * 4;
-      const tA = A.edges.length >= 3 ? nodeW[e.a] / 2 + SIDEWALK_W : 0;
-      const tB = Bn.edges.length >= 3 ? nodeW[e.b] / 2 + SIDEWALK_W : 0;
-      const len = e.len - tA - tB;
-      if (len <= 0.5) continue;
-      const p0 = [A.x + e.dx * tA, A.z + e.dz * tA], p1 = [Bn.x - e.dx * tB, Bn.z - e.dz * tB];
-      for (const s of [-1, 1]) {
-        addBatch(ribbon([p0, p1], s > 0 ? w / 2 : -w / 2 - SIDEWALK_W, s > 0 ? w / 2 + SIDEWALK_W : -w / 2, 0.09, 1 / SW_TILE), swMat);
-        addBatch(ribbon([p0, p1], s > 0 ? w / 2 - cb : -w / 2 - cb, s > 0 ? w / 2 + cb : -w / 2 + cb, 0.1), M.curb);
-      }
-      const cx = (p0[0] + p1[0]) / 2, cz = (p0[1] + p1[1]) / 2;
-      if (w >= MAJOR_W) {
-        for (const o of [-lw * 1.4, lw * 1.4]) quadAlong(yel[0], yel[1], yel[2], cx - e.dz * o, cz + e.dx * o, e.dx, e.dz, len, lw, 0.07);
-        for (const o of [-w / 4, w / 4]) {
-          for (let t = 1; t + dash < len; t += dash + gap + 1) {
-            const px = p0[0] + e.dx * (t + dash / 2) - e.dz * o, pz = p0[1] + e.dz * (t + dash / 2) + e.dx * o;
-            quadAlong(wht[0], wht[1], wht[2], px, pz, e.dx, e.dz, dash, lw * 0.85, 0.07);
-          }
-        }
-      } else if (w >= 4.5) {
-        for (let t = 0.5; t + dash < len; t += dash + gap) {
-          quadAlong(yel[0], yel[1], yel[2], p0[0] + e.dx * (t + dash / 2), p0[1] + e.dz * (t + dash / 2), e.dx, e.dz, dash, lw * 1.1, 0.07);
-        }
-      }
-      for (const [node, sgn, t] of [[A, 1, tA], [Bn, -1, tB]]) {
-        if (node.edges.length < 3) continue;
-        const d0 = t - SIDEWALK_W / 2 - 0.3;
-        const ccx = node.x + e.dx * d0 * sgn, ccz = node.z + e.dz * d0 * sgn;
-        const pitch = 0.5, inset = 0.25;
-        const bars = Math.max(3, Math.floor((w - 2 * inset) / pitch));
-        for (let k = 0; k < bars; k++) {
-          const o = -w / 2 + inset + (k + 0.5) * (w - 2 * inset) / bars;
-          quadAlong(cross[0], cross[1], cross[2], ccx - e.dz * o, ccz + e.dx * o, e.dx, e.dz, 1.3, pitch / 2, 0.075);
-        }
-      }
-    }
-    // Minor streets (not in the car graph): their own sidewalks, curbs and centre line
-    {
-      const onAnyRoad = LK.roadIndex(roads, 0, 0);
-      for (const r of roads) {
-        if (r.kind !== 'minor') continue;
-        const w = r.width, pts = [r.points[0]];
-        for (let i = 1; i < r.points.length; i++) {
-          const a = r.points[i - 1], b = r.points[i], k = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2));
-          for (let j = 1; j <= k; j++) pts.push([a[0] + (b[0] - a[0]) * j / k, a[1] + (b[1] - a[1]) * j / k]);
-        }
-        const keep = [[], []];
-        for (let i = 0; i + 1 < pts.length; i++) {
-          const a = pts[i], b = pts[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-          const dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l, mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
-          const o = w / 2 + SIDEWALK_W / 2;
-          keep[0].push(!onAnyRoad(mx + dz * o, mz - dx * o, 0));
-          keep[1].push(!onAnyRoad(mx - dz * o, mz + dx * o, 0));
-        }
-        keep.forEach((side, si) => {
-          const s = si ? 1 : -1;
-          for (let i = 0; i < side.length;) {
-            if (!side[i]) { i++; continue; }
-            let j = i;
-            while (j < side.length && side[j]) j++;
-            const run = pts.slice(i, j + 1);
-            addBatch(ribbon(run, s > 0 ? w / 2 : -w / 2 - SIDEWALK_W, s > 0 ? w / 2 + SIDEWALK_W : -w / 2, 0.09, 1 / SW_TILE), swMat);
-            addBatch(ribbon(run, s > 0 ? w / 2 - cb : -w / 2 - cb, s > 0 ? w / 2 + cb : -w / 2 + cb, 0.1), M.curb);
-            i = j;
-          }
-        });
-        let t = 0.5;
-        for (let i = 0; i + 1 < pts.length; i++) {
-          const a = pts[i], b = pts[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-          if (keep[0][i] && keep[1][i]) {
-            const dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l;
-            for (; t + dash <= l; t += dash + gap) quadAlong(yel[0], yel[1], yel[2], a[0] + dx * (t + dash / 2), a[1] + dz * (t + dash / 2), dx, dz, dash, lw * 1.1, 0.07);
-          }
-          t = Math.max(0, t - l);
-        }
-      }
-    }
-    const jp = [[], [], []];
-    net.nodes.forEach((n, i) => {
-      if (n.edges.length < 3) return;
-      const e = net.edges[n.edges[0]];
-      quadAlong(jp[0], jp[1], jp[2], n.x, n.z, e.dx, e.dz, nodeW[i] + 0.6, nodeW[i] + 0.6, 0.06);
-    });
-    if (jp[0].length) {
-      const g = LK.geom(...jp);
-      const p = g.attributes.position, uv = g.attributes.uv;
-      for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) * uvs, p.getZ(i) * uvs);
-      addBatch(g, asphalt);
-    }
-    if (yel[0].length) addBatch(LK.geom(...yel), M.yellow, false);
-    if (wht[0].length) addBatch(LK.geom(...wht), M.whiteLine, false);
-    if (cross[0].length) {
-      const cw = new THREE.Mesh(LK.geom(...cross), new THREE.MeshStandardMaterial({
-        color: 0xd9d9d2, roughness: 0.85, map: K.wornPaintTex(), transparent: true, depthWrite: false,
-        polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
-      }));
-      cw.receiveShadow = true;
-      cw.matrixAutoUpdate = false; cw.updateMatrix();
-      scene.add(cw);
-    }
+    // (streets.js: pavements, kerbs, carriageways and paint, the same for every city)
+    streets = LK.layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, majorW: MAJOR_W, freeways: 'dressed', decks });
   }
   K.setCarNet(net);
   // (dressing counts for the smoke test's summary: world.levelStats)
@@ -830,8 +792,10 @@ export function buildNyc(scene, world, opts, K) {
   const onRing = (x, z) => !!ringPoly && pointInPoly(x, z, ringPoly);
   const onLandmark = (x, z) => lmBoxes.some(([lx, lz, hw, hd]) => Math.abs(x - lx) < hw && Math.abs(z - lz) < hd)
     || noTree.some((poly) => pointInPoly(x, z, poly));
-  for (const q of L.paths) for (const pts of clipVenue(q.points, 0)) addBatch(ribbon(pts, -Math.max(0.3, q.width / 2), Math.max(0.3, q.width / 2), 0.04), D.gravel);
-  const treeOK = (x, z, poly) => (!poly || pointInPoly(x, z, poly)) && !isWater(x, z) && !onRoad(x, z, 1.2) && !onLandmark(x, z);
+  const onFoot = LK.offFreeways(roads);
+  for (const q of L.paths) for (const way of onFoot(q.points)) for (const pts of clipVenue(way, 0)) addBatch(ribbon(pts, -Math.max(0.3, q.width / 2), Math.max(0.3, q.width / 2), 0.04), D.gravel);
+  const inBuilding = LK.lotIndex(L.buildings, 0.25); // (the survey's trees and the map's outlines do not agree everywhere: crowns came up through the roofs)
+  const treeOK = (x, z, poly) => (!poly || pointInPoly(x, z, poly)) && !isWater(x, z) && !onRoad(x, z, 1.2) && !onLandmark(x, z) && !inBuilding(x, z);
   let trees = 0;
   // The surveyed trees, in order until the cap: every elm (the Mall), Central
   // Park's woodland, the plane trees, then the street trees thinned evenly.
@@ -877,6 +841,7 @@ export function buildNyc(scene, world, opts, K) {
     addBatch(g, D.steelDark);
   }
   const cpPoly = L.parks.find((q) => /^central park$/i.test(q.name))?.polygon || null;
+  const layers = LK.parkLayers(L.parks);
   for (const p of L.parks) {
     if (p.surface === 'pier') continue;
     // (in Central Park: ballfields are grass, playgrounds and nameless paved bits park asphalt, not white plaza stone)
@@ -885,9 +850,9 @@ export function buildNyc(scene, world, opts, K) {
     const plaza = { parking: roadMat, gravel: D.gravel, paved: inCP ? D.gravel : plazaMat }[p.surface] || plazaMat;
     const uv = p.kind === 'plaza' && p.surface === 'parking' ? 1 / ASPHALT_TILE : p.surface === 'paved' ? 1 / SW_TILE : 1 / 14;
     const base = p.kind === 'plaza' ? plaza : p.kind === 'lawn' ? lawnMat : grassMat;
-    const lay = !p.fill ? 0 : p.kind === 'plaza' ? 3 : 2;
-    addBatch(polygonGeom(p.polygon, 0.03, uv), lay ? LK.decal(base, lay) : base);
-    for (const q of p.paths) addBatch(ribbon(q.points, -q.width / 2, q.width / 2, 0.04), D.gravel);
+    const lay = !p.fill ? (layers.get(p) || 0) * 2 : p.kind === 'plaza' ? 3 : 2;
+    addBatch(polygonGeom(p.polygon, 0.03 + lay * 0.0009, uv), lay ? LK.decal(base, lay) : base); // (a hair higher for each layer: at one height the paving of a plaza still broke through its lawn in bars)
+    for (const q of p.paths) for (const pts of onFoot(q.points)) addBatch(ribbon(pts, -q.width / 2, q.width / 2, 0.04), D.gravel);
     if (p.kind === 'plaza' || p.kind === 'beach' || L.trees) continue;
     let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
     for (const [x, z] of p.polygon) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
@@ -917,14 +882,49 @@ export function buildNyc(scene, world, opts, K) {
   const roofFor = (o, rnd) => {
     if (o.h < 3 || o.h > 60 || Math.min(o.w, o.d) < 3) return null;
     const out = [], spot = () => [(rnd() - 0.5) * 1.1, (rnd() - 0.5) * 1.1];
-    if (TANK && /tenement|prewar|whitebrick/.test(o.style || 'prewar') && rnd() < 0.62) {
-      out.push({ url: TANK, fx: spot()[0], fz: spot()[1], ry: rnd() * 6.28, s: S });
-      if (o.w * o.d > 32 && rnd() < 0.5) out.push({ url: TANK, fx: spot()[0], fz: spot()[1], ry: rnd() * 6.28, s: S });
+    const low = o.h < 7; // (some of the street kit's have a tank of their own)
+    if (TANK && /tenement|prewar|whitebrick/.test(o.style || 'prewar') && rnd() < (low ? 0.3 : 0.62)) {
+      out.push({ url: TANK, fx: spot()[0], fz: spot()[1], ry: rnd() * 6.28, s: low ? S * 0.75 : S });
+      if (!low && o.w * o.d > 32 && rnd() < 0.5) out.push({ url: TANK, fx: spot()[0], fz: spot()[1], ry: rnd() * 6.28, s: S });
     }
     if (MECH && (/glass/.test(o.style || '') || rnd() < 0.25) && rnd() < 0.7) out.push({ url: MECH, fx: spot()[0] * 0.6, fz: spot()[1] * 0.6, ry: Math.round(rnd() * 4) * Math.PI / 2, s: S });
     return out.length ? out : null;
   };
+  const frontage = new Map((L.rawBuildings || []).map((b) => [b.id, b.frontage]));
+  // A piece on a pier (nycManifest NYC_PIER_LOTS): `length` out along the pier, whose landward end is the lot's own +X
+  const placePier = (o, [kind, x, z, length, width, h]) => {
+    const def = NYC_PIER_GLBS[kind], rot = (o.rotY || 0) + (def.along === 'z' ? Math.PI / 2 : 0);
+    const [w, d] = def.along === 'z' ? [width, length] : [length, width], c = Math.abs(Math.cos(rot)), s = Math.abs(Math.sin(rot));
+    const aw = w * c + d * s, ad = w * s + d * c;
+    if (inRingBox(x, z, aw / 2, ad / 2)) return;
+    const b = new K.Building(x, z, aw, ad, h, { skipWindows: true });
+    b.layoutId = o.id; b._skipBodyIM = true; b.onWater = true; b.debrisTint = 0xc4bfb2;
+    b.group.matrixAutoUpdate = false; b.group.updateMatrix();
+    scene.add(b.group); buildings.push(b); grid.add(b);
+    orient(b, w, d, rot);
+    K.queueGLB({ url: def.url, h, building: b, maxW: aw, maxD: ad, rotY: rot, stretch: def.stretch, lot: lotOf(w, d, rot) });
+  };
+  // Central Park's own houses (one draw with the bridge's decks), where the kit had city buildings for them: diners by the rink, row
+  // houses at the head of the Mall
+  const one = decks ? new LK.OneMesh(decks.material) : null, centralPark = L.parks.filter((p) => /^central park$/i.test(p.name || ''));
   const placeBlock = (o) => {
+    if (one && !o.cell && o.h < 2.4 && centralPark.some((p) => pointInPoly(o.x, o.z, p.polygon))) {
+      const b = new K.Building(o.x, o.z, o.w, o.d, o.h, { skipWindows: true });
+      b.layoutId = o.id; b._skipBodyIM = true; b.debrisTint = 0x8a5a48; b.pendingGLB = o.id + '_park_house (procedural)';
+      b.group.matrixAutoUpdate = false; b.group.updateMatrix();
+      scene.add(b.group); buildings.push(b); grid.add(b);
+      orient(b, o.w, o.d, o.rotY);
+      one.add(b, one.flatten(parkHouse(o.w, o.d, o.h, o.id.charCodeAt(o.id.length - 1) % 3)), o.x, o.z, o.rotY || 0);
+      return;
+    }
+    const onPier = glb && NYC_PIER_LOTS[o.id];
+    if (onPier) {
+      for (const p of onPier) {
+        if (p[0]) placePier(o, p);
+        else placeBlock({ ...o, id: o.id + '_head', x: p[1], z: p[2], w: p[3], d: p[4], h: p[5] });
+      }
+      return;
+    }
     const color = LK.facadeColor();
     const c = Math.abs(Math.cos(o.rotY || 0)), s = Math.abs(Math.sin(o.rotY || 0));
     const aw = o.w * c + o.d * s, ad = o.w * s + o.d * c;
@@ -978,17 +978,18 @@ export function buildNyc(scene, world, opts, K) {
     const cx = Math.floor(o.x / 24), cz = Math.floor(o.z / 24);
     const avoid = new Set();
     for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const u of picked.get((cx + i) + ':' + (cz + j)) || []) avoid.add(u);
-    const pick = _pickGeneric(o.h, avoid, rnd, o.style) || url;
+    const low = o.h < 18, hand = low ? _dealt(o.h, o.style, avoid, rnd, frontage.get(o.id)) : null;
+    const pick = (low ? hand[0] : _pickGeneric(o.h, avoid, rnd, o.style)) || url;
     const k = cx + ':' + cz;
     if (!picked.has(k)) picked.set(k, []);
     picked.get(k).push(pick);
-    const fill = o.h < 18;
+    const fill = low;
     // (read at the collapse: a fill row may have placed another kit piece than the pick)
     Object.defineProperty(b, 'debrisTint', { get() { return _stoneOf(this.glbUrl || pick); } });
     orient(b, o.w, o.d, o.rotY);
-    K.queueGLB({ url: pick, h: o.h, building: b, maxW: aw, maxD: ad, rotY: o.rotY || 0, pool: _sizedDefs(o.h, o.style).map((g) => g.url), stretch: 1.3, fill, lot: lotOf(o.w, o.d, o.rotY), roof: roofFor(o, rnd) });
+    K.queueGLB({ url: pick, h: o.h, building: b, maxW: aw, maxD: ad, rotY: o.rotY || 0, pool: hand || _sizedDefs(o.h, o.style).map((g) => g.url), stretch: 1.3, fill, vary: low, split: low ? 0.4 : 0, lot: lotOf(o.w, o.d, o.rotY), roof: roofFor(o, rnd) });
   };
-  for (const o of L.buildings) if (!(lite && o.phoneSkip)) placeBlock(o);
+  for (const o of L.buildings) if (!(lite && o.phoneSkip) && !(/^fill_/.test(o.id) && inRingBox(o.x, o.z, 12, 12))) placeBlock(o); // (what tools/infill_layout.mjs put on bare ground gives way to the Title Match's ring)
 
   // ---- landmarks ----
   for (const lm of LMS) {
@@ -1050,6 +1051,12 @@ export function buildNyc(scene, world, opts, K) {
     b.customMesh = mesh;
   }
 
+  if (decks) {
+    decks.paths[1].building = buildings.find((b) => b.landmarkId === 'queensboro_bridge');
+    decks.raise({ K, scene, buildings, grid, one, hp: 60, tint: 0x9a948c });
+    one.build(scene);
+  }
+
   // ---- Times Square: stacked LED screens and billboards on the faces round the bow-tie ----
   // (nyc_detail.json timesSquare.signs: a layout building and the faces of its
   // rect that look onto the square). One mesh per sign building, a child of
@@ -1087,22 +1094,55 @@ export function buildNyc(scene, world, opts, K) {
       const def = NYC_LANDMARK_GLBS.find((g) => g.ready && g.id === 'one_times_square');
       get(def ? NYC_BASE + def.file : '')?.traverse((o) => {
         if (o.isMesh && o.material?.name === 'nyc_ts_screens' && o.material.map) {
-          o.material.map = tsTex; if (o.material.emissiveMap) o.material.emissiveMap = tsTex;
+          // (lit from within, like the ones hung round it: they were as dark as the wall in the square's own shadow)
+          o.material.map = o.material.emissiveMap = tsTex; o.material.emissive.setScalar(0.62); o.material.emissiveIntensity = 1;
           o.material.needsUpdate = true;
         }
       });
     });
     led.userData.shared = true;
     const raw = new Map((L.rawBuildings || []).map((o) => [o.id, o]));
-    for (const sg of signs) {
-      const o = raw.get(sg.id);
-      if (!o) continue;
-      // the Buildings standing on that lot (a long low lot is several), or the landmark
-      const owners = buildings.filter((b) => !b.destroyed && (sg.landmark ? b.landmarkId === sg.landmark : b.layoutId === sg.id));
-      if (!owners.length) continue;
+    // (the lots a model of its own replaced: eleven of the eighteen, and the square had lost their screens)
+    const heroOf = new Map(_HEROES.flatMap((h) => h.replaces.map((id) => [id, h])));
+    // The model's own wall seen square on from a face of its lot (it is seldom where the lot's is, and steps back as it
+    // climbs): how far out it stands at each point of a grid of half units, u along the face from the lot's middle, y up
+    const wallMap = (tpl, hero, o, off, N, T, half, top) => {
+      const Q = 0.5, nu = Math.ceil(half * 2 / Q) + 1, ny = Math.ceil(top / Q) + 2, D = new Float32Array(nu * ny).fill(-99), v = [0, 1, 2].map(() => new THREE.Vector3()), q = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+      tpl.traverse((m) => {
+        if (!m.isMesh) return;
+        const p = m.geometry.attributes.position, ix = m.geometry.index, n = ix ? ix.count : p.count;
+        for (let i = 0; i < n; i += 3) {
+          for (let k = 0; k < 3; k++) {
+            v[k].fromBufferAttribute(p, ix ? ix.getX(i + k) : i + k).applyMatrix4(m.matrixWorld).multiplyScalar(S);
+            const x = v[k].x + hero.x - o.cx, z = v[k].z + hero.z - o.cz;
+            q[k][0] = (x * T[0] + z * T[1] + half) / Q; q[k][1] = v[k].y / Q; q[k][2] = x * N[0] + z * N[1] - off;
+          }
+          const [a, b, c] = q, den = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]);
+          if (Math.abs(den) < 1e-6) continue;
+          const u0 = Math.max(0, Math.ceil(Math.min(a[0], b[0], c[0]))), u1 = Math.min(nu - 1, Math.floor(Math.max(a[0], b[0], c[0]))), y0 = Math.max(0, Math.ceil(Math.min(a[1], b[1], c[1]))), y1 = Math.min(ny - 1, Math.floor(Math.max(a[1], b[1], c[1])));
+          for (let u = u0; u <= u1; u++) for (let y = y0; y <= y1; y++) {
+            const r = ((b[1] - c[1]) * (u - c[0]) + (c[0] - b[0]) * (y - c[1])) / den, t = ((c[1] - a[1]) * (u - c[0]) + (a[0] - c[0]) * (y - c[1])) / den;
+            if (r < 0 || t < 0 || r + t > 1) continue;
+            const d = r * a[2] + t * b[2] + (1 - r - t) * c[2];
+            if (d > D[u * ny + y]) D[u * ny + y] = d;
+          }
+        }
+      });
+      // how far out a cw x rh board hangs with its left end at a and its foot at y: null where the wall behind it is not one flat piece
+      return (a, cw, y, rh) => {
+        let lo = 99, hi = -99;
+        for (let u = Math.round((a + half) / Q); u <= Math.round((a + cw + half) / Q); u++) for (let h = Math.round(y / Q); h <= Math.round((y + rh) / Q); h++) {
+          const d = u < 0 || u >= nu || h >= ny ? -99 : D[u * ny + h];
+          if (d < lo) lo = d; if (d > hi) hi = d;
+          if (hi - lo > 0.4 || lo < -7) return null;
+        }
+        return hi + 0.1;
+      };
+    };
+    const hang = (sg, o, owners, hero, model) => {
       const r = +o.rot || 0, c = Math.cos(r), s = Math.sin(r), hw = o.w / 2, hd = o.d / 2;
       const top = Math.min(sg.signTopMetres * S, (o.height || 10) * 0.92), y0 = 1.2;
-      if (top < y0 + 1.5) continue;
+      if (top < y0 + 1.5) return;
       const parts = new Map(); // owner -> [pos, uv, col, idx]
       const rng = _seeded('ts:' + sg.id);
       for (const f of sg.faces) {
@@ -1111,25 +1151,41 @@ export function buildNyc(scene, world, opts, K) {
         const nl = ax ? [sg1, 0] : [0, sg1], tl = ax ? [0, 1] : [1, 0], half = (ax ? hd : hw) + 0.6; // (wraps 0.6u round the corners)
         const off = (ax ? hw : hd) + 0.14;
         const N = [nl[0] * c + nl[1] * s, -nl[0] * s + nl[1] * c], T = [tl[0] * c + tl[1] * s, -tl[0] * s + tl[1] * c];
+        const emit = (mid, y, cw, rh, out) => {
+          const px = o.cx + N[0] * (off + out) + T[0] * mid, pz = o.cz + N[1] * (off + out) + T[1] * mid;
+          let best = owners[0], bd = Infinity;
+          for (const b of owners) { const d = Math.hypot(b.x - px, b.z - pz); if (d < bd) { bd = d; best = b; } }
+          if (!parts.has(best)) parts.set(best, [[], [], [], []]);
+          const [pos, uv, col, idx] = parts.get(best);
+          const i0 = pos.length / 3, cell = Math.floor(rng() * 16), u0 = (cell % 4) / 4, v0 = 1 - (Math.floor(cell / 4) + 1) / 4, k = 0.88 + rng() * 0.12;
+          for (const [ta, yy, uu, vv] of [[-cw / 2 + 0.08, y + 0.08, 0, 0], [cw / 2 - 0.08, y + 0.08, 1, 0], [cw / 2 - 0.08, y + rh - 0.08, 1, 1], [-cw / 2 + 0.08, y + rh - 0.08, 0, 1]]) {
+            // (wound so the face looks out along N)
+            const tt = sg1 * (ax ? -1 : 1) * ta;
+            pos.push(px + T[0] * tt - best.x, yy, pz + T[1] * tt - best.z); uv.push(u0 + uu / 4, v0 + vv / 4); col.push(k, k, k);
+          }
+          idx.push(i0, i0 + 1, i0 + 2, i0, i0 + 2, i0 + 3);
+        };
+        if (model) { // (packed onto the walls the model has: a little past the lot's ends too)
+          const H = half + 2.5, fits = wallMap(model, hero, o, off, N, T, H, top);
+          for (let a = -H; a < H - 2;) {
+            const want = 2.5 + rng() * 3.5; let used = 0;
+            for (let y = y0; y < top - 1.8;) {
+              let got = null;
+              for (const [cw, rh] of [[want, 2.2 + rng() * 2.8], [want, 2], [2.5, 2]]) { if (a + cw > H || y + rh > top + 0.1) continue; const out = fits(a, cw, y, rh); if (out !== null) { got = [cw, rh, out]; break; } }
+              if (!got) { y += 0.5; continue; }
+              if (rng() > 0.07) emit(a + got[0] / 2, y, ...got);
+              used = Math.max(used, got[0]); y += got[1];
+            }
+            a += used || 0.5;
+          }
+          continue;
+        }
         // the screens: columns 2.5-6u wide, rows 2-5u tall, the odd gap
         for (let a = -half; a < half - 0.5;) {
           const cw = Math.min(half - a, 2.5 + rng() * 3.5);
           for (let y = y0; y < top - 0.8;) {
             const rh = Math.min(top - y, 2 + rng() * 3);
-            if (rng() > 0.12) {
-              const mid = a + cw / 2, px = o.cx + N[0] * off + T[0] * mid, pz = o.cz + N[1] * off + T[1] * mid;
-              let best = owners[0], bd = Infinity;
-              for (const b of owners) { const d = Math.hypot(b.x - px, b.z - pz); if (d < bd) { bd = d; best = b; } }
-              if (!parts.has(best)) parts.set(best, [[], [], [], []]);
-              const [pos, uv, col, idx] = parts.get(best);
-              const i0 = pos.length / 3, cell = Math.floor(rng() * 16), u0 = (cell % 4) / 4, v0 = 1 - (Math.floor(cell / 4) + 1) / 4, k = 0.88 + rng() * 0.12;
-              for (const [ta, yy, uu, vv] of [[-cw / 2 + 0.08, y + 0.08, 0, 0], [cw / 2 - 0.08, y + 0.08, 1, 0], [cw / 2 - 0.08, y + rh - 0.08, 1, 1], [-cw / 2 + 0.08, y + rh - 0.08, 0, 1]]) {
-                // (wound so the face looks out along N)
-                const tt = sg1 * (ax ? -1 : 1) * ta;
-                pos.push(px + T[0] * tt - best.x, yy, pz + T[1] * tt - best.z); uv.push(u0 + uu / 4, v0 + vv / 4); col.push(k, k, k);
-              }
-              idx.push(i0, i0 + 1, i0 + 2, i0, i0 + 2, i0 + 3);
-            }
+            if (rng() > 0.12) emit(a + cw / 2, y, cw, rh, 0);
             y += rh;
           }
           a += cw;
@@ -1148,6 +1204,20 @@ export function buildNyc(scene, world, opts, K) {
         m.userData.tears = true; // (a screen goes with the wall it hangs on: city.js _stTearSigns)
         b.group.add(m);
       }
+    };
+    for (const sg of signs) {
+      const o = raw.get(sg.id), hero = heroOf.get(sg.id);
+      if (!o) continue;
+      // the Buildings standing on that lot (a long low lot is several), or the landmark, or the model that replaced it
+      const id = hero ? hero.id : sg.landmark, owners = buildings.filter((b) => !b.destroyed && (id ? b.landmarkId === id : b.layoutId === sg.id));
+      if (!owners.length) continue;
+      if (!hero) { hang(sg, o, owners, null, null); continue; }
+      K.onTemplatesReady((sc, get) => { // (its walls are known once it has been read)
+        const tpl = get(NYC_BASE + hero.file);
+        if (!tpl || owners[0].destroyed) return;
+        tpl.updateMatrixWorld(true);
+        hang(sg, o, owners, hero, tpl);
+      });
     }
     let shown = 0;
     animators.push({ update(dt, time) { const n = Math.floor(time / 3.5); if (n !== shown) { shown = n; tex.offset.set((n % 4) / 4, Math.floor(n / 4) % 4 / 4); for (const m of tsScreens) m.offset.copy(tex.offset); } } });
@@ -1207,7 +1277,7 @@ export function buildNyc(scene, world, opts, K) {
   // ---- street dressing: lamps, signals, shelters, corner furniture, the park ----
   {
     // NYC props at true size (manifest heightM x 0.2), Chicago's at their kit height
-    const propH = (name, chi) => { const d = NYC_PROP_GLBS.find((p) => p.name === name); return d && d.heightM ? d.heightM * S : chi; };
+    const propH = (name, chi) => { const d = NYC_PROP_GLBS.find((p) => p.name === name); return d && d.heightM ? d.heightM * (/_(scaffold|rock)/.test(name) ? S : furnitureUPM(d.heightM)) : chi; };
     for (const n of ['chi_streetlamp', 'chi_bus_shelter']) {
       K.propScene(n)?.traverse((o) => { if (o.isMesh && o.material.emissiveMap) o.material.emissiveIntensity = 0.08; });
     }
@@ -1221,11 +1291,13 @@ export function buildNyc(scene, world, opts, K) {
       const w = e.laneOff * 4;
       if (w < MAJOR_W) continue;
       for (let t = Math.min(6, e.len / 2); t < e.len - 3; t += lampEvery) {
-        const s = (n++ % 2) ? 1 : -1;
-        const off = s * (w / 2 + 0.25);
-        const x = net.nodes[e.a].x + e.dx * t - e.dz * off, z = net.nodes[e.a].z + e.dz * t + e.dx * off;
-        if (isWater(x, z) || onRing(x, z)) continue;
-        const lamp = hasLamp ? K.cloneProp(lampName, propH(lampName, 5.6 * PS)) : LK.makeLamp();
+        // (one side, then the other; where that side is another street's lanes, the one across from it)
+        let s = (n++ % 2) ? 1 : -1, off = s * (w / 2 + 0.25);
+        const at = (o) => [net.nodes[e.a].x + e.dx * t - e.dz * o, net.nodes[e.a].z + e.dz * t + e.dx * o];
+        if (streets.on(...at(off))) { s = -s; off = -off; }
+        const [x, z] = at(off);
+        if (isWater(x, z) || onRing(x, z) || streets.on(x, z) || onDeck(x, z, 0.5)) continue;
+        const lamp = hasLamp ? K.cloneProp(lampName, propH(lampName, 2)) : LK.makeLamp();
         if (!hasLamp) lamp.scale.setScalar(PS);
         lamp.position.set(x, 0, z);
         lamp.rotation.y = Math.atan2(e.dx, e.dz) + (s > 0 ? -Math.PI / 2 : Math.PI / 2);
@@ -1241,18 +1313,16 @@ export function buildNyc(scene, world, opts, K) {
       const cap = lite ? 24 : 60;
       for (const node of net.nodes) {
         if (node.edges.length < 4 || placed.length >= cap) continue;
-        const ni = net.nodes.indexOf(node);
         const e = net.edges[node.edges[0]];
         const w = e.laneOff * 4;
         if (w < MAJOR_W || placed.some(([x, z]) => Math.abs(x - node.x) < 30 && Math.abs(z - node.z) < 30)) continue;
-        const ux = e.a === ni ? e.dx : -e.dx, uz = e.a === ni ? e.dz : -e.dz;
-        const back = w / 2 + SIDEWALK_W * 1.2, side = w / 2 + 0.35;
-        const x = node.x + ux * back - uz * side, z = node.z + uz * back + ux * side;
-        if (onRing(x, z)) continue;
+        const mast = streets.signal(net, node); // (on a corner that is a corner: at a slant the first one was often out in the lanes)
+        if (!mast || isWater(mast[0], mast[1]) || onRing(mast[0], mast[1])) continue;
+        const [x, z, turn] = mast;
         placed.push([node.x, node.z]);
-        const sig = K.cloneProp(sigName, propH(sigName, 6.4 * PS));
+        const sig = K.cloneProp(sigName, propH(sigName, 1.6));
         sig.position.set(x, 0, z);
-        sig.rotation.y = Math.atan2(ux, uz);
+        sig.rotation.y = turn;
         sig.matrixAutoUpdate = false; sig.updateMatrix();
         sig.userData.instance = true;
         scene.add(sig);
@@ -1267,8 +1337,8 @@ export function buildNyc(scene, world, opts, K) {
       const w = e.laneOff * 4, t = e.len * (0.2 + Math.random() * 0.6), s = Math.random() < 0.5 ? 1 : -1;
       const off = s * (w / 2 + 0.3);
       const x = net.nodes[e.a].x + e.dx * t - e.dz * off, z = net.nodes[e.a].z + e.dz * t + e.dx * off;
-      if (isWater(x, z) || onRing(x, z)) continue;
-      const p = K.hasProp(shelterName) ? K.cloneProp(shelterName, propH(shelterName, 2.6 * PS)) : LK.makeShelter();
+      if (isWater(x, z) || onRing(x, z) || streets.on(x, z) || onDeck(x, z, 0.5)) continue;
+      const p = K.hasProp(shelterName) ? K.cloneProp(shelterName, propH(shelterName, 0.9)) : LK.makeShelter();
       if (!K.hasProp(shelterName)) p.scale.setScalar(PS);
       p.position.set(x, 0, z);
       p.rotation.y = Math.atan2(e.dx, e.dz) + (s > 0 ? -Math.PI / 2 : Math.PI / 2);
@@ -1278,8 +1348,8 @@ export function buildNyc(scene, world, opts, K) {
     }
     // One prop at true size, instanced (seeded so a run looks the same each time)
     const rng = _seeded('nyc-dressing');
-    const put = (name, x, z, ry) => {
-      if (!K.hasProp(name) || isWater(x, z) || onRing(x, z) || inRingBox(x, z)) return false;
+    const put = (name, x, z, ry, inLane = false) => {
+      if (!K.hasProp(name) || isWater(x, z) || onRing(x, z) || inRingBox(x, z) || onDeck(x, z, 0.5) || (!inLane && streets.on(x, z))) return false;
       const p = K.cloneProp(name, propH(name, 1));
       p.position.set(x, 0, z); p.rotation.y = ry;
       p.matrixAutoUpdate = false; p.updateMatrix();
@@ -1302,7 +1372,7 @@ export function buildNyc(scene, world, opts, K) {
     for (let i = 0; i < (lite ? 10 : 36) && art.length; i++) {
       const e = art[Math.floor(rng() * art.length)], w = e.laneOff * 4, t = e.len * (0.2 + rng() * 0.6), sd = rng() < 0.5 ? 1 : -1;
       const x0 = net.nodes[e.a].x + e.dx * t, z0 = net.nodes[e.a].z + e.dz * t;
-      if (i % 3 === 2) put('nyc_steam_stack', x0 - e.dz * sd * w * 0.18, z0 + e.dx * sd * w * 0.18, Math.atan2(e.dx, e.dz)); // (in the roadway, off the centre line)
+      if (i % 3 === 2) put('nyc_steam_stack', x0 - e.dz * sd * w * 0.18, z0 + e.dx * sd * w * 0.18, Math.atan2(e.dx, e.dz), true); // (in the roadway, off the centre line)
       else put('nyc_food_cart', x0 - e.dz * sd * (w / 2 + 0.5), z0 + e.dx * sd * (w / 2 + 0.5), Math.atan2(e.dx, e.dz) + (sd > 0 ? -Math.PI / 2 : Math.PI / 2));
     }
     // Sidewalk sheds (scaffolding) along a few avenue frontages
@@ -1310,6 +1380,12 @@ export function buildNyc(scene, world, opts, K) {
       const e = art[Math.floor(rng() * art.length)], w = e.laneOff * 4, t = e.len * (0.25 + rng() * 0.5), sd = rng() < 0.5 ? 1 : -1;
       const o = sd * (w / 2 + SIDEWALK_W * 0.6);
       put('nyc_scaffold', net.nodes[e.a].x + e.dx * t - e.dz * o, net.nodes[e.a].z + e.dz * t + e.dx * o, Math.atan2(e.dz, -e.dx));
+    }
+    // Parked cars along the kerbs and in the surface lots (parkedCars.js): Manhattan parks bumper to bumper
+    {
+      const { kerb, lot } = parkCars({ K, scene, rng, net, roads, lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, lite, majorW: MAJOR_W, busy: 0.62,
+        blocked: (x, z) => isWater(x, z) || onDeck(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) });
+      count.parkedKerb = kerb; count.parkedLots = lot;
     }
     // Central Park: bishop-crook lamps and benches along the walks, schist outcrops on the wooded lawns
     if (cpPoly) {
@@ -1393,7 +1469,7 @@ export function buildNyc(scene, world, opts, K) {
     const STONE = [0xd8cfbd, 0xcbbfa8, 0xe0dacd, 0xb9ae9a], BRICK = [0x9a6452, 0x8c5c4c, 0xa87660, 0x7c5a4e, 0xb08a6e], GLASSY = [0x7f93a6, 0x6a7c8e, 0x9eabb6, 0x8a98a2];
     const pick = (arr, k) => new THREE.Color(arr[Math.floor(rnd(k) * arr.length) % arr.length]);
     const ROOFS = [new THREE.Color(0x6e6a66), new THREE.Color(0x5b5f63), new THREE.Color(0x7d848a)];
-    const GREEN = new THREE.Color(0x52703f);
+    const GREEN = new THREE.Color(0x757e4a); // (the park's own lawn as it looks under the sun)
     const onGround = (x, z) => x > RX0 && x < RX1 && z > RZ0 && z < RZ1;
     // The Palisades: the New Jersey bluff rising from its foot line (surround
     // palisades.footLine, 'west': land rises west of it) to ~55 m in a short
@@ -1442,12 +1518,64 @@ export function buildNyc(scene, world, opts, K) {
       const tint = inPark ? pick(STONE, k) : cls === 1 ? pick(h > 30 ? GLASSY : rnd(k * 2.3) < 0.5 ? STONE : GLASSY, k) : pick(rnd(k * 6.7) < 0.55 ? BRICK : STONE, k * 3);
       addBox(x, z, w, h, d, rot || 0, tint, ROOFS[k % 3], PAL && cls === 2 && behindFoot(x, z) > palRun * 0.6 ? palH : 0);
     }
+    // New Jersey as it is: apartment houses along the water under the bluff, Weehawken, Union City and West New York
+    // packed on top of it, a tower here and there. (The data has some two hundred boxes for all of it: the far shore of
+    // the Hudson was a lawn with a few brown slabs.)
+    if (PAL?.footLine?.length >= 2) {
+      const inRing = (x, z, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [a, b] = r[i], [d, e] = r[j]; if ((b > z) !== (e > z) && x < (d - a) * (z - b) / (e - b) + a) c = !c; } return c; };
+      const wet = (x, z) => farWater.some((w) => inRing(x, z, w.polygon) && !w.holes.some((h) => inRing(x, z, h)));
+      const own = (L.surround.boxes || []).filter((b) => b[6] === 2), taken = (x, z, r) => own.some((b) => Math.hypot(b[0] - x, b[1] - z) < r + Math.max(b[2], b[3]) / 2);
+      const fl = PAL.footLine, STEP = 15;
+      let q = 7000;
+      for (let i = 0; i + 1 < fl.length; i++) {
+        const [ax, az] = fl[i], [bx, bz] = fl[i + 1], l = Math.hypot(bx - ax, bz - az), tx = (bx - ax) / l, tz = (bz - az) / l;
+        let wx = tz, wz = -tx;
+        if ((wx < 0 ? 1 : -1) * palSide < 0) { wx = -wx; wz = -wz; }
+        const rot = Math.atan2(-tz, tx);
+        for (let s = STEP / 2; s < l; s += STEP) for (let o = -52; o <= (lite ? 60 : 170); o += STEP) {
+          q++;
+          if (o > -9 && o < palRun + 7) continue; // (the scarp itself is woods)
+          const x = ax + tx * (s + (rnd(q) - 0.5) * 3) + wx * (o + (rnd(q * 1.3) - 0.5) * 3), z = az + tz * (s + (rnd(q) - 0.5) * 3) + wz * (o + (rnd(q * 1.3) - 0.5) * 3);
+          if (!onGround(x, z) || inPlay(x, z, 6) || taken(x, z, 7)) continue;
+          const top = o > 0, r = rnd(q * 2.9);
+          if (!top && (wet(x, z) || wet(x - wx * 7, z - wz * 7) || wet(x + tx * 7, z + tz * 7) || wet(x - tx * 7, z - tz * 7))) continue;
+          if (r > (top ? 0.9 : 0.8)) continue;
+          const tall = rnd(q * 4.1) < (top ? 0.045 : 0.14), w = tall ? 6 + 3 * rnd(q * 5.3) : 9 + 4 * rnd(q * 5.3), d = tall ? 6 + 2 * rnd(q * 6.1) : 8 + 4 * rnd(q * 6.1);
+          const h = tall ? 13 + 12 * rnd(q * 7.7) : top ? 1.7 + 1.9 * rnd(q * 7.7) : 3 + 4.5 * rnd(q * 7.7);
+          addBox(x, z, w, h, d, rot, pick(tall ? (r < 0.4 ? GLASSY : STONE) : r < 0.48 ? BRICK : STONE, q), ROOFS[q % 3], top ? palH : 0);
+        }
+      }
+    }
     // Central Park on north past the bounds (the blocks either side are in the boxes)
     if (cpark) {
-      const uTop = Math.max(...[[RX0, RZ0], [RX1, RZ0], [RX0, RZ1], [RX1, RZ1]].map(([x, z]) => toU(x, z)));
-      for (let u = cpark.u0; u < uTop; u += 4 * BU) {
-        const [x, z] = fromVU((cpark.v0 + cpark.v1) / 2, u + 2 * BU);
-        if (onGround(x, z) && !inPlay(x, z, -2)) addFlat(cpark.v0, cpark.v1, u, u + 4 * BU, GREEN);
+      // (the lawn from the map's edge on, mottled, and the woods on it. It was a row of plain green sheets that began wherever
+      //  a whole one fitted, with the street grid showing in the park before the first)
+      const uTop = Math.max(...[[RX0, RZ0], [RX1, RZ0], [RX0, RZ1], [RX1, RZ1]].map(([x, z]) => toU(x, z))), CU = 16, CV = 14, shade = new THREE.Color();
+      const uEnd = Math.min(uTop, cpark.u0 + 4000 * S); // (110th Street)
+      const tone = (x, z) => shade.copy(GREEN).multiplyScalar(0.9 + 0.13 * Math.sin(x * 0.061 + 1.3) * Math.cos(z * 0.047) + 0.07 * Math.sin(x * 0.21 + z * 0.17));
+      const wetPark = (L.surround?.water || []).filter((w) => w.polygon).map((w) => w.polygon), park = (x, z) => { const v = toV(x, z), u = toU(x, z); return v > cpark.v0 + 2 && v < cpark.v1 - 2 && u > cpark.u0 && u < uEnd; };
+      for (let u = cpark.u0; u < uEnd; u += CU) for (let v = cpark.v0; v < cpark.v1; v += CV) {
+        const v1 = Math.min(cpark.v1, v + CV), [mx, mz] = fromVU(v + CV / 2, u + CU / 2);
+        if (!onGround(mx, mz)) continue;
+        for (const region of OUTSIDE) {
+          const piece = clipPoly([[v, u], [v1, u], [v1, u + CU], [v, u + CU]].map(([a, b]) => fromVU(a, b)), region);
+          if (piece.length < 3) continue;
+          const i0 = pos.length / 3;
+          for (const [x, z] of piece) { const c = tone(x, z); pos.push(x, 0.06, z); uv.push(0.5, 0.03); col.push(c.r, c.g, c.b); }
+          for (let i = 1; i + 1 < piece.length; i++) idx.push(i0, i0 + i, i0 + i + 1);
+        }
+      }
+      // Trees: the city's own near the edge, further on a crown of a few facets each
+      const boxes = (L.surround?.boxes || []).filter(([x, z]) => park(x, z)), free = (x, z) => park(x, z) && !inPlay(x, z, 1.5) && !wetPark.some((q) => pointInPoly(x, z, q)) && !boxes.some((b) => Math.hypot(b[0] - x, b[1] - z) < Math.max(b[2], b[3]) * 0.6 + 1.5);
+      let k = 31000;
+      for (let u = cpark.u0; u < uEnd; u += 7.5) for (let v = cpark.v0; v < cpark.v1; v += 7.5) {
+        k++;
+        const [x, z] = fromVU(v + rnd(k) * 7, u + rnd(k * 1.7) * 7);
+        if (!onGround(x, z) || !free(x, z)) continue;
+        const open = Math.sin(x * 0.034 + 0.7) * Math.cos(z * 0.029 + 0.4); // (glades: the Great Lawn, the ballfields)
+        if (rnd(k * 2.3) > (open > 0.45 ? 0.08 : 0.72)) continue;
+        if (!lite && inPlay(x, z, 45)) scene.add(makeParkTree(x, z, (0.9 + rnd(k * 4.1) * 0.25) * PS, 'park'));
+        else for (let q = 0; q < (lite ? 1 : 2); q++) crown({ pos, uv, col, idx }, x + (rnd(k * 5 + q) - 0.5) * 5 * q, 0, z + (rnd(k * 6 + q) - 0.5) * 5 * q, 1.5 + rnd(k * 7 + q) * 1.1, 2.9 + rnd(k * 8 + q) * 1.3, k * 9 + q * 77, [0.5, 0.03], [0.064, 0.122, 0.033]);
       }
     }
     const geo = new THREE.BufferGeometry();
@@ -1513,18 +1641,7 @@ export function buildNyc(scene, world, opts, K) {
   }
 
   // ---- play-area barrier ----
-  let barrier = null;
-  {
-    const mat = new THREE.MeshBasicMaterial({ color: 0x66ddff, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false });
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(Math.SQRT1_2, Math.SQRT1_2, 22, 4, 1, true), mat);
-    mesh.rotation.y = Math.PI / 4;
-    const holder = new THREE.Group();
-    holder.add(mesh);
-    holder.scale.set(B.maxX - B.minX + 16, 1, B.maxZ - B.minZ + 16);
-    holder.position.set(cxB, 11, czB);
-    scene.add(holder);
-    barrier = { mesh: holder, mat };
-  }
+  const barrier = LK.playLimit(scene, B);
 
   animators.push(K.makePigeonFlock(scene));
   instance();
@@ -1539,7 +1656,7 @@ export function buildNyc(scene, world, opts, K) {
       if (!e) break;
       const off = (Math.random() < 0.5 ? 1 : -1) * (e.laneOff * 2 + 0.4);
       const x = net.nodes[e.a].x + e.dx * r - e.dz * off, z = net.nodes[e.a].z + e.dz * r + e.dx * off;
-      if (!isWater(x, z) && !onRing(x, z) && x > B.minX && x < B.maxX && z > B.minZ && z < B.maxZ) return [x, z];
+      if (!isWater(x, z) && !onRing(x, z) && !onDeck(x, z, 0.5) && x > B.minX && x < B.maxX && z > B.minZ && z < B.maxZ) return [x, z];
     }
     return [L.spawn.x, L.spawn.z];
   };

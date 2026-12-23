@@ -9,7 +9,7 @@ function fixture(initial) {
   const storage = { getItem: () => saved, setItem: (key, value) => { assert.equal(key, CHALLENGE_SAVE_KEY); saved = value; } };
   return { ledger: createHavocChallenges({ storage, now: () => 1795564800000 }), saved: () => saved, reload: () => createHavocChallenges({ storage }) };
 }
-function recordWin(ledger, m, time = 30, score = 1000) {
+function recordWin(ledger, m, time = m.gold, score = 1000) {
   const planned = ledger.prepare(m.id); assert.ok(planned); assert.ok(ledger.start(planned.ticket));
   return ledger.finish(planned.ticket, { won: true, reason: 'OBJECTIVE COMPLETE', time, score });
 }
@@ -147,4 +147,19 @@ test('target selection skips bridges, destroyed structures and the spawn, and pr
   assert.equal(precise.targets[0].landmarkId, 'test_landmark'); assert.equal(precise.protected.length, 3);
   assert.ok(precise.protected.every((b) => b !== precise.targets[0]));
   assert.throws(() => selectChallengeTargets(mission('precision'), [], { x: 0, z: 0 }));
+});
+
+test('targets stand a walk apart where the city allows it, and no protected building stands in the way of the landmark', () => {
+  const grid = []; for (let x = -10; x <= 10; x++) for (let z = -10; z <= 10; z++) if (Math.hypot(x, z) * 25 >= 28) grid.push({ x: x * 25, z: z * 25, hp: 100, h: 20, w: 14, d: 14, landmarkId: x === 0 && z === 6 ? 'tower' : x === 0 && z === 2 ? 'block_12' : '' });
+  const { targets } = selectChallengeTargets(mission('demolition'), grid, { x: 0, z: 0 });
+  for (const a of targets) for (const b of targets) assert.ok(a === b || Math.hypot(a.x - b.x, a.z - b.z) >= 60);
+  const p = selectChallengeTargets(mission('precision'), grid, { x: 0, z: 0 });
+  assert.equal(p.targets[0].landmarkId, 'tower', 'a named place before a block'); assert.ok(p.protected.every((b) => b.x !== 0 || b.z > 150), 'nothing green between the kaiju and its target');
+});
+
+test('a medal won under the first, wider limits is kept', () => {
+  const m = mission('demolition'), { ledger } = fixture(JSON.stringify({ version: 1, city: 'chicago', fighter: 'godzilla', records: { [m.id]: { attempts: 1, medal: 3, bestTime: 78, bestScore: 1, fighter: 'godzilla', at: 1 } } }));
+  assert.equal(ledger.record(m.id).medal, 3); recordWin(ledger, m, 70); assert.equal(ledger.record(m.id).medal, 3);
+  const forged = fixture(JSON.stringify({ version: 1, city: 'chicago', fighter: 'godzilla', records: { [m.id]: { attempts: 1, medal: 3, bestTime: 170, bestScore: 1, fighter: 'godzilla', at: 1 } } }));
+  assert.equal(forged.ledger.record(m.id).medal, 1, 'but not one its own time could never have won');
 });

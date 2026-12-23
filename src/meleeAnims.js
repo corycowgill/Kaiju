@@ -10,24 +10,24 @@ import { buildRig, bakeClip, newPose, resetPose, mixPose, mirrorPose, ramp, ramp
 // ---------------------------------------------------------------------------
 // Pose building blocks (conventions: animRig.js; pitch > 0 bows forward, yaw > 0 turns left)
 // ---------------------------------------------------------------------------
-function torso(P, pitch, yaw, roll) {
+export function torso(P, pitch, yaw, roll) {
   P.s1p += pitch * 0.4; P.s2p += pitch * 0.3; P.s3p += pitch * 0.3;
   P.s1y += yaw * 0.3; P.s2y += yaw * 0.35; P.s3y += yaw * 0.35;
   P.s1r += roll * 0.4; P.s2r += roll * 0.3; P.s3r += roll * 0.3;
 }
-function tail(P, R, yaw, lift = 0) {
+export function tail(P, R, yaw, lift = 0) {
   if (R.iTail >= 0) { P.tly += yaw; P.tlp += lift; return; }
   P.hyaw += yaw * 0.35; P.s1y -= yaw * 0.35;
 }
-function wings(P, R, raise, sweep = 0) {
+export function wings(P, R, raise, sweep = 0) {
   const k = R.quirks.wings;
   P.cLr += raise * k; P.cRr += raise * k; P.cLy += sweep * k; P.cRy += sweep * k;
 }
-function hand(P, s, x, y, z) { if (s === 'L') { P.aLx = x; P.aLy = y; P.aLz = z; } else { P.aRx = x; P.aRy = y; P.aRz = z; } }
-function elbow(P, s, x, y, z) { if (s === 'L') { P.eLx = x; P.eLy = y; P.eLz = z; } else { P.eRx = x; P.eRy = y; P.eRz = z; } }
+export function hand(P, s, x, y, z) { if (s === 'L') { P.aLx = x; P.aLy = y; P.aLz = z; } else { P.aRx = x; P.aRy = y; P.aRz = z; } }
+export function elbow(P, s, x, y, z) { if (s === 'L') { P.eLx = x; P.eLy = y; P.eLz = z; } else { P.eRx = x; P.eRy = y; P.eRz = z; } }
 
 /** What every swing starts from and returns to: upright, knees a little bent, hands up in front. */
-function ready(P, R) {
+export function ready(P, R) {
   P.hy = -0.9; P.hpit = 0.03;
   torso(P, 0.14, 0, 0);
   P.fLx = 0.7; P.fLz = 0.6; P.fLyaw = 0.1; P.fRx = 0.9; P.fRz = -0.5; P.fRyaw = 0.2;
@@ -40,7 +40,7 @@ function ready(P, R) {
 const _stack = [newPose(), newPose()];
 let _sp = 0;
 /** P = lerp(P, ready + fn, w). */
-function blend(P, R, w, fn) {
+export function blend(P, R, w, fn) {
   if (w <= 0.0005) return;
   const Q = _stack[_sp++];
   resetPose(Q); ready(Q, R); fn(Q, R);
@@ -202,7 +202,8 @@ export const FALLBACK = Object.freeze({
 const RIGS = new Map();
 const NEEDS = ['Hips', 'Spine02', 'Spine01', 'Spine', 'neck', 'Head', 'LeftArm', 'LeftForeArm', 'LeftHand', 'RightArm', 'RightForeArm', 'RightHand',
   'LeftUpLeg', 'LeftLeg', 'LeftFoot', 'RightUpLeg', 'RightLeg', 'RightFoot', 'LeftShoulder', 'RightShoulder', 'LeftToeBase', 'RightToeBase'];
-function rigFor(glb) {
+/** This kaiju's rig ({ R: buildRig's model, clips }), or null when its skeleton is not the shared one. */
+export function rigFor(glb) {
   if (!glb || !glb.rest || !glb.key || !glb.addClip) return null;
   if (!RIGS.has(glb.key)) {
     let rig = null;
@@ -211,21 +212,65 @@ function rigFor(glb) {
   }
   return RIGS.get(glb.key);
 }
-function ensure(glb, rig, key) {
+/** Run fn(mixer) with the skeleton in `clip`, the root unturned; then everything is put back as it was. */
+export function posed(glb, clip, fn) {
+  const { root, rest } = glb, yaw = root.rotation.y, q = rest.bones.map((b) => b.quaternion.clone()), p = rest.bones.map((b) => b.position.clone());
+  const m = new THREE.AnimationMixer(root), a = m.clipAction(clip);
+  root.rotation.y = 0; a.play();
+  const out = fn(m);
+  a.stop(); m.uncacheRoot(root);
+  root.rotation.y = yaw;
+  for (let i = 0; i < rest.bones.length; i++) { rest.bones[i].quaternion.copy(q[i]); rest.bones[i].position.copy(p[i]); }
+  root.updateMatrixWorld(true);
+  return out;
+}
+/** Skin vertices of the soles: the lowest of what the feet (and shins: some carry the foot) move, in the bind pose. */
+function solesOf(glb) {
+  if (glb.rest.soles) return glb.rest.soles;
+  const g = glb.rest.mesh.geometry, P = g.attributes.position, J = g.attributes.skinIndex, W = g.attributes.skinWeight, per = {};
+  for (let i = 0; i < P.count; i++) {
+    let k = 0;
+    for (let c = 1; c < 4; c++) if (W.getComponent(i, c) > W.getComponent(i, k)) k = c;
+    const n = glb.rest.names[J.getComponent(i, k)];
+    if (/^(Left|Right)(Foot|ToeBase|Leg)$/.test(n) && P.getY(i) < 0.06) (per[n] ||= []).push(i); // (0.06: about 1 u)
+  }
+  const out = [];
+  for (const n in per) for (let i = 0, step = Math.max(1, Math.floor(per[n].length / 24)); i < per[n].length; i += step) out.push(per[n][i]);
+  return (glb.rest.soles = out);
+}
+/** Lift the hips, key by key, by however far a sole is under the street (a baked pose knows the ankles, not the soles). */
+function liftSoles(glb, clip) {
+  if (!glb.rest.mesh) return;
+  const soles = solesOf(glb), mesh = glb.rest.mesh, track = clip.tracks.find((t) => t.name === 'Hips.position'), n = track.times.length, lift = new Float32Array(n), v = new THREE.Vector3();
+  posed(glb, clip, (m) => {
+    for (let k = 0; k < n; k++) {
+      m.setTime(Math.min(track.times[k], clip.duration - 1e-4)); glb.root.updateMatrixWorld(true); mesh.skeleton.update();
+      for (const i of soles) lift[k] = Math.max(lift[k], glb.root.position.y - mesh.getVertexPosition(i, v).applyMatrix4(mesh.matrixWorld).y);
+    }
+  });
+  for (let k = 0; k < n; k++) track.values[k * 3 + 1] += Math.max(lift[k], (lift[Math.max(0, k - 1)] + 2 * lift[k] + lift[Math.min(n - 1, k + 1)]) / 4) / glb.rest.unit;
+}
+/** Bake def (a { dur, pose } definition) once per kaiju and register it as the one-shot `key`; false without a
+ *  usable rig. after(glb, clip, def): a last pass over a clip just baked, in place of lifting its soles out of the street. */
+export function ensureClip(glb, key, def, after = liftSoles) {
+  const rig = rigFor(glb);
+  if (!rig || !def) return false;
   if (glb.actions[key]) return true;
   try {
-    const clip = rig.clips[key] || (rig.clips[key] = bakeClip(rig.R, key, MELEE_DEFS[key]));
+    let clip = rig.clips[key];
+    if (!clip) { clip = bakeClip(rig.R, key, def); after(glb, clip, def); rig.clips[key] = clip; }
     glb.addClip(key, clip, true);
     return true;
   } catch (e) { return false; }
 }
+const ensure = (glb, rig, key) => ensureClip(glb, key, MELEE_DEFS[key]);
 /** Bake and register every swing for a loaded kaiju, a few per slice (behind the loading screen). */
 export async function prebakeMeleeClips(glb, sliceMs = 16) {
   const rig = rigFor(glb);
   if (!rig) return false;
   let t0 = performance.now();
   for (const key in MELEE_DEFS) {
-    ensure(glb, rig, key);
+    if (ensure(glb, rig, key)) glb.readyLayer?.(key);
     if (performance.now() - t0 > sliceMs) { await new Promise((r) => setTimeout(r, 0)); t0 = performance.now(); }
   }
   return true;
@@ -241,7 +286,8 @@ export function playMeleeSwing(glb, kind, index, step, rate = 1) {
   if (rig && ensure(glb, rig, key)) {
     // (the clip's contact frame is the combo's: played at its own speed; rate: the chain sped up)
     const def = MELEE_DEFS[key];
-    if (glb.playOnce(key, 0.07, def.hit / step.windup * rate, { commit: Math.min(step.total, def.dur) / rate, restart: true })) return key;
+    // (over the gait: the legs walk on under it)
+    if (glb.playLayer(key, 0.07, def.hit / step.windup * rate, { commit: Math.min(step.total, def.dur) / rate, stay: 0.08 })) return key; // (stay: the guard is up until the next blow of the chain)
   }
   for (const name of (FALLBACK[kind] || FALLBACK.mid)[index] || FALLBACK.mid[0]) {
     if (glb.playOnce(name, 0.1, 1.4 * rate, { commit: step.total / rate, restart: true })) return name;

@@ -6,7 +6,7 @@
 
 A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio that lets the model cook, then eats whatever comes out of the oven.
 
-Current build: **v1.30.23** (`index.html` import map; `src/game.js` logs it on boot).
+Current build: **v1.30.26** (`index.html` import map; `src/game.js` logs it on boot).
 
 ---
 
@@ -221,7 +221,7 @@ Elites have an attack of their own (`_eliteAttacks`): the Siege Tank fires three
 bursts, the Gunship a fan of rockets, the War Mech lobbed shells. The wave-8 boss is the
 Mk II mech (tougher, shells from range). The finale's boss is the `Dreadnought`
 (`src/enemies.js`, model `assets/military/dreadnought.glb`: Meshy text-to-3D, 24k tris,
-split in Blender into hull, turret, barrels, radar and two racks, front on +Z, WebP textures): its turret tracks the kaiju but cannot traverse past 100 degrees either side of the bow
+split in Blender into hull, turret, barrels, radar and two racks, front on +Z, painted by `tools/army_kit/repaint.py`): its turret tracks the kaiju but cannot traverse past 100 degrees either side of the bow
 (the parts are posed in code each frame: turret yaw, gun elevation and recoil, racks raising
 to launch, radar spin, hull shudder and track dust),
 its rocket rain marks where each rocket lands, its hull crushes what is alongside, and it
@@ -233,7 +233,8 @@ Military units now accelerate and turn smoothly instead of snapping to face the
 kaiju. Ground units steer around intact building footprints, including rotated
 city blocks, avoid water and play-area edges, and spread out locally. Destroying
 a blocker opens the route immediately. A cached footprint index keeps collision
-queries local even when a city contains very wide bridges.
+queries local even when a city contains very wide bridges. When a wall stops a unit it takes the way
+through the streets (`src/streetFlow.js`), aircraft go round or over towers, and a howitzer out of range drives up.
 
 - **Tanks** split into opposing flank lanes, reverse when crowded, then brace,
   align their hull, and show a muzzle charge before firing a leading shot.
@@ -264,11 +265,21 @@ kick, and a short hit pause. Continuous beams do not repeatedly freeze combat.
 Reduced-motion preferences disable that extra camera kick and hit pause. Ground
 melee and trample damage no longer hit jets overhead.
 
+**What they are made of.** `tools/army_kit` builds the vehicles in Blender (`ground.py`: tank, Juggernaut, howitzer,
+shock truck; `aircraft.py`: attack helicopter, missile gunship, drone, strike fighter): a light model in metres, one
+mesh a moving part, and a detailed twin with bolts, slats, seams and lettering whose colour, bumps, wear and lights are
+baked onto it. `src/armyRig.js` moves the parts from what the unit is doing: turrets and chin guns follow the kaiju at
+their own pace, guns rise and run back on a shot, hulls rock on their springs, rotors blur, a jet's flames flicker and
+its wing tips trail vapour in a turn. A belt and its wheels are one shape key a side: at 1 every link stands where the
+next one was, so running it round from 0 to 1 is a track going by. The mechs, soldiers and Dreadnought keep their shapes
+and clips and have new pictures (`repaint.py`, from `skins/`).
+
 **Damage and wrecks.** A unit below half health trails smoke, thicker below a
 quarter. A killed unit does not vanish: helicopters and jets spin down trailing
 smoke and blow up where they land (hurting ground units there), tanks and guns
-burn out as charred hulks (flattened if they were stepped on), mechs topple and
-then go up, and soldiers drop. Wrecks run as world effects (`Wreck` in
+burn out as charred hulks, often with the turret blown off and lying beside them
+(flattened if they were stepped on), mechs topple and then go up, and soldiers are
+thrown by what hit them. Wrecks run as world effects (`Wreck` in
 `src/enemies.js`), are capped per kind and clear themselves after a few seconds.
 
 `src/militaryMotion.js` owns steering, collision and hit reactions; `src/enemies.js` owns tactics and model animation. `npm test` covers the actual
@@ -436,11 +447,24 @@ building is whole, 2.7 times over.
   of falling pieces are made 3 ms at a time, and only the cells of the mask that changed are worked out again.
   `node tools/perf_bench.mjs --real --hitch 8` plays the same fight on the machine's own graphics card and names
   what each of the longest frames was spent on.
-- **Chicago's shared buildings.** `tools/chicago_kit` makes sixteen street types (a corner shop, a market house, a motor
-  showroom, a sawtooth works, a printers' loft...) in Blender: each is written in metres in `buildings.py`, modelled
-  with its windows, cornices and shopfronts, and baked onto a light mesh of one to three hundred triangles, one draw.
-  `chicago.js` deals each lot a hand of models about its own height (`hM`, `_fillPool`), and the lot fill counts what
-  stands close by against a model (`entry.vary` in `city.js`), so a street is not the same front ten times over.
+- **Sizes.** `src/scale.js` holds them all. The houses are drawn at 0.2 units a metre; what moves in the streets is drawn
+  about twice that, all of it by the same measure, or it could not be found from the kaiju's camera: a car (0.36 a metre)
+  fits its lane, a person is a storey tall, a tank (5 units) fits its street. Lamps and signals go by the city, benches and
+  carts by the people. A new vehicle, prop or unit takes its size from there.
+- **Bare ground.** `tools/infill_layout.mjs` finds what no building, road, park or water covers in the running game and lays
+  it out: side streets, houses, car parks, gardens (ids `fill_*` in the layouts; run it again after changing a layout).
+  `src/levels/parkedCars.js` parks the cars along the kerbs and in the lots, `src/levels/outskirts.js` builds up the first
+  blocks past the map's edge.
+- **Smoke, dust and fire** are picture sheets worked out by `tools/vfx_smoke.py`.
+- **Shared buildings.** `tools/street_kit` makes the street types that fill the lots nobody modelled by hand: 41 for
+  Chicago (`chicago.py`: two-flats, workers' cottages, a hot dog stand, a printers' loft, a Loop office...) and 51 for
+  New York (`newyork.py`: brownstones with their stoops, tenements with fire escapes, cast-iron lofts, a diner...). Each
+  is written in metres, modelled in Blender with its windows, cornices and shopfronts, and baked onto a light mesh of
+  one to a few hundred triangles, one draw for the whole city. The second lot of Chicago's was chosen by height: the
+  city's own building footprints (data.cityofchicago.org) against what stood in the game. `chicago.js` (`_fillPool`) and
+  `nyc.js` (`_dealt`) deal each lot a hand of models about its own height; rare ones (`share`) are thought of for some
+  lots only, a model counts for less the more of it stand close by (`entry.vary` in `city.js`), and some wide lots are
+  cut into a row of narrow fronts (`entry.split`).
 - **What stands on it.** On desktop HIGH `src/roofKit.js` dresses every ordinary building as the city is built: air
   conditioners, stair heads, vents, dishes, skylights, cooling towers, decks and railings on its flat roofs; shopfronts,
   signs and wall units where a wall faces a street. Where they go is read from the model itself, which ones from the
@@ -873,23 +897,34 @@ src/
   game.js                 # Main loop, scene/camera, player + powers, waves, upgrades, modes, menus
   monsters.js             # The nine kaiju: stats, powers, models, previews
   kaijuLoader.js          # GLB model + animation loading for the roster
+  kaijuActs.js            # Stomp, charge, breath, grab, throw and ultimate, made in code on each kaiju's own bones
+  chaseCamera.js          # Where the camera goes when towers are in its way
   kaijuPowers.js          # The six newer kaiju's elemental powers
-  powerVfx.js, atomicBlast.js, vfx.js, effects.js, fxBatch.js
+  powerVfx.js, powerMatter.js, atomicBlast.js, vfx.js, effects.js, fxBatch.js
                           # Power art, Gorrak's atomic breath, shader VFX manager, legacy effects, batched effect cards
   city.js                 # Buildings, collapse / fall / squash / damage / fire / wreckage, traffic, civilians
   structure.js            # A building's load-bearing structure: cells, load paths, what is crushed, what comes loose
   chunkPhysics.js         # The rigid-body world its loose pieces fall in (Rapier, with a simple fallback)
   heroDebris.js           # What lies in the rubble: twisted steel, rebar slabs, stairs, water tanks, columns (made in code)
-  rubbleHeap.js           # The rubble mound every fallen building leaves
+  rubbleHeap.js, rubbleLook.js
+                          # The rubble mounds every fallen building leaves, and their dusty broken surface
+  propFall.js             # Trees, lamps, parked cars, boats and Chicago's elevated track fall, flatten or sink
   controls.js             # Key / mouse / pad bindings per action: defaults, swap-on-conflict, per-profile save
   settings.js, settingsUI.js
                           # Game settings (schema + per-profile store) and the SETTINGS screen
   controlsUI.js, controls.css
                           # Device pictures, the loading screen's device card, the CONTROLS remap screen
   levels/                 # One module per city (+ landscape, look, materials, manifest, generated *_heroes.js),
-                          # Chicago's festival, harbor, water and wrestling arena
+                          # Chicago's festival, harbor, water and wrestling arena; shared by the cities: streets.js
+                          # (carriageways, kerbs, junctions), freeway.js, bridges.js, longBridge.js, piers.js, lots.js,
+                          # parkedCars.js, outskirts.js, horizon.js
+  placeNames.js           # Turns map names into names fit for a banner
   enemies.js              # Tanks, helicopters, jets, mechs, artillery, soldiers, bosses, the Dreadnought, wrecks
+  armyRig.js              # What moves on a vehicle: turrets, guns, tracks, rotors, flames
+  scale.js                # How big everything in the street is
   militaryMotion.js       # Unit steering, collision and hit reactions
+  streetFlow.js           # The way through the streets to the kaiju, for units that a wall stops
+  contactShadow.js        # One batch of soft shadows under small units, cars and people
   havocRun.js             # Havoc progression: bounties, evolutions, finale, DNA lab, difficulty
   havocChallenges*.js     # City Challenges: missions, in-world markers, menu
   championshipTour*.js    # Championship Tour campaign and board

@@ -70,6 +70,7 @@ export function createWrestling(ctx, { online = null } = {}) {
       const x = old.pos.x, z = old.pos.z, yaw = old.yaw;
       ctx.setRivalBody(null);
       old.dispose();
+      old.gone = true; // (its model is freed while the next one loads: nothing may play on it meanwhile, anims.js)
       if (old.root.parent) old.root.parent.remove(old.root);
       const r = await ctx.loadRival(key); // frees the old model
       if (!W.running || W.rival !== old) return null;

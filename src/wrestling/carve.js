@@ -47,7 +47,7 @@ const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 // ------------------------------------------------------------------ the shader addition
 const mkU = () => ({
   uCarveGlow: { value: 0 }, // embers along the break, 0..1
-  uCarveMode: { value: 0 }, // 0 off | 1 discard inside the boxes | 2 keep inside box 0 (and still discard inside boxes 1, 2) | 3 nothing cut: sooted wreckage | 4 keep the cells of the mask that carry this piece's id (city.js, a building's structure)
+  uCarveMode: { value: 0 }, // 0 off | 1 discard inside the boxes | 2 keep inside box 0 (and still discard inside boxes 1, 2) (2.25: as 2, a low foot, little soot) | 3 nothing cut: sooted wreckage | 4 keep the cells of the mask that carry this piece's id (city.js, a building's structure)
   // mode 4: the building's grid of structural cells as a texture (a level a row, x + nx * z along it; r: the id of the piece
   // the cell belongs to, 0 gone; g: how near a break it is), and where the grid sits
   uCarveMask: { value: null },
@@ -161,11 +161,13 @@ const FRAG_MAIN = `
 		carveEmber = ( pcOwn ? vPiece.y : uCarveGlow ) * smoothstep( 0.09, 0.01, cex + ( carveH( cn * 11.0 ) - 0.5 ) * 0.1 ) * step( 0.84, carveH( cn * 0.9 + 5.0 ) ) * ( 0.2 + 0.8 * carveH( cn * 11.0 + 2.0 ) );
 		#endif
 	} else if ( uCarveMode > 2.5 ) {
-		// wreckage that lies in the street (city.js): soot in blocks of three sizes, most of the colour gone out of it, an ember here and there
+		// wreckage that lies in the street (city.js): dust over it, some of the colour gone out of it, soot in patches, a spark
+		// here and there (it was painted nearly black, whatever the building had been, and hung with orange squares)
 		float cs = carveH( vCarveW.xz * 0.8 + vCarveW.y * 0.6 ) * 0.5 + carveH( vCarveW.xz * 2.6 + vCarveW.y * 2.1 + 5.0 ) * 0.3 + carveH( vCarveW.xy * 5.5 + vCarveW.z * 4.7 ) * 0.2;
-		carveShade = 0.3 + 0.5 * cs;
-		carveGrey = 0.6;
-		carveEmber = uCarveGlow * step( 0.975, carveH( vCarveW.xz * 3.3 + vCarveW.y * 2.9 ) );
+		float cu = normalize( cross( dFdx( vCarveW ), dFdy( vCarveW ) ) ).y;
+		carveShade = ( 0.5 + 0.42 * smoothstep( 0.2, 0.75, cs ) ) * ( 0.86 + 0.2 * abs( cu ) );
+		carveGrey = 0.45;
+		carveEmber = 0.5 * uCarveGlow * step( 0.9965, carveH( vCarveW.xz * 9.3 + vCarveW.y * 8.1 ) );
 	} else if ( uCarveMode > 0.5 ) {
 		#ifdef KAIJU_CARVE_ROOMS
 		if ( vRoomK > 1.5 && vRoomK < 2.5 ) discard;
@@ -177,9 +179,15 @@ const FRAG_MAIN = `
 		float ce;
 		if ( uCarveMode > 1.5 ) { if ( c0 > 0.0 || c1 < 0.0 ) discard; ce = min( - c0, c1 ); }
 		else { ce = min( c0, c1 ); if ( ce < 0.0 ) discard; }
-		carveShade = 0.16 + 0.84 * smoothstep( 0.0, 5.5, ce + ( carveH( vCarveW.xz * 1.7 + vCarveW.y * 1.3 ) - 0.5 ) * 2.0 );
-		// (a wall seen from inside, where a material draws both sides: the dark of the building's interior)
-		if ( ! gl_FrontFacing ) carveShade *= 0.22;
+		// (2.25: the foot a fallen building leaves, a unit or two high. Under soot meant for a tower's torn edge, five units
+		// deep, all of it was black, walls, floors and all: its own soot is a thin line, and dust lies on it)
+		float cfoot = step( 2.1, uCarveMode );
+		carveShade = mix( 0.16, 0.5, cfoot ) + mix( 0.84, 0.5, cfoot ) * smoothstep( 0.0, mix( 5.5, 1.0, cfoot ), ce + ( carveH( vCarveW.xz * 1.7 + vCarveW.y * 1.3 ) - 0.5 ) * mix( 2.0, 0.7, cfoot ) );
+		carveGrey = 0.3 * cfoot;
+		// (a wall seen from inside, where a material draws both sides: the dark of the building's interior. Not the rooms: they are drawn from both sides as they are)
+		#ifndef KAIJU_CARVE_ROOMS
+		if ( ! gl_FrontFacing ) carveShade *= mix( 0.22, 0.45, cfoot );
+		#endif
 		// embers in the very edge of an upright break, here and there (they lay a unit and a half deep and on the flat too:
 		// the foot of a wall, two units high, was orange checks all over)
 		vec3 cn1 = normalize( cross( dFdx( vCarveW ), dFdy( vCarveW ) ) );
@@ -247,9 +255,20 @@ export function createCarver(ctx, W) {
   // The grab marker: a ring round the foot of the building a grab would take and an arrow over it
   const mark = { ring: null, arrow: null, mat: null, on: 0, t: 0, x: 0, z: 0, r: 10, y: 20, hot: false };
   function mkMark() {
-    mark.mat = new THREE.MeshBasicMaterial({ color: 0xffcc55, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
-    mark.ring = new THREE.Mesh(new THREE.RingGeometry(0.86, 1, 48).rotateX(-Math.PI / 2), mark.mat);
-    mark.arrow = new THREE.Mesh(new THREE.ConeGeometry(1, 2.2, 4).rotateX(Math.PI), mark.mat);
+    // (painted over what is behind it, its sides in two tones. Its light was added to the sky's: by day the arrow was a
+    //  flat white wedge as wide as a house)
+    mark.mat = new THREE.MeshBasicMaterial({ color: 0xffa51f, vertexColors: true, transparent: true, opacity: 0, depthWrite: false, fog: false, toneMapped: false });
+    mark.ring = new THREE.Mesh(new THREE.RingGeometry(0.93, 1, 64).rotateX(-Math.PI / 2), mark.mat);
+    mark.arrow = new THREE.Mesh(new THREE.ConeGeometry(1, 1.9, 4).rotateX(Math.PI).toNonIndexed(), mark.mat);
+    for (const m of [mark.ring, mark.arrow]) {
+      const g = m.geometry, n = g.attributes.position, c = new Float32Array(n.count * 3);
+      for (let i = 0; i < n.count; i += 3) {
+        // (by the way a triangle faces: the lid lightest, the four sides light and dark by turns)
+        const j = i / 3, k = m === mark.ring ? 1 : n.getY(i) > 0.9 && n.getY(i + 1) > 0.9 && n.getY(i + 2) > 0.9 ? 1.25 : (j >> 1) % 2 ? 0.62 : 1;
+        for (let v = i * 3; v < Math.min(c.length, i * 3 + 9); v++) c[v] = k;
+      }
+      g.setAttribute('color', new THREE.BufferAttribute(c, 3));
+    }
     for (const m of [mark.ring, mark.arrow]) { m.frustumCulled = false; m.renderOrder = 5; scene.add(m); }
     mark.ring.position.y = -50; mark.arrow.position.y = -50; // (drawn once out of sight: its program links at the bell, not at the first building)
   }
@@ -588,10 +607,10 @@ export function createCarver(ctx, W) {
       const vis = mark.on > 0.02;
       if (!vis) { if (mark.mat.opacity !== 0) { mark.mat.opacity = 0; mark.ring.position.y = mark.arrow.position.y = -50; } return; }
       const beat = 0.5 + 0.5 * Math.sin(mark.t * (mark.hot ? 9 : 4));
-      mark.mat.opacity = mark.on * (mark.hot ? 0.55 + 0.4 * beat : 0.22 + 0.12 * beat);
+      mark.mat.opacity = mark.on * (mark.hot ? 0.75 + 0.2 * beat : 0.4 + 0.12 * beat);
       const r = mark.r * (1 + 0.05 * beat);
       mark.ring.position.set(mark.x, 0.6, mark.z); mark.ring.scale.set(r, 1, r);
-      const a = mark.hot ? 3.2 : 2.2;
+      const a = mark.hot ? 2.3 : 1.7;
       mark.arrow.position.set(mark.x, mark.y + 2.5 * beat, mark.z); mark.arrow.scale.set(a, a, a); mark.arrow.rotation.y = mark.t * 1.5;
     },
     /** The building came down (any cause): its standing pieces go with it. */

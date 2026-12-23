@@ -26,6 +26,14 @@ function tail(P, R, yaw, lift = 0) {
   const k = R.key === 'mecha' ? 0.55 : 0.35;
   P.hyaw += yaw * k; P.s1y -= yaw * k;
 }
+/** A loose tail let hang off a body that is not on its feet: p < 0 brings it in along the legs. (Tridon's hangs down along
+ *  them as it stands: a third of the turn, or it comes up in front.) */
+const hang = (R, p) => (R.key === 'ghidorah' ? p * 0.3 : p);
+/** On its back: the whole tail out to the side along the mat (Tridon's lies between its legs). */
+function tailFlat(P, R) {
+  if (R.iTail < 0) return;
+  if (R.key === 'ghidorah') { P.tly = 0; P.tlp = -0.2; } else { P.tly = -1.6; P.tlp = -0.3; }
+}
 /** Wings / spike coat / shoulder pods: raise (up +) and sweep (back +), scaled by what the body has. */
 function wings(P, R, raise, sweep = 0) {
   const k = R.quirks.wings;
@@ -239,6 +247,16 @@ export const DEFS = {
     P.tLp += 0.12 * sin(a + 2); P.tRp += 0.12 * sin(a + 3.6); P.kLb += 0.15 * sin(a + 1); P.kRb += 0.15 * sin(a + 2.8);
     tail(P, R, 0.15 * sin(a + 1));
   } },
+  swung: { dur: 1.1, loop: true, rootDriven: true, pose(t, P, R, dur) {     // round and round by the ankles: stretched out by the turn, arms flung beyond the head
+    limp(P, R);
+    const a = t / dur * TAU;
+    P.tLp = 0.05; P.tRp = 0.05; P.tLr = 0.1; P.tRr = 0.1; P.kLb = 0.12; P.kRb = 0.12; P.anLp = 0.7; P.anRp = 0.7;
+    P.s1p = P.s2p = P.s3p = -0.04 + 0.03 * sin(a); P.nkp = -0.1; P.hdp = -0.15 + 0.08 * sin(a + 1); P.hdy = 0.25 * sin(a * 2);
+    hand(P, 'L', 0.42 + 0.06 * sin(a), 0.82, -0.25 + 0.1 * sin(a + 1)); hand(P, 'R', 0.36, 0.84 + 0.04 * sin(a + 2), -0.2 + 0.1 * sin(a + 2.6));
+    elbow(P, 'L', 1, 0.2, -0.4); elbow(P, 'R', 1, 0.2, -0.4);
+    if (R.iTail >= 0) { P.tly = R.key === 'ghidorah' ? -0.3 : -1.2 + 0.12 * sin(a); P.tlp = hang(R, -0.25); }   // trailing behind the turn, not back into the one who is turning
+    wings(P, R, 0.1, 0.5);
+  } },
   throw: { dur: 0.70, marks: { release: 0.28 }, pose(t, P, R) {            // heaving it down / away from overhead
     stance(P, R);
     blend(P, R, 1 - ramp(t, 0.1, 0.24), K.liftTop);
@@ -293,6 +311,8 @@ export const DEFS = {
     blend(P, R, 1 - ramp(u, 0, 0.3), K.sprawl, null);
     blend(P, R, pulse(u, 0.05, 0.38, 0.45, 0.8), K.sitUp, null);
     blend(P, R, pulse(u, 0.5, 0.8, 0.8, 1.0) * 0.7, K.crouch);
+    // (the tail stays out along the mat until the body is up: swung behind it sooner, it went down through the ground)
+    if (R.iTail >= 0) { const y = P.tly, p = P.tlp; tailFlat(P, R); const w = ramp(u, 0.62, 1); P.tly += (y - P.tly) * w; P.tlp += (p - P.tlp) * w; }
   } },
   pin_cover: { dur: 0.4, hold: true, pose(t, P, R) {                       // across the foe's chest (the core pitches the root face-down)
     stance(P, R);
@@ -332,7 +352,7 @@ export const DEFS = {
     P.tLp = 0.25 + 0.45 * sin(a); P.kLb = 0.6 + 0.5 * Math.max(0, sin(a + 1)); P.tRp = 0.25 - 0.45 * sin(a); P.kRb = 0.6 + 0.5 * Math.max(0, -sin(a + 1));
     P.hdp = -0.45 + 0.1 * sin(a * 2); P.hdy = 0.25 * sin(a); torso(P, -0.15, 0.1 * sin(a), 0.08 * sin(a + 1));
     tail(P, R, 0.35 * sin(a * 1.5)); wings(P, R, -0.35 + 0.15 * sin(a * 2), 0.45); // (wings folded: a held Tridon would fill the screen)
-    if (R.iTail >= 0) { P.tlp = -0.6; if (R.leg[0].kneeOnly) P.kLb = 1.0; }
+    if (R.iTail >= 0) { P.tlp = hang(R, -0.6); if (R.leg[0].kneeOnly) P.kLb = 1.0; }
   } },
 
   // ---- the rival's signature powers: anticipation -> `fire` -> the pose held through the active window -> recovery (fighter.js POWERS) ----
@@ -432,7 +452,7 @@ function limp(P, R) {
   P.nkp = -0.15; P.hdp = -0.3; P.hdy = 0.2;
   hand(P, 'L', 0.72, 0.3, -0.3); elbow(P, 'L', 0.2, -0.4, -1); hand(P, 'R', 0.78, 0.05, -0.34); elbow(P, 'R', 0.2, -0.4, -1);
   P.hLp = 0.4; P.hRp = 0.4;
-  if (R.iTail >= 0) { P.tlp = -1.1; if (R.leg[0].kneeOnly) P.kLb = 1.3; }
+  if (R.iTail >= 0) { P.tlp = hang(R, -1.1); if (R.leg[0].kneeOnly) P.kLb = 1.3; }
   wings(P, R, -0.15, 0.25);
   return P;
 }
@@ -445,8 +465,7 @@ function sprawl(P, R) {
   hand(P, 'L', 0.82, 0.2, -0.28); elbow(P, 'L', 0.3, -0.6, -1); hand(P, 'R', 0.74, -0.3, -0.3); elbow(P, 'R', 0.3, -0.5, -1);
   P.hLp = 0.3; P.hRp = 0.3;
   P.hz = LIE_Z[R.key] || 0;
-  // Tridon: swing the tail (and the thigh skinned to it) up off the mat so it lies between the legs instead of spearing the ground
-  if (R.iTail >= 0) { P.tly = -1.45; P.tlp = -0.2; if (R.leg[0].kneeOnly) P.kLb = 0.5; }
+  tailFlat(P, R);
   wings(P, R, -0.35, -0.2);
   return P;
 }
@@ -652,7 +671,7 @@ const K = {
     Q.tLp = 0.75; Q.tRp = 0.55; Q.kLb = 0.6; Q.kRb = 0.8; Q.tLr = 0.3; Q.tRr = 0.3;
     hand(Q, 'L', 0.45, 0.5, 0.65); hand(Q, 'R', 0.5, 0.3, 0.7); elbow(Q, 'L', 0.8, -0.4, -0.2); elbow(Q, 'R', 0.8, -0.4, -0.2);
     wings(Q, R, 0.7, -0.3);
-    if (R.iTail >= 0) { Q.tlp = -0.6; Q.kLb = 1.0; }
+    if (R.iTail >= 0) Q.tlp = hang(R, -0.6);
   },
   sprawl(Q, R) { sprawl(Q, R); },
   // from limp: sitting up off the mat, hands pushing
@@ -660,7 +679,6 @@ const K = {
     sprawl(Q, R); torso(Q, 0.95, 0, 0); Q.nkp = 0.1; Q.hdp = -0.1; Q.hdy = 0;
     Q.tLp = 1.0; Q.tRp = 1.1; Q.kLb = 1.5; Q.kRb = 1.6; Q.tLr = 0.3; Q.tRr = 0.3;
     hand(Q, 'L', 0.55, -0.7, -0.2); hand(Q, 'R', 0.55, -0.7, -0.2);
-    if (R.iTail >= 0) { Q.tlp = -0.7; Q.kLb = 1.2; }
     wings(Q, R, 0.1, 0);
   },
   // from limp: lying across the foe, pressing its shoulders down
@@ -669,28 +687,28 @@ const K = {
     Q.tLp = -0.2; Q.tRp = 0.1; Q.tLr = 0.4; Q.tRr = 0.45; Q.kLb = 0.5; Q.kRb = 0.9;
     hand(Q, 'L', 0.5, 0.3, 0.75); hand(Q, 'R', 0.5, 0.2, 0.78); elbow(Q, 'L', 1, 0, -0.4); elbow(Q, 'R', 1, 0, -0.4);
     wings(Q, R, 0.5, 0.2);
-    if (R.iTail >= 0) { Q.tlp = -0.7; Q.kLb = 0.8; }
+    if (R.iTail >= 0) Q.tlp = hang(R, -1.25);
   },
   // from limp: the kick-out
   kick(Q, R) {
     sprawl(Q, R); torso(Q, 0.55, 0, 0); Q.hdp = 0.3; Q.hdy = 0;
     Q.tLp = 1.0; Q.tRp = 0.9; Q.kLb = 0.5; Q.kRb = 0.4;
     hand(Q, 'L', 0.25, 0.3, 0.9); hand(Q, 'R', 0.25, 0.3, 0.9); wings(Q, R, 0.8, -0.3);
-    if (R.iTail >= 0) Q.tlp = -0.9;
+    if (R.iTail >= 0) Q.tlp = hang(R, -0.9);
   },
   // from limp: driven down back-first, limbs trailing above it
   plummet(Q, R) {
     limp(Q, R); torso(Q, 0.7, 0, 0); Q.hdp = 0.4;
     Q.tLp = 0.9; Q.tRp = 0.8; Q.kLb = 0.3; Q.kRb = 0.35; Q.tLr = 0.4; Q.tRr = 0.4;
     hand(Q, 'L', 0.5, 0.2, 0.8); hand(Q, 'R', 0.5, 0.1, 0.82); wings(Q, R, 0.9, -0.4);
-    if (R.iTail >= 0) Q.tlp = -0.9;
+    if (R.iTail >= 0) Q.tlp = hang(R, -0.9);
   },
   // from limp: wrecked (KO / after a finisher): flatter and more broken than a plain sprawl
   wreck(Q, R) {
     sprawl(Q, R); torso(Q, -0.05, 0.12, 0.08); Q.hdy = 0.6; Q.hdp = -0.3; Q.hdr = 0.2;
     Q.tLr = 0.5; Q.tRr = 0.42; Q.tLp = 0.02; Q.tRp = 0.3; Q.kLb = 0.2; Q.kRb = 0.75;
     hand(Q, 'L', 0.9, 0.5, -0.3); hand(Q, 'R', 0.6, -0.55, -0.3);
-    if (R.iTail >= 0) { Q.tlp = -1.25; Q.kLb = 1.5; }
+    if (R.iTail >= 0) Q.tlp = hang(R, -1.25);
   },
 };
 
@@ -911,8 +929,10 @@ const SIG_A = {
       hand(Q, 'R', 0.12, 0.35, 0.95); elbow(Q, 'R', 1, -0.3, -0.2); hand(Q, 'L', 0.5, -0.2, 0.4); Q.hRp = -0.4;
     });
     blend(P, R, ramp(s, 0.32, T.lift) * (1 - rampIn(s, T.hang, T.hang + 0.08)), (Q) => {
-      Q.hy += 0.8; Q.hz -= 0.3; Q.hyaw = 0; torso(Q, -0.3, 0.2, -0.08); Q.fLx = 2.4; Q.fRx = 2.4; Q.fLz = 1.4; Q.fRz = -1.6;
-      hand(Q, 'R', 0.1, 0.97, 0.22); elbow(Q, 'R', 1, 0, -0.1); hand(Q, 'L', 0.85, 0.15, 0.1); elbow(Q, 'L', 0.6, -0.6, -0.5);
+      // (that shoulder turned toward the foe and the arm up and OUT: straight up out of a body leaning back, whatever
+      //  hung from the hand hung inside the head and chest)
+      Q.hy += 0.8; Q.hz += 2.2; Q.hyaw = 0.2; torso(Q, -0.04, 0.55, -0.06); Q.fLx = 2.4; Q.fRx = 2.4; Q.fLz = 2.4; Q.fRz = -1.6;
+      hand(Q, 'R', 0.0, 0.62, 0.78); elbow(Q, 'R', 1, 0, -0.1); hand(Q, 'L', 0.85, 0.15, 0.1); elbow(Q, 'L', 0.6, -0.6, -0.5);
       Q.hRp = -0.6; Q.hdp = -0.35; Q.nkp = -0.2; wings(Q, R, 1.1, -0.2);
     });
     blend(P, R, rampIn(s, T.hang, T.drop) * (1 - ramp(s, T.drop + 0.2, D)), (Q) => {

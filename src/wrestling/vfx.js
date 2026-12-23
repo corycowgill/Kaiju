@@ -33,6 +33,7 @@ import { registerBuilder, acquirePooledLight } from '../vfx.js';
 import { fireAtomicBreath } from '../atomicBlast.js';
 import { isMobile, Q_HIGH, Q_LOW } from '../quality.js';
 import { setKaijuGlow, setLookFxDip } from '../look.js';
+import { settleKaijuPowers } from '../kaijuPowers.js';
 import { SIGNATURES } from './signatures.js';
 
 const FULL = !isMobile && !Q_LOW;                 // desktop MED / HIGH: every layer
@@ -913,7 +914,11 @@ export function createVfx(ctx, W) {
       }
     }
     if (f.state === 'ko') g = 0;
-    const hex = cb ? 0xffb030 : (pal[f.id] || pal.player).glow.getHex();
+    let hex = cb ? 0xffb030 : (pal[f.id] || pal.player).glow.getHex();
+    // -- a hit: the edge of the body blinks pale for a fifth of a second. (It was a step in the material's own glow, which
+    //    turned Gorrak, whose glow starts from nothing, to milky glass and could not be seen at all on the other eight)
+    const blink = 0.75 * f._flinch * f._flinch;
+    if (blink > g) { g = blink; hex = 0xffe2c0; }
     if (g !== s.glow || hex !== s.glowHex) { s.glow = g; s.glowHex = hex; setKaijuGlow(f.root, hex, g); }
   }
   // Lock-up: sparks grinding out from between the two bodies
@@ -1289,7 +1294,7 @@ export function createVfx(ctx, W) {
     if (ELEM[key]) {
       // the six later kaiju: their element in the crater, then their own ultimate's burst (kaijuPowers.js)
       elemFinImpact(ELEM[key], x, z, R, col);
-      if (A && ctx.world.spawnKaijuPower) ctx.world.spawnKaijuPower(A.cfg, 'ult', new THREE.Vector3(x, .3, z), { extent: R });
+      if (A && ctx.world.spawnKaijuPower) ctx.world.spawnKaijuPower(A.cfg, 'ult', new THREE.Vector3(x, .3, z), { extent: R, match: true });
       return;
     }
     emitter(E_SMOLDER, x, 0, z, 9, col, R * 0.35, 0.6);
@@ -1937,6 +1942,7 @@ export function createVfx(ctx, W) {
       on(EV.STUN, fxStunStart);
       on(EV.BLOCK_START, (e) => { const f = fighter(e.who); if (f) st[f.id].blockK = 0.6; });
       on(EV.BLOCK_BROKEN, fxGuardBreak);
+      for (const n of [EV.PIN_START, EV.GRAB_START, EV.PICKUP, EV.FINISHER_START]) on(n, settleKaijuPowers); // (rock, ice and crystal out of the picture)
       on(EV.GRAB_START, (e) => {
         lock = true;
         P(T_GLINT, M_BILL, e.x, e.y, e.z, 0, 0, 0, 0.25, 30, 8, WHITE, 1.3, 1, 0, 0, 0.4, 2);

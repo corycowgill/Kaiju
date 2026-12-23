@@ -10,6 +10,9 @@ import * as THREE from 'three';
 // playing. The clips themselves are not changed. Its weight drops in the
 // one-shots (which swing the tail themselves), falls to nothing in a held death
 // pose, and is off under the wrestling layer, which poses the tail its own way.
+// Whatever the clip and the springs ask for, no segment goes into the street: each
+// lies on it instead (a tail 30 u long under a crouch, or Mechra's as he stands,
+// used to run on underground).
 const TAIL_GAIT = { walk: 1, walkBack: 1, walkBackIP: 1, run: 1.3, sprint: 1.35 };
 const TAIL_UP = new THREE.Vector3(0, 1, 0);
 
@@ -49,6 +52,26 @@ function _strideOf(root, clip, hips) {
   return best;
 }
 
+/** How far the tail's skin hangs below each segment's end, in u: [bones], from the bind pose (0 without a skin). */
+function _thickness(root, bones, ends) {
+  const out = bones.map(() => 0);
+  let mesh = null;
+  root.traverse((o) => { if (o.isSkinnedMesh && !mesh) mesh = o; });
+  if (!mesh) return out;
+  const g = mesh.geometry, J = g.attributes.skinIndex, W = g.attributes.skinWeight, own = bones.map((b) => mesh.skeleton.bones.indexOf(b));
+  const E = bones.map((b, i) => ends[i].clone().applyMatrix4(b.matrixWorld)), D = bones.map((b, i) => E[i].clone().sub(b.getWorldPosition(new THREE.Vector3()))), v = new THREE.Vector3(), d = new THREE.Vector3();
+  mesh.skeleton.update();
+  for (let i = 0; i < J.count; i += 2) {
+    let k = 0;
+    for (let c = 1; c < 4; c++) if (W.getComponent(i, c) > W.getComponent(i, k)) k = c;
+    if (!own.includes(J.getComponent(i, k))) continue;
+    mesh.getVertexPosition(i, v).applyMatrix4(mesh.matrixWorld);
+    // (what is level with the segment's end along its line)
+    for (let n = 0; n < E.length; n++) if (Math.abs(d.subVectors(v, E[n]).dot(D[n])) < 0.2 * D[n].lengthSq() && d.lengthSq() < 60) out[n] = Math.max(out[n], -d.y);
+  }
+  return out;
+}
+
 export function makeTailLayer(root, actions, animations) {
   const bones = _tailChain(root);
   if (!bones) return null;
@@ -62,6 +85,7 @@ export function makeTailLayer(root, actions, animations) {
     const a = bones[n - 2].getWorldPosition(new THREE.Vector3()), b = bones[n - 1].getWorldPosition(new THREE.Vector3());
     ends.push(bones[n - 1].worldToLocal(b.clone().multiplyScalar(2).sub(a)));
   }
+  const thick = _thickness(root, bones, ends);
   const strides = new Map();
   const hips = root.getObjectByName('Hips');
   for (const name of Object.keys(TAIL_GAIT)) {
@@ -117,6 +141,7 @@ export function makeTailLayer(root, actions, animations) {
     }
     // standing: a slow idle sway instead
     wag = wag * 0.21 +Math.max(0, 1 - gaitW) * 0.035 * Math.sin(time * 1.15);
+    const floor = Math.min(0, root.position.y); // (up in a leap the street is still where it was; wading it is under the water)
     const steps = Math.min(3, Math.ceil(dt * 60 - 1e-6)), h = dt / steps;
     bones[0].parent.updateWorldMatrix(true, false);
     bones[0].updateMatrixWorld(true);
@@ -159,6 +184,14 @@ export function makeTailLayer(root, actions, animations) {
       dir.subVectors(s.p, P).normalize();
       dw.setFromUnitVectors(d, dir);
       if (weight < 0.999) dw.copy(tq.identity().slerp(dw, weight));
+      // on the street, not in it
+      dir.copy(d).applyQuaternion(dw);
+      const up = Math.min(0.6, (floor + thick[i] - P.y) / len);
+      if (dir.y < up) {
+        const flat = Math.hypot(dir.x, dir.z) || 1e-6, k = Math.sqrt(1 - up * up) / flat;
+        dir.set(dir.x * k, up, dir.z * k);
+        dw.setFromUnitVectors(d, dir);
+      }
       // world rotation dw at the joint -> local: q' = (Qp^-1 dw Qp) q
       b.parent.matrixWorld.decompose(tmp, qp, sc);
       qpi.copy(qp).invert();

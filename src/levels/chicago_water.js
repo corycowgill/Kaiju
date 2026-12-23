@@ -34,8 +34,9 @@ export function bakeShoreField(polys, rects, box, cell = 2) {
     }
   };
   for (const [x0, z0, x1, z1] of rects) fill([[x0, z0], [x1, z0], [x1, z1], [x0, z1]], 1);
-  for (const p of polys) fill(p.polygon, 1);
-  for (const p of polys) for (const h of p.holes || []) fill(h, 0);
+  // (the largest first, each with its holes: a canal through an island lies in a hole of the bay)
+  const wide = (p) => Math.abs(p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0));
+  for (const p of [...polys].sort((a, b) => wide(b.polygon) - wide(a.polygon))) { fill(p.polygon, 1); for (const h of p.holes || []) fill(h, 0); }
   const river = new Uint8Array(nx * nz);
   for (const p of polys) if (p.kind === 'river' || p.kind === 'pond') fill(p.polygon, 255, river);
   // Two-pass chamfer (3/4) distance to the nearest texel of the other kind:
@@ -234,7 +235,7 @@ export function makeWaterMaterial(field, opts = {}) {
         vec2 wp = (modelMatrix * vec4(transformed, 1.0)).xz;
         float m = swellMask(wp);
         vec3 sw = swell(wp, uTime) * m;
-        transformed.y += sw.x;
+        transformed.y += sw.x + 0.24 * m; // (the lake lies 0.2 over the ground and its troughs go 0.4 down: a tenth of it was dry paving)
         vSwellH = sw.x;
       }`)
       .replace('#include <project_vertex>', `#include <project_vertex>
@@ -276,7 +277,7 @@ export function makeWaterMaterial(field, opts = {}) {
           float front = age * 9.0;
           float dr = r - front, w = 1.2 + age * 1.3;
           if (abs(dr) > 3.0 * w) continue;
-          float env = exp(-dr * dr / (w * w)) * pow(1.0 - age / 3.5, 1.5) * R.w;
+          float env = exp(-dr * dr / (w * w)) * pow(max(1.0 - age / 3.5, 0.0), 1.5) * R.w;
           float k = 6.2832 / 3.5;
           wFxSlope += (dv / max(r, 0.01)) * (0.9 * env * cos(dr * k) * k * 0.45);
           foam += env * smoothstep(0.3, 1.0, sin(dr * k)) * 0.28 * smoothstep(0.0, 0.35, age);
@@ -297,8 +298,10 @@ export function makeWaterMaterial(field, opts = {}) {
         // Trail: fading, widening foam along the recent path
         for (int i = 0; i < ${NTRAIL} - 1; i++) {
           vec4 A = uTrail[i], B = uTrail[i + 1];
+          // (either end: the first step back into the water is joined to where it last left it, a minute old and a hundred
+          //  units wide, and (1 - age / 4) squared grew with it: the whole bay went white)
           float ageA = uTime - A.z;
-          if (ageA > 4.0 || B.z < -1e3) continue;
+          if (ageA > 4.0 || uTime - B.z > 4.0) continue;
           vec2 ab = B.xy - A.xy;
           float t = clamp(dot(p - A.xy, ab) / max(dot(ab, ab), 1e-3), 0.0, 1.0);
           vec2 q = A.xy + ab * t;
@@ -306,7 +309,7 @@ export function makeWaterMaterial(field, opts = {}) {
           vec2 dq = p - q;
           float dd = dot(dq, dq);
           if (dd > 9.0 * tw * tw) continue;
-          foam += mix(A.w, B.w, t) * exp(-dd / (tw * tw)) * (1.0 - age / 4.0) * (1.0 - age / 4.0) * 0.32;
+          foam += mix(A.w, B.w, t) * exp(-dd / (tw * tw)) * max(0.0, 1.0 - age / 4.0) * max(0.0, 1.0 - age / 4.0) * 0.32;
         }
         return clamp(foam, 0.0, 1.0);
       }
@@ -317,7 +320,10 @@ export function makeWaterMaterial(field, opts = {}) {
           // Flat water and the swell grid split the surface by the swell mask
           float sm = swellMask(vWXZ);
           if (uSwellOn > 0.5 ? sm < 0.01 : sm >= 0.01) discard;
-          vec2 fld = texture2D(uField, (vWXZ - uFieldBox.xy) * uFieldBox.zw).rg;
+          vec2 fuv = (vWXZ - uFieldBox.xy) * uFieldBox.zw, fe = min(fuv, 1.0 - fuv);
+          vec2 fld = texture2D(uField, fuv).rg;
+          // (past the field it is open water: its last texels ran on for ever, a white line of surf up the river to the horizon)
+          fld.r = mix(1.0, fld.r, smoothstep(0.0, 0.05, min(fe.x, fe.y)));
           float raw = fld.r * 255.0;
           wRiver = fld.g;
           wPool = 1.0 - smoothstep(0.15, 0.45, raw);         // outside every water polygon (fountain pools)
@@ -343,7 +349,9 @@ export function makeWaterMaterial(field, opts = {}) {
           wFoam = clamp(band * smoothstep(0.38, 0.68, fn2 * 0.6 + fn * 0.5), 0.0, 1.0) * (1.0 - wPool);
           float crest = smoothstep(.77, .90, fn * .65 + fn2 * .45);
           float openLake = smoothstep(12.0, 45.0, d) * (1.0 - fld.g) * (1.0 - wPool);
-          wFoam = max(wFoam, crest * openLake * .07);
+          // (whitecaps, broken into streaks: whole they lay on the dark lake in the low sun like brown scum)
+          crest *= smoothstep(.52, .72, texture2D(uWave, vWXZ * vec2(.62, .27) + vec2(uTime * .03, 0.0)).a);
+          wFoam = max(wFoam, crest * openLake * .09);
           // Kaiju ripples, wake and shore surges: foam broken up by the same noise
           float fx = waterFx(vWXZ, d) * (1.0 - wPool);
           wFoam = clamp(wFoam + fx * smoothstep(0.25, 0.6, fn2 * 0.7 + 0.3), 0.0, 1.0);
@@ -367,7 +375,7 @@ export function makeWaterMaterial(field, opts = {}) {
       // Sky fresnel + sun glint on top of three's lighting
       .replace('#include <opaque_fragment>', `{
           vec3 V = normalize(cameraPosition - vec3(vWXZ.x, 0.2, vWXZ.y));
-          float fres = 0.04 + 0.96 * pow(1.0 - max(dot(wN, V), 0.0), 5.0);
+          float fres = 0.04 + 0.96 * pow(1.0 - clamp(dot(wN, V), 0.0, 1.0), 5.0);
           vec3 R = reflect(-V, wN);
           bool lookOn = false;
           #ifdef USE_FOG
@@ -385,8 +393,11 @@ export function makeWaterMaterial(field, opts = {}) {
             vec3 Rs = normalize(vec3(R.x, abs(R.y) + 0.02, R.z));
             outgoingLight = mix(outgoingLight, lookSkyCol(Rs), min(fres * 1.1 + 0.03, 1.0) * 0.9 * calmK);
             float sd = max(dot(Rs, uLook[0].xyz), 0.0);
-            float sp = texture2D(uWave, vWXZ * 0.31 + vec2(uTime * 0.05, -uTime * 0.04)).a;
-            outgoingLight += uLook[18].rgb * ((pow(sd, 700.0) * 9.0 + pow(sd, 60.0) * 0.5 * smoothstep(0.45, 0.8, sp)) * calmK * min(uLook[18].w * 0.08 + 0.35, 1.0));
+            // (two scales, one turned, and patches of it: the one small tile lay on the water in rows)
+            vec2 wq = vec2(vWXZ.x * 0.8 - vWXZ.y * 0.6, vWXZ.x * 0.6 + vWXZ.y * 0.8);
+            float sp = texture2D(uWave, vWXZ * 0.31 + vec2(uTime * 0.05, -uTime * 0.04)).a * 0.52 + texture2D(uWave, wq * 0.173 + vec2(-uTime * 0.03, uTime * 0.04)).a * 0.48;
+            sp *= 0.72 + 0.62 * texture2D(uWave, wq * 0.0177 + vec2(uTime * 0.004, 0.0)).a;
+            outgoingLight += uLook[18].rgb * ((pow(sd, 700.0) * 9.0 + pow(sd, 60.0) * 0.5 * smoothstep(0.42, 0.72, sp)) * calmK * min(uLook[18].w * 0.08 + 0.35, 1.0));
             #endif
           } else {
             // The shared noon sun/environment otherwise contributes a broad
@@ -426,7 +437,7 @@ export function makeWaterMaterial(field, opts = {}) {
         }
         #include <opaque_fragment>`);
   };
-  mat.customProgramCacheKey = () => 'chi-water-lakefront-v4';
+  mat.customProgramCacheKey = () => 'chi-water-lakefront-v7a';
   return mat;
 }
 
@@ -460,8 +471,9 @@ export function waterFX(mat, field, splash, lite = false) {
       U.uWakeAmt.value += (target - U.uWakeAmt.value) * 0.15;
       // Trail point every 0.3 s: shift older points down (newest first)
       if (now() - trailT > 0.3) {
-        trailT = now();
         const T = U.uTrail.value;
+        if (now() - trailT > 1.2) for (const p of T) p.z = -1e4; // (it has been ashore: a new trail, not the old one carried on)
+        trailT = now();
         for (let i = T.length - 1; i > 0; i--) T[i].copy(T[i - 1]);
         T[0].set(x, z, now(), U.uWakeAmt.value);
       }

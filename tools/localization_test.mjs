@@ -26,6 +26,13 @@ test('live switching keeps English source, placeholders, names and key bindings 
  assert.equal(l.t('{player}’s career',{player:'Gold 🦖'}),'Carrera de Gold 🦖');assert.equal(l.t('P2 · CONTROLLER 3'),'P2 · MANDO 3');
  l.setLanguage('ja');assert.equal(l.t(title),'プレイヤープロフィール');assert.equal(l.t('WAVE 3'),'ウェーブ 3');l.setLanguage('en');assert.equal(l.t(title),'PLAYER PROFILES');assert.equal(calls,3);off();
 });
+test('a power, a shout and a decorated button are translated whole, and Japanese ornament is left alone',()=>{
+ const l=createLocalization({storage:storage()});l.setLanguage('es');
+ assert.equal(l.t('PRIMAL ROAR'),'RUGIDO PRIMIGENIO');assert.equal(l.t('SPACE ROAR'),'SPACE RUGIDO');assert.equal(l.t('LMB / RT ATTACK'),'LMB / RT ATACAR');assert.equal(l.t('⚙ SETTINGS'),'⚙ AJUSTES');
+ assert.equal(l.t('0 / 24 MISSIONS · 0 GOLD MEDALS'),'0 / 24 MISIONES · 0 MEDALLAS DE ORO');assert.equal(l.t('BATTLE READY!'),'¡LISTO PARA LUCHAR!');assert.equal(l.t('WILLIS TOWER!'),'¡WILLIS TOWER!');
+ assert.equal(l.t('⚠\uFE0E REINFORCEMENTS INBOUND ⚠\uFE0E'),'⚠\uFE0E LLEGAN REFUERZOS ⚠\uFE0E');assert.equal(l.t('Gorrak broke the last line. Chicago is yours.'),'Gorrak rompió la última línea. Chicago es tuya.');
+ l.setLanguage('fr');assert.equal(l.t('FINAL WAVE'),'VAGUE FINALE');l.setLanguage('en');for(const s of ['王者','プレイヤー','進化'])assert.equal(l.t(s),s);
+});
 test('storage failures still allow a session language without touching other settings',()=>{
  const l=createLocalization({storage:{getItem(){throw Error('blocked')},setItem(){throw Error('quota')}}});assert.equal(l.getLanguage(),'en');assert.equal(l.setLanguage('zh-CN'),false);assert.equal(l.getLanguage(),'zh-CN');assert.equal(l.t('RESUME'),'继续');assert.equal(l.persistent,false);
  const s=storage();s.setItem('unrelated','keep');const good=createLocalization({storage:s});good.setLanguage('fr');assert.equal(s.getItem('unrelated'),'keep');assert.equal(s.getItem(LANGUAGE_KEY),'fr');

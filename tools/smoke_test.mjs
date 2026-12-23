@@ -10,7 +10,7 @@
 //   node tools/smoke_test.mjs        # or: npm run smoke
 // or, without installing into the repo, point it at any node_modules/three r160 checkout:
 //   THREE_DIR=/path/to/node_modules/three node tools/smoke_test.mjs
-// One config only: node tools/smoke_test.mjs --run desktop high   (or: --run iphone med chicago)
+// One config only: node tools/smoke_test.mjs --run desktop high   (or: --run iphone med chicago, --run android med nyc)
 // Each config runs for both levels (Tokyo, Chicago); Chicago also checks its layout:
 // buildings and landmarks inside the bounds and off the water, and the scene's draw /
 // triangle totals against Tokyo's budget.
@@ -132,9 +132,11 @@ const makeEl = (tag) => ({
 globalThis.window = globalThis;
 globalThis.self = globalThis;
 globalThis.document = { createElement: makeEl, createElementNS: (ns, tag) => makeEl(tag) }; // no body: banner stays off
-const iphone = device === 'iphone';
+// (an unknown device was run as a desktop and then held to a phone's caps: 'android' failed six checks that way)
+if (!['desktop', 'iphone', 'android'].includes(device)) { console.log(`unknown device '${device}': desktop, iphone or android`); process.exit(2); }
+const iphone = device !== 'desktop';
 Object.defineProperty(globalThis, 'navigator', { configurable: true, value: {
-  userAgent: iphone ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1' : 'Mozilla/5.0 Chrome/120',
+  userAgent: device === 'android' ? 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36' : iphone ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1' : 'Mozilla/5.0 Chrome/120',
   maxTouchPoints: iphone ? 5 : 0 } });
 globalThis.location = { search: `?q=${tier}&level=${level}&fest=1` };
 globalThis.innerWidth = iphone ? 390 : 1600;
@@ -515,7 +517,7 @@ if (mode === 'wrestling') await step('wrestling', async () => {
     damageInRadius: noop, forEachBuildingNear: noop, sweepBuildings: sweepBlocks, damageBuilding: (b, a) => a,
     buildingAt: (x, z) => blocks.find((b) => !b.destroyed && Math.abs(x - b.x) < b.w / 2 && Math.abs(z - b.z) < b.d / 2) || null,
     collapseBuilding: (b, src) => { if (!b.destroyed) { b.destroyed = true; wr.onBuildingDestroyed(b, src); } },
-    resolveBuildingCollisions: () => null, clampToBounds: noop, isWater: never, waterDepth: () => 0, landmarkName: (b) => (b.landmarkId ? 'Test Tower' : ''),
+    resolveBuildingCollisions: () => null, clampToBounds: noop, isWater: never, waterDepth: () => 0, landmarkName: (b) => (b.landmarkId ? 'Test Tower' : ''), isLandmark: (b) => !!b.landmarkId, nameFeed: noop, forEachPieceNear: noop,
     fx: { dustBurst: noop, add: noop, waterImpact: never }, markShadowCaster: noop,
     ui: { popup: noop, message: noop, banner: noop, toast: noop, toastMini: noop, warnIndicator: noop, damageIndicator: noop },
     input: { keys: {}, held: never, pressed: never, released: never, moveX: 0, moveZ: 0, sprint: false, attack: false, wheel: 0, lookX: 0, lookY: 0, pointerLocked: false, registerTouchControl: noop, bindTouchButton: noop, pad: { connected: false, down: never, pressed: never, axis: () => 0, lt: 0, rt: 0, reserve: noop } },
@@ -1403,8 +1405,11 @@ if (Q.GLB_CONTENT) {
   const exact = (name, { loaded, expected }) => { if (loaded.length !== expected.length) fail(`${name}: ${loaded.length} clips (${loaded.join(',')}), expected ${expected.length} (${expected.join(',')})`); };
   exact('pedestrian clips', s.pedestrian);
   const en = enemies.getTemplateStats();
-  for (const k of ['tank', 'helicopter', 'artillery', 'jet', 'dreadnought']) if (!en[k]) fail(`enemy ${k}: template missing (or v1 fallback in use)`);
-  if (en.tankAnims !== 3) fail(`enemy tank anims: ${en.tankAnims}/3`);
+  for (const k of ['tank', 'juggernaut', 'howitzer', 'shock_truck', 'gunship', 'missile_carrier', 'drone', 'fighter', 'dreadnought']) if (!en[k]) fail(`enemy ${k}: model missing`);
+  // What moves on them (src/armyRig.js finds it by name): belts and wheels, turrets and guns, rotors, flames
+  { const rig = (k) => spawned[k]?._rig, need = { Tank: ['belts', 'turret', 'gun', 'muzzle'], Artillery: ['belts', 'turret', 'gun', 'muzzle'], Helicopter: ['chin', 'muzzle'], Jet: ['muzzle'] };
+    for (const [k, parts] of Object.entries(need)) for (const p of parts) if (!rig(k)?.[p]) fail(`${k}: its model has no ${p}`);
+    if (rig('Tank')?.keys?.length !== 2) fail('Tank: its two belts do not run apart'); if (rig('Helicopter')?.rotors.length !== 2) fail('Helicopter: rotors missing'); if (!rig('Jet')?.flames) fail('Jet: flames missing'); }
   set('soldier clips', en.soldier); set('mech clips', en.mech); exact('soldier clips', en.soldier);
   // The boss mech wears its own livery (dark armour, a glow mask), not a red wash over the mech's texture
   if (en.mech.loaded.length) { const mats = spawned.BossMech?._liveryMats || [];
@@ -1436,7 +1441,8 @@ if (Q.GLB_CONTENT) {
     return box.isEmpty() ? 0 : box.max.y - box.min.y;
   };
   const heights = [];
-  for (const [name, target] of [['Soldier', 2.0], ['Mech', 9.0], ['BossMech', 16.0], ['Civilian', 2.0]]) {
+  const { ARMY_K, PERSON_H, SOLDIER_H } = await imp('scale.js'); // (what each is meant to be in the street)
+  for (const [name, target] of [['Soldier', SOLDIER_H], ['Mech', 9 * ARMY_K.mech], ['BossMech', 16.0], ['Civilian', PERSON_H]]) {
     const a = spawned[name];
     if (!a) { fail(`${name}: not spawned`); continue; }
     const h = skinnedHeight(a);
@@ -1690,8 +1696,12 @@ await step('rampage', async () => {
   // Damage that shows: a building hit to 55 % then 25 % of its health has a hole, then two, as copies of its
   // own meshes; it is out of the shared meshes meanwhile, and all of that goes when it falls
   {
-    const cand = ((res && res.buildings) || []).filter((b) => !b.destroyed && !b.isBridge && !b.fest && !b.isFence && b.h >= 8 && b._glbSlots?.length && b._glbSlots.filter((sl) => !sl.im.userData.lodFar).length === 1);
+    let cand = ((res && res.buildings) || []).filter((b) => !b.destroyed && !b.isBridge && !b.fest && !b.isFence && b.h >= 8 && b._glbSlots?.length && b._glbSlots.filter((sl) => !sl.im.userData.lodFar).length === 1);
+    // (a house the plant's blast set alight in an earlier step burns out first: it has holes of its own)
+    for (let k = 0; k < 900 && city.getFallStats().burning; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
+    for (let k = 0; k < 200 && city.getFallStats().all; k++) { world.time += 0.1; for (const a of res.cityAnimators) a.update(0.1, world.time); }
     const hurt = [], deb0 = world.debris.length;
+    cand = cand.filter((b) => !b.destroyed && !b._dmg);
     for (const b of cand.slice(0, 14)) {
       for (const sl of b._glbSlots) if (!sl.im.userData.lodFar) sl.im.visible = true;
       b.damage(b.maxHp * 0.45 * city.toughnessOf(b), new THREE.Vector3(b.group.position.x + b.w, b.h * 0.5, b.group.position.z), world);

@@ -11,13 +11,19 @@ import { LEVEL_KIT as LK } from './chicago.js';
 import { dcGround, dcFacade, tickDcMaterials, createDcTrees, dcWater } from './dcMaterials.js';
 import { configureChicagoWear } from './chicagoMaterials.js';
 import { isMobile } from '../quality.js';
+import { furnitureUPM } from '../scale.js';
+import { parkCars } from './parkedCars.js';
+import { crown } from './outskirts.js';
+import { nycGround } from './nycMaterials.js';
 import { splashPool } from './chicago_harbor.js';
 import { bakeShoreField, makeWaterMaterial, waterUniforms, waterFX } from './chicago_water.js';
 import { buildArena, arenaNoTree, setArenaSite } from './chicago_arena.js';
 import { setLookLayerKey } from '../look.js';
 import { DC_LOOK } from './dcLook.js';
-import { DC_BASE, DC_LANDMARK_GLBS, DC_GENERIC_GLBS, DC_PROP_GLBS, DC_VEHICLE_GLBS, DC_KIT_GLBS } from './dcManifest.js';
+import { DC_BASE, DC_LANDMARK_GLBS, DC_GENERIC_GLBS, DC_TOWN_GLBS, DC_PROP_GLBS, DC_VEHICLE_GLBS, DC_KIT_GLBS } from './dcManifest.js';
+import { DC_MEMORIALS } from './dcMemorials.js';
 import { DC_HEROES, DC_HEROES_FAR } from './dc_heroes.js';
+import { settleLots } from './lots.js';
 
 // Real buildings from tools/chicago_buildings (KAIJU_CITY=dc): one-off models at true size on their
 // own footprints, each replacing the layout's kit blocks it lists. Desktop only unless marked.
@@ -45,7 +51,17 @@ export async function loadDcLayout() {
     raw.buildings = raw.buildings.filter((o) => !gone.has(o.id));
     raw.landmarks = [...raw.landmarks, ..._HEROES.map((h) => ({ id: h.id, name: h.name, x: h.x, z: h.z, rot: 0, w: h.w, d: h.d, height: h.height, heightMetres: h.heightMetres, kind: 'building' }))];
   }
-  _layout = LK.normalizeLayout(raw);
+  // (the tunnel under the Mall's east end is not a road on the grass over it, and each way of a freeway is as wide as it is:
+  //  widened like the avenues the Southwest Freeway and its ramps ran together into one sheet of asphalt)
+  raw.roads = raw.roads.filter((r) => !/tunnel/i.test(r.name || ''));
+  // (the park service's yard on the golf course: rows of sheds askew to the grid, two or three units apart. Filled with houses that
+  // stand square they were one huddle, wall in wall: the two outer rows are left)
+  const yard = new Set(['b1864', 'b1865', 'b1878', 'b1880']);
+  raw.buildings = raw.buildings.filter((o) => !yard.has(o.id));
+  _layout = LK.normalizeLayout(raw, { freeway: 5, least: { side: 1.3, h: 1.1 } });
+  // (what stands in a landmark, or whole in another lot, is not built, and a lot a house wide gets a house: lots.js)
+  const oneOff = new Set(_HEROES.map((h) => h.id));
+  _layout.buildings = settleLots(_layout, { made: (lm) => !oneOff.has(lm.id), keep: (o) => o.podiumOf });
   const pt = (p) => (p ? { x: +p.x, z: +p.z, rot: p.rot !== undefined ? +p.rot : undefined } : null);
   // DC extras: the ring site, VS spawns, the Lone Soldier start, wave entry points
   _layout.ring = pt(raw.ring);
@@ -90,6 +106,16 @@ function _bucketDefs(bucket, fedTri = false) {
   }
   return defs;
 }
+const _town = DC_TOWN_GLBS.filter((g) => !(isMobile && g.desktopOnly));
+/** What a low lot may be filled with: the pieces about as tall in life as the lot (a kit office is no smaller than 27 m:
+ *  below that it is a shrunken palace), seven of them dealt by the lot's own stream, the ones next door left out. */
+function _lowHand(h, avoid, rnd) {
+  const all = [..._bucketDefs('low').map((g) => ({ ...g, hM: g.trueM?.[1] || 25 })), ..._town];
+  const near = all.filter((g) => h / (g.hM * 0.2) > 0.66 && h / (g.hM * 0.2) < 1.5 && (!g.maxH || h <= g.maxH));
+  const own = near.length >= 3 ? near : _town;
+  const other = own.filter((g) => !avoid.has(g.url)), list = (other.length >= 3 ? other : own).filter((g) => rnd() < (g.share ?? 1));
+  return (list.length ? list : own).map((g) => [g.url, rnd()]).sort((a, b) => a[1] - b[1]).slice(0, 7).map((e) => e[0]);
+}
 /** One kit url for a block of height h (rnd: the block's own seeded random, so a
  *  building gets the same piece every run; avoid: urls standing next door). */
 function _pickGeneric(h, avoid, rnd = Math.random, fedTri = false) {
@@ -114,8 +140,8 @@ function _stoneOf(file) { // (asked at every collapse: found once per file)
 }
 const _stones = new Map();
 function _findStone(file) {
-  const all = [...DC_LANDMARK_GLBS, ...DC_GENERIC_GLBS, ...Object.values(DC_KIT_GLBS)];
-  const def = all.find((g) => g.file === file || DC_BASE + g.file === file);
+  const all = [...DC_LANDMARK_GLBS, ...DC_GENERIC_GLBS, ...DC_TOWN_GLBS, ...Object.values(DC_KIT_GLBS)];
+  const def = all.find((g) => g.file === file || g.url === file || DC_BASE + g.file === file);
   if (def && def.stone != null) return def.stone;
   const f = String(file);
   return /castle|arts_industries/.test(f) ? STONE.sandstone : /brick|holocaust/.test(f) ? STONE.brick
@@ -139,7 +165,7 @@ export function dcBuildingGLBs() {
   return [...new Set([
     ...DC_LANDMARK_GLBS.filter((g) => g.ready).map((g) => DC_BASE + g.file),
     ...Object.keys(DC_KIT_GLBS).filter((id) => !(isMobile && DC_KIT_GLBS[id].desktopOnly)).map(_kit).filter(Boolean),
-    ..._kitDefs().map((g) => g.url),
+    ..._kitDefs().map((g) => g.url), ..._town.map((g) => g.url),
   ])];
 }
 /** GLB urls with a <name>_lod1.glb twin on disk. */
@@ -317,14 +343,14 @@ export function buildDc(scene, world, opts, K) {
   setLookLayerKey('dc', DC_LOOK.key, DC_LOOK.az); // (dc-design's light: dcLook.js)
   const smallCull = glb && lite ? { px: 3, maxH: 2, keep: /tree|lamp/i } : null;
   const instance = () => K.instanceStaticClones(scene, !glb ? Infinity : lite ? 240 : 120, lite ? 185 : 150, smallCull);
-  K.setBuildingTile(!glb || lite ? Infinity : 400);
+  K.setBuildingTile(!glb || lite ? Infinity : 400, 0, !glb || lite ? 0 : Infinity); // (the street kit's light pieces: one draw each for the whole map)
   const B = L.bounds;
   const S = L.scale || 0.2;
   const cxB = (B.minX + B.maxX) / 2, czB = (B.minZ + B.maxZ) / 2;
   const animators = [];
   const makeParkTree = createDcTrees(K, lite, glb);
   K.onTemplatesReady((sc, get) => {
-    for (const g of [..._kitDefs(), ...DC_LANDMARK_GLBS.filter((d) => d.ready).map((d) => ({ ...d, url: DC_BASE + d.file }))]) {
+    for (const g of [..._kitDefs(), ..._town.map((t) => ({ ...t, file: t.url })), ...DC_LANDMARK_GLBS.filter((d) => d.ready).map((d) => ({ ...d, url: DC_BASE + d.file }))]) {
       get(g.url)?.traverse((o) => {
         if (!o.isMesh) return;
         // A model's own pool surface (the WWII Memorial's Rainbow Pool): the layout's water stands
@@ -480,7 +506,8 @@ export function buildDc(scene, world, opts, K) {
       }
     }
     if (shore[0].length) addBatch(LK.geom(...shore), M.seawall);
-    const field = bakeShoreField(L.water, farWater, { x0: B.minX - 100, z0: B.minZ - 100, x1: B.maxX + 100, z1: B.maxZ + 100 });
+    // (the same river past the edge of the map: as open water it turned another colour there, in a dead straight line)
+    const field = bakeShoreField([...L.water, ...farWater.map(([x0, z0, x1, z1]) => ({ kind: 'river', polygon: [[x0, z0], [x1, z0], [x1, z1], [x0, z1]] }))], [], { x0: B.minX - 100, z0: B.minZ - 100, x1: B.maxX + 100, z1: B.maxZ + 100 });
     const waterMat = makeWaterMaterial(field);
     for (const wm of waterMeshes) wm.material = waterMat;
     const WU = waterUniforms(waterMat);
@@ -532,121 +559,34 @@ export function buildDc(scene, world, opts, K) {
     if (run.length >= 2) netRoads.push({ width: r.width, points: run });
   }
   const net = K.buildRoadNet(netRoads, 0.3);
-  let roadMat = null;
+  // ---- the bridges: a street that crosses water rides over it on a deck of its own (bridges.js) ----
+  // (they were laid on the river bed with the rest, and the traffic drove over the open Potomac)
+  const pools = L.water.map((w) => ({ w, x0: Math.min(...w.polygon.map((p) => p[0])), x1: Math.max(...w.polygon.map((p) => p[0])), z0: Math.min(...w.polygon.map((p) => p[1])), z1: Math.max(...w.polygon.map((p) => p[1])) }));
+  const inWater = (x, z) => pools.some(({ w, x0, x1, z0, z1 }) => x >= x0 && x <= x1 && z >= z0 && z <= z1 && pointInPoly(x, z, w.polygon) && !w.holes.some((h) => pointInPoly(x, z, h)));
+  const farWet = (x, z) => farWater.some(([x0, z0, x1, z1]) => x > x0 && x < x1 && z > z0 && z < z1);
+  const banks = L.water.flatMap((w) => [w.polygon, ...w.holes]).flatMap((ring) => ring.map((a, i) => [a, ring[(i + 1) % ring.length]]))
+    .filter(([a, b]) => ![a, b].every((p) => p[0] >= B.maxX - 1 || p[0] <= B.minX + 1 || p[1] <= B.minZ + 1 || p[1] >= B.maxZ - 1));
+  // (a bridge that leaves the map goes on to the other bank)
+  for (let i = 0; i < roads.length; i++) for (const end of [0, 1]) {
+    const P = roads[i].points, p = P[end ? P.length - 1 : 0], q = P[end ? P.length - 2 : 1], l = Math.hypot(p[0] - q[0], p[1] - q[1]) || 1, d = [(p[0] - q[0]) / l, (p[1] - q[1]) / l];
+    if (p[0] > B.minX + 2 && p[0] < B.maxX - 2 && p[1] > B.minZ + 2 && p[1] < B.maxZ - 2) continue;
+    if (!inWater(p[0] - d[0] * 1.5, p[1] - d[1] * 1.5)) continue;
+    let t = 2; while (t < 170 && farWet(p[0] + d[0] * t, p[1] + d[1] * t)) t += 2;
+    const on = [p[0] + d[0] * (t + 14), p[1] + d[1] * (t + 14)];
+    roads[i] = { ...roads[i], points: end ? [...P, on] : [on, ...P] };
+  }
+  const chains = LK.chainRoads(roads);
+  const decks = new LK.Decks(LK.waterCrossings(chains, { wet: (x, z) => inWater(x, z) || farWet(x, z), sw: SIDEWALK_W,
+    shore: (x, z) => Math.min(...banks.map((b) => distToPolyline(x, z, b)), ...farWater.map(([x0, z0, x1, z1]) => (x < x0 || x > x1 || z < z0 || z > z1 ? Infinity : x < B.minX ? x - x0 : z > B.maxZ ? Math.min(x - x0, x1 - x) : Infinity))),
+    style: (c) => (/Arlington Memorial/.test(c.road.name) ? 'arch' : 'beam') }), nycGround(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 'asphalt'),
+    { road: [0.039, 0.0376, 0.035], walk: [0.195, 0.168, 0.128], kerb: [0.18, 0.155, 0.118], stone: [0.28, 0.245, 0.19] });
+  decks.mark(net);
+  let roadMat = null, streets = null;
   {
     const asphalt = roadMat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 });
     dcGround(asphalt, 'asphalt');
-    const uvs = 1 / ASPHALT_TILE;
-    const nodeW = new Float32Array(net.nodes.length);
-    for (const e of net.edges) {
-      const w = e.laneOff * 4;
-      nodeW[e.a] = Math.max(nodeW[e.a], w); nodeW[e.b] = Math.max(nodeW[e.b], w);
-    }
-    const yel = [[], [], []], wht = [[], [], []], cross = [[], [], []];
-    for (const r of roads) addBatch(ribbon(r.points, -r.width / 2, r.width / 2, 0.05, uvs), asphalt);
-    const lw = 0.1, dash = 1.8, gap = 3.2, cb = 0.1;
-    for (const e of net.edges) {
-      const A = net.nodes[e.a], Bn = net.nodes[e.b];
-      const w = e.laneOff * 4;
-      const tA = A.edges.length >= 3 ? nodeW[e.a] / 2 + SIDEWALK_W : 0;
-      const tB = Bn.edges.length >= 3 ? nodeW[e.b] / 2 + SIDEWALK_W : 0;
-      const len = e.len - tA - tB;
-      if (len <= 0.5) continue;
-      const p0 = [A.x + e.dx * tA, A.z + e.dz * tA], p1 = [Bn.x - e.dx * tB, Bn.z - e.dz * tB];
-      for (const s of [-1, 1]) {
-        addBatch(ribbon([p0, p1], s > 0 ? w / 2 : -w / 2 - SIDEWALK_W, s > 0 ? w / 2 + SIDEWALK_W : -w / 2, 0.09, 1 / SW_TILE), swMat);
-        addBatch(ribbon([p0, p1], s > 0 ? w / 2 - cb : -w / 2 - cb, s > 0 ? w / 2 + cb : -w / 2 + cb, 0.1), M.curb);
-      }
-      const cx = (p0[0] + p1[0]) / 2, cz = (p0[1] + p1[1]) / 2;
-      if (w >= MAJOR_W) {
-        for (const o of [-lw * 1.4, lw * 1.4]) quadAlong(yel[0], yel[1], yel[2], cx - e.dz * o, cz + e.dx * o, e.dx, e.dz, len, lw, 0.07);
-        for (const o of [-w / 4, w / 4]) {
-          for (let t = 1; t + dash < len; t += dash + gap + 1) {
-            const px = p0[0] + e.dx * (t + dash / 2) - e.dz * o, pz = p0[1] + e.dz * (t + dash / 2) + e.dx * o;
-            quadAlong(wht[0], wht[1], wht[2], px, pz, e.dx, e.dz, dash, lw * 0.85, 0.07);
-          }
-        }
-      } else if (w >= 4.5) {
-        for (let t = 0.5; t + dash < len; t += dash + gap) {
-          quadAlong(yel[0], yel[1], yel[2], p0[0] + e.dx * (t + dash / 2), p0[1] + e.dz * (t + dash / 2), e.dx, e.dz, dash, lw * 1.1, 0.07);
-        }
-      }
-      for (const [node, sgn, t] of [[A, 1, tA], [Bn, -1, tB]]) {
-        if (node.edges.length < 3) continue;
-        const d0 = t - SIDEWALK_W / 2 - 0.3;
-        const ccx = node.x + e.dx * d0 * sgn, ccz = node.z + e.dz * d0 * sgn;
-        const pitch = 0.5, inset = 0.25;
-        const bars = Math.max(3, Math.floor((w - 2 * inset) / pitch));
-        for (let k = 0; k < bars; k++) {
-          const o = -w / 2 + inset + (k + 0.5) * (w - 2 * inset) / bars;
-          quadAlong(cross[0], cross[1], cross[2], ccx - e.dz * o, ccz + e.dx * o, e.dx, e.dz, 1.3, pitch / 2, 0.075);
-        }
-      }
-    }
-    // Minor streets (not in the car graph): their own sidewalks, curbs and centre line
-    {
-      const onAnyRoad = LK.roadIndex(roads, 0, 0);
-      for (const r of roads) {
-        if (r.kind !== 'minor') continue;
-        const w = r.width, pts = [r.points[0]];
-        for (let i = 1; i < r.points.length; i++) {
-          const a = r.points[i - 1], b = r.points[i], k = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2));
-          for (let j = 1; j <= k; j++) pts.push([a[0] + (b[0] - a[0]) * j / k, a[1] + (b[1] - a[1]) * j / k]);
-        }
-        const keep = [[], []];
-        for (let i = 0; i + 1 < pts.length; i++) {
-          const a = pts[i], b = pts[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-          const dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l, mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
-          const o = w / 2 + SIDEWALK_W / 2;
-          keep[0].push(!onAnyRoad(mx + dz * o, mz - dx * o, 0));
-          keep[1].push(!onAnyRoad(mx - dz * o, mz + dx * o, 0));
-        }
-        keep.forEach((side, si) => {
-          const s = si ? 1 : -1;
-          for (let i = 0; i < side.length;) {
-            if (!side[i]) { i++; continue; }
-            let j = i;
-            while (j < side.length && side[j]) j++;
-            const run = pts.slice(i, j + 1);
-            addBatch(ribbon(run, s > 0 ? w / 2 : -w / 2 - SIDEWALK_W, s > 0 ? w / 2 + SIDEWALK_W : -w / 2, 0.09, 1 / SW_TILE), swMat);
-            addBatch(ribbon(run, s > 0 ? w / 2 - cb : -w / 2 - cb, s > 0 ? w / 2 + cb : -w / 2 + cb, 0.1), M.curb);
-            i = j;
-          }
-        });
-        let t = 0.5;
-        for (let i = 0; i + 1 < pts.length; i++) {
-          const a = pts[i], b = pts[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-          if (keep[0][i] && keep[1][i]) {
-            const dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l;
-            for (; t + dash <= l; t += dash + gap) quadAlong(yel[0], yel[1], yel[2], a[0] + dx * (t + dash / 2), a[1] + dz * (t + dash / 2), dx, dz, dash, lw * 1.1, 0.07);
-          }
-          t = Math.max(0, t - l);
-        }
-      }
-    }
-    const jp = [[], [], []];
-    net.nodes.forEach((n, i) => {
-      if (n.edges.length < 3) return;
-      const e = net.edges[n.edges[0]];
-      quadAlong(jp[0], jp[1], jp[2], n.x, n.z, e.dx, e.dz, nodeW[i] + 0.6, nodeW[i] + 0.6, 0.06);
-    });
-    if (jp[0].length) {
-      const g = LK.geom(...jp);
-      const p = g.attributes.position, uv = g.attributes.uv;
-      for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) * uvs, p.getZ(i) * uvs);
-      addBatch(g, asphalt);
-    }
-    if (yel[0].length) addBatch(LK.geom(...yel), M.yellow, false);
-    if (wht[0].length) addBatch(LK.geom(...wht), M.whiteLine, false);
-    if (cross[0].length) {
-      const cw = new THREE.Mesh(LK.geom(...cross), new THREE.MeshStandardMaterial({
-        color: 0xd9d9d2, roughness: 0.85, map: K.wornPaintTex(), transparent: true, depthWrite: false,
-        polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
-      }));
-      cw.receiveShadow = true;
-      cw.matrixAutoUpdate = false; cw.updateMatrix();
-      scene.add(cw);
-    }
+    // (streets.js: pavements, kerbs, carriageways and paint, the same for every city)
+    streets = LK.layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, majorW: MAJOR_W, freeways: 'dressed', chains, decks });
   }
   K.setCarNet(net);
   // (dressing counts for the smoke test's summary: world.levelStats)
@@ -663,8 +603,10 @@ export function buildDc(scene, world, opts, K) {
   const onRing = (x, z) => !!ringPoly && pointInPoly(x, z, ringPoly);
   const onLandmark = (x, z) => lmBoxes.some(([lx, lz, hw, hd]) => Math.abs(x - lx) < hw && Math.abs(z - lz) < hd)
     || noTree.some((poly) => pointInPoly(x, z, poly));
-  for (const q of L.paths) for (const pts of clipVenue(q.points, 0)) addBatch(ribbon(pts, -Math.max(0.3, q.width / 2), Math.max(0.3, q.width / 2), 0.04), D.gravel);
-  const treeOK = (x, z, poly) => (!poly || pointInPoly(x, z, poly)) && !isWater(x, z) && !onRoad(x, z, 1.2) && !onLandmark(x, z);
+  const onFoot = LK.offFreeways(roads);
+  for (const q of L.paths) for (const way of onFoot(q.points)) for (const pts of clipVenue(way, 0)) addBatch(ribbon(pts, -Math.max(0.3, q.width / 2), Math.max(0.3, q.width / 2), 0.04), D.gravel);
+  const inBuilding = LK.lotIndex(L.buildings, 0.25); // (the survey's trees and the map's outlines do not agree everywhere: crowns came up through the roofs)
+  const treeOK = (x, z, poly) => (!poly || pointInPoly(x, z, poly)) && !isWater(x, z) && !onRoad(x, z, 1.2) && !onLandmark(x, z) && !inBuilding(x, z);
   let trees = 0;
   // (the surveyed trees: every elm and cherry, the rest thinned to the cap)
   const TREE_CAP = L.trees ? (!glb ? 700 : lite ? 1300 : 3200) : lite ? 260 : 900;
@@ -676,18 +618,19 @@ export function buildDc(scene, world, opts, K) {
     for (let i = 0; i < other.length && list.length < TREE_CAP; i += step) list.push(other[Math.floor(i)]);
     const SIZE = { elm: [1.0, 0.18], cherry: [0.62, 0.12], park: [0.85, 0.35], street: [0.75, 0.2] };
     for (const [x, z, kind] of list) {
-      if (isWater(x, z) || onRoad(x, z, 0.3) || onLandmark(x, z) || inRingBox(x, z)) continue;
+      if (isWater(x, z) || onRoad(x, z, 0.3) || onLandmark(x, z) || inRingBox(x, z) || decks.at(x, z, null, 0.6)) continue;
       const [s0, sv] = SIZE[kind] || SIZE.park;
       tree(x, z, s0 + Math.random() * sv, kind === 'cherry' ? 'cherry' : 'elm');
     }
   }
+  const layers = LK.parkLayers(L.parks);
   for (const p of L.parks) {
     const plaza = { parking: roadMat, gravel: D.gravel, paved: swMat }[p.surface] || M.lot;
     const uv = p.kind === 'plaza' && p.surface === 'parking' ? 1 / ASPHALT_TILE : p.surface === 'paved' ? 1 / SW_TILE : 1 / 14;
     const base = p.kind === 'plaza' ? plaza : p.kind === 'lawn' ? M.lawn : M.grass;
-    const lay = !p.fill ? 0 : p.kind === 'plaza' ? 3 : 2;
-    addBatch(polygonGeom(p.polygon, 0.03, uv), lay ? LK.decal(base, lay) : base);
-    for (const q of p.paths) addBatch(ribbon(q.points, -q.width / 2, q.width / 2, 0.04), D.gravel);
+    const lay = !p.fill ? (layers.get(p) || 0) * 2 : p.kind === 'plaza' ? 3 : 2;
+    addBatch(polygonGeom(p.polygon, 0.03 + lay * 0.0009, uv), lay ? LK.decal(base, lay) : base); // (a hair higher for each layer: at one height the paving of a plaza still broke through its lawn in bars)
+    for (const q of p.paths) for (const pts of onFoot(q.points)) addBatch(ribbon(pts, -q.width / 2, q.width / 2, 0.04), D.gravel);
     if (p.kind === 'plaza' || p.kind === 'beach' || L.trees) continue;
     let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
     for (const [x, z] of p.polygon) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
@@ -775,18 +718,21 @@ export function buildDc(scene, world, opts, K) {
     const cx = Math.floor(o.x / 24), cz = Math.floor(o.z / 24);
     const avoid = new Set();
     for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const u of picked.get((cx + i) + ':' + (cz + j)) || []) avoid.add(u);
-    const pick = _pickGeneric(o.h, avoid, rnd, tri) || url;
+    const hand = o.h < 7 && !tri ? _lowHand(o.h, avoid, rnd) : null;
+    const pick = (hand ? hand[0] : _pickGeneric(o.h, avoid, rnd, tri)) || url;
     const k = cx + ':' + cz;
     if (!picked.has(k)) picked.set(k, []);
     picked.get(k).push(pick);
     const fill = o.h < 18;
     // (read at the collapse: a fill row may have placed another kit piece than the pick)
     Object.defineProperty(b, 'debrisTint', { get() { return _stoneOf(this.glbUrl || pick); } });
-    K.queueGLB({ url: pick, h: o.h, building: b, maxW: aw, maxD: ad, rotY: o.rotY || 0, pool: _bucketDefs(LK.bucket(o.h), tri).map((g) => g.url), stretch: 1.3, fill });
+    K.queueGLB({ url: pick, h: o.h, building: b, maxW: aw, maxD: ad, rotY: o.rotY || 0, pool: hand || _bucketDefs(LK.bucket(o.h), tri).map((g) => g.url), stretch: 1.3, fill, vary: !!hand, split: hand ? 0.35 : 0 });
   };
-  for (const o of L.buildings) if (!(lite && o.phoneSkip)) placeBlock(o);
+  for (const o of L.buildings) if (!(lite && o.phoneSkip) && !(/^fill_/.test(o.id) && inRingBox(o.x, o.z, 12, 12))) placeBlock(o); // (what tools/infill_layout.mjs put on bare ground gives way to the Title Match's ring)
 
   // ---- landmarks ----
+  // (the small memorials and the bridges, one of a kind each, in one draw: oneMesh.js)
+  const one = new LK.OneMesh(decks.material);
   for (const lm of L.landmarks) {
     const c = Math.abs(Math.cos(lm.rotY || 0)), s = Math.abs(Math.sin(lm.rotY || 0));
     const aw = lm.w * c + lm.d * s, ad = lm.w * s + lm.d * c;
@@ -828,7 +774,12 @@ export function buildDc(scene, world, opts, K) {
     // Procedural massing until the GLB is ready
     const bld = _builderFor(lm.id);
     // (no alias: a memorial when the layout calls it a prop, else a federal block)
-    const mesh = (bld || (lm.kind === 'prop' ? BUILDERS.memorial : BUILDERS.federal))(lm.h, lm.w, lm.d, M, D);
+    const mesh = (DC_MEMORIALS[lm.id] || bld || (lm.kind === 'prop' ? BUILDERS.memorial : BUILDERS.federal))(lm.h, lm.w, lm.d, M, D);
+    if (DC_MEMORIALS[lm.id]) {
+      b.pendingGLB = lm.id + ' (procedural)';
+      one.add(b, one.flatten(mesh, new Map([[M.lawn, [0.1, 0.135, 0.045]]])), lm.x, lm.z, lm.rotY || 0);
+      continue;
+    }
     mesh.userData.procedural = true;
     const pend = DC_LANDMARK_GLBS.find((g) => !g.ready && (g.ids ? g.ids.includes(lm.id) : g.id === lm.id));
     // (listed by the smoke test as pending, not failed: no DC landmark GLB is delivered yet)
@@ -839,6 +790,10 @@ export function buildDc(scene, world, opts, K) {
     scene.add(mesh);
     b.customMesh = mesh;
   }
+
+  // ---- the bridges' walls, arches and piers, each length a structure of its own ----
+  decks.raise({ K, scene, buildings, grid, one, bounds: B });
+  one.build(scene);
 
   // ---- the Washington Monument's circle of 50 flags (GLB tiers) ----
   // dc-design's flag-ring model when it is ready (one mesh, true size, centred on the obelisk), else 50 instanced poles
@@ -880,17 +835,19 @@ export function buildDc(scene, world, opts, K) {
     // The Washington globe lamp (Chicago's acorn GLB is that design), else the Tokyo kit lamp, else procedural
     const lampName = K.hasProp('dc_streetlamp') ? 'dc_streetlamp' : K.hasProp('chi_streetlamp') ? 'chi_streetlamp' : 'street_lamp';
     const hasLamp = K.hasProp(lampName);
-    const lampEvery = lite ? 56 : 34;
+    const lampEvery = lite ? 40 : 18;
     let n = 0;
     for (const e of net.edges) {
       const w = e.laneOff * 4;
       if (w < MAJOR_W) continue;
       for (let t = Math.min(6, e.len / 2); t < e.len - 3; t += lampEvery) {
-        const s = (n++ % 2) ? 1 : -1;
-        const off = s * (w / 2 + 0.25);
-        const x = net.nodes[e.a].x + e.dx * t - e.dz * off, z = net.nodes[e.a].z + e.dz * t + e.dx * off;
-        if (isWater(x, z) || onRing(x, z)) continue;
-        const lamp = hasLamp ? K.cloneProp(lampName, 5.6 * PS) : LK.makeLamp();
+        // (one side, then the other; where that side is another street's lanes, the one across from it)
+        let s = (n++ % 2) ? 1 : -1, off = s * (w / 2 + 0.25);
+        const at = (o) => [net.nodes[e.a].x + e.dx * t - e.dz * o, net.nodes[e.a].z + e.dz * t + e.dx * o];
+        if (streets.on(...at(off))) { s = -s; off = -off; }
+        const [x, z] = at(off);
+        if (isWater(x, z) || onRing(x, z) || streets.on(x, z) || decks.at(x, z, null, 0.5)) continue;
+        const lamp = hasLamp ? K.cloneProp(lampName, 2) : LK.makeLamp();
         if (!hasLamp) lamp.scale.setScalar(PS);
         lamp.position.set(x, 0, z);
         lamp.rotation.y = Math.atan2(e.dx, e.dz) + (s > 0 ? -Math.PI / 2 : Math.PI / 2);
@@ -898,9 +855,9 @@ export function buildDc(scene, world, opts, K) {
         lamp.userData.instance = true;
         scene.add(lamp);
         dstats.lamps++;
-        if (!lite && Math.random() < 0.45) {
+        if (!lite && Math.random() < 0.3) {
           const tx = net.nodes[e.a].x + e.dx * (t + lampEvery / 2) + e.dz * off, tz = net.nodes[e.a].z + e.dz * (t + lampEvery / 2) - e.dx * off;
-          if (t + lampEvery / 2 < e.len - 6 && !isWater(tx, tz) && !onRing(tx, tz)) tree(tx, tz, 0.75 + Math.random() * 0.3);
+          if (t + lampEvery / 2 < e.len - 6 && !isWater(tx, tz) && !onRing(tx, tz) && !streets.on(tx, tz)) tree(tx, tz, 0.75 + Math.random() * 0.3);
         }
       }
     }
@@ -910,22 +867,26 @@ export function buildDc(scene, world, opts, K) {
       const cap = lite ? 24 : 60;
       for (const node of net.nodes) {
         if (node.edges.length < 4 || placed.length >= cap) continue;
-        const ni = net.nodes.indexOf(node);
         const e = net.edges[node.edges[0]];
         const w = e.laneOff * 4;
         if (w < MAJOR_W || placed.some(([x, z]) => Math.abs(x - node.x) < 30 && Math.abs(z - node.z) < 30)) continue;
-        const ux = e.a === ni ? e.dx : -e.dx, uz = e.a === ni ? e.dz : -e.dz;
-        const back = w / 2 + SIDEWALK_W * 1.2, side = w / 2 + 0.35;
-        const x = node.x + ux * back - uz * side, z = node.z + uz * back + ux * side;
-        if (onRing(x, z)) continue;
+        const mast = streets.signal(net, node); // (on a corner that is a corner: at a slant the first one was often out in the lanes)
+        if (!mast || isWater(mast[0], mast[1]) || onRing(mast[0], mast[1])) continue;
+        const [x, z, turn] = mast;
         placed.push([node.x, node.z]);
-        const sig = K.cloneProp(sigName, 6.4 * PS);
+        const sig = K.cloneProp(sigName, 1.7);
         sig.position.set(x, 0, z);
-        sig.rotation.y = Math.atan2(ux, uz);
+        sig.rotation.y = turn;
         sig.matrixAutoUpdate = false; sig.updateMatrix();
         sig.userData.instance = true;
         scene.add(sig);
       }
+    }
+    // Parked cars along the kerbs and in the surface lots (parkedCars.js)
+    {
+      const { kerb, lot } = parkCars({ K, scene, rng: Math.random, net, roads, lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, lite, majorW: MAJOR_W,
+        blocked: (x, z) => isWater(x, z) || !!decks.at(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) });
+      dstats.parkedKerb = kerb; dstats.parkedLots = lot;
     }
     // Bus shelters on the avenues
     const art = net.edges.filter((e) => e.laneOff * 4 >= MAJOR_W && e.len > 15);
@@ -936,8 +897,8 @@ export function buildDc(scene, world, opts, K) {
       const w = e.laneOff * 4, t = e.len * (0.2 + Math.random() * 0.6), s = Math.random() < 0.5 ? 1 : -1;
       const off = s * (w / 2 + 0.3);
       const x = net.nodes[e.a].x + e.dx * t - e.dz * off, z = net.nodes[e.a].z + e.dz * t + e.dx * off;
-      if (isWater(x, z) || onRing(x, z)) continue;
-      const p = K.hasProp(shelterName) ? K.cloneProp(shelterName, 2.6 * PS) : LK.makeShelter();
+      if (isWater(x, z) || onRing(x, z) || streets.on(x, z) || decks.at(x, z, null, 0.5)) continue;
+      const p = K.hasProp(shelterName) ? K.cloneProp(shelterName, 0.9) : LK.makeShelter();
       if (!K.hasProp(shelterName)) p.scale.setScalar(PS);
       p.position.set(x, 0, z);
       p.rotation.y = Math.atan2(e.dx, e.dz) + (s > 0 ? -Math.PI / 2 : Math.PI / 2);
@@ -976,6 +937,12 @@ export function buildDc(scene, world, opts, K) {
       for (const [lx, lz] of [[-hw, hd], [hw, hd], [hw, -hd], [-hw, -hd]]) { pos.push(x + lx, h, z + lz); uv.push(0.5, 0.03); col.push(roof.r, roof.g, roof.b); }
       idx.push(v, v + 1, v + 2, v, v + 2, v + 3);
     };
+    // The rises west of the river (x and z from the map's west edge and middle, half sizes, height), and how high the ground lies on them
+    const RISES = [[-260, 40, 200, 150, 10], [-300, 170, 170, 130, 8], [-230, -80, 150, 110, 6]].filter(([ox, oz]) => !wetFar(B.minX + ox, czB + oz));
+    const riseAt = (x, z) => Math.max(0, ...RISES.map(([ox, oz, rx, rz, h]) => { const t = Math.hypot((x - B.minX - ox) / rx, (z - czB - oz) / rz); return t < 1 ? h * Math.cos(t * Math.PI / 2) : 0; }));
+    // Hains Point: between the river and the Washington Channel the map's south edge runs on into a golf course, not into streets
+    const south = farWater.filter(([, z0, , z1]) => z0 > B.maxZ - 2 && z1 > B.maxZ + 100).sort((a, b) => a[0] - b[0]), HP = south.length >= 2 ? { x0: south[south.length - 2][2], x1: south[south.length - 1][0], z0: B.maxZ, z1: B.maxZ + 620 } : null;
+    const inHains = (x, z) => !!HP && x > HP.x0 - 2 && x < HP.x1 + 2 && z > HP.z0 && z < HP.z1;
     // A low wooded rise (the Arlington ridge): rings of quads on the roof texel, shaded by slope
     const addMound = (x, z, rx, rz, h, tint) => {
       const R = 10, A = 24, base = pos.length / 3;
@@ -1005,6 +972,8 @@ export function buildDc(scene, world, opts, K) {
       // outside the play rectangle (+ a street), off the far water
       if (x > B.minX - BLOCK / 2 - 2 && x < B.maxX + BLOCK / 2 + 2 && z > B.minZ - BLOCK / 2 - 2 && z < B.maxZ + BLOCK / 2 + 2) continue;
       if (wetFar(x, z, BLOCK / 2)) continue;
+      if (inHains(x, z)) continue;
+      if (riseAt(x, z) > 0.8) continue; // (open ground, the Cemetery: its hill stood over these blocks to their roofs)
       const dEdge = Math.max(B.minX - x, x - B.maxX, B.minZ - z, z - B.maxZ, 0);
       if (rnd(k * 1.7) > keep * (dEdge < 250 ? 0.95 : 0.7)) continue;
       const west = x < B.minX, north = z < B.minZ;
@@ -1033,8 +1002,29 @@ export function buildDc(scene, world, opts, K) {
     }
     // The Arlington ridge and the Cemetery west of the river, the shore to its south
     // (three overlapping rises, so its skyline undulates)
-    for (const [ox, oz, rx, rz, h] of [[-260, 40, 200, 150, 10], [-300, 170, 170, 130, 8], [-230, -80, 150, 110, 6]]) {
-      if (!wetFar(B.minX + ox, czB + oz)) addMound(B.minX + ox, czB + oz, rx, rz, h, new THREE.Color(0x4e6b3e));
+    for (const [ox, oz, rx, rz, h] of RISES) addMound(B.minX + ox, czB + oz, rx, rz, h, new THREE.Color(0x5b7044));
+    if (HP) {
+      const lawn = new THREE.Color(0x646d3f);
+      for (let x = HP.x0; x < HP.x1; x += 18) for (let z = HP.z0; z < HP.z1; z += 18) {
+        const v = pos.length / 3, x1 = Math.min(HP.x1, x + 18), z1 = Math.min(HP.z1, z + 18);
+        for (const [px, pz] of [[x, z], [x, z1], [x1, z1], [x1, z]]) { const near = pz <= HP.z0; cc.copy(lawn).multiplyScalar(0.92 + 0.12 * Math.sin(px * 0.07 + 1) * Math.cos(pz * 0.05)); pos.push(px, 0.06, near ? pz - 0.8 : pz); /* (a step in over the edge of the map: a strip of bare paving ran between the two lawns) */ uv.push(0.5, 0.03); col.push(cc.r, cc.g, cc.b); }
+        idx.push(v, v + 1, v + 2, v, v + 2, v + 3);
+      }
+      for (let x = HP.x0 + 3, q = 9000; x < HP.x1 - 3; x += 9) for (let z = HP.z0 + 5; z < HP.z1; z += 9) {
+        q++; // (trees along the fairways and thick on both shores)
+        const shore = Math.min(x - HP.x0, HP.x1 - x) < 14;
+        if (rnd(q * 3.7) > (shore ? 0.7 : Math.sin(x * 0.09) > 0.35 ? 0.5 : 0.07) * (lite ? 0.55 : 1)) continue;
+        crown({ pos, uv, col, idx }, x + rnd(q) * 6 - 3, 0, z + rnd(q * 2.1) * 8, 1.6 + rnd(q * 5.5) * 1.1, 4 + rnd(q * 6.1) * 1.6, q * 7, [0.5, 0.03], [0.1, 0.17, 0.06]);
+      }
+    }
+    // ...under its trees: woods along the ridge, thinner on the lawns between
+    for (let x = B.minX - 470, q = 0; x < B.minX - 60; x += 8.5) for (let z = czB - 200; z < czB + 310; z += 8.5) {
+      q++;
+      const px = x + rnd(q * 3.3) * 8, pz = z + rnd(q * 4.9) * 8, y = riseAt(px, pz);
+      if (y < 0.35 || wetFar(px, pz, 3)) continue;
+      const glade = Math.sin(px * 0.045 + 1.1) * Math.cos(pz * 0.038);
+      if (rnd(q * 7.7) > (glade > 0.35 ? 0.14 : 0.8) * (lite ? 0.55 : 1)) continue;
+      crown({ pos, uv, col, idx }, px, y - 0.2, pz, 1.9 + rnd(q * 5.5) * 1.5, 3 + rnd(q * 6.1) * 1.6, q * 11, [0.5, 0.03], [0.1, 0.17, 0.06]);
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -1099,18 +1089,7 @@ export function buildDc(scene, world, opts, K) {
   }
 
   // ---- play-area barrier ----
-  let barrier = null;
-  {
-    const mat = new THREE.MeshBasicMaterial({ color: 0x66ddff, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false });
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(Math.SQRT1_2, Math.SQRT1_2, 22, 4, 1, true), mat);
-    mesh.rotation.y = Math.PI / 4;
-    const holder = new THREE.Group();
-    holder.add(mesh);
-    holder.scale.set(B.maxX - B.minX + 16, 1, B.maxZ - B.minZ + 16);
-    holder.position.set(cxB, 11, czB);
-    scene.add(holder);
-    barrier = { mesh: holder, mat };
-  }
+  const barrier = LK.playLimit(scene, B);
 
   animators.push(K.makePigeonFlock(scene));
   instance();

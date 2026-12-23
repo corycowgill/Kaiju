@@ -12,7 +12,8 @@ import * as THREE from 'three';
 import { dressFestival, dressStageProduction } from './festivalDressing.js';
 import { chicagoGround, chicagoFestivalSurface } from './chicagoMaterials.js';
 import { animateCrowd } from './festivalCrowd.js';
-import { loadFestivalPeople, createFestivalPeople } from './festivalPeople.js';
+import { loadFestivalPeople, createFestivalPeople, festivalPersonHeight } from './festivalPeople.js';
+import { FAN_H } from '../scale.js';
 import { festivalCrowdWeight } from './chicagoLandscape.js';
 import { assetURL } from '../assetCache.js';
 
@@ -100,10 +101,10 @@ const _model = (it) => {
   return c.find(_ready) || c[0] || null;
 };
 
-// The city layout compresses metres to .2u, but the close-up crowd is ~1.8u
-// tall. Enlarge the human-scale fixtures without expanding the whole park.
-const PROP_SCALE = { vendor_tent: 3.5, porta_potty_bank: 4.5, trailer: 2.7,
-  entry_gate: 1.8, vip_deck: 2 };
+// The city layout is drawn at .2u a metre, its people at more than twice that (scale.js):
+// what they use - tents, toilets, trailers - goes by them, without expanding the whole park.
+const PROP_SCALE = { vendor_tent: 2.3, porta_potty_bank: 2.7, trailer: 1.8,
+  entry_gate: 1.5, vip_deck: 1.6 };
 function scaleFestivalItem(it) {
   const id = _model(it), mdl = FEST_MODELS[id];
   if (!mdl) return it;
@@ -112,8 +113,8 @@ function scaleFestivalItem(it) {
     return { ...it, w: Math.max(it.w, mdl.sizeM[0] * s),
       d: Math.max(it.d, mdl.sizeM[1] * s), h: mdl.sizeM[2] * s };
   }
-  const factor = it.kind === 'stage' ? 1.3 : it.kind === 'delay_tower' ? 1.5 :
-    it.kind === 'foh_tower' ? 1.8 : it.kind === 'family' ? 2.7 : 1.4;
+  const factor = it.kind === 'stage' ? 1.2 : it.kind === 'delay_tower' ? 1.25 :
+    it.kind === 'foh_tower' ? 1.35 : it.kind === 'family' ? 1.8 : 1.25;
   const h = it.h * factor;
   const planFactor = it.kind === 'family' ? 1.3 : factor;
   // Give narrow screens/towers enough depth to reach their requested height:
@@ -153,7 +154,7 @@ export async function loadFest() {
     }
     return {
       fence: (J.fence?.points || []).map(pt),
-      fenceH: Math.max(1.05, +(J.fence?.height || 0.48)),
+      fenceH: Math.max(0.7, +(J.fence?.height || 0.48)),
       closed: (J.closedRoads || []).map((r) => r.points.map(pt)),
       items,
     };
@@ -266,6 +267,32 @@ export function festClearFence(F, roads) {
       if (d < bd) { bd = d; best = [ax + dx * t, az + dz * t]; }
     }
     if (best) [g.x, g.z] = best;
+  }
+  // ...and what stands behind it moves in with it, a stage together with its screens and its trailers (a trailer and a
+  // video wall of the Kaiju Stage stood across the fence in the lanes of Lake Shore Drive)
+  const sets = new Map();
+  for (const o of F.items) {
+    if (o.kind === 'gate') continue;
+    const id = o.id.replace(/_(screen_\w+|backstage)$/, '');
+    if (!sets.has(id)) sets.set(id, []);
+    sets.get(id).push(o);
+  }
+  for (const set of sets.values()) for (let pass = 0; pass < 10; pass++) {
+    let far = 0, by = null;
+    for (const o of set) for (const [u, v] of [[-1, -1], [0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0]]) {
+      const c = Math.cos(o.rot), s = Math.sin(o.rot), a = u * (o.w / 2 + 0.4), b = v * (o.d / 2 + 0.4), x = o.x + c * a + s * b, z = o.z - s * a + c * b;
+      if (_inPoly(x, z, ring)) continue;
+      let bd = Infinity, bx = 0, bz = 0;
+      for (let i = 0; i < ring.length; i++) {
+        const [ax, az] = ring[i], [ex, ez] = ring[(i + 1) % ring.length], dx = ex - ax, dz = ez - az;
+        const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))), d = Math.hypot(x - ax - dx * t, z - az - dz * t);
+        if (d < bd) { bd = d; bx = ax + dx * t - x; bz = az + dz * t - z; }
+      }
+      if (bd > far) { far = bd; by = [bx, bz]; }
+    }
+    if (!by || far > 8) break;
+    const k = 1 + 0.05 / far;
+    for (const o of set) { o.x += by[0] * k; o.z += by[1] * k; }
   }
 }
 
@@ -661,7 +688,7 @@ function _makeCrowd(scene, lawns, uTime, obstacles) {
       const x = x0 + Math.random() * (x1 - x0), z = z0 + Math.random() * (z1 - z0);
       if (!_inPoly(x, z, poly)) continue;
       if (obstacles.some(b => Math.abs(x - b.x) < b.w / 2 + .25 && Math.abs(z - b.z) < b.d / 2 + .25)) continue;
-      if (Math.random() > festivalCrowdWeight(x,z,it,far)) continue;
+      if (Math.random() > festivalCrowdWeight(x,z,it,far*.52)) continue;
       pts.push(x, z); yaw.push(Math.atan2(it.x - x, it.z - z)); got++;
     }
   }
@@ -673,7 +700,7 @@ function _makeCrowd(scene, lawns, uTime, obstacles) {
   for (let i = 0; i < count; i++) {
     o.position.set(pts[i * 2], 0.04, pts[i * 2 + 1]);
     o.rotation.set(0, yaw[i] + (Math.random() - 0.5) * 0.6, 0);
-    o.scale.setScalar(0.9 + Math.random() * 0.25);
+    o.scale.setScalar((0.9 + Math.random() * 0.2) * FAN_H / festivalPersonHeight());
     o.updateMatrix();
     im.setMatrixAt(i, o.matrix);
   }
@@ -832,19 +859,21 @@ export function buildFest(scene, F, ctx) {
       const fx = it.x + sn * (it.d / 2 + 0.05), fz = it.z + c * (it.d / 2 + 0.05), y0 = it.h + 0.1;
       const v0 = 1 - (i + 1) / N, v1 = 1 - i / N;
       const base = pos.length / 3;
-      for (const [u, v] of [[-0.5, 0], [0.5, 0], [-0.5, 1], [0.5, 1]]) {
+      // (its name on both faces: seen from the lake, where the kaiju comes ashore, it was one sheet read from behind)
+      for (const e of [1, -1]) for (const [u, v] of [[-0.5, 0], [0.5, 0], [-0.5, 1], [0.5, 1]]) {
         // local X across the stage front: (cos r, -sin r)
-        pos.push(fx + c * u * bw, y0 + v * bh, fz - sn * u * bw);
+        const o = e < 0 ? -0.12 : 0;
+        pos.push(fx + c * u * e * bw + sn * o, y0 + v * bh, fz - sn * u * e * bw + c * o);
         uv.push(u + 0.5, v ? v1 : v0);
       }
-      idx.push(base, base + 1, base + 2, base + 1, base + 3, base + 2);
+      for (const k of [base, base + 4]) idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2);
     });
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
     g.setIndex(idx);
     g.computeVertexNormals();
-    const mat = new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.55, roughness: 0.6, side: THREE.DoubleSide });
+    const mat = new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.55, roughness: 0.6 });
     const boards = new THREE.Mesh(g, mat);
     boards.matrixAutoUpdate = false;
     scene.add(boards);
@@ -858,7 +887,7 @@ export function buildFest(scene, F, ctx) {
         stages.forEach(({ b }, i) => {
           if (gone[i] || !b.destroyed) return;
           gone[i] = 1;
-          for (let k = 0; k < 4; k++) p.setY(i * 4 + k, -1); // folded flat under the ground
+          for (let k = 0; k < 8; k++) p.setY(i * 8 + k, -1); // folded flat under the ground
           p.needsUpdate = true;
         });
       },
@@ -872,8 +901,8 @@ export function buildFest(scene, F, ctx) {
   const crowds = [];
   {
     const uTime = { value: 0 };
-    const perU2 = !glb ? 0.08 : lite ? 0.22 : 0.62; // people per square unit
-    const cap = !glb ? 450 : lite ? 1600 : 4400;
+    const perU2 = !glb ? 0.08 : lite ? 0.22 : 0.8; // people per square unit
+    const cap = !glb ? 450 : lite ? 1600 : 5000;
     // (ctx.ring: the title match has drawn everyone to the ring; chicago_arena.js seats them there)
     const lawns = ctx.ring ? [] : stages.filter(({ it }) => it.crowdArea && (glb || it.tier === 'main'));
     const area = (p) => { let s = 0; for (let i = 0; i < p.length; i++) { const [x0, z0] = p[i], [x1, z1] = p[(i + 1) % p.length]; s += x0 * z1 - x1 * z0; } return Math.abs(s) / 2; };

@@ -249,7 +249,7 @@ Keyboard & mouse reset to defaults|Teclado y ratón restablecidos|Clavier et sou
 Gamepad reset to defaults|Mando restablecido|Manette réinitialisée|ゲームパッドを初期設定に戻しました|手柄已恢复默认
 No input|Sin entrada|Aucune saisie|入力なし|无输入
 Rebind cancelled|Reasignación cancelada|Réassignation annulée|割り当て変更を中止|已取消重新绑定
-Title Match, Lone Soldier and online matches keep their own move sets.|El Combate por el Título, Soldado Solitario y las partidas en línea usan sus propios controles.|Le Match pour le titre, Soldat solitaire et les matchs en ligne gardent leurs propres commandes.|タイトルマッチ、ローンソルジャー、オンライン対戦は専用の操作を使います。|冠军赛、孤胆士兵和在线对战使用各自的操作。
+Title Match and online matches keep their own move sets.|El Combate por el Título y las partidas en línea usan sus propios controles.|Le Match pour le titre et les matchs en ligne gardent leurs propres commandes.|タイトルマッチとオンライン対戦は専用の操作を使います。|冠军赛和在线对战使用各自的操作。
 Remap in setup|Reasigna en la configuración|Réassignez dans les réglages|設定で変更|在设置中更改
 Customize controls|Personalizar controles|Personnaliser les commandes|操作をカスタマイズ|自定义操作
 Drag|Arrastrar|Glisser|ドラッグ|拖动
@@ -281,7 +281,7 @@ Hold smash|Mantén aplastar|Maintenir écraser|破壊を長押し|按住粉碎
 Power arc|Arco de poderes|Arc des pouvoirs|パワーアーク|技能弧
 Top of the arc|Arriba del arco|Haut de l’arc|アークの一番上|技能弧顶部
 II button|Botón II|Bouton II|II ボタン|II 按钮
-Title Match adds GRAB, BLOCK, TAUNT and LOCK buttons; Lone Soldier keeps its own layout.|El Combate por el Título añade GRAB, BLOCK, TAUNT y LOCK; Soldado Solitario usa su propia disposición.|Le Match pour le titre ajoute GRAB, BLOCK, TAUNT et LOCK ; Soldat solitaire garde sa disposition.|タイトルマッチでは GRAB・BLOCK・TAUNT・LOCK が加わります。ローンソルジャーは専用の配置です。|冠军赛增加 GRAB、BLOCK、TAUNT 和 LOCK 按钮；孤胆士兵使用自己的布局。
+Title Match adds GRAB, BLOCK, TAUNT and LOCK buttons.|El Combate por el Título añade los botones Agarrar, Bloquear, Provocar y Fijar.|Le Match pour le titre ajoute les boutons Saisir, Bloquer, Provoquer et Verrouiller.|タイトルマッチでは、つかむ・ガード・挑発・ロックオンのボタンが加わります。|冠军赛增加擒抱、防御、挑衅和锁定按钮。
 Touch layout reset to defaults|Disposición táctil restablecida|Disposition tactile réinitialisée|タッチ配置を初期設定に戻しました|触屏布局已恢复默认
 Change the layout in setup|Cambia la disposición en la configuración|Modifiez la disposition dans les réglages|設定で配置を変更|在设置中更改布局
 Drag to look|Arrastra para mirar|Glissez pour regarder|ドラッグで視点|拖动查看

@@ -22,20 +22,23 @@ import { PERSONAS } from './rivalAI.js';
 import { SIGNATURES } from './signatures.js';
 import { ROSTER } from './roster.js';
 import { placeText, venueHome, offChicago } from './venue.js';
+import { i18n } from '../i18n.js';
 
 // Face crop of assets/<key>.webp (640x360 in-engine renders) for the band portrait
+// (measured on the pictures: the face in the middle of the frame. Mechra's showed an elbow)
 const PORTRAIT = {
-  godzilla: { pos: '54% 16%', size: '250%' },
-  ghidorah: { pos: '58% 38%', size: '230%' },
-  mecha: { pos: '60% 6%', size: '250%' },
+  godzilla: { pos: '49% 18%', size: '240%' }, ghidorah: { pos: '45% 3%', size: '240%' }, mecha: { pos: '98% 24%', size: '240%' },
+  cindervault: { pos: '48% 5%', size: '240%' }, brineveil: { pos: '52% 14%', size: '240%' }, rimehorn: { pos: '73% 24%', size: '240%' },
+  vesperax: { pos: '52% 10%', size: '240%' }, thornwake: { pos: '45% 13%', size: '240%' }, ferrumaw: { pos: '49% 24%', size: '240%' },
 };
+const FIRST = { godzilla: true, ghidorah: true, mecha: true };   // (these three come from the venue's own waters and wreckage)
 const HOME = { player: 'FROM THE DEPTHS OF LAKE MICHIGAN', rival: 'FROM THE WRECKAGE OF THE LOOP' };
 const FALL_JP = ['', '一本目', '二本目', '三本目', '四本目', '五本目'];
 const COUNT_WORD = ['', 'ONE!', 'TWO!', 'THREE!'];
 const WHEEL_LABEL = { whip: 'WHIP', suplex: 'SUPLEX', swing: 'SWING' };
 const BAR_SHOTS = { entrance: true, finisher: true, ko: true, win: true, lose: true };
 const CALL_DUR = { move: 1.25, defend: 1.25, landmark: 1.9, finisher: 2.3, result: 2.4 };
-const PRE_RE = /^(THROUGH THE|INTO THE|OFF THE|ONTO THE|DOWN GOES|AND NEW\.\.\.|AND STILL\.\.\.)\s+(.+)$/;
+const PRE_RE = /^(THROUGH THE|THROUGH(?! \d+ BUILDINGS!)|INTO THE|OFF THE|ONTO THE|DOWN GOES|AND NEW\.\.\.|AND STILL\.\.\.)\s+(.+)$/;
 const TUT_KEY = 'kaijuWrTut';
 const TUT_NEED = { strike: 2, block: 1, grab: 1, ground: 1, taunt: 1, finisher: 1 };
 
@@ -53,7 +56,7 @@ export function glyph(tok) {
   if (tok === 'LS') return '<i class="wr-k pb">L</i>';
   if (tok === 'L3' || tok === 'R3') return `<i class="wr-k pb">${tok}</i>`;
   if (tok === 'LT' || tok === 'RT' || tok === 'LB' || tok === 'RB' || tok === 'START') return `<i class="wr-k sh">${padName(tok)}</i>`;
-  if (tok.startsWith('T:')) { const n = tok.slice(2); return `<i class="wr-k tk ${TOUCH_CLASS[n] !== undefined ? TOUCH_CLASS[n] : 'plain'}">${n}</i>`; }
+  if (tok.startsWith('T:')) { const n = tok.slice(2); return `<i class="wr-k tk ${TOUCH_CLASS[n] !== undefined ? TOUCH_CLASS[n] : 'plain'}">${i18n.t(n)}</i>`; } // (the word on the button itself: the hint said SMASH, the button APLASTAR)
   return `<i class="wr-k">${tok}</i>`;
 }
 const pill = (tok, label, mod, cls) => `<div class="wr-pill${cls ? ' ' + cls : ''}">${mod ? `<em>${mod}</em>` : ''}${glyph(tok)}${label}</div>`;
@@ -67,7 +70,7 @@ export function createHud(ctx, W) {
   let live = false;       // layers up (between match:start and the result screen)
   let offs = [];
   let slowT = 0;          // 10 Hz pass accumulator
-  let device = '';
+  let device = '', lang = '';
   // per fighter id: band elements + the last values written
   const side = { player: null, rival: null };
   let lastClock = -1, lastFallTxt = '';
@@ -79,7 +82,7 @@ export function createHud(ctx, W) {
   const evPrompt = { grab: false, pickup: false, pin: false, kickout: false, escape: false, getup: false, finisher: false, skip: false, defend: false, comeback: false };
   let tipId = '', tipT = 0;
   let tickT = 0, tickGap = 0;
-  let cardT = [0, 0], cardWait = { player: -1, rival: -1 };
+  let cardT = [0, 0], cardWait = { player: -1, rival: -1 }, cardSeen = { player: false, rival: false };
   let interT = -1;
   let hitsTaken = 0;
   let tut = null, tutOn = false;
@@ -220,6 +223,9 @@ export function createHud(ctx, W) {
     if (m) { pre = m[1]; text = m[2]; }
     const centre = tier !== 'move' && tier !== 'defend' || (who !== 'player' && who !== 'rival');
     const pos = centre ? '' : cls(who);
+    // (...and one that comes while a move's name is up at the side takes that away: the two were drawn over each other)
+    if (centre) for (const c of el.calls) if (c._on > 0 && c._pos) { stopAnim(c); c._on = 0; }
+    const under = !centre && el.calls.some((c) => c._on > 0 && !c._pos);   // (a reversal still shows, under the title)
     // Pooled nodes: a new call replaces whatever stands in its spot, else takes a free one
     let node = null;
     for (const c of el.calls) if (c._pos === pos && c._on > 0) { node = c; break; }
@@ -227,10 +233,14 @@ export function createHud(ctx, W) {
     if (!node) node = el.calls[callI = (callI + 1) % el.calls.length];
     const dur = sec || CALL_DUR[tier];
     node._pos = pos; node._on = dur; node._tier = tier;
-    node.className = `wr-call t-${tier}${pos ? ' ' + pos : ''}`;
+    node.className = `wr-call t-${tier}${pos ? ' ' + pos : ''}${under ? ' under' : ''}`;
     node.children[0].textContent = pre || '';
     node.children[1].textContent = text;
     node.children[2].textContent = sub || '';
+    // (a long name ran off both sides, and under the score: it is set smaller. A call on its fighter's side has half the room)
+    node.style.removeProperty('--fs');
+    const W0 = window.innerWidth, room = pos ? W0 * 0.44 : W0 > 950 ? Math.min(W0 * 0.86, W0 - (ctx.tutorial ? 880 : 420)) : W0 * 0.86, /* (in training the lesson's panel stands at the left: a long name began behind it) */ wide = node.children[1].offsetWidth;
+    if (wide > room) node.style.setProperty('--fs', (parseFloat(getComputedStyle(node.children[1]).fontSize) * room / wide).toFixed(1) + 'px');
     const ms = dur * 1000, dir = pos === 'p1' ? -1 : pos === 'p2' ? 1 : 0, big = tier === 'result' || tier === 'finisher';
     play(node, reduced ? [{ opacity: 1 }, { opacity: 1, offset: 0.85 }, { opacity: 0 }] : [
       { opacity: 0, transform: `translateX(${dir * 70}px) scale(${big ? 2.3 : 1.8})` },
@@ -254,6 +264,12 @@ export function createHud(ctx, W) {
       { opacity: 1, transform: 'scale(1)', offset: 0.22 }, { opacity: 0.55, transform: 'scale(1)' },
     ], 1000);
   }
+  // The count of three stands alone for a moment before the result comes up over it. (Both came in the same frame: the
+  // THREE! that decided a match was gone before it could be read, with AND NEW... written across it)
+  const after = [];
+  let afterT = 0;
+  const onThree = () => pinT > 0.2 && el.pin.className === 'c3';
+  function afterThree(fn) { if (!after.length) afterT = 0.95; after.push(fn); }
   function pinEnd(burst) {
     el.root.classList.remove('pinning');
     if (pinT < 0 && !el.count.classList.contains('on')) return;
@@ -327,7 +343,7 @@ export function createHud(ctx, W) {
     const can = (w) => fight && typeof P.can === 'function' && P.can(w);
     // Mash meter owns the screen when the player is pinned or held
     const pinned = (fight || phase === 'pin') && g.pin && g.pin.active && g.pin.target === 'player' && !g.pin.forced;
-    const held = fight && g.hold && g.hold.active && g.hold.target === 'player' && !g.hold.locked && (g.hold.phase === 'lockup' || g.hold.phase === 'carry' || g.hold.phase === 'hoist' || g.hold.phase === 'swing');
+    const held = fight && !!g.breakable && g.breakable(P);
     setMash(pinned || evPrompt.kickout ? 'kickout' : held || evPrompt.escape ? 'escape' : '');
 
     // Lock-up: the move wheel takes the slot
@@ -438,13 +454,13 @@ export function createHud(ctx, W) {
   function showCard(id) {
     const f = W[id], c = el.cards[id];
     if (!f || !live) return;
-    cardWait[id] = -1;
+    cardWait[id] = -1; cardSeen[id] = true;
     const defense = W.match.state.defense > 0;
     c.querySelector('.role').textContent = (ctx.local?.enabled ? id === 'player' ? 'PLAYER 1' : 'PLAYER 2' : (id === 'player') === defense ? 'THE CHAMPION' : 'THE CHALLENGER');
     c.querySelector('.nm').textContent = f.name;
     c.querySelector('.ep').textContent = f.cfg.epithet;
     const home = ROSTER[f.key]?.home;
-    c.querySelector('.st').textContent = placeText(ctx, home && !PORTRAIT[f.key] ? `FROM ${home.toUpperCase()}` : venueHome(ctx, id, HOME[id]));
+    c.querySelector('.st').textContent = placeText(ctx, home && !FIRST[f.key] ? `FROM ${home.toUpperCase()}` : venueHome(ctx, id, HOME[id]));
     c.querySelector('.pic i').style.backgroundImage = `url(assets/${f.cfg.portrait})`;
     const d = id === 'player' ? -1 : 1, ms = 3400;
     cardT[id === 'player' ? 0 : 1] = ms / 1000;
@@ -453,7 +469,7 @@ export function createHud(ctx, W) {
       { opacity: 1, transform: 'translateX(0)', offset: 0.14 }, { opacity: 1, transform: `translateX(${d * -10}px)`, offset: 0.9 }, { opacity: 0, transform: `translateX(${d * 60}px)` },
     ], ms);
   }
-  function hideCards() { for (const id of ['player', 'rival']) { stopAnim(el.cards[id]); cardWait[id] = -1; } }
+  function hideCards() { for (const id of ['player', 'rival']) { stopAnim(el.cards[id]); cardWait[id] = -1; } cardT[0] = cardT[1] = 0; }
   function fallBand(e) {
     const ms = W.match.state;
     el.inter.children[0].textContent = `FALL ${e.fall} · ${e.by === 'ko' ? 'KNOCKOUT' : 'PINFALL'}`;
@@ -481,8 +497,8 @@ export function createHud(ctx, W) {
   // ---- device-dependent static panels -----------------------------------------
   function writeDevice() {
     const d = W.input.ui.device;
-    if (d === device) return;
-    device = d;
+    if (d === device && lang === i18n.getLanguage()) return;
+    device = d; lang = i18n.getLanguage(); // (the keys' words are written here, not by the page's translator)
     promptKey = wheelKey = '\u0000'; // force a redraw with the new glyphs
     const P = W.player;
     panels(d, (P && FINISHERS[P.key] && FINISHERS[P.key].name) || 'FINISHER');
@@ -525,7 +541,7 @@ export function createHud(ctx, W) {
     phase = W.match.state.phase; shot = '';
     setupSide('player'); setupSide('rival');
     lastClock = -1; lastFallTxt = ''; slowT = 1;
-    pinT = -1; mashKind = ''; mashQ = -1; promptKey = '\u0000'; wheelKey = '\u0000'; wheelSel = ''; wheelSelT = 0;
+    pinT = -1; after.length = 0; mashKind = ''; mashQ = -1; promptKey = '\u0000'; wheelKey = '\u0000'; wheelSel = ''; wheelSelT = 0;
     for (const k in evPrompt) evPrompt[k] = false;
     tipId = ''; tipT = 0; tickT = 0; tickGap = 0; interT = -1; hitsTaken = 0; stallT = 0;
     for (const c of el.calls) { stopAnim(c); c._on = 0; c._pos = ''; }
@@ -561,10 +577,16 @@ export function createHud(ctx, W) {
     if (mashKind) writeMash(dtReal);
     for (const c of el.calls) if (c._on > 0) c._on -= dtReal;
     if (pinT > 0) { pinT -= dtReal; if (pinT <= 0) pinEnd(false); }
+    if (after.length) {
+      afterT -= dtReal;
+      if (afterT < 0.25 && pinT > 0) pinEnd(false); // (faded out first)
+      if (afterT <= 0) for (const fn of after.splice(0)) fn();
+    }
     if (tickT > 0) { tickT -= dtReal; if (tickT <= 0) el.ticker.className = ''; }
     if (tickGap > 0) tickGap -= dtReal;
     if (tipT > 0) { tipT -= dtReal; if (tipT <= 0) tipId = ''; }
     if (wheelSelT > 0) { wheelSelT -= dtReal; if (wheelSelT <= 0) wheelSel = ''; }
+    for (let i = 0; i < 2; i++) if (cardT[i] > 0) cardT[i] -= dtReal;
     for (const id of ['player', 'rival']) if (cardWait[id] > 0) { cardWait[id] -= dtReal; if (cardWait[id] <= 0) showCard(id); }
     slowT += dtReal;
     if (slowT < 0.1) return;
@@ -584,8 +606,12 @@ export function createHud(ctx, W) {
       if (e.phase !== 'entrance') hideCards();
       syncCine();
     });
-    on(EV.ENTRANCE_START, (e) => { cardWait[e.who] = 1.2; }); // unless its 'namecard' beat comes first
-    on(EV.ENTRANCE_BEAT, (e) => { if (e.beat === 'namecard') showCard(e.who); });
+    // The player's card comes up early in its short entrance and goes with it; the rival's waits for its 'namecard' beat,
+    // the shot that leaves room for it. (Each was shown on a timer and again on the beat, and the player's second
+    // showing ran on under the rival's first: two names written through each other)
+    on(EV.ENTRANCE_START, (e) => { cardWait[e.who] = e.who === 'player' ? 1.2 : 4.6; cardSeen[e.who] = false; });
+    on(EV.ENTRANCE_BEAT, (e) => { if (e.beat === 'namecard' && !cardSeen[e.who]) showCard(e.who); });
+    on(EV.ENTRANCE_END, (e) => { if (e.who === 'player') { cardWait.player = -1; if (cardT[0] > 0.25) { cardT[0] = 0; play(el.cards.player, [{ opacity: 1 }, { opacity: 0 }], 220); } } });
     on(EV.ENTRANCE_SKIP, hideCards);
     on(EV.BELL, (e) => {
       if (e.kind === 'start') callout('FIGHT!', '', 'result', '', W.match.state.bestOf > 1 ? `FALL ${W.match.state.fall}` : placeText(ctx, 'CHICAGO HEAVYWEIGHT TITLE'), 1.3);
@@ -593,9 +619,10 @@ export function createHud(ctx, W) {
     on(EV.FALL_START, () => { writePips(); for (const id of ['player', 'rival']) { side[id].hp = -1; writeSide(id); } });
     on(EV.FALL_END, (e) => {
       writePips();
-      pinEnd(false); setMash('');
-      const ms = W.match.state, need = Math.ceil(ms.bestOf / 2);
-      if (ms.playerFalls < need && ms.rivalFalls < need) fallBand(e);
+      setMash('');
+      const ms = W.match.state, need = Math.ceil(ms.bestOf / 2), band = ms.playerFalls < need && ms.rivalFalls < need;
+      if (onThree()) { const c = { ...e }; afterThree(() => { pinEnd(false); if (band) fallBand(c); }); }
+      else { pinEnd(false); if (band) fallBand(e); }
     });
     on(EV.DAMAGE, (e) => { onDamage(e); if (e.who === 'player' && e.by === 'rival' && !e.blocked) hitsTaken++; });
     on(EV.MOMENTUM_FULL, (e) => { if (e.who === 'player') tip('finisher', 4.5); });
@@ -629,7 +656,10 @@ export function createHud(ctx, W) {
     });
     on(EV.KO, () => { pinEnd(false); setMash(''); callout('K.O.!', '', 'result', ''); });
     // The match director's words
-    on(EV.CALLOUT, (e) => callout(placeText(ctx, e.text), placeText(ctx, e.sub), e.tier, e.who));
+    on(EV.CALLOUT, (e) => {
+      const text = placeText(ctx, e.text), sub = placeText(ctx, e.sub), { tier, who } = e;
+      if (after.length && tier === 'result') afterThree(() => callout(text, sub, tier, who)); else callout(text, sub, tier, who);
+    });
     on(EV.COMMENTARY, (e) => { if (e.vo) say(e.text, e.tone, e.speaker, e.dur); });
     on(EV.PROMPT, (e) => { if (e.id in evPrompt) { evPrompt[e.id] = !!e.show; slowT = 1; } });
     on(EV.LOCKON, (e) => {
@@ -790,7 +820,7 @@ export function createHud(ctx, W) {
       // (a training session is no title win: no belt, no DEFEND THE TITLE)
       el.go.classList.add('wr', ctx.tutorial ? 'wr-train' : victory ? 'wr-win' : 'wr-loss');
       if (victory && el.defend && P && R) {
-        const next = Object.keys(ctx.MONSTERS).find((k) => k !== P.key && k !== R.key);
+        const next = W.match.state.next; // (the one match.js will bring)
         const sm = el.defend.querySelector('small');
         if (sm) sm.textContent = next ? `NEXT CHALLENGER · ${ctx.MONSTERS[next].name.toUpperCase()}` : '';
       }

@@ -22,7 +22,7 @@ const CHI_ROWS = new Set(VO_LINES.filter(chicagoLine));
 // Recorded lines cannot be reworded: the world final must not be announced
 // as a two-out-of-three match. Other booth lines remain available normally.
 export function fitsMatchFormat(row, bestOf = 3) {
-  return bestOf <= 3 || !row[2].some((u) => /two out of three|best.of.three|in two straight|for three falls/i.test(u[1]));
+  return bestOf <= 3 || !row[2].some((u) => /two out of three|best.of.three|in two straight|for three falls|one fall apiece/i.test(u[1]));
 }
 
 export const BOOTH = Object.freeze({
@@ -240,7 +240,12 @@ export function createCommentary(ctx, W) {
     on(EV.ENTRANCE_SKIP, () => { later.length = 0; if (cur && cur.prio >= 3) cut(); });
     on(EV.FALL_START, (e) => {
       later.length = 0;
-      say(e.fall <= 1 ? 'bell' : e.playerFalls + e.rivalFalls >= 2 && e.playerFalls === e.rivalFalls ? 'fall.three' : 'fall.two', facts('', ''), 3);
+      // (best of five, the World Championship final: one all is not the decider yet, and falls 3 and 4 are not "fall number
+      //  two". There is no line for those two: the bell alone opens them)
+      const last = Math.floor((W.match.state.bestOf || 3) / 2);
+      if (e.fall <= 1) say('bell', facts('', ''), 3);
+      else if (e.playerFalls >= last && e.rivalFalls >= last) say('fall.three', facts('', ''), 3);
+      else if (e.fall === 2) say('fall.two', facts('', ''), 3);
       // what the fall will certainly need, fetched now
       for (const id of ['player', 'rival']) {
         prime(['knockdown', 'pin.start', 'pin.kick', 'pin.near', 'ko', 'reversal', 'strike.big'], facts(id, other(id)));
@@ -277,13 +282,13 @@ export function createCommentary(ctx, W) {
 
     on(EV.BUILDING_IMPACT, (e) => {
       const f = facts(e.by, e.who);
-      if (e.landmarkId && e.name) { f.lm = lmKey(e.landmarkId); say(['lm.any', 'bldg.through'], f, 3); }
+      if (e.big && e.name) { f.lm = lmKey(e.landmarkId); say(['lm.any', 'bldg.through'], f, 3); }
       else say(e.count >= 2 ? ['bldg.many', 'bldg.through'] : 'bldg.through', f, 2);
     });
     on(EV.BUILDING_DESTROYED, (e) => {
       const by = e.by === 'player' || e.by === 'rival' ? e.by : '';
       const f = facts(by, other(by));
-      if (e.landmarkId && e.name && e.h >= 4) { f.lm = lmKey(e.landmarkId); say(['lm.down', 'lm.any'], f, 2); }
+      if (e.name && ctx.isLandmark?.(e.building)) { f.lm = lmKey(e.landmarkId); say(['lm.down', 'lm.any'], f, 2); }
       else if (e.h >= 14 && chance(T.routine.bldg_down)) say('bldg.down', f, 1);
     });
     on(EV.PROP_LIFT, (e) => {
@@ -304,7 +309,12 @@ export function createCommentary(ctx, W) {
       if (e.surface === 'water') say('water', facts(e.who, e.target), 3);
       else if (e.surface === 'crowd') say('crowd', facts(e.who, e.target), 3);
     });
-    on(EV.SPOT_HIT, (e) => say(['spot.' + e.spot, 'bldg.through'], facts(e.by, e.who), 4));
+    // (a splash in the lake is a splash: it shared its two lines with seventeen about a building, and three landings
+    //  in four were called as one. The rest of the set pieces fall back on those only when they have no line that fits)
+    on(EV.SPOT_HIT, (e) => {
+      const f = facts(e.by, e.who), own = 'spot.' + e.spot, rows = byTopic.get(own);
+      say(e.spot === 'lake' ? [own, 'water'] : rows && rows.some((r) => fits(r[1], f) && !(offChicago(ctx) && CHI_ROWS.has(r))) ? own : 'bldg.through', f, 4);
+    });
     on(EV.ROPE_REBOUND, (e) => { if (chance(T.routine.ropes)) say('ropes', facts(e.who, other(e.who)), 1); });
     on(EV.ROPE_SNAP, (e) => say('ropesnap', facts(e.who, other(e.who)), 3));
     on(EV.POST_IMPACT, (e) => { if (e.impact >= 0.4) say('post', facts(other(e.who), e.who), 2); });

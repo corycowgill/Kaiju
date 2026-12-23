@@ -13,8 +13,10 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { isMobile } from './quality.js';
+import { heapMaterial, dustyMaterial } from './rubbleLook.js';
 
-const HEAP_CAP = isMobile ? 120 : 400;
+const HEAP_CAP = isMobile ? 160 : 800;
+const HEAP_CELL = 12; // (a wide lot gets several: one mound stretched over a city block was a plain, its slabs the size of houses)
 const _rand = (a, b) => a + Math.random() * (b - a);
 let _im = null;
 let _next = 0, _count = 0;
@@ -39,42 +41,46 @@ function _geometry() {
     return g;
   };
   const grey = (lo, hi) => () => { const v = rnd(lo, hi); return [v, v * 0.97, v * 0.93]; };
-  // The mound: an icosphere squashed into a dome, every corner pushed in or out by a hash of
-  // where it is (corners shared by faces move together: it stays closed), the bottom flat
-  const mound = new THREE.IcosahedronGeometry(0.5, 2);   // (polyhedra come non-indexed)
-  const p = mound.attributes.position;
-  const hash = (x, y, z) => { const s = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return s - Math.floor(s); };
-  for (let i = 0; i < p.count; i++) {
-    let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-    const k = 0.78 + 0.44 * hash(+x.toFixed(4), +y.toFixed(4), +z.toFixed(4));
-    x *= k; z *= k; y = Math.max(0, y * k * 2.0);
-    p.setXYZ(i, Math.max(-0.5, Math.min(0.5, x)), y, Math.max(-0.5, Math.min(0.5, z)));
+  // The mound: rings of ground raised toward the middle, every point pushed up, down and about, the rim ragged and
+  // running out flat into the street (a squashed ball stood on it like a boulder, its sides too steep for rubble)
+  const RINGS = isMobile ? 5 : 8, SEGS = isMobile ? 12 : 22, at = [], tri = [];
+  for (let i = 0; i <= RINGS; i++) for (let j = 0; j < SEGS; j++) {
+    const q = i / RINGS, rim = 0.5 * (0.84 + 0.16 * Math.sin(j / SEGS * 18.85 + 1.3) * Math.sin(j / SEGS * 43.98)), a = (j + (i % 2) * 0.5 + rnd(-0.28, 0.28)) / SEGS * Math.PI * 2, r = i ? rim * (q + rnd(-0.35, 0.35) / RINGS * (i < RINGS ? 1 : 0.3)) : 0;
+    at.push([Math.cos(a) * r, i === RINGS ? 0 : Math.max(0.02, (1 - q * q) ** 1.25 * rnd(0.72, 1.08) + rnd(-0.05, 0.07)), Math.sin(a) * r]);
   }
+  for (let j = 0; j < SEGS; j++) at[j] = [0, 0.95, 0];
+  for (let i = 0; i < RINGS; i++) for (let j = 0; j < SEGS; j++) {
+    const k = (j + 1) % SEGS, A = at[i * SEGS + j], B = at[i * SEGS + k], C = at[(i + 1) * SEGS + j], D = at[(i + 1) * SEGS + k];
+    if (i) tri.push(...A, ...B, ...(i % 2 ? D : C)); // (the odd rings stand half a step round)
+    if (i % 2) tri.push(...A, ...D, ...C); else tri.push(...B, ...D, ...C);
+  }
+  const mound = new THREE.BufferGeometry();
+  mound.setAttribute('position', new THREE.BufferAttribute(new Float32Array(tri), 3));
   mound.computeVertexNormals();
-  parts.push(paint(mound, grey(0.42, 0.62)));
-  const surf = (r) => { const q = Math.min(1, r / 0.5); return Math.max(0, 1 - q * q) * 0.9; };
+  parts.push(paint(mound, grey(0.78, 1.08)));
+  const surf = (r) => { const q = Math.min(1, r / 0.46); return Math.max(0, 1 - q * q) ** 1.25 * 0.98; };
   // Broken floor slabs and chunks bedded into it
-  for (let i = 0; i < 24; i++) {
-    const a = rnd(0, Math.PI * 2), r = Math.sqrt(rnd(0, 1)) * 0.47, slab = rnd(0, 1) < 0.45;
-    const g = new THREE.BoxGeometry(slab ? rnd(0.12, 0.28) : rnd(0.05, 0.12), slab ? rnd(0.025, 0.05) : rnd(0.05, 0.11), slab ? rnd(0.1, 0.22) : rnd(0.05, 0.12));
+  for (let i = 0; i < 34; i++) {
+    const a = rnd(0, Math.PI * 2), r = Math.sqrt(rnd(0, 1)) * 0.49, slab = rnd(0, 1) < 0.5;
+    const g = new THREE.BoxGeometry(slab ? rnd(0.08, 0.2) : rnd(0.03, 0.08), slab ? rnd(0.02, 0.05) : rnd(0.04, 0.09), slab ? rnd(0.06, 0.15) : rnd(0.03, 0.08));
     g.applyMatrix4(new THREE.Matrix4().compose(
       new THREE.Vector3(Math.cos(a) * r, surf(r) * rnd(0.8, 1.0), Math.sin(a) * r),
       new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd(-0.9, 0.9), rnd(0, Math.PI), rnd(-0.9, 0.9))),
       new THREE.Vector3(1, 1, 1)));
-    parts.push(paint(g, grey(slab ? 0.55 : 0.4, slab ? 0.78 : 0.66)));
+    parts.push(paint(g, grey(slab ? 0.26 : 0.18, slab ? 0.46 : 0.36)));
   }
   // Bent beams and rebar sticking out, rust brown
   for (let i = 0; i < 6; i++) {
-    const a = rnd(0, Math.PI * 2), r = rnd(0.05, 0.38), len = rnd(0.25, 0.5);
-    const g = new THREE.BoxGeometry(rnd(0.018, 0.03), len, rnd(0.018, 0.03));
+    const a = rnd(0, Math.PI * 2), r = rnd(0.05, 0.42), len = rnd(0.14, 0.34);
+    const g = new THREE.BoxGeometry(rnd(0.008, 0.016), len, rnd(0.008, 0.016));
     g.translate(0, len / 2, 0);
     g.applyMatrix4(new THREE.Matrix4().compose(
       new THREE.Vector3(Math.cos(a) * r, surf(r) * 0.7, Math.sin(a) * r),
       new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd(0.5, 1.25) * (rnd(0, 1) < 0.5 ? -1 : 1), rnd(0, Math.PI), rnd(-0.4, 0.4))),
       new THREE.Vector3(1, 1, 1)));
-    parts.push(paint(g, () => { const v = rnd(0.22, 0.34); return [v * 1.25, v * 0.8, v * 0.6]; }));
+    parts.push(paint(g, () => { const v = rnd(0.12, 0.2); return [v * 1.25, v * 0.8, v * 0.6]; }));
   }
-  for (const g of parts) if (!g.attributes.normal) g.computeVertexNormals();
+  parts.forEach((g, i) => { if (!g.attributes.normal) g.computeVertexNormals(); g.setAttribute('aMound', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count).fill(i ? 0 : 1), 1)); });
   const geo = mergeGeometries(parts);
   geo.computeBoundingSphere();
   return geo;
@@ -82,8 +88,7 @@ function _geometry() {
 
 function _ensure(scene) {
   if (!_im) {
-    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0 });
-    _im = new THREE.InstancedMesh(_geometry(), mat, HEAP_CAP);
+    _im = new THREE.InstancedMesh(_geometry(), heapMaterial(), HEAP_CAP);
     _im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(HEAP_CAP * 3), 3);
     _im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     _im.count = 0;
@@ -118,6 +123,19 @@ function _pose(i, g) {
  *  (a building that came down as pieces lies on its heap: the heap is the bed, not the show). */
 export function addRubbleHeap(scene, x, z, w, d, h, color, now = 0, dur = 0, rot = 0, low = 1) {
   if (!scene) return -1;
+  const nx = Math.min(4, Math.max(1, Math.round(w / HEAP_CELL))), nz = Math.min(4, Math.max(1, Math.round(d / HEAP_CELL)));
+  if (nx * nz < 2) return _addHeap(scene, x, z, w, d, h, color, now, dur, rot, low);
+  // Several, running into each other: highest in the middle of the lot, each turned its own way
+  const c = Math.cos(rot), s = Math.sin(rot), cw = w / nx, cd = d / nz;
+  let slot = -1;
+  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
+    const u = (i + 0.5) * cw - w / 2 + _rand(-0.12, 0.12) * cw, v = (j + 0.5) * cd - d / 2 + _rand(-0.12, 0.12) * cd;
+    const out = Math.max(nx > 2 ? Math.abs(u) / (w / 2) : 0, nz > 2 ? Math.abs(v) / (d / 2) : 0);
+    slot = _addHeap(scene, x + c * u + s * v, z - s * u + c * v, cw * 1.3, cd * 1.3, h, color, now, dur, rot + _rand(-0.35, 0.35), low * (1.1 - 0.45 * out) * _rand(0.75, 1.15));
+  }
+  return slot;
+}
+function _addHeap(scene, x, z, w, d, h, color, now, dur, rot, low) {
   _ensure(scene);
   const i = _next;
   _next = (_next + 1) % HEAP_CAP;
@@ -134,7 +152,9 @@ export function addRubbleHeap(scene, x, z, w, d, h, color, now = 0, dur = 0, rot
   };
   // Concrete grey, toward the building's own stone, a little lighter or darker
   if (color != null) _stone.set(color); else _stone.setRGB(0.62, 0.6, 0.57);
-  _col.setRGB(0.62, 0.6, 0.57).lerp(_stone, 0.45).multiplyScalar(_rand(0.85, 1.05));
+  // (the stone's hue, not its brightness: a heap is never white nor black)
+  { const l = Math.max(0.08, _stone.r * 0.3 + _stone.g * 0.59 + _stone.b * 0.11); _stone.multiplyScalar(0.6 / l); }
+  _col.setRGB(0.61, 0.6, 0.575).lerp(_stone, 0.22).multiplyScalar(_rand(1.25, 1.55));
   _im.setColorAt(i, _col);
   _im.instanceColor.needsUpdate = true;
   _im.count = _count;
@@ -166,6 +186,17 @@ export function stageRubbleHeaps(stage) {
   };
 }
 
+/** How high the heaps laid last will stand at (x, z), risen: 0 on open ground. What lies on a heap is put there. */
+export function heapTopAt(x, z) {
+  let top = 0;
+  for (let k = 1; k <= Math.min(_count, 40); k++) {
+    const h = _heaps[(_next - k + HEAP_CAP) % HEAP_CAP];
+    if (!h) continue;
+    const dx = x - h.x, dz = z - h.z, c = Math.cos(h.ry), s = Math.sin(h.ry), u = (c * dx - s * dz) / h.sx, v = (s * dx + c * dz) / h.sz, q = (u * u + v * v) * 4;
+    if (q < 1) top = Math.max(top, h.sy * (1 - q) ** 1.25 * 0.9);
+  }
+  return top;
+}
 /** Heaps on the ground now (tests). */
 export function rubbleHeapCount() { return _count; }
 /** The risen heap whose mound comes nearest (x, z), within `reach` of its edge: { x, z, r } (a scratch
@@ -230,7 +261,7 @@ function _capGeometry() {
 let _capIM = null, _capNext = 0, _capCount = 0;
 function _capEnsure(scene) {
   if (!_capIM) {
-    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0 });
+    const mat = dustyMaterial(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0 }), { dust: 0.5 });
     _capIM = new THREE.InstancedMesh(_capGeometry(), mat, CAP_CAP);
     _capIM.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(CAP_CAP * 3), 3);
     _capIM.count = 0;

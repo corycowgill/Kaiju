@@ -17,6 +17,13 @@ import { seattleGround, seattleFacade, tickSeattleMaterials, createSeattleTrees,
 import { createSeattleHills, seattleHillHeight } from './seattleLandscape.js';
 import { configureChicagoWear } from './chicagoMaterials.js';
 import { isMobile } from '../quality.js';
+import { furnitureUPM } from '../scale.js';
+import { parkCars } from './parkedCars.js';
+import { outskirtBlocks, outskirtTrees } from './outskirts.js';
+import { horizonMesh, outerGround } from './horizon.js';
+import { settleLots, cellTaken, cellOffRoad, isNeedle } from './lots.js';
+import { pierDecks, PIER_Y } from './piers.js';
+import { raiseFreeways } from './freeway.js';
 import { assetURL } from '../assetCache.js';
 import { splashPool } from './chicago_harbor.js';
 import { bakeShoreField, makeWaterMaterial, waterUniforms, waterFX } from './chicago_water.js';
@@ -28,7 +35,7 @@ import { SEATTLE_HEROES, SEATTLE_HEROES_FAR } from './seattle_heroes.js';
 
 // Real buildings from tools/chicago_buildings (KAIJU_CITY=seattle): one-off models at true size on their
 // own footprints, each replacing the layout's kit blocks it lists. Desktop only unless marked.
-const _HEROES = SEATTLE_HEROES.filter((h) => !(isMobile && h.desktopOnly));
+const _HEROES = SEATTLE_HEROES.filter((h) => !(isMobile && h.desktopOnly) && !isNeedle(h));
 for (const h of _HEROES) SEATTLE_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: true, lod1: false, ready: true, far: h.far, stone: parseInt(h.stone || 'a9a397', 16) });
 
 // The cartographer's layout (the integrator's placeholder before it: seattle_layout_placeholder.json,
@@ -59,7 +66,14 @@ export async function loadSeattleLayout() {
     raw.buildings = raw.buildings.filter((o) => !gone.has(o.id));
     raw.landmarks = [...raw.landmarks, ..._HEROES.map((h) => ({ id: h.id, name: h.name, x: h.x, z: h.z, rot: 0, w: h.w, d: h.d, height: h.height, heightMetres: h.heightMetres, kind: 'building' }))];
   }
-  _layout = LK.normalizeLayout(raw, STREET_MIN || undefined);
+  // (Western Avenue goes on under the Market's back on the map's lower level; here it ends at a kerb a car's length short of it, and
+  //  not in the wall)
+  const stop = (pts) => pts.map((p) => (Math.hypot(p[0] - 22.4, p[1] - 5.6) < 0.3 ? [24.5, 9] : p));
+  raw.roads = raw.roads.filter((r) => r.id !== 'road_822').map((r) => (r.id === 'road_185' ? { ...r, points: stop(r.points) } : r));
+  if (raw.roadGraph) raw.roadGraph.edges = raw.roadGraph.edges.filter((e) => e.road !== 'road_822').map((e) => (e.road === 'road_185' ? { ...e, points: stop(e.points) } : e));
+  // (least: the map's sheds, flues and slivers of lots. A block of flats squeezed onto one stood there as a doll's house)
+  _layout = LK.normalizeLayout(raw, { ...STREET_MIN, least: { side: 1.6, h: 1.1 } });
+  { const layer = new Map(raw.roads.map((r) => [r.id, +r.layer || 1])); for (const r of _layout.roads) if (r.expressway) r.layer = layer.get(r.id); }
   const pt = (p) => (p ? { x: +p.x, z: +p.z, rot: p.rot !== undefined ? +p.rot : undefined } : null);
   // Layout extras (DC's): the ring site, VS spawns, the Lone Soldier start, wave entry points
   // (ring east / west: runway and west screens pulled in, u; gate: false drops the entrance gateway)
@@ -70,6 +84,9 @@ export async function loadSeattleLayout() {
   _layout.gridRotationDeg = raw.meta?.gridRotationDeg ?? 0;
   _layout.onPier = new Set((raw.buildings || []).filter((o) => o.onPier).map((o) => o.id));
   _layout.monorail = raw.monorail || null; // (the Monorail's beams: seattle.js)
+  // (what stands in a landmark, or whole in another lot, is not built: lots.js)
+  const oneOff = new Set(_HEROES.map((h) => h.id));
+  _layout.buildings = settleLots(_layout, { made: (lm) => !oneOff.has(lm.id), keep: (o) => o.podiumOf });
   _layout.approaches = (raw.approaches || []).map((p) => (Array.isArray(p) ? [+p[0], +p[1]] : [+p.x, +p.z]));
   // Optional: the parks are scattered procedurally without it (meta.trees
   // false: no survey, no fetch and no 404)
@@ -441,6 +458,21 @@ const BUILDERS = {
     m.box(M.bronze, Math.min(w, d) * 0.4, h - Math.min(h * 0.45, 1), Math.min(w, d) * 0.4, 0, Math.min(h * 0.45, 1));
     return m.build();
   },
+  overlook(h, w, d, M) {
+    // Overlook Walk: a planted deck on columns over Alaskan Way, broad steps down to the ground on the market's side (+X).
+    // (It stood there as a brick warehouse, and both streets ran into its walls)
+    const m = new LK.Massing(), W = 8.4, y = 1.85;
+    m.box(M.concrete, W + 4.2, 0.3, d, (4.2 - W) / 2, y);
+    m.box(M.concrete, 0.14, 0.28, d, 0.07 - W, y + 0.3);
+    for (const s of [-1, 1]) m.box(M.concrete, W + 4.2, 0.28, 0.14, (4.2 - W) / 2, y + 0.3, s * (d / 2 - 0.07));
+    for (const v of [-11.2, -7.3, 7.4]) m.box(M.concrete, 0.45, y, 0.45, 0.45 - W, 0, v); // (clear of the junction under it)
+    for (const v of [-11.2, -7.5, -3.75, 0, 3.75, 7.5, 11.2]) m.box(M.concrete, 0.45, y, 0.45, 1.1, 0, v);
+    for (let i = 0; i < 7; i++) m.box(M.concrete, 0.6, y + 0.3 - (i + 1) * 0.27, d, 4.5 + i * 0.6, 0, 0);
+    for (const [u, v, a, b] of [[-5.6, -8, 2.4, 6], [-5.6, 0, 2.4, 6.4], [-1.2, -4.4, 2.2, 7], [-1.2, 5, 2.2, 7.4], [2.6, -8.4, 1.8, 5], [2.6, 0.6, 1.8, 5.4], [2.6, 9, 1.8, 4]]) {
+      m.box(M.concrete, a, 0.2, b, u, y + 0.3, v); m.box(M.green, a - 0.24, 0.1, b - 0.24, u, y + 0.48, v);
+    }
+    return m.build();
+  },
   block(h, w, d, M, D) {
     // Brick block (Pioneer Square, Belltown): a base, the body, a cornice
     const m = new LK.Massing();
@@ -451,6 +483,7 @@ const BUILDERS = {
   },
 };
 const BUILDER_ALIASES = [
+  ['overlook', 'overlook'],
   ['space_needle', 'needle'], ['needle', 'needle'], ['columbia', 'stepped'], ['smith_tower', 'pyramid'],
   ['rainier_tower', 'pedestal'], ['library', 'library'], ['pike_place', 'market'], ['market', 'market'],
   ['wheel', 'wheel'], ['pier', 'shed'], ['colman', 'shed'], ['ferry', 'shed'], ['terminal', 'shed'], ['aquarium', 'shed'],
@@ -551,6 +584,7 @@ export function buildSeattle(scene, world, opts, K) {
     x + hw - 1.5 > ring.x + x0 && x - hw + 1.5 < ring.x + x1 && z + hd - 1.5 > ring.z + z0 && z - hd + 1.5 < ring.z + z1);
   // The venue's bounding box: blocks standing in it are not built for the match
   const ringBox = ringPoly && ringPoly.reduce((a, [x, z]) => [Math.min(a[0], x), Math.max(a[1], x), Math.min(a[2], z), Math.max(a[3], z)], [Infinity, -Infinity, Infinity, -Infinity]);
+  const inPlayBox = (x, z) => x > B.minX && x < B.maxX && z > B.minZ && z < B.maxZ;
   const inRingBox = (x, z, hw = 0, hd = 0) => !!ringBox && x + hw > ringBox[0] && x - hw < ringBox[1] && z + hd > ringBox[2] && z - hd < ringBox[3];
 
   const addBatch = (geom, mat, shadow = true) => {
@@ -599,13 +633,23 @@ export function buildSeattle(scene, world, opts, K) {
       }
     }
   };
-  for (const w of L.water) fill(w.polygon, 1);
-  for (const w of L.water) for (const h of w.holes) fill(h, 0);
+  // (the largest first, each with its holes: a canal through an island lies in a hole of the bay, and was dry land to all but
+  //  the eye: no waves on it, no splash, letterboxes set down in it)
+  const wide = (p) => Math.abs(p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0));
+  for (const w of [...L.water].sort((a, b) => wide(b.polygon) - wide(a.polygon))) { fill(w.polygon, 1); for (const h of w.holes) fill(h, 0); }
   const isWater = (x, z) => {
     const i = Math.floor((x - wx0) / waterCell), j = Math.floor((z - wz0) / waterCell);
     if (i < 0 || j < 0 || i >= wcx || j >= wcz) return false;
     return waterGrid[i * wcz + j] === 1;
   };
+  // (isWater goes by squares of 4 u: along a shore that is up to 4 u out. For what stands at the water's edge, the shore itself)
+  const inWater = (x, z) => {
+    if (![[0, 0], [4, 0], [-4, 0], [0, 4], [0, -4], [3, 3], [-3, 3], [3, -3], [-3, -3]].some(([a, b]) => isWater(x + a, z + b))) return false;
+    return L.water.some((w) => pointInPoly(x, z, w.polygon) && !w.holes.some((h) => pointInPoly(x, z, h)));
+  };
+  // (and the stone along a quay, a man's knee high: a letterbox or a hydrant on it was buried to the lid)
+  const onQuay = (x, z) => [[0, 0], [4, 0], [-4, 0], [0, 4], [0, -4], [3, 3], [-3, 3], [3, -3], [-3, -3]].some(([a, b]) => isWater(x + a, z + b))
+    && L.water.some((w) => w.kind !== 'pond' && [w.polygon, ...w.holes].some((q) => LK.distToPolyline(x, z, [...q, q[0]]) < 0.8));
   let waterSplash = null;
   // The bay and the lake carry on past the bounds: the surround file's water
   // over the whole fetch area ({ name, polygon, holes }; else Elliott Bay as
@@ -706,121 +750,13 @@ export function buildSeattle(scene, world, opts, K) {
     if (run.length >= 2) netRoads.push({ width: r.width, points: run });
   }
   const net = K.buildRoadNet(netRoads, 0.3);
-  let roadMat = null;
+  let roadMat = null, streets = null;
   {
     const asphalt = roadMat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 });
     seattleGround(asphalt, 'asphalt');
-    const uvs = 1 / ASPHALT_TILE;
-    const nodeW = new Float32Array(net.nodes.length);
-    for (const e of net.edges) {
-      const w = e.laneOff * 4;
-      nodeW[e.a] = Math.max(nodeW[e.a], w); nodeW[e.b] = Math.max(nodeW[e.b], w);
-    }
-    const yel = [[], [], []], wht = [[], [], []], cross = [[], [], []];
-    for (const r of roads) addBatch(ribbon(r.points, -r.width / 2, r.width / 2, 0.05, uvs), asphalt);
-    const lw = 0.1, dash = 1.8, gap = 3.2, cb = 0.1;
-    for (const e of net.edges) {
-      const A = net.nodes[e.a], Bn = net.nodes[e.b];
-      const w = e.laneOff * 4;
-      const tA = A.edges.length >= 3 ? nodeW[e.a] / 2 + SIDEWALK_W : 0;
-      const tB = Bn.edges.length >= 3 ? nodeW[e.b] / 2 + SIDEWALK_W : 0;
-      const len = e.len - tA - tB;
-      if (len <= 0.5) continue;
-      const p0 = [A.x + e.dx * tA, A.z + e.dz * tA], p1 = [Bn.x - e.dx * tB, Bn.z - e.dz * tB];
-      for (const s of [-1, 1]) {
-        addBatch(ribbon([p0, p1], s > 0 ? w / 2 : -w / 2 - SIDEWALK_W, s > 0 ? w / 2 + SIDEWALK_W : -w / 2, 0.09, 1 / SW_TILE), swMat);
-        addBatch(ribbon([p0, p1], s > 0 ? w / 2 - cb : -w / 2 - cb, s > 0 ? w / 2 + cb : -w / 2 + cb, 0.1), M.curb);
-      }
-      const cx = (p0[0] + p1[0]) / 2, cz = (p0[1] + p1[1]) / 2;
-      if (w >= MAJOR_W) {
-        for (const o of [-lw * 1.4, lw * 1.4]) quadAlong(yel[0], yel[1], yel[2], cx - e.dz * o, cz + e.dx * o, e.dx, e.dz, len, lw, 0.07);
-        for (const o of [-w / 4, w / 4]) {
-          for (let t = 1; t + dash < len; t += dash + gap + 1) {
-            const px = p0[0] + e.dx * (t + dash / 2) - e.dz * o, pz = p0[1] + e.dz * (t + dash / 2) + e.dx * o;
-            quadAlong(wht[0], wht[1], wht[2], px, pz, e.dx, e.dz, dash, lw * 0.85, 0.07);
-          }
-        }
-      } else if (w >= (STREET_MIN?.minMinor ?? 4.5)) {
-        for (let t = 0.5; t + dash < len; t += dash + gap) {
-          quadAlong(yel[0], yel[1], yel[2], p0[0] + e.dx * (t + dash / 2), p0[1] + e.dz * (t + dash / 2), e.dx, e.dz, dash, lw * 1.1, 0.07);
-        }
-      }
-      for (const [node, sgn, t] of [[A, 1, tA], [Bn, -1, tB]]) {
-        if (node.edges.length < 3) continue;
-        const d0 = t - SIDEWALK_W / 2 - 0.3;
-        const ccx = node.x + e.dx * d0 * sgn, ccz = node.z + e.dz * d0 * sgn;
-        const pitch = 0.5, inset = 0.25;
-        const bars = Math.max(3, Math.floor((w - 2 * inset) / pitch));
-        for (let k = 0; k < bars; k++) {
-          const o = -w / 2 + inset + (k + 0.5) * (w - 2 * inset) / bars;
-          quadAlong(cross[0], cross[1], cross[2], ccx - e.dz * o, ccz + e.dx * o, e.dx, e.dz, 1.3, pitch / 2, 0.075);
-        }
-      }
-    }
-    // Minor streets (not in the car graph): their own sidewalks, curbs and centre line
-    {
-      const onAnyRoad = LK.roadIndex(roads, 0, 0);
-      for (const r of roads) {
-        if (r.kind !== 'minor') continue;
-        const w = r.width, pts = [r.points[0]];
-        for (let i = 1; i < r.points.length; i++) {
-          const a = r.points[i - 1], b = r.points[i], k = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2));
-          for (let j = 1; j <= k; j++) pts.push([a[0] + (b[0] - a[0]) * j / k, a[1] + (b[1] - a[1]) * j / k]);
-        }
-        const keep = [[], []];
-        for (let i = 0; i + 1 < pts.length; i++) {
-          const a = pts[i], b = pts[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-          const dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l, mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
-          const o = w / 2 + SIDEWALK_W / 2;
-          keep[0].push(!onAnyRoad(mx + dz * o, mz - dx * o, 0));
-          keep[1].push(!onAnyRoad(mx - dz * o, mz + dx * o, 0));
-        }
-        keep.forEach((side, si) => {
-          const s = si ? 1 : -1;
-          for (let i = 0; i < side.length;) {
-            if (!side[i]) { i++; continue; }
-            let j = i;
-            while (j < side.length && side[j]) j++;
-            const run = pts.slice(i, j + 1);
-            addBatch(ribbon(run, s > 0 ? w / 2 : -w / 2 - SIDEWALK_W, s > 0 ? w / 2 + SIDEWALK_W : -w / 2, 0.09, 1 / SW_TILE), swMat);
-            addBatch(ribbon(run, s > 0 ? w / 2 - cb : -w / 2 - cb, s > 0 ? w / 2 + cb : -w / 2 + cb, 0.1), M.curb);
-            i = j;
-          }
-        });
-        let t = 0.5;
-        for (let i = 0; i + 1 < pts.length; i++) {
-          const a = pts[i], b = pts[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-          if (keep[0][i] && keep[1][i]) {
-            const dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l;
-            for (; t + dash <= l; t += dash + gap) quadAlong(yel[0], yel[1], yel[2], a[0] + dx * (t + dash / 2), a[1] + dz * (t + dash / 2), dx, dz, dash, lw * 1.1, 0.07);
-          }
-          t = Math.max(0, t - l);
-        }
-      }
-    }
-    const jp = [[], [], []];
-    net.nodes.forEach((n, i) => {
-      if (n.edges.length < 3) return;
-      const e = net.edges[n.edges[0]];
-      quadAlong(jp[0], jp[1], jp[2], n.x, n.z, e.dx, e.dz, nodeW[i] + 0.6, nodeW[i] + 0.6, 0.06);
-    });
-    if (jp[0].length) {
-      const g = LK.geom(...jp);
-      const p = g.attributes.position, uv = g.attributes.uv;
-      for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) * uvs, p.getZ(i) * uvs);
-      addBatch(g, asphalt);
-    }
-    if (yel[0].length) addBatch(LK.geom(...yel), M.yellow, false);
-    if (wht[0].length) addBatch(LK.geom(...wht), M.whiteLine, false);
-    if (cross[0].length) {
-      const cw = new THREE.Mesh(LK.geom(...cross), new THREE.MeshStandardMaterial({
-        color: 0xd9d9d2, roughness: 0.85, map: K.wornPaintTex(), transparent: true, depthWrite: false,
-        polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
-      }));
-      cw.receiveShadow = true;
-      cw.matrixAutoUpdate = false; cw.updateMatrix();
-      scene.add(cw);
-    }
+    // (streets.js: pavements, kerbs, carriageways and paint, the same for every city)
+    // (the freeways stand on their piers: below, freeway.js)
+    streets = LK.layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, majorW: MAJOR_W, freeways: 'none' });
   }
   K.setCarNet(net);
   stats.netEdges = net.edges.length; stats.netMajor = net.edges.filter((e) => e.laneOff * 4 >= MAJOR_W).length;
@@ -836,14 +772,15 @@ export function buildSeattle(scene, world, opts, K) {
   const onLandmark = (x, z) => lmBoxes.some(([lx, lz, hw, hd]) => Math.abs(x - lx) < hw && Math.abs(z - lz) < hd)
     || noTree.some((poly) => pointInPoly(x, z, poly));
   for (const q of L.paths) for (const pts of clipVenue(q.points, 0)) addBatch(ribbon(pts, -Math.max(0.3, q.width / 2), Math.max(0.3, q.width / 2), 0.04), D.gravel);
-  const treeOK = (x, z, poly) => (!poly || pointInPoly(x, z, poly)) && !isWater(x, z) && !onRoad(x, z, 1.2) && !onLandmark(x, z);
+  const inBuilding = LK.lotIndex(L.buildings, 0.25); // (the survey's trees and the map's outlines do not agree everywhere: crowns came up through the roofs)
+  const treeOK = (x, z, poly) => (!poly || pointInPoly(x, z, poly)) && !isWater(x, z) && !onRoad(x, z, 1.2) && !onLandmark(x, z) && !inBuilding(x, z);
   let trees = 0;
   // The surveyed trees, in order until the cap: the park trees and conifers,
   // then the street trees thinned evenly.
   // Instanced (draws by template, not by tree); phone LOW keeps the park.
   // (phones with GLB trees: 2000, the survey's park and evergreen trees first; the VS walk view sat over the 2M budget)
   const TREE_CAP = L.trees ? (!glb ? 1400 : lite ? 2000 : 7500) : lite ? 260 : 900;
-  const tree = (x, z, s, kind) => { if (trees < TREE_CAP) { scene.add(makeParkTree(x, z, s * PS, kind)); trees++; } };
+  const tree = (x, z, s, kind) => { if (trees < TREE_CAP && !inWater(x, z) && !onQuay(x, z)) { scene.add(makeParkTree(x, z, s * PS, kind)); trees++; } };
   if (L.trees) {
     // (open lawns stay open: the International Fountain lawn, the Mural Amphitheatre, the ring box)
     const meadows = L.parks.filter((p) => OPEN_LAWN.test(p.name)).map((p) => p.polygon);
@@ -906,39 +843,32 @@ export function buildSeattle(scene, world, opts, K) {
     stats.treesDropped = why;
   }
   stats.trees = trees;
-  // The waterfront piers (parks with surface 'pier'): a concrete deck
-  // 0.8u over the water on a dark pile edge, under their sheds
-  const PIER_Y = 0.8, pierDecks = [], pierEdge = [[], [], []];
+  // The waterfront piers (parks with surface 'pier'; piers.js): decks over the water under their sheds, ending at the
+  // pavement of the shore road
   const pierPolys = L.parks.filter((p) => p.surface === 'pier').map((p) => p.polygon);
-  for (const p of L.parks) {
-    if (p.surface !== 'pier') continue;
-    pierDecks.push(polygonGeom(p.polygon, PIER_Y, 1 / SW_TILE));
-    const [pos, , idx] = pierEdge;
-    for (let i = 0; i < p.polygon.length; i++) {
-      const a = p.polygon[i], b = p.polygon[(i + 1) % p.polygon.length], i0 = pos.length / 3;
-      // (both faces, own vertices each: rings come in either winding)
-      for (let k = 0; k < 2; k++) pos.push(a[0], 0, a[1], b[0], 0, b[1], b[0], PIER_Y, b[1], a[0], PIER_Y, a[1]);
-      idx.push(i0, i0 + 1, i0 + 2, i0, i0 + 2, i0 + 3, i0 + 4, i0 + 6, i0 + 5, i0 + 4, i0 + 7, i0 + 6);
-    }
-  }
-  if (pierDecks.length) {
+  const piers = pierDecks({ parks: L.parks, roads: roads.filter((r) => !r.expressway), sw: SIDEWALK_W, tile: 1 / SW_TILE });
+  if (piers) {
     // (seattle-design's timber deck)
     const deckMat = seattleGround(new THREE.MeshStandardMaterial({ roughness: 1 }), 'pier');
     deckMat.userData.shared = true;
-    addBatch(mergeGeometries(pierDecks, false), deckMat);
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(pierEdge[0], 3));
-    g.setIndex(pierEdge[2]);
-    g.computeVertexNormals();
-    addBatch(g, D.steelDark);
+    addBatch(piers.deck, deckMat);
+    addBatch(piers.wall, D.steelDark);
   }
+  // (the height a building of w x d stands at: on the boards if most of it is over a deck)
+  const deckUnder = (x, z, w, d, r = 0) => {
+    if (!piers) return undefined;
+    const c = Math.cos(r), sn = Math.sin(r); let n = 0;
+    for (let i = 0; i < 9; i++) { const u = (i % 3 - 1) * w * 0.4, v = (Math.floor(i / 3) - 1) * d * 0.4; if (piers.on(x + u * c + v * sn, z - u * sn + v * c)) n++; }
+    return n >= 5 ? PIER_Y : undefined;
+  };
+  const layers = LK.parkLayers(L.parks);
   for (const p of L.parks) {
     if (p.surface === 'pier') continue;
     const plaza = { parking: roadMat, gravel: D.gravel, paved: plazaMat }[p.surface] || plazaMat;
     const uv = p.kind === 'plaza' && p.surface === 'parking' ? 1 / ASPHALT_TILE : p.surface === 'paved' ? 1 / SW_TILE : 1 / 14;
     const base = p.kind === 'plaza' ? plaza : p.kind === 'lawn' ? lawnMat : grassMat;
-    const lay = !p.fill ? 0 : p.kind === 'plaza' ? 3 : 2;
-    addBatch(polygonGeom(p.polygon, 0.03, uv), lay ? LK.decal(base, lay) : base);
+    const lay = !p.fill ? (layers.get(p) || 0) * 2 : p.kind === 'plaza' ? 3 : 2;
+    addBatch(polygonGeom(p.polygon, 0.03 + lay * 0.0009, uv), lay ? LK.decal(base, lay) : base); // (a hair higher for each layer: at one height the paving of a plaza still broke through its lawn in bars)
     for (const q of p.paths) addBatch(ribbon(q.points, -q.width / 2, q.width / 2, 0.04), D.gravel);
     if (p.kind === 'plaza' || p.kind === 'beach' || L.trees) continue;
     let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
@@ -971,6 +901,8 @@ export function buildSeattle(scene, world, opts, K) {
     const spot = () => [(rnd() - 0.5) * 0.66, (rnd() - 0.5) * 0.66];
     return rnd() < 0.55 ? [{ url: MECH, fx: spot()[0], fz: spot()[1], ry: Math.round(rnd() * 4) * Math.PI / 2, s: S }] : null;
   };
+  const offRoad = cellOffRoad(L);
+  const inLandmark = cellTaken(L, (lm) => !_HEROES.some((h) => h.id === lm.id));
   const placeBlock = (o) => {
     const color = LK.facadeColor();
     const c = Math.abs(Math.cos(o.rotY || 0)), s = Math.abs(Math.sin(o.rotY || 0));
@@ -988,7 +920,7 @@ export function buildSeattle(scene, world, opts, K) {
       scene.add(b.group); buildings.push(b); grid.add(b);
       b.debrisTint = _stoneOf(own.file);
       orient(b, o.w, o.d, o.rotY);
-      K.queueGLB({ url: SEATTLE_BASE + own.file, h: o.h, building: b, maxW: aw, maxD: ad, rotY: o.rotY || 0, stretch: 1.6, lot: lotOf(o.w, o.d, o.rotY) });
+      K.queueGLB({ url: SEATTLE_BASE + own.file, h: o.h, building: b, maxW: aw, maxD: ad, rotY: o.rotY || 0, stretch: 1.6, lot: lotOf(o.w, o.d, o.rotY), y0: deckUnder(o.x, o.z, o.w, o.d, o.rotY) });
       return;
     }
     const rnd = _seeded(o.id + ':' + Math.round(o.x) + ':' + Math.round(o.z));
@@ -1009,7 +941,8 @@ export function buildSeattle(scene, world, opts, K) {
         for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
           if (nx >= 3 && nz >= 3 && i > 0 && i < nx - 1 && j > 0 && j < nz - 1) continue;
           const u = (i + 0.5) * cw - o.w / 2, v = (j + 0.5) * cd - o.d / 2;
-          placeBlock({ ...o, cell: true, x: o.x + ax[0] * u + az[0] * v, z: o.z + ax[1] * u + az[1] * v, w: cw, d: cd, h: o.h * (0.9 + rnd() * 0.2) });
+          const part = { ...o, cell: true, x: o.x + ax[0] * u + az[0] * v, z: o.z + ax[1] * u + az[1] * v, w: cw, d: cd, h: o.h * (0.9 + rnd() * 0.2) };
+          if (o.podiumOf || !inLandmark(part)) { const p = offRoad(part); if (p) placeBlock(p); }
         }
         return;
       }
@@ -1033,9 +966,9 @@ export function buildSeattle(scene, world, opts, K) {
     // (read at the collapse: a fill row may have placed another kit piece than the pick)
     Object.defineProperty(b, 'debrisTint', { get() { return _stoneOf(this.glbUrl || pick); } });
     orient(b, o.w, o.d, o.rotY);
-    K.queueGLB({ url: pick, h: o.h, building: b, maxW: aw, maxD: ad, rotY: o.rotY || 0, pool: _sizedDefs(o.h, o.style).map((g) => g.url), stretch: 1.3, fill, lot: lotOf(o.w, o.d, o.rotY), roof: roofFor(o, rnd) });
+    K.queueGLB({ url: pick, h: o.h, building: b, maxW: aw, maxD: ad, rotY: o.rotY || 0, pool: _sizedDefs(o.h, o.style).map((g) => g.url), stretch: 1.3, fill, lot: lotOf(o.w, o.d, o.rotY), y0: deckUnder(o.x, o.z, o.w, o.d, o.rotY), roof: roofFor(o, rnd) });
   };
-  for (const o of L.buildings) if (!(lite && o.phoneSkip)) placeBlock(o);
+  for (const o of L.buildings) if (!(lite && o.phoneSkip) && !(/^fill_/.test(o.id) && inRingBox(o.x, o.z, 12, 12))) placeBlock(o); // (what tools/infill_layout.mjs put on bare ground gives way to the Title Match's ring)
 
   // ---- landmarks ----
   for (const lm of LMS) {
@@ -1072,7 +1005,7 @@ export function buildSeattle(scene, world, opts, K) {
         grid.add(b);
       }
       // (a model whose z0 is the waterline sets waterline: true: it sits at the water surface, not lifted to its keel)
-      const y0 = def.waterline ? 0.2 : def.y0 != null ? def.y0 * S : undefined;
+      const y0 = def.waterline ? 0.2 : def.y0 != null ? def.y0 * S : deckUnder(lm.x, lm.z, lm.w, lm.d, lm.rotY);
       if (def.clone) {
         // Own scene graph so its node can turn (the Great Wheel's 'wheel_rotor', about
         // its local spinAxis through the hub: 'x' by default), as Chicago's Navy Pier wheel
@@ -1098,8 +1031,11 @@ export function buildSeattle(scene, world, opts, K) {
         b.farSlot = { u: (def.far[0] + 0.5) / SEATTLE_HEROES_FAR.cols, v0: def.far[1] / SEATTLE_HEROES_FAR.bands, vs: 1 / SEATTLE_HEROES_FAR.bands };
         K.setFarAtlas(SEATTLE_BASE + SEATTLE_HEROES_FAR.file);
       }
+      // (a model turned a quarter to face its street has its length along the lot's width: fitted the wrong way round, a pier's
+      //  shed as long as a block came out as a hut in the middle of its deck)
+      const across = Math.abs(Math.sin(rotY - (lm.rotY || 0))) > 0.7;
       if (def.exact) K.queueGLB({ url, h: def.trueHeightM * S, building: b, maxW: 0, maxD: 0, rotY, landmark: true, atOrigin: !!def.atOrigin, y0 });
-      else if (def.fit === 'footprint') K.queueGLB({ url, h: lm.h * (def.maxH || 1.6), building: b, maxW: aw, maxD: ad, rotY, landmark: true, stretch: def.stretch || 1.3, lot: lotOf(lm.w, lm.d, lm.rotY) });
+      else if (def.fit === 'footprint') K.queueGLB({ url, h: lm.h * (def.maxH || 1.6), building: b, maxW: aw, maxD: ad, rotY, landmark: true, stretch: def.stretch || 1.3, lot: across ? lotOf(lm.d, lm.w, lm.rotY) : lotOf(lm.w, lm.d, lm.rotY), y0 });
       else K.queueGLB({ url, h, building: b, maxW: 0, maxD: 0, rotY, landmark: true, y0 });
       continue;
     }
@@ -1302,6 +1238,21 @@ export function buildSeattle(scene, world, opts, K) {
     });
   }
 
+  // ---- the freeways on their piers: I-5 down the east side, SR 99 and its ramps, Aurora Avenue ----
+  let freeway = null;
+  {
+    freeway = raiseFreeways({ K, scene, world, buildings, grid, animators, ways: roads.filter((r) => r.expressway).map((r) => ({ points: r.points, width: r.width, layer: r.layer })), streets: roads.filter((r) => !r.expressway), H: 13 * S, isWater, splash: waterSplash, bounds: B, lite,
+      wetFar: (x, z) => isWater(x, z) || farWater.some((p) => pointInPoly(x, z, p.polygon)), mats: { concrete: M.concrete, asphalt: roadMat, white: M.whiteLine, yellow: M.yellow } });
+    // (the ground under them is asphalt: yards and car parks)
+    for (const D of freeway.decks) {
+      let run = [];
+      const lay = () => { if (run.length > 1) addBatch(ribbon(run, -D.hw, D.hw, 0.036), roadMat); run = []; };
+      D.P.forEach((p, i) => { if (D.h[i] > 0.12 && inPlayBox(p[0], p[1]) && !isWater(p[0], p[1])) run.push(p); else lay(); });
+      lay();
+    }
+    stats.freeways = freeway.stats;
+  }
+
   // ---- Elliott Bay: the Washington State ferries out of Colman Dock, a container ship, Harbor Island's cranes ----
   // (seattle_detail.json ferries: [{ name, dock: { x, z, rot }, route: [[x, z], ...] }]: each ferry
   // waits in its slip, crosses out along its route past the bounds and back.
@@ -1486,7 +1437,7 @@ export function buildSeattle(scene, world, opts, K) {
   // ---- street dressing: lamps, signals, shelters, corner furniture, the park ----
   {
     // Seattle props at true size (manifest heightM x 0.2), Chicago's at their kit height
-    const propH = (name, chi) => { const d = SEATTLE_PROP_GLBS.find((p) => p.name === name); return d && d.heightM ? d.heightM * S : chi; };
+    const propH = (name, chi) => { const d = SEATTLE_PROP_GLBS.find((p) => p.name === name); return d && d.heightM ? d.heightM * furnitureUPM(d.heightM) : chi; };
     for (const n of ['chi_streetlamp', 'chi_bus_shelter']) {
       K.propScene(n)?.traverse((o) => { if (o.isMesh && o.material.emissiveMap) o.material.emissiveIntensity = 0.08; });
     }
@@ -1498,8 +1449,8 @@ export function buildSeattle(scene, world, opts, K) {
     const own = lampName === 'seattle_streetlamp';
     const lampEvery = own ? (lite ? 20 : 8) : lite ? 40 : 24;
     const putLamp = (x, z, ry) => {
-      if (isWater(x, z) || onRing(x, z) || inRingBox(x, z)) return;
-      const lamp = hasLamp ? K.cloneProp(lampName, propH(lampName, 5.6 * PS)) : LK.makeLamp();
+      if (inWater(x, z) || onRing(x, z) || inRingBox(x, z) || streets.on(x, z)) return; // (a lamp of one street stood in the lanes of the next)
+      const lamp = hasLamp ? K.cloneProp(lampName, propH(lampName, 2)) : LK.makeLamp();
       if (!hasLamp) lamp.scale.setScalar(PS);
       lamp.position.set(x, 0, z);
       lamp.rotation.y = ry;
@@ -1538,18 +1489,16 @@ export function buildSeattle(scene, world, opts, K) {
       const cap = lite ? 30 : 180;
       for (const node of net.nodes) {
         if (node.edges.length < 4 || placed.length >= cap) continue;
-        const ni = net.nodes.indexOf(node);
         const e = net.edges[node.edges[0]];
         const w = e.laneOff * 4;
         if (w < MAJOR_W || placed.some(([x, z]) => Math.abs(x - node.x) < (lite ? 30 : 16) && Math.abs(z - node.z) < (lite ? 30 : 16))) continue;
-        const ux = e.a === ni ? e.dx : -e.dx, uz = e.a === ni ? e.dz : -e.dz;
-        const back = w / 2 + SIDEWALK_W * 1.2, side = w / 2 + 0.35;
-        const x = node.x + ux * back - uz * side, z = node.z + uz * back + ux * side;
-        if (onRing(x, z)) continue;
+        const mast = streets.signal(net, node); // (on a corner that is a corner: at a slant the first one was often out in the lanes)
+        if (!mast || isWater(mast[0], mast[1]) || onRing(mast[0], mast[1])) continue;
+        const [x, z, turn] = mast;
         placed.push([node.x, node.z]);
-        const sig = K.cloneProp(sigName, propH(sigName, 6.4 * PS));
+        const sig = K.cloneProp(sigName, propH(sigName, 1.6));
         sig.position.set(x, 0, z);
-        sig.rotation.y = Math.atan2(ux, uz);
+        sig.rotation.y = turn;
         sig.matrixAutoUpdate = false; sig.updateMatrix();
         sig.userData.instance = true;
         scene.add(sig);
@@ -1564,8 +1513,8 @@ export function buildSeattle(scene, world, opts, K) {
       const w = e.laneOff * 4, t = e.len * (0.2 + Math.random() * 0.6), s = Math.random() < 0.5 ? 1 : -1;
       const off = s * (w / 2 + 0.3);
       const x = net.nodes[e.a].x + e.dx * t - e.dz * off, z = net.nodes[e.a].z + e.dz * t + e.dx * off;
-      if (isWater(x, z) || onRing(x, z)) continue;
-      const p = K.hasProp(shelterName) ? K.cloneProp(shelterName, propH(shelterName, 2.6 * PS)) : LK.makeShelter();
+      if (isWater(x, z) || onRing(x, z) || streets.on(x, z)) continue;
+      const p = K.hasProp(shelterName) ? K.cloneProp(shelterName, propH(shelterName, 0.9)) : LK.makeShelter();
       if (!K.hasProp(shelterName)) p.scale.setScalar(PS);
       p.position.set(x, 0, z);
       p.rotation.y = Math.atan2(e.dx, e.dz) + (s > 0 ? -Math.PI / 2 : Math.PI / 2);
@@ -1576,7 +1525,7 @@ export function buildSeattle(scene, world, opts, K) {
     // One prop at true size, instanced (seeded so a run looks the same each time)
     const rng = _seeded('seattle-dressing');
     const put = (name, x, z, ry) => {
-      if (!K.hasProp(name) || isWater(x, z) || onRing(x, z) || inRingBox(x, z)) return false;
+      if (!K.hasProp(name) || inWater(x, z) || onQuay(x, z) || onRing(x, z) || inRingBox(x, z) || streets.on(x, z)) return false; // (nor out in some other street's lanes)
       const p = K.cloneProp(name, propH(name, 1));
       p.position.set(x, 0, z); p.rotation.y = ry;
       p.matrixAutoUpdate = false; p.updateMatrix();
@@ -1601,55 +1550,10 @@ export function buildSeattle(scene, world, opts, K) {
       const x0 = net.nodes[e.a].x + e.dx * t, z0 = net.nodes[e.a].z + e.dz * t;
       put('seattle_coffee_cart', x0 - e.dz * sd * (w / 2 + 0.5), z0 + e.dx * sd * (w / 2 + 0.5), Math.atan2(e.dx, e.dz) + (sd > 0 ? -Math.PI / 2 : Math.PI / 2));
     }
-    // Parked cars (the level's traffic templates, instanced): kerbside on the side streets and the
-    // avenues' parking lanes, one every ~6u with gaps, and rows in the surface lots (layout parks
-    // kind plaza / surface parking). Phones: a few, nearer the cap of the draw budget
+    // Parked cars along the kerbs and in the surface lots (parkedCars.js)
     {
-      const capKerb = lite ? 60 : 1300, capLot = lite ? 30 : 700;
-      let kerb = 0, lot = 0;
-      const park = (x, z, yaw) => {
-        if (isWater(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z)) return false;
-        const car = K.makeParkedCar(x, z, yaw);
-        if (!car) return false;
-        scene.add(car);
-        return true;
-      };
-      const kerbRun = (pts, w, chance) => {
-        let acc = 4;
-        for (let i = 0; i + 1 < pts.length && kerb < capKerb; i++) {
-          const [ax, az] = pts[i], [bx, bz] = pts[i + 1], l = Math.hypot(bx - ax, bz - az);
-          if (l < 0.01) continue;
-          const dx = (bx - ax) / l, dz = (bz - az) / l;
-          for (; acc < l - 4 && kerb < capKerb; acc += 6.2) {
-            for (const sd of [-1, 1]) {
-              if (rng() > chance) continue;
-              const off = sd * (w / 2 - 0.55);
-              if (park(ax + dx * acc - dz * off, az + dz * acc + dx * off, Math.atan2(dx, dz) + (rng() < 0.5 ? 0 : Math.PI))) kerb++;
-            }
-          }
-          acc -= l;
-        }
-      };
-      // (the avenues first, so the cap never runs out before the downtown core is dressed; then the side streets)
-      for (const e of net.edges) {
-        const w = e.laneOff * 4, A = net.nodes[e.a], Bn = net.nodes[e.b];
-        if (w < MAJOR_W || e.len < 14) continue;
-        kerbRun([[A.x + e.dx * 4, A.z + e.dz * 4], [Bn.x - e.dx * 4, Bn.z - e.dz * 4]], w, lite ? 0.06 : 0.4);
-      }
-      for (const r of roads) if (r.kind === 'minor') kerbRun(r.points, r.width, lite ? 0.12 : 0.45);
-      for (const p of L.parks) {
-        if (p.surface !== 'parking' || lot >= capLot) continue;
-        let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
-        for (const [x, z] of p.polygon) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
-        const along = x1 - x0 >= z1 - z0; // rows along the lot's long side
-        for (let v = (along ? z0 : x0) + 2.5; v < (along ? z1 : x1) - 2.5 && lot < capLot; v += 6) {
-          for (let u = (along ? x0 : z0) + 1.2; u < (along ? x1 : z1) - 1.2 && lot < capLot; u += 2.3) {
-            const x = along ? u : v, z = along ? v : u;
-            if (!pointInPoly(x, z, p.polygon) || rng() < (lite ? 0.7 : 0.3)) continue;
-            if (park(x, z, (along ? 0 : Math.PI / 2) + (rng() < 0.5 ? 0 : Math.PI))) lot++;
-          }
-        }
-      }
+      const { kerb, lot } = parkCars({ K, scene, rng, net, roads, lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, lite, majorW: MAJOR_W,
+        blocked: (x, z) => isWater(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) });
       stats.parkedKerb = kerb; stats.parkedLots = lot;
       Object.assign(stats, count);
     }
@@ -1717,14 +1621,18 @@ export function buildSeattle(scene, world, opts, K) {
     const onGround = (x, z) => x > RX0 && x < RX1 && z > RZ0 && z < RZ1;
     // (phone LOW keeps the towers and the nearer low fabric)
     let k = 0;
-    for (const [x, z, w, d, h, rot, cls] of L.surround.boxes) {
+    // (and plain buildings on the blocks by the edge that the data leaves empty: outskirts.js)
+    const farWet = (x, z) => isWater(x, z) || farWater.some((p) => pointInPoly(x, z, p.polygon) && !p.holes.some((h) => pointInPoly(x, z, h)));
+    const extra = outskirtBlocks(L.surround.boxes, { B, reach: lite ? 90 : 190, A: AX, C: CX, BU, BV, ST, wet: farWet });
+    for (const [x, z, w, d, h, rot, cls] of [...L.surround.boxes, ...extra]) {
       k++;
-      if (!onGround(x, z) || inPlay(x, z, 1)) continue;
+      if (!onGround(x, z) || inPlay(x, z, 1) || freeway.crosses(x, z, w, d, rot || 0, h)) continue;
       const dEdge = Math.max(B.minX - x, x - B.maxX, B.minZ - z, z - B.maxZ, 0);
       if (lite && cls !== 1 && dEdge > 200 && rnd(k * 1.7) < 0.5) continue;
       const tint = cls === 1 ? pick(h > 30 ? GLASSY : rnd(k * 2.3) < 0.5 ? STONE : GLASSY, k) : cls === 2 ? pick(WOOD, k) : pick(rnd(k * 6.7) < 0.4 ? BRICK : rnd(k * 3.1) < 0.5 ? STONE : WOOD, k * 3);
       addBox(x, z, w, h, d, rot || 0, tint, ROOFS[k % 3], seattleHillHeight(x, z, B)); // (on seattle-design's hills)
     }
+    outskirtTrees([...L.surround.boxes, ...extra], { B, reach: lite ? 45 : 80, A: AX, C: CX, BU, BV, ST, wet: (x, z) => freeway.crosses(x, z, 1.5, 1.5, 0, 9) || isWater(x, z) || farWater.some((p) => pointInPoly(x, z, p.polygon)), y0: (x, z) => seattleHillHeight(x, z, B), green: [0x5b7a48, 0x34552f, 0x202c1f].map((h) => new THREE.Color(h)), into: { pos, uv, col, idx } });
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
@@ -1760,103 +1668,21 @@ export function buildSeattle(scene, world, opts, K) {
   }
 
   // ---- the horizon: Mount Rainier to the south-south-east, the Olympics across the Sound, the Cascades ----
-  // Silhouettes with the haze baked into their vertex colours (unlit, no fog),
-  // riding with the camera at R0, inside the 1500u sky dome that also rides
-  // with it (their true distance is far past the camera's far plane): each
-  // range at about 1.6x its true angular height (heights below are at 1750u,
-  // scaled to R0), so Rainier reads over the stadiums the way it does in photos.
-  {
-    const R0 = 1400, HK = R0 / 1750, pos = [], col = [], idx = [];
-    const haze = new THREE.Color(SEATTLE_LOOK.statics.bg), cA = new THREE.Color(), cB = new THREE.Color(), cR = new THREE.Color();
-    const rock = new THREE.Color(0x5e6a78), forest = new THREE.Color(0x46584c), snow = new THREE.Color(0xf4f6fa);
-    const rnd = _seeded('seattle-horizon');
-    // range: bearing from north (deg, clockwise) start / end, peaks [bearing, height u, half width deg], snowline (0..1 of the peak), haze 0..1,
-    // base height, ridge noise, the flanks' curve (higher: a volcano's concave slopes)
-    const range = (b0, b1, peaks, snowK, hz, base, noise, flank = 1.3) => {
-      const N = Math.max(8, Math.round((b1 - b0) * 3)), i0 = pos.length / 3;
-      for (let i = 0; i <= N; i++) {
-        const b = b0 + (b1 - b0) * i / N, a = b * Math.PI / 180, x = Math.sin(a) * R0, z = -Math.cos(a) * R0;
-        let y = base;
-        for (const [pb, ph, pw] of peaks) { const t = Math.abs(b - pb) / pw; if (t < 1) y = Math.max(y, ph * (1 - t) ** flank); }
-        y += (rnd() - 0.5) * noise * (y / Math.max(1, base * 3));
-        y *= HK;
-        // three rows: the foot (forest in the haze), the snowline (rock), the ridge (snow above the
-        // snowline, else rock): snow only on the peaks, not a pale curtain down the face
-        const top = Math.max(...peaks.map((p) => p[1])) * HK, sl = Math.min(y, top * snowK);
-        cB.copy(forest).lerp(haze, Math.min(1, hz + 0.25));
-        cR.copy(rock).lerp(haze, hz);
-        cA.copy(y > sl + 0.5 ? snow : rock).lerp(haze, hz);
-        pos.push(x, -12, z, x, sl, z, x, y, z);
-        col.push(cB.r, cB.g, cB.b, cR.r, cR.g, cR.b, cA.r, cA.g, cA.b);
-        if (i) { const j = i0 + i * 3; idx.push(j - 3, j - 2, j, j - 2, j + 1, j, j - 2, j - 1, j + 1, j - 1, j + 2, j + 1); }
-      }
-    };
-    range(128, 174, [[150, 140, 13], [147.5, 118, 5], [152.5, 122, 5]], 0.38, 0.42, 6, 2, 1.9); // Rainier (4,392 m, ~88 km): a broad snow cone
-    range(242, 330, [[256, 60, 6], [268, 82, 7], [279, 96, 5], [288, 74, 6], [300, 88, 6], [312, 70, 7], [322, 58, 6]], 0.62, 0.5, 18, 10); // the Olympics (~2,400 m, 60-90 km)
-    range(20, 118, [[38, 42, 6], [56, 50, 7], [74, 46, 6], [92, 54, 8], [108, 40, 6]], 0.7, 0.58, 12, 6); // the Cascades (~1,800 m, 80 km)
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-    geo.setIndex(idx);
-    const hz = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, fog: false, side: THREE.DoubleSide }));
-    hz.frustumCulled = false; hz.renderOrder = -1;
-    hz.matrixAutoUpdate = false;
-    hz.name = 'seattle_horizon';
-    // (three computes the model-view matrix after onBeforeRender: centred on the camera every draw)
-    hz.onBeforeRender = (r, sc0, cam) => { hz.matrixWorld.makeTranslation(cam.matrixWorld.elements[12], 0, cam.matrixWorld.elements[14]); };
-    scene.add(hz);
-  }
+  // (horizon.js; each at about 1.6x its true angular height)
+  scene.add(horizonMesh('seattle_horizon', [
+    // Rainier (4,392 m, ~88 km): a broad snow cone, Little Tahoma on its left flank, the foothills round it
+    { from: 124, to: 178, base: 9, rough: 0.28, clear: 0.56, ends: 12, snow: 50, cone: { at: 150, h: 112, half: 13.5, flat: 0.1 }, peaks: [[136, 20, 9], [145.4, 60, 1.6], [165, 22, 10]] },
+    // the Olympics (~2,400 m, 60-90 km)
+    { from: 236, to: 336, base: 34, rough: 0.5, clear: 0.46, ends: 14, snow: 58, peaks: [[256, 50, 9], [268, 64, 9], [279, 74, 8], [289, 62, 8], [300, 68, 9], [312, 54, 10], [323, 44, 9]] },
+    // the Cascades (~1,800 m, 80 km)
+    { from: 12, to: 124, base: 24, rough: 0.46, clear: 0.36, ends: 14, snow: 42, peaks: [[38, 36, 9], [56, 42, 10], [74, 38, 9], [92, 44, 11], [108, 34, 9]] },
+  ], { rock: 0x5e6a78, forest: 0x3f5146, az: SEATTLE_LOOK.az }));
 
-  // ---- outer ground: the street grid, pavement and street trees under the surround ----
-  {
-    // one tile: 2 blocks across by 4 along, mapped on downtown's grid
-    const TV = BV * 2, TU = BU * 4, TS = 512, pv = TS / TV, pu = TS / TU;
-    const cv = document.createElement('canvas'); cv.width = cv.height = TS;
-    const g2 = cv.getContext('2d');
-    g2.fillStyle = '#5e5d5a'; g2.fillRect(0, 0, TS, TS); // asphalt
-    for (let i = 0; i < 2; i++) for (let j = 0; j < 4; j++) {
-      const x0 = (i * BV + ST * 0.5) * pv, y0 = (j * BU + ST * 0.5) * pu, w = (BV - ST) * pv, h = (BU - ST) * pu;
-      g2.fillStyle = '#b4afa6'; g2.fillRect(x0, y0, w, h);                         // sidewalk
-      g2.fillStyle = '#8f8a82'; g2.fillRect(x0 + 1.0 * pv, y0 + 1.0 * pu, w - 2 * pv, h - 2 * pu); // the block
-      g2.fillStyle = '#4c6a44';                                                      // street trees on the kerbs
-      for (let t = 0; t < w; t += 3 * pv) for (const ty of [y0 + 0.5 * pu, y0 + h - 0.5 * pu]) {
-        if (Math.random() < 0.5) { g2.beginPath(); g2.arc(x0 + t, ty, 0.8 * pv, 0, Math.PI * 2); g2.fill(); }
-      }
-    }
-    const tex = new THREE.CanvasTexture(cv);
-    tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 8;
-    const rects = [[RX0, B.minX, RZ0, RZ1], [B.maxX, RX1, RZ0, RZ1], [B.minX, B.maxX, RZ0, B.minZ], [B.minX, B.maxX, B.maxZ, RZ1]];
-    const pos = [], uv = [], idx = [];
-    for (const [x0, x1, z0, z1] of rects) {
-      if (x1 <= x0 || z1 <= z0) continue;
-      const i0 = pos.length / 3;
-      for (const [x, z] of [[x0, z0], [x0, z1], [x1, z1], [x1, z0]]) { pos.push(x, 0.03, z); uv.push(toV(x, z) / TV, -toU(x, z) / TU); }
-      idx.push(i0, i0 + 1, i0 + 2, i0, i0 + 2, i0 + 3);
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-    geo.setIndex(idx);
-    geo.computeBoundingSphere();
-    const outer = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, fog: true }));
-    outer.userData.outerGround = true;
-    outer.matrixAutoUpdate = false; outer.updateMatrix();
-    scene.add(outer);
-  }
+  // ---- outer ground: the street grid under the surround (horizon.js) ----
+  scene.add(outerGround({ rects: [[RX0, B.minX, RZ0, RZ1], [B.maxX, RX1, RZ0, RZ1], [B.minX, B.maxX, RZ0, B.minZ], [B.minX, B.maxX, B.maxZ, RZ1]], toU, toV, BU, BV, ST, lawn: '#4f6b3c' }));
 
   // ---- play-area barrier ----
-  let barrier = null;
-  {
-    const mat = new THREE.MeshBasicMaterial({ color: 0x66ddff, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false });
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(Math.SQRT1_2, Math.SQRT1_2, 22, 4, 1, true), mat);
-    mesh.rotation.y = Math.PI / 4;
-    const holder = new THREE.Group();
-    holder.add(mesh);
-    holder.scale.set(B.maxX - B.minX + 16, 1, B.maxZ - B.minZ + 16);
-    holder.position.set(cxB, 11, czB);
-    scene.add(holder);
-    barrier = { mesh: holder, mat };
-  }
+  const barrier = LK.playLimit(scene, B);
 
   animators.push(K.makePigeonFlock(scene));
   instance();

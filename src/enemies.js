@@ -1,9 +1,12 @@
 import * as THREE from 'three';
-import { initMilitaryMotion, observeTarget, moveMilitary, turnToward, damageMilitary } from './militaryMotion.js';
+import { initMilitaryMotion, observeTarget, moveMilitary, turnToward, damageMilitary, flightFloor } from './militaryMotion.js';
+import { heapTopAt } from './rubbleHeap.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as skinnedClone } from 'three/addons/utils/SkeletonUtils.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { cachedFetch, normalizeGLTFMaterials, disposeInstance, withParseSlot, reportLoadError, isCodeBug, assetURL } from './assetCache.js';
+import { Rig, weld } from './armyRig.js';
+import { ARMY_K } from './scale.js';
+import { cachedFetch, normalizeGLTFMaterials, disposeInstance, withParseSlot, reportLoadError, assetURL } from './assetCache.js';
 
 // Module-level scratch vectors reused by every AI tick to avoid GC churn.
 const _aiVA = new THREE.Vector3();
@@ -18,12 +21,30 @@ const MIXER_CULL_DIST_SQ = 200 * 200;
 // --------------- GLB enemy templates ---------------
 const _glbLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); // GLBs are meshopt-compressed (tools/optimize_assets.mjs)
 const _templates = {
-  tank: null, tankAnims: [], helicopter: null, artillery: null,
-  soldier: null, soldierAnims: {},
-  mech: null, mechAnims: {},
-  jet: null,
+  soldier: null, mech: null, dreadnought: null, // (and one for each vehicle in ARMY)
   bossLivery: null, // { map, glow }: the boss mech's own paint (see BossMech)
 };
+// What the army drives and flies (assets/military, built by tools/army_kit: metres, nose to +Z, on its own ground).
+// scale: units a metre. glow: how brightly its lights shine. rig: what its parts do (armyRig.js)
+const ARMY = {
+  tank:            { scale: 1,    glow: 1.6, rig: { track: 1.5, pitch: .19, kick: .75 } },
+  juggernaut:      { scale: 1.1,  glow: 2.4, rig: { track: 3.2, pitch: .34, kick: 1, turret: 1.15 } },
+  howitzer:        { scale: 1.12, glow: 1.6, rig: { track: 1.6, pitch: .21, kick: 1.2, turret: 1.1, lob: .8, rest: .1 } },
+  shock_truck:     { scale: 1.15, glow: 2.8, rig: { pitch: .36 } },
+  gunship:         { scale: .86,  glow: 1.6, rig: { turret: 3 } },
+  missile_carrier: { scale: .72,  glow: 2.4, rig: { turret: 2.4 } },
+  drone:           { scale: 1,    glow: 3.2, rig: {} },
+  fighter:         { scale: .6,   glow: 2.2, rig: {} },
+};
+/** Put a unit's model on it, with the rig that moves its parts (actor._rig). false: not loaded (it stands in as boxes). */
+export function fitModel(actor, root, key) {
+  const tpl = _templates[key], spec = ARMY[key];
+  if (!tpl) return false;
+  const m = skinnedClone(tpl.scene);
+  m.scale.setScalar(spec.scale); root.add(m);
+  actor._glbModel = m; actor._rig = new Rig(m, spec.rig);
+  return true;
+}
 
 // Enemy meshes used to set frustumCulled = false (skinned parts vanished
 // when animated outside their bind-pose bounds), so every enemy was drawn
@@ -96,7 +117,7 @@ const SOLDIER_FILE = './assets/enemies/soldier/soldier.glb';
 const SOLDIER_ANIMS = {
   run:          'Running.glb',
   walk:         'Walking.glb',
-  rifleCharge:  'Rifle_Charge.glb',
+  stand:        'Stand_Aim.glb',
   runAndShoot:  'Run_and_Shoot.glb',
 };
 
@@ -123,7 +144,14 @@ async function _loadBipedSet(file, animFiles, label, onProgress, startIdx, total
   try {
     const gltf = await _cachedGLB(file);
     scene = gltf.scene;
-    scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    // (seen from both sides, the soldier's webbing being open, and the plain kind of material: their files say the physical
+    // one, for nothing it does. So soldiers, mechs and vehicles share a shader)
+    scene.traverse((o) => {
+      if (!o.isMesh) return;
+      o.castShadow = true; o.receiveShadow = true;
+      if (o.material.isMeshPhysicalMaterial) o.material = new THREE.MeshStandardMaterial().copy(o.material);
+      o.material.side = THREE.DoubleSide;
+    });
     trimClips(scene, gltf.animations);
     hideBones(scene);
     _padSkinnedBounds(scene, gltf.animations);
@@ -146,54 +174,23 @@ async function _loadBipedSet(file, animFiles, label, onProgress, startIdx, total
  * @param {Function} [onProgress] - (loaded, total, label) callback
  */
 export async function loadEnemyTemplates(onProgress) {
-  // Static models (tank, heli, artillery, jet)
-  const staticFiles = [
-    { key: 'tank',       url: './assets/military/tank_type10.glb', fallback: './assets/enemies/tank.glb' },
-    { key: 'tank_a1',    url: './assets/enemies/tank_anim_1.glb' },
-    { key: 'tank_a2',    url: './assets/enemies/tank_anim_2.glb' },
-    { key: 'tank_a3',    url: './assets/enemies/tank_anim_3.glb' },
-    // v2 military GLBs (front faces +Z, bottom-centre origin, real-world metres);
-    // the old models stay as fallbacks if a v2 file fails to load.
-    { key: 'helicopter', url: './assets/military/attack_helicopter.glb', fallback: './assets/enemies/helicopter.glb' },
-    { key: 'artillery',  url: './assets/military/artillery_spg.glb', fallback: './assets/enemies/tank.glb' },
-    { key: 'jet',        url: './assets/enemies/jet.glb' },
-    // the Havoc finale's boss (rigid: front faces +Z, bottom-centre origin)
-    { key: 'dreadnought', url: './assets/military/dreadnought.glb' },
-  ];
+  // The vehicles, and the Havoc finale's boss (rigid: front faces +Z, bottom-centre origin)
+  const staticFiles = [...Object.keys(ARMY), 'dreadnought'].map((key) => ({ key, url: `./assets/military/${key}.glb` }));
   const soldierAnimCount = Object.keys(SOLDIER_ANIMS).length;
   const mechAnimCount = Object.keys(MECH_ANIMS).length;
   const total = staticFiles.length + soldierAnimCount + mechAnimCount;
   let loaded = 0;
 
-  // Load static models
-  for (const { key, url, fallback } of staticFiles) {
+  for (const { key, url } of staticFiles) {
     try {
-      let gltf, v2 = !!fallback;
-      try {
-        gltf = await _cachedGLB(url);
-      } catch (e) {
-        if (!fallback || isCodeBug(e)) throw e;
-        reportLoadError('EnemyGLB', url, e); // recorded, then the old model stands in
-        console.warn(`[EnemyGLB] ${key}: using fallback ${fallback}`);
-        gltf = await _cachedGLB(fallback);
-        v2 = false;
-      }
-      const s = gltf.scene;
-      s.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-      _padSkinnedBounds(s, gltf.animations);
-      if (key === 'tank') {
-        _templates.tank = { scene: s, animations: gltf.animations, v2 };
-      } else if (key.startsWith('tank_a')) {
-        _templates.tankAnims.push(gltf.animations);
-      } else if (key === 'helicopter') {
-        _templates.helicopter = { scene: s, animations: gltf.animations, v2 };
-      } else if (key === 'artillery') {
-        _templates.artillery = { scene: s, animations: gltf.animations, v2 };
-      } else if (key === 'jet') {
-        _templates.jet = { scene: s, animations: gltf.animations };
-      } else if (key === 'dreadnought') {
-        _templates.dreadnought = { scene: s, animations: gltf.animations };
-      }
+      const s = weld((await _cachedGLB(url)).scene), lit = new Set(); // (one mesh, its parts bones: armyRig.js)
+      s.traverse((o) => {
+        if (!o.isMesh) return;
+        o.castShadow = true; o.receiveShadow = true;
+        o.material.side = THREE.DoubleSide; // (as the soldiers and mechs are: one shader for them all)
+        if (o.material.emissiveMap && !lit.has(o.material)) { lit.add(o.material); o.material.emissiveIntensity = ARMY[key]?.glow ?? 1.6; }
+      });
+      _templates[key] = { scene: s };
     } catch (e) {
       reportLoadError('EnemyGLB', url, e);
     }
@@ -225,11 +222,6 @@ export async function loadEnemyTemplates(onProgress) {
       reportLoadError('EnemyGLB', BOSS_LIVERY, e);
     }
   }
-}
-
-function _cloneTemplate(tpl) {
-  if (!tpl) return null;
-  return tpl.scene.clone(true);
 }
 
 /** Clone a biped template and set up an AnimationMixer with all its clips.
@@ -267,9 +259,19 @@ function _cloneBiped(tpl) {
   return { root: clone, mixer, actions };
 }
 
+// What each clip covers in a second at its own speed, in units of the model's height as built (9, 2 and 16): the feet were
+// measured on the ground. A clip runs at the pace the unit moves at, so its feet do not slide.
+const strides = (tall, clips) => Object.freeze(Object.fromEntries(Object.entries(clips).map(([k, v]) => [k, v * tall])));
+const MECH_CLIPS = { walk: .88, quickWalk: .96, run: 2.72, runFast: 1.52 };
+const MECH_STRIDE = strides(9, MECH_CLIPS), BOSS_STRIDE = strides(16, MECH_CLIPS), SOLDIER_STRIDE = strides(2, { run: 2.07, runAndShoot: 1.18, walk: .73 });
 // A separate presentation pivot leaves skeleton clips and actor ground position intact.
-function setupMilitary(actor) {
+const AIM_Y = { tank: .9, artillery: 1, soldier: .45, mech: 3.6, heli: .01, jet: .01, boss: 9 };
+function setupMilitary(actor, key = '') {
   initMilitaryMotion(actor);
+  // Its size beside the city and everything else in the street (scale.js): the whole unit, its muzzle, flag and lights with it
+  actor._k = ARMY_K[key] || 1;
+  actor.aimY = AIM_Y[actor.type]; // (where a throw, a beam or the kaiju's eye takes it to be, over its own ground)
+  actor.root.scale.multiplyScalar(actor._k);
   const visual = new THREE.Group();
   while (actor.root.children.length) visual.add(actor.root.children[0]);
   actor.root.add(visual); actor._visual = visual;
@@ -298,7 +300,7 @@ function settleMixer(actor) {
 }
 // ---- Units out of sight ----
 // How far from its feet a unit's model (elites are 1.3x) and what is attached to it reach.
-const SLEEP_REACH = { soldier: 7, tank: 22, heli: 22, jet: 22, artillery: 26, mech: 26 };
+const SLEEP_REACH = { soldier: 4, tank: 14, heli: 15, jet: 18, artillery: 14, mech: 21 };
 const _updateMatrixWorld = THREE.Object3D.prototype.updateMatrixWorld, _stay = () => {};
 const _cullC = new THREE.Vector3(), _cullS = new THREE.Vector3();
 /** Put every unit that cannot be seen to sleep, nor its shadow: hidden, its ~30 nodes (a soldier's
@@ -337,20 +339,46 @@ function _sleep(actor, on) {
   actor.root.updateMatrixWorld = on ? _stay : _updateMatrixWorld;
   if (!on && actor.mixer) settleMixer(actor);
 }
+const _aim = { x: 0, y: 0, z: 0 };
 function animateMilitary(actor, dt, bank = 0, pitch = 0) {
-  const v = actor._visual, speed = actor._moveSpeed || 0;
+  const v = actor._visual, speed = actor._moveSpeed || 0, rig = actor._rig;
+  if (rig) {
+    _aim.x = actor._targetX || 0; _aim.y = actor._targetY || 0; _aim.z = actor._targetZ || 0;
+    rig.tick(dt, actor, _aim, (_aim.x - actor.root.position.x) ** 2 + (_aim.z - actor.root.position.z) ** 2 < 170 * 170 || actor.type === 'artillery');
+    bank += rig.lean; pitch += rig.sway;
+  }
   const gait = actor.type === 'soldier' ? 11 : 5;
+  const stride = actor._stride?.[actor._currentAnim]; // (what the clip in play covers in a second, at this unit's size)
   const moving = Math.min(1.5, speed / (actor.speed || 1));
   const a = 1 - Math.exp(-dt * 10);
   v.rotation.z += (bank + actor._hitTilt - v.rotation.z) * a;
   v.rotation.x += (pitch - actor._recoil * .055 - v.rotation.x) * a;
-  v.position.z = -actor._recoil * (actor.type === 'soldier' ? .12 : .45);
+  v.position.z = -actor._recoil * (actor.type === 'soldier' ? .12 : rig?.gun ? .2 : .45); // (its gun runs back too)
   v.position.y = (actor.type === 'soldier' || actor.type === 'mech') ? Math.sin(actor._tacticalTime * gait + actor._phase) * .045 * moving : 0;
   actor._driveAction?.setEffectiveTimeScale(moving * (actor.tactic === 'reverse' ? -1 : 1));
   const action = actor._actions?.[actor._currentAnim];
-  if (action && ['run', 'walk', 'quickWalk', 'runFast', 'runAndShoot'].includes(actor._currentAnim)) action.setEffectiveTimeScale(moving < .02 ? 0 : Math.max(.45, moving * (actor._currentAnim === 'walk' ? 1.2 : 1)) * (actor._reverse ? -1 : 1));
+  if (action && ['run', 'walk', 'quickWalk', 'runFast', 'runAndShoot'].includes(actor._currentAnim)) action.setEffectiveTimeScale(moving < .02 ? 0 : stride ? Math.max(.3, Math.min(2.4, speed / (stride * actor.root.scale.y))) * (actor._reverse ? -1 : 1) : Math.max(.45, moving) * (actor._reverse ? -1 : 1)); // (its feet stay where they are put down)
   if (actor._actions && actor._currentAnim === 'attack') action?.setEffectiveTimeScale(1);
   if (actor.mixer && (actor.root.position.x - actor._targetX) ** 2 + (actor.root.position.z - actor._targetZ) ** 2 < MIXER_CULL_DIST_SQ) tickMixer(actor, dt);
+}
+/** Dust from under it as it goes: tracks, wheels, a mech's feet. half: how wide it is, back: how far behind its middle. */
+function kickUpDust(actor, dt, world, half, back, size) {
+  if (actor._asleep || !world.spawnTrackDust || !(actor._moveSpeed > 2)) return;
+  if ((actor._dustT = (actor._dustT || 0) - dt) > 0) return;
+  const k = actor._k || 1; half *= k; back *= k; size *= .25 + .75 * k;
+  const p = actor.root.position, yaw = actor.root.rotation.y, s = Math.sin(yaw), c = Math.cos(yaw), side = (actor._dustSide = -(actor._dustSide || 1));
+  if ((p.x - actor._targetX) ** 2 + (p.z - actor._targetZ) ** 2 > 130 * 130) return;
+  actor._dustT = (.16 + 1 / (2 + actor._moveSpeed)) * (.4 + .6 * k);
+  const way = actor._vx * s + actor._vz * c < 0 ? -1 : 1;
+  world.spawnTrackDust(_aiVD.set(p.x - s * back * way + c * half * side, .15 + .35 * k, p.z - c * back * way - s * half * side), size);
+}
+/** A big gun going off: smoke out in front of it, and the dust it lifts from the street. */
+function gunBlast(actor, world, size) {
+  if (actor._asleep || !world.spawnTrackDust) return;
+  size *= .15 + .85 * (actor._k || 1);
+  const p = actor.root.position; // (_aiVB: the muzzle, _aiVC: the way it points, as muzzleShot leaves them)
+  for (const k of [1.2, 3]) world.spawnTrackDust(_aiVD.copy(_aiVB).addScaledVector(_aiVC, k * size), 2.2 * size, 0xb9b4ab);
+  if (_aiVB.y < 5) for (const s of [-1, 1]) world.spawnTrackDust(_aiVD.set((p.x + _aiVB.x) / 2 + _aiVC.z * s * 2.6 * size, .6, (p.z + _aiVB.z) / 2 - _aiVC.x * s * 2.6 * size), 2.8 * size);
 }
 // Muzzle velocities of world.spawnShell's profiles (game.js SHELL_PROFILES), for the lead
 const SHELL_SPEED = { tank: 80, heli: 90, mech: 70, jet: 110, rifle: 140, boss: 75, rocket: 62 };
@@ -365,7 +393,7 @@ function muzzleShot(actor, world, target, type, lead = .2, size = .4) {
   const t = lead + (flight - lead) * skill, spread = (1 - skill) * (type === 'rifle' ? .05 : .03);
   _aiVC.set(target.x + actor._targetVX * t, target.y * .5 + 8, target.z + actor._targetVZ * t).sub(_aiVB).normalize();
   if (spread) { _aiVC.x += (Math.random() - .5) * 2 * spread; _aiVC.y += (Math.random() - .5) * spread; _aiVC.z += (Math.random() - .5) * 2 * spread; _aiVC.normalize(); }
-  world.spawnShell(_aiVB, _aiVC, type); world.spawnMuzzleFlash(_aiVB, size); actor._recoil = 1;
+  world.spawnShell(_aiVB, _aiVC, type); world.spawnMuzzleFlash(_aiVB, size * (.5 + .5 * (actor._k || 1)), _aiVC); actor._recoil = 1;
 }
 // Is there a building between the muzzle and the kaiju? (world.fireBlocked walks the line
 // through the building grid.) A blocked gunner holds fire and manoeuvres for a clear line.
@@ -385,10 +413,12 @@ function hurtSmoke(actor, dt, world) {
   if (!(actor.hp < actor.maxHp * .5) || !world.spawnSmoke) return;
   actor._smokeT = (actor._smokeT || 0) - dt;
   if (actor._smokeT > 0) return;
-  actor._smokeT = actor.hp < actor.maxHp * .25 ? .2 : .42;
+  // (an aircraft leaves a trail, as a rocket does: standing puffs lay behind it in a row, like beads)
+  const jet = actor.type === 'jet', air = jet || actor.type === 'heli';
+  actor._smokeT = (actor.hp < actor.maxHp * .25 ? .2 : .42) * (jet ? .4 : 1);
   const p = actor.root.position;
   if ((p.x - actor._targetX) ** 2 + (p.z - actor._targetZ) ** 2 > 170 * 170) return;
-  world.spawnSmoke(_aiVD.set(p.x, p.y + (HURT_Y[actor.type] || 2), p.z), actor.type === 'mech' ? .9 : .65);
+  world.spawnSmoke(_aiVD.set(p.x, p.y + (HURT_Y[actor.type] || 2) * actor.root.scale.y, p.z), actor.type === 'mech' ? .7 : .42, air);
 }
 // A killed unit does not vanish: its model stays in the scene as a wreck, run as a world
 // effect (tick / dead / life, so restarts and the effect cap clean it up like any other).
@@ -396,24 +426,52 @@ function hurtSmoke(actor, dt, world) {
 //   hulk:   a vehicle burns out where it stopped
 //   topple: a mech falls over, then burns
 //   fall:   a soldier drops
-const WRECK_CAP = { hulk: 6, topple: 3, fall: 14, crash: 8 };
-const _wrecks = { hulk: 0, topple: 0, fall: 0, crash: 0 };
+//   giant:  the Mega-Mech goes over like a tower, blowing up on the way down, and burns where it lies
+//   titan:  the Dreadnought tears itself apart along its hull for two seconds, throws its turret and burns out
+const WRECK_CAP = { hulk: 6, topple: 3, fall: 14, crash: 8, giant: 2, titan: 1 };
+const _wrecks = { hulk: 0, topple: 0, fall: 0, crash: 0, giant: 0, titan: 0 }, _charred = new WeakMap();
 class Wreck {
   constructor(actor, world, kind) {
     this.actor = actor; this.world = world; this.kind = kind; this.root = actor.root; this.visual = actor._visual || actor.root;
-    this.dead = false; this.wreck = true; this.t = 0; this.smokeT = 0; this.mats = [];
-    this.life = kind === 'crash' ? 6 : kind === 'hulk' ? 9 : kind === 'topple' ? 8 : 4;
+    this.dead = false; this.wreck = true; this.t = 0; this.smokeT = 0;
+    this.life = kind === 'crash' ? 6 : kind === 'hulk' ? 9 : kind === 'topple' ? 8 : kind === 'giant' ? 16 : kind === 'titan' ? 20 : 4;
+    // (its marker is for the living)
+    if (actor._flag) { actor._flag.removeFromParent(); actor._flag = null; }
+    if (kind === 'giant') this.boom = 0;
+    if (kind === 'titan') { this.boom = 0; this._char(); }
     this.vx = (actor._vx || 0); this.vz = (actor._vz || 0); this.vy = kind === 'crash' ? 3 : 0;
-    this.spin = 0; this.fallW = .4; this.down = false; this.dir = actor._side < 0 ? -1 : 1;
-    if (kind === 'hulk') { this._char(); this.visual.rotation.z = .1 * this.dir; this.visual.rotation.x = -.05; if (actor._crushed) { this.visual.scale.y *= .4; this.visual.scale.x *= 1.12; } }
+    this.spin = 0; this.fallW = kind === 'giant' ? .12 : .4; this.down = false; this.dir = actor._side < 0 ? -1 : 1;
+    if (kind === 'hulk') {
+      this._char(); this.visual.rotation.z = .1 * this.dir; this.visual.rotation.x = -.05;
+      if (actor._crushed) { this.visual.scale.y *= .4; this.visual.scale.x *= 1.12; }
+      const turret = actor._rig?.turret;
+      if (turret && !actor._crushed && Math.random() < .7) {
+        // Its ammunition goes up: the turret is thrown off, turns over once or half, and comes down on the hull or beside it
+        const vy = 17 + Math.random() * 9, away = Math.random() < .35 ? 0 : 3.2 + Math.random() * 2.2, a = Math.random() * 6.28, floor = away ? .9 : turret.position.y + .15;
+        const T = (vy + Math.sqrt(Math.max(0, vy * vy + 60 * (turret.position.y - floor)))) / 30;
+        this.pop = { o: turret, t: 0, T, vy, y0: turret.position.y, x: Math.cos(a) * away / T, z: Math.sin(a) * away / T, over: away ? Math.PI * (Math.random() < .6 ? 1 : 2) + .2 : Math.PI * 2 + .16, side: (Math.random() - .5) * 1.6 };
+      }
+      world.spawnWreckFire?.(this.root.position, this.life - 1.5, actor.variant === 'juggernaut' ? 2.6 : 1.6);
+    }
+    if (kind === 'fall') {
+      if (actor._crushed) { this.visual.scale.y *= .22; this.visual.scale.x *= 1.25; this.down = true; }
+      else {
+        // Thrown clear by what hit them
+        const p = this.root.position, dx = p.x - (actor._targetX ?? p.x), dz = p.z - (actor._targetZ ?? p.z), d = Math.hypot(dx, dz) || 1, v = 3 + Math.random() * 6;
+        this.vx = dx / d * v + (Math.random() - .5) * 3; this.vz = dz / d * v + (Math.random() - .5) * 3; this.vy = 4 + Math.random() * 6;
+        this.fallW = (Math.random() < .5 ? -1 : 1) * (4 + Math.random() * 7); this.spin = (Math.random() - .5) * 10; this.y0 = p.y;
+      }
+    }
     _wrecks[kind]++;
   }
-  // Burnt-out look: this instance gets its own darkened copies of the template's materials
+  // Burnt-out look: a darkened copy of each of its materials, one for all the wrecks there ever are (a material of its
+  // own for every wreck was set up from nothing in the frame it blew up in)
   _char() {
     this.root.traverse((o) => {
-      if (!o.isMesh || !o.material || Array.isArray(o.material) || o.material.isMeshBasicMaterial) return;
-      const m = o.material.clone(); m.color.multiplyScalar(.24); if (m.emissive) m.emissive.setScalar(0); m.roughness = 1;
-      o.material = m; this.mats.push(m);
+      if (!o.isMesh || !o.material || Array.isArray(o.material) || o.material.isMeshBasicMaterial || !o.material.color) return; // (no colour: a drawn marker, like the command tank's rim)
+      let m = _charred.get(o.material);
+      if (!m) { m = o.material.clone(); m.color.multiplyScalar(.24); if (m.emissive) m.emissive.setScalar(0); m.roughness = 1; _charred.set(o.material, m); }
+      o.material = m;
     });
   }
   _smoke(dt, every, y, size) {
@@ -427,7 +485,6 @@ class Wreck {
     this.dead = true; _wrecks[this.kind]--;
     this.root.parent && this.root.parent.remove(this.root);
     disposeInstance(this.root);
-    for (const m of this.mats) m.dispose();
   }
   tick(dt) {
     if (this.dead) return;
@@ -441,12 +498,21 @@ class Wreck {
         this.vx *= Math.exp(-dt * .9); this.vz *= Math.exp(-dt * .9);
         this.spin = Math.min(11, this.spin + 14 * dt); this.root.rotation.y += this.spin * dt * this.dir;
         this.visual.rotation.z = Math.sin(this.t * 9) * .3; this.visual.rotation.x = .25;
-        if (a.rotor) a.rotor.rotation.y += dt * 12;
+        for (const { r, axis, rate } of a._rig?.rotors || []) r.rotation[axis] += dt * rate * .4;
+        if (!a._rig && a.rotor) a.rotor.rotation.y += dt * 12;
       }
-      this._smoke(dt, .06, .5, 1);
-      if (p.y <= 1.2) {
-        p.y = 1.2;
-        w.spawnExplosion(p.clone(), a.type === 'jet' ? 1.6 : 1.4); w.spawnDustBurst?.(p, 7, 8); w.shake(.5, .4);
+      this._smoke(dt, .06, .3, .7);
+      // Into the building under it, if there is one (it fell through the roof and out at the door)
+      const wall = this.t > .12 && p.y > 1.5 && w.buildingHit?.(p);
+      if (wall) {
+        w.spawnExplosion(p.clone(), 1.3); w.shake(.5, .4);
+        w.damageBuilding?.(wall, wall.maxHp * .12, p.clone());
+        this._end();
+        return;
+      }
+      if (p.y <= .6) {
+        p.y = .6;
+        w.spawnExplosion(p.clone(), a.type === 'jet' ? 1.25 : 1.05); w.spawnDustBurst?.(p, 5, 7); w.shake(.5, .4);
         // What it lands on takes the hit
         for (const e of w.enemies || []) {
           if (e.dead || e === a || e.type === 'boss' || e.type === 'heli' || e.type === 'jet' || !e.damage) continue;
@@ -457,18 +523,76 @@ class Wreck {
       }
       return;
     }
-    if (this.kind === 'topple' && !this.down) {
-      this.fallW += 5.5 * dt; this.visual.rotation.x -= this.fallW * dt * this.dir;
-      if (Math.abs(this.visual.rotation.x) >= 1.5) {
+    if (this.kind === 'titan') { this._titan(dt, w, p, a); return; }
+    if (this.kind === 'giant' && !this.down) {
+      // Its knees go; three blasts up the body as it leans; the ground jumps when it lands
+      this.fallW += 1.55 * dt * (.35 + Math.abs(this.visual.rotation.x)); this.visual.rotation.x -= this.fallW * dt * this.dir;
+      const lean = Math.abs(this.visual.rotation.x), s = Math.sin(lean) * -this.dir, yaw = this.root.rotation.y;
+      this.visual.position.y = Math.sin(Math.min(1.5, lean)) * 1.4;
+      if (this.boom < 4 && this.t > this.boom * .45) {
+        const h = 5 + this.boom * 3; this.boom++;
+        w.spawnExplosion(new THREE.Vector3(p.x + Math.sin(yaw) * s * h + (Math.random() - .5) * 4, Math.cos(lean) * h + 1, p.z + Math.cos(yaw) * s * h + (Math.random() - .5) * 4), 2.4 + this.boom * .4);
+      }
+      this._smoke(dt, .1, 9 * Math.cos(lean) + 1, 1.6);
+      if (lean >= 1.5) {
         this.visual.rotation.x = -1.5 * this.dir; this.down = true; this._char();
-        _aiVD.set(p.x, 1.5, p.z); w.spawnExplosion(_aiVD.clone(), 1.5); w.spawnDustBurst?.(_aiVD, 9, 10); w.shake(.6, .4);
+        for (const h of [3, 8, 13]) { _aiVD.set(p.x + Math.sin(yaw) * s * h, 1.4, p.z + Math.cos(yaw) * s * h); w.spawnExplosion(_aiVD.clone(), h === 8 ? 4.2 : 2.8); w.spawnDustBurst?.(_aiVD, 10, 9); w.spawnWreckFire?.(_aiVD.clone(), this.life - 2, 2.4); }
+        w.shake(1.3, .9);
       }
       return;
     }
-    if (this.kind === 'fall') { if (!this.down) { this.visual.rotation.x -= 5 * dt; if (this.visual.rotation.x <= -1.45) { this.visual.rotation.x = -1.45; this.down = true; } } }
-    else this._smoke(dt, this.kind === 'hulk' ? .4 : .5, this.kind === 'hulk' ? 2.6 : 1.8, 1.2);
+    if (this.kind === 'topple' && !this.down) {
+      this.fallW += 5.5 * dt; this.visual.rotation.x -= this.fallW * dt * this.dir;
+      // (it lies on the ground, or on the rubble there, not half in it: it turns about its feet, and has a depth)
+      this.visual.position.y = Math.min(1, Math.abs(Math.sin(this.visual.rotation.x))) * ((this.dir > 0 ? 1.5 : 1.9) + heapTopAt(p.x, p.z) / (a._k || 1));
+      if (Math.abs(this.visual.rotation.x) >= 1.5) {
+        this.visual.rotation.x = -1.5 * this.dir; this.down = true; this._char();
+        _aiVD.set(p.x, 1.1, p.z); w.spawnExplosion(_aiVD.clone(), 1.15); w.spawnDustBurst?.(_aiVD, 6, 8); w.shake(.6, .4);
+      }
+      return;
+    }
+    if (this.pop) {
+      const q = this.pop, k = Math.min(1, (q.t += dt) / q.T);
+      q.o.position.set(q.x * q.t, q.y0 + q.vy * q.t - 15 * q.t * q.t, q.z * q.t);
+      q.o.rotation.set(q.over * k, q.o.rotation.y + dt * 2 * (1 - k), q.side * k);
+      if (k === 1) { this.pop = null; _aiVD.copy(q.o.getWorldPosition(_aiVD)).setY(.4); w.spawnTrackDust?.(_aiVD, 1.8); w.spawnSparks?.(_aiVD.clone(), 5); }
+    }
+    if (this.kind === 'fall') {
+      if (!this.down) {
+        this.vy -= 30 * dt; p.x += this.vx * dt; p.z += this.vz * dt; p.y += this.vy * dt;
+        this.visual.rotation.x += this.fallW * dt; this.root.rotation.y += this.spin * dt;
+        if (p.y <= this.y0) { p.y = this.y0; this.down = true; this.visual.rotation.x = this.fallW < 0 ? -1.5 : 1.5; w.spawnTrackDust?.(_aiVD.set(p.x, .15, p.z), .45); }
+      }
+    }
+    else if (this.kind === 'giant') { this._smoke(dt, .28, 2.5, 1.7); if (this.life < 3) p.y -= dt * 2.4; return; }
+    else this._smoke(dt, this.kind === 'hulk' ? .4 : .5, this.kind === 'hulk' ? 1.3 : 1.3, .8);
     const sink = this.kind === 'fall' ? .6 : 1.5;
-    if (this.life < sink) p.y -= dt * (this.kind === 'fall' ? 1.2 : 2.4); // (settles into the rubble and is gone)
+    if (this.life < sink) p.y -= dt * (this.kind === 'fall' ? .6 : a.type === 'mech' ? 2 : 1.3); // (settles into the rubble and is gone)
+  }
+  /** The Dreadnought: blasts from end to end, the turret thrown, fires along the deck, and the hull settles on its broken tracks. */
+  _titan(dt, w, p, a) {
+    const yaw = this.root.rotation.y, fx = Math.sin(yaw), fz = Math.cos(yaw), at = (f, s, y) => new THREE.Vector3(p.x + fx * f + fz * s, y, p.z + fz * f - fx * s);
+    const BLASTS = [[0, 9, 5], [.32, -11, 4.2], [.62, 11, 4.6], [1, -3, 5.5], [1.5, 13, 4], [1.95, 0, 7]];
+    while (this.boom < BLASTS.length && this.t >= BLASTS[this.boom][0]) {
+      const [, f, size] = BLASTS[this.boom++], q = at(f, (Math.random() - .5) * 9, 5 + Math.random() * 4);
+      w.spawnExplosion(q, size); w.spawnDustBurst?.(q.clone().setY(1), 11, 10); w.shake(.7, .4);
+      if (this.boom === 4) for (const f2 of [-12, -5, 4, 12]) w.spawnWreckFire?.(at(f2, (Math.random() - .5) * 7, 3.5), this.life - 2.5, 3);
+      if (this.boom === BLASTS.length && a._turret) {
+        // (in the units of the model it hangs in)
+        const k = a._turret.parent.getWorldScale(_aiVD).x || 1;
+        this.pop = { k, t: 0, y0: a._turret.position.y, x0: a._turret.position.x, z0: a._turret.position.z, x: (Math.random() < .5 ? -1 : 1) * 7, z: -4, r0: a._turret.rotation.y };
+      }
+    }
+    if (this.pop) {
+      const q = this.pop, T = 1.9, k = Math.min(1, (q.t += dt) / T), o = a._turret; // (up 22 u and down beside the hull)
+      o.position.set(q.x0 + q.x * k * 1.5 / q.k, q.y0 + (88 * k * (1 - k) - (q.y0 * q.k - 2.2) * k) / q.k, q.z0 + q.z * k / q.k);
+      o.rotation.set(k * (Math.PI + .25), q.r0 + k * 1.2, k * .3);
+      if (k === 1) { this.pop = null; o.getWorldPosition(_aiVD).setY(.6); w.spawnExplosion(_aiVD.clone(), 1.6); w.spawnDustBurst?.(_aiVD, 9, 9); w.shake(.8, .4); }
+    }
+    const k = Math.min(1, this.t / 2.2);
+    this.visual.rotation.z = .07 * this.dir * k; this.visual.rotation.x = -.035 * k; this.visual.position.y = -.9 * k;
+    this._smoke(dt, .16, 7, 2.4);
+    if (this.life < 4) p.y -= dt * 3.2;
   }
 }
 // Leave a wreck if this world runs effects and the cap allows; false = remove the unit as before.
@@ -491,12 +615,12 @@ function flungOut(actor, world) {
 /** grabThrow.js: a unit picked up by the kaiju is the hand's to move (not asleep off screen). */
 export function wakeUnit(actor) { if (actor._asleep) _sleep(actor, false); }
 // The parts a unit is built from, for the variants in enemyVariants.js (Juggernaut, drone, missile carrier, shock truck)
-export { setupMilitary, faceMilitary, animateMilitary, muzzleShot, fireBlocked, hurtSmoke, leaveWreck };
+export { setupMilitary, faceMilitary, animateMilitary, muzzleShot, fireBlocked, hurtSmoke, leaveWreck, kickUpDust, gunBlast };
 
 // Military units. Each has hp, type, mesh, ai().
 
 export class Tank {
-  constructor(x, z) {
+  constructor(x, z, model = 'tank') {
     this.type = 'tank';
     this.hp = 50;
     this.maxHp = 50;
@@ -508,36 +632,7 @@ export class Tank {
     const root = new THREE.Group();
     root.position.set(x, 0, z);
 
-    // Use GLB model if loaded, else fall back to simple placeholder
-    const tpl = _cloneTemplate(_templates.tank);
-    let muzzleY = 1.5, muzzleZ = 3.0;
-    if (tpl) {
-      const v2 = _templates.tank.v2;
-      // Old GLB: ~5 units like the old procedural tank. v2 (9.4m Type-10 style):
-      // ~9.5u so it reads at kaiju scale.
-      const box = new THREE.Box3().setFromObject(tpl);
-      const size = box.getSize(new THREE.Vector3());
-      const targetLen = v2 ? 9.5 : 5.0;
-      const s = targetLen / Math.max(size.x, size.y, size.z);
-      tpl.scale.setScalar(s);
-      // Center on the ground
-      box.setFromObject(tpl);
-      tpl.position.y = -box.min.y;
-      // Old model faces -Z; the v2 model already faces +Z
-      if (!v2) tpl.rotation.y = Math.PI;
-      if (v2) { muzzleY = size.y * s * 0.55; muzzleZ = size.z * s * 0.55; }
-      root.add(tpl);
-      this._glbModel = tpl;
-
-      // Set up animation mixer if the template has animations
-      if (_templates.tank.animations.length > 0) {
-        this.mixer = new THREE.AnimationMixer(tpl);
-        const clip = _templates.tank.animations[0];
-        const action = this.mixer.clipAction(clip);
-        this._driveAction = action; action.play();
-      }
-    } else {
-      // Minimal fallback box
+    if (!fitModel(this, root, model)) {
       const body = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.2, 5.0),
         new THREE.MeshStandardMaterial({ color: 0x788055, roughness: 0.85 }));
       body.position.y = 0.6; body.castShadow = true;
@@ -545,12 +640,11 @@ export class Tank {
     }
 
     // Muzzle point for shooting (front of the tank, barrel height)
-    this._muzzle = new THREE.Object3D();
-    this._muzzle.position.set(0, muzzleY, muzzleZ);
-    root.add(this._muzzle);
+    this._muzzle = this._rig?.muzzle || new THREE.Object3D();
+    if (!this._rig) { this._muzzle.position.set(0, 1.5, 3); root.add(this._muzzle); }
 
     this.root = root;
-    setupMilitary(this);
+    setupMilitary(this, model);
   }
 
   update(dt, world, kaijuPos) {
@@ -585,10 +679,10 @@ export class Tank {
     if (brace) {
       this._windup = Math.max(.001, this._windup - dt);
       const error = Math.abs(Math.atan2(Math.sin(Math.atan2(nx, nz) - this.root.rotation.y), Math.cos(Math.atan2(nx, nz) - this.root.rotation.y)));
-      if (this._windup <= .001 && error < .22) { this._windup = 0; if (dist < this.shootRange + 8) { muzzleShot(this, world, kaijuPos, 'tank', .25, .7); this._scoot = 1.1 + skill; if (skill > .3 && this._unitId % 2) this._side = -this._side; } } // (shoot and scoot)
+      if (this._windup <= .001 && error < .22) { this._windup = 0; if (dist < this.shootRange + 8) { muzzleShot(this, world, kaijuPos, 'tank', .25, .9); gunBlast(this, world, 1); this._scoot = 1.1 + skill; if (skill > .3 && this._unitId % 2) this._side = -this._side; } } // (shoot and scoot)
       if (dist > this.shootRange + 20) this._windup = 0;
     }
-    hurtSmoke(this, dt, world);
+    hurtSmoke(this, dt, world); kickUpDust(this, dt, world, 1.5, 4, 1.5);
     animateMilitary(this, dt, -this._vx * Math.cos(this.root.rotation.y) * .006 + this._vz * Math.sin(this.root.rotation.y) * .006);
   }
 
@@ -600,7 +694,7 @@ export class Tank {
   die(world) {
     if (this.dead) return;
     this.dead = true;
-    world.spawnExplosion(this.root.position.clone().setY(2), 1.0);
+    world.spawnExplosion(this.root.position.clone().setY(1.1), 0.75);
     world.shake(0.3, 0.3);
     if (!leaveWreck(this, world, 'hulk')) { this.root.parent && this.root.parent.remove(this.root); disposeInstance(this.root); }
     world.onTankKilled?.();
@@ -608,7 +702,7 @@ export class Tank {
 }
 
 export class Helicopter {
-  constructor(x, z) {
+  constructor(x, z, model = 'gunship') {
     this.type = 'heli';
     this.hp = 35;
     this.maxHp = 35;
@@ -620,24 +714,8 @@ export class Helicopter {
     const root = new THREE.Group();
     root.position.set(x, this.altitude, z);
 
-    const tpl = _cloneTemplate(_templates.helicopter);
-    if (tpl) {
-      const v2 = _templates.helicopter.v2;
-      const box = new THREE.Box3().setFromObject(tpl);
-      const size = box.getSize(new THREE.Vector3());
-      // v2 model is 15m nose-to-tail; scale up so it reads next to a 32u kaiju
-      const targetLen = v2 ? 12.0 : 6.0;
-      const s = targetLen / Math.max(size.x, size.y, size.z);
-      tpl.scale.setScalar(s);
-      box.setFromObject(tpl);
-      tpl.position.y = -box.min.y;
-      // Old model faces -Z; the v2 model already faces +Z
-      if (!v2) tpl.rotation.y = Math.PI;
-      root.add(tpl);
-      this._glbModel = tpl;
-      // v2 rotors are separate nodes pivoted at their hubs (main spins about Y, tail about X)
-      this.rotor = tpl.getObjectByName('rotor_main') || null;
-      this.tailRotor = tpl.getObjectByName('rotor_tail') || null;
+    if (fitModel(this, root, model)) {
+      this.rotor = this._glbModel.getObjectByName('rotor_main'); this._muzzle = this._rig.muzzle;
     } else {
       // Minimal fallback
       const body = new THREE.Mesh(new THREE.SphereGeometry(1.5, 12, 12),
@@ -654,7 +732,7 @@ export class Helicopter {
     }
 
     this.root = root;
-    setupMilitary(this);
+    setupMilitary(this, model);
   }
 
   update(dt, world, kaijuPos) {
@@ -686,25 +764,31 @@ export class Helicopter {
     }
     moveMilitary(this, dt, world, mx, mz, this.speed * pace, 0, true);
     faceMilitary(this, nx, nz, dt, 2.3);
-    p.y += (this.altitude + Math.sin(this._tacticalTime * 1.5 + this._phase) * .45 - p.y) * (1 - Math.exp(-dt * 3));
+    p.y += (Math.max(this.altitude, flightFloor(this, dt, world)) + Math.sin(this._tacticalTime * 1.5 + this._phase) * .45 - p.y) * (1 - Math.exp(-dt * 3));
     const lateral = this._vx * nz - this._vz * nx, forward = this._vx * nx + this._vz * nz;
     hurtSmoke(this, dt, world);
     animateMilitary(this, dt, -lateral / this.speed * .22, forward / this.speed * .1);
-    if (this.rotor) this.rotor.rotation.y += dt * 30;
-    if (this.tailRotor) this.tailRotor.rotation.x += dt * 40;
+    this._spinRotors(dt);
     if (pass && this._stagger <= 0) {
       this._burstCD -= dt;
       if (this._burstCD <= 0 && dist < (hurt ? 160 : 140)) { this._burstCD = .34 - skill * .08; muzzleShot(this, world, kaijuPos, 'heli', .18, .4); }
       // Later waves: the gun run ends with a pair of rockets off the stub wings
       if (this._rockets && this._passT < .3 && dist < (hurt ? 160 : 130)) {
-        const mz = this._muzzle;
-        if (mz) { const x0 = mz.position.x; mz.position.x = x0 + (this._rockets === 2 ? 1.2 : -1.2); muzzleShot(this, world, kaijuPos, 'rocket', .3, .6); mz.position.x = x0; }
-        else muzzleShot(this, world, kaijuPos, 'rocket', .3, .6);
+        const gun = this._muzzle, pods = this._rig?.rockets;
+        if (pods?.length) this._muzzle = pods[this._rockets % 2];
+        muzzleShot(this, world, kaijuPos, 'rocket', .3, .6); this._muzzle = gun;
         this._rockets--;
       }
     }
   }
 
+
+  // (a loaded model's are its rig's to turn: armyRig.js)
+  _spinRotors(dt) {
+    if (this._rig) return;
+    if (this.rotor) this.rotor.rotation.y += dt * 30;
+    if (this.tailRotor) this.tailRotor.rotation.x += dt * 40;
+  }
 
   damage(amount, world) {
     damageMilitary(this, amount, world);
@@ -730,7 +814,8 @@ export class Mech {
     this.dead = false;
     this.armored = true;
     this.cooldown = 2.0 + Math.random();
-    this.speed = 5.0;
+    this.speed = 4.4;
+    this._stride = MECH_STRIDE;
     this._currentAnim = '';
 
     const root = new THREE.Group();
@@ -741,7 +826,7 @@ export class Mech {
     if (biped) {
       const box = new THREE.Box3().setFromObject(biped.root);
       const size = box.getSize(new THREE.Vector3());
-      const targetH = 9.0; // tall mech
+      const targetH = 9.0; // (before scale.js: 6.6 in the street)
       const s = targetH / size.y;
       biped.root.scale.setScalar(s);
       box.setFromObject(biped.root);
@@ -772,7 +857,7 @@ export class Mech {
     root.add(this._muzzle);
 
     this.root = root;
-    setupMilitary(this);
+    setupMilitary(this, 'mech');
   }
 
   _playAnim(name, reverse = false) {
@@ -809,7 +894,9 @@ export class Mech {
     const attack = this._attackHold > 0, radial = dist > 52 ? 1 : dist < 32 ? -1 : this._blocked ? .4 : 0, side = this._blocked ? this._side * .9 : 0;
     this.tactic = attack ? 'volley' : radial < 0 ? 'backstep' : this._blocked ? 'reposition' : 'advance';
     moveMilitary(this, dt, world, attack ? 0 : nx * radial - nz * side, attack ? 0 : nz * radial + nx * side, this.speed * (dist > 85 ? 1.35 : 1), 3);
-    faceMilitary(this, nx, nz, dt, 2);
+    // (walking round something, it turns more than half the way it is going: it went sideways like a crab)
+    if (!attack && side && this._moveSpeed > .4) faceMilitary(this, nx * .4 + this._vx / this._moveSpeed * .6, nz * .4 + this._vz / this._moveSpeed * .6, dt, 2);
+    else faceMilitary(this, nx, nz, dt, 2);
     if (!attack) this._playAnim(this._moveSpeed < .2 ? 'idle' : dist > 85 ? (this._actions?.runFast ? 'runFast' : 'run') : 'walk', radial < 0);
     if (this._windup > 0) {
       this._windup -= dt;
@@ -819,7 +906,7 @@ export class Mech {
       }
     }
     if (this.legL) { const gait = Math.sin(this._tacticalTime * 6) * Math.min(1, this._moveSpeed / this.speed) * .35; this.legL.rotation.x = gait; this.legR.rotation.x = -gait; }
-    hurtSmoke(this, dt, world);
+    hurtSmoke(this, dt, world); kickUpDust(this, dt, world, 1.3, 0, 1.5);
     animateMilitary(this, dt);
   }
 
@@ -832,8 +919,8 @@ export class Mech {
     if (this.dead) return;
     this.dead = true;
     const topple = leaveWreck(this, world, 'topple');   // (it falls over, and goes up when it lands)
-    if (topple) world.spawnSparks(this.root.position.clone().setY(6), 10);
-    else { world.spawnExplosion(this.root.position.clone().setY(4), 1.6); world.shake(0.6, 0.4); this.root.parent && this.root.parent.remove(this.root); disposeInstance(this.root); }
+    if (topple) world.spawnSparks(this.root.position.clone().setY(4.4), 10);
+    else { world.spawnExplosion(this.root.position.clone().setY(3), 1.2); world.shake(0.6, 0.4); this.root.parent && this.root.parent.remove(this.root); disposeInstance(this.root); }
     world.onMechKilled?.();
   }
 }
@@ -856,21 +943,8 @@ export class Jet {
     const root = new THREE.Group();
     root.position.set(x, this.altitude, z);
 
-    const glb = _cloneTemplate(_templates.jet);
-    if (glb) {
-      const box = new THREE.Box3().setFromObject(glb);
-      const size = box.getSize(new THREE.Vector3());
-      const targetLen = 7.0; // ~7 units long
-      const s = targetLen / Math.max(size.x, size.y, size.z);
-      glb.scale.setScalar(s);
-      glb.updateMatrixWorld(true);
-      const scaled = new THREE.Box3().setFromObject(glb);
-      glb.position.y = -(scaled.min.y + scaled.max.y) / 2; // center vertically
-      // (the model's nose is along its own -X, tail fin at +X: a quarter turn puts the nose on +Z,
-      // the way the root is turned to its heading by faceMilitary)
-      glb.rotation.y = Math.PI / 2;
-      root.add(glb);
-    } else {
+    if (fitModel(this, root, 'fighter')) this._muzzle = this._rig.muzzle;
+    else {
       // Procedural fallback
       const bodyMat = new THREE.MeshStandardMaterial({ color: 0x6a7080, roughness: 0.3, metalness: 0.6 });
       const accentMat = new THREE.MeshStandardMaterial({ color: 0x222222 });
@@ -902,16 +976,17 @@ export class Jet {
       root.add(cockpit);
     }
 
-    // Afterburner glow (always procedural - visible on GLB too)
-    const glowMat = new THREE.MeshBasicMaterial({ color: 0xffaa44 });
-    const burner = new THREE.Mesh(new THREE.ConeGeometry(0.35, 1.4, 6), glowMat);
-    burner.rotation.x = -Math.PI / 2;
-    burner.position.z = -3.4;
-    root.add(burner);
-    this.burner = burner;
+    if (!this._rig) {
+      // (the model has its own flames: armyRig.js)
+      const burner = new THREE.Mesh(new THREE.ConeGeometry(0.35, 1.4, 6), new THREE.MeshBasicMaterial({ color: 0xffaa44 }));
+      burner.rotation.x = -Math.PI / 2;
+      burner.position.z = -3.4;
+      root.add(burner);
+      this.burner = burner;
+    }
 
     this.root = root;
-    setupMilitary(this);
+    setupMilitary(this, 'fighter');
   }
 
   update(dt, world, kaijuPos) {
@@ -950,10 +1025,10 @@ export class Jet {
     moveMilitary(this, dt, world, this.passDir.x, this.passDir.z, this.speed, 0, true);
     faceMilitary(this, this._vx, this._vz, dt, 2.2);
     const turn = Math.atan2(Math.sin(this.root.rotation.y - oldYaw), Math.cos(this.root.rotation.y - oldYaw)) / dt;
-    p.y += (this.altitude + (this.state === 'egress' ? 5 : 0) - p.y) * (1 - Math.exp(-dt * 2));
+    p.y += (Math.max(this.altitude + (this.state === 'egress' ? 5 : 0), flightFloor(this, dt, world, 1.4, 6)) - p.y) * (1 - Math.exp(-dt * 2.6));
     hurtSmoke(this, dt, world);
     animateMilitary(this, dt, Math.max(-.65, Math.min(.65, -turn * .4)), this.state === 'egress' ? -.06 : .02);
-    this.burner.scale.y = 1.15 + Math.sin(this._tacticalTime * 30 + this._phase) * .12;
+    if (this.burner) this.burner.scale.y = 1.15 + Math.sin(this._tacticalTime * 30 + this._phase) * .12;
   }
 
 
@@ -975,7 +1050,7 @@ export class Jet {
 // -------------------------- Artillery --------------------------
 // Long-range battery: relocates under pressure, then aims and lobs marked shells.
 export class Artillery {
-  constructor(x, z) {
+  constructor(x, z, model = 'howitzer') {
     this.type = 'artillery';
     this.hp = 70;
     this.maxHp = 70;
@@ -985,36 +1060,7 @@ export class Artillery {
     const root = new THREE.Group();
     root.position.set(x, 0, z);
 
-    // Use the artillery GLB template (larger, darker tank variant)
-    const tpl = _cloneTemplate(_templates.artillery);
-    let muzzleY = 2.5, muzzleZ = 3.5;
-    if (tpl) {
-      const v2 = _templates.artillery.v2;
-      const box = new THREE.Box3().setFromObject(tpl);
-      const size = box.getSize(new THREE.Vector3());
-      // v2 is its own armoured gun truck (11m body + 3.4m barrel overhang, 14.4m overall,
-      // so 13u keeps the body ~10u); the fallback is the tank GLB, larger and darkened
-      const targetLen = v2 ? 13.0 : 6.5;
-      const s = targetLen / Math.max(size.x, size.y, size.z);
-      tpl.scale.setScalar(s);
-      if (!v2) {
-        // Darken materials to distinguish from regular tanks
-        tpl.traverse((o) => {
-          if (o.isMesh && o.material) {
-            const m = o.material.clone();
-            m.color.multiplyScalar(0.6);
-            o.material = m;
-          }
-        });
-      }
-      box.setFromObject(tpl);
-      tpl.position.y = -box.min.y;
-      // Old model faces -Z; the v2 model already faces +Z
-      if (!v2) tpl.rotation.y = Math.PI;
-      root.add(tpl);
-      // v2 muzzle brake is the front-most point (+Z), at ~80% of the model height
-      if (v2) { muzzleY = (box.max.y - box.min.y) * 0.8; muzzleZ = box.max.z * 0.97; }
-    } else {
+    if (!fitModel(this, root, model)) {
       const baseMat = new THREE.MeshStandardMaterial({ color: 0x383830, roughness: 0.85 });
       const base = new THREE.Mesh(new THREE.BoxGeometry(4.4, 1.2, 4.4), baseMat);
       base.position.y = 0.6; base.castShadow = true;
@@ -1022,12 +1068,11 @@ export class Artillery {
     }
 
     // Muzzle point for firing (front of vehicle, raised)
-    this._muzzle = new THREE.Object3D();
-    this._muzzle.position.set(0, muzzleY, muzzleZ);
-    root.add(this._muzzle);
+    this._muzzle = this._rig?.muzzle || new THREE.Object3D();
+    if (!this._rig) { this._muzzle.position.set(0, 2.5, 3.5); root.add(this._muzzle); }
 
     this.root = root;
-    setupMilitary(this);
+    setupMilitary(this, model);
   }
 
   update(dt, world, kaijuPos) {
@@ -1037,14 +1082,18 @@ export class Artillery {
     if (dist < 5) { this.die(world); return; }
     const nx = dx / dist, nz = dz / dist;
     const retreat = dist < 95;
+    // (left behind, it comes up: it used to stand where it was dropped, too far off to fire, and hold the wave open)
+    this._up = !retreat && this._windup <= 0 && dist > (this._up ? 215 : 255);
     // (a trained battery does not fire twice from the same spot: after each round it shifts along its arc)
     this._shift = Math.max(0, (this._shift || 0) - dt);
     const shift = !retreat && this._shift > 0 && this._windup <= 0;
-    this.tactic = retreat ? 'relocate' : this._windup > 0 ? 'aim' : shift ? 'shift' : 'battery';
-    moveMilitary(this, dt, world, retreat ? -nx - nz * this._side * .3 : shift ? -nz * this._side : 0, retreat ? -nz + nx * this._side * .3 : shift ? nx * this._side : 0, shift ? 6.5 : 4, 4);
-    faceMilitary(this, nx, nz, dt, 1.2);
+    this.tactic = retreat ? 'relocate' : this._windup > 0 ? 'aim' : this._up ? 'advance' : shift ? 'shift' : 'battery';
+    moveMilitary(this, dt, world, retreat ? -nx - nz * this._side * .3 : this._up ? nx : shift ? -nz * this._side : 0, retreat ? -nz + nx * this._side * .3 : this._up ? nz : shift ? nx * this._side : 0, this._up ? 9 : shift ? 6.5 : 4, 4);
+    // (on the move the hull points where its tracks take it; the gun stays on the target by itself)
+    if ((shift || this._up || this._rush) && this._moveSpeed > .5) faceMilitary(this, this._vx, this._vz, dt, 1.6);
+    else faceMilitary(this, nx, nz, dt, 1.2);
     this.cooldown -= dt;
-    if (retreat || this._stagger > 0) this._windup = 0;
+    if (retreat || this._up || this._stagger > 0) this._windup = 0;
     else if (this._windup > 0) {
       this._windup -= dt;
       if (this._windup <= 0 && dist < 320) {
@@ -1053,14 +1102,15 @@ export class Artillery {
         // ground ring still shows where, so changing direction beats it)
         const lead = .55 + 1.05 * (world.militarySkill ? world.militarySkill() : 0);
         _aiVC.set(kaijuPos.x + this._targetVX * lead, 0, kaijuPos.z + this._targetVZ * lead);
-        world.spawnArtilleryShell?.(_aiVB, _aiVC); world.spawnMuzzleFlash(_aiVB, .8); this._recoil = 1;
+        world.spawnArtilleryShell?.(_aiVB, _aiVC); world.spawnMuzzleFlash(_aiVB, 1.2); this._recoil = 1;
+        _aiVC.sub(_aiVB).setY(0).normalize().setY(.9).normalize(); gunBlast(this, world, 1.5);
         if ((world.militarySkill ? world.militarySkill() : 0) >= .3) { this._shift = 3.4; if (this._unitId % 2) this._side = -this._side; }
       }
     } else if (this.cooldown <= 0 && dist < 300) {
       this._windup = 1; this.cooldown = 5.5 + this._unitId % 3 * .4;
       this._muzzle.getWorldPosition(_aiVB); world.spawnHitPulse?.(_aiVB, 0xffbb55);
     }
-    hurtSmoke(this, dt, world);
+    hurtSmoke(this, dt, world); kickUpDust(this, dt, world, 1.5, 4, 1.5);
     animateMilitary(this, dt);
   }
 
@@ -1072,7 +1122,7 @@ export class Artillery {
   die(world) {
     if (this.dead) return;
     this.dead = true;
-    world.spawnExplosion(this.root.position.clone().setY(2), 1.3);
+    world.spawnExplosion(this.root.position.clone().setY(1.2), 0.9);
     world.shake(0.4, 0.3);
     if (!leaveWreck(this, world, 'hulk')) { this.root.parent && this.root.parent.remove(this.root); disposeInstance(this.root); }
     world.onArtilleryKilled?.();
@@ -1081,6 +1131,19 @@ export class Artillery {
 
 // -------------------------- Infantry / Soldier --------------------------
 // Tiny, fragile, swarming ground unit. Spawned in groups of 4-6.
+const _uniforms = [0xffffff, 0xe6dcc4, 0xb9c4b0].map((color) => ({ color, of: new Map() }));
+let _uniformN = 0;
+const _tubeGeom = (() => {
+  const parts = [[.075, .075, 1.5, 0], [.13, .1, .22, .8], [.12, .075, .2, -.82]], p = [], n = [], ix = [];
+  for (const [a, b, len, z] of parts) {
+    const g = new THREE.CylinderGeometry(a, b, len, 8).rotateX(Math.PI / 2).translate(0, 0, z), o = p.length / 3;
+    p.push(...g.attributes.position.array); n.push(...g.attributes.normal.array); for (const i of g.index.array) ix.push(i + o); g.dispose();
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setIndex(ix);
+  g.userData.shared = true;
+  return g;
+})();
+const _tubeMat = new THREE.MeshStandardMaterial({ color: 0x3e4632, roughness: .7, metalness: .2 });
 export class Soldier {
   constructor(x, z) {
     this.type = 'soldier';
@@ -1088,7 +1151,8 @@ export class Soldier {
     this.maxHp = 8;
     this.dead = false;
     this.cooldown = 0.5 + Math.random();
-    this.speed = 9.0;
+    this.speed = 3.7;
+    this._stride = SOLDIER_STRIDE;
     this._currentAnim = '';
 
     const root = new THREE.Group();
@@ -1098,12 +1162,19 @@ export class Soldier {
     if (biped) {
       const box = new THREE.Box3().setFromObject(biped.root);
       const size = box.getSize(new THREE.Vector3());
-      const targetH = 2.0; // human-sized soldier
+      const targetH = 2.0; // (before scale.js: SOLDIER_H in the street)
       const s = targetH / size.y;
       biped.root.scale.setScalar(s);
       box.setFromObject(biped.root);
       biped.root.position.y = -box.min.y;
-      biped.root.rotation.y = Math.PI; // align front with +Z
+      // (the model faces +Z, as the mech's does. It was turned about: every soldier ran backwards and shot out of his back)
+      const shade = _uniforms[_uniformN++ % _uniforms.length];
+      biped.root.traverse((o) => {
+        if (!o.isMesh) return;
+        let m = shade.of.get(o.material);
+        if (!m) { m = o.material.clone(); m.color.setHex(shade.color); shade.of.set(o.material, m); }
+        o.material = m;
+      });
       root.add(biped.root);
       this.mixer = biped.mixer;
       this._actions = biped.actions;
@@ -1127,7 +1198,7 @@ export class Soldier {
     root.add(this._muzzle);
 
     this.root = root;
-    setupMilitary(this);
+    setupMilitary(this, 'soldier');
   }
 
   _playAnim(name) {
@@ -1157,17 +1228,22 @@ export class Soldier {
       this.cooldown = this._burst ? .18 : 1.5 + this._unitId % 4 * .12;
     }
     // The squad's rocket man (game.js marks one a squad in later waves): a flash at the tube, then a rocket
+    if (this.rpg && !this._tube) {
+      const t = this._tube = new THREE.Mesh(_tubeGeom, _tubeMat);
+      t.position.set(-.3, 1.66, .06); t.rotation.x = -.18; this._visual.add(t);
+      const end = this._tubeEnd = new THREE.Object3D(); end.position.z = .95; t.add(end); // (the rocket leaves from here, not from his rifle)
+    }
     if (this.rpg && this._stagger <= 0) {
       this._rpgT = (this._rpgT ?? 2 + this._unitId % 4) - dt;
       if (this._rpgAim > 0) {
-        if ((this._rpgAim -= dt) <= 0 && dist < 110 && !fireBlocked(this, world, kaijuPos)) muzzleShot(this, world, kaijuPos, 'rocket', .25, .5);
+        if ((this._rpgAim -= dt) <= 0 && dist < 110 && !fireBlocked(this, world, kaijuPos)) { const gun = this._muzzle; this._muzzle = this._tubeEnd; muzzleShot(this, world, kaijuPos, 'rocket', .25, .5); this._muzzle = gun; }
       } else if (this._rpgT <= 0 && dist < 95 && dist > 16) {
         this._rpgT = 6 + this._unitId % 3 * .5; this._rpgAim = .55;
-        this._muzzle?.getWorldPosition(_aiVB); if (!this._muzzle) _aiVB.copy(p).setY(p.y + 1.6);
+        this._tubeEnd.getWorldPosition(_aiVB);
         world.spawnHitPulse?.(_aiVB, 0xff5533);
       }
     }
-    this._playAnim(this._moveSpeed < .6 ? 'rifleCharge' : dist < 60 ? 'runAndShoot' : 'run');
+    this._playAnim(this._moveSpeed < .3 ? 'stand' : dist < 60 ? 'runAndShoot' : 'run');
     if (this.legL) { const gait = Math.sin(this._tacticalTime * 11 + this._phase) * Math.min(1, this._moveSpeed / this.speed) * .6; this.legL.rotation.x = gait; this.legR.rotation.x = -gait; }
     animateMilitary(this, dt);
   }
@@ -1180,7 +1256,7 @@ export class Soldier {
   die(world) {
     if (this.dead) return;
     this.dead = true;
-    world.spawnSparks(this.root.position.clone().setY(1), 4);
+    world.spawnSparks(this.root.position.clone().setY(.5), 4);
     if (!leaveWreck(this, world, 'fall')) { this.root.parent && this.root.parent.remove(this.root); disposeInstance(this.root); }
     world.onSoldierKilled?.();
   }
@@ -1198,6 +1274,7 @@ export class BossMech {
     this.cooldown = 3.0;
     this.specialCooldown = 8.0;
     this.speed = 4.5;
+    this._stride = BOSS_STRIDE;
     this._currentAnim = '';
     // Telegraphed attacks (see update): cannon volleys charge for
     // VOLLEY_WINDUP s with glowing muzzles before firing at where the
@@ -1365,7 +1442,7 @@ export class BossMech {
     } else if (this.specialCooldown <= 0 && dist < 55 && this._volleyT <= 0) {
       this.specialCooldown = 9 + Math.random() * 3;
       this._slamT = SLAM_WINDUP; this._attackHold = SLAM_WINDUP + .35;
-      world.spawnBossTelegraph?.(myPos.clone(), SLAM_RADIUS, SLAM_WINDUP);
+      this._warnFx = world.spawnBossTelegraph?.(myPos.clone(), SLAM_RADIUS, SLAM_WINDUP);
       world.onBossWindup?.('slam', this, SLAM_WINDUP);
       if (this._actions) this._playAnim('attack');
     }
@@ -1378,12 +1455,16 @@ export class BossMech {
   die(world) {
     if (this.dead) return;
     this.dead = true;
+    this._warnFx?.cancel?.(); // (the red disc of a blow that never comes lay over the falling wreck)
     // Multi-stage death
     world.spawnExplosion(this.root.position.clone().setY(8), 2.5);
-    world.spawnExplosion(this.root.position.clone().setY(12), 2.0);
-    world.shake(1.5, 1.0);
-    this.root.parent && this.root.parent.remove(this.root);
-    disposeInstance(this.root);
+    world.shake(1.2, .8);
+    // (it was gone in the frame it died, in the slow motion meant to show it)
+    if (!leaveWreck(this, world, 'giant')) {
+      world.spawnExplosion(this.root.position.clone().setY(12), 2.0);
+      this.root.parent && this.root.parent.remove(this.root);
+      disposeInstance(this.root);
+    }
     world.onBossKilled?.();
   }
 }
@@ -1421,7 +1502,7 @@ export class Dreadnought {
     const root = new THREE.Group();
     root.position.set(x, 0, z);
     let len = DREADNOUGHT_LENGTH, wid = 18, tall = 13;
-    const tpl = _cloneTemplate(_templates.dreadnought);
+    const tpl = _templates.dreadnought && skinnedClone(_templates.dreadnought.scene);
     if (tpl) {
       const box = new THREE.Box3().setFromObject(tpl);
       const size = box.getSize(new THREE.Vector3());
@@ -1514,7 +1595,7 @@ export class Dreadnought {
         muzzle.getWorldPosition(_aiVB);
         _aiVC.set(kaijuPos.x, kaijuPos.y * 0.5 + 8, kaijuPos.z).sub(_aiVB).normalize();
         world.spawnShell(_aiVB, _aiVC, 'boss');
-        world.spawnMuzzleFlash(_aiVB, 0.9);
+        world.spawnMuzzleFlash(_aiVB, 1.6, _aiVC);
       }
       this._recoil = 1; this._gunKick = 1;
     };
@@ -1566,7 +1647,7 @@ export class Dreadnought {
     } else if (this.specialCooldown <= 0 && dist < CRUSH_RADIUS - 4) {
       this.specialCooldown = (7 + Math.random() * 3) * pace;
       this._slamT = CRUSH_WINDUP;
-      world.spawnBossTelegraph?.(myPos.clone(), CRUSH_RADIUS, CRUSH_WINDUP);
+      this._warnFx = world.spawnBossTelegraph?.(myPos.clone(), CRUSH_RADIUS, CRUSH_WINDUP);
       world.onBossWindup?.('slam', this, CRUSH_WINDUP);
     }
   }
@@ -1578,11 +1659,11 @@ export class Dreadnought {
   die(world) {
     if (this.dead) return;
     this.dead = true;
+    this._warnFx?.cancel?.();
     const p = this.root.position, fx = Math.sin(this.root.rotation.y), fz = Math.cos(this.root.rotation.y);
     for (const k of [-0.4, -0.15, 0.15, 0.4]) world.spawnExplosion(new THREE.Vector3(p.x + fx * k * DREADNOUGHT_LENGTH, 6 + Math.abs(k) * 8, p.z + fz * k * DREADNOUGHT_LENGTH), 2.6);
     world.shake(2.0, 1.2);
-    this.root.parent && this.root.parent.remove(this.root);
-    disposeInstance(this.root);
+    if (!leaveWreck(this, world, 'titan')) { this.root.parent && this.root.parent.remove(this.root); disposeInstance(this.root); }
     world.onBossKilled?.();
   }
 }
@@ -1592,10 +1673,7 @@ export class Dreadnought {
 export function getTemplateStats() {
   const anims = (t) => (t ? Object.keys(t.animations) : []);
   return {
-    tank: !!_templates.tank && _templates.tank.v2, tankAnims: _templates.tankAnims.length,
-    helicopter: !!_templates.helicopter && _templates.helicopter.v2,
-    artillery: !!_templates.artillery && _templates.artillery.v2,
-    jet: !!_templates.jet,
+    ...Object.fromEntries(Object.keys(ARMY).map((k) => [k, !!_templates[k]])),
     dreadnought: !!_templates.dreadnought,
     soldier: { loaded: anims(_templates.soldier), expected: Object.keys(SOLDIER_ANIMS) },
     mech: { loaded: anims(_templates.mech), expected: Object.keys(MECH_ANIMS) },

@@ -33,13 +33,29 @@ float noise(vec2 p) {
 float fbm(vec2 p) { return noise(p)*.57 + noise(p*2.07+3.1)*.28 + noise(p*4.13)*.15; }
 `;
 
+/** The player's kaiju, for the cards: the middle of its body and how wide it is (w 0: nobody there), and the lens.
+ *  look.js writes them every frame. */
+export const fxStar = new THREE.Vector4(0, 0, 0, 0), fxEye = new THREE.Vector3();
+
 // inst: [0] world centre, sheet frame | [1] width, height (world), rotation, opacity
 //       [2] tint, seed (puffs) or glow (sprites) | [3] size before the group's scale, kind, sheet, texture weight
+// (texture weight: a hot card's is 0 for an ember, a bright speck in a faint halo, and 1 for a soft ball of light;
+//  2 more on matter says its sheet is fire, which no daylight shades)
 const VS = `
-attribute mat4 inst;
+attribute mat4 inst; uniform vec4 uStar;
 varying vec2 vUv; varying vec4 vState; varying vec4 vTint; varying vec3 vMore;
 #include <fog_pars_vertex>
+// How much a card at c (view space) hangs between the lens and the kaiju's body: its own dust used to cover it from
+// head to foot for a second at every roar and stomp
+float veil(vec3 c, float size) {
+ if(uStar.w<=0.0) return 0.0;
+ vec3 s=(viewMatrix*vec4(uStar.xyz,1.0)).xyz; float d=length(s);
+ if(d<uStar.w*1.6) return 0.0; // (its own eyes)
+ s/=d; float along=dot(c,s);
+ return (1.0-smoothstep(uStar.w*.6,uStar.w+size*.45,length(c-s*along)))*(1.0-smoothstep(d-uStar.w,d,along))*step(0.0,along);
+}
 void main() {
+ float vFoot=0.0;
  vUv=uv; vTint=inst[2];
  vMore=vec3(inst[1].z,inst[3].z,inst[3].w);
  vec4 mvPosition=viewMatrix*vec4(inst[0].xyz,1.0);
@@ -49,15 +65,24 @@ void main() {
   // (a sprite: capped in size and by view distance, faded out near the camera)
   float dist=max(0.001,-mvPosition.z);
   float sc=min(inst[1].x,min(${FLIP_MAX_SIZE.toFixed(1)},dist*${FLIP_MAX_ANG.toFixed(2)}));
+  vec4 mid=mvPosition;
   mvPosition.xy+=mat2(c,s,-s,c)*(position.xy*sc);
   near=smoothstep(${FLIP_FADE_NEAR.toFixed(1)},${FLIP_FADE_FAR.toFixed(1)},dist);
+  if(vTint.a<=0.0) near*=1.0-0.4*veil(mid.xyz,sc);
+  vFoot=vTint.a>0.0?clamp(sc*.13,.25,1.5):clamp(sc*.17,.4,3.5);
  } else {
   // (a puff: faded near the chase camera, its angular size capped)
-  float lim=min(1.0,max(0.0,-mvPosition.z)*.65/inst[3].x);
+  // (an ember is a speck of something burning: close to the lens it was a ball of light half as tall as the kaiju)
+  float ember=step(1.5,inst[3].y)*step(inst[3].w,.5);
+  float size=max(inst[1].x,inst[1].y), lim=min(1.0,max(0.0,-mvPosition.z)*mix(.65,.03,ember)/inst[3].x);
+  vec4 mid=mvPosition;
   mvPosition.xy+=mat2(c,s,-s,c)*(position.xy*inst[1].xy)*lim;
-  near=smoothstep(2.0,9.0,-mvPosition.z);
+  near=smoothstep(2.0,mix(9.0,20.0,ember),-mvPosition.z);
+  if(inst[3].y<1.5) near*=1.0-(inst[3].y>.5?.35:.62)*veil(mid.xyz,size);
+  // (flames too: their sheet is cut flat along its foot)
+  vFoot=inst[3].y<1.5?clamp(size*.17,.3,3.5):.2;
  }
- vState=vec4(inst[0].w,near*inst[1].w,inst[3].y,0.0);
+ vState=vec4(inst[0].w,near*inst[1].w,inst[3].y,vFoot);
  gl_Position=projectionMatrix*mvPosition;
  #include <fog_vertex>
 }`;
@@ -99,20 +124,37 @@ void main() {
   vec2 eb=smoothstep(vec2(0.0),vec2(0.05),vUv)*smoothstep(vec2(0.0),vec2(0.05),1.0-vUv);
   alpha=tex.a*eb.x*eb.y;
  } else if(kind>1.5) {
-  // A hot ember
-  alpha=pow(max(0.0,1.0-dot(p,p)),2.0);
-  rgb=mix(vTint.rgb,vec3(1.7,1.5,1.1),pow(alpha,4.0));
+  // Something hot: an ember, a bright speck in a faint halo, or (weight 1) a soft ball of light.
+  // (Every ember was the ball: a sky full of round blurred discs)
+  float q=max(0.0,1.0-dot(p,p)), core=pow(q,11.0), ball=q*q;
+  alpha=mix(core+.13*ball*q,ball,vMore.z);
+  rgb=mix(vTint.rgb*(1.0+1.5*core)+.5*core*core,mix(vTint.rgb,vec3(1.7,1.5,1.1),pow(ball,4.0)),vMore.z);
  } else {
   // Matter: its sheet's frame under a wispy mask (the mask alone while the sheet loads)
-  float n=fbm(p*3.2+vec2(vTint.a,vState.x*.025));
+  float n=fbm(p*3.2+vec2(vTint.a,vState.x*.025)), burns=step(1.5,vMore.z), weight=vMore.z-2.0*burns;
   float soft=1.0-smoothstep(.24,.98,length(p)+(.5-n)*.55);
   rgb=vTint.rgb*(.62+.55*n+.22*vUv.y);
   alpha=soft*(.45+.55*n);
   if(vMore.y>-.5) {
-   rgb=mix(rgb,tex.rgb*vTint.rgb,vMore.z);
-   alpha=mix(alpha*.65,tex.a*soft,vMore.z);
+   rgb=mix(rgb,tex.rgb*vTint.rgb,weight);
+   alpha=mix(alpha*.65,tex.a*soft,weight);
+   // (a fireball burns from the inside while it is young: its sheet is a ring of fire round a black middle from the start)
+   if(burns>.5) { float young=(1.0-smoothstep(6.0,34.0,vState.x))*smoothstep(.2,.75,soft*.75+(n-.5)*.9); float h=clamp((n-.3)*2.1,0.0,1.0); rgb=mix(rgb,mix(mix(vec3(.34,.03,.0),vec3(1.15,.34,.04),smoothstep(0.0,.5,h)),vec3(1.75,1.05,.36),smoothstep(.45,1.0,h*(.55+.6*young))),young*.88); }
   }
+  #ifdef USE_FOG
+  // (dust and smoke in the light there is, like the sprites above: they kept their noon colours into the night)
+  if(kind<.5&&uLook[0].w>.5) {
+   float cr=cos(vMore.x), sr=sin(vMore.x), hot=burns*smoothstep(.3,.75,max(rgb.r,max(rgb.g,rgb.b)));
+   vec2 q=vUv-.5; q=vec2(cr*q.x-sr*q.y,sr*q.x+cr*q.y);
+   float lit=clamp(dot(q,(viewMatrix*vec4(uLook[0].xyz,0.0)).xy)*1.8+.45,0.0,1.0);
+   rgb=mix(rgb*uLook[19].rgb*1.5+uLook[3].rgb*(.04+.16*lit*lit),rgb,hot);
+  }
+  #endif
  }
+ #ifdef USE_FOG
+ // Where a card stands in the ground it thins out: cut off by it, a cloud ended in a dead straight line
+ alpha*=smoothstep(0.0,vState.w,vLookW.y-.05);
+ #endif
  gl_FragColor=vec4(rgb,alpha*vState.y);
  if(gl_FragColor.a<.004) discard;
  #include <fog_fragment>
@@ -121,7 +163,8 @@ void main() {
  // clamps it first: the same result.)
  if(ldr>.5) gl_FragColor.rgb=clamp(gl_FragColor.rgb,0.0,1.0);
  gl_FragColor.rgb*=gl_FragColor.a;
- if(kind>.5&&kind<2.5) gl_FragColor.a=0.0; // additive
+ // (light adds to what is behind it; a flame also stands in front of it. Only added, fire against a blue sky was pink)
+ if(kind>.5&&kind<2.5) gl_FragColor.a*=kind<1.5?.62:.3*(1.0-vMore.z);
 }`;
 
 let _quad = null, _mat = null, _used = false;
@@ -142,6 +185,7 @@ function fxMaterial() {
     transparent: true, depthWrite: false, fog: true, premultipliedAlpha: true,
   });
   _mat.uniforms.sheets.value = _array;
+  _mat.uniforms.uStar = { value: fxStar };
   _mat.userData.shared = true;
   return _mat;
 }

@@ -26,10 +26,12 @@
 //               out to A's side, so its tail stays level): centre at
 //               (front 2, up A.height + 8), body axis across A's shoulders.
 //   press slam  from there straight down to front (rA + 9), on its back.
-//   swing       V flat, feet in A's hands: centre at radius (rA + hc - 3),
-//               height 9, head outward, turning counter-clockwise with A.
+//   swing       V flat on its back, its ankles in A's hands wherever those are in
+//               the swing pose (swingAt: anims.jointAt), head outward and hanging a
+//               little until it is up to speed, turning counter-clockwise with A.
 //   pin         A face-down (root pitched 1.35 rad forward) across V's chest,
-//               at right angles to it.
+//               at right angles to it, from the side it was standing on (pin.yaw);
+//               how high it lies is what is under it (anims.js, footing).
 //   finisher    lift as above, both rise to the apex, then V is driven down
 //               to front (rA + 8).
 import * as THREE from 'three';
@@ -94,7 +96,7 @@ const FIN_T = { grab: 0.5, lift: 1.1, rise: 2.0, apex: 2.35, drop: 2.8, end: 3.7
 const TWO_PI = Math.PI * 2, HALF_PI = Math.PI / 2;
 const MOVE_DUR = { whip: GRAPPLE.whipTime, suplex: GRAPPLE.suplexCrouch, slam: GRAPPLE.hoist, swing: GRAPPLE.swingSetup, pickup: 0.65 };
 
-const _c = new THREE.Vector3(), _d = new THREE.Vector3();
+const _c = new THREE.Vector3(), _d = new THREE.Vector3(), _o = new THREE.Vector3(), _s = new THREE.Vector3(), _eu = new THREE.Euler(0, 0, 0, 'YXZ');
 const _dmgOpt = { kind: 'slam', src: 'player', aerial: false };
 const _animOpt = { fade: 0.12, timeScale: 1, duration: undefined, commit: undefined };
 const _sweep = { t: 2, b: null, y: 0 };
@@ -113,7 +115,7 @@ export function createGrapple(ctx, W) {
   const hold = { active: false, who: '', target: '', phase: '', type: '', escape: 0, locked: false,
     A: null, V: null, t: 0, yaw: 0, yaw0: 0, d0: 0, noRev: false, aim: 0, ang: 0, omega: 0, spun: 0, turns: 0, want: false, sx: 0, sz: 0, syaw: 0, launched: false, ax: 0, az: 0 };
   /** The pin in progress (read-only). meter: the pinned one's 0..1 kick-out meter; count: slaps so far. */
-  const pin = { active: false, who: '', target: '', t: 0, count: 0, meter: 0, forced: false, done: false, A: null, V: null, kickAt: Infinity, strength: 0,
+  const pin = { active: false, who: '', target: '', t: 0, count: 0, meter: 0, forced: false, done: false, yaw: 0, A: null, V: null, kickAt: Infinity, strength: 0,
     fin: false, finOk: false, nearSent: false };
   /** The finisher in progress (read-only). */
   const fin = { active: false, who: '', target: '', name: '', t: 0, A: null, V: null, def: null, beat: 0, x: 0, z: 0, yaw: 0, vx: 0, vz: 0, vyaw: 0, vlie: 0, hit: false };
@@ -131,6 +133,24 @@ export function createGrapple(ctx, W) {
     _animOpt.fade = fade; _animOpt.timeScale = 1; _animOpt.duration = dur; _animOpt.commit = dur;
     return W.anims.play(f, name, _animOpt);
   };
+  // The picture of a body the core moves at once eases to where it now is (anims.js)
+  const glide = (f, dur, hop) => { if (W.anims.glide) W.anims.glide(f, dur, hop); };
+  /** Where a point of a body (rig space, W.anims.jointAt) is in the world, its root being where it is. */
+  function pointOf(f, p, out) { return out.copy(p).applyEuler(f.root.rotation).add(f.root.position); }
+  /** Where the CENTRE of a body turned like this has to be for its point p to be at (x, y, z). */
+  function centreFor(f, yaw, pitch, roll, p, x, y, z, out) {
+    _o.set(p.x, p.y - f.hc, p.z).applyEuler(_eu.set(pitch, yaw, roll));
+    return out.set(x - _o.x, y - _o.y, z - _o.z);
+  }
+  // The giant swing: V's centre when A, turned to `ang`, has it by the ankles. k: 0 heaved off the mat .. 1 at full speed.
+  // (It was held at one height and distance for all nine: some knee-high and an arm's length out of the hands)
+  function swingAt(A, V, ang, k, out) {
+    const pa = A.pos, h = W.anims.jointAt && W.anims.jointAt(A, 'swing', 0, 'hands'), ft = h && W.anims.jointAt(V, 'swung', 0, 'feet');
+    out.pitch = -HALF_PI - lerp(0.24, 0, k);
+    if (!ft) { const r = A.radius + V.hc - 3; return out.set(pa.x + Math.sin(ang) * r, 14 + groundY(A), pa.z + Math.cos(ang) * r); }
+    pointOf(A, h, _d);
+    return centreFor(V, ang + Math.PI, out.pitch, 0, ft, _d.x, _d.y, _d.z, out);
+  }
   function stand(f, x, z, yaw, lean = 0) {
     f.root.position.set(x, groundY(f), z);
     f.root.rotation.set(lean, yaw, 0);
@@ -155,6 +175,7 @@ export function createGrapple(ctx, W) {
   // The thrower lets go: back under its own control after `rec` seconds
   function releaseThrower(A, rec) {
     A.held = false; A.solid = true; A.lean = 0;
+    if (Math.abs(A.root.rotation.x) > 0.12) glide(A, 0.24); // (up out of the move it was bent into, not upright from one frame to the next)
     A.root.rotation.x = 0; A.root.rotation.z = 0;
     A.root.position.y = groundY(A);
     if (A.isPlayer) ctx.player.yaw = A.root.rotation.y; // the lock-on eases it back from here
@@ -218,6 +239,7 @@ export function createGrapple(ctx, W) {
     // From overhead it drops to its feet behind the carrier, otherwise it shoves off in front
     const back = hold.phase === 'carry' || hold.phase === 'hoist';
     const d = (hold.d0 + 4) * (back ? -1 : 1);
+    glide(V, back ? 0.32 : 0.26); // (out of a giant swing too: it lay level in the air and stood in the next frame)
     endHold();
     freeBody(V);
     stand(V, pa.x + fx * d, pa.z + fz * d, back ? hold.yaw : hold.yaw + Math.PI);
@@ -249,7 +271,7 @@ export function createGrapple(ctx, W) {
       emit2(EV.LIFT_START, A, V);
       bus.emit(EV.LIFT_START);
     } else if (type === 'swing') {
-      W.anims.play(A, 'swing'); W.anims.play(V, 'carried');
+      W.anims.play(A, 'swing'); _animOpt.fade = 0.35; _animOpt.duration = undefined; _animOpt.commit = undefined; W.anims.play(V, 'swung', _animOpt);
       hold.ang = hold.yaw; hold.omega = GRAPPLE.swingW0; hold.spun = 0; hold.turns = 0; hold.want = false; hold.aim = hold.yaw0 + HALF_PI;
     }
   }
@@ -280,14 +302,16 @@ export function createGrapple(ctx, W) {
     return true;
   }
 
+  // Can the one held fight its way out right now? (the prompt asks this too: match.js, hud.js)
+  // (a hold taken on a staggered / stunned / tired foe cannot be broken in the tie-up itself, only once it is being carried or swung)
+  const canBreak = () => (hold.phase === 'lockup' && !hold.locked) || hold.phase === 'carry' || hold.phase === 'hoist' || (hold.phase === 'swing' && hold.turns < 2);
   function updateHold(dt) {
     const A = hold.A, V = hold.V, ia = A.intent, iv = V.intent;
     hold.t += dt;
     const t = hold.t, pa = A.pos, G = GRAPPLE;
     let fx = Math.sin(hold.yaw), fz = Math.cos(hold.yaw);
     // The victim struggles: mash to get out (while the hold can be escaped at all)
-    // (a hold taken on a staggered / stunned / tired foe cannot be broken in the tie-up itself, only once it is being carried or swung)
-    if ((!hold.locked && hold.phase === 'lockup') || hold.phase === 'carry' || hold.phase === 'hoist' || (hold.phase === 'swing' && hold.turns < 2)) {
+    if (canBreak()) {
       if (iv.mash > 0) {
         const g = G.escapeGain * (0.35 + 0.65 * V.stamina / V.maxStamina) * (1 + 0.5 * Math.max(0, V.grabChain - 1)) * (hold.phase === 'lockup' ? 1 : hold.locked ? 0.25 : 0.45);
         // (Easy: the player breaks the rival's holds with about half the mashing)
@@ -343,6 +367,7 @@ export function createGrapple(ctx, W) {
         stand(V, pa.x + fx * hold.d0, pa.z + fz * hold.d0, hold.yaw + Math.PI);
         if (t >= G.whipTime && Math.abs(angDiff(hold.aim, hold.yaw)) < 0.05) {
           const x = pa.x + fx * (hold.d0 + 2), z = pa.z + fz * (hold.d0 + 2);
+          glide(V, 0.18); // (wheeled round to run the way it is sent)
           endHold();
           launch(V, A, 'whip', 'run', x, V.hc, z, fx, fz, G.whipSpeed * (V.tired ? 1.12 : 1), 0);
           releaseThrower(A, 0.38);
@@ -428,11 +453,11 @@ export function createGrapple(ctx, W) {
         break;
       }
       case 'swing': {
-        const Rs = A.radius + V.hc - 3; // the ankles within the swinger's reach
         if (t < G.swingSetup) {
           const u = smooth(t / G.swingSetup);
-          stand(A, pa.x, pa.z, hold.ang, -0.15 * u);
-          V.setPose(pa.x + fx * lerp(hold.d0, Rs, u), lerp(V.hc, 9, u) + groundY(A), pa.z + fz * lerp(hold.d0, Rs, u), hold.ang + Math.PI, -HALF_PI * u, 0);
+          stand(A, pa.x, pa.z, hold.ang, -0.2 * u);
+          swingAt(A, V, hold.ang, 0, _s);
+          V.setPose(lerp(pa.x + fx * hold.d0, _s.x, u), lerp(V.hc + groundY(A), _s.y, u), lerp(pa.z + fz * hold.d0, _s.z, u), hold.ang + Math.PI, _s.pitch * u, 0);
           break;
         }
         hold.omega = Math.min(G.swingWMax, hold.omega + G.swingAccel * dt);
@@ -441,7 +466,8 @@ export function createGrapple(ctx, W) {
         const sx = Math.sin(hold.ang), sz = Math.cos(hold.ang);
         A.root.position.y = groundY(A);
         A.root.rotation.set(-0.2, hold.ang, 0);
-        V.setPose(pa.x + sx * Rs, 9 + groundY(A) + Math.sin(hold.spun * 2) * 1.2, pa.z + sz * Rs, hold.ang + Math.PI, -HALF_PI, 0);
+        swingAt(A, V, hold.ang, smooth((hold.omega - G.swingW0) / (G.swingWMax - G.swingW0) * 1.4), _s);
+        V.setPose(_s.x, _s.y, _s.z, hold.ang + Math.PI, _s.pitch + Math.sin(hold.spun * 2) * 0.05, 0);
         if (hold.spun >= TWO_PI * (hold.turns + 1)) {
           hold.turns++;
           A.spend(G.swingTurnCost);
@@ -450,12 +476,12 @@ export function createGrapple(ctx, W) {
           bus.emit(EV.SWING_SPIN);
         }
         // A kaiju on the end of your arms is a wrecking ball
-        const hx = pa.x + sx * (Rs + V.hc * 0.8), hz = pa.z + sz * (Rs + V.hc * 0.8);
+        const hx = _s.x + sx * V.hc * 0.8, hz = _s.z + sz * V.hc * 0.8;
         const b = ctx.buildingAt(hx, hz);
         if (b && !b.destroyed) {
           const f = flightOf(V);
           if (!hold.launched) { f.count = 0; f.mom = 0; } hold.launched = true;
-          f.V = V; f.by = A; f.type = 'swing'; f.x = hx; f.y = 9; f.z = hz;
+          f.V = V; f.by = A; f.type = 'swing'; f.x = hx; f.y = _s.y; f.z = hz;
           smash(f, b, 60, true);
           hold.omega *= 0.85;
         }
@@ -467,11 +493,12 @@ export function createGrapple(ctx, W) {
         }
         if (hold.want && (Math.abs(angDiff(hold.ang + HALF_PI, hold.aim)) <= da * 1.1 || hold.spun - hold.sx >= TWO_PI)) {
           const turns = Math.max(1, hold.spun / TWO_PI), heading = hold.ang + HALF_PI;
-          const x = pa.x + sx * Rs, z = pa.z + sz * Rs, n = flightOf(V).count;
+          const n = flightOf(V).count;
           play(A, 'throw', 0.6);
           endHold();
-          launch(V, A, 'swing', 'air', x, 10 + groundY(A), z, Math.sin(heading), Math.cos(heading),
-            G.swingSpeed + G.swingPerTurn * Math.min(G.swingTurns, turns), G.swingUp + 3 * Math.min(G.swingTurns, turns));
+          // (let go from as high as the hands are, and as much less upward: it comes down where it always did)
+          launch(V, A, 'swing', 'air', _s.x, _s.y, _s.z, Math.sin(heading), Math.cos(heading),
+            G.swingSpeed + G.swingPerTurn * Math.min(G.swingTurns, turns), Math.max(4, G.swingUp + 3 * Math.min(G.swingTurns, turns) - 1.2 * (_s.y - groundY(A) - 10)));
           flightOf(V).count = n; flightOf(V).mom = 14; // (the wrecking-ball hits already paid)
           flightOf(V).pitch = -HALF_PI; flightOf(V).yaw = hold.ang + Math.PI; flightOf(V).spinP = 0; flightOf(V).spinR = 0;
           flightOf(V).spinY = hold.omega * G.swingSpin; // (let go mid-turn: it keeps turning, flat, like a thrown plate)
@@ -516,7 +543,9 @@ export function createGrapple(ctx, W) {
     if (spot === 'fountain') return f.mode === 'run' ? 0 : 1;
     if (spot === 'bean') return W.spots.bounce(f, b, speed);
     if (b.isFence || b.fest || b.h < 5) { ctx.collapseBuilding(b, by.id); return b.fest ? 0.97 : 1; } // festival tents, stalls and fences are confetti: no damage, no momentum, no callout
-    const name = ctx.landmarkName(b), big = !!name || !!b.landmarkId; // (a place never named still counts as a landmark)
+    const name = ctx.landmarkName(b);
+    // (a place never named still counts as a landmark; an ordinary address, or a block that only has a file's id, does not)
+    const big = !!b.landmarkId && !/^(block|fill)_/.test(b.landmarkId) && (!ctx.isLandmark || ctx.isLandmark(b));
     const through = forceCollapse || speed >= GRAPPLE.smashMin;
     f.count++;
     const dmg = (GRAPPLE.bldgDmg + speed * GRAPPLE.bldgSpeedDmg) * (big ? 1.5 : 1) * by.atkMult;
@@ -526,7 +555,7 @@ export function createGrapple(ctx, W) {
     if (f.mom < 14) { const m = big ? 7 : 3; f.mom += m; by.gainMomentum(m); }
     if (by.isPlayer) ctx.addScore(big ? 1500 : 350);
     const e = bus.ev(EV.BUILDING_IMPACT);
-    e.who = V.id; e.by = by.id; e.type = f.type; e.building = b; e.landmarkId = b.landmarkId || ''; e.name = name; e.destroyed = !!b.destroyed;
+    e.who = V.id; e.by = by.id; e.type = f.type; e.building = b; e.landmarkId = b.landmarkId || ''; e.name = name; e.big = big; e.destroyed = !!b.destroyed;
     e.count = f.count; e.damage = dealt; e.h = b.h; e.x = b.x; e.y = Math.min(b.h, Math.max(6, f.y)); e.z = b.z;
     bus.emit(EV.BUILDING_IMPACT);
     W.hitStop(big ? 0.18 : Math.min(0.1, 0.05 + 0.015 * f.count));
@@ -623,7 +652,11 @@ export function createGrapple(ctx, W) {
     }
     const water = ctx.isWater(x, z);
     if (water) surface = 'water';
-    const n = ctx.world.crowdHit ? ctx.world.crowdHit(x, z, 15 * 15) : 0;
+    // (the front row stands 2.5 u beyond the mat: a body still well inside the ropes reached them from 15 u away, and
+    //  INTO THE CROWD! was called over a suplex in the ring)
+    const A = W.arena && W.arena.info, mat = A ? A.matHalf || A.half + 3.5 : 0;
+    const cr = A && Math.abs(x - A.cx) < mat && Math.abs(z - A.cz) < mat ? 6 : 15;
+    const n = ctx.world.crowdHit ? ctx.world.crowdHit(x, z, cr * cr) : 0;
     if (n > 0) {
       if (n >= 4 && surface === 'ground') surface = 'crowd';
       const e = bus.ev(EV.CROWD_CRUSHED);
@@ -681,6 +714,7 @@ export function createGrapple(ctx, W) {
     const f = flightOf(V);
     if (!f.on) return;
     f.on = false;
+    glide(V, 0.14);
     freeBody(V);
     stand(V, f.x, f.z, f.yaw + Math.PI);
     V.state = 'neutral';
@@ -710,6 +744,7 @@ export function createGrapple(ctx, W) {
           if (f.mode === 'run') {
             // Stopped dead against the wall: down it goes
             f.on = false;
+            glide(V, 0.14);
             freeBody(V);
             stand(V, f.x, f.z, f.yaw + Math.PI);
             V.state = 'neutral';
@@ -821,20 +856,31 @@ export function createGrapple(ctx, W) {
       pin.kickAt = r < 0.13 ? Infinity : 2.95 - 2.5 * Math.pow(clamp01((r - 0.13) / GRAPPLE.kickSpan), 4);
     }
     V.mid(_c);
-    A.setPose(_c.x, V.lieY + 8, _c.z, V.root.rotation.y + HALF_PI, 1.35, 0);
+    // Dropped across it from the side it stands on (always from the one side, it changed places with the air first)
+    const side = V.root.rotation.y + HALF_PI;
+    pin.yaw = Math.abs(angDiff(Math.atan2(_c.x - A.pos.x, _c.z - A.pos.z), side)) <= HALF_PI ? side : side + Math.PI;
+    glide(A, 0.26, 3);
+    A.setPose(_c.x, V.lieY + 8, _c.z, pin.yaw, 1.35, 0);
+    if (A.isPlayer) ctx.player.yaw = A.root.rotation.y;
     A.setState('pinning');
+    if (W.anims.refresh) W.anims.refresh(A); // (a knockout's cover is started by the match director, after the bodies were posed for this frame)
     if (V.state !== 'ko') V.setState('pinned', 0, V.lieByClip ? 'pinned' : null);
     const e = emit2(EV.PIN_START, A, V);
     e.forced = pin.forced;
     bus.emit(EV.PIN_START);
     return true;
   }
-  // The cover comes off: the pinner back on its feet beside the body
-  function pinnerOff(A, V) {
+  /** The cover comes off: the pinner back on its feet where they were, facing the body (match.js too, after a fall). */
+  function besideBody(A, V, dur) {
     V.mid(_c);
-    const y = V.root.rotation.y + HALF_PI, d = A.radius + 10;
+    const y = pin.yaw, d = A.radius + 10;
+    glide(A, dur);
+    stand(A, _c.x - Math.sin(y) * d, _c.z - Math.cos(y) * d, y);
+    if (W.anims.refresh) W.anims.refresh(A);
+  }
+  function pinnerOff(A, V) {
+    besideBody(A, V, 0.24);
     A.held = false; A.solid = true;
-    stand(A, _c.x + Math.sin(y) * d, _c.z + Math.cos(y) * d, y + Math.PI);
     if (A.isPlayer) ctx.player.yaw = A.root.rotation.y;
     A.setState('neutral');
   }
@@ -930,7 +976,7 @@ export function createGrapple(ctx, W) {
     sig.reset();
   }
   // The signature grapples run inside the hold (phase 'sig') with these internals
-  const sig = createSignatures(ctx, W, { hold, stand, endHold, impact, releaseThrower, smash, flightOf, emit2, carryH, groundY });
+  const sig = createSignatures(ctx, W, { hold, stand, endHold, impact, releaseThrower, smash, flightOf, emit2, carryH, groundY, pointOf, centreFor });
 
   // ------------------------------------------------------------------ finisher
   /** Momentum full, and the foe stunned, held by A, or down and in reach. */
@@ -1096,9 +1142,11 @@ export function createGrapple(ctx, W) {
     get active() { return hold.active || pin.active || fin.active || flights[0].on || flights[1].on; },
     /** Is `who` ('player' | 'rival') inside the ring square? */
     inRing(who) { return inRing[who]; },
+    /** Is f in a hold it can mash its way out of right now (with a fair chance: not one locked on)? For the prompts. */
+    breakable(f) { return hold.active && hold.V === f && !hold.locked && canBreak(); },
     /** The thrown / whipped body's flight record, or null: { type, mode ('run' | 'air' | 'slide'), vx, vz, y, count, rebounds }. */
     flight(f) { const r = flightOf(f); return r.on ? r : null; },
-    connect, startPickup, startPin, canFinisher, tryFinisher, strikable, cutDown, onDamage, pinStrength, clear,
+    connect, startPickup, startPin, besideBody, canFinisher, tryFinisher, strikable, cutDown, onDamage, pinStrength, clear,
     /** Move choice the lock-up would make from a fighter's intent right now (for prompts). */
     start() {
       endHold();

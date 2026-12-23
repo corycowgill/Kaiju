@@ -210,4 +210,121 @@ Backup files must be 2 MB or smaller.|Las copias deben tener un tamaño máximo 
 This backup version is not supported by this game.|Esta versión de copia no es compatible con el juego.|Cette version de sauvegarde n’est pas prise en charge.|このバックアップのバージョンには対応していません。|此游戏不支持该备份版本。
 This backup uses a save version this game cannot restore.|La copia usa una versión de guardado que no se puede restaurar.|La sauvegarde utilise une version de données incompatible.|このゲームでは復元できないバージョンの保存データです。|此备份使用了游戏无法恢复的存档版本。
 Could not save the restored profile. Free browser storage and try again.|No se pudo guardar el perfil restaurado. Libera espacio y reinténtalo.|Impossible d’enregistrer le profil restauré. Libérez de l’espace et réessayez.|復元したプロフィールを保存できませんでした。空き容量を確保して再度お試しください。|无法保存恢复的档案。请释放浏览器存储空间后重试。
+Main Battle Tank|Carro de combate|Char de combat|主力戦車|主战坦克
+Self-Propelled Howitzer|Obús autopropulsado|Obusier automoteur|自走榴弾砲|自行榴弹炮
+Attack Helicopter|Helicóptero de ataque|Hélicoptère d’attaque|攻撃ヘリ|武装直升机
+Missile Gunship|Helicóptero lanzamisiles|Hélicoptère lance-missiles|ミサイル攻撃ヘリ|导弹直升机
+Kamikaze Drone|Dron kamikaze|Drone kamikaze|自爆ドローン|自杀式无人机
+Strike Fighter|Cazabombardero|Chasseur-bombardier|戦闘攻撃機|战斗攻击机
+Rifle Infantry|Infantería de fusileros|Fantassin|ライフル歩兵|步枪兵
+Combat Mech|Meca de combate|Méca de combat|戦闘メカ|战斗机甲
+Mega-Mech ZX|Mega Meca ZX|Méga-Méca ZX|メガメカZX|巨型机甲ZX
+City Pedestrian|Peatón|Piéton|歩行者|城市行人
+First-person kits|Equipo en primera persona|Équipement à la première personne|一人称視点の装備|第一人称装备
+Infantry Rifle|Fusil de infantería|Fusil d’infanterie|歩兵用ライフル|步兵步枪
+Festival crowd|Público del festival|Public du festival|フェスの観客|音乐节观众
+Front Row Regular|Fan de primera fila|Habitué du premier rang|最前列の常連|前排常客
+Festival Photographer|Fotógrafo del festival|Photographe du festival|フェスのカメラマン|音乐节摄影师
+Merch Table Loyalist|Devoto del puesto de recuerdos|Fidèle du stand de souvenirs|物販の常連|周边摊铁粉
+The Foodie|El sibarita|Le gourmet|食いしん坊|美食家
+Weekend Dancer|Bailarín de fin de semana|Danseur du week-end|週末ダンサー|周末舞者
+The Local|El vecino|Le gars du coin|地元民|本地人
+Festival First-Timer|Novato del festival|Novice du festival|フェス初参加|音乐节新人
+Soundcheck Survivor|Superviviente de la prueba de sonido|Survivant des balances|リハーサルの生存者|试音幸存者
+Encore Enthusiast|Fan de los bises|Fan de rappels|アンコール好き|返场狂热者
+A nuclear reactor with teeth. The city asked him to lower his carbon footprint. He lowered his foot.|Un reactor nuclear con dientes. La ciudad le pidió que redujera su huella de carbono. Él bajó el pie.|Un réacteur nucléaire avec des dents. La ville lui a demandé de réduire son empreinte carbone. Il a posé le pied.|牙の生えた原子炉。街は炭素の足跡を減らしてほしいと頼んだ。彼は足を下ろした。|长着牙齿的核反应堆。城市请他减少碳足迹，于是他把脚踩了下来。
+Three heads, one body, and no agreement about which way to charge. All three voted to destroy the airport.|Tres cabezas, un cuerpo y ningún acuerdo sobre hacia dónde embestir. Las tres votaron por destruir el aeropuerto.|Trois têtes, un corps et aucun accord sur la direction de la charge. Toutes trois ont voté la destruction de l’aéroport.|頭は三つ、体は一つ。突進する方向は決まらない。空港の破壊だけは満場一致だった。|三个脑袋，一个身体，往哪边冲始终谈不拢。只有摧毁机场全票通过。
+Built to save the city. The engineers forgot to uncheck “demolish city” in the factory settings.|Construido para salvar la ciudad. Los ingenieros olvidaron desmarcar «demoler ciudad» en los ajustes de fábrica.|Construit pour sauver la ville. Les ingénieurs ont oublié de décocher « démolir la ville » dans les réglages d’usine.|街を守るために造られた。技術者は出荷時設定の「都市を破壊」を外し忘れた。|为拯救城市而造。工程师忘了在出厂设置里取消勾选“拆除城市”。
+Its crew was told to aim for the knees. From down here, everything looks like a knee.|A la tripulación le dijeron que apuntara a las rodillas. Desde aquí abajo, todo parece una rodilla.|On a dit à l’équipage de viser les genoux. Vu d’en bas, tout ressemble à un genou.|乗員は膝を狙えと言われた。下から見ると、全部が膝に見える。|乘员接到命令瞄准膝盖。从下面看，哪儿都像膝盖。
+Two guns, one reactor, and armor thick enough to be stepped on slowly.|Dos cañones, un reactor y un blindaje tan grueso que lo aplastan despacio.|Deux canons, un réacteur et un blindage assez épais pour se faire écraser lentement.|砲が二門、炉が一基。ゆっくり踏まれるだけの厚い装甲。|两门炮，一座反应堆，装甲厚到能被慢慢踩扁。
+Fires from a safe distance, as determined by a committee that has never seen a kaiju take a step.|Dispara desde una distancia segura, según un comité que nunca ha visto a un kaiju dar un paso.|Tire à distance de sécurité, selon un comité qui n’a jamais vu un kaiju faire un pas.|安全な距離から砲撃する。その距離は、怪獣の一歩を見たことのない委員会が決めた。|在安全距离外开火。这个距离由从没见过怪兽迈步的委员会决定。
+A lightning rod with eight wheels and a driver who did not read the job listing closely.|Un pararrayos con ocho ruedas y un conductor que no leyó bien la oferta de empleo.|Un paratonnerre à huit roues et un conducteur qui a mal lu l’offre d’emploi.|八輪の避雷針。運転手は求人票をよく読んでいなかった。|装了八个轮子的避雷针，司机当初没仔细看招聘启事。
+The pilot signed up for aerial surveillance. Nobody mentioned the target could surveil back at eye level.|El piloto se apuntó a vigilancia aérea. Nadie le dijo que el objetivo podía mirarlo a los ojos.|Le pilote s’est engagé pour la surveillance aérienne. Personne ne lui a dit que la cible le regarderait dans les yeux.|操縦士は空中監視に志願した。標的と目が合うとは誰も言わなかった。|飞行员报名的是空中监视。没人提过目标会平视着看回来。
+Twelve rockets, two rotors, and a strict policy of staying out of arm's reach.|Doce cohetes, dos rotores y una norma estricta: nunca al alcance del brazo.|Douze roquettes, deux rotors et une règle stricte : rester hors de portée de bras.|ロケット十二発、ローター二基。腕の届く所には近づかないのが鉄則。|十二枚火箭，两副旋翼，外加一条铁律：别进手臂够得着的范围。
+Has completed zero missions twice. The warranty was never going to matter.|Ha completado cero misiones dos veces. La garantía nunca iba a importar.|A accompli zéro mission, deux fois. La garantie n’allait jamais servir.|任務達成ゼロを二回記録。保証書に出番はない。|完成过两次“零任务”。保修单从来就用不上。
+Fast enough to break the sound barrier. Still too slow to escape the third-act budget.|Lo bastante rápido para romper la barrera del sonido. Demasiado lento para escapar del presupuesto del tercer acto.|Assez rapide pour franchir le mur du son. Trop lent pour échapper au budget du troisième acte.|音速の壁は破れる。クライマックスの予算からは逃げられない。|快得能突破音障，却逃不过第三幕的预算。
+When the budget said tank or battleship, someone circled both.|Cuando el presupuesto decía tanque o acorazado, alguien marcó los dos.|Le budget disait char ou cuirassé. Quelqu’un a entouré les deux.|予算書には「戦車か戦艦」とあった。誰かが両方に丸をつけた。|预算上写着坦克或战列舰，有人把两个都圈了。
+Issued one rifle, two magazines, and a very optimistic briefing about the weak spot.|Recibió un fusil, dos cargadores y una charla muy optimista sobre el punto débil.|Équipé d’un fusil, de deux chargeurs et d’un exposé très optimiste sur le point faible.|支給品はライフル一丁、弾倉二つ、そして弱点についての楽観的な説明。|配发步枪一支、弹匣两个，以及一份关于弱点的过分乐观的简报。
+Humanity put legs on a tank and called it progress. The tank would like its treads back.|La humanidad le puso piernas a un tanque y lo llamó progreso. El tanque quiere recuperar sus orugas.|L’humanité a mis des jambes à un char et appelé ça le progrès. Le char voudrait récupérer ses chenilles.|人類は戦車に脚を付けて進歩と呼んだ。戦車は履帯を返してほしいと言っている。|人类给坦克装上腿，称之为进步。坦克只想要回履带。
+The red paint means it is the final boss. The second cannon means someone approved the sequel.|La pintura roja indica que es el jefe final. El segundo cañón, que alguien aprobó la secuela.|La peinture rouge annonce le boss final. Le second canon annonce que quelqu’un a validé la suite.|赤い塗装は最終ボスの印。二門目の砲は続編が承認された印。|红漆说明它是最终首领。第二门炮说明有人批准了续集。
+Walked to work to avoid traffic. Technically, the road is now completely clear.|Fue a pie al trabajo para evitar el tráfico. Técnicamente, la calle ya está despejada.|Est allé au travail à pied pour éviter les bouchons. Techniquement, la route est maintenant dégagée.|渋滞を避けて徒歩で出勤。理屈の上では、道路は今がらがらだ。|为避开堵车走路上班。严格来说，路上现在确实很空。
+Comfortable grip, crisp sights, and a magazine designed by someone who assumed the target would be smaller.|Buen agarre, miras nítidas y un cargador diseñado por alguien que imaginó un blanco más pequeño.|Bonne prise en main, visée nette et un chargeur conçu par quelqu’un qui imaginait une cible plus petite.|握りやすく、照準も鮮明。弾倉の設計者は、もっと小さな標的を想定していた。|握感舒适，瞄具清晰，弹匣的设计者以为目标会小一些。
+Wore earplugs for the bass. They work surprisingly well on atomic roars.|Se puso tapones por los graves. Funcionan muy bien contra rugidos atómicos.|A mis des bouchons d’oreille pour les basses. Ils marchent très bien contre les rugissements atomiques.|重低音対策の耳栓。原子の咆哮にも意外とよく効く。|为低音戴了耳塞，对付原子咆哮也出奇地管用。
+Got the shot of a lifetime. Also got a very clear shot of the inside of a kaiju nostril.|Consiguió la foto de su vida. Y otra muy nítida del interior de la nariz de un kaiju.|A pris la photo de sa vie. Et une autre, très nette, de l’intérieur d’une narine de kaiju.|一生に一度の写真が撮れた。怪獣の鼻の穴の中も鮮明に撮れた。|拍到了一生难得的照片，还拍到了怪兽鼻孔内部的高清照。
+Will evacuate as soon as the limited edition tour shirt is in the bag.|Evacuará en cuanto tenga en la bolsa la camiseta de edición limitada.|Évacuera dès que le tee-shirt en édition limitée sera dans le sac.|限定ツアーTシャツを手に入れたら避難する予定。|等限量版巡演T恤装进袋子就撤离。
+Three blocks from the exit, two bites from finishing the Italian beef. Decisions are hard.|A tres calles de la salida y a dos bocados de acabar el sándwich. Decidir es difícil.|À trois rues de la sortie, à deux bouchées de finir son sandwich. Choisir est difficile.|出口まで三ブロック、サンドイッチは残り二口。悩ましい。|离出口三个街区，离吃完三明治还有两口。真难抉择。
+Mistook the ground tremors for the drop. Kept dancing through the evacuation announcement.|Confundió los temblores con el bajo. Siguió bailando durante el aviso de evacuación.|A pris les secousses pour les basses. A dansé pendant toute l’annonce d’évacuation.|地響きを曲の山場と勘違い。避難放送の間も踊り続けた。|把地面震动当成了高潮段落，疏散广播响着还在跳。
+Says the monster is much worse for traffic than last year. Knows a shortcut anyway.|Dice que el monstruo da más atascos que el año pasado. Aun así, conoce un atajo.|Dit que le monstre bouche plus les rues que l’an dernier. Connaît quand même un raccourci.|今年の怪獣は去年より渋滞がひどいと言う。それでも抜け道は知っている。|说今年的怪兽比去年更堵车，不过他知道一条近路。
+Asked whether the giant reptile was part of the lineup. The organizer said it was unconfirmed.|Preguntó si el reptil gigante estaba en el cartel. La organización dijo que no estaba confirmado.|A demandé si le reptile géant était au programme. L’organisateur a dit que ce n’était pas confirmé.|巨大な爬虫類も出演者かと尋ねた。主催者は未確認と答えた。|问巨型爬行动物是不是演出嘉宾，主办方说尚未确认。
+Has heard louder things during soundcheck. Admittedly, none of them had claws.|Ha oído cosas más fuertes en la prueba de sonido. Eso sí, ninguna tenía garras.|A entendu plus fort pendant les balances. Certes, rien n’avait de griffes.|リハーサルではもっと大きな音を聞いた。ただし爪は付いていなかった。|试音时听过更响的。当然，那些都没有爪子。
+Stayed to cheer for one more song. Did not expect one more monster.|Se quedó a pedir otra canción. No esperaba otro monstruo.|Est resté pour réclamer une autre chanson. N’attendait pas un autre monstre.|もう一曲を求めて残った。もう一体来るとは思わなかった。|留下来喊再来一首，没想到再来了一头怪兽。
+From parts unknown|De paradero desconocido|D’origine inconnue|出身地不明|来历不明
+From the laboratory|Del laboratorio|Du laboratoire|研究所から|来自实验室
+From a buried caldera|De una caldera sepultada|D’une caldeira enfouie|埋もれた火口から|来自地下火山口
+From the hadal trenches|De las fosas abisales|Des fosses abyssales|超深海の海溝から|来自超深渊海沟
+From the Arctic icefields|De los hielos del Ártico|Des glaces de l’Arctique|北極の氷原から|来自北极冰原
+From the amethyst caverns|De las cavernas de amatista|Des cavernes d’améthyste|紫水晶の洞窟から|来自紫晶洞窟
+From an old-growth forest|De un bosque milenario|D’une forêt millénaire|太古の森から|来自原始森林
+From the foundry district|Del barrio de las fundiciones|Du quartier des fonderies|鋳造所街から|来自铸造厂区
+No rules|Sin reglas|Sans règles|ルール無用|无规则
+No count-outs, no DQ: falls count anywhere|Sin cuenta fuera ni descalificación: las caídas valen en todas partes|Ni décompte extérieur ni disqualification : les tombés comptent partout|場外カウントも反則負けもなし。どこでもフォール有効|无场外读秒，无取消资格：随处压制有效
+Throw them into the fountain, the lake, the L|Lánzalos a la fuente, al lago o al tren elevado|Jetez-les dans la fontaine, le lac ou le métro aérien|噴水、湖、高架鉄道へ投げ込め|把对手扔进喷泉、湖里或高架铁路
+Training complete|Entrenamiento completado|Entraînement terminé|トレーニング完了|训练完成
+Ready for the title match|Listo para el combate por el título|Prêt pour le match pour le titre|タイトルマッチの準備完了|已准备好迎接冠军赛
+Lessons passed|Lecciones superadas|Leçons réussies|合格レッスン|通过课程
+Skip lesson|Omitir lección|Passer la leçon|レッスンを飛ばす|跳过课程
+Near fall|Por poco|De justesse|カウント2.9|险些落败
+Swing girder|Golpear con la viga|Frapper avec la poutre|鉄骨を振る|挥舞钢梁
+Rip up girder|Arrancar viga|Arracher la poutre|鉄骨を引き抜く|拔起钢梁
+Tour semi|Camión de la gira|Camion de la tournée|ツアートラック|巡演卡车
+Lighting tower|Torre de luces|Tour d’éclairage|照明塔|灯光塔
+Tear off a chunk|Arrancar un trozo|Arracher un morceau|塊を引き剥がす|撕下一块
+Rip up building|Arrancar edificio|Arracher le bâtiment|ビルを引き抜く|拔起建筑
+Walk up and tear a piece off|Acércate y arranca un trozo|Approchez et arrachez un morceau|近づいて一部を引き剥がす|靠近并撕下一块
+Walk up and throw it|Acércate y lánzalo|Approchez et lancez-le|近づいて投げる|靠近并投掷
+Get back in there|Vuelve al ring|Retournez-y|リングに戻れ|回到场上
+The crowd is turning|El público se vuelve en contra|Le public se retourne|観客が背を向け始めた|观众开始倒戈
+Then push a direction|Luego pulsa una dirección|Puis poussez une direction|続けて方向を入力|然后推方向
+Back to the menu|Volver al menú|Retour au menu|メニューに戻る|返回菜单
+Loading model|Cargando modelo|Chargement du modèle|モデルを読み込み中|正在加载模型
+Kaiju ready|Kaiju listo|Kaiju prêt|怪獣準備完了|怪兽已就绪
+Paralyzing roar|Rugido paralizante|Rugissement paralysant|麻痺の咆哮|麻痹咆哮
+Your match is in progress. Close the tour board to return to it.|Tu combate está en curso. Cierra el tablón de la gira para volver.|Votre match est en cours. Fermez le tableau de la tournée pour y revenir.|試合の途中です。ツアー画面を閉じると試合に戻ります。|比赛正在进行。关闭巡回赛面板即可返回。
+Anywhere|Donde sea|N’importe où|どこでも|任意位置
+Stick|Palanca|Stick|スティック|摇杆
+Sweep|Coletazo|Balayage|スイープ|横扫
+Why did the kaiju skip the buffet? It already ate downtown.|¿Por qué el kaiju no fue al bufé? Ya se había comido el centro.|Pourquoi le kaiju a-t-il sauté le buffet ? Il avait déjà mangé le centre-ville.|怪獣がビュッフェに来ない理由は？もう都心を食べたから。|怪兽为什么不吃自助餐？它已经吃过市中心了。
+A kaiju walks into a bar. Then the bar next door. Then the whole block.|Un kaiju entra en un bar. Luego en el de al lado. Luego en toda la manzana.|Un kaiju entre dans un bar. Puis dans celui d’à côté. Puis dans tout le quartier.|怪獣がバーに入った。次は隣のバー。次は一区画まるごと。|怪兽走进一家酒吧，然后是隔壁那家，然后是整条街。
+Kaiju fitness tracker: 4 steps, 12 city blocks, 0 regrets.|Pulsera de actividad kaiju: 4 pasos, 12 manzanas, 0 remordimientos.|Podomètre du kaiju : 4 pas, 12 pâtés de maisons, 0 regret.|怪獣の活動量計：4歩、12区画、後悔ゼロ。|怪兽运动手环：4步，12个街区，0后悔。
+Weather forecast: cloudy, with a 90% chance of Gorrak.|Pronóstico del tiempo: nublado, con un 90 % de probabilidad de Gorrak.|Météo : nuageux, avec 90 % de risques de Gorrak.|天気予報：曇り、Gorrakの確率90%。|天气预报：多云，Gorrak出现概率90%。
+Gorrak's realtor lists every building as "recently renovated."|El agente inmobiliario de Gorrak anuncia todos los edificios como «recién reformados».|L’agent immobilier de Gorrak présente chaque immeuble comme « récemment rénové ».|Gorrakの不動産屋は、どのビルも「改装したて」と紹介する。|Gorrak的房产中介把每栋楼都标成“近期翻新”。
+Tridon never loses an argument. It's always two heads against one.|Tridon nunca pierde una discusión. Siempre son dos cabezas contra una.|Tridon ne perd jamais un débat. C’est toujours deux têtes contre une.|Tridonは口げんかに負けない。いつも頭二つ対一つだから。|Tridon吵架从不输，总是两个脑袋对一个。
+Tridon's three heads finally agreed on something: your tank looks crunchy.|Las tres cabezas de Tridon por fin coinciden en algo: tu tanque parece crujiente.|Les trois têtes de Tridon sont enfin d’accord : votre char a l’air croustillant.|Tridonの三つの頭がついに同意した。あの戦車はサクサクしていそうだ。|Tridon的三个脑袋终于达成一致：你的坦克看着很脆。
+Three heads, one stomach, zero dinner reservations. Tridon eats wherever it lands.|Tres cabezas, un estómago, cero reservas. Tridon cena donde aterriza.|Trois têtes, un estomac, zéro réservation. Tridon mange là où il se pose.|頭三つ、胃袋一つ、予約ゼロ。Tridonは降りた所で食事する。|三个脑袋，一个胃，零预订。Tridon落在哪儿就吃哪儿。
+Mechra's warranty does not cover "stepped on a stadium."|La garantía de Mechra no cubre «pisó un estadio».|La garantie de Mechra ne couvre pas « a marché sur un stade ».|Mechraの保証は「スタジアムを踏んだ」場合は対象外。|Mechra的保修不包括“踩到体育场”。
+The army asked Mechra to surrender. Mechra asked where to download surrender.exe.|El ejército pidió a Mechra que se rindiera. Mechra preguntó dónde descargar rendirse.exe.|L’armée a demandé à Mechra de se rendre. Mechra a demandé où télécharger reddition.exe.|軍はMechraに降伏を求めた。Mechraは「降伏.exe」の入手先を尋ねた。|军队要求Mechra投降。Mechra问在哪里下载“投降.exe”。
+Cindervault's doctor said to cut back on magma. Cindervault said no. Loudly.|El médico de Cindervault le dijo que tomara menos magma. Cindervault dijo que no. A gritos.|Le médecin de Cindervault lui a dit de réduire le magma. Cindervault a dit non. Très fort.|医者はマグマを控えろと言った。Cindervaultは断った。大声で。|医生劝Cindervault少喝岩浆。Cindervault说不，声音很大。
+Brineveil's lure is just a nightlight. It's not scary. You're scary.|El señuelo de Brineveil es solo una lamparita. No da miedo. Tú das miedo.|Le leurre de Brineveil n’est qu’une veilleuse. Il ne fait pas peur. Vous, si.|Brineveilの提灯はただの常夜灯。怖くない。怖いのはそっちだ。|Brineveil的诱饵只是盏小夜灯。它不可怕，你才可怕。
+Brineveil's favourite city? San Fran-SEA-sco.|¿La ciudad favorita de Brineveil? San Francisco: tiene mar por tres lados.|La ville préférée de Brineveil ? San Francisco : la mer sur trois côtés.|Brineveilの好きな街？三方を海に囲まれたサンフランシスコ。|Brineveil最喜欢的城市？三面环海的旧金山。
+Rimehorn's idea of a light snack: one frozen food truck, truck included.|Un tentempié según Rimehorn: un camión de congelados, camión incluido.|Un en-cas selon Rimehorn : un camion de surgelés, camion compris.|Rimehornの軽いおやつ：冷凍食品のトラック一台、トラックごと。|Rimehorn眼中的小点心：一车冷冻食品，连车一起。
+Rimehorn doesn't do small talk. It does glacier talk: slow, then devastating.|Rimehorn no charla. Habla como un glaciar: despacio y luego arrasa.|Rimehorn ne bavarde pas. Il parle comme un glacier : lentement, puis il ravage tout.|Rimehornは世間話をしない。話し方は氷河式。ゆっくり、そして壊滅的。|Rimehorn不闲聊。它像冰川一样说话：先慢，后毁灭。
+Vesperax has two moods: elegant, and "who left this tank here?"|Vesperax tiene dos estados de ánimo: elegante y «¿quién dejó aquí este tanque?».|Vesperax a deux humeurs : élégante, et « qui a laissé ce char ici ? »|Vesperaxの気分は二つ。優雅か、「誰だ、ここに戦車を置いたのは」か。|Vesperax有两种心情：优雅，以及“谁把坦克停这儿了？”
+Thornwake is technically a tree, so every rampage counts as landscaping.|Thornwake es técnicamente un árbol, así que cada destrozo cuenta como jardinería.|Thornwake est techniquement un arbre : chaque saccage compte comme du jardinage.|Thornwakeは分類上は樹木。だから大暴れもすべて造園作業。|Thornwake严格来说是棵树，所以每次暴走都算园林绿化。
+Thornwake's dating profile: tall, woody, loves long walks through downtown.|Perfil de citas de Thornwake: alto, leñoso, le encantan los largos paseos por el centro.|Profil de rencontre de Thornwake : grand, boisé, aime les longues promenades en centre-ville.|Thornwakeの自己紹介：長身、木質、都心の長い散歩が好き。|Thornwake的交友资料：高大，木质，喜欢在市中心长时间散步。
+Ferrumaw collects scrap metal. Your car is now "vintage."|Ferrumaw colecciona chatarra. Tu coche ahora es «de época».|Ferrumaw collectionne la ferraille. Votre voiture est désormais « vintage ».|Ferrumawは鉄くずを集めている。あの車はもう「ヴィンテージ」。|Ferrumaw收集废铁。你的车现在是“古董车”了。
+Ferrumaw rolls into a ball when nervous. Downtown gets nervous when Ferrumaw rolls.|Ferrumaw se hace una bola cuando se pone nervioso. El centro se pone nervioso cuando Ferrumaw rueda.|Ferrumaw se roule en boule quand il est nerveux. Le centre-ville est nerveux quand Ferrumaw roule.|Ferrumawは不安になると丸まる。Ferrumawが転がると都心が不安になる。|Ferrumaw紧张时会缩成球。Ferrumaw一滚，市中心就紧张。
+Parking enforcement stopped ticketing kaiju. The meters keep disappearing.|Ya no multan a los kaiju por aparcar mal. Los parquímetros desaparecen.|On ne verbalise plus les kaiju mal garés. Les parcmètres disparaissent.|怪獣への駐車違反の取り締まりは中止。メーターが次々に消えるため。|交警不再给怪兽贴罚单了，停车计时器老是消失。
+Kaiju don't use GPS. They make their own shortcuts.|Los kaiju no usan GPS. Hacen sus propios atajos.|Les kaiju n’utilisent pas de GPS. Ils créent leurs raccourcis.|怪獣にナビは要らない。近道は自分で作る。|怪兽不用导航，它们自己开近路。
+Why don't kaiju play chess? They keep eating the castles.|¿Por qué los kaiju no juegan al ajedrez? Se comen las torres.|Pourquoi les kaiju ne jouent-ils pas aux échecs ? Ils mangent les tours.|怪獣がチェスをしない理由は？城の駒を食べてしまうから。|怪兽为什么不下国际象棋？它们老把城堡吃掉。
+How do kaiju say goodbye? "See you in the rubble."|¿Cómo se despide un kaiju? «Nos vemos entre los escombros».|Comment un kaiju dit-il au revoir ? « À bientôt dans les décombres. »|怪獣の別れの挨拶は？「また瓦礫で会おう」|怪兽怎么道别？“废墟里见。”
+Kaiju diet tip: low carb, high concrete.|Consejo de dieta kaiju: pocos hidratos, mucho hormigón.|Régime kaiju : peu de glucides, beaucoup de béton.|怪獣の食事法：糖質控えめ、コンクリート多め。|怪兽饮食建议：低碳水，高混凝土。
+City council approved the new bridge. Again. Fifth time this week.|El ayuntamiento aprobó el nuevo puente. Otra vez. La quinta esta semana.|La mairie a approuvé le nouveau pont. Encore. Cinquième fois cette semaine.|市議会が新しい橋を承認した。また。今週五回目。|市议会批准了新桥。又一次。这周第五次了。
+Why are kaiju bad at hide-and-seek? They ARE the tallest building.|¿Por qué los kaiju juegan mal al escondite? SON el edificio más alto.|Pourquoi les kaiju sont-ils nuls à cache-cache ? Ils SONT le plus grand immeuble.|怪獣がかくれんぼに弱い理由は？自分が一番高いビルだから。|怪兽为什么不擅长捉迷藏？它们自己就是最高的楼。
+Home insurance covers fire, flood and theft. Stomping is extra.|El seguro del hogar cubre incendio, inundación y robo. Los pisotones van aparte.|L’assurance habitation couvre incendie, inondation et vol. Le piétinement est en option.|住宅保険は火災、水害、盗難が対象。踏みつけは別料金。|房屋保险包含火灾、水灾和盗窃。踩踏另收费。
+Lake Michigan is now rated "mostly kaiju-free." Mostly.|El lago Míchigan ahora está «casi libre de kaiju». Casi.|Le lac Michigan est désormais « presque sans kaiju ». Presque.|ミシガン湖は現在「ほぼ怪獣なし」。ほぼ。|密歇根湖现在被评为“基本无怪兽”。基本。
+A polite kaiju is still a kaiju. It just says sorry after the stomp.|Un kaiju educado sigue siendo un kaiju. Solo pide perdón después del pisotón.|Un kaiju poli reste un kaiju. Il s’excuse juste après le piétinement.|礼儀正しくても怪獣は怪獣。踏んだ後に謝るだけ。|有礼貌的怪兽还是怪兽，只是踩完会说声对不起。
+Tip: Buildings in the city center are taller — more destruction, more points!|Consejo: los edificios del centro son más altos: ¡más destrucción, más puntos!|Astuce : les immeubles du centre sont plus hauts. Plus de destruction, plus de points !|ヒント：中心部のビルは高い。壊すほど高得点！|提示：市中心的楼更高，破坏越多，得分越多！
+Tip: Your atomic breath charges faster when you stomp buildings.|Consejo: tu aliento atómico se carga antes si pisoteas edificios.|Astuce : votre souffle atomique se recharge plus vite si vous piétinez des immeubles.|ヒント：ビルを踏みつぶすとアトミックブレスが早くたまる。|提示：踩踏建筑能让原子吐息更快充能。
+Tip: Watch out for the military jets — they pack a punch!|Consejo: cuidado con los cazas militares, ¡pegan fuerte!|Astuce : méfiez-vous des avions de chasse, ils frappent fort !|ヒント：軍の戦闘機に注意。威力は強烈！|提示：小心军用战机，它们火力很猛！
+Tip: The river makes good cover from tank fire.|Consejo: el río te protege bien del fuego de los tanques.|Astuce : le fleuve protège bien des tirs de chars.|ヒント：川の中なら戦車の砲撃をしのげる。|提示：河流是躲避坦克炮火的好掩护。
 `;

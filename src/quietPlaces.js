@@ -12,6 +12,8 @@ export const QUIET_PLACES = new Set([
   'war_memorial_veterans_building', 'war_memorial_opera_house', 'marines_memorial_club_and_hotel',
   // Ordinary towers whose name reads as New York's on a banner: Tokyo (Hamamatsucho), Seattle
   'world_trade_center_hamamatsucho', 'world_trade_center_west',
+  // Houses of worship whose name does not say so (placeNames.js leaves out the ones that do)
+  'st_peters_in_the_loop', 'zojoji', 'tsukiji_honganji',
 ]);
 /** True for a building the game brings down without naming it. */
 export const isQuietPlace = (b) => !!b && QUIET_PLACES.has(b.landmarkId);

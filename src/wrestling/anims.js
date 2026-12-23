@@ -18,14 +18,18 @@
 //    heads that track the opponent, and hand IK that puts the holder's hands on the
 //    other body in lock-ups, lifts, swings and pins whatever the two kaiju's
 //    proportions are.
+//  - Under those, on the hips alone, it keeps the picture whole where the combat
+//    core moves a body at once (glide) and sets a body that is down, getting up
+//    or lying across the other one on what is under it (settle, bodyFit.js).
 // The combat core moves the ROOTS (position, yaw, and the pitch / roll of a
 // lying, held or thrown body: Fighter.setPose / lie / lean); the anims marked
 // rootDriven are body-frame poses meant to sit on a root tipped that way.
 import * as THREE from 'three';
 import { EV } from './events.js';
-import { buildRig, bakeClip, twoBone, eulerQuat } from './animRig.js';
+import { buildRig, bakeClip, twoBone, eulerQuat, newPose, resetPose, solvePose } from './animRig.js';
 import { DEFS } from './animDefs.js';
 import { SIGNATURES } from './signatures.js';
+import { makeSkin, poseSkin, underside, restGap } from './bodyFit.js';
 
 /** name -> { loop, hold, rootDriven, clips, dur, marks }.
  *  loop:  plays until stop() / the next play();
@@ -37,7 +41,7 @@ import { SIGNATURES } from './signatures.js';
 const FALLBACK = {
   strike_1: ['punch'], strike_2: ['punch'], strike_3: ['punch'], heavy: ['skill1', 'punch'], clothesline: ['skill3', 'punch'],
   splash: ['jump', 'stomp'], stomp: ['stomp'], block: ['idle2'], block_hit: [], hit_high: [], hit_low: [], stagger: [], stunned: ['idle2'],
-  grab_reach: ['punch'], lockup: ['idle2'], lift: ['cast2', 'cast1'], carried: ['idle2'], throw: ['skill1', 'punch'], whip_send: ['punch'],
+  grab_reach: ['punch'], lockup: ['idle2'], lift: ['cast2', 'cast1'], carried: ['idle2'], swung: ['idle2'], throw: ['skill1', 'punch'], whip_send: ['punch'],
   whip_run: ['run'], suplex: ['cast3', 'stomp'], swing: ['walk'], knockdown: ['death', 'dead'], downed: ['dead', 'death'], getup: [],
   pin_cover: ['stomp'], pinned: ['dead', 'death'], kickout: ['jump'], taunt_a: ['cheer', 'shrug', 'skill2'], taunt_b: ['cast2', 'skill2'],
   taunt_win: ['dance'], finisher_windup: ['cast3', 'skill2'], finisher_strike: ['stomp'], finisher_victim: ['dead', 'death'],
@@ -205,6 +209,7 @@ function sprung(S, i, force, k, c, h, lo, hi) {
   if (S[i] < lo) { S[i] = lo; if (S[i + 1] < 0) S[i + 1] = 0; } else if (S[i] > hi) { S[i] = hi; if (S[i + 1] > 0) S[i + 1] = 0; }
 }
 const _once = { duration: undefined, commit: undefined, hold: false, restart: true };
+const _probe = newPose();   // jointAt's scratch pose
 
 /** @returns {{ start, play, stop, current, update, updateIdle, dispose, info, markTime }} */
 export function createAnims(ctx, W) {
@@ -228,6 +233,10 @@ export function createAnims(ctx, W) {
       // inertia: the root's height, vertical speed, acceleration (world), pitch / roll and their rates; the limb springs; how high the last hit landed (0 feet .. 1 head); legs loose (0..1)
       py: f.root.position.y, vy: 0, ax: 0, ay: 0, az: 0, rx: f.root.rotation.x, rz: f.root.rotation.z, wP: 0, wR: 0,
       S: new Float32Array(S_N), hi: 0.6, air: 0,
+      // the hips after the mixer (as it wrote them, as they were left), the height correction in force, and a body on its
+      // way from where it was to where the core has just put it (glide)
+      hp0: new THREE.Vector3(), hq0: new THREE.Quaternion(), hp1: new THREE.Vector3(NaN), hq1: new THREE.Quaternion(9, 9, 9, 9), hy: 0, skin: null,
+      gl: { t: 0, dur: 0, hop: 0, p: new THREE.Vector3(), q: new THREE.Quaternion() },
     };
   }
   function stateOf(f) {
@@ -328,6 +337,75 @@ export function createAnims(ctx, W) {
       // (a tail bone that is also a thigh: the shin under it stays with the body)
       for (let s = 0; s < 2; s++) if (R.leg[s].iUp === R.iTail) nudge(st, R.leg[s].iLo, -S[S_TP], -S[S_TY], 0);
     }
+  }
+  // ---- the hips: what is under the body, and moves the core makes in one frame ----
+  const LYING = { downed: 1, pinned: 1, ko: 1, gettingUp: 1 };
+  /** The height correction for a body on the mat: down (or up) until its underside is on it. */
+  function footing(st, dt) {
+    const f = st.f, o = f.opponent, ground = -f.sink;
+    let want = 0, on = false;
+    if ((LYING[f.state] && !f.held) || (f.state === 'pinned' || f.state === 'ko') || (f.state === 'taunting' && f.lie > 0.01)) {
+      const dig = st.R.quirks.dig || 0.03;
+      poseSkin(st.skin); want = ground - underside(st.skin, 0.03 + (dig - 0.03) * smooth01(f.lie)); on = true;
+    } else if (f.state === 'pinning' && o && states[o.id] && states[o.id].skin) {
+      // (the cover: onto the one under it, not through the mat)
+      const os = states[o.id].skin;
+      poseSkin(st.skin); poseSkin(os);
+      o.mid(_v1);
+      const gap = restGap(st.skin, os, _v1.x, _v1.z), low = underside(st.skin) - ground;
+      want = Number.isFinite(gap) ? -Math.min(gap + 0.6, low) : 0; on = true;
+    }
+    if (!on && Math.abs(st.hy) < 0.02) { st.hy = 0; return; }
+    want = Math.max(-16, Math.min(8, want));
+    st.hy += (want - st.hy) * (1 - Math.exp(-dt * (!on ? 14 : want > st.hy ? 60 : 24))); // (out of the ground at once, down onto it softly)
+  }
+  /** A long tail stays on top of the ground: swung up at its root by as much as it would be under it. (The poses are made
+   *  for a body standing straight: leaning back, crouched, sitting up or held by the throat, Mechra had 33 u of tail in the mat) */
+  function tailUp(st) {
+    const R = st.R, B = st.B, T = R.tailRest, n = T ? T.length : 0;
+    if (R.iTail < 0 || !n) return;
+    const ground = -Math.max(0, st.f.sink), root = B[R.iTail];
+    root.getWorldPosition(_v1);
+    let a = 0;
+    for (let j = 0; j <= n; j++) {
+      B[T[Math.min(j, n - 1)]].getWorldPosition(_v2);
+      if (j === n) { B[n > 1 ? T[n - 2] : R.iTail].getWorldPosition(_v3); _v2.lerp(_v3, -0.9); } // (the tip, past the last joint)
+      const h = Math.hypot(_v2.x - _v1.x, _v2.z - _v1.z), dy = _v2.y - _v1.y, r = 3 - 2.4 * j / n; // (as thick as it is there)
+      a = Math.max(a, Math.asin(clampTo((ground + r - _v1.y) / Math.max(1, Math.hypot(h, dy)), -1, 1)) - Math.atan2(dy, h));
+      if (j === n) { _v4.set(_v2.x - _v1.x, 0, _v2.z - _v1.z); }
+    }
+    if (a <= 0.003) return;
+    if (_v4.lengthSq() < 1) { const y = st.f.root.rotation.y; _v4.set(-Math.sin(y), 0, -Math.cos(y)); } // (hanging straight down: out behind)
+    _v4.normalize();
+    _v4.set(-_v4.z, 0, _v4.x);            // the level axis across it: along x up
+    _q1.setFromAxisAngle(_v4, Math.min(a, 1.9));
+    root.parent.getWorldQuaternion(_q2);
+    _q3.copy(_q2).invert().multiply(_q1).multiply(_q2);
+    root.quaternion.premultiply(_q3);
+  }
+  /** First of the layers: the hips. dt 0 = frozen: nothing moves on. */
+  function hips(st, dt) {
+    if (!st.R) return;
+    bonesOf(st);
+    const b = st.B[st.R.iHips], root = st.f.root, G = st.gl;
+    if (!st.skin) st.skin = makeSkin(st.glb, st.R);
+    // (as with the other layers: a mixer that did not tick leaves what was written last time)
+    if (b.position.equals(st.hp1)) b.position.copy(st.hp0); else st.hp0.copy(b.position);
+    if (b.quaternion.equals(st.hq1)) b.quaternion.copy(st.hq0); else st.hq0.copy(b.quaternion);
+    root.updateMatrixWorld(true);
+    footing(st, dt);
+    if (st.hy !== 0) { b.getWorldPosition(_v1); _v1.y += st.hy; b.position.copy(b.parent.worldToLocal(_v1)); }
+    if (G.t < G.dur) {
+      G.t += dt;
+      const u = Math.min(1, G.t / G.dur), k = smooth01(u);
+      b.updateWorldMatrix(false, false);
+      b.getWorldPosition(_v1); b.getWorldQuaternion(_q1);
+      _v2.copy(G.p).lerp(_v1, k); _v2.y += G.hop * Math.sin(Math.PI * u);
+      _q2.copy(G.q).slerp(_q1, k);
+      b.position.copy(b.parent.worldToLocal(_v2));
+      b.quaternion.copy(b.parent.getWorldQuaternion(_q3).invert().multiply(_q2));
+    }
+    st.hp1.copy(b.position); st.hq1.copy(b.quaternion);
   }
   /** A hit from world (x, y, z): kick the recoil spring away from it, and everything loose with it. mag ~0..1.5 */
   function recoil(st, x, z, mag, y) {
@@ -470,6 +548,7 @@ export function createAnims(ctx, W) {
     springs(st, dt);
     look(st, dt);
     st.f.root.updateMatrixWorld(true);
+    if (st.R.iTail >= 0) { tailUp(st); st.B[st.R.iTail].updateMatrixWorld(true); }
     grips(st, dt);
     for (let i = 0; i < mod.length; i++) st.wrote[i].copy(B[mod[i]].quaternion);
   }
@@ -539,7 +618,7 @@ export function createAnims(ctx, W) {
   function tick(dt) {
     for (const id in states) {
       const f = W[id];
-      if (!f) continue;
+      if (!f || f.gone) continue;
       const st = stateOf(f);
       track(st, dt);
       // A finished one-shot (ours or a mocap power clip) hands back to locomotion
@@ -548,8 +627,9 @@ export function createAnims(ctx, W) {
       else if (st.anim) follow(st);
     }
     // Layers once BOTH kaiju have their clip pose (the grips read the other body's bones)
-    for (const id in states) if (W[id] && states[id]) { bonesOf(states[id]); W[id].root.updateMatrixWorld(true); }
-    for (const id in states) if (W[id] && states[id]) layers(states[id], dt);
+    // (...and are where they lie; the one on top after the one under it)
+    for (const top of [false, true]) for (const id in states) if (W[id] && !W[id].gone && states[id] && (W[id].state === 'pinning') === top) { hips(states[id], dt); W[id].root.updateMatrixWorld(true); }
+    for (const id in states) if (W[id] && !W[id].gone && states[id]) layers(states[id], dt);
   }
   // What a playing anim needs from frame to frame: cycles matched to the root's speed, and held poses that turn into loops
   function follow(st) {
@@ -636,6 +716,7 @@ export function createAnims(ctx, W) {
       fighter.animName = '';
       const st = stateOf(fighter);
       st.anim = ''; st.gait = ''; st.sub = '';
+      if (fade === 0) { st.gl.dur = 0; st.hy = 0; } // (put back in a corner: a cut)
       if (!started) { fighter.glb.resetAnim(); return; }
       const key = ensure(st, 'idle');
       if (key) { fighter.glb.loop(key, fade); st.gait = 'idle'; st.gaitT = 1; } else fighter.glb.loop('idle', fade);
@@ -672,6 +753,37 @@ export function createAnims(ctx, W) {
       // centre), plus the grip's press, so the body rests on the palms instead of floating over them
       const up = 0.87 * R.armLen, wide = Math.max(0, R.shoulderX - 3.4);
       return R.shoulderY + Math.sqrt(Math.max(up * up - wide * wide, up * up * 0.5)) + 4;
+    },
+    /**
+     * Call it just BEFORE the core puts a body somewhere else in one frame (onto a cover, off it, out of a carry, turned
+     * about at the end of a whip): the picture eases from where the body is to where it has been put, over dur seconds,
+     * hop u higher on the way. The root - the gameplay position - is there at once.
+     */
+    glide(fighter, dur = 0.22, hop = 0) {
+      const st = states[fighter.id];
+      if (!st || !st.R || !st.B || st.glb !== fighter.glb) return;
+      const b = st.B[st.R.iHips], G = st.gl;
+      b.updateWorldMatrix(true, false);
+      b.getWorldPosition(G.p); b.getWorldQuaternion(G.q);
+      G.t = 0; G.dur = dur; G.hop = hop;
+    },
+    /** ...and just AFTER it, when the core moves the body later in the frame than this module has run (the match director
+     *  does): or it is drawn once where it was put before it eases there from where it was. */
+    refresh(fighter) { const st = states[fighter.id]; if (st && st.R && st.glb === fighter.glb) { hips(st, 0); fighter.root.updateMatrixWorld(true); } },
+    /**
+     * Where a joint is in the pose a clip has at time t (s of the clip), for a body standing at the origin facing +Z:
+     * for placing one body by the other's hands. joint: a bone's name, or 'hands' / 'feet' (the middle of the two).
+     * Rig space (u); null without a rig. Do not write to it.
+     */
+    jointAt(fighter, name, t, joint) {
+      const st = stateOf(fighter), R = st.R, def = DEFS[name];
+      if (!R || !def) return null;
+      const J = st.rig.joints || (st.rig.joints = {}), key = name + '|' + t.toFixed(2);
+      let P = J[key];
+      if (!P) { resetPose(_probe); def.pose(t, _probe, R, def.dur); solvePose(R, _probe); P = J[key] = R._P.map((v) => v.clone());
+        P.hands = P[R.arm[0].iEnd].clone().add(P[R.arm[1].iEnd]).multiplyScalar(0.5);
+        P.feet = R.leg[0].kneeOnly ? P[R.leg[1].iEnd] : P[R.leg[0].iEnd].clone().add(P[R.leg[1].iEnd]).multiplyScalar(0.5); } // (Tridon's left foot bone is parked in its tail)
+      return P[joint] || P[R.index[joint]];
     },
     /** The wrestling anim last played on the fighter ('' after stop()). */
     current(fighter) { return fighter.animName; },

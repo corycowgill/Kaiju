@@ -10,12 +10,12 @@
 <meta name="theme-color" content="#000000" />
 <title>怪獣ハヴォック · Kaiju Havoc</title>
 <link rel="icon" href="data:,"><!-- (no favicon: stops the browser's own /favicon.ico request at the menu) -->
-<link rel="stylesheet" href="./src/achievements.css?v=1.30.23">
-<link rel="stylesheet" href="./src/championshipTour.css?v=3">
-<link rel="stylesheet" href="./src/havocChallenges.css?v=2">
-<link rel="stylesheet" href="./src/playerProfiles.css?v=1.30.23">
-<link rel="stylesheet" href="./src/controls.css?v=1.30.23">
-<link rel="stylesheet" href="./src/kaijuCam/kaijuCam.css?v=1.30.23">
+<link rel="stylesheet" href="./src/achievements.css?v=1.30.26">
+<link rel="stylesheet" href="./src/championshipTour.css?v=1.30.26">
+<link rel="stylesheet" href="./src/havocChallenges.css?v=1.30.26">
+<link rel="stylesheet" href="./src/playerProfiles.css?v=1.30.26">
+<link rel="stylesheet" href="./src/controls.css?v=1.30.26">
+<link rel="stylesheet" href="./src/kaijuCam/kaijuCam.css?v=1.30.26">
 <link rel="preload" as="image" href="./assets/ui/achievements/trophies.webp">
 
 <!-- Japanese-inspired display fonts -->
@@ -42,6 +42,8 @@
     --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
     --fs-cap: clamp(10px, 7px + 0.45vmin, 12px);      /* labels, keycaps */
     --fs-body: clamp(12px, 8px + 0.75vmin, 16px);     /* chips, toasts */
+    --fs-note: clamp(10.5px, 8.5px + 0.35vmin, 13px); /* the smallest print there is: notes and captions of the campaign, trophy and profile screens */
+    --fs-note2: clamp(11px, 9px + 0.45vmin, 15px);    /* their running text */
     --fs-value: clamp(15px, 9px + 1.3vmin, 24px);     /* wave, combo label */
     --fs-score: clamp(22px, 10px + 2.6vmin, 40px);    /* score, combo mult */
     --fs-banner: clamp(34px, 12px + 5.5vmin, 78px);   /* wave banner */
@@ -159,6 +161,8 @@
     text-shadow: 0 2px 0 #8a3a00, var(--txt-outline);
   }
   .stat-line { display: flex; gap: var(--sp-2); align-items: baseline; margin-top: 2px; }
+  .stat-line i { font-style: normal; }
+  body.hc-run :is(#wave-label, #waveText, .wave-dot) { display: none; } /* (a City Challenge has no waves) */
   .stat-line b { font-family: var(--f-display); font-weight: 400; font-size: var(--fs-value); letter-spacing: 1px; color: var(--c-cream); }
   /* Combo lives in the stats column: a fixed home that never covers a control.
      Space is reserved (opacity only) so the minimap below doesn't jump. */
@@ -219,8 +223,9 @@
   #lab-btn b { font-weight: 400; color: var(--c-ok); }
   #lab-btn .jp-sub { font-size: 0.75em; }
   #lab-btn:is(:hover, :focus-visible, .pad-focus) { border-color: var(--c-gold); background: rgba(255, 204, 102, 0.14); outline: none; }
-  #menu:not([data-mode="havoc"]) #lab-btn { display: none; }
+  #menu:not([data-mode="havoc"]) #lab-btn, #menu[data-mode="havoc"] #online-fighter-btn { display: none; } /* (Havoc is played alone: PLAY ONLINE there opened a title match) */
   #lab-dialog {
+    margin: auto; /* (the sheet's own * { margin: 0 } took the browser's centring away: it opened in the top left corner) */
     box-sizing: border-box; width: min(600px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: var(--sp-5); overflow: auto;
     background: rgba(5, 1, 2, 0.96); color: var(--c-cream); border: 1px solid rgba(255, 230, 200, 0.2); border-radius: 2px; box-shadow: var(--glow);
     font-family: var(--f-display); letter-spacing: 2px;
@@ -287,6 +292,13 @@
   #vs-menu-help { font-size:13px; color:#e5c7ae; margin:6px 8px; }
   #boss-bar { display: none; width: clamp(200px, 40vw, 520px); }
   #boss-name { text-align: center; font-family: var(--f-display); font-size: var(--fs-body); letter-spacing: 5px; color: #ff5566; margin-bottom: 3px; }
+  /* (a phone: as wide as the room between the bars and the map, the name on one line, and the wave's own chip steps aside while the boss is up) */
+  body.touch .hud-center { width: 100%; }
+  body.touch #boss-bar { width: 100%; max-width: 340px; }
+  body.touch #boss-name { font-size: var(--fs-cap); letter-spacing: 1.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 760px) { body.touch #boss-name { letter-spacing: 0; } } /* (DREADNOUGHT · FORTALEZA T… on a small phone) */
+  body.touch #boss-bar[style*="block"] ~ #wave-objective { display: none !important; }
+  body.touch :is(#wave-objective, #bounty-chip) { letter-spacing: 1px; gap: 6px; margin-top: 0; }
   .boss-track { height: clamp(8px, 1.6vmin, 14px); background: rgba(30, 0, 0, 0.6); border: var(--stroke-hot); border-radius: var(--r-pill); overflow: hidden; box-shadow: var(--glow); }
   #boss-hp { height: 100%; background: linear-gradient(90deg, #ff2244, #ffaa44); transform-origin: 0 50%; transition: transform 0.2s; }
 
@@ -386,13 +398,14 @@
   /* Centre message (ultimate callouts) */
   #message {
     position: fixed; top: 34%; left: 50%; transform: translate(-50%, -50%);
-    font-family: 'Yuji Mai', 'Bebas Neue', sans-serif;
-    font-size: clamp(26px, 10px + 5vmin, 56px); letter-spacing: 6px; color: var(--c-cream); text-align: center;
+    font-family: 'Bebas Neue', 'Noto Sans JP', sans-serif;
+    font-size: clamp(28px, 12px + 5.4vmin, 62px); letter-spacing: 6px; color: var(--c-cream); text-align: center;
     text-shadow: 0 0 24px #ff2244, 0 0 10px #ffaa44, 4px 4px 0 #1a0006;
     pointer-events: none; z-index: 11; opacity: 0;
     transition: opacity 0.3s; white-space: nowrap;
   }
   #message.show { opacity: 1; }
+  #message.cut, #wave-banner.cut { transition: none; } /* (pushed out by the next title: fading, the two lay over each other) */
 
 
   /* Menus */
@@ -414,7 +427,7 @@
   /* (title screen: see the TITLE SCREEN block at the end of this sheet) */
 
   .overlay h2 {
-    font-family: 'Yuji Mai', 'Noto Sans JP', serif;
+    font-family: 'Bebas Neue', 'Noto Sans JP', sans-serif;
     font-size: 20px; color: #ffcc66; letter-spacing: 10px;
     margin: 14px 0 18px 0; font-weight: 400;
     padding: 8px 28px;
@@ -551,7 +564,7 @@
     border-bottom: 1px solid rgba(255,255,255,0.06);
   }
   #gameover .stats-row[hidden] { display:none; }
-  #gameover .stats-row b { color: #ffcc66; font-size: 19px; white-space: nowrap; padding-left: 12px; } /* (the landmark tally stood four lines high) */
+  #gameover .stats-row b { color: #ffcc66; font-size: 19px; font-weight: 400; letter-spacing: 1px; white-space: nowrap; padding-left: 12px; } /* (the landmark tally stood four lines high; Bebas Neue has one weight: bold is the browser smearing it) */
   #gameover .stats-divider {
     width: 60%; height: 1px; margin: 12px auto;
     background: linear-gradient(90deg, transparent, #883344, transparent);
@@ -566,8 +579,8 @@
     text-shadow: 0 0 40px #22ff44, 0 0 14px #88ff66, 0 4px 0 #001a06;
   }
   #gameover #goSubtitle {
-    font-family: 'Yuji Mai', 'Noto Sans JP', serif;
-    font-size: 15px; color: #ffcc66; letter-spacing: 6px;
+    font-family: 'Bebas Neue', 'Noto Sans JP', sans-serif;
+    font-size: 17px; color: #ffcc66; letter-spacing: 6px;
     margin-bottom: 16px;
   }
   #gameover .go-score-big {
@@ -586,33 +599,34 @@
      screen centre with a red arrowhead at its top edge. */
   .dmg-ind {
     position: absolute; left: 50%; top: 50%;
-    width: 120px; height: min(62vh, 520px);
+    width: 120px; height: min(84vh, 980px);
     opacity: 0; transition: opacity 0.12s linear; will-change: transform, opacity;
   }
   .dmg-ind::before {
     content: ''; position: absolute; top: 0; left: 50%;
     transform: translateX(-50%);
-    border-left: 44px solid transparent; border-right: 44px solid transparent;
-    border-bottom: 30px solid rgba(255, 46, 46, 0.92);
+    border-left: 26px solid transparent; border-right: 26px solid transparent;
+    border-bottom: 17px solid rgba(255, 58, 50, 0.9);
+    filter: drop-shadow(0 0 6px rgba(255, 30, 20, 0.6));
   }
   /* Boss wind-up: orange, larger, pulsing (animation on the pseudo
      elements so the JS-driven transform on the box isn't overridden). */
   .dmg-ind.warn { transition: opacity 0.08s linear; }
   .dmg-ind.warn::before {
-    border-left-width: 56px; border-right-width: 56px;
-    border-bottom: 38px solid rgba(255, 150, 30, 0.95);
+    border-left-width: 38px; border-right-width: 38px;
+    border-bottom: 25px solid rgba(255, 150, 30, 0.95);
     animation: dmgWarnPulse 0.22s ease-in-out infinite alternate;
   }
   .dmg-ind.warn::after {
-    top: 42px; width: 90px; background: rgba(255, 170, 60, 0.85);
+    top: 29px; width: 60px; background: rgba(255, 170, 60, 0.85);
     animation: dmgWarnPulse 0.22s ease-in-out infinite alternate;
   }
   @keyframes dmgWarnPulse { from { opacity: 0.45; } to { opacity: 1; } }
   .dmg-ind::after {
-    content: ''; position: absolute; top: 34px; left: 50%;
+    content: ''; position: absolute; top: 20px; left: 50%;
     transform: translateX(-50%);
-    width: 70px; height: 6px; border-radius: 3px;
-    background: rgba(255, 70, 70, 0.75);
+    width: 42px; height: 4px; border-radius: 2px;
+    background: rgba(255, 70, 70, 0.7);
   }
 
   #wave-banner {
@@ -628,8 +642,8 @@
   #wave-banner.show { opacity: 1; }
   #wave-banner small {
     display: block;
-    font-family: 'Yuji Mai', 'Noto Sans JP', serif;
-    font-size: 0.32em; color: #ff9966; letter-spacing: 0.33em;
+    font-family: 'Bebas Neue', 'Noto Sans JP', sans-serif;
+    font-size: 0.36em; color: #ffb27a; letter-spacing: 0.24em; text-shadow: 0 0 16px rgba(255, 34, 68, 0.8), 0 0.08em 0 #1a0006, 0 0 3px #1a0006;
     margin-top: 14px;
     border-top: 1px solid rgba(255,150,100,0.35);
     padding-top: 10px;
@@ -753,6 +767,8 @@
     font-family: var(--f-display); font-size: 11px; letter-spacing: 1px; line-height: 1; white-space: nowrap;
     color: var(--c-cream); text-shadow: var(--txt-outline); pointer-events: none;
   }
+  body.touch .power-wrap.stomp .lbl { left: auto; right: calc(100% + 6px); top: 50%; transform: translateY(-50%); } /* (beside it: under the lowest button it hung off the screen) */
+  @media (max-width: 760px) { body.touch.wr-mode .power-wrap.stomp .lbl { display: none; } } /* (a match's prompts stand there) */
   body.touch .power-wrap.is-low .lbl { opacity: 0.6; }
   body.touch .power-wrap.ult .lbl { top: calc(100% + 11px); color: var(--ac); }
 
@@ -857,7 +873,7 @@
   #mini-toasts {
     pointer-events: none;
     display: flex; flex-direction: column; gap: var(--sp-1); align-items: flex-start;
-    max-width: min(260px, 40vw);
+    width: 0; /* (its lines hang out over the picture: a long one widened the whole column and pushed the chips in the middle aside, on a phone down to nothing) */
   }
   .mini-toast {
     background: linear-gradient(90deg, rgba(16, 3, 7, 0.7), rgba(16, 3, 7, 0));
@@ -866,11 +882,17 @@
     font-family: var(--f-display); font-weight: 400; letter-spacing: 2px;
     border-left: 2px solid var(--c-gold);
     font-size: var(--fs-cap);
-    animation: miniToastIn 0.25s ease-out, miniToastOut 0.4s ease-in 1.6s forwards;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+    animation: miniToastIn 0.25s ease-out;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: max-content; max-width: min(260px, 40vw);
   }
+  /* How to fight what the wave brings: the whole sentence, in the size of the chips (it was cut off before the advice) */
+  .mini-toast.hint { white-space: normal; text-wrap: balance; font-size: var(--fs-body); line-height: 1.25; letter-spacing: 1.5px; padding: 5px var(--sp-4) 5px var(--sp-3); border-left-width: 3px; max-width: min(600px, 36vw);
+    background: linear-gradient(90deg, rgba(16, 3, 7, 0.86) 70%, rgba(16, 3, 7, 0.35)); }
+  body.touch .mini-toast { max-width: clamp(150px, 24vw, 260px); }
+  body.touch .mini-toast.hint { font-size: var(--fs-cap); letter-spacing: 1px; padding: 3px var(--sp-2); max-width: clamp(150px, 24vw, 260px); }
   .mini-toast.bad  { color: #ff8866; border-color: #ff5544; }
   .mini-toast.good { color: var(--c-ok); border-color: #44ddaa; }
+  .mini-toast.out { animation: miniToastOut 0.3s ease-in forwards; }
   @keyframes miniToastIn {
     from { opacity: 0; transform: translateX(-20px); }
     to   { opacity: 1; transform: translateX(0); }
@@ -1072,7 +1094,7 @@
     margin-bottom: 8px;
   }
   #loading-subtitle {
-    font-family: 'Yuji Mai', 'Noto Sans JP', serif;
+    font-family: 'Bebas Neue', 'Noto Sans JP', sans-serif;
     font-size: 16px; color: #ffcc66; letter-spacing: 8px;
     margin-bottom: 32px;
   }
@@ -1161,6 +1183,19 @@
 
   #wr-hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; overflow: hidden; text-shadow: var(--txt-outline); }
   #hv-calls { position: fixed; inset: 0; z-index: 10; pointer-events: none; overflow: hidden; text-shadow: var(--txt-outline); }
+  /* (a phone's map hangs in the middle of the top: the titles go under it) */
+  body.touch #hv-calls .wr-call { top: max(30%, 118px); }
+  body.touch #wave-banner { top: max(40%, 156px); }
+  body.touch #message { top: max(38%, 146px); } /* (under the trophy notice: at 34% the end of WAVE CLEARED ran beneath it) */
+  /* (the line under a title: light enough to be read over a sunset, and on a phone it breaks in two before it runs under the buttons) */
+  #hv-calls .wr-call small, #wave-banner small { color: #ffd6ae; }
+  body.touch #wave-banner small { font-size: max(0.36em, 13px); letter-spacing: 0.14em; line-height: 1.25; margin: 8px auto 0; padding-top: 6px; max-width: 48vw; white-space: normal; text-wrap: balance; text-shadow: var(--txt-outline), 0 0 10px rgba(255, 34, 68, 0.7); }
+  body.touch #hv-calls .wr-call small { font-size: 13px; letter-spacing: 0.14em; margin-right: 0; max-width: 54vw; }
+  body.touch .toast { padding: 3px 12px; font-size: var(--fs-cap); letter-spacing: 1.5px; max-width: 100%; white-space: normal; text-align: center; text-wrap: balance; border-radius: 13px; }
+  @media (max-width: 700px) { body.touch #bounty-chip { font-size: 11px; letter-spacing: 0.4px; padding-inline: 9px; } body.touch #bounty-chip .obj-tag { display: none; }
+    body.touch #wave-objective { font-size: 11px; letter-spacing: 0.4px; padding-inline: 9px; } body.touch #wave-objective:not(.complete) .obj-tag { display: none; } body.touch #wave-objective.complete .obj-tag { font-size: 0; } body.touch #wave-objective.complete .obj-tag::before { font-size: 11px; } } /* (OBJECTIVE COMPLETE was cut to OBJECTIVE COM…) */
+  body.touch .dmg-ind::before { border-left-width: 17px; border-right-width: 17px; border-bottom-width: 12px; }
+  body.touch .dmg-ind::after { top: 14px; width: 28px; height: 3px; }
   body.hud-prewarm #hv-calls .wr-call { opacity: 1; }
   .wr-lb { position: absolute; left: 0; right: 0; height: 9vh; background: #000; transition: transform 0.4s ease; will-change: transform; }
   .wr-lb.t { top: 0; transform: translateY(-101%); }
@@ -1259,6 +1294,8 @@
   }
   .wr-call.p1 { left: 26%; }
   .wr-call.p2 { left: 74%; }
+  #wr-hud:has(#wr-tut.on) .wr-call.p1 { left: 40%; } /* (beside the lesson's card, not half under it) */
+  .wr-call.under { top: 38%; }
   .wr-call .pre { font-family: var(--f-display); font-size: calc(var(--fs) * 0.36); line-height: 1.1; letter-spacing: 0.34em; margin-right: -0.34em; color: var(--c-gold); }
   .wr-call b {
     font-family: var(--f-display); font-weight: 400; font-size: var(--fs); line-height: 0.95; letter-spacing: 0.05em;
@@ -1309,6 +1346,10 @@
   /* ---- context prompts (one slot, bottom centre) + lock-up move wheel ---- */
   #wr-prompt, #wr-wheel { position: absolute; left: 50%; bottom: calc(var(--safe-b) + 100px + 2vmin); transform: translateX(-50%); }
   body.touch #wr-prompt, body.touch #wr-wheel { bottom: calc(var(--safe-b) + var(--sp-3)); }
+  @media (max-width: 760px) and (max-height: 540px) { /* (a small phone: between the stick and the stomp button, on two lines if need be. HOLD SMASH · HEAVY lay under the button) */
+    body.touch #wr-prompt { left: 147px; right: 242px; transform: none; flex-wrap: wrap; }
+    body.touch.touch-left #wr-prompt { left: 242px; right: 147px; }
+  }
   #wr-prompt { display: flex; gap: var(--sp-2); justify-content: center; white-space: nowrap; transition: opacity 0.15s; }
   #wr-prompt.off { opacity: 0; }
   .wr-pill {
@@ -1492,7 +1533,11 @@ body[data-input="pad"] #menu .deployment-bar #startBtn::before { content: attr(d
   #wr-moves h4:first-child { margin-top: 0; }
   #wr-moves .mv { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 24px; font-family: var(--f-display); font-size: var(--fs-body); letter-spacing: 2px; color: var(--c-cream); }
   #wr-moves .mv span { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+  #wr-moves .mv { word-break: keep-all; }
+  #wr-moves .mv span { flex-wrap: wrap; justify-content: flex-end; } /* (in Spanish on a phone the notes ran off the panel) */
+  @media (max-height: 540px) { #wr-moves .mv { gap: 8px; letter-spacing: 1px; } #wr-moves .mv span { flex: 0 1 auto; max-width: 62%; } #wr-moves .mv em { white-space: normal; text-align: right; } }
   #wr-moves .mv em { font-style: normal; font-size: 0.82em; color: var(--c-gold); }
+  #wr-moves .mv em:only-child { white-space: normal; word-break: normal; text-align: right; } /* (a note of words only wraps: the two long ones ran off the panel and squeezed their label to one letter a line) */
   #wr-moves .mv .wr-k { font-size: 0.86em; box-shadow: none; }
   @media (max-height: 420px) { #wr-moves .mv { min-height: 21px; font-size: 12px; } #wr-moves h4 { margin-top: 4px; } }
   body.wr-mode #wr-corner, body.wr-warming #wr-corner { display: block; font-family: var(--f-display); font-size: var(--fs-value); letter-spacing: 4px; color: var(--c-gold); text-shadow: var(--txt-outline); margin-top: -10px; text-align: center; }
@@ -1520,8 +1565,14 @@ body[data-input="pad"] #menu .deployment-bar #startBtn::before { content: attr(d
   #gameover.wr-loss #goTitle { text-shadow: 0 0 40px #ff2244, 0 0 14px #ff8866, 0 4px 0 #1a0006; }
   #gameover.wr-win #wr-defend-btn { display: inline-block; margin-top: 14px; }
   #gameover.wr #wr-defend-btn small { display: block; font-family: var(--f-display); font-size: 0.5em; letter-spacing: 0.3em; color: var(--c-gold); text-shadow: none; margin-top: 2px; }
-  #gameover.wr-win #goAgainBtn { margin-top: 10px; padding: 8px 30px; font-size: 15px; letter-spacing: 6px; background: rgba(20, 2, 6, 0.7); border-color: #883344; box-shadow: none; }
-  #gameover.wr-win #goAgainBtn::before, #gameover.wr-win #goAgainBtn::after { display: none; }
+  /* (the two diamonds stand either side of the name; with the challenger's name on a line of its own the second one fell under it) */
+  #gameover.wr #wr-defend-btn { position: relative; }
+  #gameover.wr #wr-defend-btn::before, #gameover.wr #wr-defend-btn::after { position: absolute; top: 50%; margin: 0; transform: translateY(-50%); }
+  #gameover.wr #wr-defend-btn::before { left: 18px; } #gameover.wr #wr-defend-btn::after { right: 18px; }
+  /* (an achievement slides in under the last line, not over the end of the champion's title) */
+  @media (min-width: 951px) and (min-height: 551px) { #gameover.wr:not(.hidden) ~ #achievement-toast { top: auto; bottom: 24px; } }
+  /* (a phone on its side: beside the buttons, under the champion's name. It lay over the rows of the score) */
+  @media (min-width: 700px) and (max-height: 550px) { #gameover.wr:not(.hidden) ~ #achievement-toast { top: auto; bottom: 10px; right: 290px; } }
   @media (max-height: 540px) {
     #gameover.wr { flex-direction: row; gap: 4vw; }
     #gameover.wr .go-col { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; }
@@ -1531,7 +1582,7 @@ body[data-input="pad"] #menu .deployment-bar #startBtn::before { content: attr(d
     #gameover.wr .stats-divider { display: none; }
     #gameover.wr .stats-grid { grid-template-columns: 1fr; gap: 0; min-width: 230px; }
     #gameover.wr-win #wr-defend-btn { margin-top: 6px; }
-    #gameover.wr-win #goAgainBtn { margin-top: 6px; padding: 5px 20px; font-size: 12px; }
+    #gameover.wr-win .go-actions .go-menu-btn { padding: 5px 12px; font-size: 12px; }
   }
 
   /* START prewarm: every match layer drawn once behind the loading screen (see body.hud-prewarm above) */
@@ -1896,6 +1947,7 @@ body[data-input="pad"] #menu .deployment-bar #startBtn::before { content: attr(d
   /* (a button that has to wrap breaks between its label and its note, not inside "0 / 6 BELTS") */
   #menu button.trailer-btn > span { white-space: nowrap; }
   #menu .tour-entry button.trailer-btn { text-wrap: balance; }
+  #menu .tour-entry button.trailer-btn > span:not([data-tour-progress], [data-hc-progress]) { display: inline-block; margin-left: 8px; font-size: 0.75em; opacity: 0.7; } /* (PRIVATE MATCHES ran on in the button's own type, as one sentence) */
 
   /* fighter select */
   .mn-fighters { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 30px; padding: 0 var(--gut); }
@@ -1948,6 +2000,8 @@ body[data-input="pad"] #menu .deployment-bar #startBtn::before { content: attr(d
   @keyframes fsInfo { from { transform: translate3d(-40px, 0, 0); opacity: 0; } to { transform: none; opacity: 1; } }
 
   .fs-side { display: flex; flex-direction: column; gap: 12px; min-height: 0; padding: 4px 8px 8px 0; overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; }
+  .fs-side { scrollbar-width: thin; scrollbar-color: rgba(255, 204, 102, 0.55) transparent; }
+  .fs-side.more { -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 46px); mask-image: linear-gradient(0deg, transparent 0, #000 46px); } /* (game.js _sideMore: there is more below) */
   .fs-side > * { flex-shrink: 0; }
   .fs-label {
     display: flex; align-items: center; gap: 10px; font: 400 18px/1 var(--f-display); letter-spacing: 5px; color: var(--c-gold); white-space: nowrap;
@@ -2005,8 +2059,7 @@ body[data-input="pad"] #menu .deployment-bar #startBtn::before { content: attr(d
   #menu .level-card[data-level="chicago"] { background-image: linear-gradient(90deg, rgba(5, 1, 2, 0.88) 15%, rgba(5, 1, 2, 0.15)), url(assets/ui/menu/stage_chicago.webp); }
   #menu .level-card[data-level="dc"] { background-image: linear-gradient(90deg, rgba(5, 1, 2, 0.88) 15%, rgba(5, 1, 2, 0.15)), url(assets/ui/menu/stage_dc.webp); }
   #menu .level-card[data-level="nyc"] { background-image: linear-gradient(90deg, rgba(5, 1, 2, 0.88) 15%, rgba(5, 1, 2, 0.15)), url(assets/ui/menu/stage_nyc.webp); }
-  /* (Seattle: a bay-and-sky gradient until seattle-design's assets/ui/menu/stage_seattle.webp exists; then url() it here and in intro.js MENU_IMAGES) */
-  #menu .level-card[data-level="seattle"] { background-image: linear-gradient(90deg, rgba(5, 1, 2, 0.88) 15%, rgba(5, 1, 2, 0.15)), linear-gradient(180deg, #6f9ccc 0%, #c9d8e6 52%, #2c4a5c 53%, #1a3040 100%); }
+  #menu .level-card[data-level="seattle"] { background-image: linear-gradient(90deg, rgba(5, 1, 2, 0.88) 15%, rgba(5, 1, 2, 0.15)), url(assets/ui/menu/stage_seattle.webp); }
   #menu .level-card[data-level="sf"] { background-image: linear-gradient(90deg, rgba(5, 1, 2, 0.88) 15%, rgba(5, 1, 2, 0.15)), url(assets/ui/menu/stage_sf.webp); }
   #menu .level-card::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 2px rgba(255, 230, 200, 0.18); }
   #menu .level-card b { display: block; font: 400 28px/1 var(--f-display); letter-spacing: 3px; color: var(--c-cream); text-shadow: 0 2px 0 #1a0004; }
@@ -2034,7 +2087,8 @@ body[data-input="pad"] #menu .deployment-bar #startBtn::before { content: attr(d
   #menu .level-card > span i { font-style: normal; white-space: nowrap; }
 
   #menu .deployment-options { display: flex; gap: 12px; margin: 0; flex-wrap: wrap; width: auto; max-width: none; justify-content: flex-start; }
-  #menu .deployment-field { position: relative; flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 6px; text-align: left; }
+  @media (max-height: 860px) { #menu #online-fighter-btn { display: none; } } /* (a laptop: AI LEVEL stands beside PLAYERS. PLAY ONLINE between them pushed it under the panel's edge; ONLINE MULTIPLAYER is on the mode screen) */
+  #menu .deployment-field { position: relative; flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 6px; text-align: left; }
   #menu .deployment-field[hidden], #menu .mn-modefield { display: none; }
   #menu .deployment-field span { font: 400 15px/1 var(--f-display); letter-spacing: 4px; color: var(--c-gold); }
   #menu .deployment-field select {
@@ -2126,18 +2180,68 @@ body[data-input="pad"] #menu .deployment-bar #startBtn::before { content: attr(d
   #gameover .go-menu-btn { display: block; margin: 10px auto 0; padding: 8px 30px; font-size: 15px; letter-spacing: 6px; background: rgba(20, 2, 6, 0.7); border-color: #883344; box-shadow: none; }
   #gameover .go-menu-btn::before, #gameover .go-menu-btn::after { display: none; }
   #gameover.wr-win #goRetryBtn { display: none; }
-  #gameover .go-actions { display: flex; flex-direction: column; align-items: center; }
+  /* PLAY AGAIN over the full width, the quieter ones two and two under it (one under the other, the last hung off the foot of a 720 px window) */
+  #gameover .go-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(500px, 92vw); margin-top: 16px; }
+  #gameover .go-actions .start-btn { margin: 0; }
+  @media (min-height: 541px) {
+    #gameover:not(.kc-behind) .go-actions #goRetryBtn { grid-column: 1 / -1; }
+    #gameover .go-actions #goReplayBtn[hidden] ~ .go-menu-btn:last-child { grid-column: 1 / -1; }
+  }
+  #gameover .go-actions .go-menu-btn { display: block; padding: 10px 12px; letter-spacing: 3px; text-wrap: balance; }
+  #gameover [data-trophy-count] { white-space: nowrap; } /* ("23 / 56" broke after the slash) */
+  @media (max-height: 860px) {
+    #gameover #goTitle { font-size: 44px; line-height: 1.2; }
+    #gameover #goSubtitle { font-size: 15px; letter-spacing: 4px; margin-bottom: 8px; }
+    #gameover .go-score-big { font-size: 38px; margin: 2px 0 0; line-height: 1.25; }
+    #gameover .go-score-label { margin-bottom: 2px; }
+    #gameover .stats-divider { margin: 8px auto; }
+    #gameover .stats-grid { margin: 6px auto; }
+    #gameover .go-actions { margin-top: 10px; }
+    #gameover:not(.kc-behind) .go-actions #goRetryBtn { padding: 12px 40px; font-size: 22px; }
+    #gameover:not(.kc-behind) .go-actions .go-menu-btn { padding: 8px 12px; font-size: 14px; }
+  }
+  @media (min-height: 541px) and (max-height: 800px) { /* (with the belt over it the last button hung off the foot of a 720 px window) */
+    #gameover.wr-win #wr-belt { width: min(400px, 60vw); }
+    #gameover.wr-win:not(.kc-behind) #wr-defend-btn { margin-top: 6px; padding: 12px 40px; font-size: 22px; }
+    #gameover.wr-win .stats-row { padding-block: 4px; }
+  }
   #gameover button[hidden] { display: none !important; } /* (WATCH REPLAY stood there, dead, after every match without one) */
   #gameover .stats-grid { gap: 6px 40px; max-width: 500px; }
   #gameover .stats-row { gap: 16px; }
   #gameover .stats-row span { white-space: nowrap; }
   @media (max-height: 540px) {
     /* short screens: the two choices side by side, so both stay on screen */
-    #gameover:not(.wr) .go-actions { flex-direction: row; justify-content: center; gap: 12px; }
-    #gameover:not(.wr) .go-actions .start-btn { margin: 4px 0 0; }
-    #gameover .go-menu-btn { min-height: 42px; padding: 8px 18px; font-size: 12px; letter-spacing: 3px; }
+    #gameover:not(.wr, .kc-behind) .go-actions { grid-template-columns: 1.3fr repeat(3, 1fr); gap: 8px; width: min(720px, 94vw); margin-top: 6px; }
+    #gameover:not(.wr, .kc-behind) .go-actions .start-btn { padding: 5px 8px; }
+    #gameover:not(.wr, .kc-behind) .go-actions #goRetryBtn { padding: 5px 8px; font-family: var(--f-display); font-size: 19px; letter-spacing: 2px; }
+    #gameover #goRetryBtn small { letter-spacing: 0.1em; }
+    /* (a mission: its own button stands over the three) */
+    #gameover.hc-result:not(.kc-behind) .go-actions { grid-template-columns: repeat(3, 1fr); width: min(560px, 94vw); }
+    #gameover.hc-result:not(.kc-behind) .stats-divider { display: none; }
+    #gameover.hc-result #hc-result { margin: 3px auto; }
+    #gameover.hc-result:not(.kc-behind) #hc-next-btn { margin-top: 2px; }
+    #gameover .go-actions .go-menu-btn { min-height: 42px; padding: 6px 8px; font-family: var(--f-display); font-size: 14px; letter-spacing: 1.5px; } /* (the narrow face: CAMBIAR LUCHADOR broke inside the word) */
+    #gameover:not(.kc-behind, .wr) #goTitle { font-size: 32px; }
+    #gameover:not(.kc-behind) .go-score-big { font-size: 28px; }
+    #gameover #newHighScore { font-size: 14px !important; letter-spacing: 3px !important; margin-bottom: 2px !important; }
+    #gameover .stats-grid { gap: 0 32px; margin: 2px auto; }
+    #gameover .stats-divider { margin: 3px auto; }
+    #gameover #goSubtitle { font-size: 13px; letter-spacing: 3px; margin-bottom: 4px; }
     #gameover #goRetryBtn small { margin-top: 2px; }
-    #gameover.wr .go-menu-btn { margin-top: 6px; padding: 5px 20px; }
+    #gameover.wr .go-actions { width: 100%; gap: 6px; margin-top: 6px; }
+    #gameover.wr .go-actions .go-menu-btn, #gameover.wr-win .go-actions .go-menu-btn { min-height: 34px; margin: 0; padding: 4px 6px; font-size: 13px; letter-spacing: 1px; }
+    #gameover.wr .go-actions #goReplayBtn[hidden] ~ .go-menu-btn:last-child { grid-column: 1 / -1; }
+    #gameover.wr #wr-defend-btn::before, #gameover.wr #wr-defend-btn::after { display: none; } /* (its two marks lay on the first and the last letter) */
+    /* (a column taller than the screen starts at its top and scrolls: centred, the score was sliced by the top edge) */
+    #gameover.wr { align-items: safe center; }
+    #gameover.wr .go-col { justify-content: safe center; }
+    #gameover.wr .stats-row { font-size: 12px; padding: 1px 0; }
+    /* (a lost title match: the winner's name ran off the left edge, PLAY AGAIN stood three lines high and the last button hung off the foot) */
+    #gameover.wr-loss #goTitle { font-size: clamp(24px, 4.9vw, 42px); letter-spacing: 1px; max-width: 44vw; text-wrap: balance; }
+    #gameover.wr-loss #goSubtitle { letter-spacing: 1.5px; max-width: 42vw; text-wrap: balance; }
+    #gameover.wr-loss .go-b { flex: 0 0 min(330px, 48vw); }
+    #gameover.wr-loss .go-actions { grid-template-columns: 1fr 1fr; }
+    #gameover.wr-loss .go-actions #goRetryBtn { grid-column: 1 / -1; padding: 5px 8px; font-family: var(--f-display); font-size: 19px; letter-spacing: 2px; }
   }
 
   /* ---- loading screen: the picked fighter behind the bar ---- */
@@ -2218,7 +2322,12 @@ body[data-input="pad"] #menu .deployment-bar #startBtn::before { content: attr(d
     .mc-pitch { font-size: 11px; line-height: 1.35; min-height: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .mc-city { font-size: 12px; padding: 4px 7px 3px; letter-spacing: 2px; margin-top: 2px; }
     #menu .mode-card:is(:hover, .pad-focus, :focus-visible) { transform: translate3d(0, -5px, 0); }
-    #menu .mn-modes .menu-extras { display: none; }
+    /* (trailer, gallery, settings and trophies share the command bar with BACK, which is empty on this step: they were left out on a phone) */
+    #menu[data-step="mode"] > .deployment-bar { z-index: 2; }
+    #menu[data-step="mode"] > .deployment-bar .mn-legend { visibility: hidden; }
+    #menu .mn-modes .menu-extras { position: absolute; right: max(var(--gut), env(safe-area-inset-right)); bottom: calc(-1 * var(--bot) + max(10px, env(safe-area-inset-bottom))); flex-wrap: nowrap; gap: 8px; max-width: calc(100% - 2 * var(--gut) - 100px); }
+    #menu .mn-modes .menu-extras button.trailer-btn { min-height: 36px; padding: 5px 12px 4px; font-size: 12px; letter-spacing: 1.5px; min-width: 0; }
+    #menu .mn-modes .menu-extras [data-trophy-count] { margin-left: 4px; }
     /* (the four entry buttons share the phone's width without running off it; the profile button is one line, clear of the mode cards) */
     #menu .tour-entry { gap: 8px; }
     #menu .tour-entry button.trailer-btn { flex: 1 1 0; min-width: 0; min-height: 36px; padding: 5px 8px 4px; font-size: 11px; letter-spacing: 1.5px; }
@@ -2257,17 +2366,21 @@ body[data-input="pad"] #menu .deployment-bar #startBtn::before { content: attr(d
     #menu .level-card.selected::before { top: 6px; right: 8px; width: 18px; height: 18px; font-size: 11px; line-height: 18px; }
     #menu .level-card { padding: 4px 4px 2px; }
     #menu .level-card b { font-size: 15px; letter-spacing: 1px; text-align: center; max-width: 100%; }
-    #menu #online-fighter-btn { flex: none; padding: 6px 10px 5px; font-size: 12px; letter-spacing: 2px; }
+    #menu #online-fighter-btn { display: none; } /* (ONLINE MULTIPLAYER is on the mode screen; here it left the lists no room) */
     #menu .level-card b .jp, #menu .level-card b .nm { display: none; }
     #menu .level-card b .sn { display: inline; }
     #menu .level-card.selected::before { top: 3px; right: 3px; width: 12px; height: 12px; font-size: 8px; line-height: 12px; }
-    #menu .deployment-options { gap: 8px; flex-wrap: nowrap; }
-    #menu .deployment-field { gap: 8px; flex-basis: 0; flex-direction: row; align-items: center; }
+    #menu .deployment-options { gap: 6px 8px; }
+    #menu .deployment-field { gap: 8px; flex-basis: 150px; flex-direction: row; align-items: center; } /* (a real width to start from: with 0 the row never wrapped, and DIFFICULTY's list was a 42 px sliver under the lab's button) */
+    #menu .deployment-field .jp { display: none; }
+    #menu #lab-btn { align-self: center; flex: 0 1 auto; min-height: 34px; padding: 6px 10px 5px; gap: 5px; font-size: 13px; letter-spacing: 1.5px; }
+    #menu #lab-btn .jp-sub { display: none; }
     #menu .deployment-field span { flex: none; }
     #menu .deployment-field select { flex: 1 1 auto; min-width: 0; }
     #menu .deployment-field span { font-size: 11px; letter-spacing: 2px; }
-    #menu .deployment-field select { min-height: 34px; padding: 6px 30px 5px 10px; font-size: 15px; }
-    #menu .deployment-field::after { bottom: 11px; right: 8px; }
+    #menu .deployment-field select { min-height: 34px; padding: 6px 20px 5px 8px; font-size: 15px; letter-spacing: 0.6px; text-overflow: ellipsis; }
+    #menu .deployment-field::after { content: '▼'; font-size: 8px; letter-spacing: 0; bottom: 13px; right: 7px; } /* (one small mark: the pair of arrows took a third of the list) */
+    .fs-side.more { -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 14px); mask-image: linear-gradient(0deg, transparent 0, #000 14px); }
     #menu .mn-help { display: none; }
     #menu > .deployment-bar { gap: 12px; }
     #menu .mn-back { min-height: 40px; padding: 8px 12px 7px 8px; font-size: 15px; }
@@ -2276,7 +2389,13 @@ body[data-input="pad"] #menu .deployment-bar #startBtn::before { content: attr(d
     #menu .deployment-bar #startBtn { min-height: 44px; padding: 10px 26px 8px; font-size: 16px; letter-spacing: 2px; clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }
     #loading-screen > .ld-mode { margin: -10px 0 12px; font-size: 13px; letter-spacing: 4px; }
   }
-  @media (max-height: 540px) and (max-width: 700px) { #menu #deployment-selection { display: none; } }
+  @media (max-height: 540px) { #menu .mn-modes [data-tour-progress], #menu .mn-modes [data-hc-progress], #menu .mn-modes [data-trophy-count] { font-size: 0.92em; margin-left: 4px; } }
+  @media (max-height: 540px) and (max-width: 700px) {
+    #menu #deployment-selection { display: none; }
+    #menu #havoc-level-label { flex-basis: 120px; }
+    #menu #match-players-label > span { display: none; } /* (SOLO · VS AI says it itself, and was cut off after SOLO) */
+    html[data-localized=true] #menu #lab-btn { font-size: 11px; letter-spacing: 0.02em; padding: 6px 7px 5px; }
+  }
   @media (max-height: 540px) and (max-width: 620px) {
     #menu .monsters { --roster-columns: 2; }
     .mn-head b { font-size: clamp(18px, 4vw, 25px); letter-spacing: 1.5px; }
@@ -2324,9 +2443,9 @@ body[data-input="pad"] #menu .deployment-bar #startBtn::before { content: attr(d
   #combat-hit-confirm.kill { color:#ffcc66;width:28px;height:28px; }#combat-hit-confirm.kill::before,#combat-hit-confirm.kill::after { left:13px;height:28px; }
   #combat-hit-confirm[hidden] { display:none; }
 </style>
-<link rel="stylesheet" href="./src/localMultiplayer.css?v=1.30.23">
-<link rel="stylesheet" href="./src/localization.css?v=1.30.23">
-<link rel="stylesheet" href="src/online/online.css?v=1.30.23">
+<link rel="stylesheet" href="./src/localMultiplayer.css?v=1.30.26">
+<link rel="stylesheet" href="./src/localization.css?v=1.30.26">
+<link rel="stylesheet" href="src/online/online.css?v=1.30.26">
 </head>
 <body>
 <div id="game"></div>
@@ -2563,14 +2682,14 @@ window.__boot = (function () {
       <div class="fs-label fs-stage-label">STAGE <span class="jp">舞台</span><h2 id="levelTitle"><span class="jp-line">東京破壊</span>TOKYO DESTRUCTION</h2></div>
       <div class="levels" id="levelCards"></div>
       <div class="deployment-options">
-        <label class="deployment-field mn-modefield"><span>MODE · 作戦</span><select id="game-mode"><option value="havoc">Kaiju Havoc</option><option value="title">Title Match · Wrestling</option><option value="vs">VS · Kaiju Duel</option><option value="lone">Lone Soldier · First Person</option></select></label>
-        <label class="deployment-field" id="match-players-label" hidden><span>PLAYERS · 対戦</span><select id="match-players"><option value="solo">Solo · vs AI</option><option value="local">Local · 2 players</option><option value="tutorial">Training · learn the moves</option></select></label><button type="button" id="online-fighter-btn" class="trailer-btn">PLAY ONLINE</button>
-        <label class="deployment-field" id="havoc-level-label"><span>DIFFICULTY · 難度</span><select id="havoc-level"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label>
+        <label class="deployment-field mn-modefield"><span>MODE<span class="jp"> · 作戦</span></span><select id="game-mode"><option value="havoc">Kaiju Havoc</option><option value="title">Title Match · Wrestling</option><option value="vs">VS · Kaiju Duel</option><option value="lone">Lone Soldier · First Person</option></select></label>
+        <label class="deployment-field" id="match-players-label" hidden><span>PLAYERS<span class="jp"> · 対戦</span></span><select id="match-players"><option value="solo">Solo · vs AI</option><option value="local">Local · 2 players</option><option value="tutorial">Training</option></select></label><button type="button" id="online-fighter-btn" class="trailer-btn">PLAY ONLINE</button>
+        <label class="deployment-field" id="havoc-level-label"><span>DIFFICULTY<span class="jp"> · 難度</span></span><select id="havoc-level"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label>
         <button type="button" id="lab-btn" title="Spend DNA from Havoc runs on starting perks">EVOLUTION LAB <span class="jp-sub">進化</span> · <b>0</b> DNA</button>
-        <label class="deployment-field" id="ai-level-label" hidden><span>AI LEVEL · 難度</span><select id="ai-level"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label>
-        <label class="deployment-field" id="local-devices-label" hidden><span>LOCAL CONTROLS · 操作</span><select id="local-devices"><option value="auto">Auto · connected devices</option><option value="keyboard">Shared keyboard</option><option value="mixed">P1 keyboard + P2 controller</option><option value="pads">Two controllers</option></select></label>
-        <label class="deployment-field" id="vs-rival-label" hidden><span>AI RIVAL · 相手</span><select id="vs-rival"><option value="">Choose automatically</option></select></label>
-        <label class="deployment-field" id="lone-role-label" hidden><span>DEPLOY AS · 部隊</span><select id="lone-role"><option value="infantry">Infantry · Rifle</option><option value="tank">Tank · Cannon</option><option value="helicopter">Helicopter · Autocannon</option></select></label>
+        <label class="deployment-field" id="ai-level-label" hidden><span>AI LEVEL<span class="jp"> · 難度</span></span><select id="ai-level"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></label>
+        <label class="deployment-field" id="vs-rival-label" hidden><span><span id="vs-rival-name">AI RIVAL</span><span class="jp"> · 相手</span></span><select id="vs-rival"><option value="">Automatic</option></select></label>
+        <label class="deployment-field" id="local-devices-label" hidden><span>LOCAL CONTROLS<span class="jp"> · 操作</span></span><select id="local-devices"><option value="auto">Auto · connected devices</option><option value="keyboard">Shared keyboard</option><option value="mixed">P1 keyboard + P2 controller</option><option value="pads">Two controllers</option></select></label>
+        <label class="deployment-field" id="lone-role-label" hidden><span>DEPLOY AS<span class="jp"> · 部隊</span></span><select id="lone-role"><option value="infantry">Infantry · Rifle</option><option value="tank">Tank · Cannon</option><option value="helicopter">Helicopter · Autocannon</option></select></label>
       </div>
       <p id="local-menu-help" class="mn-help" hidden>P2 plays as a guest. Results save to the active P1 profile; local matches do not advance solo trophies or campaigns. Keyboard or controllers required.</p>
       <p id="vs-menu-help" class="mn-help" hidden>Two Kaiju Enter, One Kaiju Leaves. Punch, grapple, and throw your rival through the city.</p>
@@ -2661,7 +2780,7 @@ window.__boot = (function () {
     <div id="stats">
       <div class="label">SCORE <span class="jp-sub">得点</span></div>
       <div id="score">0</div>
-      <div class="stat-line"><span id="wave-label" class="label">WAVE <span class="jp-sub">波</span></span><b id="waveText">1</b><span id="vs-hud-tag" class="label" hidden>VS</span><span class="label">· <b id="bldText">0</b> RAZED</span></div>
+      <div class="stat-line"><span id="wave-label" class="label">WAVE <span class="jp-sub">波</span></span><b id="waveText">1</b><span id="vs-hud-tag" class="label" hidden>VS</span><span class="label"><i class="wave-dot">· </i><b id="bldText">0</b> RAZED</span></div>
       <div id="combo"><div class="combo-track"><div id="combo-bar"></div></div><span id="combo-mult">x1.0</span></div>
     </div>
     <button id="pause-btn" class="hud-btn" type="button" title="Pause (Esc)" aria-label="Pause menu"><i></i><i></i></button>
@@ -2716,7 +2835,7 @@ window.__boot = (function () {
   <div id="wr-mash"><div class="t">KICK OUT!</div><div class="row"><span class="g"></span><div class="track"><i></i></div></div></div>
   <div id="wr-prompt"><div class="wr-pill"><span class="wr-k">E</span>GRAB</div></div>
   <div id="wr-wheel"><div class="u"></div><div class="l"></div><div class="c">SLAM</div><div class="r"></div><div class="d"></div></div>
-  <div id="wr-ticker"><span class="tag">BRANNIGAN</span><span class="line">Welcome to Grant Park.</span></div>
+  <div id="wr-ticker"><span class="tag">BRANNIGAN</span><span class="line" data-l10n-skip>Welcome to Grant Park.</span></div><!-- (the caption of an English voice stays as it is said: "The pride of Lake Michigan is destruido!") -->
   <div class="wr-card p1"><div class="pic"><i></i></div><div><div class="role">CHALLENGER</div><div class="nm">GORRAK</div><div class="ep">THE ATOMIC TYRANT</div><div class="st"></div></div></div>
   <div class="wr-card p2"><div class="pic"><i></i></div><div><div class="role">CHAMPION</div><div class="nm">TRIDON</div><div class="ep">THE THREE-HEADED STORM</div><div class="st"></div></div></div>
   <div id="wr-inter"><div class="t1">FALL 1</div><div class="t2">PINFALL</div><div class="t3"><span>GORRAK</span><b>1 - 0</b><span>TRIDON</span></div></div>
@@ -2798,7 +2917,7 @@ window.__boot = (function () {
       <path d="M260 6 L338 30 Q352 88 338 146 L260 170 L182 146 Q168 88 182 30 Z" fill="url(#wrGold)" stroke="#5a3400" stroke-width="3"/>
       <path d="M260 17 L329 38 Q340 88 329 138 L260 159 L191 138 Q180 88 191 38 Z" fill="url(#wrGoldIn)" stroke="#fff6c8" stroke-width="1.5" opacity="0.92"/>
       <text font-family="'Bebas Neue', sans-serif" font-size="14" letter-spacing="1.5" fill="#5a1200" text-anchor="middle"><textPath id="wr-belt-name" href="#wrArc" startOffset="50%">CHICAGO HEAVYWEIGHT</textPath></text>
-      <text x="260" y="116" font-family="'Yuji Boku', 'Yuji Mai', serif" font-size="46" fill="#8e0a1c" stroke="#3a0006" stroke-width="0.8" text-anchor="middle">王者</text>
+      <text x="260" y="116" font-family="'Yuji Boku', 'Yuji Mai', serif" font-size="46" fill="#8e0a1c" stroke="#3a0006" stroke-width="0.8" text-anchor="middle" data-l10n-skip>王者</text>
       <text x="260" y="136" font-family="'Bebas Neue', sans-serif" font-size="18" letter-spacing="5" fill="#5a1200" text-anchor="middle">CHAMPION</text>
       <g fill="#c8102e" stroke="#5a0010" stroke-width="0.8"><use href="#wrStar" transform="translate(236 149) scale(0.6)"/><use href="#wrStar" transform="translate(252 152) scale(0.6)"/><use href="#wrStar" transform="translate(268 152) scale(0.6)"/><use href="#wrStar" transform="translate(284 149) scale(0.6)"/></g>
       <g clip-path="url(#wrPlate)"><rect class="shine" x="230" y="0" width="60" height="176" fill="url(#wrShineG)" transform="skewX(-20)"/></g>
@@ -2818,7 +2937,7 @@ window.__boot = (function () {
     <div class="stats-row"><span>Buildings Razed</span> <b id="finalBuildings">0</b></div>
     <div class="stats-row"><span>Military Destroyed</span> <b id="finalTanks">0</b></div>
     <div class="stats-row"><span>Civilians Trampled</span> <b id="finalCivs">0</b></div>
-    <div class="stats-row"><span>Time Survived</span> <b id="finalTime">0:00</b></div>
+    <div class="stats-row" id="goTimeRow"><span>Time Survived</span> <b id="finalTime">0:00</b></div>
     <div class="stats-row" id="goLandmarkRow" hidden><span>City Landmarks Razed</span> <b id="goLandmarks">0</b></div>
     <div class="stats-row" id="goDnaRow" hidden><span>DNA Earned</span> <b id="goDna">0</b></div>
   </div>
@@ -2826,13 +2945,13 @@ window.__boot = (function () {
   <button class="start-btn" id="wr-defend-btn" type="button">DEFEND THE TITLE<small></small></button>
   <button class="start-btn" id="tour-next-btn" type="button" data-open-tour hidden>NEXT CITY</button>
   <p id="hc-result" hidden></p>
-  <button class="start-btn" id="hc-next-btn" type="button" data-open-challenges hidden>MISSION BOARD · RETRY / NEXT</button>
+  <button class="start-btn" id="hc-next-btn" type="button" data-open-challenges hidden>MISSION BOARD</button>
   <div class="go-actions">
     <button class="start-btn" id="goRetryBtn" type="button">PLAY AGAIN<small></small></button>
     <button class="start-btn go-menu-btn" id="goReplayBtn" type="button" hidden>&#9654; WATCH REPLAY</button>
-    <button class="start-btn go-menu-btn" type="button" data-open-profiles>PLAYER PROFILE & HISTORY</button>
     <button class="start-btn go-menu-btn" id="goAgainBtn" type="button" onclick="window.__restartInPlace ? window.__restartInPlace() : location.reload()">CHANGE FIGHTER</button>
     <button class="start-btn go-menu-btn" type="button" data-open-trophies>TROPHY ROOM <span data-trophy-count>0 / 55</span></button>
+    <button class="start-btn go-menu-btn" type="button" data-open-profiles>PLAYER PROFILE & HISTORY</button>
   </div>
   </div>
 </div>
@@ -2971,166 +3090,191 @@ window.__boot = (function () {
     "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
     "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
     "@dimforge/rapier3d-compat": "https://unpkg.com/@dimforge/rapier3d-compat@0.14.0/rapier.es.js",
-    "./src/structure.js": "./src/structure.js?v=1.30.23",
-    "./src/chunkPhysics.js": "./src/chunkPhysics.js?v=1.30.23",
-    "./src/heroDebris.js": "./src/heroDebris.js?v=1.30.23",
-    "./src/i18n.js": "./src/i18n.js?v=1.30.23",
-    "./src/i18nDOM.js": "./src/i18nDOM.js?v=1.30.23",
-    "./src/locales/online.js": "./src/locales/online.js?v=1.30.23",
-    "./src/locales/menu.js": "./src/locales/menu.js?v=1.30.23",
-    "./src/locales/play.js": "./src/locales/play.js?v=1.30.23",
-    "./src/locales/details.js": "./src/locales/details.js?v=1.30.23",
-    "./src/locales/templates.js": "./src/locales/templates.js?v=1.30.23",
-    "./src/locales/trophies.js": "./src/locales/trophies.js?v=1.30.23",
-    "./src/localMultiplayer.js": "./src/localMultiplayer.js?v=1.30.23",
-    "./src/padGlyphs.js": "./src/padGlyphs.js?v=1.30.23",
-    "./src/controls.js": "./src/controls.js?v=1.30.23",
-    "./src/controlsUI.js": "./src/controlsUI.js?v=1.30.23",
-    "./src/settings.js": "./src/settings.js?v=1.30.23",
-    "./src/settingsUI.js": "./src/settingsUI.js?v=1.30.23",
-    "./src/localCamera.js": "./src/localCamera.js?v=1.30.23",
-    "./src/assetCache.js": "./src/assetCache.js?v=1.30.23",
-    "./src/assetManifest.js": "./src/assetManifest.js?v=1.30.23",
-    "./src/atomicBlast.js": "./src/atomicBlast.js?v=1.30.23",
-    "./src/achievements.js": "./src/achievements.js?v=1.30.23",
-    "./src/playerProfiles.js": "./src/playerProfiles.js?v=1.30.23",
-    "./src/playerStorage.js": "./src/playerStorage.js?v=1.30.23",
-    "./src/playerHistory.js": "./src/playerHistory.js?v=1.30.23",
-    "./src/playerProfilesUI.js": "./src/playerProfilesUI.js?v=1.30.23",
-    "./src/havocChallenges.js": "./src/havocChallenges.js?v=1.30.23",
-    "./src/havocRun.js": "./src/havocRun.js?v=1.30.23",
-    "./src/quietPlaces.js": "./src/quietPlaces.js?v=1.30.23",
-    "./src/waveDirector.js": "./src/waveDirector.js?v=1.30.23",
-    "./src/enemyVariants.js": "./src/enemyVariants.js?v=1.30.23",
-    "./src/havocChallengesUI.js": "./src/havocChallengesUI.js?v=1.30.23",
-    "./src/havocChallengeMode.js": "./src/havocChallengeMode.js?v=1.30.23",
-    "./src/championshipTour.js": "./src/championshipTour.js?v=1.30.23",
-    "./src/championshipTourUI.js": "./src/championshipTourUI.js?v=1.30.23",
-    "./src/achievementUI.js": "./src/achievementUI.js?v=1.30.23",
-    "./src/wrestling/achievements.js": "./src/wrestling/achievements.js?v=1.30.23",
-    "./src/audio.js": "./src/audio.js?v=1.30.23",
-    "./src/buildingCollision.js": "./src/buildingCollision.js?v=1.30.23",
-    "./src/buildingGrid.js": "./src/buildingGrid.js?v=1.30.23",
-    "./src/framePerformance.js": "./src/framePerformance.js?v=1.30.23",
-    "./src/carBatch.js": "./src/carBatch.js?v=1.30.23",
-    "./src/fxBatch.js": "./src/fxBatch.js?v=1.30.23",
-    "./src/renderPerf.js": "./src/renderPerf.js?v=1.30.23",
-    "./src/city.js": "./src/city.js?v=1.30.23",
-    "./src/effects.js": "./src/effects.js?v=1.30.23",
-    "./src/militaryMotion.js": "./src/militaryMotion.js?v=1.30.23",
-    "./src/enemies.js": "./src/enemies.js?v=1.30.23",
-    "./src/flungWreck.js": "./src/flungWreck.js?v=1.30.23",
-    "./src/grabThrow.js": "./src/grabThrow.js?v=1.30.23",
-    "./src/firstPersonLighting.js": "./src/firstPersonLighting.js?v=1.30.23",
-    "./src/game.js": "./src/game.js?v=1.30.23",
-    "./src/intro.js": "./src/intro.js?v=1.30.23",
-    "./src/kaijuDuel.js": "./src/kaijuDuel.js?v=1.30.23",
-    "./src/kaijuLoader.js": "./src/kaijuLoader.js?v=1.30.23",
-    "./src/kaijuMelee.js": "./src/kaijuMelee.js?v=1.30.23",
-    "./src/kaijuTail.js": "./src/kaijuTail.js?v=1.30.23",
-    "./src/firstPerson.js": "./src/firstPerson.js?v=1.30.23",
-    "./src/kaijuCam/kaijuCam.js": "./src/kaijuCam/kaijuCam.js?v=1.30.23",
-    "./src/kaijuCam/tape.js": "./src/kaijuCam/tape.js?v=1.30.23",
-    "./src/kaijuCam/highlights.js": "./src/kaijuCam/highlights.js?v=1.30.23",
-    "./src/kaijuCam/director.js": "./src/kaijuCam/director.js?v=1.30.23",
-    "./src/meleeCombo.js": "./src/meleeCombo.js?v=1.30.23",
-    "./src/meleeAnims.js": "./src/meleeAnims.js?v=1.30.23",
-    "./src/hitFeedback.js": "./src/hitFeedback.js?v=1.30.23",
-    "./src/buildingBash.js": "./src/buildingBash.js?v=1.30.23",
-    "./src/ruinFx.js": "./src/ruinFx.js?v=1.30.23",
-    "./src/buildingInteriors.js": "./src/buildingInteriors.js?v=1.30.23",
-    "./src/roofKit.js": "./src/roofKit.js?v=1.30.23",
-    "./src/kaijuPowers.js": "./src/kaijuPowers.js?v=1.30.23",
-    "./src/kaijuPursuit.js": "./src/kaijuPursuit.js?v=1.30.23",
-    "./src/kaijuWrestling.js": "./src/kaijuWrestling.js?v=1.30.23",
-    "./src/ktx2Assets.js": "./src/ktx2Assets.js?v=1.30.23",
-    "./src/levels/chicago.js": "./src/levels/chicago.js?v=1.30.23",
-    "./src/levels/chicagoLandscape.js": "./src/levels/chicagoLandscape.js?v=1.30.23",
-    "./src/levels/chicagoMaterials.js": "./src/levels/chicagoMaterials.js?v=1.30.23",
-    "./src/levels/chicagoWear.js": "./src/levels/chicagoWear.js?v=1.30.23",
-    "./src/levels/chicago_arena.js": "./src/levels/chicago_arena.js?v=1.30.23",
-    "./src/levels/chicago_fest.js": "./src/levels/chicago_fest.js?v=1.30.23",
-    "./src/levels/chicago_harbor.js": "./src/levels/chicago_harbor.js?v=1.30.23",
-    "./src/levels/chicago_water.js": "./src/levels/chicago_water.js?v=1.30.23",
-    "./src/levels/dc.js": "./src/levels/dc.js?v=1.30.23",
-    "./src/levels/dcLandscape.js": "./src/levels/dcLandscape.js?v=1.30.23",
-    "./src/levels/dcLook.js": "./src/levels/dcLook.js?v=1.30.23",
-    "./src/levels/dcManifest.js": "./src/levels/dcManifest.js?v=1.30.23",
-    "./src/levels/dcMaterials.js": "./src/levels/dcMaterials.js?v=1.30.23",
-    "./src/levels/nyc.js": "./src/levels/nyc.js?v=1.30.23",
-    "./src/levels/nycLandscape.js": "./src/levels/nycLandscape.js?v=1.30.23",
-    "./src/levels/nycLook.js": "./src/levels/nycLook.js?v=1.30.23",
-    "./src/levels/nycManifest.js": "./src/levels/nycManifest.js?v=1.30.23",
-    "./src/levels/nycMaterials.js": "./src/levels/nycMaterials.js?v=1.30.23",
-    "./src/levels/seattle.js": "./src/levels/seattle.js?v=1.30.23",
-    "./src/levels/seattleLandscape.js": "./src/levels/seattleLandscape.js?v=1.30.23",
-    "./src/levels/seattleLook.js": "./src/levels/seattleLook.js?v=1.30.23",
-    "./src/levels/seattleManifest.js": "./src/levels/seattleManifest.js?v=1.30.23",
-    "./src/levels/seattleMaterials.js": "./src/levels/seattleMaterials.js?v=1.30.23",
-    "./src/levels/sf.js": "./src/levels/sf.js?v=1.30.23",
-    "./src/levels/tokyo.js": "./src/levels/tokyo.js?v=1.30.23",
-    "./src/levels/tokyoLandscape.js": "./src/levels/tokyoLandscape.js?v=1.30.23",
-    "./src/levels/tokyoLook.js": "./src/levels/tokyoLook.js?v=1.30.23",
-    "./src/levels/tokyoSigns.js": "./src/levels/tokyoSigns.js?v=1.30.23",
-    "./src/levels/tokyoManifest.js": "./src/levels/tokyoManifest.js?v=1.30.23",
-    "./src/levels/tokyoMaterials.js": "./src/levels/tokyoMaterials.js?v=1.30.23",
-    "./src/levels/sfLandscape.js": "./src/levels/sfLandscape.js?v=1.30.23",
-    "./src/levels/sfLook.js": "./src/levels/sfLook.js?v=1.30.23",
-    "./src/levels/sfManifest.js": "./src/levels/sfManifest.js?v=1.30.23",
-    "./src/levels/sfMaterials.js": "./src/levels/sfMaterials.js?v=1.30.23",
-    "./src/levels/crowdRoutes.js": "./src/levels/crowdRoutes.js?v=1.30.23",
-    "./src/levels/festivalCrowd.js": "./src/levels/festivalCrowd.js?v=1.30.23",
-    "./src/levels/festivalDressing.js": "./src/levels/festivalDressing.js?v=1.30.23",
-    "./src/levels/festivalPeople.js": "./src/levels/festivalPeople.js?v=1.30.23",
-    "./src/loneInstruments.js": "./src/loneInstruments.js?v=1.30.23",
-    "./src/loneKaijuAI.js": "./src/loneKaijuAI.js?v=1.30.23",
-    "./src/loneSoldier.js": "./src/loneSoldier.js?v=1.30.23",
-    "./src/loneSoldierView.js": "./src/loneSoldierView.js?v=1.30.23",
-    "./src/look.js": "./src/look.js?v=1.30.23",
-    "./src/mobileAssets.js": "./src/mobileAssets.js?v=1.30.23",
-    "./src/modelGallery.js": "./src/modelGallery.js?v=1.30.23",
-    "./src/monsters.js": "./src/monsters.js?v=1.30.23",
-    "./src/pickups.js": "./src/pickups.js?v=1.30.23",
-    "./src/powerVfx.js": "./src/powerVfx.js?v=1.30.23",
-    "./src/quality.js": "./src/quality.js?v=1.30.23",
-    "./src/rubbleHeap.js": "./src/rubbleHeap.js?v=1.30.23",
-    "./src/grit.js": "./src/grit.js?v=1.30.23",
-    "./src/groundMarks.js": "./src/groundMarks.js?v=1.30.23",
-    "./src/soldierSpawn.js": "./src/soldierSpawn.js?v=1.30.23",
-    "./src/structureRayQuery.js": "./src/structureRayQuery.js?v=1.30.23",
-    "./src/vfx.js": "./src/vfx.js?v=1.30.23",
-    "./src/waterPlay.js": "./src/waterPlay.js?v=1.30.23",
-    "./src/wrestling/animDefs.js": "./src/wrestling/animDefs.js?v=1.30.23",
-    "./src/wrestling/animRig.js": "./src/wrestling/animRig.js?v=1.30.23",
-    "./src/wrestling/anims.js": "./src/wrestling/anims.js?v=1.30.23",
-    "./src/wrestling/carve.js": "./src/wrestling/carve.js?v=1.30.23",
-    "./src/wrestling/commentary.js": "./src/wrestling/commentary.js?v=1.30.23",
-    "./src/wrestling/venue.js": "./src/wrestling/venue.js?v=1.30.23",
-    "./src/wrestling/tutorial.js": "./src/wrestling/tutorial.js?v=1.30.23",
-    "./src/wrestling/commentaryLines.js": "./src/wrestling/commentaryLines.js?v=1.30.23",
-    "./src/wrestling/events.js": "./src/wrestling/events.js?v=1.30.23",
-    "./src/wrestling/fightCam.js": "./src/wrestling/fightCam.js?v=1.30.23",
-    "./src/wrestling/fighter.js": "./src/wrestling/fighter.js?v=1.30.23",
-    "./src/wrestling/grapple.js": "./src/wrestling/grapple.js?v=1.30.23",
-    "./src/wrestling/hud.js": "./src/wrestling/hud.js?v=1.30.23",
-    "./src/online/buildings.js": "./src/online/buildings.js?v=1.30.23",
-    "./src/online/client.js": "./src/online/client.js?v=1.30.23",
-    "./src/online/host.js": "./src/online/host.js?v=1.30.23",
-    "./src/online/input.js": "./src/online/input.js?v=1.30.23",
-    "./src/online/presentation.js": "./src/online/presentation.js?v=1.30.23",
-    "./src/online/protocol.js": "./src/online/protocol.js?v=1.30.23",
-    "./src/online/ui.js": "./src/online/ui.js?v=1.30.23",
-    "./src/online/world.js": "./src/online/world.js?v=1.30.23",
-    "./src/wrestling/index.js": "./src/wrestling/index.js?v=1.30.23",
-    "./src/wrestling/input.js": "./src/wrestling/input.js?v=1.30.23",
-    "./src/wrestling/match.js": "./src/wrestling/match.js?v=1.30.23",
-    "./src/wrestling/props.js": "./src/wrestling/props.js?v=1.30.23",
-    "./src/wrestling/rivalAI.js": "./src/wrestling/rivalAI.js?v=1.30.23",
-    "./src/wrestling/roster.js": "./src/wrestling/roster.js?v=1.30.23",
-    "./src/wrestling/signatures.js": "./src/wrestling/signatures.js?v=1.30.23",
-    "./src/wrestling/sfx.js": "./src/wrestling/sfx.js?v=1.30.23",
-    "./src/wrestling/spots.js": "./src/wrestling/spots.js?v=1.30.23",
-    "./src/wrestling/vfx.js": "./src/wrestling/vfx.js?v=1.30.23"
+    "./src/structure.js": "./src/structure.js?v=1.30.26",
+    "./src/chunkPhysics.js": "./src/chunkPhysics.js?v=1.30.26",
+    "./src/heroDebris.js": "./src/heroDebris.js?v=1.30.26",
+    "./src/i18n.js": "./src/i18n.js?v=1.30.26",
+    "./src/i18nDOM.js": "./src/i18nDOM.js?v=1.30.26",
+    "./src/locales/online.js": "./src/locales/online.js?v=1.30.26",
+    "./src/locales/menu.js": "./src/locales/menu.js?v=1.30.26",
+    "./src/locales/play.js": "./src/locales/play.js?v=1.30.26",
+    "./src/locales/details.js": "./src/locales/details.js?v=1.30.26",
+    "./src/locales/templates.js": "./src/locales/templates.js?v=1.30.26",
+    "./src/locales/trophies.js": "./src/locales/trophies.js?v=1.30.26",
+    "./src/locales/havoc.js": "./src/locales/havoc.js?v=1.30.26",
+    "./src/localMultiplayer.js": "./src/localMultiplayer.js?v=1.30.26",
+    "./src/padGlyphs.js": "./src/padGlyphs.js?v=1.30.26",
+    "./src/controls.js": "./src/controls.js?v=1.30.26",
+    "./src/controlsUI.js": "./src/controlsUI.js?v=1.30.26",
+    "./src/settings.js": "./src/settings.js?v=1.30.26",
+    "./src/settingsUI.js": "./src/settingsUI.js?v=1.30.26",
+    "./src/localCamera.js": "./src/localCamera.js?v=1.30.26",
+    "./src/assetCache.js": "./src/assetCache.js?v=1.30.26",
+    "./src/assetManifest.js": "./src/assetManifest.js?v=1.30.26",
+    "./src/atomicBlast.js": "./src/atomicBlast.js?v=1.30.26",
+    "./src/achievements.js": "./src/achievements.js?v=1.30.26",
+    "./src/playerProfiles.js": "./src/playerProfiles.js?v=1.30.26",
+    "./src/playerStorage.js": "./src/playerStorage.js?v=1.30.26",
+    "./src/playerHistory.js": "./src/playerHistory.js?v=1.30.26",
+    "./src/playerProfilesUI.js": "./src/playerProfilesUI.js?v=1.30.26",
+    "./src/havocChallenges.js": "./src/havocChallenges.js?v=1.30.26",
+    "./src/havocRun.js": "./src/havocRun.js?v=1.30.26",
+    "./src/quietPlaces.js": "./src/quietPlaces.js?v=1.30.26",
+    "./src/placeNames.js": "./src/placeNames.js?v=1.30.26",
+    "./src/lightShaft.js": "./src/lightShaft.js?v=1.30.26",
+    "./src/contactShadow.js": "./src/contactShadow.js?v=1.30.26",
+    "./src/propFall.js": "./src/propFall.js?v=1.30.26",
+    "./src/streetFlow.js": "./src/streetFlow.js?v=1.30.26",
+    "./src/rubbleLook.js": "./src/rubbleLook.js?v=1.30.26",
+    "./src/scale.js": "./src/scale.js?v=1.30.26",
+    "./src/waveDirector.js": "./src/waveDirector.js?v=1.30.26",
+    "./src/enemyVariants.js": "./src/enemyVariants.js?v=1.30.26",
+    "./src/havocChallengesUI.js": "./src/havocChallengesUI.js?v=1.30.26",
+    "./src/havocChallengeMode.js": "./src/havocChallengeMode.js?v=1.30.26",
+    "./src/championshipTour.js": "./src/championshipTour.js?v=1.30.26",
+    "./src/championshipTourUI.js": "./src/championshipTourUI.js?v=1.30.26",
+    "./src/achievementUI.js": "./src/achievementUI.js?v=1.30.26",
+    "./src/wrestling/achievements.js": "./src/wrestling/achievements.js?v=1.30.26",
+    "./src/wrestling/bodyFit.js": "./src/wrestling/bodyFit.js?v=1.30.26",
+    "./src/audio.js": "./src/audio.js?v=1.30.26",
+    "./src/buildingCollision.js": "./src/buildingCollision.js?v=1.30.26",
+    "./src/buildingGrid.js": "./src/buildingGrid.js?v=1.30.26",
+    "./src/framePerformance.js": "./src/framePerformance.js?v=1.30.26",
+    "./src/carBatch.js": "./src/carBatch.js?v=1.30.26",
+    "./src/fxBatch.js": "./src/fxBatch.js?v=1.30.26",
+    "./src/renderPerf.js": "./src/renderPerf.js?v=1.30.26",
+    "./src/city.js": "./src/city.js?v=1.30.26",
+    "./src/effects.js": "./src/effects.js?v=1.30.26",
+    "./src/militaryMotion.js": "./src/militaryMotion.js?v=1.30.26",
+    "./src/armyRig.js": "./src/armyRig.js?v=1.30.26",
+    "./src/enemies.js": "./src/enemies.js?v=1.30.26",
+    "./src/flungWreck.js": "./src/flungWreck.js?v=1.30.26",
+    "./src/grabThrow.js": "./src/grabThrow.js?v=1.30.26",
+    "./src/firstPersonLighting.js": "./src/firstPersonLighting.js?v=1.30.26",
+    "./src/game.js": "./src/game.js?v=1.30.26",
+    "./src/intro.js": "./src/intro.js?v=1.30.26",
+    "./src/kaijuDuel.js": "./src/kaijuDuel.js?v=1.30.26",
+    "./src/kaijuLoader.js": "./src/kaijuLoader.js?v=1.30.26",
+    "./src/kaijuMelee.js": "./src/kaijuMelee.js?v=1.30.26",
+    "./src/kaijuTail.js": "./src/kaijuTail.js?v=1.30.26",
+    "./src/firstPerson.js": "./src/firstPerson.js?v=1.30.26",
+    "./src/kaijuCam/kaijuCam.js": "./src/kaijuCam/kaijuCam.js?v=1.30.26",
+    "./src/kaijuCam/tape.js": "./src/kaijuCam/tape.js?v=1.30.26",
+    "./src/kaijuCam/highlights.js": "./src/kaijuCam/highlights.js?v=1.30.26",
+    "./src/kaijuCam/director.js": "./src/kaijuCam/director.js?v=1.30.26",
+    "./src/meleeCombo.js": "./src/meleeCombo.js?v=1.30.26",
+    "./src/meleeAnims.js": "./src/meleeAnims.js?v=1.30.26",
+    "./src/kaijuActs.js": "./src/kaijuActs.js?v=1.30.26",
+    "./src/chaseCamera.js": "./src/chaseCamera.js?v=1.30.26",
+    "./src/hitFeedback.js": "./src/hitFeedback.js?v=1.30.26",
+    "./src/buildingBash.js": "./src/buildingBash.js?v=1.30.26",
+    "./src/ruinFx.js": "./src/ruinFx.js?v=1.30.26",
+    "./src/buildingInteriors.js": "./src/buildingInteriors.js?v=1.30.26",
+    "./src/roofKit.js": "./src/roofKit.js?v=1.30.26",
+    "./src/kaijuPowers.js": "./src/kaijuPowers.js?v=1.30.26",
+    "./src/kaijuPursuit.js": "./src/kaijuPursuit.js?v=1.30.26",
+    "./src/kaijuWrestling.js": "./src/kaijuWrestling.js?v=1.30.26",
+    "./src/ktx2Assets.js": "./src/ktx2Assets.js?v=1.30.26",
+    "./src/levels/chicago.js": "./src/levels/chicago.js?v=1.30.26",
+    "./src/levels/chicagoLandscape.js": "./src/levels/chicagoLandscape.js?v=1.30.26",
+    "./src/levels/chicagoMaterials.js": "./src/levels/chicagoMaterials.js?v=1.30.26",
+    "./src/levels/chicagoWear.js": "./src/levels/chicagoWear.js?v=1.30.26",
+    "./src/levels/parkedCars.js": "./src/levels/parkedCars.js?v=1.30.26",
+    "./src/levels/outskirts.js": "./src/levels/outskirts.js?v=1.30.26",
+    "./src/levels/horizon.js": "./src/levels/horizon.js?v=1.30.26",
+    "./src/levels/lots.js": "./src/levels/lots.js?v=1.30.26",
+    "./src/levels/piers.js": "./src/levels/piers.js?v=1.30.26",
+    "./src/levels/freeway.js": "./src/levels/freeway.js?v=1.30.26",
+    "./src/levels/longBridge.js": "./src/levels/longBridge.js?v=1.30.26",
+    "./src/levels/streets.js": "./src/levels/streets.js?v=1.30.26",
+    "./src/levels/bridges.js": "./src/levels/bridges.js?v=1.30.26",
+    "./src/levels/oneMesh.js": "./src/levels/oneMesh.js?v=1.30.26",
+    "./src/levels/chicagoHalls.js": "./src/levels/chicagoHalls.js?v=1.30.26",
+    "./src/levels/dcMemorials.js": "./src/levels/dcMemorials.js?v=1.30.26",
+    "./src/levels/chicago_arena.js": "./src/levels/chicago_arena.js?v=1.30.26",
+    "./src/levels/chicago_fest.js": "./src/levels/chicago_fest.js?v=1.30.26",
+    "./src/levels/chicago_harbor.js": "./src/levels/chicago_harbor.js?v=1.30.26",
+    "./src/levels/chicago_water.js": "./src/levels/chicago_water.js?v=1.30.26",
+    "./src/levels/dc.js": "./src/levels/dc.js?v=1.30.26",
+    "./src/levels/dcLandscape.js": "./src/levels/dcLandscape.js?v=1.30.26",
+    "./src/levels/dcLook.js": "./src/levels/dcLook.js?v=1.30.26",
+    "./src/levels/dcManifest.js": "./src/levels/dcManifest.js?v=1.30.26",
+    "./src/levels/dcMaterials.js": "./src/levels/dcMaterials.js?v=1.30.26",
+    "./src/levels/nyc.js": "./src/levels/nyc.js?v=1.30.26",
+    "./src/levels/nycLandscape.js": "./src/levels/nycLandscape.js?v=1.30.26",
+    "./src/levels/nycLook.js": "./src/levels/nycLook.js?v=1.30.26",
+    "./src/levels/nycManifest.js": "./src/levels/nycManifest.js?v=1.30.26",
+    "./src/levels/nycMaterials.js": "./src/levels/nycMaterials.js?v=1.30.26",
+    "./src/levels/seattle.js": "./src/levels/seattle.js?v=1.30.26",
+    "./src/levels/seattleLandscape.js": "./src/levels/seattleLandscape.js?v=1.30.26",
+    "./src/levels/seattleLook.js": "./src/levels/seattleLook.js?v=1.30.26",
+    "./src/levels/seattleManifest.js": "./src/levels/seattleManifest.js?v=1.30.26",
+    "./src/levels/seattleMaterials.js": "./src/levels/seattleMaterials.js?v=1.30.26",
+    "./src/levels/sf.js": "./src/levels/sf.js?v=1.30.26",
+    "./src/levels/tokyo.js": "./src/levels/tokyo.js?v=1.30.26",
+    "./src/levels/tokyoLandscape.js": "./src/levels/tokyoLandscape.js?v=1.30.26",
+    "./src/levels/tokyoLook.js": "./src/levels/tokyoLook.js?v=1.30.26",
+    "./src/levels/tokyoSigns.js": "./src/levels/tokyoSigns.js?v=1.30.26",
+    "./src/levels/tokyoManifest.js": "./src/levels/tokyoManifest.js?v=1.30.26",
+    "./src/levels/tokyoMaterials.js": "./src/levels/tokyoMaterials.js?v=1.30.26",
+    "./src/levels/sfLandscape.js": "./src/levels/sfLandscape.js?v=1.30.26",
+    "./src/levels/sfLook.js": "./src/levels/sfLook.js?v=1.30.26",
+    "./src/levels/sfManifest.js": "./src/levels/sfManifest.js?v=1.30.26",
+    "./src/levels/sfMaterials.js": "./src/levels/sfMaterials.js?v=1.30.26",
+    "./src/levels/crowdRoutes.js": "./src/levels/crowdRoutes.js?v=1.30.26",
+    "./src/levels/festivalCrowd.js": "./src/levels/festivalCrowd.js?v=1.30.26",
+    "./src/levels/festivalDressing.js": "./src/levels/festivalDressing.js?v=1.30.26",
+    "./src/levels/festivalPeople.js": "./src/levels/festivalPeople.js?v=1.30.26",
+    "./src/loneInstruments.js": "./src/loneInstruments.js?v=1.30.26",
+    "./src/loneKaijuAI.js": "./src/loneKaijuAI.js?v=1.30.26",
+    "./src/loneSoldier.js": "./src/loneSoldier.js?v=1.30.26",
+    "./src/loneSoldierView.js": "./src/loneSoldierView.js?v=1.30.26",
+    "./src/look.js": "./src/look.js?v=1.30.26",
+    "./src/mobileAssets.js": "./src/mobileAssets.js?v=1.30.26",
+    "./src/modelGallery.js": "./src/modelGallery.js?v=1.30.26",
+    "./src/monsters.js": "./src/monsters.js?v=1.30.26",
+    "./src/pickups.js": "./src/pickups.js?v=1.30.26",
+    "./src/powerMatter.js": "./src/powerMatter.js?v=1.30.26",
+    "./src/powerVfx.js": "./src/powerVfx.js?v=1.30.26",
+    "./src/quality.js": "./src/quality.js?v=1.30.26",
+    "./src/rubbleHeap.js": "./src/rubbleHeap.js?v=1.30.26",
+    "./src/grit.js": "./src/grit.js?v=1.30.26",
+    "./src/groundMarks.js": "./src/groundMarks.js?v=1.30.26",
+    "./src/soldierSpawn.js": "./src/soldierSpawn.js?v=1.30.26",
+    "./src/structureRayQuery.js": "./src/structureRayQuery.js?v=1.30.26",
+    "./src/vfx.js": "./src/vfx.js?v=1.30.26",
+    "./src/waterPlay.js": "./src/waterPlay.js?v=1.30.26",
+    "./src/wrestling/animDefs.js": "./src/wrestling/animDefs.js?v=1.30.26",
+    "./src/wrestling/animRig.js": "./src/wrestling/animRig.js?v=1.30.26",
+    "./src/wrestling/anims.js": "./src/wrestling/anims.js?v=1.30.26",
+    "./src/wrestling/carve.js": "./src/wrestling/carve.js?v=1.30.26",
+    "./src/wrestling/commentary.js": "./src/wrestling/commentary.js?v=1.30.26",
+    "./src/wrestling/venue.js": "./src/wrestling/venue.js?v=1.30.26",
+    "./src/wrestling/tutorial.js": "./src/wrestling/tutorial.js?v=1.30.26",
+    "./src/wrestling/commentaryLines.js": "./src/wrestling/commentaryLines.js?v=1.30.26",
+    "./src/wrestling/events.js": "./src/wrestling/events.js?v=1.30.26",
+    "./src/wrestling/fightCam.js": "./src/wrestling/fightCam.js?v=1.30.26",
+    "./src/wrestling/fighter.js": "./src/wrestling/fighter.js?v=1.30.26",
+    "./src/wrestling/grapple.js": "./src/wrestling/grapple.js?v=1.30.26",
+    "./src/wrestling/hud.js": "./src/wrestling/hud.js?v=1.30.26",
+    "./src/online/buildings.js": "./src/online/buildings.js?v=1.30.26",
+    "./src/online/client.js": "./src/online/client.js?v=1.30.26",
+    "./src/online/host.js": "./src/online/host.js?v=1.30.26",
+    "./src/online/input.js": "./src/online/input.js?v=1.30.26",
+    "./src/online/presentation.js": "./src/online/presentation.js?v=1.30.26",
+    "./src/online/protocol.js": "./src/online/protocol.js?v=1.30.26",
+    "./src/online/ui.js": "./src/online/ui.js?v=1.30.26",
+    "./src/online/world.js": "./src/online/world.js?v=1.30.26",
+    "./src/wrestling/index.js": "./src/wrestling/index.js?v=1.30.26",
+    "./src/wrestling/input.js": "./src/wrestling/input.js?v=1.30.26",
+    "./src/wrestling/match.js": "./src/wrestling/match.js?v=1.30.26",
+    "./src/wrestling/props.js": "./src/wrestling/props.js?v=1.30.26",
+    "./src/wrestling/rivalAI.js": "./src/wrestling/rivalAI.js?v=1.30.26",
+    "./src/wrestling/roster.js": "./src/wrestling/roster.js?v=1.30.26",
+    "./src/wrestling/signatures.js": "./src/wrestling/signatures.js?v=1.30.26",
+    "./src/wrestling/sfx.js": "./src/wrestling/sfx.js?v=1.30.26",
+    "./src/wrestling/spots.js": "./src/wrestling/spots.js?v=1.30.26",
+    "./src/wrestling/vfx.js": "./src/wrestling/vfx.js?v=1.30.26"
   }
 }
 </script>
@@ -3144,7 +3288,7 @@ window.__boot = (function () {
     document.body.appendChild(s);
   })();
 </script>
-<script type="module" src="./src/game.js?v=1.30.23" onerror="window.__boot &amp;&amp; __boot.fail()"></script>
-<script type="module" async src="./src/intro.js?v=1.30.23"></script>
+<script type="module" src="./src/game.js?v=1.30.26" onerror="window.__boot &amp;&amp; __boot.fail()"></script>
+<script type="module" async src="./src/intro.js?v=1.30.26"></script>
 </body>
 </html>

@@ -23,6 +23,7 @@
 import * as THREE from 'three';
 import { registerBuilder, spawn as spawnVFX } from './vfx.js';
 import { isMobile, Q_LOW, LEGACY_VFX } from './quality.js';
+import { lookData } from './look.js';
 
 const FULL = !isMobile && !Q_LOW;   // desktop MED / HIGH
 const MID = !FULL && !Q_LOW;        // phone MED
@@ -60,29 +61,45 @@ function _geoms() {
 
 // Additive glow: fresnel-weighted rim + a hot centre, colour/opacity per slot
 const _GLOW_VS = `
-  varying vec3 vN; varying vec3 vV;
+  varying vec3 vN; varying vec3 vV; varying vec2 vUv;
   void main() {
+    vUv = uv;
     vN = normalize(normalMatrix * normal);
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
     vV = normalize(-mv.xyz);
     gl_Position = projectionMatrix * mv;
   }`;
 const _GLOW_FS = `
-  uniform vec3 color; uniform vec3 hot; uniform float opacity; uniform float rim;
-  varying vec3 vN; varying vec3 vV;
+  uniform vec3 color; uniform vec3 hot; uniform float opacity; uniform float rim; uniform float flow; uniform float time;
+  varying vec3 vN; varying vec3 vV; varying vec2 vUv;
+  float gh(vec2 p) { p = fract(p * vec2(0.1031, 0.1137)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x * 7.0); }
+  float gn(vec2 p, float w) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); float x1 = mod(i.x + 1.0, w); i.x = mod(i.x, w);
+    return mix(mix(gh(i), gh(vec2(x1, i.y)), f.x), mix(gh(i + vec2(0.0, 1.0)), gh(vec2(x1, i.y + 1.0)), f.x), f.y); }
   void main() {
-    float f = 1.0 - abs(dot(normalize(vN), normalize(vV)));
-    float a = mix(1.0, pow(f, 1.6), rim);
-    vec3 c = mix(hot, color, f);
-    gl_FragColor = vec4(min(c * (1.0 + .35 * (1.0 - f)), vec3(2.2)), a * opacity * .65);
+    float f = clamp(1.0 - abs(dot(normalize(vN), normalize(vV))), 0.0, 1.0);
+    // rim 0: a body of light, brightest through its middle and nothing at its edge (it was a flat disc with a hard outline);
+    // rim 1: a shell, seen where it is looked along
+    float body = 1.0 - smoothstep(0.02, 0.96, f), a = mix(body * body * body, pow(f, 1.6), rim);
+    vec3 c = mix(hot, color, smoothstep(0.0, 0.62, f));
+    if (flow > 0.0) {
+      // (a stream: torn along its length, racing away from the mouth, ragged where it begins and at its head)
+      vec2 q = vec2(vUv.x * 7.0, vUv.y * flow * 0.16 - time * 13.0);
+      float n = gn(q, 7.0) * 0.6 + gn(q * vec2(2.0, 2.3) + 5.0, 14.0) * 0.4, y = vUv.y * flow;
+      // (threads of it drawn out along its length, and it is widest and wildest away from the jaws)
+      float th = 1.0 - abs(2.0 * gn(vec2(vUv.x * 9.0 + gn(vec2(1.0, y * 0.05 - time * 5.0), 9.0) * 2.0, y * 0.05 - time * 8.0), 9.0) - 1.0);
+      a *= smoothstep(0.2, 0.8, n * 0.8 + body * 0.35) * (0.45 + 0.9 * th * th) * smoothstep(0.0, 4.0, y) * (1.0 - smoothstep(flow - 9.0, flow, y) * 0.8);
+      c = mix(color * 1.3, c, smoothstep(0.35, 0.95, n * 0.6 + body * 0.35 + th * 0.2));
+    }
+    gl_FragColor = vec4(min(c * (1.0 + .35 * (1.0 - f)), vec3(2.2)), a * opacity * .72);
   }`;
+const _glowTime = { value: 0 };
 function _glowMat(rim) {
   return new THREE.ShaderMaterial({
     uniforms: {
       color: { value: new THREE.Color(0x66ff66) },
       hot: { value: new THREE.Color(0xeef6ff) },
       opacity: { value: 0 },
-      rim: { value: rim },
+      rim: { value: rim }, flow: { value: 0 }, time: _glowTime,
     },
     vertexShader: _GLOW_VS, fragmentShader: _GLOW_FS,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
@@ -139,20 +156,35 @@ function _decalMat(glowPass) {
 
 const PT_VS = `
   attribute float size; attribute vec4 rgba;
-  varying vec4 vC;
+  varying vec4 vC; varying vec2 vY; // (vY: how high it is off the ground, how big it is)
   void main() {
-    vC = rgba;
+    vC = rgba; vY = vec2(position.y, size * 0.75);
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
     gl_PointSize = size * (700.0 / max(1.0, -mv.z));
     gl_Position = projectionMatrix * mv;
   }`;
 const PT_FS = `
-  varying vec4 vC;
+  varying vec4 vC; varying vec2 vY;
+  float ph(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float pn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(ph(i), ph(i + vec2(1, 0)), f.x), mix(ph(i + vec2(0, 1)), ph(i + 1.0), f.x), f.y); }
+  void main() {
+    vec2 p = gl_PointCoord * 2.0 - 1.0;
+    // (a puff has lumps and a ragged rim, and thins out where it stands on the ground: they were round balls, cut off flat.
+    //  Thin at the edge and torn all the way in: one drifting by itself was still a disc)
+    vec2 q = p * 1.9 + vC.rg * 37.0 + vY.yy * 0.13, w = p * 1.12 + vec2(pn(q * 0.8 + 11.0), pn(q * 0.8 + 23.0)) * 0.9 - 0.45;
+    float r = dot(w, w);
+    if (r > 1.0) discard;
+    float n = pn(q) * 0.6 + pn(q * 2.3 + 5.0) * 0.4, foot = smoothstep(0.0, max(0.4, vY.y * 0.4), vY.x - p.y * vY.y * 0.5);
+    gl_FragColor = vec4(vC.rgb * (0.8 + 0.4 * n), vC.a * smoothstep(1.0, 0.7, max(abs(p.x), abs(p.y))) * min(1.0, pow(1.0 - r, 1.3) * 1.7) * smoothstep(0.24, 0.8, n + (1.0 - r) * 0.22) * foot);
+  }`;
+// (what glows is a spark: a bright point in a faint halo. All of it was round soft balls)
+const PT_GLOW_FS = `
+  varying vec4 vC; varying vec2 vY;
   void main() {
     vec2 p = gl_PointCoord * 2.0 - 1.0;
     float r = dot(p, p);
     if (r > 1.0) discard;
-    gl_FragColor = vec4(vC.rgb, vC.a * (1.0 - r) * (1.0 - r));
+    gl_FragColor = vec4(vC.rgb, vC.a * (pow(1.0 - r, 9.0) + 0.1 * (1.0 - r) * (1.0 - r)));
   }`;
 const GLOW_N = FULL ? 700 : (MID ? 160 : 60);
 const SMOKE_N = FULL ? 320 : 0;
@@ -166,7 +198,7 @@ function _makePool(n, additive) {
   geo.setAttribute('size', new THREE.BufferAttribute(size, 1).setUsage(THREE.DynamicDrawUsage));
   geo.userData.template = true;
   const mat = new THREE.ShaderMaterial({
-    vertexShader: PT_VS, fragmentShader: PT_FS, transparent: true, depthWrite: false,
+    vertexShader: PT_VS, fragmentShader: additive ? PT_GLOW_FS : PT_FS, transparent: true, depthWrite: false,
     blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending, toneMapped: !additive, fog: false,
   });
   const pts = new THREE.Points(geo, mat);
@@ -198,6 +230,12 @@ function _emit(P, x, y, z, vx, vy, vz, r, g, b, a, life, s0, s1, drag = 0, grav 
   P.s0[i] = s0; P.s1[i] = s1; P.drag[i] = drag; P.grav[i] = grav; P.seek[i] = 0;
   P.live = 1; P.pts.visible = true;
   return i;
+}
+
+/** A puff of dust (or of steam and spray), in the light of the hour (look.js: the pool's own shader knows no light). */
+function _dust(x, y, z, vx, vy, vz, wet, a, life, s0, s1, drag) {
+  const d = lookData, on = d[3] > 0.5, k = (wet ? 0.95 : 0.56) * (on ? 1.5 : 1), w = Math.random() * 0.12 + 0.94;
+  _emit(_smoke, x, y, z, vx, vy, vz, k * w * (on ? d[76] : 0.95), k * w * (wet ? 1.02 : 0.92) * (on ? d[77] : 0.95), k * w * (wet ? 1.04 : 0.8) * (on ? d[78] : 0.98), a, life, s0, s1, drag, 0);
 }
 
 function _updatePool(P, dt) {
@@ -247,8 +285,8 @@ function _makeParts() {
   };
   return {
     mouth: Q_LOW ? null : mk(g.sph, _glowMat(0.0)),
-    bolt: mk(g.bolt, _glowMat(0.35)),
-    boltOuter: Q_LOW ? null : mk(g.bolt, _glowMat(1.0)),
+    bolt: mk(g.bolt, _glowMat(0.0)),
+    boltOuter: Q_LOW ? null : mk(g.bolt, _glowMat(0.0)),
     ribbon: FULL ? mk(g.ribbon, _glowMat(0.0)) : null,
     head: mk(g.sph, _glowMat(0.0)),
     core: mk(g.sph, _glowMat(0.0)),
@@ -357,6 +395,8 @@ export function fireAtomicBreath(scene, origin, dir, dist, color, onDetonate, op
   s.onRelease = opts.onRelease || null;
   s.getMouth = opts.getMouth || null;
   s.world = opts.world || null;
+  s.dim = opts.first ? 0.4 : 1;
+  s.follow = !!opts.follow;
   positionShot(s, origin, dir, dist);
   _restoreGlow(s);
   _collectGlow(s, opts.kaijuRoot);
@@ -381,6 +421,7 @@ export function fireAtomicBreath(scene, origin, dir, dist, color, onDetonate, op
 
 /** Per frame (game loop). No allocations. */
 export function updateAtomicBlasts(dt) {
+  _glowTime.value = (_glowTime.value + dt) % 600;
   for (const s of _slots) if (s.active) _updateSlot(s, dt);
   for (const sc of _scorches) if (sc.t >= 0) _updateScorch(sc, dt);
   _updatePool(_glow, dt);
@@ -394,11 +435,13 @@ function _updateSlot(s, dt) {
   // --- Charge: the body glows up, the mouth swells
   if (t < CHARGE) {
     const k = t / CHARGE;
-    _setGlow(s, 0.28 * k * k * (0.85 + 0.15 * Math.sin(t * 50)));
+    // (a hint of it: his hide has no map of what glows, and at 0.13 all of it lit up alike and he was a figure of green
+    //  plastic. The light on him is castPresence's, along his edges)
+    _setGlow(s, 0.015 * k * k * (0.85 + 0.15 * Math.sin(t * 50)));
     if (mouth) {
       s.getMouth?.(mouth.position);
-      mouth.scale.setScalar(1.2 + 3.4 * k + Math.sin(t * 70) * 0.3);
-      mouth.material.uniforms.opacity.value = 0.4 + 0.6 * k;
+      mouth.scale.setScalar(0.9 + 2.3 * k + Math.sin(t * 70) * 0.3);
+      mouth.material.uniforms.opacity.value = (0.4 + 0.6 * k) * s.dim;
     }
     return;
   }
@@ -412,15 +455,24 @@ function _updateSlot(s, dt) {
   const tr = s.travel;
   const tt = t - CHARGE; // travel clock
   // Body glow decays through the travel
-  if (tt < tr + 0.4) _setGlow(s, 0.28 * Math.max(0, 1 - tt / (tr + 0.4)));
+  if (tt < tr + 0.4) _setGlow(s, 0.015 * Math.max(0, 1 - tt / (tr + 0.4)));
   else if (s.mats.length) _restoreGlow(s);
   if (mouth && mouth.visible) {
     if (tt > 0.25) mouth.visible = false;
-    else mouth.material.uniforms.opacity.value = 1 - tt / 0.25;
+    else mouth.material.uniforms.opacity.value = (1 - tt / 0.25) * s.dim;
   }
   // --- Travel: the core and outer glow grow to the head, the ribbon coils
   // around them; then everything fades
   if (tt < tr + 0.3) {
+    // (out of the jaws for as long as it burns, wherever they are by now; it still ends where it was sent)
+    if (s.follow && s.getMouth) {
+      s.getMouth(s.origin);
+      s.dist = Math.max(1, s.dir.subVectors(s.pos, s.origin).length()); s.dir.divideScalar(s.dist);
+      _q.setFromUnitVectors(_up, s.dir);
+      for (const m of [bolt, boltOuter]) if (m) { m.position.copy(s.origin); m.quaternion.copy(_q); }
+      if (ribbon) ribbon.position.copy(s.origin);
+      if (mouth) mouth.position.copy(s.origin);
+    }
     const f = Math.min(1, tt / tr);
     const len = Math.max(0.01, s.dist * f);
     const fade = tt < tr ? 1 : 1 - (tt - tr) / 0.3;
@@ -429,22 +481,26 @@ function _updateSlot(s, dt) {
       for (const m of [bolt, boltOuter, ribbon]) if (m) { m.position.copy(s.origin); m.quaternion.copy(_q); m.visible = true; }
       head.visible = true;
     }
-    bolt.scale.set(1.4, len, 1.4);
-    bolt.material.uniforms.opacity.value = 1.0 * fade;
-    bolt.material.uniforms.hot.value.setRGB(2.2, 2.4, 2.6);
+    // (it narrows as it dies, from the outside in)
+    const wide = 1.15 + 0.85 * fade;
+    bolt.scale.set(1.0 * wide, len, 1.0 * wide); bolt.material.uniforms.flow.value = len;
+    bolt.material.uniforms.opacity.value = fade * s.dim;
+    // (the colour of the beam with a pale heart: at twice white and more it was a tube of light with nothing in it)
+    bolt.material.uniforms.hot.value.copy(C).lerp(_c.setRGB(1, 1, 1), 0.55).multiplyScalar(0.95);
     if (boltOuter) {
-      boltOuter.scale.set(2.2 + Math.sin(tt * 40) * .2, len, 2.2 + Math.sin(tt * 40) * .2);
-      boltOuter.material.uniforms.opacity.value = .12 * fade;
+      const w2 = (3.4 + Math.sin(tt * 40) * .3) * wide * 0.6;
+      boltOuter.scale.set(w2, len, w2); boltOuter.material.uniforms.flow.value = len; boltOuter.material.uniforms.hot.value.copy(C).multiplyScalar(0.8);
+      boltOuter.material.uniforms.opacity.value = .5 * fade * s.dim;
     }
     if (ribbon) {
       ribbon.scale.set(2.6, len, 2.6);
       ribbon.rotateY(dt * 18); // spin about the bolt axis
-      ribbon.material.uniforms.opacity.value = 0.9 * fade;
+      ribbon.material.uniforms.opacity.value = 0.45 * fade;
     }
     head.position.copy(s.origin).addScaledVector(s.dir, len);
-    head.scale.setScalar(3.4 + Math.sin(tt * 60) * 0.5);
-    head.material.uniforms.opacity.value = tt < tr ? 1 : fade;
-    head.material.uniforms.hot.value.setRGB(2.5, 2.6, 2.8);
+    head.scale.setScalar(2.9 + Math.sin(tt * 60) * 0.5);
+    head.material.uniforms.opacity.value = (tt < tr ? 1 : fade) * 0.6;
+    head.material.uniforms.hot.value.copy(C).lerp(_c.setRGB(1, 1, 1), 0.7).multiplyScalar(1.1);
     // Sparks shed from the head; dust kicked up where it runs low
     if (tt < tr && (FULL || MID)) {
       s.emitAcc += dt * (FULL ? 220 : 50);
@@ -458,9 +514,11 @@ function _updateSlot(s, dt) {
           (s.side.z * Math.cos(a) + s.up2.z * Math.sin(a)) * sp - s.dir.z * 10,
           C.r + 0.6, C.g + 0.6, C.b + 0.4, 1, 0.5 + Math.random() * 0.5, 0.9, 0.2, 1.2, 18);
         if (FULL && hp.y < 14 && Math.random() < 0.35) {
-          _emit(_smoke, hp.x + (Math.random() - 0.5) * 4, 0.6, hp.z + (Math.random() - 0.5) * 4,
+          // (the street's dust, or spray where it runs low over water)
+          const wet = !!s.world?.isWater?.(hp.x, hp.z);
+          _dust(hp.x + (Math.random() - 0.5) * 4, 0.6, hp.z + (Math.random() - 0.5) * 4,
             (Math.random() - 0.5) * 6 + s.dir.x * 8, 2 + Math.random() * 4, (Math.random() - 0.5) * 6 + s.dir.z * 8,
-            0.5, 0.46, 0.4, 0.55, 1.4 + Math.random(), 4, 10, 1.5, 0);
+            wet, wet ? 0.3 : 0.45, 1.4 + Math.random(), 4, 10, 1.5);
         }
       }
     }
@@ -549,7 +607,7 @@ function _detonate(s) {
   const { core, shell, torus, cap } = s.parts;
   const P = s.pos, C = s.color, g = s.ground;
   if (s.world && !LEGACY_VFX) {
-    const plume = spawnVFX('atomicDetonation', { world: s.world, pos: P.clone() });
+    const plume = spawnVFX('atomicDetonation', { world: s.world, pos: P.clone(), color: C.getHex() });
     if (plume) s.world.effects.push(plume);
   }
   core.position.copy(P); core.visible = true;
@@ -564,7 +622,7 @@ function _detonate(s) {
     const a = Math.random() * Math.PI * 2, el = Math.random() * 0.9 - 0.1, sp = 30 + Math.random() * 55;
     _emit(_glow, P.x, g + 4 + Math.random() * 6, P.z,
       Math.cos(a) * Math.cos(el) * sp, Math.sin(el) * sp * 0.8 + 6, Math.sin(a) * Math.cos(el) * sp,
-      1.6, 1.3 + C.g * 0.4, 0.5 + C.b * 0.3, 1, 0.9 + Math.random() * 0.9, 1.6, 0.4, 1.4, 22);
+      C.r * 1.5 + 0.3, C.g * 1.5 + 0.2, C.b * 1.5 + 0.1, 1, 0.9 + Math.random() * 0.9, 1.6 * (0.5 + Math.random()), 0.4, 1.4, 22);
   }
   if (s.water) {
     // Over water: a steam / spray column and ring waves
@@ -575,18 +633,20 @@ function _detonate(s) {
       w?.surge?.(P.x + Math.cos(a) * R_SHELL, P.z + Math.sin(a) * R_SHELL, 1);
       w?.ripple?.(P.x + Math.cos(a) * R_SHELL * 0.6, P.z + Math.sin(a) * R_SHELL * 0.6, 1.2);
     }
-    const steam = FULL ? 90 : 0;
+    // (in the light of the hour, thrown wider and thinner: ninety white puffs out of one spot stood there like a lit block
+    //  of flats at dusk, and hid what had been hit)
+    const steam = FULL ? 46 : 0;
     for (let i = 0; i < steam; i++) {
-      const a = Math.random() * Math.PI * 2, rr = Math.random() * 8;
-      _emit(_smoke, P.x + Math.cos(a) * rr, 0.5, P.z + Math.sin(a) * rr,
-        Math.cos(a) * 3, 14 + Math.random() * 22, Math.sin(a) * 3, 0.92, 0.94, 0.96, 0.55, 2.5 + Math.random() * 1.5, 6, 22, 0.8, 0);
+      const a = Math.random() * Math.PI * 2, rr = 2 + Math.sqrt(Math.random()) * 13, up = 1 - rr / 18;
+      _dust(P.x + Math.cos(a) * rr, 0.5, P.z + Math.sin(a) * rr,
+        Math.cos(a) * (3 + 6 * (1 - up)), 6 + (6 + Math.random() * 20) * up, Math.sin(a) * (3 + 6 * (1 - up)), true, 0.2 + Math.random() * 0.12, 2 + Math.random() * 1.4, 5, 17, 1.0);
     }
   } else if (FULL) {
     // Dust walls rolling outward along the ground with the shock ring
     for (let i = 0; i < 120; i++) {
       const a = i / 120 * Math.PI * 2 + Math.random() * 0.05, sp = 34 + Math.random() * 10;
-      _emit(_smoke, P.x + Math.cos(a) * 6, 1 + Math.random() * 3, P.z + Math.sin(a) * 6,
-        Math.cos(a) * sp, 1 + Math.random() * 3, Math.sin(a) * sp, 0.52, 0.48, 0.42, 0.6, 1.8 + Math.random() * 0.6, 5, 14, 1.1, 0);
+      _dust(P.x + Math.cos(a) * 6, 1 + Math.random() * 3, P.z + Math.sin(a) * 6,
+        Math.cos(a) * sp, 1 + Math.random() * 3, Math.sin(a) * sp, false, 0.5, 1.8 + Math.random() * 0.6, 5, 14, 1.1);
     }
   }
   // The scorch (own pool: it outlives the slot)

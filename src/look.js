@@ -31,6 +31,7 @@
 //    exposure, bloom and grade are all uniform writes.
 import * as THREE from 'three';
 import { MONSTERS } from './monsters.js';
+import { fxStar, fxEye } from './fxBatch.js';
 
 const N = 28;
 // Shadow height field range: the map's R channel is height / HS_RANGE
@@ -93,10 +94,13 @@ float lookNoise(vec2 p) {
 }
 // Horizon haze: a function of the view direction only, so a fogged surface
 // and the sky behind it get the same colour. Warm toward the sun's bearing,
-// a little deeper below the horizon (the far ground under the haze).
+// a little deeper below the horizon (the far ground under the haze). The sun's
+// own glow is in it too, as it is at the horizon in that direction: the sky had
+// it and everything below did not, a hard line across the view under the sunset.
+float lookGlow(float c) { return pow(c, 6.0) * 0.12 + pow(c, 40.0) * 0.25; }
 vec3 lookHazeCol(vec3 d) {
   float sd = max(dot(normalize(d.xz + vec2(1e-5)), uLook[1].xy), 0.0);
-  vec3 c = mix(uLook[2].rgb, uLook[3].rgb, pow(sd, uLook[3].w));
+  vec3 c = mix(uLook[2].rgb, uLook[3].rgb, pow(sd, uLook[3].w)) + uLook[18].rgb * lookGlow(sd * sqrt(max(0.0, 1.0 - uLook[0].y * uLook[0].y)));
   return c * (1.0 - 0.22 * smoothstep(0.0, 0.3, -d.y / (length(d) + 1e-5)));
 }
 vec3 lookSkyCol(vec3 d) {
@@ -104,9 +108,10 @@ vec3 lookSkyCol(vec3 d) {
   float sd = max(dot(d, uLook[0].xyz), 0.0);
   float sdh = max(dot(normalize(d.xz + vec2(1e-5)), uLook[1].xy), 0.0);
   vec3 mid = uLook[5].rgb + uLook[18].rgb * (0.22 * sdh * sdh * sdh);
-  vec3 c = mix(lookHazeCol(d), mid, 1.0 - exp(-y * 6.0));
-  c = mix(c, uLook[4].rgb, smoothstep(0.10, 0.85, y));
-  c += uLook[18].rgb * (pow(sd, 6.0) * 0.12 + pow(sd, 40.0) * 0.25);
+  float up = 1.0 - exp(-y * 6.0), high = smoothstep(0.10, 0.85, y);
+  vec3 c = mix(lookHazeCol(d), mid, up);
+  c = mix(c, uLook[4].rgb, high);
+  c += uLook[18].rgb * lookGlow(sd) * (1.0 - (1.0 - up) * (1.0 - high));
   return c;
 }
 `;
@@ -151,14 +156,25 @@ function fragPars(cfg) {
   #endif
   // Lit windows: world-space bays x floors on a wall with normal n
   vec3 lookWin(vec3 wp, vec3 n) {
+    // (n to the nearest of sixteen ways: how far along the wall a point is goes by hundreds of units, and a wall that
+    //  bulges a little turned them into other windows from one step to the next)
+    float dir = floor(atan(n.z, n.x + 1e-5) * 2.546479 + 0.5) * 0.392699;
+    n = vec3(cos(dir), 0.0, sin(dir));
     float t = dot(wp.xz, vec2(-n.z, n.x));
-    vec2 g = vec2(t / 2.1, wp.y / 1.05);
-    vec2 c = floor(g), f = fract(g);
-    float h = lookHash(c + floor(n.xz * 2.0 + 0.5) * 17.0);
+    // A room: a storey high (3.4 m), and one, two or four windows wide. (They were three windows by a storey and a half:
+    // lit slabs across a front, larger than anything on it)
+    vec2 g = vec2(t / 0.62, wp.y / 0.68);
+    vec2 c = floor(g), f = fract(g), side = floor(n.xz * 2.0 + 0.5) * 17.0;
+    float span = lookHash(vec2(floor(c.x / 4.0), c.y) + side + 5.7), wide = span > 0.82 ? 4.0 : span > 0.42 ? 2.0 : 1.0;
+    f.x = fract(g.x / wide); c.x = floor(c.x / wide) * wide;
+    float h = lookHash(c + side);
     float zone = lookNoise(vec2(t * 0.07, wp.y * 0.10) + 3.1);
-    float thr = 1.0 - uLook[10].x * (0.35 + 1.1 * zone);
+    // (now and then a whole floor working late)
+    float late = step(0.955, lookHash(vec2(floor(t / 14.0), c.y) + side + 1.3)) * 0.55;
+    float thr = 1.0 - max(uLook[10].x * (0.35 + 1.1 * zone), late * step(0.02, uLook[10].x));
     float lit = step(thr, h);
-    float edge = smoothstep(0.0, 0.14, f.x) * (1.0 - smoothstep(0.86, 1.0, f.x)) * smoothstep(0.0, 0.18, f.y) * (1.0 - smoothstep(0.82, 1.0, f.y));
+    float soft = 0.16 / wide;
+    float edge = smoothstep(0.0, soft, f.x) * (1.0 - smoothstep(1.0 - soft, 1.0, f.x)) * smoothstep(0.0, 0.16, f.y) * (1.0 - smoothstep(0.84, 1.0, f.y));
     float k = dot(uLook[9].rgb, vec3(0.3333));
     vec3 col = mix(uLook[9].rgb, vec3(0.62, 0.82, 1.0) * k, step(0.84, fract(h * 7.31)));
     float br = fract(h * 3.7);
@@ -237,6 +253,12 @@ const ALBEDO = `
 #endif
 #ifdef LOOK_WORLD
   #define LOOK_HAS_N
+  if ( lkCls > 3.5 ) {
+    // Where a kaiju's skin is stretched (the armpit of a raised arm) its bent normals point past the camera or away
+    // from it, and whole panels mirrored the sky there, pale blue and white: the surface's own direction takes over
+    vec3 lkV0 = normalize( vViewPosition ), lkG = normalize( cross( dFdx( vViewPosition ), dFdy( vViewPosition ) ) );
+    normal = normalize( mix( normal, lkG, smoothstep( 0.15, 0.4, dot( lkG, lkV0 ) - dot( nonPerturbedNormal, lkV0 ) ) ) );
+  }
   vec3 lkN = inverseTransformDirection( normal, viewMatrix );
   if ( lkCls > 3.5 ) {
     // Kaiju (every level): albedo to the family's common value / saturation range
@@ -248,8 +270,12 @@ const ALBEDO = `
     {
       float lkGlass = 0.0;
       bool lkFacade = lkCls > 0.5 && lkCls < 2.5;
+      vec3 lkFlat = lkN;
       if ( lkFacade ) {
-        float lkWall = 1.0 - smoothstep( 0.3, 0.6, abs( lkN.y ) );
+        // (which way the wall itself faces, not its bumps: which window a point is in goes by how far along the wall it
+        //  is, hundreds of units from the origin, and the least bump there made it another window's)
+        lkFlat = inverseTransformDirection( nonPerturbedNormal, viewMatrix );
+        float lkWall = 1.0 - smoothstep( 0.3, 0.6, abs( lkFlat.y ) );
         if ( lkCls > 1.5 ) {
           lkGlass = lkWall;
         } else {
@@ -278,8 +304,11 @@ const ALBEDO = `
       // Street lamps: the palette's white globe texels glow as the windows do
       if ( lkCls > 2.5 ) totalEmissiveRadiance += uLook[9].rgb * ( smoothstep( 0.5, 0.8, lkL ) * uLook[9].w * 1.6 );
       if ( lkFacade ) {
-        totalEmissiveRadiance += lookWin( vLookW, lkN ) * ( lkGlass * uLook[9].w );
+        totalEmissiveRadiance += lookWin( vLookW, lkFlat ) * ( lkGlass * uLook[9].w );
         vec3 lkVd = normalize( vLookW - cameraPosition );
+        // (and a pane is flat: the noise its picture's bumps are packed with caught the sun as specks)
+        normal = normalize( mix( normal, nonPerturbedNormal, lkGlass ) );
+        lkN = normalize( mix( lkN, lkFlat, lkGlass ) );
         vec3 lkR = reflect( lkVd, lkN );
         float lkFr = 0.05 + 0.95 * pow( 1.0 - clamp( dot( - lkVd, lkN ), 0.0, 1.0 ), 4.0 );
         totalEmissiveRadiance += lookSkyCol( lkR ) * ( lkGlass * lkFr * uLook[10].y );
@@ -311,7 +340,7 @@ const ALBEDO = `
             // (not over the windows painted on it: they are not the wall's colour)
             float on = brick ? smoothstep( 1.12, 1.4, ( diffuseColor.r + 0.004 ) / ( diffuseColor.b + 0.004 ) ) : 1.0;
             #ifdef USE_AOMAP
-              on *= step( 0.5, aoMapIntensity - 10.0 * lkCls ); // (setOwnMasonry)
+              on *= step( 0.5, aoMapIntensity - 10.0 * lkCls ); // (OWN_MASONRY)
             #endif
             float jw = brick ? 0.007 : 0.008, vis = on * ( 1.0 - smoothstep( cs.y * 0.16, cs.y * 0.42, lkPx ) );
             if ( vis > 0.0 ) {
@@ -328,8 +357,15 @@ const ALBEDO = `
           } else if ( lkUpF > 0.0 ) {
             float a = lookNoise( lkP.xz * 0.42 + 3.0 ), b = lookNoise( lkP.xz * 1.7 + 11.0 ), pt = lookNoise( lkP.xz * 0.9 + a * 2.0 );
             float d = 0.86 + 0.28 * a + 0.12 * ( b - 0.5 );
-            d *= 1.0 - 0.24 * smoothstep( 0.62, 0.7, pt );                                   // where water stands, or a newer patch
-            d *= 1.0 - 0.07 * ( 1.0 - smoothstep( 0.0, 0.05, abs( pt - 0.62 ) ) );             // and the rim it leaves
+            // where water has stood: a soft stain. (A quarter darker with a hard rim, on the great plain roofs it was camouflage)
+            d *= 1.0 - 0.1 * smoothstep( 0.48, 0.86, pt );
+            // and the sheets the roofing is laid in, a metre by five, lapped: a joint, and no two weathered quite alike
+            float rs = 1.0 - smoothstep( 0.03, 0.1, lkPx );
+            if ( rs > 0.0 ) {
+              vec2 rq = lkP.xz / vec2( 0.22, 1.1 ); rq.y += 0.37 * floor( rq.x );
+              vec2 rf = fract( rq ), re = min( rf, 1.0 - rf ) * vec2( 0.22, 1.1 );
+              d *= 1.0 + rs * ( 0.07 * ( lookHash( floor( rq ) ) - 0.5 ) - 0.1 * ( 1.0 - smoothstep( 0.004, 0.004 + max( lkPx, 1e-4 ), min( re.x, re.y ) ) ) * min( 1.0, 0.012 / lkPx ) );
+            }
             float gv = 1.0 - smoothstep( 0.03, 0.09, lkPx );
             if ( gv > 0.0 ) d *= 1.0 + gv * 0.15 * ( lookHash( floor( lkP.xz * 16.0 ) ) - 0.5 );
             lkD = mix( 1.0, d, lkUpF );
@@ -417,7 +453,10 @@ if ( lkCls > 3.5 ) {
   vec4 lkRimC = lkCls > 4.5 ? uLook[13] : uLook[12];
   vec4 lkGlow = lkCls > 4.5 ? uLook[25] : uLook[24];
   vec3 lkRn = inverseTransformDirection( normal, viewMatrix );
-  float lkNV = 1.0 - clamp( dot( normal, normalize( vViewPosition ) ), 0.0, 1.0 );
+  // (an edge is where the surface itself is seen edge-on, too: where the skin is stretched at a shoulder the bent
+  //  normals point past the camera or away from it over whole panels, and those stood there in white)
+  vec3 lkV = normalize( vViewPosition );
+  float lkNV = 1.0 - clamp( max( abs( dot( normal, lkV ) ), 0.92 * abs( dot( normalize( cross( dFdx( vViewPosition ), dFdy( vViewPosition ) ) ), lkV ) ) ), 0.0, 1.0 );
   // (half strength, and a tighter falloff: only the true silhouette edge catches it, not every
   //  thin spine and wing - at full strength the body read as lit from inside and bloomed)
   float lkFres = pow( lkNV, lkRimC.w + 1.2 );
@@ -430,15 +469,23 @@ if ( lkCls > 3.5 ) {
   if ( lkPk > 0.7 ) outgoingLight *= ( 0.7 + 0.18 * ( 1.0 - exp( -( lkPk - 0.7 ) / 0.18 ) ) ) / lkPk;
   // (steep: wings and tails are full of grazing angles, a soft falloff tints the whole body)
   float lkNV2 = lkNV * lkNV;
-  outgoingLight += lkGlow.rgb * ( lkGlow.w * ( 0.05 + 2.2 * lkNV2 * lkNV2 ) );
+  outgoingLight += lkGlow.rgb * ( lkGlow.w * ( 0.03 + 1.35 * lkNV2 * lkNV2 * lkNV ) ); // (an edge of light: not the whole hide washed out)
 }
+#endif
+#if defined( STANDARD ) && defined( LOOK_WORLD )
+  // One pixel that is not a number and the glow makes a black slab of it: none gets that far
+  if ( ! ( dot( abs( outgoingLight ), vec3( 1.0 ) ) < 1e6 ) ) outgoingLight = vec3( 0.0 );
 #endif
 #if defined( LOOK_UNLIT ) && defined( USE_FOG )
   if ( uLook[0].w > 0.5 ) {
     vec3 lkFn = normalize( cross( dFdx( vLookW ), dFdy( vLookW ) ) );
     outgoingLight *= uLook[19].rgb * ( 0.8 + 0.5 * clamp( dot( lkFn, uLook[0].xyz ), 0.0, 1.0 ) );
     #ifdef LOOK_UNLIT_WIN
-      outgoingLight += lookWin( vLookW, lkFn ) * ( ( 1.0 - smoothstep( 0.3, 0.6, abs( lkFn.y ) ) ) * uLook[9].w * 0.55 );
+      float lkBuilt = 1.0;
+      #ifdef USE_COLOR
+        lkBuilt = step( vColor.g * 0.56, vColor.b ); // (the trees that stand among the houses out there have no windows: outskirts.js)
+      #endif
+      outgoingLight += lookWin( vLookW, lkFn ) * ( ( 1.0 - smoothstep( 0.3, 0.6, abs( lkFn.y ) ) ) * uLook[9].w * 0.55 * lkBuilt );
     #endif
   }
 #endif
@@ -542,8 +589,14 @@ export function makeLookSky(octaves = 4) {
         }
         // Stars as dusk deepens
         if (uLook[21].w > 0.0 && d.y > 0.25) {
-          float s = lookHash(floor(d.xz / (d.y + 0.3) * 260.0));
-          col += vec3(0.8, 0.86, 1.0) * (step(0.9975, s) * uLook[21].w * smoothstep(0.25, 0.6, d.y));
+          // (a point somewhere in its cell, a pixel or two wide, each its own brightness: whole cells lit drew dashes along arcs)
+          vec2 g = d.xz / (d.y + 0.5) * 150.0, c = floor(g), o = vec2(lookHash(c + 3.1), lookHash(c + 9.7)) * 0.7 + 0.15;
+          float s = lookHash(c), b = lookHash(c + 21.3);
+          // (how many pixels off it is, whichever way the sky is stretched there)
+          vec2 gx = dFdx(g), gy = dFdy(g), e = fract(g) - o; float dt = gx.x * gy.y - gx.y * gy.x;
+          vec2 q = vec2(e.x * gy.y - e.y * gy.x, e.y * gx.x - e.x * gx.y) / (abs(dt) < 1e-7 ? 1e-7 : dt);
+          float dot1 = 1.0 - smoothstep(0.35 + 0.5 * b, 0.95 + 0.7 * b, length(q));
+          col += mix(vec3(1.0, 0.86, 0.7), vec3(0.74, 0.84, 1.0), b) * (step(0.955, s) * dot1 * (0.1 + 0.9 * b * b * b * b) * 1.5 * uLook[21].w * smoothstep(0.28, 0.75, d.y));
         }
         // Sun disc (not in the environment capture: a point that hot blotches the PMREM)
         col += uLook[18].rgb * (smoothstep(0.99955, 0.99985, sd) * uLook[18].w * (1.0 - uEnv));
@@ -775,6 +828,9 @@ function _applyTime(t) {
  *  p0 / p1: the kaiju roots (or null) for the analytic shadows. */
 export function updateLook(dt, time, camera, p0, p1) {
   lookData[IDX.CTR * 4 + 3] = time;
+  // (the effect cards keep clear of the player's kaiju: fxBatch.js)
+  if (camera) fxEye.copy(camera.position);
+  if (p0 && p0.parent && p0.visible) fxStar.set(p0.position.x, p0.position.y + 17, p0.position.z, 11); else fxStar.w = 0;
   if (!LAYER[L.level]) return;
   L.clock += dt;
   _applyTime(L.todFixed != null ? L.todFixed : _todFromClock());
@@ -799,7 +855,7 @@ const KAIJU_RAMP = 0.75;
 // Albedo normalisation per model: value gain and saturation toward a common
 // range (measured on the files' base colour), specular kept under control
 const KAIJU_STYLE = {
-  godzilla: { gain: 1.2, sat: 1.6, rough: 0.72, radius: 9, height: 30 },
+  godzilla: { gain: 1.25, sat: 0.74, tint: [1.07, 1, 0.92], rough: 0.72, radius: 9, height: 30 }, // (slate, as on his card: at 1.6 he was cobalt blue by day)
   ghidorah: { gain: 1.0, sat: 1.0, rough: 0.85, radius: 11, height: 36 },
   mecha:    { gain: 1.0, sat: 1.0, rough: 0.5, radius: 8.5, height: 28 },
 };
@@ -813,7 +869,8 @@ export function styleKaiju(root, slot, key, opts = {}) {
   const st = legacy ?? config?.look ?? { gain: 1, sat: 1, rough: 0.7 };
   const k = _kaiju[slot];
   const t = opts.tint || (slot === 1 ? [1.0, 0.93, 0.93] : [1, 1, 1]);
-  k.tint[0] = st.gain * t[0]; k.tint[1] = st.gain * t[1]; k.tint[2] = st.gain * t[2];
+  const own = st.tint || [1, 1, 1];
+  k.tint[0] = st.gain * t[0] * own[0]; k.tint[1] = st.gain * t[1] * own[1]; k.tint[2] = st.gain * t[2] * own[2];
   k.sat = st.sat * (opts.sat || 1);
   k.radius = legacy?.radius ?? 9 * (config?.stats.scale ?? 1);
   k.height = legacy?.height ?? new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3()).y;
@@ -857,10 +914,6 @@ export function setKaijuGlow(root, colorHex, k) {
   set4(slot ? IDX.GLOWB : IDX.GLOWA, _gc.r, _gc.g, _gc.b, k);
 }
 
-/** A front whose picture has its own bricks and joints (Chicago's kit): the wall detail draws no others over them. Its
- *  AO map is the shared white one, so how strong that is means nothing: 0 there says so to the shader. */
-export function setOwnMasonry(m) { if (m && m.isMeshStandardMaterial) m.aoMapIntensity -= m.aoMapIntensity % 10; }
-
 /** Give a standard material a look class. The class is stored in the tens of
  *  aoMapIntensity: every GLB material carries an AO map slot (the shared
  *  white one where the file has none, see canonMaterialMaps), so that uniform
@@ -872,7 +925,10 @@ export function setLookClass(m, cls) {
 }
 
 // ---------------------------------------------------------------- scene tagging
-const NOT_FACADE = /^(kp_|fest_)|fence|tent|scrim|sign|banner|flag|stage/i;
+// Fronts whose picture has its own bricks and joints (tools/street_kit, and Chicago's older kit): the wall detail draws no
+// others over them. Their AO map is the shared white one, so how strong that is means nothing: 0 there says so to the shader
+const OWN_MASONRY = /^(gen_low[23]|nyc_st)_/;
+const NOT_FACADE = /^(kp_|fest_)|_screens$|fence|tent|scrim|sign|banner|flag|stage/i;
 function _class(m) { return Math.floor(m.aoMapIntensity / 10 + 0.05); }
 function _define(m, name, value = '') {
   if (!m || (m.defines && m.defines[name] !== undefined)) return;
@@ -891,6 +947,7 @@ export function tagLookScene(scene, world) {
     for (const s of b._glbSlots) {
       const m = s.im.material;
       if (!m || !m.isMeshStandardMaterial || NOT_FACADE.test(m.name)) continue;
+      if (OWN_MASONRY.test(m.name)) m.aoMapIntensity -= m.aoMapIntensity % 10;
       if (_class(m) === CLS.NONE) setLookClass(m, /glass/i.test(m.name) ? CLS.GLASS : CLS.FACADE);
     }
   }
@@ -901,6 +958,8 @@ export function tagLookScene(scene, world) {
     else if (o.userData.outerGround) _define(m, 'LOOK_UNLIT');
     else if (o.isInstancedMesh && /streetlamp/i.test(m.name)) setLookClass(m, CLS.LAMP);
   }
+  // (the map was made when the city was laid out; its models came after, each with a footprint of its own)
+  if (_map && world.buildings && _map.list === world.buildings && _map.foot.some((f, i) => f && !world.buildings[i].destroyed && (Math.abs(f.w - world.buildings[i].w) + Math.abs(f.d - world.buildings[i].d) + Math.abs(f.h - world.buildings[i].h) > 0.4))) buildLookMap(world, _map.edge);
   _stampTrees(scene);
 }
 
@@ -930,7 +989,8 @@ export function buildLookMap(world, edge) {
     H: new Float32Array(S * S), Sh: new Float32Array(S * S), A: new Float32Array(S * S),
     bytes: new Uint8Array(S * S * 2),
     list: world.buildings, alive: new Uint8Array(world.buildings.length), scan: 0,
-    tall: new Float32Array(world.buildings.length), // (as it was put in the map: blows lower b.h, and the shadow of the rest stayed on the ground)
+    // (as each was put in the map: blows lower b.h and its model changes b.w and b.d, and the shadow of the rest stayed on the ground)
+    tall: new Float32Array(world.buildings.length), foot: new Array(world.buildings.length), edge,
     jobs: [], job: null, tanE: 0, dirty: false, lastUpload: 0,
   };
   set4(IDX.MAPBOX, x0, z0, 1 / w, 1 / d);
@@ -938,6 +998,7 @@ export function buildLookMap(world, edge) {
     const b = M.list[i];
     if (b.destroyed || !(b.h > 0)) continue;
     M.alive[i] = 1; M.tall[i] = b.h;
+    M.foot[i] = { x: b.x, z: b.z, w: b.w, d: b.d, h: b.h, obb: b.obb ? { c: b.obb.c, s: b.obb.s, hw: b.obb.hw, hd: b.obb.hd } : null };
     _rasterH(M, b, b.h);
     _splatA(M, b, 1);
   }
@@ -1090,7 +1151,7 @@ function _mapTick() {
   for (let i = M.scan; i < end; i++) {
     if (!M.alive[i] || !M.list[i].destroyed) continue;
     M.alive[i] = 0;
-    const b = M.list[i], h = M.tall[i];
+    const b = M.foot[i], h = M.tall[i];
     _rasterH(M, b, 0);
     _splatA(M, b, -1, h);
     const r = _rect(M, b, 14);

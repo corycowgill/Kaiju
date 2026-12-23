@@ -255,11 +255,14 @@ function _rapierWorld() {
         // less it takes to call it still. One that starts to fall again is free of all that at once)
         if (!b.sleeping) {
           const w = b.rb.angvel(), v2 = v.x * v.x + v.y * v.y + v.z * v.z, w2 = w.x * w.x + w.y * w.y + w.z * w.z, pinned = b.joints && b.joints.some((r) => r.j);
+          // (one that gets nowhere for all its speed, wedged and pushed out again at every step, is as good as still: slabs shook on
+          // the heap for half a minute)
+          if ((b.seenT = (b.seenT || 0) + dt) >= 0.5) { const d2 = b.sx === undefined ? 1e9 : (b.x - b.sx) ** 2 + (b.y - b.sy) ** 2 + (b.z - b.sz) ** 2; b.stuck = d2 < 1 ? (b.stuck || 0) + b.seenT : 0; b.sx = b.x; b.sy = b.y; b.sz = b.z; b.seenT = 0; }
           // (a jolt sets it back a little, not to the start)
-          b.slow = pinned || v2 > 64 || v.y < -5 ? 0 : v2 < 9 && v.y > -2.5 ? (b.slow || 0) + dt : Math.max(0, (b.slow || 0) - dt * 3);
+          b.slow = !pinned && b.stuck > 0.9 ? (b.slow || 0) + dt : pinned || v2 > 64 || v.y < -5 ? 0 : v2 < 9 && v.y > -2.5 ? (b.slow || 0) + dt : Math.max(0, (b.slow || 0) - dt * 3);
           const tired = Math.min(1, Math.max(0, (b.slow - 1) / 3)), thick = Math.round(tired * 8);
           if (thick !== (b.thick || 0)) { b.thick = thick; b.rb.setLinearDamping(0.03 + thick * 0.6); b.rb.setAngularDamping(0.25 + thick * 0.8); }
-          if (b.slow > 2.4 && v2 < 2.5 && !(b.ghost > 0)) { freeze(b); continue; }
+          if (b.slow > 2.4 && (v2 < 2.5 || b.stuck > 2) && !(b.ghost > 0)) { freeze(b); continue; }
           if (v2 < 0.5 + tired * 1.5 && w2 < 0.5 + tired * 3 && !pinned) { if ((b.still += dt) > 1 - tired * 0.5) { b.rb.sleep(); b.sleeping = true; b.still = 0; } } else b.still = 0;
         }
       }

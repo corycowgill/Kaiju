@@ -23,10 +23,36 @@ const _take = (key) => { const a = _pool.get(key); if (a && a.length) { _poolSta
 // Shared, never disposed: the explosion's rock fragment and the barrage missile
 let _cg = null, _cm = null, _mg = null, _mm = null;
 const _shared = (o) => { o.userData.shared = true; return o; };
-const _chunkGeo = () => _cg || (_cg = _shared(new THREE.DodecahedronGeometry(.13, 0)));
+/** A lump of broken stone or concrete, about one unit across: a ball of facets pushed in and out, longer than it is tall.
+ *  seed: which one. (They were twelve-sided dice.) */
+export function rubbleGeometry(size = 1, seed = 1, detail = 1) {
+  const g = new THREE.IcosahedronGeometry(1, detail), p = g.attributes.position, h = (x, y, z) => { const s = Math.sin(x * 127.1 + y * 311.7 + z * 74.7 + seed * 53.3) * 43758.5453; return s - Math.floor(s); };
+  for (let i = 0; i < p.count; i++) {
+    let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const k = 0.72 + 0.46 * h(+x.toFixed(2), +y.toFixed(2), +z.toFixed(2));
+    // (two flat breaks across it, as a slab has)
+    x *= k; y *= k; z *= k; y = Math.min(y, 0.52); const c = x * 0.8 + z * 0.6; if (c > 0.66) { x -= (c - 0.66) * 0.8; z -= (c - 0.66) * 0.6; }
+    p.setXYZ(i, x * 1.12 * size, y * 0.78 * size, z * 0.92 * size);
+  }
+  g.computeVertexNormals();
+  return g;
+}
+const _chunkGeo = () => _cg || (_cg = _shared(rubbleGeometry(.13, 3, 0)));
 const _chunkMat = () => _cm || (_cm = _shared(new THREE.MeshStandardMaterial({ color: 0x59534b, roughness: 1 })));
-const _missileGeo = () => _mg || (_mg = _shared(new THREE.ConeGeometry(.22, 1.6, 6)));
-const _missileMat = () => _mm || (_mm = _shared(new THREE.MeshStandardMaterial({ color: 0x48535e, roughness: .55, metalness: .65 })));
+/** A missile, nose up: a tube with an ogive on it and four fins. (It was a cone.) */
+const _missileGeo = () => {
+  if (_mg) return _mg;
+  const body = new THREE.LatheGeometry([[0, .82], [.05, .76], [.1, .64], [.125, .48], [.125, -.72], [.09, -.8], [0, -.8]].map(([r, y]) => new THREE.Vector2(r, y)).reverse(), 8).toNonIndexed();
+  const P = [...body.attributes.position.array], N = [...body.attributes.normal.array];
+  for (let k = 0; k < 4; k++) {
+    const a = k * Math.PI / 2, c = Math.cos(a), s = Math.sin(a), q = [[.11, -.4], [.34, -.74], [.34, -.86], [.11, -.8]].map(([r, y]) => [c * r, y, s * r]);
+    for (const f of [[0, 1, 2], [0, 2, 3], [2, 1, 0], [3, 2, 0]]) for (const i of f) { P.push(...q[i]); const w = f[0] ? -1 : 1; N.push(-s * w, 0, c * w); }
+  }
+  _mg = _shared(new THREE.BufferGeometry());
+  _mg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); _mg.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
+  return _mg;
+};
+const _missileMat = () => _mm || (_mm = _shared(new THREE.MeshStandardMaterial({ color: 0xa9adb0, roughness: .5, metalness: .35 })));
 // Every explosion's rock fragments in one instanced draw per scene (it was one per explosion: ~21
 // of a fight frame's draws). Explosion k owns instances [k, k + 1) * ROCKS, written in world
 // space; the last one takes the place of one that ends.
@@ -137,7 +163,9 @@ export class PowerEffect {
 // puffs together, in the order three sorts the layers in.
 const _puffData = (n, kind, weight) => ({ kind, n, d: new Float32Array(n * 8), t: new Float32Array(n * 3), sheet: -1, weight });
 const _pc = new THREE.Color();
-export function puffs(group, n, getTexture, { sheet = 'smoke_plume_8x8', hot = false, color = 0xffffff, textureWeight = 1, additive = false } = {}) {
+// ember: a hot card is a speck with a faint halo, not a soft ball of light (fxBatch.js)
+export function puffs(group, n, getTexture, { sheet = 'smoke_plume_8x8', hot = false, ember = false, color = 0xffffff, textureWeight = ember ? 0 : 1, additive = false } = {}) {
+  if (sheet === 'explosion_fireball_8x8') textureWeight += 2; // (its flames keep their own light: the matter kind is shaded by the day)
   const key = `puff|${n}|${sheet}|${+hot}|${+additive}|${textureWeight}`, old = _take(key);
   const mesh = old || new FxMesh(_puffData(n, hot ? FX_HOT : additive ? FX_FIRE : FX_MATTER, textureWeight));
   const fx = mesh.fx, d = fx.d, t = fx.t;
@@ -154,7 +182,7 @@ export function puffs(group, n, getTexture, { sheet = 'smoke_plume_8x8', hot = f
   group.add(mesh);
   return {
     n, mesh,
-    tint(i, hex) { _pc.setHex(hex); t[i * 3] = _pc.r; t[i * 3 + 1] = _pc.g; t[i * 3 + 2] = _pc.b; },
+    tint(i, hex, k = 1) { _pc.setHex(hex); t[i * 3] = _pc.r * k; t[i * 3 + 1] = _pc.g * k; t[i * 3 + 2] = _pc.b * k; },
     set(i, x, y, z, w, h, rotation, opacity, frame = 0) {
       const o = i * 8;
       d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = w; d[o + 4] = h; d[o + 5] = rotation;
@@ -166,40 +194,58 @@ export function puffs(group, n, getTexture, { sheet = 'smoke_plume_8x8', hot = f
 
 const TRAIL_VS = `
 attribute vec3 tangent; attribute float side;
-uniform float width; varying vec2 vUv;
+uniform float width; uniform float len; varying vec2 vUv; varying float vS; varying float vLen; varying float vFace; uniform float energy;
 #include <fog_pars_vertex>
 void main() {
- vUv=uv; vec4 mvPosition=modelViewMatrix*vec4(position,1.0);
+ // (vS: how far along it, in world units, whatever its group is scaled by)
+ vLen=len*length(mat3(modelMatrix)*tangent)/max(1e-4,length(tangent)); vUv=uv; vS=uv.x*vLen; vec4 mvPosition=modelViewMatrix*vec4(position,1.0);
  vec3 tv=normalize((modelViewMatrix*vec4(tangent,0.0)).xyz);
  vec3 eye=normalize(-mvPosition.xyz);
  vec3 across=cross(tv,eye); float d=length(across);
  across=d>.001?across/d:vec3(1,0,0);
+ // (a ring of mist seen from its side folds over where it runs toward the lens: stars of torn paper. A beam may do that)
+ vFace=mix(smoothstep(.3,.75,d),1.0,min(1.0,energy));
  mvPosition.xyz+=across*side*width*.5;
  gl_Position=projectionMatrix*mvPosition;
  #include <fog_vertex>
 }`;
 const TRAIL_FS = `
 uniform vec3 color; uniform float time; uniform float opacity;
-uniform float reveal; uniform float energy;
-varying vec2 vUv;
+uniform float reveal; uniform float energy; uniform float loop;
+varying vec2 vUv; varying float vS; varying float vLen; varying float vFace;
 #include <fog_pars_fragment>
 ${FX_NOISE}
 void main() {
- float edge=pow(max(0.0,1.0-abs(vUv.y*2.0-1.0)),2.5);
- float n=fbm(vec2(vUv.x*37.0-time*22.0,vUv.y*4.0));
- float grit=smoothstep(.22,.65,n);
- float head=1.0-smoothstep(reveal-.025,reveal,vUv.x);
- float ends=smoothstep(0.0,.04,vUv.x)*(1.0-smoothstep(.94,1.0,vUv.x));
- float pulse=.7+.3*sin(vUv.x*65.0-time*38.0);
- vec3 rgb=mix(color,color+vec3(.65),pow(edge,5.0)*energy);
- gl_FragColor=vec4(rgb,edge*grit*head*ends*opacity*mix(1.0,pulse,energy));
- if(gl_FragColor.a<.003) discard;
+ // A stream: light through its middle, its edge torn by what races along it. (Its noise was laid over its whole length,
+ // however long: a long beam came out as a row of beads.)
+ float e=min(1.0,energy), v=abs(vUv.y*2.0-1.0), body;
+ // (drawn out to nothing at both ends, over a few units: cut square, a short one was a rod. A closed ring has none)
+ float taper=min(7.0,vLen*.3), ends=mix(smoothstep(0.0,taper,vS)*smoothstep(0.0,taper,vLen-vS),1.0,loop);
+ body=max(0.0,1.0-v/(.35+.65*ends));
+ // n: its ragged edge, m: how thick it is here, q: the threads in it, drawn out along its length
+ float n=fbm(vec2(vS*.19-time*24.0,vUv.y*3.0)), m=noise(vec2(vS*.06-time*9.0,3.7));
+ float bent=vUv.y*7.0+2.6*noise(vec2(vS*.05-time*6.0,9.1)), q=1.0-abs(2.0*noise(vec2(vS*.055-time*11.0,bent))-1.0);
+ q=pow(q,3.0);
+ float torn=smoothstep(.16,.7,body*(.8+.7*m)+(n-.5)*(.7+.9*v));
+ float edge=torn*(pow(body,2.2)*(.3+.5*n)+pow(body,1.1)*q*.75);
+ float tip=clamp(5.0/max(1.0,vLen),.02,.3), head=1.0-smoothstep(reveal-tip,reveal,vUv.x+(n-.5)*tip); // (its front end fades over 5 units too)
+ float core=pow(max(0.0,1.0-v*(1.7+2.4*m)),2.0)*(.35+.9*n);
+ vec3 rgb=color*(1.0+.5*e*body)+mix(color,vec3(1.0),.55)*(core*1.3*energy);
+ float a=clamp(edge*head*ends*opacity*vFace,0.0,1.0);
+ gl_FragColor=vec4(rgb,a);
+ if(a<.003) discard;
  #include <fog_fragment>
+ // Premultiplied: energy adds its light and hides a little of what is behind it (only added, it turned pale on a day sky)
+ gl_FragColor.rgb*=gl_FragColor.a;
+ gl_FragColor.a*=mix(1.0,.42,e);
 }`;
 // points: one polyline [[x,y,z], ...], or several ([[[x,y,z], ...], ...]) drawn as one mesh
 export function trail(group, points, color, width, energy = 1) {
   const pos = [], tangents = [], uv = [], sides = [], idx = [];
   const strips = Array.isArray(points[0][0]) ? points : [points];
+  const L0 = strips[0], end = L0[L0.length - 1], loop = Math.hypot(L0[0][0] - end[0], L0[0][1] - end[1], L0[0][2] - end[2]) < 1e-3 ? 1 : 0;
+  let len = 0;
+  for (const line of strips) for (let i = 1; i < line.length; i++) len += Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1], line[i][2] - line[i - 1][2]) / strips.length;
   // (pooled by its topology: the strips' lengths; positions and tangents rewritten in place)
   const key = `trail|${strips.map((l) => l.length).join(',')}|${energy ? 1 : 0}`, old = _take(key);
   if (old) {
@@ -212,7 +258,7 @@ export function trail(group, points, color, width, energy = 1) {
     P.needsUpdate = Tn.needsUpdate = true;
     old.geometry.computeBoundingSphere();
     const u = old.material.uniforms;
-    u.color.value.setHex(color); u.width.value = width; u.time.value = 0; u.opacity.value = 1; u.reveal.value = 1.03; u.energy.value = energy;
+    u.color.value.setHex(color); u.width.value = width; u.time.value = 0; u.opacity.value = 1; u.reveal.value = 1.03; u.energy.value = energy; u.len.value = len; u.loop.value = loop;
     _reset(old); group.add(old);
     return { mesh: old, uniforms: u };
   }
@@ -233,11 +279,10 @@ export function trail(group, points, color, width, energy = 1) {
   g.setIndex(idx);
   const uniforms = THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
     color: { value: new THREE.Color(color) }, width: { value: width }, time: { value: 0 },
-    opacity: { value: 1 }, reveal: { value: 1.03 }, energy: { value: energy },
+    opacity: { value: 1 }, reveal: { value: 1.03 }, energy: { value: energy }, len: { value: len }, loop: { value: loop },
   }]);
   const mat = new THREE.ShaderMaterial({ uniforms, vertexShader: TRAIL_VS, fragmentShader: TRAIL_FS,
-    transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: true,
-    blending: energy ? THREE.AdditiveBlending : THREE.NormalBlending });
+    transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: true, premultipliedAlpha: true });
   const mesh = new THREE.Mesh(g, mat); mesh.name = 'power_directional_trail'; mesh.frustumCulled = false; group.add(mesh);
   mesh.userData.poolKey = key;
   return { mesh, uniforms };
@@ -251,26 +296,26 @@ export function oriented(pos, dir) {
 
 export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = () => null) {
   function beam({ world, origin, dir, length = 100, color = 0x66aaff }) {
-    const group = oriented(origin, dir), life = .48;
+    // (three threads as thin as a finger: nobody saw the cannon fire. Now a sheath, a stream and a white-hot core)
+    const group = oriented(origin, dir), life = .62;
     const traces = [];
     for (let j = 0; j < 3; j++) {
-      const pts = Array.from({ length: 65 }, (_, i) => {
-        const z = i / 64 * length, r = j ? .65 : 0, a = i * .55 + j * 2.8;
-        return [Math.sin(a) * r, Math.cos(a) * r, z];
-      });
-      traces.push(trail(group, pts, j ? color : 0xc3eaff, j ? .62 : .30));
+      const pts = Array.from({ length: 17 }, (_, i) => [0, 0, i / 16 * length]);
+      traces.push(trail(group, pts, j < 2 ? color : 0xfff0e8, [7.5, 3.6, 1.5][j]));
     }
-    const sparks = puffs(group, count(24), getTexture, { hot: true, color });
+    const sparks = puffs(group, count(40), getTexture, { hot: true, ember: true, color });
     return new PowerEffect(world, group, life, T => {
       const fade = Math.min(1, T / .035) * clamp((life - T) / .18);
       for (const [j, tr] of traces.entries()) {
-        tr.uniforms.time.value = T + j; tr.uniforms.opacity.value = fade * (j ? .55 : .9);
-        tr.uniforms.reveal.value = clamp((T - .035) / .14) * 1.06;
+        tr.uniforms.time.value = T + j; tr.uniforms.opacity.value = fade * [.5, 1, 1][j];
+        tr.uniforms.width.value = [7.5, 3.6, 1.5][j] * (.55 + .45 * fade) * (1 + .12 * Math.sin(T * 70 + j));
+        tr.uniforms.reveal.value = clamp((T - .02) / .12) * 1.06;
       }
       for (let i = 0; i < sparks.n; i++) {
-        const phase = (T * 2.3 + i * .618) % 1, a = i * 2.4;
-        sparks.set(i, Math.cos(a) * (1 + phase * 2), Math.sin(a) * (1 + phase * 2), phase * length,
-          .12, randStable(i, .6, 1.5), a, fade * .75);
+        // (thrown off it, each from its own place, falling as it cools)
+        const a = i * 2.4, out = 1 + randStable(i, 4, 16) * T;
+        sparks.set(i, Math.cos(a) * out, Math.sin(a) * out - 12 * T * T, randStable(i + 40, 0, 1) * length,
+          randStable(i, .5, 1.1), randStable(i, .5, 1.1), a, fade * (T < .12 * randStable(i + 40, 0, 1) ? 0 : 1));
       }
       sparks.flush();
     });
@@ -340,6 +385,7 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
     const radius=clamp(args[0]??14,1,35),group=oriented(pos),life=2.5;
     // (one layer size for every burst, so they share one pool: the burst's own count lit, the rest hidden)
     const dust=puffs(group,count(32),getTexture,{sheet:'dust_burst_8x8',color:0xb8ae9d,textureWeight:.4}),dustN=count(Math.min(32,(args[1]??8)*2));
+    if(world.isWater?.(pos.x,pos.z)&&pos.y<4)for(let i=0;i<dust.n;i++)dust.tint(i,0xe4f1f6,1.9); // (spray)
     const grit=puffs(group,count(12),getTexture,{sheet:'__grit',color:0x666056});
     return new PowerEffect(world,group,life,T=>{
       for(let i=0;i<dustN;i++) {
@@ -415,38 +461,49 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
   }
 
   function pressure({ world, pos, args = [] }, ultimate = false) {
-    const radius = args[1] ?? 60, life = ultimate ? 1.4 : 1.05;
+    const radius = args[1] ?? 60, life = ultimate ? 1.8 : 1.45;
     const group = oriented(pos); group.position.y = .12;
-    const dust = puffs(group, count(ultimate ? 70 : 36), getTexture, { sheet: 'dust_burst_8x8', color: 0xc5b69c });
+    // (a wall of dust rolling out along the street: three dozen brown tufts were all there was of a stomp. Half of it is
+    //  the plume sheet: the dust sheet alone is one leaning shape, over and over)
+    const dust = puffs(group, count(ultimate ? 80 : 54), getTexture, { sheet: 'dust_burst_8x8', color: 0xdcd6cc });
+    const roll = puffs(group, count(ultimate ? 60 : 40), getTexture, { color: 0xe6dfd2 });
     const grit = puffs(group, count(24), getTexture, { color: 0x514c42 });
-    const phase = Array.from({ length: dust.n }, () => rand(0, TAU));
+    const turn = rand(0, TAU), wet = typeof world.isWater === 'function' ? world.isWater : null, sea = [new Uint8Array(dust.n), new Uint8Array(roll.n)];
+    // (over water it is spray that is driven out, not the dust of a street)
+    if (wet) for (const [layer, p] of [dust, roll].entries()) for (let i = 0; i < p.n; i++) {
+      const a = turn + layer * .4 + (i + randStable(i, -.45, .45)) / p.n * TAU;
+      if (wet(pos.x + Math.cos(a) * radius * .55, pos.z + Math.sin(a) * radius * .55)) { sea[layer][i] = 1; layer ? p.tint(i, 0xe2f0f6, 2.2) : p.tint(i, 0xa9cdff, 2.5); } // (the dust sheet is tan)
+    }
     return new PowerEffect(world, group, life, T => {
-      const t = T / life, front = radius * (1 - Math.pow(1 - t, 2.6));
-      for (let i = 0; i < dust.n; i++) {
-        const a = phase[i], wobble = .86 + .14 * Math.sin(i * 7.3);
-        const r = front * wobble;
-        const size = Math.min(14, 1.2 + radius * .11) * (.45 + t);
-        dust.set(i, Math.cos(a) * r, .7 + Math.sin(t * Math.PI) * (ultimate ? 4 : 1.7), Math.sin(a) * r,
-          size * 1.5, size, a * .25, (1 - t) * .65 * Math.min(1, t * 12), t * 61);
+      const t = T / life, front = radius * (1 - Math.pow(1 - t, 3));
+      for (const [layer, p] of [dust, roll].entries()) for (let i = 0; i < p.n; i++) {
+        // (all the way round, each a little off its place, the back ranks slower)
+        const a = turn + layer * .4 + (i + randStable(i, -.45, .45)) / p.n * TAU, r = Math.max(1.5, front * (layer ? .82 : 1) * randStable(i + 9, .82, 1.04));
+        const gap = r * TAU / p.n, size = Math.min(ultimate ? 17 : 13, Math.max(gap * 1.5, 2.2 + radius * .06)) * randStable(i + 5, .75, 1.25) * (.6 + .55 * t);
+        // (spray is thrown higher at first, in tongues of unlike height, and thins out sooner. It was a string of flat white loaves)
+        const sw = sea[layer][i], up = sw ? (.7 + 1.1 * randStable(i + 21, 0, 1)) * (1 + .5 * Math.sin(Math.min(1, t * 2.6) * Math.PI)) : 1, h = size * (sw ? .62 * up : .85);
+        p.set(i, Math.cos(a) * r, sw ? h * .36 : size * .3 + t * (ultimate ? 3.4 : 1.8), Math.sin(a) * r,
+          size * (sw ? (layer ? 1.75 : 1.35) : layer ? 1.25 : 1.45), h, sw ? randStable(i, -.12, .12) : layer ? randStable(i, -.4, .4) : randStable(i, -.5, .5),
+          Math.pow(1 - t, sw ? 1.7 : 1.3) * (sw ? (layer ? .42 : .34) : layer ? .5 : .55) * Math.min(1, T * 14), layer ? 14 + t * 48 : 6 + t * 55);
       }
       for (let i = 0; i < grit.n; i++) {
         const a = i * 2.399, v = randStable(i, 6, Math.min(radius, 25));
         grit.set(i, Math.cos(a) * v * T, Math.max(.05, 5 * T - 8 * T * T), Math.sin(a) * v * T,
           .12, .2, a, (1 - t) * .75);
       }
-      dust.flush(); grit.flush();
+      dust.flush(); roll.flush(); grit.flush();
     });
   }
 
   function breath({ world, origin, dir, length = 28, life = .7 }) {
     const group = oriented(origin, dir);
-    const vapor = puffs(group, count(24), getTexture, { sheet: '__vapor', color: 0xbbc6c8 });
+    const vapor = puffs(group, count(24), getTexture, { color: 0xdfe4e4, textureWeight: .8 });
     return new PowerEffect(world, group, life, T => {
       for (let i = 0; i < vapor.n; i++) {
         const birth = i / vapor.n * .28, age = Math.max(0, T - birth), a = i * 2.399;
         const z = age / life * length, spread = z * .12;
-        vapor.set(i, Math.sin(a) * spread, Math.cos(a) * spread, z, 1 + age * 7, .6 + age * 4,
-          a, T < birth ? 0 : clamp((life - T) / .3) * .14, 8 + age / life * 50);
+        vapor.set(i, Math.sin(a) * spread, Math.cos(a) * spread, z, 1.4 + age * 11, 1.2 + age * 9,
+          a, T < birth ? 0 : clamp((life - T) / .3) * .2, 8 + age / life * 50);
       }
       vapor.flush();
     });
@@ -454,15 +511,16 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
 
   function sound({ world, pos, args = [] }) {
     const radius = args[2] ?? 80, life = args[3] ?? 1.4;
-    const group = oriented(pos), vapor = puffs(group, count(36), getTexture, { sheet: '__vapor', color: 0xced4cf });
+    // (three fronts of pressure, seen where they squeeze the damp out of the air. They were three dozen white streaks that
+    //  hung in it like torn paper)
+    const group = oriented(pos), fronts = [], ring = Array.from({ length: 49 }, (_, i) => { const a = i / 48 * TAU; return [Math.sin(a), Math.sin(a * 5) * .012, Math.cos(a)]; });
+    for (let k = 0; k < 3; k++) fronts.push(trail(group, ring, 0xe9eef0, 1, 0));
     return new PowerEffect(world, group, life, T => {
-      for (let i = 0; i < vapor.n; i++) {
-        const band = i % 3, a = i * 2.399, age = T - band * .13, p = clamp(age / (life - .26));
-        const r = Math.max(.01, p * radius);
-        vapor.set(i, Math.sin(a) * r, Math.sin(a * 3.1) * r * .15, Math.cos(a) * r,
-          1 + r * .16, .5 + r * .045, a, age < 0 ? 0 : .36 * Math.sin(p * Math.PI), p * 62);
+      for (let k = 0; k < 3; k++) {
+        const { mesh, uniforms } = fronts[k], p = clamp((T - k * .13) / (life - .26)), r = Math.max(.01, (1 - Math.pow(1 - p, 1.7)) * radius);
+        mesh.scale.set(r, r * .5, r); uniforms.width.value = 1.2 + r * .16; uniforms.time.value = T * .12 + k;
+        uniforms.opacity.value = p > 0 && p < 1 ? .2 * Math.pow(1 - p, 1.4) * Math.min(1, p * 8) : 0;
       }
-      vapor.flush();
     });
   }
 
@@ -475,14 +533,14 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
         const a = (i / 48 * 1.35 - .68) * Math.PI, r = radius - j * 1.4;
         return [Math.sin(a) * r, (wing ? 5 : 1.2) + Math.sin(a * 2) * .5, -Math.cos(a) * r];
       });
-      traces.push(trail(group, pts, wing ? 0xbfcbd3 : 0xc4bba6, j ? .28 : .7, 0));
+      traces.push(trail(group, pts, wing ? 0xbfcbd3 : 0xc4bba6, j ? 1.3 : 3, 0));
     }
     const dust = puffs(group, count(20), getTexture, { sheet: 'dust_burst_8x8', color: 0xb4a991 });
     return new PowerEffect(world, group, life, T => {
       const t = T / life;
       for (const tr of traces) {
         tr.uniforms.time.value = T; tr.uniforms.reveal.value = Math.min(1.05, t * 2);
-        tr.uniforms.opacity.value = Math.sin(t * Math.PI) * .6;
+        tr.uniforms.opacity.value = Math.sin(t * Math.PI) * .34;
       }
       for (let i = 0; i < dust.n; i++) {
         const birth = i / dust.n * life * .5, age = Math.max(0, T - birth), a = (i / dust.n * 1.35 - .68) * Math.PI;
@@ -512,42 +570,57 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
     });
   }
 
-  function devastation({ world, pos, scale = 1 }) {
+  /** The atomic cloud: a fireball that climbs on its own stem and rolls over into a cap, a skirt of dust running out from
+   *  under it. color: the light it burns with (args[0], or orange). It used to lose its place in the list of effects to
+   *  the first hundred buildings it brought down, and was gone in half a second. */
+  function devastation({ world, pos, scale = 1, args = [], color = args[0] ?? 0xff9b38 }) {
     const group = oriented(pos); group.position.y = Math.max(.1, pos.y);
     group.scale.setScalar(scale);
-    const smoke = puffs(group, count(isMobile ? 40 : 95), getTexture, { color: 0xa29c91 });
-    const fire = puffs(group, count(55), getTexture, { hot: true, color: 0xff9b38 });
-    const combustion = puffs(group, count(10), getTexture, { sheet: 'explosion_fireball_8x8', color: 0xffffff });
-    const seeds = Array.from({ length: smoke.n }, (_, i) => ({ a: i * 2.399, r: rand(2, 14), delay: rand(0, .4), spin: rand(-.4, .4) }));
-    return new PowerEffect(world, group, 4, T => {
-      for (let i = 0; i < smoke.n; i++) {
-        const s = seeds[i], age = Math.max(0, T - s.delay), t = age / 4;
-        // Rising central column and outward-rolling crown, with irregular
-        // silhouette and smoke occlusion rather than a luminous mushroom mesh.
-        const crown = i % 3 !== 0, r = crown ? s.r + age * 6 : s.r * .35;
-        const a = s.a + age * s.spin, sz = (crown ? 9 : 5) + age * (crown ? 6 : 3);
-        const y = crown ? 4 + age * 14 + Math.sin(a + age) * 5 : 2 + i / smoke.n * age * 35;
-        smoke.set(i, Math.cos(a) * r + age * 1.5, y, Math.sin(a) * r, sz, sz * .9, s.a + age * .08,
-          T < s.delay ? 0 : Math.min(1, age * 3) * clamp((4 - T) / 1.4) * .78, Math.min(62, 6 + t * 53));
+    const N = count(isMobile ? 60 : 130), smoke = puffs(group, N, getTexture, { color: 0xb4aca0 });
+    const skirt = puffs(group, count(isMobile ? 20 : 44), getTexture, { sheet: 'dust_burst_8x8', color: 0xd6cdbd, textureWeight: .7 });
+    // (the fire sheet is orange whatever it is tinted: light of another colour is flame without it)
+    const own = (color >> 16 & 255) > (color >> 8 & 255) + 40, blaze = puffs(group, count(34), getTexture, { sheet: 'fire_loop_8x8', additive: true, color: own ? 0xffb070 : color, textureWeight: own ? 1 : 0 });
+    const embers = puffs(group, count(70), getTexture, { hot: true, ember: true, color });
+    // (what it throws up along the water is spray: there was a ring of street dust on the lake)
+    if (typeof world.isWater === 'function') for (let i = 0; i < skirt.n; i++) { const a = i / skirt.n * TAU; if (world.isWater(pos.x + Math.sin(a) * 34 * scale, pos.z + Math.cos(a) * 34 * scale)) skirt.tint(i, 0xb4d2f4, 2.1); }
+    const life = 4.6, S = Array.from({ length: N }, (_, i) => ({ a: i * 2.399, cap: i % 10 < 7, u: rand(0, 1), ph: rand(0, TAU), k: rand(.75, 1.25), d: rand(0, .35) }));
+    const rise = t => 50 * (1 - Math.exp(-t * .95)), wide = t => 7 + 21 * (1 - Math.exp(-t * .8));
+    const effect = new PowerEffect(world, group, life, T => {
+      const H = rise(T), W = wide(T), out = clamp((life - T) / 1.7);
+      for (let i = 0; i < N; i++) {
+        const s = S[i], age = Math.max(0, T - s.d);
+        let r, y, sz;
+        if (s.cap) {
+          // rolling: up through its middle, out over its top, down round its rim and in again underneath
+          const w = s.ph + age * 2.1 / (1 + age * .35), tube = (5 + 6 * clamp(T / 1.6)) * (.35 + .65 * Math.sqrt(s.u));
+          r = Math.max(0, W - tube * .55 - Math.cos(w) * tube); y = 6 + H + Math.sin(w) * tube * .75; sz = (8 + 9 * clamp(T / 1.8)) * s.k;
+        } else { const v = s.u; y = v * (H + 4); r = (3.2 + 5 * Math.pow(1 - v, 3) + 1.6 * Math.sin(v * 9 + s.ph - T * 3)) * s.k; sz = (6 + 4 * clamp(T)) * s.k; }
+        smoke.set(i, Math.sin(s.a + age * .12) * r + T * 1.2, y, Math.cos(s.a + age * .12) * r, sz, sz * .92, s.a + age * .1, T < s.d ? 0 : Math.min(1, age * 5) * out * .72, Math.min(62, 8 + age * 12));
       }
-      for (let i = 0; i < fire.n; i++) {
-        const a = i * 2.399, age = T, speed = randStable(i, 10, 38);
-        fire.set(i, Math.cos(a) * speed * age, Math.max(.2, 3 + randStable(i, 12, 40) * age - 14 * age * age), Math.sin(a) * speed * age,
-          .3, 1.6, a, clamp(1 - T / 1.3), 0);
+      for (let i = 0; i < skirt.n; i++) {
+        const a = (i + randStable(i, -.4, .4)) / skirt.n * TAU, r = 6 + 46 * (1 - Math.exp(-T * 1.7)) * randStable(i + 3, .8, 1.05), sz = (6 + 9 * (1 - Math.exp(-T * 1.4))) * randStable(i + 7, .8, 1.3);
+        skirt.set(i, Math.sin(a) * r, sz * .3 + T * .8, Math.cos(a) * r, sz * 1.5, sz * .8, randStable(i, -.4, .4), Math.min(1, T * 9) * clamp((3.4 - T) / 2) * .5, Math.min(62, 5 + T * 20));
       }
-      for (let i = 0; i < combustion.n; i++) {
-        const delay = i * .023, age = Math.max(0, T - delay), a = i * 2.399, r = 2 + age * 8;
-        const size = 7 + age * 23;
-        combustion.set(i, Math.cos(a) * r, 3 + age * 12, Math.sin(a) * r, size, size, a,
-          T < delay ? 0 : clamp(1 - age / .9) * .95, Math.min(63, age * 72));
+      // the fire inside it, seen while it is young
+      for (let i = 0; i < blaze.n; i++) {
+        const u = i / blaze.n, cap = i % 3 > 0, a = i * 2.399 + T, k = randStable(i, .7, 1.3), r = cap ? W * .62 * Math.sqrt(randStable(i + 5, .02, 1)) : 2.6 * k, sz = (cap ? 11 : 8) * k * (.6 + .5 * clamp(T * 2));
+        blaze.set(i, Math.sin(a) * r + T * 1.2, cap ? 4 + H + 4 * Math.sin(i * 1.7 + T * 3) : u * H, Math.cos(a) * r, sz, sz, i * 1.3, clamp(T * 9) * clamp((cap ? 2 : 1.5) - T) * (own ? .85 : .55), (T * 34 + i * 7) % 63);
       }
-      smoke.flush(); fire.flush(); combustion.flush();
+      // (and the flash it begins with: the first two of them)
+      const f = clamp(1 - T / .3); for (let i = 0; i < 2 && f > 0; i++) { const sz = (i ? 24 : 46) * (.7 + T * 3); blaze.set(i, 0, 6, 0, sz, sz * .8, i * 1.9, f, (T * 40 + i * 20) % 63); }
+      for (let i = 0; i < embers.n; i++) {
+        const a = i * 2.399, v = randStable(i, 10, 38), sz = randStable(i + 9, .8, 2);
+        embers.set(i, Math.cos(a) * v * T, Math.max(.2, 3 + randStable(i + 4, 14, 44) * T - 15 * T * T), Math.sin(a) * v * T, sz, sz, a, clamp(1 - T / randStable(i, .9, 1.9)));
+      }
+      smoke.flush(); skirt.flush(); blaze.flush(); embers.flush();
     });
+    effect.keep = true; // (game.js: not one of those retired when the list is full)
+    return effect;
   }
 
   function missiles({ world, origin, radius = 60, count: requested = 8 }) {
     const group = new THREE.Group(), n = Math.min(requested, isMobile ? 10 : 18);
-    const smoke = puffs(group, n * 7, getTexture, { color: 0xb9b5ae });
+    const TAIL = isMobile ? 7 : 13, smoke = puffs(group, n * TAIL, getTexture, { color: 0xd8d4cc });
     const jets = puffs(group, n, getTexture, { hot: true, color: 0xffb052 });
     const geom = _missileGeo(), mat = _missileMat(); // (shared, never disposed)
     const start = origin.clone(); start.y = Math.max(12, start.y);
@@ -571,18 +644,24 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
         point(m, age + .01, q); q.sub(p);
         if (q.lengthSq() > .00001) m.body.quaternion.setFromUnitVectors(up, q.normalize());
         if (age >= m.flight && !m.landed) {
-          m.landed = true; world.spawnExplosion?.(m.target.clone(), .55);
+          // (kept to its end: the list of effects is full at that moment, and they landed without a flash)
+          m.landed = true; const had = world.effects.length; world.spawnExplosion?.(m.target.clone(), 1.15);
+          if (world.effects.length > had) world.effects[world.effects.length - 1].keep = true;
         }
-        jets.set(i, p.x, p.y, p.z, .5, 1.7, i, m.body.visible ? .8 : 0);
-        for (let j = 0; j < 7; j++) {
-          const sample = Math.min(age, m.flight) - j * .028, old = Math.max(0, age - m.flight) + j * .028;
+        point(m, Math.max(0, age - .012), p);
+        jets.set(i, p.x, p.y, p.z, 1.1, 1.1, i, m.body.visible ? .9 : 0);
+        // (a trail, not a string of beads: closer together than they are wide)
+        const gap = isMobile ? .03 : .021;
+        for (let j = 0; j < TAIL; j++) {
+          const sample = Math.min(age, m.flight) - (j + .7) * gap, old = Math.max(0, age - m.flight) + (j + .7) * gap;
           point(m, sample, p);
-          smoke.set(i * 7 + j, p.x, p.y + old * 2, p.z, 1.5 + old * 5.5, 1.5 + old * 5.5, i * 1.7,
-            age < 0 || sample < 0 ? 0 : clamp(1 - old / .65) * .4, 7 + old * 55);
+          smoke.set(i * TAIL + j, p.x + randStable(i * 31 + j, -.4, .4), p.y + old * 2 + randStable(i * 17 + j, -.4, .4), p.z, 2.3 + old * 7, 2.3 + old * 7, i * 1.7 + j,
+            age < 0 || sample < 0 ? 0 : clamp(1 - old / .75) * .42, 12 + old * 50);
         }
       }
       smoke.flush(); jets.flush();
     });
+    fx.keep = true; // (in the air until they land: they blinked out over a falling block)
     // The missileSwarm maker's contract is self-registering.
     world.effects.push(fx);
   }
@@ -621,14 +700,35 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
     });
   }
 
+  /** A shot leaves the barrel: a star of fire at its mouth and a tongue along the shot (dir), out in a tenth of a second,
+   *  with a wisp of smoke after it. (It was a ball of light that swelled round the gun like a soap bubble.) */
+  function muzzle({ world, pos, args = [] }) {
+    const size = args[0] ?? .5, dir = args[1] || null, group = oriented(pos, dir), life = .3;
+    const fire = puffs(group, 7, getTexture, { hot: true, color: 0xffc47a }), smoke = puffs(group, 2, getTexture, { color: 0x9a948a });
+    const turn = rand(0, TAU);
+    return new PowerEffect(world, group, life, T => {
+      const t = clamp(T / .1), out = 1 - t * t;
+      fire.set(0, 0, 0, size * .25, size * (1.5 + t), size * (1.5 + t), turn, out);
+      for (let i = 1; i < fire.n; i++) {
+        const a = turn + i * 2.399, k = i / fire.n, z = dir ? size * k * (1.6 + 2.6 * t) : 0, r = size * (dir ? .16 * k : .5 + t) , w = size * (1.15 - .75 * k) * (.7 + .5 * t);
+        fire.set(i, Math.cos(a) * r, Math.sin(a) * r, z, w, w, a, out * (.95 - .4 * k));
+      }
+      for (let i = 0; i < smoke.n; i++) {
+        const q = clamp((T - .03) / (life - .03)), s = size * (.8 + 2.2 * q);
+        smoke.set(i, 0, q * size * .5, dir ? size * (.6 + i * .8 + q * 1.4) : i * size * .3, s, s, turn + i, T < .03 ? 0 : (1 - q) * .3, 6 + q * 30);
+      }
+      fire.flush(); smoke.flush();
+    });
+  }
+
   return {
-    explosion, dustBurst, weaponTracer: tracer, ballisticImpact, kaijuCharge: charge,
+    explosion, dustBurst, muzzleFlash: muzzle, weaponTracer: tracer, ballisticImpact, kaijuCharge: charge,
     beam, shockwave: pressure, soundRings: sound, breathCone: breath,
     tailSweep: o => slash(o), wingSlash: o => slash(o, true),
     wingFlap: o => slash({ ...o, args: [(o.args?.[0] || 1) * 1.2] }, true),
     afterburner, windStreaks: wind, atomicDome: o => pressure({ ...o, args: [0, o.args?.[0] || 130] }, true),
     atomicDevastation: devastation, beamImpact: o=>ballisticImpact({...o,energy:true}), missileSwarm: missiles,
-    atomicDetonation: o => devastation({ ...o, scale: .45 }),
+    atomicDetonation: o => devastation({ ...o, scale: .42 }),
     hitPulse: contact, missileLaunchFlash: o => contact(o, true),
   };
 }

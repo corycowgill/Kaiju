@@ -18,7 +18,7 @@ import * as THREE from 'three';
 import { EV } from './events.js';
 import { createProps } from './props.js';
 import { createCarver } from './carve.js';
-import { offChicago } from './venue.js';
+import { theName, offChicago } from './venue.js';
 
 /** Tuning (exported for the AI and the balance sims). */
 export const SPOTS_TUNE = {
@@ -86,7 +86,7 @@ export function createSpots(ctx, W) {
   let live = false;
   // ---- set pieces ----
   const spotCd = { fountain: 0, lake: 0, ltracks: 0, michigan: 0, bean: 0 };
-  let fountainB = null, jets = null, surge = 0, fountainHp = 0;
+  let fountainB = null, jets = null, surge = 0;
   const zap = { player: 0, rival: 0 }, zapDown = { player: 0, rival: 0 }, zapFx = { player: 0, rival: 0 };
   const sched = [];  // delayed effect beats: { t, kind, x, y, z, s }
   for (let i = 0; i < 16; i++) sched.push({ t: -1, kind: '', x: 0, y: 0, z: 0, s: 0 });
@@ -112,7 +112,7 @@ export function createSpots(ctx, W) {
 
   // Landmark callouts one at a time: a second set piece within CALL_GAP waits its turn (Michigan Ave -> the third rail)
   const CALL_GAP = 1.1;
-  let callT = 0;
+  let callT = 0, downT = 0; // downT: s until the next building brought down by the way may be called out by name
   const last = { id: '', x: 0, z: 0, t: 0 }; // the set piece that just fired: its landing's other callouts are its own
   const callQ = { on: false, text: '', sub: '', tier: '', who: '' };
   function landmarkCall(text, sub, who) {
@@ -174,7 +174,7 @@ export function createSpots(ctx, W) {
     if (id === 'fountain') landmarkCall('INTO BUCKINGHAM FOUNTAIN!', sub, by ? by.id : '');
     else if (id === 'lake') landmarkCall('INTO LAKE MICHIGAN!', sub, by ? by.id : '');
     else if (id === 'ltracks') landmarkCall('ONTO THE THIRD RAIL!', 'THE L · 600 VOLTS', by ? by.id : '');
-    else if (id === 'michigan') landmarkCall(name === NAMES.michigan ? 'THROUGH MICHIGAN AVENUE!' : `THROUGH THE ${name}!`, name === NAMES.michigan ? sub : 'MICHIGAN AVENUE', by ? by.id : '');
+    else if (id === 'michigan') landmarkCall(name === NAMES.michigan ? 'THROUGH MICHIGAN AVENUE!' : `THROUGH ${theName(name)}!`, name === NAMES.michigan ? sub : 'MICHIGAN AVENUE', by ? by.id : '');
     else if (id === 'bean') landmarkCall('OFF THE BEAN!', 'CLOUD GATE', by ? by.id : '');
     say(pick(LINES[id]), 'shock');
     pop('pop', 1, x, z);
@@ -411,8 +411,14 @@ export function createSpots(ctx, W) {
     });
     on(EV.BUILDING_DESTROYED, (e) => {
       if (carve) carve.onDestroyed(e.building);
-      // A landmark brought down by either kaiju: the same call wave mode makes (game.js havocBuildingCall)
-      if (e.name && (e.by === 'player' || e.by === 'rival') && e.h >= 4) landmarkCall(`DOWN GOES ${e.name.toUpperCase()}!`, 'LANDMARK DESTROYED', e.by);
+      // A landmark brought down by either kaiju: the same call wave mode makes (game.js havocBuildingCall): the skyline's
+      // own and the tall ones by name, in the middle; any other address in the feed (New York shouted 47 in one match)
+      const both = e.by === 'player' || e.by === 'rival';
+      // (...and one of those at a time: a block coming down behind the fight takes five more with it over the next seconds,
+      //  and their names ran one after the other through the count of a pin)
+      const quiet = !ctx.isLandmark?.(e.building) || downT > 0 || phase() !== 'fight';
+      if (e.name && both && quiet) ctx.nameFeed?.(e.name);
+      else if (e.name && both) downT = 6, landmarkCall(`DOWN GOES ${e.name.toUpperCase()}!`, 'LANDMARK DESTROYED', e.by);
       // A tower down near the fight leaves a girder in the rubble
       if (spawnCd > 0 || e.h < 10 || !e.building || e.building.fest || e.building.isFence) return;
       const A = W.arena && W.arena.info;
@@ -520,7 +526,9 @@ export function createSpots(ctx, W) {
       if (ctx.forEachBuildingNear) ctx.forEachBuildingNear(FOUNTAIN.x, FOUNTAIN.z, 6, (b) => { if (b.landmarkId === 'buckingham_fountain') fountainB = b; });
       if (fountainB && fountainB.group) jets = fountainB.group.getObjectByName('Buckingham Fountain plaza and gardens') || null;
       // The fountain is a set piece for the whole match: granite that every landing next to it would otherwise flatten
-      if (fountainB && !fountainB.destroyed) { fountainHp = fountainB.hp; fountainB.maxHp = fountainB.hp = 1e9; }
+      // (it takes no damage. It was given a billion hit points instead, which a kaiju walking over it is not stopped by, and
+      //  a building scores by its hit points: wading through the fountain was worth 1,950,000,000)
+      if (fountainB && !fountainB.destroyed) fountainB._noCrush = true;
       for (const k in spotCd) spotCd[k] = 0;
       callT = 0; callQ.on = false;
       for (const q of sched) q.t = -1;
@@ -534,6 +542,7 @@ export function createSpots(ctx, W) {
       if (!live || !W.player) return;
       for (const k in spotCd) if (spotCd[k] > 0) spotCd[k] -= dt;
       if (last.t > 0) last.t -= dtReal;
+      if (downT > 0) downT -= dtReal;
       if (callT > 0) { callT -= dtReal; if (callT <= 0 && callQ.on) { callQ.on = false; landmarkCall(callQ.text, callQ.sub, callQ.who); } }
       runSched(dt);
       updateWeapons(dt);
@@ -570,8 +579,8 @@ export function createSpots(ctx, W) {
       if(networkReplica)props.applyNetworkState([],()=>null);else props.clear(); resetThrowables();
       if (carve) carve.dispose();
       if (jets) jets.scale.y = 1;
-      if (fountainB && fountainHp > 0) { fountainB.maxHp = fountainHp; fountainB.hp = Math.min(fountainB.hp, fountainHp); }
-      jets = null; fountainB = null; fountainHp = 0;
+      if (fountainB) fountainB._noCrush = false;
+      jets = null; fountainB = null;
       for (const w of weapons) { w.state = 'off'; w.owner = null; w.dirty = true; }
       // Back to the two ringside girders for whoever comes next
       placeInitial();

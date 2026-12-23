@@ -132,7 +132,7 @@ export const EVENTS = Object.freeze({
   // who (a thrown / whipped / charging body) went into a building. by: who sent it. type: the throw type ('' when not thrown).
   // building: the city.js Building; landmarkId / name are '' for ordinary blocks ('willis_tower' / 'Willis Tower').
   // destroyed: it collapsed. count: nth building hit by this same throw (1-based). h: building height (u).
-  'building:impact':    P({ who: '', by: '', type: '', building: null, landmarkId: '', name: '', destroyed: false, count: 1, damage: 0, h: 0, x: 0, y: 0, z: 0 }),
+  'building:impact':    P({ who: '', by: '', type: '', building: null, landmarkId: '', name: '', big: false, destroyed: false, count: 1, damage: 0, h: 0, x: 0, y: 0, z: 0 }),
   // Any building collapsed during the match (from game.js). by: 'player' unless a module attributed the damage to someone else.
   'building:destroyed': P({ by: '', building: null, landmarkId: '', name: '', h: 0, x: 0, z: 0 }),
   // who bounced off the ring ropes on `side` ('n' | 'e' | 's' | 'w'); ropeHp = hits that side has left. speed = rebound speed u/s.

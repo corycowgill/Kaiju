@@ -132,7 +132,7 @@ export function animateCrowd(c, { world, buildings, gates, isWater, bounds }) {
   for (let i = 0; i < n; i++) {
     c.im.getMatrixAt(i, pose.matrix); pose.matrix.decompose(pose.position, pose.quaternion, pose.scale);
     sizes[i] = pose.scale.x; c.heading[i] = pose.rotation.y;
-    speeds[i] = 2.7 + Math.random() * 1.6; delay[i] = .45 + Math.random() * 2.7;
+    speeds[i] = 1.9 + Math.random() * 1.1; delay[i] = .45 + Math.random() * 2.7;
     motion.setXYZ(i, Math.random() * Math.PI * 2, 0, 1);
   }
   // Static obstacle bins retain live building references, so destroyed fences
@@ -157,7 +157,7 @@ export function animateCrowd(c, { world, buildings, gates, isWater, bounds }) {
   };
   const routes=createCrowdRoutes(c.pts,gates,blocked,bounds);
   const reconsider=new Float32Array(n),loads=new Uint16Array(gates.length);
-  const neighbors=new Map(),next=new Int32Array(n),neighborPositions=new Float32Array(n*2),spacing=.75;
+  const neighbors=new Map(),next=new Int32Array(n),neighborPositions=new Float32Array(n*2),spacing=.46;
   let acc = 0, clock=0, obstacleClock=0;
   const fallen=Uint8Array.from(buildings,b=>b.destroyed?1:0);
   return {

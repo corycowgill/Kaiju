@@ -29,6 +29,7 @@
 //                    (the runs of a pair then differ a little)
 // --label <s>        tag for the output
 // --probe <file.js>  evaluate this expression in the page after each scenario, print its result
+// --seed <n>         another run of the dice: a change to the game changes the fight, so compare averages over a few seeds
 // --rng              with --shots: log every Math.random() call site per frame (why two runs of one build differ)
 // --query <s>        extra query string, e.g. "&foo=1"
 //
@@ -160,6 +161,7 @@ await page.route((u) => !u.href.startsWith(base) && !u.href.startsWith('blob:') 
 
 // ---------------------------------------------------------------- in the page, before the game
 if (flag('real')) await context.addInitScript(() => { window.__benchReal = true; });
+await page.addInitScript((n) => { window.__benchSeed = n; }, +opt('seed', 0));
 if (shotDir) await page.addInitScript(() => { delete window.AudioContext; delete window.webkitAudioContext; });
 await page.addInitScript(() => {
   const realNow = performance.now.bind(performance), realRAF = window.requestAnimationFrame.bind(window);
@@ -167,7 +169,7 @@ await page.addInitScript(() => {
   const B = window.__bench = { realNow, on: false, off: 0, virt: 0, t0: 0, frozen: false, frame: 0, onFrame: null, after: null };
   // Seeded RNG (mulberry32)
   let seed = 12345;
-  B.seed = (s) => { seed = s >>> 0; };
+  B.seed = (s) => { seed = (s + (window.__benchSeed || 0)) >>> 0; };
   const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   // (never runs backwards: what a scenario gained or lost on the real clock is kept as an offset)
   // Within a frame it moves with the real one, so work the game slices by time (wreck bakes, texture uploads)

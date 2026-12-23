@@ -238,7 +238,6 @@ export class Fighter {
     this._pw = { x: 0, z: 0, dx: 0, dz: 1, sx: 0, sz: 0, fired: false, hit: false };
     this._taunt = 0; this._tauntId = 'taunt_a';
     this._flinch = 0; this._flinchDir = 1;
-    this._glow = null;                // materials flashed on a hit
     this._koPending = false;
     this._orderWas = this.root.rotation.order;
     this.root.rotation.order = 'YXZ'; // yaw, then pitch about the body's own left-right axis, then roll
@@ -373,7 +372,6 @@ export class Fighter {
     this.lie = 0; this._lieP = 0; this.lieTarget = 0; this.lieByClip = false; this.lean = 0; this.sink = 0;
     this._buf.strike = 0; this._buf.heavy = 0; this._buf.grab = 0; this._buf.pin = 0; this._buf.finisher = 0;
     this._flinch = 0; this._taunt = 0;
-    this._setGlow(0);
     this.state = 'neutral'; this.prevState = 'neutral'; this.stateT = 0; this.stateDur = 0;
     this._syncGate();
     this.W.anims.stop(this, 0);
@@ -701,6 +699,10 @@ export class Fighter {
     this.held = false;
     this.invuln = true;
     this.lieTarget = 0;
+    // (a body on its feet takes up room again: with the other one standing over it the two are put apart in this very
+    //  frame, 6 u each. The picture of it eases)
+    const o = this.opponent;
+    if (o && !o.held && this.distTo(o) < this.radius + o.radius && this.W.anims.glide) { this.W.anims.glide(this, 0.2); this.W.anims.glide(o, 0.2); }
     this.setState('gettingUp', TUNE.getupDur, null);
     _animOpt.fade = 0.15; _animOpt.timeScale = 1; _animOpt.duration = TUNE.getupDur; _animOpt.commit = undefined;
     if (!this.W.anims.play(this, 'getup', _animOpt)) this.W.anims.stop(this, TUNE.getupDur * 0.7);
@@ -1299,6 +1301,17 @@ export class Fighter {
     }
   }
 
+  /**
+   * A tap is enough: a human's fresh guard stays up while a strike is on its way and its reversal window is open.
+   * (The button of a press on the gold flash is up again well before contact. The guard went down with it, so the
+   * reversal could only be had by holding the block, the one thing the prompt says not to do.) A tap up to cueLead
+   * too early is still a block.
+   */
+  _guardTap() {
+    const foe = this.opponent, m = foe && foe.state === 'attacking' && !foe.moveHit ? foe.move : null;
+    if (!m || !STRIKE_KINDS[m.kind] || m.ground || !(this.isPlayer || this.ctx.local?.enabled || this.W.online)) return false;
+    return this.reversalOk && this.blockT <= foe._revWindow(m, this) + (cued(m) ? TUNE.cueLead : 0);
+  }
   _blocking(dt) {
     const it = this.intent, B = this._buf;
     this.blockT += dt;
@@ -1311,7 +1324,7 @@ export class Fighter {
     if (this.blockStun > 0) return;
     if (this.stamina <= 0) { this.blockLock = 1.0; this.reblock = TUNE.reblockLock; this.setState('neutral'); return; }
     // A press out of the guard drops it and goes
-    if (!it.block || B.strike > 0 || B.grab > 0 || B.heavy > 0) {
+    if (!it.block && !this._guardTap() || B.strike > 0 || B.grab > 0 || B.heavy > 0) {
       this.reblock = TUNE.reblockLock;
       this.setState('neutral');
       if (this.W.match.state.phase === 'fight' && (B.strike > 0 || B.grab > 0 || B.heavy > 0)) this._neutral(0);
@@ -1471,8 +1484,7 @@ export class Fighter {
       this.lie = up ? this._lieP * this._lieP : smooth(this._lieP);
     }
     if (this._flinch > 0) {
-      this._flinch = Math.max(0, this._flinch - dt * 4.5);
-      this._setGlow(this._flinch * this._flinch * 0.16); // a blink, not a whiteout (the VFX layer owns the real hit flash)
+      this._flinch = Math.max(0, this._flinch - dt * 4.5); // (vfx.js blinks the body's edge with it)
     }
     if (this.held) return;
     const r = this.root.rotation, f = this._flinch;
@@ -1485,21 +1497,8 @@ export class Fighter {
     } else if (r.x !== 0) r.x = 0;
   }
 
-  _setGlow(v) {
-    if (!this._glow) {
-      this._glow = [];
-      this._glowBase = [];
-      this.root.traverse((o) => {
-        if (o.isMesh && o.material && o.material.emissive) { this._glow.push(o.material); this._glowBase.push(o.material.emissive.clone()); }
-      });
-    }
-    // On top of the body's own emissive (the later kaiju's glow maps run at emissive 1)
-    for (let i = 0; i < this._glow.length; i++) { const b = this._glowBase[i]; this._glow[i].emissive.setRGB(b.r + v, b.g + v, b.b + v); }
-  }
-
   /** Undo everything this fighter did to its root / materials (mode dispose). */
   dispose() {
-    this._setGlow(0);
     this.held = false;
     this.root.rotation.x = 0; this.root.rotation.z = 0;
     this.root.rotation.order = this._orderWas;

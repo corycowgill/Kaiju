@@ -19,7 +19,7 @@ export function createAchievementUI(tracker, { onOpen = () => {}, onClose = () =
   dialog.innerHTML = `
     <header class="trophy-header">
       ${icon(ACHIEVEMENTS[47], 'trophy-hero')}
-      <div><p class="trophy-eyebrow">THE KAIJU ARCHIVE <span>· 実績</span></p><h2 id="trophy-heading">TROPHY ROOM</h2><p class="trophy-intro">Leave a mark. Build your legend.</p></div>
+      <div><p class="trophy-eyebrow">THE KAIJU ARCHIVE <span class="jp">· 実績</span></p><h2 id="trophy-heading">TROPHY ROOM</h2><p class="trophy-intro">Leave a mark. Build your legend.</p></div>
       <button type="button" class="trophy-close" aria-label="Close Trophy Room">CLOSE <kbd>ESC</kbd></button>
     </header>
     <section class="trophy-summary" aria-label="Collection progress">

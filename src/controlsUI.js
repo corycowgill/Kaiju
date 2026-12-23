@@ -12,6 +12,15 @@ import { i18n } from './i18n.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const tr = (s) => esc(i18n.t(s));
+// The word drawn on a key (they stayed English in every language). The four moves have rows of their own, 'KEY BACK':
+// BACK alone is the menus' "go back" and LEFT the history's "left the match".
+const MOVES = { fwd: 'KEY FWD', back: 'KEY BACK', left: 'KEY LEFT', right: 'KEY RIGHT' };
+const tagText = (a) => (i18n.getLanguage() !== 'en' && MOVES[a.id] ? i18n.t(MOVES[a.id]) : i18n.t(a.short));
+/** a tag's text element: 8.5 px, smaller when the word is wider than the key */
+const tagSVG = (a, x, y, w) => {
+  const t = tagText(a), wide = [...t].reduce((n, c) => n + (c.charCodeAt(0) > 0x2e80 ? 9 : 4.1), 0);
+  return `<text class="tag" x="${x}" y="${y}"${wide > w - 2 ? ` style="font-size:${(8.5 * (w - 2) / wide).toFixed(1)}px"` : ''}>${esc(t)}</text>`;
+};
 
 // ---------------------------------------------------------------- colours
 const ACT_COLOR = {
@@ -83,7 +92,7 @@ export function keyboardSVG(controls, { tags = true, cls = '' } = {}) {
     s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/>`;
     if (on && tags) {
       const a = id ? actionById(id) : f;
-      s += `<text class="cap" x="${x + w / 2}" y="${y + h * 0.47}">${esc(cap)}</text><text class="tag" x="${x + w / 2}" y="${y + h * 0.84}">${esc(a.short)}</text>`;
+      s += `<text class="cap" x="${x + w / 2}" y="${y + h * 0.47}">${esc(cap)}</text>${tagSVG(a, x + w / 2, y + h * 0.84, w)}`;
     } else s += `<text class="cap${cap.length > 2 ? ' sm' : ''}" x="${x + w / 2}" y="${y + h * 0.62}">${esc(cap)}</text>`;
     s += '</g>';
   }
@@ -91,7 +100,7 @@ export function keyboardSVG(controls, { tags = true, cls = '' } = {}) {
   const mx = mouseX, my = 18, mw = 112, mh = 196;
   const btn = (code, d, tx, ty) => {
     const id = own.get(code), col = id ? actionColor(id) : null;
-    return `<g class="mb${id ? ' on' : ''}" data-code="${code}"${id ? ` data-act="${id}" style="--c:${col}"` : ''}><path d="${d}"/>${id && tags ? `<text class="tag" x="${tx}" y="${ty}">${esc(actionById(id).short)}</text>` : ''}<text class="cap sm" x="${tx}" y="${ty - (id && tags ? 13 : 0)}">${esc(keyLabel(code))}</text></g>`;
+    return `<g class="mb${id ? ' on' : ''}" data-code="${code}"${id ? ` data-act="${id}" style="--c:${col}"` : ''}><path d="${d}"/>${id && tags ? `${tagSVG(actionById(id), tx, ty, mw / 2 - 6)}` : ''}<text class="cap sm" x="${tx}" y="${ty - (id && tags ? 13 : 0)}">${esc(keyLabel(code))}</text></g>`;
   };
   s += `<g class="mouse"><path class="m-body" d="M${mx} ${my + 70} C${mx} ${my + 20} ${mx + 18} ${my} ${mx + mw / 2} ${my} C${mx + mw - 18} ${my} ${mx + mw} ${my + 20} ${mx + mw} ${my + 70} L${mx + mw} ${my + 130} C${mx + mw} ${my + 175} ${mx + mw - 26} ${my + mh} ${mx + mw / 2} ${my + mh} C${mx + 26} ${my + mh} ${mx} ${my + 175} ${mx} ${my + 130} Z"/>`;
   s += btn('Mouse0', `M${mx + 3} ${my + 70} C${mx + 3} ${my + 24} ${mx + 20} ${my + 4} ${mx + mw / 2 - 3} ${my + 3} L${mx + mw / 2 - 3} ${my + 78} L${mx + 3} ${my + 78} Z`, mx + mw / 4, my + 58);
@@ -324,7 +333,7 @@ export function createControlsUI(controls, { onOpen = () => {}, onClose = () => 
   dialog.setAttribute('aria-labelledby', 'cx-title');
   dialog.innerHTML = `<div class="cx-bg" aria-hidden="true"></div>
   <header class="cx-head">
-    <div class="cx-titles"><p class="cx-kicker">${tr('SETUP')} · 操作設定</p><h2 id="cx-title">${tr('CONTROLS')}</h2></div>
+    <div class="cx-titles"><p class="cx-kicker">${tr('SETUP')}<span class="jp"> · 操作設定</span></p><h2 id="cx-title">${tr('CONTROLS')}</h2></div>
     <div class="cx-tabs" role="tablist">
       <span class="cx-bump" data-pad-btn="LB">LB</span>
       <button type="button" role="tab" class="cx-tab" data-dev="kb"><span aria-hidden="true">⌨</span> ${tr('KEYBOARD & MOUSE')}</button>
@@ -390,7 +399,7 @@ export function createControlsUI(controls, { onOpen = () => {}, onClose = () => 
       const lbl = dev === 'kb' ? keyLabel(f.code) : typeof f.btn === 'number' ? padGlyph(f.btn) : (f.btn === 'LS' ? (family === 'ps' ? 'L' : 'LS') : (family === 'ps' ? 'R' : 'RS'));
       html += `<div class="cx-row fixed" role="listitem" data-act="${f.id}" style="--c:${actionColor(f.id)}"><span class="cx-name"><i aria-hidden="true"></i>${tr(f.name)}</span><span class="cx-lock" title="${tr('FIXED')}">${dev === 'kb' ? `<kbd>${esc(lbl)}</kbd>` : `<span class="cx-pg" data-l10n-skip>${esc(lbl)}</span>`} <span aria-hidden="true">🔒</span></span></div>`;
     }
-    html += `<p class="cx-note">${tr('Title Match, Lone Soldier and online matches keep their own move sets.')}</p>`;
+    html += `<p class="cx-note">${tr('Title Match and online matches keep their own move sets.')}</p>`;
     list.innerHTML = html;
     if (focusEl && !focusEl.isConnected) {
       const q = focusEl.dataset?.act ? `.cx-slot[data-act="${focusEl.dataset.act}"][data-slot="${focusEl.dataset.slot}"]` : null;
@@ -411,7 +420,7 @@ export function createControlsUI(controls, { onOpen = () => {}, onClose = () => 
     for (const [id, name, how] of TOUCH_HOW) {
       html += `<div class="cx-row fixed how" role="listitem" data-act="${id}" style="--c:${actionColor(id)}"><span class="cx-name"><i aria-hidden="true"></i>${tr(name)}</span><span class="cx-how">${tr(how(t))}</span></div>`;
     }
-    html += `<p class="cx-note">${tr('Title Match adds GRAB, BLOCK, TAUNT and LOCK buttons; Lone Soldier keeps its own layout.')}</p>`;
+    html += `<p class="cx-note">${tr('Title Match adds GRAB, BLOCK, TAUNT and LOCK buttons.')}</p>`;
     list.innerHTML = html;
     if (focusEl && !focusEl.isConnected && focusEl.dataset?.opt) {
       focusEl = list.querySelector(`.cx-seg button[data-opt="${focusEl.dataset.opt}"].on`);

@@ -20,11 +20,13 @@
 // --script <file>  an .mjs whose default export async ({ page, shot, wait }) => {} runs once the run has
 //                  settled, in place of --power / --shots (several powers, several moments, one load)
 // --qs <a=b&c>   more query string for the page (e.g. kcam: Kaiju Cam on)
-// --gpu            draw on this machine's graphics card instead of in software (real looks, real frame rate)
+// --gpu            draw on this machine's graphics card instead of in software (real looks, real frame rate): the
+//                  installed Chrome when there is one, held to the fast cores (Windows puts a browser without a window
+//                  on the slow ones: everything ran at a third of a player's speed), and the game's own web fonts load
 // --out <dir>      where the PNGs go                                     default ./.look (git-ignored)
 //
 // three.js is served from node_modules in place of the CDN, and other outside hosts are cut
-// off, so this needs no network. WebGL runs on the software rasteriser: frames are slow, so
+// off (but for the web fonts, with --gpu), so this needs no network. WebGL runs on the software rasteriser: frames are slow, so
 // judge pictures here and frame rate on real hardware.
 import http from 'node:http';
 import fs from 'node:fs';
@@ -66,13 +68,19 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
-const browser = await chromium.launch({ args: [...(flag('gpu') ? ['--use-angle=d3d11', '--enable-gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']), '--ignore-gpu-blocklist', '--enable-webgl', '--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
+if (flag('gpu') && process.platform === 'win32') {
+  try { (await import('node:child_process')).execFileSync('powershell', ['-NoProfile', '-Command', `(Get-Process -Id ${process.pid}).ProcessorAffinity=${2 ** 16 - 1}`]); } catch (e) { /* fewer cores: unpinned */ }
+}
+const launch = (o) => (flag('gpu') ? chromium.launch({ channel: 'chrome', ...o }).catch(() => chromium.launch(o)) : chromium.launch(o));
+const browser = await launch({ args: [...(flag('gpu') ? ['--use-angle=d3d11', '--enable-gpu', '--force_high_performance_gpu', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-features=CalculateNativeWinOcclusion,UseEcoQoSForBackgroundProcess'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']), '--ignore-gpu-blocklist', '--enable-webgl', '--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
 const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, hasTouch: mobile, isMobile: mobile });
 const page = await context.newPage();
 const problems = [];
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') problems.push(`[${m.type()}] ${m.text().slice(0, 400)}`); });
 page.on('pageerror', (e) => problems.push(`[pageerror] ${String(e && e.stack || e).slice(0, 600)}`));
 // three from node_modules where the page asks the CDN for it; nothing else leaves the machine
+// (a phone is asked before it downloads the game: yes)
+if (mobile) await page.addInitScript(() => { setInterval(() => { const b = document.getElementById('data-warn-ok'); if (b && b.offsetParent) b.click(); }, 300); });
 // A fake gamepad the page sees through navigator.getGamepads (window.__pad.press(i) / .axis(i, v)), for menu scripts
 if (flag('pad')) await page.addInitScript(() => {
   const btn = () => ({ pressed: false, touched: false, value: 0 });
@@ -93,6 +101,7 @@ await page.route((u) => !u.href.startsWith(base), (route) => {
   const m = route.request().url().match(/unpkg\.com\/((?:@[^/]+\/)?[^/@]+)@[^/]+\/(.+?)(\?.*)?$/);
   const file = m && path.join(REPO, 'node_modules', m[1], m[2]);
   if (file && fs.existsSync(file)) return route.fulfill({ path: file, contentType: MIME[path.extname(file)] || 'application/octet-stream' });
+  if (flag('gpu') && /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(route.request().url())) return route.continue();
   return route.abort();
 });
 

@@ -11,6 +11,7 @@
 // grapple.js's own, in seconds; animDefs.js reads SIGNATURES[key][i].T so the
 // thrower's clip ('sig_a' / 'sig_b', 2 s, stretched to `dur`) hits the same beats.
 // OWNER: rival (with combat's grapple.js).
+import * as THREE from 'three';
 import { EV } from './events.js';
 
 // The six later kaiju borrow a thrower pose from animDefs.js (`pose`: an original's move id, or the generic
@@ -70,16 +71,16 @@ const angDiff = (a, b) => { const d = a - b; return Math.atan2(Math.sin(d), Math
 const _opt = { fade: 0.12, timeScale: 1, duration: undefined, commit: undefined };
 const _sw = { t: 2, b: null };
 function _swVisit(b, t) { if (t < _sw.t && !b.destroyed) { _sw.t = t; _sw.b = b; } }
-const _pt = { x: 0, y: 0, z: 0 };
+const _pt = { x: 0, y: 0, z: 0 }, _mid = new THREE.Vector3(), _ch = new THREE.Vector3();
 
 /**
- * K: grapple.js internals { hold, stand, endHold, impact, releaseThrower, smash, flightOf, emit2, carryH, groundY }.
+ * K: grapple.js internals { hold, stand, endHold, impact, releaseThrower, smash, flightOf, emit2, carryH, groundY, pointOf, centreFor }.
  * @returns {{ begin(slot) -> bool, update(dt), reset(), def(fighter, slot) }}
  */
 export function createSignatures(ctx, W, K) {
   const bus = W.bus, hold = K.hold;
   // The move in progress: base position / facing captured at the start (the roots move with the move)
-  const s = { def: null, slot: 0, x: 0, z: 0, yaw: 0, aim: 0, d0: 0, beat: 0, count: 0, speed: 0, crowdT: 0, tossT: 0, ended: false };
+  const s = { def: null, slot: 0, x: 0, z: 0, yaw: 0, aim: 0, d0: 0, beat: 0, count: 0, speed: 0, crowdT: 0, tossT: 0, fromA: 0, fromY: 0, ended: false };
 
   const defOf = (f, slot) => { const L = SIGNATURES[f.key]; return L ? L[slot - 1] || null : null; };
   function anim(f, name, dur, fade = 0.12) {
@@ -106,7 +107,7 @@ export function createSignatures(ctx, W, K) {
   // Put it down on its back where it lies now, and let the thrower go
   function finish(type, base, size, rec) {
     const A = hold.A, V = hold.V;
-    if (s.def.elem && ctx.world && ctx.world.spawnKaijuPower) ctx.world.spawnKaijuPower(A.cfg, 'impact', V.pos, { extent: 18 + 22 * size });
+    if (s.def.elem && ctx.world && ctx.world.spawnKaijuPower) ctx.world.spawnKaijuPower(A.cfg, 'impact', V.mid ? V.mid(_mid).setY(0.3) : V.pos, { extent: 18 + 22 * size, match: true }); // (under the body: V.pos is its feet)
     K.endHold();
     s.def = null;
     K.impact(V, A, type, base, size, true);
@@ -146,26 +147,40 @@ export function createSignatures(ctx, W, K) {
     const y = W.anims && W.anims.carryY ? W.anims.carryY(A, V) : NaN;
     return Number.isFinite(y) ? Math.max(10, y - V.hc) : fallback;
   }
+  // By the throat: where V's centre has to be for its neck to be in A's right hand at this moment of A's clip (A's root
+  // already set), leaning back by `pitch`. (It was lifted a fixed 21 u whatever the arm: held up by a hand at its knees)
+  function chokeAt(A, V, t, pitch, roll) {
+    const hand = K.pointOf && W.anims.jointAt && W.anims.jointAt(A, s.slot === 1 ? 'sig_a' : 'sig_b', t * 2 / s.def.dur, 'RightHand');
+    const neck = hand && W.anims.jointAt(V, 'sig_victim', 0, 'neck');
+    if (!neck) return _ch.set(s.x + Math.sin(s.yaw) * (s.d0 - 4), V.hc + K.groundY(A) + 8 * smooth(t / s.def.T.lift), s.z + Math.cos(s.yaw) * (s.d0 - 4));
+    K.pointOf(A, hand, _ch);
+    K.centreFor(V, s.yaw + PI, pitch, roll, neck, _ch.x + Math.sin(s.yaw) * 3.6, _ch.y + 0.4, _ch.z + Math.cos(s.yaw) * 3.6, _ch);
+    _ch.y = Math.max(_ch.y, V.hc + K.groundY(A)); // (a tall one stands on its feet until the hand is above its neck)
+    return _ch;
+  }
   function chokeslam(A, V, t) {
     const T = s.def.T, gy = K.groundY(A), fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), vy = s.yaw + PI;
     if (t < T.grip) {
       const u = smooth(t / T.grip);
       K.stand(A, s.x, s.z, s.yaw, 0.08 * u);
-      V.setPose(s.x + fx * (s.d0 - 4 * u), V.hc + gy, s.z + fz * (s.d0 - 4 * u), vy, -0.12 * u, 0);
+      chokeAt(A, V, t, -0.12 * u, 0);
+      V.setPose(lerp(s.x + fx * s.d0, _ch.x, u), lerp(V.hc + gy, _ch.y, u), lerp(s.z + fz * s.d0, _ch.z, u), vy, -0.12 * u, 0);
       return;
     }
     if (t < T.hang) {
       // Up by the throat, held at arm's length over the city
       const u = smooth((t - T.grip) / (T.lift - T.grip)), bob = t > T.lift ? Math.sin((t - T.lift) * 18) * 0.4 : 0;
       if (s.beat < 1 && t >= T.lift) { s.beat = 1; W.slowMo(0.55, 0.3); }
-      K.stand(A, s.x, s.z, s.yaw, 0.08 - 0.2 * u);
-      V.setPose(s.x + fx * (s.d0 - 4), V.hc + gy + 21 * u + bob, s.z + fz * (s.d0 - 4), vy, -0.12 - 0.1 * u, 0.05 * Math.sin(t * 9));
+      K.stand(A, s.x, s.z, s.yaw, 0.08 - 0.04 * u);
+      const pitch = -0.12 - 0.1 * u, roll = 0.05 * Math.sin(t * 9);
+      chokeAt(A, V, t, pitch, roll);
+      V.setPose(_ch.x, _ch.y + bob, _ch.z, vy, pitch, roll);
       return;
     }
-    if (s.beat < 2) { s.beat = 2; launchEv('slam', V.pos.x, V.hc + 21, V.pos.z, fx, fz, 21 / (T.drop - T.hang)); }
+    if (s.beat < 2) { s.beat = 2; s.fromA = (_ch.x - s.x) * fx + (_ch.z - s.z) * fz; s.fromY = _ch.y; launchEv('slam', V.pos.x, s.fromY, V.pos.z, fx, fz, s.fromY / (T.drop - T.hang)); }
     const u = clamp01((t - T.hang) / (T.drop - T.hang)), e = u * u;
-    K.stand(A, s.x, s.z, s.yaw, -0.12 + 0.6 * e);
-    V.setPose(s.x + fx * lerp(s.d0 - 4, s.d0 + 5, e), lerp(V.hc + gy + 21, V.lieY, e), s.z + fz * lerp(s.d0 - 4, s.d0 + 5, e), vy, lerp(-0.22, -HALF_PI, e), 0);
+    K.stand(A, s.x, s.z, s.yaw, 0.04 + 0.44 * e);
+    V.setPose(s.x + fx * lerp(s.fromA, s.d0 + 3, e), lerp(s.fromY, V.lieY, e), s.z + fz * lerp(s.fromA, s.d0 + 3, e), vy, lerp(-0.22, -HALF_PI, e), 0);
     if (u >= 1) finish('slam', s.def.dmg, 0.82, 0.6);
   }
 
@@ -225,6 +240,12 @@ export function createSignatures(ctx, W, K) {
     }
   }
 
+  // How much higher than the first three a body stood on its head has to be held (its centre over the mat): the later six
+  // are a head taller, and were driven into the mat up to the ears
+  function headUp(V) {
+    const h = W.anims.jointAt && W.anims.jointAt(V, 'sig_victim', 0, 'Head');
+    return h ? Math.max(0, Math.min(8, h.y + 2.5 - V.hc * 2)) : 0;
+  }
   function rana(A, V, t) {
     const T = s.def.T, gy = K.groundY(A), fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), vy = s.yaw + PI, R = s.d0;
     if (t < T.crouch) {
@@ -259,7 +280,7 @@ export function createSignatures(ctx, W, K) {
   }
 
   function ddt(A, V, t) {
-    const T = s.def.T, gy = K.groundY(A), fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), vy = s.yaw + PI, top = 38;
+    const T = s.def.T, gy = K.groundY(A), fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), vy = s.yaw + PI, top = 38, hu = headUp(V);
     const dl = s.d0 - 5;
     if (t < T.lock) {
       // Front facelock: its head tucked under Tridon's arm
@@ -282,7 +303,7 @@ export function createSignatures(ctx, W, K) {
       // The dive: both turn over, its head first
       const u = clamp01((t - T.apex) / (T.spike - T.apex)), e = u * u, y = top * (1 - e);
       A.setPose(s.x + fx * 2 * e, gy + y + A.hc, s.z + fz * 2 * e, s.yaw, lerp(-0.12, 1.15, e), 0);
-      V.setPose(s.x + fx * lerp(dl - 1.5, dl + 2, e), gy + lerp(top + V.hc - 6, V.hc + 3, e), s.z + fz * lerp(dl - 1.5, dl + 2, e), vy, lerp(0.95, PI, e), 0);
+      V.setPose(s.x + fx * lerp(dl - 1.5, dl + 2, e), gy + lerp(top + V.hc - 6, V.hc + 1 + hu, e), s.z + fz * lerp(dl - 1.5, dl + 2, e), vy, lerp(0.95, PI, e), 0);
       return;
     }
     if (s.beat < 3) {
@@ -293,7 +314,7 @@ export function createSignatures(ctx, W, K) {
     // Tridon sits out; the foe stands on its head for a beat, then folds over onto its back
     const u = clamp01((t - T.spike) / (T.topple - T.spike)), e = u * u;
     A.setPose(s.x + fx * 2, gy + A.hc, s.z + fz * 2, s.yaw, lerp(1.15, 0, smooth(u * 1.6)), 0); // (the clip sits it out on the mat)
-    V.setPose(s.x + fx * lerp(dl + 2, dl + 6, e), gy + lerp(V.hc + 3, V.lieY, e), s.z + fz * lerp(dl + 2, dl + 6, e), vy, lerp(PI, 1.5 * PI, e), 0);
+    V.setPose(s.x + fx * lerp(dl + 2, dl + 6, e), gy + lerp(V.hc + 1 + hu, V.lieY, e), s.z + fz * lerp(dl + 2, dl + 6, e), vy, lerp(PI, 1.5 * PI, e), 0);
     if (u >= 1) {
       K.stand(A, s.x + fx * 2, s.z + fz * 2, s.yaw, 0);
       V.setPose(s.x + fx * (dl + 6), V.lieY, s.z + fz * (dl + 6), vy, -HALF_PI, 0);
@@ -334,12 +355,12 @@ export function createSignatures(ctx, W, K) {
   }
 
   function piledriver(A, V, t) {
-    const T = s.def.T, gy = K.groundY(A), fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), vy = s.yaw + PI, dd = 7;
+    const hu = headUp(V), T = s.def.T, gy = K.groundY(A), fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), vy = s.yaw + PI, dd = 7;
     if (t < T.invert) {
       // Upside down in front of it, head between its knees
       const u = smooth(t / T.invert);
       K.stand(A, s.x, s.z, s.yaw, 0.3 * Math.sin(PI * u));
-      V.setPose(s.x + fx * lerp(s.d0, dd, u), gy + V.hc + 12 * Math.sin(PI * u) + 10.5 * u, s.z + fz * lerp(s.d0, dd, u), vy, PI * u, 0);
+      V.setPose(s.x + fx * lerp(s.d0, dd, u), gy + V.hc + 12 * Math.sin(PI * u) + (8.5 + hu) * u, s.z + fz * lerp(s.d0, dd, u), vy, PI * u, 0);
       return;
     }
     if (t < T.jump) {
@@ -351,7 +372,7 @@ export function createSignatures(ctx, W, K) {
         bus.emit(EV.CROWD_POP);
       }
       K.stand(A, s.x, s.z, s.yaw, -0.08);
-      V.setPose(s.x + fx * dd, gy + V.hc + 10.5 + Math.sin(t * 30) * 0.25, s.z + fz * dd, vy, PI, 0.04 * Math.sin(t * 11));
+      V.setPose(s.x + fx * dd, gy + V.hc + 8.5 + hu + Math.sin(t * 30) * 0.25, s.z + fz * dd, vy, PI, 0.04 * Math.sin(t * 11));
       return;
     }
     if (t < T.spike) {
@@ -360,7 +381,7 @@ export function createSignatures(ctx, W, K) {
       const hop = 7 * Math.sin(PI * u);
       A.root.position.set(s.x, gy + hop, s.z);
       A.root.rotation.set(-0.1 * u, s.yaw, 0);
-      V.setPose(s.x + fx * dd, gy + V.hc + 10.5 + hop - 7.5 * u * u, s.z + fz * dd, vy, PI, 0);
+      V.setPose(s.x + fx * dd, gy + V.hc + 8.5 + hu + hop - 7.5 * u * u, s.z + fz * dd, vy, PI, 0);
       return;
     }
     if (s.beat < 2) {
@@ -372,7 +393,7 @@ export function createSignatures(ctx, W, K) {
     // It keels over; Mechra rises off the seat
     const u = clamp01((t - T.spike) / (T.topple - T.spike)), e = u * u;
     K.stand(A, s.x, s.z, s.yaw, -0.1 * (1 - smooth(u))); // (the clip sits it down on the mat, and up again)
-    V.setPose(s.x + fx * lerp(dd, dd + 9, e), gy + lerp(V.hc + 3, V.lieY, e), s.z + fz * lerp(dd, dd + 9, e), vy, lerp(PI, 1.5 * PI, e), 0);
+    V.setPose(s.x + fx * lerp(dd, dd + 9, e), gy + lerp(V.hc + 1 + hu, V.lieY, e), s.z + fz * lerp(dd, dd + 9, e), vy, lerp(PI, 1.5 * PI, e), 0);
     if (u >= 1) {
       K.stand(A, s.x, s.z, s.yaw, 0);
       V.setPose(s.x + fx * (dd + 9), V.lieY, s.z + fz * (dd + 9), vy, -HALF_PI, 0);
@@ -395,25 +416,28 @@ export function createSignatures(ctx, W, K) {
 
   // Cindervault, CALDERA CHOKEBOMB: by the throat, up, shaken like a rag; it jumps with it and lands on top
   function chokebomb(A, V, t) {
-    const T = s.def.T, gy = K.groundY(A), fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), vy = s.yaw + PI, top = Math.max(10, liftTop(A, V, 25) - 0.6 * V.hc); // (by the throat: the hand at its neck, not under its back)
+    const T = s.def.T, gy = K.groundY(A), fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), vy = s.yaw + PI;
     if (t < T.grip) {
       const u = smooth(t / T.grip);
       K.stand(A, s.x, s.z, s.yaw, 0.12 * u);
-      vAt(V, s.d0 - 4 * u, V.hc + gy, vy, -0.12 * u, 0.06 * u * Math.sin(t * 30));
+      chokeAt(A, V, t, -0.12 * u, 0);
+      V.setPose(lerp(s.x + fx * s.d0, _ch.x, u), lerp(V.hc + gy, _ch.y, u), lerp(s.z + fz * s.d0, _ch.z, u), vy, -0.12 * u, 0.06 * u * Math.sin(t * 30));
       return;
     }
     if (t < T.hang) {
       const u = smooth((t - T.grip) / (T.lift - T.grip)), sh = t > T.lift ? 1 : 0;
       if (s.beat < 1 && t >= T.lift) { s.beat = 1; W.slowMo(0.55, 0.3); ctx.shake(0.5, 0.25); }
-      K.stand(A, s.x, s.z, s.yaw, 0.12 - 0.26 * u);
-      vAt(V, s.d0 - 4 + sh * Math.sin(t * 26) * 0.8, V.hc + gy + top * u + sh * Math.sin(t * 31) * 1.1, vy, -0.12 - 0.12 * u, sh * 0.16 * Math.sin(t * 23));
+      K.stand(A, s.x, s.z, s.yaw, 0.12 - 0.08 * u);
+      const pitch = -0.12 - 0.12 * u + sh * 0.1 * Math.sin(t * 26), roll = sh * 0.16 * Math.sin(t * 23);
+      chokeAt(A, V, t, pitch, roll); // (shaken from the neck down: the hand keeps its grip)
+      V.setPose(_ch.x, _ch.y, _ch.z, vy, pitch, roll);
       return;
     }
-    if (s.beat < 2) { s.beat = 2; launchEv('slam', V.pos.x, V.pos.y, V.pos.z, fx, fz, top / (T.drop - T.hang)); }
+    if (s.beat < 2) { s.beat = 2; s.fromA = (_ch.x - s.x) * fx + (_ch.z - s.z) * fz; s.fromY = _ch.y; launchEv('slam', V.pos.x, V.pos.y, V.pos.z, fx, fz, s.fromY / (T.drop - T.hang)); }
     const u = clamp01((t - T.hang) / (T.drop - T.hang)), e = u * u, hop = 7 * Math.sin(PI * Math.min(1, u * 1.15));
     A.root.position.set(s.x + fx * 2 * e, gy + hop, s.z + fz * 2 * e);
-    A.root.rotation.set(-0.14 + 0.75 * e, s.yaw, 0);
-    vAt(V, lerp(s.d0 - 4, s.d0 + 6, e), lerp(V.hc + gy + top, V.lieY, e), vy, lerp(-0.24, -HALF_PI, e), 0);
+    A.root.rotation.set(0.04 + 0.57 * e, s.yaw, 0);
+    vAt(V, lerp(s.fromA, s.d0 + 4, e), lerp(s.fromY, V.lieY, e), vy, lerp(-0.24, -HALF_PI, e), 0);
     if (u >= 1) {
       K.stand(A, s.x + fx * 2, s.z + fz * 2, s.yaw, 0.6);
       finish('slam', s.def.dmg, 0.92, 0.62);
@@ -478,7 +502,7 @@ export function createSignatures(ctx, W, K) {
 
   // Brineveil, RIPTIDE SUPLEX: a whirlpool turn with the foe flung out at the waist, then over the top behind it
   function riptide(A, V, t) {
-    const T = s.def.T, gy = K.groundY(A), fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), vy = s.yaw + PI, R = s.d0 - 3;
+    const T = s.def.T, gy = K.groundY(A), fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), vy = s.yaw + PI, R = s.d0 - 3, Rp = s.d0 - 7; // (drawn in as it comes up: at the top it was out of Brineveil's short arms)
     if (t < T.grip) {
       const u = smooth(t / T.grip);
       K.stand(A, s.x, s.z, s.yaw, 0.1 * u);
@@ -486,15 +510,16 @@ export function createSignatures(ctx, W, K) {
       return;
     }
     if (t < T.peak) {
-      const u = smooth((t - T.grip) / (T.peak - T.grip)), yaw = s.yaw + TAU * u;
+      const u = smooth((t - T.grip) / (T.peak - T.grip)), yaw = s.yaw + TAU * u, r = lerp(R, Rp, smooth(u * 1.3 - 0.3));
       K.stand(A, s.x, s.z, yaw, 0.1 - 0.22 * u);
-      V.setPose(s.x + Math.sin(yaw) * R, V.hc + gy + 9 * Math.sin(HALF_PI * u), s.z + Math.cos(yaw) * R, yaw + PI, -0.2 * u, 0.55 * Math.sin(PI * u));
+      V.setPose(s.x + Math.sin(yaw) * r, V.hc + gy + 9 * Math.sin(HALF_PI * u), s.z + Math.cos(yaw) * r, yaw + PI, -0.2 * u, 0.55 * Math.sin(PI * u));
       return;
     }
     if (s.beat < 1) { s.beat = 1; launchEv('suplex', V.pos.x, V.pos.y, V.pos.z, -fx, -fz, PI * R / (T.hit - T.peak)); W.slowMo(0.65, 0.22); }
     const u = clamp01((t - T.peak) / (T.hit - T.peak)), e = Math.pow(u, 1.3), th = e * PI;
     K.stand(A, s.x, s.z, s.yaw, -0.12 - 0.35 * e);
-    V.setPose(s.x + fx * R * Math.cos(th), lerp(V.hc + 9, V.lieY, e) + Math.sin(th) * 22 + gy, s.z + fz * R * Math.cos(th), vy, lerp(-0.2, 1.5 * PI, e), 0);
+    const ra = lerp(Rp, R, e) * Math.cos(th);
+    V.setPose(s.x + fx * ra, lerp(V.hc + 9, V.lieY, e) + Math.sin(th) * 22 + gy, s.z + fz * ra, vy, lerp(-0.2, 1.5 * PI, e), 0);
     if (u >= 1) {
       vAt(V, -R, V.lieY, vy, -HALF_PI, 0);
       finish('suplex', s.def.dmg, 0.76, 0.45);
@@ -584,7 +609,7 @@ export function createSignatures(ctx, W, K) {
 
   // Vesperax, SCYTHE SCISSORS: onto the shoulders, legs scissored round the head, a corkscrew backflip that spikes it head first
   function scissors(A, V, t) {
-    const T = s.def.T, gy = K.groundY(A), fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), vy = s.yaw + PI, R = s.d0;
+    const hu = headUp(V), T = s.def.T, gy = K.groundY(A), fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), vy = s.yaw + PI, R = s.d0;
     if (t < T.crouch) {
       const u = smooth(t / T.crouch);
       K.stand(A, s.x, s.z, s.yaw, 0.25 * u);
@@ -602,14 +627,14 @@ export function createSignatures(ctx, W, K) {
       // The flip twists half a turn, so it lands crouched and facing its prey
       const u = clamp01((t - T.leap) / (T.flip - T.leap)), e = Math.pow(u, 1.25), th = e * PI, w = smooth(u);
       A.setPose(s.x + fx * (R - 6) * (1 - w), A.hc + gy + 20 * (1 - w) + 10 * Math.sin(PI * u), s.z + fz * (R - 6) * (1 - w), s.yaw + PI * w, lerp(-0.4, -TAU, w), 0);
-      vAt(V, R * Math.cos(th), lerp(V.hc, V.hc + 1, e) + Math.sin(th) * 24 + gy, vy, e * PI, 0);
+      vAt(V, R * Math.cos(th), lerp(V.hc, V.hc + 1 + hu, e) + Math.sin(th) * 24 + gy, vy, e * PI, 0);
       return;
     }
     if (s.beat < 2) { s.beat = 2; jolt(V, A, s.def.dmg * 0.55, 0.16, V.pos.x, 2, V.pos.z, 0.8); }
     // Stood on its head for a beat, then over onto its back; the mantis crouched over it
     const u = clamp01((t - T.flip) / (T.topple - T.flip)), e = u * u;
     K.stand(A, s.x, s.z, s.yaw + PI, 0.32 * (1 - 0.4 * u));
-    vAt(V, lerp(-R, -R - 6, e), gy + lerp(V.hc + 1, V.lieY, e), vy, lerp(PI, 1.5 * PI, e), 0);
+    vAt(V, lerp(-R, -R - 6, e), gy + lerp(V.hc + 1 + hu, V.lieY, e), vy, lerp(PI, 1.5 * PI, e), 0);
     if (u >= 1) {
       vAt(V, -R - 6, V.lieY, vy, -HALF_PI, 0);
       hold.yaw = s.yaw + PI;
@@ -619,11 +644,11 @@ export function createSignatures(ctx, W, K) {
 
   // Vesperax, PRISM DRIVER: turned upside down, then a high corkscrew leap and down on its head
   function prismdriver(A, V, t) {
-    const T = s.def.T, gy = K.groundY(A), fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), vy = s.yaw + PI, dd = 7;
+    const hu = headUp(V), T = s.def.T, gy = K.groundY(A), fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), vy = s.yaw + PI, dd = 7;
     if (t < T.invert) {
       const u = smooth(t / T.invert);
       K.stand(A, s.x, s.z, s.yaw, 0.3 * Math.sin(PI * u));
-      vAt(V, lerp(s.d0, dd, u), gy + V.hc + 12 * Math.sin(PI * u) + 10.5 * u, vy, PI * u, 0);
+      vAt(V, lerp(s.d0, dd, u), gy + V.hc + 12 * Math.sin(PI * u) + (8.5 + hu) * u, vy, PI * u, 0);
       return;
     }
     if (t < T.jump) {
@@ -634,7 +659,7 @@ export function createSignatures(ctx, W, K) {
         bus.emit(EV.CROWD_POP);
       }
       K.stand(A, s.x, s.z, s.yaw, -0.06);
-      vAt(V, dd, gy + V.hc + 10.5 + Math.sin(t * 30) * 0.25, vy, PI, 0.04 * Math.sin(t * 11));
+      vAt(V, dd, gy + V.hc + 8.5 + hu + Math.sin(t * 30) * 0.25, vy, PI, 0.04 * Math.sin(t * 11));
       return;
     }
     if (t < T.spike) {
@@ -642,7 +667,7 @@ export function createSignatures(ctx, W, K) {
       const u = clamp01((t - T.jump) / (T.spike - T.jump)), hop = 22 * Math.sin(PI * Math.min(1, u * 1.05)), yaw = s.yaw + TAU * smooth(u);
       A.root.position.set(s.x, gy + hop, s.z);
       A.root.rotation.set(-0.1 * u, yaw, 0);
-      V.setPose(s.x + Math.sin(yaw) * dd, gy + V.hc + 10.5 + hop - 7.5 * u * u, s.z + Math.cos(yaw) * dd, yaw + PI, PI, 0);
+      V.setPose(s.x + Math.sin(yaw) * dd, gy + V.hc + 8.5 + hu + hop - 7.5 * u * u, s.z + Math.cos(yaw) * dd, yaw + PI, PI, 0);
       return;
     }
     if (s.beat < 3) {
@@ -652,7 +677,7 @@ export function createSignatures(ctx, W, K) {
     }
     const u = clamp01((t - T.spike) / (T.topple - T.spike)), e = u * u;
     K.stand(A, s.x, s.z, s.yaw, -0.1 * (1 - smooth(u)));
-    vAt(V, lerp(dd, dd + 9, e), gy + lerp(V.hc + 3, V.lieY, e), vy, lerp(PI, 1.5 * PI, e), 0);
+    vAt(V, lerp(dd, dd + 9, e), gy + lerp(V.hc + 1 + hu, V.lieY, e), vy, lerp(PI, 1.5 * PI, e), 0);
     if (u >= 1) {
       vAt(V, dd + 9, V.lieY, vy, -HALF_PI, 0);
       finish('slam', s.def.dmg * 0.35, 0.62, 0.5);
@@ -661,7 +686,7 @@ export function createSignatures(ctx, W, K) {
 
   // Thornwake, ROOTLOCK SLAM: the roots come up round it and hoist it high, then drag it down into the ground
   function rootlock(A, V, t) {
-    const T = s.def.T, gy = K.groundY(A), fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), vy = s.yaw + PI, top = liftTop(A, V, 26), at = s.d0 + 2, over = Math.min(at, A.radius + 2);
+    const T = s.def.T, gy = K.groundY(A), fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), vy = s.yaw + PI, top = liftTop(A, V, 26), at = s.d0 + 2, over = 3;
     if (t < T.grip) {
       const u = smooth(t / T.grip);
       K.stand(A, s.x, s.z, s.yaw, -0.12 * u);

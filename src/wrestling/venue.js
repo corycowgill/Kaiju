@@ -78,6 +78,14 @@ export function placeText(ctx, text) {
   for (const [re, to] of v.swaps) text = text.replace(re, to);
   return text;
 }
+// What takes an article in a sentence: a kind of building (through THE Willis Tower, but through Carnegie Hall, Union
+// Station, Columbus Circle, 210 Central Park South)
+const TAKES_THE = /\b(TOWERS?|BUILDING|HOTEL|MUSEUM|THEAT(ER|RE)|MONUMENT|BRIDGE|LIBRARY|MEMORIAL|APARTMENTS|CLUB|DOME|STADIUM|ARENA|EXCHANGE|BANK|CAPITOL|INSTITUTE|PALACE|CASTLE|LOFTS|INN|WHEEL|NEEDLE|MINT|ARCH|PAVILION|HOUSE|COURTHOUSE|ARCHIVES|AQUARIUM|PLANETARIUM|GALLERY|OPERA|HEADQUARTERS)$/;
+/** A place's name with the article a sentence gives it, or none. */
+export function theName(name) {
+  const n = String(name || '').toUpperCase();
+  return /^(\d|THE\b|ONE\b|TWO\b|THREE\b|ST\.? |SAINT\b)|^\S+'S\b/.test(n) || !TAKES_THE.test(n) ? n : 'THE ' + n;
+}
 /** The intro card's "FROM ..." line for a fighter slot without its own home. */
 export function venueHome(ctx, id, fallback) {
   const v = VENUES[_level(ctx)];

@@ -24,11 +24,25 @@ body.local-play #wr-ticker { bottom:calc(var(--safe-b) + 74px) }
 body.local-play #gameover #goRetryBtn { display:inline-block }
 body.local-play #wr-prompt { flex-wrap:wrap;white-space:normal;max-width:90vw }
 
-#menu.local-setup .deployment-options { display:grid;grid-template-columns:minmax(0,1fr);gap:6px;width:100% }
-#menu.local-setup .deployment-field:not([hidden]):not(.mn-modefield) { display:flex;flex-direction:row;align-items:center;gap:12px;min-width:0 }
-#menu.local-setup .deployment-field > span { width:120px;flex:none;font-size:11px;letter-spacing:1px }
-#menu.local-setup .deployment-field select { width:0;flex:1;min-width:0;min-height:34px;padding:6px 30px 6px 10px;font-size:15px }
-#menu.local-setup .deployment-field::after { bottom:11px }
+/* PLAYERS and PLAYER 2 side by side, the controls under them: all three in view with GO (one under the other, with a PLAY
+   ONLINE button in between, the lists for player 2's kaiju and the controls were below the fold) */
+#menu.local-setup .deployment-options { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;width:100% }
+#menu.local-setup #online-fighter-btn { display:none }
+#menu.local-setup #local-devices-label { grid-column:1 / -1 }
+#menu.local-setup .deployment-field:not([hidden]):not(.mn-modefield) { display:flex;min-width:0;gap:5px }
+#menu.local-setup .deployment-field > span { font-size:13px;letter-spacing:2px }
+#menu.local-setup .deployment-field select { min-width:0;min-height:36px;padding:6px 40px 5px 10px;font-size:17px;letter-spacing:1px;text-overflow:ellipsis }
+#menu.local-setup .deployment-field::after { bottom:12px }
+@media(max-height:900px) { #menu.local-setup .monster-card { height:clamp(46px,8vh,100px) } }
+@media(max-height:540px) and (max-width:750px) { #menu.local-setup #match-players-label>span { display:none!important } } /* (LOCAL · 2 PLAYERS says it) */
+@media(max-height:540px) {
+  #menu.local-setup .deployment-options { gap:6px 8px }
+  #menu.local-setup .deployment-field:not([hidden]):not(.mn-modefield) { flex-direction:row;align-items:center;gap:8px }
+  #menu.local-setup .deployment-field > span { font-size:11px;letter-spacing:1px }
+  #menu.local-setup .deployment-field select { min-height:34px;padding:6px 20px 5px 8px;font-size:14px;letter-spacing:.5px }
+  #menu.local-setup .deployment-field::after { bottom:13px }
+  #menu.local-setup .monster-card { height:clamp(34px,9.6vh,60px) }
+}
 #menu.local-setup #local-menu-help:not([hidden]) { display:block;font-size:11px;line-height:1.5 }
 @media(max-width:550px) { .tour-entry { gap:6px;flex-wrap:wrap } #menu .tour-entry button { flex:1;min-width:130px;font-size:11px;padding:8px } }
 

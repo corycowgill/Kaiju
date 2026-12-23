@@ -1,4 +1,13 @@
 export default `
+{name} retains the {city} Heavyweight title|{name} conserva el título de peso pesado de {city}|{name} conserve le titre poids lourds de {city}|{name}が{city}ヘビー級王座を防衛|{name}保住{city}重量级冠军
+The title changes hands after {count} defense|El título cambia de manos tras {count} defensa|Le titre change de mains après {count} défense|{count}度の防衛の末、王座が移動|卫冕{count}次后冠军易主
+The title changes hands after {count} defenses|El título cambia de manos tras {count} defensas|Le titre change de mains après {count} défenses|{count}度の防衛の末、王座が移動|卫冕{count}次后冠军易主
+{count} TITLE DEFENSE|{count} DEFENSA DEL TÍTULO|{count} DÉFENSE DU TITRE|防衛{count}回|卫冕{count}次
+{count} TITLE DEFENSES|{count} DEFENSAS DEL TÍTULO|{count} DÉFENSES DU TITRE|防衛{count}回|卫冕{count}次
+{count} OF 6 CITY BELTS|{count} DE 6 CINTURONES URBANOS|{count} CEINTURES DE VILLE SUR 6|都市ベルト {count} / 6|城市腰带 {count} / 6
+{city} HEAVYWEIGHT CHAMPION|CAMPEÓN DE PESO PESADO DE {city}|CHAMPION POIDS LOURDS DE {city}|{city}ヘビー級王者|{city}重量级冠军
+FROM THE DEPTHS OF {city}|DE LAS PROFUNDIDADES DE {city}|DES PROFONDEURS DE {city}|{city}の深みから|来自{city}深处
+FROM THE WRECKAGE OF {city}|DE LAS RUINAS DE {city}|DES RUINES DE {city}|{city}の瓦礫から|来自{city}的废墟
 {player}’s career|Carrera de {player}|Carrière de {player}|{player}の戦績|{player}的生涯
 {count} / 8 PROFILES|{count} / 8 PERFILES|{count} / 8 PROFILS|{count} / 8 プロフィール|{count} / 8 档案
 {count} / 6 BELTS|{count} / 6 CINTURONES|{count} / 6 CEINTURES|{count} / 6 ベルト|{count} / 6 腰带

@@ -8,12 +8,14 @@
 // (tools/grab_throw_test.mjs); createGrabThrow is the scene side, wired by game.js.
 import * as THREE from 'three';
 import { ballisticVelocity, FLING_GRAVITY, FLING_SPECS } from './flungWreck.js';
+import { carryArm, rightHand } from './kaijuActs.js';
 
 export const GRAB = Object.freeze({
   reach: 30,      // u x kaiju scale, from the kaiju's centre to the thing's edge
   cone: 1.2,      // rad either side of facing (anything inside `near` counts whatever the angle)
   near: 13,       // u x scale
-  lift: 0.3,      // s from the street to the hand
+  stoop: 0.16,    // s for the hand to get down to it
+  lift: 0.46,     // s from the button until it is held up
   windup: 0.16,   // s from the button to the release
   cooldown: 0.45, // s before the next grab
   speed: 84,      // u/s off the hand
@@ -89,21 +91,8 @@ export function throwVelocity(aim, target, speed = GRAB.speed, out = {}) {
 // ---- the scene side ----
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _d = new THREE.Vector3();
 const _F = new THREE.Vector3(), _R = new THREE.Vector3(), _U = new THREE.Vector3(0, 1, 0), _hand = new THREE.Vector3();
-const _q = new THREE.Quaternion(), _wq = new THREE.Quaternion(), _pq = new THREE.Quaternion();
+const _q = new THREE.Quaternion(), _e = new THREE.Euler();
 const _vel = {};
-
-/** Turn `bone` so that the line from it to `child` points along the world direction `dir`, by weight w. */
-function aimBone(bone, child, dir, w) {
-  child.updateWorldMatrix(true, false);
-  _a.setFromMatrixPosition(bone.matrixWorld); _b.setFromMatrixPosition(child.matrixWorld);
-  _b.sub(_a);
-  if (_b.lengthSq() < 1e-8) return;
-  _q.setFromUnitVectors(_b.normalize(), dir);
-  bone.getWorldQuaternion(_wq);
-  _wq.premultiply(_q);
-  if (bone.parent) { bone.parent.getWorldQuaternion(_pq); _wq.premultiply(_pq.invert()); }
-  if (w >= 1) bone.quaternion.copy(_wq); else bone.quaternion.slerp(_wq, w);
-}
 
 // A boulder: one lumpy rock geometry and material for every one ever pulled out of a heap
 let _rockGeo = null, _rockMat = null;
@@ -143,49 +132,34 @@ function makeBoulder(radius) {
  *   heap(x, z, reach)  the rubble heap within reach ({ x, z, r }) or null
  *   rubble(radius)     a hunk of the level's rubble to hold (an Object3D centred on its origin), or null
  *   assist(origin, dir)  the unit a throw along dir is helped onto, or null
- *   oneShot(names, fade, timeScale, opts)   play a kaiju clip
+ *   act(name)          the kaiju's own part: 'grab' (it stoops) | 'throw' (it hurls: the hand comes over at GRAB.windup)
  *   wake(unit)         a unit asleep off screen is woken
  *   onEvent(name, item, info)   'grab' | 'throw' | 'drop' (sound, callouts, score)
  */
 export function createGrabThrow(deps) {
   const { world, scene, flight } = deps;
   const s = createGrabState();
-  let item = null;          // { kind, root, actor, car, r, cy, from: Vector3, yaw0 }
+  let item = null;          // { kind, root, actor, car, r, cy, half: from its middle to its underside }
   let target = null;        // what a press would grab now
-  let scanT = 0, pose = 0;  // the arm's raised weight 0..1
+  let scanT = 0, pose = 0;  // how much of the arm is ours, 0..1 (the rest is the clip's)
   const cands = [];
-  const from = new THREE.Vector3();
+  const from = new THREE.Vector3(), turn = new THREE.Quaternion(), face = new THREE.Vector3(0, 1, 0);
+  let skin = 0.75;          // from the middle of the hand to the skin of the palm
 
-  function rig(k) {
-    if (k._grabRig !== undefined) return k._grabRig;
-    const arm = k.root.getObjectByName('RightArm'), fore = k.root.getObjectByName('RightForeArm'), hand = k.root.getObjectByName('RightHand');
-    return (k._grabRig = arm && fore && hand ? { arm, fore, hand } : null);
-  }
   function frame() { const y = deps.yaw(); _F.set(Math.sin(y), 0, Math.cos(y)); _R.set(-Math.cos(y), 0, Math.sin(y)); }
-  /** Raise the carrying arm by weight w (after the mixer has posed the frame) and return where the hand is. */
-  function handPoint(k, w) {
-    const g = rig(k), sc = deps.scale(), kp = k.root.position;
-    frame();
-    if (g) {
-      if (w > 0.001) {
-        // (which side this rig's "right" arm really hangs on)
-        g.arm.updateWorldMatrix(true, false);
-        _a.setFromMatrixPosition(g.arm.matrixWorld).sub(kp);
-        const side = _a.dot(_R) >= 0 ? 1 : -1;
-        _c.copy(_U).multiplyScalar(0.8).addScaledVector(_R, 0.45 * side).addScaledVector(_F, 0.42).normalize();
-        aimBone(g.arm, g.fore, _c, w);
-        _d.copy(_U).multiplyScalar(0.84).addScaledVector(_F, 0.52).addScaledVector(_R, -0.14 * side).normalize();
-        aimBone(g.fore, g.hand, _d, w);
-      }
-      g.hand.updateWorldMatrix(true, false);
-      _hand.setFromMatrixPosition(g.hand.matrixWorld);
-      // (a rig whose hand is nowhere near its body - wings, a tail arm - holds it in front instead)
-      const dx = _hand.x - kp.x, dz = _hand.z - kp.z;
-      if (dx * dx + dz * dz < (26 * sc) ** 2 && _hand.y > kp.y + 3) return _hand;
+  /** Where the palm is, the arm posed by carryArm (up 0..1: from the thing on the street to held up; w: over the clip); face = the way the palm looks. */
+  function handPoint(k, up, w, low) {
+    const sc = deps.scale(), kp = k.root.position, y = k.root.rotation.y;
+    if (k.glb && carryArm(k.glb, y, low, up, w, _hand)) {
+      const h = rightHand(k.glb);
+      face.copy(h.facing); skin = h.thick * k.root.scale.x / 18;
+      return _hand;
     }
+    // (a kaiju without the shared skeleton holds it in front)
     let headY = 22 * sc;
     if (k.head) { k.head.getWorldPosition(_a); headY = Math.max(8, _a.y - kp.y); }
-    return _hand.copy(kp).addScaledVector(_F, 9 * sc).addScaledVector(_R, 5 * sc).setY(kp.y + headY * 0.8);
+    face.copy(_U);
+    return _hand.set(kp.x + Math.sin(y) * 9 * sc - Math.cos(y) * 5 * sc, kp.y + headY * 0.8, kp.z + Math.cos(y) * 9 * sc + Math.sin(y) * 5 * sc);
   }
 
   function scan(k) {
@@ -221,12 +195,12 @@ export function createGrabThrow(deps) {
       deps.wake?.(e);
       e._held = true; e._stunT = 0;
       e._driveAction?.setEffectiveTimeScale(0);
-      return { kind: e.type, root: e.root, actor: e, r: 3.4, cy: 1.5 };
+      return { kind: e.type, root: e.root, actor: e, r: 2, cy: 0.7, half: 0.8 };
     }
     if (t.car) {
       if (t.car.dead) return null;
       t.car._held = true;
-      return { kind: 'car', root: t.car.root, car: t.car, r: 1.6, cy: 0 };
+      return { kind: 'car', root: t.car.root, car: t.car, r: 0.9, cy: 0, half: 0.5 };
     }
     if (t.piece) {
       // The piece itself: what the hand moves is a handle, and the piece (city.js) goes where the handle goes
@@ -234,29 +208,33 @@ export function createGrabThrow(deps) {
       if (!m) return null;
       scene.add(m);
       world.spawnDustBurst?.(m.position.clone().setY(0.5), 6, 5);
-      return { kind: 'boulder', root: m, r: Math.min(4.2, Math.max(2.2, t.piece.r)), cy: 0, own: true, piece: true };
+      const r = Math.min(3.6, Math.max(1.8, t.piece.r));
+      return { kind: 'boulder', root: m, r, cy: 0, half: r * 0.6, own: true, piece: true };
     }
     // A boulder out of the heap: from the side of it nearest the kaiju
-    const h = t.heap, dx = kp.x - h.x, dz = kp.z - h.z, d = Math.hypot(dx, dz) || 1, radius = 2.7 + Math.random() * 0.7;
+    const h = t.heap, dx = kp.x - h.x, dz = kp.z - h.z, d = Math.hypot(dx, dz) || 1, radius = 2.1 + Math.random() * 0.6;
     const m = deps.rubble?.(radius) || makeBoulder(radius);
     const edge = Math.min(d, h.r * 0.7);
     m.position.set(h.x + dx / d * edge, 1, h.z + dz / d * edge);
     scene.add(m);
     world.spawnDustBurst?.(m.position.clone().setY(0.5), 7, 6);
-    return { kind: 'boulder', root: m, r: radius, cy: 0, own: true };
+    return { kind: 'boulder', root: m, r: radius, cy: 0, half: radius * 0.75, own: true };
   }
 
-  function place(k, w) {
-    const hp = handPoint(k, pose), root = item.root;
-    deps.handAt?.(hp, item.r); // (first person: held up in the view, not in the body's hand behind it)
-    // (resting on the palm, a little ahead of the wrist)
-    _a.copy(hp).addScaledVector(_U, item.r * 0.5 - item.cy).addScaledVector(_F, item.r * 0.35);
-    if (w < 1) {
-      const e = 1 - (1 - w) * (1 - w);
-      root.position.lerpVectors(from, _a, e);
-      root.position.y += Math.sin(w * Math.PI) * 3;
-    } else root.position.copy(_a);
-    if (item.kind !== 'boulder') root.rotation.set(-0.35 * w, deps.yaw() + 0.5 * w, 0.2 * w);
+  /** Put what is held in the hand. on: how far it has come from where it lay (0..1). */
+  function place(k, up, on) {
+    const root = item.root, y = k.root.rotation.y;
+    // (what the hand goes down to: the top of it)
+    const low = up < 1 ? _c.set(from.x, from.y + (item.kind === 'boulder' ? 0 : item.half) + item.half + skin, from.z) : null;
+    const hp = handPoint(k, up, pose, low);
+    // (first person: held up in the view, not in the body's hand behind it; it comes up with that hand, all through the lift)
+    if (deps.handAt?.(hp, item.r) && up < 1) on = up * up * (3 - 2 * up);
+    if (on <= 0) return;
+    // lying against the palm: on it when it is held up, under it as it is taken
+    _a.copy(hp).addScaledVector(face, item.half + skin);
+    if (item.kind !== 'boulder') _a.y -= item.half;
+    if (on < 1) root.position.lerpVectors(from, _a, on); else root.position.copy(_a);
+    if (item.kind !== 'boulder') { _q.setFromEuler(_e.set(-0.12, y + 0.5, 0.08)); if (on < 1) root.quaternion.slerpQuaternions(turn, _q, on); else root.quaternion.copy(_q); }
   }
 
   function release(k) {
@@ -303,6 +281,8 @@ export function createGrabThrow(deps) {
     get held() { return item; },
     /** What a press would pick up now ({ kind }), or null. */
     get target() { return s.phase === 'empty' ? target : null; },
+    /** How far the hand has come up with it, 0..1 (for the arms of the first person). */
+    get lifted() { return s.phase === 'lift' ? Math.max(0, (s.t - GRAB.stoop) / (GRAB.lift - GRAB.stoop)) : 1; },
     get holding() { return s.phase === 'lift' || s.phase === 'hold' || s.phase === 'windup'; },
     /**
      * Once a frame, after the kaiju's mixer. input: { press, smash, active } (active false: the
@@ -321,27 +301,38 @@ export function createGrabThrow(deps) {
       if (ev === 'grab') {
         item = take(target, k);
         if (!item) { s.phase = 'empty'; target = null; }
-        else { from.copy(item.root.position); target = null; deps.onEvent?.('grab', item); }
+        else { from.copy(item.root.position); turn.copy(item.root.quaternion); target = null; deps.act?.('grab'); deps.onEvent?.('grab', item); }
       } else if (ev === 'windup') {
-        deps.oneShot?.(['punch', 'meleePunch'], 0.08, 1.7, { commit: 0.4, restart: true });
+        deps.act?.('throw');
       } else if (ev === 'throw') {
-        if (item) { place(k, 1); release(k); }
+        if (item) { place(k, 1, 1); release(k); }
       } else if (ev === 'drop') {
         if (item) { const it = item; item = null; if (it.actor && !it.actor.dead && it.root.parent) finish(it); else if (it.own && it.root.parent) it.root.parent.remove(it.root); deps.onEvent?.('drop', it); }
       }
-      // The arm: up while something is in the hand, down again as it leaves
-      const want = s.phase === 'lift' || s.phase === 'hold' ? 1 : 0;
-      pose += (want - pose) * (1 - Math.exp(-dt * (want ? 11 : 16)));
-      if (item) place(k, s.phase === 'lift' ? Math.min(1, s.t / GRAB.lift) : 1);
-      else if (pose > 0.02) handPoint(k, pose);
+      // The arm is ours while something is in the hand; the throw is the clip's
+      const lift = s.phase === 'lift';
+      if (lift) pose = Math.max(pose, Math.min(1, s.t / (GRAB.stoop * 0.8)));
+      else pose += ((s.phase === 'hold' ? 1 : 0) - pose) * (1 - Math.exp(-dt * (s.phase === 'windup' ? 30 : 16)));
+      if (item) {
+        // (it stays where it lies until the hand has it, then it comes up with the hand)
+        const u = lift ? Math.max(0, (s.t - GRAB.stoop) / (GRAB.lift - GRAB.stoop)) : 1;
+        place(k, u, lift ? Math.min(1, u / 0.3) : 1);
+      } else if (pose > 0.02) handPoint(k, 1, pose, null);
       else pose = 0;
     },
     /** SMASH is pressed: true when the hand is full (the press throws; no punch). */
     busy() { return api.holding; },
-    /** A restart or a change of mode: the hand is empty (the scene is being torn down by the game). */
-    reset() {
+    /** The run is over: the arm that held something up comes down into the clip's own (once a frame, after the mixer). */
+    lower(dt) {
+      const k = deps.kaiju();
+      if (item || !k || !(pose > 0.02)) return;
+      pose *= Math.exp(-dt * 9);
+      handPoint(k, 1, pose, null);
+    },
+    /** A restart or a change of mode: the hand is empty (the scene is being torn down by the game). arm: the arm stays up, for lower(). */
+    reset(arm = false) {
       if (item) { if (item.car) item.car._held = false; if (item.actor) item.actor._held = false; if (item.own && item.root.parent) item.root.parent.remove(item.root); }
-      item = null; target = null; s.phase = 'empty'; s.t = 0; s.queued = false; pose = 0; scanT = 0;
+      item = null; target = null; s.phase = 'empty'; s.t = 0; s.queued = false; if (!arm) pose = 0; scanT = 0;
     },
     specs: FLING_SPECS,
   };
