@@ -91,7 +91,11 @@ export function createKaijuCam(deps) {
   function frame(dt) {
     if (phase !== 'rec' && phase !== 'outro') return;
     clock += Math.max(0, dt || 0);
-    deps.extraArrays?.(tape);
+    // (while the game is hard at work the samples come 12 a second, not 20: each costs some milliseconds, and the film is
+    // blended from one to the next anyway)
+    const now = performance.now(), ms = Math.min(100, now - lastNow); lastNow = now;
+    if (ms > 0) { frameMs += (ms - frameMs) * 0.05; busy = frameMs > (busy ? 18.5 : 21); tape.pace = busy ? 1.6 : 1; }
+    if (tape.wants(clock)) deps.extraArrays?.(tape);
     // (the browser's memory runs short: the tape gives half of itself back, the oldest half, and
     // goes on. Once in half a minute: what is let go shows in the browser's count only after it has
     // tidied up, and halving again and again meanwhile left no replay at all)
@@ -116,6 +120,7 @@ export function createKaijuCam(deps) {
     phase = 'outro'; outroT = 0;
   }
   const fullBudget = tape.budget;
+  let frameMs = 16.7, lastNow = 0, busy = false;
   let memCheck = 0, cutAt = -1e9; // (cutAt: when the tape last gave half of itself back)
   function memoryTight() {
     const m = typeof performance !== 'undefined' && performance.memory;

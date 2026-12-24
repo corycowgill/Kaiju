@@ -494,7 +494,7 @@ function _instanceStaticClones(scene, tile = BATCH_TILE, lodDist = LOD1_DIST, sm
       im.receiveShadow = b.recv;
       im.computeBoundingSphere();
       im.matrixAutoUpdate = false;
-      scene.add(im);
+      scene.add(im); _watchBatch(im);
       return im;
     });
     // Same tile, same instances: exactly one of the pair is visible, so the
@@ -512,7 +512,7 @@ function _instanceStaticClones(scene, tile = BATCH_TILE, lodDist = LOD1_DIST, sm
         far2.boundingSphere = ims[0].boundingSphere;
         far2.castShadow = false; far2.receiveShadow = b.recv;
         far2.matrixAutoUpdate = false; far2.visible = false;
-        scene.add(far2);
+        scene.add(far2); _watchBatch(far2);
       }
     }
     { const all = far2 ? [...ims, far2] : ims; b.owners.forEach((p, i) => p.parts.push({ ims: all, i })); }
@@ -681,6 +681,25 @@ function _onCamera(scene, fn) {
   }
   scene.userData.camHooks.push(fn);
 }
+
+// A building that falls leaves its batch as a matrix shrunk to nothing, and a batch of nothing but those was still set up
+// and drawn like any other: a city in ruins cost as many draws as one that stands (New York: 870 a frame). Such a batch
+// is taken off the camera's layer. Looked at again whenever its matrices are written: a restart, a replay wound back.
+const _batches = []; // { im, v: the version last looked at, mask }
+function _watchBatch(im) { _batches.push({ im, v: -1, mask: im.layers.mask }); }
+function _skipEmpty() {
+  for (let k = 0; k < _batches.length; k++) {
+    const b = _batches[k], a = b.im.instanceMatrix;
+    if (a.version === b.v) continue;
+    b.v = a.version;
+    const m = a.array, n = b.im.count * 16;
+    let any = false;
+    for (let i = 0; i < n; i += 16) if (Math.abs(m[i]) + Math.abs(m[i + 1]) + Math.abs(m[i + 2]) > 0.001) { any = true; break; }
+    b.im.layers.mask = any ? b.mask : 0;
+  }
+}
+/** (QA) batches watched, and those with nothing left in them */
+export const batchStats = () => [_batches.length, _batches.filter((b) => !b.im.layers.mask).length];
 
 /** Flips each tile pair between LOD0 and LOD1 by the main camera's distance
  *  (before the frame's draw calls). far: null for a tile without a LOD1
@@ -3724,6 +3743,7 @@ function _stBuckets(st) {
 // The spares of every pool, oldest first: past _ST_SPARES the oldest is let go. (A run through a city of
 // hundreds of models kept every piece it ever drew: some twenty geometries a second, never fewer.)
 const _stLetGo = [];
+let _stLetGoMax = 4000;
 function _stSubGive(sub) {
   // (its index and its vertex array only: the vertices are the building model's own, and dispose() would free those)
   const old = sub, own = old.geo.attributes;
@@ -3731,7 +3751,9 @@ function _stSubGive(sub) {
   // (nor held on to: every one ever let go stayed in the list of copies, index and all, until the next city. A replay
   // may still show it, and put it on the card again: _resetStructs)
   _vaoCopies.delete(old.geo); _stLetGo.push(new WeakRef(old.geo));
-  if (_stLetGo.length > 4000) { const live = _stLetGo.filter((w) => w.deref()); _stLetGo.length = 0; for (const w of live) _stLetGo.push(w); }
+  // (the next tidying at twice what is left: with more than 4000 still held for the replay, every piece let go went through
+  // the whole list again, 7 ms of the slowest frames late in a run)
+  if (_stLetGo.length > _stLetGoMax) { const live = _stLetGo.filter((w) => w.deref()); _stLetGo.length = 0; for (const w of live) _stLetGo.push(w); _stLetGoMax = Math.max(4000, live.length * 2); }
 }
 /** A geometry on the vertices of src with room for n indices; from pool, or new. */
 function _stSubTake(src, n) {
@@ -5739,7 +5761,7 @@ function _rubbleSet(pool, tint) {
   if (!set) {
     const c = tint == null ? null : new THREE.Color(tint);   // (as _tintedDebris)
     const k = c ? [c.r / DEBRIS_MARBLE.r, c.g / DEBRIS_MARBLE.g, c.b / DEBRIS_MARBLE.b] : [1, 1, 1];
-    pool.sets.set(tint, set = { k, next: 0, count: 0, room: 0, at: null, all: pool.parts.map(() => null) });
+    pool.sets.set(tint, set = { k, next: 0, count: 0, room: 0, on: false, at: null, all: pool.parts.map(() => null) });
   }
   if (set.next >= set.room) {
     const room = Math.min(RUBBLE_CAP, Math.max(16, set.room * 2)), grow = (old, w) => { const a = new Float32Array(room * w); if (old) a.set(old); return a; };
@@ -5779,6 +5801,7 @@ function _placeRubbleInstanced(scene, targetSize, tint, x, y, z, rx, ry, rz) {
   const pool = _rubblePool(tpl, scene), set = _rubbleSet(pool, tpl.set === 'default' ? null : tint ?? null);
   _rubM.compose(_rubP.set(x, y - _layPiece(tpl, rx, ry, rz) * sc, z), _rubQ, _rubS.setScalar(sc));
   const idx = set.next;
+  if (!set.on) { set.on = true; _rubTouched.push(set); }
   set.next = (set.next + 1) % RUBBLE_CAP;
   set.count = Math.min(RUBBLE_CAP, Math.max(set.count, idx + 1));
   pool.parts.forEach((pt, i) => _rubW.multiplyMatrices(_rubM, pt.local).toArray(set.all[i], idx * 16));
@@ -5806,27 +5829,35 @@ function _growRubble(pool, n) {
  *  on the whole debris template's sphere). Call once per frame before
  *  rendering; skips the work while neither the camera nor the rubble moved.
  *  all: every piece, in view or not. */
-const _rubFr = new THREE.Frustum();
+const _rubFr = new THREE.Frustum(), _rubPl = new Float64Array(24);
 const _rubPM = new THREE.Matrix4();
-const _rubLastPM = new THREE.Matrix4();
-/** Kaiju Cam: every rubble set (the arrays the culled pools are drawn from) */
-export function rubbleTapeSets(fn) { for (const pool of _rubblePools.values()) for (const set of pool.sets.values()) fn(set); }
+const _rubView = new Float64Array(11); // where the view stood at the last packing: place, back, up, lens
+/** Kaiju Cam: the rubble sets (the arrays the culled pools are drawn from) that had a piece laid since this was last asked.
+ *  (There is one for every colour of wall: ten thousand arrays late in a run, and all of them were gone through every sample) */
+export function rubbleTouched(fn) { for (const set of _rubTouched) { set.on = false; fn(set); } _rubTouched.length = 0; }
+const _rubTouched = [];
 /** Kaiju Cam: the sets were set to another moment, draw them again */
 export function markRubbleDirty() { for (const pool of _rubblePools.values()) pool.dirty = true; }
 export function cullRubble(camera, all = false) {
   if (!_rubblePools.size) return;
   camera.updateMatrixWorld();
-  _rubPM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
-  const camMoved = !_rubPM.equals(_rubLastPM);
-  _rubLastPM.copy(_rubPM);
-  if (camMoved) _rubFr.setFromProjectionMatrix(_rubPM);
+  // (packed again when the view has moved by more than the slack its edges are given, not every frame: following the kaiju
+  // the camera never stands still, and each packing goes to the card whole)
+  const e = camera.matrixWorld.elements, P = camera.projectionMatrix.elements, V = _rubView;
+  const camMoved = (e[12] - V[0]) ** 2 + (e[13] - V[1]) ** 2 + (e[14] - V[2]) ** 2 > 6.25 || e[8] * V[3] + e[9] * V[4] + e[10] * V[5] < 0.99988 || e[4] * V[6] + e[5] * V[7] + e[6] * V[8] < 0.99988 || P[0] !== V[9] || P[5] !== V[10];
+  if (camMoved) { V[0] = e[12]; V[1] = e[13]; V[2] = e[14]; V[3] = e[8]; V[4] = e[9]; V[5] = e[10]; V[6] = e[4]; V[7] = e[5]; V[8] = e[6]; V[9] = P[0]; V[10] = P[5]; _rubPM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); }
+  if (camMoved) { _rubFr.setFromProjectionMatrix(_rubPM); _rubFr.planes.forEach((p, i) => { _rubPl[i * 4] = p.normal.x; _rubPl[i * 4 + 1] = p.normal.y; _rubPl[i * 4 + 2] = p.normal.z; _rubPl[i * 4 + 3] = p.constant + 10; }); }
   for (const pool of _rubblePools.values()) {
     if (!camMoved && !pool.dirty && !all) continue;
     pool.dirty = false;
     let n = 0;
-    for (const set of pool.sets.values()) for (let i = 0; i < set.count; i++) {
-      _rubSph.center.fromArray(set.at, i * 4); _rubSph.radius = set.at[i * 4 + 3];
-      if (!all && !_rubFr.intersectsSphere(_rubSph)) continue;
+    for (const set of pool.sets.values()) for (let i = 0, at = set.at; i < set.count; i++) {
+      // (thousands of pieces a frame: the six planes as plain numbers. Through a Sphere and a Frustum it was 2 ms of a frame)
+      if (!all) {
+        const a = i * 4, x = at[a], y = at[a + 1], z = at[a + 2], r = -at[a + 3];
+        if (_rubPl[0] * x + _rubPl[1] * y + _rubPl[2] * z + _rubPl[3] < r || _rubPl[4] * x + _rubPl[5] * y + _rubPl[6] * z + _rubPl[7] < r || _rubPl[8] * x + _rubPl[9] * y + _rubPl[10] * z + _rubPl[11] < r
+          || _rubPl[12] * x + _rubPl[13] * y + _rubPl[14] * z + _rubPl[15] < r || _rubPl[16] * x + _rubPl[17] * y + _rubPl[18] * z + _rubPl[19] < r || _rubPl[20] * x + _rubPl[21] * y + _rubPl[22] * z + _rubPl[23] < r) continue;
+      }
       if (n >= pool.cap) _growRubble(pool, n + 1);
       for (let p = 0; p < pool.parts.length; p++) {
         const { im } = pool.parts[p], from = set.all[p], to = im.instanceMatrix.array;
@@ -6290,7 +6321,7 @@ function _buildGLBBuildingInstances(scene) {
       im.receiveShadow = b.recv;
       im.computeBoundingSphere();
       im.matrixAutoUpdate = false;
-      scene.add(im);
+      scene.add(im); _watchBatch(im);
       return im;
     });
     if (ims.length === 2) {
@@ -6459,6 +6490,7 @@ export function buildCity(scene, world, opts = {}) {
   if (scene.userData.camHooks) scene.userData.camHooks.length = 0;
   _glbBuckets.clear();
   _releaseVAOCopies();
+  _batches.length = 0; _onCamera(scene, _skipEmpty);
   resetFallingProps(world); world.fellProps = fellProps; // (trees, lamps, parked cars: propFall.js)
   _windowQueue = [];
   _pedCfg = null;

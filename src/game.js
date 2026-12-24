@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.30.26', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.30.27', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -18,7 +18,7 @@ import { MONSTERS, buildKaiju, renderMonsterPreviews } from './monsters.js';
 import { loadKaijuModel } from './kaijuLoader.js';
 import { KaijuDuelRival, duelHealth, findDuelSpawns } from './kaijuDuel.js';
 import { KaijuWrestling } from './kaijuWrestling.js';
-import { stInnerView, Building, buildCity, spawnCars, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, releaseLevels, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, forEachPieceNear, rubbleTapeSets, markRubbleDirty } from './city.js';
+import { stInnerView, Building, buildCity, spawnCars, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, releaseLevels, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, forEachPieceNear, rubbleTouched, markRubbleDirty } from './city.js';
 import { createKaijuCam } from './kaijuCam/kaijuCam.js';
 import { createFpArms } from './firstPerson.js';
 import { Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought, BOSS_GLOW_COLOR, loadEnemyTemplates, cullMilitary, wakeUnit } from './enemies.js';
@@ -9417,10 +9417,10 @@ const _kcMovers = {
   civList() { this._v.length = 0; for (const p of this.civs.values()) this._v.push(p); return this._v; },
   debrisList() { this._d.length = 0; for (const d of this.debris) this._d.push(d); return this._d; },
 };
-let _kcTaped = new WeakSet(); // (what this run's tape has a channel for: the rubble's sets outlive a run)
+let _kcRubble = new WeakMap(), _kcTaped = new WeakSet(); // (what this run's tape has a channel for: the rubble's sets outlive a run)
 let _kcBoxes = [];            // every building as it stood at the start: { x, z, hw, hd, h, b }
 let _kcCam = false; // (Kaiju Cam framed last frame)
-function _kcForget() { _kcMovers.cars.clear(); _kcMovers.civs.clear(); _kcMovers.debris.clear(); _kcMovers.units.clear(); _kcTaped = new WeakSet(); _kcBoxes = []; _kcTrees = null; }
+function _kcForget() { _kcMovers.cars.clear(); _kcMovers.civs.clear(); _kcMovers.debris.clear(); _kcMovers.units.clear(); _kcRubble = new WeakMap(); _kcTaped = new WeakSet(); _kcBoxes = []; _kcTrees = null; }
 // (SETTINGS · Kaiju Cam; ?kcam=0 in the address turns it off for a session)
 const _KC_OFF = /[?&]kcam=0\b/.test(location.search);
 function _kcEligible() {
@@ -9518,12 +9518,11 @@ const kcam = createKaijuCam({
     for (const d of world.debris) _kcMovers.debris.add(d);
     for (const e of world.enemies) _kcMovers.units.add(e);
     // the rubble pools are drawn from their sets (city.js cullRubble): tape the sets
-    rubbleTapeSets((set) => {
-      if (_kcTaped.has(set)) return;
-      _kcTaped.add(set);
-      tape.array({ set, k: 'at' }, () => set.at);
-      for (let p = 0; p < set.all.length; p++) tape.array({ set, p }, () => set.all[p]);
-      tape.channel(3, (o) => { o[0] = set.count; o[1] = set.next; o[2] = set.room; }, (v) => { set.count = v[0]; set.next = v[1]; set.room = v[2]; });
+    rubbleTouched((set) => {
+      let G = _kcRubble.get(set);
+      // (a set begins a run empty: its first piece was there from the start of the film)
+      if (!G) _kcRubble.set(set, G = tape.group([() => set.at, ...set.all.map((_, p) => () => set.all[p])], 3, (o) => { o[0] = set.count; o[1] = set.next; o[2] = set.room; }, (v) => { set.count = v[0]; set.next = v[1]; set.room = v[2]; }, [0, 0, set.room]));
+      tape.touch(G);
     });
     // the sky's clock, the water's ripples and wake, the festival crowd
     tape.uniforms(skyMat.uniforms);
