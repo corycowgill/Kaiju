@@ -138,7 +138,7 @@ function spines(s, root) {
     const k = i % N, two = i >= N, o = k * 3; if (H[k] < 0.05) return;
     const dx = E[o] - F[o], dy = E[o + 1] - F[o + 1], dz = E[o + 2] - F[o + 2], L = Math.hypot(dx, dy, dz) || 1, lick = 0.85 + 0.15 * Math.sin(T * 31 + i * 1.7);
     const h = (two ? rs(i, 3, 5) : Math.max(4.5, L * 1.3)) * H[k] * lick * (1 + 0.55 * pulse) * (big ? 1.2 : 1);
-    along(k, two ? 0.05 : 0.3, _v); hurl(p, g, _v.x, _v.y, _v.z, dx, dy + L * (two ? 0.9 : 0.35), dz, h * (two ? 0.8 : 0.5), h);
+    along(k, two ? 0.05 : 0.3, _v); hurl(p, _v.x, _v.y, _v.z, dx, dy + L * (two ? 0.9 : 0.35), dz, h * (two ? 0.8 : 0.5), h);
     p.f = (T * 40 + i * 11) % 63; p.o = Math.min(1, H[k] * 1.6);
   }));
   for (let i = 0; i < wreath.n; i++) if (i % 4 === 1) wreath.tint(i, C.deep); else if (i % 4 === 3) wreath.tint(i, C.acid);
@@ -216,7 +216,7 @@ function breath(s) {
     const head = L * cl(T / tr), front = i < 7, run = rs(i, 0, 1) + T * V * rs(i + 1, 0.8, 1.2) / L, u = front ? (head - 6 - i * 3) / L : run % 1, z = u * L;
     if (z < 0 || z > head || (front && T > tr + 0.12) || run - u > (burn + 0.1) * V / L) return;
     const a = i * 2.399 + T * 5, r = (0.3 + 2.3 * u) * rs(i + 2, 0.2, 1) * W, h = (front ? rs(i + 3, 11, 17) : (6 + 11 * Math.pow(u, 0.6)) * rs(i + 3, 0.7, 1.25)) * (0.5 + 0.5 * W), out = rs(i + 5, 0.05, 0.34);
-    hurl(p, g, Math.sin(a) * r, Math.cos(a) * r, z, Math.sin(a) * out, Math.cos(a) * out, L / Math.max(1, s.dist), h * rs(i + 4, 0.42, 0.62), h);
+    hurl(p, Math.sin(a) * r, Math.cos(a) * r, z, Math.sin(a) * out, Math.cos(a) * out, L / Math.max(1, s.dist), h * rs(i + 4, 0.42, 0.62), h);
     p.f = (T * 46 + i * 9) % 63; p.o = (first ? 0.45 : 0.95) * cl(u * 12) * cl((burn + OUT * 0.7 - T) / 0.2);
   });
   for (let i = 0; i < stream.n; i++) if (i % 3 === 1) stream.tint(i, C.deep); else if (i % 3 === 2 && i % 2) stream.tint(i, C.acid);
@@ -233,7 +233,7 @@ function breath(s) {
   if (!first) {
     const jaws = cloud(fx, g, 12, flare(C.body), (i, T, p) => {
       const n = Math.floor(T * 13 + i * 0.37), a = i * 2.399 + n * 1.9, k = (T * 13 + i * 0.37) % 1, h = rs(i + 1, 5, 9) * (0.55 + 0.6 * k) * (0.4 + 0.6 * W);
-      hurl(p, g, Math.sin(a) * 0.9 * W, Math.cos(a) * 0.9 * W, 1.8 - 2 * k, Math.sin(a), Math.cos(a) + 0.25, 0.35 - 1.3 * k, h * 0.6, h); p.f = (T * 42 + i * 9) % 63;
+      hurl(p, Math.sin(a) * 0.9 * W, Math.cos(a) * 0.9 * W, 1.8 - 2 * k, Math.sin(a), Math.cos(a) + 0.25, 0.35 - 1.3 * k, h * 0.6, h); p.f = (T * 42 + i * 9) % 63;
       p.o = Math.sin(Math.min(1, k * 1.15 + 0.1) * Math.PI) * cl(T * 20) * cl((burn + OUT * 0.6 - T) / 0.15);
     });
     for (let i = 0; i < jaws.n; i++) if (i % 2) jaws.tint(i, i % 4 === 1 ? C.deep : C.acid);

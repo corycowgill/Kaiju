@@ -98,6 +98,32 @@ test('walking and running down a street of towers: always in sight, no jerks, no
   }
 });
 
+test('leaning out while a beam burns: only where the houses leave room, and never a cut, a raised or a swung boom for it', () => {
+  // (the rig's boom, leaned out by f: 11 u further to the side and 7 u up, as game.js does it)
+  const leaned = (yaw, f) => { const t = (-2 + 7 * f) / 40, d = 40 / Math.sqrt(1 + t * t); return { ...arm(yaw), back: d, up: t * d, side: 12 + 11 * f, body: 8.1 }; };
+  const p = pivot(0, 0); let full = 0, none = 0;
+  // (a house to the right behind it, nearer and nearer: facing +z the right shoulder is at -x)
+  for (let edge = -60; edge <= -13; edge += 1) {
+    const list = [box(edge - 20, -20, 40, 60, 90)], grid = gridOf(list), r = rig(list);
+    for (let i = 0; i < 40; i++) r.step(p, leaned(0, 0));
+    if (r.cam.state.raiseTo > 0 || r.cam.state.sideTo < 0 || r.cam.state.dist < 41) continue; // (no room for the plain boom either)
+    let k = 0, near = 1e9, top = 0;
+    for (let i = 0; i < 200; i++) {
+      let room = 0; if (i < 90) for (let f = 0.25; f <= 1; f += 0.25) { if (!r.cam.room(grid, p, leaned(0, f))) break; room = f; }
+      k += (room - k) * (1 - Math.exp(-DT / (i < 90 ? 0.11 : 0.5))); top = Math.max(top, k);
+      const at = r.step(p, leaned(0, k)); near = Math.min(near, Math.hypot(at.x - p.x, at.y - p.y, at.z - p.z));
+      assert.equal(r.cam.raised, 0, `raised with a house at ${edge}`); assert.equal(r.cam.state.sideTo, 1, `swung over with a house at ${edge}`);
+    }
+    assert.ok(near > 39, `cut to ${near} with a house at ${edge}`);
+    if (top > 0.95) full++; else if (top < 0.05) none++;
+  }
+  assert.ok(full > 10 && none > 0, `all the way out at ${full} places, not at all at ${none}`);
+  // up over the roofs already: it stays there
+  const back = rig([box(0, -28, 60, 30, 120)]), g = gridOf([box(0, -28, 60, 30, 120)]);
+  for (let i = 0; i < 90; i++) back.step(p, leaned(0, 0));
+  assert.ok(back.cam.raised > 0); assert.equal(back.cam.room(g, p, leaned(0, 0.25)), false);
+});
+
 test('bridges, fences and low kiosks do not move it; what has fallen is not there', () => {
   const r = rig([box(0, -20, 80, 8, 60, { isBridge: true }), box(0, -14, 60, 2, 9, { isFence: true }), box(5, -22, 6, 6, 2.5), box(0, -30, 60, 20, 90, { destroyed: true })]);
   for (let i = 0; i < 10; i++) r.step(pivot(0, 0), arm(0));

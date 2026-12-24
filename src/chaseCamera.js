@@ -127,6 +127,18 @@ export function createChaseCamera() {
       out.x = p.x + D.x * d; out.y = p.y + D.y * d; out.z = p.z + D.z * d;
       return S;
     },
+    /** Is there room for the boom o (as solve() takes it) as it stands: no wall in it or about to be, and the lens not up over the
+     *  roofs already? (Asked before the rig leans out: solve() would cut, raise or swing a boom that has none.) */
+    room(grid, p, o) {
+      if (S.on && (S.raiseTo > 0 || S.raise > 0.02)) return false;
+      B.sin = o.sin; B.cos = o.cos; B.back = o.back; B.up = o.up; B.side = o.side; B.len = Math.hypot(o.back, o.up, o.side);
+      gather(grid, p.x, p.z, B.len + 14, o.body);
+      if (!count) return true;
+      const len = boom(0, S.on ? S.sideTo : 1), vx = o.vx || 0, vz = o.vz || 0;
+      if (clear(p.x, p.y, p.z, D.x, D.y, D.z, len, SOFT) < len - 0.01) return false;
+      if (vx || vz) for (let i = 0; i < AHEAD.length; i++) if (clear(p.x + vx * AHEAD[i], p.y, p.z + vz * AHEAD[i], D.x, D.y, D.z, len, SOFT) + 2 + 5 * i < len * 0.82) return false;
+      return true;
+    },
     /**
      * The camera on its way there (it follows with a lag): never in a wall, never with one between it and the kaiju. c (moved) is
      * brought in along its line of sight, so the picture keeps its direction and only the wall is gone from it. Nearer than keep

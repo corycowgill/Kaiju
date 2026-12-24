@@ -271,7 +271,7 @@ function fxMaterial() {
 }
 
 /** A layer of cards in the scene: a Mesh only so that three places, culls and sorts it. What is
- *  drawn is `fx`: for puffs { kind, n, d, t, sheet, weight } (d: x y z w h rotation opacity frame
+ *  drawn is `fx`: for puffs { kind, n, d, t, sheet, weight } (d: x y z w h rotation (or laid()) opacity frame
  *  per card, in the mesh's space, or for a spark x y z size vx vy opacity vz; t: its tint), for a sprite { kind, frame, rot, r, g, b,
  *  opacity, glow, sheet } (at the mesh's position, the size of its scale). */
 export class FxMesh extends THREE.Mesh {
@@ -363,6 +363,44 @@ function makeRuns(gl) {
   return P;
 }
 
+// ---- Cards that lie along something: sheets of thrown water, tongues of flame. Such a card keeps, in the place of its turn, the way it
+// runs from its foot to its top (in its layer's space) and how it is seen from the end, as one whole number under -1000: the turn itself
+// is worked out here, as it is drawn, for the lens there is then. (Worked out where the card was placed, it was right for the game's
+// own camera only: in a replay seen from the side the melt lay across its own stream.)
+const LAY_N = 1600, LAY_0 = 1024; // (five times LAY_N squared still fits a 32-bit float to the last digit)
+/** How such a card is seen as it turns its end to the lens: HURL grows short and thin and goes; HURL_FADE goes sooner; ACROSS lies along
+ *  it with its width, every card a little askew; JET and BLAZE only grow short (to a third; to six tenths). */
+export const LAY = { HURL: 0, HURL_FADE: 1, ACROSS: 2, JET: 3, BLAZE: 4 };
+/** The turn of a card that runs along (dx, dy, dz): hand it on as its rotation. */
+export function laid(dx, dy, dz, how = LAY.HURL) {
+  const l = Math.abs(dx) + Math.abs(dy) + Math.abs(dz) || 1;
+  let u = dx / l, v = dz / l;
+  if (dy < 0) { const w = u; u = (1 - Math.abs(v)) * (u < 0 ? -1 : 1); v = (1 - Math.abs(w)) * (v < 0 ? -1 : 1); }
+  return -(LAY_0 + Math.round((u + 1) * .5 * (LAY_N - 1)) + LAY_N * (Math.round((v + 1) * .5 * (LAY_N - 1)) + LAY_N * how));
+}
+const _lay = { r: 0, w: 1, h: 1, o: 1 };
+const ramp01 = (x) => { const k = x < 0 ? 0 : x > 1 ? 1 : x; return k * k * (3 - 2 * k); };
+/** _lay (handed back) = its turn, and what is left of its width, height and opacity, for the card at (x, y, z) (world), the i-th of a layer whose matrix is m. */
+export function layOut(code, m, x, y, z, i = 0) {
+  let c = -code - LAY_0; const a = c % LAY_N; c = (c - a) / LAY_N; const b = c % LAY_N, how = (c - b) / LAY_N;
+  let u = a * 2 / (LAY_N - 1) - 1, v = b * 2 / (LAY_N - 1) - 1; const up = 1 - Math.abs(u) - Math.abs(v);
+  if (up < 0) { const w = u; u = (1 - Math.abs(v)) * (u < 0 ? -1 : 1); v = (1 - Math.abs(w)) * (v < 0 ? -1 : 1); }
+  const ex = m[0] * u + m[4] * up + m[8] * v, ey = m[1] * u + m[5] * up + m[9] * v, ez = m[2] * u + m[6] * up + m[10] * v;
+  const fx = x - fxEye.x, fy = y - fxEye.y, fz = z - fxEye.z, l = Math.hypot(fx, fy, fz) || 1, h = Math.hypot(fx, fz);
+  let r = 0, k = 1;
+  if (h > 1e-3) {
+    const rx = -fz / h, rz = fx / h, vy = fy / l, ax = ex * rx + ez * rz, ay = -rz * vy * ex + (h / l) * ey + rx * vy * ez;
+    r = Math.atan2(-ax, ay); k = Math.min(1, Math.hypot(ax, ay) / (Math.hypot(ex, ey, ez) || 1));
+  }
+  _lay.r = r; _lay.w = _lay.h = _lay.o = 1;
+  if (how === LAY.ACROSS) { _lay.r = r + Math.PI / 2 + .35 * Math.sin(i * 1.7); _lay.w = .36 + .64 * k; return _lay; }
+  if (how === LAY.JET) { _lay.h = Math.max(.34, k); return _lay; }
+  if (how === LAY.BLAZE) { _lay.h = Math.max(.6, k); return _lay; }
+  // (one that flies at the lens is seen end on, a dab with a blunt foot: so it goes)
+  _lay.w = .5 + .5 * k; _lay.h = Math.max(.34, k); _lay.o = ramp01((k - .1) / .22) * (how === LAY.HURL_FADE ? ramp01((k - .28) / .3) : 1);
+  return _lay;
+}
+
 /** Append a layer's cards to the run being gathered, in world space. */
 function gather(mesh) {
   const f = mesh.fx;
@@ -399,14 +437,16 @@ function gather(mesh) {
     return;
   }
   for (let i = 0, k = 0, j = 0; i < f.n; i++, k += 8, j += 3) {
-    const op = d[k + 6], w = d[k + 3], h = d[k + 4], size = w > h ? w : h;
-    if (!(op >= .004) || !(size > 0)) continue; // (the shader discards every pixel of it)
+    let op = d[k + 6], w = d[k + 3], h = d[k + 4], r = d[k + 5];
+    if (!(op >= .004) || !(w > 0 || h > 0)) continue; // (the shader discards every pixel of it)
     const x = d[k], y = d[k + 1], z = d[k + 2];
     B[o] = m0 * x + m4 * y + m8 * z + m12;
     B[o + 1] = m1 * x + m5 * y + m9 * z + m13;
     B[o + 2] = m2 * x + m6 * y + m10 * z + m14;
+    if (r < -1000) { layOut(r, m, B[o], B[o + 1], B[o + 2], i); r = _lay.r; w *= _lay.w; h *= _lay.h; op *= _lay.o; if (!(op >= .004)) continue; }
+    const size = w > h ? w : h;
     B[o + 3] = d[k + 7];
-    B[o + 4] = w * scale; B[o + 5] = h * scale; B[o + 6] = d[k + 5]; B[o + 7] = op;
+    B[o + 4] = w * scale; B[o + 5] = h * scale; B[o + 6] = r; B[o + 7] = op;
     B[o + 8] = t[j]; B[o + 9] = t[j + 1]; B[o + 10] = t[j + 2]; B[o + 11] = i * 2.31;
     B[o + 12] = size; B[o + 13] = kind; B[o + 14] = sheet; B[o + 15] = weight;
     o += STRIDE;

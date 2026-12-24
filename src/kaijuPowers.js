@@ -11,7 +11,7 @@ import * as THREE from 'three';
 import vfx, { flipTexture, placeScorch, acquirePooledLight, loadSheets } from './vfx.js';
 import { puffs, trail, randStable as rs, releasePowerPart, takePowerPart, fxStep, frontTime } from './powerVfx.js';
 import { matterShape } from './powerMatter.js';
-import { fxStar, fxEye } from './fxBatch.js';
+import { fxStar, fxEye, laid, LAY } from './fxBatch.js';
 import { lookData } from './look.js';
 import { QUALITY_PROFILE, isMobile } from './quality.js';
 
@@ -88,9 +88,9 @@ function cloud(fx, parent, n, opts, fn) {
   const p = puffs(parent, count(n), flipTexture, opts);
   fx.layers.push((T) => {
     for (let i = 0; i < p.n; i++) {
-      P.x = P.y = P.z = 0; P.w = P.h = 1; P.r = i * 2.399; P.o = 0; P.f = 0; P.k = 1; // (k: how well it faces the lens, hurl())
+      P.x = P.y = P.z = 0; P.w = P.h = 1; P.r = i * 2.399; P.o = 0; P.f = 0;
       fn(i, T, P, p.n);
-      p.set(i, P.x, P.y, P.z, P.w, P.h, P.r, P.o * P.k, P.f);
+      p.set(i, P.x, P.y, P.z, P.w, P.h, P.r, P.o, P.f);
     }
     p.flush();
   });
@@ -133,8 +133,9 @@ _STAND_IN.colorSpace = THREE.SRGBColorSpace; _STAND_IN.needsUpdate = _STAND_IN_N
 const _o = new THREE.Object3D();
 _o.rotation.order = 'YXZ';
 /** Instanced solid pieces; fn poses _o per piece (scale 0 = hidden). mat.heat: the colour
- *  each piece glows at its foot (a second, additive mesh on the same poses). */
-function shards(fx, parent, shape, n, { heat = null, tex = null, gain = 1, tone = null, stands = false, bare = false, ...mat }, fn) {
+ *  each piece glows at its foot (a second, additive mesh on the same poses). mat.air: it hangs in the air, on lines of light that
+ *  keep their height (a title match presses the rest down: fx.solid). */
+function shards(fx, parent, shape, n, { heat = null, tex = null, gain = 1, tone = null, stands = false, bare = false, air = false, ...mat }, fn) {
   const k = count(n), spec = JSON.stringify(mat);
   // (its surface tile, once loaded: the tile carries the colour, so the material only scales it. 'plain': no tile, on the same
   //  program as the rest: pieces of the street, for a kaiju that brings no stone of its own)
@@ -186,7 +187,7 @@ function shards(fx, parent, shape, n, { heat = null, tex = null, gain = 1, tone 
         const c = stands ? headroom(_at.x, _at.z, _o.scale.y) : pastLens(_at, _o.scale.y);
         if (c < 1) { if (stands) _o.position.y *= c; _o.scale.multiplyScalar(Math.max(1e-4, c)); }
       }
-      if (fx.solid < 1 || T > fx.solidEnd) { const s = fx.solid * (1 - sm((T - fx.solidEnd) / 0.35)); _o.position.y *= s; _o.scale.multiplyScalar(Math.max(1e-4, s)); }
+      if (fx.solid < 1 || T > fx.solidEnd) { const s = (air ? 1 : fx.solid) * (1 - sm((T - fx.solidEnd) / 0.35)); if (!air) _o.position.y *= s; _o.scale.multiplyScalar(Math.max(1e-4, s)); }
       _o.updateMatrix();
       mesh.setMatrixAt(i, _o.matrix);
     }
@@ -273,21 +274,11 @@ const lightning = (world, a, b, color, life = 0.4, segs = 10) => {
 // ---- thrown matter: lava and water -----------------------------------------------------------
 /** The sheet of thrown water by its own outline, with no mist round it (weight 3). lit: it gives its own light: melt. */
 const cut = (color = 0xffffff, lit = false) => ({ sheet: 'water_splash_8x8', color, textureWeight: 3, additive: lit });
-const _lie = { r: 0, k: 1 };
-/** How a card at (x, y, z) must be turned for its foot-to-top to run along (dx, dy, dz) as the lens sees it (_lie.r; parent
- *  space), and how much of that length is seen (_lie.k: little, where it flies toward the lens). */
-function lie(parent, x, y, z, dx, dy, dz) {
-  const m = parent.matrixWorld.elements, fx = m[0] * x + m[4] * y + m[8] * z + m[12] - fxEye.x, fy = m[1] * x + m[5] * y + m[9] * z + m[13] - fxEye.y, fz = m[2] * x + m[6] * y + m[10] * z + m[14] - fxEye.z;
-  const ex = m[0] * dx + m[4] * dy + m[8] * dz, ey = m[1] * dx + m[5] * dy + m[9] * dz, ez = m[2] * dx + m[6] * dy + m[10] * dz, l = Math.hypot(fx, fy, fz) || 1, h = Math.hypot(fx, fz);
-  if (h < 1e-3) { _lie.r = 0; _lie.k = 1; return; }
-  const rx = -fz / h, rz = fx / h, vy = fy / l, ax = ex * rx + ez * rz, ay = -rz * vy * ex + (h / l) * ey + rx * vy * ez;
-  _lie.r = Math.atan2(-ax, ay); _lie.k = Math.min(1, Math.hypot(ax, ay) / (Math.hypot(ex, ey, ez) || 1));
-}
-/** A card w by h with its foot at (x, y, z), thrown along (dx, dy, dz): sheets of water and tongues of melt go the way they fly. */
-function hurl(p, parent, x, y, z, dx, dy, dz, w, h) {
-  lie(parent, x, y, z, dx, dy, dz);
-  const q = h * 0.5 / (Math.hypot(dx, dy, dz) || 1);
-  p.x = x + dx * q; p.y = y + dy * q; p.z = z + dz * q; p.w = w * (0.5 + 0.5 * _lie.k); p.h = h * Math.max(0.34, _lie.k); p.r = _lie.r; p.k = sm((_lie.k - 0.1) / 0.22); // (one that flies at the lens is seen end on: a dab with a blunt foot, so it goes)
+/** A card w by h with its foot at (x, y, z), thrown along (dx, dy, dz): sheets of water and tongues of melt go the way they fly, as
+ *  whatever lens there is sees it (fxBatch.js laid()). */
+function hurl(p, x, y, z, dx, dy, dz, w, h, how = LAY.HURL) {
+  const l = Math.hypot(dx, dy, dz), q = h * 0.5 / (l || 1);
+  p.x = x + dx * q; p.y = y + dy * q; p.z = z + dz * q; p.w = l ? w : 0; p.h = l ? h : 0; p.r = laid(dx, dy, dz, how);
 }
 /** Ballistic, and it stays where it comes down (floor): returns how long it has lain there (< 0: still in the air). */
 function lob(o, a, v, u, y0, G, t, floor = 0.35) {
@@ -352,15 +343,15 @@ const cinder = {
       const u = 0.02 + 0.9 * (i + rs(i, 0, 1)) / n, age = T - 0.03 - u * fl * 0.9 - rs(i + 3, 0, 0.46), a = rs(i + 5, -2.3, 2.3);
       if (age < 0 || age > 0.72) return;
       const dx = Math.sin(a) * 0.6, dy = Math.cos(a) * 0.55, h = rs(i + 7, 7, 14) * (0.65 + 0.6 * age);
-      hurl(p, g, dx * 1.4, y(u) + dy * 1.4 - 9 * age * age, u * L + age * 30, dx, dy - age * 0.7, 0.85, h * 0.66, h);
+      hurl(p, dx * 1.4, y(u) + dy * 1.4 - 9 * age * age, u * L + age * 30, dx, dy - age * 0.7, 0.85, h * 0.66, h);
       p.f = 9 + age * 68; p.o = (1 - sm((age - 0.48) / 0.24)) * thin; return (i & 1 ? 0.95 : 0.72) - age * 0.75;
     });
     // what burns on it: tongues with their foot on the stream, blown back; the first few stand round his jaw
     over(cloud(fx, g, 22, fire(MAGMA.flame), (i, T, p, n) => {
       const jaw = i < 5, u = jaw ? 0 : 0.05 + 0.85 * (i - 5 + rs(i, 0, 1)) / (n - 5), t0 = jaw ? i * 0.03 : 0.04 + u * 0.13 + rs(i + 2, 0, 0.1), a = i * 2.399, h = jaw ? 13 : rs(i + 4, 6, 11);
       if (T < t0) return;
-      if (jaw) hurl(p, g, Math.sin(a) * 1.5, Math.cos(a), 1.5, Math.sin(a) * 1.1, Math.cos(a) * 0.7 + 0.4, 0.5, h * 0.7, h);
-      else hurl(p, g, Math.sin(a) * 1.6, y(u) + 0.4, u * L + T * 14, Math.sin(a) * 0.35, 0.9, -0.5, h * 0.72, h);
+      if (jaw) hurl(p, Math.sin(a) * 1.5, Math.cos(a), 1.5, Math.sin(a) * 1.1, Math.cos(a) * 0.7 + 0.4, 0.5, h * 0.7, h);
+      else hurl(p, Math.sin(a) * 1.6, y(u) + 0.4, u * L + T * 14, Math.sin(a) * 0.35, 0.9, -0.5, h * 0.72, h);
       p.f = (T * 34 + i * 11) % 63; p.o = env(T, t0, t0 + 0.06, jaw ? 0.5 : 0.6 + rs(i, 0, 0.12), jaw ? 0.75 : 1.02) * 0.9 * thin;
     }));
     // drops falling out of it all along, and what still drips from his jaw when it is over
@@ -378,7 +369,7 @@ const cinder = {
       const u = (i + rs(i, 0, 1)) / n, age = T - 0.06 - u * 0.13 - rs(i + 2, 0, 0.16), k = rs(i + 6, 0.7, 1.35);
       if (age < 0) return;
       p.x = Math.sin(i * 3.1) * (0.8 + age * 3) * k; p.y = y(u) + 2 + age * (2 + 4.5 * k); p.z = u * L + rs(i + 9, -2, 2) + age * 9;
-      lie(g, p.x, p.y, p.z, 0, 0, 1); p.h = (3.4 + age * 5.5) * k; p.w = p.h * (1.4 + 2.5 * _lie.k); p.r = _lie.r + PI / 2 + rs(i + 12, -0.35, 0.35); p.f = 14 + (i * 7) % 20 + age * 18; p.o = Math.min(1, age * 5) * cl((1.7 - T) / 0.9) * 0.6 * rs(i + 14, 0.5, 1) * thin;
+      p.h = (3.4 + age * 5.5) * k; p.w = p.h * 3.9; p.r = laid(0, 0, 1, LAY.ACROSS); p.f = 14 + (i * 7) % 20 + age * 18; p.o = Math.min(1, age * 5) * cl((1.7 - T) / 0.9) * 0.6 * rs(i + 14, 0.5, 1) * thin;
     });
     flash(fx, world, g, 0, MAGMA.magma, 120, 70, 0.05, 0.1, 0.45, 0.4, L * 0.5);
     at(fx, 0.03, () => { g.updateMatrixWorld(true); world.bend?.(_v.set(0, 0, 3).applyMatrix4(g.matrixWorld), 24, 0.007, 0.8); });
@@ -398,7 +389,7 @@ const cinder = {
         if (age < 0 || age > 1) return;
         const r = mid || heart ? 0.05 * e : skirt ? e * (0.42 + 0.5 * sm(age * 1.4)) : 0.13 * e, lean = mid ? 0.12 : skirt ? 0.55 : heart ? 0.3 : 0.62, h = H * (mid ? 1.2 - i * 0.2 : skirt ? rs(i + 5, 0.2, 0.36) : heart ? 0.55 : rs(i + 5, 0.55, 0.92));
         const back = mid || heart, q = own && !back && !skirt ? 8 : r; // (round his feet, then, not up his legs)
-        hurl(p, g, Math.sin(a) * q + (back ? mx : 0), low ? 0 : -0.5, Math.cos(a) * q + (back ? mz : 0), Math.sin(a) * lean, 1, Math.cos(a) * lean, h * (skirt ? 0.95 : 0.72), h);
+        hurl(p, Math.sin(a) * q + (back ? mx : 0), low ? 0 : -0.5, Math.cos(a) * q + (back ? mz : 0), Math.sin(a) * lean, 1, Math.cos(a) * lean, h * (skirt ? 0.95 : 0.72), h);
         p.f = 4 + age * 57; p.o = 1 - sm((age - 0.7) / 0.3); return (skirt ? 0.6 : mid ? 0.72 : heart ? 1.05 : rs(i + 8, 0.6, 0.9)) - age * 0.45;
       });
       const spat = over(cloud(fx, g, 48, glow(MAGMA.hot), (i, T, p) => {
@@ -416,7 +407,7 @@ const cinder = {
     });
     if (low && !wet) over(cloud(fx, g, 9, fire(MAGMA.flame), (i, T, p) => {
       const a = i * 2.399 + 1, r = rs(i, 0.15, 0.6) * e, h = rs(i + 4, 0.2, 0.34) * H, t0 = 0.12 + rs(i + 8, 0, 0.2);
-      hurl(p, g, Math.sin(a) * r, 0, Math.cos(a) * r, 0, 1, 0, h * 0.85, h); p.f = (T * 30 + i * 7) % 63; p.o = env(T, t0, t0 + 0.12, 1.4, rs(i + 2, 1.9, 2.7)) * 0.9;
+      hurl(p, Math.sin(a) * r, 0, Math.cos(a) * r, 0, 1, 0, h * 0.85, h); p.f = (T * 30 + i * 7) % 63; p.o = env(T, t0, t0 + 0.12, 1.4, rs(i + 2, 1.9, 2.7)) * 0.9;
     }));
     // (dark behind it from the first moment: against a bright sky melt without its soot was pink)
     cloud(fx, g, wet ? 26 : 24, smoke(wet ? 0xf2f6f6 : MAGMA.soot, wet ? 0.45 : 1), (i, T, p) => {
@@ -464,7 +455,7 @@ const cinder = {
       if (!q || wet[j]) return;
       const dur = [1.25, 1.1, 1.2, 0.9][m], age = (T - q.d - [0, 0.07, 0.36, 0.03][m]) / dur, h = q.h * [1, 0.72, 0.86, 0.36][m] * rs(i, 0.85, 1.15), a = i * 2.399;
       if (age < 0 || age > 1) return;
-      hurl(p, g, q.x, -0.6, q.z, Math.sin(a) * [0.1, 0.34, 0.2, 0][m], 1, Math.cos(a) * [0.1, 0.34, 0.2, 0][m], h * [0.66, 0.7, 0.62, 2][m], h);
+      hurl(p, q.x, -0.6, q.z, Math.sin(a) * [0.1, 0.34, 0.2, 0][m], 1, Math.cos(a) * [0.1, 0.34, 0.2, 0][m], h * [0.66, 0.7, 0.62, 2][m], h);
       p.f = 5 + age * 56; p.o = 1 - sm((age - 0.72) / 0.28); return [0.8, 0.66, 1, 0.6][m] - age * 0.5;
     });
     const spat = over(cloud(fx, g, K * 8, glow(MAGMA.hot), (i, T, p) => {
@@ -497,7 +488,7 @@ const cinder = {
     const wet = cinder.vents(fx, g, gr, 9, (i, T, p) => {
       const a = i / 9 * TAU + rs(i, -0.2, 0.2), age = (T - rs(i, 0, 0.08)) / 1.05, h = rs(i + 5, 8, 13);
       if (age < 0 || age > 1) return;
-      hurl(p, g, Math.sin(a) * 9, -0.4, Math.cos(a) * 9, Math.sin(a) * 0.95, 1, Math.cos(a) * 0.95, h * 0.8, h); p.f = 14 + age * 47; p.o = 1 - sm((age - 0.72) / 0.28); return (i & 1 ? 0.72 : 0.95) - age * 0.5;
+      hurl(p, Math.sin(a) * 9, -0.4, Math.cos(a) * 9, Math.sin(a) * 0.95, 1, Math.cos(a) * 0.95, h * 0.8, h); p.f = 14 + age * 47; p.o = 1 - sm((age - 0.72) / 0.28); return (i & 1 ? 0.72 : 0.95) - age * 0.5;
     });
     shards(fx, g, 'clot', 18, MELT, (i, T, o) => {
       const j = i % K, q = gr[j], age = T - q.d - 0.04;
@@ -522,14 +513,14 @@ const cinder = {
     melt(fx, g, 28, (i, T, p) => {
       const side = i & 1 ? 1 : -1, st = (i >> 1) % steps, late = (i >> 1) >= steps, z = (st + rs(i, 0.2, 0.8)) / steps * L, age = (T - z / L * run - (late ? rs(i + 2, 0.1, 0.3) : 0.02)) / (late ? 0.85 : 1.05), h = late ? rs(i + 5, 4, 8) : rs(i + 5, 9, 15);
       if (age < 0 || age > 1 || sea(z)) return;
-      hurl(p, g, side * 2.5, -0.3, z + age * 3, side * (late ? 1.1 : 0.75), 1, 0.35, h * 0.76, h); p.f = 5 + age * 56; p.o = 1 - sm((age - 0.72) / 0.28); return (late ? 0.66 : i % 4 < 2 ? 0.96 : 0.76) - age * 0.5;
+      hurl(p, side * 2.5, -0.3, z + age * 3, side * (late ? 1.1 : 0.75), 1, 0.35, h * 0.76, h); p.f = 5 + age * 56; p.o = 1 - sm((age - 0.72) / 0.28); return (late ? 0.66 : i % 4 < 2 ? 0.96 : 0.76) - age * 0.5;
     });
     // fire off his back and shoulders, laid the way the wind of it lays it, gone almost as he is; low flames stay in the furrow
     over(cloud(fx, g, 26, fire(MAGMA.flame), (i, T, p, n) => {
       const stay = i % 3 === 0, z = (i + rs(i, 0, 1)) / n * L, age = T - z / L * run, h = stay ? rs(i + 4, 4.5, 8) : rs(i + 4, 7, 13), a = i * 2.399, dur = stay ? rs(i + 8, 1.1, 2) : 0.26;
       if (age < 0 || age > dur || (stay && sea(z))) return;
-      if (stay) hurl(p, g, Math.sin(a) * 3.5, 0, z, 0, 1, 0, h * 0.85, h);
-      else hurl(p, g, Math.sin(a) * 4.5, rs(i + 6, 5, 20), z + age * 8, Math.sin(a) * 0.2, 0.35, -1, h * 0.7, h);
+      if (stay) hurl(p, Math.sin(a) * 3.5, 0, z, 0, 1, 0, h * 0.85, h);
+      else hurl(p, Math.sin(a) * 4.5, rs(i + 6, 5, 20), z + age * 8, Math.sin(a) * 0.2, 0.35, -1, h * 0.7, h);
       p.f = (T * 32 + i * 11) % 63; p.o = env(age, 0, 0.04, dur * (stay ? 0.55 : 0.75), dur) * 0.95;
     }));
     const spark = over(cloud(fx, g, 44, glow(MAGMA.hot), (i, T, p, n) => {
@@ -572,7 +563,7 @@ const cinder = {
     cinder.vents(fx, g, gr, 8, (i, T, p) => {
       const age = (T - [0.03, 0.08, 0.5, 0.58, 1.02, 1.1, 1.55, 1.62][i]) / (i & 1 ? 1.15 : 1.4), h = [44, 30, 52, 34, 46, 32, 34, 22][i], a = i * 2.1;
       if (age < 0 || age > 1) return;
-      hurl(p, g, vx, 1, vz, Math.sin(a) * (i & 1 ? 0.5 : 0.1), 1, Math.cos(a) * (i & 1 ? 0.5 : 0.1), h * 0.62, h); p.f = 14 + age * 47; p.o = 1 - sm((age - 0.72) / 0.28); return (i & 1 ? 1 : 0.8) - age * 0.45;
+      hurl(p, vx, 1, vz, Math.sin(a) * (i & 1 ? 0.5 : 0.1), 1, Math.cos(a) * (i & 1 ? 0.5 : 0.1), h * 0.62, h); p.f = 14 + age * 47; p.o = 1 - sm((age - 0.72) / 0.28); return (i & 1 ? 1 : 0.8) - age * 0.45;
     });
     const spat = over(cloud(fx, g, 46, glow(MAGMA.hot), (i, T, p) => {
       const age = T - rs(i, 0.05, 1.7);
@@ -606,7 +597,7 @@ const cinder = {
       const b = bombs[i % NB], j = Math.floor(i / NB), u = b ? (T - b.d) / b.fl : -1;
       if (u < 0.01 || u > 1) return;
       path(b, u, p); path(b, u - 0.02, was); const x = p.x, y = p.y, z = p.z, h = (j ? 7 : 11) * rs(i + 3, 0.8, 1.25);
-      hurl(p, g, x + (x - was.x) * 1.2, y + (y - was.y) * 1.2, z + (z - was.z) * 1.2, was.x - x, was.y - y, was.z - z, h * 0.55, h); p.f = (T * 40 + i * 9) % 63; p.o = 0.95;
+      hurl(p, x + (x - was.x) * 1.2, y + (y - was.y) * 1.2, z + (z - was.z) * 1.2, was.x - x, was.y - y, was.z - z, h * 0.55, h); p.f = (T * 40 + i * 9) % 63; p.o = 0.95;
     }));
     cloud(fx, g, NB * 4, smoke(MAGMA.soot), (i, T, p) => {
       const b = bombs[i % NB], j = Math.floor(i / NB), at0 = b.d + 0.08 + j * b.fl * 0.22, age = T - at0;
@@ -654,7 +645,7 @@ const brine = {
       const jaw = i < 8, u = jaw ? 0 : 0.03 + 0.9 * (i - 8 + rs(i, 0, 1)) / (n - 8), age = T - (jaw ? rs(i, 0, 0.3) : 0.03 + u * 0.12 + rs(i + 3, 0, 0.45)), dur = jaw ? 0.5 : 0.62, a = i * 2.399;
       if (age < 0 || age > dur) return;
       const k = jaw ? 1.5 : 0.42, dx = Math.sin(a) * k, dy = Math.cos(a) * k, h = (jaw ? rs(i + 7, 11, 16) : rs(i + 7, 8, 16)) * (0.7 + 0.5 * age / dur); // (the crown opens wide round his head: it is seen from behind him)
-      hurl(p, g, dx * 1.2, dy * 1.2 - 6 * age * age, u * L + age * (jaw ? 12 : 42), dx, dy, jaw ? 0.55 : 0.9, h * 0.6, h); p.f = 9 + age / dur * 47; p.o = (1 - sm((age - dur * 0.6) / (dur * 0.4))) * 0.95;
+      hurl(p, dx * 1.2, dy * 1.2 - 6 * age * age, u * L + age * (jaw ? 12 : 42), dx, dy, jaw ? 0.55 : 0.9, h * 0.6, h); p.f = 9 + age / dur * 47; p.o = (1 - sm((age - dur * 0.6) / (dur * 0.4))) * 0.95;
     }), (i) => [0, 2, 1][i % 3]);
     over(cloud(fx, g, 56, DROP, (i, T, p) => {
       // (drops torn off it, falling; and when the pressure goes, the last of it falls out of the air)
@@ -685,7 +676,7 @@ const brine = {
       const mid = i < 5, skirt = i > 21, foam = i & 1, a = i * 2.399, dur = mid ? 1.3 : skirt ? 0.85 : 1.1, age = (T - (foam ? 0.05 : 0) - (mid ? i * 0.05 : skirt ? 0.1 + rs(i, 0, 0.2) : rs(i, 0, 0.07))) / dur;
       if (age < 0 || age > 1) return;
       const r = mid ? 0.04 * e : skirt ? e * (0.35 + 0.6 * sm(age * 1.3)) : 0.14 * e, lean = mid ? 0.1 : skirt ? 0.8 : 0.6, h = H * (mid ? 1.5 - i * 0.14 : skirt ? 0.36 : rs(i + 5, 0.65, 1.05)) * (foam ? 1.08 : 1);
-      const q = own && !mid && !skirt ? 7 : r; hurl(p, g, Math.sin(a) * q + (mid ? mx : 0), low ? -0.3 : -1, Math.cos(a) * q + (mid ? mz : 0), Math.sin(a) * lean, 1, Math.cos(a) * lean, h * (mid ? 0.55 : 0.8), h); p.f = (foam ? 10 : 5) + age * 52; p.o = 1 - sm((age - 0.7) / 0.3);
+      const q = own && !mid && !skirt ? 7 : r; hurl(p, Math.sin(a) * q + (mid ? mx : 0), low ? -0.3 : -1, Math.cos(a) * q + (mid ? mz : 0), Math.sin(a) * lean, 1, Math.cos(a) * lean, h * (mid ? 0.55 : 0.8), h); p.f = (foam ? 10 : 5) + age * 52; p.o = 1 - sm((age - 0.7) / 0.3);
     }), (i) => (i & 1 ? 2 : i % 4 ? 1 : 0));
     over(cloud(fx, g, 46, DROP, (i, T, p) => {
       const lay = lob(p, i * 2.399, rs(i, 4, 16) * s, rs(i + 9, 10, 29) * q, 1, 32, Math.max(0, T - rs(i + 4, 0, 0.1)), floor); p.w = rs(i + 3, 0.7, 1.7) * q; p.o = T < 0.1 || lay > 0 ? 0 : 0.85;
@@ -725,7 +716,7 @@ const brine = {
       const top = i < 13, off = rs(i, 0, 0.5), c = Math.floor((T - t0 - off) / 0.62), age = (T - t0 - off) / 0.62 - c, k = up(T), a = i * 2.399 + c * 1.3;
       if (T < t0 + off || k < (top ? 0.7 : 0.12) || T > gone) return;
       const h = top ? H * rs(i + 5, 0.3, 0.44) : H * rs(i + 5, 0.16, 0.34), lean = top ? rs(i + 8, 0.12, 0.8) : 0.4, y = top ? H * k * 0.8 : i % 3 ? 0 : H * k * rs(i + 2, 0.15, 0.6), r = w * (top ? 0.25 : 0.55);
-      hurl(p, g, x + Math.sin(a) * r, y, z + Math.cos(a) * r, Math.sin(a) * lean, 1, Math.cos(a) * lean, h * (top ? 0.72 : 0.6), h); p.f = (top ? 20 : 6) + age * (top ? 38 : 52); p.o = 1 - sm((age - 0.7) / 0.3);
+      hurl(p, x + Math.sin(a) * r, y, z + Math.cos(a) * r, Math.sin(a) * lean, 1, Math.cos(a) * lean, h * (top ? 0.72 : 0.6), h); p.f = (top ? 20 : 6) + age * (top ? 38 : 52); p.o = 1 - sm((age - 0.7) / 0.3);
     }), () => 2);
     over(cloud(fx, g, 44, DROP, (i, T, p) => {
       const age = T - t0 - rs(i, 0.1, dur * 0.8); if (age < 0 || age > 2) return;
@@ -746,7 +737,7 @@ const brine = {
       const now = T - t0, off = rs(i, 0, 0.5), c = Math.floor((now - off) / 0.56), birth = off + c * 0.56, age = (now - birth) / 0.56;
       if (now < off || birth > dur * 0.8) return;
       const a = (i * 7 + c * 13 + rs(i + c, 0, 1)) * 2.399, k = swell(birth + 0.12), hh = h * rs(i + 5, 0.4, 0.74) * (0.4 + 0.6 * k), r = front(now) * 0.95, sunk = swell(now); // (they stand on the wave, and go down with it)
-      hurl(p, g, Math.sin(a) * r, h * 0.3 * Math.min(k, sunk), Math.cos(a) * r, Math.sin(a) * 0.95, 0.9, Math.cos(a) * 0.95, hh * 0.85, hh); p.f = 8 + age * 48; p.o = (1 - sm((age - 0.62) / 0.38)) * cl(sunk * 3);
+      hurl(p, Math.sin(a) * r, h * 0.3 * Math.min(k, sunk), Math.cos(a) * r, Math.sin(a) * 0.95, 0.9, Math.cos(a) * 0.95, hh * 0.85, hh); p.f = 8 + age * 48; p.o = (1 - sm((age - 0.62) / 0.38)) * cl(sunk * 3);
     }), () => 2);
     cloud(fx, g, 46, MIST, (i, T, p, m) => {
       const age = T - t0; if (age < 0) return;
@@ -765,10 +756,10 @@ const brine = {
     wetted(cloud(fx, g, 30, cut(), (i, T, p) => {
       if (i < 16) { // (drawn in: low sheets laid the way they run, round and inward)
         const age = T / 0.32, a = i * 2.399 + T * 3.4, r = R * rs(i + 5, 0.35, 0.62) * (1 - sm(age)) + 4, h = rs(i + 2, 8, 15), s = Math.sin(a), c = Math.cos(a); if (age > 1) return;
-        hurl(p, g, s * r, 1, c * r, c * 0.9 - s, 0.22, -s * 0.9 - c, h * 0.62, h); p.f = 14 + age * 34; p.o = env(T, 0, 0.05, 0.24, 0.32); return;
+        hurl(p, s * r, 1, c * r, c * 0.9 - s, 0.22, -s * 0.9 - c, h * 0.62, h); p.f = 14 + age * 34; p.o = env(T, 0, 0.05, 0.24, 0.32); return;
       }
       const a = i * 2.399, age = (T - 0.27 - (i & 1 ? 0.05 : 0) - rs(i, 0, 0.06)) / 1.15, h = rs(i + 5, 15, 25); if (age < 0 || age > 1) return; // (and thrown up round him)
-      hurl(p, g, Math.sin(a) * 7, -0.4, Math.cos(a) * 7, Math.sin(a) * 0.62, 1, Math.cos(a) * 0.62, h * 0.7, h); p.f = 6 + age * 54; p.o = 1 - sm((age - 0.7) / 0.3);
+      hurl(p, Math.sin(a) * 7, -0.4, Math.cos(a) * 7, Math.sin(a) * 0.62, 1, Math.cos(a) * 0.62, h * 0.7, h); p.f = 6 + age * 54; p.o = 1 - sm((age - 0.7) / 0.3);
     }), (i) => (i & 1 ? 2 : i % 4 ? 1 : 0));
     cloud(fx, g, 3, glint(SEA.lum), (i, T, p) => { const t = T - 0.26; if (t > 0 && t < 0.1) { p.y = 8; p.w = p.h = [32, 21, 13][i]; p.r = i * 0.5; p.o = 1 - t / 0.1; } });
     over(cloud(fx, g, 3, burst(SEA.teal), (i, T, p) => { const u = (T - 0.27 - i * 0.06) / 0.45; if (u > 0 && u < 1) { p.y = 6 + i * 3; p.w = p.h = [38, 28, 20][i] * (0.75 + 0.4 * u); p.r = i * 1.2; p.f = 15 + u * 34; p.o = 1 - u * u; } }));
@@ -793,7 +784,7 @@ const brine = {
     wetted(cloud(fx, g, 46, cut(), (i, T, p, n) => {
       const side = i & 1 ? 1 : -1, z = ((i >> 1) + rs(i, 0, 1)) / (n >> 1) * L, late = i % 3 === 0, age = (T - z / L * run - (late ? rs(i + 2, 0.12, 0.35) : rs(i + 2, 0, 0.05))) / (late ? 0.8 : 0.95), h = late ? rs(i + 5, 6, 10) : rs(i + 5, 11, 18);
       if (age < 0 || age > 1) return;
-      hurl(p, g, side * (3.5 + age * 7), 0.4, z + age * 6, side * 0.8, 1, 0.5, h * 0.74, h); p.f = 6 + age * 53; p.o = 1 - sm((age - 0.68) / 0.32);
+      hurl(p, side * (3.5 + age * 7), 0.4, z + age * 6, side * 0.8, 1, 0.5, h * 0.74, h); p.f = 6 + age * 53; p.o = 1 - sm((age - 0.68) / 0.32);
     }), (i) => (i % 4 < 2 ? 2 : i % 4 === 2 ? 1 : 0));
     over(cloud(fx, g, 46, DROP, (i, T, p, n) => {
       const z = (i + rs(i, 0, 1)) / n * L, age = T - z / L * run; if (age < 0) return;
@@ -820,7 +811,7 @@ const brine = {
       const off = rs(i, 0, 0.6), c = Math.floor((T - off) / 0.6), age = (T - off) / 0.6 - c;
       if (T < off || T > 1.95) return;
       const u = rs(i + 5 + c * 17, 0.06, 0.98), h = rs(i + 7, 9, 17) * (1.15 - 0.4 * u), a = arm(i, u, T, p), s = Math.sin(a), k = Math.cos(a);
-      hurl(p, g, p.x, 1.2 + 2.5 * sm(T / 1.8) * (1 - u), p.z, -k - s * 0.5, 0.5, s - k * 0.5, h * 0.62, h); p.f = 10 + age * 46; p.o = (1 - sm((age - 0.65) / 0.35)) * cl((1.95 - T) * 6);
+      hurl(p, p.x, 1.2 + 2.5 * sm(T / 1.8) * (1 - u), p.z, -k - s * 0.5, 0.5, s - k * 0.5, h * 0.62, h); p.f = 10 + age * 46; p.o = (1 - sm((age - 0.65) / 0.35)) * cl((1.95 - T) * 6);
     }), (i) => (i % 4 ? 2 : 1));
     cloud(fx, g, 60, MIST, (i, T, p, n) => {
       const m = Math.ceil(n / A), u = (Math.floor(i / A) + rs(i, 0, 1)) / m; arm(i, cl(u + 0.02), T, p); p.w = rs(i + 5, 6, 12) * (0.7 + 0.45 * u); p.h = p.w * 0.45; p.y = p.h * 0.36 + 1.4 * (1 - u); p.r = rs(i, -0.3, 0.3); p.f = (10 + T * 14 + i * 5) % 62; p.o = env(T, u * 0.25, u * 0.25 + 0.2, 1.75, 2.05) * 0.42;
@@ -1728,6 +1719,8 @@ function scrap(fx, g, n, fn, cars = false) {
 const aside = (g, a) => (Math.cos(a - Math.atan2(fxEye.x - g.position.x, fxEye.z - g.position.z)) > 0.6 ? a + PI : a);
 /** A jump in the current: another one fifteen times a second for strand s at its i-th point. */
 const kink = (s, i, T) => rs((((T * 15) | 0) * 37 + s * 101 + i * 7) & 1023, -1, 1);
+/** ...and one that is bent as a whole, every fourth point, with the small ones on it: a thread of current is crooked at every size. */
+const crook = (s, i, T) => { const q = i >> 2, f = (i & 3) / 4; return kink(s + 13, q, T) * (1 - f) + kink(s + 13, q + 1, T) * f + kink(s, i, T) * 0.28; };
 const ferr = {
   life: { beam: 1.8, impact: 2.4, roar: 2.9, charge: 2.2, ult: 4.8 },
   sparks(fx, g, n, s, t0 = 0, floor = 0.3) {
@@ -1739,14 +1732,15 @@ const ferr = {
     });
     for (let i = 0; i < c.n; i++) if (i % 4 === 0) c.tint(i, IRON.pink); else if (i % 4 === 1) c.tint(i, IRON.white);
   },
-  // the field: a magnet's, in thick threads of current. It bulges out of the body as nested ovals, from the crown out, round and in again at
-  // the feet (what is wider than it is high goes into the street), crawls, breathes, and is flung wide as it lets go.
-  // (Loops from the chest down to ground all round it had stood there like the legs of a crab)
+  // the field: a magnet's, drawn in what it holds: iron filings, end to end, that stream along its lines, with thin current jumping down
+  // them. It bulges out of the body as nested ovals, from the crown out, round and in again at the feet (what is wider than it is high goes
+  // into the street), crawls, breathes, and is flung wide as it lets go.
+  // (Loops from the chest down to ground all round it had stood there like the legs of a crab; in light alone they were bent neon tubing)
   field(fx, g, n, R, t0, hold, { y0 = 15, w = 1 } = {}) {
     // (none of them toward the lens, wherever that goes: it stood inside the field, behind bands of pink as wide as a street)
     const end = t0 + 0.2 + hold, seen = () => Math.atan2(fxEye.x - g.position.x, fxEye.z - g.position.z), gap = fxStar.w > 0 ? 0.72 : 0;
     let cam = seen(), at0 = 0;
-    const where = (m0) => {
+    const where = (m0, jag) => {
       let sT = -1, sS = -1, k = 0, m = 0, L = 0, wild = 1, yaw = 0; // (what is the same all along a line)
       return (s, u, T, v, i) => {
         if (T !== sT || s !== sS) {
@@ -1757,17 +1751,29 @@ const ferr = {
           wild = 1 + 1.2 * Math.pow(Math.max(0, Math.sin(T * 5 + k * 1.7)), 12); yaw = cam + gap + (k + 0.5 + rs(k + 80, -0.25, 0.25)) / n * (TAU - 2 * gap) + Math.sin(T * 1.7 + k) * 0.12;
         }
         const q = 0.2 + u * (PI - 0.4), S = Math.sin(q), h = Math.sin(PI * u), c = u * (13 + 6 * m) - T * 7 + m * 2.09 + k, o = (0.35 + 1.7 * h) * w, a = yaw + Math.sin(u * 5 + T * 3 + k) * 0.06, sa = Math.sin(a), ca = Math.cos(a);
-        const side = Math.sin(c) * o + (Math.sin(u * 33 - T * 19 + s) * 0.35 + kink(s, i, T) * 0.07) * wild * h, out = 1.5 + L * S * S * S + (Math.cos(c) * o + kink(s + 40, i, T) * 0.07 * wild) * h;
+        const side = Math.sin(c) * o + (Math.sin(u * 33 - T * 19 + s) * 0.35 + crook(s, i, T) * jag) * wild * h, out = 1.5 + L * S * S * S + (Math.cos(c) * o + crook(s + 40, i, T) * jag * wild) * h;
         v.set(sa * out + ca * side, y0 + L * S * S * Math.cos(q) * 1.05, ca * out - sa * side);
       };
     };
     const o = { t0, rise: 0.12, hold: hold + 0.08, fade: 0.35, scroll: 2.4, len: R * 2.2 };
-    // (threads of current: thick and kinked at every point they were bent neon tubing. In two ribbons, or they are too long for Kaiju Cam's tape; the ultimate, that has its draws to count, takes fewer points)
-    if (n > 9) alive(fx, g, n * 2, 44, IRON.pink, 0.8 * w, { ...o, energy: 1, dash: 1, wide: (T) => 0.8 + 0.35 * Math.abs(Math.sin(T * 23)) }, where(0));
-    else for (const m of [0, 1]) alive(fx, g, n, 72, IRON.pink, 0.8 * w, { ...o, energy: 1, dash: 1, scroll: 2.4 + m * 0.7, wide: (T) => 0.8 + 0.35 * Math.abs(Math.sin(T * 23 + m)) }, where(m));
-    alive(fx, g, n, 72, IRON.hot, 0.5 * w, { ...o, dash: 1, t0: t0 + 0.03, wide: (T) => 0.8 + 0.35 * Math.abs(Math.sin(T * 19 + 1)) }, where(2));
+    // (thin, and gone again: the iron is what shows the line. In two ribbons, or they are too long for Kaiju Cam's tape; the ultimate, that has its draws to count, takes fewer points)
+    const thread = (T) => 0.7 + 0.6 * Math.pow(Math.abs(Math.sin(T * 23)), 3);
+    if (n > 9) alive(fx, g, n * 2, 44, IRON.pink, 0.36 * w, { ...o, energy: 1.2, dash: 1, wide: thread }, where(0, 1.7));
+    else for (const m of [0, 1]) alive(fx, g, n, 72, IRON.pink, 0.36 * w, { ...o, energy: 1.2, dash: 1, scroll: 2.4 + m * 0.7, wide: thread }, where(m, 1.2));
+    const lay = where(2, 0), per = isMobile ? 22 : 44;
+    shards(fx, g, 'filing', n * per, { ...SCRAP, air: true, heat: null, emissive: 0xa02848, emissiveIntensity: 0.1 }, (i, T, o, m) => {
+      const on = env(T, t0 + 0.02, t0 + 0.16, end + 0.1, end + 0.42), s = i % n, x = (((i / n) | 0) + rs(i, -0.35, 0.35)) / (m / n) + T * 0.34, u = x - Math.floor(x), foot = Math.min(1, u * 7, (1 - u) * 7);
+      if (!(on > 0)) return;
+      lay(s, u, T, _tb, 0); lay(s, Math.min(1, u + 0.02), T, _tc, 0); _tc.sub(_tb);
+      // (one that is hidden stays where it went under: put away at his feet, a replay, which draws the way between two places, slid it there along the street)
+      o.position.copy(_tb);
+      if (!(on * foot > 0.02) || _tb.y < -3) return;
+      const a = i * 2.399 + T * 3, off = rs(i + 5, 0.1, 0.8) * w, len = rs(i + 7, 1.8, 4.6) * w * on * foot;
+      o.position.set(_tb.x + Math.sin(a) * off, _tb.y + Math.cos(a * 1.3) * off, _tb.z + Math.cos(a) * off);
+      o.rotation.set(-Math.atan2(_tc.y, Math.hypot(_tc.x, _tc.z)) + rs(i + 9, -0.16, 0.16), Math.atan2(_tc.x, _tc.z) + rs(i + 11, -0.16, 0.16), a); o.scale.set(len * 0.44, len * 0.44, len);
+    });
     // (sparks run down the lines, the way iron would)
-    const line = where(1), c = cloud(fx, g, n * 7, glow(IRON.spark), (i, T, p) => {
+    const line = where(1, 0), c = cloud(fx, g, n * 7, glow(IRON.spark), (i, T, p) => {
       const on = env(T, t0 + 0.12, t0 + 0.2, end, end + 0.2), x = T * rs(i, 0.9, 1.7) + rs(i + 9, 0, 1), u = x - Math.floor(x);
       if (!on) return;
       line(i % n, u, T, _tb, 0);
@@ -2034,8 +2040,8 @@ const ferr = {
       under(o, i, T < T2); o.scale.setScalar((1.7 + 3.6 * Math.pow(rs(i + 3, 0, 1), 1.8)) * Math.min(1, T * 16) * (1 - sm((T - 4.1) / 0.5)));
     }, true);
     // current runs in to it along the street in long arms that wind up tighter and tighter. (Wound up through the scrap they went between it and the lens)
-    alive(fx, g, 10, 48, IRON.copper, 1.3, { t0: 0.1, rise: 0.45, hold: T2 - 0.7, fade: 0.25, scroll: 2, energy: 0.9 }, (s, u, T, v, i) => {
-      const m = s >= 5 ? 1 : 0, w = 0.4 + 1.5 * Math.sin(PI * u), c = u * 17 - T * 7 + m * PI + s, r = (R * 0.92 * Math.pow(1 - u, 1.35) + 7) * tight(T), a = (s % 5) * TAU / 5 + u * (2.6 + T * 0.5) + T * 1.1 + (Math.sin(c) * w + kink(s, i, T) * 0.3) / Math.max(8, r);
+    alive(fx, g, 10, 64, IRON.copper, 0.85, { t0: 0.1, rise: 0.45, hold: T2 - 0.7, fade: 0.25, scroll: 2, energy: 1.1, dash: 1, len: R * 2.2, wide: (T) => 0.8 + 0.4 * Math.abs(Math.sin(T * 21)) }, (s, u, T, v, i) => {
+      const m = s >= 5 ? 1 : 0, w = 0.4 + 1.5 * Math.sin(PI * u), c = u * 17 - T * 7 + m * PI + s, r = (R * 0.92 * Math.pow(1 - u, 1.35) + 7) * tight(T), a = (s % 5) * TAU / 5 + u * (2.6 + T * 0.5) + T * 1.1 + (Math.sin(c) * w + crook(s, i, T) * 1.1) / Math.max(8, r);
       v.set(Math.sin(a) * r, 0.7 + (0.5 + 0.5 * Math.cos(c)) * w + 0.3 * Math.abs(kink(s + 8, i, T)), Math.cos(a) * r);
     });
     ferr.embers(fx, g, 96, N, pos, 0.1, 3.3, 1.2);
@@ -2515,7 +2521,7 @@ const ORIGINALS = {
         if (age < 0 || age > end) return;
         // (thrown outward and on, the way the tail was going)
         const r = R * rs(i, 0.86, 1) + 17 * (1 - Math.exp(-age * 3)) * rs(i + 4, 0.4, 1), h = rs(i + 1, 7, 13) * Math.min(1, 0.4 + age * 7), on = 0.75 - age;
-        hurl(p, g, Math.sin(a) * r, rs(i + 2, 3, 9) + age * 4, Math.cos(a) * r, Math.sin(a) + Math.cos(a) * on, 0.25, Math.cos(a) - Math.sin(a) * on, h * 0.55, h);
+        hurl(p, Math.sin(a) * r, rs(i + 2, 3, 9) + age * 4, Math.cos(a) * r, Math.sin(a) + Math.cos(a) * on, 0.25, Math.cos(a) - Math.sin(a) * on, h * 0.55, h);
         p.f = (T * 44 + i * 9) % 63; p.o = env(age, 0, 0.03, end * 0.5, end);
       });
       over(curls);
@@ -2938,7 +2944,7 @@ function licks(fx, g, on, n, kind, hi, op = 0.9) {
     const q = on[(i * 7) % on.length], age = T - q.d - rs(i + 3, 0, 0.12), end = rs(i + 7, 0.55, 1.25);
     if (age < 0 || age > end) return;
     const up = Math.sin(Math.min(1, age / end * 1.15 + 0.12) * PI * 0.86), h = hi * rs(i, 0.45, 1.1) * up;
-    hurl(p, g, q.x + rs(i + 11, -0.6, 0.6), -0.1, q.z + rs(i + 13, -0.6, 0.6), Math.sin(q.a) * 0.3, 1, Math.cos(q.a) * 0.3, h * rs(i + 5, 0.55, 0.85), h);
+    hurl(p, q.x + rs(i + 11, -0.6, 0.6), -0.1, q.z + rs(i + 13, -0.6, 0.6), Math.sin(q.a) * 0.3, 1, Math.cos(q.a) * 0.3, h * rs(i + 5, 0.55, 0.85), h);
     p.f = (T * 34 + i * 11) % 63; p.o = op * Math.min(1, age * 16) * cl((end - age) / 0.3);
   }));
 }
@@ -2960,7 +2966,7 @@ const crown = (fx, g, n, mid, kind, H, r, each = null, f0 = 5) => {
     const in_ = i < mid, a = i * 2.399 + 0.7, dur = in_ ? 1.25 : rs(i + 1, 0.8, 1.15), age = (T - (in_ ? i * 0.06 : rs(i, 0, 0.12))) / dur;
     if (age <= 0 || age >= 1) return;
     const d = in_ ? 0.4 : r * rs(i + 3, 0.6, 1.15), lean = in_ ? 0.12 : rs(i + 4, 0.55, 1.15), h = H * (in_ ? 1.15 - i * 0.16 : rs(i + 5, 0.42, 0.85));
-    hurl(p, g, Math.sin(a) * d, -0.2, Math.cos(a) * d, Math.sin(a) * lean, 1, Math.cos(a) * lean, h * 0.8, h); p.f = f0 + age * (60 - f0); p.o = (1 - sm((age - 0.7) / 0.3)) * (in_ ? 1 : sm((_lie.k - 0.28) / 0.3)); // (one that leans at the lens is a flat plate: left out)
+    hurl(p, Math.sin(a) * d, -0.2, Math.cos(a) * d, Math.sin(a) * lean, 1, Math.cos(a) * lean, h * 0.8, h, in_ ? LAY.HURL : LAY.HURL_FADE); p.f = f0 + age * (60 - f0); p.o = 1 - sm((age - 0.7) / 0.3); // (one that leans at the lens is a flat plate: left out)
     each?.(layer, i, age);
   }));
   return layer;
@@ -2969,7 +2975,7 @@ const crown = (fx, g, n, mid, kind, H, r, each = null, f0 = 5) => {
 const jets = (fx, g, n, kind, r0, len, t1, seed = 0, op = 0.95) => over(cloud(fx, g, n, kind, (i, T, p, m) => {
   const a = (i + rs(i + seed, -0.4, 0.4)) / m * TAU + seed, t0 = rs(i + seed + 1, 0, 0.06), q = (T - t0) / (t1 * rs(i + seed + 2, 0.7, 1)); if (q <= 0 || q >= 1) return;
   const go = 1 - Math.pow(1 - q, 2.4), d = r0 + len * 0.55 * go, h = len * rs(i + seed + 3, 0.6, 1.1) * (0.35 + 0.65 * go) * (1 - 0.35 * q);
-  hurl(p, g, Math.sin(a) * d, 0.7, Math.cos(a) * d, Math.sin(a), 0.2, Math.cos(a), h * 0.62, h); p.f = (T * 46 + i * 13) % 63; p.o = op * Math.min(1, q * 9) * (1 - q * q);
+  hurl(p, Math.sin(a) * d, 0.7, Math.cos(a) * d, Math.sin(a), 0.2, Math.cos(a), h * 0.62, h); p.f = (T * 46 + i * 13) % 63; p.o = op * Math.min(1, q * 9) * (1 - q * q);
 }));
 /** Smoke that comes up off the hot ground once the blow is over. */
 const soot = (fx, g, n, r, color) => cloud(fx, g, n, smoke(color), (i, T, p) => {

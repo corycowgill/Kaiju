@@ -473,6 +473,18 @@ function filings() {
   return B.done();
 }
 
+/** Filings that hang on a line of the field, end to end: a wisp of black slivers a unit long along z, each a little out of step with
+ *  the next, bright where an edge catches the light. */
+function filing() {
+  const B = builder(), n = isMobile ? 2 : 4;
+  for (let i = 0; i < n; i++) {
+    const a = i * 2.399, d = i ? 0.13 : 0, ox = Math.sin(a) * d, oy = Math.cos(a) * d, z = i ? rs(i + 3, -0.3, 0.3) : 0, l = i ? rs(i + 8, 0.28, 0.42) : 0.5, r = i ? 0.045 : 0.07, bow = rs(i + 12, -0.08, 0.08), belt = (k) => { const t = k / 4 * TAU + i; return [ox + bow + Math.sin(t) * r, oy + Math.cos(t) * r, z + rs(i, -0.1, 0.1)]; };
+    B.tint = i % 2 ? [0.3, 0.28, 0.29] : [0.12, 0.12, 0.14];
+    for (let k = 0; k < 4; k++) { const s = rs(i * 5 + k, 0.7, 1.8), uv = [[k * 0.1, 0], [k * 0.1 + 0.1, 0], [k * 0.1 + 0.05, 0.4]]; B.tri([belt(k + 1), belt(k), [ox, oy, z + l]], uv, [s, s, s * 2]); B.tri([belt(k), belt(k + 1), [ox, oy, z - l]], uv, [s, s, s * 2]); }
+  }
+  return B.done();
+}
+
 // ---- Cindervault and Brineveil: melt under its crust, and water that has a body ------------------
 /** A smooth skin over a grid: fn(u, v) -> { p: [x, y, z], s: shade, t: [u, v] on its tile, g: glow }, u and v from 0 to 1. wrap: u closes on itself. */
 function skin(nu, nv, fn, wrap = false) {
@@ -564,7 +576,7 @@ const MAKE = {
   bomb: () => { const geo = shadeRock(rubbleGeometry(1.05, 23, isMobile ? 0 : 1)), hot = geo.clone(), c = hot.attributes.color; for (let i = 0; i < c.count; i++) { const v = 0.12 + 1.1 * Math.pow(rs(Math.floor(i / 3) + 5, 0, 1), 3); c.setXYZ(i, v, v, v); } hot.userData.keep = hot.userData.shared = true; return { geo, hot }; },
   root, slab, girder, wad,
   clot, surge, swirl, gush, slug,
-  dart, leaves, splitwood, clod, runner, bramble, plate, hulk, filings,
+  dart, leaves, splitwood, clod, runner, bramble, plate, hulk, filings, filing,
   flake, frond, blade,
   shard: () => splinter(23, 6, -0.5, 0.42, 0.17, 0.11),       // (a splinter of ice, a unit long: thrown, broken off)
   sliver: () => splinter(5, 6, -0.5, 0.36, 0.13, 0.08, [[0.7, 0.45, 1], [1, 1, 1], [1, 0.45, 0.85], [0.45, 0.9, 1]]), // (...and of prism light)

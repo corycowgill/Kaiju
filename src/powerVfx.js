@@ -4,7 +4,7 @@
 // (fxBatch.js: FX_RAMP). No full-screen additive shells or domes.
 import * as THREE from 'three';
 import { isMobile, QUALITY_PROFILE } from './quality.js';
-import { FxMesh, sheetLayer, FX_MATTER, FX_FIRE, FX_HOT, FX_ENERGY, FX_STAR, FX_NOISE, FX_RAMP, fxEye } from './fxBatch.js';
+import { FxMesh, sheetLayer, FX_MATTER, FX_FIRE, FX_HOT, FX_ENERGY, FX_STAR, FX_NOISE, FX_RAMP, fxEye, laid, LAY } from './fxBatch.js';
 
 const TAU = Math.PI * 2;
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -218,7 +218,7 @@ export function puffs(group, n, getTexture, { sheet = 'smoke_plume_8x8', hot = f
 
 const TRAIL_VS = `
 attribute vec3 tangent; attribute float side;
-uniform float width; uniform float len; varying vec2 vUv; varying float vS; varying float vLen; varying float vFace; uniform float energy;
+uniform float width; uniform float len; varying vec2 vUv; varying float vS; varying float vLen; varying float vFace; uniform float energy; uniform float dash;
 #include <fog_pars_vertex>
 void main() {
  // (vS: how far along it, in world units, whatever its group is scaled by)
@@ -229,6 +229,8 @@ void main() {
  across=d>.001?across/d:vec3(1,0,0);
  // (a ring of mist seen from its side folds over where it runs toward the lens: stars of torn paper. A beam may do that)
  vFace=mix(smoothstep(.3,.75,d),1.0,min(1.0,energy));
+ // (current that jumps past the lens is not there: a thread of it was a pipe across the picture)
+ vFace*=mix(1.0,smoothstep(4.0,24.0,-mvPosition.z),dash);
  mvPosition.xyz+=across*side*width*.5;
  gl_Position=projectionMatrix*mvPosition;
  #include <fog_vertex>
@@ -329,16 +331,6 @@ export function trail(group, points, color, width, energy = 1, thin = 0, dash = 
 // The front of a blow (pressure): how long it runs, how hard it brakes, and when it passes r on its way out to R
 const FRONT_RUN = .93, FRONT_K = 2.7;
 export const frontTime = (r, R) => FRONT_RUN * (1 - Math.pow(1 - Math.min(.995, Math.max(0, r / R)), 1 / FRONT_K));
-
-const _side = new THREE.Vector3();
-/** How a card at pos must be turned for its foot-to-top to run along dir (world, a unit long) as the lens sees it: out[0]; out[1]:
- *  how much of its length is seen (little, where it points at the lens). */
-export function seenAlong(pos, dir, out) {
-  const fx = pos.x - fxEye.x, fy = pos.y - fxEye.y, fz = pos.z - fxEye.z, l = Math.hypot(fx, fy, fz) || 1, h = Math.hypot(fx, fz);
-  if (h < 1e-3) { out[0] = 0; out[1] = 1; return; }
-  const rx = -fz / h, rz = fx / h, vy = fy / l, ax = dir.x * rx + dir.z * rz, ay = -rz * vy * dir.x + (h / l) * dir.y + rx * vy * dir.z;
-  out[0] = Math.atan2(-ax, ay); out[1] = Math.min(1, Math.hypot(ax, ay));
-}
 
 export function oriented(pos, dir) {
   const g = new THREE.Group(); g.position.copy(pos);
@@ -739,16 +731,6 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
     });
   }
 
-  /** How a card at (x, y, z) of a group (moved and scaled, never turned) must be turned for its foot-to-top to run along
-   *  (dx, dy, dz) as the lens sees it (r), and how much of that is seen (k). */
-  const _look = { r: 0, k: 1 };
-  function look(group, x, y, z, dx, dy, dz) {
-    const g = group.position, s = group.scale.x, fx = g.x + x * s - fxEye.x, fy = g.y + y * s - fxEye.y, fz = g.z + z * s - fxEye.z, l = Math.hypot(fx, fy, fz) || 1, h = Math.hypot(fx, fz) || 1;
-    const rx = -fz / h, rz = fx / h, vy = fy / l, ax = dx * rx + dz * rz, ay = -rz * vy * dx + h / l * dy + rx * vy * dz;
-    _look.r = Math.atan2(-ax, ay); _look.k = Math.min(1, Math.hypot(ax, ay) / (Math.hypot(dx, dy, dz) || 1));
-    return _look;
-  }
-
   /** The atomic cloud. In its order: a crack of light where it was struck, a ball of wound light that lifts off the ground, a
    *  wall of fire running out along the street with the dust behind it, then the cloud: the fire climbs on its own stem, rolls
    *  over into a cap and is folded into the smoke, which it lights from inside until it goes out; sparks, small fires, haze.
@@ -816,8 +798,8 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
         // (each tongue stands away from the middle of the ball; under the cap they fan out from the head of the stem and curl up round
         //  its rim, their feet in one another; on the stem, up)
         const vr = Math.sin(b) * (1 - late) + (cap ? 1 : .15) * late, vy = (Math.cos(b) + .25) * (1 - late) + (cap ? .12 + 1.1 * roll * (.3 + far) : 1) * late;
-        const go = clamp((end - T) / (end * .4)), h = Math.min(18 / scale, (cap ? 9 + W * .3 : 7 + H * .3) * k * (.5 + .6 * clamp(T * 6))) * (.7 + .3 * go), sn = Math.sin(a), cs = Math.cos(a), dir = look(group, sn * r, y, cs * r, sn * vr, vy, cs * vr);
-        blaze.set(i, sn * r + T * 1.1 + sn * vr * h * .3, y + vy * h * .3, cs * r + cs * vr * h * .3, h * randStable(i + 30, .5, .75) * (cap ? 1 : .7), h * Math.max(.6, dir.k), dir.r, air && !cap && late > .5 ? 0 : clamp(T * 25) * Math.min(1, go * 1.9) * (cap || late < .5 ? 1 : .7 + .3 * Math.sin(T * 21 + i * 2)), (T * 38 + i * 7) % 63);
+        const go = clamp((end - T) / (end * .4)), h = Math.min(18 / scale, (cap ? 9 + W * .3 : 7 + H * .3) * k * (.5 + .6 * clamp(T * 6))) * (.7 + .3 * go), sn = Math.sin(a), cs = Math.cos(a);
+        blaze.set(i, sn * r + T * 1.1 + sn * vr * h * .3, y + vy * h * .3, cs * r + cs * vr * h * .3, h * randStable(i + 30, .5, .75) * (cap ? 1 : .7), h, laid(sn * vr, vy, cs * vr, LAY.BLAZE), air && !cap && late > .5 ? 0 : clamp(T * 25) * Math.min(1, go * 1.9) * (cap || late < .5 ? 1 : .7 + .3 * Math.sin(T * 21 + i * 2)), (T * 38 + i * 7) % 63);
       }
       // the front: tongues of it standing up along the street, running out to where the blast ends; a few go on burning
       for (let i = 0; i < front.n; i++) {
@@ -990,7 +972,7 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
     const star = puffs(group, 1, getTexture, { star: true, color: 0xffc070 }), crack = puffs(group, 2, getTexture, { sheet: 'energy_burst_8x8', energy: true, color: 0xff8f34 });
     const tongue = puffs(group, count(12), getTexture, { hot: true, ember: true, color: 0xffa24a }), smoke = puffs(group, count(7), getTexture, { color: 0xbab2a8 });
     // (the flame itself, cards laid along the shot as the lens sees it: three out of the mouth, one out of either side of the brake)
-    const jet = dir ? puffs(group, 5, getTexture, { sheet: 'fire_loop_8x8', energy: true, color: 0xff8a2a }) : null, way = dir ? new THREE.Vector3().copy(dir).normalize() : null, off = dir ? new THREE.Vector3(dir.z || 1e-3, 0, -dir.x).normalize() : null, offIn = dir ? off.clone().applyQuaternion(group.quaternion.clone().invert()) : null, seen = [0, 1]; // (off: level, across the barrel; offIn: in its own frame)
+    const jet = dir ? puffs(group, 5, getTexture, { sheet: 'fire_loop_8x8', energy: true, color: 0xff8a2a }) : null, off = dir ? new THREE.Vector3(dir.z || 1e-3, 0, -dir.x).normalize().applyQuaternion(group.quaternion.clone().invert()) : null; // (off: level, across the barrel, in the group's own frame, where the shot runs along +z)
     const lamp = size >= .8 ? lightBurst(world, pos, size * .45, { quiet: true }) : null;
     const effect = new PowerEffect(world, group, life, T => {
       lamp?.update(T);
@@ -998,8 +980,7 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
       const j = T / .15; if (jet && j > 1) jet.mesh.visible = false; else if (jet) for (let i = 0; i < 5; i++) {
         const vent = i > 2, L = S * (vent ? 3 : [6.6, 4.6, 3.4][i]) * (.55 + .6 * Math.sqrt(Math.min(1, j * 1.6))), sx = i === 3 ? 1 : -1;
         if (vent && size < .5) { jet.set(i, 0, 0, 0, 0, 0, 0, 0); continue; }
-        if (vent) seenAlong(pos, _side.copy(off).multiplyScalar(sx).addScaledVector(way, .35).normalize(), seen); else seenAlong(pos, way, seen);
-        const q2 = vent ? sx * L * .42 : 0; jet.set(i, q2 * offIn.x, q2 * offIn.y, q2 * offIn.z + L * (vent ? .16 : .44), L * (vent ? .34 : .4), L * Math.max(.34, seen[1]), seen[0], 1 - j * j, (T * 90 + i * 17 + turn * 9) % 63);
+        const q2 = vent ? sx * L * .42 : 0; jet.set(i, q2 * off.x, q2 * off.y, q2 * off.z + L * (vent ? .16 : .44), L * (vent ? .34 : .4), L, vent ? laid(sx * off.x, sx * off.y, sx * off.z + .35, LAY.JET) : laid(0, 0, 1, LAY.JET), 1 - j * j, (T * 90 + i * 17 + turn * 9) % 63);
       }
       // (its first half only: later it is a ring of loose petals, a firework)
       q = T / (dir ? .09 : .13); if (q > 1) crack.mesh.visible = false; else for (let i = 0; i < 2; i++) { const s = S * (i ? 2 : 3.4) * (.75 + .45 * q); crack.set(i, 0, 0, dir ? S * (i ? 1.5 : .3) : 0, s, s, turn + i * 2, 1 - q * q * .7, 9 + q * 17); }

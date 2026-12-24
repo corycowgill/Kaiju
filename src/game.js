@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.30.28', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.30.29', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -6505,6 +6505,7 @@ function fireBeam() {
   castPresence('beam', variant === 'mecha' ? PLASMA : cfg.glow ?? cfg.color);
 
   state._beamStanceT = 0.6; // pose: head leans forward, jaw opens
+  _beamView.left = atomic ? 1.5 : 0.85;
   // The head goes out over the aim and stays on it while the beam burns (kaijuActs.js; the models' own casts swung it
   // away, and the beam hung in the air beside it)
   if (state.kaiju.glb && !playAct(state.kaiju.glb, atomic ? 'h_breath' : 'h_beam', 0.08, { commit: atomic ? 1.25 : 0.95 })) {
@@ -8036,6 +8037,10 @@ function updateCamera(dt=1/60) {
   if (lone) { lone.cameraUpdate(); return; }
   const k = state.kaiju;
   if (!k) return;
+  // (in whatever view it was fired; a paused beam is still to burn)
+  const beamDt = state.paused && !onlineSession ? 0 : dt;
+  if (_beamView.left > 0) _beamView.left -= beamDt;
+  else if (_beamView.k > 0) { _beamView.k *= Math.exp(-beamDt / 0.5); if (_beamView.k < 0.002) _beamView.k = 0; }
   // Sun offset stays constant relative to the kaiju so shadows follow it
   // through the city without ever overflowing the 90u shadow camera.
   if (sun && (sun.castShadow || _lookLevel !== 'tokyo')) {
@@ -8087,8 +8092,11 @@ function updateCamera(dt=1/60) {
     // (sized to the kaiju: the nine stand 0.9-1.2 of Gorrak's height)
     const s = THREE.MathUtils.clamp(tall / CAM_REF_TALL, .85, 1.25);
     desiredDist = rig.len * s;
-    side = rig.side * s;
-    _camOffset.set(-sinY, (rig.up - state.pitch * rig.pitchCam) / rig.len, -cosY).normalize().multiplyScalar(desiredDist);
+    // While his beam burns the lens leans out past his shoulder and up, as far as the houses leave it room: from straight behind him he hid
+    // what he breathed
+    if (_beamView.left > 0) _beamView.k += (_beamRoom(k, rig, s, sinY, cosY) - _beamView.k) * (1 - Math.exp(-beamDt / 0.11));
+    side = (rig.side + BEAM_LEAN.side * _beamView.k) * s;
+    _camOffset.set(-sinY, (rig.up + BEAM_LEAN.up * _beamView.k - state.pitch * rig.pitchCam) / rig.len, -cosY).normalize().multiplyScalar(desiredDist);
     // over the right shoulder: the kaiju stands left of centre and the street ahead is clear
     _camOffset.x += -cosY * side; _camOffset.z += sinY * side;
     // never under the street
@@ -8177,6 +8185,21 @@ function updateCamera(dt=1/60) {
   }
   _camLookPrev.copy(_camLook);
   camera.lookAt(_camLook);
+}
+
+/** How far (0..1) the lens can lean out while a beam burns: the furthest of four steps that has the boom clear of the houses all the way there. */
+const _leanArm = { sin: 0, cos: 1, back: 40, up: 0, side: 0, vx: 0, vz: 0, body: 0 };
+function _beamRoom(k, rig, s, sinY, cosY) {
+  if (reducedCombatMotion) return 0;
+  const A = _leanArm; A.sin = sinY; A.cos = cosY; A.vx = state.vel.x; A.vz = state.vel.z; A.body = collideRadius(state.monsterKey);
+  let room = 0;
+  for (let f = 0.25; f <= 1; f += 0.25) {
+    const t = (rig.up + BEAM_LEAN.up * f - state.pitch * rig.pitchCam) / rig.len, d = rig.len * s / Math.sqrt(1 + t * t);
+    A.back = d; A.up = Math.max(t * d, CAM_FLOOR - _camHead.y); A.side = (rig.side + BEAM_LEAN.side * f) * s;
+    if (!_chase.room(world.buildingGrid, _camHead, A)) break;
+    room = f;
+  }
+  return room;
 }
 
 /** Lower the look point until the kaiju's shoulders are inside the picture (in the open they always are). */
@@ -9298,6 +9321,7 @@ const CAM_RIGS = {
   default: { shoulder: true, len: 40, up: -2,  pitchCam: 22, side: 12, ahead: 90, lift: 8, pitchLook: 60 },
   far:     { shoulder: false, len: 51, up: 28, pitchCam: 25, side: 0, ahead: 0,  lift: 0, pitchLook: 27 },
 };
+const BEAM_LEAN = { side: 11, up: 7 }, _beamView = { left: 0, k: 0 }; // (u further out and up while a beam burns; seconds of it left, and how far the lens has gone)
 const CAM_REF_TALL = 32, CAM_PIVOT = 0.72, CAM_FLOOR = 3; // (Gorrak stands 32 u tall)
 const _camLookPrev = new THREE.Vector3();
 let _camRigKey = CAM_RIGS[settings.get('camDist')] ? settings.get('camDist') : 'default', _camRigNow = null, _camRigBlend = 1;

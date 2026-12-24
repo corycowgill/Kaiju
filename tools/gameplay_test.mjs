@@ -644,6 +644,25 @@ test("Gorrak's moves stay within their budget, on land and on water, and leave t
   }
 });
 
+test('a card that lies along something is turned for the lens there is when it is drawn', async () => {
+  const { laid, layOut, LAY, fxEye } = await import('../src/fxBatch.js');
+  const m = new THREE.Matrix4().makeRotationY(0.7).elements, tape = new Float32Array(1), at = [3, 10, -4], was = fxEye.clone();
+  const seen = (dir, how, eye) => { tape[0] = laid(...dir, how); assert.ok(tape[0] < -1000 && tape[0] === laid(...dir, how), 'kept to the last digit as a 32-bit number'); fxEye.set(...eye); return { ...layOut(tape[0], m, ...at) }; };
+  // what the lens sees: the direction itself, put through a camera that looks at the card
+  const through = (dir, eye) => {
+    const cam = new THREE.PerspectiveCamera(); cam.position.set(...eye); cam.lookAt(...at); cam.updateMatrixWorld(true);
+    const d = new THREE.Vector3(...dir).normalize().transformDirection(new THREE.Matrix4().fromArray(m)).transformDirection(cam.matrixWorldInverse); return { r: Math.atan2(-d.x, d.y), k: Math.hypot(d.x, d.y) };
+  };
+  for (const eye of [[60, 24, 10], [-50, 8, 40], [5, 30, -80], [3, 60, 30]]) for (const dir of [[0, 1, 0], [0, 0, 1], [0.6, 0.2, -0.7], [-0.4, -0.9, 0.3], [1, 0, 0]]) for (const how of Object.values(LAY)) {
+    const s = seen(dir, how, eye), t = through(dir, eye), off = s.r - (how === LAY.ACROSS ? Math.PI / 2 : 0) - t.r;
+    if (t.k > 0.15) assert.ok(Math.abs(Math.atan2(Math.sin(off), Math.cos(off))) < 0.02, `turned ${off} off for ${dir} from ${eye}`);
+    assert.ok(s.w > 0 && s.w <= 1 && s.h > 0 && s.h <= 1 && s.o >= 0 && s.o <= 1);
+  }
+  // one that flies straight at the lens is not a dab in the picture
+  fxEye.set(3, 10, 60); assert.equal(layOut(laid(...new THREE.Vector3(0, 0, 1).applyAxisAngle(new THREE.Vector3(0, 1, 0), -0.7).toArray()), m, ...at).o, 0);
+  fxEye.copy(was);
+});
+
 test('VS rival telegraphs a beam and only applies damage on release', async () => {
   const {KaijuDuelRival, duelHealth} = await import('../src/kaijuDuel.js');
   const {MONSTERS} = await import('../src/monsters.js');

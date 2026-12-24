@@ -6,7 +6,7 @@
 
 A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio that lets the model cook, then eats whatever comes out of the oven.
 
-Current build: **v1.30.28** (`index.html` import map; `src/game.js` logs it on boot).
+Current build: **v1.30.29** (`index.html` import map; `src/game.js` logs it on boot).
 
 ---
 
@@ -864,13 +864,15 @@ and the colour taken away: lava drips and crusts, water stands up in sheets, ice
 - **Cards** (`src/fxBatch.js`). All camera-facing pieces (fire, smoke, dust, sparks, water, light) go out in a few
   instanced draws, whatever the number of effects. A spark is drawn out along its own flight. Light of any colour goes
   through one ramp, deep at its edge and white only at its heart. Smoke and dust take the light of the hour and of the
-  effects' own lamps, on the side that faces them.
+  effects' own lamps, on the side that faces them. A sheet of water or a tongue of flame keeps the way it is thrown
+  (`laid()`), and is turned as it is drawn, so a replay shows it right from any side.
 - **The kit** (`src/powerVfx.js`): cards (`puffs`), ribbons of energy or mist (`trail`), explosions, muzzle flashes,
   shells, shock fronts, splashes, missiles, the atomic cloud. Everything is pooled and staged at START; nothing is built
   and no shader is linked in play. `src/powerMatter.js` makes the solid pieces: basalt, ice, blades, roots, torn steel, waves.
 - **The moves** (`src/kaijuPowers.js`): beam, impact, roar, charge, ultimate and stomp of the nine kaiju, and the mark
   each leaves on the ground. `src/atomicBlast.js` is Gorrak's breath, with the light that climbs his spines before it.
-  What is drawn ends where the damage ends.
+  What is drawn ends where the damage ends. While a beam burns the shoulder camera leans out to show it, as far as the
+  houses leave room (`chaseCamera.js` `room()`; not with a system set to less motion).
 - **Shock fronts** of the big blows bend the picture as they pass (`world.bend`, desktop only).
 - **Picture sheets** in `assets/vfx`: explosion, burst, wisp, splash, lightning and Brineveil's water are worked out by
   `tools/vfx_energy.py`, smoke and dust by `tools/vfx_smoke.py`.
