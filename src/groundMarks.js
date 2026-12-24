@@ -64,12 +64,12 @@ function _pool(cap, map, order, tag, lit) {
   const im = new THREE.InstancedMesh(geo, mat, cap);
   im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(cap * 3).fill(1), 3);
   im.count = 0; im.frustumCulled = false; im.matrixAutoUpdate = false; im.castShadow = false; im.receiveShadow = false;
-  im.renderOrder = order; im.userData[tag] = true;
+  im.renderOrder = order; im.userData[tag] = true; // (below 0, before the effects' cards: drawn after them it painted over every flame and splash that had open ground behind it, and left those before a wall)
   return { im, cap, next: 0, count: 0 };
 }
 let _dust = null, _crack = null;
 function _ensure(scene) {
-  if (!_dust) { _dust = _pool(DUST_CAP, _dustTexture(), 1, 'groundDust', true); _crack = _pool(CRACK_CAP, _crackTexture(), 2, 'groundCrack', false); }
+  if (!_dust) { _dust = _pool(DUST_CAP, _dustTexture(), -0.8, 'groundDust', true); _crack = _pool(CRACK_CAP, _crackTexture(), -0.7, 'groundCrack', false); }
   for (const p of [_dust, _crack]) if (p.im.parent !== scene) { p.next = 0; p.count = 0; p.im.count = 0; scene.add(p.im); }
 }
 function _place(p, x, z, r, y, color) {

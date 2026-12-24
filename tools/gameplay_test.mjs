@@ -15,7 +15,7 @@ globalThis.location = { search: '?q=high' };
 globalThis.localStorage = { getItem: () => null };
 const effects = await import('../src/effects.js');
 const vfx = await import('../src/vfx.js');
-const { KAIJU_POWERS, spawnKaijuPower, liveKaijuPowers, updateKaijuPowers, resetKaijuPowers } = await import('../src/kaijuPowers.js');
+const { KAIJU_POWERS, spawnKaijuPower, spawnPowerStomp, liveKaijuPowers, updateKaijuPowers, resetKaijuPowers } = await import('../src/kaijuPowers.js');
 const { MONSTERS } = await import('../src/monsters.js');
 const { SIGNATURES, createSignatures } = await import('../src/wrestling/signatures.js');
 const { createBus, EV } = await import('../src/wrestling/events.js');
@@ -196,16 +196,17 @@ test('textured power layers stay batched and all instance values stay finite', (
     const fx = vfx.spawn(name, { world, origin: new THREE.Vector3(0, 20, 0), dir: new THREE.Vector3(0, 0, -1),
       pos: new THREE.Vector3(), args: [0, 60, 60, 1.4], length: 90,
       fromPos: new THREE.Vector3(), toPos: new THREE.Vector3(20, 0, 0) });
-    let meshes = 0;
-    fx.mesh.traverse(o => { if (o.isMesh) meshes++; });
-    assert.ok(meshes <= 4, `${name}: ${meshes} draw calls`);
+    // (card layers are drawn together, whoever they belong to: fxBatch.js. What is left is a draw each)
+    let meshes = 0, layers = 0;
+    fx.mesh.traverse(o => { if (o.isFxMesh) layers++; else if (o.isMesh) meshes++; });
+    assert.ok(meshes <= 4 && layers <= 8, `${name}: ${meshes} draw calls, ${layers} card layers`);
     for (let f = 0; f < 20; f++) {
       fx.tick(1 / 60);
       fx.mesh.traverse(o => {
         for (const a of Object.values(o.geometry?.attributes || {})) assert.ok(a.array.every(Number.isFinite), `${name} non-finite vertex/instance data`);
       });
     }
-    effects.finishEffect(fx); assert.equal(scene.children.length, 0);
+    effects.finishEffect(fx); assert.equal(scene.children.filter(o => !o.isLight).length, 0); // (the lamps are the pool's)
   }
 });
 
@@ -216,11 +217,12 @@ test('combat VFX remain bounded and clean up their geometry on expiry or retirem
       const world={scene,effects:[],time:0};
       const fx=vfx.spawn(name,{world,pos:new THREE.Vector3(),origin:new THREE.Vector3(0,2,0),
         dir:new THREE.Vector3(0,0,-1),normal:new THREE.Vector3(0,0,1),length:300,source,args:[2,8]});
-      assert.ok(fx,`${name} exists`);let draws=0,disposed=0;
+      assert.ok(fx,`${name} exists`);let draws=0,disposed=0,layers=0;
       // (a pooled part, powerVfx.js poolKey, is kept for the next effect instead of disposed: it counts as released when it left the scene)
       const pooled=[];
-      fx.mesh.traverse(o=>{if(o.isMesh){draws++;if(o.userData.poolKey||o.geometry.userData.shared)pooled.push(o);else o.geometry.addEventListener('dispose',()=>disposed++);}});
-      assert.ok(draws<=5,`${name}: ${draws} draws`);
+      fx.mesh.traverse(o=>{if(o.isMesh){draws++;if(o.isFxMesh)layers++;if(o.userData.poolKey||o.geometry.userData.shared)pooled.push(o);else o.geometry.addEventListener('dispose',()=>disposed++);}});
+      // (card layers are drawn together, whoever they belong to: fxBatch.js. What is left is a draw each)
+      assert.ok(draws-layers<=3&&layers<=7,`${name}: ${draws-layers} draws, ${layers} card layers`);
       for(let i=0;i<12;i++) {
         source.position.x+=.1;fx.tick(1/60);
         fx.mesh.traverse(o=>{for(const a of Object.values(o.geometry?.attributes||{}))assert.ok(a.array.every(Number.isFinite),name);});
@@ -247,6 +249,33 @@ test('a newer Kaiju power outlives a flood of other effects and is cleared by a 
   assert.equal(fx.dead, true); assert.equal(fx.mesh.parent, null); assert.equal(liveKaijuPowers().length, 0);
 });
 
+test('the stomp of every kaiju stays in its budget, on land and on water, and gives everything back', () => {
+  for (const cfg of Object.values(MONSTERS)) for (const sea of [false, true]) {
+    const world = { scene: new THREE.Scene(), effects: [], spawnExplosion() {}, spawnShockwave() {}, shake() {}, bend() {}, isWater: () => sea };
+    assert.equal(spawnPowerStomp(world, cfg.variant, new THREE.Vector3(4, 0, -7), 27), true, `${cfg.variant} has a stomp`);
+    const fx = liveKaijuPowers().at(-1), name = `${cfg.variant} ${sea ? 'on water' : 'on land'}`;
+    let draws = 0, layers = 0, most = 0;
+    fx.mesh.traverse((o) => { if (!o.isMesh) return; draws++; if (o.isFxMesh) layers++; });
+    assert.ok(draws - layers <= 10 && layers <= 14, `${name}: ${draws - layers} draws, ${layers} card layers`);
+    for (let t = 0; t < 2.2; t += 1 / 30) {
+      updateKaijuPowers(1 / 30);
+      let cards = 0;
+      fx.mesh.traverse((o) => {
+        if (o.isInstancedMesh) assert.ok(o.instanceMatrix.array.every(Number.isFinite), `${name}: finite matter`);
+        else if (o.isFxMesh) { assert.ok(o.fx.d.every(Number.isFinite), `${name}: finite cards`); for (let i = 0; i < o.fx.n; i++) if (o.fx.d[i * 8 + 6] >= 0.004) cards++; }
+        else if (o.isMesh) assert.ok(o.geometry.attributes.position.array.every(Number.isFinite), `${name}: finite ribbons`);
+      });
+      most = Math.max(most, cards);
+    }
+    assert.ok(most <= 260, `${name}: ${most} cards at once`);
+    updateKaijuPowers(6); updateKaijuPowers(0);
+    assert.equal(fx.dead, true); assert.equal(fx.mesh.parent, null);
+    for (const other of world.effects) { other.tick(6); other.tick(1); }
+    assert.equal(world.scene.children.filter((o) => !o.isLight && !/decal/.test(o.name)).length, 0, `${name}: everything it spawned is gone`);
+    resetKaijuPowers();
+  }
+});
+
 test('all six new Kaiju powers initialize, animate, and release their resources', () => {
   const extents = { beam: 200, roar: 85, charge: 30, ult: 130, impact: 35 };
   for (const key of Object.keys(KAIJU_POWERS)) {
@@ -258,11 +287,11 @@ test('all six new Kaiju powers initialize, animate, and release their resources'
       assert.equal(spawnKaijuPower(world, cfg, move, new THREE.Vector3(5, move === 'beam' ? 30 : 0, -5), { direction, extent: extents[move] }), true);
       const fx = liveKaijuPowers().at(-1);
       assert.ok(fx && !fx.dead && !world.effects.includes(fx), `${key} ${move}: a live power, outside world.effects (never trimmed by its cap)`);
-      let draws = 0, owned = 0, geometries = 0, materials = 0, instanced = 0, instances = 0;
+      let draws = 0, layers = 0, owned = 0, geometries = 0, materials = 0, instanced = 0, instances = 0;
       const pooled = [];
       fx.mesh.traverse(object => {
         if (!object.isMesh) return;
-        draws++;
+        draws++; if (object.isFxMesh) layers++;
         // (puff layers and ribbons go back to powerVfx's pool instead of being disposed)
         if (object.userData.poolKey) pooled.push(object);
         else {
@@ -276,7 +305,8 @@ test('all six new Kaiju powers initialize, animate, and release their resources'
         assert.ok(object.material.isShaderMaterial || heat || (object.material.isMeshStandardMaterial && object.isInstancedMesh && !object.material.transparent && !object.instanceColor),
           `${key} ${move}: ${object.material.type} would need a program of its own`);
       });
-      assert.ok(draws >= 3 && draws <= 12, `${key} ${move}: ${draws} draw calls`);
+      // (card layers of every live effect are drawn together: fxBatch.js. Ribbons and solid pieces are a draw each)
+      assert.ok(draws >= 3 && draws - layers <= 10 && layers <= 14, `${key} ${move}: ${draws - layers} draws, ${layers} card layers`);
       for (let t = 0; t < 1.2; t += 1 / 30) {
         updateKaijuPowers(1 / 30);
         fx.mesh.traverse(object => {
@@ -588,6 +618,29 @@ test('atomic breath resolves once at the released bolt endpoint and resets pendi
     assert.equal(hits.length, 1);
   } finally {
     resetAtomicBlasts();
+  }
+});
+
+test("Gorrak's moves stay within their budget, on land and on water, and leave the scene", async () => {
+  const {fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts} = await import('../src/atomicBlast.js');
+  const {spawnPowerAccent, spawnPowerAftermath} = await import('../src/kaijuPowers.js');
+  for (const wet of [false, true]) {
+    const scene = new THREE.Scene(), world = {scene, effects: [], isWater: () => wet, spawnExplosion() {}, spawnShockwave() {}, shake() {}};
+    const count = () => { let draws = 0, layers = 0; scene.traverse(o => { if (o.isFxMesh) layers++; else if (o.isMesh) draws++; for (const a of o.isMesh && !o.isFxMesh ? Object.values(o.geometry.attributes) : []) assert.ok(a.array.every(Number.isFinite), 'finite'); }); return [draws, layers]; };
+    const tick = dt => { updateAtomicBlasts(dt); updateKaijuPowers(dt); for (let i = world.effects.length - 1; i >= 0; i--) { world.effects[i].tick(dt); if (world.effects[i].dead) world.effects.splice(i, 1); } };
+    assert.equal(spawnPowerAccent(world, 'gojira', 'charge', new THREE.Vector3(), 19, new THREE.Vector3(0, 0, -1)), true);
+    let [draws, layers] = count(); assert.ok(draws <= 10 && layers <= 14, `sweep: ${draws} draws, ${layers} card layers`);
+    for (let i = 0; i < 100; i++) tick(1 / 30);
+    // (straight down his own z: the way setFromUnitVectors turned over)
+    fireAtomicBreath(scene, new THREE.Vector3(0, 23, 0), new THREE.Vector3(0, -.2, -1).normalize(), 110, 0x66ff66, null, {world});
+    for (let i = 0; i < 15; i++) tick(1 / 30);
+    [draws, layers] = count(); assert.ok(draws <= 10 && layers <= 14, `breath: ${draws} draws, ${layers} card layers`);
+    for (let i = 0; i < 240; i++) tick(1 / 30);
+    assert.equal(spawnPowerAftermath(world, 'gojira', new THREE.Vector3(), 97), true);
+    [draws, layers] = count(); assert.ok(draws <= 10 && layers <= 14, `ultimate: ${draws} draws, ${layers} card layers`);
+    for (let i = 0; i < 300; i++) tick(1 / 30);
+    resetAtomicBlasts(); resetKaijuPowers();
+    assert.equal(scene.children.filter(o => !o.isLight).length, 0, 'all of it is gone');
   }
 });
 

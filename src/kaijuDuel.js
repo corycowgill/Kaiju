@@ -254,7 +254,8 @@ export class KaijuDuelRival {
       const length = cover?.distance ?? BEAM_RANGE;
       const cfg = this.config.beam;
       if (!world.spawnKaijuPower?.(this.config, 'beam', this.ray.origin, { direction: this.ray.direction, extent: length })) {
-        world.spawnBeam(this.ray.origin, this.ray.direction, length, cfg.color, cfg.glow);
+        const mech = this.config.variant === 'mecha'; // (her plasma as the player's own: game.js PLASMA)
+        world.spawnBeam(this.ray.origin, this.ray.direction, length, mech ? 0xff4c16 : cfg.color, mech ? 0xffb060 : cfg.glow);
       }
       this.body.copy(player);
       this.body.y += 12;
@@ -289,7 +290,7 @@ export class KaijuDuelRival {
     const stomp = this.kind === 'stomp';
     const radius = stomp ? 17 : 12;
     this.point.copy(this.target).setY(.3);
-    if (stomp) world.spawnShockwave?.(this.point, 0xffb777, radius);
+    if (stomp) { if (world.spawnStomp) world.spawnStomp(this.point, this.config.variant, radius); else world.spawnShockwave?.(this.point, 0xffb777, radius); }
     world.spawnDustBurst?.(this.point, radius, stomp ? 12 : 8);
     const inWarning = Math.hypot(player.x - this.target.x, player.z - this.target.z) < radius;
     const position = this.root.position;

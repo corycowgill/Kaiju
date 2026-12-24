@@ -21,7 +21,7 @@ function _make() {
   geo.rotateX(-Math.PI / 2);
   _im = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, fog: true }), CAP);
   _im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-  _im.count = 0; _im.frustumCulled = false; _im.matrixAutoUpdate = false; _im.renderOrder = 1; _im.userData.contactShadow = true;
+  _im.count = 0; _im.frustumCulled = false; _im.matrixAutoUpdate = false; _im.renderOrder = -0.6; _im.userData.contactShadow = true;
 }
 let _n = 0, _cx = 0, _cz = 0;
 function _put(root, w, l) {

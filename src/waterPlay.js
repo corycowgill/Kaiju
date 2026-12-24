@@ -6,11 +6,38 @@
 // every call is optional so a level or tier without it costs nothing.
 // No per-frame allocations.
 import audio from './audio.js';
+import vfx from './vfx.js';
+import { isMobile, LEGACY_VFX } from './quality.js';
 
 let _world = null;
 
 /** Bind the level's water (call once per city build). */
-export function bindWater(world) { _world = world; }
+export function bindWater(world) {
+  _world = world;
+  // Whatever strikes the water (a foot, a shell, a power's roots, a sinking boat) throws up a sheet of it: the level's own pool
+  // has only its drops and foam rings
+  const w = world.water;
+  if (!w || !w.splash || w._sheets || LEGACY_VFX) return;
+  const drops = w.splash;
+  w._sheets = true;
+  w.splash = (x, z, size = 1, kind = '') => { drops.call(w, x, z, size, kind); _sheet(world, x, z, size, kind); };
+}
+// (so many in the air at once, small ones fewer: a roof's rubble lands in the river in thirty pieces)
+const SHEETS = isMobile ? 4 : 11, _up = [];
+const _at = { x: 0, y: 0.2, z: 0 };
+function _sheet(world, x, z, size, kind) {
+  if (!world.scene || !world.effects) return;
+  for (let i = _up.length - 1; i >= 0; i--) if (_up[i].dead) _up.splice(i, 1);
+  if (_up.length >= (size < 1 ? SHEETS * 0.6 : SHEETS)) return;
+  // (two things that go in side by side make one splash)
+  for (const e of _up) if (e.age01 < 0.35 && Math.hypot(e.at[0] - x, e.at[1] - z) < 2 + size * 1.5 && e.size >= size) return;
+  _at.x = x; _at.z = z;
+  const e = vfx.spawn('waterSplash', { world, pos: _at, args: [size, kind] });
+  if (!e) return;
+  e.at = [x, z]; e.size = size;
+  Object.defineProperty(e, 'age01', { get() { return 1 - this.life / this.maxLife; } });
+  _up.push(e); world.effects.push(e);
+}
 
 /** 0 on land, 0..1 in water (the render's baked shore-distance field). */
 export function waterDepth(x, z) {

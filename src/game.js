@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.30.27', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.30.28', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -31,21 +31,22 @@ import * as legacyEffects from './effects.js';
 import {
   Effect, finishEffect, makeExplosion, makeSparks, makeShockwave,
   makeMuzzleFlash, makeSmokePuff, makeBeam, makeHitPulse, makeSmokeColumn,
-  makeChainLightning, makeMissileSwarm, makeAtomicDome, makeAtomicDevastation,
-  makeWingSlash, makeTailSweep, makeAfterburnerTrail, makeDustBurst,
-  makeSoundWaveRings, makeBreathCone, makeWingFlap, makeWindStreaks,
+  makeChainLightning, makeMissileSwarm,
+  makeTailSweep, makeAfterburnerTrail, makeDustBurst,
+  makeSoundWaveRings, makeBreathCone, makeWindStreaks,
   makeMissileLaunchFlash,
 } from './effects.js';
 import { Pickup, rollDrop } from './pickups.js';
 import audio from './audio.js';
 import { initAssetCache, getCacheStats, disposeInstance, markShared, reportLoadError, warnOnce, onGLBParsed, canonMaterialMaps } from './assetCache.js';
-import { QUALITY, Q_HIGH, Q_MED, Q_LOW, isMobile, QUALITY_PROFILE, GLB_CONTENT, setQualityAndReload } from './quality.js';
+import { QUALITY, Q_HIGH, Q_MED, Q_LOW, isMobile, QUALITY_PROFILE, GLB_CONTENT, LEGACY_VFX, setQualityAndReload } from './quality.js';
 import { batchCars, batchMovers, resetMoverBatches } from './carBatch.js';
 import { cutLightCost, installFastDraw } from './renderPerf.js';
 import { createResolutionState, resolutionForFrame, stepOnlineFrame, frameSeconds } from './framePerformance.js';
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
-import { KAIJU_POWERS, spawnKaijuPower, spawnPowerAftermath, spawnPowerAccent, updateKaijuPowers, resetKaijuPowers, liveKaijuPowers, stagePowerDecals, ensurePowerArt } from './kaijuPowers.js';
-import { releasePowerPart, warmPowerPool } from './powerVfx.js';
+import { addGroundCracks } from './groundMarks.js';
+import { KAIJU_POWERS, spawnKaijuPower, spawnPowerAftermath, spawnPowerAccent, spawnPowerStomp, stompFront, updateKaijuPowers, resetKaijuPowers, liveKaijuPowers, stagePowerDecals, ensurePowerArt } from './kaijuPowers.js';
+import { puffs, releasePowerPart, warmPowerPool } from './powerVfx.js';
 import { bindWater, wadeSpeedMult, wadeSink, updateWading, footfall as waterFootfall, impact as waterImpact, boatSunk, waterDepth } from './waterPlay.js';
 import vfx, { listBuilders, resetPooledLights, flipbookWarmMeshes, effectTextures, flipbooksReady, emitParticles as _vfxEmit, tickParticles as _vfxTick, resetParticles, setParticleRecorder, warnMark, landingMark, landingClock, landingDone, shellCore } from './vfx.js';
 import { emitGrit, tickGrit, resetGrit, setGritRecorder } from './grit.js';
@@ -674,16 +675,19 @@ if (RP.post) {
       shadowTint: { value: new THREE.Vector3(0.70, 0.60, 0.92) },
       highTint:   { value: new THREE.Vector3(1.05, 0.92, 0.74) },
       tGod:     { value: null },
+      // Fronts of pressure crossing the picture (world.bend): middle on the screen, radius in screen heights, how hard it bends
+      bend:     { value: [new THREE.Vector4(), new THREE.Vector4()] },
+      bendA:    { value: 1.78 },
     };
     const SAMPLES = Q_HIGH ? 12 : 6;
     // Mobile variant compiles CA, god rays and grain out entirely (one
     // texture tap per pixel instead of 3 + SAMPLES).
     const CA_GLSL = RP.cineCA ? `
-          col.r = texture2D(tDiffuse, vUv + dir * ca).r;
-          col.g = texture2D(tDiffuse, vUv).g;
-          col.b = texture2D(tDiffuse, vUv - dir * ca).b;` : `
+          col.r = texture2D(tDiffuse, uv + dir * ca).r;
+          col.g = texture2D(tDiffuse, uv).g;
+          col.b = texture2D(tDiffuse, uv - dir * ca).b;` : `
           col = texture2D(tDiffuse, vUv).rgb;`;
-    const GOD_DEFINE = RP.godRays ? '#define USE_GODRAYS' : '';
+    const GOD_DEFINE = (RP.godRays ? '#define USE_GODRAYS' : '') + (RP.cineCA ? '\n#define USE_BEND' : '');
     const GRAIN_DEFINE = RP.cineGrain ? '#define USE_GRAIN' : '';
     const cinePass = new ShaderPass({
       uniforms: cineUniforms,
@@ -704,6 +708,7 @@ if (RP.post) {
         uniform sampler2D tGod;
         uniform float gradeMix;
         uniform vec3 shadowTint, highTint;
+        uniform vec4 bend[2]; uniform float bendA;
         varying vec2 vUv;
         // (no sine: at a screen's coordinates its precision ran out, and the grain was a weave)
         float hash(vec2 p, float t) {
@@ -729,8 +734,20 @@ if (RP.post) {
           // Chromatic aberration
           vec2 c = vUv - 0.5;
           float r2 = dot(c, c);
-          vec2 dir = c * (1.0 + r2 * 1.4);
+          vec2 dir = c * (1.0 + r2 * 1.4), uv = vUv;
+          #ifdef USE_BEND
+          // A blast's front bends what is seen through it, as hot air does: it runs out over the picture and is gone
+          float crest = 0.0;
+          for (int i = 0; i < 2; i++) if (bend[i].w > 0.0) {
+            vec2 d = (vUv - bend[i].xy) * vec2(bendA, 1.0); float r = length(d), w = 0.018 + bend[i].z * 0.16, b = (r - bend[i].z) / w;
+            float k = exp(-b * b) * bend[i].w; uv -= d / max(r, 1e-4) / vec2(bendA, 1.0) * k * (b < 0.0 ? 1.0 : 0.8); crest += k;
+            dir += d / max(r, 1e-4) * k * 26.0;
+          }
+          #endif
           vec3 col;${CA_GLSL}
+          #ifdef USE_BEND
+          col *= 1.0 + crest * 3.0;
+          #endif
 
           // God rays: radial blur from the sun's screen position. Each
           // sample steps toward the sun and we take a small contribution.
@@ -1023,31 +1040,34 @@ const SHARED_TRAIL_GEOM = (() => {
 markShared(SHARED_SHELL_GEOM, SHARED_TRAIL_GEOM);
 // The streak's falloff: bright down the centre line and at the head, fading to nothing at the tail
 const TRAIL_TEX = (() => {
-  const W = 16, H = 64, d = new Uint8Array(W * H * 4);
+  const W = 32, H = 128, d = new Uint8Array(W * H * 4);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    // (its head is round, inside the core: it began with a straight edge across the sky)
-    const v = (y + .5) / H, round = Math.sqrt(1 - Math.pow(Math.max(0, 1 - v / .13), 2)), across = Math.max(0, 1 - Math.abs((x + .5) / W * 2 - 1) / round), along = (1 - v) * Math.min(1, .25 + v / .1);
-    const a = Math.pow(across, 1.6) * Math.pow(along, 1.4) * 255, k = (y * W + x) * 4;
-    d[k] = d[k + 1] = d[k + 2] = a; d[k + 3] = 255;
+    // (its head is round, inside the core: it began with a straight edge across the sky. It narrows like a comet's, with a bright
+    //  thread down its middle and rags torn off its sides)
+    const v = (y + .5) / H, u = (x + .5) / W * 2 - 1, round = Math.sqrt(1 - Math.pow(Math.max(0, 1 - v / .1), 2)) * (1 - .62 * v), across = Math.max(0, 1 - Math.abs(u) / round), along = (1 - v) * Math.min(1, .4 + v / .08);
+    const rag = 1 - .5 * v * (.5 + .5 * Math.sin(v * 41 + u * 5) * Math.sin(v * 17 - u * 9 + 2)), thread = Math.pow(across, 5);
+    const a = Math.min(1, (Math.pow(across, 1.25) * .8 + thread * .6) * Math.pow(along, 1.15) * rag), k = (y * W + x) * 4;
+    d[k] = 255; d[k + 1] = 200 + 55 * thread * (1 - v); d[k + 2] = 170 + 85 * thread * (1 - v); d[k + 3] = a * 255;
   }
   const t = new THREE.DataTexture(d, W, H, THREE.RGBAFormat);
   t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true;
   return t;
 })();
-const _trailMat = (color) => new THREE.MeshBasicMaterial({ color, map: TRAIL_TEX, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
+// (laid over what is behind it, not added to it: added, an orange streak was a pale pink one on a day sky)
+const _trailMat = (color) => new THREE.MeshBasicMaterial({ color, map: TRAIL_TEX, transparent: true, blending: THREE.NormalBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
 // size: core radius; len: how far the core is stretched along its flight; trail / wide: the
 // streak's length and width (u); smoke: seconds between smoke puffs left behind (rockets)
 const SHELL_PROFILES = {
-  tank:   { speed: 80,  damage: 9,  size: 0.26, len: 3.2, trail: 10, wide: 0.9, mat: new THREE.MeshBasicMaterial({ color: 0xffc070 }), glow: _trailMat(0xff8a30) },
-  heli:   { speed: 90,  damage: 6,  size: 0.17, len: 3.6, trail: 8,  wide: 0.6, mat: new THREE.MeshBasicMaterial({ color: 0xfff0b0 }), glow: _trailMat(0xffc850) },
-  mech:   { speed: 70,  damage: 20, size: 0.34, len: 2.8, trail: 10, wide: 1.25, smoke: .07, mat: new THREE.MeshBasicMaterial({ color: 0xffa060 }), glow: _trailMat(0xff6a28) },
-  jet:    { speed: 110, damage: 7,  size: 0.20, len: 4.0, trail: 10, wide: 0.7, mat: new THREE.MeshBasicMaterial({ color: 0xff9070 }), glow: _trailMat(0xff4a2a) }, // was 11 @ 0.4 s strafe cadence
-  rifle:  { speed: 140, damage: 2,  size: 0.07, len: 3.6, trail: 5,  wide: 0.24, mat: new THREE.MeshBasicMaterial({ color: 0xfff4d8 }), glow: _trailMat(0xffd890) },
-  boss:   { speed: 75,  damage: 14, size: 0.62, len: 2.2, trail: 13, wide: 2.0, smoke: .08, mat: new THREE.MeshBasicMaterial({ color: 0xff6050 }), glow: _trailMat(0xff2a1a) }, // was 32 / 0.55: telegraphed now, bigger + readable
+  tank:   { speed: 80,  damage: 9,  size: 0.36, len: 3.2, trail: 17, wide: 1.5, star: 5, mat: new THREE.MeshBasicMaterial({ color: 0xffc070 }), glow: _trailMat(0xff8a30) },
+  heli:   { speed: 90,  damage: 6,  size: 0.23, len: 3.6, trail: 13, wide: 0.95, star: 2.6, mat: new THREE.MeshBasicMaterial({ color: 0xfff0b0 }), glow: _trailMat(0xffc850) },
+  mech:   { speed: 70,  damage: 20, size: 0.46, len: 2.8, trail: 15, wide: 1.9, star: 6, smoke: .07, mat: new THREE.MeshBasicMaterial({ color: 0xffa060 }), glow: _trailMat(0xff6a28) },
+  jet:    { speed: 110, damage: 7,  size: 0.27, len: 4.0, trail: 17, wide: 1.1, star: 3, mat: new THREE.MeshBasicMaterial({ color: 0xff9070 }), glow: _trailMat(0xff4a2a) }, // was 11 @ 0.4 s strafe cadence
+  rifle:  { speed: 140, damage: 2,  size: 0.1, len: 3.6, trail: 8,  wide: 0.38, mat: new THREE.MeshBasicMaterial({ color: 0xfff4d8 }), glow: _trailMat(0xffd890) },
+  boss:   { speed: 75,  damage: 14, size: 0.78, len: 2.2, trail: 18, wide: 3.0, star: 9, smoke: .08, mat: new THREE.MeshBasicMaterial({ color: 0xff6050 }), glow: _trailMat(0xff2a1a) }, // was 32 / 0.55: telegraphed now, bigger + readable
   // a helicopter's rocket (later waves): slower than its gun, hits like two tank shells
-  rocket: { speed: 62,  damage: 13, size: 0.24, len: 2.4, trail: 8,  wide: 0.95, smoke: .06, mat: new THREE.MeshBasicMaterial({ color: 0xffb070 }), glow: _trailMat(0xff7030) },
+  rocket: { speed: 62,  damage: 13, size: 0.32, len: 2.4, trail: 11, wide: 1.5, star: 5, smoke: .06, mat: new THREE.MeshBasicMaterial({ color: 0xffb070 }), glow: _trailMat(0xff7030) },
   // artillery (its own ballistic loop, state.artyShells): drawn the same way
-  arty:   { speed: 0,   damage: 25, size: 0.36, len: 2.4, trail: 11, wide: 1.35, smoke: .1, mat: new THREE.MeshBasicMaterial({ color: 0xffb060 }), glow: _trailMat(0xff7a2a) },
+  arty:   { speed: 0,   damage: 25, size: 0.5, len: 2.4, trail: 18, wide: 2.1, star: 7, smoke: .1, mat: new THREE.MeshBasicMaterial({ color: 0xffb060 }), glow: _trailMat(0xff7a2a) },
 };
 // Push the colours into HDR (>1) so they cross the bloom threshold and read as glowing tracers
 for (const p of Object.values(SHELL_PROFILES)) { p.mat.color.multiplyScalar(2.6); p.glow.color.multiplyScalar(1.9); }
@@ -1064,7 +1084,8 @@ function makeTracer(profile, origin, dir) {
 // All tracers in two draw calls (cores, streaks) whatever the volume of fire: a tracer was
 // two meshes, so a late wave's 60 shots in the air were 120 draws. Colour is per instance.
 const TRACER_MAX = 320;
-let _tracerCores = null, _tracerTrails = null;
+let _tracerCores = null, _tracerTrails = null, _tracerStars = null; // (stars: the light at the head of each big shot, one layer of cards)
+const _tracerSky = new THREE.Group(), TRACER_STARS = isMobile ? 16 : 48;
 const _trM = new THREE.Matrix4(), _trS = new THREE.Vector3(), _trT = new THREE.Matrix4();
 function _makeTracers() {
   if (!_tracerCores) {
@@ -1079,25 +1100,28 @@ function _makeTracers() {
       im.count = 0;
     }
   }
+  if (!_tracerStars) { _tracerStars = puffs(_tracerSky, TRACER_STARS, () => null, { star: true }); _tracerStars.mesh.userData.vfxPool = true; }
   return [_tracerCores, _tracerTrails];
 }
 function _flushTracers() {
-  const n = world.shells.length + state.artyShells.length;
+  const n = world.shells.length + state.artyShells.length + state.airstrikes.length;
   if (!_tracerCores) {
     if (!n) return;
     _makeTracers();
   }
   // (a restart tears the scene down: back in on the next shot)
   if (n && !_tracerCores.parent) scene.add(_tracerCores, _tracerTrails);
-  let k = 0;
-  for (const list of [world.shells, state.artyShells]) {
+  if (n && _tracerSky.parent !== scene) scene.add(_tracerSky);
+  let k = 0, lit = 0;
+  for (const list of [world.shells, state.artyShells, state.airstrikes]) {
     for (const s of list) {
       if (k >= TRACER_MAX) break;
-      const g = s.mesh, p = g.userData.profile;
+      const g = s.mesh, p = g && g.userData.profile; // (an air strike's bomb is there for its last second only)
       if (!p) continue;
       g.updateMatrix();
       // (never thicker than 3 % of its distance: a boss's shell passing the lens was a disc as big as a car)
-      const c = Math.min(p.size, 0.016 * g.position.distanceTo(camera.position)), wide = p.wide * c / p.size;
+      // (nor thinner than can be seen at the other end of a street)
+      const far = g.position.distanceTo(camera.position), c = Math.min(Math.max(p.size, Math.min(p.size * 1.8, 0.0026 * far)), 0.016 * far), wide = p.wide * c / p.size;
       // (no longer than it has flown: the streak of a shell just fired ran back through the gun and out behind it)
       if (s._x0 === undefined) { s._x0 = g.position.x; s._y0 = g.position.y; s._z0 = g.position.z; }
       const trail = Math.min(p.trail, 0.05 + Math.hypot(g.position.x - s._x0, g.position.y - s._y0, g.position.z - s._z0));
@@ -1106,10 +1130,16 @@ function _flushTracers() {
       _trT.makeTranslation(0, 0, c * p.len * .75);
       _tracerTrails.setMatrixAt(k, _trM.copy(g.matrix).multiply(_trT).scale(_trS.set(wide, wide, trail)));
       _tracerTrails.setColorAt(k, p.glow.color);
+      if (p.star && lit < TRACER_STARS) {
+        const w = Math.min(p.star * c / p.size, far * 0.09) * (0.8 + 0.35 * Math.sin(world.time * 61 + k * 2.4));
+        p.hex ??= new THREE.Color(p.mat.color).multiplyScalar(1 / 2.6).getHex();
+        _tracerStars.tint(lit, p.hex); _tracerStars.set(lit++, g.position.x, g.position.y, g.position.z, w * 1.25, w * 0.8, 0, 0.85);
+      }
       k++;
     }
   }
   if (!k && !_tracerCores.count) return;
+  for (let i = lit; i < TRACER_STARS; i++) _tracerStars.set(i, 0, 0, 0, 0, 0, 0, 0);
   for (const im of [_tracerCores, _tracerTrails]) { im.count = k; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; }
 }
 const _tracerWhite = new THREE.Color(1, 1, 1);
@@ -1329,8 +1359,26 @@ const world = {
     audio.explosion(scale);
   },
   spawnSparks: function (pos, n) { if (this._fxRoom()) this.effects.push(makeSparks(this, pos, n)); },
-  spawnShockwave: function (pos, color, r) { this.effects.push(makeShockwave(this, pos, color, r)); },
-  spawnMuzzleFlash: function (pos, s, dir = null) { if (this._fxRoom()) this.effects.push(makeMuzzleFlash(this, pos, s, dir)); }, // (dir: the way the shot goes)
+  spawnShockwave: function (pos, color, r) { this.effects.push(makeShockwave(this, pos, color, r)); if (r >= 36) this.bend(pos, r, 0.010 + Math.min(0.016, r * 0.0001), 0.55 + r * 0.004); },
+  /** A front of pressure from pos out to radius r (world units) over `life` seconds, bending the picture by `k` (0.02 is a lot).
+   *  Two at once; nothing on phones, or for a player who asked for less motion. */
+  bend: function (pos, r, k = 0.014, life = 0.8) {
+    if (reducedCombatMotion || !RP.cineCA || settings.get('reduceFlash')) return;
+    if (_bends.length > 1) _bends.sort((a, b) => a.k * (1 - a.t / a.life) - b.k * (1 - b.t / b.life)).shift();
+    _bends.push({ x: pos.x, y: pos.y + 4, z: pos.z, r, k, life, t: 0 });
+  },
+  /** A stomp of `variant` lands at pos and strikes out to r: the front it drives out along the ground as far as it hits, the street
+   *  split under the foot, and the kaiju's own element with it (kaijuPowers.js). */
+  spawnStomp: function (pos, variant, r = 36 * POWER_RADIUS) {
+    const at = new THREE.Vector3(pos.x, 0, pos.z), wet = waterImpact(this, at.x, at.z, 2.6, 'stomp');
+    if (LEGACY_VFX) { this.spawnShockwave(at, 0xffcc44, r * 1.5); if (!wet) this.effects.push(makeDustBurst(this, at, r * 0.6, 14)); return; }
+    const front = vfx.spawn('shockwave', { world: this, pos: at, args: [0xffcc44, r, stompFront(variant)] });
+    if (front) this.effects.push(front);
+    // (one star of cracks to a place: stamping on one spot laid them on each other until it was black)
+    if (!wet && Math.hypot(at.x - _lastCrack.x, at.z - _lastCrack.z) > 9) { _lastCrack.copy(at); addGroundCracks(this.scene, at.x, at.z, 11.5); }
+    spawnPowerStomp(this, variant, at, r);
+  },
+  spawnMuzzleFlash: function (pos, s, dir = null) { if (!dir && this.time === _howitzer.t && _howitzer.at.distanceToSquared(pos) < 4) dir = _howitzer.way; if (this._fxRoom()) this.effects.push(makeMuzzleFlash(this, pos, s, dir)); }, // (dir: the way the shot goes)
   spawnSmoke: function (pos, s, trail = false) { if (this._fxRoom()) this.effects.push(makeSmokePuff(this, pos, s, trail)); },
   spawnHitPulse: function (pos, color) { if (this._fxRoom()) this.effects.push(makeHitPulse(this, pos, color)); },
   spawnDustBurst: function (pos, r, n = 8) { if (this._fxRoom()) this.effects.push(makeDustBurst(this, pos, r, n)); },
@@ -3634,6 +3682,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
       for (const move of ['beam', 'impact', 'roar', 'charge', 'ult']) {
         try { spawnKaijuPower(stub, cfg, move, P, { direction: D, extent: 20 }); } catch (e) { warnOnce('prewarm|kp|' + move, '[prewarm] kaiju power not staged:', e && e.message); }
       }
+      try { spawnPowerStomp(stub, cfg.variant, P, 20); } catch (e) { warnOnce('prewarm|kp|stomp', '[prewarm] stomp not staged:', e && e.message); }
     }
   }
   // ...and what a Havoc run makes when it first needs it: every tracer in the air (two instanced
@@ -3660,11 +3709,13 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   // waited on those links (70 ms alone, 0.4-1.5 s with the GPU shared).
   // Staged after the flipbook sheets are in: a builder staged without its
   // sheet takes the procedural fallback, not the variant it plays with.
-  let fxLink = null;
+  let fxLink = null; const bolts = [];
   if (_vfxWarmLevel !== world.level) {
     await Promise.race([flipbooksReady(), new Promise((r) => setTimeout(r, 4000))]);
     _vfxStaged = new THREE.Group();
     for (const g of _stageVfx()) _vfxStaged.add(g);
+    // (a storm's worth of bolts, let go again after the warm frame: their strips are kept, and Tridon's first beam made twenty of them)
+    { const g = new THREE.Group(), w = Object.create(world), a = new THREE.Vector3(0, 2, 0), b = new THREE.Vector3(0, 2, 10); w.scene = g; w.effects = []; for (let i = 0; i < (isMobile ? 8 : 20); i++) { const e = vfx.spawn('chainLightning', { world: w, a, b, color: 0xffaa33, life: 0.5, segs: 6 }); if (e) bolts.push(e); } _vfxStaged.add(g); }
     _vfxLinked = fxLink = _linkAsync(_vfxStaged);
   }
   // ...the marks the powers leave on the street (after the sheets: each needs its pattern)
@@ -3748,6 +3799,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   scene.remove(stage);
   if (fxLink) {
     stage.remove(_vfxStaged);
+    for (const e of bolts) finishEffect(e);
     // (their pooled parts, warm now, wait for the effects in play: powerVfx.js)
     const parts = [];
     _vfxStaged.traverse((o) => { if (o.userData.poolKey) parts.push(o); });
@@ -3759,7 +3811,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   unshade();
   if (destr) destr.release();
   for (const o of lent) o.removeFromParent(); // (each goes into the scene when it is first used)
-  resetKaijuPowers(); // (the staged powers: their parts into the pool; the marks away)
+  resetKaijuPowers(); resetPooledLights(); // (the staged powers: their parts into the pool; the marks away; and the lamps of their blasts, never ticked, that stayed lit at the level's middle)
   // ...topped up to a run's worth of simultaneous effects and drawn once (no buffers made in play)
   try { warmPowerPool(renderer, camera, scene.fog, isMobile ? 4 : 8, isMobile ? 24 : 80); } catch (e) { warnOnce('prewarm|pool', '[prewarm] power pool not warmed:', e && e.message); }
   if (kaijuRoot) stage.remove(kaijuRoot);
@@ -5833,6 +5885,7 @@ function militaryContactFeedback(kind, armored) {
 }
 
 // ---- Artillery shell support (parabolic) ----
+const _howitzer = { t: -1, at: new THREE.Vector3(), way: new THREE.Vector3() }; // (the way the last round left its barrel, for the flash that follows it)
 world.spawnArtilleryShell = (origin, target) => {
   // Compute initial velocity to hit target after T seconds
   const T = 2.4;
@@ -5843,6 +5896,7 @@ world.spawnArtilleryShell = (origin, target) => {
   const vx = (target.x - origin.x) / T;
   const vz = (target.z - origin.z) / T;
   const vy = (target.y - origin.y) / T + 0.5 * g * T;
+  _howitzer.t = world.time; _howitzer.at.copy(origin); _howitzer.way.set(vx, vy, vz).normalize();
   const m = makeTracer(SHELL_PROFILES.arty, origin, _tmpV3.set(vx, vy, vz));
 
   state.artyShells.push({
@@ -6216,10 +6270,12 @@ function _atomicDetonate(pos) {
   if (state.gameOver || !state.kaiju) return;
   const cfg = state.monsterCfg.beam;
   const ground = _tmpV2.set(pos.x, 0.3, pos.z);
-  world.spawnShockwave(ground.clone(), cfg.color, ATOMIC_OUTER_R);
-  world.spawnShockwave(ground.clone(), 0xeef6ff, ATOMIC_CORE_R * 1.3);
-  world.spawnSmokeColumn(_tmpV2.set(pos.x, 0, pos.z).clone(), isMobile ? 28 : 55);
-  if (!isMobile) world.spawnExplosion(_tmpV2.set(pos.x, Math.max(pos.y, 6), pos.z).clone(), 3); // fireball + pooled light
+  // (the crack, the fireball, the front and the cloud are atomicBlast.js's: here the street's dust, and the smoke that is
+  //  left standing when the cloud thins. A plain orange explosion went off in the middle of it)
+  const at = ground.clone();
+  world.spawnShockwave(at, cfg.color, ATOMIC_OUTER_R);
+  later(2.3, () => world.spawnSmokeColumn(at.setY(0), isMobile ? 28 : 55));
+  if (!isMobile) audio.explosion(3);
   world.shake(1.5, 0.9);
   damageInRadius(pos, ATOMIC_CORE_R, cfg.damage * 2.2, true, false, 'atomic', null, .3);
   damageInRadius(pos, ATOMIC_OUTER_R, cfg.damage * 0.5, true, false, 'atomic', null, .3);
@@ -6310,6 +6366,7 @@ function beginAtomicBreath(cfg) {
     kaijuRoot: kaiju.root, world, getMouth, follow: !!kaiju.glb, first: _fpOn, // (seen from behind its own teeth: thinner, or it is all there is to see)
     onRelease() {
       getMouth(origin);
+      if (!reducedCombatMotion) { _cast.punch = Math.max(_cast.punch, 0.6); _cast.punchT = 0; } // (the lens kicks as it leaves him)
       sent = _fpOn ? _fpEye.clone() : null;
       const target = _fpOn ? _fpTarget(ATOMIC_RANGE).enemy : _assistTarget(origin, aim, .25, ATOMIC_RANGE, false, .35);
       if (target) {
@@ -6355,6 +6412,23 @@ function beginAtomicBreath(cfg) {
   audio.atomicCharge?.();
 }
 
+/** Gorrak's ultimate, what leaves his jaws: his breath twice as wide, down into the street ATOMIC_AHEAD in front of him, and
+ *  the atomic cloud where it lands. For the eye only: the damage was dealt round him and along his aim as he let go (fireUltimate). */
+const ATOMIC_AHEAD = 78;
+function _ultimateBreath(center, aim, color) {
+  const kaiju = state.kaiju, first = _fpOn, from = new THREE.Vector3(), way = new THREE.Vector3(), to = new THREE.Vector3(aim.x, 0, aim.z).normalize().multiplyScalar(ATOMIC_AHEAD).add(center).setY(0.5);
+  const getMouth = (p) => { if (first) _fpMouth(p, way); else _mouthAt(p); };
+  const shot = () => { getMouth(from); const distance = way.subVectors(to, from).length(); way.divideScalar(distance); return { origin: from, dir: way, distance }; };
+  const { distance } = shot();
+  _breathAim(way, 1.25);
+  fireAtomicBreath(scene, from, way, distance, color, (p) => {
+    if (state.gameOver || state.kaiju !== kaiju) return;
+    world.bend(p, 80, 0.022, 1.0);
+    world.shake(2.0, 0.9);
+    waterImpact(world, p.x, p.z, 3, 'ult');
+  }, { kaijuRoot: kaiju.root, world, getMouth, follow: !first && !!kaiju.glb, first, onRelease: shot, charge: 0.16, quick: 0.13, hold: 0.95, girth: 1.9, blast: 1.9, tall: 0.74, reach: 24 }); // (its front ends where the blast does, 97 u from his feet)
+}
+
 // ---- A power as the kaiju's own act, not only what leaves its mouth: its body glows in the
 // power's colour as it casts (look.js setKaijuGlow, the rim-weighted emissive the title
 // matches use), energy gathers at its head, and the lens kicks on the release (the film
@@ -6366,12 +6440,14 @@ const _CAST = {
   roar: { glow: 0.36, hold: 0.45, fade: 0.8, gather: 0, punch: 0.6 },
   charge: { glow: 0.46, hold: 0.3, fade: 0.6, gather: 0, punch: 0.8 },
   ult: { glow: 0.66, hold: 1.0, fade: 1.6, gather: 0.55, punch: 1.6 },
+  atomic: { glow: 0.5, rise: 0.38, hold: 0.95, fade: 0.6, gather: 0.4, punch: 0 }, // (Gorrak's breath: he heats up with his spikes, atomicBlast.js, and glows while it burns)
 };
-const _cast = { hex: 0, peak: 0, t: 0, hold: 0, fade: 0, shown: 0, shownHex: -1, punch: 0, punchT: 0, ca0: null, vig0: null, clock: 0 };
+const _cast = { hex: 0, peak: 0, t: 0, rise: 0.1, hold: 0, fade: 0, shown: 0, shownHex: -1, punch: 0, punchT: 0, ca0: null, vig0: null, clock: 0 };
 function castPresence(kind, colorHex) {
-  const c = _CAST[kind];
+  const his = state.monsterCfg?.variant === 'gojira', c = his && kind === 'beam' ? _CAST.atomic : _CAST[kind];
   if (!c || !state.kaiju) return;
-  _cast.hex = colorHex; _cast.peak = c.glow; _cast.t = 0; _cast.hold = c.hold; _cast.fade = c.fade;
+  if (his) colorHex = state.monsterCfg.beam.color; // (one fire in him: his roar lit him red and his tail yellow, over green effects)
+  _cast.hex = colorHex; _cast.peak = c.glow; _cast.t = 0; _cast.rise = c.rise || 0.1; _cast.hold = c.hold; _cast.fade = c.fade;
   if (c.gather && state.kaiju.head) world.spawnKaijuCharge(_fpOn ? _fpMouthObj : state.kaiju.glb?.mouth || state.kaiju.head, c.gather, colorHex, true);
   // (a still frame for those who ask for less motion: the glow stays, the lens does not kick)
   if (!reducedCombatMotion && c.punch > _cast.punch) { _cast.punch = c.punch; _cast.punchT = 0; }
@@ -6390,7 +6466,7 @@ function updateCastPresence(dt) {
     let g = 0, hex = _cast.hex;
     if (_cast.peak > 0) {
       _cast.t += dt;
-      const u = _cast.t < 0.1 ? _cast.t / 0.1 : _cast.t < 0.1 + _cast.hold ? 1 : 1 - (_cast.t - 0.1 - _cast.hold) / _cast.fade;
+      const r = _cast.rise, u = _cast.t < r ? _cast.t / r : _cast.t < r + _cast.hold ? 1 : 1 - (_cast.t - r - _cast.hold) / _cast.fade;
       if (u <= 0) _cast.peak = 0; else g = _cast.peak * u;
     }
     if (!lone && state.rage >= 100 && !(state.cooldowns.ult > 0) && state.monsterCfg) {
@@ -6412,6 +6488,7 @@ function updateCastPresence(dt) {
   } else _cast.punch = 0;
 }
 
+const PLASMA = 0xff4c16; // Mechra's cannon: red-orange (its card's pink on a blue sky was a stripe of chalk)
 function fireBeam() {
   if (onlineSession?.seat === 1) return onlineSession.queuePower('beam');
   if (!challengePowerAllowed('beam')) return;
@@ -6425,7 +6502,7 @@ function fireBeam() {
   // Gorrak's breath ends in an atomic detonation: a longer recharge
   const atomic = variant === 'gojira';
   state.cooldowns.beam = atomic ? 6.0 : 4.0;
-  castPresence('beam', cfg.glow ?? cfg.color);
+  castPresence('beam', variant === 'mecha' ? PLASMA : cfg.glow ?? cfg.color);
 
   state._beamStanceT = 0.6; // pose: head leans forward, jaw opens
   // The head goes out over the aim and stays on it while the beam burns (kaijuActs.js; the models' own casts swung it
@@ -6497,7 +6574,7 @@ function fireBeam() {
     // Variant-specific impact signature at the hit point
     if (variant === 'mecha') {
       // Plasma cannon: secondary explosion ring for double-impact
-      world.spawnShockwave(hp.clone().setY(0.3), cfg.color, 14);
+      world.spawnShockwave(hp.clone().setY(0.3), PLASMA, 14);
     } else if (variant === 'ghidorah') {
       // Final lightning crack from origin to hit point
       world.effects.push(makeChainLightning(world, _beamOrigin, hp, cfg.color, 0.3));
@@ -6512,46 +6589,19 @@ function fireBeam() {
   if (profile) {
     world.spawnKaijuPower(state.monsterCfg, 'beam', _beamOrigin, { direction: _beamDir, extent: visualLength });
   }
-  if (variant === 'mecha') world.spawnBeam(_beamOrigin, _beamDir, visualLength, cfg.color, cfg.glow);
+  if (variant === 'mecha') world.spawnBeam(_beamOrigin, _beamDir, visualLength, PLASMA, 0xffb060);
   if (!profile) spawnPowerAccent(world, variant, 'beam', _beamOrigin, visualLength, _beamDir); // (the original's own extra layers)
   // Per-variant beam signature: a few extras spawned alongside the beam.
   if (variant === 'ghidorah') {
-    // Electrical discharge has no solid beam tube: narrow re-striking
-    // branches converge on the first visible contact, with wing arcs
-    // keeping the discharge readable from the chase camera.
+    // (the braid, and the forks it throws at the street: ORIGINALS.ghidorah.beam. Here: two arcs in from the shoulders, which
+    //  keep it readable from the chase camera)
     const right = _tmpV1.crossVectors(_beamDir, THREE.Object3D.DEFAULT_UP).normalize().clone();
     const up2 = new THREE.Vector3().crossVectors(right, _beamDir).normalize();
-    const SEGS = 6;
-    const START = Math.min(10, visualLength * .15);
-    const segLen = (visualLength - START) / SEGS;
-    const ph0 = Math.random() * Math.PI * 2;
-    const helix = (i) => {
-      const p = _beamOrigin.clone().addScaledVector(_beamDir, START + i * segLen);
-      const a = ph0 + i * 1.4;
-      const r = i === 0 ? 1.0 : 3.5;
-      return p.addScaledVector(right, Math.cos(a) * r).addScaledVector(up2, Math.sin(a) * r);
-    };
-    let prev = helix(0);
-    for (let i = 0; i < SEGS; i++) {
-      const next = helix(i + 1);
-      world.effects.push(makeChainLightning(world, prev, next, cfg.color, 1.3, 12));
-      prev = next;
-    }
     for (const side of [-1, 1]) {
       const wing = _beamOrigin.clone()
         .addScaledVector(right, side * 11).addScaledVector(up2, 4).addScaledVector(_beamDir, -2);
-      const meet = _beamOrigin.clone().addScaledVector(_beamDir, Math.min(visualLength, 45 + Math.random() * 15));
-      world.effects.push(makeChainLightning(world, wing, meet, cfg.color, 1.2, 10));
-    }
-    // Branching forks coming off the main bolt
-    for (let f = 0; f < 5; f++) {
-      const distAlong = visualLength * (.2 + Math.random() * .6);
-      const fromP = _beamOrigin.clone().addScaledVector(_beamDir, distAlong);
-      const toP = fromP.clone();
-      toP.x += (Math.random() - 0.5) * 18;
-      toP.y += (Math.random() - 0.5) * 10;
-      toP.z += (Math.random() - 0.5) * 18;
-      world.effects.push(makeChainLightning(world, fromP, toP, cfg.color, 1.0, 8));
+      const meet = _beamOrigin.clone().addScaledVector(_beamDir, Math.min(visualLength, 32 + Math.random() * 15));
+      world.effects.push(makeChainLightning(world, wing, meet, cfg.color, 0.7, 10));
     }
   }
   _breathRide(_beamOrigin, ridePowers, rideEffects);
@@ -6559,7 +6609,8 @@ function fireBeam() {
   if (impactDist < length) {
     if (_beamImpact.y < 1.5) waterImpact(world, _beamImpact.x, _beamImpact.z, 2, 'beam');
     if (profile) world.spawnKaijuPower(state.monsterCfg, 'impact', _beamImpact, { extent: profile.width * 2 });
-    const fx = vfx.spawn('beamImpact', { world, pos: _beamImpact.clone(), color: cfg.color });
+    else if (!hitB || impactDist === groundDist) spawnPowerAccent(world, variant, 'impact', _beamImpact, 16);
+    const fx = vfx.spawn('beamImpact', { world, pos: _beamImpact.clone(), color: variant === 'mecha' ? PLASMA : cfg.color });
     if (fx) world.effects.push(fx);
     else world.spawnHitPulse(_beamImpact.clone(), cfg.color);
   }
@@ -6649,11 +6700,8 @@ function fireRoar() {
     // PRIMAL ROAR: thick brown dust burst kicked up around the kaiju
     world.effects.push(makeDustBurst(world, center, cfg.radius * 0.4, 14));
   } else if (variant === 'ghidorah') {
-    // STORM CRY: chain lightning to every enemy in the radius. Plus a few
-    // stray bolts striking the ground for atmosphere.
-    const head = state.kaiju.head;
-    const headPos = new THREE.Vector3();
-    head.getWorldPosition(headPos);
+    // STORM CRY: chain lightning to every enemy in the radius, one after the other.
+    // (what strikes the ground round it comes out of the storm: ORIGINALS.ghidorah.storm)
     let arcs = 0;
     for (const e of world.enemies) {
       if (e.dead || arcs > 10) continue;
@@ -6661,15 +6709,8 @@ function fireRoar() {
       const dx = ep.x - center.x, dz = ep.z - center.z;
       if (dx * dx + dz * dz > cfg.radius * cfg.radius) continue;
       ep.y += 4;
-      world.effects.push(makeChainLightning(world, headPos, ep, cfg.color, 0.4));
+      later(arcs * 0.04, () => world.effects.push(makeChainLightning(world, roarHeadPos, ep, cfg.color, 0.4)));
       arcs++;
-    }
-    // Random ground strikes within radius
-    for (let i = 0; i < 4; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const r = cfg.radius * (0.4 + Math.random() * 0.55);
-      const target = new THREE.Vector3(center.x + Math.cos(a) * r, 0.5, center.z + Math.sin(a) * r);
-      world.effects.push(makeChainLightning(world, headPos, target, cfg.color, 0.45));
     }
   } else if (variant === 'mecha') {
     // MISSILE BARRAGE: 8 missiles arcing outward, each exploding on impact.
@@ -6714,7 +6755,6 @@ function fireCharge() {
         const S = state._sweep, k = state.kaiju;
         if (!S || !k) return;
         const at = k.root.position, f = _fwd.set(Math.sin(S.yaw), 0, Math.cos(S.yaw));
-        world.effects.push(makeTailSweep(world, at, S.yaw, cfg.color));
         spawnPowerAccent(world, variant, 'charge', at, 25 * POWER_RADIUS, f);
       });
       later(SWEEP.wind + SWEEP.whip * 0.5, () => {
@@ -6769,14 +6809,8 @@ function fireCharge() {
       world.shake(0.7, 0.4);
       damageInRadius(endPos, profile ? profile.impact * .9 : 25 * POWER_RADIUS, cfg.damage * 0.5, false, false, 'charge');
       if (profile) world.spawnKaijuPower(state.monsterCfg, 'impact', endPos, { extent: profile.impact });
-      if (variant === 'ghidorah') {
-        // THUNDER SLAM: an electric-cyan crescent slash at the end of the dash plus
-        // a crackling fan off each side (the shared slash / flap effects in cfg.color).
-        const yaw = Math.atan2(forward.x, forward.z);
-        world.effects.push(makeWingSlash(world, endPos, yaw, cfg.color));
-        world.effects.push(makeWingFlap(world, endPos, -1, cfg.color));
-        world.effects.push(makeWingFlap(world, endPos,  1, cfg.color));
-      }
+      // (THUNDER SLAM: what comes down on him where he stops is kaijuPowers.js ORIGINALS.ghidorah.charge. Three wing beats on top of it
+      //  lay round his feet as rings)
     },
   });
   audio.charge();
@@ -6846,6 +6880,8 @@ function fireStomp() {
     kaijuOneShot(['stomp'], 0.1, 2.2, { commit: 0.9 });
   }
   audio.charge && audio.charge(); // launch whoosh
+  // (and what its feet kick up as they leave the ground)
+  if (state.kaiju) { const p = state.kaiju.root.position.clone().setY(0); later(LEAP.crouch, () => { if (!waterImpact(world, p.x, p.z, 1, 'stomp')) world.spawnDustBurst(p, 11, 10); }); }
 }
 
 // Aftershock (upgrade): a second, wider ring half a second after a stomp lands
@@ -6871,7 +6907,7 @@ function fireUltimate() {
   // of a spammable spell. The HUD power bar already shows the countdown
   // generically from state.cooldowns[id].
   state.cooldowns.ult = 20.0;
-  castPresence('ult', state.monsterCfg.beam.glow ?? state.monsterCfg.beam.color);
+  castPresence('ult', state.monsterCfg.variant === 'mecha' ? PLASMA : state.monsterCfg.beam.glow ?? state.monsterCfg.beam.color);
   state._announcedUlt = false;
   const cfg = state.monsterCfg;
   const profile = KAIJU_POWERS[cfg.variant];
@@ -6905,23 +6941,11 @@ function fireUltimate() {
   // (what the blast leaves behind for a few seconds: embers, sparks, small fires, haze)
   spawnPowerAftermath(world, cfg.variant, center, 130 * POWER_RADIUS);
   if (cfg.variant === 'gojira') {
-    // GOJIRA -- ATOMIC DEVASTATION
-    // Mushroom-cloud nuke. Mega beam + radial blast + radioactive green
-    // dome + full mushroom cloud (stem, cap, debris, wisps) + a cascade of
-    // staggered shockwaves so the "fallout" keeps radiating for a full
-    // second after impact.
-    world.spawnBeam(origin, dir, 360, cfg.beam.color, cfg.beam.glow);
-    // Initial green hemispherical blast
-    world.effects.push(makeAtomicDome(world, center, 160 * POWER_RADIUS, cfg.beam.color));
-    // Mushroom cloud + flash + debris + rising wisps (the showpiece)
-    world.effects.push(makeAtomicDevastation(world, center, cfg.beam.color));
-    // Big rolling dust ring at ground zero
-    world.effects.push(makeDustBurst(world, center, 110 * POWER_RADIUS, 22));
-    // Cascading shockwaves so the blast keeps "radiating" outward
-    setTimeout(() => world.spawnShockwave(center.clone(), cfg.beam.color, 200 * POWER_RADIUS), 180);
-    setTimeout(() => world.spawnShockwave(center.clone(), cfg.beam.glow,  260 * POWER_RADIUS), 380);
-    setTimeout(() => world.spawnShockwave(center.clone(), 0xeeffaa,       320 * POWER_RADIUS), 620);
-    setTimeout(() => world.shake(2.0, 0.9), 200);
+    // ATOMIC DEVASTATION. Round his own feet the street goes up as far as the blast reaches (spawnPowerAftermath above:
+    // kaijuPowers.js ORIGINALS), his back blazes, and what he breathes out lands ahead of him: the cloud climbs there, whole
+    // in the picture behind his shoulders. (It stood on his own head, its cap out of the top of the frame.)
+    world.spawnShockwave(center.clone(), cfg.beam.color, 130 * POWER_RADIUS);
+    _ultimateBreath(center, dir, cfg.beam.color);
     showMessage('☢\uFE0E ATOMIC DEVASTATION ☢\uFE0E', 1.4);
   } else if (cfg.variant === 'ghidorah') {
     // GHIDORAH -- LIGHTNING STORM
@@ -6940,33 +6964,23 @@ function fireUltimate() {
       const fromH = heads[arcs % heads.length];
       const fromP = new THREE.Vector3();
       fromH.getWorldPosition(fromP);
-      world.effects.push(makeChainLightning(world, fromP, ep, cfg.beam.color, 0.55));
+      later(arcs * 0.05, () => world.effects.push(makeChainLightning(world, fromP, ep, cfg.beam.color, 0.55)));
       arcs++;
     }
-    // Random sky-to-ground strikes
-    for (let i = 0; i < 12; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const r = 130 * POWER_RADIUS * (0.4 + Math.random() * 0.55);
-      const skyP = new THREE.Vector3(center.x + Math.cos(a) * r, 80, center.z + Math.sin(a) * r);
-      const groundP = new THREE.Vector3(skyP.x, 0.6, skyP.z);
-      world.effects.push(makeChainLightning(world, skyP, groundP, cfg.beam.color, 0.5, 12));
-      // Each strike kicks a small explosion at impact
-      setTimeout(() => world.spawnExplosion?.(groundP, 0.8), 250);
-    }
-    setTimeout(() => world.spawnShockwave(center.clone(), cfg.beam.glow, 160 * POWER_RADIUS), 200);
+    // (the sky's own strikes, and what they blow up: ORIGINALS.ghidorah.storm. They all came down in one frame)
+    later(0.2, () => world.spawnShockwave(center.clone(), cfg.beam.glow, 130 * POWER_RADIUS));
     showMessage('ϟ THUNDERSTORM ϟ', 1.4);
   } else if (cfg.variant === 'mecha') {
     // MECHAKAI -- MISSILE BARRAGE + PLASMA BEAM
     // 16 missiles ringing outward in two staggered waves + a giant plasma
     // beam covering the front arc + secondary shockwaves.
-    world.spawnBeam(origin, dir, 360, cfg.beam.color, cfg.beam.glow);
-    makeMissileSwarm(world, center, 120 * POWER_RADIUS, 10);
-    world.effects.push(makeMissileLaunchFlash(world, origin));
-    setTimeout(() => {
-      makeMissileSwarm(world, center, 130 * POWER_RADIUS, 8);
-      world.effects.push(makeMissileLaunchFlash(world, origin));
-    }, 280);
-    setTimeout(() => world.spawnShockwave(center.clone(), cfg.beam.color, 170 * POWER_RADIUS), 180);
+    world.spawnBeam(origin, dir, 360, PLASMA, 0xffb060);
+    spawnPowerAccent(world, cfg.variant, 'beam', origin, 360, dir); // (its muzzle and its vents)
+    // (off the shoulders: they came out of its shins)
+    const rails = center.clone().setY(center.y + Math.max(14, (origin.y - center.y) * .9));
+    makeMissileSwarm(world, rails, 120 * POWER_RADIUS, 10);
+    later(0.28, () => makeMissileSwarm(world, rails, 130 * POWER_RADIUS, 8));
+    later(0.18, () => world.spawnShockwave(center.clone(), PLASMA, 130 * POWER_RADIUS));
     showMessage('☄\uFE0E MISSILE BARRAGE ☄\uFE0E', 1.4);
   } else {
     // Generic fallback (shouldn't hit, but kept for safety)
@@ -6975,11 +6989,12 @@ function fireUltimate() {
   }
 
   // What the great beam runs through beyond the blast (Gorrak, Mechra: it was drawn 360 u long and touched no one)
+  let struckAt = 0;
   if (cfg.variant !== 'ghidorah') for (const e of [...world.enemies]) {
     if (e.dead) continue;
     _tmpV1.copy(e.root.position); _tmpV1.y += e.aimY || 4;
     const along = _tmpV2.copy(_tmpV1).sub(origin).dot(dir);
-    if (along > 0 && along < 360 && _tmpV3.copy(origin).addScaledVector(dir, along).distanceToSquared(_tmpV1) < 100) e.damage(250 * playerMight(), world);
+    if (along > 0 && along < 360 && _tmpV3.copy(origin).addScaledVector(dir, along).distanceToSquared(_tmpV1) < 100) { struckAt = Math.max(struckAt, along); e.damage(250 * playerMight(), world); }
   }
   // Beam line damage too -- pierce up to 3 buildings along the path.
   // Procedural instances (bodiesIM) and GLB towers (AABB test) are merged
@@ -6997,11 +7012,13 @@ function fireUltimate() {
   for (let i = 0; i < cands.length && pierced.size < 3; i++) {
     const { b, point } = cands[i];
     if (b.destroyed || pierced.has(b)) continue;
-    pierced.add(b);
+    pierced.add(b); struckAt = Math.max(struckAt, cands[i].d);
     b._ownBlow = world.time;
     b.damage(450 * playerMight(), point, world);
     world.spawnExplosion(point, 1.4);
   }
+  // (Gorrak breathes down into the street ahead of him: what he struck far beyond it is seen to be struck)
+  if (cfg.variant === 'gojira' && struckAt > 130 * POWER_RADIUS) world.spawnBeam(origin, dir, struckAt, cfg.beam.color, cfg.beam.glow);
 }
 
 function fireMelee() {
@@ -7612,10 +7629,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
         state._stompImpacted = true;
         state._stompJumpD = 0;
         const impactPos = _impact.copy(k.root.position);
-        world.spawnShockwave(impactPos, 0xffcc44, 55 * POWER_RADIUS);
-        world.spawnShockwave(impactPos, 0xffaa66, 30 * POWER_RADIUS);
-        // In water the splash replaces the dust (dust read as dirt on the lake)
-        if (!waterImpact(world, impactPos.x, impactPos.z, 2, 'stomp')) world.effects.push(makeDustBurst(world, impactPos, 22 * POWER_RADIUS, 14));
+        world.spawnStomp(impactPos, state.monsterCfg.variant); // (its front stops where the damage does: it ran on half as far again)
         world.shake(1.2, 0.55);
         damageInRadius(impactPos, 36 * POWER_RADIUS, 220, true, false, 'stomp');
         audio.stomp();
@@ -7706,9 +7720,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
       state._stompImpacted = true;
       state._stompJumpD = 0;
       const impactPos = _impact.copy(k.root.position);
-      world.spawnShockwave(impactPos, 0xffcc44, 56 * POWER_RADIUS);
-      world.spawnShockwave(impactPos, 0xffaa66, 34 * POWER_RADIUS);
-      if (!waterImpact(world, impactPos.x, impactPos.z, 2, 'stomp')) world.effects.push(makeDustBurst(world, impactPos, 28 * POWER_RADIUS, 14));
+      world.spawnStomp(impactPos, state.monsterCfg.variant, 38 * POWER_RADIUS);
       world.shake(1.1, 0.5);
       damageInRadius(impactPos, 38 * POWER_RADIUS, 220, true);
       audio.stomp();
@@ -8345,8 +8357,23 @@ function _aftermath(dt) {
       disposeInstance(s.mesh);
       state.artyShells.splice(i, 1);
     }
+    for (let i = state.airstrikes.length - 1; i >= 0; i--) { // (and a bomb on its way comes down: it hung in the sky over the result)
+      const a = state.airstrikes[i];
+      if (a.mesh && (a.timer -= dt) > 0) { a.mesh.position.set(a.x, 0, a.z).addScaledVector(a.way, -a.timer); landingClock(a.ring, world.time, 1 - a.timer / 2.2, 0.6); continue; }
+      if (a.mesh) world.spawnExplosion(new THREE.Vector3(a.x, 0, a.z), 2.0);
+      landingDone(a.ring);
+      state.airstrikes.splice(i, 1);
+    }
     if (world.cityAnimators) for (const a of world.cityAnimators) a.update(dt, world.time);
   } finally { _dmgSrc = was; state.score = score; } // (a blast of the player's own still going off has its source with it)
+}
+const _lastCrack = new THREE.Vector3(1e6, 0, 0);
+/** A round bursts on a hide (centre c, r out from it), thrown back the way it came. (It went off 5 u from the middle of the body:
+ *  inside it, where nobody could see that they were being hit.) */
+function _shellOnHide(s, c, r) {
+  const back = s.vel.clone().normalize().negate(), p = s.mesh.position;
+  audio.explosion(0.5);
+  world.spawnBallisticImpact(new THREE.Vector3(c.x + back.x * r + (Math.random() - 0.5) * 3, Math.max(2, p.y + (Math.random() - 0.25) * 8), c.z + back.z * r + (Math.random() - 0.5) * 3), back, s.type === 'rifle' ? 'helicopter' : 'shell', 'kaiju');
 }
 function updateWorld(dt, dtReal = dt) {
   if (state.paused || state.gameOver) return;
@@ -8389,7 +8416,7 @@ function updateWorld(dt, dtReal = dt) {
     if (state.kaiju) {
       if (s.mesh.position.distanceTo(_tmpV3) < 5) {
         const dealt = hurtKaiju(s.damage);
-        world.spawnExplosion(s.mesh.position.clone(), 0.5);
+        _shellOnHide(s, state.kaiju.root.position, 7.5);
         world.shake(0.25, 0.2);
         state.damageFlash = Math.min(1, state.damageFlash + dealt / 60);
         // Point the damage indicator back along the shell's flight path.
@@ -8406,7 +8433,7 @@ function updateWorld(dt, dtReal = dt) {
       const dx = sp.x - rp.x, dz = sp.z - rp.z, hitR = _rival.radius * 0.6;
       if (dx * dx + dz * dz < hitR * hitR && sp.y > rp.y && sp.y < rp.y + _rival.height) {
         _rival.takeHit(s.damage, 'military', sp.x - s.vel.x, sp.z - s.vel.z);
-        world.spawnExplosion(sp.clone(), 0.5);
+        _shellOnHide(s, rp, hitR);
         scene.remove(s.mesh);
         world.shells.splice(i, 1);
         continue;
@@ -8414,7 +8441,9 @@ function updateWorld(dt, dtReal = dt) {
     }
     // Buildings block fire: a shell entering a footprint bursts on it.
     if (_shellHitsBuilding(s.mesh.position)) {
-      world.spawnExplosion(s.mesh.position.clone(), 0.35);
+      // (on the face of the wall, thrown back the way it came: it went off inside, where only its smoke came out)
+      const back = s.vel.clone().normalize().negate(); audio.explosion(0.35);
+      world.spawnBallisticImpact(s.mesh.position.clone().addScaledVector(back, 1.8), back, s.type === 'rifle' ? 'infantry' : 'shell', 'concrete');
       scene.remove(s.mesh);
       world.shells.splice(i, 1);
       continue;
@@ -8573,6 +8602,8 @@ function updateWorld(dt, dtReal = dt) {
   for (let i = state.airstrikes.length - 1; i >= 0; i--) {
     const a = state.airstrikes[i];
     a.timer -= dt;
+    // (the bomb itself, in the last second: the blast used to come out of an empty sky)
+    if (a.timer < 1 && a.timer > 0) { if (!a.mesh) { a.way = new THREE.Vector3((Math.random() - 0.5) * 60, -115, (Math.random() - 0.5) * 60); a.mesh = makeTracer(SHELL_PROFILES.arty, _tmpV3.set(a.x, 0, a.z).addScaledVector(a.way, -a.timer), a.way); } a.mesh.position.set(a.x, 0, a.z).addScaledVector(a.way, -a.timer); }
     landingClock(a.ring, world.time, 1 - Math.max(0, a.timer) / 2.2, 0.6 + Math.sin(world.time * 10) * 0.35);
     if (a.timer <= 0) {
       // Drop bombs in sequence
@@ -10996,6 +11027,7 @@ function tick(now) {
     }
   }
   if (window.__cinePass) {
+    _tickBends(dt);
     window.__cinePass.uniforms.time.value = world.time;
     // Project the sun's world position into screen space so god rays
     // streak from wherever the sun actually is in the camera's view.
@@ -11048,6 +11080,24 @@ function tick(now) {
     if (bare) _fpBodyShow();
   }
   requestAnimationFrame(tick);
+}
+// The fronts of world.bend, on the screen of this frame
+const _bends = [], _bendP = new THREE.Vector3();
+function _tickBends(dt) {
+  const U = window.__cinePass.uniforms.bend.value, tan = Math.tan(camera.fov * Math.PI / 360);
+  if (!state.kaiju || kcam.driving) _bends.length = 0;
+  for (let i = _bends.length - 1; i >= 0; i--) { const b = _bends[i]; b.t += dt; if (b.t >= b.life) _bends.splice(i, 1); }
+  for (let i = 0; i < 2; i++) {
+    const b = _bends[i], o = U[i];
+    o.w = 0;
+    if (!b) continue;
+    const d = _bendP.set(b.x, b.y, b.z).distanceTo(camera.position), u = b.t / b.life, r = b.r * (1 - (1 - u) * (1 - u));
+    _bendP.applyMatrix4(camera.matrixWorldInverse);
+    if (_bendP.z > -4 || r > d * 0.96) continue; // (behind the lens, or it has already run over it)
+    _bendP.applyMatrix4(camera.projectionMatrix);
+    o.set(_bendP.x * 0.5 + 0.5, _bendP.y * 0.5 + 0.5, r / Math.sqrt(d * d - r * r) / tan * 0.5, b.k * (1 - u) * Math.min(1, u * 9) * Math.min(1, 70 / d));
+  }
+  window.__cinePass.uniforms.bendA.value = camera.aspect;
 }
 const IDLE_RENDER_MS = 66;
 // Traffic, flying debris and civilians (the phone-LOW box crowd; skinned

@@ -13,10 +13,14 @@
 // of one array texture), the look (kind below), and the blending, through premultiplied
 // alpha (additive = the same colour with an alpha of 0).
 import * as THREE from 'three';
-import { QUALITY_PROFILE } from './quality.js';
+import { QUALITY_PROFILE, Q_HIGH, isMobile } from './quality.js';
 
 // What a card is: atlas matter (normal or additive blending), a hot ember, a flipbook sprite
 export const FX_MATTER = 0, FX_FIRE = 1, FX_HOT = 2, FX_FLIP = 3;
+// ...and, by its texture weight: a fire card of FX_ENERGY is light of the card's own colour, shaded by how strong its (grey) sheet
+// is there: deep at its edge, the colour through its body, white in its heart. A hot card is a spark (0: a point drawn out along the
+// way it flies), a soft ball of light (1) or a glint (FX_STAR: a star with four long points and four short)
+export const FX_ENERGY = -1, FX_STAR = 2;
 
 // vfx.js flipbook sprites' screen-fill guards (see there)
 export const FLIP_MAX_SIZE = 30;    // world units
@@ -32,18 +36,42 @@ float noise(vec2 p) {
 }
 float fbm(vec2 p) { return noise(p)*.57 + noise(p*2.07+3.1)*.28 + noise(p*4.13)*.15; }
 `;
+/** The colour of light t where it is I strong (0..1): every power's energy goes through this one. */
+export const FX_RAMP = `
+vec3 fxRamp(vec3 t, float I) {
+ float L=max(t.r,max(t.g,t.b)); vec3 deep=t*t/max(L,.001)*.50;
+ return mix(mix(deep,t*1.22,smoothstep(.06,.46,I)),mix(t,vec3(L),.70)*1.95,smoothstep(.68,1.0,I));
+}
+`;
 
 /** The player's kaiju, for the cards: the middle of its body and how wide it is (w 0: nobody there), and the lens.
  *  look.js writes them every frame. */
 export const fxStar = new THREE.Vector4(0, 0, 0, 0), fxEye = new THREE.Vector3();
 
+/** The lamps the effects light (vfx.js: its pooled point lights): smoke and dust take their light too, on the side that faces
+ *  them. (A cloud beside a blast stayed the grey of the day.) */
+const FX_LAMPS = isMobile ? 2 : 5;
+const fxLampAt = Array.from({ length: FX_LAMPS }, () => new THREE.Vector4()), fxLampCol = Array.from({ length: FX_LAMPS }, () => new THREE.Vector3());
+let _lamps = null;
+export function setFxLamps(list) { _lamps = list; }
+/** For a card batch of its own (the title match, wrestling/vfx.js): the same lamps (feed() reads them) and the sheets' array texture. */
+export const fxShared = { lamps: FX_LAMPS, lampAt: fxLampAt, lampCol: fxLampCol, feed: () => feedLamps(), get sheets() { return _array; } };
+function feedLamps() {
+  for (let i = 0; i < FX_LAMPS; i++) {
+    const l = _lamps && _lamps[i], on = l && l.intensity > 0.05 && l.parent;
+    if (!on) { fxLampAt[i].w = 0; continue; }
+    fxLampAt[i].set(l.position.x, l.position.y, l.position.z, (l.distance || 60) * 1.15);
+    fxLampCol[i].set(l.color.r, l.color.g, l.color.b).multiplyScalar(l.intensity);
+  }
+}
+
 // inst: [0] world centre, sheet frame | [1] width, height (world), rotation, opacity
 //       [2] tint, seed (puffs) or glow (sprites) | [3] size before the group's scale, kind, sheet, texture weight
 // (texture weight: a hot card's is 0 for an ember, a bright speck in a faint halo, and 1 for a soft ball of light;
-//  2 more on matter says its sheet is fire, which no daylight shades)
+//  2 more on matter says its sheet is fire, which no daylight shades. A spark's frame, rotation and sheet are its velocity instead)
 const VS = `
-attribute mat4 inst; uniform vec4 uStar;
-varying vec2 vUv; varying vec4 vState; varying vec4 vTint; varying vec3 vMore;
+attribute mat4 inst; uniform vec4 uStar; uniform vec4 uLampAt[${FX_LAMPS}]; uniform vec3 uLampCol[${FX_LAMPS}];
+varying vec2 vUv; varying vec4 vState; varying vec4 vTint; varying vec3 vMore; varying vec3 vLamp; varying vec4 vSide; // (vSide: where that light comes from, how long a spark is, how near a big card)
 #include <fog_pars_vertex>
 // How much a card at c (view space) hangs between the lens and the kaiju's body: its own dust used to cover it from
 // head to foot for a second at every roar and stomp
@@ -56,9 +84,16 @@ float veil(vec3 c, float size) {
 }
 void main() {
  float vFoot=0.0;
- vUv=uv; vTint=inst[2];
- vMore=vec3(inst[1].z,inst[3].z,inst[3].w);
+ vUv=uv; vTint=inst[2]; vLamp=vec3(0.0); vSide=vec4(0.0);
+ bool spark=inst[3].y>1.5&&inst[3].y<2.5&&inst[3].w<.5;
+ vMore=spark?vec3(0.0,-1.0,0.0):vec3(inst[1].z,inst[3].z,inst[3].w);
  vec4 mvPosition=viewMatrix*vec4(inst[0].xyz,1.0);
+ if(inst[3].y<.5||inst[3].y>2.5) for(int i=0;i<${FX_LAMPS};i++) {
+  float R=uLampAt[i].w; if(R<=0.0) continue;
+  vec3 to=uLampAt[i].xyz-inst[0].xyz; float d2=dot(to,to), k=max(0.0,1.0-d2/(R*R));
+  vec3 c=uLampCol[i]*(k*k/(d2+70.0)); vLamp+=c; vSide.xy+=(viewMatrix*vec4(to,0.0)).xy*inversesqrt(d2+16.0)*max(c.r,max(c.g,c.b));
+ }
+ vSide.xy/=max(.0001,max(vLamp.r,max(vLamp.g,vLamp.b)));
  float c=cos(inst[1].z), s=sin(inst[1].z);
  float near;
  if(inst[3].y>2.5) {
@@ -70,27 +105,36 @@ void main() {
   near=smoothstep(${FLIP_FADE_NEAR.toFixed(1)},${FLIP_FADE_FAR.toFixed(1)},dist);
   if(vTint.a<=0.0) near*=1.0-0.4*veil(mid.xyz,sc);
   vFoot=vTint.a>0.0?clamp(sc*.13,.25,1.5):clamp(sc*.17,.4,3.5);
+  vSide.w=smoothstep(.10,.30,sc/dist);
  } else {
   // (a puff: faded near the chase camera, its angular size capped)
   // (an ember is a speck of something burning: close to the lens it was a ball of light half as tall as the kaiju)
   float ember=step(1.5,inst[3].y)*step(inst[3].w,.5);
   float size=max(inst[1].x,inst[1].y), lim=min(1.0,max(0.0,-mvPosition.z)*mix(.65,.03,ember)/inst[3].x);
   vec4 mid=mvPosition;
-  mvPosition.xy+=mat2(c,s,-s,c)*(position.xy*inst[1].xy)*lim;
+  if(spark) {
+   // (drawn out behind it as far as it flies in a thirtieth of a second: a spark was a round dot, whatever it did)
+   vec2 v=(viewMatrix*vec4(inst[0].w,inst[1].z,inst[3].z,0.0)).xy; float sp=length(v), sz=inst[1].x*lim, len=min(sp*.034,sz*6.5);
+   v=sp>.5?v/sp:vec2(0.0,1.0); vSide.z=len/(len+sz);
+   mvPosition.xy+=v*(position.y*(len+sz)-len*.5)+vec2(v.y,-v.x)*(position.x*sz*(1.0-.3*vSide.z)); // (x to the RIGHT of v: to its left the card is seen from behind, and is not drawn)
+  } else mvPosition.xy+=mat2(c,s,-s,c)*(position.xy*inst[1].xy)*lim;
+  vSide.w=inst[3].y<.5?smoothstep(.10,.30,size*lim/max(1.0,-mvPosition.z)):0.0;
   near=smoothstep(2.0,mix(9.0,20.0,ember),-mvPosition.z);
   if(inst[3].y<1.5) near*=1.0-(inst[3].y>.5?.35:.62)*veil(mid.xyz,size);
   // (flames too: their sheet is cut flat along its foot)
   vFoot=inst[3].y<1.5?clamp(size*.17,.3,3.5):.2;
  }
- vState=vec4(inst[0].w,near*inst[1].w,inst[3].y,vFoot);
+ vState=vec4(spark?0.0:inst[0].w,near*inst[1].w,inst[3].y,vFoot);
  gl_Position=projectionMatrix*mvPosition;
  #include <fog_vertex>
 }`;
 const FS = `
 uniform sampler2DArray sheets; uniform float ldr;
-varying vec2 vUv; varying vec4 vState; varying vec4 vTint; varying vec3 vMore;
+varying vec2 vUv; varying vec4 vState; varying vec4 vTint; varying vec3 vMore; varying vec3 vLamp; varying vec4 vSide;
 #include <fog_pars_fragment>
-${FX_NOISE}
+${FX_NOISE}${FX_RAMP}
+// The light of the effects' own lamps on smoke of colour a, at q (this pixel off the card's middle, unturned)
+vec3 lamps(vec3 a, vec2 q) { return a*vLamp*(.30+1.25*clamp(dot(q,vSide.xy)*1.9+.42,0.0,1.0)); }
 // (a sheet is 8x8 frames, loaded with flipY=false: v=0 is the top image row)
 vec4 frame(float f) {
  return texture(sheets,vec3((vec2(mod(f,8.0),floor(f/8.0))+vec2(vUv.x,1.0-vUv.y))/8.0,max(0.0,floor(vMore.y+.5))));
@@ -100,10 +144,17 @@ void main() {
  vec4 tex=mix(frame(f0),frame(min(63.0,f0+1.0)),f-f0);
  vec2 p=vUv*2.0-1.0;
  vec3 rgb; float alpha;
+ #ifdef FX_DETAIL
+ // (a frame is 128 pixels: a cloud that fills a third of the picture was a blur. Up close its edge is torn finer than that)
+ if(vSide.w>.01&&tex.a>.004) {
+  float e=noise(vUv*13.0+vTint.a*2.7+vMore.x)*.62+noise(vUv*29.0+vec2(vState.x*.05,3.0))*.38-.5;
+  tex.a=clamp(tex.a+e*3.2*vSide.w*tex.a*(1.0-tex.a),0.0,1.0); tex.rgb*=1.0+e*.42*vSide.w;
+ }
+ #endif
  if(kind>2.5) {
   // A sprite: straight-alpha fire or smoke; glow pushes only its hottest texels past 1 for the bloom
   float glow=vTint.a, rot=vMore.x;
-  rgb=tex.rgb*vTint.rgb;
+  rgb=tex.rgb*vTint.rgb; vec3 own=rgb;
   float hot=max(rgb.r,max(rgb.g,rgb.b));
   rgb*=1.0+glow*smoothstep(0.55,1.0,hot);
   #ifdef USE_FOG
@@ -117,7 +168,7 @@ void main() {
    vec2 q=vUv-0.5;
    q=vec2(cr*q.x-sr*q.y,sr*q.x+cr*q.y);
    float lit=clamp(dot(q,(viewMatrix*vec4(uLook[0].xyz,0.0)).xy)*1.8+0.45,0.0,1.0);
-   rgb=mix(rgb,rgb*uLook[19].rgb*1.5+uLook[3].rgb*(0.05+0.2*lit*lit),smoke);
+   rgb=mix(rgb,rgb*uLook[19].rgb*1.5+uLook[3].rgb*(0.05+0.2*lit*lit)+lamps(own,q),smoke);
   }
   #endif
   // Soft quad border (5%) so a card edge never reads as a hard line.
@@ -126,28 +177,57 @@ void main() {
  } else if(kind>1.5) {
   // Something hot: an ember, a bright speck in a faint halo, or (weight 1) a soft ball of light.
   // (Every ember was the ball: a sky full of round blurred discs)
-  float q=max(0.0,1.0-dot(p,p)), core=pow(q,11.0), ball=q*q;
-  alpha=mix(core+.13*ball*q,ball,vMore.z);
-  rgb=mix(vTint.rgb*(1.0+1.5*core)+.5*core*core,mix(vTint.rgb,vec3(1.7,1.5,1.1),pow(ball,4.0)),vMore.z);
+  if(vMore.z>1.5) {
+   vec2 a=abs(p), d=abs(vec2(p.x+p.y,p.x-p.y))*.7071; float r=length(p);
+   float ray=max(exp(-a.y*30.0)*pow(max(0.0,1.0-a.x),1.6),exp(-a.x*30.0)*pow(max(0.0,1.0-a.y),2.2)*.85);
+   ray=max(ray,.6*max(exp(-d.y*34.0)*pow(max(0.0,1.0-d.x*1.7),2.0),exp(-d.x*34.0)*pow(max(0.0,1.0-d.y*1.7),2.0)));
+   float I=clamp(ray+1.15*exp(-r*r*34.0)+.20*exp(-r*r*6.0),0.0,1.0)*(1.0-smoothstep(.86,1.0,r));
+   rgb=fxRamp(vTint.rgb,I); alpha=smoothstep(0.0,.45,I);
+  } else if(vMore.z>.5) {
+   float q=max(0.0,1.0-dot(p,p)), ball=q*q;
+   alpha=ball; rgb=mix(vTint.rgb,vec3(1.7,1.5,1.1),pow(ball,4.0));
+  } else {
+   // (y: from its head back, in its own widths; behind the middle of its head it thins and cools to the end of its tail)
+   float k=vSide.z, tail=k/max(.02,1.0-k), y=(1.0-vUv.y)*(1.0+tail)-.5, t=clamp(y/max(.5,tail+.5),0.0,1.0), drawn=smoothstep(.05,.4,k);
+   float x=p.x/mix(1.0,1.0-.72*t,drawn), up=y<0.0?y*2.0:y*2.0*(1.0-drawn), q=max(0.0,1.0-x*x-up*up), core=pow(q,mix(11.0,6.5,drawn));
+   float fade=mix(1.0,pow(1.0-t,1.4),drawn);
+   alpha=(core+.13*q*q*q)*fade;
+   rgb=vTint.rgb*(1.0+1.5*core*fade)+.6*core*core*fade*fade;
+  }
+ } else if(kind>.5&&vMore.z<-.5) {
+  // Light of its own colour, its strength read off the sheet; as it goes out it is eaten away from its edge
+  // (what a sheet holds where it is clear is the packer's squares: never read there)
+  float I=vMore.y>-.5?dot(tex.rgb,vec3(.34,.42,.24))*smoothstep(.04,.30,tex.a):(1.0-smoothstep(.1,.95,length(p)))*(.3+.7*fbm(p*2.6+vTint.a)), out0=(1.0-clamp(vState.y,0.0,1.0))*.42;
+  I=max(0.0,I-out0)/(1.0-out0);
+  rgb=fxRamp(vTint.rgb,I); alpha=smoothstep(.015,.26,I);
  } else {
   // Matter: its sheet's frame under a wispy mask (the mask alone while the sheet loads)
   float n=fbm(p*3.2+vec2(vTint.a,vState.x*.025)), burns=step(1.5,vMore.z), weight=vMore.z-2.0*burns;
   float soft=1.0-smoothstep(.24,.98,length(p)+(.5-n)*.55);
   rgb=vTint.rgb*(.62+.55*n+.22*vUv.y);
   alpha=soft*(.45+.55*n);
+  float fire=0.0;
   if(vMore.y>-.5) {
    rgb=mix(rgb,tex.rgb*vTint.rgb,weight);
    alpha=mix(alpha*.65,tex.a*soft,weight);
-   // (a fireball burns from the inside while it is young: its sheet is a ring of fire round a black middle from the start)
-   if(burns>.5) { float young=(1.0-smoothstep(6.0,34.0,vState.x))*smoothstep(.2,.75,soft*.75+(n-.5)*.9); float h=clamp((n-.3)*2.1,0.0,1.0); rgb=mix(rgb,mix(mix(vec3(.34,.03,.0),vec3(1.15,.34,.04),smoothstep(0.0,.5,h)),vec3(1.75,1.05,.36),smoothstep(.45,1.0,h*(.55+.6*young))),young*.88); }
+   // (a fireball is cut out by its own sheet; what burns in it is told from its smoke by its colour, and shines)
+   if(burns>.5) {
+    fire=smoothstep(.10,.42,tex.r-tex.b); rgb=tex.rgb*vTint.rgb*(1.0+1.15*fire*tex.r); alpha=tex.a;
+    // (thrown water, the one blue sheet: threads run up it and tear it, thin at its foot. It was a plate of one tone, cut paper)
+    float wet=smoothstep(.08,.20,(tex.b-tex.r)/max(.02,tex.b));
+    if(wet>.0) {
+     float th=noise(vec2(vUv.x*17.0+vTint.a,vUv.y*2.6-vState.x*.075))*.65+noise(vec2(vUv.x*39.0-vTint.a,vUv.y*5.0-vState.x*.11))*.35;
+     rgb*=mix(1.0,.34+1.32*th,wet); alpha*=mix(1.0,smoothstep(.02,.15,vUv.y)*(1.0-.75*smoothstep(.56,.26,th)*smoothstep(1.0,.55,alpha)),wet);
+    }
+   }
   }
   #ifdef USE_FOG
   // (dust and smoke in the light there is, like the sprites above: they kept their noon colours into the night)
   if(kind<.5&&uLook[0].w>.5) {
-   float cr=cos(vMore.x), sr=sin(vMore.x), hot=burns*smoothstep(.3,.75,max(rgb.r,max(rgb.g,rgb.b)));
+   float cr=cos(vMore.x), sr=sin(vMore.x), hot=fire;
    vec2 q=vUv-.5; q=vec2(cr*q.x-sr*q.y,sr*q.x+cr*q.y);
    float lit=clamp(dot(q,(viewMatrix*vec4(uLook[0].xyz,0.0)).xy)*1.8+.45,0.0,1.0);
-   rgb=mix(rgb*uLook[19].rgb*1.5+uLook[3].rgb*(.04+.16*lit*lit),rgb,hot);
+   rgb=mix(rgb*uLook[19].rgb*1.5+uLook[3].rgb*(.04+.16*lit*lit)+lamps(rgb,q),rgb,hot);
   }
   #endif
  }
@@ -164,7 +244,7 @@ void main() {
  if(ldr>.5) gl_FragColor.rgb=clamp(gl_FragColor.rgb,0.0,1.0);
  gl_FragColor.rgb*=gl_FragColor.a;
  // (light adds to what is behind it; a flame also stands in front of it. Only added, fire against a blue sky was pink)
- if(kind>.5&&kind<2.5) gl_FragColor.a*=kind<1.5?.62:.3*(1.0-vMore.z);
+ if(kind>.5&&kind<2.5) gl_FragColor.a*=kind<1.5?(vMore.z<-.5?.86:.62):vMore.z>1.5?.5:.45*(1.0-vMore.z);
 }`;
 
 let _quad = null, _mat = null, _used = false;
@@ -179,20 +259,20 @@ function fxGeometry() {
 function fxMaterial() {
   if (_mat) return _mat;
   _mat = new THREE.ShaderMaterial({
-    name: 'fx_batch',
+    name: 'fx_batch', defines: Q_HIGH && !isMobile ? { FX_DETAIL: '' } : {},
     uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { sheets: { value: null }, ldr: { value: 0 } }]),
     vertexShader: VS, fragmentShader: FS,
     transparent: true, depthWrite: false, fog: true, premultipliedAlpha: true,
   });
   _mat.uniforms.sheets.value = _array;
-  _mat.uniforms.uStar = { value: fxStar };
+  _mat.uniforms.uStar = { value: fxStar }; _mat.uniforms.uLampAt = { value: fxLampAt }; _mat.uniforms.uLampCol = { value: fxLampCol };
   _mat.userData.shared = true;
   return _mat;
 }
 
 /** A layer of cards in the scene: a Mesh only so that three places, culls and sorts it. What is
  *  drawn is `fx`: for puffs { kind, n, d, t, sheet, weight } (d: x y z w h rotation opacity frame
- *  per card, in the mesh's space; t: its tint), for a sprite { kind, frame, rot, r, g, b,
+ *  per card, in the mesh's space, or for a spark x y z size vx vy opacity vz; t: its tint), for a sprite { kind, frame, rot, r, g, b,
  *  opacity, glow, sheet } (at the mesh's position, the size of its scale). */
 export class FxMesh extends THREE.Mesh {
   constructor(fx = null) {
@@ -211,7 +291,7 @@ FxMesh.prototype.isFxMesh = true;
 const _array = new THREE.DataArrayTexture();
 const _sheets = [];
 let _made = 0, _dirty = false, _size = 0;
-const SHEETS = 5; // layers made at once: the sheets vfx.js loads
+const SHEETS = 7; // layers made at once: the sheets vfx.js loads
 /** The layer a loaded sheet is (-1: none, not loaded or not the size of the others). */
 export function sheetLayer(tex) {
   if (!tex) return -1;
@@ -303,6 +383,21 @@ function gather(mesh) {
   }
   const d = f.d, t = f.t, kind = f.kind, sheet = f.sheet, weight = f.weight;
   const m0 = m[0], m1 = m[1], m2 = m[2], m4 = m[4], m5 = m[5], m6 = m[6], m8 = m[8], m9 = m[9], m10 = m[10], m12 = m[12], m13 = m[13], m14 = m[14];
+  if (kind === FX_HOT && weight === 0) {
+    for (let i = 0, k = 0, j = 0; i < f.n; i++, k += 8, j += 3) {
+      const op = d[k + 6], w = d[k + 3];
+      if (!(op >= .004) || !(w > 0)) continue;
+      const x = d[k], y = d[k + 1], z = d[k + 2], vx = d[k + 4], vy = d[k + 5], vz = d[k + 7];
+      B[o] = m0 * x + m4 * y + m8 * z + m12; B[o + 1] = m1 * x + m5 * y + m9 * z + m13; B[o + 2] = m2 * x + m6 * y + m10 * z + m14;
+      B[o + 3] = m0 * vx + m4 * vy + m8 * vz; B[o + 6] = m1 * vx + m5 * vy + m9 * vz; B[o + 14] = m2 * vx + m6 * vy + m10 * vz;
+      B[o + 4] = B[o + 5] = w * scale; B[o + 7] = op;
+      B[o + 8] = t[j]; B[o + 9] = t[j + 1]; B[o + 10] = t[j + 2]; B[o + 11] = i * 2.31;
+      B[o + 12] = w; B[o + 13] = kind; B[o + 15] = 0;
+      o += STRIDE;
+    }
+    _n = o;
+    return;
+  }
   for (let i = 0, k = 0, j = 0; i < f.n; i++, k += 8, j += 3) {
     const op = d[k + 6], w = d[k + 3], h = d[k + 4], size = w > h ? w : h;
     if (!(op >= .004) || !(size > 0)) continue; // (the shader discards every pixel of it)
@@ -326,6 +421,7 @@ function merge(r, list, P) {
   while (i < n && T[i].object.isFxMesh !== true) i++;
   if (i === n) return;
   if (_dirty) uploadSheets(r);
+  feedLamps();
   const gl = r.getContext(), target = r.getRenderTarget();
   fxMaterial().uniforms.ldr.value = target && target.texture.type !== THREE.UnsignedByteType ? 0 : 1;
   let out = i, used = 0, cards = 0;

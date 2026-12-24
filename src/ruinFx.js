@@ -68,12 +68,14 @@ export function tickRuinFx(world, now) {
       q.spits = (q.spits || 0) + 1;
       q.spark = now + (q.spits % 3 ? rnd(0.06, 0.2) : rnd(0.8, 2.6));
       if (q.spits % 3 === 1) { const at = spot(rnd(-0.4, 0.4)); q.sx = at.x; q.sy = at.y; q.sz = at.z; }
-      emitParticles(world, { x: q.sx, y: q.sy, z: q.sz }, Math.max(2, Math.round(7 * MUL)), { speed: [0.8, 4.5], up: [-1, 4], gravity: 20, life: [0.2, 0.65], size: 0.055, color: 0xd8ecff, hdr: 4 });
+      emitParticles(world, { x: q.sx, y: q.sy, z: q.sz }, Math.max(2, Math.round(7 * MUL)), { speed: [1.5, 8], up: [-1, 7], gravity: 24, life: [0.25, 0.8], size: 0.13, color: 0xd8ecff, hdr: 4 });
+      // (with a wink of light where it shorts: a handful of grains was all there was to see across a street)
+      if (q.spits % 3 === 1) world.spawnHitPulse?.(new THREE.Vector3(q.sx, q.sy, q.sz), 0x8fd8ff);
     }
     if (q.pipe && now >= q.water && age < 13) {
       q.water = now + 0.07;
       if (q.wx === undefined) { const at = spot(rnd(-0.2, 0.4)); q.wx = at.x; q.wy = at.y; q.wz = at.z; }
-      emitParticles(world, { x: q.wx + rnd(-0.12, 0.12), y: q.wy, z: q.wz + rnd(-0.12, 0.12) }, Math.max(1, Math.round(7 * MUL * (0.3 + fresh))), { speed: [0.1, 0.9], up: [-1.5, 1], gravity: 20, life: [0.8, 1.5], size: 0.045, color: 0xb4cfe0, hdr: 0.5 });
+      emitParticles(world, { x: q.wx + rnd(-0.12, 0.12), y: q.wy, z: q.wz + rnd(-0.12, 0.12) }, Math.max(1, Math.round(7 * MUL * (0.3 + fresh))), { speed: [0.2, 1.4], up: [-1.5, 1.6], gravity: 20, life: [0.8, 1.5], size: 0.085, color: 0xb4cfe0, hdr: 0.5 });
     }
   }
   for (let k = _falls.length - 1; k >= 0; k--) {

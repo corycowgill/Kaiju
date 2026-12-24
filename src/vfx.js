@@ -12,8 +12,8 @@
 // degrades gracefully on failure.
 
 import * as THREE from 'three';
-import { powerBuilders } from './powerVfx.js';
-import { FxMesh, installFxBatch, sheetLayer, warmSheets, FX_FLIP, FLIP_MAX_SIZE, FLIP_MAX_ANG, FLIP_FADE_NEAR, FLIP_FADE_FAR } from './fxBatch.js';
+import { powerBuilders, puffs, PowerEffect, randStable } from './powerVfx.js';
+import { FxMesh, installFxBatch, sheetLayer, warmSheets, setFxLamps, FX_FLIP, FX_RAMP, FLIP_MAX_SIZE, FLIP_MAX_ANG, FLIP_FADE_NEAR, FLIP_FADE_FAR } from './fxBatch.js';
 import { QUALITY_PROFILE, LEGACY_VFX, Q_HIGH, isMobile } from './quality.js';
 import { disposeInstance, markShared, warnOnce, reportLoadError } from './assetCache.js';
 
@@ -68,7 +68,9 @@ export function loadFlipbook(baseName) {
 // available, so a missing file never breaks an effect.
 const FLIPBOOKS = ['explosion_fireball_8x8', 'smoke_plume_8x8', 'dust_burst_8x8', 'fire_loop_8x8', 'scorch_decal',
   // Grayscale-intensity sheets, tinted per monster with additive blending:
-  'energy_burst_8x8', 'impact_glow_decal', 'arc_strip_1x8'];
+  'energy_burst_8x8', 'impact_glow_decal', 'arc_strip_1x8', 'energy_wisp_8x8',
+  // Water thrown up (tools/vfx_energy.py draws this one, and the energy, explosion and arc sheets):
+  'water_splash_8x8'];
 // The kaiju powers' art (tools/build_power_textures.py): a ground mark per element
 // (power_decal_*: RGB its glow, A the stain it leaves) and surface tiles for the matter they
 // throw up (matter_*_color / _normal). Each kaiju uses two or three of these sixteen sheets, so
@@ -100,6 +102,7 @@ export function init(_scene, renderer = null) {
   initialized = true;
   installFxBatch(renderer);
   while (_vfxLightPool.length < _MAX_LIGHTS) _acquireLight(_scene);
+  setFxLamps(_vfxLightPool);
   if (LEGACY_VFX) return;
   for (const name of FLIPBOOKS) _askSheet(name);
 }
@@ -346,7 +349,9 @@ export function tickParticles(dt) {
     m[o16 + 4] = dx * long; m[o16 + 5] = dy * long; m[o16 + 6] = dz * long; m[o16 + 7] = 0;
     m[o16 + 8] = -dy * az * thin; m[o16 + 9] = (dx * az - dz * ax) * thin; m[o16 + 10] = dy * ax * thin; m[o16 + 11] = 0;
     m[o16 + 12] = _pPos[i3]; m[o16 + 13] = _pPos[i3 + 1]; m[o16 + 14] = _pPos[i3 + 2]; m[o16 + 15] = 1;
-    c[i3] = _pCol[i3] * f; c[i3 + 1] = _pCol[i3 + 1] * f; c[i3 + 2] = _pCol[i3 + 2] * f;
+    // (something hot cools as it goes: white first, then its own colour, then a dull red. Glass and water only fade)
+    if (_pCol[i3] > _pCol[i3 + 2] * 1.6) { const w = Math.max(0, f - 0.72) * 2.4; c[i3] = _pCol[i3] * Math.sqrt(f); c[i3 + 1] = _pCol[i3 + 1] * f * f + _pCol[i3] * w * 0.5; c[i3 + 2] = _pCol[i3 + 2] * f * f * f + _pCol[i3] * w * 0.32; }
+    else { c[i3] = _pCol[i3] * f; c[i3 + 1] = _pCol[i3 + 1] * f; c[i3 + 2] = _pCol[i3 + 2] * f; }
     i++;
   }
   _pIM.count = _pCount;
@@ -558,7 +563,7 @@ function _tickScorch() {
 // radial fresnel rim + tip taper. Replaces the legacy 3-cylinder stack
 // (white core + glow + outer halo). Looks energetic instead of static.
 const _UP = new THREE.Vector3(0, 1, 0);
-const _v0 = new THREE.Vector3();
+const _v0 = new THREE.Vector3(), _v1 = new THREE.Vector3();
 const _BEAM_VS = `
   varying vec2 vUv;
   varying vec3 vViewDir;
@@ -749,9 +754,16 @@ const WARN_FS = `
     // (a shell's clock runs in to the middle; the slam's fills out to the rim)
     float clock = uFill > 0.5 ? (1.0 - smoothstep(uT - 0.03, uT, d)) * (0.35 + 0.65 * d) * 0.42 : line(d, max(0.03, 1.0 - uT) * (1.0 - 0.45 / uR), 0.26 / uR) * 0.6;
     // (the tint inside is shared out between the marks on the field: where ten crossed, it added up)
-    float a = max(max(rim, clock), 0.13 / uShare * d * d * d * step(d, 1.0)) * opacity;
+    // (a gun sight: inside the rim a broken ring that turns, faster as it comes, and four marks that close on the middle)
+    float an = atan(vP.y, vP.x), seg = abs(fract((an + uT * 2.6 + uT * uT * 3.0) * 1.2732) - 0.5) * 2.0;
+    float band = line(d, 1.0 - 2.3 / uR, 0.55 / uR) * smoothstep(0.42, 0.5, seg) * 0.8;
+    float q = abs(fract(an * 0.63662) - 0.5) * 2.0, in_ = mix(0.62, 0.22, uT); // (q: 1 on the four axes)
+    float tick = smoothstep(1.0 - 0.75 / (uR * max(d, 0.08)), 1.0, q) * step(in_, d) * step(d, in_ + 0.16) * step(uFill, 0.5);
+    // (the last fifth of its time it burns)
+    float hot = smoothstep(0.78, 1.0, uT) * (0.5 + 0.5 * sin(uT * 52.0));
+    float a = max(max(max(rim, band), max(clock, tick * 0.9)), (0.13 + 0.25 * hot) / uShare * d * d * d * step(d, 1.0)) * opacity;
     if (a < 0.004) discard;
-    gl_FragColor = vec4(color, a);
+    gl_FragColor = vec4(mix(color, vec3(1.0, 0.62, 0.18), 0.5 * hot), a);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }`;
@@ -1108,41 +1120,68 @@ const _trackDustSlot = _slotLimiter(PMUL >= 1 ? 30 : (PMUL >= 0.5 ? 16 : 6));
 function _spawnTrackDust(opts) {
   const { world, pos, args = [] } = opts, size = args[0] || 1.5;
   if (!_flipTex.dust_burst_8x8 || !_trackDustSlot(1.5)) return null;
-  const m = _flipSprite('dust_burst_8x8', size, { tint: args[1] ?? 0xcfc3ae }), f0 = 10 + Math.random() * 10;
-  const vx = (Math.random() - 0.5) * 1.6, vz = (Math.random() - 0.5) * 1.6;
+  const m = _flipSprite('dust_burst_8x8', size, { tint: args[1] ?? 0xcfc3ae, rot: (Math.random() - 0.5) * 1.2 }), f0 = 10 + Math.random() * 10, shade = 0.85 + Math.random() * 0.35, spin = (Math.random() - 0.5) * 0.7;
+  const vx = (Math.random() - 0.5) * 2.4, vz = (Math.random() - 0.5) * 2.4;
+  m.fx.r *= shade; m.fx.g *= shade; m.fx.b *= shade;
   m.position.set(pos.x, pos.y + size * 0.35, pos.z);
   world.scene.add(m);
   return new VFXEffect(m, 1.5, (dt, t) => {
     m.position.x += vx * dt; m.position.z += vz * dt; m.position.y += dt * 0.9;
-    m.scale.setScalar(size * (1 + t * 1.8));
+    m.fx.rot += spin * dt;
+    m.scale.setScalar(size * (1 + (1 - (1 - t) * (1 - t)) * 2)); // (kicked up at once, then drifting)
     m.fx.frame = Math.min(63, f0 + t * (63 - f0));
-    m.fx.opacity = 0.55 * (1 - t * t);
+    m.fx.opacity = 0.62 * (1 - t * t);
     if (t >= 1) _disposeFlip(m);
   });
 }
-/** A burning wreck: flames that sink and go out (args: how long, how big). */
+const _sheetOf = (name) => _flipTex[name];
+// (the smoke's colours by its age: in the glow of the fire, soot, then ash)
+const _SMOKE_AGE = [0xe08a4a, 0xa8683e, 0x6f5243, 0x4f4742, 0x4b4744, 0x524e4a, 0x5c5854, 0x67635f, 0x726e6a, 0x7d7975, 0x88847f, 0x928e89, 0x9b9792, 0xa39f9a, 0xaaa6a1, 0xb0aca7];
+/** Something burning, and the smoke it feeds: tongues of flame of unlike height that stand on the ground, a column that leaves them
+ *  lit from below, goes dark and then grey as it climbs, leans with the wind and opens, sparks carried up in it, and one of the
+ *  effects' lamps under it all when there is one to spare. One layer of cards each.
+ *  size: how wide the fire is (u), height: how far its smoke climbs, flames: how many tongues (0: only smoke). ctl.kill >= 0: burns out in that many seconds. */
+function _spawnBurning(world, pos, life, size, height, flames, puffN, ctl = null) {
+  const group = new THREE.Group(); group.position.copy(pos); group.position.y = Math.max(0.1, pos.y);
+  const few = isMobile || PMUL < 0.5 ? 0.6 : 1, tongues = flames ? puffs(group, Math.max(2, Math.round(flames * few)), _sheetOf, { sheet: 'fire_loop_8x8', textureWeight: 3, color: 0xffdcb0 }) : null;
+  const smoke = puffs(group, Math.max(5, Math.round(puffN * few)), _sheetOf, { color: 0xffffff }), sparks = flames ? puffs(group, Math.max(4, Math.round(12 * few)), _sheetOf, { hot: true, ember: true, color: 0xff9a3c }) : null;
+  const seed = (Math.random() * 400) | 0, wind = Math.min(1, height / 24), lamp = flames && size > 2 ? _lightBurst(world, _v0.copy(group.position).setY(group.position.y + size * 0.6), size / 9, { color: 0xff8a34, quiet: true }) : null;
+  const L = 2.2 + height * 0.045, cx = (y, T) => (_hazeWind.x * y * 0.32 + Math.sin(y * 0.16 - T * 1.1 + seed) * y * 0.05) * wind, cz = (y, T) => (_hazeWind.y * y * 0.32 + Math.cos(y * 0.13 - T * 0.9 + seed) * y * 0.05) * wind;
+  const eff = new PowerEffect(world, group, life, (T, dt) => {
+    let k = 1;
+    if (ctl && ctl.kill >= 0) { ctl.kill -= dt; k = Math.max(0, ctl.kill); if (ctl.kill <= 0) eff.life = 0; }
+    const burn = Math.min(1, T * 3) * Math.min(1, Math.max(0, life * 0.82 - T) / (life * 0.4)) * k, stop = life - L * 0.85;
+    if (tongues) for (let i = 0; i < tongues.n; i++) {
+      // (each leaps and sinks in its own time; the ones outside are the small ones)
+      const a = i * 2.399 + seed, r = i ? size * randStable(seed + i, 0.1, 0.36) : 0, leap = 0.8 + 0.28 * Math.sin(T * randStable(seed + i + 9, 4, 8) + i * 2), h = size * (i ? randStable(seed + i + 3, 0.6, 1.05) : 1.35) * leap * (0.3 + 0.7 * burn);
+      tongues.set(i, Math.sin(a) * r + cx(h * 0.5, T) * 0.4, h * 0.43, // (its foot under the ground: the sheet is cut off straight there)
+        Math.cos(a) * r, h * randStable(seed + i + 5, 0.78, 1.12), h, randStable(seed + i + 7, -0.1, 0.1), Math.min(1, burn * 1.6), (T * 27 + i * 19 + seed) % 63);
+    }
+    for (let i = 0; i < smoke.n; i++) {
+      const at = T - i / smoke.n * L; if (at < 0) { smoke.set(i, 0, 0, 0, 1, 1, 0, 0); continue; }
+      const cycle = Math.floor(at / L), age = at - cycle * L, q = age / L, j = seed + i * 7 + cycle * 31; // (a card that is through begins again at the foot)
+      if (T - age > stop) { smoke.set(i, 0, 0, 0, 1, 1, 0, 0); continue; }
+      const y = size * 0.42 + height * (0.8 * q + 0.2 * q * q) * randStable(j, 0.85, 1.1), sz = size * (0.62 + 0.9 * Math.pow(q, 0.7)) * randStable(j + 3, 0.8, 1.3) + height * 0.2 * q;
+      smoke.tint(i, _SMOKE_AGE[Math.min(15, (q * 15 + (1 - burn) * 3) | 0)], 1.25);
+      smoke.set(i, cx(y, T) + randStable(j + 5, -0.28, 0.28) * size * (0.5 + q), y, cz(y, T) + randStable(j + 8, -0.28, 0.28) * size * (0.5 + q), sz, sz * randStable(j + 11, 0.82, 1.08), j + age * randStable(j + 2, -0.5, 0.5),
+        Math.min(1, q * 14) * Math.pow(1 - q, 0.8) * 0.86 * Math.min(1, k * 1.2), 9 + q * 50);
+    }
+    if (sparks) for (let i = 0; i < sparks.n; i++) {
+      const P = randStable(seed + i, 0.8, 1.7), u = ((T + i * 0.37) / P) % 1, y = size * 0.3 + u * (size * 1.6 + height * 0.3), a = i * 2.399 + u * 3;
+      sparks.set(i, cx(y, T) + Math.sin(a) * size * 0.3 * (0.4 + u), y, cz(y, T) + Math.cos(a) * size * 0.3 * (0.4 + u), randStable(seed + i + 4, 0.18, 0.42) * (0.6 + size * 0.07), 0, 0, burn * Math.min(1, u * 8) * (1 - u));
+    }
+    lamp?.set(burn * (30 + size * 5) * (0.8 + 0.2 * Math.sin(T * 17) * Math.sin(T * 7.3)));
+    tongues?.flush(); smoke.flush(); sparks?.flush();
+  });
+  eff.onDispose = () => { lamp?.dispose(); if (ctl) ctl.done = true; };
+  return eff;
+}
+/** A burning wreck (args: how long, how big). */
 const _wreckFireSlot = _slotLimiter(PMUL >= 1 ? 7 : (PMUL >= 0.5 ? 4 : 2));
 function _spawnWreckFire(opts) {
   const { world, pos, args = [] } = opts, life = args[0] || 7, size = args[1] || 3;
-  if (!_flipTex.fire_loop_8x8 || !_wreckFireSlot(life)) return null;
-  const all = new THREE.Object3D(), fires = [];
-  world.scene.add(all);
-  for (const [x, z, k] of [[0.1, -0.28, 1], [-0.2, 0.2, 0.7]]) {
-    const f = _flipSprite('fire_loop_8x8', size * k, { rot: 0, glow: 1.4 });
-    f.position.set(pos.x + x * size, 1.6 + size * k * 0.42, pos.z + z * size);
-    f.userData.phase = Math.random() * 64; f.userData.sz = size * k; f.renderOrder = 2;
-    world.scene.add(f); fires.push(f);
-  }
-  return new VFXEffect(all, life, (dt, t) => {
-    const k = Math.min(1, t * 9) * Math.min(1, (1 - t) * 2.6);
-    for (const f of fires) {
-      f.fx.frame = (f.userData.phase + t * life * 28) % 63;
-      f.scale.setScalar(f.userData.sz * (0.35 + 0.65 * k)); f.position.y = 1.4 + f.scale.x * 0.45;
-      f.fx.opacity = 0.95 * k;
-      if (t >= 1) _disposeFlip(f);
-    }
-    if (t >= 1) world.scene.remove(all);
-  });
+  if (!_flipTex.fire_loop_8x8 || !_flipTex.smoke_plume_8x8 || !_wreckFireSlot(life)) return null;
+  return _spawnBurning(world, _v1.set(pos.x, pos.y + 0.15, pos.z), life, size * 1.25, size * 4.2, 4, 12);
 }
 
 function _spawnSmokePuffShader(opts) {
@@ -1160,11 +1199,16 @@ function _spawnSmokePuffShader(opts) {
     world.scene.add(fb);
     const u = fb.fx, trail = !!args[1]; // (a rocket's: thin already as it is left, and wide enough to run into the next)
     // (a rocket leaves one every 3.7 u and the smoke fills about half of its card: at 2.3 u wide they were a string of brown beads)
+    // (what burns under it lights it while it is young: a warm brown that goes grey as it climbs and drifts off)
+    const r0 = u.r, g0 = u.g, b0 = u.b, spin = (Math.random() - 0.5) * 0.8;
     return new VFXEffect(fb, trail ? 1.7 : 2.5, (dt, t) => {
-      fb.position.y += dt * (trail ? 0.7 : 1.6);
-      fb.scale.setScalar(scale * (trail ? 11 + t * 10 : 4 + t * 5));
+      const warm = trail ? Math.exp(-t * 16) : 0.8 * Math.exp(-t * 7), soot = trail ? 1 : 0.62 + 0.38 * Math.min(1, t * 1.6);
+      u.r = r0 * soot * (1 + 1.1 * warm); u.g = g0 * soot * (1 + 0.12 * warm); u.b = b0 * soot * (1 - 0.45 * warm); u.rot += spin * dt;
+      fb.position.x += _hazeWind.x * dt * (trail ? 0.4 : 1.2) * t; fb.position.z += _hazeWind.y * dt * (trail ? 0.4 : 1.2) * t;
+      fb.position.y += dt * (trail ? 0.7 : 2.6 - 1.4 * t);
+      fb.scale.setScalar(scale * (trail ? 22 + t * 9 : 3.2 + (1 - (1 - t) * (1 - t)) * 6));
       u.frame = trail ? 30 + t * 33 : t * 63;
-      u.opacity = trail ? 0.24 * (1 - t * 0.7) : 0.8;
+      u.opacity = trail ? 0.19 * (1 - t * 0.7) : 0.85 * Math.min(1, t * 14);
       if (t >= 1) _disposeFlip(fb);
     });
   }
@@ -1187,132 +1231,22 @@ function _spawnSmokePuffShader(opts) {
   });
 }
 
-// Smoke column emitter: periodically spawns shader smoke puffs so
-// destroyed buildings keep visibly burning for 8s. Each emitted puff is
-// itself a VFXEffect pushed onto world.effects[] so the existing tick
-// loop drives its lifetime.
-// Concurrent burning columns (each = 2-3 looping fire sprites + a stream
-// of smoke puffs). When a new one starts over the cap, the oldest is told
-// to burn out (fires fade, emission stops) over ~1 s.
+// Smoke column: a destroyed building keeps visibly burning for 8 s (_spawnBurning). One effect of three card layers: it was
+// two flames standing under a grey clump that came a second late, every puff of it a mesh and an effect of its own.
+// When a new one starts over the cap, the oldest is told to burn out over ~1 s.
 const _SMOKE_COL_CAP = PMUL >= 1 ? 5 : (PMUL >= 0.5 ? 3 : 2);
 const _activeColumns = [];
 function _spawnSmokeColumnShader(opts) {
   const { world, pos, args = [] } = opts;
   const height = args[0] !== undefined ? args[0] : 30;
-  const ctl = { kill: -1 }; // kill >= 0: seconds left of the burn-out
+  const ctl = { kill: -1, done: false }; // kill >= 0: seconds left of the burn-out
   for (let i = _activeColumns.length - 1; i >= 0; i--) if (_activeColumns[i].done) _activeColumns.splice(i, 1);
   const live = _activeColumns.filter((c) => c.kill < 0);
   if (live.length >= _SMOKE_COL_CAP) live[0].kill = 1.0;
   _activeColumns.push(ctl);
-  const baseY = pos.y;
-  const proxy = new THREE.Object3D();
-  proxy.position.copy(pos);
-  world.scene.add(proxy);
-  const totalLife = 8.0;
-  let nextEmit = 0;
-
-  // Flipbook path: looping fire at the base of the column that dies down
-  // over the first ~70% of the column's life.
-  const fires = [];
-  if (_flipTex.fire_loop_8x8 && !(baseY < 2 && world.isWater?.(pos.x, pos.z))) { // (nothing burns on open water: only the smoke of what went in)
-    const n = PMUL < 0.5 ? 1 : (height > 20 ? 3 : 2);
-    for (let i = 0; i < n; i++) {
-      const sz = (height > 20 ? 11 : 8) * (0.75 + Math.random() * 0.4);
-      const f = _flipSprite('fire_loop_8x8', sz, { rot: 0, glow: 1.4 });
-      f.position.set(pos.x + (Math.random() - 0.5) * 6, baseY + sz * 0.47, pos.z + (Math.random() - 0.5) * 6);
-      f.renderOrder = 2;
-      f.userData.phase = Math.random() * 64;
-      f.userData.sz = sz;
-      world.scene.add(f);
-      fires.push(f);
-    }
-  }
-
-  const eff = new VFXEffect(proxy, totalLife, (dt, t) => {
-    // Burn-out requested by the column cap: fade fires, stop emitting,
-    // then end the effect.
-    let killK = 1;
-    if (ctl.kill >= 0) {
-      ctl.kill -= dt;
-      killK = Math.max(0, ctl.kill);
-      if (ctl.kill <= 0 && t < 1) { eff.life = 0; }
-    }
-    if (t >= 1) ctl.done = true;
-    for (const f of fires) {
-      const u = f.fx;
-      f.userData.phase = (f.userData.phase + dt * 30) % 64; // 30 fps loop
-      // Frame 63 -> 0 wrap is seamless in the sheet; avoid cross-fading
-      // the last frame into an out-of-range index.
-      u.frame = Math.min(f.userData.phase, 62.999);
-      const k = 1 - Math.min(1, t / 0.7);
-      u.opacity = Math.min(1, k * 1.6) * killK;
-      f.scale.setScalar(f.userData.sz * (0.55 + 0.45 * k));
-      if (t >= 1) _disposeFlip(f);
-    }
-    nextEmit -= dt;
-    if (ctl.kill >= 0) nextEmit = Infinity;
-    if (nextEmit <= 0 && t < 1 && _flipTex.smoke_plume_8x8) {
-      // Puff rate scales with the tier (HIGH ~1.5/s, MED ~1/s, LOW ~0.75/s).
-      nextEmit = (0.5 + Math.random() * 0.35) / Math.max(0.4, Math.sqrt(PMUL));
-      const intensity = (1 - t);
-      const m = _flipSprite('smoke_plume_8x8', 1, { tint: t < 0.4 ? 0x7a746e : 0xb4aea8 });
-      const sz = (height > 20 ? 9 : 6) * (0.8 + Math.random() * 0.5);
-      m.position.set(
-        pos.x + (Math.random() - 0.5) * 4,
-        baseY + 3 + (1 - intensity) * height * 0.3,
-        pos.z + (Math.random() - 0.5) * 4,
-      );
-      m.renderOrder = 1;
-      world.scene.add(m);
-      const vy = 2.4 + Math.random() * 1.6;
-      const vx = (Math.random() - 0.5) * 1.5 + 0.8; // slight shared wind drift
-      const vz = (Math.random() - 0.5) * 1.5;
-      const u = m.fx;
-      world.effects.push(new VFXEffect(m, 5.0, (dt2, t2) => {
-        m.position.x += vx * dt2;
-        m.position.y += vy * dt2;
-        m.position.z += vz * dt2;
-        m.scale.setScalar(sz * (1 + t2 * 2.2));
-        u.frame = t2 * 63;
-        u.opacity = 0.85 * (0.4 + 0.6 * intensity);
-        if (t2 >= 1) _disposeFlip(m);
-      }));
-    } else if (nextEmit <= 0 && t < 1) {
-      nextEmit = 0.6 + Math.random() * 0.4;
-      const intensity = (1 - t);
-      // Color shifts darker at the start (fresh burn) to lighter as the
-      // column ages (ash + dispersal); same as legacy.
-      const colorHex = t < 0.4 ? 0x333333 : 0x666666;
-      const gear = _makeSmokeMaterial(colorHex);
-      const m = new THREE.Mesh(_G_SMOKE_PUFF_S, gear.mat);
-      const sz = 0.85 + Math.random() * 0.55;
-      m.scale.setScalar(sz * 1.4); // 1.4 to match legacy G_SMOKE_PUFF radius
-      m.position.set(
-        pos.x + (Math.random() - 0.5) * 4,
-        baseY + 1 + (1 - intensity) * height * 0.4,
-        pos.z + (Math.random() - 0.5) * 4,
-      );
-      world.scene.add(m);
-      const vy = 1.6 + Math.random() * 1.2;
-      const vx = (Math.random() - 0.5) * 1.5;
-      const vz = (Math.random() - 0.5) * 1.5;
-      const baseScale = sz * 1.4;
-      world.effects.push(new VFXEffect(m, 4.5, (dt2, t2) => {
-        gear.uniforms.time.value = (gear.uniforms.time.value + dt2) % 1000;
-        m.position.x += vx * dt2;
-        m.position.y += vy * dt2;
-        m.position.z += vz * dt2;
-        m.scale.setScalar(baseScale * (1 + t2 * 3));
-        gear.uniforms.fade.value = 0.55 * intensity * (1 - t2);
-        if (t2 >= 1) {
-          world.scene.remove(m);
-          _matPut(gear.mat);
-        }
-      }));
-    }
-    if (t >= 1) world.scene.remove(proxy);
-  });
-  return eff;
+  // (nothing burns on open water: only the smoke of what went in)
+  const wet = pos.y < 2 && world.isWater?.(pos.x, pos.z), size = (height > 20 ? 10 : 7) * (0.85 + Math.random() * 0.3);
+  return _spawnBurning(world, pos, 8.0, size, 8 + Math.min(60, height) * 0.8, wet ? 0 : height > 20 ? 6 : 4, height > 20 ? 20 : 15, ctl);
 }
 
 // ----- Shader-based sparks (replaces makeSparks from effects.js:186) -----
@@ -1339,7 +1273,7 @@ function _spawnSparksShader(opts) {
   const count = args[0] !== undefined ? args[0] : 8;
   // Through the shared particle pool (was one sphere mesh per spark).
   emitParticles(world, pos, Math.max(1, Math.round(count * PMUL)), {
-    speed: [1, 8], up: [2, 9], gravity: 20, life: [0.4, 0.7], size: 0.1, color: 0xffcc66, hdr: 2.4,
+    speed: [2, 13], up: [2, 13], gravity: 24, life: [0.45, 0.95], size: 0.2, color: 0xffb648, hdr: 3,
   });
   // Callers push the return value onto world.effects; hand back a no-op
   // effect (no scene object, finishes on its first tick).
@@ -2233,7 +2167,7 @@ function _spawnBeamImpactShader(opts) {
     decal.position.y = 0.14 - pos.y;
     decal.rotation.y = Math.random() * Math.PI * 2;
     decal.scale.setScalar(13);
-    decal.renderOrder = 2;
+    decal.renderOrder = -0.5;
     group.add(decal);
     _placeScorch(world, pos, 5.5);
   }
@@ -2305,7 +2239,7 @@ const _LIGHTNING_VS = _BEAM_VS; // same passthrough
 function _spawnChainLightningShader(opts) {
   const { world, a, b, color = 0xffee66, life = 0.45, segs = 14 } = opts;
   const len = Math.max(0.01, a.distanceTo(b));
-  if (_flipTex.arc_strip_1x8) return _spawnArcRibbon(world, a, b, len, color, life);
+  if (_flipTex.arc_strip_1x8) return _spawnArcRibbon(world, a, b, len, color, life, opts);
   const dir = new THREE.Vector3().subVectors(b, a), points = [];
   const right = new THREE.Vector3().crossVectors(dir, Math.abs(dir.y) > 0.99 * len ? new THREE.Vector3(1, 0, 0) : _UP).normalize(), updir = new THREE.Vector3().crossVectors(right, dir).normalize();
   for (let i = 0; i <= segs; i++) {
@@ -2348,22 +2282,24 @@ function _spawnChainLightningShader(opts) {
   });
 }
 
-// Textured arc ribbon: camera-facing strips along a forked, kinked path, sampling one of the 8 procedural
-// bolt rows in arc_strip_1x8 (fine crackle + side branches the path alone can't show). The row flips
-// every ~50 ms so the bolt visibly re-strikes; a second, wider copy is only its glow.
+// Textured arc ribbon: one camera-facing strip along a forked, kinked path, sampling one of the 8 procedural
+// bolt rows in arc_strip_1x8 (fine crackle + side branches the path alone can't show), and its glow, which reaches
+// ARC_GLOW times as far to either side. A bolt runs from a to b in a frame or three, is white for a moment and then burns
+// in its own colour; it strikes again down the same channel, brighter each time than what was left of it, and thins out.
+// (Its light was one tone from its birth to its end, and its halo a second draw.)
 // The tube shader above stays as the fallback when the sheet is missing.
+const ARC_GLOW = 2.4;
 const _ARC_VS = `
-  attribute vec3 aDir;
+  attribute vec4 aDir; // (w: how far down the bolt: a fork's begins where it leaves the trunk)
   attribute float aSide;
   uniform float width;
-  varying vec2 vUv; varying float vThin;
+  varying vec2 vUv; varying float vV; varying float vAt;
   void main() {
-    vUv = uv; vThin = abs(aSide);
+    vUv = uv; vAt = aDir.w; vV = (uv.y * 2.0 - 1.0) * ${ARC_GLOW.toFixed(1)};
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
-    vec3 mv2 = (modelViewMatrix * vec4(position + aDir, 1.0)).xyz;
-    vec3 tv = normalize(mv2 - mv.xyz);
-    vec3 perp = normalize(cross(tv, normalize(-mv.xyz)));
-    mv.xyz += perp * aSide * width * 0.5;
+    vec3 perp = cross((modelViewMatrix * vec4(aDir.xyz, 0.0)).xyz, normalize(-mv.xyz));
+    float l = length(perp);
+    mv.xyz += (l > 1e-4 ? perp / l : vec3(1.0, 0.0, 0.0)) * aSide * width * ${(ARC_GLOW / 2).toFixed(2)};
     gl_Position = projectionMatrix * mv;
   }
 `;
@@ -2372,28 +2308,30 @@ const _ARC_FS = `
   uniform vec3 boltColor;
   uniform float row;
   uniform float fade;
-  uniform float halo;
-  varying vec2 vUv; varying float vThin;
+  uniform float heat;
+  uniform float reveal;
+  varying vec2 vUv; varying float vV; varying float vAt;
+  ${FX_RAMP}
   void main() {
-    float v = (vUv.y - 0.5) * 2.0, end = smoothstep(0.0, 0.03, vUv.x) * (1.0 - smoothstep(0.9, 1.0, vUv.x));
-    float g = exp(-v * v * 7.0) * end;
-    vec3 rgb; float a;
-    if (halo > 0.5) { rgb = boltColor * g * 0.26; a = g * 0.1; }
-    else {
-      // Sheet loaded with flipY=false: v=0 is the top row.
-      float I = texture2D(map, vec2(vUv.x, (row + vUv.y) / 8.0)).r;
-      rgb = boltColor * (I * 2.6 + g * 0.3) + vec3(smoothstep(0.5, 1.0, I)) * 1.1;
-      a = clamp(I * 1.2 + g * 0.12, 0.0, 1.0);
-    }
+    // Sheet loaded with flipY=false: v=0 is the top row.
+    float I = max(0.0, texture2D(map, vec2(vUv.x, (row + clamp(vV * 0.5 + 0.5, 0.01, 0.99)) / 8.0)).r - 0.08) * 1.087 * (1.0 - smoothstep(0.8, 1.0, abs(vV)));
+    float end = smoothstep(0.0, 0.08, vUv.x) * (1.0 - smoothstep(0.82, 1.0, vUv.x)), glow = exp(-vV * vV * 1.7) * (1.0 - smoothstep(1.1, 2.2, abs(vV))) * end;
+    I *= smoothstep(0.0, 0.07, vUv.x); // (it comes out of a point: cut square, its top was a strip of white tape. Forks begin further down)
+    float run = 1.0 - smoothstep(reveal - 0.05, reveal, vAt), tip = run * smoothstep(reveal - 0.16, reveal, vAt) * step(reveal, 1.0);
+    // (a pale colour keeps its white for the heart of it: washed out from edge to edge a bolt was a strip of paper)
+    float L = max(boltColor.r, max(boltColor.g, boltColor.b)); vec3 t = mix(boltColor, boltColor * boltColor / max(L, 0.001), 0.35);
+    float S = I * (0.52 + 0.62 * heat) + tip * I, out0 = (1.0 - fade) * 0.6;
+    S = max(0.0, S - out0) / (1.0 - out0) + glow * (0.08 + 0.15 * heat) * fade;
+    float a = smoothstep(0.0, 0.42, S) * run * min(1.0, fade * 1.6);
+    if (a < 0.003) discard;
     // (premultiplied: its light added, and a little of the day behind it held back, or a bolt against a pale sky is not there)
-    gl_FragColor = vec4(rgb * fade, a * fade);
-    if (gl_FragColor.a < 0.003) discard;
+    gl_FragColor = vec4(fxRamp(t, min(1.0, S)) * a, a * 0.7);
   }
 `;
 // A bolt's strips: its trunk in ARC_N pieces and ARC_B forks of ARC_M, kept when the bolt ends and
 // rewritten in place when it re-strikes (every one used to make and free five GPU buffers).
-const ARC_N = 32, ARC_B = 3, ARC_M = 8, ARC_PTS = ARC_N + 1 + ARC_B * (ARC_M + 1);
-const _arcFree = [], _arcP = new Float32Array(ARC_PTS * 3);
+const ARC_N = 32, ARC_B = 4, ARC_M = 8, ARC_PTS = ARC_N + 1 + ARC_B * (ARC_M + 1), ARC_KEEP = 7;
+const _arcFree = [], _arcP = new Float32Array(ARC_PTS * 3), _arcAt = new Float32Array(ARC_PTS);
 function _arcStrip() {
   const old = _arcFree.pop();
   if (old) return old;
@@ -2403,7 +2341,7 @@ function _arcStrip() {
     const n = s ? ARC_M : ARC_N;
     for (let i = 0; i <= n; i++, j += 2) {
       // (a fork is thinner than the trunk, and thinner still toward its end)
-      const w = s ? 0.62 * (1 - 0.7 * i / n) : 1;
+      const w = s ? 0.7 * (1 - 0.72 * i / n) : 1;
       side[j] = -w; side[j + 1] = w;
       uv[j * 2] = uv[j * 2 + 2] = s ? 0.12 + 0.86 * i / n : i / n; uv[j * 2 + 1] = 0; uv[j * 2 + 3] = 1;
       if (i < n) idx.push(j, j + 1, j + 2, j + 1, j + 3, j + 2);
@@ -2411,7 +2349,7 @@ function _arcStrip() {
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(ARC_PTS * 6), 3).setUsage(THREE.DynamicDrawUsage));
-  g.setAttribute('aDir', new THREE.BufferAttribute(new Float32Array(ARC_PTS * 6), 3).setUsage(THREE.DynamicDrawUsage));
+  g.setAttribute('aDir', new THREE.BufferAttribute(new Float32Array(ARC_PTS * 8), 4).setUsage(THREE.DynamicDrawUsage));
   g.setAttribute('aSide', new THREE.BufferAttribute(side, 1));
   g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
   g.setIndex(idx);
@@ -2423,93 +2361,104 @@ function _giveArc(g) {
   if (_arcFree.length < 48) _arcFree.push(g); else g.dispose();
 }
 /** n pieces from (ax, ay, az) to (bx, by, bz) into P at point k0: each half's middle pushed off the line, then the halves'
- *  (sharp kinks at every size, as lightning has. It was a spline through a few points, and hung in the air like a hair.) */
-function _kinked(P, k0, n, ax, ay, az, bx, by, bz, off) {
+ *  (sharp kinks at every size, as lightning has. It was a spline through a few points, and hung in the air like a hair.)
+ *  keep: the first few of those pushes, so that it can strike again down the same channel. */
+function _kinked(P, k0, n, ax, ay, az, bx, by, bz, off, keep = null) {
   P[k0 * 3] = ax; P[k0 * 3 + 1] = ay; P[k0 * 3 + 2] = az;
   const e = (k0 + n) * 3; P[e] = bx; P[e + 1] = by; P[e + 2] = bz;
+  let j = 0;
   for (let step = n, d = off; step > 1; step >>= 1, d *= 0.56) for (let i = 0; i < n; i += step) {
     const p = (k0 + i) * 3, q = (k0 + i + step) * 3, m = (k0 + i + (step >> 1)) * 3;
-    for (let c = 0; c < 3; c++) P[m + c] = (P[p + c] + P[q + c]) / 2 + (Math.random() - 0.5) * 2 * d;
+    for (let c = 0; c < 3; c++, j++) P[m + c] = (P[p + c] + P[q + c]) / 2 + (keep && j < ARC_KEEP * 3 ? keep[j] : (Math.random() - 0.5) * 2) * d;
   }
 }
-function _strikeArc(a, b, len, g) {
-  const P = _arcP, pos = g.attributes.position.array, dir = g.attributes.aDir.array;
-  _kinked(P, 0, ARC_N, a.x, a.y, a.z, b.x, b.y, b.z, len * 0.085);
+const _arcX = new THREE.Vector3(), _arcY = new THREE.Vector3();
+/** S: a bolt { a, b, len, geom, keep, jag, sway, turns, phase, floor }. sway: how far it winds round its line, for a braid of them. */
+function _strikeArc(S) {
+  const { a, b, len, geom: g } = S, P = _arcP, pos = g.attributes.position.array, dir = g.attributes.aDir.array;
+  _kinked(P, 0, ARC_N, a.x, a.y, a.z, b.x, b.y, b.z, len * S.jag, S.keep);
   const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+  if (S.sway > 0) {
+    _arcX.set(dx, dy, dz).cross(_UP); if (_arcX.lengthSq() < 1e-6) _arcX.set(1, 0, 0); _arcX.normalize();
+    _arcY.set(dx, dy, dz).cross(_arcX).normalize();
+    for (let i = 1; i < ARC_N; i++) {
+      const u = i / ARC_N, w = S.phase + u * S.turns * Math.PI * 2, r = S.sway * Math.min(1, u * 7, (1 - u) * 9), c = Math.cos(w) * r, s = Math.sin(w) * r, p = i * 3;
+      P[p] += _arcX.x * c + _arcY.x * s; P[p + 1] += _arcX.y * c + _arcY.y * s; P[p + 2] += _arcX.z * c + _arcY.z * s;
+    }
+  }
+  // (it goes along the ground, not through it)
+  if (S.floor) for (let i = 1; i < ARC_N; i++) if (P[i * 3 + 1] < S.floor) P[i * 3 + 1] = S.floor + (S.floor - P[i * 3 + 1]) * 0.4;
+  for (let i = 0; i <= ARC_N; i++) _arcAt[i] = i / ARC_N;
+  const reach = Math.min(len, 90) * S.forks;
   for (let s = 0; s < ARC_B; s++) {
     // (a fork leaves the trunk on its way down and gives out in the air beside it)
-    const at = (3 + Math.floor(Math.random() * (ARC_N - 9))) * 3, l = 0.14 + Math.random() * 0.2, r = () => (Math.random() - 0.5) * len * 0.34;
-    _kinked(P, ARC_N + 1 + s * (ARC_M + 1), ARC_M, P[at], P[at + 1], P[at + 2], P[at] + dx * l + r(), Math.max(0.3, P[at + 1] + dy * l + r() * 0.6), P[at + 2] + dz * l + r(), len * 0.035);
+    const from = 2 + Math.floor(Math.random() * (ARC_N - 7)), at = from * 3, l = (0.4 + Math.random() * 0.7) * reach / len, r = () => (Math.random() - 0.5) * reach * 1.15, k0 = ARC_N + 1 + s * (ARC_M + 1);
+    _kinked(P, k0, ARC_M, P[at], P[at + 1], P[at + 2], P[at] + dx * l + r(), Math.max(0.3, P[at + 1] + dy * l + r() * 0.6), P[at + 2] + dz * l + r(), reach * 0.11);
+    for (let i = 0; i <= ARC_M; i++) _arcAt[k0 + i] = Math.min(1, from / ARC_N + 0.3 * i / ARC_M);
   }
+  // (each strip is spread across the way the bolt goes over a stretch of it, not across every kink: a wide one folded over itself)
   for (let s = 0, k = 0; s <= ARC_B; s++) {
-    const n = s ? ARC_M : ARC_N;
+    const n = s ? ARC_M : ARC_N, k0 = k, far = s ? 3 : 5;
     for (let i = 0; i <= n; i++, k++) {
-      const p = k * 3, q = (i < n ? k + 1 : k) * 3, o = (i > 0 ? k - 1 : k) * 3;
-      for (let c = 0; c < 3; c++) { pos[k * 6 + c] = pos[k * 6 + 3 + c] = P[p + c]; dir[k * 6 + c] = dir[k * 6 + 3 + c] = P[q + c] - P[o + c]; }
+      const p = k * 3, q = (k0 + Math.min(n, i + far)) * 3, o = (k0 + Math.max(0, i - far)) * 3;
+      for (let c = 0; c < 3; c++) { pos[k * 6 + c] = pos[k * 6 + 3 + c] = P[p + c]; dir[k * 8 + c] = dir[k * 8 + 4 + c] = (P[q + c] - P[o + c]) / (2 * far) + (P[(k0 + n) * 3 + c] - P[k0 * 3 + c]) / n * 1.3; }
+      dir[k * 8 + 3] = dir[k * 8 + 7] = _arcAt[k];
     }
   }
   g.attributes.position.needsUpdate = g.attributes.aDir.needsUpdate = true;
   g.computeBoundingSphere();
   // Ribbon is expanded in the vertex shader; pad the cull sphere for it.
-  g.boundingSphere.radius += 10;
-  return g;
+  g.boundingSphere.radius += 14;
 }
-function _spawnArcRibbon(world, a, b, len, color, life) {
-  a = a.clone(); b = b.clone();
-  const geom = _strikeArc(a, b, len, _arcStrip());
-  const group = new THREE.Group();
-  const layers = [];
-  // Widths scale with arc length so long beam-length bolts stay readable
-  // from the chase cam (the bolt / its glow). The bolt itself is a twelfth of the row it is drawn in: at 1.4 u
-  // across at the most, a storm's lightning was a hair on the picture.
-  for (const [w, dim, halo] of [[Math.min(6.5, 1.5 + len * .035), 1.0, 0], [Math.min(7, 1.8 + len * .035), 1.0, 1]]) {
-    const mat = _matGet('arc', () => new THREE.ShaderMaterial({
-      uniforms: {
-        map: { value: null },
-        boltColor: { value: new THREE.Color() },
-        row: { value: 0 },
-        fade: { value: 1 },
-        width: { value: 1 },
-        halo: { value: 0 },
-      },
-      vertexShader: _ARC_VS, fragmentShader: _ARC_FS,
-      transparent: true, depthWrite: false, premultipliedAlpha: true,
-      side: THREE.DoubleSide,
-    }));
-    const uniforms = mat.uniforms;
-    uniforms.map.value = _flipTex.arc_strip_1x8;
-    uniforms.boltColor.value.set(color);
-    uniforms.row.value = Math.floor(Math.random() * 8);
-    uniforms.fade.value = dim;
-    uniforms.width.value = w;
-    uniforms.halo.value = halo;
-    const mesh = new THREE.Mesh(geom, mat);
-    group.add(mesh);
-    layers.push({ mat, uniforms, dim, next: 0, mesh });
-  }
+/** more: { wide (times its width), jag (its kinks, of its length), forks (their reach, of its length), sway, turns, phase, floor } */
+function _spawnArcRibbon(world, a, b, len, color, life, { wide = 1, jag = 0.085, forks = 0.24, sway = 0, turns = 0, phase = 0, floor = 0 } = {}) {
+  const S = { a: a.clone(), b: b.clone(), len, geom: _arcStrip(), keep: Float32Array.from({ length: ARC_KEEP * 3 }, () => (Math.random() - 0.5) * 2), jag, forks, sway, turns, phase, floor };
+  _strikeArc(S);
+  // Widths scale with arc length so long beam-length bolts stay readable from the chase cam: this is the row it is drawn in
+  // (the bolt itself is a twelfth of that. At 1.4 u across at the most, a storm's lightning was a hair on the picture)
+  const W = Math.min(11, 2.4 + len * 0.062) * wide;
+  const mat = _matGet('arc', () => new THREE.ShaderMaterial({
+    uniforms: {
+      map: { value: null },
+      boltColor: { value: new THREE.Color() },
+      row: { value: 0 },
+      fade: { value: 1 },
+      width: { value: 1 },
+      heat: { value: 1 },
+      reveal: { value: 0 },
+    },
+    vertexShader: _ARC_VS, fragmentShader: _ARC_FS,
+    transparent: true, depthWrite: false, premultipliedAlpha: true,
+    side: THREE.DoubleSide,
+  }));
+  const u = mat.uniforms;
+  u.map.value = _flipTex.arc_strip_1x8;
+  u.boltColor.value.set(color);
+  u.row.value = Math.floor(Math.random() * 8); u.fade.value = 1; u.width.value = W; u.heat.value = 1; u.reveal.value = 0.3;
+  const mesh = new THREE.Mesh(S.geom, mat), group = new THREE.Group();
+  group.add(mesh);
   world.scene.add(group);
-  // Struck again along a new path: twice in the life of a short bolt, every 0.12-0.25 s in a long one's.
-  let nextStrike = 0.07 + Math.random() * 0.08;
+  // Struck again: twice in the life of a short bolt, every 0.09-0.22 s in a long one's.
+  let age = 0, since = 0, next = 0.09 + Math.random() * 0.07, flip = 0;
+  const run = Math.min(0.055, 0.02 + len * 0.0005);
   return new VFXEffect(group, life, (dt, t) => {
-    nextStrike -= dt;
-    if (nextStrike <= 0 && t < 0.8) {
-      nextStrike = 0.12 + Math.random() * 0.13;
-      _strikeArc(a, b, len, geom);
+    age += dt; since += dt; flip -= dt; next -= dt;
+    if (next <= 0 && t < 0.78) {
+      next = 0.09 + Math.random() * 0.13; since = 0;
+      if (Math.random() < 0.3) for (let i = 0; i < S.keep.length; i++) S.keep[i] = (Math.random() - 0.5) * 2; // (a new channel)
+      if (S.sway) S.phase += 0.9;
+      _strikeArc(S);
     }
-    const flick = 0.65 + Math.random() * 0.35;
-    for (const L of layers) {
-      L.next -= dt;
-      if (L.next <= 0) {
-        L.next = 0.035 + Math.random() * 0.03;
-        L.uniforms.row.value = Math.floor(Math.random() * 8);
-      }
-      // Flicker on top of an ease-out fade (stays bright most of its life).
-      L.uniforms.fade.value = L.dim * (1 - t * t) * flick;
-    }
+    if (flip <= 0) { flip = 0.035 + Math.random() * 0.03; u.row.value = Math.floor(Math.random() * 8); }
+    const pulse = Math.exp(-since * 15) * (since === age ? 1 : 0.8);
+    u.reveal.value = 0.3 + age / run;
+    u.heat.value = 0.32 + 0.9 * pulse;
+    u.width.value = W * (0.72 + 0.5 * pulse) * (1 - 0.5 * t * t);
+    u.fade.value = (1 - t * t * t) * (0.8 + Math.random() * 0.2);
     if (t >= 1) {
       world.scene.remove(group);
-      _giveArc(geom);
-      for (const L of layers) _matPut(L.mat);
+      _giveArc(S.geom);
+      _matPut(mat);
     }
   });
 }
@@ -2669,6 +2618,20 @@ function _registerUpgradedBuilders() {
   registerBuilder('beamImpact',        _spawnBeamImpactShader);
 }
 
+/** The flash of a blast on what stands round it, and on its own smoke. quiet: only with a lamp that lights nothing now (a gun's
+ *  flash or a burning wreck must not put out an explosion's, there are five in all): null when there is none. */
+function _lightBurst(world, pos, scale, { color = 0xffb468, quiet = false } = {}) {
+  if (quiet && !_vfxLightPool.some((l) => l.intensity < 1)) return null;
+  let light = _acquireLight(world.scene);
+  for (let k = 0; quiet && light.intensity >= 1 && k < _vfxLightPool.length; k++) light = _acquireLight(world.scene);
+  const seq = (light._seq = (light._seq || 0) + 1);
+  light.position.copy(pos); light.position.y += 1.5 * scale; light.color.setHex(color); light.distance = 30 + 18 * scale;
+  return { update(age) { if (light._seq === seq) light.intensity = 78 * scale * Math.exp(-age * 6); },
+    set(v) { if (light._seq === seq) light.intensity = v; },
+    move(y, dist) { if (light._seq === seq) { light.position.y = y; light.distance = dist; } }, // (it climbs with a cloud)
+    dispose() { if (light._seq === seq) light.intensity = 0; } };
+}
+
 // Convenience: register legacy fallbacks first, then upgrade overrides.
 // game.js calls this single helper instead of orchestrating order itself.
 // With ?vfx=legacy, the upgrade pass is a no-op and every effect routes
@@ -2677,12 +2640,7 @@ export function registerAllBuilders(legacy) {
   registerLegacyEffects(legacy);
   _registerUpgradedBuilders();
   if (!LEGACY_VFX) {
-    for (const [name, builder] of Object.entries(powerBuilders(name => _flipTex[name], _placeScorch, (world,pos,scale)=>{
-      const light=_acquireLight(world.scene),seq=(light._seq=(light._seq||0)+1);
-      light.position.copy(pos);light.color.setHex(0xffb468);light.distance=22*scale;
-      return {update(age){if(light._seq===seq)light.intensity=5*scale*Math.exp(-age*12);},
-        dispose(){if(light._seq===seq)light.intensity=0;}};
-    }))) registerBuilder(name, builder);
+    for (const [name, builder] of Object.entries(powerBuilders(name => _flipTex[name], _placeScorch, _lightBurst))) registerBuilder(name, builder);
   }
 }
 

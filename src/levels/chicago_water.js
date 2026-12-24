@@ -267,20 +267,21 @@ export function makeWaterMaterial(field, opts = {}) {
           float age = uTime - R.z;
           if (age < 0.0 || age > 3.5) continue;
           vec2 dv = p - R.xy;
-          float r = length(dv);
+          float r = length(dv), an = atan(dv.y, dv.x);
           if (R.w < 0.0) {
             // surge: 1.2 s pulse within ~22u along the shore
             if (age > 1.2 || r > 30.0) continue;
             foam += -R.w * exp(-r * r / 300.0) * (1.0 - age / 1.2) * (1.0 - smoothstep(1.0, 9.0, shore));
             continue;
           }
-          float front = age * 9.0;
+          // (uneven, and its foam in pieces: a perfect hoop of it lay there like a compass drawing when the spray had gone)
+          float front = age * 9.0 * (1.0 + 0.055 * sin(an * 3.0 + R.x) + 0.035 * sin(an * 7.0 + R.y));
           float dr = r - front, w = 1.2 + age * 1.3;
           if (abs(dr) > 3.0 * w) continue;
           float env = exp(-dr * dr / (w * w)) * pow(max(1.0 - age / 3.5, 0.0), 1.5) * R.w;
           float k = 6.2832 / 3.5;
           wFxSlope += (dv / max(r, 0.01)) * (0.9 * env * cos(dr * k) * k * 0.45);
-          foam += env * smoothstep(0.3, 1.0, sin(dr * k)) * 0.28 * smoothstep(0.0, 0.35, age);
+          foam += env * smoothstep(0.3, 1.0, sin(dr * k)) * 0.28 * smoothstep(0.0, 0.35, age) * smoothstep(-0.7, 0.8, sin(an * 5.0 + R.x * 2.0 + age) + sin(an * 11.0 + R.y) * 0.8);
         }
         // V-wake: two arms at ~19.5 deg behind the wading kaiju, plus a
         // foam collar around its legs

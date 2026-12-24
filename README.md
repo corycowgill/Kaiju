@@ -6,7 +6,7 @@
 
 A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio that lets the model cook, then eats whatever comes out of the oven.
 
-Current build: **v1.30.27** (`index.html` import map; `src/game.js` logs it on boot).
+Current build: **v1.30.28** (`index.html` import map; `src/game.js` logs it on boot).
 
 ---
 
@@ -455,7 +455,7 @@ building is whole, 2.7 times over.
   it out: side streets, houses, car parks, gardens (ids `fill_*` in the layouts; run it again after changing a layout).
   `src/levels/parkedCars.js` parks the cars along the kerbs and in the lots, `src/levels/outskirts.js` builds up the first
   blocks past the map's edge.
-- **Smoke, dust and fire** are picture sheets worked out by `tools/vfx_smoke.py`.
+- **Smoke and dust** are picture sheets worked out by `tools/vfx_smoke.py`, light, explosions and water by `tools/vfx_energy.py`.
 - **Shared buildings.** `tools/street_kit` makes the street types that fill the lots nobody modelled by hand: 41 for
   Chicago (`chicago.py`: two-flats, workers' cottages, a hot dog stand, a printers' loft, a Loop office...) and 51 for
   New York (`newyork.py`: brownstones with their stoops, tenements with fire escapes, cast-iron lofts, a diner...). Each
@@ -857,22 +857,27 @@ budget or a scene reset. Missile trails also clean up on expiry and retirement.
 
 ### Power effects
 
-Power VFX combine the shipped animated fire/smoke/dust sprite sheets with
-camera-facing energy ribbons, instanced debris and short impact flashes.
-Roars use broken condensation fronts; tail and wing attacks leave directional
-vapor and dust; the plasma cannon reveals narrow moving strands; electrical
-attacks use thin branching arcs. Missile volleys launch in sequence above the
-ground with ballistic flight and textured exhaust. Atomic detonations combine
-a short flame eruption, flying embers, and an irregular rising smoke column.
-The former luminous domes and large spherical hit flashes are removed from
-the upgraded path. Bloom is narrower, and sun shafts no longer smear every
-bright effect across the scene. Existing impact scorch decals remain bounded
-and fade out.
+Every blow is told in beats: light and matter drawn in, a crack of light where it leaves and where it lands, the thing
+itself, what it throws, and what stays on the street. Each kaiju's element is meant to be recognised with the sound off
+and the colour taken away: lava drips and crusts, water stands up in sheets, ice has facets, lightning forks.
 
-The textured particles share one instanced draw per layer, with fewer particles
-on lower quality tiers. The shader fallback also works before the sheets load.
-`npm test` checks cleanup, finite instance data, draw counts, and missile
-impacts/cancellation. `?vfx=legacy` retains the original effects for comparison.
+- **Cards** (`src/fxBatch.js`). All camera-facing pieces (fire, smoke, dust, sparks, water, light) go out in a few
+  instanced draws, whatever the number of effects. A spark is drawn out along its own flight. Light of any colour goes
+  through one ramp, deep at its edge and white only at its heart. Smoke and dust take the light of the hour and of the
+  effects' own lamps, on the side that faces them.
+- **The kit** (`src/powerVfx.js`): cards (`puffs`), ribbons of energy or mist (`trail`), explosions, muzzle flashes,
+  shells, shock fronts, splashes, missiles, the atomic cloud. Everything is pooled and staged at START; nothing is built
+  and no shader is linked in play. `src/powerMatter.js` makes the solid pieces: basalt, ice, blades, roots, torn steel, waves.
+- **The moves** (`src/kaijuPowers.js`): beam, impact, roar, charge, ultimate and stomp of the nine kaiju, and the mark
+  each leaves on the ground. `src/atomicBlast.js` is Gorrak's breath, with the light that climbs his spines before it.
+  What is drawn ends where the damage ends.
+- **Shock fronts** of the big blows bend the picture as they pass (`world.bend`, desktop only).
+- **Picture sheets** in `assets/vfx`: explosion, burst, wisp, splash, lightning and Brineveil's water are worked out by
+  `tools/vfx_energy.py`, smoke and dust by `tools/vfx_smoke.py`.
+- **Phones** draw fewer cards and two lamps in place of five. With REDUCE FLASHING, or a system set to less motion, the
+  picture does not bend and a storm strikes no more than three times a second. `?vfx=legacy` keeps the original effects.
+
+`npm test` checks cleanup, finite numbers, and the draws and card layers of every move.
 
 ---
 
@@ -899,7 +904,7 @@ src/
   kaijuLoader.js          # GLB model + animation loading for the roster
   kaijuActs.js            # Stomp, charge, breath, grab, throw and ultimate, made in code on each kaiju's own bones
   chaseCamera.js          # Where the camera goes when towers are in its way
-  kaijuPowers.js          # The six newer kaiju's elemental powers
+  kaijuPowers.js          # The powers and stomps of the nine kaiju, and the marks they leave
   powerVfx.js, powerMatter.js, atomicBlast.js, vfx.js, effects.js, fxBatch.js
                           # Power art, Gorrak's atomic breath, shader VFX manager, legacy effects, batched effect cards
   city.js                 # Buildings, collapse / fall / squash / damage / fire / wreckage, traffic, civilians

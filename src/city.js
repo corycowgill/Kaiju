@@ -3095,7 +3095,7 @@ function _makeScorches(scene) {
     const cap = _WRECK_MAX + 6;
     const im = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3, fog: true }), cap);
     for (let i = 0; i < cap; i++) im.setMatrixAt(i, _zeroMatrix);
-    im.frustumCulled = false; im.matrixAutoUpdate = false; im.castShadow = false; im.receiveShadow = false; im.renderOrder = 1; im.userData.fallScorch = true; im.visible = false;
+    im.frustumCulled = false; im.matrixAutoUpdate = false; im.castShadow = false; im.receiveShadow = false; im.renderOrder = -0.75; im.userData.fallScorch = true; im.visible = false;
     scene.add(im);
     _scorch = { im, free: Array.from({ length: cap }, (_, i) => cap - 1 - i), scene };
   }

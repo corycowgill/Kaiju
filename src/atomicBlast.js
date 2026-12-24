@@ -1,696 +1,387 @@
-// Gorrak's atomic breath, start to finish, as one pooled effect:
-//  charge (0.4 s): the body's glow ramps up, energy motes converge on the
-//    mouth, a mouth glow swells
-//  travel (0.3-0.5 s): a bright core bolt inside a wider soft glow, a
-//    spiralling ribbon, sparks shed along the path, dust kicked up where it
-//    runs low
-//  detonation (when the bolt arrives): a white-hot core flash and a
-//    second pulse, an expanding shell (bluish-white cooling into the beam
-//    colour), a condensation torus at the equator, radial ember streaks, dust
-//    walls rolling outward, a rising heat cap; over water a steam column and
-//    ring waves instead of dust
-//  aftermath: a glowing scorch on the ground (~7 s) and falling ash/embers.
-// The ground rings, smoke column and fireball light come from the world's
-// pooled spawners (game.js). Gameplay fires through onDetonate.
+// Gorrak's atomic breath, start to finish. In its beats:
+//  charge (0.4 s): the spikes of his back light up one after another from the tail to the nape, each a blade of light
+//    wreathed in its own fire, with a star as it catches and small arcs jumping between them. (From the
+//    game's camera, behind him, that is what tells the player it is coming; the gather at the jaws is powerVfx.js charge.)
+//  breath (out of the jaws for as long as it burns, wherever they are by now): a white-hot core, its own green round it,
+//    a torn emerald sheath, three threads wound round that and widening, rags of fire licking off, sparks; under it the
+//    street splits and burns, over water it steams
+//  detonation where it lands: powerVfx.js atomicDetonation (crack, fireball, front, cap and stem), a glowing mark
+//  after: the light runs out through the tips of the spikes, steam off his back, smoke along the way it went
+// The ultimate, ATOMIC DEVASTATION, is the same act twice as wide with a cloud to match (game.js _ultimateBreath).
+// Gameplay fires through onDetonate, once, when the head of the breath arrives.
 //
-// Pooled: a fixed set of blast slots (meshes + per-slot material clones of
-// shared shaders) and two particle pools (glow / smoke, one Points draw
-// each), created once and reused; nothing is built per shot and nothing is
-// allocated per frame. The 'atomicBlast' vfx builder stages one of each so
-// the START prewarm links these programs before the first breath.
-// Tiers: desktop gets everything; phone MED the core layers (charge glow,
-// bolt core + outer glow, torus, scorch, fewer embers); LOW the minimum.
+// All of it is the powers' kit (kaijuPowers.js powerKit): pooled ribbons and cards, no programs or buffers of its own.
 import * as THREE from 'three';
-import { registerBuilder, spawn as spawnVFX } from './vfx.js';
-import { isMobile, Q_LOW, LEGACY_VFX } from './quality.js';
-import { lookData } from './look.js';
+import { spawn as spawnVFX, registerBuilder, placeScorch, acquirePooledLight } from './vfx.js';
+import { trail, randStable as rs } from './powerVfx.js';
+import { powerKit } from './kaijuPowers.js';
+import { LEGACY_VFX } from './quality.js';
 
-const FULL = !isMobile && !Q_LOW;   // desktop MED / HIGH
-const MID = !FULL && !Q_LOW;        // phone MED
-const SLOTS = 2;                    // breath cooldown 6 s vs ~3 s per blast (scorch outlives it: own pool)
+const { KaijuFx, cloud, ribbon, hurl, over, env, cl, sm, glow, glint, burst, flare, smoke, dust, DUST, mark } = powerKit;
+const TAU = Math.PI * 2;
+const SLOTS = 3;                    // breath cooldown 6 s vs ~3 s per breath, and the ultimate's
 const CHARGE = 0.4;
 const TRAVEL_SPEED = 420;           // u/s -> 0.3-0.45 s to 125-190u
-const CORE_T = 0.28, PULSE_AT = 0.32, PULSE_T = 0.22;
-const SHELL_GROW = 0.45, SHELL_HOLD = 0.35, SHELL_FADE = 0.9;
-const CAP_T = 1.8, TORUS_T = 1.6, SCORCH_T = 7.0;
-const R_SHELL = isMobile ? 26 : 32;
+const HOLD = 0.5, OUT = 0.36;       // burns on after it lands, then narrows and goes out
 
-// ---- Shared geometry + shaders ------------------------------------------
+// ---- his back -------------------------------------------------------------
+// Twenty-two of its spikes, tail to nape: foot and tip in the model's bind pose (u, the body 31.9 high, facing +z).
+// They are found again as vertices of whatever copy of the model is loaded (nearest to these), and followed as its skin moves.
+const SPIKES = [
+  0.1, 11.9, -11.4, 0, 11.6, -13.6, -1.2, 13, -9.1, -1.7, 12.9, -11.3, 0.9, 14.2, -8.3, 0.8, 14.1, -11.1, 0, 15.8, -7.5, 0, 14.9, -12.7,
+  1.4, 16.2, -6.6, 2.1, 15.6, -10.6, -0.8, 17.2, -6.5, -1.1, 16.7, -9.4, 0.1, 18.7, -7.4, -0.4, 18.2, -11.4, -3.2, 19.2, -4.9, -4.8, 18.3, -9.2,
+  3.3, 19.2, -4.8, 4.8, 18.3, -9.2, 0.4, 20.9, -5.6, 2.1, 20.8, -11.6, -2.6, 20.2, -4.9, -3.7, 21.3, -10.3, 3.1, 22.3, -4.4, 4.8, 23.1, -8.9,
+  -2.4, 22.3, -4.7, -4.4, 22.5, -11.9, 0.4, 23.1, -5.2, 1.1, 27.1, -10.3, -3.6, 23.7, -4.1, -5.8, 25.6, -9.6, 2.6, 24, -3.9, 4.7, 27.1, -9,
+  -0.5, 25.1, -4, -0.7, 28.9, -10.5, 1.5, 24.7, -3.9, 3.2, 29, -10.4, -2.3, 25.9, -2.5, -4.5, 30.1, -8.3, 2.5, 25.1, -3.1, 4.7, 29.2, -8.4,
+  -2.3, 26.7, -1, -3.1, 29.5, -3.3, 2.3, 26.7, -1, 3, 29.4, -3.3,
+];
+const BIND = { min: [-11.8, 0, -13.6], size: [23.6, 31.9, 27.2] };
+const N = SPIKES.length / 6;
+const _backs = new WeakMap(); // geometry -> its vertices for foot, tip, foot, tip...
+const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _m = new THREE.Matrix4(), _up = new THREE.Vector3(0, 1, 0);
 
-let _G = null;
-function _tpl(g) { g.userData.shared = g.userData.template = true; return g; } // restartInPlace keeps template geometry
-function _geoms() {
-  if (_G) return _G;
-  const bolt = new THREE.CylinderGeometry(1, 1, 1, 12, 1, true);
-  bolt.translate(0, 0.5, 0);   // base at the origin, +Y = length
-  // Ribbon: a flat strip coiling 6 turns around the unit-length axis
-  const pts = [], TURNS = 6, N = 96;
-  for (let i = 0; i <= N; i++) {
-    const t = i / N, a = t * TURNS * Math.PI * 2;
-    pts.push(new THREE.Vector3(Math.cos(a), t, Math.sin(a)));
-  }
-  const ribbon = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), N, 0.12, 4, false);
-  const sph = new THREE.SphereGeometry(1, isMobile ? 16 : 28, isMobile ? 12 : 20);
-  const torus = new THREE.TorusGeometry(1, 0.22, isMobile ? 8 : 12, isMobile ? 32 : 56);
-  torus.rotateX(Math.PI / 2); // horizontal
-  const disc = new THREE.PlaneGeometry(2, 2);
-  disc.rotateX(-Math.PI / 2);
-  _G = { bolt: _tpl(bolt), ribbon: _tpl(ribbon), sph: _tpl(sph), torus: _tpl(torus), disc: _tpl(disc) };
-  return _G;
-}
-
-// Additive glow: fresnel-weighted rim + a hot centre, colour/opacity per slot
-const _GLOW_VS = `
-  varying vec3 vN; varying vec3 vV; varying vec2 vUv;
-  void main() {
-    vUv = uv;
-    vN = normalize(normalMatrix * normal);
-    vec4 mv = modelViewMatrix * vec4(position, 1.0);
-    vV = normalize(-mv.xyz);
-    gl_Position = projectionMatrix * mv;
-  }`;
-const _GLOW_FS = `
-  uniform vec3 color; uniform vec3 hot; uniform float opacity; uniform float rim; uniform float flow; uniform float time;
-  varying vec3 vN; varying vec3 vV; varying vec2 vUv;
-  float gh(vec2 p) { p = fract(p * vec2(0.1031, 0.1137)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x * 7.0); }
-  float gn(vec2 p, float w) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); float x1 = mod(i.x + 1.0, w); i.x = mod(i.x, w);
-    return mix(mix(gh(i), gh(vec2(x1, i.y)), f.x), mix(gh(i + vec2(0.0, 1.0)), gh(vec2(x1, i.y + 1.0)), f.x), f.y); }
-  void main() {
-    float f = clamp(1.0 - abs(dot(normalize(vN), normalize(vV))), 0.0, 1.0);
-    // rim 0: a body of light, brightest through its middle and nothing at its edge (it was a flat disc with a hard outline);
-    // rim 1: a shell, seen where it is looked along
-    float body = 1.0 - smoothstep(0.02, 0.96, f), a = mix(body * body * body, pow(f, 1.6), rim);
-    vec3 c = mix(hot, color, smoothstep(0.0, 0.62, f));
-    if (flow > 0.0) {
-      // (a stream: torn along its length, racing away from the mouth, ragged where it begins and at its head)
-      vec2 q = vec2(vUv.x * 7.0, vUv.y * flow * 0.16 - time * 13.0);
-      float n = gn(q, 7.0) * 0.6 + gn(q * vec2(2.0, 2.3) + 5.0, 14.0) * 0.4, y = vUv.y * flow;
-      // (threads of it drawn out along its length, and it is widest and wildest away from the jaws)
-      float th = 1.0 - abs(2.0 * gn(vec2(vUv.x * 9.0 + gn(vec2(1.0, y * 0.05 - time * 5.0), 9.0) * 2.0, y * 0.05 - time * 8.0), 9.0) - 1.0);
-      a *= smoothstep(0.2, 0.8, n * 0.8 + body * 0.35) * (0.45 + 0.9 * th * th) * smoothstep(0.0, 4.0, y) * (1.0 - smoothstep(flow - 9.0, flow, y) * 0.8);
-      c = mix(color * 1.3, c, smoothstep(0.35, 0.95, n * 0.6 + body * 0.35 + th * 0.2));
+/** { mesh, at } of the body under root, or null (a stand-in without a skin). */
+function backOf(root) {
+  let mesh = null;
+  root?.traverse?.((o) => { if (o.isSkinnedMesh && (!mesh || o.geometry.attributes.position.count > mesh.geometry.attributes.position.count)) mesh = o; });
+  if (!mesh) return null;
+  let at = _backs.get(mesh.geometry);
+  if (!at) {
+    const g = mesh.geometry, P = g.attributes.position, n = P.count, X = new Float32Array(n * 3);
+    if (!g.boundingBox) g.computeBoundingBox();
+    const b = g.boundingBox, lo = b.min.toArray(), hi = b.max.toArray();
+    for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) X[i * 3 + c] = BIND.min[c] + (P.getComponent(i, c) - lo[c]) / Math.max(1e-6, hi[c] - lo[c]) * BIND.size[c];
+    at = new Uint32Array(N * 2);
+    for (let k = 0; k < N * 2; k++) {
+      const x = SPIKES[k * 3], y = SPIKES[k * 3 + 1], z = SPIKES[k * 3 + 2];
+      let best = Infinity;
+      for (let i = 0, o = 0; i < n; i++, o += 3) { const dx = X[o] - x, dy = X[o + 1] - y, dz = X[o + 2] - z, d = dx * dx + dy * dy + dz * dz; if (d < best) { best = d; at[k] = i; } }
     }
-    gl_FragColor = vec4(min(c * (1.0 + .35 * (1.0 - f)), vec3(2.2)), a * opacity * .72);
-  }`;
-const _glowTime = { value: 0 };
-function _glowMat(rim) {
-  return new THREE.ShaderMaterial({
-    uniforms: {
-      color: { value: new THREE.Color(0x66ff66) },
-      hot: { value: new THREE.Color(0xeef6ff) },
-      opacity: { value: 0 },
-      rim: { value: rim }, flow: { value: 0 }, time: _glowTime,
-    },
-    vertexShader: _GLOW_VS, fragmentShader: _GLOW_FS,
-    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide, toneMapped: false, fog: false,
-  });
-}
-
-// Scorch: radial texture (dark charred centre, glowing rim) drawn twice: a
-// normal-blended dark pass and an additive glow pass that cools faster
-let _scorchTex = null;
-function _scorchTexture() {
-  if (_scorchTex) return _scorchTex;
-  const N = 128, cv = document.createElement('canvas');
-  cv.width = cv.height = N;
-  const cx = cv.getContext && cv.getContext('2d');
-  if (cx) {
-    const img = cx.createImageData(N, N), d = img.data;
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-      const u = (x + 0.5) / N * 2 - 1, v = (y + 0.5) / N * 2 - 1, r = Math.hypot(u, v), a = Math.atan2(v, u);
-      const jag = 1 + 0.08 * Math.sin(a * 7) + 0.05 * Math.sin(a * 13 + 1.3) + 0.04 * (Math.random() - 0.5);
-      const rr = r * jag;
-      // R: char density, G: glow ring (peak at ~0.7)
-      const dark = Math.max(0, Math.min(1, (1 - rr) * 1.6)) * (0.85 + 0.15 * Math.random());
-      const glow = Math.exp(-(((rr - 0.68) / 0.12) ** 2)) * (0.6 + 0.4 * Math.random());
-      const i = (y * N + x) * 4;
-      d[i] = dark * 255; d[i + 1] = glow * 255; d[i + 2] = 0; d[i + 3] = 255;
-    }
-    cx.putImageData(img, 0, 0);
+    _backs.set(g, at);
   }
-  _scorchTex = new THREE.CanvasTexture(cv);
-  return _scorchTex;
-}
-const _DECAL_VS = `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
-const _DECAL_FS = `
-  uniform sampler2D map; uniform vec3 color; uniform float dark; uniform float glow; uniform float glowPass;
-  varying vec2 vUv;
-  void main() {
-    vec4 t = texture2D(map, vUv);
-    if (glowPass > 0.5) gl_FragColor = vec4(color * t.g * glow * 2.0, 1.0);
-    else gl_FragColor = vec4(vec3(0.03, 0.025, 0.02), t.r * dark);
-  }`;
-function _decalMat(glowPass) {
-  return new THREE.ShaderMaterial({
-    uniforms: { map: { value: null }, color: { value: new THREE.Color(0x66ff66) }, dark: { value: 0 }, glow: { value: 0 }, glowPass: { value: glowPass } },
-    vertexShader: _DECAL_VS, fragmentShader: _DECAL_FS,
-    transparent: true, depthWrite: false,
-    blending: glowPass ? THREE.AdditiveBlending : THREE.NormalBlending,
-    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 - glowPass,
-    toneMapped: false, fog: false,
-  });
+  return { mesh, at };
 }
 
-// ---- Particles: two pools (additive glow, normal smoke), one draw each ---
-
-const PT_VS = `
-  attribute float size; attribute vec4 rgba;
-  varying vec4 vC; varying vec2 vY; // (vY: how high it is off the ground, how big it is)
-  void main() {
-    vC = rgba; vY = vec2(position.y, size * 0.75);
-    vec4 mv = modelViewMatrix * vec4(position, 1.0);
-    gl_PointSize = size * (700.0 / max(1.0, -mv.z));
-    gl_Position = projectionMatrix * mv;
-  }`;
-const PT_FS = `
-  varying vec4 vC; varying vec2 vY;
-  float ph(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-  float pn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(ph(i), ph(i + vec2(1, 0)), f.x), mix(ph(i + vec2(0, 1)), ph(i + 1.0), f.x), f.y); }
-  void main() {
-    vec2 p = gl_PointCoord * 2.0 - 1.0;
-    // (a puff has lumps and a ragged rim, and thins out where it stands on the ground: they were round balls, cut off flat.
-    //  Thin at the edge and torn all the way in: one drifting by itself was still a disc)
-    vec2 q = p * 1.9 + vC.rg * 37.0 + vY.yy * 0.13, w = p * 1.12 + vec2(pn(q * 0.8 + 11.0), pn(q * 0.8 + 23.0)) * 0.9 - 0.45;
-    float r = dot(w, w);
-    if (r > 1.0) discard;
-    float n = pn(q) * 0.6 + pn(q * 2.3 + 5.0) * 0.4, foot = smoothstep(0.0, max(0.4, vY.y * 0.4), vY.x - p.y * vY.y * 0.5);
-    gl_FragColor = vec4(vC.rgb * (0.8 + 0.4 * n), vC.a * smoothstep(1.0, 0.7, max(abs(p.x), abs(p.y))) * min(1.0, pow(1.0 - r, 1.3) * 1.7) * smoothstep(0.24, 0.8, n + (1.0 - r) * 0.22) * foot);
-  }`;
-// (what glows is a spark: a bright point in a faint halo. All of it was round soft balls)
-const PT_GLOW_FS = `
-  varying vec4 vC; varying vec2 vY;
-  void main() {
-    vec2 p = gl_PointCoord * 2.0 - 1.0;
-    float r = dot(p, p);
-    if (r > 1.0) discard;
-    gl_FragColor = vec4(vC.rgb, vC.a * (pow(1.0 - r, 9.0) + 0.1 * (1.0 - r) * (1.0 - r)));
-  }`;
-const GLOW_N = FULL ? 700 : (MID ? 160 : 60);
-const SMOKE_N = FULL ? 320 : 0;
-
-function _makePool(n, additive) {
-  if (!n) return null;
-  const pos = new Float32Array(n * 3).fill(-1e4), rgba = new Float32Array(n * 4), size = new Float32Array(n);
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3).setUsage(THREE.DynamicDrawUsage));
-  geo.setAttribute('rgba', new THREE.BufferAttribute(rgba, 4).setUsage(THREE.DynamicDrawUsage));
-  geo.setAttribute('size', new THREE.BufferAttribute(size, 1).setUsage(THREE.DynamicDrawUsage));
-  geo.userData.template = true;
-  const mat = new THREE.ShaderMaterial({
-    vertexShader: PT_VS, fragmentShader: additive ? PT_GLOW_FS : PT_FS, transparent: true, depthWrite: false,
-    blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending, toneMapped: !additive, fog: false,
-  });
-  const pts = new THREE.Points(geo, mat);
-  pts.frustumCulled = false; pts.renderOrder = additive ? 2 : 1;
-  // Per particle: age, life, vel, colour, size, drag, gravity, fadeIn
-  const P = {
-    pts, n, pos, rgba, size, live: 0, next: 0,
-    age: new Float32Array(n).fill(-1), life: new Float32Array(n),
-    vel: new Float32Array(n * 3), col: new Float32Array(n * 3), a0: new Float32Array(n),
-    s0: new Float32Array(n), s1: new Float32Array(n), drag: new Float32Array(n), grav: new Float32Array(n),
-    target: new Float32Array(n * 3), seek: new Uint8Array(n),
-  };
-  return P;
-}
-let _glow = null, _smoke = null;
-function _pools(scene) {
-  if (!_glow) { _glow = _makePool(GLOW_N, true); _smoke = _makePool(SMOKE_N, false); }
-  for (const P of [_glow, _smoke]) if (P && P.pts.parent !== scene) scene.add(P.pts);
-}
-
-/** Spawn one particle (oldest slot reused). */
-function _emit(P, x, y, z, vx, vy, vz, r, g, b, a, life, s0, s1, drag = 0, grav = 0) {
-  if (!P) return -1;
-  const i = P.next; P.next = (P.next + 1) % P.n;
-  P.age[i] = 0; P.life[i] = life;
-  P.pos[i * 3] = x; P.pos[i * 3 + 1] = y; P.pos[i * 3 + 2] = z;
-  P.vel[i * 3] = vx; P.vel[i * 3 + 1] = vy; P.vel[i * 3 + 2] = vz;
-  P.col[i * 3] = r; P.col[i * 3 + 1] = g; P.col[i * 3 + 2] = b; P.a0[i] = a;
-  P.s0[i] = s0; P.s1[i] = s1; P.drag[i] = drag; P.grav[i] = grav; P.seek[i] = 0;
-  P.live = 1; P.pts.visible = true;
-  return i;
-}
-
-/** A puff of dust (or of steam and spray), in the light of the hour (look.js: the pool's own shader knows no light). */
-function _dust(x, y, z, vx, vy, vz, wet, a, life, s0, s1, drag) {
-  const d = lookData, on = d[3] > 0.5, k = (wet ? 0.95 : 0.56) * (on ? 1.5 : 1), w = Math.random() * 0.12 + 0.94;
-  _emit(_smoke, x, y, z, vx, vy, vz, k * w * (on ? d[76] : 0.95), k * w * (wet ? 1.02 : 0.92) * (on ? d[77] : 0.95), k * w * (wet ? 1.04 : 0.8) * (on ? d[78] : 0.98), a, life, s0, s1, drag, 0);
-}
-
-function _updatePool(P, dt) {
-  if (!P || !P.live) return;
-  let any = 0;
-  const { pos, rgba, size, age, life, vel, col, a0, s0, s1, drag, grav, seek, target } = P;
-  for (let i = 0; i < P.n; i++) {
-    if (age[i] < 0) continue;
-    age[i] += dt;
-    const k = age[i] / life[i];
-    if (k >= 1) { age[i] = -1; pos[i * 3 + 1] = -1e4; rgba[i * 4 + 3] = 0; continue; }
-    any = 1;
-    const j = i * 3;
-    if (seek[i]) {
-      // Converge on the target (mouth), accelerating in
-      const e = k * k;
-      pos[j] += (target[j] - pos[j]) * Math.min(1, dt * (3 + 14 * e));
-      pos[j + 1] += (target[j + 1] - pos[j + 1]) * Math.min(1, dt * (3 + 14 * e));
-      pos[j + 2] += (target[j + 2] - pos[j + 2]) * Math.min(1, dt * (3 + 14 * e));
-    } else {
-      const dr = Math.max(0, 1 - drag[i] * dt);
-      vel[j] *= dr; vel[j + 1] = vel[j + 1] * dr - grav[i] * dt; vel[j + 2] *= dr;
-      pos[j] += vel[j] * dt; pos[j + 1] += vel[j + 1] * dt; pos[j + 2] += vel[j + 2] * dt;
-      if (pos[j + 1] < 0.2 && grav[i] > 0) { pos[j + 1] = 0.2; vel[j + 1] *= -0.2; vel[j] *= 0.6; vel[j + 2] *= 0.6; }
+/** A ribbon whose strands are laid anew every frame: lay(k, u, out, T) puts strand k's point u (0..1) into out. */
+function live(fx, parent, strands, n, color, width, energy, lay, tick) {
+  const r = trail(parent, Array.from({ length: strands }, (_, k) => Array.from({ length: n }, (_, i) => [k, 0, i * 0.1])), color, width, energy);
+  const A = r.mesh.geometry.attributes, P = A.position.array, D = A.tangent.array, L = new Float32Array(n * 3), u = r.uniforms;
+  fx.layers.push((T) => {
+    let v = 0, len = 0;
+    for (let k = 0; k < strands; k++) {
+      for (let i = 0; i < n; i++) { lay(k, i / (n - 1), _v, T); L[i * 3] = _v.x; L[i * 3 + 1] = _v.y; L[i * 3 + 2] = _v.z; }
+      for (let i = 0; i < n; i++) {
+        const a = Math.max(0, i - 1) * 3, b = Math.min(n - 1, i + 1) * 3, o = i * 3, dx = L[b] - L[a], dy = L[b + 1] - L[a + 1], dz = L[b + 2] - L[a + 2];
+        if (i) len += Math.hypot(L[o] - L[o - 3], L[o + 1] - L[o - 2], L[o + 2] - L[o - 1]);
+        for (let s = 0; s < 2; s++, v += 3) { P[v] = L[o]; P[v + 1] = L[o + 1]; P[v + 2] = L[o + 2]; D[v] = dx; D[v + 1] = dy; D[v + 2] = dz; }
+      }
     }
-    // Quick fade in, long fade out
-    const a = a0[i] * Math.min(1, k * 8) * (1 - k) * (1 - k * 0.3);
-    rgba[i * 4] = col[j]; rgba[i * 4 + 1] = col[j + 1]; rgba[i * 4 + 2] = col[j + 2]; rgba[i * 4 + 3] = a;
-    size[i] = s0[i] + (s1[i] - s0[i]) * k;
-  }
-  const g = P.pts.geometry;
-  g.attributes.position.needsUpdate = true; g.attributes.rgba.needsUpdate = true; g.attributes.size.needsUpdate = true;
-  P.live = any;
-  P.pts.visible = !!any; // no draw while the pool is empty
+    A.position.needsUpdate = A.tangent.needsUpdate = true;
+    u.len.value = Math.max(0.01, len / strands); u.loop.value = 0; u.time.value = T;
+    tick(u, T);
+  });
+  return r.mesh;
 }
 
-// ---- Slots -----------------------------------------------------------------
-
-/** One slot's meshes. null where the tier drops the layer. */
-function _makeParts() {
-  const g = _geoms();
-  const mk = (geom, mat, order = 3) => {
-    const m = new THREE.Mesh(geom, mat);
-    m.frustumCulled = false; m.castShadow = false; m.receiveShadow = false;
-    m.visible = false; m.renderOrder = order;
-    return m;
-  };
-  return {
-    mouth: Q_LOW ? null : mk(g.sph, _glowMat(0.0)),
-    bolt: mk(g.bolt, _glowMat(0.0)),
-    boltOuter: Q_LOW ? null : mk(g.bolt, _glowMat(0.0)),
-    ribbon: FULL ? mk(g.ribbon, _glowMat(0.0)) : null,
-    head: mk(g.sph, _glowMat(0.0)),
-    core: mk(g.sph, _glowMat(0.0)),
-    shell: mk(g.sph, _glowMat(1.0)),
-    torus: Q_LOW ? null : mk(g.torus, _glowMat(0.6)),
-    cap: FULL ? mk(g.sph, _glowMat(0.8)) : null,
-  };
-}
-function _makeScorch() {
-  if (Q_LOW) return null;
-  const g = _geoms();
-  const mk = (glowPass) => {
-    const m = new THREE.Mesh(g.disc, _decalMat(glowPass));
-    m.frustumCulled = false; m.castShadow = false; m.receiveShadow = false; m.visible = false; m.renderOrder = 0;
-    return m;
-  };
-  return { dark: mk(0), glow: mk(1), t: -1 };
+/** One of the pooled lamps, that goes where it is told: fn(T, light) places it and gives its candela. */
+function lamp(fx, world, color, dist, fn) {
+  let light = null, seq = 0;
+  fx.layers.push((T) => {
+    if (!light) { light = acquirePooledLight(world.scene); seq = light._seq = (light._seq || 0) + 1; light.color.set(color); light.distance = dist; }
+    if (light._seq === seq) light.intensity = fn(T, light);
+  });
+  fx.onEnd.push(() => { if (light && light._seq === seq) { light.intensity = 0; light.color.setHex(0xffaa33); } });
 }
 
-// Prewarm: _stageVfx calls vfx builders with a stub world whose scene is a
-// staging group. Stage one of each part there (same shaders as the slots).
-registerBuilder('atomicBlast', (opts) => {
-  const add = (m) => { if (!m) return; m.visible = true; opts.world.scene.add(m); };
-  const p = _makeParts();
-  for (const k in p) { if (p[k]) { p[k].material.uniforms.opacity.value = 0.5; add(p[k]); } }
-  const sc = _makeScorch();
-  if (sc) { sc.dark.material.uniforms.map.value = sc.glow.material.uniforms.map.value = _scorchTexture(); add(sc.dark); add(sc.glow); }
-  for (const P of [_makePool(4, true), _makePool(SMOKE_N ? 4 : 0, false)]) if (P) opts.world.scene.add(P.pts);
-  return null;
-});
-
-const _slots = [];
-const _scorches = [];
-const _up = new THREE.Vector3(0, 1, 0);
-const _q = new THREE.Quaternion();
+/** The colours of a breath of this colour. */
+function shades(hex) {
+  if (hex === 0x66ff66) return powerKit.ATOM;
+  const c = new THREE.Color(hex), to = (h, k) => c.clone().lerp(_c.set(h), k).getHex();
+  return { deep: c.clone().multiplyScalar(0.6).getHex(), body: hex, acid: to(0xffff60, 0.3), core: to(0xffffff, 0.75) };
+}
 const _c = new THREE.Color();
-const _v = new THREE.Vector3();
 
-function _slot(scene) {
-  let s = _slots.find((x) => !x.active);
-  if (!s) {
-    if (_slots.length < SLOTS) {
-      s = { parts: _makeParts(), active: false, origin: new THREE.Vector3(), dir: new THREE.Vector3(), pos: new THREE.Vector3(),
-        color: new THREE.Color(), side: new THREE.Vector3(), up2: new THREE.Vector3(), mats: [], emis: [] };
-      _slots.push(s);
-    } else {
-      s = _slots.reduce((a, b) => (a.t > b.t ? a : b)); // reuse the oldest
-      _restoreGlow(s);
+// ---- the charge along his back ---------------------------------------------
+/** s: the breath it belongs to (s.t its clock, s.charge when it leaves him, s.end when it is over). */
+function spines(s, root) {
+  const back = root === 'stage' ? null : backOf(root);
+  if (!back && root !== 'stage') return null;
+  const g = new THREE.Group(), fx = new KaijuFx(s.world, g, 12), C = s.shade, big = s.girth > 1.2;
+  const F = new Float32Array(N * 3), E = new Float32Array(N * 3), H = new Float32Array(N), Z = new Float32Array(N); // foot, tip, how hot, how far it has run out
+  let hot = 0, pulse = 0, last = 0;
+  const from = (A, k, out) => out.set(A[k * 3], A[k * 3 + 1], A[k * 3 + 2]);
+  const along = (k, u, out) => { const o = k * 3; return out.set(F[o] + (E[o] - F[o]) * u, F[o + 1] + (E[o + 1] - F[o + 1]) * u, F[o + 2] + (E[o + 2] - F[o + 2]) * u); };
+  const on = (k) => s.charge * (0.04 + 0.78 * k / (N - 1));
+  fx.layers.push((T) => {
+    hot = 0; pulse = T > s.charge ? Math.exp(-(T - s.charge) * 5) : 0; last = -1;
+    for (let k = 0; k < N; k++) {
+      if (back) { back.mesh.getVertexPosition(back.at[k * 2], _v).applyMatrix4(back.mesh.matrixWorld).toArray(F, k * 3); back.mesh.getVertexPosition(back.at[k * 2 + 1], _v).applyMatrix4(back.mesh.matrixWorld).toArray(E, k * 3); }
+      Z[k] = cl((T - s.end - 0.3 * k / N) / 0.6);
+      H[k] = cl((T - on(k)) / 0.07) * (1 - Z[k]); hot += H[k] / N;
+      if (T >= on(k)) last = k;
     }
-  }
-  // A restart-in-place empties the scene: re-add the parts
-  for (const k in s.parts) { const m = s.parts[k]; if (m && m.parent !== scene) scene.add(m); }
-  return s;
+    if (T > s.end + 1.5) fx.life = 0;
+  });
+  // the spikes themselves: blades of light, foot to tip and a little past it; as it ends it runs out through the tips
+  live(fx, g, N, 5, C.body, 1.5, 1.05, (k, u, out) => { const top = 1.22 * cl(H[k] * 1.4) + 0.16 * pulse, lo = Z[k]; along(k, H[k] > 0.01 ? lo + (Math.max(lo, Z[k] > 0 ? 1.22 : top) - lo) * u : u * 0.02, out); },
+    (u, T) => { u.width.value = (1.35 + 0.25 * Math.sin(T * 47) * cl(hot) + 1.1 * pulse) * (big ? 1.3 : 1); u.reveal.value = 1.06; u.opacity.value = cl(hot * 6) * (0.86 + 0.14 * Math.sin(T * 61)); });
+  // arcs from tip to tip, struck afresh twenty times a second
+  live(fx, g, 5, 11, C.body, 0.8, 1.3, (k, u, out, T) => {
+    const f = Math.floor(T * 20) * 7 + k * 31, n = Math.max(3, last), a = Math.floor(rs(f % 1000, 0, n)), b = Math.min(N - 1, a + 2 + Math.floor(rs((f + 3) % 1000, 0, 3)));
+    if (last < 3 || H[a] < 0.5 || H[b] < 0.5) { from(E, a, out); out.y += u * 0.02; return; }
+    from(E, a, _w); from(E, b, out); out.lerp(_w, 1 - u);
+    const j = Math.sin(u * Math.PI), q = (f + Math.round(u * 10) * 13) % 1000, o = a * 3;
+    out.x += j * (rs(q, -1.2, 1.2) + (E[o] - F[o]) * 0.22); out.y += j * (rs(q + 5, -1, 1.4) + (E[o + 1] - F[o + 1]) * 0.22); out.z += j * (rs(q + 9, -1.2, 1.2) + (E[o + 2] - F[o + 2]) * 0.22);
+  }, (u, T) => { u.reveal.value = 1.06; u.opacity.value = cl(hot * 3) * (T > s.end ? 0 : 1); });
+  // each wreathed in its own fire, which stands along it, however he bends; a second, shorter tongue flickers at its foot
+  const wreath = over(cloud(fx, g, 36, flare(C.body), (i, T, p) => {
+    const k = i % N, two = i >= N, o = k * 3; if (H[k] < 0.05) return;
+    const dx = E[o] - F[o], dy = E[o + 1] - F[o + 1], dz = E[o + 2] - F[o + 2], L = Math.hypot(dx, dy, dz) || 1, lick = 0.85 + 0.15 * Math.sin(T * 31 + i * 1.7);
+    const h = (two ? rs(i, 3, 5) : Math.max(4.5, L * 1.3)) * H[k] * lick * (1 + 0.55 * pulse) * (big ? 1.2 : 1);
+    along(k, two ? 0.05 : 0.3, _v); hurl(p, g, _v.x, _v.y, _v.z, dx, dy + L * (two ? 0.9 : 0.35), dz, h * (two ? 0.8 : 0.5), h);
+    p.f = (T * 40 + i * 11) % 63; p.o = Math.min(1, H[k] * 1.6);
+  }));
+  for (let i = 0; i < wreath.n; i++) if (i % 4 === 1) wreath.tint(i, C.deep); else if (i % 4 === 3) wreath.tint(i, C.acid);
+  cloud(fx, g, 24, glow(C.acid), (i, T, p) => {
+    const k = (i * 7) % N, life = rs(i, 0.4, 0.75), t = ((T / life + rs(i + 3, 0, 1)) % 1) * life, o = k * 3;
+    if (H[k] < 0.15) return;
+    const v = rs(i + 4, 0.7, 2.6);
+    p.x = E[o] + (E[o] - F[o]) * v * t + rs(i + 5, -4, 4) * t; p.y = E[o + 1] + rs(i + 6, 7, 20) * t - 9 * t * t; p.z = E[o + 2] + (E[o + 2] - F[o + 2]) * v * t + rs(i + 7, -4, 4) * t;
+    p.w = rs(i + 8, 0.45, 1.05); p.o = cl(1.4 - 1.4 * t / life);
+  });
+  // a star on each as it catches
+  cloud(fx, g, 2, glint(C.body), (i, T, p) => {
+    const k = last - i * 2, age = k >= 0 ? T - on(k) : 9;
+    if (k < 0 || age > 0.08 || T > s.charge + 0.05) return;
+    from(E, k, _v); p.x = _v.x; p.y = _v.y; p.z = _v.z; p.w = 9 - 60 * age; p.h = p.w * 0.85; p.r = 0.15 + i; p.o = 1;
+  });
+  // steam off his back once it has gone out
+  cloud(fx, g, 11, smoke(0xb9c8b8, 0.8), (i, T, p) => {
+    const age = T - s.end - rs(i, 0.05, 0.5), k = (i * 2 + 1) % N;
+    if (age < 0 || age > 1) return;
+    along(k, 0.6, _v); p.x = _v.x + age * 1.4; p.y = _v.y + 1 + age * 7; p.z = _v.z; p.w = p.h = 2.6 + age * 5.5; p.f = 8 + age * 40; p.o = Math.sin(age * Math.PI) * 0.4;
+  });
+  lamp(fx, s.world, C.body, 46, (T, l) => { from(E, 12, _v); from(E, 3, _w); l.position.set((_v.x + _w.x) * 0.5, (_v.y + _w.y) * 0.5 + 1, (_v.z + _w.z) * 0.5).add(_v.sub(from(F, 12, _w)).multiplyScalar(0.7)); return 95 * hot * (0.8 + 0.2 * Math.sin(T * 53)) * (1 + 1.3 * pulse) * (big ? 1.7 : 1); });
+  return fx;
 }
 
-/** The kaiju body glow (charge): emissive ramp on its own materials. */
-function _restoreGlow(s) {
-  for (let i = 0; i < s.mats.length; i++) {
-    const m = s.mats[i];
-    m.emissive.copy(s.emis[i]);
-  }
-  s.mats.length = 0;
+// ---- the breath ------------------------------------------------------------
+/** g's frame: +z along dir and +y as near up as it can be (setFromUnitVectors rolls it over when it looks down -z). */
+function aim(g, origin, dir, stretch) {
+  _w.crossVectors(_up, dir); if (_w.lengthSq() < 1e-6) _w.set(1, 0, 0); _w.normalize();
+  _v.crossVectors(dir, _w);
+  g.position.copy(origin); g.quaternion.setFromRotationMatrix(_m.makeBasis(_w, _v, dir)); g.scale.set(1, 1, stretch);
 }
-function _collectGlow(s, root) {
-  s.mats.length = 0;
-  if (!root || Q_LOW) return;
-  root.traverse((o) => {
-    if (!o.isMesh || !o.material) return;
-    for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
-      if (!m.emissive || s.mats.includes(m)) continue;
-      const k = s.mats.length;
-      s.mats.push(m);
-      if (!s.emis[k]) s.emis[k] = new THREE.Color();
-      s.emis[k].copy(m.emissive);
+/** Clock from the release. s.travel to get there, s.hold on, OUT to go out. */
+function breath(s) {
+  const L = s.dist, W = s.girth, C = s.shade, world = s.world, tr = s.travel, burn = tr + s.hold, first = s.first;
+  const root = new THREE.Group(), g = new THREE.Group(), fx = new KaijuFx(world, root, burn + 2.1);
+  root.add(g); aim(g, s.origin, s.dir, 1);
+  if (s.follow) fx.layers.push((T) => {
+    if (T > burn + OUT) return;
+    s.getMouth(s.origin); _v.subVectors(s.pos, s.origin); const d = Math.max(1, _v.length()); s.dir.copy(_v).divideScalar(d);
+    aim(g, s.origin, s.dir, d / L);
+  });
+  const line = (fn, n) => Array.from({ length: n + 1 }, (_, i) => fn(i / n));
+  // (they begin down his throat: a ribbon is drawn out to nothing at its ends, and there was a gap at his teeth)
+  const z0 = (u) => u * (L + 4) - 4;
+  // (always as many points, however far it goes: the pool keeps ribbons by their shape, and none is made in play)
+  const turnsOf = (every) => L / every;
+  // (each layer lies over the last whichever way the pool dealt them out)
+  let order = 0.01;
+  const layer = (pts, color, width, o, spin = 0) => {
+    const m = ribbon(fx, g, pts, color, width, { rise: tr, hold: s.hold, fade: OUT, ...o });
+    m.renderOrder = order; order += 0.01;
+    const u = m.material.uniforms, late = o.late ?? 0;
+    fx.layers.push((T) => {
+      // it kicks as it leaves him, breathes while it burns, and dies from the outside in
+      u.width.value = width * (1 + 0.55 * Math.exp(-T * 11)) * (1 + 0.1 * Math.sin(T * 43 + width)) * (1 - 0.8 * sm((T - burn - late) / (OUT * 0.9)));
+      if (spin) m.rotation.z = T * spin;
+    });
+    return m;
+  };
+  const op = first ? 0.5 : 1;
+  layer([0, 1].map((k) => line((u) => { const a = k * 3 + Math.sin(u * 5 + k * 2) * 1.8, r = (0.25 + 1.9 * u) * W; return [Math.sin(a) * r, Math.cos(a) * r, z0(u)]; }, 24)), C.deep, 14 * W, { energy: 0.9, op: 0.92 * op, scroll: 0.8 });
+  layer([0, 1].map((k) => { const t = turnsOf(75); return line((u) => { const a = k * Math.PI + u * t * TAU, r = (0.35 + 1.05 * u) * W; return [Math.sin(a) * r, Math.cos(a) * r, z0(u)]; }, 40); }), C.body, 7 * W, { energy: 1.15, op }, -6);
+  layer([0, 1, 2].map((k) => { const t = turnsOf(44 * W); return line((u) => { const a = k * TAU / 3 + u * t * TAU + Math.sin(u * 13 + k * 2) * 0.55, r = (0.9 + 3.3 * Math.pow(u, 0.8)) * W * (0.72 + 0.4 * Math.sin(u * 19 + k * 2.6)); return [Math.sin(a) * r, Math.cos(a) * r, 1 + u * (L - 1)]; }, 72); }), C.acid, 1.5 * W, { energy: 1.15, op: 0.95 * op, scroll: 1.5 }, -17);
+  layer(line((u) => [Math.sin(u * 23) * 0.22 * W, Math.sin(u * 17 + 1) * 0.22 * W, z0(u)], 20), C.core, 2.8 * W, { energy: 1.9, op, late: 0.06 });
+  // rags of it that peel off and lick away outward, thrown round to another side every few frames
+  const M = 12, rags = layer(Array.from({ length: M }, (_, k) => {
+    const z0 = (k + rs(k, 0.1, 0.8)) / M * L * 0.93, a0 = k * 2.4, reach = Math.min(L - z0, rs(k + 3, 9, 19)), r1 = rs(k + 5, 3.4, 8.5) * (0.55 + 0.6 * z0 / L) * W;
+    return line((v) => { const a = a0 + v * rs(k + 7, 0.5, 1.6), r = 0.7 * W + r1 * v * v; return [Math.sin(a) * r, Math.cos(a) * r, z0 + reach * v]; }, 8);
+  }), C.body, 1.7 * W, { energy: 1.15, op });
+  fx.layers.push((T) => { const f = Math.floor(T * 17); rags.rotation.z = f * 2.1 + (T * 17 - f) * 0.35; });
+  // tongues of it streaming along inside and off its edge, foot to the jaws, longer and wilder the further out; its head is all fire
+  const V = s.hold > 0.6 ? 190 : 230, stream = cloud(fx, g, 36, flare(C.body), (i, T, p) => {
+    const head = L * cl(T / tr), front = i < 7, run = rs(i, 0, 1) + T * V * rs(i + 1, 0.8, 1.2) / L, u = front ? (head - 6 - i * 3) / L : run % 1, z = u * L;
+    if (z < 0 || z > head || (front && T > tr + 0.12) || run - u > (burn + 0.1) * V / L) return;
+    const a = i * 2.399 + T * 5, r = (0.3 + 2.3 * u) * rs(i + 2, 0.2, 1) * W, h = (front ? rs(i + 3, 11, 17) : (6 + 11 * Math.pow(u, 0.6)) * rs(i + 3, 0.7, 1.25)) * (0.5 + 0.5 * W), out = rs(i + 5, 0.05, 0.34);
+    hurl(p, g, Math.sin(a) * r, Math.cos(a) * r, z, Math.sin(a) * out, Math.cos(a) * out, L / Math.max(1, s.dist), h * rs(i + 4, 0.42, 0.62), h);
+    p.f = (T * 46 + i * 9) % 63; p.o = (first ? 0.45 : 0.95) * cl(u * 12) * cl((burn + OUT * 0.7 - T) / 0.2);
+  });
+  for (let i = 0; i < stream.n; i++) if (i % 3 === 1) stream.tint(i, C.deep); else if (i % 3 === 2 && i % 2) stream.tint(i, C.acid);
+  stream.mesh.renderOrder = 0.015;
+  // sparks thrown off it all the way, back a little and falling
+  const shed = cloud(fx, g, 38, glow(C.acid), (i, T, p) => {
+    const life = rs(i, 0.35, 0.7), q = T / life + rs(i + 1, 0, 1), t = (q % 1) * life, born = T - t, u = rs((i * 7 + Math.floor(q) * 53) % 1000, 0.02, 1);
+    if (born < u * tr || born > burn + 0.1) return;
+    const a = i * 2.399 + Math.floor(q), v = rs(i + 2, 7, 26) * (0.7 + 0.3 * W), r = 1.2 * W + v * t;
+    p.x = Math.sin(a) * r; p.y = Math.cos(a) * r - 13 * t * t; p.z = u * L + rs(i + 3, -10, 34) * t; p.w = rs(i + 4, 0.5, 1.25); p.o = cl(1.5 - 1.5 * t / life);
+  });
+  shed.mesh.renderOrder = 0.06;
+  // the jaws: a crack of light as it goes, then fire that licks back past his cheeks for as long as it burns
+  if (!first) {
+    const jaws = cloud(fx, g, 12, flare(C.body), (i, T, p) => {
+      const n = Math.floor(T * 13 + i * 0.37), a = i * 2.399 + n * 1.9, k = (T * 13 + i * 0.37) % 1, h = rs(i + 1, 5, 9) * (0.55 + 0.6 * k) * (0.4 + 0.6 * W);
+      hurl(p, g, Math.sin(a) * 0.9 * W, Math.cos(a) * 0.9 * W, 1.8 - 2 * k, Math.sin(a), Math.cos(a) + 0.25, 0.35 - 1.3 * k, h * 0.6, h); p.f = (T * 42 + i * 9) % 63;
+      p.o = Math.sin(Math.min(1, k * 1.15 + 0.1) * Math.PI) * cl(T * 20) * cl((burn + OUT * 0.6 - T) / 0.15);
+    });
+    for (let i = 0; i < jaws.n; i++) if (i % 2) jaws.tint(i, i % 4 === 1 ? C.deep : C.acid);
+    jaws.mesh.renderOrder = 0.055;
+    const crack = cloud(fx, g, 3, burst(C.body), (i, T, p) => {
+      const age = T - i * 0.05;
+      if (age < 0 || age > 0.45) return;
+      p.z = 0.5 + i * 1.3; p.w = p.h = [18, 12, 21][i] * (0.6 + age) * W; p.r = i * 1.3; p.f = 6 + age * 105; p.o = cl(1.4 - age / 0.3);
+    });
+    crack.mesh.renderOrder = 0.055;
+    cloud(fx, g, 1, glint(C.body), (i, T, p) => { if (T > 0.1) return; p.z = 2; p.w = (24 - 90 * T) * Math.min(W, 1.3); p.h = p.w * 0.8; p.r = 0.12; p.o = 1; });
+  }
+  under(s, fx, root, burn);
+  // the lamp goes with its head down the street, then stands over the way it took
+  lamp(fx, world, C.body, 74, (T, l) => {
+    const u = T < tr ? T / tr : 0.42; l.position.copy(s.origin).addScaledVector(s.dir, Math.max(9, u * L)); l.position.y = Math.max(5, l.position.y - 3);
+    return 230 * W * (0.85 + 0.15 * Math.sin(T * 57)) * cl(T * 20) * cl((burn + OUT - T) / OUT);
+  });
+  return fx;
+}
+/** What it does to the ground it passes over: two furrows that glow, tongues of fire, dust knocked aside, a haze that stays.
+ *  Over water: steam, and nothing burns. */
+function under(s, fx, root, burn) {
+  const { world, travel: tr, dist: L, girth: W, shade: C } = s, dx = s.dir.x, dz = s.dir.z, flat = Math.hypot(dx, dz);
+  if (flat * L < 12) return;
+  const from = 0.16, at = (u, side, out) => { const x = s.origin.x + dx * L * u, z = s.origin.z + dz * L * u; return out.set(x + dz / flat * side, Math.max(0, s.origin.y + s.dir.y * L * u), z - dx / flat * side); };
+  const sea = (v) => !!world.isWater?.(v.x, v.z), n = 30, lines = [];
+  // (the lower it goes the harder it bites)
+  const bite = (u) => cl(1.25 - Math.max(0, s.origin.y + s.dir.y * L * u) / 34, 0.25, 1);
+  for (let k = 0; k < 2; k++) {
+    let run = [];
+    for (let i = 0; i <= n; i++) {
+      const u = from + (1 - from) * i / n; at(u, (k ? 1 : -1) * (0.9 + 1.3 * u) + rs(k * 60 + i, -1.1, 1.1), _v);
+      if (sea(_v)) { if (run.length > 3) lines.push(powerKit.evened(run, n + 1)); run = []; } else run.push([_v.x, 0.36, _v.z]);
     }
+    if (run.length > 3) lines.push(powerKit.evened(run, n + 1));
+  }
+  if (lines.length) ribbon(fx, root, lines, C.body, 1.3 * W, { t0: tr * from + 0.05, rise: tr, hold: 0.8, fade: 1, energy: 1.3, scroll: 0.12 });
+  if (!LEGACY_VFX) for (let k = 0; k < 4; k++) { at(0.4 + k * 0.17, rs(k, -1.5, 1.5), _v); if (_v.y < 24) placeScorch(world, _v.setY(0.1), (4 + k * 1.6) * W); }
+  const spot = (i, m, side) => at(from + (1 - from) * (i + rs(i, 0.1, 0.9)) / m, rs(i + 9, -side, side), new THREE.Vector3());
+  let F = [];
+  const flames = cloud(fx, root, 18, flare(C.body), (i, T, p) => {
+    const q = F[i]; if (!q || q.sea) return;
+    const age = T - q.u * tr - 0.05, end = rs(i + 5, 0.7, 1.5);
+    if (age < 0) return;
+    p.h = rs(i + 3, 4.5, 9) * q.k * Math.min(W, 1.5) * (1 - Math.exp(-age * 12)) * (1 - 0.55 * sm(age / end)); p.w = p.h * 0.8 + 1; p.x = q.v.x; p.z = q.v.z; p.y = p.h * 0.43; p.r = rs(i + 4, -0.22, 0.22);
+    p.f = (T * 40 + i * 11) % 63; p.o = env(age, 0, 0.05, end * 0.6, end);
+  });
+  F = Array.from({ length: flames.n }, (_, i) => { const v = spot(i, flames.n, 2.6), u = from + (1 - from) * (i + 0.5) / flames.n; return { v, u, k: bite(u), sea: sea(v) }; });
+  for (let i = 0; i < flames.n; i++) if (i % 3 === 2) flames.tint(i, C.acid);
+  let D = [];
+  const kick = cloud(fx, root, W > 1.5 ? 6 : 22, dust(DUST), (i, T, p) => {
+    const q = D[i]; if (!q) return;
+    const age = T - q.u * tr - 0.03;
+    if (age < 0) return;
+    const out = (3 + 11 * (1 - Math.exp(-age * 2.6))) * (i % 2 ? 1 : -1);
+    p.w = (4 + age * 7) * (0.7 + 0.5 * q.k) * (q.sea ? 1.3 : 1); p.h = p.w * (q.sea ? 0.95 : 0.75); p.x = q.v.x + dz / flat * out; p.z = q.v.z - dx / flat * out; p.y = p.h * 0.33 + age * (q.sea ? 6 : 2.4); p.r = rs(i, -0.5, 0.5);
+    p.f = Math.min(62, 6 + age * 36); p.o = env(age, 0, 0.06, 0.5, 1.7) * 0.5 * q.k;
+  });
+  D = Array.from({ length: kick.n }, (_, i) => { const v = spot(i, kick.n, 1.5), u = from + (1 - from) * (i + 0.5) / kick.n; return { v, u, k: bite(u), sea: sea(v) }; });
+  for (let i = 0; i < kick.n; i++) if (D[i].sea) kick.tint(i, 0xd8ecff, 1.8);
+  // the way it went, hanging in the air a moment
+  cloud(fx, root, 12, smoke(0xa9b8a6, 0.85), (i, T, p) => {
+    const age = T - burn - 0.1 - i * 0.02;
+    if (age < 0) return;
+    const u = (i + 0.6) / 12.5; at(u, rs(i, -1.5, 1.5), _v); p.x = _v.x + age; p.y = _v.y + 1 + age * 4.5; p.z = _v.z; p.w = (4.5 + age * 6) * rs(i + 2, 0.7, 1.3); p.h = p.w * 0.8; p.f = 10 + age * 28; p.o = Math.min(1, age * 5) * cl(1 - age / 1.6) * 0.34;
   });
 }
-function _setGlow(s, amt) {
-  for (let i = 0; i < s.mats.length; i++) s.mats[i].emissive.copy(s.emis[i]).lerp(s.color, Math.max(0, Math.min(1, amt)));
-}
+
+// ---- firing it ---------------------------------------------------------------
+const _slots = [];
+function drop(s) { s.spine?.dead === false && s.spine.dispose(); s.jet?.dead === false && s.jet.dispose(); s.spine = s.jet = s.onRelease = s.onDetonate = s.getMouth = null; }
 
 function positionShot(s, origin, dir, dist) {
-  s.origin.copy(origin); s.dir.copy(dir).normalize();
-  s.side.crossVectors(s.dir, _up).normalize();
-  if (s.side.lengthSq() < 1e-4) s.side.set(1, 0, 0);
-  s.up2.crossVectors(s.side, s.dir).normalize();
-  s.dist = dist;
-  s.travel = Math.min(0.5, Math.max(0.3, dist / TRAVEL_SPEED));
+  s.origin.copy(origin); s.dir.copy(dir).normalize(); s.dist = dist;
+  s.travel = s.quick || Math.min(0.5, Math.max(0.3, dist / TRAVEL_SPEED));
   s.pos.copy(origin).addScaledVector(s.dir, dist);
-  s.ground = Math.max(0, s.pos.y);
-  s.water = !!s.world?.isWater?.(s.pos.x, s.pos.z);
 }
 
 /**
  * Fire a breath from origin (the mouth) along dir, detonating dist ahead.
- * getMouth(point) updates the charge glow from the animated head.
+ * getMouth(point) says where the animated jaws are.
  * onRelease() may supply the final { origin, dir, distance } once charging ends.
- * onDetonate(pos) runs once when the bolt reaches that point.
+ * onDetonate(pos) runs once when the breath reaches that point.
+ * kaijuRoot: the body whose back lights up. charge / quick (s to get there) / hold / girth / blast (the size of the
+ * detonation) / tall (how high its cloud climbs for that) / reach (how far its front runs): the ultimate's are its own.
  */
 export function fireAtomicBreath(scene, origin, dir, dist, color, onDetonate, opts = {}) {
-  _pools(scene);
-  const s = _slot(scene);
-  s.active = true; s.t = 0; s.detonated = false; s.emitAcc = 0;
-  s.color.set(color);
-  s.onDetonate = onDetonate;
-  s.onRelease = opts.onRelease || null;
-  s.getMouth = opts.getMouth || null;
-  s.world = opts.world || null;
-  s.dim = opts.first ? 0.4 : 1;
-  s.follow = !!opts.follow;
+  if (_slots.length >= SLOTS) drop(_slots.shift());
+  const s = {
+    t: 0, detonated: false, spine: null, jet: null, world: opts.world || { scene, effects: [] }, shade: shades(color), color,
+    origin: new THREE.Vector3(), dir: new THREE.Vector3(), pos: new THREE.Vector3(), dist: 0, travel: 0, end: Infinity,
+    onDetonate, onRelease: opts.onRelease || null, getMouth: opts.getMouth || null, first: !!opts.first, follow: !!opts.follow && !!opts.getMouth,
+    charge: opts.charge ?? CHARGE, hold: opts.hold ?? HOLD, quick: opts.quick || 0, girth: (opts.girth ?? 1) * (opts.first ? 0.55 : 1), blast: opts.blast ?? (opts.kaijuRoot ? 1 : 0.5), reach: opts.reach ?? 45, tall: opts.tall ?? 1,
+  };
   positionShot(s, origin, dir, dist);
-  _restoreGlow(s);
-  _collectGlow(s, opts.kaijuRoot);
-  for (const k in s.parts) {
-    const m = s.parts[k];
-    if (!m) continue;
-    m.visible = false;
-    m.material.uniforms.color.value.copy(s.color);
-    m.material.uniforms.opacity.value = 0;
-  }
-  const { mouth } = s.parts;
-  if (mouth) { mouth.position.copy(origin); mouth.visible = true; }
-  // Motes: start scattered around the head, converge on the mouth
-  const motes = FULL ? 46 : (MID ? 14 : 0);
-  for (let i = 0; i < motes; i++) {
-    _v.set(Math.random() - 0.5, Math.random() * 0.8 - 0.2, Math.random() - 0.5).normalize().multiplyScalar(9 + Math.random() * 9);
-    const j = _emit(_glow, origin.x + _v.x, origin.y + _v.y, origin.z + _v.z, 0, 0, 0,
-      s.color.r * 1.6 + 0.4, s.color.g * 1.6 + 0.4, s.color.b * 1.6 + 0.4, 1, CHARGE * (0.8 + Math.random() * 0.3), 1.0, 0.4);
-    if (j >= 0) { _glow.seek[j] = 1; _glow.target[j * 3] = origin.x; _glow.target[j * 3 + 1] = origin.y; _glow.target[j * 3 + 2] = origin.z; }
-  }
+  _slots.push(s);
+  if (opts.kaijuRoot && !s.first) { s.spine = spines(s, opts.kaijuRoot); s.spine?.start(); }
+  return s;
 }
 
-/** Per frame (game loop). No allocations. */
+/** Per frame (game loop). */
 export function updateAtomicBlasts(dt) {
-  _glowTime.value = (_glowTime.value + dt) % 600;
-  for (const s of _slots) if (s.active) _updateSlot(s, dt);
-  for (const sc of _scorches) if (sc.t >= 0) _updateScorch(sc, dt);
-  _updatePool(_glow, dt);
-  _updatePool(_smoke, dt);
+  for (let i = _slots.length - 1; i >= 0; i--) {
+    const s = _slots[i];
+    step(s, dt);
+    if (s.detonated && s.jet?.dead !== false && s.spine?.dead !== false && _slots[i] === s) _slots.splice(i, 1);
+  }
 }
-
-function _updateSlot(s, dt) {
+function step(s, dt) {
   s.t += dt;
-  const { mouth, bolt, boltOuter, ribbon, head, core, shell, torus, cap } = s.parts;
-  const t = s.t, C = s.color;
-  // --- Charge: the body glows up, the mouth swells
-  if (t < CHARGE) {
-    const k = t / CHARGE;
-    // (a hint of it: his hide has no map of what glows, and at 0.13 all of it lit up alike and he was a figure of green
-    //  plastic. The light on him is castPresence's, along his edges)
-    _setGlow(s, 0.015 * k * k * (0.85 + 0.15 * Math.sin(t * 50)));
-    if (mouth) {
-      s.getMouth?.(mouth.position);
-      mouth.scale.setScalar(0.9 + 2.3 * k + Math.sin(t * 70) * 0.3);
-      mouth.material.uniforms.opacity.value = (0.4 + 0.6 * k) * s.dim;
-    }
-    return;
-  }
-  if (s.onRelease) {
-    const release = s.onRelease;
+  s.spine?.dead === false && s.spine.tick(dt);
+  if (s.t < s.charge) return;
+  if (!s.jet) {
+    const release = s.onRelease, shot = release && release();
     s.onRelease = null;
-    const shot = release();
-    positionShot(s, shot.origin, shot.dir, shot.distance);
-    mouth?.position.copy(s.origin);
-  }
-  const tr = s.travel;
-  const tt = t - CHARGE; // travel clock
-  // Body glow decays through the travel
-  if (tt < tr + 0.4) _setGlow(s, 0.015 * Math.max(0, 1 - tt / (tr + 0.4)));
-  else if (s.mats.length) _restoreGlow(s);
-  if (mouth && mouth.visible) {
-    if (tt > 0.25) mouth.visible = false;
-    else mouth.material.uniforms.opacity.value = (1 - tt / 0.25) * s.dim;
-  }
-  // --- Travel: the core and outer glow grow to the head, the ribbon coils
-  // around them; then everything fades
-  if (tt < tr + 0.3) {
-    // (out of the jaws for as long as it burns, wherever they are by now; it still ends where it was sent)
-    if (s.follow && s.getMouth) {
-      s.getMouth(s.origin);
-      s.dist = Math.max(1, s.dir.subVectors(s.pos, s.origin).length()); s.dir.divideScalar(s.dist);
-      _q.setFromUnitVectors(_up, s.dir);
-      for (const m of [bolt, boltOuter]) if (m) { m.position.copy(s.origin); m.quaternion.copy(_q); }
-      if (ribbon) ribbon.position.copy(s.origin);
-      if (mouth) mouth.position.copy(s.origin);
-    }
-    const f = Math.min(1, tt / tr);
-    const len = Math.max(0.01, s.dist * f);
-    const fade = tt < tr ? 1 : 1 - (tt - tr) / 0.3;
-    if (!bolt.visible) {
-      _q.setFromUnitVectors(_up, s.dir);
-      for (const m of [bolt, boltOuter, ribbon]) if (m) { m.position.copy(s.origin); m.quaternion.copy(_q); m.visible = true; }
-      head.visible = true;
-    }
-    // (it narrows as it dies, from the outside in)
-    const wide = 1.15 + 0.85 * fade;
-    bolt.scale.set(1.0 * wide, len, 1.0 * wide); bolt.material.uniforms.flow.value = len;
-    bolt.material.uniforms.opacity.value = fade * s.dim;
-    // (the colour of the beam with a pale heart: at twice white and more it was a tube of light with nothing in it)
-    bolt.material.uniforms.hot.value.copy(C).lerp(_c.setRGB(1, 1, 1), 0.55).multiplyScalar(0.95);
-    if (boltOuter) {
-      const w2 = (3.4 + Math.sin(tt * 40) * .3) * wide * 0.6;
-      boltOuter.scale.set(w2, len, w2); boltOuter.material.uniforms.flow.value = len; boltOuter.material.uniforms.hot.value.copy(C).multiplyScalar(0.8);
-      boltOuter.material.uniforms.opacity.value = .5 * fade * s.dim;
-    }
-    if (ribbon) {
-      ribbon.scale.set(2.6, len, 2.6);
-      ribbon.rotateY(dt * 18); // spin about the bolt axis
-      ribbon.material.uniforms.opacity.value = 0.45 * fade;
-    }
-    head.position.copy(s.origin).addScaledVector(s.dir, len);
-    head.scale.setScalar(2.9 + Math.sin(tt * 60) * 0.5);
-    head.material.uniforms.opacity.value = (tt < tr ? 1 : fade) * 0.6;
-    head.material.uniforms.hot.value.copy(C).lerp(_c.setRGB(1, 1, 1), 0.7).multiplyScalar(1.1);
-    // Sparks shed from the head; dust kicked up where it runs low
-    if (tt < tr && (FULL || MID)) {
-      s.emitAcc += dt * (FULL ? 220 : 50);
-      const hp = head.position;
-      while (s.emitAcc >= 1) {
-        s.emitAcc -= 1;
-        const a = Math.random() * Math.PI * 2, sp = 6 + Math.random() * 14;
-        _emit(_glow, hp.x, hp.y, hp.z,
-          (s.side.x * Math.cos(a) + s.up2.x * Math.sin(a)) * sp - s.dir.x * 10,
-          (s.side.y * Math.cos(a) + s.up2.y * Math.sin(a)) * sp + 4,
-          (s.side.z * Math.cos(a) + s.up2.z * Math.sin(a)) * sp - s.dir.z * 10,
-          C.r + 0.6, C.g + 0.6, C.b + 0.4, 1, 0.5 + Math.random() * 0.5, 0.9, 0.2, 1.2, 18);
-        if (FULL && hp.y < 14 && Math.random() < 0.35) {
-          // (the street's dust, or spray where it runs low over water)
-          const wet = !!s.world?.isWater?.(hp.x, hp.z);
-          _dust(hp.x + (Math.random() - 0.5) * 4, 0.6, hp.z + (Math.random() - 0.5) * 4,
-            (Math.random() - 0.5) * 6 + s.dir.x * 8, 2 + Math.random() * 4, (Math.random() - 0.5) * 6 + s.dir.z * 8,
-            wet, wet ? 0.3 : 0.45, 1.4 + Math.random(), 4, 10, 1.5);
-        }
-      }
-    }
-  } else if (bolt.visible) {
-    for (const m of [bolt, boltOuter, ribbon, head]) if (m) m.visible = false;
-  }
-  // --- Detonation
-  const td = tt - tr;
-  if (td >= 0 && !s.detonated) _detonate(s);
-  if (td < 0) return;
-  // Core: a white-hot flash, then a second, smaller pulse
-  if (core.visible) {
-    if (td < CORE_T) {
-      const k = td / CORE_T;
-      core.scale.setScalar(2 + 5 * (1 - (1 - k) * (1 - k)));
-      core.material.uniforms.opacity.value = Math.max(0, 1 - k * 3);
-    } else if (td < PULSE_AT) {
-      core.material.uniforms.opacity.value = 0;
-    } else if (td < PULSE_AT + PULSE_T && !Q_LOW) {
-      const k = (td - PULSE_AT) / PULSE_T;
-      core.scale.setScalar(8 + 10 * k);
-      core.material.uniforms.opacity.value = .12 * Math.sin(Math.PI * k);
-    } else core.visible = false;
-  }
-  // Shell: grows (ease-out) bluish-white, holds, then cools into the beam
-  // colour, keeps swelling a little and dissipates
-  const R = R_SHELL;
-  let r, op, cool;
-  if (td < SHELL_GROW) { const k = td / SHELL_GROW; r = R * (1 - (1 - k) ** 3); op = 0.95; cool = k * 0.3; }
-  else if (td < SHELL_GROW + SHELL_HOLD) { r = R; op = 0.9; cool = 0.3 + 0.4 * (td - SHELL_GROW) / SHELL_HOLD; }
-  else {
-    const k = (td - SHELL_GROW - SHELL_HOLD) / SHELL_FADE;
-    r = R * (1 + 0.18 * k); op = 0.9 * (1 - k) * (1 - k); cool = 0.7 + 0.3 * k;
-    if (k >= 1) { shell.visible = false; op = 0; }
-  }
-  if (shell.visible) {
-    shell.scale.setScalar(r);
-    _c.setRGB(0.85, 0.93, 1.0).lerp(C, Math.min(1, cool));
-    shell.material.uniforms.color.value.copy(_c);
-    shell.material.uniforms.hot.value.setRGB(1.6, 1.7, 1.8).lerp(C, cool * 0.8);
-    shell.material.uniforms.opacity.value = op;
-  }
-  // Condensation torus at the shell's equator, racing outward
-  if (torus && torus.visible) {
-    const k = (td - 0.1) / TORUS_T;
-    if (k >= 1) torus.visible = false;
-    else if (k > 0) {
-      const rr = R * (0.7 + 1.9 * (1 - (1 - k) * (1 - k)));
-      torus.scale.set(rr, rr * (0.9 + 0.6 * k), rr);
-      torus.material.uniforms.color.value.setRGB(0.75, 0.8, 0.85).lerp(C, 0.25);
-      torus.material.uniforms.hot.value.setRGB(1.3, 1.35, 1.4);
-      torus.material.uniforms.opacity.value = 0.7 * (1 - k) * Math.min(1, k * 6);
-    }
-  }
-  // Heat cap: a squat glowing puff rising off the blast (desktop)
-  if (cap && cap.visible) {
-    const k = td / CAP_T;
-    if (k >= 1) cap.visible = false;
-    else {
-      const rr = R * (0.45 + 0.5 * k);
-      cap.scale.set(rr, rr * 0.45, rr);
-      cap.position.y = s.ground + R * 0.6 + k * R * 1.4;
-      cap.material.uniforms.color.value.copy(C).multiplyScalar(0.8);
-      cap.material.uniforms.hot.value.setRGB(1.4, 1.2, 0.9);
-      cap.material.uniforms.opacity.value = 0.55 * Math.sin(Math.PI * Math.min(1, k * 1.15));
-    }
-  }
-  // Lingering ash and embers drifting down over the area (desktop)
-  if (FULL && td < 3.5) {
-    s.emitAcc += dt * 40;
-    while (s.emitAcc >= 1) {
-      s.emitAcc -= 1;
-      const a = Math.random() * Math.PI * 2, rr = Math.random() * R * 1.6;
-      const x = s.pos.x + Math.cos(a) * rr, z = s.pos.z + Math.sin(a) * rr, y = s.ground + 20 + Math.random() * 30;
-      if (Math.random() < 0.4) _emit(_glow, x, y, z, (Math.random() - 0.5) * 3, -2, (Math.random() - 0.5) * 3, C.r + 0.8, C.g * 0.7 + 0.5, 0.2, 0.9, 3 + Math.random() * 2, 0.6, 0.3, 0.2, 1.2);
-      else _emit(_smoke, x, y, z, (Math.random() - 0.5) * 2, -1.5, (Math.random() - 0.5) * 2, 0.22, 0.21, 0.2, 0.7, 3.5 + Math.random() * 2, 0.9, 0.7, 0.3, 0.8);
-    }
-  }
-  if (!shell.visible && !core.visible && !(cap && cap.visible) && !(torus && torus.visible) && td > 3.5) s.active = false;
+    if (shot) positionShot(s, shot.origin, shot.dir, shot.distance);
+    s.end = s.charge + s.travel + s.hold;
+    s.jet = breath(s).start(); s.jet.tick(s.t - s.charge);
+  } else if (!s.jet.dead) s.jet.tick(dt);
+  if (!s.detonated && s.t - s.charge >= s.travel) detonate(s);
 }
 
-/** The detonation instant: show the blast meshes, burst particles, lay the
- *  scorch, call gameplay. */
-function _detonate(s) {
+/** It has arrived: the blast, the mark it burns, and the gameplay. */
+function detonate(s) {
   s.detonated = true;
-  const { core, shell, torus, cap } = s.parts;
-  const P = s.pos, C = s.color, g = s.ground;
-  if (s.world && !LEGACY_VFX) {
-    const plume = spawnVFX('atomicDetonation', { world: s.world, pos: P.clone(), color: C.getHex() });
-    if (plume) s.world.effects.push(plume);
-  }
-  core.position.copy(P); core.visible = true;
-  core.material.uniforms.hot.value.setRGB(3, 3, 3);
-  core.material.uniforms.color.value.setRGB(2.2, 2.4, 2.6);
-  shell.position.set(P.x, g + 4, P.z); shell.visible = LEGACY_VFX;
-  if (torus) { torus.position.set(P.x, g + 4, P.z); torus.visible = LEGACY_VFX; }
-  if (cap) { cap.position.copy(P); cap.visible = LEGACY_VFX; }
-  // Radial ember streaks flung outward
-  const embers = FULL ? 160 : (MID ? 40 : 14);
-  for (let i = 0; i < embers; i++) {
-    const a = Math.random() * Math.PI * 2, el = Math.random() * 0.9 - 0.1, sp = 30 + Math.random() * 55;
-    _emit(_glow, P.x, g + 4 + Math.random() * 6, P.z,
-      Math.cos(a) * Math.cos(el) * sp, Math.sin(el) * sp * 0.8 + 6, Math.sin(a) * Math.cos(el) * sp,
-      C.r * 1.5 + 0.3, C.g * 1.5 + 0.2, C.b * 1.5 + 0.1, 1, 0.9 + Math.random() * 0.9, 1.6 * (0.5 + Math.random()), 0.4, 1.4, 22);
-  }
-  if (s.water) {
-    // Over water: a steam / spray column and ring waves
-    const w = s.world && s.world.water;
-    w?.splash?.(P.x, P.z, 3, 'ult');
-    for (let i = 0; i < 8; i++) {
-      const a = i / 8 * Math.PI * 2;
-      w?.surge?.(P.x + Math.cos(a) * R_SHELL, P.z + Math.sin(a) * R_SHELL, 1);
-      w?.ripple?.(P.x + Math.cos(a) * R_SHELL * 0.6, P.z + Math.sin(a) * R_SHELL * 0.6, 1.2);
-    }
-    // (in the light of the hour, thrown wider and thinner: ninety white puffs out of one spot stood there like a lit block
-    //  of flats at dusk, and hid what had been hit)
-    const steam = FULL ? 46 : 0;
-    for (let i = 0; i < steam; i++) {
-      const a = Math.random() * Math.PI * 2, rr = 2 + Math.sqrt(Math.random()) * 13, up = 1 - rr / 18;
-      _dust(P.x + Math.cos(a) * rr, 0.5, P.z + Math.sin(a) * rr,
-        Math.cos(a) * (3 + 6 * (1 - up)), 6 + (6 + Math.random() * 20) * up, Math.sin(a) * (3 + 6 * (1 - up)), true, 0.2 + Math.random() * 0.12, 2 + Math.random() * 1.4, 5, 17, 1.0);
-    }
-  } else if (FULL) {
-    // Dust walls rolling outward along the ground with the shock ring
-    for (let i = 0; i < 120; i++) {
-      const a = i / 120 * Math.PI * 2 + Math.random() * 0.05, sp = 34 + Math.random() * 10;
-      _dust(P.x + Math.cos(a) * 6, 1 + Math.random() * 3, P.z + Math.sin(a) * 6,
-        Math.cos(a) * sp, 1 + Math.random() * 3, Math.sin(a) * sp, false, 0.5, 1.8 + Math.random() * 0.6, 5, 14, 1.1);
-    }
-  }
-  // The scorch (own pool: it outlives the slot)
-  if (!s.water && !Q_LOW) {
-    let sc = _scorches.find((x) => x.t < 0);
-    if (!sc) {
-      if (_scorches.length < 4) { sc = _makeScorch(); _scorches.push(sc); }
-      else sc = _scorches.reduce((a, b) => (a.t > b.t ? a : b));
-    }
-    const scene = core.parent;
-    for (const m of [sc.dark, sc.glow]) {
-      if (m.parent !== scene && scene) scene.add(m);
-      m.material.uniforms.map.value = _scorchTexture();
-      m.position.set(P.x, 0.06, P.z);
-      m.scale.setScalar(R_SHELL * 0.95);
-      m.rotation.y = Math.random() * Math.PI * 2;
-      m.visible = true;
-    }
-    sc.glow.material.uniforms.color.value.copy(C).lerp(_c.setRGB(1, 0.6, 0.2), 0.4);
-    sc.t = 0;
-  }
-  const onDetonate = s.onDetonate;
-  s.onDetonate = s.getMouth = null;
-  onDetonate?.(P);
-}
-
-function _updateScorch(sc, dt) {
-  sc.t += dt;
-  const k = sc.t / SCORCH_T;
-  if (k >= 1) { sc.t = -1; sc.dark.visible = sc.glow.visible = false; return; }
-  sc.dark.material.uniforms.dark.value = 0.85 * Math.min(1, sc.t * 4) * (k < 0.6 ? 1 : 1 - (k - 0.6) / 0.4);
-  sc.glow.material.uniforms.glow.value = Math.min(1, sc.t * 4) * Math.max(0, 1 - k * 1.6) * (0.85 + 0.15 * Math.sin(sc.t * 9));
+  const P = s.pos, world = s.world, high = P.y > 26; // (up against a jet or a tower's top: it goes off in the air)
+  if (!LEGACY_VFX) {
+    const at = P.clone(); if (!high) at.y = 0.1;
+    const e = spawnVFX('atomicDetonation', { world, pos: at, hit: P.clone(), color: s.color, scale: s.blast, reach: s.reach, air: high, wall: false, tall: s.tall });
+    if (e) world.effects?.push(e);
+    if (!high) { placeScorch(world, at, 15 * Math.min(1.4, s.blast + 0.2)); mark(world, 'gojira', at, Math.min(34, Math.max(s.reach * 0.62, s.blast * 18)), 1, 0.4); }
+  } else { const e = spawnVFX(s.blast > 1 ? 'atomicDevastation' : 'explosion', { world, pos: P.clone(), args: [s.blast > 1 ? s.color : 3] }); if (e) world.effects?.push(e); }
+  const fn = s.onDetonate;
+  s.onDetonate = null;
+  fn?.(P);
 }
 
 /** Hide everything (restart / game over cleanup). */
 export function resetAtomicBlasts() {
-  for (const s of _slots) {
-    _restoreGlow(s);
-    s.active = false; s.onRelease = s.onDetonate = s.getMouth = null;
-    for (const k in s.parts) if (s.parts[k]) s.parts[k].visible = false;
-  }
-  for (const sc of _scorches) { sc.t = -1; sc.dark.visible = sc.glow.visible = false; }
-  for (const P of [_glow, _smoke]) {
-    if (!P) continue;
-    P.age.fill(-1); P.pos.fill(-1e4); P.rgba.fill(0); P.live = 1;
-  }
+  for (const s of _slots) drop(s);
+  _slots.length = 0;
 }
+
+// Prewarm: _stageVfx calls vfx builders with a stub world whose scene is a staging group. One breath, one lit back and one
+// of each of his other moves there, so the ribbons they are made of wait in the pool.
+registerBuilder('atomicBlast', ({ world }) => {
+  const s = { world: Object.assign(Object.create(world), { isWater: null }), shade: shades(0x66ff66), girth: 1, travel: 0.4, hold: HOLD, charge: CHARGE, end: 9, first: false, follow: false, origin: new THREE.Vector3(0, 22, 0), dir: new THREE.Vector3(0, -0.2, 1).normalize(), pos: new THREE.Vector3(0, 4, 90), dist: 90 };
+  spines(s, 'stage').start(); breath(s).start(); powerKit.stage(s.world);
+  return null;
+});

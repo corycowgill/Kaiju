@@ -316,6 +316,15 @@ export function createTape(opts = {}) {
   const O3 = THREE.Object3D.prototype;
   const _add = O3.add, _remove = O3.remove;
   function inScene(o) { for (let p = o; p; p = p.parent) if (p === scene) return true; return false; }
+  /** The pooled parts below c (cards, ribbons, stones), put on the tape beside it. An effect takes its group out of the scene first and
+   *  only then gives them back, and dresses it before it goes in: their own comings and goings were never seen, and every explosion
+   *  and power that had ended before the run did was wound back to an empty group. */
+  function parts(c, op) {
+    c.traverse((o) => {
+      const p = o.parent;
+      if (o !== c && o.userData.poolKey && o.__kcid !== undefined && p.__kcid !== undefined) { I.push(op); I.push(o.__kcid); I.push(p.__kcid); I.push(p.children.indexOf(o)); structural++; }
+    });
+  }
   function hookAdd(...objs) {
     if (!recording || objs.length !== 1) return _add.apply(this, objs);
     const c = objs[0];
@@ -326,7 +335,7 @@ export function createTape(opts = {}) {
       regTree(c, true);
       setLive(c, true);
       const pr = regNode(this, false);
-      if (pr && c.__kcid !== undefined) { I.push(OP_ADD); I.push(c.__kcid); I.push(pr.o.__kcid); I.push(this.children.length - 1); structural++; }
+      if (pr && c.__kcid !== undefined) { I.push(OP_ADD); I.push(c.__kcid); I.push(pr.o.__kcid); I.push(this.children.length - 1); structural++; parts(c, OP_ADD); }
     }
     return this;
   }
@@ -335,7 +344,7 @@ export function createTape(opts = {}) {
     const c = objs[0];
     const idx = c ? this.children.indexOf(c) : -1;
     if (idx >= 0 && c.__kcid !== undefined && !c.__kcx && this.__kcid !== undefined && inScene(this)) {
-      flushTree(c);
+      flushTree(c); parts(c, OP_REM);
       I.push(OP_REM); I.push(c.__kcid); I.push(this.__kcid); I.push(idx); structural++;
       setLive(c, false);
     }
@@ -487,7 +496,7 @@ export function createTape(opts = {}) {
         r.auto = r.o.matrixAutoUpdate; r.form = !r.auto && r.o.matrixWorldAutoUpdate === false ? FORM_WORLD : FORM_LOCAL; r.sh[0] = NaN;
       }
       r.fresh = false;
-      if (nodeCheck(r, id)) r.hot = 40;
+      if (nodeCheck(r, id) || (r.o.isLight && r.o.intensity > 0.05)) r.hot = 40; // (a lamp that stands still and dies down: it stayed lit)
       else if (r.hot > 0) r.hot--;
       // (a piece of a building that lies still looks as it did: now and then is enough. There are hundreds)
       if (r.look >= 0 && (r.hot > 0 || (r.dyn && (full || !r.o.userData?.carve || ((id + sampleNo) & 15) === 0)))) {
@@ -525,7 +534,7 @@ export function createTape(opts = {}) {
     for (const G of said) for (const id of G.arrs) { const cur = arrays[id].get(); if (cur) diffArray(id, arrays[id], cur); }
     for (const G of touched) G.on = false;
     touched.length = 0;
-    for (const id of dueA) { if (!full && ((id + sampleNo) & 1)) continue; const A = arrays[id], cur = A.get(); if (cur) diffArray(id, A, cur); }
+    for (const id of dueA) { const A = arrays[id], cur = A.get(); if (cur) diffArray(id, A, cur); } // (all of them: they are due in every second sample already, and half were always due in the one they were left out of)
     flushTick(t);
     return true;
   }
