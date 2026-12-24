@@ -890,6 +890,11 @@
     background: linear-gradient(90deg, rgba(16, 3, 7, 0.86) 70%, rgba(16, 3, 7, 0.35)); }
   body.touch .mini-toast { max-width: clamp(150px, 24vw, 260px); }
   body.touch .mini-toast.hint { font-size: var(--fs-cap); letter-spacing: 1px; padding: 3px var(--sp-2); max-width: clamp(150px, 24vw, 260px); }
+  /* (a low phone: GRAB lies over the third line. While it shows, two lines, the newest; or a hint alone) */
+  @media (max-height: 430px) {
+    body.touch:not(.touch-left):has(#grab-btn:not(.hidden)) .mini-toast:not(.hint):nth-last-child(n+3),
+    body.touch:not(.touch-left):has(#grab-btn:not(.hidden)) #mini-toasts:has(.hint) .mini-toast:not(.hint) { display: none; }
+  }
   .mini-toast.bad  { color: #ff8866; border-color: #ff5544; }
   .mini-toast.good { color: var(--c-ok); border-color: #44ddaa; }
   .mini-toast.out { animation: miniToastOut 0.3s ease-in forwards; }
