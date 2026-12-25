@@ -224,126 +224,163 @@ function planOf(layout, t) {
 
 // ---- one building's rooms
 const _h = (seed, a, b, c) => { let h = (Math.imul(a, 374761393) + Math.imul(b, 668265263) + Math.imul(c, 2147483647) + Math.imul(seed + 1, 1274126177)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
-// (the arrays roomSpace works in, kept: made anew for every building that is hit, they brought on a collection of the whole heap)
-const _scratch = [];
-function scratch(k, T, n, v) { let a = _scratch[k]; if (!a || a.length < n) a = _scratch[k] = new T(Math.ceil(n * 1.3)); a = a.subarray(0, n); a.fill(v); return a; }
+// (the arrays roomSpace works in, kept: made anew for every building that is hit, they brought on a collection of the whole
+// heap. A set of them for each roomSpaceSteps under way: one may be half done when another building is hit)
+const _sets = [];
+function scratch(set, k, T, n, v) { let a = set[k]; if (!a || a.length < n) a = set[k] = new T(Math.ceil(n * 1.3)); a = a.subarray(0, n); a.fill(v); return a; }
 const SUB = [0.06, 0.36, 0.64, 0.94];   // (where in a fine cell the roof is looked for, each way)
-// (small loops of their own, not parts of roomSpace: it runs seldom, and as one long function was never compiled well)
-function _sumRows(A, n, rows) { for (let r = 0, i = 0; r < rows; r++) { let a = 0; for (let k = 0; k < n; k++, i++) { a += A[i]; A[i] = a; } } }
-const _from = (w) => { const f = Math.floor(w), q = w - f; return f * 4 + (q <= SUB[0] ? 0 : q <= SUB[1] ? 1 : q <= SUB[2] ? 2 : q <= SUB[3] ? 3 : 4); };   // (the first of a fine cell's points at or past w cells)
-/** The triangle P over the points of the plan (nx x nz of them, SUB in every fine cell dx x dz): the highest there is over each, into cover. */
-function _roofOver(cover, P, nx, nz, dx, dz) {
-  const ax = P[0], ay = P[1], az = P[2], bx = P[3], by = P[4], bz = P[5], cx = P[6], cy = P[7], cz = P[8], det = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz);
-  if (Math.abs(det) < 1e-6) return;   // (a wall, seen from above: it covers nothing)
-  const i0 = Math.max(0, _from(Math.min(ax, bx, cx) / dx - 1e-4)), i1 = Math.min(nx, _from(Math.max(ax, bx, cx) / dx + 1e-4)), j0 = Math.max(0, _from(Math.min(az, bz, cz) / dz - 1e-4)), j1 = Math.min(nz, _from(Math.max(az, bz, cz) / dz + 1e-4));
-  const e1 = (bz - cz) / det, f1 = (cx - bx) / det, e2 = (cz - az) / det, f2 = (ax - cx) / det;
+// (small functions of their own, called often, not parts of one long one: it runs seldom, and as that it was never compiled
+// well. The first big model of a run took 50 ms in it that takes 8 once it is)
+function _sumRows(A, n, from, rows) { for (let r = 0, i = from * n; r < rows; r++) { let a = 0; for (let k = 0; k < n; k++, i++) { a += A[i]; A[i] = a; } } }
+/** The first of a fine cell's points at or past w cells. (Each ceil is 1 past its point and 0 up to it: no branch to guess at) */
+const _from = (w) => { const f = Math.floor(w), q = w - f; return f * 4 + Math.ceil(q - SUB[0]) + Math.ceil(q - SUB[1]) + Math.ceil(q - SUB[2]) + Math.ceil(q - SUB[3]); };
+const _within = (v, n) => (v < 0 ? 0 : v > n ? n : v);
+/** The triangle P (its corners, and twice its size seen from above) over the points i0..i1, j0..j1 of the plan (J.PX, J.PZ): the highest there is over each, into J.cover. */
+function _roofOver(J, P, i0, i1, j0, j1) {
+  const { cover, PX, PZ, dx } = J, nx = J.fx * 4, ax = P[0], ay = P[1], az = P[2], bx = P[3], by = P[4], bz = P[5], cx = P[6], cy = P[7], cz = P[8], det = P[9];
+  const e1 = (bz - cz) / det, f1 = (cx - bx) / det, e2 = (cz - az) / det, f2 = (ax - cx) / det, e3 = -e1 - e2, wide = i1 - i0 > 12 && Math.abs(det) > 0.01;
   for (let j = j0; j < j1; j++) {
-    const v = ((j >> 2) + SUB[j & 3]) * dz - cz;
-    for (let i = i0; i < i1; i++) {
-      const u = ((i >> 2) + SUB[i & 3]) * dx - cx, l1 = e1 * u + f1 * v, l2 = e2 * u + f2 * v, l3 = 1 - l1 - l2;
+    const v = PZ[j] - cz, o = nx * j;
+    let i = i0, e = i1;
+    if (wide) {
+      // (only the stretch of the row it can cover, and a little to spare: every point is still asked below)
+      const g1 = f1 * v + 1.01e-4, g2 = f2 * v + 1.01e-4, g3 = 1.000101 - f1 * v - f2 * v;
+      let lo = PX[i0] - cx, hi = PX[i1 - 1] - cx;
+      if (e1 > 0) lo = Math.max(lo, -g1 / e1); else if (e1 < 0) hi = Math.min(hi, -g1 / e1);
+      if (e2 > 0) lo = Math.max(lo, -g2 / e2); else if (e2 < 0) hi = Math.min(hi, -g2 / e2);
+      if (e3 > 0) lo = Math.max(lo, -g3 / e3); else if (e3 < 0) hi = Math.min(hi, -g3 / e3);
+      if (lo > hi + 1e-3) continue;
+      i = Math.max(i0, _from((lo + cx) / dx - 1e-4)); e = Math.min(i1, _from((hi + cx) / dx + 1e-4));
+    }
+    for (; i < e; i++) {
+      const u = PX[i] - cx, l1 = e1 * u + f1 * v, l2 = e2 * u + f2 * v, l3 = 1 - l1 - l2;
       if (l1 < -1e-4 || l2 < -1e-4 || l3 < -1e-4) continue;
       const y = l1 * ay + l2 * by + l3 * cy;
-      if (y > cover[i + nx * j]) cover[i + nx * j] = y;
+      if (y > cover[i + o]) cover[i + o] = y;
     }
   }
 }
-/** Where in a building there may be rooms: under its roof and within its walls, on the fine grid (K to a cell each way).
- *  tris: its triangles ([{ V, ix, n }], world), in the frame x, z, c, s (a lot's middle and turn). Returns null (nowhere), or
- *  { clip: 255 / 0 for every fine cell, rooms: for every cell which of its quarters have any (bits: 1 -x -z, 2 +x -z, 4 -x +z,
- *  8 +x +z), inset: how far in from each side of its cell (-x, +x, -z, +z) the outer wall of its rooms stands }.
- *  So a round, stepped or tapering tower has floors up to its glass, and nothing of them comes through it. */
-export function roomSpace(o, deepToo = true) {
-  const { tris, x, z, c, s, W, D, nx, ny, nz, sx, sy, sz, K } = o;
-  const fx = nx * K, fy = ny * K, fz = nz * K, dx = sx / K, dy = sy / K, dz = sz / K, L = fx * fz, lv = fy, lh = dy;
-  // the walls: at the middle of every fine level, the first and last of them along each line of fine cells, both ways
-  const x0 = scratch(0, Float32Array, lv * fz, 1e9), x1 = scratch(1, Float32Array, lv * fz, -1e9), z0 = scratch(2, Float32Array, lv * fx, 1e9), z1 = scratch(3, Float32Array, lv * fx, -1e9);
-  // and how many walls deep each fine cell is along x and along z (walls that face one way less those that face the other,
-  // so shells that overlap do no harm), at its middle and near either side of it: 0 is the open air of a gap between two
-  // wings, roofed or not. (A model's faces may be anyhow: a place is outside if both ways say so)
-  const deep = [0, 1, 2, 3, 4, 5].map((q) => scratch(4 + q, Int8Array, (L + (fx + fz) * 2) * fy, 0)), WX = fx + 1, WZ = fz + 1, AT = [0.06, 0.5, 0.94];
-  // the roof: the highest there is over sixteen points of every fine cell of the plan
-  const cover = scratch(10, Float32Array, L * 16, -1), P = new Float64Array(9), E = new Float64Array(4);
-  for (const { V, ix: index, n } of tris) for (let t = 0; t + 2 < n; t += 3) {
-    let ya = Infinity, yb = -Infinity;
-    for (let q = 0; q < 3; q++) {
-      const a = (index ? index[t + q] : t + q) * 3, rx = V[a] - x, rz = V[a + 2] - z, y = V[a + 1];
-      P[q * 3] = c * rx - s * rz + W / 2; P[q * 3 + 1] = y; P[q * 3 + 2] = s * rx + c * rz + D / 2;
-      if (y < ya) ya = y; if (y > yb) yb = y;
+const _tri = new Float64Array(10);
+const _UNIT = 100;   // small triangles to a unit of roomSpaceSteps' work (0.02 ms; 0.3 to 1 ms the first few times, before it is compiled)
+/** Where the triangle P crosses the middle of fine levels l0..l1: a stretch of wall on each. Returns how much work it was. */
+function _wallOf(J, P, l0, l1) {
+  const { fx, fz, dx, dy, dz, WX, WZ, x0, x1, z0, z1, XA, XM, XB, ZA, ZM, ZB } = J, ax = P[0], ay = P[1], az = P[2], bx = P[3], by = P[4], bz = P[5], cx = P[6], cy = P[7], cz = P[8];
+  const ux = bx - ax, uy = by - ay, uz = bz - az, vx = cx - ax, vy = cy - ay, vz = cz - az, fxs = uy * vz - uz * vy, fzs = ux * vy - uy * vx, sX = fxs > 0 ? 1 : fxs < 0 ? -1 : 0, sZ = fzs > 0 ? 1 : fzs < 0 ? -1 : 0;
+  let work = 0;
+  for (let l = l0; l <= l1; l++) {
+    // (the two of its sides that cross this level, and where: e0, f0 and e1, f1)
+    const y = (l + 0.5) * dy, ha = ay - y, hb = by - y, hc = cy - y;
+    let e0 = 0, f0 = 0, e1 = 0, f1 = 0;
+    if ((ha > 0) !== (hb > 0)) {
+      const u = ha / (ha - hb); e0 = ax + (bx - ax) * u; f0 = az + (bz - az) * u;
+      if ((hb > 0) !== (hc > 0)) { const w = hb / (hb - hc); e1 = bx + (cx - bx) * w; f1 = bz + (cz - bz) * w; } else { const w = hc / (hc - ha); e1 = cx + (ax - cx) * w; f1 = cz + (az - cz) * w; }
+    } else if ((hb > 0) !== (hc > 0)) {
+      const u = hb / (hb - hc), w = hc / (hc - ha); e0 = bx + (cx - bx) * u; f0 = bz + (cz - bz) * u; e1 = cx + (ax - cx) * w; f1 = cz + (az - cz) * w;
+    } else continue;
+    const lz = Math.min(f0, f1), hz = Math.max(f0, f1), lx = Math.min(e0, e1), hx = Math.max(e0, e1);
+    const k0 = Math.max(0, Math.ceil(lz / dz - 0.5)), k1 = Math.min(fz - 1, Math.floor(hz / dz - 0.5)), q0 = Math.max(0, Math.ceil(lx / dx - 0.5)), q1 = Math.min(fx - 1, Math.floor(hx / dx - 0.5));
+    for (let k = k0; k <= k1; k++) {
+      const p = (k + 0.5) * dz, w = hz - lz > 1e-6 ? e0 + (e1 - e0) * (p - f0) / (f1 - f0) : lx, i = l * fz + k;
+      if (w < x0[i]) x0[i] = w; if (w > x1[i]) x1[i] = w;
+      if (sX && p >= lz && p < hz) { const o = WX * i, g = w / dx; XA[_within(Math.ceil(g - 0.06), fx) + o] += sX; XM[_within(Math.ceil(g - 0.5), fx) + o] += sX; XB[_within(Math.ceil(g - 0.94), fx) + o] += sX; }
     }
-    const ux = P[3] - P[0], uy = P[4] - P[1], uz = P[5] - P[2], vx = P[6] - P[0], vy = P[7] - P[1], vz = P[8] - P[2], fxs = uy * vz - uz * vy, fzs = ux * vy - uy * vx, sX = fxs > 0 ? 1 : fxs < 0 ? -1 : 0, sZ = fzs > 0 ? 1 : fzs < 0 ? -1 : 0;
-    for (let l = Math.max(0, Math.ceil(ya / lh - 0.5)), e = Math.min(lv - 1, Math.floor(yb / lh - 0.5)); l <= e; l++) {
-      const y = (l + 0.5) * lh;
-      let m = 0;
-      for (let q = 0; q < 3 && m < 2; q++) {
-        const a = q * 3, b = ((q + 1) % 3) * 3, ha = P[a + 1] - y, hb = P[b + 1] - y;
-        if ((ha > 0) === (hb > 0)) continue;
-        const u = ha / (ha - hb); E[m * 2] = P[a] + (P[b] - P[a]) * u; E[m * 2 + 1] = P[a + 2] + (P[b + 2] - P[a + 2]) * u; m++;
-      }
-      if (m < 2) continue;
-      const lz = Math.min(E[1], E[3]), hz = Math.max(E[1], E[3]), lx = Math.min(E[0], E[2]), hx = Math.max(E[0], E[2]);
-      for (let k = Math.max(0, Math.ceil(lz / dz - 0.5)), o = Math.min(fz - 1, Math.floor(hz / dz - 0.5)); k <= o; k++) { const w = hz - lz > 1e-6 ? E[0] + (E[2] - E[0]) * ((k + 0.5) * dz - E[1]) / (E[3] - E[1]) : lx, i = l * fz + k; if (w < x0[i]) x0[i] = w; if (w > x1[i]) x1[i] = w; if (sX && (k + 0.5) * dz >= lz && (k + 0.5) * dz < hz) for (let q = 0; q < 3; q++) deep[q][Math.max(0, Math.min(fx, Math.ceil(w / dx - AT[q]))) + WX * i] += sX; }
-      for (let k = Math.max(0, Math.ceil(lx / dx - 0.5)), o = Math.min(fx - 1, Math.floor(hx / dx - 0.5)); k <= o; k++) { const w = hx - lx > 1e-6 ? E[1] + (E[3] - E[1]) * ((k + 0.5) * dx - E[0]) / (E[2] - E[0]) : lz, i = l * fx + k; if (w < z0[i]) z0[i] = w; if (w > z1[i]) z1[i] = w; if (sZ && (k + 0.5) * dx >= lx && (k + 0.5) * dx < hx) for (let q = 0; q < 3; q++) deep[3 + q][Math.max(0, Math.min(fz, Math.ceil(w / dz - AT[q]))) + WZ * i] += sZ; }
+    for (let k = q0; k <= q1; k++) {
+      const p = (k + 0.5) * dx, w = hx - lx > 1e-6 ? f0 + (f1 - f0) * (p - e0) / (e1 - e0) : lz, i = l * fx + k;
+      if (w < z0[i]) z0[i] = w; if (w > z1[i]) z1[i] = w;
+      if (sZ && p >= lx && p < hx) { const o = WZ * i, g = w / dz; ZA[_within(Math.ceil(g - 0.06), fz) + o] += sZ; ZM[_within(Math.ceil(g - 0.5), fz) + o] += sZ; ZB[_within(Math.ceil(g - 0.94), fz) + o] += sZ; }
     }
-    _roofOver(cover, P, fx * 4, fz * 4, dx, dz);
+    work += 2 + Math.max(0, k1 - k0) + Math.max(0, q1 - q0);
   }
-  if (deepToo) for (let q = 0; q < 6; q++) _sumRows(deep[q], q < 3 ? WX : WZ, (q < 3 ? fz : fx) * fy);
-  // (the open air, cell by cell; and of the roof over each column of cells the lowest there is, and what is over its middle)
-  const [XA, XM, XB, ZA, ZM, ZB] = deep, AIR = scratch(15, Uint8Array, L * fy, 0), low = scratch(16, Float32Array, L, 0), mid = scratch(17, Float32Array, L, 0), row = fx * 4;
-  if (deepToo) for (let l = 0, i = 0; l < fy; l++) for (let gz = 0; gz < fz; gz++) for (let gx = 0; gx < fx; gx++, i++) if (XM[gx + WX * (l * fz + gz)] === 0 && ZM[gz + WZ * (l * fx + gx)] === 0) AIR[i] = 1;
-  for (let gz = 0, i = 0; gz < fz; gz++) for (let gx = 0; gx < fx; gx++, i++) {
+  return work;
+}
+/** A unit of J's triangles, from where it had got to: what of each is wall, and what is roof. */
+function _shellOf(J) {
+  const { x, z, c, s, fx, fy, fz, dx, dy, dz } = J, { V, ix, n } = J.tris[J.m], hw = J.W / 2, hd = J.D / 2, P = _tri;
+  let t = J.t, left = _UNIT;
+  for (; t + 2 < n && left > 0; t += 3) {
+    const a = (ix ? ix[t] : t) * 3, b = (ix ? ix[t + 1] : t + 1) * 3, d = (ix ? ix[t + 2] : t + 2) * 3;
+    const arx = V[a] - x, arz = V[a + 2] - z, ay = V[a + 1], brx = V[b] - x, brz = V[b + 2] - z, by = V[b + 1], crx = V[d] - x, crz = V[d + 2] - z, cy = V[d + 1];
+    const ax = c * arx - s * arz + hw, az = s * arx + c * arz + hd, bx = c * brx - s * brz + hw, bz = s * brx + c * brz + hd, cx = c * crx - s * crz + hw, cz = s * crx + c * crz + hd;
+    P[0] = ax; P[1] = ay; P[2] = az; P[3] = bx; P[4] = by; P[5] = bz; P[6] = cx; P[7] = cy; P[8] = cz;
+    left--;
+    const l0 = Math.max(0, Math.ceil(Math.min(ay, by, cy) / dy - 0.5)), l1 = Math.min(fy - 1, Math.floor(Math.max(ay, by, cy) / dy - 0.5));
+    if (l0 <= l1) left -= _wallOf(J, P, l0, l1) * 0.1;
+    // (a wall, seen from above, covers nothing; and most of the small ones lie between the points)
+    const det = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz);
+    if (Math.abs(det) < 1e-6) continue;
+    const i0 = Math.max(0, _from(Math.min(ax, bx, cx) / dx - 1e-4)), i1 = Math.min(fx * 4, _from(Math.max(ax, bx, cx) / dx + 1e-4));
+    if (i0 >= i1) continue;
+    const j0 = Math.max(0, _from(Math.min(az, bz, cz) / dz - 1e-4)), j1 = Math.min(fz * 4, _from(Math.max(az, bz, cz) / dz + 1e-4));
+    if (j0 >= j1) continue;
+    P[9] = det;
+    _roofOver(J, P, i0, i1, j0, j1);
+    left -= (i1 - i0) * (j1 - j0) * 0.02;
+  }
+  if (t + 2 < n) J.t = t; else { J.m++; J.t = 0; }
+}
+/** Where the wall along one side of a level (n lines of A from i0 on, far: the far side) ends each line, into O: half way to the next line's, so that a round wall is not cut into. */
+function _ends(A, O, n, i0, far) {
+  const out = far ? -1e9 : 1e9;
+  for (let k = 0, i = i0; k < n; k++, i++) {
+    const a = A[i];
+    let w = a;
+    if (a !== out) {
+      if (k > 0) { const b = A[i - 1]; if (b !== out) w = far ? Math.min(w, (a + b) / 2) : Math.max(w, (a + b) / 2); }
+      if (k < n - 1) { const b = A[i + 1]; if (b !== out) w = far ? Math.min(w, (a + b) / 2) : Math.max(w, (a + b) / 2); }
+    }
+    O[i] = w;
+  }
+}
+/** Fine level l, once all triangles are in: how many walls deep each cell of it is, so which are in the open air; and where its walls end. */
+function _levelOf(J, l) {
+  const { fx, fz, WX, WZ, XM, ZM, AIR } = J, rx = l * fz, rz = l * fx;
+  for (const A of [J.XA, XM, J.XB]) _sumRows(A, WX, rx, fz);
+  for (const A of [J.ZA, ZM, J.ZB]) _sumRows(A, WZ, rz, fx);
+  for (let gz = 0, i = l * J.L; gz < fz; gz++) for (let gx = 0, a = WX * (rx + gz), b = gz + WZ * rz; gx < fx; gx++, i++, a++, b += WZ) if (XM[a] === 0 && ZM[b] === 0) AIR[i] = 1;
+  _ends(J.x0, J.X0, fz, rx, false); _ends(J.x1, J.X1, fz, rx, true); _ends(J.z0, J.Z0, fx, rz, false); _ends(J.z1, J.Z1, fx, rz, true);
+}
+/** Of the roof over each column of fine cells in row gz of the plan the lowest there is, and what is over its middle. */
+function _roofRow(J, gz) {
+  const { fx, cover, low, mid } = J, row = fx * 4;
+  for (let gx = 0, i = gz * fx; gx < fx; gx++, i++) {
     let m = Infinity; const o = gx * 4 + row * gz * 4;
     for (let v = 0; v < 4; v++) for (let u = 0; u < 4; u++) { const y = cover[o + u + row * v]; if (y < m) m = y; }
     low[i] = m; mid[i] = Math.max(cover[o + 1 + row], cover[o + 2 + row * 2]);
   }
-  // (a line of fine cells ends where the wall does half way to the next line: a round wall is not cut into)
-  const end = (A, n, far, k0) => {
-    const O = scratch(k0, Float32Array, A.length, 0), out = far ? -1e9 : 1e9;
-    for (let l = 0; l < lv; l++) for (let k = 0; k < n; k++) {
-      const i = l * n + k, a = A[i];
-      let w = a;
-      if (a !== out) for (const j of [k > 0 ? i - 1 : i, k < n - 1 ? i + 1 : i]) { const b = A[j]; if (b !== out) w = far ? Math.min(w, (a + b) / 2) : Math.max(w, (a + b) / 2); }
-      O[i] = w;
-    }
-    return O;
-  };
-  const X0 = end(x0, fz, false, 11), X1 = end(x1, fz, true, 12), Z0 = end(z0, fx, false, 13), Z1 = end(z1, fx, true, 14);
-  const N = nx * ny * nz, clip = new Uint8Array(L * fy), rooms = new Uint8Array(N), inset = new Float32Array(N * 4).fill(0.32), had = new Uint8Array(N);
-  // first which cells have any, as if their rooms filled them; then where their outer walls stand; then exactly
-  let any = 0, kept = 0, aired = 0;
-  for (let pass = 0; pass < 2; pass++) for (let iy = 0; iy < ny; iy++) for (let iz = 0; iz < nz; iz++) for (let ix = 0; ix < nx; ix++) {
-    const i = ix + nx * (iz + nz * iy);
-    if (pass) {
-      if (!had[i]) continue;
-      const free = (a, b) => a < 0 || b < 0 || a >= nx || b >= nz || !had[a + nx * (b + nz * iy)];
-      for (let side = 0; side < 4; side++) {
-        if (!free(ix + (side === 0 ? -1 : side === 1 ? 1 : 0), iz + (side === 2 ? -1 : side === 3 ? 1 : 0))) continue;
-        // (the nearest the wall comes to that side of the cell at each height of it; of those the farthest in, for windows set
-        // back in bands, but for what is a setback and not a band)
-        let least = Infinity, most = 0;
-        for (let l = iy * K; l < iy * K + K; l++) { let w = Infinity; for (let k = 0; k < K; k++) w = Math.min(w, side === 0 ? x0[l * fz + iz * K + k] - ix * sx : side === 1 ? (ix + 1) * sx - x1[l * fz + iz * K + k] : side === 2 ? z0[l * fx + ix * K + k] - iz * sz : (iz + 1) * sz - z1[l * fx + ix * K + k]); if (w < 1e8) { least = Math.min(least, w); most = Math.max(most, w); } }
-        const w = least > 1e8 ? 0 : Math.max(0, most < least + 0.7 ? most : least);
-        inset[i * 4 + side] = Math.min((side < 2 ? sx : sz) * 0.8, w + 0.3);
-      }
-    }
-    // (its rooms' rectangle; a fine cell is in if what it has of that is within the walls)
-    const xa = ix * sx + (pass ? inset[i * 4] : 0), xb = (ix + 1) * sx - (pass ? inset[i * 4 + 1] : 0), za = iz * sz + (pass ? inset[i * 4 + 2] : 0), zb = (iz + 1) * sz - (pass ? inset[i * 4 + 3] : 0), gap = pass ? 0.14 : -0.2;
-    const free = pass ? 0 : 0.3;
-    let bits = 0;
-    for (let qy = 0; qy < K && (pass || !bits); qy++) {
-      const y = iy * K + qy, up = Math.min((y + 1) * dy + 0.01, ny * sy - 0.05);
-      for (let qz = 0; qz < K && (pass || !bits); qz++) for (let qx = 0; qx < K; qx++) {
-        const gx = ix * K + qx, gz = iz * K + qz, col = gx + fx * gz, lx = y * fz + gz, lz = y * fx + gx, at = col + L * y;
+}
+/** How far in from that side of its cell (0 -x, 1 +x, 2 -z, 3 +z) the outer wall of its rooms stands. */
+function _insetOf(J, ix, iy, iz, side) {
+  const { K, fx, fz, sx, sz, x0, x1, z0, z1 } = J;
+  // (the nearest the wall comes to that side of the cell at each height of it; of those the farthest in, for windows set
+  // back in bands, but for what is a setback and not a band)
+  let least = Infinity, most = 0;
+  for (let l = iy * K; l < iy * K + K; l++) { let w = Infinity; for (let k = 0; k < K; k++) w = Math.min(w, side === 0 ? x0[l * fz + iz * K + k] - ix * sx : side === 1 ? (ix + 1) * sx - x1[l * fz + iz * K + k] : side === 2 ? z0[l * fx + ix * K + k] - iz * sz : (iz + 1) * sz - z1[l * fx + ix * K + k]); if (w < 1e8) { least = Math.min(least, w); most = Math.max(most, w); } }
+  const w = least > 1e8 ? 0 : Math.max(0, most < least + 0.7 ? most : least);
+  return Math.min((side < 2 ? sx : sz) * 0.8, w + 0.3);
+}
+/** The quarters of a cell that have rooms (bits). pass 0: whether it has any, as if they filled it; 1: exactly, fine cell by fine cell. */
+function _cellOf(J, ix, iy, iz, pass) {
+  const { K, L, fx, fz, dx, dy, dz, sx, sz, WX, WZ, XA, XB, ZA, ZB, X0, X1, Z0, Z1, AIR, low, mid, cover, clip, inset } = J, i = ix + J.nx * (iz + J.nz * iy), row = fx * 4;
+  // (its rooms' rectangle; a fine cell is in if what it has of that is within the walls)
+  const xa = ix * sx + (pass ? inset[i * 4] : 0), xb = (ix + 1) * sx - (pass ? inset[i * 4 + 1] : 0), za = iz * sz + (pass ? inset[i * 4 + 2] : 0), zb = (iz + 1) * sz - (pass ? inset[i * 4 + 3] : 0), gap = pass ? 0.14 : -0.2;
+  const free = pass ? 0 : 0.3;
+  let bits = 0;
+  for (let qy = 0; qy < K; qy++) {
+    const y = iy * K + qy, up = Math.min((y + 1) * dy + 0.01, J.ny * J.sy - 0.05);
+    for (let qz = 0; qz < K; qz++) {
+      const gz = iz * K + qz, lx = y * fz + gz, az = Math.max(gz * dz + free * dz, za), bz = Math.min((gz + 1) * dz - free * dz, zb), xn = X0[lx] + gap, xf = X1[lx] - gap;
+      if (bz <= az) continue;
+      for (let qx = 0; qx < K; qx++) {
+        const gx = ix * K + qx, col = gx + fx * gz, lz = y * fx + gx, at = col + L * y;
         if (mid[col] < up) continue;
-        const ax = Math.max(gx * dx + free * dx, xa), bx = Math.min((gx + 1) * dx - free * dx, xb), az = Math.max(gz * dz + free * dz, za), bz = Math.min((gz + 1) * dz - free * dz, zb);
-        if (bx <= ax || bz <= az || ax < X0[lx] + gap || bx > X1[lx] - gap || az < Z0[lz] + gap || bz > Z1[lz] - gap) continue;
+        const ax = Math.max(gx * dx + free * dx, xa), bx = Math.min((gx + 1) * dx - free * dx, xb);
+        if (bx <= ax || ax < xn || bx > xf || az < Z0[lz] + gap || bz > Z1[lz] - gap) continue;
         // (in the open air; or in part: the gap next to it reaches in here)
-        if (AIR[at]) { if (pass) aired++; continue; }
-        if (deepToo) {
-          const ux = gx + WX * lx, uz = gz + WZ * lz;
-          if ((XA[ux] === 0 && gx > 0 && AIR[at - 1]) || (XB[ux] === 0 && gx < fx - 1 && AIR[at + 1]) || (ZA[uz] === 0 && gz > 0 && AIR[at - fx]) || (ZB[uz] === 0 && gz < fz - 1 && AIR[at + fx])) continue;
-        }
+        if (AIR[at]) { if (pass) J.aired++; continue; }
+        if ((gx > 0 && AIR[at - 1] && XA[gx + WX * lx] === 0) || (gx < fx - 1 && AIR[at + 1] && XB[gx + WX * lx] === 0) || (gz > 0 && AIR[at - fx] && ZA[gz + WZ * lz] === 0) || (gz < fz - 1 && AIR[at + fx] && ZB[gz + WZ * lz] === 0)) continue;
+        if (!pass) return 1;
         // (roof over all it has of the rooms' rectangle, not only over its middle: a slot in the wall, a light well, a wall at a slant)
-        if (pass && low[col] < up) {
+        if (low[col] < up) {
           let open = false;
           for (let v = 0; v < 4 && !open; v++) {
             const wz = (gz + SUB[v]) * dz;
@@ -353,14 +390,75 @@ export function roomSpace(o, deepToo = true) {
           if (open) continue;
         }
         bits |= 1 << ((qx * 2 + 1 > K ? 1 : 0) + (qz * 2 + 1 > K ? 2 : 0));
-        if (pass) { kept++; clip[at] = 255; } else break;
+        J.kept++; clip[at] = 255;
       }
     }
-    if (pass) { rooms[i] = bits; if (bits) any++; } else had[i] = bits ? 1 : 0;
   }
-  // (most of it said to be open air: a model whose faces face anyhow. That test is left out)
-  if (deepToo && aired > kept * 0.6) return roomSpace(o, false);
-  return any ? { clip, rooms, inset } : null;
+  return bits;
+}
+/** Row u of the cells: level by level, first which have any rooms, as if they filled them; then where their outer walls stand, and then exactly. */
+function _roomsOf(J, u) {
+  const { nx, nz, had, rooms, inset } = J, iy = (u / nz / 2) | 0, r = u - iy * nz * 2, iz = r % nz;
+  if (r < nz) { for (let ix = 0; ix < nx; ix++) had[ix + nx * iz] = _cellOf(J, ix, iy, iz, 0); return; }
+  for (let ix = 0; ix < nx; ix++) {
+    const c = ix + nx * iz, i = c + nx * nz * iy;
+    if (!had[c]) continue;
+    if (ix === 0 || !had[c - 1]) inset[i * 4] = _insetOf(J, ix, iy, iz, 0);
+    if (ix === nx - 1 || !had[c + 1]) inset[i * 4 + 1] = _insetOf(J, ix, iy, iz, 1);
+    if (iz === 0 || !had[c - nx]) inset[i * 4 + 2] = _insetOf(J, ix, iy, iz, 2);
+    if (iz === nz - 1 || !had[c + nx]) inset[i * 4 + 3] = _insetOf(J, ix, iy, iz, 3);
+    if ((rooms[i] = _cellOf(J, ix, iy, iz, 1))) J.any++;
+  }
+}
+/** Where in a building there may be rooms: under its roof and within its walls, on the fine grid (K to a cell each way).
+ *  tris: its triangles ([{ V, ix, n }], world), in the frame x, z, c, s (a lot's middle and turn). Returns null (nowhere), or
+ *  { clip: 255 / 0 for every fine cell, rooms: for every cell which of its quarters have any (bits: 1 -x -z, 2 +x -z, 4 -x +z,
+ *  8 +x +z), inset: how far in from each side of its cell (-x, +x, -z, +z) the outer wall of its rooms stands }.
+ *  So a round, stepped or tapering tower has floors up to its glass, and nothing of them comes through it. */
+export function roomSpace(o) { const q = roomSpaceSteps(o); q.step(Infinity); return q.result; }
+/** The same a piece at a time, for a building that may be hit soon: step(ms) works on it for about ms (one unit of it at least:
+ *  _UNIT) and returns whether it is done; `result` is then what roomSpace(o) returns, to the bit (undefined until then).
+ *  Any number may be under way at once, and roomSpace be called between their steps; one that is not wanted any more is just let go.
+ *  It reads nothing but o, as it goes: until it is done the caller must leave as they are the numbers in o, the list tris and
+ *  what is in its arrays. V is the caller's own, in world space, and no use once the building stands elsewhere; ix is the
+ *  model's own index: that geometry may be let go or off the graphics card, but its index not be written to. */
+export function roomSpaceSteps(o) {
+  let J = null;
+  const q = { result: undefined, step(ms) {
+    if (q.result !== undefined) return true;
+    const t0 = performance.now();
+    do {
+      if (!J) J = _roomJob(o);
+      else if (J.m < J.tris.length) _shellOf(J);
+      else if (J.l < J.fy) _levelOf(J, J.l++);
+      else if (J.r < J.fz) _roofRow(J, J.r++);
+      else if (J.y < J.ny * J.nz * 2) _roomsOf(J, J.y++);
+      // (most of it said to be open air: a model whose faces face anyhow. That test is left out, and only what hangs on it is done again)
+      else if (J.aired > J.kept * 0.6) { J.AIR.fill(0); J.clip.fill(0); J.rooms.fill(0); J.inset.fill(0.32); J.y = J.any = J.kept = J.aired = 0; } else {
+        q.result = J.any ? { clip: J.clip, rooms: J.rooms, inset: J.inset } : null;
+        if (_sets.length < 2) _sets.push(J.set);
+        J = o = null;
+        return true;
+      }
+    } while (performance.now() - t0 < ms);
+    return false;
+  } };
+  return q;
+}
+function _roomJob({ tris, x, z, c, s, W, D, nx, ny, nz, sx, sy, sz, K }) {
+  const set = _sets.pop() || [], fx = nx * K, fy = ny * K, fz = nz * K, L = fx * fz, WX = fx + 1, WZ = fz + 1, N = nx * ny * nz, F32 = (k, n, v) => scratch(set, k, Float32Array, n, v), deep = (k) => scratch(set, k, Int8Array, (L + (fx + fz) * 2) * fy, 0);
+  const at = (k, n, d) => { const a = scratch(set, k, Float64Array, n * 4, 0); for (let i = 0; i < n * 4; i++) a[i] = ((i >> 2) + SUB[i & 3]) * d; return a; };
+  return { set, tris, x, z, c, s, W, D, nx, ny, nz, sx, sy, sz, K, fx, fy, fz, L, WX, WZ, dx: sx / K, dy: sy / K, dz: sz / K,
+    // the walls: at the middle of every fine level, the first and last of them along each line of fine cells, both ways (and, X0.., where each line ends: _ends)
+    x0: F32(0, fy * fz, 1e9), x1: F32(1, fy * fz, -1e9), z0: F32(2, fy * fx, 1e9), z1: F32(3, fy * fx, -1e9), X0: F32(11, fy * fz, 0), X1: F32(12, fy * fz, 0), Z0: F32(13, fy * fx, 0), Z1: F32(14, fy * fx, 0),
+    // and how many walls deep each fine cell is along x and along z (walls that face one way less those that face the other,
+    // so shells that overlap do no harm), at its middle and near either side of it (0.06, 0.5, 0.94): 0 is the open air of a gap
+    // between two wings, roofed or not. (A model's faces may be anyhow: a place is outside, AIR, if both ways say so)
+    XA: deep(4), XM: deep(5), XB: deep(6), ZA: deep(7), ZM: deep(8), ZB: deep(9), AIR: scratch(set, 15, Uint8Array, L * fy, 0),
+    // the roof: the highest there is over sixteen points (at PX, PZ) of every fine cell of the plan; of those the lowest, and over its middle
+    cover: F32(10, L * 16, -1), PX: at(18, fx, sx / K), PZ: at(19, fz, sz / K), low: F32(16, L, 0), mid: F32(17, L, 0),
+    clip: new Uint8Array(L * fy), rooms: new Uint8Array(N), inset: new Float32Array(N * 4).fill(0.32), had: scratch(set, 20, Uint8Array, nx * nz, 0),
+    any: 0, kept: 0, aired: 0, m: 0, t: 0, l: 0, r: 0, y: 0 };   // (how far it is: mesh, corner, fine level, row of the plan, row of the cells)
 }
 /** What the rooms of a building are, from its recipe rc { S: { nx, ny, nz, N, type }, core, rooms, inset, clip (roomSpace; none of
  *  the last: all of every cell), K, W, D, sx, sy, sz, seq, color }: how many storeys a cell, where its stairs are. null: it has none. */

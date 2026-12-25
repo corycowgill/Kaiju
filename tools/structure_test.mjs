@@ -1,9 +1,11 @@
 // The structural solver (src/structure.js): what stands, what is crushed, what comes loose.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import * as THREE from 'three';
-import { planRooms, fillRooms, roomSpace } from '../src/buildingInteriors.js';
-import { createStructure, strike, settle, fail, boxesOf, massOf, integrity, standingLevels, groupsOf, splitChunk, freeChunk, crushOf, shownId, STRUCT_TUNE } from '../src/structure.js';
+import { planRooms, fillRooms, roomSpace, roomSpaceSteps } from '../src/buildingInteriors.js';
+import { createStructure, strike, settle, fail, boxesOf, massOf, integrity, standingLevels, groupsOf, splitChunk, freeChunk, crushOf, shownId, STRUCT_TUNE, insideOf } from '../src/structure.js';
 
 const tower = (o = {}) => createStructure({ nx: 6, ny: 20, nz: 6, sx: 3, sy: 3, sz: 3, type: 'frame', cellHp: 2, ...o });
 const kill = (S, cells) => { for (const i of cells) { if (S.id[i] === 1 && S.solid[i]) S.standing--; S.id[i] = 0; S.hp[i] = 0; } S.rev++; };
@@ -232,6 +234,7 @@ for (const simple of [true, false]) test(`pieces fall, land and lie still (${sim
   assert.ok(Number.isFinite(a.x + a.y + a.z + a.q[0] + a.q[3]));
   const ground = hits.find((h) => h.body === a && h.tag === 'ground');
   assert.ok(ground && ground.energy > 0 && ground.speed > Math.sqrt(2 * GRAVITY * 10), 'its landing is reported, with what it took out of it');
+  assert.ok(ground.pvy < -Math.sqrt(2 * GRAVITY * 10) && Math.abs(Math.hypot(ground.pvx, ground.pvy, ground.pvz) - ground.speed) < 1e-3, 'and how it was going: numbers of its own, for the blow may be dealt a frame later (city.js _stTake)');
   if (!simple) {
     assert.ok(hits.some((h) => h.body === b && h.tag && h.tag.b === 'wall'), 'the second lands on the wall under it');
     assert.ok(a.sleeping, 'and it sleeps');
@@ -301,6 +304,37 @@ test('rooms go where there is building: up to a round wall and under a stepped r
   assert.equal(roomSpace({ ...o, tris: [{ V: Float32Array.from(V.slice(0, 18)), ix: null, n: 6 }] }), null, 'a wall alone has no rooms');
 });
 
+test('rooms worked out a piece at a time are to the bit the rooms worked out at once, and those there were before', () => {
+  let sd = 7; const rnd = () => (sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0) / 4294967296;
+  // (blocks of walls and flat roofs in a grid's own frame, set down on a lot turned c, s. flip: the share of their faces that face the other way; back: a block all of whose faces do)
+  const model = (blocks, flip, { nx, ny, nz, sx, sy, sz, K, c, s }, kind) => {
+    let back = false;
+    const V = [], W = nx * sx, D = nz * sz, x = 141.7, z = -63.2, add = (u, y, v) => V.push(x + c * (u - W / 2) + s * (v - D / 2), y, z - s * (u - W / 2) + c * (v - D / 2));
+    const tri = (...p) => { if ((rnd() < flip) !== back) p.reverse(); for (const q of p) add(...q); };
+    for (const { at: [x0, z0, x1, z1], h, n = 4, y0 = 0, in: inner = false } of blocks) {
+      back = inner;
+      const P = Array.from({ length: n }, (_, k) => { const a = (k + 0.5) / n * Math.PI * 2, r = n === 4 ? Math.SQRT1_2 : 0.5; return [(x0 + x1) / 2 + (x1 - x0) * r * Math.cos(a), (z0 + z1) / 2 + (z1 - z0) * r * Math.sin(a)]; });
+      for (let k = 0; k < n; k++) { const p = P[k], q = P[(k + 1) % n]; tri([p[0], y0, p[1]], [q[0], y0, q[1]], [q[0], h, q[1]]); tri([p[0], y0, p[1]], [q[0], h, q[1]], [p[0], h, p[1]]); tri([(x0 + x1) / 2, h, (z0 + z1) / 2], [p[0], h, p[1]], [q[0], h, q[1]]); }
+    }
+    const m = V.length / 3, ix = kind ? kind.from({ length: m }, (_, i) => i) : null, half = Math.floor(m / 6) * 3, cut = (a, b) => ({ V: Float32Array.from(V), ix: ix ? ix.slice(a, b) : Uint32Array.from({ length: b - a }, (_, i) => a + i), n: b - a });
+    return { tris: kind === Uint16Array ? [cut(0, half), cut(half, m)] : [{ V: Float32Array.from(V), ix, n: m }], x, z, c, s, W, D, nx, ny, nz, sx, sy, sz, K };
+  };
+  const G = { nx: 6, ny: 8, nz: 5, sx: 3, sy: 3, sz: 2.8, K: 4, c: 0.8, s: 0.6 }, stepped = [{ at: [0.3, 0.3, 17.6, 13.6], h: 9 }, { at: [2, 2, 11, 11], h: 24, n: 24 }], wings = [{ at: [0, 0, 5, 14], h: 21 }, { at: [8, 0, 18, 6], h: 15 }, { at: [8, 8.5, 18, 14], h: 12 }, { at: [4, 5, 9, 7], h: 13, y0: 10 }];
+  const hall = [{ at: [0.1, 0.1, 17.9, 13.9], h: 20 }, ...[0, 1, 2, 3, 4, 5].map((k) => ({ at: [k * 3 + 0.4, 0.3, k * 3 + 2.6, 13.7], h: 19.9, in: true }))];
+  const all = [
+    [model(stepped, 0, G, Uint16Array), 'ec1269d742ab'], [model(wings, 0, { ...G, c: 1, s: 0, K: 6 }, Uint32Array), 'b4c7d2f768fe'],
+    // (faces that face anyhow; and a hall most of which is lined with walls that face inward: by those it is open air, and that test is left out)
+    [model([...wings, ...stepped, ...stepped], 0.5, { ...G, c: -0.28, s: 0.96, K: 3 }, Uint16Array), '8749f53c766a'], [model(hall, 0, { ...G, K: 5 }, null), '179750d012bb'], [model([{ at: [1, 1, 2, 2], h: 1, y0: 0.9 }], 0, { ...G, K: 1 }, null), 'null'],
+  ].map(([o, was]) => ({ o, was, at1: roomSpace(o) }));
+  const sum = (r) => { if (!r) return 'null'; const h = createHash('sha1'); for (const k of ['clip', 'rooms', 'inset']) h.update(new Uint8Array(r[k].buffer, r[k].byteOffset, r[k].byteLength)); return h.digest('hex').slice(0, 12); };
+  assert.deepEqual(all.map((q) => sum(q.at1)), all.map((q) => q.was), 'as v1.30.30 had them');
+  for (const ms of [0, 0.05, 2]) for (const q of all) { const j = roomSpaceSteps(q.o); let n = 0; do { assert.equal(j.result, undefined, 'no result before it is done'); n++; } while (!j.step(ms)); assert.deepEqual(j.result, q.at1); assert.ok(j.step(ms)); if (!ms && q.at1) assert.ok(n > 40, `${n} steps`); }
+  // (all under way at once, by turns, and others asked for whole in between)
+  const jobs = all.map((q) => roomSpaceSteps(q.o));
+  for (let k = 0, left = jobs.length; left; k++) { left = jobs.filter((j) => !j.step(0)).length; if (k % 20 === 5) { const q = all[k % all.length]; assert.deepEqual(roomSpace(q.o), q.at1); } }
+  jobs.forEach((j, k) => assert.deepEqual(j.result, all[k].at1));
+});
+
 test('a piece hangs from a point, swings about it, and falls when it is let go; two pinned together stay together', async () => {
   assert.ok(await loadChunkPhysics());
   const W = createChunkWorld();
@@ -325,4 +359,42 @@ test('a piece hangs from a point, swings about it, and falls when it is let go; 
   const Sw = createChunkWorld({ simple: true }), d = Sw.addBody({ x: 0, y: 5, z: 0, boxes: [[0, 0, 0, 1, 1, 1]] });
   Sw.hang(d, 0, 8, 0, 1); Sw.link(d, d, 0, 0, 0, 1); Sw.release(d);
   assert.equal(Sw.held(d), false);
+});
+
+test('is a point within an outline: the same answer from a big outline sorted into strips as from asking every segment', () => {
+  const slow = (segs, px, pz) => {
+    let l = false, r = false, u = false, d = false;
+    for (let i = 0; i < segs.length; i += 4) {
+      const [ax, az, bx, bz] = segs.slice(i, i + 4);
+      if ((az > pz) !== (bz > pz)) { if (ax + (pz - az) / (bz - az) * (bx - ax) > px) r = true; else l = true; }
+      if ((ax > px) !== (bx > px)) { if (az + (px - ax) / (bx - ax) * (bz - az) > pz) d = true; else u = true; }
+    }
+    return l && r && u && d;
+  };
+  let a = 7; const rnd = () => { a = (Math.imul(a, 1664525) + 1013904223) >>> 0; return a / 4294967296; };
+  let inside = 0;
+  for (const n of [0, 1, 30, 149, 151, 400, 2500]) for (let k = 0; k < 6; k++) {
+    // (walls of a ring and of boxes, whole numbers among them so that points fall on their ends; some of no length)
+    const segs = [];
+    for (let i = 0; i < n; i++) { const t = i / n * 6.283, u = (i + 1) / n * 6.283, R = 20 + 6 * Math.sin(t * 5); if (i % 7 === 3) { const x = Math.round(rnd() * 40 - 20), z = Math.round(rnd() * 40 - 20); segs.push(x, z, x + (i % 2) * 3, z + (k % 2) * 4); } else segs.push(R * Math.cos(t), R * Math.sin(t), R * Math.cos(u), R * Math.sin(u)); }
+    const q = insideOf(segs);
+    for (let i = 0; i < 400; i++) { const x = i % 3 ? rnd() * 60 - 30 : Math.round(rnd() * 60 - 30), z = i % 4 ? rnd() * 60 - 30 : Math.round(rnd() * 60 - 30), w = slow(segs, x, z); if (w) inside++; assert.equal(q(x, z), w, `${n} segments, at ${x}, ${z}`); }
+  }
+  assert.ok(inside > 1000);
+});
+
+// ---- tools/perf_bench.mjs: what it measures is what is played
+test('the speed test runs the engine the page asks for, and knows things by flags the game still sets', () => {
+  const read = (f) => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'), bench = read('tools/perf_bench.mjs');
+  // (it answers the page's unpkg address with the copy in node_modules, whatever version either is)
+  const asked = read('index.html').match(/unpkg\.com\/@dimforge\/rapier3d-compat@([\d.]+)\//)[1];
+  assert.equal(JSON.parse(read('node_modules/@dimforge/rapier3d-compat/package.json')).version, asked);
+  const src = ['src', 'src/levels'].flatMap((d) => fs.readdirSync(new URL('../' + d, import.meta.url)).filter((f) => f.endsWith('.js')).map((f) => read(d + '/' + f))).join('\n');
+  const flags = [...bench.match(/const FLAGS = \{([\s\S]*?)\};/)[1].matchAll(/(\w+): '/g)].map((m) => m[1]);
+  assert.ok(flags.length > 10);
+  for (const k of [...flags, 'stShared', 'structId', 'structInner']) assert.match(src, new RegExp(`userData\\.${k} = (?!false)`), `userData.${k} is set nowhere in src`);
+  // (and the lines of city.js it rewrites, to keep runs alike, are there)
+  const city = read('src/city.js'), edits = [...bench.match(/const edits = \[([\s\S]*?)\n {6}\];/)[1].matchAll(/^ +\['([^']+)'/gm)].map((m) => m[1]);
+  assert.equal(edits.length, 5);
+  for (const e of edits) assert.ok(city.includes(e), `city.js no longer has "${e}"`);
 });

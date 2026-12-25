@@ -69,3 +69,21 @@ test('near the camera the models, further off boxes, and nothing past that', () 
   const { out, hooks } = city(), g = out.groups[0], cam = new THREE.Object3D(), look = (d) => { cam.position.set(g.c.x, g.c.y + g.r + d, g.c.z); cam.updateMatrixWorld(); for (const h of hooks) h(cam); return [g.near.visible, g.far.visible]; };
   assert.deepEqual(look(10), [true, false]); assert.deepEqual(look(200), [false, true]); assert.deepEqual(look(900), [false, false]); assert.deepEqual(look(10), [true, false]);
 });
+
+test('a falling building sends one range a mesh, out of sight too, and does not take back a mark on all of it', () => {
+  const { jobs } = city(), all = jobs.map((j) => j.b._glbSlots[0].im), kit = all[0], m = new THREE.Matrix4(), ims = [...new Set(kit.items.map((it) => it.im))];
+  const drop = (k, y) => { k.setMatrixAt(0, m.makeTranslation(0, y, 0)); k.instanceMatrix.needsUpdate = true; };
+  // (three: sent, the ranges cleared, and the attribute told)
+  const sent = (im) => { const a = im.instanceMatrix, r = a.updateRanges.map((x) => [x.start / 16, (x.start + x.count) / 16]); a.clearUpdateRanges(); a.onUploadCallback(); return r; };
+  drop(kit, -1); for (const im of ims) sent(im);
+  for (let i = 0; i < 50; i++) for (const k of all) drop(k, -i * 0.1);
+  for (const im of ims) {
+    const at = all.flatMap((k) => k.items).filter((it) => it.im === im).map((it) => it.idx);
+    assert.deepEqual(sent(im), [[Math.min(...at), Math.max(...at) + 1]], im.name);
+  }
+  drop(kit, -6);
+  for (const im of ims) { const at = kit.items.filter((it) => it.im === im).map((it) => it.idx); assert.deepEqual(sent(im), [[Math.min(...at), Math.max(...at) + 1]], 'then only its own'); }
+  // the replay puts a mesh back whole (kaijuCam/tape.js): what falls after that must not cut it down to a range
+  drop(kit, -7); const a = ims[0].instanceMatrix; a.clearUpdateRanges(); a.needsUpdate = true; drop(kit, -8);
+  assert.equal(a.updateRanges.length, 0, 'no range: three sends all of it');
+});

@@ -224,3 +224,139 @@ test('the tape lets go of what only its lost seconds used, and still winds back 
   }
   tape.clear();
 });
+
+// ---- A sample is read in one frame, and its arrays are compared and its tick written in the next (tape.js: sample, finish)
+class Card extends THREE.Mesh { constructor(n) { super(new THREE.PlaneGeometry(), new THREE.MeshBasicMaterial()); this.fx = { n, opacity: 1, d: new Float32Array(n * 8) }; this.userData.poolKey = 'card'; } }
+Card.prototype.isFxMesh = true;
+/** A small city under attack, moved by its own dice: the same run for every recorder that tapes it. Whatever a frame changes it changes
+ *  before the recorder's turn (step) and after it (late), so there is always something between the two halves of a sample */
+function fight(seed, tell = true) {
+  let sd = seed; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, ri = (n) => Math.floor(rnd() * n), M = new THREE.Matrix4(), NONE = new THREE.Matrix4().makeScale(0, 0, 0);
+  const scene = new THREE.Scene(), kaiju = new THREE.Group(), arm = new THREE.Bone(), box = new THREE.BoxGeometry(); kaiju.add(arm); scene.add(kaiju); scene.matrixAutoUpdate = false;
+  const lamp = new THREE.PointLight(0xffaa66, 0); scene.add(lamp);
+  const props = Array.from({ length: 24 }, (_, i) => { const p = new THREE.Mesh(box, new THREE.MeshBasicMaterial()); p.position.set(i, 0, 5); p.updateMatrix(); p.matrixAutoUpdate = i % 2 === 0; scene.add(p); return p; });
+  const cars = Array.from({ length: 6 }, (_, i) => { const c = new THREE.Group(); c.add(new THREE.Mesh(box, props[0].material)); c.position.x = i * 9; if (!tell) c.userData.kcMinor = true; scene.add(c); return c; });
+  const crates = Array.from({ length: 5 }, (_, i) => { const c = new THREE.Mesh(box, props[0].material); c.position.y = i; scene.add(c); return c; }); // (there from the start, and moved only while they are away)
+  // the buildings: one place each in an instanced mesh; one that fell is taken out of it and its wreck, a pooled mesh, stands there instead
+  const im = new THREE.InstancedMesh(box, new THREE.MeshStandardMaterial(), 40); im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(120).fill(1), 3); scene.add(im);
+  const at = (i, y = 0) => M.makeRotationY(i).setPosition(i * 10, y, 0); for (let i = 0; i < 40; i++) im.setMatrixAt(i, at(i));
+  const wreckOf = new Array(40).fill(null), pool = [], cards = [], fx = [], set = { at: new Float32Array(400), n: 0, on: false, G: null }, crowd = { at: new Float32Array(90) };
+  const maps = Array.from({ length: 5 }, () => new THREE.Texture()); let tag = 0;
+  const wreck = () => {
+    const mat = new THREE.MeshStandardMaterial({ map: maps[0] }), g = new THREE.BufferGeometry(); mat.userData.stDepth = true; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(90), 3)); g.setIndex(new THREE.BufferAttribute(new (rnd() < 0.5 ? Uint16Array : Uint32Array)(64), 1));
+    const w = new THREE.InstancedMesh(g, mat, 1); w.matrixAutoUpdate = false; w.userData.carve = { uCarveMask: { value: new THREE.DataTexture(new Uint8Array(256), 8, 8) }, uCarveGlow: { value: 1 }, uCarveMin: { value: [new THREE.Vector3(), new THREE.Vector3()] } }; return w;
+  };
+  const fall = (i) => { // (the pool hands out the one that came back last: out of the scene and into it again as another building within a frame)
+    const w = pool.pop() || wreck(), U = w.userData.carve; wreckOf[i] = w; tag++;
+    w.material.map = maps[ri(5)]; w.material.color.setRGB(rnd(), rnd(), rnd()); w.castShadow = rnd() < 0.5; w.geometry.index.array.fill(tag, ri(20), 30 + ri(30)); w.geometry.index.needsUpdate = true; U.uCarveGlow.value = tag; U.uCarveMin.value[1].set(tag, 1, 2);
+    U.uCarveMask.value.image.data.fill(tag % 250, ri(99), 99 + ri(200)); U.uCarveMask.value.needsUpdate = true; w.matrix.copy(at(i)); w.matrixWorld.copy(w.matrix);
+    im.setMatrixAt(i, NONE); im.instanceMatrix.needsUpdate = true; scene.add(w);
+  };
+  const rise = (i) => { const w = wreckOf[i]; wreckOf[i] = null; scene.remove(w); pool.push(w); im.setMatrixAt(i, at(i)); im.instanceMatrix.needsUpdate = true; };
+  const churn = (p) => {
+    if (rnd() < p) { const i = ri(40); if (wreckOf[i]) { rise(i); if (rnd() < 0.7) { const j = wreckOf.indexOf(null, ri(20)); if (j >= 0) fall(j); } } else fall(i); }
+    if (rnd() < p) { const g = new THREE.Group(); g.position.set(rnd() * 50, 3, 0); for (let i = 0; i <= ri(3); i++) { const c = cards.pop() || new Card(3); c.fx.opacity = 1; g.add(c); } (rnd() < 0.8 ? scene : cars[ri(6)]).add(g); fx.push(g); }
+    if (fx.length > 4 && rnd() < p * 1.5) { const g = fx.shift(); g.removeFromParent(); for (const c of [...g.children]) { g.remove(c); cards.push(c); } }
+    for (const g of fx) for (const c of g.children) { c.fx.opacity *= 0.97; for (let k = 0; k < 24; k++) c.fx.d[k] += k * 0.01 + 0.1; }
+    if (rnd() < p) { const c = cars[ri(6)]; if (c.parent) scene.remove(c); else scene.add(c); }
+    if (rnd() < p * 0.4) { const c = crates[ri(5)]; if (c.parent) scene.remove(c); if (rnd() < 0.7) { c.position.x = rnd(); scene.add(c); } }
+  };
+  return { scene, kaiju, im, wreckOf,
+    extra(tape) { // (as the game does before a sample that is due: extraArrays)
+      if (tell) for (const c of cars) tape.minor(c);
+      if (set.on) { set.on = false; if (!set.G) set.G = tape.group([() => set.at], 1, (o) => { o[0] = set.n; }, (v) => { set.n = v[0]; }, [0]); tape.touch(set.G); }
+      tape.array(crowd, () => crowd.at);
+    },
+    step(t) {
+      kaiju.position.set(Math.sin(t) * 40, 0, t); kaiju.rotation.y = t; arm.rotation.x = Math.sin(t * 7); lamp.intensity = rnd() < 0.1 ? 3 : lamp.intensity * 0.8;
+      for (const c of cars) c.position.x += 0.3; if (rnd() < 0.2) { const p = props[ri(24)]; p.position.y += rnd(); p.visible = rnd() < 0.8; p.updateMatrix(); }
+      churn(0.4); for (let i = 0; i < 40; i++) if (wreckOf[i] && i % 3 === 0) { wreckOf[i].matrix.copy(at(i, -t)); wreckOf[i].matrixWorld.copy(wreckOf[i].matrix); }
+      const k = ri(40); if (!wreckOf[k]) { im.setMatrixAt(k, at(k, rnd())); im.instanceMatrix.needsUpdate = true; } im.instanceColor.array[ri(120)] = rnd(); im.instanceColor.needsUpdate = true;
+      if (rnd() < 0.3) { set.at[set.n * 4 % 400] = t; set.n++; set.on = true; } crowd.at[ri(90)] = t;
+    },
+    late() { churn(0.4); },
+    /** each building stands or its wreck does: never both, never neither */
+    whole() { const e = im.instanceMatrix.array, down = new Set(scene.children.filter((o) => o.isInstancedMesh && o !== im).map((o) => Math.round(o.matrix.elements[12] / 10))); for (let i = 0; i < 40; i++) if ((e[i * 16 + 5] !== 0) === down.has(i)) return i; return -1; },
+    /** what no sample may miss or be late with: the buildings, the wrecks and their looks, the crates */
+    truth() {
+      const out = [...im.instanceMatrix.array]; for (const c of crates) out.push(c.parent ? Math.fround(c.position.x) : -1); // (a tape keeps floats)
+      for (const w of scene.children.filter((o) => o.userData.carve).sort((a, b) => a.matrix.elements[12] - b.matrix.elements[12])) { const m = w.material, U = w.userData.carve; out.push(...Float32Array.from(w.matrix.elements, (x) => +x.toFixed(3)), maps.indexOf(m.map), ...Float32Array.of(m.color.r, m.color.g, m.color.b), w.castShadow, U.uCarveGlow.value, U.uCarveMin.value[1].x, ...w.geometry.index.array, ...U.uCarveMask.value.image.data); }
+      return out;
+    },
+    state() {
+      const out = [], F = (a) => { for (let i = 0; i < a.length; i++) out.push(a[i]); }, name = (o) => (o ? (o.userData.nr ??= ++names) : 0);
+      scene.traverse((o) => {
+        out.push(name(o), name(o.parent), o.visible ? 1 : 0); if (o.matrixAutoUpdate) { F(o.position.toArray()); F(o.quaternion.toArray()); F(o.scale.toArray()); } else F(o.matrix.elements);
+        if (o.isLight) out.push(o.intensity); if (o.fx) { out.push(o.fx.opacity); F(o.fx.d); } if (o.isInstancedMesh) { out.push(o.count); F(o.instanceMatrix.array); if (o.instanceColor) F(o.instanceColor.array); }
+        const U = o.userData.carve; if (U) { const m = o.material; out.push(name(m.map), m.color.r, m.color.g, m.color.b, o.castShadow ? 1 : 0, U.uCarveGlow.value, U.uCarveMin.value[1].x); F(o.geometry.index.array); F(U.uCarveMask.value.image.data); }
+      });
+      F(set.at); out.push(set.n); F(crowd.at); return out;
+    } };
+}
+let names = 0;
+/** Tape a fight and play it back: what it shows at every sample, going back and going forward, and between two; and what each sample saw */
+function filmed(seed, { frames = 200, fps = 60, tell = true, every = 1, tape = null, ...opts } = {}) {
+  names = 0; const W = fight(seed, tell), T = tape || createTape({ rate: 20, ...opts }), at = [], saw = [];
+  T.start(W.scene, 0);
+  for (let f = 1; f <= frames; f++) { const t = f / fps; W.step(t); if (T.wants(t)) W.extra(T); if (T.sample(t)) { saw.push(at.length % every ? null : W.truth()); at.push(t); } W.late(); }
+  T.stop();
+  const shown = [], from = at.findIndex((t) => t >= T.t0);
+  for (let k = at.length - 1 - (at.length - 1) % every; k >= from; k -= every) { T.view(at[k] + 1e-6); assert.deepEqual(W.truth(), saw[k], `seed ${seed}, sample ${k}: what stood there in the frame it was taken`); assert.equal(W.whole(), -1, `seed ${seed}, sample ${k}: a building and its wreck, or neither`); shown.push(W.state()); }
+  for (let k = from; k < at.length; k += every) { T.view(at[k] + 1e-6); shown.push(W.state()); T.view(at[k] + 0.4 / fps); shown.push(W.state()); }
+  T.toEnd(); shown.push(W.state());
+  const out = { shown, t0: T.t0, t1: T.t1, bytes: T.bytes, kept: T.held().kept, samples: at.length }; T.clear(); return out;
+}
+const sameFilm = (a, b, what) => { assert.equal(a.shown.length, b.shown.length, what); for (let i = 0; i < a.shown.length; i++) assert.deepEqual(a.shown[i], b.shown[i], `${what}: view ${i} of ${a.shown.length}`); assert.deepEqual([a.t0, a.t1, a.samples], [b.t0, b.t1, b.samples], what); };
+
+test('kaiju cam tape: a sample written out in the next frame is the one taken all at once, wherever the run stops', () => {
+  // (three frames to a sample: stopped right after one was read, a frame later and two; and with a sample due in every frame)
+  for (const [seed, frames, fps] of [[3, 199, 60], [3, 200, 60], [3, 201, 60], [8, 160, 60], [21, 70, 15]]) {
+    const a = filmed(seed, { frames, fps, whole: true }), b = filmed(seed, { frames, fps });
+    sameFilm(a, b, `seed ${seed}, ${frames} frames`); assert.equal(a.bytes, b.bytes);
+  }
+});
+
+test('kaiju cam tape: the oldest seconds go, and what only they used, between the two halves of a sample', () => {
+  for (const seed of [5, 12]) {
+    const o = { frames: 2400, fps: 20, rate: 10, budget: 200000, every: 9 }, a = filmed(seed, { ...o, whole: true }), b = filmed(seed, o), all = filmed(seed, { ...o, budget: 1e9, every: 400 });
+    assert.ok(b.t0 > 60 && b.kept < all.kept * 0.8, `from ${b.t0.toFixed(0)} s, ${b.kept} things kept of ${all.kept}`);
+    sameFilm(a, b, `seed ${seed}`);
+  }
+});
+
+test('kaiju cam tape: what leaves the scene while the oldest seconds are thrown out is not thrown out with them', () => {
+  // (each lay still so long that nothing on the tape names it any more, and one goes in every frame, the frames of the clearing too)
+  const scene = new THREE.Scene(), mover = new THREE.Group(), tape = createTape({ rate: 10, budget: 1000 }), left = [], there = []; scene.add(mover); tape.start(scene, 0);
+  for (let i = 0; i < 700; i++) { const m = new THREE.Mesh(); m.position.x = i; scene.add(m); left.push(m); }
+  for (let f = 1; f <= 1500; f++) { mover.position.x = f; if (tape.sample(f / 20)) there.push([f / 20, scene.children.length]); if (f > 860) scene.remove(left.pop()); }
+  tape.stop(); assert.ok(tape.t0 > 50);
+  for (const [t, n] of there.reverse()) if (t >= tape.t0) { tape.view(t + 1e-6); assert.equal(scene.children.length, n, `at ${t} s`); }
+  tape.clear();
+});
+
+test('kaiju cam tape: given up or started again between the two halves of a sample, nothing of the old run is left', () => {
+  const add = THREE.Object3D.prototype.add, fresh = filmed(4, { frames: 90 }), tape = createTape({ rate: 20 }), W = fight(9); let f = 0;
+  const half = () => { tape.start(W.scene, 0); for (f = 1; ; f++) { W.step(f / 60); if (tape.sample(f / 60) && f > 30) break; W.late(); } W.late(); };
+  half(); tape.clear(); assert.deepEqual([tape.recording, tape.ticks, tape.bytes, tape.nodes], [false, 0, 0, 0]); assert.equal(THREE.Object3D.prototype.add, add); assert.equal(tape.sample(9), false);
+  half(); sameFilm(fresh, filmed(4, { frames: 90, tape }), 'started again'); // (start() with the old run's sample half done)
+});
+
+test('kaiju cam tape: the game is asked for its numbers only in the frame of a sample', () => {
+  const W = world(), tape = createTape({ rate: 20 }), set = { at: new Float32Array(600) }; let asked = 0, n = 0; tape.start(W.scene, 0); tape.array(set, () => { asked++; return set.at; }, () => {}, true);
+  for (let f = 1; f <= 60; f++) { W.kaiju.position.x = f; set.at.fill(f); const had = asked, took = tape.sample(f / 60); assert.equal(asked > had, took, `frame ${f}`); n += took; }
+  assert.ok(n >= 19 && n <= 21, `${n} samples`); tape.stop(); tape.view(0.5 + 1e-6); assert.equal(set.at[300], W.kaiju.position.x, 'an array and a node of one sample are of one frame');
+});
+
+test('kaiju cam tape: the traffic may be named by the game instead of marked', () => { sameFilm(filmed(6, { frames: 150, tell: false }), filmed(6, { frames: 150 }), 'told'); });
+
+test('kaiju cam tape: arrays of every kind come back as they were, longer, shorter, with holes in them', () => {
+  const kinds = [Float32Array, Uint8Array, Uint16Array, Uint32Array, Int8Array, Int16Array, Uint8ClampedArray]; let sd = 5; const ri = (n) => Math.floor(((sd = (sd * 16807) % 2147483647) / 2147483647) * n);
+  const W = world(), tape = createTape({ rate: 20 }), hs = kinds.map((T) => ({ T, a: new T(new ArrayBuffer(6000), T.BYTES_PER_ELEMENT * ri(4), 700) })), saw = []; tape.start(W.scene, 0); for (const h of hs) tape.array(h, () => h.a, () => {}, true);
+  for (let f = 1; f <= 40; f++) {
+    for (const h of hs) { if (f % 9 === 0) { const b = new h.T(500 + ri(400)); b.set(h.a.subarray(0, b.length)); h.a = b; } for (let k = ri(5); k > 0; k--) h.a.fill([NaN, -0, 0, 7, 120][ri(5)], ri(700), ri(900)); h.a[h.a.length - 1] = f; }
+    tape.sample(f / 20); saw.push(hs.map((h) => h.a.slice()));
+    for (const h of hs) h.a[ri(h.a.length)] = 99; // (after its turn: the next sample's)
+  }
+  tape.stop();
+  for (const k of [39, 30, 17, 3, 12, 26, 38]) { tape.view((k + 1) / 20 + 1e-6); hs.forEach((h, i) => { const n = Math.min(h.a.length, saw[k][i].length); assert.deepEqual(Array.from(h.a.subarray(0, n), (x) => x + 0), Array.from(saw[k][i].subarray(0, n), (x) => x + 0), `${h.T.name} at ${k}`); }); }
+});

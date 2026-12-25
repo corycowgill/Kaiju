@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.30.30', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.30.31', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -9587,9 +9587,9 @@ const kcam = createKaijuCam({
   },
   worldTime: (t) => { if (t !== undefined) world.time = t; return world.time; },
   extraArrays: (tape) => {
-    // (the traffic and the crowd: taped every few samples, blended between: kcMinor)
-    for (const c of state.cars) { _kcMovers.see(_kcMovers.cars, c); if (c.root) c.root.userData.kcMinor = true; }
-    for (const c of state.civilians) { _kcMovers.see(_kcMovers.civs, c); if (c.root) c.root.userData.kcMinor = true; }
+    // (the traffic and the crowd: taped every few samples, blended between)
+    for (const c of state.cars) { _kcMovers.see(_kcMovers.cars, c); if (c.root) tape.minor(c.root); }
+    for (const c of state.civilians) { _kcMovers.see(_kcMovers.civs, c); if (c.root) tape.minor(c.root); }
     for (const d of world.debris) _kcMovers.debris.add(d);
     for (const e of world.enemies) _kcMovers.units.add(e);
     // the rubble pools are drawn from their sets (city.js cullRubble): tape the sets

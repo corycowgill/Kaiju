@@ -6,7 +6,7 @@
 
 A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio that lets the model cook, then eats whatever comes out of the oven.
 
-Current build: **v1.30.30** (`index.html` import map; `src/game.js` logs it on boot).
+Current build: **v1.30.31** (`index.html` import map; `src/game.js` logs it on boot).
 
 ---
 
@@ -384,7 +384,7 @@ building is whole, 2.7 times over.
   and one set askew between two cells has a structure all the way up.
 - **Rooms are made when they are about to be seen.** A tower has some eight hundred floors of rooms, and
   a bite out of it shows forty. A cell's rooms are made when a break comes within two cells of it
-  (`_stSoonRooms`): the nearest at once, the rest in 2 ms a frame, behind the dust; what a loose piece holds,
+  (`_stSoonRooms`): the nearest at once if the frame has time, the rest in 2 ms a frame (0.7 and up in a full one), behind the dust; what a loose piece holds,
   as it comes loose. What is laid open first has all its furniture; there is less to a floor the more of the building (45,000,
   80,000, 115,000 triangles) and of the city is open already (`ROOM_LODS`). The order they were made in, and how much there
   is to each, is part of the recipe, so Kaiju Cam lets them go and makes them again corner for corner.
@@ -442,9 +442,16 @@ building is whole, 2.7 times over.
   above them are furnished, so a stadium's field, a courtyard and a lattice stay empty.
 - **What it costs.** All the pieces of one building share one material a mesh (`_stMat`); which piece a mesh is and
   how it glows is an attribute of its triangle list (`aPiece`). With a material each, every light and fog value was
-  sent again for every piece. Draws go front to back in bands and by shader within a band (`_opaqueSort`). A blow
-  that takes in many buildings is dealt over a few frames, 9 ms of breaking in each (`_stBusy`, `_stDefer`), rooms
-  of falling pieces are made 3 ms at a time, and only the cells of the mask that changed are worked out again.
+  sent again for every piece. Draws go front to back in bands and by shader within a band (`_opaqueSort`). All the
+  breaking in a frame has one budget, 9 ms (`_stSpent`), whatever asks for it: what does not fit waits for the next
+  frame. That goes for blows (`_stDefer`), for what the pieces hit (`_stTake`), for the meshes of a new piece, which is a body at
+  once (`_stDress`: until they are there it is drawn as part of the wall, or, when a loose piece breaks up, by the old meshes on the
+  largest of its parts), for the mask and for rooms. A blow that waits only for the plan of what it hit, or for other
+  work of the frame, lands with the effect it would have had at once (`whole` in `_stDefer`); the far end of an attack that
+  takes in half a block is dealt more simply. What a building's
+  structure and rooms are depends on its model alone and is worked out in steps: ahead of any blow for the big ones near the
+  kaiju (`_stAhead`), or while the first blow waits (`_stPlanSteps`). Only the cells of the mask that changed are worked
+  out again.
   `node tools/perf_bench.mjs --real --hitch 8` plays the same fight on the machine's own graphics card and names
   what each of the longest frames was spent on.
 - **Sizes.** `src/scale.js` holds them all. The houses are drawn at 0.2 units a metre; what moves in the streets is drawn
@@ -1061,7 +1068,8 @@ node tools/browser_look.mjs --level nyc --power ult --shots 6   # look at it in 
 
 `tools/perf_bench.mjs` plays scripted runs in your installed Chrome on your own graphics card
 (not the software rasteriser `browser_look.mjs` uses) and reports frame rate, 1% lows,
-p50/p99/max frame times, the CPU/GPU split, draws, the JS behind the worst frames, and every
+p50/p99/max frame times, how many frames took over 33 and over 50 ms and what they took beyond
+33 ms in all, the CPU/GPU split, draws, the JS behind the worst frames, and every
 shader program the game had to build mid-play (each one is a freeze). It needs Google Chrome
 installed and `playwright-core` where Node can find it: on `NODE_PATH`, or in a folder named by
 `PW_DIR` (`npm i playwright-core` there).
@@ -1069,9 +1077,24 @@ installed and `playwright-core` where Node can find it: on `NODE_PATH`, or in a 
 ```bash
 node tools/perf_bench.mjs --level chicago --scenario spin,run,fight --frames 900 --repeat 3
 node tools/perf_bench.mjs --root ../other-checkout --level tokyo --scenario fight --hitch 8
+node tools/perf_bench.mjs --phone --cpu 4 --level chicago --scenario fight   # as a phone, script 4 times slower
+node tools/perf_bench.mjs --hz 144 --frames 2160 --level tokyo               # 15 s of play on a 144 Hz screen
+node tools/perf_bench.mjs --level tokyo --scenario fight --census --gpucheck # what is drawn, and what it costs
 ```
 
-Runs are deterministic (seeded RNG, a virtual 1/60 s clock), so frame *n* of two builds is the
+- **Physics.** Loose pieces fall by the real engine (Rapier, from `node_modules`), loaded before the run begins. The
+  header line and the JSON rows name it; `--simple` measures the game's fallback rule instead, and says so loudly.
+- **`--phone`** is an 844x390 touch screen with an Android browser's name, at the quality the game picks by itself (med);
+  the download question is answered for you. `--cpu <n>` slows the script n times. The graphics card is still yours, so GPU
+  times say nothing about a phone.
+- **`--hz <n>`** sets the length of a frame (default 60; 30, 144 ...). Blows and waves come at the same moments of play, but
+  `--frames` stays a number of frames. At 30 the game drops the smooth edges after a while,
+  as it does on a slow machine (its resolution too, with `--dpr` above 1 or on a phone).
+- **`gpu*`** has the card's waiting for the script in it. `--gpucheck` draws the last frame 30 times more, by itself, and
+  prints what that picture costs.
+- **`--census`** lists draws and triangles a frame by what they are of: loose pieces, their rooms, far city, cards ...
+
+Runs are deterministic (seeded RNG, a virtual clock of 1/60 s a frame), so frame *n* of two builds is the
 same moment of the same fight. That makes "faster, and nothing looks different" provable:
 
 ```bash
@@ -1081,9 +1104,10 @@ node tools/perf_diff.mjs .look/a .look/b --out .look/diff
 ```
 
 A change that alters nothing on screen comes out at 0.000% of pixels in `spin` and at most
-~0.06% in fights. Wrestling (`--mode title`) is not deterministic yet: its arena crowd draws
-random numbers on its own schedule. Read the header of `perf_bench.mjs` for the rest
-(`--passes`, `--profile`, `--vsync`, phone mode with `--query "&mobile=1"`).
+~0.06% in fights. The `run` number at the end of a result is a fingerprint of the draws, triangles and
+effects of every frame: with `--shots`, two runs of one build print the same. Wrestling
+(`--mode title`) is not deterministic yet: its arena crowd draws random numbers on its own schedule.
+Read the header of `perf_bench.mjs` for the rest (`--passes`, `--profile`, `--vsync`).
 
 ---
 

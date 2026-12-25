@@ -17,6 +17,7 @@
 // already reacts before the director says anything, and a cue plus the event
 // that caused it never play twice - the pack's per-sound cooldowns merge them).
 import { EV } from './events.js';
+import { soundRandom } from '../audio.js'; // (not the game's: a grunt must not change the fight)
 
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
@@ -551,8 +552,8 @@ export function createSfx(ctx, W) {
     const P = W.player;
     if (P && (P.state === 'grappling' || P.state === 'grappled') && S.phase === 'fight') {
       if ((S.struggleT -= dt) < 0) {
-        S.struggleT = 0.8 + Math.random() * 0.7;
-        vox(Math.random() < 0.5 ? 'player' : 'rival', 'strain', 0.55, 0, 4);
+        S.struggleT = 0.8 + soundRandom() * 0.7;
+        vox(soundRandom() < 0.5 ? 'player' : 'rival', 'strain', 0.55, 0, 4);
       }
     }
 

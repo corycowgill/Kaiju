@@ -29,10 +29,10 @@ import { addRubbleHeap, updateRubbleHeaps, stageRubbleHeaps, addRuinCap, heapTop
 import { dustyMaterial } from './rubbleLook.js';
 import { resetFallingProps, addFallingProp, fellProps, tickFallingProps } from './propFall.js';
 import { emitGrit, tickGrit, resetGrit, stageGrit } from './grit.js';
-import { roomSpace, ROOM_LODS, planRooms, fillRooms, trimRooms, roomsTick, roomMaterial, roomStub, loadRoomAtlas, dropRoomMaterial, ROOM_ATLAS } from './buildingInteriors.js';
+import { roomSpaceSteps, ROOM_LODS, planRooms, fillRooms, trimRooms, roomsTick, roomMaterial, roomStub, loadRoomAtlas, dropRoomMaterial, ROOM_ATLAS } from './buildingInteriors.js';
 import { addGroundDust, addGroundCracks, addGroundStain, stageGroundMarks, setGroundWater } from './groundMarks.js';
 import { trimClips, hideBones } from './enemies.js';
-import { createStructure, strike, settle, fail, allocId, stressOf, crushCells, crushOf, freeChunk, splitChunk, groupsOf, shardsOf, boxesOf, bodyBoxesOf, massOf, integrity, standingLevels, shownId, columnStands, crushEnergy } from './structure.js';
+import { createStructure, strike, settle, fail, allocId, stressOf, crushCells, crushOf, freeChunk, splitChunk, groupsOf, shardsOf, boxesOf, bodyBoxesOf, massOf, integrity, standingLevels, shownId, columnStands, crushEnergy, insideOf } from './structure.js';
 import { createChunkWorld, loadChunkPhysics, chunkPhysicsReady, GRAVITY } from './chunkPhysics.js';
 import { placeHero, resetHero, stageHero, configureHero } from './heroDebris.js';
 import { blowsFor, PLAIN_BLOW } from './buildingBash.js';
@@ -1315,6 +1315,8 @@ export class Building {
   /** blow: { r } the reach of the blow about hitPoint (a fist, a beam, a body), for a building with a structure. */
   damage(amount, hitPoint, world, blow = null) {
     if (this.destroyed || this._noCrush) return 0;
+    // (felled already, and only waiting for its pieces, _stDefer: nothing that touches it now takes it from who did it)
+    if (this._felled && amount !== Infinity && _stLater.some((q) => q.kill && q.b === this)) return 0;
     // (Infinity: a blow meant to bring it down whatever its health)
     const razed = amount === Infinity;
     amount = razed ? this.hp + 1 : amount / toughnessOf(this);
@@ -1365,25 +1367,23 @@ export class Building {
     // (a low building gets one for a blow; under a foot, or in a blast that razes it outright, it is crushed as ever)
     // (a blow that takes in a whole block is dealt over a few frames: past nine milliseconds of breaking, the rest wait
     // their turn. All at once was the longest frame there was, and it ripples outward better)
-    if (world && world.asNow && amount > 0 && !razed && hitPoint && _stBusy(world) > _ST_BUSY_MS && _stDefer(world, this, amount, hitPoint, blow)) return amount;
-    const busy0 = performance.now();
-    const st = world && amount > 0 ? _structFor(world, this, !razed) : null;
-    if (st) {
-      _seeded(this._rng || (this._rng = _rngFor(this)), () => { _stSolve(world, st, _stStrike(world, st, amount, hitPoint, blow), false, hitPoint ? amount / this.maxHp : 0); });
-      const had = this.hp;
-      _stHealth(st);
-      // (it gives out with health to spare: its structure was cut from under it, not ground down)
-      if (this.hp <= 0 && had > this.maxHp * 0.25 && !razed) st.undermined = had / this.maxHp;
-      // (what stands rocks away from a real blow and comes back: _stSag)
-      if (hitPoint && amount >= this.maxHp * 0.05 && this.hp > 0) { st.joltT = world.time; st.joltK = Math.min(1, 0.45 + amount / this.maxHp * 2); st.joltX = st.blowX; st.joltZ = st.blowZ; }
-    }
-    if (!st && !razed && hitPoint && world && _stDefer(world, this, amount, hitPoint, blow)) return amount;
-    if (this.hp <= 0) {
-      this.collapse(world);
-      _stBusyMs += performance.now() - busy0;
-      return this.maxHp; // score
-    }
-    if (st) { _stBusyMs += performance.now() - busy0; return amount; }
+    if (world && world.asNow && amount > 0 && !razed && hitPoint && _stSpent(world) > _ST_BUSY_MS && _stDefer(world, this, amount, hitPoint, blow, _stBlows(world) <= _ST_BUSY_MS && (!!this._st || !!(this._stPlan && this._stPlan.room) || !_stMadeFull(world)))) return amount;
+    const mine = _stOpen(world), began = performance.now();
+    try {
+      const st = world && amount > 0 ? _structFor(world, this, !razed, !razed && !!hitPoint && _stLater.length <= 160) : null;
+      if (st) {
+        _seeded(this._rng || (this._rng = _rngFor(this)), () => { _stSolve(world, st, _stStrike(world, st, amount, hitPoint, blow), false, hitPoint ? amount / this.maxHp : 0); });
+        const had = this.hp;
+        _stHealth(st);
+        _stFelt(world, this, st, razed ? 0 : had, hitPoint ? amount : 0);
+      }
+      if (!st && !razed && hitPoint && world && _stDefer(world, this, amount, hitPoint, blow, _stCut === this)) return amount;
+      if (this.hp <= 0) {
+        this.collapse(world);
+        return this.maxHp; // score
+      }
+      if (st) return amount;
+    } finally { _stClose(world, mine); if (world) { _stBlows(world); _stBlowMs += performance.now() - began; } }
     // Hit hard enough high up, a tower's crown breaks off and falls; the rest stands, shorter (_crownSnap)
     if (world && this._crownDmg >= this.maxHp * _CROWN_SHARE && this.h >= _CROWN_H && !this._crownCut && nowPct > _CRIT_AT) {
       if (_seeded(this._rng || (this._rng = _rngFor(this)), () => _crownSnap(world, this))) return amount;
@@ -1415,6 +1415,7 @@ export class Building {
     const fall = world ? (st ? _stCollapse(world, this, st) : _startFall(world, this)) : null;
     if (_chunkWorld && !st) _chunkWorld.removeStatic(this);
     if (this._dmg) _dropDamage(this, false);   // (its bands and blocks have its holes now)
+    if (this._stPlan) _stPlanDrop(this);       // (it came down without a structure: there was no room for one)
     // Hide our slot in the global body InstancedMesh (deferred flush)
     if (!fall && this._bodyIM && this._bodyIndex >= 0) {
       this._bodyIM.setMatrixAt(this._bodyIndex, _zeroMatrix);
@@ -1913,26 +1914,28 @@ function _fallTris(f) {
   if (f.tris === undefined) f.tris = _nearTris(f.near);
   return f.tris;
 }
-function _nearTris(near) {
+function _nearTris(near) { return _tooDetailed(near) ? null : near.map(_meshTris); }
+/** (a very detailed one is a frame's work on its own: _structFor) */
+function _tooDetailed(near) {
   let n = 0;
   for (const s of near) { const g = s.im.geometry; n += (g.index ? g.index.count : g.attributes.position.count); }
-  if (n > (isMobile ? 36000 : 175000)) return null; // (a very detailed one is a frame's work on its own: _structFor)
-  // (a list, per mesh: V, its vertices; ix, the triangles' corners in it, or null: in order. An ultimate asks this of
-  // a dozen buildings in one frame, so nothing is copied out per triangle)
-  return near.map((s) => {
-    const g = s.im.geometry, pos = g.attributes.position, m = pos.count, V = new Float32Array(m * 3);
-    const il = pos.isInterleavedBufferAttribute, a = il ? pos.data.array : pos.array, st = il ? pos.data.stride : pos.itemSize, o0 = il ? pos.offset : 0;
-    const e = s.m0.elements, div = !pos.normalized || a instanceof Float32Array ? 1 : a instanceof Int16Array ? 32767 : a instanceof Int8Array ? 127 : a instanceof Uint16Array ? 65535 : a instanceof Uint8Array ? 255 : 0;
-    if (div) for (let i = 0, v = 0, p = o0, least = div > 1 ? -1 : -Infinity; i < m; i++, p += st) {
-      const x = Math.max(a[p] / div, least), y = Math.max(a[p + 1] / div, least), z = Math.max(a[p + 2] / div, least);
-      const w = 1 / (e[3] * x + e[7] * y + e[11] * z + e[15]);
-      V[v++] = (e[0] * x + e[4] * y + e[8] * z + e[12]) * w; V[v++] = (e[1] * x + e[5] * y + e[9] * z + e[13]) * w; V[v++] = (e[2] * x + e[6] * y + e[10] * z + e[14]) * w;
-    } else for (let i = 0, v = 0; i < m; i++) {
-      _fV.fromBufferAttribute(pos, i).applyMatrix4(s.m0);
-      V[v++] = _fV.x; V[v++] = _fV.y; V[v++] = _fV.z;
-    }
-    return { V, ix: g.index ? g.index.array : null, n: g.index ? g.index.count : m };
-  });
+  return n > (isMobile ? 36000 : 175000);
+}
+// (one mesh's: V, its vertices; ix, the triangles' corners in it, or null: in order. An ultimate asks this of
+// a dozen buildings in one frame, so nothing is copied out per triangle)
+function _meshTris(s) {
+  const g = s.im.geometry, pos = g.attributes.position, m = pos.count, V = new Float32Array(m * 3);
+  const il = pos.isInterleavedBufferAttribute, a = il ? pos.data.array : pos.array, st = il ? pos.data.stride : pos.itemSize, o0 = il ? pos.offset : 0;
+  const e = s.m0.elements, div = !pos.normalized || a instanceof Float32Array ? 1 : a instanceof Int16Array ? 32767 : a instanceof Int8Array ? 127 : a instanceof Uint16Array ? 65535 : a instanceof Uint8Array ? 255 : 0;
+  if (div) for (let i = 0, v = 0, p = o0, least = div > 1 ? -1 : -Infinity; i < m; i++, p += st) {
+    const x = Math.max(a[p] / div, least), y = Math.max(a[p + 1] / div, least), z = Math.max(a[p + 2] / div, least);
+    const w = 1 / (e[3] * x + e[7] * y + e[11] * z + e[15]);
+    V[v++] = (e[0] * x + e[4] * y + e[8] * z + e[12]) * w; V[v++] = (e[1] * x + e[5] * y + e[9] * z + e[13]) * w; V[v++] = (e[2] * x + e[6] * y + e[10] * z + e[14]) * w;
+  } else for (let i = 0, v = 0; i < m; i++) {
+    _fV.fromBufferAttribute(pos, i).applyMatrix4(s.m0);
+    V[v++] = _fV.x; V[v++] = _fV.y; V[v++] = _fV.z;
+  }
+  return { V, ix: g.index ? g.index.array : null, n: g.index ? g.index.count : m };
 }
 /** Where the line z = c (alongX) or x = c crosses the outline: the places along it, in order. */
 function _crossings(segs, alongX, c) {
@@ -3389,18 +3392,6 @@ const _stRecs = [];        // every loose piece: { st, id, cells, n, body, meshe
 let _chunkWorld = null, _stChunks = 0, _stMeshes = 0, _stMadeT = -1, _stMadeN = 0, _stLast = null, _stSeq = 0, _stDustT = -1;
 const _stQ = new THREE.Quaternion(), _stP = new THREE.Vector3(), _stOne = new THREE.Vector3(1, 1, 1), _stM = new THREE.Matrix4(), _stV = new THREE.Vector3();
 
-/** Is (px, pz) within the outline's reach along both axes (walls to either side of it both ways)? Not the
- *  even-odd rule: a model of several shells that overlap, or one left open, has no reliable inside. */
-function _stInside(segs, px, pz) {
-  let l = false, r = false, u = false, d = false;
-  for (let i = 0; i < segs.length; i += 4) {
-    const ax = segs[i], az = segs[i + 1], bx = segs[i + 2], bz = segs[i + 3];
-    if ((az > pz) !== (bz > pz)) { const x = ax + (pz - az) / (bz - az) * (bx - ax); if (x > px) r = true; else l = true; }
-    if ((ax > px) !== (bx > px)) { const z = az + (px - ax) / (bx - ax) * (bz - az); if (z > pz) d = true; else u = true; }
-    if (l && r && u && d) return true;
-  }
-  return false;
-}
 /** Room for a structure of n meshes. The building that is hit now always comes first: for it the ruin that has lain
  *  longest sinks away with the pieces round it (the new one need not wait: there may be _ST_OVER too many for the two
  *  seconds that takes), or, with no ruin at rest, a damaged building far off is made whole again. */
@@ -3425,9 +3416,10 @@ function _stRoom(world, n) {
       for (const r of pick.chunks.values()) if (!r.dead && r.fade < 0) _stSink(r, now);
     } else if (pick) _stDrop(pick, true);
   }
-  for (let k = 0; k < 40 && _stMeshes + n > _ST_MESHES && _stEvict(world, n) === false && _stRecs.some((r) => !r.dead && r.fade < 0 && r.restT >= 0); k++);
-  return _structs.length < _ST_MAX + _ST_OVER && _stMeshes + n <= _ST_MESHES + 24;
+  for (let k = 0; k < 40 && _stMeshes + _stOwes + n > _ST_MESHES && _stEvict(world, n) === false && _stRecs.some((r) => !r.dead && r.fade < 0 && r.restT >= 0); k++);
+  return _stFits(n);
 }
+const _stFits = (n) => _structs.length < _ST_MAX + _ST_OVER && _stMeshes + _stOwes + n <= _ST_MESHES + 24;
 /** A loose piece starts to sink away. */
 function _stSink(rec, now) {
   rec.fade = now;
@@ -3438,37 +3430,123 @@ function _stSink(rec, now) {
 const _stLater = [];
 // One that this blow has killed stands a frame or two longer, and comes down as itself, to the credit of who did it
 // (world.asNow), not by the old fall, which was the dearest thing in the frame besides.
-const _ST_BUSY_MS = 9;
-let _stBusyMs = 0, _stBusyT = -1;
+// One clock for all of it, whatever asked for it: blows, collapses, what the pieces hit, their meshes, the masks, the rooms.
+// Each used to have some milliseconds of its own, looked at between one job and the next, and together they were longer
+// than a frame. Past _ST_BUSY_MS what can wait goes to the next frame: a blow (_stDefer), a piece's landing (_stTake), the
+// meshes of a new piece (_stBare: until the mask is made anew it is still drawn where it was, part of the wall), the mask.
+const _ST_BUSY_MS = 9, _ST_DRESS_MS = 6;
+// (A frame, here, is from the end of one _updateStructs to the end of the next: a power fired by a key does its damage before
+// the frame's own clock has moved on, and by that clock the frame had its nine milliseconds twice)
+let _stBusyMs = 0, _stBusyT = -1, _stSince = 0;   // (_stSince: when the stretch of it that is going on began, 0: none is)
+function _stBusy(world) { if (!(Math.abs(world.time - _stBusyT) < 0.25)) { _stBusyT = world.time; _stBusyMs = 0; _stSince = 0; } return _stBusyMs; }
 /** ms spent breaking buildings in this frame so far */
-function _stBusy(world) { if (_stBusyT !== world.time) { _stBusyT = world.time; _stBusyMs = 0; } return _stBusyMs; }
-function _stDefer(world, b, amount, hit, blow) {
+function _stSpent(world) { return _stBusy(world) + (_stSince ? performance.now() - _stSince : 0); }
+/** A stretch of it begins; false: it is part of one that has. */
+function _stOpen(world) { if (!world) return false; _stBusy(world); if (_stSince) return false; _stSince = performance.now() || 1e-9; return true; }
+function _stClose(world, mine) { if (mine && _stSince) { const t = performance.now() - _stSince; _stBusy(world); _stBusyMs += t; _stSince = 0; } }
+/** ms the blows of this moment have taken. (By world.time: a shell or a fire comes after the last _updateStructs, and what it
+ *  cost is not the doing of the blow in the next frame) */
+let _stBlowMs = 0, _stBlowT = -1;
+function _stBlows(world) { if (_stBlowT !== world.time) { _stBlowT = world.time; _stBlowMs = 0; } return _stBlowMs; }
+/** whole: it waits for its plan, or for the other work of the frame, and not because this same blow has taken in half a block already:
+ *  it is dealt as if it had not waited (what stands rocks, what it kills breaks where it was hit, and counts as felled by it at once). */
+function _stDefer(world, b, amount, hit, blow, whole = false) {
   if ((b._st ? b._st.fade >= 0 : !_stMay(world, b, true)) || _stLater.length > 160) return false;
   const kill = b.hp <= 0;
-  if (kill) { b.hp = b.maxHp * 0.01; if (b._doomed) return true; b._doomed = true; }
-  _stLater.push({ b, amount, hit: hit.clone(), blow, t: world.time, kill, by: world.asNow ? world.asNow() : null });
+  if (kill) { b.hp = b.maxHp * 0.01; if (b._doomed) return true; b._doomed = true; b._felled = whole; }
+  _stLater.push({ b, amount, hit: hit.clone(), blow, t: world.time, kill, whole, from: null, by: world.asNow ? world.asNow() : null });
   return true;
 }
+/** What a blow that landed whole does to a building with a structure besides breaking it. had: its health before the structure was looked at. */
+function _stFelt(world, b, st, had, amount) {
+  // (it gives out with health to spare: its structure was cut from under it, not ground down)
+  if (b.hp <= 0 && had > b.maxHp * 0.25) st.undermined = had / b.maxHp;
+  // (what stands rocks away from a real blow and comes back: _stSag)
+  if (amount >= b.maxHp * 0.05 && b.hp > 0) { st.joltT = world.time; st.joltK = Math.min(1, 0.45 + amount / b.maxHp * 2); st.joltX = st.blowX; st.joltZ = st.blowZ; }
+}
 function _stCatchUp(world) {
+  let did = 0;   // (one a frame whatever the frame has cost, or on a slow machine they would wait until they are let go)
   for (let k = 0; k < _stLater.length; k++) {
-    if (_stBusy(world) > _ST_BUSY_MS) return;
-    const q = _stLater[k], b = q.b, age = world.time - q.t;
-    if (b.destroyed || age < 0 || (!q.kill && age > 1.5)) { _stLater.splice(k--, 1); continue; }
-    const t0 = performance.now(), st = _structFor(world, b, true);
-    if (!st && !(q.kill && age > 0.5)) continue;
-    _stLater.splice(k--, 1);
-    const deal = () => {
-      if (st) _seeded(b._rng || (b._rng = _rngFor(b)), () => { const hit = _stStrike(world, st, q.amount, q.hit, q.blow); if (!q.kill) _stSolve(world, st, hit, false, q.amount / b.maxHp); });
-      if (st && !q.kill) _stHealth(st);
-      if (q.kill) b.hp = 0;
-      // (not known whose blow it was: it does not fall to this one)
-      else if (!q.by) b.hp = Math.max(b.hp, b.maxHp * 0.02);
-      if (b.hp <= 0) b.collapse(world);
-    };
-    if (q.by) q.by(deal); else deal();
-    _stBusyMs += performance.now() - t0;
+    if (did && _stSpent(world) > _ST_BUSY_MS) return;
+    const q = _stLater[k], b = q.b, age = world.time - q.t, long = q.kill && age > 0.5;
+    // (let go after a second and a half; one that waits for a plan that is being made, after three)
+    if (b.destroyed || age < 0 || (!q.kill && age > (!isMobile && b._stPlan && b._stPlan.room ? 3 : 1.5))) { _stLater.splice(k--, 1); continue; }
+    const mine = _stOpen(world);
+    try {
+      // (its plan a few milliseconds a frame; after 0.3 s the rest of it in one go)
+      const st = _structFor(world, b, true, age <= 0.3);
+      if (!st && !long) continue;
+      did = 1;
+      _stLater.splice(k--, 1);
+      const deal = () => {
+        if (st) _seeded(b._rng || (b._rng = _rngFor(b)), () => { const hit = _stStrike(world, st, q.amount, q.hit, q.blow); if (!q.kill || q.whole) _stSolve(world, st, hit, false, q.amount / b.maxHp); });
+        const had = b.hp;
+        if (st && !q.kill) _stHealth(st);
+        if (q.kill) b.hp = 0;
+        // (not known whose blow it was: it does not fall to this one)
+        else if (!q.by) b.hp = Math.max(b.hp, b.maxHp * 0.02);
+        if (st && q.whole && !q.kill) _stFelt(world, b, st, had, q.amount);
+        if (b.hp <= 0) b.collapse(world);
+      };
+      if (q.by) q.by(deal); else deal();
+      if (q.from && b.destroyed && b.h >= _SQUASH_H) world.onStructStyle?.('domino', q.from, b);
+    } finally {
+      _stClose(world, mine);
+      if (q.kill && !b.destroyed && !_stLater.includes(q)) b._doomed = b._felled = false;   // (something in there threw: the next blow fells it)
+    }
   }
 }
+/** What the pieces hit, while there is time for it in this frame; the rest in the next (a piece's hardest blow, if there were
+ *  several): it has stopped against what it hit by then, and goes on through it. */
+const _stHeldHits = [];
+function _stTake(world, h, now) {
+  const rec = h.body.tag;
+  if (!rec || rec.dead || _stSpent(world) <= _ST_BUSY_MS) { _stHit(world, h, now); return; }
+  // (as it was going before this step: that is what its pieces go on with, _stBreak)
+  h.t = h.at = now; h.vx = h.body.vx; h.vy = h.body.vy; h.vz = h.body.vz;
+  if (!rec.hitWait) { rec.hitWait = h; _stHeldHits.push(rec); } else if (h.energy > rec.hitWait.energy) { h.t = rec.hitWait.t; rec.hitWait = h; }
+}
+function _stTakeHeld(world, now) {
+  for (let n = 0; _stHeldHits.length && (!n || _stSpent(world) <= _ST_BUSY_MS || now - _stHeldHits[0].hitWait.t > 0.1); n++) { const rec = _stHeldHits.shift(), h = rec.hitWait; rec.hitWait = null; _stHit(world, h, now); }
+}
+// ---- Ahead of the blow: the big buildings about the kaiju, nearest first, a millisecond a frame while nothing is breaking.
+// (The small ones take no longer than that when they are hit. What is not hit after all is let go when there are too many.)
+const _ST_AHEAD_MS = 1, _ST_AHEAD_R = 42, _ST_AHEAD_BIG = 5000, _ST_PLANS = 28;
+let _stAheadT = -1; const _stAheadList = [];
+function _stBig(b) {
+  if (b._stCorners === undefined) { b._stCorners = 0; for (const s of b._glbSlots) if (!s.im.isKit && !s.im.userData.lodFar) { const g = s.im.geometry; b._stCorners += g.index ? g.index.count : g.attributes.position.count; } }
+  return b._stCorners >= _ST_AHEAD_BIG;
+}
+function _stAhead(world, now) {
+  const kp = world.kaijuPos, grid = world.buildingGrid;
+  if (isMobile || !kp || !Number.isFinite(kp.x) || !Number.isFinite(kp.z) || !grid || typeof grid.forEachNear !== 'function' || _stSpent(world) > 2) return;
+  if (now - _stAheadT > 0.3 || now < _stAheadT) {
+    _stAheadT = now;
+    const far = (b) => Math.hypot(b.x - kp.x, b.z - kp.z) - Math.max(b.w, b.d) / 2;
+    for (const P of _stPlans) if (P.b.destroyed || P.b._st) _stPlanDrop(P.b);
+    if (_stPlans.size > _ST_PLANS) {
+      const wait = new Set(_stLater.map((q) => q.b));
+      for (const P of [..._stPlans].filter((q) => !wait.has(q.b)).sort((p, q) => far(q.b) - far(p.b)).slice(0, _stPlans.size - _ST_PLANS)) _stPlanDrop(P.b);
+    }
+    _stAheadList.length = 0;
+    // (one on fire first: a fire's damage comes from nowhere in particular, and does not wait)
+    for (const { b } of _burning) if (!b.destroyed && !b._st && !b._crit && b._glbSlots && b._glbSlots.length && !(b._stPlan && b._stPlan.all) && _stBig(b) && _stMay(world, b, true)) _stAheadList.push({ b, d: -1e3 });
+    grid.forEachNear(kp.x, kp.z, _ST_AHEAD_R, (b) => {
+      if (b.destroyed || b._st || b._burn || b._crit || !b._glbSlots || !b._glbSlots.length || (b._stPlan && b._stPlan.all) || !_stBig(b)) return;
+      const d = far(b);
+      if (d < _ST_AHEAD_R && _stMay(world, b, true)) _stAheadList.push({ b, d });
+    });
+    _stAheadList.sort((p, q) => p.d - q.d);
+    _stAheadList.length = Math.min(_stAheadList.length, _ST_PLANS - 4);
+  }
+  while (_stAheadList.length) {
+    const b = _stAheadList[0].b;
+    if (b.destroyed || b._st || b._crit || !_stMay(world, b, true)) { _stAheadList.shift(); continue; }
+    if (_stPlanRun(_stPlanOf(b, null), _ST_AHEAD_MS, true)) _stAheadList.shift();
+    return;
+  }
+}
+
 /** b's structure: the one it has, or a new one if it can have one now. null: it keeps the old damage and fall. */
 /** The meshes of a landmark built as its own objects (a great wheel, a pavilion), as the slots an instanced building
  *  has: { im: the mesh, idx: -1, m0: where it stands, real: true }. null: not such a building, or too many. */
@@ -3501,30 +3579,55 @@ function _stMay(world, b, low) {
   if (!near0.length || near0.length > 10 || !near0.every((s) => s.im.parent && (!own || s.im.visible !== false))) return null;
   return { own, near0 };
 }
-/** low: a building under _SQUASH_H may have one too (a blow, not a foot coming down on it: that one is crushed). */
-function _structFor(world, b, low = false) {
+/** low: a building under _SQUASH_H may have one too (a blow, not a foot coming down on it: that one is crushed).
+ *  wait: null also while its plan is not ready. */
+function _structFor(world, b, low = false, wait = false) {
+  _stCut = null;
   if (b._st) return b._st.fade >= 0 ? null : b._st;
   const may = _stMay(world, b, low);
   if (!may) return null;
-  const { own, near0 } = may;
-  if (_stMadeT !== world.time) { _stMadeT = world.time; _stMadeN = 0; _stMadeMs = 0; }
-  if (_stMadeN >= _ST_PER_FRAME || (_stMadeN && _stMadeMs > _ST_MAKE_MS) || !_stRoom(world, near0.length)) return null;
-  const t0 = performance.now(), made = _structMake(world, b, own, near0);
+  const { own, near0 } = may, n = near0.length;
+  // (in one go on a phone, whose plans are small; and for what moves by itself, a great wheel, a building that sags: its plan
+  // would be out of date in every frame, and never done)
+  if (isMobile || own || b._crit) wait = false;
+  // (one whose plan was begun in an earlier frame waits for that alone, whatever this frame has made)
+  if (_stMadeFull(world) || (wait && _stMadeMs > _ST_MAKE_MS)) { if (b._stPlan && b._stPlan.room) _stCut = b; return null; }
+  // (room first: with none, nothing is worked out for nothing. Asked once for each: a ruin is sent away every time)
+  const asked = !!(b._stPlan && b._stPlan.room);
+  if (!asked && !_stRoom(world, n)) return null;
+  if (b._crit) _clearCritical(b, true);
+  // (wait: the blow can. What there is not the time for now is gone on with in the next frame)
+  const t0 = performance.now(), P = _stPlanOf(b, own);
+  let made = null;
+  P.room = true;
+  if (!_stPlanRun(P, wait ? _ST_MAKE_MS - _stMadeMs : Infinity)) _stCut = b;
+  else if (!asked || _stFits(n) || _stRoom(world, n)) made = _structMake(world, b, own, P);
+  else P.room = false;
   _stMadeMs += performance.now() - t0;
   return made;
 }
+let _stCut = null;       // the building whose plan there was not the time for, the last time one was asked for its structure
+/** No more structures in this frame? */
+function _stMadeFull(world) {
+  if (_stMadeT !== world.time) { _stMadeT = world.time; _stMadeN = 0; _stMadeMs = 0; }
+  return _stMadeN >= _ST_PER_FRAME || (_stMadeN > 0 && _stMadeMs > _ST_MAKE_MS);
+}
 const _ST_MAKE_MS = 5;   // ms of a frame there is for making structures: past it the rest wait for the next (_stDefer)
 let _stMadeMs = 0;
-function _structMake(world, b, own, near0) {
-  let corners = 0;
-  for (const q of near0) corners += q.im.geometry.index ? q.im.geometry.index.count : q.im.geometry.attributes.position.count;
-  _stMadeN += corners > 36000 ? _ST_PER_FRAME : 1;
-  if (b._crit) _clearCritical(b, true);
-  if (b._dmg) _dropDamage(b, true);
-  rememberBuilding(b);
-  const slots = own || b._glbSlots.map((s) => { const m0 = new THREE.Matrix4(); originalMatrix(b, s.im, s.idx, m0); return { im: s.im, idx: s.idx, m0 }; });
-  const near = own || slots.filter((s) => !s.im.userData.lodFar);
-  const all = _nearTris(near), tris = all && (all.length > 1 ? all.filter((_, k) => !near[k].im.isKit) : all); // (the building's own: what stands on its roof has no say in its cells and rooms)
+/** What the structure of b would be: the grid of its cells, which of them are building, where there are rooms, which triangle
+ *  is in which cell. All of it depends on its model and where it stands alone, and it was the longest part of the frame
+ *  a blow landed in (5 to 15 ms, 100 for a tower in Chicago). So it is worked out in steps, stopped by the clock: ahead, for the
+ *  big buildings about the kaiju (_stAhead); for one that is hit before it is ready, over the next frames, the blow
+ *  waiting for it (_stDefer). In one go or in fifty, the numbers are the same. */
+function* _stPlanSteps(P, b, own) {
+  const slots = P.slots = own || b._glbSlots.map((s) => { const m0 = new THREE.Matrix4(); originalMatrix(b, s.im, s.idx, m0); return { im: s.im, idx: s.idx, m0 }; });
+  const near = P.near = own || slots.filter((s) => !s.im.userData.lodFar);
+  P.geos = [];
+  // (what stood on its roof is put together the first time it is asked for: roofKit.js)
+  for (const q of near) { const g = q.im.geometry; P.geos.push(g); P.corners += g.index ? g.index.count : g.attributes.position.count; if (q.im.isKit) yield; }
+  const all = P.tris = _tooDetailed(near) ? null : [];
+  if (all) for (const q of near) { all.push(_meshTris(q)); yield; }
+  const tris = all && (all.length > 1 ? all.filter((_, k) => !near[k].im.isKit) : all); // (the building's own: what stands on its roof has no say in its cells and rooms)
   const ob = b.obb, bx = b.group.position.x, bz = b.group.position.z, c = ob ? ob.c : 1, s = ob ? ob.s : 0;
   let W = ob ? ob.hw * 2 : b.w, D = ob ? ob.hd * 2 : b.d, cx = bx, cz = bz;
   const H = b.h;
@@ -3533,10 +3636,10 @@ function _structMake(world, b, own, near0) {
     // off it, which some hold, are left to the cells at the grid's edge)
     const m = Math.max(2, 0.15 * Math.max(W, D));
     let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
-    for (const { V } of tris) for (let i = 0; i < V.length; i += 3) {
+    for (const { V } of tris) { for (let i = 0; i < V.length; i += 3) {
       const rx = V[i] - bx, rz = V[i + 2] - bz, lx = c * rx - s * rz, lz = s * rx + c * rz;
       if (lx < x0) x0 = lx; if (lx > x1) x1 = lx; if (lz < z0) z0 = lz; if (lz > z1) z1 = lz;
-    }
+    } yield; }
     x0 = Math.max(x0, -W / 2 - m); x1 = Math.min(x1, W / 2 + m); z0 = Math.max(z0, -D / 2 - m); z1 = Math.min(z1, D / 2 + m);
     if (x1 - x0 > 1 && z1 - z0 > 1) {
       const mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
@@ -3557,12 +3660,12 @@ function _structMake(world, b, own, near0) {
   if (tris) {
     let low = 0;
     for (let iy = 0; iy < ny; iy++) {
-      const segs = _outlineAt(tris, (iy + 0.5) * sy);
+      const segs = _outlineAt(tris, (iy + 0.5) * sy), within = insideOf(segs);
       for (let iz = 0; iz < nz; iz++) for (let ix = 0; ix < nx; ix++) {
         let n = 0;
         for (let k = 0; k < 4; k++) {
           const lx = (ix + (k & 1 ? 0.72 : 0.28)) * sx - W / 2, lz = (iz + (k & 2 ? 0.72 : 0.28)) * sz - D / 2;
-          if (_stInside(segs, cx + lx * c + lz * s, cz - lx * s + lz * c)) n++;
+          if (within(cx + lx * c + lz * s, cz - lx * s + lz * c)) n++;
         }
         const i = ix + nx * (iz + nz * iy);
         fill[i] = n;
@@ -3582,6 +3685,7 @@ function _structMake(world, b, own, near0) {
           if (x1 - x0 > 1.5 && z1 - z0 > 1.5) down(THREE.MathUtils.clamp(Math.floor(((x0 + x1) / 2 + W / 2) / sx), 0, nx - 1) + nx * THREE.MathUtils.clamp(Math.floor(((z0 + z1) / 2 + D / 2) / sz), 0, nz - 1));
         }
       }
+      yield;
     }
     // (a model the slices make nothing of, most of its lower levels empty, or an open frame: it is taken for its box. By
     // levels, not by how much of the plan is filled: a slim tower on a broad podium is a building like any other)
@@ -3593,7 +3697,8 @@ function _structMake(world, b, own, near0) {
   let perLevel = 1;
   for (let iy = 0; iy < ny; iy++) { let n = 0; for (let k = 0; k < nx * nz; k++) n += solid[k + nx * nz * iy]; perLevel = Math.max(perLevel, n); }
   const S = createStructure({ nx, ny, nz, sx, sy, sz, solid, type: H >= 15 ? 'frame' : 'masonry', cellHp: b.maxHp * _ST_HP * (1 + 0.6 * THREE.MathUtils.clamp((16 - perLevel) / 12, 0, 1)) / perLevel }); // (a slim tower was cut through at the foot in two blows)
-  if (!S.solidCount) return null;
+  if (!S.solidCount) return;
+  yield;
   // The fine grid. The structure is solved on cells of about 15 m; what is seen and what flies is four to
   // six times as fine each way (a storey, 3 to 4 m; the more so the broader the cells): a blow chips the cells it weakens before it crushes them, a piece that breaks up breaks into
   // lumps of these, and the mask the shader reads is this grid. F is laid out as a structure is, so the same
@@ -3603,9 +3708,68 @@ function _structMake(world, b, own, near0) {
   while (K > 1 && (nx * K * nz * K > 2304 || ny * K > 160 || N * K * K * K > 170000)) K--;
   // Where there may be rooms: within the walls and under a roof, fine cell by fine cell (buildingInteriors.js). So the field of a
   // stadium, a courtyard and the air inside a lattice stay empty, and a round tower's floors go up to its glass.
-  const space = tris && !hollow && !isMobile ? roomSpace({ tris, x: cx, z: cz, c, s, W, D, nx, ny, nz, sx, sy, sz, K }) : null, rooms = space && space.rooms;
+  const seek = tris && !hollow && !isMobile ? roomSpaceSteps({ tris, x: cx, z: cz, c, s, W, D, nx, ny, nz, sx, sy, sz, K }) : null;
+  while (seek && !seek.step(P.till - performance.now())) yield;
+  const space = seek && seek.result, rooms = space && space.rooms;
   // (what goes with no cell of the structure has none: it would hang there when all is down)
   if (rooms) for (let i = 0; i < N; i++) if (!S.solid[i] && !(S.owner[i] >= 0)) rooms[i] = 0;
+  Object.assign(P, { S, N, K, W, D, H, x: cx, z: cz, c, s, nx, ny, nz, sx, sy, sz, fill, hollow, space, rooms });
+}
+/** b's plan: the one there is, if it is still so, or a new one, not begun. */
+function _stPlanOf(b, own) {
+  let P = b._stPlan;
+  if (P && _stPlanFits(P, b, own)) return P;
+  if (P) _stPlanDrop(b);
+  P = { b, h: b.h, maxHp: b.maxHp, w: b.w, d: b.d, obb: b.obb, px: b.group.position.x, pz: b.group.position.z, land: b.landmarkId, slots: null, near: null, geos: null, corners: 0, tris: null, S: null, sort: null, till: Infinity, room: false, ready: false, all: false, gen: null };
+  P.gen = _stPlanSteps(P, b, own);
+  _stPlans.add(P);
+  return (b._stPlan = P);
+}
+const _stPlans = new Set();
+function _stPlanDrop(b) {
+  const P = b._stPlan;
+  if (!P) return;
+  b._stPlan = null; _stPlans.delete(P);
+  // (what stood on its roof, put together for this plan, if nothing else has it by now)
+  if (P.near && !b._st) for (const q of P.near) if (q.im.isKit && q.im._geo && !_fallVAO.has(q.im._geo)) q.im.release();
+}
+/** Is b still what P was worked out for: the same models, standing where they stood, the same height and health? */
+function _stPlanFits(P, b, own) {
+  if (P.h !== b.h || P.maxHp !== b.maxHp || P.w !== b.w || P.d !== b.d || P.obb !== b.obb || P.px !== b.group.position.x || P.pz !== b.group.position.z || P.land !== b.landmarkId) return false;
+  if (!P.slots) return true;   // (not begun)
+  const now = own || b._glbSlots;
+  if (now.length !== P.slots.length) return false;
+  for (let k = 0; k < now.length; k++) {
+    const q = P.slots[k];
+    if (now[k].im !== q.im || now[k].idx !== q.idx) return false;
+    if (own) _stM.copy(now[k].m0); else originalMatrix(b, q.im, q.idx, _stM);
+    if (!_stM.equals(q.m0)) return false;
+  }
+  // (what stood on its roof is put together the same every time, from the same things)
+  if (P.geos) for (let k = 0; k < P.geos.length; k++) if (!P.near[k].im.isKit && P.near[k].im.geometry !== P.geos[k]) return false;
+  return true;
+}
+/** Work on P for ms (Infinity: to the end). all: also which triangle is in which cell, which only a piece that comes loose
+ *  needs. True: it is ready (all: all of it). */
+function _stPlanRun(P, ms, all = false) {
+  if (all ? P.all : P.ready) return true;
+  P.till = performance.now() + ms;
+  while (!P.ready) {
+    if (P.gen.next().done) { P.ready = true; P.gen = null; if (P.S && P.tris && !isMobile) P.sort = _stSortSteps(P); else P.all = true; }
+    if (performance.now() >= P.till) return all ? P.all : P.ready;
+  }
+  if (all && P.sort) while (!P.all) { const q = P.sort.next(); if (q.done) { P.all = true; P.buckets = q.value; P.sort = null; } else if (performance.now() >= P.till) return false; }
+  return true;
+}
+function _structMake(world, b, own, P) {
+  _stMadeN += P.corners > 36000 ? _ST_PER_FRAME : 1;
+  if (b._dmg) _dropDamage(b, true);
+  rememberBuilding(b);
+  P = _stPlanOf(b, own);   // (the same one: what has just been put back is what it was worked out for)
+  _stPlanRun(P, Infinity);
+  b._stPlan = null; _stPlans.delete(P);
+  const { S, N, K, W, D, H, x: cx, z: cz, c, s, nx, ny, nz, sx, sy, sz, fill, hollow, space, rooms, slots, near, tris: all } = P;
+  if (!S) return null;
   const F = { nx: nx * K, ny: ny * K, nz: nz * K, sx: sx / K, sy: sy / K, sz: sz / K, N: N * K * K * K, id: null, solid: null, chunks: new Map(), freeIds: [], nextId: 2, rev: 0 };
   F.id = new Uint8Array(F.N).fill(1); F.solid = new Uint8Array(F.N).fill(1);
   // (what has no structure of its own goes with the cell that owns it: which cells each owns)
@@ -3615,7 +3779,7 @@ function _structMake(world, b, own, near0) {
   tex.magFilter = tex.minFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.flipY = false;
   const tint = _tintOf(b);
   const st = { b, S, tris: all, slots, near, tex, x: cx, z: cz, c, s, rot: Math.atan2(s, c), W, D, H, nx, ny, nz, sx, sy, sz, fill,
-    F, K, K3: K * K * K, deco, chip: new Uint8Array(N), stand: new Uint8Array(N), mat: _ST_MAT[S.type] || _ST_MAT.frame, buckets: undefined,
+    F, K, K3: K * K * K, deco, chip: new Uint8Array(N), stand: new Uint8Array(N), mat: _ST_MAT[S.type] || _ST_MAT.frame, buckets: P.buckets, sort: P.sort,
     meshes: [], chunks: new Map(), cores: new Map(), sid: new Uint8Array(F.N), brk: new Uint8Array(F.N), rev: -1, down: false, fell: false, landedBig: false,
     fade: -1, t0: world.time, downT: -1, seq: _stSeq++, statics: false, boxes: [], blowX: 0, blowZ: 0, rams: 0, dustT: -1, inner: null, foot: null, rub: 0, scorch: -1, slab: null, undermined: 0, pancake: 0, styled: 0, hero: 0, heroTank: false, heroStairs: 0, rooms, space, hollow, own: !!own, sagK: 0, sagM: null, stress: null, creakT: -1, low: H < _ST_KICK_H, size: Math.min(1, (H + Math.max(b.w, b.d)) / 110),
     color: tint != null ? new THREE.Color(tint) : _boxDebrisTint || b.body.material.color, tint, world, far: null, touch: null, drop: null };
@@ -3721,10 +3885,18 @@ function _stBuckets(st) {
   if (st.buckets !== undefined) return st.buckets;
   st.buckets = null;
   if (!st.tris || isMobile) return null;
-  const { nx, ny, nz, sx, sy, sz, W, D, c, s } = st, m = 0.9;
-  st.buckets = st.tris.map(({ V, ix: index, n: count }) => {
+  // (all of it now, or what its plan had not come to)
+  const steps = st.sort || _stSortSteps(st);
+  st.sort = null;
+  let q; while (!(q = steps.next()).done);
+  return (st.buckets = q.value);
+}
+function* _stSortSteps(st) {
+  const { nx, ny, nz, sx, sy, sz, W, D, c, s } = st, m = 0.9, out = [];
+  for (const { V, ix: index, n: count } of st.tris) {
     const cells = new Array(nx * ny * nz).fill(null), big = [], nT = (count / 3) | 0;
     for (let t = 0; t < nT; t++) {
+      if ((t & 1023) === 1023) yield;
       let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, z0 = Infinity, z1 = -Infinity;
       for (let q = 0; q < 3; q++) {
         const a = (index ? index[t * 3 + q] : t * 3 + q) * 3, rx = V[a] - st.x, rz = V[a + 2] - st.z, lx = c * rx - s * rz + W / 2, lz = s * rx + c * rz + D / 2, y = V[a + 1];
@@ -3736,9 +3908,9 @@ function _stBuckets(st) {
       if ((a1 - a0 + 1) * (b1 - b0 + 1) * (c1 - c0 + 1) > 60 || a1 < a0 || b1 < b0 || c1 < c0) { big.push(t); continue; }
       for (let iy = b0; iy <= b1; iy++) for (let iz = c0; iz <= c1; iz++) for (let k = a0; k <= a1; k++) { const i = k + nx * (iz + nz * iy); (cells[i] || (cells[i] = [])).push(t); }
     }
-    return { cells, big, nT, mark: new Uint8Array(nT), index };
-  });
-  return st.buckets;
+    out.push({ cells, big, nT, mark: new Uint8Array(nT), index });
+  }
+  return out;
 }
 // The spares of every pool, oldest first: past _ST_SPARES the oldest is let go. (A run through a city of
 // hundreds of models kept every piece it ever drew: some twenty geometries a second, never fewer.)
@@ -3861,7 +4033,7 @@ function _stShowRooms(st, cells) {
   for (const i of cells) { if (!inn.plan.full[i]) { inn.ranges[i * 2] = 0; inn.ranges[i * 2 + 1] = 0; } else if (inn.ranges[i * 2] < 0) need.push(i); }
   if (!need.length) return true;
   if (_stRoomT !== _stLast) { _stRoomT = _stLast; _stRoomMs = 0; }
-  while (need.length && (_stRoomMs < 3 || isMobile)) {
+  while (need.length && ((_stRoomMs < 3 && _stSpent(st.world) < _ST_BUSY_MS) || isMobile)) {
     const t = performance.now();
     _stMakeRooms(inn, need.splice(0, 4), inn.due.length + need.length);
     _stRoomMs += performance.now() - t;
@@ -3892,14 +4064,17 @@ function _stSoonRooms(st, cells) {
   const inn = st.inner, due = new Set(cells);
   for (const i of inn.due) due.add(i);
   inn.due = [...due].filter((i) => inn.plan.full[i] && inn.ranges[i * 2] < 0);
-  if (inn.due.length) { const now = inn.due.splice(0, 3); _stMakeRooms(inn, now, inn.due.length); }
+  if (inn.due.length && _stSpent(st.world) < _ST_BUSY_MS) { const now = inn.due.splice(0, 3); _stMakeRooms(inn, now, inn.due.length); }
 }
 const _ST_ROOMS_MS = 2;   // ms of a frame there is for rooms that are due
-function _stDueRooms() {
+function _stDueRooms(world) {
   let t0 = 0;
+  // (a full frame gives them less, but never nothing, and more the more pieces lie about hollow, waiting for them)
+  let most = _ST_ROOMS_MS;
+  if (_stSpent(world) > _ST_BUSY_MS) { let n = 0; for (const st of _structs) if (st.late && st.inner) n += st.inner.due.length; most = Math.min(_ST_ROOMS_MS, 0.7 + n / 250); }
   for (const st of _structs) while (st.inner && st.inner.due.length) {
     const t = performance.now();
-    if (!t0) t0 = t; else if (t - t0 > _ST_ROOMS_MS) return;
+    if (!t0) t0 = t; else if (t - t0 > most) return;
     const now = st.inner.due.splice(0, 2);
     _stMakeRooms(st.inner, now, st.inner.due.length);
     if (!st.inner.due.length && trimRooms(st.inner)) _stInnerMoved(st.inner);
@@ -3977,7 +4152,7 @@ function _stFoot(world, st) {
   const S = st.S, L = S.nx * S.nz;
   let had = 0, have = 0;
   for (let k = 0; k < L; k++) if (S.solid[k]) { had++; if (S.id[k] === 1) have++; }
-  if (have > had * 0.35 || _stMeshes + st.near.length + 1 > _ST_MESHES + 24) return;
+  if (have > had * 0.35 || _stMeshes + _stOwes + st.near.length + 1 > _ST_MESHES + 24) return;
   st.foot = [];
   const top = THREE.MathUtils.clamp(0.9 + 0.05 * Math.min(st.W, st.D), 1.1, 2.0), R = Math.hypot(st.W, st.D) / 2 + Math.max(2, 0.15 * Math.max(st.W, st.D));
   const set = (im) => {
@@ -4208,6 +4383,13 @@ function _stRefresh(world, st) {
   // fewer when the machine is behind. Until then a new piece is still drawn where it was, part of the wall)
   const gap = 0.05 + 0.09 * _stLoad;
   if (st.refT !== undefined && world.time >= st.refT && world.time - st.refT < gap) return;
+  // (nor while pieces that have come loose of it are not made yet, nor past the frame's time for breaking things: a few frames at most)
+  if (st.masked) {
+    if (st.dirtyT === undefined || world.time < st.dirtyT) st.dirtyT = world.time;
+    if ((st.owed || _stSpent(world) > _ST_BUSY_MS) && world.time - st.dirtyT < 0.09) return;
+    if (st.owed) for (const rec of [...st.chunks.values()]) if (rec.owed) _stDress(world, rec);
+  }
+  st.dirtyT = undefined;
   st.refT = world.time;
   st.rev = S.rev + F.rev;
   const { nx, ny, nz } = F, N = F.N, L = nx * nz, sid = st.sid, brk = st.brk, px = st.tex.image.data, stand = st.stand, clip = st.space && st.space.clip;
@@ -4526,11 +4708,12 @@ function _stCollapse(world, b, st) {
 }
 
 /** Cells of st (id, loose in the structure) become a piece: a rigid body, and copies of the building's meshes that
- *  draw those cells with its transform. from: the piece they broke out of (they start where it is, as it moves). */
-function _stSpawn(world, st, id, cells, from, kick, tumble = false, ghost = 0) {
+ *  draw those cells with its transform. from: the piece they broke out of (they start where it is, as it moves).
+ *  dress: its meshes now, whatever the frame has cost: nothing else draws it. */
+function _stSpawn(world, st, id, cells, from, kick, tumble = false, ghost = 0, dress = false) {
   const F = st.F, n = cells.length, per = st.near.length + (st.inner ? 1 : 0), mass = n / st.K3;
   if (!n) { freeChunk(F, id); return null; }
-  if ((_stChunks >= _stCap() || _stMeshes + per > _ST_MESHES) && !_stEvict(world, per)) { _stPulverise(world, st, id, cells, from ? from.M : null); return null; }
+  if ((_stChunks >= _stCap() || _stMeshes + _stOwes + per > _ST_MESHES) && !_stEvict(world, per)) { _stPulverise(world, st, id, cells, from ? from.M : null); return null; }
   const m = massOf(F, cells), gx = m.x - st.W / 2, gz = m.z - st.D / 2;
   const h = st.rot / 2;
   _stP.set(st.x + gx * st.c + gz * st.s, m.y, st.z - gx * st.s + gz * st.c);
@@ -4571,13 +4754,35 @@ function _stSpawn(world, st, id, cells, from, kick, tumble = false, ghost = 0) {
     Math.max(0.1, (x1 - x0) * F.sx / 2 - 0.1), Math.max(0.1, (y1 - y0) * F.sy / 2 - 0.1), Math.max(0.1, (z1 - z0) * F.sz / 2 - 0.1)]);
   _stWorld(world, st);
   rec.body = _chunkWorld.addBody({ x: _stP.x, y: _stP.y, z: _stP.z, q: [_stQ.x, _stQ.y, _stQ.z, _stQ.w], boxes, density: 1 / (st.sx * st.sy * st.sz), vel: [vx, vy, vz], spin, tag: rec, ghost, apart: from && !from.landed && !from.held ? 0.25 : 0, light: mass < 0.7 });
+  st.chunks.set(id, rec);
+  _stRecs.push(rec);
+  _stChunks++;
+  if (!dress && _stSpent(world) > _ST_DRESS_MS) { rec.owed = per; st.owed = (st.owed || 0) + 1; _stOwes += per; _stBare.push(rec); } else _stDress(world, rec);
+  return rec;
+}
+// Pieces that are bodies already and have no meshes of their own yet, oldest first; and how many meshes that will be, for the budgets
+// (rec.worn: old ones it wears until then, which are in _stMeshes and make way for them: counted once)
+const _stBare = [];
+let _stOwes = 0;
+function _stOweNot(rec) { if (!rec.owed) return; _stOwes -= rec.owed - (rec.worn || 0); rec.owed = rec.worn = 0; rec.st.owed--; }
+function _stDressDue(world) {
+  // (first those that nothing draws but the wall, which wears the old mask; then those that wear old meshes)
+  if (_stBare.length > 1) _stBare.sort((p, q) => (p.meshes.length ? 1 : 0) - (q.meshes.length ? 1 : 0));
+  for (let n = 0; _stBare.length && (!n || _stSpent(world) < _ST_BUSY_MS);) { const rec = _stBare.shift(); if (rec.owed && !rec.dead) { _stDress(world, rec); n++; } }
+}
+/** The meshes of a piece. */
+function _stDress(world, rec) {
+  const st = rec.st, id = rec.id, mass = rec.mass, dim = rec.restT >= 0 || rec.held;
+  _stOweNot(rec);
+  // (what it wore until now: the piece it broke out of, _stBreak)
+  for (const im of rec.meshes.splice(0)) _stGive(im);
   // (it draws the part of the model its cells are in, not all of it: _stSubset)
-  const coarse = _stCoarseSet(st, cells);
+  const coarse = _stCoarseSet(st, st.F.chunks.get(id) || rec.cells);
   st.near.forEach((sl, k) => {
     const sub = _stSubset(st, k, coarse);
     if (sub && !sub.geo.drawRange.count) { _vaoCopies.delete(sub.geo); return; } // (nothing of this mesh is in it: it was a draw all the same)
     const im = _stPiece(st, sl, id);
-    if (sub) { im.geometry = sub.geo; im.userData.sub = sub; _stTag(sub.geo, id, 0.8); }
+    if (sub) { im.geometry = sub.geo; im.userData.sub = sub; _stTag(sub.geo, id, dim ? 0.2 : 0.8); }
     im.frustumCulled = false;
     im.matrix.copy(rec.M); im.matrixWorld.copy(rec.M);
     world.scene.add(im);
@@ -4586,16 +4791,12 @@ function _stSpawn(world, st, id, cells, from, kick, tumble = false, ghost = 0) {
   });
   if (st.inner) {
     const im = _stInner(st, id), sub = _stInnerSubset(st, coarse);
-    if (sub) { im.geometry = sub.geo; im.userData.sub = sub; _stTag(sub.geo, id, 0.6); rec.late = sub.late; }
+    if (sub) { im.geometry = sub.geo; im.userData.sub = sub; _stTag(sub.geo, id, dim ? 0.2 : 0.6); rec.late = sub.late; }
     im.frustumCulled = false; im.userData.stRooms = true;
     im.matrix.copy(rec.M); im.matrixWorld.copy(rec.M);
     world.scene.add(im);
     rec.meshes.push(im);
   }
-  st.chunks.set(id, rec);
-  _stRecs.push(rec);
-  _stChunks++;
-  return rec;
 }
 /** A piece is done with: its body and meshes go; freeCells: so do its cells (else something else has them now). */
 function _stKill(rec, freeCells = true) {
@@ -4603,6 +4804,7 @@ function _stKill(rec, freeCells = true) {
   rec.dead = true;
   if (rec.body && _chunkWorld) _chunkWorld.removeBody(rec.body);
   rec.body = null;
+  _stOweNot(rec);
   for (const im of rec.meshes) _stGive(im);
   rec.meshes.length = 0;
   if (rec.st.chunks.get(rec.id) === rec) rec.st.chunks.delete(rec.id);
@@ -4617,7 +4819,7 @@ function _stEvict(world, per) {
   pick.fade = world.time;
   if (pick.body && _chunkWorld) { _chunkWorld.removeBody(pick.body); pick.body = null; }
   _stChunks--;
-  return _stMeshes + per <= _ST_MESHES + 24;   // (its meshes go when it has sunk: a little over for that long)
+  return _stMeshes + _stOwes + per <= _ST_MESHES + 24;   // (its meshes go when it has sunk: a little over for that long)
 }
 /** Cells that go to dust and flying rubble instead of a piece (no room for one, or too small to be one). */
 function _stPulverise(world, st, id, cells, M) {
@@ -4689,15 +4891,18 @@ function _stHit(world, h, now) {
       // A building beside it: struck where the piece landed on it (and from then on it may have a structure of its own)
       st.rams++;
       const amount = Math.min(target.b.maxHp * 0.7, E * _ST_K_HIT);
+      const later = _stLater.length;
       if (amount > 1) { _crushNow = true; try { target.b.damage(amount * toughnessOf(target.b), _stP.set(h.x, h.y, h.z).clone(), world, { r: THREE.MathUtils.clamp(rec.r, 2, 6) }); } finally { _crushNow = false; } }
       if (target.b.destroyed && target.b.h >= _SQUASH_H) world.onStructStyle?.('domino', st.b, target.b);
+      else if (_stLater.length > later && _stLater[later].whole && _stLater[later].b === target.b) _stLater[later].from = st.b;   // (it says so when it comes down)
     }
   }
   if (rec.dead) return;
   // (a knock, not a blow, does nothing to a piece: or a heap would grind itself away, every small piece in it losing
   // a cell and being made again at each shiver. Nor is a piece made again more than a few times a second.)
   if (spec <= 5 && !spent) return;
-  if (now - rec.t0 < 0.12 && now >= rec.t0) return;
+  const at = h.at ?? now;   // (when it landed, which is not when there was time for it: _stTake)
+  if (at - rec.t0 < 0.12 && at >= rec.t0) return;
   if (rec.hits > 90 && spec < 60 * (1 + rec.hits / 200)) return; // (nor one that has been shaking there for a while)
   _stBreak(world, rec, h, E, spent, before, spec, now);
 }
@@ -4776,7 +4981,7 @@ function _stBreak(world, rec, h, E, spent, before, spec, now) {
   if (!rec.body) return; // (what it hit made room by sending this very piece under)
   const st = rec.st, S = st.S, F = st.F, mat = st.mat, cells = (F.chunks.get(rec.id) || []).slice(), b0 = rec.body;
   if (!cells.length) { _stKill(rec); return; }
-  const speed = h.speed || 1, ux = b0.pvx / speed, uy = b0.pvy / speed, uz = b0.pvz / speed;
+  const speed = h.speed || 1, ux = h.pvx / speed, uy = h.pvy / speed, uz = h.pvz / speed;
   // (the cells that lead, the way it was going, first; then outward from the blow. Only those that may go are put in
   // order: a tower's slab is tens of thousands of cells, and sorting them all was the longest thing in the frame)
   const most = Math.ceil(cells.length * Math.min(0.5, _ST_LOSE[Math.min(rec.gen, _ST_LOSE.length - 1)] * mat.lose));
@@ -4798,7 +5003,7 @@ function _stBreak(world, rec, h, E, spent, before, spec, now) {
   // (what there is energy left for: the blow took E out of its motion, and what was not spent crushing is still in it)
   // (only a piece of some size going at some speed carries on through what it crushed; a small one has stopped)
   const keep = spent > 0 && spec > 8 && rec.mass >= 3 ? Math.sqrt(THREE.MathUtils.clamp((before - E + (E - spent) * 0.9) / Math.max(1e-6, before), 0, 0.81)) : -1;
-  const vel = keep > 0.1 ? [b0.pvx * keep, b0.pvy * keep, b0.pvz * keep] : [b0.vx, b0.vy, b0.vz];
+  const vel = keep > 0.1 ? [h.pvx * keep, h.pvy * keep, h.pvz * keep] : h.t === undefined ? [b0.vx, b0.vy, b0.vz] : [h.vx, h.vy, h.vz];
   if (gone.length) {
     crushOf(F, rec.id, gone);
     const at = _stFineAt(st, gone[0], _stP).applyMatrix4(rec.M), lump = gone.length / st.K3;
@@ -4837,19 +5042,29 @@ function _stBreak(world, rec, h, E, spent, before, spec, now) {
   }
   const made = splitChunk(F, rec.id, groups), w0 = b0 && b0.rb ? b0.rb.angvel() : null;
   rec.spin0 = w0 ? [w0.x, w0.y, w0.z] : null;   // (it goes on turning as it was)
+  // (no time for new meshes in this frame: the largest of them, which keeps the number, wears the old ones until its own are
+  // made and the mask with them. All of it is drawn a moment longer, on its way with the largest)
+  // (settled here once: making a great piece's body takes milliseconds, and with the clock looked at again after it the
+  // top of a tower had lost its old meshes and was not given new ones)
+  const full = _stSpent(world) > _ST_DRESS_MS;
+  let worn0 = full ? rec.meshes.splice(0) : null;
+  if (worn0) _stOwes -= worn0.length;
   _stKill(rec, false);
   const out = groups.length > 1 ? Math.min(7, Math.sqrt(spec) * 0.4) : 0;
-  for (const g of made) {
-    let kick = vel;
-    if (out) {
-      const c2 = massOf(F, g.cells), gx = c2.x - st.W / 2, gz = c2.z - st.D / 2;
-      const at = _stP.set(st.x + gx * st.c + gz * st.s, c2.y, st.z - gx * st.s + gz * st.c).applyMatrix4(rec.M);
-      const ox = at.x - h.x, oy = at.y - h.y, oz = at.z - h.z, ol = Math.hypot(ox, oy, oz) || 1;
-      kick = [vel[0] * 0.7 + ox / ol * out, vel[1] * 0.7 + Math.abs(oy / ol) * out * 0.4, vel[2] * 0.7 + oz / ol * out];
+  try {
+    for (const g of made) {
+      let kick = vel;
+      if (out) {
+        const c2 = massOf(F, g.cells), gx = c2.x - st.W / 2, gz = c2.z - st.D / 2;
+        const at = _stP.set(st.x + gx * st.c + gz * st.s, c2.y, st.z - gx * st.s + gz * st.c).applyMatrix4(rec.M);
+        const ox = at.x - h.x, oy = at.y - h.y, oz = at.z - h.z, ol = Math.hypot(ox, oy, oz) || 1;
+        kick = [vel[0] * 0.7 + ox / ol * out, vel[1] * 0.7 + Math.abs(oy / ol) * out * 0.4, vel[2] * 0.7 + oz / ol * out];
+      }
+      const nr = _stSpawn(world, st, g.id, g.cells, rec, kick, out > 0, 0, !full && g.id === rec.id);
+      if (nr) { nr.landed = rec.landed; nr.hits = rec.hits; nr.lastBreak = shatter ? now : rec.lastBreak; nr.gen = rec.gen + (shatter ? 1 : 0); }
+      if (worn0 && nr && nr.owed && g.id === rec.id) { nr.meshes = worn0; nr.worn = worn0.length; worn0 = null; }
     }
-    const nr = _stSpawn(world, st, g.id, g.cells, rec, kick, out > 0);
-    if (nr) { nr.landed = rec.landed; nr.hits = rec.hits; nr.lastBreak = shatter ? now : rec.lastBreak; nr.gen = rec.gen + (shatter ? 1 : 0); }
-  }
+  } finally { if (worn0) { _stOwes += worn0.length; for (const im of worn0) _stGive(im); } }
 }
 
 /** Of the groups a piece (id) broke into, those too small to be a piece go to dust: the rest. */
@@ -4973,11 +5188,19 @@ function _updateStructs(world, now) {
   if (dt > 0) _stGovern();
   roomsTick(now);
   if (_stLater.length) _stCatchUp(world);
+  const mine = _stOpen(world);
+  try { _moveStructs(world, now, dt); } finally { _stClose(world, mine); }
+  if (dt > 0) _stAhead(world, now);
+  // (and the time for new structures: in the moment a blow freezes the picture world.time stands still, and it is spent on them)
+  _stBusyT = world.time; _stBusyMs = _stMadeMs = 0;
+}
+function _moveStructs(world, now, dt) {
+  if (_stHeldHits.length) _stTakeHeld(world, now);
   if (_chunkWorld && _stRecs.length && dt > 0) {
     // (the kaiju wades through what lies in the street and shoulders it aside: its legs, as a ball)
     const kp = world.kaijuPos, on = kp && Number.isFinite(kp.x) && Number.isFinite(kp.z);
     _chunkWorld.pusher(on ? kp.x : 0, 4.2, on ? kp.z : 0, on ? 4.2 : 0);
-    _chunkWorld.step(dt, (h) => _stHit(world, h, now));
+    _chunkWorld.step(dt, (h) => _stTake(world, h, now));
   }
   let coreMoved = false, shedN = 0;
   for (let k = _stRecs.length - 1; k >= 0; k--) {
@@ -5007,7 +5230,7 @@ function _updateStructs(world, now) {
         const v = hd.vel, cells = rec.st.F.chunks.get(rec.id) || rec.cells, st = rec.st, id = rec.id;
         _stKill(rec, false);
         // (what it hit took most of its speed: it drops from there, and breaks as it lands)
-        const nr = _stSpawn(world, st, id, cells, rec, [v.x * 0.25, Math.min(0, v.y * 0.25), v.z * 0.25], true);
+        const nr = _stSpawn(world, st, id, cells, rec, [v.x * 0.25, Math.min(0, v.y * 0.25), v.z * 0.25], true, 0, true);
         if (nr) { nr.gen = rec.gen; nr.landed = true; }
       }
     } else if (!rec.dead && rec.body) {
@@ -5065,7 +5288,8 @@ function _updateStructs(world, now) {
     }
   }
   _stWaves(world, now);
-  _stDueRooms();
+  if (_stBare.length) _stDressDue(world);
+  _stDueRooms(world);
   for (let k = _structs.length - 1; k >= 0; k--) {
     const st = _structs[k];
     if (st.revDirty) { st.revDirty = false; st.S.rev++; }
@@ -5179,12 +5403,14 @@ function _stWaves(world, now) {
   }
 }
 function _resetStructs() {
-  _stLater.length = 0;
+  _stLater.length = 0; _stHeldHits.length = 0;
+  for (const P of _stPlans) P.b._stPlan = null;
+  _stPlans.clear(); _stAheadList.length = 0; _stAheadT = -1; _stSince = 0;
   _stWaveList.length = 0; _stTrailT = -1;
   resetHero();
   for (const car of _stCarList.splice(0)) car.removeFromParent();
   while (_structs.length) _stDrop(_structs[0], false);
-  _stRecs.length = 0; _stChunks = 0; _stMeshes = 0; _stLast = null; _stMadeT = -1; _stDustT = -1;
+  _stRecs.length = 0; _stBare.length = 0; _stOwes = 0; _stChunks = 0; _stMeshes = 0; _stLast = null; _stMadeT = -1; _stDustT = -1;
   for (const im of _stInnerSpare.splice(0)) { im.material.dispose(); im.dispose(); }
   // (rooms and pieces a replay put back on the card)
   for (const [rc, geos] of _stInnerBack) _stInnerFree(rc.g, geos);
@@ -5196,7 +5422,7 @@ function _resetStructs() {
 /** For tests and the debug overlay: the structures and their pieces. */
 export function getStructStats() {
   return { structs: _structs.length, down: _structs.filter((s) => s.down).length, fading: _structs.filter((s) => s.fade >= 0).length, chunks: _stChunks, pieces: _stRecs.length,
-    resting: _stRecs.filter((r) => r.restT >= 0 && r.fade < 0).length, held: _stRecs.filter((r) => r.held).length, moving: _stRecs.filter((r) => !r.dead && r.body && r.restT < 0 && r.fade < 0).length, meshes: _stMeshes, cores: _structs.reduce((n, s) => n + s.cores.size, 0), engine: _chunkWorld ? _chunkWorld.engine : 'none', bodies: _chunkWorld ? _chunkWorld.count : 0 };
+    resting: _stRecs.filter((r) => r.restT >= 0 && r.fade < 0).length, held: _stRecs.filter((r) => r.held).length, moving: _stRecs.filter((r) => !r.dead && r.body && r.restT < 0 && r.fade < 0).length, meshes: _stMeshes, owed: _stOwes, cores: _structs.reduce((n, s) => n + s.cores.size, 0), engine: _chunkWorld ? _chunkWorld.engine : 'none', bodies: _chunkWorld ? _chunkWorld.count : 0 };
 }
 /** The piece of a building lying nearest (x, z) within reach that a kaiju could pick up: { x, z, r, take() }, or
  *  null. take(): the piece leaves the rigid-body world and follows the handle it returns (an Object3D for the hand
@@ -5205,7 +5431,7 @@ export function getStructStats() {
 export function nearestPiece(x, z, reach) {
   let best = null, bd = Infinity;
   for (const rec of _stRecs) {
-    if (rec.dead || rec.held || rec.fade >= 0 || rec.restT < 0 || !rec.body || rec.mass < 0.25 || rec.mass > 9) continue;
+    if (rec.dead || rec.held || rec.owed || rec.fade >= 0 || rec.restT < 0 || !rec.body || rec.mass < 0.25 || rec.mass > 9) continue;
     const d = Math.hypot(rec.body.x - x, rec.body.z - z) - rec.r;
     if (d < reach && d < bd) { bd = d; best = rec; }
   }

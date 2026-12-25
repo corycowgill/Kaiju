@@ -10,11 +10,12 @@
 
 import * as THREE from 'three';
 import { QUALITY_PROFILE } from './quality.js';
+import { uploadSpan } from './carBatch.js';
 
 const PMUL = QUALITY_PROFILE.particleMul;
 const CAP = PMUL >= 1 ? 1400 : (PMUL >= 0.5 ? 600 : 240);
 const _pos = new Float32Array(CAP * 3), _vel = new Float32Array(CAP * 3), _rot = new Float32Array(CAP * 3), _spin = new Float32Array(CAP * 3);
-const _size = new Float32Array(CAP), _age = new Float32Array(CAP), _life = new Float32Array(CAP), _rest = new Uint8Array(CAP);
+const _size = new Float32Array(CAP), _age = new Float32Array(CAP), _life = new Float32Array(CAP), _rest = new Uint8Array(CAP);   // (rest: 1 lying, 2 lying and its matrix written)
 let _n = 0, _over = 0, _im = null, _lastNow = null;
 const _col = new THREE.Color(), _M = new THREE.Matrix4(), _Q = new THREE.Quaternion(), _E = new THREE.Euler(), _P = new THREE.Vector3(), _S = new THREE.Vector3();
 
@@ -37,7 +38,7 @@ function _ensure(scene) {
 // ---- What spills out of rooms torn open: paper, that comes fluttering down for seconds after, and small things off
 // desks and shelves. One more instanced mesh, boxes, on the same terms (emitGrit with o.bits throws them).
 const BITS = PMUL >= 1 ? 760 : PMUL >= 0.5 ? 260 : 0, _bitS = 14;   // (p 3, v 3, rot 3, spin 3, age, life; size apart)
-const _bit = new Float32Array(BITS * _bitS), _bitD = new Float32Array(BITS * 3), _bitP = new Uint8Array(BITS);
+const _bit = new Float32Array(BITS * _bitS), _bitD = new Float32Array(BITS * 3), _bitP = new Uint8Array(BITS);   // (P: 1 paper, 0 a thing, 2 a thing lying, its matrix written)
 const BIT_COL = [0x3a4a66, 0x22242a, 0x8c5a34, 0xb08a58, 0x9a9da2, 0xb5432e, 0x3f6d5c];
 let _bn = 0, _bover = 0, _bim = null;
 function _emitBits(scene, at, n, o) {
@@ -50,6 +51,7 @@ function _emitBits(scene, at, n, o) {
   }
   if (_bim.parent !== scene) { _bn = 0; _bim.count = 0; scene.add(_bim); }
   const sp = o.speed || [2, 8], spread = o.spread || 1, dx = o.dir ? o.dir.x : 0, dz = o.dir ? o.dir.z : 0;
+  let lo = BITS, hi = -1;
   for (let k = 0, m = Math.floor(n * PMUL + Math.random()); k < m; k++) {
     let i;
     if (_bn < BITS) i = _bn++; else { i = _bover; _bover = (_bover + 1) % BITS; }
@@ -65,18 +67,20 @@ function _emitBits(scene, at, n, o) {
     if (paper) { _bitD[i * 3] = 0.13; _bitD[i * 3 + 1] = 0.006; _bitD[i * 3 + 2] = 0.18; } else { _bitD[i * 3] = s; _bitD[i * 3 + 1] = s * (0.3 + Math.random() * 0.9); _bitD[i * 3 + 2] = s * (0.6 + Math.random() * 0.7); }
     _col.set(paper ? 0xf2f0e8 : BIT_COL[Math.floor(Math.random() * BIT_COL.length)]);
     _col.toArray(_bim.instanceColor.array, i * 3);
+    if (i < lo) lo = i; if (i > hi) hi = i;
   }
-  _bim.instanceColor.needsUpdate = true;
+  if (hi >= 0) uploadSpan(_bim.instanceColor, lo, hi + 1);
 }
 function _tickBits(dt) {
   if (!_bim) return;
   if (!_bn) { _bim.count = 0; return; }
   const m = _bim.instanceMatrix.array, c = _bim.instanceColor.array;
+  let lo = -1, hi = -1, cLo = -1, cHi = -1;   // (first and last place written: matrices, colours. The rest is on the GPU as it is)
   for (let i = 0; i < _bn;) {
     const b = i * _bitS;
     if ((_bit[b + 12] += dt) >= _bit[b + 13]) {
       const j = --_bn;
-      if (i !== j) { _bit.copyWithin(b, j * _bitS, (j + 1) * _bitS); _bitD.copyWithin(i * 3, j * 3, j * 3 + 3); c.copyWithin(i * 3, j * 3, j * 3 + 3); _bitP[i] = _bitP[j]; }
+      if (i !== j) { _bit.copyWithin(b, j * _bitS, (j + 1) * _bitS); _bitD.copyWithin(i * 3, j * 3, j * 3 + 3); c.copyWithin(i * 3, j * 3, j * 3 + 3); _bitP[i] = _bitP[j] === 1 ? 1 : 0; if (cLo < 0) cLo = i; cHi = i; }
       if (_bover > _bn) _bover = 0;
       continue;
     }
@@ -92,15 +96,18 @@ function _tickBits(dt) {
         if (!paper && _bit[b + 4] < -4) { _bit[b + 1] = floor + 0.001; _bit[b + 4] *= -0.28; _bit[b + 3] *= 0.5; _bit[b + 5] *= 0.5; }
         else { _bit[b + 1] = floor; _bit[b + 6] = _bit[b + 8] = 0; }   // (down, flat)
       }
-    }
+    } else if (_bitP[i] === 2 && _bit[b + 13] - _bit[b + 12] >= 0.5) { i++; continue; }   // (lies as it was written, until it shrinks)
     const s = Math.min(1, (_bit[b + 13] - _bit[b + 12]) / 0.5);
     _Q.setFromEuler(_E.set(_bit[b + 6], _bit[b + 7], _bit[b + 8]));
     _M.compose(_P.set(_bit[b], _bit[b + 1], _bit[b + 2]), _Q, _S.set(_bitD[i * 3] * s, _bitD[i * 3 + 1] * s, _bitD[i * 3 + 2] * s));
     _M.toArray(m, i * 16);
+    if (!paper && _bit[b + 1] <= floor) _bitP[i] = 2;
+    if (lo < 0) lo = i; hi = i;
     i++;
   }
   _bim.count = _bn;
-  _bim.instanceMatrix.needsUpdate = true; _bim.instanceColor.needsUpdate = true;
+  if (hi >= 0) uploadSpan(_bim.instanceMatrix, lo, hi + 1);
+  if (cHi >= 0) uploadSpan(_bim.instanceColor, cLo, cHi + 1);
 }
 
 /** n shards at `at` (spread: how far round it they start). o: { speed: [min, max] outward,
@@ -118,6 +125,7 @@ export function emitGrit(scene, at, n, o = {}) {
   const sp = o.speed || [1, 5], up = o.up || [0, 4], sz = o.size || [0.1, 0.3], spread = o.spread || 0, life = o.life || 2.2;
   const dx = o.dir ? o.dir.x : 0, dz = o.dir ? o.dir.z : 0;
   _col.set(o.color != null ? o.color : 0x8a837a);
+  let lo = CAP, hi = -1;
   for (let k = 0; k < n; k++) {
     let i;
     if (_n < CAP) i = _n++;
@@ -131,8 +139,9 @@ export function emitGrit(scene, at, n, o = {}) {
     // (a little lighter or darker than its stone, some sooted)
     const k2 = 0.6 + Math.random() * 0.55;
     _im.instanceColor.array[i * 3] = _col.r * k2; _im.instanceColor.array[i * 3 + 1] = _col.g * k2; _im.instanceColor.array[i * 3 + 2] = _col.b * k2;
+    if (i < lo) lo = i; if (i > hi) hi = i;
   }
-  _im.instanceColor.needsUpdate = true;
+  uploadSpan(_im.instanceColor, lo, hi + 1);
 }
 
 /** Once a frame, on game time. */
@@ -142,7 +151,7 @@ export function tickGrit(now) {
   _tickBits(dt);
   if (!_im || !_n) { if (_im) _im.count = 0; return; }
   const m = _im.instanceMatrix.array, c = _im.instanceColor.array;
-  let i = 0;
+  let i = 0, lo = -1, hi = -1, cLo = -1, cHi = -1;   // (as in _tickBits)
   while (i < _n) {
     _age[i] += dt;
     if (_age[i] >= _life[i]) {
@@ -151,7 +160,8 @@ export function tickGrit(now) {
         for (let q = 0; q < 3; q++) {
           _pos[i * 3 + q] = _pos[j * 3 + q]; _vel[i * 3 + q] = _vel[j * 3 + q]; _rot[i * 3 + q] = _rot[j * 3 + q]; _spin[i * 3 + q] = _spin[j * 3 + q]; c[i * 3 + q] = c[j * 3 + q];
         }
-        _size[i] = _size[j]; _age[i] = _age[j]; _life[i] = _life[j]; _rest[i] = _rest[j];
+        _size[i] = _size[j]; _age[i] = _age[j]; _life[i] = _life[j]; _rest[i] = _rest[j] ? 1 : 0;   // (its matrix is still to be written here)
+        if (cLo < 0) cLo = i; cHi = i;
       }
       if (_over > _n) _over = 0;
       continue;
@@ -168,16 +178,20 @@ export function tickGrit(now) {
         else _rest[i] = 1;
       }
     }
-    // (lies a moment, then shrinks away over its last 0.4 s)
-    const left = _life[i] - _age[i], s = _size[i] * Math.min(1, left / 0.4);
+    // (lies a moment, as it was written, then shrinks away over its last 0.4 s)
+    const left = _life[i] - _age[i];
+    if (_rest[i] === 2 && left >= 0.4) { i++; continue; }
+    const s = _size[i] * Math.min(1, left / 0.4);
     _Q.setFromEuler(_E.set(_rot[i3], _rot[i3 + 1], _rot[i3 + 2]));
     _M.compose(_P.set(_pos[i3], _pos[i3 + 1], _pos[i3 + 2]), _Q, _S.set(s, s * 0.7, s));
     _M.toArray(m, i * 16);
+    if (_rest[i]) _rest[i] = 2;
+    if (lo < 0) lo = i; hi = i;
     i++;
   }
   _im.count = _n;
-  _im.instanceMatrix.needsUpdate = true;
-  _im.instanceColor.needsUpdate = true;
+  if (hi >= 0) uploadSpan(_im.instanceMatrix, lo, hi + 1);
+  if (cHi >= 0) uploadSpan(_im.instanceColor, cLo, cHi + 1);
 }
 
 /** Drop every shard (a new city). */
@@ -186,7 +200,7 @@ export function resetGrit() { _n = 0; _over = 0; _lastNow = null; if (_im) _im.c
 /** For the loading screen's warm frame: the grit mesh with one shard on `stage`; returns how to take it off. */
 export function stageGrit(stage) {
   _ensure(stage);
-  _im.count = 1; _im.setMatrixAt(0, _M.makeScale(1, 1, 1)); _im.instanceMatrix.needsUpdate = true;
+  _im.count = 1; _im.setMatrixAt(0, _M.makeScale(1, 1, 1)); uploadSpan(_im.instanceMatrix, 0, 1);
   return () => { _n = 0; _im.count = 0; if (_im.parent) _im.parent.remove(_im); };
 }
 

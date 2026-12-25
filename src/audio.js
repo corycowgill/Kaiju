@@ -6,6 +6,18 @@
 
 import { cachedFetch } from './assetCache.js';
 
+// Sound draws from a random stream of its own (xorshift, begun from the clock): out of the game's Math.random, whether a sound
+// played changed what happened next in the fight.
+let _seed = (Date.now() ^ 0x5bd1e995) | 1;
+export function soundRandom() { _seed ^= _seed << 13; _seed ^= _seed >>> 17; _seed ^= _seed << 5; return (_seed >>> 0) / 4294967296; }
+/** White noise all through d, even over -1 .. 1 (the factor: 2 ** -31) */
+function _fillNoise(d) {
+  let s = _seed;
+  for (let i = 0; i < d.length; i++) { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; d[i] = s * 4.656612873077393e-10; }
+  _seed = s;
+}
+const NOISE_S = 5; // s of white noise under every synthesized layer (Audio._noise)
+
 const SFX_DIR = 'assets/sfx/';
 const VO_DIR = 'assets/vo/', VO_REC = 2, VO_GAIN = 2.4; // (the master runs at 0.45: the booth is the loudest thing that is not an explosion)
 
@@ -229,7 +241,7 @@ const UI_CUE = {
   },
   // focus tick: tiny, high, a little different every time
   move(a, t) {
-    const j = 0.97 + 0.06 * Math.random();
+    const j = 0.97 + 0.06 * soundRandom();
     a._uiTone(t, 'triangle', 2100 * j, 1500 * j, 0.025, 0.002, 0.045, 0.07);
     a._uiNoise(t, 'highpass', 5000, 5000, 0.7, 0.001, 0.02, 0.035);
   },
@@ -294,7 +306,7 @@ class Audio {
   // Must be called from a user gesture (click / touchstart) to satisfy autoplay policies.
   // The menu's ui() cues may have built the graph already; init() then only loads the bank.
   init() {
-    if (this._graph()) this.loadSfx();
+    if (this._graph()) { this._noise(); this.loadSfx(); }
   }
 
   // The AudioContext and the fixed graph, without fetching anything. Returns false when the
@@ -375,8 +387,8 @@ class Audio {
     if (t - (this._lastPlay[key] ?? -1e9) < (kind === 'move' ? 0.04 : 0.08)) return;
     this._lastPlay[key] = t;
     if (!this._uiNoiseBuf) {
-      const b = (this._uiNoiseBuf = c.createBuffer(1, c.sampleRate, c.sampleRate)), d = b.getChannelData(0);
-      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      const b = (this._uiNoiseBuf = c.createBuffer(1, c.sampleRate, c.sampleRate));
+      _fillNoise(b.getChannelData(0));
     }
     UI_CUE[kind](this, t + 0.005);
   }
@@ -424,7 +436,7 @@ class Audio {
     }
     s.connect(f); f.connect(g); g.connect(this.fxVol);
     s.onended = () => { try { s.disconnect(); f.disconnect(); g.disconnect(); } catch (e) {} };
-    s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.02);
+    s.start(t, soundRandom() * 0.5); s.stop(t + dur + 0.02);
   }
 
   _now() { return this.ctx.currentTime; }
@@ -488,13 +500,13 @@ class Audio {
     if (voices.length >= maxVoices) return true;
 
     // Random variation, avoiding an immediate repeat when there's a choice
-    let k = Math.floor(Math.random() * bufs.length);
+    let k = Math.floor(soundRandom() * bufs.length);
     if (bufs.length > 1 && k === this._lastPick[name]) k = (k + 1) % bufs.length;
     this._lastPick[name] = k;
 
     const src = this.ctx.createBufferSource();
     src.buffer = bufs[k];
-    const r = rate * (1 + (Math.random() * 2 - 1) * jitter);
+    const r = rate * (1 + (soundRandom() * 2 - 1) * jitter);
     src.playbackRate.value = r;
     const g = this.ctx.createGain();
     g.gain.value = baseGain * gain;
@@ -863,15 +875,26 @@ class Audio {
     osc.stop(t + dur + 0.05);
   }
 
+  // The white noise under noise() and _noiseLayer(): one buffer for all of them, made as START is pressed (init). Each used
+  // to fill its own, sample by sample, in the frame its building came down: 326,400 of them for a skyscraper.
+  _noise() {
+    if (!this._noiseBuf) { const c = this.ctx; _fillNoise((this._noiseBuf = c.createBuffer(1, Math.round(c.sampleRate * NOISE_S), c.sampleRate)).getChannelData(0)); }
+    return this._noiseBuf;
+  }
+  _noiseSrc() { const src = this.ctx.createBufferSource(); src.buffer = this._noise(); src.loop = true; return src; }
+  // Where in it a layer that begins at t starts. Each goes 0.618 of the way round from the one before, reckoned at one and the
+  // same moment: of any 30 that sound together no two are within 0.1 s of each other, so none doubles another. (On a whole
+  // sample: read between two, noise loses its top.)
+  _noiseAt(t) {
+    this._noiseK = ((this._noiseK ?? soundRandom()) + 0.6180339887498949) % 1;
+    return Math.floor((this._noiseK + t / NOISE_S) % 1 * this._noiseBuf.length) / this.ctx.sampleRate;
+  }
+
   // White noise burst with low-pass colour
   noise(dur, filterFreq = 600, vol = 0.6, bus = null) {
     if (!this.ctx || this.muted) return;
     const t = this._now();
-    const len = Math.floor(this.ctx.sampleRate * dur);
-    const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
-    const data = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-    const src = this.ctx.createBufferSource(); src.buffer = buf;
+    const src = this._noiseSrc();
     const filter = this.ctx.createBiquadFilter();
     filter.type = 'lowpass';
     filter.frequency.setValueAtTime(filterFreq, t);
@@ -880,8 +903,8 @@ class Audio {
     g.gain.setValueAtTime(vol, t);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     src.connect(filter); filter.connect(g); g.connect(bus || this.sfxOut);
-    src.start(t);
-    src.stop(t + dur + 0.05);
+    src.start(t, this._noiseAt(t));
+    src.stop(t + dur);
   }
 
   // ----- Game sounds -----
@@ -953,7 +976,7 @@ class Audio {
     }
     if (metal) {
       // a struck plate: the modes of a free bar over a hard tick
-      const f0 = (material === 'air' ? 560 : 300) * (heavy ? .78 : 1) * (0.94 + Math.random() * 0.12), len = (material === 'air' ? .2 : .42) * (heavy ? 1.4 : 1);
+      const f0 = (material === 'air' ? 560 : 300) * (heavy ? .78 : 1) * (0.94 + soundRandom() * 0.12), len = (material === 'air' ? .2 : .42) * (heavy ? 1.4 : 1);
       const modes = [[1, .34, 1], [2.76, .26, .7], [5.4, .16, .45], [8.93, .09, .3]];
       for (const [ratio, vol, life] of modes) {
         const o = this.ctx.createOscillator(), og = this.ctx.createGain();
@@ -1084,11 +1107,11 @@ class Audio {
   }
 
   // A curtain wall's glass going where a blow landed (city.js, a building with a structure)
-  glassBreak(vol = 1) { this._play('glass', Math.max(0.05, Math.min(1, vol)), 0.9 + Math.random() * 0.35); }
+  glassBreak(vol = 1) { this._play('glass', Math.max(0.05, Math.min(1, vol)), 0.9 + soundRandom() * 0.35); }
   // Building destroyed: concrete collapse, sometimes with a glass shatter on top
   collapse() {
     if (this._play('collapse')) {
-      if (Math.random() < 0.6) this._play('glass', 1, 1, 0.05 + Math.random() * 0.2);
+      if (soundRandom() < 0.6) this._play('glass', 1, 1, 0.05 + soundRandom() * 0.2);
       return;
     }
     this._combatFallback('collapse', .82, 490, .61);
@@ -1096,10 +1119,7 @@ class Audio {
 
   // A shaped noise layer: filter type / frequency / Q, held at vol from `attack` to `hold` s after `delay`, then gone by `dur`
   _noiseLayer(dur, type, freq, q, vol, delay = 0, attack = 0.02, hold = 0) {
-    const ctx = this.ctx, t = this._now() + delay, len = Math.floor(ctx.sampleRate * dur);
-    const buf = ctx.createBuffer(1, len, ctx.sampleRate), data = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-    const src = ctx.createBufferSource(); src.buffer = buf;
+    const ctx = this.ctx, t = this._now() + delay, src = this._noiseSrc();
     const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
@@ -1107,7 +1127,7 @@ class Audio {
     if (hold > attack) g.gain.setValueAtTime(Math.max(0.0002, vol), t + hold);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     src.connect(f); f.connect(g); g.connect(this.sfxOut);
-    src.start(t); src.stop(t + dur + 0.05);
+    src.start(t, this._noiseAt(t)); src.stop(t + dur);
   }
 
   // A collapse in layers (city.js falls, docs/destruction-plan.md 1.4). 'crack': the moment it gives
@@ -1129,7 +1149,7 @@ class Audio {
     } else if (phase === 'land') {
       if (!this._play('collapse', (0.6 + 0.5 * size) * vol, 1.02 - 0.12 * size)) this._combatFallback('collapse', .82, 490, .61);
       this._noiseLayer(1.2 + size * 1.2, 'bandpass', 2600, 0.9, (0.08 + 0.1 * size) * vol, 0.12, 0.05, 0.3);
-      if (Math.random() < 0.5) this._play('glass', 0.6 * vol, 1, 0.1 + Math.random() * 0.3);
+      if (soundRandom() < 0.5) this._play('glass', 0.6 * vol, 1, 0.1 + soundRandom() * 0.3);
     }
   }
 
@@ -1141,13 +1161,13 @@ class Audio {
     const ctx = this.ctx, t = this._now();
     if (t - (this._creakT ?? -9) < 0.5) return;
     this._creakT = t;
-    const dur = 0.7 + size * 0.9, f0 = 95 - size * 45 + Math.random() * 20;
+    const dur = 0.7 + size * 0.9, f0 = 95 - size * 45 + soundRandom() * 20;
     const osc = ctx.createOscillator();
     osc.type = 'sawtooth';
     osc.frequency.setValueAtTime(f0, t);
-    osc.frequency.linearRampToValueAtTime(f0 * (0.7 + Math.random() * 0.1), t + dur);
+    osc.frequency.linearRampToValueAtTime(f0 * (0.7 + soundRandom() * 0.1), t + dur);
     const lfo = ctx.createOscillator(), lg = ctx.createGain();
-    lfo.frequency.value = 6 + Math.random() * 6; lg.gain.value = f0 * 0.05;
+    lfo.frequency.value = 6 + soundRandom() * 6; lg.gain.value = f0 * 0.05;
     lfo.connect(lg); lg.connect(osc.frequency);
     const bp = ctx.createBiquadFilter();
     bp.type = 'bandpass'; bp.frequency.value = 420 - size * 160; bp.Q.value = 5;
@@ -1176,7 +1196,7 @@ class Audio {
   // jet = mid-air blast with falling wreckage.
   vehicleDestroyed(type) {
     if (type === 'tank') {
-      if (this._play('kill_tank')) { this._play('explosion_small', 0.7, 0.9, 0.3 + Math.random() * 0.25); return; }
+      if (this._play('kill_tank')) { this._play('explosion_small', 0.7, 0.9, 0.3 + soundRandom() * 0.25); return; }
       this.tone(90, 0.25, 'square', 0.35, -50); this.noise(0.3, 1200, 0.35);
     } else if (type === 'heli') {
       if (this._play('kill_heli')) return;
@@ -1493,12 +1513,12 @@ class Audio {
     }
     let k = vari;
     if (k < 0 || !bank[k]) {
-      k = Math.floor(Math.random() * bank.length);
+      k = Math.floor(soundRandom() * bank.length);
       if (bank.length > 1 && (k === this._lastPick[name] || !bank[k])) k = (k + 1) % bank.length;
       if (!bank[k]) k = 0;
       this._lastPick[name] = k;
     }
-    const r = rate * (1 + (Math.random() * 2 - 1) * row[4]);
+    const r = rate * (1 + (soundRandom() * 2 - 1) * row[4]);
     this._lastPlay[name] = at;
     const duck = WR_SUB_DUCK[name];
     if (duck) {
@@ -1528,7 +1548,7 @@ class Audio {
     const set = VOX[family], cuts = set && set[kind];
     if (!cuts) return false;
     const key = 'vox_' + kind + family;
-    let k = Math.floor(Math.random() * cuts.length);
+    let k = Math.floor(soundRandom() * cuts.length);
     if (cuts.length > 1 && k === this._lastPick[key]) k = (k + 1) % cuts.length;
     this._lastPick[key] = k;
     const cut = cuts[k], bank = this.sfx[cut[0]], buf = bank && (bank[cut[1]] || bank[0]);
@@ -1537,7 +1557,7 @@ class Audio {
     const t = this._now(), at = t + when;
     if (Math.abs(at - (this._lastPlay[key] ?? -1e9)) < 0.18) return true;
     this._lastPlay[key] = at;
-    const j = (1 + (Math.random() * 2 - 1) * 0.05) * this._voiceRate(who);
+    const j = (1 + (soundRandom() * 2 - 1) * 0.05) * this._voiceRate(who);
     return this._wrStart(buf, key, cut[6] * gain, cut[4] * j, at, pan, prio, Math.min(cut[2], Math.max(0, buf.duration - cut[3] - 0.05)), cut[3], 0, cut[5] * j);
   }
 

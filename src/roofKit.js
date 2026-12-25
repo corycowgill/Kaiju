@@ -12,6 +12,7 @@
 // Where things go comes from the model itself: its flat roofs (_roofOf) and the walls over the pavement (_wallsOf), read
 // once a model. Which things, from the building's own random stream: the same for every player and every run.
 import * as THREE from 'three';
+import { uploadSpan } from './carBatch.js';
 
 const M = 0.2;            // units a metre
 const KIT_TILE = 200;     // units: the side of a tile
@@ -449,7 +450,7 @@ class KitSlot {
     const e = this.at.elements, gone = Math.hypot(e[0], e[1], e[2]) < 0.001; // (hidden: city.js shrinks a mesh to a ten-thousandth, carve.js to nothing)
     for (const it of this.items) {
       const mt = gone ? _zero : _w.multiplyMatrices(this.at, it.matrix);
-      const im = it.im; im.setMatrixAt(it.idx, mt); im.instanceMatrix.addUpdateRange(it.idx * 16, 16); im.instanceMatrix.needsUpdate = true;
+      it.im.setMatrixAt(it.idx, mt); uploadSpan(it.im.instanceMatrix, it.idx, it.idx + 1); // (one range a mesh: of a mesh out of sight the list only grew)
     }
   }
   /** All of it as one mesh, as it stands. Made when first asked for; release() lets it go again. */

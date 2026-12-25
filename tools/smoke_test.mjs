@@ -1783,9 +1783,11 @@ await step('rampage', async () => {
   }
   // Structure (src/structure.js, the structure section of city.js): a building breaks where it is hit, and falls as
   // what is left of its structure decides; its pieces are rigid bodies (src/chunkPhysics.js)
-  {
+  try {
     const { loadChunkPhysics } = await import('../src/chunkPhysics.js');
     const engine = await loadChunkPhysics();
+    // (a clock that stands still: what breaks in the frame of a blow, and what waits for the next, must not hang on how fast this machine is. 'No time', below, has a clock of its own)
+    const still = performance.now(); performance.now = () => still;
     const runFor = (s) => { for (let k = 0; k < s * 20; k++) { world.time += 0.05; for (const a of res.cityAnimators) a.update(0.05, world.time); } };
     const finite = () => { let bad = 0; scene.traverse((o) => { if (o.userData.structId && !o.matrix.elements.every(Number.isFinite)) bad++; }); return bad; };
     world.noStructure = false;
@@ -1815,6 +1817,8 @@ await step('rampage', async () => {
       show(a);
       const h0 = a.h, hp0 = a.hp;
       a.damage(a.maxHp * 0.3 * city.toughnessOf(a), new THREE.Vector3(a.x + a.w / 2, a.h * 0.92, a.z), world, { r: 4 });
+      // (a big one nobody was near is worked out over the next frames, the blow waiting for it: under a second)
+      for (let k = 0; k < 18 && !city.structOf(a); k++) runFor(0.05);
       const sa = city.structOf(a);
       if (!sa) fail('structure: a tower that was hit has no structure');
       else {
@@ -1920,6 +1924,88 @@ await step('rampage', async () => {
         if (finite()) fail('structure: a piece of a bridge with a matrix that is not finite');
         summary += `bridge ${sb ? 'broken up (' + sb.nx + 'x' + sb.ny + 'x' + sb.nz + ')' : 'down the old way'}; `;
       }
+      // A machine that has no time: every look at the clock finds the frame's milliseconds for breaking things used up, or lets the
+      // next step of a plan be the last. The same rules, only later: what is owed is paid, what is held over is dealt, and what is drawn is what there is
+      const slow = pool.filter((b) => ok(b) && b.h < 60).slice(0, 2);
+      if (device === 'desktop' && slow.length === 2) {
+        const [p, q] = slow; show(p); show(q);
+        const clock = performance.now;
+        let t = clock(), jump = 0;
+        performance.now = () => (t += jump);
+        try {
+          const tick = (dt = 1 / 60) => { world.time += dt; for (const an of res.cityAnimators) an.update(dt, world.time); };
+          const blow = (b, share, y) => b.damage(b.maxHp * share * city.toughnessOf(b), new THREE.Vector3(b.x + b.w / 2, b.h * y, b.z), world, { r: 5 });
+          // One plan in one go, the other in steps over many frames: the same cells, rooms and lists of triangles
+          const sum = (a) => { let h = a.length; for (let i = 0; i < a.length; i++) h = (Math.imul(h, 31) + a[i]) | 0; return h; };
+          const plan = () => { const st = city.structOf(p).st; return JSON.stringify([st.nx, st.ny, st.nz, st.K, st.W, st.D, st.x, st.z, sum(st.S.solid), sum(st.S.owner), sum(st.fill), st.rooms && sum(st.rooms), st.space && sum(st.space.clip), (st.buckets || []).map((m) => [m.nT, sum(m.big), m.cells.map((c) => (c ? sum(c) : 0))])]); };
+          const hp = p.hp;
+          blow(p, 0.12, 0.5);
+          const once = city.structOf(p) && plan();
+          for (let k = 0; k < 12; k++) tick();
+          const hp1 = p.hp;
+          if (!once) fail('structure: with time for all of it, a blow made no structure in its own frame');
+          else {
+            city.structOf(p).st.drop(); p.hp = hp; jump = 1.5;
+            let n = 0;
+            for (blow(p, 0.12, 0.5); n < 900 && !city.structOf(p); n++) { tick(1 / 240); if (n % 200 === 199) blow(p, 0.12, 0.5); }
+            if (!city.structOf(p)) fail(`structure: a plan made in steps is not done after ${n} frames`);
+            else { jump = 0; for (let k = 0; k < 12; k++) tick(); const off = (hp1 - p.hp) / p.maxHp; if (n < 199 && Math.abs(off) > 0.05) fail(`structure: a blow that waited took ${(off * 100).toFixed(1)} % more of its health than the same blow at once`); if (n < 5) fail(`structure: a plan meant to be made in steps took ${n} frames`); if (plan() !== once) fail('structure: a plan made in steps is not the plan made in one go'); if (city.structOf(p).st.joltT === undefined) fail('structure: a tower does not rock from a blow that waited for its plan'); }
+          }
+          // A tower down while there is never any time
+          let fell = 0, late = 0, wrong = '', threw = false;
+          const since = new Map(), held = new Set(), was = new Map(), look = () => {
+            let n = 0, wait = 0, due = 0; const mine = new Set();
+            for (const [r, o] of was) if (!r.hitWait && !r.dead && r.fade < 0 && r.hits === o) wrong = 'a blow of a piece held over and never dealt';
+            was.clear();
+            for (const b of res.buildings) if (b._st) {
+              const st = b._st; let bare = 0;
+              for (const im of [...st.meshes, ...(st.foot || [])]) { n++; mine.add(im); }
+              for (const r of st.chunks.values()) {
+                for (const im of r.meshes) { n++; mine.add(im); }
+                if (!r.meshes.length && r.fade < 0 && (st.F.chunks.get(r.id) || []).some((f) => st.tex.image.data[f * 4] === r.id)) wrong = `a piece of ${r.mass.toFixed(1)} cells that nothing draws`;
+                if (r.meshes.length > st.near.length + 1) wrong = `a piece drawn with ${r.meshes.length} meshes`;
+                if (r.owed) { bare++; wait++; due += r.owed - (r.worn || 0); if (st.rev === st.S.rev + st.F.rev) wrong = 'a piece cut out of the mask that has no meshes yet'; if (!since.has(r)) since.set(r, world.time); late = Math.max(late, world.time - since.get(r)); }
+                if (r.hitWait) { wait++; was.set(r, r.hits); held.add(r.hitWait); if (world.time - r.hitWait.t > 0.15) wrong = 'a blow of a piece held over for more than 0.15 s'; }
+              }
+              if ((st.owed || 0) !== bare) wrong = `${st.owed} pieces owed by the count, ${bare} there are`;
+            }
+            if (mine.size !== n) wrong = 'a mesh drawn for two pieces';
+            const all = city.getStructStats(); if (all.meshes !== n) wrong = `${all.meshes} meshes by the count, ${n} there are`; if (all.owed !== due) wrong = `${all.owed} meshes owed by the count, ${due} there are`;
+            for (const o of scene.children) if (o.userData.stShared && !mine.has(o)) wrong = 'a mesh in the scene that no piece has';
+            return wait;
+          };
+          world.onBuildingFell = (b) => { if (b === q) fell++; };
+          jump = 20;
+          for (let k = 0; k < 900 && !wrong && (!q.destroyed || k < 300); k++) { if (k % 6 === 0 && !q.destroyed) blow(q, 0.3, 0.12); tick(); look(); }
+          // (and one made whole again while pieces of it are still waiting takes its debts with it)
+          if (!wrong && city.structOf(p) && !p.destroyed) { p.hp = p.maxHp; blow(p, 0.3, 0.6); if (![...city.structOf(p).st.chunks.values()].some((c) => c.owed)) wrong = 'a blow made its pieces at once'; else { look(); if (!wrong) { city.structOf(p).st.drop(); look(); } } }
+          // (one thrown: down again in a frame with no time left it is there at once; and a clock that passes the marks in the middle of things)
+          if (!wrong) {
+            // (they may all be in the air yet, or too large to lift)
+            let np = null;
+            for (let k = 0; k < 300 && !np && !wrong; k++) { np = city.nearestPiece(q.x, q.z, 120); if (!np) { tick(); look(); } }
+            const root = np && np.take();
+            threw = !!root;
+            if (root) {
+              scene.add(root); tick();
+              const z = pool.filter((b) => ok(b) && b.h < 60 && !slow.includes(b))[3];
+              if (z) { show(z); for (let k = 0; k < 90 && !wrong; k++) { if (k % 6 === 0 && !z.destroyed) blow(z, 0.5, 0.12); if (k === 60 || (k > 12 && root.parent && city.getStructStats().owed > 30)) scene.remove(root); tick(); look(); } }
+              if (root.parent) scene.remove(root);
+            }
+          }
+          for (const [n, b] of pool.filter((o) => ok(o) && o.h < 60 && !slow.includes(o)).slice(0, 6).entries()) { show(b); jump = [3, 0.35, 1.7][n % 3]; for (let k = 0; k < 150 && !wrong; k++) { if (k % 6 === 0 && !b.destroyed) blow(b, 0.4, 0.12); tick(); look(); } }
+          jump = 0;
+          const waited = `${since.size} pieces and ${held.size} blows`, some = since.size && held.size;
+          for (let k = 0; k < 240 && !wrong; k++) { tick(); if (look() && k > 5) wrong = 'still waiting when there is time again'; }
+          delete world.onBuildingFell;
+          if (wrong) fail(`structure: with no time left in a frame: ${wrong}`);
+          else if (!q.destroyed || fell !== 1) fail(`structure: with no time left in a frame a tower was ${q.destroyed ? '' : 'not '}destroyed and fell ${fell} times`);
+          else if (!some) fail(`structure: the clock of this check holds nothing over any more (${waited})`);
+          if (late > 0.5) fail(`structure: a piece went ${late.toFixed(2)} s without its meshes`);
+          if (finite()) fail('structure: a piece made late with a matrix that is not finite');
+          summary += `no time: ${waited} waited, a piece ${late.toFixed(2)} s at most${threw ? ', one thrown' : ''}; `;
+        } finally { performance.now = clock; }
+      }
       // A burst: more collapses in a frame than there may be structures; the rest take the old fall, and the caps hold
       const burst = ((res && res.buildings) || []).filter(ok).slice(0, 60);
       for (const b of burst) show(b);
@@ -1932,8 +2018,9 @@ await step('rampage', async () => {
       if (finite()) fail('structure: a piece of the burst with a matrix that is not finite');
       summary += `burst of ${burst.length}: ${worst.structs} structures, ${worst.chunks} pieces at most; `;
     } else summary += 'structure: no towers to try; ';
-    world.noStructure = true;
-  }
+    const kept = res.buildings.filter((b) => b.destroyed && b._stPlan).length;
+    if (kept) fail(`structure: ${kept} buildings that are gone still have the plan of a structure`);
+  } finally { delete performance.now; world.noStructure = true; }
   world.time = tFall;
   for (const c of traffic.cars.slice(0, 4)) c.explode(world);
   traffic.cars.push(...city.spawnCars(scene, 2, 380, 40));

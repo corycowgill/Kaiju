@@ -1262,6 +1262,9 @@ test('a building stands more plain blows the taller it is, and working on one pa
   assert.equal(crossed,3); // cracked, breaking up, about to go
   assert.equal(bashes.land(b,0,5),null,'nothing for beating rubble');
   const c={maxHp:120,hp:60};assert.equal(bashes.land(c,120,0).n,1);c.hp=50;assert.equal(bashes.land(c,60,0.02).n,1,'one blow in two parts is one');c.hp=40;assert.equal(bashes.land(c,50,60).n,1,'left alone, it starts again');
+  // (felled by this blow, and standing until its pieces are worked out: paid as one that is down, and nothing for the next)
+  const e={maxHp:120,hp:1.2,destroyed:false,_felled:true};assert.deepEqual([bashes.land(e,120,0)].map(r=>[r.fell,r.pts])[0],[true,0]);assert.equal(bashes.land(e,1.2,1),null);
+  assert.equal(bashes.land({maxHp:120,hp:1.2,destroyed:false,_felled:false},120,0).fell,false);
 });
 
 test('every module of src is in the import map under the build number, and nothing in the map is gone',async()=>{
@@ -1284,4 +1287,66 @@ test('the tear shader takes its boxes as nine plain numbers, written corner by c
   U.uCarveMin.at[1].set(1,2,3);U.uCarveMax.at[2].copy(new THREE.Vector3(4,5,6));U.uCarveMax.at[0].setScalar(7);U.uCarveMin.at[2].fromArray([8,9,10]);
   assert.deepEqual([...U.uCarveMin.value.slice(3)],[1,2,3,8,9,10]);assert.deepEqual([...U.uCarveMax.value.slice(0,3),...U.uCarveMax.value.slice(6)],[7,7,7,4,5,6]);
   assert.deepEqual(U.uCarveMin.at[2].toArray(),[8,9,10]);assert.notEqual(createCarveUniforms().uCarveMin.value,U.uCarveMin.value);
+});
+
+// What three does with an instance attribute as it draws: all of it the first time, then the ranges, or all where there are none
+function card(){const at=new Map();return{sent:0,draw(im){for(const a of[im.instanceMatrix,im.instanceColor]){const g=at.get(a);
+  if(!g){at.set(a,{d:a.array.slice(),v:a.version});this.sent+=a.array.length;a.onUploadCallback();continue;}
+  if(g.v===a.version)continue;
+  for(const r of a.updateRanges.length?a.updateRanges:[{start:0,count:a.array.length}]){g.d.set(a.array.subarray(r.start,r.start+r.count),r.start);this.sent+=r.count;}
+  g.v=a.version;a.clearUpdateRanges();a.onUploadCallback();}},
+  has(im,why){for(const a of[im.instanceMatrix,im.instanceColor])assert.deepEqual(at.get(a).d.subarray(0,im.count*a.itemSize),a.array.subarray(0,im.count*a.itemSize),why);}};}
+
+test('grit sends only what it wrote, and all of that when it is drawn again after a while out of sight',async()=>{
+  const {emitGrit,tickGrit,gritCount,resetGrit}=await import('../src/grit.js'),scene=new THREE.Scene(),gpu=card(),random=Math.random;let now=1,seed=5;
+  Math.random=()=>(seed=seed*16807%2147483647)/2147483647;   // (no two of one colour)
+  try{
+  const step=(draw=true)=>{tickGrit(now+=1/60);if(draw)for(const im of scene.children){gpu.draw(im);gpu.has(im,`at ${now.toFixed(2)}`);}};
+  resetGrit();emitGrit(scene,{x:0,y:0.1,z:0},300,{up:[0,0],size:[.1,.3],life:4});step();
+  for(let i=0;i<120;i++)step();
+  // (all of them lie now: nothing to send, and each keeps its own matrix, told by its colour, wherever the ones that go put it)
+  const im=scene.children[0],own=(k)=>im.instanceColor.array.subarray(k*3,k*3+3).join(),mat=(k)=>im.instanceMatrix.array.slice(k*16,k*16+16).join(),lay=new Map();
+  assert.equal(gritCount(),300);for(let k=0;k<300;k++)lay.set(own(k),mat(k));
+  gpu.sent=0;step();assert.equal(gpu.sent,0,'nothing moves, nothing is sent');
+  let moved=0;const place=new Map([...lay.keys()].map((c,k)=>[c,k]));
+  while(gritCount()>40){step(now%0.4<0.1);for(let k=0;k<im.count;k++){assert.ok(lay.has(own(k)));const c=own(k),full=Math.abs(Math.hypot(...im.instanceMatrix.array.subarray(k*16,k*16+3))-Math.hypot(...lay.get(c).split(',').slice(0,3).map(Number)))<1e-9;if(full)assert.equal(mat(k),lay.get(c));if(place.get(c)!==k)moved++;}}
+  assert.ok(moved>0,'some were moved into the places of those that went');
+  // out of sight while more is thrown, in both kinds; then drawn
+  for(let i=0;i<200;i++){if(i%9===0){emitGrit(scene,{x:i,y:6,z:0},60,{spread:1});emitGrit(scene,{x:0,y:3,z:i},20,{bits:true});}step(i%50===49);}
+  // a new city, the count going down and up again
+  resetGrit();step();emitGrit(scene,{x:0,y:4,z:0},30);step();assert.equal(gritCount(),30);
+  }finally{Math.random=random;}
+});
+
+test('rubble heaps send their own places, and everything once the replay has written over them',async()=>{
+  const H=await import('../src/rubbleHeap.js'),scene=new THREE.Scene(),gpu=card();let now=0;
+  const draw=()=>{for(const im of scene.children){gpu.draw(im);gpu.has(im);}};
+  for(let i=0;i<40;i++){H.addRubbleHeap(scene,i*20,0,10,10,30,0x887766,now,0);H.addRuinCap(scene,new THREE.Matrix4().makeTranslation(i,0,0));}
+  draw();gpu.sent=0;H.addRubbleHeap(scene,0,50,10,10,30,null,now,1);draw();assert.equal(gpu.sent,16+3,'one more: one matrix and one colour');
+  gpu.sent=0;for(let i=0;i<30;i++)H.updateRubbleHeaps(now+=.02);draw();assert.equal(gpu.sent,16,'risen some way out of sight: its matrix, once');
+  // the replay writes over them and marks them whole (kaijuCam/tape.js); one more heap before they are drawn must not cut that down to its own place
+  for(const im of scene.children)for(const a of[im.instanceMatrix,im.instanceColor]){a.array.fill(3,0,300);a.clearUpdateRanges();a.needsUpdate=true;}
+  H.addRubbleHeap(scene,0,90,10,10,30,null,now,0);H.addRuinCap(scene,new THREE.Matrix4());draw();
+});
+
+test('a sound makes no noise of its own in the frame it starts, and takes nothing from the game\'s random numbers',async()=>{
+  const {default:audio,soundRandom}=await import('../src/audio.js'),nodes=[],keep={AC:window.AudioContext,si:globalThis.setInterval,r:Math.random};let made=0,drawn=0,now=5;
+  const P=()=>({value:0,setValueAtTime(){},exponentialRampToValueAtTime(){},linearRampToValueAtTime(){},setTargetAtTime(){},cancelScheduledValues(){}});
+  const N=(k)=>()=>{const n={k,gain:P(),frequency:P(),Q:P(),threshold:P(),knee:P(),ratio:P(),attack:P(),release:P(),connect(){},disconnect(){},start(...a){n.at=a;},stop(t){n.end=t;}};nodes.push(n);return n;};
+  window.AudioContext=class{constructor(){this.sampleRate=48000;this.state='running';this.destination={};}get currentTime(){return now;}
+    createBuffer(c,n){made++;const d=new Float32Array(n);return{length:n,duration:n/48000,getChannelData:()=>d};}};
+  for(const k of['Gain','Oscillator','BiquadFilter','BufferSource','DynamicsCompressor'])window.AudioContext.prototype['create'+k]=N(k);
+  globalThis.setInterval=()=>0;audio.loadSfx=()=>{};
+  try{
+    audio.init();assert.equal(made,1,'made as START is pressed');
+    const d=audio._noise().getChannelData(0);let q=0,m=0;for(const v of d){q+=v*v;m+=v;assert.ok(v>=-1&&v<1);}
+    assert.ok(Math.abs(Math.sqrt(q/d.length)-Math.sqrt(1/3))<.005&&Math.abs(m/d.length)<.01,'even white noise, as loud as before');
+    nodes.length=0;Math.random=()=>{drawn++;return keep.r();};
+    audio.collapseLayer('crack',1,1);audio.collapseLayer('rumble',1,1);audio.collapseLayer('land',1,1);audio.creak(1,1);audio.glassBreak();audio.ult();audio.meleeHit('structure');
+    assert.equal(made,1,'no other buffer');assert.equal(drawn,0,'the fight goes on as it would have in silence');
+    const src=nodes.filter(n=>n.k==='BufferSource'),where=src.map(n=>((n.at[1]-n.at[0])%5+5)%5);assert.ok(src.length>=8);
+    for(const n of src)assert.ok(n.loop&&n.end>n.at[0]&&n.at[1]>=0&&n.at[1]<5&&Math.abs(n.at[1]*48000-Math.round(n.at[1]*48000))<1e-6,'round and round until its envelope is out, from a whole sample');
+    where.forEach((a,i)=>where.forEach((b,j)=>{if(i<j)assert.ok(Math.min(Math.abs(a-b),5-Math.abs(a-b))>.1,'no two layers on the same stretch');}));
+    for(let i=0;i<200;i++){const v=soundRandom();assert.ok(v>=0&&v<1);}
+  }finally{Math.random=keep.r;globalThis.setInterval=keep.si;window.AudioContext=keep.AC;audio.ctx=null;delete audio.loadSfx;}
 });

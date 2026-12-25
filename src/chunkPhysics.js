@@ -21,6 +21,7 @@ export function loadChunkPhysics() {
       const R = m.default && m.default.init ? m.default : m;
       await R.init();
       RAPIER = R;
+      _rehearse();
       return true;
     }).catch((e) => {
       _failed = true;
@@ -31,6 +32,25 @@ export function loadChunkPhysics() {
   return _loading;
 }
 export function chunkPhysicsReady() { return !!RAPIER; }
+/** A small fall in a world of its own, a little at a time: the browser compiles the engine's code as it is first used, and that
+ *  was some 10 ms of the frame the first building broke in. */
+function _rehearse() {
+  let w = null, n = 0;
+  const go = () => {
+    try {
+      if (!w) {
+        w = _rapierWorld();
+        w.addStatic('a', { x: 0, y: 0, z: 0, rot: 0.3 }, [[0, 2, 0, 3, 2, 3], [4, 1, 0, 1, 1, 3]], { st: true });
+        for (let k = 0; k < 16; k++) w.addBody({ x: (k % 4) * 1.5 - 2, y: 6 + (k >> 2) * 3, z: (k & 1) - 0.5, boxes: k % 3 ? [[0, 0, 0, 0.8, 0.8, 0.8]] : [[0, 0, 0, 1, 0.5, 1], [0, 1, 0, 0.5, 0.5, 0.5]], vel: [0, -4, 0], spin: [1, 0.5, 0], light: k % 5 === 4 });
+        const [a, b] = [w.addBody({ x: 8, y: 6, z: 0, boxes: [[0, 0, 0, 1, 1, 1]] }), w.addBody({ x: 8, y: 8.2, z: 0, boxes: [[0, 0, 0, 1, 1, 1]] })];
+        w.link(a, b, 8, 7, 0, 0.5); w.hang(b, 8, 9, 0, 0.4);
+      }
+      for (const t0 = performance.now(); n < 120 && performance.now() - t0 < 3; n++) { w.pusher(Math.sin(n / 20) * 4, 1, 0, 2); w.step(_STEP, () => {}); }
+      if (n < 120) setTimeout(go, 0); else { w.dispose(); w = null; }
+    } catch (e) { /* (only a rehearsal) */ }
+  };
+  setTimeout(go, 0);
+}
 
 const _STEP = 1 / 60;
 // Who meets whom (Rapier's interaction groups: membership << 16 | filter): the street and plain buildings, what
@@ -190,7 +210,7 @@ function _rapierWorld() {
     },
     /** Step by dt (game time). onHit({ body, tag, other, energy, speed, x, y, z, box }): a body hit something hard:
      *  tag / box: the static it hit (tag 'ground': the street), other: the body it hit; energy: what the blow took out
-     *  of its motion; (x, y, z): about where. */
+     *  of its motion; (x, y, z): about where; (pvx, pvy, pvz): how it was going. */
     step(dt, onHit) {
       // (two steps at most: behind, the fall runs a little slow. Catching up made the next frame longer still, and so on down)
       acc = Math.min(acc + dt, _STEP * 2);
@@ -240,7 +260,7 @@ function _rapierWorld() {
           if (mc) { const t = mc.translation(); x = t.x; y = t.y; z = t.z; }
           if (h.it.ground) y = 0;
           else if (oc && h.it.key != null) { const t = oc.translation(); x = (x + t.x) / 2; y = (y + t.y) / 2; z = (z + t.z) / 2; }
-          onHit({ body, tag: h.it.tag ?? null, key: h.it.key ?? null, box: h.it.box ?? -1, other: h.it.body || null, energy, speed: Math.sqrt(before), x, y, z });
+          onHit({ body, tag: h.it.tag ?? null, key: h.it.key ?? null, box: h.it.box ?? -1, other: h.it.body || null, energy, speed: Math.sqrt(before), x, y, z, pvx: body.pvx, pvy: body.pvy, pvz: body.pvz });
         }
       }
       for (const b of bodies) {
@@ -313,7 +333,7 @@ function _simpleWorld() {
           if (b.hits >= 2 || vy > -2) { b.vx = b.vy = b.vz = 0; b.wx = b.wy = b.wz = 0; b.sleeping = true; }
           else { b.vx *= 0.35; b.vz *= 0.35; b.vy = -vy * 0.2; b.wx *= 0.3; b.wy *= 0.3; b.wz *= 0.3; }
           const after = b.vx ** 2 + b.vy ** 2 + b.vz ** 2;
-          if (onHit && speed > 2) onHit({ body: b, tag: 'ground', key: null, box: -1, other: null, energy: 0.5 * b.mass * Math.max(0, speed * speed - after), speed, x: b.x, y: 0, z: b.z });
+          if (onHit && speed > 2) onHit({ body: b, tag: 'ground', key: null, box: -1, other: null, energy: 0.5 * b.mass * Math.max(0, speed * speed - after), speed, x: b.x, y: 0, z: b.z, pvx: b.pvx, pvy: b.pvy, pvz: b.pvz });
         }
       }
     },

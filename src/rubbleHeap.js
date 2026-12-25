@@ -14,6 +14,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { isMobile } from './quality.js';
 import { heapMaterial, dustyMaterial } from './rubbleLook.js';
+import { uploadSpan } from './carBatch.js';
 
 const HEAP_CAP = isMobile ? 160 : 800;
 const HEAP_CELL = 12; // (a wide lot gets several: one mound stretched over a city block was a plain, its slabs the size of houses)
@@ -113,7 +114,7 @@ function _pose(i, g) {
   _Q.setFromAxisAngle(_UP, h.ry);
   _M.compose(_P.set(h.x, -0.05, h.z), _Q, _S.set(h.sx * (0.65 + 0.35 * e), Math.max(0.001, h.sy * e), h.sz * (0.65 + 0.35 * e)));
   _im.setMatrixAt(i, _M);
-  _im.instanceMatrix.needsUpdate = true;
+  uploadSpan(_im.instanceMatrix, i, i + 1);
 }
 
 /** A heap on a fallen building's lot. (x, z): its middle; w, d: its footprint; h: how tall it
@@ -156,7 +157,7 @@ function _addHeap(scene, x, z, w, d, h, color, now, dur, rot, low) {
   { const l = Math.max(0.08, _stone.r * 0.3 + _stone.g * 0.59 + _stone.b * 0.11); _stone.multiplyScalar(0.6 / l); }
   _col.setRGB(0.61, 0.6, 0.575).lerp(_stone, 0.22).multiplyScalar(_rand(1.25, 1.55));
   _im.setColorAt(i, _col);
-  _im.instanceColor.needsUpdate = true;
+  uploadSpan(_im.instanceColor, i, i + 1);
   _im.count = _count;
   if (dur > 0) { _pose(i, 0); _growing.push(i); } else _pose(i, 1);
   return i;
@@ -179,7 +180,7 @@ export function stageRubbleHeaps(stage) {
   _ensure(stage); _capEnsure(stage);
   _im.count = 1; _capIM.count = 1;
   _im.setMatrixAt(0, _M.makeScale(1, 1, 1)); _capIM.setMatrixAt(0, _M);
-  _im.instanceMatrix.needsUpdate = true; _capIM.instanceMatrix.needsUpdate = true;
+  uploadSpan(_im.instanceMatrix, 0, 1); uploadSpan(_capIM.instanceMatrix, 0, 1);
   return () => {
     _im.count = 0; _count = 0; _next = 0; _heaps.length = 0; _growing.length = 0; if (_im.parent) _im.parent.remove(_im);
     _capIM.count = 0; _capCount = 0; _capNext = 0; if (_capIM.parent) _capIM.parent.remove(_capIM);
@@ -281,12 +282,12 @@ export function addRuinCap(scene, M, color = null) {
   _capNext = (_capNext + 1) % CAP_CAP;
   _capCount = Math.min(CAP_CAP, _capCount + 1);
   _capIM.setMatrixAt(i, M);
-  _capIM.instanceMatrix.needsUpdate = true;
+  uploadSpan(_capIM.instanceMatrix, i, i + 1);
   // Its stone, greyed with dust and darkened with soot (some burnt nearly black)
   if (color != null) _stone.set(color); else _stone.setRGB(0.6, 0.57, 0.53);
   _col.setRGB(0.55, 0.53, 0.5).lerp(_stone, 0.35).lerp(_soot, _rand(0.35, 0.72));
   _capIM.setColorAt(i, _col);
-  _capIM.instanceColor.needsUpdate = true;
+  uploadSpan(_capIM.instanceColor, i, i + 1);
   _capIM.count = _capCount;
   return i;
 }

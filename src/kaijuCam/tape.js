@@ -30,6 +30,7 @@ const NODE_LEN = 18;               // the comparison: position, rotation, scale 
 const NODE_PAY = 12;               // what is kept: position 3, rotation 4, scale 3, visible, instance count
 const FAR2 = 260 * 260;            // a top-level node further than this from the kaiju is sampled a quarter as often
 const FORM_LOCAL = 0, FORM_WORLD = 1;
+const fround = Math.fround;
 
 class Grow {
   constructor(T, n) { this.T = T; this.a = new T(n); this.n = 0; }
@@ -39,7 +40,7 @@ class Grow {
 }
 
 const _m = new THREE.Matrix4(), _p = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3();
-const _row = new Float32Array(NODE_LEN), _row2 = new Float32Array(NODE_PAY), _trs = new Float32Array(NODE_PAY);
+const _row2 = new Float32Array(NODE_PAY), _trs = new Float32Array(NODE_PAY);
 const _qa = new THREE.Quaternion(), _qb = new THREE.Quaternion();
 
 /**
@@ -50,30 +51,44 @@ export function createTape(opts = {}) {
   const rate = opts.rate || 20;
   let budget = opts.budget || 220e6;
   const excludedFn = opts.excluded || (() => false);
-  const keepBones = opts.keepBones || (() => false);
+  const keepBones = opts.keepBones || (() => false), whole = !!opts.whole;
   const focus = opts.focus || (() => null);           // () -> {x, z}: the kaiju (near it everything is sampled every time)   // (root) -> true: record this skeleton bone by bone (the player's kaiju)
   let scene = null, recording = false;
 
   // ---- what is tracked
   const nodes = [];      // id -> { o, sh: Float32Array(NODE_LEN), form, live, hot, dyn, look }
   const liveIds = [];    // the ids of the nodes now in the scene (nodes keeps a place for every one there ever was: 160,000 by the sixth wave)
+  // (id -> does it have to be asked this sample at all: 0 yes, 1 it lies still and waits for its turn, 2 never, 3 traffic, every
+  // fourth. One small number each beside the next, so that the thousands passed over are not fetched from all over the memory)
+  const REST = 1, NEVER = 2, TRAFFIC = 3;
+  let rest = new Uint8Array(16384);
   const enlist = (r, id) => { if (!r.listed) { r.listed = true; liveIds.push(id); } };
   const watched = [];    // the ids of the arrays to look at: not those of a mesh that is out of the scene
   const watch = (A, id) => { if (!A.listed) { A.listed = true; watched.push(id); } };
   const arrays = [];     // id -> { get(): TypedArray|null, ver(): number, sh: Float32Array, onApply(), interp }
+  // (id -> what has the version of an array, and the version it had when it was last found untouched and its owner in the scene,
+  // else -1: the many that lie still are asked for this one number and no more)
+  const verOf = [], still = [];
+  const newArray = (A, o = null) => { arrays.push(A); verOf.push(o); still.push(-1); };
   const arrayOf = new Map();   // a typed-array holder (attribute / texture / fx / custom) -> array id
   const vecs = [];       // id -> { size, get(out), set(v), sh: Float32Array }
   const refs = [null];   // id -> object (geometries, materials, attributes, textures), 0 = null
   const refId = new Map();
   const ref = (o) => { if (!o) return 0; let i = refId.get(o); if (i === undefined) { i = refs.length; refs.push(o); refId.set(o, i); } return i; };
+  const refAs = (o, was) => (o && refs[was] === o ? was : ref(o)); // (nearly always what it was when last noted down: no need to look its number up)
   const looks = new Map();  // material / carve-uniform holder / fx -> vec id
 
   // ---- the record
   const ticks = [];      // { t, I: Int32Array, F: Float32Array }
   let first = 0;         // the oldest tick still held
   let bytes = 0, nextT = 0, lastT = 0;
-  const I = new Grow(Int32Array, 4096), F = new Grow(Float32Array, 65536);
+  let I = new Grow(Int32Array, 4096), F = new Grow(Float32Array, 65536);
   let structural = 0;    // ops already in I (adds / removes) this tick
+  // A sample is taken in one frame and written out in the next (sample, finish): what comes and goes between the two is
+  // noted on a page of its own, the next sample's
+  let open = false, openT = 0, openI = new Grow(Int32Array, 4096), openF = new Grow(Float32Array, 65536);
+  const lateId = [], lateCur = [];   // the arrays still to be compared, as they stood when the sample was taken
+  let arena = new ArrayBuffer(1 << 18), used = 0;
 
   // ---- playback state
   let cursor = 0;        // ticks applied (state = after tick cursor-1)
@@ -83,9 +98,10 @@ export function createTape(opts = {}) {
   function regNode(o, dyn) {
     if (o.__kcid !== undefined) { const r = nodes[o.__kcid]; if (r && r.o === o) return r; }
     if (excludedFn(o)) { o.__kcx = true; return null; }
-    const r = { o, sh: new Float32Array(NODE_LEN), trs: new Float32Array(NODE_PAY), auto: o.matrixAutoUpdate, form: FORM_LOCAL, live: true, hot: 0, dyn, look: -1, deps: null, skip: false };
+    const r = { o, sh: new Float32Array(NODE_LEN), trs: new Float32Array(NODE_PAY), auto: o.matrixAutoUpdate, form: FORM_LOCAL, live: true, hot: 0, dyn, look: -1, deps: null, skip: false, mat: null, mask: null, mx: null, el: null, mark: !!o.userData?.kcMinor };
     r.form = !o.matrixAutoUpdate && o.matrixWorldAutoUpdate === false ? FORM_WORLD : FORM_LOCAL;
     o.__kcid = nodes.length; nodes.push(r); enlist(r, o.__kcid);
+    if (nodes.length > rest.length) { const b = new Uint8Array(rest.length * 2); b.set(rest); rest = b; }
     readNode(r, r.sh); readTRS(r, r.trs);
     _label = (o.name || o.type) + '#' + o.__kcid;
     if (dyn || o.isLight || o.isFxMesh) regLook(r);
@@ -110,7 +126,7 @@ export function createTape(opts = {}) {
   function setLive(o, live) {
     if (o.__kcx) return;
     const r = o.__kcid !== undefined ? nodes[o.__kcid] : null;
-    if (r && r.o === o) { r.live = live; if (live) { r.hot = 40; r.fresh = true; enlist(r, o.__kcid); if (r.own) for (const id of r.own) if (arrays[id]) watch(arrays[id], id); } }
+    if (r && r.o === o) { r.live = live; rest[o.__kcid] = 0; if (live) { r.hot = 40; r.fresh = true; enlist(r, o.__kcid); if (r.own) for (const id of r.own) if (arrays[id]) watch(arrays[id], id); } else if (r.own) for (const id of r.own) still[id] = -1; }
     for (const c of o.children) setLive(c, live);
   }
   /** An attribute / typed array to diff by version */
@@ -118,16 +134,16 @@ export function createTape(opts = {}) {
   function regAttr(attr, interp) {
     if (!attr || !attr.array || arrayOf.has(attr)) return;
     const id = arrays.length;
-    arrays.push({ label: _label + (attr.isInstancedBufferAttribute ? ':inst' : ':attr') + attr.array.length, attr,
+    newArray({ label: _label + (attr.isInstancedBufferAttribute ? ':inst' : ':attr') + attr.array.length, attr,
       get: () => attr.array, ver: () => attr.version, v: attr.version, sh: attr.array.slice(), interp: !!interp,
       onApply: () => { attr.clearUpdateRanges?.(); attr.needsUpdate = true; },
-    });
+    }, attr);
     arrayOf.set(attr, id); watch(arrays[id], id);
   }
   function regTexture(tex) {
     if (!tex || !tex.isDataTexture || !tex.image?.data || arrayOf.has(tex)) return;
     const id = arrays.length;
-    arrays.push({ get: () => tex.image.data, ver: () => tex.version, v: tex.version, sh: tex.image.data.slice(), interp: false, onApply: () => { tex.needsUpdate = true; } });
+    newArray({ get: () => tex.image.data, ver: () => tex.version, v: tex.version, sh: tex.image.data.slice(), interp: false, onApply: () => { tex.needsUpdate = true; } }, tex);
     arrayOf.set(tex, id); watch(arrays[id], id);
   }
   // A geometry made during the run: its index (pooled pieces reuse theirs for the next piece)
@@ -154,10 +170,10 @@ export function createTape(opts = {}) {
     if (g.index) regAttr(g.index, false);
     for (const k in g.attributes) { const a = g.attributes[k]; if (a.isInterleavedBufferAttribute || !a.array || a.array.length > 6000) continue; regAttr(a, false); }
   }
-  /** A plain-number channel: get(out) fills out (size numbers), set(v) puts them back */
+  /** A plain-number channel: get(out, was) fills out (size numbers; was: as they were last noted down), set(v) puts them back */
   function regVec(size, get, set) {
     const id = vecs.length, sh = new Float32Array(size);
-    get(sh);
+    get(sh, sh);
     vecs.push({ size, get, set, sh });
     return id;
   }
@@ -167,9 +183,9 @@ export function createTape(opts = {}) {
   function regLook(r) {
     const o = r.o;
     const size = 8;
-    r.look = regVec(size, (out) => {
-      out[0] = ref(o.geometry || null); out[1] = ref(Array.isArray(o.material) ? null : o.material || null);
-      out[2] = o.isInstancedMesh ? ref(o.instanceMatrix) : 0;
+    r.look = regVec(size, (out, was) => {
+      out[0] = refAs(o.geometry || null, was[0]); out[1] = refAs(Array.isArray(o.material) ? null : o.material || null, was[1]);
+      out[2] = o.isInstancedMesh ? refAs(o.instanceMatrix, was[2]) : 0;
       const dr = o.geometry?.drawRange; out[3] = dr ? dr.start : 0; out[4] = dr ? (dr.count === Infinity ? -1 : dr.count) : 0;
       if (o.isLight) { out[5] = o.intensity; out[6] = o.color ? o.color.getHex() : 0; out[7] = o.distance || 0; }
       else { out[5] = o.castShadow ? 1 : 0; out[6] = 0; out[7] = 0; }
@@ -225,8 +241,8 @@ export function createTape(opts = {}) {
   }
   function regPieceMaterial(m) {
     const T = PIECE_MAPS.length, N = PIECE_NUMS.length;
-    const id = regVec(T + N + 9, (out) => {
-      for (let i = 0; i < T; i++) out[i] = ref(m[PIECE_MAPS[i]] || null);
+    const id = regVec(T + N + 9, (out, was) => {
+      for (let i = 0; i < T; i++) out[i] = refAs(m[PIECE_MAPS[i]] || null, was[i]);
       for (let i = 0; i < N; i++) out[T + i] = m[PIECE_NUMS[i]] ?? 0;
       const k = T + N, c = m.color, e = m.emissive, n = m.normalScale;
       out[k] = m.visible ? 1 : 0; out[k + 1] = c ? c.r : 0; out[k + 2] = c ? c.g : 0; out[k + 3] = c ? c.b : 0;
@@ -244,8 +260,8 @@ export function createTape(opts = {}) {
     if (looks.has(U)) return;
     const keys = Object.keys(U).filter((k) => _numLen(U[k].value) > 0);
     let size = 1; for (const k of keys) size += _numLen(U[k].value);
-    const id = regVec(size, (out) => {
-      out[0] = ref(U.uCarveMask?.value || null);
+    const id = regVec(size, (out, was) => {
+      out[0] = refAs(U.uCarveMask?.value || null, was[0]);
       let i = 1; for (const k of keys) i = _numGet(U[k].value, out, i);
     }, (v) => {
       if (U.uCarveMask) U.uCarveMask.value = refs[v[0]] || null;
@@ -266,7 +282,7 @@ export function createTape(opts = {}) {
       const a = fx[k];
       if (ArrayBuffer.isView(a) && !arrayOf.has(a)) {
         const aid = arrays.length;
-        arrays.push({ get: () => fx[k], ver: null, v: 0, sh: Float32Array.from(a), interp: false, onApply: () => {}, due: true });
+        newArray({ get: () => fx[k], ver: null, v: 0, sh: Float32Array.from(a), interp: false, onApply: () => {}, due: true });
         arrayOf.set(a, aid);
         (fxArrays.get(fx) || fxArrays.set(fx, []).get(fx)).push(aid);
       }
@@ -289,6 +305,21 @@ export function createTape(opts = {}) {
     out[16] = o.visible || o.userData?.kcSleep ? 1 : 0;
     out[17] = o.isInstancedMesh ? o.count : 0;
     return out;
+  }
+  /** Is it as it was last read? (Asked of thousands a sample, and nearly all of them are: nothing is copied for it. The
+   *  numbers are rounded as the record's are, one that is not a number is never the same) */
+  function same(r) {
+    const o = r.o, sh = r.sh;
+    if (r.auto) {
+      const p = o.position, q = o.quaternion, sc = o.scale;
+      if (sh[0] !== fround(p.x) || sh[1] !== fround(p.y) || sh[2] !== fround(p.z) || sh[3] !== fround(q.x) || sh[4] !== fround(q.y) || sh[5] !== fround(q.z) || sh[6] !== fround(q.w) || sh[7] !== fround(sc.x) || sh[8] !== fround(sc.y) || sh[9] !== fround(sc.z)) return false;
+    } else {
+      const mx = r.form === FORM_WORLD ? o.matrixWorld : o.matrix;
+      if (r.mx !== mx) { r.mx = mx; r.el = mx.elements; } // (a matrix keeps its row of numbers for life: two fetches from memory fewer)
+      const e = r.el;
+      for (let i = 0; i < 16; i++) if (sh[i] !== fround(e[i])) return false;
+    }
+    return sh[16] === (o.visible || o.userData?.kcSleep ? 1 : 0) && sh[17] === (o.isInstancedMesh ? fround(o.count) : 0);
   }
   // What is kept of it: position, rotation, scale, visible, count
   function readTRS(r, out) {
@@ -408,18 +439,13 @@ export function createTape(opts = {}) {
   let coldSlice = 0, stamp = 0, sampleNo = 0, spanOf = 1;
   /** Note a node's change since its last record; true when it changed */
   function nodeCheck(r, id) {
-    readNode(r, _row);
-    const sh = r.sh;
-    let changed = false;
-    for (let i = 0; i < NODE_LEN; i++) if (sh[i] !== _row[i]) { changed = true; break; }
-    if (!changed) return false;
-    readTRS(r, _trs);
+    if (same(r)) return false;
+    readNode(r, r.sh); readTRS(r, _trs);
     I.push(OP_NODE); I.push(id); I.push(spanOf); I.push(0);
-    r.lastTick = ticks.length;
+    r.lastTick = ticks.length + (open ? 1 : 0); // (the one still open has its place already)
     F.room(NODE_PAY * 2);
     F.a.set(r.trs, F.n); F.n += NODE_PAY; F.a.set(_trs, F.n); F.n += NODE_PAY;
     r.trs.set(_trs);
-    sh.set(_row);
     return true;
   }
   /** A subtree about to leave the scene: what it did since the last sample is noted first
@@ -438,7 +464,7 @@ export function createTape(opts = {}) {
     const v = vecs[id];
     if (!v) return;
     const cur = v.cur || (v.cur = new Float32Array(v.size));
-    v.get(cur);
+    v.get(cur, v.sh);
     let changed = false;
     for (let i = 0; i < v.size; i++) if (v.sh[i] !== cur[i]) { changed = true; break; }
     if (!changed) return;
@@ -449,10 +475,15 @@ export function createTape(opts = {}) {
   const dueV = [], dueA = [], globalVecs = [];
   const groups = [], touched = []; // (what the game says it has written to, instead of being asked every sample: group / touch)
   function due(id) { const v = vecs[id]; if (v && v.stamp !== stamp) { v.stamp = stamp; dueV.push(id); } }
-  /** Once a frame while recording, after the frame's simulation: takes a sample when it is due */
+  /** Once a frame while recording, after the frame's simulation: takes a sample when it is due.
+   *  All of it is read in that one frame (nodes, looks and arrays of one moment: a building's emptied slot and the wreck that
+   *  took its place are never a frame apart); the comparing of the arrays, on copies, and the writing down wait for the next
+   *  (finish). The tape is the same to the last number either way. (opts.whole: both halves at once, for the tests) */
   function sample(t, full = false) {
     if (!recording) return false;
+    finish();
     if (t < nextT && !full) return false;
+    const now = full || whole;
     nextT = Math.max(nextT + pace / rate, t + 0.5 * pace / rate);
     lastT = t;
     // nodes: the hot ones (changed lately) every sample, the rest a quarter at a time
@@ -474,17 +505,20 @@ export function createTape(opts = {}) {
     for (const G of said) due(G.vec);
     let kept = 0;
     for (let j = 0, nLive = liveIds.length; j < nLive; j++) {
-      const id = liveIds[j], r = nodes[id];
+      const id = liveIds[j], w = rest[id];
+      if (w !== 0 && (w === NEVER || (!full && (w === REST ? (id & 3) !== coldSlice : ((id + sampleNo) & 3) !== 0)))) { liveIds[kept++] = id; continue; }
+      const r = nodes[id];
       if (!r || !r.live) { if (r) r.listed = false; continue; } // (it left: off the list)
       liveIds[kept++] = id;
-      if (r.skip) continue;
+      if (r.skip) { rest[id] = NEVER; continue; }
       // (what was there from the start and lies still waits for its turn: passed over before anything is asked of the object
       // itself. In a big city that is most of the scene, and asking cost 5 ms a sample)
-      if (!full && !r.dyn && !r.minor && r.hot <= 0 && !r.fresh && (id & 3) !== coldSlice) continue;
+      rest[id] = r.minor ? TRAFFIC : 0;
+      if (!full && !r.dyn && !r.minor && r.hot <= 0 && !r.fresh && (id & 3) !== coldSlice) { rest[id] = REST; continue; }
       // (the traffic and the crowd: a quarter of the samples, an eighth far off; blended across the gap)
       // (what the run throws up - sprites, shards, the parts of a unit - every other sample; a piece of
       // a building and the kaiju itself, every one)
-      const minor = r.minor || (r.o.userData?.kcMinor ? (r.minor = true) : false), half = !minor && r.dyn && !r.o.userData?.carve && !r.o.userData?.kcFull;
+      const minor = r.minor || (r.mark ? (r.minor = true) : false), half = !minor && r.dyn && !r.o.userData?.carve && !r.o.userData?.kcFull;
       if (!full) {
         if (minor) { if (isFar(r.o) ? ((id + sampleNo) & 7) : ((id + sampleNo) & 3)) continue; }
         // (one just back in the scene: at once, or it slid in from where its last life ended)
@@ -498,13 +532,14 @@ export function createTape(opts = {}) {
       r.fresh = false;
       if (nodeCheck(r, id) || (r.o.isLight && r.o.intensity > 0.05)) r.hot = 40; // (a lamp that stands still and dies down: it stayed lit)
       else if (r.hot > 0) r.hot--;
+      if (r.hot <= 0 && !r.dyn && !minor) rest[id] = REST;
       // (a piece of a building that lies still looks as it did: now and then is enough. There are hundreds)
       if (r.look >= 0 && (r.hot > 0 || (r.dyn && (full || !r.o.userData?.carve || ((id + sampleNo) & 15) === 0)))) {
-        const o = r.o;
-        // (new geometry, material or carve uniforms on a pooled mesh: track them from now)
+        const o = r.o, m = o.material, U = o.userData?.carve;
+        // (new geometry, material or carve uniforms on a pooled mesh: track them from now. r.geo, r.mat, r.mask: the ones known already)
         if (r.dyn && o.geometry && r.geo !== o.geometry) { r.geo = o.geometry; regGeometry(o.geometry, r); }
-        if (o.material && !Array.isArray(o.material) && !looks.has(o.material)) { regMaterial(o.material); _dep(r, looks.get(o.material)); }
-        if (o.userData?.carve) { if (!looks.has(o.userData.carve)) { regCarve(o.userData.carve); _dep(r, looks.get(o.userData.carve)); } else if (o.userData.carve.uCarveMask?.value) regTexture(o.userData.carve.uCarveMask.value); }
+        if (m && r.mat !== m && !Array.isArray(m)) { if (!looks.has(m)) { regMaterial(m); _dep(r, looks.get(m)); } r.mat = m; }
+        if (U) { if (!looks.has(U)) { regCarve(U); _dep(r, looks.get(U)); } else if (U.uCarveMask?.value && r.mask !== U.uCarveMask.value) { regTexture(U.uCarveMask.value); if (arrayOf.has(U.uCarveMask.value)) r.mask = U.uCarveMask.value; } }
         if (o.isInstancedMesh && !arrayOf.has(o.instanceMatrix)) regAttr(o.instanceMatrix, true);
         if (o.isFxMesh && o.fx && !looks.has(o.fx)) { regFx(o); _dep(r, looks.get(o.fx)); for (const a of fxArrays.get(o.fx) || []) _depA(r, a); }
         for (const d of r.deps) due(d);
@@ -519,24 +554,47 @@ export function createTape(opts = {}) {
     // (the last sample looks at all of them: what was done to one out of the scene has to be on the tape, to be undone)
     if (full) for (let id = 0; id < arrays.length; id++) if (arrays[id] && !arrays[id].due) watch(arrays[id], id);
     for (let j = 0, nW = watched.length; j < nW; j++) {
-      const id = watched[j], A = arrays[id];
+      const id = watched[j], o = verOf[id];
+      if (o && o.version === still[id]) { watched[kept++] = id; continue; }
+      const A = arrays[id];
       if (!A || (!full && A.owner && !A.owner.live)) { if (A) A.listed = false; continue; }
       watched[kept++] = id;
       if (A.due) continue;   // (an effect card's: only while its sprite is in the scene, below)
       // (one that changes every sample and is not blended (colours, masks): every other sample)
       if (!full && !A.interp && (A.streak || 0) > 8 && ((id + sampleNo) & 1)) continue;
-      if (A.ver) { const v = A.attr ? A.attr.version : A.ver(); if (v === A.v) { A.streak = 0; continue; } A.v = v; }
-      const cur = A.get();
-      if (!cur) continue;
-      if (diffArray(id, A, cur)) A.streak = (A.streak || 0) + 1; else A.streak = 0;
+      if (A.ver) { const v = A.attr ? A.attr.version : A.ver(); if (v === A.v) { A.streak = 0; if (o && !full) still[id] = v; continue; } A.v = v; }
+      compare(id, now);
     }
     watched.length = kept;
-    for (const G of said) for (const id of G.arrs) { const cur = arrays[id].get(); if (cur) diffArray(id, arrays[id], cur); }
+    for (const G of said) for (const id of G.arrs) compare(id, now);
     for (const G of touched) G.on = false;
     touched.length = 0;
-    for (const id of dueA) { const A = arrays[id], cur = A.get(); if (cur) diffArray(id, A, cur); } // (all of them: they are due in every second sample already, and half were always due in the one they were left out of)
-    flushTick(t);
+    for (const id of dueA) compare(id, now); // (all of them: they are due in every second sample already, and half were always due in the one they were left out of)
+    open = true; openT = t;
+    [I, F, openI, openF] = [openI, openF, I, F];
+    if (now || !openI.n) finish(); // (nothing moved: there may be no tick at all, and what is noted next has to know its number)
     return true;
+  }
+  /** The second half of a sample: its arrays compared, its tick written. (Whoever asks about the ticks comes through here first) */
+  function finish() {
+    if (!open) return;
+    open = false;
+    [I, F, openI, openF] = [openI, openF, I, F];
+    for (let i = 0; i < lateId.length; i++) diffArray(lateId[i], arrays[lateId[i]], lateCur[i]);
+    lateId.length = lateCur.length = 0; used = 0;
+    flushTick(openT);
+    [I, F, openI, openF] = [openI, openF, I, F];
+    if (/* 40 ms each time */ first - purgedAt > rate * 25) { purgedAt = first; purge(); }
+  }
+  /** An array to compare: as it lies there when finish() follows at once, else a copy of it */
+  function compare(id, now) {
+    const cur = arrays[id].get();
+    if (!cur) return;
+    if (now) { lateId.push(id); lateCur.push(cur); return; }
+    if (used + cur.byteLength > arena.byteLength) { arena = new ArrayBuffer(Math.max(arena.byteLength, cur.byteLength) * 2); used = 0; } // (the copies in the old one keep it until they are done with)
+    const c = new cur.constructor(arena, used, cur.length);
+    c.set(cur); used = (used + cur.byteLength + 7) & ~7;
+    lateId.push(id); lateCur.push(c);
   }
   function diffArray(id, A, cur) {
     let sh = A.sh;
@@ -545,30 +603,51 @@ export function createTape(opts = {}) {
       const n = Math.max(sh.length, cur.length), s2 = new cur.constructor(n); s2.set(sh.subarray(0, Math.min(sh.length, n)));
       A.sh = sh = s2;
     }
-    const n = Math.min(sh.length, cur.length);
-    let segs = 0, at = -1;
-    const head = I.n;
-    // (a building's mask is a hundred thousand bytes, nearly all as they were: passed over four at a time)
-    const four = sh.BYTES_PER_ELEMENT === 1 && cur.BYTES_PER_ELEMENT === 1 && !(sh.byteOffset & 3) && !(cur.byteOffset & 3), S4 = four ? new Uint32Array(sh.buffer, sh.byteOffset, n >> 2) : null, C4 = four ? new Uint32Array(cur.buffer, cur.byteOffset, n >> 2) : null, n4 = n >> 2;
+    const n = Math.min(sh.length, cur.length), at = I.n;
+    I.push(OP_ARR); I.push(id); I.push(0); I.push(0);
+    const segs = sh instanceof Float32Array && cur instanceof Float32Array ? diffFloats(sh, cur, n) : diffOther(sh, cur, n);
+    if (segs) { I.a[at + 2] = segs; A.streak = (A.streak || 0) + 1; } else { I.n = at; A.streak = 0; }
+  }
+  // (The same twice, once for floats alone. A line that is given more than four kinds of array reads every one of them the slow
+  // way, thirty times slower: floats, bytes, the indices' two kinds and a loaded model's small whole numbers are five)
+  function diffFloats(sh, cur, n) {
+    let segs = 0;
+    // (a city's matrices, nearly all as they were: passed over two at a time. A pair that is equal as one number is equal as two)
+    const two = n > 255 && !(sh.byteOffset & 7) && !(cur.byteOffset & 7), n2 = n >> 1, S2 = two ? new Float64Array(sh.buffer, sh.byteOffset, n2) : null, C2 = two ? new Float64Array(cur.buffer, cur.byteOffset, n2) : null;
     for (let i = 0; i < n; i++) {
-      if (four && !(i & 3)) { let w = i >> 2; while (w < n4 && S4[w] === C4[w]) w++; i = w << 2; if (i >= n) break; }
+      if (two && !(i & 1)) { let w = i >> 1; while (w < n2 && S2[w] === C2[w]) w++; i = w << 1; if (i >= n) break; }
       if (sh[i] === cur[i] || (sh[i] !== sh[i] && cur[i] !== cur[i])) continue;
       // a run: to the next stretch of 8 unchanged
       let j = i + 1, quiet = 0;
       while (j < n && quiet < 8) { if (sh[j] === cur[j]) quiet++; else quiet = 0; j++; }
-      const end = j - quiet;
-      if (at < 0) { I.push(OP_ARR); I.push(id); at = I.n; I.push(0); I.push(0); }
-      const len = end - i;
+      const end = j - quiet, len = end - i;
       F.room(2 + len * 2);
-      F.a[F.n++] = i; F.a[F.n++] = len;
-      F.a.set(sh.subarray(i, end), F.n); F.n += len;
-      for (let k = i; k < end; k++) F.a[F.n++] = cur[k];
-      for (let k = i; k < end; k++) sh[k] = cur[k];
+      const f = F.a, k = F.n + 2 - i; f[F.n] = i; f[F.n + 1] = len; F.n += 2 + len * 2;
+      for (let e = i; e < end; e++) { f[k + e] = sh[e]; f[k + len + e] = sh[e] = cur[e]; }
       segs++;
       i = end - 1;
     }
-    if (at >= 0) I.a[at] = segs;
-    return head !== I.n;
+    return segs;
+  }
+  function diffOther(sh, cur, n) {
+    let segs = 0;
+    // (a building's mask is a hundred thousand bytes, nearly all as they were: passed over four bytes at a time, an index too)
+    const B = sh.BYTES_PER_ELEMENT, four = sh.constructor === cur.constructor && B <= 4 && !(sh.byteOffset & 3) && !(cur.byteOffset & 3), z = B === 1 ? 2 : B === 2 ? 1 : 0, n4 = n >> z, S4 = four ? new Uint32Array(sh.buffer, sh.byteOffset, n4) : null, C4 = four ? new Uint32Array(cur.buffer, cur.byteOffset, n4) : null;
+    for (let i = 0; i < n; i++) {
+      if (four && !(i & ((1 << z) - 1))) { let w = i >> z; while (w < n4 && S4[w] === C4[w]) w++; i = w << z; if (i >= n) break; }
+      if (sh[i] === cur[i] || (sh[i] !== sh[i] && cur[i] !== cur[i])) continue;
+      let j = i + 1, quiet = 0;
+      while (j < n && quiet < 8) { if (sh[j] === cur[j]) quiet++; else quiet = 0; j++; }
+      const end = j - quiet, len = end - i;
+      F.room(2 + len * 2);
+      F.a[F.n++] = i; F.a[F.n++] = len;
+      F.a.set(sh.subarray(i, end), F.n); F.n += len;
+      F.a.set(cur.subarray(i, end), F.n); F.n += len;
+      sh.set(cur.subarray(i, end), i);
+      segs++;
+      i = end - 1;
+    }
+    return segs;
   }
   function flushTick(t) {
     if (!I.n && ticks.length && t - ticks[ticks.length - 1].t < 0.5) { /* nothing new: no tick */ return; }
@@ -578,7 +657,6 @@ export function createTape(opts = {}) {
     I.n = 0; F.n = 0; structural = 0;
     // over budget: the oldest seconds go (rewinding stops there)
     while (bytes > budget && ticks.length - first > rate * 20) { const o = ticks[first]; bytes -= o.I.byteLength + o.F.byteLength + 64; ticks[first] = null; first++; }
-    if (/* 40 ms each time */ first - purgedAt > rate * 25) { purgedAt = first; purge(); }
   }
   // What only the seconds that have gone made use of goes with them. (It was kept to the end of the run: every piece of
   // every building ever hit, its mesh, its mask and a copy of it. Some 700 buildings on, the page died of it.)
@@ -586,8 +664,8 @@ export function createTape(opts = {}) {
   let purgedAt = 0, startArrays = 0, startNodes = 0;
   function purge() {
     const uN = new Uint8Array(nodes.length), uV = new Uint8Array(vecs.length), uA = new Uint8Array(arrays.length), uR = new Uint8Array(refs.length + 64);
-    for (let k = first; k < ticks.length; k++) {
-      const Ia = ticks[k].I, Fa = ticks[k].F;
+    for (let k = first; k <= ticks.length; k++) {
+      const tk = ticks[k], Ia = tk ? tk.I : I.a.subarray(0, I.n), Fa = tk ? tk.F : F.a; // (the last: what is noted for the next one)
       for (let i = 0, f = 0; i < Ia.length; i += 4) {
         const type = Ia[i], id = Ia[i + 1], a = Ia[i + 2];
         if (type === OP_NODE) { uN[id] = 1; f += NODE_PAY * 2; }
@@ -612,6 +690,7 @@ export function createTape(opts = {}) {
       const r = nodes[id];
       if (!r) continue;
       if (!uN[id]) { delete r.o.__kcid; nodes[id] = null; continue; }
+      r.mat = r.mask = null; // (what it knew of them may be let go below)
       if (r.deps) for (const d of r.deps) uV[d] = 1;
       if (r.arrs) for (const a of r.arrs) uA[a] = 1;
     }
@@ -633,7 +712,7 @@ export function createTape(opts = {}) {
     for (const [o, id] of arrayOf) {
       if (id >= 0 ? id < startArrays || uA[id] || objs.has(o) || arrays[id]?.due || arrays[id]?.own : objs.has(o)) continue;
       arrayOf.delete(o); geoOf.delete(o);
-      if (id >= 0) arrays[id] = null;
+      if (id >= 0) arrays[id] = verOf[id] = null;
     }
     for (let id = startArrays; id < arrays.length; id++) if (arrays[id]?.due && !arrays[id].own && !uA[id]) arrays[id] = null;
     for (const [o, id] of arrayOf) if (id >= 0 && !arrays[id]) arrayOf.delete(o);
@@ -647,8 +726,10 @@ export function createTape(opts = {}) {
     recording = false;
     for (const r of nodes) if (r) delete r.o.__kcid;
     groups.length = 0; touched.length = 0;
-    nodes.length = 0; liveIds.length = 0; arrays.length = 0; watched.length = 0; vecs.length = 0; globalVecs.length = 0; refs.length = 1; refId.clear(); arrayOf.clear(); looks.clear();
+    nodes.length = 0; rest.fill(0); liveIds.length = 0; arrays.length = still.length = verOf.length = 0; watched.length = 0; vecs.length = 0; globalVecs.length = 0; refs.length = 1; refId.clear(); arrayOf.clear(); looks.clear();
     ticks.length = 0; first = 0; bytes = 0; cursor = 0; blended = -1; I.n = 0; F.n = 0;
+    open = false; openI.n = openF.n = 0; lateId.length = lateCur.length = 0; used = 0;
+    if (arena.byteLength > 1 << 18) arena = new ArrayBuffer(1 << 18);
   }
 
   // ================================================================== playback
@@ -752,6 +833,7 @@ export function createTape(opts = {}) {
   /** The same, at most `budget` samples this call: false while it is still on its way (a long
    *  jump through a heavy run is spread over a few frames instead of one long stall) */
   function seek(t, budget = Infinity) {
+    finish();
     if (!ticks.length) return true;
     // undo the blends left in the scene (back to the exact state of the ticks' "before")
     unblend();
@@ -785,7 +867,7 @@ export function createTape(opts = {}) {
   }
   /** Back to the end of the run (the scene as it was when the tape stopped) */
   function toEnd() {
-    unblend();
+    finish(); unblend();
     while (cursor < ticks.length) { applyTick(cursor, true); cursor++; }
   }
 
@@ -800,8 +882,8 @@ export function createTape(opts = {}) {
     },
     get recording() { return recording; },
     set pace(p) { pace = p; },
-    get t0() { return ticks.length > first ? ticks[first].t : 0; },
-    get t1() { return ticks.length ? ticks[ticks.length - 1].t : 0; },
+    get t0() { finish(); return ticks.length > first ? ticks[first].t : 0; },
+    get t1() { finish(); return ticks.length ? ticks[ticks.length - 1].t : 0; },
     /** (QA) What the tape holds on to besides its ticks, in MB */
     held() {
       const seen = new Set(), by = {}; let shadow = 0;
@@ -815,20 +897,23 @@ export function createTape(opts = {}) {
       for (const k in by) by[k] = Math.round(by[k]);
       return by;
     },
-    get bytes() { return bytes; },
-    get budget() { return budget; }, set budget(b) { budget = b; },
-    get ticks() { return ticks.length - first; },
+    get bytes() { finish(); return bytes; },
+    get budget() { return budget; }, set budget(b) { finish(); budget = b; },
+    get ticks() { finish(); return ticks.length - first; },
     get nodes() { return nodes.length; },
     get arrays() { return arrays.length; },
     get channels() { return vecs.length; },
     /** Arrays and a few numbers that belong together and lie still for most of a run (one stone's rubble). They are looked at
      *  only when touch(group) says that they were written to. first: the numbers as they were when the run began */
     group(gets, size, get, set, first) {
-      const arrs = gets.map((g) => { const id = arrays.length; arrays.push({ get: g, ver: null, v: 0, sh: g().slice(), interp: false, onApply: () => {}, own: true, due: true }); return id; });
+      const arrs = gets.map((g) => { const id = arrays.length; newArray({ get: g, ver: null, v: 0, sh: g().slice(), interp: false, onApply: () => {}, own: true, due: true }); return id; });
       const vec = regVec(size, get, set), G = { arrs, vec, on: false };
       vecs[vec].sh.set(first); groups.push(G);
       return G;
     },
+    /** o is one of the traffic or the crowd: a quarter of the samples does for it. (Said here, and not looked for on every object
+     *  of the city; the mark stays on it for when it comes back into the scene) */
+    minor(o) { const r = o.__kcid !== undefined ? nodes[o.__kcid] : null; if (r && r.o === o) { if (r.mark) return; r.mark = true; } o.userData.kcMinor = true; },
     touch(G) { if (!G.on) { G.on = true; touched.push(G); } },
     /** A channel of plain numbers the game keeps outside the scene graph (ver() -> a number that moves when they do) */
     channel(size, get, set, ver = null) { const id = regVec(size, get, set); if (ver) { vecs[id].ver = ver; vecs[id].v = ver(); } globalVecs.push(id); return id; },
@@ -849,12 +934,13 @@ export function createTape(opts = {}) {
       if (arrayOf.has(holder)) return arrayOf.get(holder);
       const a = get(); if (!a) return -1;
       const id = arrays.length;
-      arrays.push({ get, ver, v: ver ? ver() : 0, sh: a.slice(), interp, onApply, own: true });
+      newArray({ get, ver, v: ver ? ver() : 0, sh: a.slice(), interp, onApply, own: true });
       arrayOf.set(holder, id); watch(arrays[id], id);
       return id;
     },
     /** QA: what the last n ticks held, by kind and the heaviest arrays / nodes */
     debug(n = 20) {
+      finish();
       const out = { ops: {}, arr: {}, node: {}, vec: 0 };
       for (let k = Math.max(first, ticks.length - n); k < ticks.length; k++) {
         const Ia = ticks[k].I, Fa = ticks[k].F; let fo = 0;

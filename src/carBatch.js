@@ -138,6 +138,21 @@ export function uploadFirst(attr, n) {
   attr.addUpdateRange(0, n * attr.itemSize);
   attr.needsUpdate = true;
 }
+/** Upload entries from .. to - 1 of an instance attribute written here and there. One range, grown over all that was written
+ *  since the last upload: three clears it only as it sends, and a mesh out of sight sends nothing until it is drawn again.
+ *  Marked whole meanwhile (needsUpdate and no range: the replay putting things back, kaijuCam/tape.js), it goes whole. A first
+ *  upload, or one after a lost context, is of everything whatever the ranges say. */
+export function uploadSpan(attr, from, to) {
+  if (attr.onUploadCallback !== _sent) { attr.onUploadCallback = _sent; attr._sentV = 0; } // (marked before it was ours: whole, once)
+  const R = attr.updateRanges;
+  let a = from * attr.itemSize, b = to * attr.itemSize;
+  if (attr._sentV === attr.version) { R.length = 0; attr.addUpdateRange(a, b - a); } else if (R.length) {
+    for (const r of R) { a = Math.min(a, r.start); b = Math.max(b, r.start + r.count); }
+    R.length = 1; R[0].start = a; R[0].count = b - a;
+  }
+  attr.needsUpdate = true;
+}
+function _sent() { this._sentV = this.version; this.updateRanges.length = 0; } // (three: just sent. Its first upload leaves the ranges standing)
 
 // Far movers: their batched parts just aren't added; the meshes drawn on
 // their own (skinned civilians, transparent glass) are hidden here and

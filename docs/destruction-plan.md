@@ -119,8 +119,10 @@ Still to do:
 - **Online.** Structures are off in online play (each client would solve its own). The
   solver is deterministic; what is missing is the host sending each damaged building's cell
   mask and the clients drawing from it.
-- **Wreckage merge.** Pieces at rest stay as live draws until the budget needs them, then
-  sink. Baking them into one mesh per building, as the old fall does (`_bakeWreck`), would
+- **Wreckage merge: measured, not worth it for speed.** Pieces at rest stay as live draws until
+  the budget needs them, then sink. In one-minute fights in New York and Tokyo (v1.30.30) only
+  15 to 22 draws a frame of about 1,000 were pieces lying still, and hiding every one of them
+  made no frame faster: what costs is the pieces that move. Baking them would only be a way to
   let more lie about.
 - **The kaiju and the pieces.** Pieces land on the kaiju's enemies but pass through the
   kaiju; a body for it in the rigid-body world would let it shoulder wreckage aside.

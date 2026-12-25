@@ -25,7 +25,9 @@ export function createBashes() {
     /** A blow landed on b, which had `before` health. -> { n, share, stage, crossed, pts, fell }
      *  stage 0 whole .. 1 cracked .. 2 breaking up .. 3 about to go; pts: what this blow is worth. */
     land(b, before, now) {
-      const max = b.maxHp || 1, left = b.destroyed ? 0 : Math.max(0, b.hp), dealt = Math.max(0, Math.min(before, max) - left);
+      // (down: or this blow has felled it, and it stands a frame or two longer, until its pieces are worked out: city.js _stDefer)
+      const down = b.destroyed || (!!b._felled && b.hp < before);
+      const max = b.maxHp || 1, left = down ? 0 : Math.max(0, b.hp), dealt = Math.max(0, Math.min(before, max) - left);
       if (!(dealt > 0)) return null;
       let r = of.get(b);
       if (!r || now - r.t > FORGET || now < r.t) of.set(b, r = { n: 0, t: 0, stage: 0 });
@@ -35,8 +37,8 @@ export function createBashes() {
       const crossed = stage > r.stage;
       r.stage = Math.max(stage, r.stage);
       const size = Math.min(max, 400);
-      const pts = Math.round(b.destroyed ? (r.n >= 2 ? size * 0.15 * k : 0) : dealt / max * size * 0.9 * (1 + 0.25 * k));
-      return { n: r.n, share: dealt / max, stage, crossed, pts, fell: !!b.destroyed };
+      const pts = Math.round(down ? (r.n >= 2 ? size * 0.15 * k : 0) : dealt / max * size * 0.9 * (1 + 0.25 * k));
+      return { n: r.n, share: dealt / max, stage, crossed, pts, fell: down };
     },
     reset() { of = new WeakMap(); },
   };

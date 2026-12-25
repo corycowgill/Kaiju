@@ -627,3 +627,48 @@ export function columnStands(S, ix, iz, y0 = 0, y1 = S.ny) {
   for (let iy = Math.max(0, y0); iy < Math.min(S.ny, y1); iy++) if (S.solid[c + L * iy] && S.id[c + L * iy] === 1) return true;
   return false;
 }
+
+/** A question to ask of an outline (segs: plan segments, x, z, x, z ...): is (px, pz) within its reach along both axes, walls
+ *  to either side of it both ways? Not the even-odd rule: a model of several shells that overlap, or one left open, has
+ *  no reliable inside. */
+export function insideOf(segs) {
+  if (segs.length <= 600) return (px, pz) => {
+    let l = false, r = false, u = false, d = false;
+    for (let i = 0; i < segs.length; i += 4) {
+      const ax = segs[i], az = segs[i + 1], bx = segs[i + 2], bz = segs[i + 3];
+      if ((az > pz) !== (bz > pz)) { const x = ax + (pz - az) / (bz - az) * (bx - ax); if (x > px) r = true; else l = true; }
+      if ((ax > px) !== (bx > px)) { const z = az + (px - ax) / (bx - ax) * (bz - az); if (z > pz) d = true; else u = true; }
+      if (l && r && u && d) return true;
+    }
+    return false;
+  };
+  // (an outline of thousands of segments, a stadium's, asked of a thousand points: sorted into strips first, each way. Only the
+  // segments that reach into a point's strip can cross the line through it: the same sums, a tenth of the time)
+  const X = _strips(segs, 0), Z = _strips(segs, 1);
+  return (px, pz) => {
+    if (!(px >= X.lo && px <= X.hi && pz >= Z.lo && pz <= Z.hi)) return false;
+    let l = false, r = false, u = false, d = false;
+    for (let k = Z.of(pz), n = Z.from[k], e = Z.from[k + 1]; n < e && !(l && r); n++) {
+      const i = Z.list[n], ax = segs[i], az = segs[i + 1], bx = segs[i + 2], bz = segs[i + 3];
+      if ((az > pz) !== (bz > pz)) { const x = ax + (pz - az) / (bz - az) * (bx - ax); if (x > px) r = true; else l = true; }
+    }
+    if (!l || !r) return false;
+    for (let k = X.of(px), n = X.from[k], e = X.from[k + 1]; n < e && !(u && d); n++) {
+      const i = X.list[n], ax = segs[i], az = segs[i + 1], bx = segs[i + 2], bz = segs[i + 3];
+      if ((ax > px) !== (bx > px)) { const z = az + (px - ax) / (bx - ax) * (bz - az); if (z > pz) d = true; else u = true; }
+    }
+    return u && d;
+  };
+}
+/** The segments by which of 24 strips along x (k 0) or z (k 1) they reach into. */
+function _strips(segs, k, N = 24) {
+  let lo = Infinity, hi = -Infinity;
+  for (let i = k; i < segs.length; i += 2) { const v = segs[i]; if (v < lo) lo = v; if (v > hi) hi = v; }
+  const w = (hi - lo) / N || 1, of = (v) => Math.min(N - 1, Math.max(0, Math.floor((v - lo) / w))), from = new Int32Array(N + 1);
+  const each = (fn) => { for (let i = 0; i < segs.length; i += 4) { const a = segs[i + k], b = segs[i + 2 + k]; if (a !== b) for (let j = of(Math.min(a, b)), e = of(Math.max(a, b)); j <= e; j++) fn(j, i); } };
+  each((j) => { from[j + 1]++; });
+  for (let j = 0; j < N; j++) from[j + 1] += from[j];
+  const at = from.slice(), list = new Int32Array(from[N]);
+  each((j, i) => { list[at[j]++] = i; });
+  return { lo, hi, of, from, list };
+}

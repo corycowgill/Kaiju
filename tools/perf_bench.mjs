@@ -14,11 +14,30 @@
 // --frames <n>       frames per scenario                                default 600
 // --size <WxH>       viewport                                           default 1920x1080
 // --dpr <n>          device pixel ratio                                 default 1
-// --q <tier>         low | med | high                                   default high
+// --q <tier>         low | med | high                                   default high (--phone: the game's own choice, med)
+// --phone            a phone: 844x390 at 2 pixels a point, touch, an Android browser's name (--size, --dpr and --q still count);
+//                    the question before its download is answered by itself. The graphics card is still this machine's:
+//                    script times and draw counts say something about a phone, GPU times do not
+// --cpu <n>          script runs n times slower, from the start of the runs on (4: what browser tools take for a mid-range phone)
+// --hz <n>           the clock's step, 1/n s a frame: 30, 60, 144 ...   default 60
+//                    --frames and --shotEvery stay frames (5 s of play: 150 at 30, 720 at 144); blows, waves and turns come
+//                    at the same moments of play. At 30 the game does what it does on a slow machine: after some eight
+//                    seconds of play, counted over all scenarios, it drops the smooth edges; its resolution (pr in the
+//                    results) only where there is any to lose, with --dpr above 1 or on a phone
+// --simple           without the real physics engine (Rapier): loose pieces fall by the game's fallback rule, which costs
+//                    less and falls otherwise. Default: the engine from node_modules, there before the run begins
 // --wave <n>         wave spawned for fight / rampage                   default 7
 // --passes           GPU time per pass (shadow / scene / bloom / ...)
+// --gpucheck         after each scenario, draw its last frame 30 times more with nothing else going on, and print the median
+//                    GPU time: what that picture really costs (and 30 times with the shadow map, drawn every second frame).
+//                    Next to it, gpu* of the last ten frames of play: what is much more there is waiting. (How good it is:
+//                    Tokyo, 1080p, RTX 4060: 7.8 ms, and 7.3 with the card kept busy beforehand so that it never waits; the
+//                    same picture at a tenth of the resolution: 3.9 and 2.7. So below some 4 ms this one too is partly waiting)
+// --census           draws and triangles a frame by what they are of (loose pieces, far city, cards ...). Slows the script a
+//                    little: not for comparing times
 // --profile <file>   write a V8 CPU profile and print the top self-time functions
 // --shots <dir>      save the canvas every --shotEvery frames, for tools/perf_diff.mjs
+//                    (saving one takes some 100 ms: those frames are among the long ones of the results)
 // --shotEvery <n>    default 120
 // --json <file>      append the results as JSON lines
 // --headed           a visible window
@@ -33,8 +52,16 @@
 // --rng              with --shots: log every Math.random() call site per frame (why two runs of one build differ)
 // --query <s>        extra query string, e.g. "&foo=1"
 //
+// Reading a line:
+//   gpu*             waiting is in it, in a light picture most of it: the timer query runs from a frame's first command to its
+//                    last, and between them the card waits for the script to send more. So it follows cpu, and a change
+//                    in it is no proof that the picture costs more or less. For that: --gpucheck
+//   >33ms, >50ms     frames longer than that; "over" is the sum of what they took beyond 33 ms: how much jank in all
+//   run 1a2b3c4d     a fingerprint of the draws, triangles and effects of every frame: with --shots two runs of one build
+//                    print the same (frame by frame in frames_*.json next to the pictures)
+//
 // Determinism: once a scenario starts, performance.now, requestAnimationFrame's timestamp and
-// setTimeout run on a virtual clock that advances exactly 1/60 s per frame, and Math.random is
+// setTimeout run on a virtual clock that advances exactly 1/60 s (--hz) per frame, and Math.random is
 // reseeded. Frame n is then the same simulated moment in every build, however fast it draws, so
 // a before/after pair costs the same work and can be compared pixel for pixel. The costs
 // themselves are measured on the real clock.
@@ -54,13 +81,17 @@ const argv = process.argv.slice(2);
 const opt = (name, def) => { const i = argv.indexOf('--' + name); return i >= 0 && argv[i + 1] !== undefined ? argv[i + 1] : def; };
 const flag = (name) => argv.includes('--' + name);
 const REPO = path.resolve(opt('root', HERE));
-const level = opt('level', 'tokyo'), kaiju = opt('kaiju', 'godzilla'), mode = opt('mode', 'havoc'), q = opt('q', 'high');
+const level = opt('level', 'tokyo'), kaiju = opt('kaiju', 'godzilla'), mode = opt('mode', 'havoc'), phone = flag('phone'), qAsk = opt('q', phone ? '' : 'high');
 const scenarios = opt('scenario', 'spin,run,fight').split(',');
 const frames = +opt('frames', 600), wave = +opt('wave', 7);
-const [W, H] = opt('size', '1920x1080').split('x').map(Number);
-const dpr = +opt('dpr', 1), label = opt('label', path.basename(REPO));
+const [W, H] = opt('size', phone ? '844x390' : '1920x1080').split('x').map(Number);
+const dpr = +opt('dpr', phone ? 2 : 1), hz = +opt('hz', 60), cpuSlow = +opt('cpu', 1), label = opt('label', path.basename(REPO));
 const shotDir = opt('shots', ''), shotEvery = +opt('shotEvery', 120);
 if (shotDir) fs.mkdirSync(shotDir, { recursive: true });
+if (!(hz >= 10 && hz <= 1000)) { console.log(`--hz ${opt('hz')}: a number of frames a second, 10 to 1000`); process.exit(1); }
+const SIMPLE_WARNING = '!! ------------------------------------------------------------------------------------------------\n!! PHYSICS IS THE SIMPLE RULE, NOT RAPIER: loose pieces cost less here than in play, and fall otherwise\n!! ------------------------------------------------------------------------------------------------';
+const jankText = (h33, h50, over) => `>33ms ${h33} >50ms ${h50} over ${over.toFixed(0)}ms`;
+const printCensus = (c) => { const all = Object.entries(c).sort((x, y) => y[1][0] - x[1][0]), sum = all.reduce((t, [, [d, n]]) => [t[0] + d, t[1] + n], [0, 0]); console.log('   census, draws and triangles a frame:'); for (const [k, [d, n]] of [...all, ['in all', sum]]) console.log(`      ${k.padEnd(44)}${d.toFixed(1).padStart(8)}${(n / 1e3).toFixed(1).padStart(10)}k`); };
 
 // --repeat: one child per run, then the median of each number
 if (+opt('repeat', 1) > 1) {
@@ -70,8 +101,10 @@ if (+opt('repeat', 1) > 1) {
   for (const sc of scenarios) {
     const rs = rows.filter((r) => r.scenario === sc); if (!rs.length) { console.log(`${sc}: no results`); continue; }
     const med = (k) => { const a = rs.map((r) => r[k]).sort((x, y) => x - y); return a[a.length >> 1]; };
-    console.log(`${label.padEnd(12)} ${level.padEnd(8)} ${sc.padEnd(8)} x${rs.length} | fps ${med('fps').toFixed(0).padStart(4)}  1%low ${med('low1').toFixed(0).padStart(4)} | p50 ${med('p50').toFixed(2)} p95 ${med('p95').toFixed(2)} p99 ${med('p99').toFixed(2)} max ${med('max').toFixed(1)} | cpu ${med('cpu').toFixed(2)} (render ${med('render').toFixed(2)}) gpu ${med('gpu').toFixed(2)} | draws ${med('draws').toFixed(0)} tris ${(med('tris') / 1e6).toFixed(2)}M | >16.7ms ${med('hitches')} >33ms ${med('hitch33')}`);
-    if (opt('json', '')) fs.appendFileSync(opt('json', ''), JSON.stringify({ label, level, scenario: sc, runs: rs.length, ...Object.fromEntries(['fps', 'low1', 'p50', 'p95', 'p99', 'max', 'cpu', 'render', 'gpu', 'draws', 'tris', 'hitches', 'hitch33'].map((k) => [k, med(k)])) }) + '\n');
+    console.log(`${label.padEnd(12)} ${level.padEnd(8)} ${sc.padEnd(8)} x${rs.length} | fps ${med('fps').toFixed(0).padStart(4)}  1%low ${med('low1').toFixed(0).padStart(4)} | p50 ${med('p50').toFixed(2)} p95 ${med('p95').toFixed(2)} p99 ${med('p99').toFixed(2)} max ${med('max').toFixed(1)} | cpu ${med('cpu').toFixed(2)} (render ${med('render').toFixed(2)}) gpu* ${med('gpu').toFixed(2)}${rs[0].gpuPicture ? ` picture ${med('gpuPicture').toFixed(2)}` : ''} | draws ${med('draws').toFixed(0)} tris ${(med('tris') / 1e6).toFixed(2)}M | >16.7ms ${med('hitches')} ${jankText(med('hitch33'), med('hitch50'), med('over33ms'))} | physics ${rs[0].physics} | run ${[...new Set(rs.map((r) => r.run))].join(' ')}`);
+    if (rs[0].physics === 'simple' && !rs[0].phone) console.log(SIMPLE_WARNING);
+    if (rs[0].census) printCensus(rs[0].census); // (of the first run)
+    if (opt('json', '')) fs.appendFileSync(opt('json', ''), JSON.stringify({ label, level, scenario: sc, runs: rs.length, physics: rs[0].physics, hz, phone, ...Object.fromEntries(['fps', 'low1', 'p50', 'p95', 'p99', 'max', 'cpu', 'render', 'gpu', 'gpuPicture', 'gpuShadowed', 'draws', 'tris', 'hitches', 'hitch33', 'hitch50', 'over33ms'].filter((k) => rs[0][k] !== undefined).map((k) => [k, med(k)])) }) + '\n');
   }
   fs.rmSync(tmp, { force: true });
   process.exit(0);
@@ -140,14 +173,14 @@ const args = ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--force_high_perfo
   `--window-size=${W},${H}`];
 if (!flag('vsync')) args.push('--disable-gpu-vsync', '--disable-frame-rate-limit');
 const browser = await chromium.launch({ channel: 'chrome', headless: !flag('headed'), args });
-const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: dpr });
+const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: dpr, ...(phone ? { isMobile: true, hasTouch: true, userAgent: `Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${browser.version().split('.')[0]}.0.0.0 Mobile Safari/537.36` } : {}) });
 const page = await context.newPage();
 const problems = [];
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') problems.push(`[${m.type()}] ${m.text().slice(0, 300)}`); });
 page.on('pageerror', (e) => problems.push(`[pageerror] ${String(e && e.stack || e).slice(0, 500)}`));
 await page.route((u) => !u.href.startsWith(base) && !u.href.startsWith('blob:') && !u.href.startsWith('data:'), (route) => {
-  const m = route.request().url().match(/unpkg\.com\/three@[^/]+\/(.+?)(\?.*)?$/);
-  const file = m && path.join(HERE, 'node_modules', 'three', m[1]);
+  const m = route.request().url().match(/unpkg\.com\/(three|@dimforge\/rapier3d-compat)@[^/]+\/(.+?)(\?.*)?$/);
+  const file = m && !(flag('simple') && m[1] !== 'three') && path.join(HERE, 'node_modules', m[1], m[2]);
   // (three draws four Math.random()s for the UUID of every object it makes: off the game's seeded stream, or making
   // one object fewer would play a different fight)
   if (file && /three\.module\.js$/.test(file)) {
@@ -161,11 +194,13 @@ await page.route((u) => !u.href.startsWith(base) && !u.href.startsWith('blob:') 
 
 // ---------------------------------------------------------------- in the page, before the game
 if (flag('real')) await context.addInitScript(() => { window.__benchReal = true; });
-await page.addInitScript((n) => { window.__benchSeed = n; }, +opt('seed', 0));
+await page.addInitScript(([n, hz]) => { window.__benchSeed = n; window.__benchHz = hz; }, [+opt('seed', 0), hz]);
 if (shotDir) await page.addInitScript(() => { delete window.AudioContext; delete window.webkitAudioContext; });
 await page.addInitScript(() => {
   const realNow = performance.now.bind(performance), realRAF = window.requestAnimationFrame.bind(window);
   const realST = window.setTimeout.bind(window), realCT = window.clearTimeout.bind(window);
+  // (a frame's step, and how far the clock moves within one: never into the next)
+  const STEP = 1000 / window.__benchHz, WITHIN = window.__benchHz === 60 ? 16 : STEP * 0.96;
   const B = window.__bench = { realNow, on: false, off: 0, virt: 0, t0: 0, frozen: false, frame: 0, onFrame: null, after: null };
   // Seeded RNG (mulberry32)
   let seed = 12345;
@@ -182,7 +217,7 @@ await page.addInitScript(() => {
   window.setInterval = (fn, ms, ...a) => realSI(typeof fn === 'function' ? outside(fn) : fn, ms, ...a);
   Math.random = () => (B.out ? rnd2() : rnd());
   B.traceRng = () => { const log = B.rng = []; Error.stackTraceLimit = 4; Math.random = () => { const st = new Error().stack.split('\n').slice(2, 4).map((l) => l.replace(/.*\/(src|build)\//, '').replace(/\?v=[^:]*/, '').trim()).join(' < '); (log[B.frame] ||= []).push(st); return B.out ? rnd2() : rnd(); }; };
-  performance.now = () => (!B.on ? realNow() + B.off : B.arming ? B.virt + realNow() - B.armedAt : B.frozen ? B.virt : B.virt + Math.min(window.__benchReal ? 1e4 : 16, Math.max(0, realNow() - B.t0)));
+  performance.now = () => (!B.on ? realNow() + B.off : B.arming ? B.virt + realNow() - B.armedAt : B.frozen ? B.virt : B.virt + Math.min(window.__benchReal ? 1e4 : WITHIN, Math.max(0, realNow() - B.t0)));
   B.start = () => { B.virt = performance.now(); B.t0 = realNow(); B.frame = 0; B.on = true; };
   B.stop = () => { B.off = B.virt - realNow(); B.on = false; };
   // Virtual timeouts while a scenario runs
@@ -210,7 +245,7 @@ await page.addInitScript(() => {
     if (B.held) { armed = true; realRAF(pump); return; }
     const run = queue; queue = [];
     if (B.on && !B.arming) {
-      B.virt += 1000 / 60; B.frame++;
+      B.virt += STEP; B.frame++; B.ticks++;
       pending.sort((a, b) => a.at - b.at || a.id - b.id);
       while (pending.length && pending[0].at <= B.virt) { const p = pending.shift(); try { p.fn(...p.a); } catch (e) { console.error(e); } }
     }
@@ -232,10 +267,25 @@ const f2 = (x) => x.toFixed(2).padStart(6);
 
 try {
   const t0 = Date.now();
-  await page.goto(`${base}/?debug&q=${q}&level=${level}&vo=0${opt('query', '')}`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${base}/?debug${qAsk && '&q=' + qAsk}&level=${level}&vo=0${opt('query', '')}`, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => !!window.__qa && document.querySelectorAll('.monster-card').length > 0, null, { timeout: 120000, polling: 200 });
   await page.addStyleTag({ content: '#debug-banner { display: none !important; }' });
   await page.waitForTimeout(2500);
+  // The rigid-body engine is fetched once the city stands, and arrived on a different frame of play each run: asked for here
+  // already, of the page's own copy of the module (the import map gives it the ?v= the game imports it by). Not on a
+  // phone: the game does without it there
+  const game = await page.evaluate(async (want) => {
+    const mod = (f) => import(new URL(f, document.baseURI).href).catch(() => ({})), Q = await mod('./src/quality.js'), P = await mod('./src/chunkPhysics.js');
+    if (want && !Q.isMobile && P.loadChunkPhysics) await P.loadChunkPhysics();
+    return { q: Q.QUALITY || '?', mobile: !!Q.isMobile };
+  }, !flag('simple')), q = game.q;
+  if (phone && !game.mobile) console.log('!! perf_bench: --phone, but the game does not take this for a phone (src/quality.js)');
+  // What the pieces fall by: the world the game made for them, or, before anything has come loose, the one it would make
+  const physicsNow = () => page.evaluate(async () => {
+    const mod = (f) => import(new URL(f, document.baseURI).href).catch(() => ({})), C = await mod('./src/city.js'), P = await mod('./src/chunkPhysics.js'), Q = await mod('./src/quality.js');
+    const made = C.getStructStats ? C.getStructStats().engine : 'none';
+    return made !== 'none' ? made : !P.chunkPhysicsReady ? 'none' : P.chunkPhysicsReady() && !Q.isMobile ? 'rapier' : 'simple';
+  });
   await page.evaluate(([m]) => { const e = document.getElementById('game-mode'); if (e) { e.value = m; e.dispatchEvent(new Event('change', { bubbles: true })); } }, [mode]);
   await page.evaluate(([key, frozen]) => {
     window.__bench.frozen = frozen; window.__bench.seed(777); window.__bench.arm();
@@ -244,7 +294,12 @@ try {
   }, [kaiju, !!shotDir]);
   // (polled from here: the page's own timers are on the virtual clock from START on)
   for (const end = Date.now() + 300000; ;) {
-    if (await page.evaluate(() => window.__bench.held === true)) break;
+    // (a phone asks before its first download. Whenever that is answered, the dice start again: the city is built after it)
+    if (await page.evaluate(() => {
+      const w = document.getElementById('mobile-data-warn');
+      if (w && !w.classList.contains('hidden')) { window.__bench.seed(777); document.getElementById('data-warn-ok').click(); }
+      return window.__bench.held === true;
+    })) break;
     if (Date.now() > end) throw new Error('the run never started');
     await new Promise((r) => setTimeout(r, 200));
   }
@@ -255,7 +310,11 @@ try {
     return { name: e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : '?', timer: !!gl.getExtension('EXT_disjoint_timer_query_webgl2'), iso: window.crossOriginIsolated,
       buf: [gl.drawingBufferWidth, gl.drawingBufferHeight] };
   });
-  console.log(`== ${label} | ${level} ${kaiju} ${mode} q=${q} ${W}x${H}@${dpr} | load ${loadS}s | ${gpu.name.replace(/ANGLE \((.*)\)/, '$1').slice(0, 60)} | buffer ${gpu.buf.join('x')} timer=${gpu.timer}`);
+  const physics0 = await physicsNow();
+  console.log(`== ${label} | ${level} ${kaiju} ${mode} q=${q} ${W}x${H}@${dpr}${game.mobile ? ' phone' : ''}${cpuSlow > 1 ? ` cpu/${cpuSlow}` : ''}${hz !== 60 ? ` ${hz}Hz` : ''} | physics ${physics0} | load ${loadS}s | ${gpu.name.replace(/ANGLE \((.*)\)/, '$1').slice(0, 60)} | buffer ${gpu.buf.join('x')} timer=${gpu.timer}`);
+  if (physics0 === 'simple' && !game.mobile) console.log(SIMPLE_WARNING);
+  console.log('   (gpu*: the card\'s waiting for the script is in it. What the picture itself costs: --gpucheck)');
+  if (cpuSlow > 1) await (await context.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: cpuSlow });
 
   const cdp = opt('profile', '') || +opt('hitch', 0) ? await context.newCDPSession(page) : null;
 
@@ -265,7 +324,7 @@ try {
     if (cdp) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 200 }); await cdp.send('Profiler.start'); await new Promise((r) => setTimeout(r, 100)); }
     // (the profiler's clock against the page's: a busy loop both can see, 200-320 ms apart without it)
     const profNow = cdp ? await page.evaluate(() => { const now = () => window.__bench.realNow(); function __clockMark(t0) { let x = 0; while (now() - t0 < 40) x += Math.sqrt(x + 1); return x; } const t0 = now(); __clockMark(t0); return t0; }) : 0;
-    const r = await page.evaluate(async ({ scenario, mode, frames, wave, passes, shots, shotEvery, rng }) => {
+    const r = await page.evaluate(async ({ scenario, mode, frames, wave, passes, shots, shotEvery, rng, hz, census }) => {
       const B = window.__bench, qa = window.__qa, S = qa.state, rd = qa.renderer, gl = rd.getContext();
       const ext = gl.getExtension('EXT_disjoint_timer_query_webgl2');
       const key = (code, down) => window.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', { code, bubbles: true }));
@@ -301,16 +360,30 @@ try {
       }
       // CPU time in the render call alone
       let renderMs = 0;
-      if (comp) { const o = comp.render; comp.render = function (...a) { const t = B.realNow(); o.apply(this, a); renderMs += B.realNow() - t; }; undo.push(() => { comp.render = o; }); }
+      { const R = comp || rd, o = R.render; R.render = function (...a) { const t = B.realNow(); o.apply(this, a); renderMs += B.realNow() - t; }; undo.push(() => { R.render = o; }); } // (a phone on low has no composer)
+
+      // --census: what a draw is of, by the flags its maker left on it (src: userData)
+      const FLAGS = { fallBand: 'falling building', fallCore: 'falling building: its floors', fallDamage: 'building with holes, or its stump', fallWreck: 'wreck lying', fallFire: 'fires', fallScorch: 'scorched ground',
+        rubblePool: 'rubble pieces', rubbleHeap: 'rubble heaps', heroDebris: 'big debris', grit: 'grit', contactShadow: 'contact shadows', roofKit: 'roof and wall kit', carBatch: 'cars and other movers, batched', lodFar: 'far city tile', backdrop: 'backdrop', outerGround: 'ground' };
+      const kindOf = (cam, sc, m, ob) => {
+        const u = ob.userData, own = u.stShared ? (u.structId > 1 ? 'loose piece' : 'broken building') : 'building with holes, or its stump';
+        if (sc && cam.isOrthographicCamera) return 'full-screen pass';
+        return (sc ? '' : 'shadow: ') + (u.structInner ? own + ': its rooms' : u.stShared ? own : FLAGS[Object.keys(FLAGS).find((k) => u[k])] || (ob.isKit ? 'roof and wall kit' : ob.isFxMesh ? 'effect cards' : ob.isSkinnedMesh ? 'skinned (kaiju, people, soldiers)'
+          : ob.isPoints || ob.isLine || ob.isSprite ? 'points, lines, sprites' : m.isShaderMaterial ? 'other shader (sky, effects)' : ob.isInstancedMesh ? (ob.count === 1 ? 'instanced, one copy' : 'instanced, many copies') : 'plain mesh'));
+      };
+      let counting = false; // (the frames the results are of: not the warm-up's)
+      if (census) out.census = {};
+      const counted = (cam, sc, m, ob, d, t) => { const e = out.census[kindOf(cam, sc, m, ob)] ||= [0, 0]; e[0] += d; e[1] += t; };
 
       // Shader programs first built during play (each one is a stall), and what drew with them
       out.compiles = [];
       { const o = rd.renderBufferDirect; let n = rd.info.programs.length, top = Math.max(-1, ...rd.info.programs.map((p) => p.id));
         rd.renderBufferDirect = function (cam, sc, g, m, ob, gr) {
-          const r0 = B.realNow();
+          const d0 = rd.info.render.calls, t0 = rd.info.render.triangles, r0 = B.realNow();
           o.call(this, cam, sc, g, m, ob, gr);
           const rd1 = B.realNow() - r0; // (a draw that held everything up: a program used for the first time, a layout the driver had not met)
           if (rd1 > 8) (out.slow || (out.slow = [])).push(`#${B.frame} ${rd1.toFixed(0)} ms: ${cam.isOrthographicCamera ? 'shadow ' : ''}${ob.name || ob.type}{${Object.keys(ob.userData).slice(0, 4)}} ${m.type}${m.name ? ':' + m.name : ''} ${Object.keys(g.attributes)}`);
+          if (counting) counted(cam, sc, m, ob, rd.info.render.calls - d0, rd.info.render.triangles - t0);
           if (rd.info.programs.length !== n) {
             n = rd.info.programs.length; const p = rd.info.programs[n - 1], path = [];
             if (!p || p.id <= top) return; // (one was deleted)
@@ -322,15 +395,21 @@ try {
 
       // ---- the scripted run
       const yaw0 = S.yaw, POW = ['beam', 'stomp', 'roar', 'charge', 'stomp', 'ult'];
-      let pi = 0;
-      const drive = (n) => {
+      let pi = 0, done = 0;
+      // (written in sixtieths of a second, n; at another --hz a frame is more or less than one of them. The frame it is called with: f)
+      const drive = (f) => {
+        const n = f * 60 / hz;
         S.hp = S.maxHp; S.gameOver = false;
         if (S.upgradePending) { const c = document.querySelector('#upgrade-cards > *'); if (c) c.click(); }
-        if (scenario === 'spin') { S.yaw = yaw0 + n / frames * Math.PI * 2; return; }
+        if (scenario === 'spin') { S.yaw = yaw0 + f / frames * Math.PI * 2; return; }
         const yaw = yaw0 + Math.sin(n / 210) * 1.9 + n / 900;
         S.yaw = yaw;
         hold('KeyW', scenario !== 'fight' || (n % 180) < 90);
         hold('ShiftLeft', scenario !== 'fight');
+        while (done < Math.floor(n)) act(++done);
+      };
+      // What happens at one moment: every sixtieth has its turn once
+      const act = (n) => {
         if (scenario === 'run') { if (n % 150 === 75) qa.power('stomp'); return; }
         if (scenario === 'fight') {
           if (mode === 'havoc' && (n === 1 || n % 900 === 0)) qa.wave(wave);
@@ -347,7 +426,7 @@ try {
       };
 
       // ---- go
-      const p0 = rd.info.programs.length, WARM = 90;
+      const p0 = rd.info.programs.length, WARM = Math.round(1.5 * hz);
       // (undrawn time in the hold let the GPU idle down: a second and a half of play first, not measured)
       if (!B.pinned) { // (what the menu and the loading frames left running for a different length of time)
         // (the clock too, at a round value past any load time: started from the real clock, the low bits of each frame's dt
@@ -355,6 +434,12 @@ try {
         B.virt = 2 ** 20;
         B.pinned = true; qa.world.time = 100; const k = S.kaiju;
         k.mixer && k.mixer.setTime(0); qa.camera.position.copy(k.root.position); qa.camera.position.y += 40; qa.camera.position.z -= 40;
+        // (the shadow map is drawn every second frame, and whether those are the odd ones or the even hung on how many frames the
+        // loading screen had taken: one run in five drew other shadows than the rest. Asked for in the very first frame,
+        // it is put off by one each time, from then on: always the even ones)
+        let flag = rd.shadowMap.needsUpdate, late = false, due = 0; B.ticks = 0;
+        Object.defineProperty(rd.shadowMap, 'needsUpdate', { configurable: true, get: () => flag || (due > 0 && B.ticks >= due),
+          set: (v) => { if (v && B.ticks === 1 && !rd.shadowMap.autoUpdate) late = true; if (v && late && !B.held) due = B.ticks + 1; else { flag = v; if (!v && B.ticks >= due) due = 0; } } });
       }
       B.seed(1717); if (rng) B.traceRng();
       await new Promise((resolve) => { B.frame = 0; B.onFrame = () => { S.hp = S.maxHp; }; B.after = () => { if (B.frame >= WARM) { B.onFrame = B.after = null; B.held = true; resolve(); } }; B.held = false; });
@@ -363,7 +448,7 @@ try {
         let prev = 0; B.held = false;
         B.before = (t) => {
           if (prev) { const d = t - prev; if (B.frame > 8) { out.intervals.push(d); if (d > 16.7) out.hitches.push([B.frame - 1, +d.toFixed(1)]); } }
-          out.marks.push(t); prev = t; renderMs = 0; rd.info.reset(); poll(); if (!passes) begin('frame');
+          out.marks.push(t); prev = t; renderMs = 0; rd.info.reset(); counting = census && B.frame > 8; poll(); if (!passes) begin('frame');
         };
         B.onFrame = drive;
         B.after = (a, b) => {
@@ -383,7 +468,7 @@ try {
       out.pr = window.__dynRes ? window.__dynRes().pr : 0;
       out.heapMB = performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : 0;
       return out;
-    }, { scenario, mode, frames, wave, passes: flag('passes'), shots: !!shotDir, shotEvery, rng: flag('rng') });
+    }, { scenario, mode, frames, wave, passes: flag('passes'), shots: !!shotDir, shotEvery, rng: flag('rng'), hz, census: flag('census') });
     if (cdp) {
       const { profile } = await cdp.send('Profiler.stop');
       const byId = new Map(profile.nodes.map((n) => [n.id, n])), dts = profile.timeDeltas;
@@ -416,20 +501,49 @@ try {
             for (const f of new Set(st)) if (!/three\.module/.test(f)) incl.set(f, (incl.get(f) || 0) + dts[i]);
           }
           console.log(`   #${w.f} ${w.d.toFixed(1)} ms`);
-          console.log('      in all: ' + [...incl].sort((a, b) => b[1] - a[1]).filter(([k, v]) => v > 1500 && !/^(tick|comp|p\.|rd\.|sm\.|obj)/.test(k)).slice(0, 26).map(([k, v]) => `${(v / 1000).toFixed(0)} ${k.replace(/ [\w.]+:\d+$/, '')}`).join(' | '));
+          console.log('      in all: ' + [...incl].sort((a, b) => b[1] - a[1]).filter(([k, v]) => v > 1500 && !/^(tick|comp|R\.|p\.|rd\.|sm\.|obj)/.test(k)).slice(0, 26).map(([k, v]) => `${(v / 1000).toFixed(0)} ${k.replace(/ [\w.]+:\d+$/, '')}`).join(' | '));
           for (const [k, v] of [...stacks].sort((a, b) => b[1] - a[1]).slice(0, 5)) console.log(`      ${(v / 1000).toFixed(1).padStart(6)} ms  ${k}`);
         }
       }
     }
+    // (30 draws of the finished frame: a query round each, the card done with one before the next is sent)
+    const pic = !flag('gpucheck') ? null : await page.evaluate(async () => {
+      const qa = window.__qa, rd = qa.renderer, gl = rd.getContext(), ext = gl.getExtension('EXT_disjoint_timer_query_webgl2'), comp = qa.composer && qa.composer();
+      if (!ext) return null;
+      const pause = () => new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); });
+      const run = async (shadow) => {
+        const ms = [];
+        for (let i = -3; i < 30; i++) { // (three to get going)
+          rd.shadowMap.needsUpdate = shadow; gl.finish();
+          const qy = gl.createQuery(); gl.beginQuery(ext.TIME_ELAPSED_EXT, qy);
+          if (comp) comp.render(); else rd.render(qa.world.scene, qa.camera);
+          gl.endQuery(ext.TIME_ELAPSED_EXT); gl.finish();
+          for (let k = 0; k < 2000 && !gl.getQueryParameter(qy, gl.QUERY_RESULT_AVAILABLE); k++) await pause();
+          if (i >= 0 && gl.getQueryParameter(qy, gl.QUERY_RESULT_AVAILABLE) && !gl.getParameter(ext.GPU_DISJOINT_EXT)) ms.push(gl.getQueryParameter(qy, gl.QUERY_RESULT) / 1e6);
+          gl.deleteQuery(qy);
+        }
+        return ms;
+      };
+      return { plain: await run(false), shadowed: rd.shadowMap.enabled ? await run(true) : [] };
+    });
+    const physics = await physicsNow();
+    // (a frame a picture was saved in is the tool's own doing, a tenth of a second: not counted here)
+    const h33 = r.hitches.filter((h) => h[1] > 33 && !(shotDir && h[0] % shotEvery === 0)), h50 = h33.filter((h) => h[1] > 50), over33 = h33.reduce((t, h) => t + h[1] - 33, 0);
+    let print = 0x811c9dc5; for (const a of [r.calls, r.tris, r.effects]) for (const x of a) print = Math.imul(print ^ x, 16777619) >>> 0;
+    print = print.toString(16).padStart(8, '0');
+    if (shotDir) fs.writeFileSync(path.join(shotDir, `frames_${level}_${scenario}.json`), JSON.stringify({ from: 9, draws: r.calls, tris: r.tris, effects: r.effects }));
     const iv = r.intervals, avg = mean(iv), worst1 = mean([...iv].sort((a, b) => b - a).slice(0, Math.max(1, Math.round(iv.length * 0.01))));
-    console.log(`${scenario.padEnd(8)} fps ${(1000 / avg).toFixed(0).padStart(4)}  1%low ${(1000 / worst1).toFixed(0).padStart(4)} | frame p50 ${f2(pct(iv, 0.5))} p95 ${f2(pct(iv, 0.95))} p99 ${f2(pct(iv, 0.99))} max ${f2(pct(iv, 1))} | cpu ${f2(mean(r.cpu))} p95 ${f2(pct(r.cpu, 0.95))} (render ${f2(mean(r.render))}) | gpu ${f2(mean(r.gpu))} p95 ${f2(pct(r.gpu, 0.95))} | draws ${mean(r.calls).toFixed(0)} max ${Math.max(...r.calls)} tris ${(mean(r.tris) / 1e6).toFixed(2)}M | >16.7ms ${r.hitches.length} >33ms ${r.hitches.filter((h) => h[1] > 33).length} | prog ${r.programs}(+${r.newPrograms}) tex ${r.textures} fx ${mean(r.effects).toFixed(0)} en ${r.enemies} pr ${r.pr} heap ${r.heapMB}MB`);
+    console.log(`${scenario.padEnd(8)} fps ${(1000 / avg).toFixed(0).padStart(4)}  1%low ${(1000 / worst1).toFixed(0).padStart(4)} | frame p50 ${f2(pct(iv, 0.5))} p95 ${f2(pct(iv, 0.95))} p99 ${f2(pct(iv, 0.99))} max ${f2(pct(iv, 1))} | cpu ${f2(mean(r.cpu))} p95 ${f2(pct(r.cpu, 0.95))} (render ${f2(mean(r.render))}) | gpu* ${f2(mean(r.gpu))} p95 ${f2(pct(r.gpu, 0.95))} | draws ${mean(r.calls).toFixed(0)} max ${Math.max(...r.calls)} tris ${(mean(r.tris) / 1e6).toFixed(2)}M | >16.7ms ${r.hitches.length} ${jankText(h33.length, h50.length, over33)} | prog ${r.programs}(+${r.newPrograms}) tex ${r.textures} fx ${mean(r.effects).toFixed(0)} en ${r.enemies} pr ${r.pr} heap ${r.heapMB}MB | run ${print}`);
+    if (physics !== physics0) console.log(`   !! physics ${physics} in this run, not ${physics0}`);
+    if (pic) console.log(`   gpucheck: the last frame's picture ${pct(pic.plain, 0.5).toFixed(2)} ms${pic.shadowed.length ? `, with the shadow map ${pct(pic.shadowed, 0.5).toFixed(2)} ms` : ''} (median of ${pic.plain.length} draws, ${pct(pic.plain, 0).toFixed(2)} to ${pct(pic.plain, 1).toFixed(2)}); gpu* of the last ten frames ${pct(r.gpu.slice(-10), 0.5).toFixed(2)}`);
+    if (r.census) { for (const e of Object.values(r.census)) { e[0] /= r.calls.length; e[1] /= r.calls.length; } printCensus(r.census); }
     if (flag('passes')) console.log('   passes: ' + Object.entries(r.pass).map(([k, v]) => `${k} ${mean(v).toFixed(2)} (p95 ${pct(v, 0.95).toFixed(2)}, n${v.length})`).join(' | '));
     if (r.slow) console.log('   slow draws: ' + r.slow.slice(0, 8).join(' | '));
     if (r.hitches.length) console.log('   worst: ' + [...r.hitches].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([n, d]) => `#${n}:${d}`).join('  '));
     if (r.compiles.length) { console.log(`   shader programs built during play: ${r.compiles.length}`); for (const c of r.compiles.slice(0, 20)) console.log(`      #${c.f} ${c.prog} | ${c.mat} | ${c.obj}`); }
     if (flag('rng')) fs.writeFileSync(path.join(shotDir, `rng_${scenario}.json`), JSON.stringify(await page.evaluate(() => window.__bench.rng)));
     if (opt('probe', '')) console.log('   probe: ' + JSON.stringify(await page.evaluate(fs.readFileSync(opt('probe', ''), 'utf8')), null, 1));
-    if (opt('json', '')) fs.appendFileSync(opt('json', ''), JSON.stringify({ label, level, kaiju, mode, q, size: [W, H], dpr, scenario, frames, fps: 1000 / avg, low1: 1000 / worst1, p50: pct(iv, 0.5), p95: pct(iv, 0.95), p99: pct(iv, 0.99), max: pct(iv, 1), cpu: mean(r.cpu), render: mean(r.render), gpu: mean(r.gpu), gpuP95: pct(r.gpu, 0.95), draws: mean(r.calls), tris: mean(r.tris), hitches: r.hitches.length, hitch33: r.hitches.filter((h) => h[1] > 33).length, pass: Object.fromEntries(Object.entries(r.pass).map(([k, v]) => [k, mean(v)])), pr: r.pr }) + '\n');
+    if (opt('json', '')) fs.appendFileSync(opt('json', ''), JSON.stringify({ label, level, kaiju, mode, q, size: [W, H], dpr, phone: game.mobile, cpuSlow, hz, physics, scenario, frames, fps: 1000 / avg, low1: 1000 / worst1, p50: pct(iv, 0.5), p95: pct(iv, 0.95), p99: pct(iv, 0.99), max: pct(iv, 1), cpu: mean(r.cpu), render: mean(r.render), gpu: mean(r.gpu), gpuP95: pct(r.gpu, 0.95), ...(pic ? { gpuPicture: pct(pic.plain, 0.5), gpuShadowed: pct(pic.shadowed, 0.5) } : {}), draws: mean(r.calls), tris: mean(r.tris), hitches: r.hitches.length, hitch33: h33.length, hitch50: h50.length, over33ms: over33, run: print, pass: Object.fromEntries(Object.entries(r.pass).map(([k, v]) => [k, mean(v)])), pr: r.pr, ...(r.census ? { census: r.census } : {}) }) + '\n');
   }
   const seen = new Set(), list = problems.filter((p) => !seen.has(p) && seen.add(p));
   if (list.length) { console.log(`console: ${list.length} distinct`); for (const p of list.slice(0, 12)) console.log('  ' + p); }

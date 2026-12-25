@@ -168,8 +168,9 @@ export function createFlight(deps) {
       P.set(hit.x, hit.y, hit.z);
       let felled = false, kills = 0;
       if (hit.kind === 'building' && hit.b) {
+        const was = hit.b._felled;
         deps.damageBuilding(hit.b, spec.building * proj.power, P.clone());
-        felled = !!hit.b.destroyed;
+        felled = !!(hit.b.destroyed || (hit.b._felled && !was));   // (or it comes down in a frame or two: city.js _stDefer)
       }
       if (hit.kind === 'unit' && hit.unit && !hit.unit.dead) {
         hit.unit.damage(spec.unit * proj.power * (deps.might ? deps.might() : 1), w);
