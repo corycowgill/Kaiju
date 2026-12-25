@@ -6,7 +6,7 @@
 
 A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio that lets the model cook, then eats whatever comes out of the oven.
 
-Current build: **v1.31.0** (`index.html` import map; `src/game.js` logs it on boot).
+Current build: **v1.31.1** (`index.html` import map; `src/game.js` logs it on boot).
 
 ---
 
@@ -1019,11 +1019,18 @@ The speaker button mutes everything (SFX, music and voice).
 
 ## Run It Locally
 
-To enable hosting, open the repository's **Settings → Pages**, choose
-**Deploy from a branch**, select **main** and **/ (root)**, then save.
-Once enabled, pushing changes to `main` automatically updates the site.
-`.nojekyll` keeps the HTML, ES modules, and game assets served as static files
-without Jekyll processing.
+Hosting: a push to `main` runs `.github/workflows/publish.yml`, which puts together
+what players need (`tools/build_site.mjs`: about 640 MB of the repo's 1 GB, every file
+as it is), checks that nothing the game names is missing, and publishes it. For that,
+**Settings → Pages → Source** must say **GitHub Actions**. With **Deploy from a branch**
+(**main**, **/ (root)**) GitHub publishes the whole repo instead; that is also the way
+back, as long as the repo stays under GitHub Pages' 1 GB. To undo the release that
+brought this file (v1.31.1), set Source back first and push the revert after that: a
+revert takes the workflow away, and with **GitHub Actions** nothing would be published.
+
+`npm run site` puts the same folder together on your computer (`_site/`, a new or empty
+folder). A model, texture or sound added to `assets/` goes in by itself; what stays out,
+and why, is at the top of `tools/build_site.mjs`.
 
 Any static server will do. Pick whichever doesn't make you sigh:
 
@@ -1053,7 +1060,7 @@ Then visit `http://localhost:8000` and start stomping.
 | `?nointro` / `?intro=0` | Skip the intro video |
 | `?vfx=legacy` | Original procedural effects |
 | `?fastdraw=0` / `1` | Leave all drawing to three.js / use the fast draw path (`src/renderPerf.js`; the default on desktop, not on phones) |
-| `?ktx2=0`, `?mtex=full` | Original textures instead of KTX2 / phone variants (testing) |
+| `?ktx2=0`, `?mtex=full` | Original textures instead of KTX2 / phone variants (testing; needs the whole repo, the published site has no originals) |
 | `?tod=0.5` | Fix the time of day, 0 to 1 (look testing) |
 
 ### Tests

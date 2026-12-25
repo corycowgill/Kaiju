@@ -1,0 +1,63 @@
+# Publishes the game to GitHub Pages: only what a player's browser can ask for (tools/build_site.mjs), not the whole repo.
+# It takes over once the repository's Settings > Pages > Source says "GitHub Actions". Until then GitHub publishes the
+# branch itself as before, and this only builds and checks.
+# Back to the old way: set that Source to "Deploy from a branch", main, / (root). Do that first when undoing the commit that
+# brought this file: without the file nothing here runs, and nobody would be told that the undo was not published.
+name: Publish the game
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# (one at a time; a publication under way is let finish)
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      ours: ${{ steps.source.outputs.ours }}
+      # (a name of its own for each attempt: "Re-run all jobs" would find two of the same)
+      artifact: github-pages-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Put the site together and check it
+        run: node tools/build_site.mjs _site
+      - name: Is the site published from here?
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          echo "Pages source: $type"
+          if [ "$type" = workflow ]; then echo "ours=yes" >> "$GITHUB_OUTPUT"; else echo "::notice::Checked, not published: Settings > Pages > Source is still the branch"; fi
+      - if: steps.source.outputs.ours == 'yes'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          name: github-pages-${{ github.run_attempt }}
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.ours == 'yes'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact }}

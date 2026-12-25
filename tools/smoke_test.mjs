@@ -117,6 +117,10 @@ if (process.env.THREE_DIR) {
 // ---------------------------------------------------------------- browser stubs
 const noop = () => {};
 const repoFile = (url) => path.join(REPO, decodeURIComponent(String(url).replace(/^\.\//, '').replace(/[?#].*$/, '')));
+// A phone gets what the published site has, no more (tools/build_site.mjs). Not so a desktop here: with no KTX2Loader in
+// node it reads the originals, which a computer's browser never asks for and the site leaves out.
+const unpublished = device === 'desktop' ? new Set() : new Set(Object.values((await import('./build_site.mjs').then((m) => m.siteFiles())).out).flat().map((f) => path.join(REPO, f)));
+const served = (p) => fs.existsSync(p) && !unpublished.has(p);
 const ctx2d = new Proxy({}, { get: (t, k) => (k === 'measureText' ? () => ({ width: 10 })
   : (k === 'getImageData' || k === 'createImageData') ? (x, y, w = 4, h = 4) => ({ data: new Uint8ClampedArray((+w || 4) * (+h || 4) * 4) })
   : (k === 'createLinearGradient' || k === 'createRadialGradient' || k === 'createPattern') ? () => ({ addColorStop: noop })
@@ -127,7 +131,7 @@ const makeEl = (tag) => ({
   // <img>: load if the file exists in the repo (blob:/data: always), else error like a 404
   set src(v) {
     this._src = v;
-    const ok = /^(blob|data):/.test(v) || fs.existsSync(repoFile(v));
+    const ok = /^(blob|data):/.test(v) || served(repoFile(v));
     setTimeout(() => (ok ? this.onload?.({ target: this }) : this.onerror?.({ type: 'error', target: this })), 0);
   },
   get src() { return this._src; },
@@ -163,7 +167,7 @@ globalThis.fetch = async (u) => {
   const url = typeof u === 'string' ? u : u.url;
   if (/^(blob|data):/.test(url)) return new Response(new Blob([new Uint8Array(4)]));
   const p = repoFile(url);
-  if (!fs.existsSync(p)) return new Response(null, { status: 404 });
+  if (!served(p)) return new Response(null, { status: 404 });
   if (!fetched.has(url)) fetchedBytes += fs.statSync(p).size;
   fetched.add(url);
   if (afterStart) lateFetches.push(url);

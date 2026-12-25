@@ -5604,13 +5604,37 @@ function _stageFalls(stage, scene, buildings) {
 const _glbTemplates = new Map();
 
 /** Fetch a GLB via the asset cache, then parse with GLTFLoader. */
-// GPU-compressed building textures (desktop). The transcoder comes from the
-// same three r160 CDN as the rest of three; a building whose KTX2 copy fails
-// to fetch/transcode falls back to its JPEG original (loadBuildingTemplates).
-const KTX2_TRANSCODER = 'https://unpkg.com/three@0.160.0/examples/jsm/libs/basis/';
+// GPU-compressed building textures (desktop). Their unpacker is served with the
+// game (assets/basis: three r160's own copy; with another one, raise ASSET_VERSION); the CDN three comes from is the spare.
+const KTX2_UNPACKER = './assets/basis/', KTX2_SPARE = 'https://unpkg.com/three@0.160.0/examples/jsm/libs/basis/';
+const KTX2_WAITS = [500, 2000, 5000];
+async function _unpackerFile(name) {
+  for (let n = 0; ; n++) {
+    try { return await cachedFetch(KTX2_UNPACKER + name, { fresh: n > 0 }); } catch (e) { console.warn('[KTX2] texture unpacker, trying the spare:', e.message); }
+    try {
+      const ctl = new AbortController(), stop = setTimeout(() => ctl.abort(), 30000);
+      try { const r = await fetch(KTX2_SPARE + name, { signal: ctl.signal }); if (r.ok) return await r.arrayBuffer(); } finally { clearTimeout(stop); }
+    } catch (e) { /* (the next go) */ }
+    if (n >= KTX2_WAITS.length) throw new Error('texture unpacker not to be had: ' + name);
+    await new Promise((r) => setTimeout(r, KTX2_WAITS[n]));
+  }
+}
+// KTX2Loader fetches the unpacker itself, once a visit: a request that failed left every building of the visit without its
+// pictures (GLTFLoader takes one that cannot be unpacked for one that is not there), and a line cut halfway through it held
+// the page for ever. So the game fetches it, as it does its models: with a time limit, more goes, and kept for the next visit.
+function _bringUnpacker(k, manager) {
+  const init = k.init.bind(k), at = {};
+  manager.setURLModifier((u) => at[u] || u);
+  k.setTranscoderPath(KTX2_UNPACKER);
+  let ready = null;
+  k.init = () => (ready ??= Promise.all(['basis_transcoder.js', 'basis_transcoder.wasm'].map(async (f) => { at[KTX2_UNPACKER + f] = URL.createObjectURL(new Blob([await _unpackerFile(f)])); }))
+    .then(init).then(() => { for (const u of Object.values(at)) URL.revokeObjectURL(u); })
+    .catch((e) => { setTimeout(() => { ready = null; k.transcoderPending = null; }, 10000); throw e; })); // (models read later ask again)
+  return k;
+}
 export function enableKTX2(renderer) {
   try {
-    const k = new KTX2Loader().setTranscoderPath(KTX2_TRANSCODER).detectSupport(renderer);
+    const manager = new THREE.LoadingManager(), k = _bringUnpacker(new KTX2Loader(manager).detectSupport(renderer), manager);
     _glbLoader.setKTX2Loader(k);
     setKTX2Enabled(true);
     return k;
@@ -5620,9 +5644,9 @@ export function enableKTX2(renderer) {
   }
 }
 
-// original=true skips the mobile/KTX2 variant (fallback retry).
-function _cachedGLB(url, original = false) {
-  return cachedFetch(url, { original }).then((buf) => withParseSlot(() =>
+// fresh=true asks the server again, past every stored copy (retry).
+function _cachedGLB(url, fresh = false) {
+  return cachedFetch(url, { fresh }).then((buf) => withParseSlot(() =>
     new Promise((resolve, reject) => _glbLoader.parse(buf, '', resolve, reject))
   )).then((gltf) => { normalizeGLTFMaterials(gltf.scene); return gltf; });
 }
@@ -5637,12 +5661,12 @@ export function loadBuildingTemplates(onProgress, level = 'tokyo') {
   const unique = [...new Set(_levelBuildingGLBs(level))].filter((u) => !_glbTemplates.has(u));
   let loaded = 0;
   const total = unique.length;
-  // One retry per template: a flaky mobile fetch/decode shouldn't cost a building
-  const loadOnce = (url) => _cachedGLB(url).catch((err) => {
-    if (isCodeBug(err)) throw err; // a retry can't fix our own code
+  // Two more goes per template: a flaky fetch/decode shouldn't cost a building. At the same file, straight from the
+  // server: the published site has one copy of a model for each kind of device (tools/build_site.mjs).
+  const loadOnce = (url, waits = [400, 2000]) => _cachedGLB(url, waits.length < 2).catch((err) => {
+    if (isCodeBug(err) || !waits.length) throw err; // (a retry can't fix our own code)
     console.warn('[BuildingGLB] retrying', url, err.message);
-    // Retry with the JPEG original: covers a failed KTX2 copy/transcode too
-    return new Promise((r) => setTimeout(r, 400)).then(() => _cachedGLB(url, true));
+    return new Promise((r) => setTimeout(r, waits[0])).then(() => loadOnce(url, waits.slice(1)));
   });
   return Promise.all(unique.map((url) =>
     loadOnce(url).then((gltf) => {

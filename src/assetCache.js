@@ -185,14 +185,18 @@ function _store(key, value) {
 /** Run fn (e.g. a GLTFLoader.parse) inside the global parse-concurrency limit. */
 export function withParseSlot(fn) { return _parseSlot(fn); }
 
-async function _networkFetch(url) {
+async function _networkFetch(url, fresh = false) {
   for (let attempt = 0; ; attempt++) {
     const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const t = ctl ? setTimeout(() => ctl.abort(), FETCH_TIMEOUT_MS) : 0;
     try {
-      const res = await fetch(url, ctl ? { signal: ctl.signal } : undefined);
+      const res = await fetch(url, { ...(ctl && { signal: ctl.signal }), ...(fresh && { cache: 'reload' }) });
       if (!res.ok) throw new Error(`Fetch failed: ${res.status} ${url}`);
-      return await res.arrayBuffer();
+      // (a school's or company's filter answers with a page of its own, as if all were well: none of our files, and never to be kept)
+      if (/^text\/html/i.test(res.headers.get('content-type') || '')) throw new Error(`Fetch failed: a web page in place of ${url}`);
+      const buf = await res.arrayBuffer();
+      if (!buf.byteLength) throw new Error(`Fetch failed: nothing in ${url}`);
+      return buf;
     } catch (e) {
       // fetch() rejects with a TypeError on network errors: tag it so
       // reportLoadError() doesn't mistake it for a code bug.
@@ -243,8 +247,8 @@ function _disableCache(why) {
  * Serves from IndexedDB cache if available, otherwise fetches from network and caches.
  */
 export async function cachedFetch(url, opts = {}) {
-  // opts.original: skip the mobile/KTX2 variant swap (fallback after a failure)
-  if (!opts.original) url = assetURL(url);
+  // opts.fresh: past our store and the browser's, from the server (a retry: what was stored may be the trouble)
+  url = assetURL(url);
   // Normalize URL to a stable cache key; the per-file tag (content hash)
   // also busts the browser's HTTP cache when a file changes.
   const key = _normKey(url);
@@ -252,12 +256,12 @@ export async function cachedFetch(url, opts = {}) {
   const netURL = `${url}${url.includes('?') ? '&' : '?'}h=${tag}`;
   if (!_enabled || !_db) {
     _misses++;
-    return _fetchSlot(() => _networkFetch(netURL));
+    return _fetchSlot(() => _networkFetch(netURL, opts.fresh));
   }
 
   // Try cache first: entries are { tag, buf }; a different tag (file changed)
   // or an old-format raw buffer is a miss and gets overwritten below.
-  try {
+  if (!opts.fresh) try {
     const cached = await _withTimeout(_idbGet(STORE_NAME, key), IDB_TIMEOUT_MS, 'IDB get');
     if (cached && cached.tag === tag && cached.buf) {
       _hits++;
@@ -271,7 +275,7 @@ export async function cachedFetch(url, opts = {}) {
 
   // Network fetch → store → return
   _misses++;
-  const buf = await _fetchSlot(() => _networkFetch(netURL));
+  const buf = await _fetchSlot(() => _networkFetch(netURL, opts.fresh));
 
   // Store in background (don't block the return). On iOS Safari the quota is
   // limited and puts can fail or abort; a failure just stops cache writes (_store).
