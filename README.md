@@ -6,7 +6,7 @@
 
 A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio that lets the model cook, then eats whatever comes out of the oven.
 
-Current build: **v1.30.31** (`index.html` import map; `src/game.js` logs it on boot).
+Current build: **v1.31.0** (`index.html` import map; `src/game.js` logs it on boot).
 
 ---
 
@@ -31,6 +31,8 @@ There is no plot. There is a city, built from the real one. There is you. There 
 | Vesperax | A quick amethyst mantis with scythe-like forearms. | Prism Cutter / Chitin Shriek / Scythe Dash |
 | Thornwake | A walking siege engine of ancient bark and living roots. | Thorn Volley / Root Eruption / Timber Rush |
 | Ferrumaw | A bio-metal pangolin that fires scrap from its magnetic scales. | Rail Burst / Polarity Surge / Coil Crash |
+
+**The holiday guest.** From 1 December to 6 January a tenth card stands under the nine: **Santa** (Candy Cane Beam / Ho Ho Ho! / Sleigh Rush, ultimate: Giftmageddon), and with him a stage of his own, **Winter Chicago**. The rest of the year both are hidden: type `SANTA` on the menu, or tap the big portrait on the fighter screen five times, and they are yours for good. He fights in Havoc and in the Title Match; the tour, the city missions, the trophies and online play stay at nine. (`src/monsters.js` `holiday`, `src/secretFighters.js`, `src/levels/chicagoWinter.js`, `src/levels/winterSnow.js`; the model: Meshy text to image, image to 3D, auto-rig and ten library clips, the cloth regraded to red; card portrait: `tools/portraits.html?kaiju=santa`.)
 
 Each one has its own beam, roar, charge and ultimate, with its own colors, costs, damage and effects (`src/monsters.js`; the six newer kaiju's elemental powers live in `src/kaijuPowers.js`). Mostly the differences will be cosmetic until wave 4, when they will be very, very not. The **MODEL GALLERY** button on the menu lets you turn every model over and play its animations.
 

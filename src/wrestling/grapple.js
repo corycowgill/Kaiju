@@ -91,6 +91,7 @@ export const FINISHERS = Object.freeze({
   vesperax: { name: 'AMETHYST GUILLOTINE', apex: 82, spin: 2 },
   thornwake: { name: 'OLD GROWTH BREAKER', apex: 58, spin: 0 },
   ferrumaw: { name: 'POLARITY CRASH', apex: 70, spin: 1 },
+  santa: { name: 'YULETIDE DRIVER', apex: 60, spin: 1 },
 });
 const FIN_T = { grab: 0.5, lift: 1.1, rise: 2.0, apex: 2.35, drop: 2.8, end: 3.7 };
 const TWO_PI = Math.PI * 2, HALF_PI = Math.PI / 2;

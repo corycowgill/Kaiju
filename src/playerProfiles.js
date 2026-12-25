@@ -4,7 +4,7 @@ import { LANGUAGE_KEY, normalizeLanguage } from './i18n.js';
 // reloads the game; delayed writes/pagehide from the old instance stay with it.
 export const PROFILE_INDEX_KEY = 'kaiju_profiles_v1';
 export const PROFILE_PREFIX = 'kaiju_profile_v1:';
-export const PROFILE_SAVE_KEYS = Object.freeze(['kaiju_achievements_v1', 'kaiju_championship_tour_v1', 'kaiju_city_challenges_v1', 'kaiju_highscore', 'kaijuLevel', 'kaijuMenuPick', 'kaijuWrTut', 'kaiju_history_v1', 'kaiju_havoc_meta_v1', 'kaiju_controls_v1', 'kaiju_settings_v1', LANGUAGE_KEY]);
+export const PROFILE_SAVE_KEYS = Object.freeze(['kaiju_achievements_v1', 'kaiju_championship_tour_v1', 'kaiju_city_challenges_v1', 'kaiju_highscore', 'kaijuLevel', 'kaijuMenuPick', 'kaijuWrTut', 'kaiju_history_v1', 'kaiju_havoc_meta_v1', 'kaiju_secrets_v1', 'kaiju_controls_v1', 'kaiju_settings_v1', LANGUAGE_KEY]);
 export const localPlayerId = () => globalThis.crypto?.randomUUID?.() || `player-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
 const validId = (id) => typeof id === 'string' && /^[a-z0-9-]{1,80}$/.test(id);
 export const profileName = (name) => Array.from(String(name || '').replace(/[\u0000-\u001f\u007f]/g, '').trim()).slice(0, 24).join('');
@@ -34,9 +34,10 @@ function validateSave(key, text) {
   if (!record(value)) throw backupError();
   checkTree(value);
   if (key === 'kaijuMenuPick') {
-    const allowed = { mode: ['havoc', 'title', 'vs', 'lone'], monster: TROPHY_ROSTER, rival: ['', ...TROPHY_ROSTER], role: ['infantry', 'tank', 'helicopter'], players: ['solo', 'local'], devices: ['auto', 'keyboard', 'mixed', 'pads'] };
+    const allowed = { mode: ['havoc', 'title', 'vs', 'lone'], monster: [...TROPHY_ROSTER, 'santa'], rival: ['', ...TROPHY_ROSTER, 'santa'], role: ['infantry', 'tank', 'helicopter'], players: ['solo', 'local'], devices: ['auto', 'keyboard', 'mixed', 'pads'] };
     for (const [field, options] of Object.entries(allowed)) if (Object.hasOwn(value, field) && !options.includes(value[field])) throw backupError();
   }
+  if (key === 'kaiju_secrets_v1' && (value.version !== 1 || !Array.isArray(value.fighters) || value.fighters.some((f) => f !== 'santa'))) throw backupError();
   if (key === 'kaijuWrTut' && Object.values(value).some((n) => !Number.isFinite(n) || n < 0)) throw backupError();
   if (['kaiju_achievements_v1', 'kaiju_championship_tour_v1', 'kaiju_city_challenges_v1', 'kaiju_history_v1', 'kaiju_havoc_meta_v1'].includes(key)) {
     if (value.version !== 1) throw Error('This backup uses a save version this game cannot restore.');

@@ -146,6 +146,19 @@ export const ACT_DEFS = Object.freeze({
     const f = pulse(t, 0.14, 0.2, 0.6, 0.9);
     P.hdy += 0.06 * f * sin(t * 55); P.s3y += 0.025 * f * sin(t * 47); P.hdr += 0.04 * f * sin(t * 39); P.cLr += 0.06 * f * sin(t * 50); P.cRr -= 0.06 * f * sin(t * 50);
   } },
+  // Santa's: thrown back with the arms wide, and the whole belly shaken by each HO of the recorded laugh (0.05, 0.78 and 1.5 s)
+  h_hoho: { dur: 2.45, only: ['santa'], pose(t, P, R) {
+    ready(P, R);
+    blend(P, R, rampIn(t, 0, 0.12) * (1 - ramp(t, 1.95, 2.43)), (Q) => {
+      K.bellow(Q, R); torso(Q, -0.1, 0, 0); arms(Q, 0.86, -0.12, 0.2, 0.7, -0.6, -0.4);
+    });
+    for (let i = 0; i < 3; i++) {
+      const a = [0.05, 0.78, 1.5][i], h = pulse(t, a, a + 0.09, a + 0.2, a + 0.55), s = i % 2 ? 1 : -1;
+      if (!(h > 0)) continue;
+      torso(P, 0.2 * h, 0.06 * s * h, 0.03 * s * h); P.hy -= 1.1 * h; P.hdp -= 0.18 * h; P.aLy += 0.16 * h; P.aRy += 0.16 * h; P.aLz += 0.1 * h; P.aRz += 0.1 * h;
+      P.s2p += 0.02 * h * sin((t - a) * 50);
+    }
+  } },
   // both arms up, and the blast driven into the street with them: the title match's own, from the moment before it goes off
   h_ult: { dur: 1.75, pose(t, P, R) { DEFS.power_ult.pose(t + 1.25, P, R); } },
   h_win: { dur: DEFS.taunt_win.dur, pose(t, P, R, dur) {
@@ -289,6 +302,11 @@ const GAITS = {
     walk: walking(26.82, { S: 11.5, duty: 0.6, lift: 2.6, sway: 1.1, lean: 0.06, arms: 0.1, peel: 0.3 }, (P, R) => { P.hy = -1.6; P.hpit = 0.04; torso(P, 0.2, 0, 0); P.nkp = -0.05; P.hdp = -0.1; level(P, 0.6); arms(P, 0.34, -0.45, 0.46, 0.8, -0.6, -0.5); P.hLp = P.hRp = 0.5; }),
     run: running(47.7, { S: 15.5, bob: 0.9, sway: 0.7, arms: 0.24, peel: 0.4 }, (P, R) => { P.hy = -2.2; P.hpit = 0.1; torso(P, 0.36, 0, 0); P.nkp = -0.1; P.hdp = -0.2; level(P, 0.4); arms(P, 0.42, -0.42, 0.42, 1, -0.1, -0.6); }),
   },
+  // a big belly carried upright over short legs: he rolls from foot to foot, the arms out clear of the coat
+  santa: {
+    walk: walking(24.3, { S: 12, duty: 0.62, lift: 2.6, sway: 1.5, lean: 0.08, arms: 0.26, chest: 0.16 }, (P, R) => { P.hy = -1.2; torso(P, 0.03, 0, 0); P.hdp = -0.03; level(P, 0.7); arms(P, 0.52, -0.76, 0.16, 1, 0, -0.6); }),
+    run: running(43.2, { S: 14.5, bob: 1.0, sway: 0.9, lean: 0.05, arms: 0.32 }, (P, R) => { P.hy = -2.0; P.hpit = 0.06; torso(P, 0.24, 0, 0); P.nkp = -0.05; P.hdp = -0.14; level(P, 0.6); arms(P, 0.55, -0.52, 0.34, 1, 0, -0.7); }),
+  },
   ghidorah: {
     walk: gait(30.6, { S: 13, duty: 0.6, lift: 3.4, bob: 0.55, sway: 0.9, lean: 0.045, twist: 0.12, chest: 0.12, arms: 0.2 },
       (P, R) => { P.hy = -1.3; torso(P, 0.2, 0, 0); P.nkp = -0.06; P.hdp = -0.1; level(P, 0.5); hang(P, 0.42, -0.74, 0.26); P.tlp = 0.1; }),
@@ -318,7 +336,7 @@ export const GAIT_DEFS = GAITS;
 // ---------------------------------------------------------------------------
 const ensureAct = (glb, key) => ensureClip(glb, key, ACT_DEFS[key], ACT_DEFS[key].ground ? lieDown : undefined);
 // Acts the legs may walk on under; the rest take the whole body. full: until then (s) the legs have it as well
-const OVER = { h_beam: 0, h_breath: 0, h_roar: 0, h_ult: 0, h_grab: 0, h_throw: 0, h_leap: LEAP.land + 0.12 };
+const OVER = { h_beam: 0, h_breath: 0, h_roar: 0, h_hoho: 0, h_ult: 0, h_grab: 0, h_throw: 0, h_leap: LEAP.land + 0.12 };
 /** Play an act; false when this kaiju has no usable rig (the caller falls back on the model's own clips). */
 export function playAct(glb, key, fade = 0.1, opts) {
   if (!glb || !ensureAct(glb, key)) return false;

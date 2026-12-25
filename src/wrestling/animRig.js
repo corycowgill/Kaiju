@@ -36,6 +36,7 @@ const QUIRKS = {
   godzilla: { headOnNeck: true, tailBone: '', dig: 0.14, wings: 0.3, tailLen: 6, name: 'Gorrak' },
   ghidorah: { headOnNeck: false, tailBone: 'Tail', wings: 0, clav: 0.25, tailLen: 27, name: 'Tridon' },
   mecha:    { headOnNeck: false, tailBone: 'Tail', wings: 0.4, tailLen: 33, name: 'Mechra' },
+  santa:    { headOnNeck: false, tailBone: '', wings: 0.12, tailLen: 0, name: 'Santa' }, // (the coat's shoulders are cloth: they are not swung about like wings)
 };
 
 const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3(), _v4 = new THREE.Vector3(), _v5 = new THREE.Vector3();

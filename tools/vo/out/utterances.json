@@ -3444,18 +3444,6 @@
   "caption": "He wants to hear it, Chicago! Let him hear it!"
  },
  {
-  "id": "mike_6a05497305",
-  "speaker": "mike",
-  "text": "Listen to this place! He's got them in the palm of his hand!",
-  "caption": "Listen to this place! He's got them in the palm of his hand!"
- },
- {
-  "id": "vance_aa8e180fe5",
-  "speaker": "vance",
-  "text": "His claw. He has claws, Brannigan.",
-  "caption": "His claw. He has claws, Brannigan."
- },
- {
   "id": "mike_a56636fbc7",
   "speaker": "mike",
   "text": "Now he's showboating. Turn around and fight!",
@@ -3490,6 +3478,18 @@
   "speaker": "vance",
   "text": "That's the sound of love. Angry, jealous love.",
   "caption": "That's the sound of love. Angry, jealous love."
+ },
+ {
+  "id": "mike_6a05497305",
+  "speaker": "mike",
+  "text": "Listen to this place! He's got them in the palm of his hand!",
+  "caption": "Listen to this place! He's got them in the palm of his hand!"
+ },
+ {
+  "id": "vance_aa8e180fe5",
+  "speaker": "vance",
+  "text": "His claw. He has claws, Brannigan.",
+  "caption": "His claw. He has claws, Brannigan."
  },
  {
   "id": "mike_0765bc56d1",
@@ -17668,5 +17668,437 @@
   "speaker": "vance",
   "text": "Then the tree's been watching him swim. Creepy.",
   "caption": "Then the tree's been watching him swim. Creepy."
+ },
+ {
+  "id": "mike_668395ad87",
+  "speaker": "mike",
+  "text": "Do you hear that? Those are sleigh bells! Folks, it's Santa!",
+  "caption": "Do you hear that? Those are sleigh bells! Folks, it's SANTA!"
+ },
+ {
+  "id": "vance_13d1fb9ed5",
+  "speaker": "vance",
+  "text": "He's thirty storeys tall, Brannigan. Whose chimney was he planning on?",
+  "caption": "He's thirty storeys tall, Brannigan. Whose chimney was he planning on?"
+ },
+ {
+  "id": "mike_795fa01952",
+  "speaker": "mike",
+  "text": "Red coat, white beard, boots the size of a bus! All the way from the North Pole!",
+  "caption": "Red coat, white beard, boots the size of a bus! All the way from the North Pole!"
+ },
+ {
+  "id": "vance_ad907df79d",
+  "speaker": "vance",
+  "text": "Trespassing. As usual. The man has never once used a front door.",
+  "caption": "Trespassing. As usual. The man has never once used a front door."
+ },
+ {
+  "id": "mike_a1702d02b2",
+  "speaker": "mike",
+  "text": "Listen to this crowd! They've been good all year for this!",
+  "caption": "Listen to this crowd! They've been good all year for this!"
+ },
+ {
+  "id": "vance_33d56f844c",
+  "speaker": "vance",
+  "text": "I haven't. We have a history, him and me. There was coal.",
+  "caption": "I haven't. We have a history, him and me. There was coal."
+ },
+ {
+  "id": "mike_9e89a46658",
+  "speaker": "mike",
+  "text": "Up over his head! And straight Down! Chimney Drop!",
+  "caption": "Up over his head! And straight DOWN! CHIMNEY DROP!"
+ },
+ {
+  "id": "vance_eeb2bee7fb",
+  "speaker": "vance",
+  "text": "There wasn't a chimney there!",
+  "caption": "There wasn't a chimney there!"
+ },
+ {
+  "id": "mike_4280647553",
+  "speaker": "mike",
+  "text": "There is now, Vance!",
+  "caption": "There is now, Vance!"
+ },
+ {
+  "id": "mike_7632f9f2b0",
+  "speaker": "mike",
+  "text": "The Chimney Drop! He stuffed him in the ground like a stocking!",
+  "caption": "The Chimney Drop! He stuffed him in the ground like a stocking!"
+ },
+ {
+  "id": "mike_e74de5c594",
+  "speaker": "mike",
+  "text": "Over the shoulder like a sack of toys! Special Delivery!",
+  "caption": "Over the shoulder like a sack of toys! SPECIAL DELIVERY!"
+ },
+ {
+  "id": "vance_85fab91698",
+  "speaker": "vance",
+  "text": "Fragile! It says fragile on the box! Put him down gently!",
+  "caption": "Fragile! It says fragile on the box! Put him down gently!"
+ },
+ {
+  "id": "mike_9d3e791a75",
+  "speaker": "mike",
+  "text": "Santa is running with him! Right through whatever's in the way! Special Delivery!",
+  "caption": "Santa is running with him! Right through whatever's in the way! Special Delivery!"
+ },
+ {
+  "id": "vance_baaffd09ad",
+  "speaker": "vance",
+  "text": "Eight reindeer, and he decides to do it on foot.",
+  "caption": "Eight reindeer, and he decides to do it on foot."
+ },
+ {
+  "id": "mike_00ce606a19",
+  "speaker": "mike",
+  "text": "Candy Cane Beam! Red and white, and right on the button!",
+  "caption": "CANDY CANE BEAM! Red and white, and right on the button!"
+ },
+ {
+  "id": "vance_c24d166747",
+  "speaker": "vance",
+  "text": "He's hitting him with Sugar! Somebody call a dentist!",
+  "caption": "He's hitting him with SUGAR! Somebody call a dentist!"
+ },
+ {
+  "id": "mike_5b47bc7998",
+  "speaker": "mike",
+  "text": "The Candy Cane Beam! And there are presents flying down it!",
+  "caption": "The Candy Cane Beam! And there are presents flying down it!"
+ },
+ {
+  "id": "vance_c0b1f19106",
+  "speaker": "vance",
+  "text": "Is there one for me? Nobody ever checks if there's one for me.",
+  "caption": "Is there one for me? Nobody ever checks if there's one for me."
+ },
+ {
+  "id": "mike_62a66606b9",
+  "speaker": "mike",
+  "text": "That laugh just blew the windows out of the whole block!",
+  "caption": "That laugh just blew the windows out of the whole block!"
+ },
+ {
+  "id": "vance_52b0f0d6e0",
+  "speaker": "vance",
+  "text": "That's not a laugh, that's weather!",
+  "caption": "That's not a laugh, that's weather!"
+ },
+ {
+  "id": "mike_75f55d07ab",
+  "speaker": "mike",
+  "text": "Ho Ho Ho! He's laughing so hard the street is shaking!",
+  "caption": "HO HO HO! He's laughing so hard the street is shaking!"
+ },
+ {
+  "id": "vance_0e81f11d74",
+  "speaker": "vance",
+  "text": "What's so funny? It had better not be my hair.",
+  "caption": "What's so funny? It had better not be my hair."
+ },
+ {
+  "id": "mike_c4d921d3f6",
+  "speaker": "mike",
+  "text": "Sleigh Rush! Here he comes, and nobody's holding the reins!",
+  "caption": "SLEIGH RUSH! Here he comes, and nobody's holding the reins!"
+ },
+ {
+  "id": "vance_94151e5247",
+  "speaker": "vance",
+  "text": "Tie down that sack! He's dropping presents everywhere!",
+  "caption": "Tie down that sack! He's dropping presents everywhere!"
+ },
+ {
+  "id": "mike_193dae9f03",
+  "speaker": "mike",
+  "text": "The Sleigh Rush! He went through there like a runaway sleigh!",
+  "caption": "The Sleigh Rush! He went through there like a runaway sleigh!"
+ },
+ {
+  "id": "vance_40365eab60",
+  "speaker": "vance",
+  "text": "No lights, no seat belt, and no reindeer. That's three tickets.",
+  "caption": "No lights, no seat belt, and no reindeer. That's three tickets."
+ },
+ {
+  "id": "mike_13c0185f87",
+  "speaker": "mike",
+  "text": "It's raining presents! And they're Exploding! It's Gift-mageddon!",
+  "caption": "It's raining presents! And they're EXPLODING! It's GIFTMAGEDDON!"
+ },
+ {
+  "id": "vance_e9f82ddd95",
+  "speaker": "vance",
+  "text": "Return to sender! Return To Sender!",
+  "caption": "Return to sender! RETURN TO SENDER!"
+ },
+ {
+  "id": "mike_ee0ab56bda",
+  "speaker": "mike",
+  "text": "Gift-mageddon! There are Christmas trees bursting out of the street!",
+  "caption": "GIFTMAGEDDON! There are Christmas trees bursting out of the street!"
+ },
+ {
+  "id": "vance_a116f35de4",
+  "speaker": "vance",
+  "text": "Who wrapped these? The Bomb Squad?",
+  "caption": "Who wrapped these? The BOMB SQUAD?"
+ },
+ {
+  "id": "mike_8f084d3464",
+  "speaker": "mike",
+  "text": "Santa has him up! You know what's coming! The Yuletide Driver!",
+  "caption": "Santa has him up! You know what's coming! The YULETIDE DRIVER!"
+ },
+ {
+  "id": "vance_4ca10b4382",
+  "speaker": "vance",
+  "text": "No! He's on the nice list! Check the list! Check The List!",
+  "caption": "No! He's on the nice list! Check the list! CHECK THE LIST!"
+ },
+ {
+  "id": "mike_bf7901f413",
+  "speaker": "mike",
+  "text": "Up he goes, like the star on top of the tree! Yuletide Driver!",
+  "caption": "Up he goes, like the star on top of the tree! Yuletide Driver!"
+ },
+ {
+  "id": "mike_3247c0dad8",
+  "speaker": "mike",
+  "text": "Yuletide Driver! He gift-wrapped him and put him six floors down!",
+  "caption": "YULETIDE DRIVER! He gift-wrapped him and put him six floors down!"
+ },
+ {
+  "id": "vance_1b2130a08e",
+  "speaker": "vance",
+  "text": "That's the worst present I have ever seen anybody get.",
+  "caption": "That's the worst present I have ever seen anybody get."
+ },
+ {
+  "id": "mike_fe19696e64",
+  "speaker": "mike",
+  "text": "The Yuletide Driver! Do not open until spring!",
+  "caption": "The Yuletide Driver! Do not open until spring!"
+ },
+ {
+  "id": "mike_74c554c4c7",
+  "speaker": "mike",
+  "text": "Santa is down! Somebody call the elves!",
+  "caption": "Santa is down! Somebody call the elves!"
+ },
+ {
+  "id": "vance_b47551caa8",
+  "speaker": "vance",
+  "text": "Somebody call a carpet cleaner.",
+  "caption": "Somebody call a carpet cleaner."
+ },
+ {
+  "id": "mike_259b5f9951",
+  "speaker": "mike",
+  "text": "Santa takes the fall! He made the list, and he checked it twice!",
+  "caption": "Santa takes the fall! He made the list, and he checked it twice!"
+ },
+ {
+  "id": "vance_4f766a0105",
+  "speaker": "vance",
+  "text": "Check it a third time! That shoulder was up!",
+  "caption": "Check it a third time! That shoulder was up!"
+ },
+ {
+  "id": "mike_49238b8546",
+  "speaker": "mike",
+  "text": "One, two, three! Merry Christmas, everybody!",
+  "caption": "One, two, three! Merry Christmas, everybody!"
+ },
+ {
+  "id": "vance_ab41879a3c",
+  "speaker": "vance",
+  "text": "I wrote him a letter about this. Clearly he didn't read it.",
+  "caption": "I wrote him a letter about this. Clearly he didn't read it."
+ },
+ {
+  "id": "mike_ae0b017b26",
+  "speaker": "mike",
+  "text": "Santa Wins! The big man from the North Pole is the heavyweight champion of the world!",
+  "caption": "SANTA WINS! The big man from the North Pole is the heavyweight champion of the world!"
+ },
+ {
+  "id": "vance_a24cfc6a76",
+  "speaker": "vance",
+  "text": "Wonderful. The belt goes in the sack, and nobody sees it again until next December.",
+  "caption": "Wonderful. The belt goes in the sack, and nobody sees it again until next December."
+ },
+ {
+  "id": "mike_0b2b63e64c",
+  "speaker": "mike",
+  "text": "It's a Christmas miracle, folks! Santa is your champion!",
+  "caption": "It's a Christmas miracle, folks! Santa is your champion!"
+ },
+ {
+  "id": "vance_8116b692db",
+  "speaker": "vance",
+  "text": "It's assault with bells on. I want my cookies back.",
+  "caption": "It's assault with bells on. I want my cookies back."
+ },
+ {
+  "id": "mike_bbbb58eb30",
+  "speaker": "mike",
+  "text": "Santa is beaten. I don't know how I'm going to tell my kids.",
+  "caption": "Santa is beaten. I don't know how I'm going to tell my kids."
+ },
+ {
+  "id": "vance_d271f5e782",
+  "speaker": "vance",
+  "text": "Tell them the better monster won! And tell them there are no refunds!",
+  "caption": "Tell them the better monster won! And tell them there are no refunds!"
+ },
+ {
+  "id": "mike_d239fe2069",
+  "speaker": "mike",
+  "text": "Santa with a big mitten to the jaw!",
+  "caption": "Santa with a big mitten to the jaw!"
+ },
+ {
+  "id": "mike_3bf004b317",
+  "speaker": "mike",
+  "text": "That fist has a bow on it!",
+  "caption": "That fist has a bow on it!"
+ },
+ {
+  "id": "vance_cfd7c71238",
+  "speaker": "vance",
+  "text": "I'd like to return that. I have the receipt.",
+  "caption": "I'd like to return that. I have the receipt."
+ },
+ {
+  "id": "mike_6441de6ead",
+  "speaker": "mike",
+  "text": "Santa Levels Him! It is better to give than to receive!",
+  "caption": "SANTA LEVELS HIM! It is better to give than to receive!"
+ },
+ {
+  "id": "vance_ebdb7749b2",
+  "speaker": "vance",
+  "text": "He's supposed to be jolly! That was not jolly!",
+  "caption": "He's supposed to be jolly! That was not jolly!"
+ },
+ {
+  "id": "mike_e6cb07b2c1",
+  "speaker": "mike",
+  "text": "Right in the beard! He rang Santa's bells!",
+  "caption": "Right in the beard! He rang Santa's bells!"
+ },
+ {
+  "id": "vance_48566c9907",
+  "speaker": "vance",
+  "text": "Did you hear that jingle? Beautiful. Do it again.",
+  "caption": "Did you hear that jingle? Beautiful. Do it again."
+ },
+ {
+  "id": "mike_cde882e99f",
+  "speaker": "mike",
+  "text": "Santa has him way up there! He's hanging him like an ornament!",
+  "caption": "Santa has him way up there! He's hanging him like an ornament!"
+ },
+ {
+  "id": "mike_2109949965",
+  "speaker": "mike",
+  "text": "Santa is Out! Not a creature is stirring!",
+  "caption": "Santa is OUT! Not a creature is stirring!"
+ },
+ {
+  "id": "vance_cd64b862dc",
+  "speaker": "vance",
+  "text": "That's the best one you've done all year, Brannigan.",
+  "caption": "That's the best one you've done all year, Brannigan."
+ },
+ {
+  "id": "mike_d8aaec1280",
+  "speaker": "mike",
+  "text": "Santa is in trouble! The twinkle is going out of his eye!",
+  "caption": "Santa is in trouble! The twinkle is going out of his eye!"
+ },
+ {
+  "id": "vance_9776b36fa2",
+  "speaker": "vance",
+  "text": "Where's your naughty list now, big man?",
+  "caption": "Where's your naughty list now, big man?"
+ },
+ {
+  "id": "mike_c34930605a",
+  "speaker": "mike",
+  "text": "Listen to those bells! Santa is Firing Up!",
+  "caption": "Listen to those bells! Santa is FIRING UP!"
+ },
+ {
+  "id": "vance_8d05626aea",
+  "speaker": "vance",
+  "text": "Who gave him a cookie? Who gave that man a Cookie?",
+  "caption": "Who gave him a cookie? Who gave that man a COOKIE?"
+ },
+ {
+  "id": "mike_8e6b8bc046",
+  "speaker": "mike",
+  "text": "Santa Got Out! You cannot cancel Christmas!",
+  "caption": "SANTA GOT OUT! You cannot cancel Christmas!"
+ },
+ {
+  "id": "vance_34d7a57b07",
+  "speaker": "vance",
+  "text": "I was so close! I had the decorations half down!",
+  "caption": "I was so close! I had the decorations half down!"
+ },
+ {
+  "id": "mike_351ab1f2dc",
+  "speaker": "mike",
+  "text": "Both hands on his belly, and he's laughing at him!",
+  "caption": "Both hands on his belly, and he's laughing at him!"
+ },
+ {
+  "id": "vance_27023e8d18",
+  "speaker": "vance",
+  "text": "What's funny? Nobody told a joke. I hate that.",
+  "caption": "What's funny? Nobody told a joke. I hate that."
+ },
+ {
+  "id": "mike_8f9ca883c6",
+  "speaker": "mike",
+  "text": "Santa's waving to the crowd! He knows every one of them by name!",
+  "caption": "Santa's waving to the crowd! He knows every one of them by name!"
+ },
+ {
+  "id": "vance_372f614cf4",
+  "speaker": "vance",
+  "text": "That's called surveillance.",
+  "caption": "That's called surveillance."
+ },
+ {
+  "id": "mike_e595038deb",
+  "speaker": "mike",
+  "text": "The Christmas spirit is taking over! Santa is on a roll!",
+  "caption": "The Christmas spirit is taking over! Santa is on a roll!"
+ },
+ {
+  "id": "vance_d5bf4da393",
+  "speaker": "vance",
+  "text": "On a roll is right. Look at the size of him.",
+  "caption": "On a roll is right. Look at the size of him."
+ },
+ {
+  "id": "mike_0355760c5a",
+  "speaker": "mike",
+  "text": "He bounced off! He hit Santa in the belly, and he bounced off!",
+  "caption": "He bounced off! He hit Santa in the belly, and he bounced off!"
+ },
+ {
+  "id": "vance_cf649bdc35",
+  "speaker": "vance",
+  "text": "Like a bowl full of jelly. Disgusting.",
+  "caption": "Like a bowl full of jelly. Disgusting."
  }
 ]

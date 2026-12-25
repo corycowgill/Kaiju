@@ -52,3 +52,5 @@ original and quotes no film themes.
 | **39.20** | final slam (D-minor taiko/brass layered with the C-minor anvil hit), reverb tail, fade to silence by 44.2 |
 
 Section boundaries are hard cuts hidden under the hits. Tempo is free: each section keeps its source score's tempo.
+
+`wr_theme_santa` (12 s): "Jingle Bells" (J. Pierpont, 1857, public domain) as an arena march, synthesized by `tools/santa_sfx.mjs`: Santa's walk-out in the title match.

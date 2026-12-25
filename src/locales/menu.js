@@ -2,6 +2,7 @@
 // Keep interpolation tokens and controller/key glyphs unchanged.
 const rows = `
 Language|Idioma|Langue|言語|语言
+Santa is coming to town|Santa Claus llega a la ciudad|Le père Noël arrive en ville|サンタが街にやってくる|圣诞老人进城来了
 Text language|Idioma del texto|Langue du texte|表示言語|文字语言
 Audio remains in English.|El audio permanece en inglés.|L’audio reste en anglais.|音声は英語のままです。|语音仍为英语。
 Language saved to this player profile.|Idioma guardado en este perfil.|Langue enregistrée dans ce profil.|このプロフィールに言語を保存しました。|已将语言保存到此玩家档案。
@@ -205,6 +206,9 @@ Washington DC|Washington D. C.|Washington D.C.|ワシントンDC|华盛顿特区
 New York City|Nueva York|New York|ニューヨーク|纽约
 New York|Nueva York|New York|ニューヨーク|纽约
 Seattle|Seattle|Seattle|シアトル|西雅图
+Winter Chicago|Chicago invernal|Chicago en hiver|冬のシカゴ|冬日芝加哥
+Winter|Invierno|Hiver|冬|冬季
+Holiday stage|Escenario navideño|Scène de Noël|ホリデーステージ|节日舞台
 San Francisco|San Francisco|San Francisco|サンフランシスコ|旧金山
 DC|DC|DC|DC|华盛顿
 NYC|NYC|NYC|NYC|纽约

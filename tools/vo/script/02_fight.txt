@@ -755,9 +755,6 @@ V: Showboat. Pathetic.
 
 M: He wants to hear it, Chicago! Let him hear it!
 
-M: Listen to this place! He's got them in the palm of his hand!
-V: His claw. He has claws, Brannigan.
-
 @ taunt aa:heel
 M: Now he's showboating. Turn around and fight!
 V: Let the man take a bow! He's earned it!
@@ -769,6 +766,9 @@ M: He's posing for the cameras, and this crowd is letting him have it.
 V: That's the sound of love. Angry, jealous love.
 
 @ taunt a:gorrak
+M: Listen to this place! He's got them in the palm of his hand!
+V: His claw. He has claws, Brannigan.
+
 M: Gorrak beats his chest, and the ground is shaking!
 V: Yes, yes, very loud. We're all very impressed.
 

@@ -118,6 +118,9 @@ The glacial bastion|El bastión glacial|Le bastion glacial|氷河の要塞|冰�
 The amethyst blade|La hoja amatista|La lame d’améthyste|紫水晶の刃|紫晶之刃
 The uprooted forest|El bosque desarraigado|La forêt déracinée|歩き出した森|拔根而起的森林
 The polarity beast|La bestia magnética|La bête magnétique|磁極の獣|磁极巨兽
+The jolly colossus|El coloso jovial|Le colosse jovial|陽気な巨人|欢乐巨人
+A mountain of a man in a red coat. Slow to anger, hard to move, and every present lands like a bomb.|Un hombre como una montaña, con abrigo rojo. Cuesta enfadarlo y moverlo, y cada regalo cae como una bomba.|Une montagne d’homme en manteau rouge. Lent à la colère, dur à bouger, et chaque cadeau tombe comme une bombe.|赤いコートを着た山のような大男。めったに怒らず、びくともせず、贈り物は爆弾のように落ちてくる。|身穿红袍、如山一般的巨汉。不易动怒，难以撼动，每件礼物都像炸弹一样落下。
+He knows when you are sleeping. At this size, he is also the reason you are not.|Sabe cuándo duermes. Con este tamaño, también es la razón de que no duermas.|Il sait quand vous dormez. À cette taille, c’est aussi à cause de lui que vous ne dormez pas.|彼はあなたが眠っている時を知っている。この大きさでは、眠れない原因も彼だ。|他知道你什么时候在睡觉。以这个体型，你睡不着也是因为他。
 Reptilian tyrant. Massive HP, devastating atomic breath.|Tirano reptiliano. Mucha salud y aliento atómico devastador.|Tyran reptilien. Santé immense, souffle atomique dévastateur.|爬虫類の暴君。高い体力と壊滅的な核ブレス。|爬行类暴君。生命值极高，原子吐息威力惊人。
 Three-headed storm brute. Faster, electric lightning attacks.|Bestia tormentosa de tres cabezas. Rápida y con ataques eléctricos.|Brute des tempêtes à trois têtes. Rapide, attaques électriques.|三つ首の嵐の巨獣。素早い移動と電撃攻撃。|三头风暴巨兽。速度更快，擅长闪电攻击。
 Cybernetic war machine. Armored, missiles and plasma.|Máquina de guerra cibernética. Blindaje, misiles y plasma.|Machine de guerre cybernétique. Blindage, missiles et plasma.|サイボーグ戦闘機械。装甲、ミサイル、プラズマ。|机械战争机器。拥有装甲、导弹和等离子武器。
@@ -266,6 +269,7 @@ From the Arctic icefields|De los hielos del Ártico|Des glaces de l’Arctique|�
 From the amethyst caverns|De las cavernas de amatista|Des cavernes d’améthyste|紫水晶の洞窟から|来自紫晶洞窟
 From an old-growth forest|De un bosque milenario|D’une forêt millénaire|太古の森から|来自原始森林
 From the foundry district|Del barrio de las fundiciones|Du quartier des fonderies|鋳造所街から|来自铸造厂区
+From the North Pole|Del Polo Norte|Du pôle Nord|北極点から|来自北极点
 No rules|Sin reglas|Sans règles|ルール無用|无规则
 No count-outs, no DQ: falls count anywhere|Sin cuenta fuera ni descalificación: las caídas valen en todas partes|Ni décompte extérieur ni disqualification : les tombés comptent partout|場外カウントも反則負けもなし。どこでもフォール有効|无场外读秒，无取消资格：随处压制有效
 Throw them into the fountain, the lake, the L|Lánzalos a la fuente, al lago o al tren elevado|Jetez-les dans la fontaine, le lac ou le métro aérien|噴水、湖、高架鉄道へ投げ込め|把对手扔进喷泉、湖里或高架铁路

@@ -13,6 +13,7 @@ export const ROSTER = Object.freeze({
   vesperax: Object.freeze({ align: 'heel', name: 'Vesperax', home: 'the amethyst caverns', style: 'duelist' }),
   thornwake: Object.freeze({ align: 'face', name: 'Thornwake', home: 'an old-growth forest', style: 'grappler' }),
   ferrumaw: Object.freeze({ align: 'face', name: 'Ferrumaw', home: 'the foundry district', style: 'bruiser' }),
+  santa: Object.freeze({ align: 'face', name: 'Santa', home: 'the North Pole', style: 'powerhouse' }),
 });
 
 /** 'face' | 'heel' for a monster key. */

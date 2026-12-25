@@ -33,6 +33,8 @@ const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CONFIGS = [['desktop', 'high', 'tokyo'], ['desktop', 'low', 'tokyo'], ['iphone', 'low', 'tokyo'],
   ['desktop', 'high', 'tokyo', 'waves'], ['desktop', 'low', 'tokyo', 'waves'], ['iphone', 'low', 'tokyo', 'waves'], ['desktop', 'high', 'chicago'], ['iphone', 'med', 'chicago'], ['iphone', 'low', 'chicago'],
   ['desktop', 'high', 'chicago', 'waves'], ['iphone', 'med', 'chicago', 'waves'], ['iphone', 'low', 'chicago', 'waves'],
+  // (Winter Chicago: the same city under snow, game.js chicago_winter: no festival, no boats, ice on the water)
+  ['desktop', 'high', 'chicago', 'waves', 'winter'], ['desktop', 'high', 'chicago', 'wrestling', 'winter'], ['iphone', 'low', 'chicago', 'waves', 'winter'], ['iphone', 'med', 'chicago', 'wrestling', 'winter'],
   ['desktop', 'high', 'dc'], ['iphone', 'med', 'dc'], ['iphone', 'low', 'dc'],
   ['desktop', 'high', 'dc', 'waves'], ['iphone', 'med', 'dc', 'waves'], ['iphone', 'low', 'dc', 'waves'],
   ['desktop', 'high', 'nyc'], ['desktop', 'low', 'nyc'], ['iphone', 'low', 'nyc'],
@@ -84,15 +86,16 @@ if (argv[0] !== '--run') {
     if (bad.length) { failed++; console.log(`[asset lists] FAIL (${bad.length})`); for (const l of bad.slice(0, 12)) console.log('  - ' + l); }
     else console.log(`[asset lists] ok: ${Object.keys(ASSET_HASHES).length} hashed GLBs, ${MOBILE_VARIANTS.size} mobile variants, ${KTX2_VARIANTS.size} KTX2 variants on disk, ${lodPairs} LOD1 pairs matched`);
   }
-  for (const [device, tier, level, modeArg] of CONFIGS) {
-    const r = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--run', device, tier, level, ...(modeArg ? [modeArg] : [])], { stdio: 'inherit' });
+  for (const [device, tier, level, modeArg, season] of CONFIGS) {
+    const r = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--run', device, tier, level, ...(modeArg ? [modeArg] : []), ...(season ? [season] : [])], { stdio: 'inherit' });
     if (r.status !== 0) failed++;
   }
   console.log(failed ? `SMOKE TEST FAILED (${failed}/${CONFIGS.length} configs)` : 'SMOKE TEST PASSED');
   process.exit(failed ? 1 : 0);
 }
 
-const [, device, tier, level = 'tokyo', modeArg = ''] = argv;
+const [, device, tier, level = 'tokyo', modeArg = '', season = ''] = argv;
+const winter = season === 'winter';
 // Levels built from a map layout (GLB buildings on every tier, a ring, bounds and water)
 const DATA = level === 'tokyo' || level === 'chicago' || level === 'dc' || level === 'nyc' || level === 'seattle' || level === 'sf';
 const failures = [];
@@ -261,7 +264,9 @@ else if (DATA) await step('car templates', () => city.loadCarTemplates(undefined
 const mode = modeArg || (DATA ? 'wrestling' : 'waves');
 // (as game.js _loadRingAudience: the audience of a title match is the festival's people, fetched before the ring is built)
 if (mode === 'wrestling' && Q.GLB_CONTENT) await step('ringside audience', async () => { const { loadFestivalPeople } = await import('../src/levels/festivalPeople.js'); await loadFestivalPeople(); });
-const res = await step('buildCity', () => city.buildCity(scene, world, { lite: Q.isMobile, glb: Q.GLB_CONTENT, level, mode }));
+const { setSnow, dressSnow, snowMaterial, snowCount } = await imp('levels/winterSnow.js');
+if (winter) { setSnow(true); city.forgetPieceKeys(); world.winter = true; } // (as game.js buildWorldCity)
+const res = await step('buildCity', () => city.buildCity(scene, world, { lite: Q.isMobile, glb: Q.GLB_CONTENT, level, winter, mode }));
 if (res) await step('City Challenge objectives', async () => {
   const { CHALLENGES, selectChallengeTargets } = await imp('havocChallenges.js');
   for (const mission of CHALLENGES.filter((m) => m.city === level)) {
@@ -272,7 +277,7 @@ if (res) await step('City Challenge objectives', async () => {
 });
 if (res) world.level = res.level; // as game.js (the wrestling modules read it: venue.js)
 // (the classic Chicago build: in the title match the lawns are empty, everyone is at ringside)
-if (level === 'chicago' && mode === 'waves') await step('rigged festival crowd', async () => {
+if (level === 'chicago' && mode === 'waves' && !winter) await step('rigged festival crowd', async () => {
   const { festivalPeopleStats } = await import('../src/levels/festivalPeople.js');
   const stats = festivalPeopleStats();
   if (stats.variants !== 9 || stats.clips.length !== 9) fail(`festival: ${stats.variants} variants / ${stats.clips.length} clips`);
@@ -299,6 +304,7 @@ if (Q.GLB_CONTENT) {
   await step(`${level} building templates`, () => city.loadBuildingTemplates(undefined, level));
   await step('flushPendingGLBBuildings', () => city.flushPendingGLBBuildings(scene));
 }
+if (winter) await step('snow', () => { dressSnow(scene); city.forEachCarMaterial(snowMaterial); }); // (as game.js _dressStage)
 afterStart = true; // (the run starts: from here on nothing may be fetched)
 const spawned = {};
 let traffic = { cars: [], civs: [] };
@@ -1142,7 +1148,7 @@ const inView = (() => {
   return { max, mean: Math.round(sum / n) };
 })();
 if(level==='chicago') {
-  if(!world.chicagoSurfaceWear || world.chicagoSurfaceWear.sources<1 || world.chicagoSurfaceWear.bytes>256*256*4)fail('Chicago localized wear field missing or over budget');
+  if(!world.chicagoSurfaceWear || world.chicagoSurfaceWear.sources<1&&!winter || world.chicagoSurfaceWear.bytes>256*256*4)fail('Chicago localized wear field missing or over budget');
   const surfaces=new Set();
   scene.traverse(o=>{for(const material of [].concat(o.material||[])) {
     const data=material.userData?.chicagoSurface;if(!data)continue;
@@ -1168,7 +1174,7 @@ const litPrograms = (() => {
       canonMaterialMaps(m);
       const signature=[m.type, ...['map', 'normalMap', 'emissiveMap', 'metalnessMap', 'roughnessMap', 'aoMap', 'alphaMap', 'lightMap', 'bumpMap', 'displacementMap'].map((k) => (m[k] ? 1 : 0)),
         m.alphaTest > 0, m.transparent, m.side, m.vertexColors, m.flatShading, m.fog, !!o.isInstancedMesh, !!(o.isInstancedMesh && o.instanceColor),
-        !!o.isSkinnedMesh, !!(o.morphTargetInfluences && o.morphTargetInfluences.length), m.customProgramCacheKey()].join('|');
+        !!o.isSkinnedMesh, !!(o.morphTargetInfluences && o.morphTargetInfluences.length), m.customProgramCacheKey(), m.defines?.LOOK_SNOW || 0].join('|');
       if(process.env.SMOKE_PROGRAMS && !keys.has(signature))log('PROGRAM '+m.name+' '+signature);
       keys.add(signature);
     }
@@ -1370,7 +1376,12 @@ if (DATA && res && res.bounds) {
   }
   // Kaijupalooza! (on by default): its stages, tents and fence runs are
   // buildings too, so the GLB check above covers them; here just that it's there
-  if (level === 'chicago') {
+  if (level === 'chicago' && winter) {
+    if (res.buildings.some((b) => b.fest) || Array.isArray(world.festStages)) fail('winter: the summer festival is still there');
+    for (const n of ['snowfall', 'snow banks']) if (!scene.getObjectByName(n)) fail(`winter: no ${n}`);
+    if (!snowCount()) fail('winter: no material has snow on it');
+    summary += `snow on ${snowCount()} materials; `;
+  } else if (level === 'chicago') {
     const fest = res.buildings.filter((b) => b.fest);
     if (!fest.length) fail('chicago: Kaijupalooza! festival not built');
     const fp = fest.filter((b) => !b.glbUrl).length;

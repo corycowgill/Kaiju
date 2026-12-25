@@ -37,6 +37,9 @@ const SFX = {
   charge_gorrak:   [2, 0.9,  2, 0.10, 0.06],
   charge_tridon:   [2, 0.9,  2, 0.10, 0.06],
   charge_mechra:   [2, 0.9,  2, 0.10, 0.06],
+  roar_santa:      [2, 1.0,  1, 0.40, 0.02],   // (own samples: KAIJU_VOICES, loadOwn)
+  charge_santa:    [2, 0.9,  2, 0.10, 0.04],
+  beam_santa:      [2, 1.0,  1, 0.30, 0.02],
   stomp:           [2, 0.96, 2, 0.12, 0.05],
   melee_punch:     [2, 0.88, 2, 0.08, 0.06],
   melee_dropkick:  [2, 1.0,  2, 0.12, 0.05],
@@ -123,7 +126,7 @@ const STAGE_GAIN = 0.8;
 // Monster variant (monsters.js cfg.variant) or monster key -> per-kaiju SFX suffix
 // Takes the compressor node's built-in make-up gain back out (see _buildMatchMix)
 const LIMIT_TRIM = 0.7807; // -2.15 dB, measured in Chrome (devtools/audio limiter render) for the settings below
-const KAIJU_SFX = { gojira: 'gorrak', ghidorah: 'tridon', mecha: 'mechra', godzilla: 'gorrak', gorrak: 'gorrak', tridon: 'tridon', mechra: 'mechra' };
+const KAIJU_SFX = { gojira: 'gorrak', ghidorah: 'tridon', mecha: 'mechra', godzilla: 'gorrak', gorrak: 'gorrak', tridon: 'tridon', mechra: 'mechra', santa: 'santa' }; // (santa: the walk-out theme only, his voice is below)
 // New voices use different registers of the recorded organic and metal cues.
 const KAIJU_VOICES = {
   cindervault: { family: 'gorrak', rate: .76 },
@@ -132,7 +135,10 @@ const KAIJU_VOICES = {
   vesperax: { family: 'tridon', rate: 1.29 },
   thornwake: { family: 'gorrak', rate: .64 },
   ferrumaw: { family: 'mechra', rate: .83 },
+  // own: samples of his own, fetched when he takes the field; the family's until they are decoded
+  santa: { family: 'gorrak', rate: .8, own: { beam: 'beam_santa', roar: 'roar_santa', charge: 'charge_santa' } },
 };
+const OWN_SFX = new Set(Object.values(KAIJU_VOICES).flatMap((v) => Object.values(v.own || {})));
 
 // ---- Wrestling pack (Chicago title match). Synthesized offline by tools/wrestling_sfx/
 // (OGG + M4A), fetched only when a match starts, played through the match mix below.
@@ -216,6 +222,13 @@ const VOX = {
     pain:   [['boss_windup', 0, 0.50, 0.36, 1.35, 0.9, 0.9], ['boss_windup', 1, 0.48, 0.36, 1.3, 0.85, 0.9]],
     strain: [['boss_spawn', 0, 0.10, 0.85, 0.85, 0.95, 0.5]],
     ko:     [['boss_spawn', 0, 0.90, 1.50, 1.0, 0.52, 0.8]],
+  },
+  // (his HOs: roar_santa_1 at .05, .78, 1.52 s, roar_santa_2 at .06, .77, 1.46 s)
+  santa: {
+    effort: [['roar_santa', 0, 0.79, 0.32, 1.12, 1.0, 0.7], ['roar_santa', 1, 1.47, 0.34, 1.2, 1.06, 0.7]],
+    pain:   [['roar_santa', 0, 1.53, 0.40, 1.3, 0.92, 0.75], ['roar_santa', 1, 0.78, 0.42, 1.4, 0.96, 0.75]],
+    strain: [['roar_santa', 1, 0.08, 0.62, 0.82, 0.88, 0.5], ['roar_santa', 1, 0.80, 0.52, 0.86, 0.92, 0.5]],
+    ko:     [['roar_santa', 1, 0.78, 1.30, 1.0, 0.55, 0.9]],
   },
 };
 
@@ -306,7 +319,7 @@ class Audio {
   // Must be called from a user gesture (click / touchstart) to satisfy autoplay policies.
   // The menu's ui() cues may have built the graph already; init() then only loads the bank.
   init() {
-    if (this._graph()) { this._noise(); this.loadSfx(); }
+    if (this._graph()) { this._noise(); this.loadSfx(); this.loadOwn(this._kaiju); }
   }
 
   // The AudioContext and the fixed graph, without fetching anything. Returns false when the
@@ -442,7 +455,7 @@ class Audio {
   _now() { return this.ctx.currentTime; }
 
   // Pick per-kaiju beam/roar/charge samples. Takes the monsters.js variant key.
-  setMonster(variant) { this._kaiju = variant || 'gorrak'; }
+  setMonster(variant) { this._kaiju = variant || 'gorrak'; this.loadOwn(this._kaiju); }
 
   // ============ Sampled SFX ============
   // Fetch + decode every sample in the bank (a few at a time). OGG Vorbis
@@ -450,12 +463,22 @@ class Audio {
   async loadSfx() {
     if (!this.ctx || this._sfxLoading) return;
     this._sfxLoading = true;
+    await this._loadBank([...COMBAT_SFX, ...Object.keys(SFX).filter(key => !COMBAT_SFX.has(key) && !OWN_SFX.has(key))]);
+  }
+  /** A fighter's own samples, once, when he takes the field */
+  loadOwn(who) {
+    const own = KAIJU_VOICES[who]?.own, asked = this._ownAsked || (this._ownAsked = new Set());
+    if (!this.ctx || !own || asked.has(who)) return;
+    asked.add(who);
+    this._loadBank(Object.values(own));
+  }
+  async _loadBank(names) {
     const probe = document.createElement('audio');
     const ogg = !!(probe.canPlayType && probe.canPlayType('audio/ogg; codecs="vorbis"'));
     const exts = ogg ? ['ogg', 'mp3'] : ['mp3', 'ogg'];
     const extsM4a = ogg ? ['ogg', 'm4a'] : ['m4a', 'ogg'];
     const jobs = [];
-    for (const name of [...COMBAT_SFX, ...Object.keys(SFX).filter(key => !COMBAT_SFX.has(key))]) {
+    for (const name of names) {
       if (M4A_SFX.has(name) && !WATER_SAMPLES) continue;
       const n = SFX[name][0];
       for (let i = 0; i < n; i++) jobs.push([name, i, n > 1 ? `${name}_${i + 1}` : name]);
@@ -539,7 +562,11 @@ class Audio {
     return KAIJU_VOICES[who]?.rate ?? 1;
   }
 
-  _k(kind, who) { return kind + '_' + this._voiceFamily(who); }
+  /** [sample, rate] of who's 'beam' / 'roar' / 'charge': his own once it is decoded, else the family's */
+  _cue(kind, who = this._kaiju) {
+    const own = KAIJU_VOICES[who]?.own?.[kind];
+    return own && this.sfx[own]?.some(Boolean) ? [own, 1] : [kind + '_' + this._voiceFamily(who), this._voiceRate(who)];
+  }
 
   // ============ Ambience loops ============
   // Call once per frame with the live enemy list and the kaiju position:
@@ -930,8 +957,9 @@ class Audio {
   // beam / roar / charge / ult take the kaiju explicitly (who: monster key or variant) so
   // two kaiju can each have their own voice; without it they are the player's, as before.
   beam(who) {
-    if (this._play(this._k('beam', who), 1, this._voiceRate(who))) return;
-    this._combatFallback(this._k('beam', who), .45, 950, .66);
+    const [name, rate] = this._cue('beam', who);
+    if (this._play(name, 1, rate)) return;
+    this._combatFallback(name, .45, 950, .66);
   }
 
   energyImpact() {
@@ -940,14 +968,16 @@ class Audio {
   }
 
   roar(who) {
-    if (this._play(this._k('roar', who), 1, this._voiceRate(who))) return;
+    const [name, rate] = this._cue('roar', who);
+    if (this._play(name, 1, rate)) return;
     this.tone(60, 0.7, 'sawtooth', 0.6, 60);
     this.tone(110, 0.7, 'square', 0.4, 30);
     this.noise(0.5, 700, 0.45);
   }
 
   charge(who) {
-    if (this._play(this._k('charge', who), 1, this._voiceRate(who))) return;
+    const [name, rate] = this._cue('charge', who);
+    if (this._play(name, 1, rate)) return;
     this.tone(180, 0.35, 'sawtooth', 0.55, 180);
     this.noise(0.3, 500, 0.4);
   }
@@ -1017,7 +1047,8 @@ class Audio {
 
   ult(who) {
     if (this._play('ult')) {
-      this._play(this._k('roar', who), 0.6, 0.9 * this._voiceRate(who), 0.15);
+      const [name, rate] = this._cue('roar', who);
+      this._play(name, 0.6, 0.9 * rate, 0.15);
       return;
     }
     this.tone(80, 1.2, 'sawtooth', 0.6, 40);
@@ -1351,6 +1382,7 @@ class Audio {
     mm.shelf.gain.cancelScheduledValues(t); mm.shelf.gain.setTargetAtTime(0, t, 0.05);
     // themes first: the first entrance starts right away
     if (!low && o) { this._loadTheme(KAIJU_SFX[o.player]); this._loadTheme(KAIJU_SFX[o.rival]); }
+    if (o) { this.loadOwn(o.player); this.loadOwn(o.rival); }
     this._loadWr();
   }
 
@@ -1544,7 +1576,8 @@ class Audio {
   vox(who, kind, gain = 1, pan = 0, when = 0, prio = 3) {
     const mm = this._mm;
     if (!this.ctx || !mm || !mm.on) return false;
-    const family = this._voiceFamily(who);
+    const own = VOX[who] && this._cue('roar', who)[0] === KAIJU_VOICES[who]?.own?.roar; // (his own grunts are cut from his own roar)
+    const family = own ? who : this._voiceFamily(who);
     const set = VOX[family], cuts = set && set[kind];
     if (!cuts) return false;
     const key = 'vox_' + kind + family;
@@ -1557,7 +1590,7 @@ class Audio {
     const t = this._now(), at = t + when;
     if (Math.abs(at - (this._lastPlay[key] ?? -1e9)) < 0.18) return true;
     this._lastPlay[key] = at;
-    const j = (1 + (soundRandom() * 2 - 1) * 0.05) * this._voiceRate(who);
+    const j = (1 + (soundRandom() * 2 - 1) * 0.05) * (own ? 1 : this._voiceRate(who));
     return this._wrStart(buf, key, cut[6] * gain, cut[4] * j, at, pan, prio, Math.min(cut[2], Math.max(0, buf.duration - cut[3] - 0.05)), cut[3], 0, cut[5] * j);
   }
 

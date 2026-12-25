@@ -27,6 +27,7 @@ export const KAIJU_POWERS = Object.freeze({
   vesperax: { range: 230, width: 7, dash: 46, impact: 15, ult: 75 },
   thornwake: { range: 220, width: 8, dash: 29, impact: 22, ult: 102 },
   ferrumaw: { range: 320, width: 4, dash: 34, impact: 19, ult: 90 },
+  santa: { range: 260, width: 7, dash: 36, impact: 22, ult: 100 },
 });
 
 // ---------------------------------------------------------------- helpers
@@ -2064,7 +2065,231 @@ const ferr = {
   },
 };
 
-const ELEMENTS = { cindervault: cinder, brineveil: brine, rimehorn: rime, vesperax: vesp, thornwake: thorn, ferrumaw: ferr };
+// ---- Santa ---------------------------------------------------------------------------------------------------------
+const NOEL = { red: 0xff3a30, gold: 0xffbe48, snow: 0xeef5ff, green: 0x35d060, warm: 0xffe0a0, amber: 0xff9a2a, rose: 0xff5a48 };
+// (their colours are in the shapes, powerMatter.js: 'plain' keeps them and stays on the program every other piece has)
+const WRAP = { tex: 'plain', color: 0xffffff, roughness: 0.5, metalness: 0.04, heat: 0xffb040 };
+const PAPER = { ...WRAP, heat: null };
+const GILT = { tex: 'plain', color: 0xffffff, roughness: 0.3, metalness: 0.45, heat: 0xffa030 };
+const SUGAR = { tex: 'plain', color: 0xffffff, roughness: 0.32, metalness: 0, heat: 0xff4a3a, stands: true };
+const CANDY = { tex: 'plain', color: 0xffffff, roughness: 0.26, metalness: 0, heat: 0xffffff }; // (it gives its own light, each stripe its own: powerMatter.js twist)
+const TREE = { tex: 'plain', color: 0xffffff, roughness: 0.9, metalness: 0, heat: 0xffffff, stands: true };
+const HALO = { tex: 'plain', color: 0xffffff, roughness: 0.4, metalness: 0.1, emissive: 0xff6a08, emissiveIntensity: 0.16, heat: 0xffffff, air: true };
+const FLURRY = spray(NOEL.snow, 0.3);
+const TINSEL = [NOEL.gold, NOEL.red, NOEL.warm, NOEL.green, NOEL.gold, NOEL.snow];
+/** As many as leave at least `least` of them on a slow machine (a rope with half its lengths missing is no rope). */
+const atLeast = (n, least) => { let k = n; while (count(k) < least) k += 6; return k; };
+/** Thrown from b(i) -> { x, y, z, vx, vy, vz, d, s, life }: it tumbles, comes down (its middle 0.4 of its size over `floor`), hops once and lies there. */
+const heave = (b, floor = 0, G = 34) => { const B = []; return (i, T, o) => {
+  const q = B[i] || (B[i] = b(i)), age = T - q.d; if (age < 0 || age > q.life) return;
+  const lo = floor + q.s * 0.4, land = q.y > lo ? (q.vy + Math.sqrt(q.vy * q.vy + 2 * G * (q.y - lo))) / G : 0.01, t = Math.min(age, land), h = age - land, hop = h > 0 && h < 0.36 ? Math.sin(h / 0.36 * PI) * q.s * 0.4 : 0, k = q.s * Math.min(1, 0.3 + age * 9) * (1 - sm((age - q.life + 0.3) / 0.3));
+  o.position.set(q.x + q.vx * t, q.y + q.vy * t - 0.5 * G * t * t + hop, q.z + q.vz * t); o.rotation.set((land - t) * rs(i, 2, 6), i * 2.4 + t * 2, (land - t) * rs(i + 3, -5, 5)); o.scale.setScalar(k); }; };
+/** What is left at T of the light on solid pieces: it goes out with them when a title match puts them away (settleKaijuPowers; 1 in Havoc). */
+const shown = (fx, T) => 1 - sm((T - fx.solidEnd) / 0.35);
+const noel = {
+  life: { beam: 1.9, impact: 2.6, roar: 3.4, charge: 2.7, ult: 5.0 },
+  /** canes that stand up out of the street, each leaning out: seen from outside it is a fence of them */
+  canes(fx, g, pts, t1, foot = 0.3) {
+    breach(fx, g, pts, { tint: SNOWDUST, per: 1, foot });
+    shards(fx, g, 'cane', pts.length, SUGAR, (i, T, o) => { const q = pts[i]; if (q) erupt(o, q.x, q.z, q.a, q.tilt + Math.exp(-Math.max(0, T - q.d) * 4) * Math.sin((T - q.d) * 17) * 0.14, q.h, q.h, T, q.d, 0.16, t1 + q.d * 0.4); });
+  },
+  ring: (n, r0, r1, h0, h1, d0, per, seed = 0) => Array.from({ length: n }, (_, i) => { const a = (i + rs(i + seed, -0.35, 0.35)) / n * TAU, r = rs(i + seed + 9, r0, r1), h = rs(i + seed + 3, h0, h1); return { x: Math.sin(a) * r, z: Math.cos(a) * r, a, tilt: rs(i + seed + 5, 0.04, 0.3), w: h * 0.3, h, d: d0 + r / Math.max(1, r1) * per }; }),
+  sparks(fx, g, n, fn) { const p = over(cloud(fx, g, n, glow(NOEL.gold), fn)); for (let i = 0; i < p.n; i++) p.tint(i, TINSEL[i % 6]); return p; },
+  // A rope of candy, red and white strands wound about each other, lit from inside, that turns as it runs and swells as it goes; two thin
+  // ones wind wide about it, presents and peppermints ride down it, and wheels of peppermint race along it one after the other.
+  // (It was four lines of light, white from a street away. And he is seen from behind, along it: dead straight, all of it was behind his
+  //  own head. So it goes up over his hat and comes down on what was aimed at, and the thin ones swing out past his shoulders first)
+  beam(fx, g, L, world, origin, dir) {
+    const own = ownEyes(g.position), V = Math.max(230, L / 0.4), END = 0.74, GONE = 0.26, n = atLeast(140, 88);
+    const high = (own ? 0.12 : 1) * Math.min(17, L * 0.24, 5 + L * 0.085), up = (z) => high * Math.sin(PI * cl(z / L) ** 0.8), head = (T) => L * cl(T / 0.1), tail = (T) => L * 1.05 * Math.pow(cl((T - END) / GONE), 1.3), near = own ? 0.4 : 1;
+    // (how far out the thin ones wind: off his lips, at once as wide as he is, and closer and closer in on what was aimed at)
+    const wide = (z) => (own ? 3.6 : 12.5 - 7.5 * sm((z - 14) / Math.max(20, L * 0.55))) * sm(z / 15) * (1 - 0.6 * sm((z - L + 22) / 22)), wind = (z, s, T, v) => { const a = z * 0.092 - T * 10 + s * PI, r = wide(z); return v.set(Math.sin(a) * r, up(z) + Math.cos(a) * r, z); };
+    const along = (o, a, b, roll, r, fat) => { _w.copy(b).sub(a); const d = _w.length() || 1; o.position.copy(a); o.rotation.set(-Math.asin(cl(_w.y / d, -1, 1)), Math.atan2(_w.x, _w.z), roll); o.scale.set(r, r, d * fat); };
+    shards(fx, g, 'twist', n, CANDY, (i, T, o, k) => {
+      const M = Math.round(k * 0.3), h = head(T), t = tail(T);
+      if (i < M) {
+        const m = Math.min(M, Math.ceil(L / 6.6)), l = L / m, z = i * l; if (i >= m || z >= h || z + l < t) return;
+        const r = (2.3 + 1.5 * Math.min(1, z / 150)) * (1 + 0.7 * Math.exp(-T * 10) + 0.1 * Math.sin(z * 0.1 - T * 34)) * (own ? 0.34 + 0.66 * sm(z / 70) : 0.8 + 0.2 * sm(z / 20)) * (T > END ? cl((z + l - t) / 26 + 0.12) : 1);
+        const e = Math.min(z + l, h); along(o, _v.set(0, up(z), z), _tb.set(0, up(e), e), -T * 24, r, 1.01); return;
+      }
+      const c = i - M, s = c & 1, m = (k - M) >> 1, l = L / m, z = (c >> 1) * l; if ((c >> 1) >= m || z >= h || z < t) return;
+      along(o, wind(z, s, T, _v), wind(Math.min(L, z + l), s, T, _tb), -T * 20, (own ? 0.38 : 0.95) * sm((z + 5) / 12), 1.06);
+    });
+    ribbon(fx, g, Array.from({ length: 21 }, (_, j) => [0, up(j / 20 * L), j / 20 * L]), 0xff7a60, own ? 4.5 : 12, { rise: 0.1, hold: END - 0.14, fade: 0.12, op: own ? 0.5 : 0.7, energy: 1 }); // (the glow of it, seen past its sides)
+    // (the wheels: the first four)
+    shards(fx, g, 'mint', 14, CANDY, (i, T, o) => {
+      if (i < 4) { const z = 3 + (T - 0.03 - i * 0.17) * V * 0.5, s = (own ? 0.5 * sm((z - 24) / 50) : 1) * (6.2 + 2 * Math.min(1, z / 130)) * sm((z + 1) / 24) * (1 - sm((z - L + 12) / 10)) + 1e-4; if (z < 3 || z > L - 2) return; o.position.set(0, up(z), z); o.rotation.set(0.1 + (i & 1 ? 0.3 : -0.25), i & 1 ? -0.35 : 0.35, T * (i & 1 ? 9 : -9)); o.scale.set(s, s, s * 0.8); return; }
+      const t0 = rs(i + 60, 0, 0.5), z = (T - t0) * V * 0.62, a = i * 2.4 - T * 6, s = rs(i + 5, 1.1, 2) * sm(z / 14) * near; if (z < 0 || z > L) return;
+      o.position.set(Math.sin(a) * 5.4 * near, up(z) + Math.cos(a) * 5.4 * near, z); o.rotation.set(T * 11 + i, T * 8, i); o.scale.setScalar(s);
+    });
+    const fly = (seed) => (i, T, o) => { const t0 = rs(i + seed, 0, 0.55), z = (T - t0) * V * 0.55, s = rs(i + seed + 5, 1.9, 3.5) * sm(z / 16) * near; if (z < 0 || z > L) return; const a = i * 2.4 + seed - T * 7, r = rs(i + seed + 8, 4.6, 7.4) * near * sm(z / 16); o.position.set(Math.sin(a) * r, up(z) + Math.cos(a) * r, z); o.rotation.set(T * 9 + i, T * 7, i); o.scale.setScalar(s); };
+    shards(fx, g, 'gift', 12, WRAP, fly(0)); shards(fx, g, 'giftG', 12, WRAP, fly(60));
+    // the crack at his mouth
+    cloud(fx, g, 2, glint(NOEL.warm), (i, T, p) => { if (T > 0.14) return; p.z = 2 + i; p.w = p.h = (own ? 0.5 : 1) * (32 - i * 12 - T * 60); p.r = 0.26 + i * 0.6; p.o = 1 - T * 3; });
+    over(cloud(fx, g, 4, burst(NOEL.rose), (i, T, p) => { const t0 = [0, 0.06, 0.26, 0.5][i], q = (T - t0) / 0.36; if (q < 0 || q > 1) return; p.z = 2.5 + i * 2; p.w = p.h = [24, 17, 14, 13][i] * (0.75 + 0.5 * q) * (own ? 0.34 : 1); p.r = i * 1.3; p.f = 8 + q * 40; p.o = 1 - q * q * 0.6; }));
+    // sugar and snow torn off it (a third of it bursts out round his beard, to both sides: from behind that is what shows)
+    noel.sparks(fx, g, 78, (i, T, p) => {
+      const jaws = i % 3 === 0, z = jaws ? rs(i + 11, 1, 8) : rs(i + 11, 0, 1) * L, age = T - z / V - rs(i, 0, jaws ? 0.6 : 0.62), a = i * 2.4, v = jaws ? rs(i + 2, 26, 56) : rs(i + 2, 8, 28); if (age < 0 || age > 0.7) return;
+      p.x = Math.sin(a) * (2 + v * age); p.y = up(z) + Math.cos(a) * (2 + v * age) - 16 * age * age; p.z = z + 46 * age; p.w = rs(i + 5, 0.6, 1.4) * near; p.o = 1 - age / 0.7;
+    });
+    cloud(fx, g, 30, FLURRY, (i, T, p) => { const z = (i + rs(i, 0, 1)) / 30 * L, age = T - z / V - rs(i + 2, 0, 0.5), k = rs(i + 6, 0.7, 1.35), a = i * 2.399; if (age < 0) return; p.x = Math.sin(a) * (2.6 + age * 6); p.y = up(z) + Math.cos(a) * 2.6 - age * 3 - age * age * 5; p.z = z + age * 14; p.w = (3 + age * 6.5) * k * near; p.h = p.w * 0.8; p.r = i; p.f = Math.min(60, 6 + age * 34); p.o = Math.min(1, age * 7) * cl((1.9 - T) / 0.9) * 0.36; });
+    // ---- on the street beneath it (the effect's root: world space): snow that falls off it and runs out to both sides of his feet
+    const ground = new THREE.Group(), m = _w.copy(dir).normalize(), yaw = Math.atan2(m.x, m.z), flat = Math.hypot(m.x, m.z), slope = m.y, sy = Math.sin(yaw), cy = Math.cos(yaw);
+    ground.position.set(origin.x, 0, origin.z); fx.mesh.add(ground);
+    cloud(fx, ground, 40, FLURRY, (i, T, p) => {
+      const feet = i < 12, c = i % 6, z = feet ? rs(i + 5, 0, 7) : (c + 0.5 + rs(i + 5, -0.4, 0.4)) / 6 * L, age = T - z / V - (feet ? 0.05 : 0.12) - rs(i, 0, 0.45), k = rs(i + 6, 0.7, 1.35); if (age < 0) return;
+      p.w = (3.5 + age * (feet ? 5 : 6.5)) * k; p.h = p.w * (0.5 + 0.4 * Math.exp(-age * 3));
+      const along = z * flat - (feet ? 7 * cl(age) * rs(i + 7, 0.2, 1) : 0), side = feet ? (i % 2 ? 1 : -1) * (2 + 22 * k * sm((age - 0.25) / 1.2)) : Math.sin(i * 3.3) * (1.5 + age * 4);
+      p.x = sy * along + cy * side; p.z = cy * along - sy * side; p.y = Math.max(p.h * 0.34, origin.y + slope * z - 2 - age * (feet ? 14 : 5) - age * age * (feet ? 20 : 5));
+      p.r = rs(i + 9, -0.4, 0.4); p.f = Math.min(60, 6 + age * 26); p.o = Math.min(1, age * 5) * cl((1.9 - T) / 0.9) * 0.42;
+    });
+    at(fx, 0.04, () => placePowerDecal(world, 'santa', ground.position, 15, 0.6, 0.3));
+  },
+  // It goes off like a sack of presents: boxes, peppermints, baubles, splinters of sugar and curls of ribbon, thrown out of a star of light
+  impact(fx, g, e) {
+    const s = e / 16, q = Math.sqrt(s), Y = -Math.max(0, g.position.y); // (high on a wall: they fall past it to the street)
+    cloud(fx, g, 2, glint(NOEL.warm), (i, T, p) => { if (T > 0.13) return; p.y = 3 * s; p.w = p.h = (34 - i * 12 - T * 80) * q; p.r = 0.4 + i * 0.6; p.o = 1 - T * 4; });
+    over(cloud(fx, g, 4, burst(NOEL.gold), (i, T, p) => { const k = (T - i * 0.05) / 0.45; if (k < 0 || k > 1) return; p.y = (3 + i * 1.2) * s; p.w = p.h = (17 + (i & 1) * 7) * s * (0.7 + 0.5 * k); p.r = i * 1.1; p.f = 8 + k * 40; p.o = 1 - k * k * 0.6; })).tint(1, NOEL.red);
+    const out = (seed, lo, hi, fast = 1) => heave((i) => { const a = i * 2.399 + seed, v = rs(i + seed, 7, 19) * q * fast; return { x: Math.sin(a), y: 1.5 * s, z: Math.cos(a), vx: Math.sin(a) * v, vy: rs(i + seed + 3, 12, 29) * q, vz: Math.cos(a) * v, d: rs(i + seed + 5, 0, 0.08), s: rs(i + seed + 7, lo, hi) * q, life: rs(i + 9, 1.6, 2.4) }; }, Y);
+    shards(fx, g, 'gift', 9, WRAP, out(0, 1.7, 3.6)); shards(fx, g, 'giftG', 9, WRAP, out(40, 1.7, 3.6)); shards(fx, g, 'bauble', 8, GILT, out(80, 0.8, 1.4)); shards(fx, g, 'mint', 9, CANDY, out(120, 0.9, 1.6, 1.2));
+    shards(fx, g, 'crumb', 22, PAPER, out(160, 1, 2.3, 1.35)); shards(fx, g, 'curl', 14, PAPER, out(200, 1.3, 2.6, 0.9));
+    noel.sparks(fx, g, 54, (i, T, p) => { const t = T - rs(i + 1, 0, 0.08), l = rs(i + 4, 0.5, 1.25); if (t < 0 || t > l) return; arc(p, i * 2.399, rs(i, 8, 30) * s, rs(i + 2, 8, 32) * q, 1.5, 34, t); p.w = rs(i + 6, 0.7, 1.6) * q; p.o = 1 - t / l; });
+    rime.gusts(fx, g, e * 1.1, 0.02, 1.2, 20, 2 * s, 5, 0.5);
+  },
+  // Three laughs, on the beat of the one that is heard (its HOs fall at 0.05, 0.78 and 1.5 s), each bigger than the last. With each a hoop
+  // of candy rolls out over the street from under him, driving the snow before it; canes stand up behind it, and the bells about him are struck again
+  roar(fx, g, R, world) {
+    const HO = [0.03, 0.78, 1.5], RUN = 0.9, FAR = [R * 0.82, R * 0.92, R * 1.04], reach = (u, k) => 4 + (FAR[k] - 4) * (1 - Math.pow(1 - cl(u), 2.3)), S = 32;
+    for (const [k, t] of HO.entries()) at(fx, t, () => world.bend?.(g.position, FAR[k], 0.01 + 0.002 * k, 0.65));
+    over(cloud(fx, g, 6, burst(NOEL.gold), (i, T, p) => { const k = (T - HO[i % 3] - (i > 2 ? 0.05 : 0)) / 0.4; if (k < 0 || k > 1) return; [p.x, p.z] = beyond(g, 9); p.y = 12 + (i % 3) * 3; p.w = p.h = (i > 2 ? 26 : 36) * (1 + (i % 3) * 0.16) * (0.6 + 0.5 * k); p.r = i * 1.4; p.f = 7 + k * 38; p.o = 1 - k * k; }));
+    shards(fx, g, 'twist', atLeast(S * 3, 66), CANDY, (i, T, o, m) => {
+      const per = Math.floor(m / 3), k = Math.floor(i / per), j = i % per, u = (T - HO[k]) / RUN; if (k > 2 || u <= 0 || u >= 1) return;
+      const r = reach(u, k), a = j / per * TAU + k, b = a + TAU / per, w = (0.7 + (0.45 + 0.3 * k) * Math.min(1, u * 4)) * (1 - sm((u - 0.62) / 0.38)), x = Math.sin(a) * r, z = Math.cos(a) * r, dx = Math.sin(b) * r - x, dz = Math.cos(b) * r - z;
+      o.position.set(x, w * 0.8 + 0.5 + 1.6 * Math.sin(u * PI), z); o.rotation.set(0, Math.atan2(dx, dz), -T * 15); o.scale.set(w, w, Math.hypot(dx, dz) * 1.03);
+    });
+    // (and the light each of them gives, seen to both sides of it)
+    alive(fx, g, 3, 48, 0xffc050, 6.6, { rise: 0.01, hold: 2.3, fade: 0.2, op: 0.62, energy: 1, scroll: 0.6 }, (s, w, T, v) => { const u = (T - HO[s]) / RUN, r = reach(u, s); return v.set(Math.sin(w * TAU) * r, u > 0 && u < 0.86 && T < fx.solidEnd + 0.2 ? 1.4 + 1.6 * Math.sin(u * PI) : -9, Math.cos(w * TAU) * r); });
+    noel.canes(fx, g, [0, 1, 2].flatMap((k) => noel.ring([4, 5, 6][k], R * [0.26, 0.5, 0.76][k], R * [0.36, 0.62, 0.92][k], 7 + k, 11 + k * 1.5, HO[k] + 0.06, 0.24, k * 30 + 4)), 2.5);
+    // (they hang about his shoulders, to both sides and behind him as he is seen, never before the lens)
+    const swing = (i, T) => HO.reduce((s, t) => (T > t ? Math.sin((T - t) * 8.6 + (i & 1) * PI) * (0.75 + 0.1 * (i % 3)) * Math.exp(-(T - t) * 0.9) : s), 0); // (one swing over and back to a laugh, and struck afresh by the next)
+    const place = (i, T, v) => { const [bx, bz] = beyond(g, 1), a = Math.atan2(bx, bz) + (i % 2 ? 1 : -1) * (0.35 + (i >> 1) * 0.42), u = sm(T / 0.4), r = (16 + (i % 3) * 5) * (0.4 + 0.6 * u); return v.set(Math.sin(a) * r, 17 + 9 * u + (i * 5 % 4) * 2.4 + Math.sin(T * 2.2 + i) * 0.6, Math.cos(a) * r); };
+    shards(fx, g, 'bell', 8, { ...GILT, air: true }, (i, T, o) => { const u = sm(T / 0.35), out = 1 - sm((T - 2.8) / 0.4), w = swing(i, T), [bx, bz] = beyond(g, 1); place(i, T, o.position); o.rotation.set(0, Math.atan2(bx, bz), w); const s = (3.4 + (i % 3) * 0.7) * u * out + 1e-4; o.position.x += Math.sin(w) * s; o.scale.setScalar(s); });
+    over(cloud(fx, g, 8, glint(NOEL.warm), (i, T, p) => { let b = 0; for (const t of HO) { const q = (T - t - 0.05 - (i % 4) * 0.03) / 0.22; if (q > 0 && q < 1) b = Math.sin(q * PI); } b *= shown(fx, T); if (!b) return; place(i, T, _v); p.x = _v.x; p.y = _v.y + 1; p.z = _v.z; p.w = p.h = 13 * b; p.r = 0.3 + i; p.o = b; }));
+    for (const [k, t] of HO.entries()) rime.gusts(fx, g, FAR[k], t, 1.35, 20, 7 + k * 2, 6 + k, 0.62);
+    rime.squall(fx, g, R, 0, 2.2, 70, 24);
+    // the breath of each laugh
+    cloud(fx, g, 15, FLURRY, (i, T, p) => { const age = T - HO[i % 3] - 0.03 - rs(i, 0, 0.08), a = i * 2.399, u = age / 0.9; if (age < 0 || u > 1) return; const [bx, bz] = beyond(g, 1), r = 5 + 11 * (1 - (1 - u) ** 2); p.x = bx * r * 0.8 + Math.sin(a) * r * 0.6; p.z = bz * r * 0.8 + Math.cos(a) * r * 0.6; p.y = 25 + age * 7 + rs(i, -2, 2); p.w = 3.4 + age * 8; p.h = p.w * 0.7; p.r = rs(i, -0.5, 0.5); p.f = 6 + u * 44; p.o = Math.min(1, age * 11) * (1 - u) ** 1.3 * 0.5; });
+    noel.sparks(fx, g, 48, (i, T, p) => { const t = T - HO[i % 3] - rs(i + 1, 0, 0.06), l = rs(i + 4, 0.5, 1.1); if (t < 0 || t > l) return; arc(p, i * 2.399, R * rs(i, 0.35, 1), rs(i + 2, 8, 26), 6, 30, t); p.w = rs(i + 6, 0.7, 1.5); p.o = 1 - t / l; });
+  },
+  /** The way of the team (charge): u along the street to where he stops and a little past it, then up over the roofs in a climbing turn to side b. */
+  way: (L, b) => (u, v) => { const on = L + 8, w = Math.max(0, u - on); return v.set(b * w * w * 0.0034, w * w * 0.0034, Math.min(u, on) + w * 0.9); },
+  // A sleigh of gold light takes him down the street behind five reindeer; when he sets his feet down they go on without him, up over
+  // the roofs, and are gone in a fall of stars. (Snowballs as big as cars rolled out behind him: balloons)
+  charge(fx, g, L) {
+    const run = dashTime(L), when = (z) => z / L * run, OFF = run + 1.15, D = count(5) - 1 + count(5) % 2, S = 7, LEAD = 21 + (D - 1) / 2 * 15;
+    // (they turn off to the side the lens looks past him on)
+    const side = _v.copy(fxEye).sub(g.position).applyQuaternion(g.quaternion.clone().invert()).x < 0 ? -1 : 1, way = noel.way(L, side);
+    const far = (T) => { const t = Math.max(0, T - run * 0.85); return L * Math.min(T / run, 0.85) + 70 * t + 22 * t * t; }; // (how far the sleigh has come)
+    /** A place in the team, `ahead` of the sleigh and x to the side, y up: into o.position and o.rotation. */
+    const post = (o, T, ahead, x, y) => { const u = far(T) + ahead; way(u + 1.5, _w); way(u - 1.5, _v); _w.sub(_v); const yaw = Math.atan2(_w.x, _w.z), pitch = Math.atan2(_w.y, Math.hypot(_w.x, _w.z)); way(u, o.position); o.position.x += Math.cos(yaw) * x; o.position.z -= Math.sin(yaw) * x; o.position.y += y; o.rotation.set(-pitch, yaw, 0); };
+    const row = (d) => (d + 1) >> 1, ahead = (d) => 21 + ((D - 1) / 2 - row(d)) * 15, abreast = (d) => (d ? (d % 2 ? 4.6 : -4.6) : 0), size = (T, d) => S * sm(T / 0.14 + 0.2) * (1 - sm((T - OFF - row(d) * 0.05) / 0.3)), beat = (d, T) => T * 17 + d * 1.3;
+    shards(fx, g, 'deer', 5, HALO, (d, T, o) => { if (d >= D || T > OFF + 0.6) return; const s = size(T, d), ph = beat(d, T); post(o, T, ahead(d), abreast(d), Math.max(0, Math.sin(ph + 0.6)) * 1.3); o.rotation.x += 0.13 * Math.sin(ph); o.scale.setScalar(s + 1e-4); });
+    shards(fx, g, 'hoof', atLeast(10, 2 * D), HALO, (i, T, o) => {
+      const d = i >> 1, hind = i & 1; if (d >= D || T > OFF + 0.6) return;
+      const s = size(T, d), ph = beat(d, T); post(o, T, ahead(d), abreast(d), Math.max(0, Math.sin(ph + 0.6)) * 1.3);
+      // (its hips: up off the ground and before or behind its middle, turned as it is)
+      const p = o.rotation.x + 0.13 * Math.sin(ph), y = 0.98 * s, z = (hind ? -0.42 : 0.4) * s, h = Math.cos(p) * z + Math.sin(p) * y; o.position.y += Math.cos(p) * y - Math.sin(p) * z; o.position.x += Math.sin(o.rotation.y) * h; o.position.z += Math.cos(o.rotation.y) * h;
+      o.rotation.x = p + (hind ? 0.15 : -0.2) - 0.85 * Math.sin(ph + (hind ? 2.7 : 0)); o.scale.setScalar(s + 1e-4);
+    });
+    shards(fx, g, 'sleigh', 1, HALO, (i, T, o) => { if (i || T > OFF + 0.6) return; post(o, T, 0, 0, 0.2); o.scale.setScalar(9.4 * sm(T / 0.14 + 0.2) * (1 - sm((T - OFF - 0.15) / 0.3)) + 1e-4); });
+    // the reins, and the two grooves of light its runners leave in the street
+    alive(fx, g, 2, 18, NOEL.gold, 0.7, { rise: 0.01, hold: OFF - 0.05, fade: 0.2, energy: 1, scroll: 1.5 }, (s, w, T, v) => { post(_o, T, 9 + w * (LEAD - 10), (s ? 1 : -1) * (5.4 - 3.6 * w), 9.5 + 1.2 * w - 2.2 * Math.sin(w * PI)); if (T > fx.solidEnd + 0.2) _o.position.y = -40; return v.copy(_o.position); });
+    ribbon(fx, g, [-1, 1].map((s) => Array.from({ length: 13 }, (_, j) => [s * 6.9, 0.45, j / 12 * (L + 12) - 4])), NOEL.gold, 2.2, { rise: run * 1.15, hold: 1.1, fade: 0.7, energy: 1 });
+    if (!isMobile) flash(fx, fx.world, g, 5, NOEL.amber, 80, 55, 0, 0.08, run, 0.7, L * 0.7);
+    const spill = (seed) => heave((i) => { const late = i % 4 === 3, d = late ? run + rs(i + seed, 0.1, 0.8) : when(rs(i + seed, 0, 1) * L) + 0.02, k = i % 2 ? 1 : -1; way(far(d) - 9, _v); return { x: _v.x + k * 4, y: _v.y + 6, z: _v.z, vx: k * rs(i + seed + 1, 5, 14), vy: rs(i + seed + 2, 8, 19), vz: rs(i + seed + 3, -4, 9), d, s: rs(i + seed + 4, 1.8, 3.5), life: rs(i + 7, 1.6, 2.2) }; });
+    shards(fx, g, 'gift', 12, PAPER, spill(0)); shards(fx, g, 'giftG', 12, PAPER, spill(50));
+    cloud(fx, g, 1, glint(NOEL.warm), (i, T, p) => { p.y = 4; p.w = p.h = 30 - T * 60; p.r = 0.3; p.o = T < 0.12 ? 1 - T * 4 : 0; });
+    // (the first of them has the nose)
+    over(cloud(fx, g, 1, glint(NOEL.red), (i, T, p) => { if (i || T > OFF + 0.2) return; post(_o, T, ahead(0) + S * 1.25, 0, S * 1.6); p.x = _o.position.x; p.y = _o.position.y; p.z = _o.position.z; p.w = p.h = 6.5 + Math.sin(T * 9); p.r = 0.2; p.o = 0.95 * shown(fx, T); }));
+    over(cloud(fx, g, 14, wisp(0xffd68a), (i, T, p) => { const t0 = rs(i, 0, run), t = T - t0; if (t < 0 || t > 0.5) return; const k = i % 2 ? 1 : -1; p.x = k * (5 + t * 9); p.z = far(t0) - 4 - t * 12; p.y = 2 + rs(i + 3, 0, 7) + t * 5; p.w = 11 + t * 10; p.h = 5 + t * 6; p.r = laid(k * 0.3, 0.15, -1, LAY.ACROSS); p.f = (T * 40 + i * 9) % 63; p.o = env(t, 0, 0.05, 0.16, 0.5) * 0.6; }));
+    // (the light they give: soft, about each of them)
+    over(cloud(fx, g, D + 1, ball(NOEL.amber), (i, T, p) => { if (i > D || T > OFF + 0.35) return; post(_o, T, i < D ? ahead(i) : 0, i < D ? abreast(i) : 0, i < D ? 8 : 5); p.x = _o.position.x; p.y = _o.position.y; p.z = _o.position.z; p.w = p.h = (i < D ? 21 : 27) + Math.sin(T * 11 + i) * 1.5; p.o = (i < D ? 0.42 : 0.24) * shown(fx, T) * Math.min(1, T * 8) * (1 - sm((T - OFF) / 0.35)); }));
+    // the snow it throws up to both sides (each clump leaps, curls over outward and falls)
+    cloud(fx, g, 56, FLURRY, (i, T, p) => { const c = i >> 2, k = c % 2 ? 1 : -1, z = (c + 0.5) / 14 * (L + 6), m = rs(i + 4, 0.65, 1.3), age = T - when(z) - (i & 3) * 0.035, l = 1.15 * m; if (age < 0 || age > l) return; const u = age / l; p.w = (3.6 + age * 8) * m; p.h = p.w * (0.85 - 0.3 * u); p.x = k * (6 + 17 * m * (1 - Math.exp(-age * 2.6))); p.z = z - age * 3; p.y = Math.max(p.h * 0.34, 1.5 + 21 * m * age - 17 * age * age); p.r = -k * age * 1.1 + rs(i + 6, -0.4, 0.4); p.f = Math.min(60, 5 + u * 48); p.o = Math.min(1, age * 14) * Math.pow(1 - u, 0.8) * 0.78; });
+    // stars off the runners, and the fall of them behind the sleigh as it climbs
+    noel.sparks(fx, g, 110, (i, T, p) => {
+      const low = i % 3 === 0, t0 = low ? rs(i + 3, 0, run) : run * 0.5 + (OFF + 0.35 - run * 0.5) * rs(i + 3, 0, 1), t = T - t0, l = rs(i + 5, 0.6, 1.2); if (t < 0 || t > l || t0 > fx.solidEnd) return;
+      const k = i % 2 ? 1 : -1; way(far(t0) + (low ? 0 : rs(i + 9, -14, LEAD)), _v); p.x = _v.x + k * (low ? 7 + rs(i, 6, 22) * t : rs(i + 6, 0, 7) + 3 * t); p.z = _v.z + rs(i + 2, 2, 16) * t; p.y = Math.max(0.3, _v.y + (low ? 1 + rs(i + 7, 9, 24) * t - 17 * t * t : rs(i + 7, 0, 9) - 7 * t * t)); p.w = rs(i + 6, 1, 2.6); p.o = 1 - t / l;
+    });
+  },
+  // A forest of firs grows out over the city, wave behind wave, all their lamps lit; presents rain into it, faster and faster, and burst;
+  // and last the great one comes down beyond him, strains at its ribbon, and goes off
+  ult(fx, g, R, world) {
+    const short = fx.solid < 1, N = 18, FALL = 0.62, M = Math.min(N * 2, 2 * count(N)), BIG = { t0: short || world.arena ? 99 : 2.15, // (a title match has no time for it, and films it from the ground)
+      fall: 0.6, s: 27, x: 34, z: -44 }, heart = new THREE.Group(), HIT = BIG.t0 + BIG.fall, POP = HIT + 0.42;
+    at(fx, 0.14, () => world.bend?.(g.position, R, 0.022, 0.95));
+    at(fx, BIG.t0 - 0.25, () => { const [x, z] = beyond(g, 1); BIG.x = x * 46 - z * 34; BIG.z = z * 46 + x * 34; heart.position.set(BIG.x, 0, BIG.z); heart.updateMatrixWorld(true); }); // (where the lens sees it past him, to the right: straight behind him his back hid it)
+    at(fx, HIT, () => { _v.set(BIG.x, 0, BIG.z).add(g.position); world.bend?.(_v, 46, 0.012, 0.5); world.shake?.(0.5, 0.35); });
+    at(fx, POP, () => { _v.set(BIG.x, 0, BIG.z).add(g.position); world.bend?.(_v, R, 0.02, 0.9); world.shake?.(0.6, 0.5); });
+    cloud(fx, g, 2, glint(NOEL.warm), (i, T, p) => { const t = T - (i ? POP : 0.14), l = i ? 0.3 : 0.16; if (t < 0 || t > l) return; if (i) { p.x = BIG.x; p.z = BIG.z; } p.y = i ? 16 : 22; p.w = p.h = i ? 120 - t * 200 : 84 - t * 200; p.r = 0.3; p.o = 1 - t / l * 0.7; });
+    g.add(heart); flash(fx, world, heart, 16, NOEL.gold, 800, 150, POP, 0.04, 0.16, 0.9);
+    const sky = over(cloud(fx, g, 7, burst(NOEL.gold), (i, T, p) => {
+      if (i < 3) { const k = (T - 0.14 - i * 0.07) / 0.52; if (k < 0 || k > 1) return; [p.x, p.z] = beyond(g, 10); p.y = 20 + i * 5; p.w = p.h = (62 + i * 16) * (0.6 + 0.55 * k); p.r = i * 1.2; p.f = 7 + k * 38; p.o = 1 - k * k; return; }
+      const k = (T - POP - (i - 3) * 0.06) / 0.6; if (k < 0 || k > 1) return; p.x = BIG.x; p.z = BIG.z; p.y = 13 + (i - 3) * 5; p.w = p.h = [74, 56, 88, 46][i - 3] * (0.55 + 0.55 * Math.sqrt(k)); p.r = i * 1.2; p.f = 7 + k * 40; p.o = 1 - k * k;
+    }));
+    for (const i of [4, 6]) if (i < sky.n) sky.tint(i, NOEL.red);
+    // ---- the forest
+    const firs = [...noel.ring(9, R * 0.22, R * 0.42, 10, 18, 0.22, 0.25, 1), ...noel.ring(12, R * 0.45, R * 0.72, 14, 26, 0.45, 0.35, 21), ...noel.ring(13, R * 0.75, R, 16, 32, 0.75, 0.4, 41)].map((q, i) => ({ ...q, tilt: q.tilt * 0.25, w: q.h * rs(i + 77, 0.82, 1.12) }));
+    breach(fx, g, firs.map((q) => ({ ...q, w: 6 })), { tint: SNOWDUST, per: 1, foot: 0.3 });
+    const END = 4.2, shook = (T, t, i, k) => (T > t ? Math.exp((t - T) * 3) * Math.sin((T - t) * 15 + i) * k : 0), sway = (i, T) => Math.sin(T * 1.6 + i) * 0.012 + shook(T, HIT, i, 0.05) + shook(T, POP, i, 0.08);
+    shards(fx, g, 'fir', firs.length, TREE, (i, T, o) => { const q = firs[i]; if (q) erupt(o, q.x, q.z, q.a, q.tilt + sway(i, T), q.w, q.h, T, q.d, 0.24, END + q.d * 0.3, 0.6); });
+    // (its star, and lights that wink on its boughs)
+    const lit = (i, T) => { const q = firs[i]; return !q || T < q.d + 0.2 || T > END + q.d * 0.3 - 0.45 ? 0 : headroom(g.position.x + q.x, g.position.z + q.z, q.h) * fx.solid * shown(fx, T); }; // (as tall as the firs themselves: in a finisher their stars hung on in the air)
+    over(cloud(fx, g, firs.length, glint(NOEL.warm), (i, T, p) => { const c = lit(i, T); if (!c) return; const q = firs[i]; p.x = q.x + Math.sin(q.a) * q.tilt * q.h; p.z = q.z + Math.cos(q.a) * q.tilt * q.h; p.y = q.h * 1.03 * c; p.w = p.h = q.h * (0.3 + 0.1 * Math.sin(T * 5 + i * 2) + 0.7 * Math.exp(-(T - q.d - 0.2) * 7) + (T > POP ? 0.35 * Math.exp((POP - T) * 2.5) : 0)) * c * sm((Math.hypot(g.position.x + q.x - fxEye.x, g.position.z + q.z - fxEye.z) - 14) / 50); p.r = 0.12 * Math.sin(T * 2 + i); p.o = 0.8; }));
+    const lamps = over(cloud(fx, g, firs.length * 4, glow(NOEL.warm), (i, T, p) => { const j = i % firs.length, c = lit(j, T); if (!c) return; const q = firs[j], t = i * 3 % 5, a = i * 2.399, r = q.w * (0.45 - 0.076 * t) * 0.97; p.x = q.x + Math.sin(a) * r * c; p.z = q.z + Math.cos(a) * r * c; p.y = q.h * (0.085 + 0.157 * t) * c; p.w = (1.5 + (T > POP ? 1.6 * Math.exp((POP - T) * 2) : 0)) * (0.5 + 0.5 * Math.sin(T * rs(i + 5, 4, 9) + i)); p.o = 1; }));
+    for (let i = 0; i < lamps.n; i++) lamps.tint(i, [NOEL.gold, NOEL.red, NOEL.gold, NOEL.amber][i % 4]);
+    // ---- the presents (red the even ones, green the odd): each comes down, squashes, and most of them burst where they lie
+    // (more of them where the lens looks than behind it)
+    const [ax, az] = beyond(g, 1), ahead = Math.atan2(ax, az), box = Array.from({ length: N * 2 }, (_, j) => { const u = rs(j + 30, 0, 1), a = ahead + (j & 2 ? 1 : -1) * PI * u ** 1.7, r = R * Math.sqrt(0.07 + 0.8 * ((j * 7 % (N * 2)) + 0.5) / (N * 2)), t0 = (0.42 + 1.75 * Math.pow((j + rs(j, 0, 0.6)) / (N * 2), 0.66)) * (short ? 0.3 : 1); return { x: Math.sin(a) * r, z: Math.cos(a) * r, t0, hit: t0 + FALL, s: rs(j + 6, 4, 7.6), pop: j % 4 === 3 || j >= M ? 9 : t0 + FALL + rs(j + 9, 0.1, 0.5) }; });
+    const drop = (o, T, q, fall, s, i, pop, end) => {
+      const u = (T - q.t0) / fall; if (u < 0 || T > pop + 0.1) return;
+      const h = T - q.t0 - fall, y = u < 1 ? 95 * (1 - u * u) : Math.abs(Math.sin(Math.min(1, h * 3) * PI)) * 0.13 * s * Math.exp(-h * 3), sq = h > 0 ? 1 - 0.34 * Math.exp(-h * 9) * Math.cos(h * 24) : 1.08, k = s * (1 + 0.35 * sm((T - pop) / 0.1)) * (1 - sm((T - end) / 0.4)) * (T > pop + 0.06 ? 0.001 : 1), v = Math.max(0, 1 - u);
+      o.position.set(q.x, s * 0.4 * sq + y, q.z); o.rotation.set(v * rs(i, -4, 4), i * 1.7 + v * 3, v * rs(i + 3, -3, 3)); o.scale.set(k * (2 - sq), k * sq, k * (2 - sq));
+    };
+    // (and those that were in the great one)
+    const spill = heave((i) => { const a = i * 2.399, v = rs(i, 14, 44); return { x: BIG.x, y: 14, z: BIG.z, vx: Math.sin(a) * v, vy: rs(i + 3, 26, 52), vz: Math.cos(a) * v, d: POP + rs(i + 5, 0, 0.06), s: rs(i + 7, 3.4, 6.4), life: 9 }; }), late = (o, T) => o.scale.multiplyScalar(1 - sm((T - 4.55) / 0.4) + 1e-4);
+    shards(fx, g, 'gift', N + 9, WRAP, (i, T, o) => {
+      if (i > N) { if (T > POP) { spill(i - N, T, o); late(o, T); } return; }
+      if (i) { const q = box[(i - 1) * 2]; if (q) drop(o, T, q, FALL, q.s, i, q.pop, 4.2); return; }
+      // (the great one shakes harder and harder before it goes)
+      drop(o, T, BIG, BIG.fall, BIG.s, 0.4, POP, 9); if (T > HIT + 0.1 && T < POP) { const e = cl((T - HIT) / 0.42); o.rotation.z = Math.sin(T * 60) * 0.07 * e; o.rotation.x = Math.cos(T * 53) * 0.05 * e; o.scale.multiplyScalar(1 + 0.1 * e * e); }
+    });
+    shards(fx, g, 'giftG', N + 8, WRAP, (i, T, o) => { if (i >= N) { if (T > POP) { spill(i - N + 9, T, o); late(o, T); } return; } const q = box[i * 2 + 1]; if (q) drop(o, T, q, FALL, q.s, i + 40, q.pop, 4.2); });
+    const spent = (t) => t > fx.solidEnd + 0.2; // (M: as many as a slow machine has bursts for, the rest lie there; spent: put away before its time came. Nothing goes off where nothing lies)
+    over(cloud(fx, g, N * 2, burst(NOEL.gold), (i, T, p) => { const q = box[i], k = q && i < M && !spent(q.pop) ? (T - q.pop) / 0.4 : -1; if (k < 0 || k > 1) return; p.x = q.x; p.z = q.z; p.y = q.s * 0.7; p.w = p.h = q.s * 3.1 * (0.6 + 0.5 * k); p.r = i; p.f = 8 + k * 40; p.o = 1 - k * k; }));
+    noel.sparks(fx, g, 190, (i, T, p) => {
+      if (i % 3 === 0) { const t = T - POP - rs(i, 0, 0.12), l = rs(i + 4, 0.9, 1.7); if (t < 0 || t > l) return; arc(p, i * 2.399, rs(i, 6, 52), rs(i + 2, 26, 62), 12, 34, t); p.x += BIG.x; p.z += BIG.z; p.w = rs(i + 6, 1, 2.4); p.o = 1 - t / l; return; }
+      const j = i % (N * 2), q = box[j], t = T - q.pop, l = rs(i + 4, 0.5, 1); if (j >= M || t < 0 || t > l || spent(q.pop)) return; arc(p, i * 2.399, rs(i, 5, 17), rs(i + 2, 12, 28), q.s * 0.5, 34, t); p.x += q.x; p.z += q.z; p.w = rs(i + 6, 0.8, 1.7); p.o = 1 - t / l;
+    });
+    // curls of ribbon out of every one that bursts, a third of them out of the great one, and its stars
+    shards(fx, g, 'curl', 66, PAPER, (i, T, o) => {
+      const big = i % 3 === 0, j = i % (N * 2), q = big ? BIG : box[j], t = T - (big ? POP : q.pop), l = rs(i + 5, 1.1, 1.8); if ((!big && j >= M) || t < 0 || t > l) return;
+      const k = (1 - Math.exp(-t * 2)) / 2, a = i * 2.399, v = big ? rs(i, 10, 60) : rs(i, 6, 18), y = (big ? 14 : q.s * 0.5) + (big ? rs(i + 2, 40, 90) : rs(i + 2, 16, 34)) * k - 6 * t * t - 5 * t; if (y < 0.3) return;
+      o.position.set(q.x + Math.sin(a) * v * k + Math.sin(t * 5 + i), y, q.z + Math.cos(a) * v * k); o.rotation.set(t * rs(i, 3, 8) + i, t * 5, t * rs(i + 1, -4, 4)); o.scale.setScalar((big ? rs(i + 7, 3, 5.4) : rs(i + 7, 1.6, 3)) * Math.min(1, t * 10) * (1 - sm((t - l + 0.35) / 0.35)));
+    });
+    shards(fx, g, 'noelStar', 18, { ...GILT, air: true }, (i, T, o) => { const t = T - POP - 0.02, l = rs(i + 5, 1.1, 1.7); if (t < 0 || t > l) return; const k = (1 - Math.exp(-t * 2.2)) / 2.2, a = i * 2.399, v = rs(i, 14, 74); o.position.set(BIG.x + Math.sin(a) * v * k, Math.max(1, 14 + rs(i + 2, 50, 104) * k - 9 * t * t), BIG.z + Math.cos(a) * v * k); o.rotation.set(0.2 * Math.sin(t * 4 + i), t * rs(i + 3, 3, 6) + i, t * 2); o.scale.setScalar(rs(i + 7, 1.6, 3.4) * Math.min(1, t * 9) * (1 - sm((t - l + 0.4) / 0.4))); });
+    // (a ring of light over the ground as it breaks out, and another off the great one)
+    alive(fx, g, 1, 56, NOEL.gold, 6, { t0: 0.14, rise: 0.01, hold: POP + 0.5, fade: 0.2, energy: 1, scroll: 0.5 }, (s, w, T, v) => { const big = T >= POP, u = (T - (big ? POP : 0.14)) / 0.75, r = 8 + (R * 0.95 - 8) * (1 - (1 - cl(u)) ** 2.4); return v.set((big ? BIG.x : 0) + Math.sin(w * TAU) * r, u > 0 && u < 0.92 ? 0.9 : -12, (big ? BIG.z : 0) + Math.cos(w * TAU) * r); });
+    // ---- snow: thrown up as it breaks out, where each present lands, where the great one does; and driving over all of it, thinly
+    rime.gusts(fx, g, R, 0.14, 1.5, 36, 10, 8, 0.66); rime.whiteout(fx, g, R, 0.6, 4.7, 40, Math.sin(0.7), Math.cos(0.7));
+    cloud(fx, g, N * 4, FLURRY, (n, T, p) => {
+      const i = n >> 1; if (n & 1) { const age = T - HIT - rs(i, 0, 0.06), u = age / 1.3; if (age < 0 || u > 1) return; const a = i * 2.399, r = 10 + 34 * (1 - (1 - u) ** 2.2) * rs(i + 3, 0.75, 1.1); p.w = 7 + 11 * u; p.h = p.w * 0.62; p.x = BIG.x + Math.sin(a) * r; p.z = BIG.z + Math.cos(a) * r; p.y = p.h * 0.36 + 9 * Math.sin(u * PI) * rs(i + 5, 0.2, 1); p.r = rs(i, -0.4, 0.4); p.f = 6 + u * 48; p.o = Math.min(1, age * 12) * (1 - u) * 0.75; return; }
+      const q = box[i], age = q && !spent(q.hit) ? T - q.hit : -1, u = age / 0.9; if (age < 0 || u > 1) return; p.x = q.x; p.z = q.z; p.w = q.s * (1.6 + 1.9 * Math.sqrt(u)); p.h = p.w * 0.42; p.y = p.h * 0.35; p.r = rs(i, -0.2, 0.2); p.f = 6 + u * 46; p.o = Math.min(1, age * 16) * (1 - u) * 0.7;
+    });
+  },
+};
+
+const ELEMENTS = { cindervault: cinder, brineveil: brine, rimehorn: rime, vesperax: vesp, thornwake: thorn, ferrumaw: ferr, santa: noel };
 
 // ---------------------------------------------------------------- shared by every element
 /** The power lights the street: one of the pooled point lights (vfx.js; taken over by
@@ -2098,6 +2323,7 @@ const AFTER = {
   vesperax: { light: 0xbe62ff, haze: 0x7a4aa8, hazeOp: 0.16, motes: [0xf6e2ff, 0x6ae8ff, 0xff6ad5], rise: 0.8, size: 1.3, twinkle: 7, mark: true },
   thornwake: { light: 0xc8f06a, haze: 0x8c7454, hazeOp: 0.22, motes: [0xd9ff7a, 0xa4c653], rise: 2.2, size: 0.9, sway: 3, mark: true },
   ferrumaw: { light: 0xff8fa8, haze: 0x5a4a50, hazeOp: 0.2, motes: [0xffc27a, 0xff8fc0], rise: 1.2, size: 0.8, twinkle: 13, arcs: 7, mark: true },
+  santa: { light: 0xffc66a, haze: 0xe8f0fa, hazeOp: 0.26, motes: [0xffffff, 0xffffff, 0xffd27a, 0xff6a50, 0x66e07a], rise: -3.6, size: 1, sway: 2.4, twinkle: 3.4, mark: false },
   gojira: { light: 0x8cff8c, haze: 0x4a5a44, hazeOp: 0.3, motes: [0xaaffaa, 0x66ff66], rise: 3.5, size: 1.1, fires: 6, mark: true },
   ghidorah: { light: 0x9fe8ff, haze: 0x56606c, hazeOp: 0.2, motes: [0xd2f8ff, 0x5fe3ff], rise: 1.5, size: 0.8, twinkle: 12, arcs: 8, mark: true },
   mecha: { light: 0xff8844, haze: 0x3c3836, hazeOp: 0.32, motes: [0xffb060, 0xff5a3a], rise: 4.5, size: 1.0, fires: 10, mark: true },
@@ -2115,6 +2341,7 @@ const DECALS = {
   vesperax: { tex: 'vesp', tint: 0xc04cff, stain: 0x10071a, op: 0.72, hot: 1.7, ember: 0.28, cool: 4, core: 1, warp: 0.07, broken: 0.7 },
   thornwake: { tex: 'thorn', stain: 0x161006, op: 0.8, hot: 1.5, ember: 0.6, cool: 8 },
   ferrumaw: { tex: 'ferr', tint: 0xff8a2a, stain: 0x0d0b0c, op: 0.72, hot: 2.4, ember: 0.3, cool: 4 },
+  santa: { tex: 'rime', stain: 0xb8c8da, op: 0.4, hot: 0.8, ember: 0.3, cool: 6 },
   // (core: how much of the pattern's white-hot middle is taken out, warp / broken: how far it is pushed out of true and
   //  torn, which vesp's disc of light and brine's three neat hexagons of foam needed)
   // (the three originals borrow a pattern, in their own colour)
@@ -3051,6 +3278,15 @@ const STOMPS = {
       o.rotation.set(T * rs(i + 4, 2, 6) + i, T * 3 + i * 2, Math.sin(T * 5 + i)); o.scale.setScalar(rs(i + 5, 0.9, 1.7) * Math.min(1, T * 12) * (1 - sm((T - 1.7) / 0.5)));
     });
     flecks(fx, g, 26, WOOD.spore, R, 0.9, 0.8);
+  } },
+  santa: { light: 0xffc058, front: 'snow', land(fx, g, R, world, wet) {
+    // the street jumps under him: presents are bounced off it, sugar flies, and a ring of canes stands up where the snow front has gone by
+    const ph = anyTurn();
+    if (!wet) shards(fx, g, 'cane', 11, SUGAR, (i, T, o) => { const a = ph + (i + rs(i, -0.3, 0.3)) / 11 * TAU, r = R * rs(i + 1, 0.55, 0.92), h = rs(i + 2, 5, 8.5), t = T - frontTime(r, R); erupt(o, Math.sin(a) * r, Math.cos(a) * r, a, rs(i + 3, 0.08, 0.32) + (t > 0 ? Math.exp(-t * 5) * Math.sin(t * 19) * 0.16 : 0), h, h, T, frontTime(r, R), 0.12, 1.75, 0.45); });
+    shards(fx, g, 'gift', 9, PAPER, flung(R * 0.95, 1.7, 3.4)); shards(fx, g, 'giftG', 9, PAPER, flung(R * 0.95, 1.7, 3.4, 40)); shards(fx, g, 'crumb', 18, PAPER, flung(R * 1.1, 0.9, 1.9, 80)); shards(fx, g, 'curl', 9, PAPER, flung(R, 1.4, 2.6, 120));
+    const p = flecks(fx, g, 44, NOEL.gold, R, 1.1, 1.1); for (let i = 0; i < p.n; i++) p.tint(i, TINSEL[i % 6]);
+    // (snow shaken loose, low, in a ring that opens: it does not climb his legs)
+    cloud(fx, g, 26, FLURRY, (i, T, p) => { const a = i * 2.399 + ph, age = T - 0.02 - rs(i, 0, 0.08), u = age / 1.1; if (age < 0 || u > 1) return; const r = 5 + (R * rs(i + 1, 0.7, 1.05) - 5) * (1 - (1 - u) ** 2.4); p.x = Math.sin(a) * r; p.z = Math.cos(a) * r; p.w = 4 + 7 * u; p.h = p.w * 0.5; p.y = p.h * 0.34 + rs(i + 2, 0, 3.4) * Math.sin(u * PI); p.r = rs(i + 3, -0.3, 0.3); p.f = 6 + u * 48; p.o = Math.min(1, age * 14) * (1 - u) * 0.66; });
   } },
   ferrumaw: { light: 0xff5a7c, land(fx, g, R, world, wet) {
     if (!wet) splits(fx, g, 5, R, 0.7, IRON.pink, IRON.copper, world, { op: 0.9, hold: 0.2 });

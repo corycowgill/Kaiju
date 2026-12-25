@@ -12,6 +12,7 @@ const CONTACTS={
   vesperax:{stomp:[1.17,2.0],punch:[.63,1.83]},         // stomp = the Roundhouse_Kick apex
   ferrumaw:{stomp:[.67,1.47],punch:[1.03,2.23]},
   thornwake:{stomp:[.63,1.43],punch:[1.38,1.83]},       // hq mesh, Heavy_Hammer_Swing (1.83 s clip)
+  santa:{stomp:[.63,1.43],punch:[1.1,2.3]},
 };
 const TRELLIS_CONTACTS = { stomp: [.78, 1.5], punch: [1.15, 2.3] };
 

@@ -16,7 +16,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MONSTERS } from '../src/monsters.js';
 
 const W = 640, H = 360, SS = 2;
-const ACCENTS = { godzilla: '#3f8f52', mecha: '#8fb4d8' };   // (Tridon: its beam's electric cyan)
+const ACCENTS = { godzilla: '#3f8f52', mecha: '#8fb4d8', santa: '#6f9fdc' };   // (Tridon: its beam's electric cyan)
 // Framing: camera azimuth / elevation (deg), zoom, and how far the aim sits from the body centre toward the Head bone.
 // The TRELLIS six stand taller in the frame (heads, horns, lure and antennae in shot)
 const FRAME = { az: -55, el: 3, zoom: 1.55, aim: 0.45 };
@@ -26,6 +26,7 @@ const FRAMES = {
   thornwake: { az: -35, el: 4, zoom: 1.4, aim: 0.7 }, ferrumaw: { az: -40, el: 4, zoom: 1.4, aim: 0.65 },
   mecha: { az: -40, el: 5, zoom: 1.4, aim: 0.8 },   // the long tail drags the body centre back
   godzilla: { az: -25, el: 3, zoom: 1.3, aim: 0.8 },
+  santa: { az: -62, el: 0, zoom: 1.75, aim: 0.8 },
 };
 // Pose: the clip (name pattern) and time each portrait is taken at; default the alert clip at
 // 0.6 s. Gorrak's alert pose catches its jaw mid-snarl and twisted off-line: mid-walk instead.

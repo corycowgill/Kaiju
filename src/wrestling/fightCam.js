@@ -230,6 +230,7 @@ const FIN_STYLE = {
   godzilla: { heroAz: 0.95, heroFov: 64, apex: 'low', roll: 0.05 },
   ghidorah: { heroAz: 0.75, heroFov: 60, apex: 'high', roll: 0 },
   mecha:    { heroAz: 1.1, heroFov: 54, apex: 'side', roll: -0.03 },
+  santa:    { heroAz: 0.9, heroFov: 60, apex: 'high', roll: 0 },
 };
 const SHOT_IDLE = { win: 1, lose: 1, between: 1, ko: 1 };  // shots that keep moving while the simulation is stopped
 // Entrance beats that change the shot, per fighter. The director's beats come quicker than a shot can read

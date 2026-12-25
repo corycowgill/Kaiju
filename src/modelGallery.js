@@ -3,10 +3,10 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { cachedFetch, withParseSlot } from './assetCache.js';
-import { MONSTERS } from './monsters.js';
+import { MONSTERS, rosterKeys } from './monsters.js';
 
 const exhibits = [
-  ...Object.values(MONSTERS).map(({ name, model, galleryDescription, description }) =>
+  ...rosterKeys().map((k) => MONSTERS[k]).map(({ name, model, galleryDescription, description }) =>
     ['Kaiju', name, model, galleryDescription || description]),
   ['Military', 'Main Battle Tank', 'military/tank.glb', 'Its crew was told to aim for the knees. From down here, everything looks like a knee.'],
   ['Military', 'Juggernaut', 'military/juggernaut.glb', 'Two guns, one reactor, and armor thick enough to be stepped on slowly.'],

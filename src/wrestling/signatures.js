@@ -55,6 +55,10 @@ export const SIGNATURES = Object.freeze({
     sig('rootlock', 'ROOTLOCK SLAM', 2.1, 19, 28, { grip: .5, peak: 1.05, hit: 1.5 }, 'vault', 'godzilla', 'root'),
     sig('timber', 'TIMBER SUPLEX', 2.22, 21, 29, { grip: .5, peak: 1.0, hit: 1.5, up: 2.0 }, 'wheel', 'mecha', 'root'),
   ]),
+  santa: Object.freeze([
+    sig('chimney', 'CHIMNEY DROP', 2.1, 20, 28, { grip: .44, peak: 1.0, hit: 1.52 }, 'vault', 'godzilla', 'frost'),
+    sig('delivery', 'SPECIAL DELIVERY', 2.25, 21, 20, { scoop: .45, run: 1.45, drop: 1.73 }, 'bulldozer', 'godzilla', 'frost'),
+  ]),
   ferrumaw: Object.freeze([
     sig('coil', 'COIL SUPLEX', 1.92, 18, 25, { grip: .35, peak: .7, hit: 1.4 }, 'wheel', 'mecha', 'metal'),
     sig('clamp', 'IRON CLAMP', 2.05, 22, 29, { grip: .37, p1: .55, p2: .75, p3: .95, peak: 1.1, hit: 1.5 }, 'vault', 'mecha', 'metal'),
@@ -63,6 +67,8 @@ export const SIGNATURES = Object.freeze({
 /** Back damage a kaiju can carry (Mechra works it): each point takes fight out of its kick-outs (grapple.js pinStrength). */
 export const WORK_MAX = 3;
 
+// moves that carry the foe on the shoulder: it hangs limp ('carried'), and the stick turns the run
+const SACK = { bulldozer: 1, delivery: 1 };
 const HALF_PI = Math.PI / 2, PI = Math.PI, TAU = Math.PI * 2;
 const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 const clamp01 = (t) => (t < 0 ? 0 : t > 1 ? 1 : t);
@@ -128,9 +134,9 @@ export function createSignatures(ctx, W, K) {
     bus.emit(EV.GRAB_MOVE);
     anim(A, slot === 1 ? 'sig_a' : 'sig_b', def.dur, 0.1);
     _opt.fade = 0.2; _opt.duration = undefined; _opt.commit = undefined;
-    W.anims.play(V, def.id === 'bulldozer' ? 'carried' : 'sig_victim', _opt);
+    W.anims.play(V, SACK[def.id] ? 'carried' : 'sig_victim', _opt);
     if (def.id === 'horntoss') s.aim = hold.yaw; // (straight on through the foe; the stick steers it, horntoss())
-    if (def.id === 'bulldozer') {
+    if (SACK[def.id]) {
       // Turn toward the stick (it is "away": back the way it came), or keep going the way it faces
       const it = A.intent;
       if (Math.hypot(it.moveX, it.moveZ) > 0.3) s.aim = Math.atan2(it.moveX, it.moveZ);
@@ -210,7 +216,7 @@ export function createSignatures(ctx, W, K) {
       const walled = _pt.x !== s.x || _pt.z !== s.z;
       s.x = _pt.x; s.z = _pt.z;
       // The carried body leads: whatever is in front of it comes down on it
-      if (s.count < 3) {
+      if (s.count < 3 && ctx.sweepBuildings) {
         _sw.t = 2; _sw.b = null;
         ctx.sweepBuildings(x0 + fx * 6, z0 + fz * 6, s.x + fx * 10, s.z + fz * 10, V.collideRadius, _swVisit);
         if (_sw.b) {
@@ -824,7 +830,35 @@ export function createSignatures(ctx, W, K) {
     }
   }
 
-  const RUN = { chokeslam, bulldozer, rana, ddt, breaker, piledriver, chokebomb, backdrop, powerbomb, riptide, frostdrop, horntoss, scissors, prismdriver, rootlock, timber, coil, clamp };
+  // Santa, CHIMNEY DROP: pressed overhead, a hop with it, and stuffed straight down as if there were a chimney under it
+  function chimney(A, V, t) {
+    const T = s.def.T, gy = K.groundY(A), fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), vy = s.yaw + PI, H = K.carryH(A, V), out = s.d0 + 3;
+    if (t < T.grip) {
+      const u = smooth(t / T.grip);
+      K.stand(A, s.x, s.z, s.yaw, 0.16 * u);
+      vAt(V, lerp(s.d0, s.d0 - 3, u), V.hc + gy, vy, 0, 0);
+      return;
+    }
+    if (t < T.peak) {
+      const u = smooth((t - T.grip) / (T.peak - T.grip));
+      K.stand(A, s.x, s.z, s.yaw, 0.16 - 0.26 * u);
+      vAt(V, lerp(s.d0 - 3, 2, u), lerp(V.hc, H, u) + gy, lerp(vy, s.yaw + HALF_PI, u), 0, HALF_PI * u);
+      return;
+    }
+    if (s.beat < 1) { s.beat = 1; W.slowMo(0.55, 0.3); launchEv('slam', V.pos.x, V.pos.y, V.pos.z, fx, fz, H / (T.hit - T.peak)); }
+    // (up on the toes with it, a beat, then down with all his weight)
+    const u = clamp01((t - T.peak) / (T.hit - T.peak)), e = u * u * u, hop = 9 * Math.sin(PI * Math.min(1, u * 1.1));
+    A.root.position.set(s.x + fx * 3 * e, gy + hop, s.z + fz * 3 * e);
+    A.root.rotation.set(lerp(-0.1, 0.75, e), s.yaw, 0);
+    vAt(V, lerp(2, out, e), lerp(H + gy + hop, V.lieY, e), s.yaw + HALF_PI + HALF_PI * e, -HALF_PI * e, HALF_PI * (1 - e));
+    if (u >= 1) {
+      K.stand(A, s.x + fx * 3, s.z + fz * 3, s.yaw, 0.6);
+      vAt(V, out, V.lieY, vy, -HALF_PI, 0);
+      finish('slam', s.def.dmg, 0.92, 0.6);
+    }
+  }
+
+  const RUN = { chokeslam, bulldozer, rana, ddt, breaker, piledriver, chokebomb, backdrop, powerbomb, riptide, frostdrop, horntoss, scissors, prismdriver, rootlock, timber, coil, clamp, chimney, delivery: bulldozer };
 
   return {
     begin,

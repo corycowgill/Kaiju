@@ -774,6 +774,17 @@ function resetSpine(Q) { Q.s1p = Q.s2p = Q.s3p = 0; Q.s1y = Q.s2y = Q.s3y = 0; Q
 function resetTorso(Q) { Q.s1p = Q.s2p = Q.s3p = 0; Q.s1y = Q.s2y = Q.s3y = 0; Q.s1r = Q.s2r = Q.s3r = 0; }
 K.mechT = (Q, R) => { Q.hy += 0.8; Q.hyaw = 0; Q.hz = 0; resetTorso(Q); Q.fLz = 0; Q.fRz = 0; Q.fLx = 1.6; Q.fRx = 1.6; Q.hdp = 0; Q.hdy = 0; Q.nkp = 0; };
 
+TAUNT_A.santa = (t, P, R) => {   // Santa: hands on the belly, and three great laughs
+  blend(P, R, ramp(t, 0, 0.3) * (1 - ramp(t, 1.72, 2.0)), (Q) => {
+    Q.hy += 1.0; Q.hyaw = 0; Q.hz -= 0.6; torso(Q, -0.34, -0.1, 0); Q.nkp = -0.12; Q.hdp = -0.28; Q.fLz = 0.6; Q.fRz = -0.6; Q.fLx = 2; Q.fRx = 2;
+    hand(Q, 'L', -0.08, -0.55, 0.52); hand(Q, 'R', -0.08, -0.55, 0.52); elbow(Q, 'L', 1, -0.1, -0.3); elbow(Q, 'R', 1, -0.1, -0.3);
+  });
+  for (let i = 0; i < 3; i++) {
+    const a = 0.34 + i * 0.44, h = pulse(t, a, a + 0.1, a + 0.14, a + 0.36);
+    if (h <= 0) continue;
+    torso(P, 0.2 * h, 0, (i % 2 ? 0.05 : -0.05) * h); P.hy -= 1.0 * h; P.hdp -= 0.2 * h; P.aLz += 0.07 * h; P.aRz += 0.07 * h; P.aLy += 0.05 * h; P.aRy += 0.05 * h;
+  }
+};
 const TAUNT_B = {
   // Gorrak: hammers the ground with both fists, then waves the foe in
   godzilla(t, P, R) {
@@ -810,6 +821,19 @@ const TAUNT_B = {
   },
 };
 
+TAUNT_B.santa = (t, P, R) => {   // a big slow wave to everybody, then a finger down at the foe: naughty
+  blend(P, R, ramp(t, 0, 0.25) * (1 - ramp(t, 1.05, 1.2)), (Q) => {
+    Q.hy += 1.1; Q.hyaw = 0; torso(Q, -0.2, 0.15, 0.05); Q.hdp = -0.2; Q.hdy = 0.2; Q.fLx = 1.8; Q.fRx = 1.8; Q.fLz = 0.5; Q.fRz = -0.5;
+    hand(Q, 'R', 0.45, 0.85, 0.12); elbow(Q, 'R', 1, -0.2, 0); hand(Q, 'L', 0.12, -0.6, 0.4); elbow(Q, 'L', 1, 0, -0.5);
+  });
+  const w = pulse(t, 0.25, 0.32, 0.95, 1.05), s = sin((t - 0.25) * TAU / 0.36);
+  P.aRx += 0.26 * w * s; P.hRr += 0.4 * w * s; torso(P, 0, 0, -0.05 * w * s); P.hy += 0.3 * w * Math.abs(s);
+  blend(P, R, ramp(t, 1.05, 1.25) * (1 - ramp(t, 1.82, 2.0)), (Q) => {
+    Q.hy -= 0.8; Q.hz += 1.4; Q.hyaw = 0; torso(Q, 0.26, -0.3, 0); Q.hdp = 0.1; Q.fLz = 2.2; Q.fRz = -2.0;
+    hand(Q, 'R', 0.0, 0.05, 0.92); elbow(Q, 'R', 0.6, -0.8, 0); hand(Q, 'L', 0.35, -0.55, 0.05); elbow(Q, 'L', 1, 0, -0.7);
+  });
+  const c = pulse(t, 1.28, 1.34, 1.75, 1.82); P.aRx += 0.1 * c * sin((t - 1.28) * TAU / 0.18); P.hRr += 0.3 * c * sin((t - 1.28) * TAU / 0.18);
+};
 const WIN = {
   godzilla(ph, P, R) {
     const a = ph * TAU;
@@ -835,6 +859,12 @@ const WIN = {
   },
 };
 
+WIN.santa = (ph, P, R) => {      // both arms up to the crowd, waving, bouncing on his heels, laughing
+  const a = ph * TAU, b = Math.abs(sin(a * 1.5)) * (0.5 - 0.5 * cos(a));
+  P.hyaw = 0; P.hy += 0.6 + 0.8 * Math.abs(sin(a * 3)); torso(P, -0.24 + 0.08 * sin(a * 6), 0.25 * sin(a), 0.06 * sin(a * 3)); P.nkp = -0.12; P.hdp = -0.22 - 0.08 * b; P.hdy = 0.3 * sin(a);
+  hand(P, 'L', 0.45 + 0.2 * sin(a * 3), 0.8, 0.12); hand(P, 'R', 0.45 - 0.2 * sin(a * 3), 0.8, 0.12); elbow(P, 'L', 1, -0.2, 0); elbow(P, 'R', 1, -0.2, 0);
+  P.fLx = 1.8; P.fRx = 1.8; P.fLz = 0.5; P.fRz = -0.5;
+};
 const STRUT = {
   godzilla(P, R, ph) {       // knuckles low, shoulders rolling: it owns the street
     const a = ph * TAU;
@@ -854,6 +884,12 @@ const STRUT = {
     hand(P, 'L', 0.3, -0.85, 0.1 - 0.4 * cos(a)); hand(P, 'R', 0.3, -0.85, 0.1 + 0.4 * cos(a));
     wings(P, R, 0.3, 0);
   },
+};
+
+STRUT.santa = (P, R, ph) => {     // the sack over the right shoulder, the left hand up to the crowd, belly first
+  const a = ph * TAU;
+  P.hyaw = 0; P.s1y -= 0.12; P.hy += 0.4; torso(P, -0.14, -0.1 + 0.08 * cos(a), 0.07 * sin(a)); P.hdp = -0.1; P.hdy = 0.2;
+  hand(P, 'R', 0.1, 0.12, 0.3); elbow(P, 'R', 0.8, -0.9, 0.2); hand(P, 'L', 0.55, 0.55 + 0.05 * sin(a), 0.25 + 0.12 * sin(a * 2)); elbow(P, 'L', 1, -0.4, -0.1);
 };
 
 // The held pose at the top of the finisher lift (mixed over the plain overhead press)
@@ -881,6 +917,10 @@ function finRise(P, R, ph) {
 }
 // Standing over the wreck after the finisher lands
 const FIN_OVER = {
+  santa(Q, R) {      // hands back on the belly, looking down at it and laughing
+    Q.hy += 0.4; Q.hz += 0.6; Q.hyaw = 0; torso(Q, -0.1, -0.1, 0); Q.hdp = 0.15; Q.fLx = 2; Q.fRx = 2; Q.fLz = 1.2; Q.fRz = -1.2;
+    hand(Q, 'L', -0.08, -0.55, 0.52); hand(Q, 'R', -0.08, -0.55, 0.52); elbow(Q, 'L', 1, -0.1, -0.3); elbow(Q, 'R', 1, -0.1, -0.3);
+  },
   godzilla(Q, R) {   // crouched over it, arms cocked wide, bellowing down
     Q.hy -= 2.4; Q.hz += 1.5; Q.hyaw = 0; torso(Q, 0.3, -0.1, 0); Q.nkp = -0.1; Q.hdp = -0.1; Q.fLx = 2.8; Q.fRx = 2.8; Q.fLz = 2.0; Q.fRz = -1.5;
     hand(Q, 'L', 0.75, -0.45, 0.2); hand(Q, 'R', 0.75, -0.45, 0.2); elbow(Q, 'L', 1, 0.3, -0.5); elbow(Q, 'R', 1, 0.3, -0.5); wings(Q, R, 1.2, -0.2);

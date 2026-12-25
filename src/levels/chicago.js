@@ -22,6 +22,9 @@ import { bakeShoreField, makeWaterMaterial, waterUniforms, swellGrid, waterFX } 
 import { CHICAGO_HEROES, CHICAGO_HEROES_FAR } from './chicago_heroes.js';
 import { loadFest, festBuildingGLBs, festClearFence, festCutRoads, festInside, festNoTree, buildFest } from './chicago_fest.js';
 import { buildArena, arenaDisplaces, arenaNoTree } from './chicago_arena.js';
+import { setLookLayerKey } from '../look.js';
+import { canonMaterialMaps } from '../assetCache.js';
+import { WINTER_LOOK, makeSnowfall, snowBanks, christmasTree, bulbMaterial } from './chicagoWinter.js';
 
 const LAYOUT_URL = './assets/levels/chicago_layout.json';
 const SF_SITE_URL = './assets/levels/chicago_soldier_field_site.json';
@@ -1069,6 +1072,23 @@ function mats() {
   return _M;
 }
 
+let _paint = null;
+/** The streets' paint in winter: the asphalt's own material in the paint's colours (one shader between them), so the slush lies
+ *  over the lines and the asphalt alike. */
+function winterPaint(M) {
+  if (!_paint) {
+    const mk = (src) => { const m = chicagoGround(new THREE.MeshStandardMaterial({ polygonOffset: true, polygonOffsetFactor: -1 }), 'asphalt'); m.map = null; m.color.copy(src.color); m.name = 'winter paint'; m.userData.shared = true; canonMaterialMaps(m); return m; };
+    _paint = { yellow: mk(M.yellow), whiteLine: mk(M.whiteLine) };
+  }
+  return { ...M, ..._paint };
+}
+let _ice = null;
+/** The skating ribbon's ice (winter). */
+function iceMat() {
+  if (!_ice) { _ice = new THREE.MeshStandardMaterial({ name: 'rink ice', color: 0xb4d2e2, roughness: 0.16, metalness: 0.05 }); _ice.userData.shared = true; _ice.userData.snow = 0; }
+  return _ice;
+}
+
 // Plain coloured ground surface (play-garden safety surfacing), shared
 const _std2 = new Map();
 function std2(color) {
@@ -1561,6 +1581,14 @@ export function buildChicago(scene, world, opts, K) {
   const buildings = [];
   const grid = new K.BuildingGrid(60);
   const lite = !!opts.lite;
+  // Winter Chicago (game.js LEVELS chicago_winter): the same city without its summer festival, boats and leaves; snow lies on
+  // it (winterSnow.js) and falls, the water is ice. FEST: the festival's own things. CLOSED: the streets shut inside its
+  // fence, which a title match needs shut in winter as well: Columbus Drive and Balbo run through the ring
+  const winter = !!opts.winter, FEST = winter ? null : L.fest, CLOSED = winter && opts.mode !== 'wrestling' ? null : L.fest;
+  if (winter) {
+    setLookLayerKey('chicago_winter', WINTER_LOOK.key, WINTER_LOOK.az);
+    for (const k of ['beacon', 'warmLit', 'marquee', 'trainWin']) M[k].userData.snow = 0;
+  }
   // glb: the GLB kit pieces (track, boats, furniture); buildings are GLB on
   // every tier, procedural massing / boxes only as a load-failure fallback
   const glb = opts.glb !== undefined ? !!opts.glb : !lite;
@@ -1586,13 +1614,13 @@ export function buildChicago(scene, world, opts, K) {
   K.setBuildingTile(!glb || lite ? Infinity : 400, !glb || lite ? 0 : 50, !glb || lite ? 0 : Infinity); // desktop 400 since the street-wall split
   const B = L.bounds;
   const animators = [];
-  const makeParkTree=createChicagoTrees(K,lite,glb);
+  const makeParkTree=createChicagoTrees(K,lite,glb,winter);
   K.onTemplatesReady((sc,get)=>{
     for(const def of CHICAGO_GENERIC_GLBS)if(_genericOK(def))get(CHI_BASE+def.file)?.traverse(o=>{
       if(o.isMesh)for(const material of [].concat(o.material))chicagoFacade(material,def.file);
     });
   });
-  const surfaceWear=configureChicagoWear(L.fest,L.paths,lite);
+  const surfaceWear=configureChicagoWear(FEST,L.paths,lite);
   if(world)world.chicagoSurfaceWear=surfaceWear;
   animators.push({update(dt,time){tickChicagoMaterials(time);}});
   const STREET_TILE = K.TILE.STREET, SW_TILE = K.TILE.SIDEWALK;
@@ -1737,14 +1765,14 @@ export function buildChicago(scene, world, opts, K) {
     // shallow band and shore / breakwater foam in the shared water material.
     // Lake holes (breakwaters) are land here, so they get foam too.
     const field = bakeShoreField(L.water, waterRects, { x0: B.minX - 100, z0: B.minZ - 100, x1: B.maxX + 100, z1: B.maxZ + 100 });
-    const waterMat = makeWaterMaterial(field);
+    const waterMat = makeWaterMaterial(field, winter ? { ice: true } : undefined);
     for (const wm of waterMeshes) wm.material = waterMat;
     // Waves: the normal maps and foam scroll with time; on desktop HIGH a
     // camera-following grid adds a low swell on the open lake (one draw,
     // same program); phones keep flat geometry
     const WU = waterUniforms(waterMat);
     animators.push({ update(dt, time) { WU.uTime.value = time; } });
-    if (Q_HIGH && !isMobile && lakes.length) {
+    if (Q_HIGH && !isMobile && lakes.length && !winter) { // (ice does not swell)
       const grid = swellGrid(scene, waterMat);
       K.onCamera(scene, (cam) => grid.update(0, 0, cam));
     }
@@ -1848,15 +1876,15 @@ export function buildChicago(scene, world, opts, K) {
   const net = K.buildRoadNet(netRoads, REAL ? 0.3 : 1.5);
   // Festival on: traffic keeps off the roads inside its fence (the streets
   // themselves, sidewalks and lamps stay)
-  if (L.fest) festClearFence(L.fest, roads);
-  const carNet = L.fest ? K.buildRoadNet(festCutRoads(netRoads, L.fest), REAL ? 0.3 : 1.5) : net;
+  if (CLOSED) festClearFence(CLOSED, roads);
+  const carNet = CLOSED ? K.buildRoadNet(festCutRoads(netRoads, CLOSED), REAL ? 0.3 : 1.5) : net;
   {
     const asphalt = roadMat = new THREE.MeshStandardMaterial({roughness:1,metalness:0});
     chicagoGround(asphalt,'asphalt');
     // (streets.js: pavements, kerbs, carriageways and paint, the same for every city.) Festival on: the closed streets inside
     // its fence are paved promenade, no asphalt and no paint
-    streets = layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, majorW: REAL ? MAJOR_W : 11, freeways: 'dressed',
-      paved: L.fest ? (x, z) => festInside(L.fest, x, z) : null });
+    streets = layStreets({ K, scene, roads, addBatch, swMat, asphalt, M: winter ? winterPaint(M) : M, swTile: SW_TILE, sw: SIDEWALK_W, majorW: REAL ? MAJOR_W : 11, freeways: 'dressed',
+      paved: CLOSED ? (x, z) => festInside(CLOSED, x, z) : null });
   }
   levelBridges(carNet, L.bridges.filter((br) => br.carries !== 'rail'));
   K.setCarNet(carNet);
@@ -1874,10 +1902,11 @@ export function buildChicago(scene, world, opts, K) {
   // ...and off the Soldier Field site's paving and parking
   const noTree = L.sfSite ? [L.sfSite.northPlaza, ...L.sfSite.plazas, ...L.sfSite.parking.map((p) => p.polygon)].filter(Boolean) : [];
   // ...and off the festival's stages, tents and crowd lawns
-  const festPolys = L.fest ? festNoTree(L.fest) : [];
+  const festPolys = FEST ? festNoTree(FEST) : [];
   noTree.push(...festPolys);
   const ringPoly = opts.mode === 'wrestling' ? arenaNoTree() : null; // nothing planted or stood in the ring or at ringside
   if (ringPoly) noTree.push(ringPoly);
+  if (winter) noTree.push([[-54, -151], [-46, -151], [-46, -143], [-54, -143]]); // (the Christmas tree's own ground)
   // Maggie Daley Park: no trees on the skating ribbon or the play garden
   const MD = REAL && L.mill?.maggieDaley;
   if (MD) noTree.push(MD.skatingRibbon.surfacePolygon, ...MD.playGarden.map((g) => g.polygon));
@@ -2003,7 +2032,7 @@ export function buildChicago(scene, world, opts, K) {
               for (const sd of [-1, 1]) {
                 const tx = pts[0][0] + dx * t - dz * 2.4 * sd, tz = pts[0][1] + dz * t + dx * 2.4 * sd;
                 if (!pointInPoly(tx, tz, p.polygon) || isWater(tx, tz) || onRoad(tx, tz, 1) || onLandmark(tx, tz)) continue;
-                scene.add(makeParkTree(tx, tz, (0.95 + Math.random() * 0.15) * TREE));
+                scene.add(makeParkTree(tx, tz, (0.95 + Math.random() * 0.15) * TREE, winter && alleeTrees % 3 === 0));
                 alleeTrees++;
               }
             }
@@ -2063,7 +2092,7 @@ export function buildChicago(scene, world, opts, K) {
       scene.add(dome);
       // Ribbon surface 0.12u up, low kerb walls along both edges
       const hw = (R.width_m?.median || 6.6) * (L.scale || 0.2) / 2;
-      addBatch(ribbon(cl, -hw, hw, 0.12, 1 / SW_TILE, true), decal(swMat, 3));
+      addBatch(ribbon(cl, -hw, hw, 0.12, 1 / SW_TILE, true), winter ? decal(iceMat(), 3) : decal(swMat, 3)); // (an ice rink in winter, as in life)
       for (const sd of [-1, 1]) addBatch(ribbon(cl, sd * hw - 0.08, sd * hw + 0.08, 0.2, 1, true), M.curb);
     }
     const rubber = [std2(0x2f7fc1), std2(0xe07a2e), std2(0x3aa37a)];
@@ -2273,7 +2302,7 @@ export function buildChicago(scene, world, opts, K) {
       for(const side of [-1,1])hedges.push(new THREE.BoxGeometry(3.6,.43,.26).rotateY(-a).translate(cx-Math.sin(a)*side*.62,.3,cz+Math.cos(a)*side*.62));
       for(let f=0;f<7;f++) {
         const t=(f-3)*.44;
-        flowers.push(new THREE.SphereGeometry(.20,6,4).scale(1,.65,1).translate(cx+Math.cos(a)*t,.28,cz+Math.sin(a)*t));
+        if(!winter)flowers.push(new THREE.SphereGeometry(.20,6,4).scale(1,.65,1).translate(cx+Math.cos(a)*t,.28,cz+Math.sin(a)*t));
       }
       // Benches face the fountain, offset from the principal walking axes.
       const bx=Math.cos(a+.35)*R*1.52,bz=Math.sin(a+.35)*R*1.52,ry=Math.atan2(-bx,-bz); // (seat side, +Z, to the water)
@@ -2284,7 +2313,7 @@ export function buildChicago(scene, world, opts, K) {
       for(const side of [-1,1])benchFrames.push(new THREE.BoxGeometry(.065,.52,.53).translate(side*.65,.26,0).rotateY(ry).translate(bx,0,bz));
     }
     for(const [parts,color,name] of [[beds,0x50402d,'Fountain planting beds'],[hedges,0x335b35,'Fountain clipped hedges'],[flowers,0xdbb594,'Fountain summer flower borders'],[benchSlats,0x6c766a,'Fountain park bench slats'],[benchFrames,0x303b36,'Fountain park bench frames']]) {
-      if(!glb){for(const part of parts)part.dispose();continue;}
+      if(!glb||!parts.length){for(const part of parts)part.dispose();continue;}
       const geometry=mergeGeometries(parts);for(const part of parts)part.dispose();
       const mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color,roughness:1}));mesh.name=name;mesh.receiveShadow=true;g.add(mesh);
     }
@@ -2295,6 +2324,7 @@ export function buildChicago(scene, world, opts, K) {
     const rim = new THREE.Mesh(new THREE.TorusGeometry(R, 0.35, 4, 48).rotateX(Math.PI / 2), M.fountain);
     rim.position.y = 0.2;
     g.add(rim);
+    if (winter) { b.group.add(g); return; } // (turned off, its basin frozen)
     // Central jet plus a ring of arcing side jets, breathing up and down
     const jets = [];
     const jetGeom = new THREE.CylinderGeometry(0.06, 0.16, 1, 8, 1, true).translate(0, 0.5, 0);
@@ -2578,9 +2608,9 @@ export function buildChicago(scene, world, opts, K) {
   // so the stalls and stages standing there are left out, and the ring and
   // its ringside crowd go in after the festival (they share its crowdHit).
   const ring = opts.mode === 'wrestling';
-  const festF = L.fest && ring ? { ...L.fest, items: L.fest.items.filter((it) => !arenaDisplaces(it)) } : L.fest;
+  const festF = FEST && ring ? { ...FEST, items: FEST.items.filter((it) => !arenaDisplaces(it)) } : FEST;
   if (festF) buildFest(scene, festF, { K, buildings, grid, animators, world, lite, glb, addBatch, polygonGeom, M, isWater, bounds: B, S: L.scale || 0.2, ring });
-  if (ring) buildArena(scene, world, { lite, glb, animators, grid, inside: L.fest ? (x, z) => festInside(L.fest, x, z) : null });
+  if (ring) buildArena(scene, world, { lite, glb, animators, grid, inside: CLOSED ? (x, z) => festInside(CLOSED, x, z) : null });
 
   const bodiesIM = K.buildGlobalBodies(scene, buildings);
   const windowPulse = K.buildGlobalWindows(scene, CHI_WINDOWS);
@@ -2784,7 +2814,7 @@ export function buildChicago(scene, world, opts, K) {
         // Sidewalk trees on the other side, sparser
         if (!lite && Math.random() < 0.45) {
           const tx = net.nodes[e.a].x + e.dx * (t + lampEvery / 2) + e.dz * off, tz = net.nodes[e.a].z + e.dz * (t + lampEvery / 2) - e.dx * off;
-          if (t + lampEvery / 2 < e.len - 6 && !isWater(tx, tz) && !onFest(tx, tz) && !streets.on(tx, tz)) scene.add(makeParkTree(tx, tz, (0.62 + Math.random() * 0.28) * TREE));
+          if (t + lampEvery / 2 < e.len - 6 && !isWater(tx, tz) && !onFest(tx, tz) && !streets.on(tx, tz)) scene.add(makeParkTree(tx, tz, (0.62 + Math.random() * 0.28) * TREE, winter));
         }
       }
     }
@@ -2864,7 +2894,7 @@ export function buildChicago(scene, world, opts, K) {
       }
     }
     // Parked cars along the kerbs (parkedCars.js; the surface lots have theirs)
-    if (REAL && glb) parkCars({ K, scene, rng: Math.random, net, roads, inside: pointInPoly, lite, majorW: lampMinW, blocked: (x, z) => isWater(x, z) || onFest(x, z) || onLandmark(x, z) || (!!festF && festInside(festF, x, z)) });
+    if (REAL && glb) parkCars({ K, scene, rng: Math.random, net, roads, inside: pointInPoly, lite, majorW: lampMinW, blocked: (x, z) => isWater(x, z) || onFest(x, z) || onLandmark(x, z) || (!!(winter ? CLOSED : festF) && festInside(winter ? CLOSED : festF, x, z)) });
     // Bus shelters and hot-dog carts on arterial sidewalks
     const art = net.edges.filter((e) => e.laneOff * 4 >= (REAL ? MAJOR_W : 11) && e.len > (REAL ? 15 : 30));
     const shelterN = lite ? 8 : 18, cartN = lite ? 6 : 14;
@@ -2891,8 +2921,9 @@ export function buildChicago(scene, world, opts, K) {
   }
 
   // ---- boats: tour boats cruising the river, sailboats on the lake ----
+  // (winter: laid up, and the river is ice)
   const boatGLBs = glb ? ['tour_boat', 'water_taxi'].filter((k) => _kit(k)) : [];
-  if (boatGLBs.length) {
+  if (winter) { /* none */ } else if (boatGLBs.length) {
     // Tour boats and water taxis from the GLBs once parsed (procedural if not)
     K.onTemplatesReady((sc, get) => {
       const BOAT_UPM = 0.3; // a 25 m tour boat ~7.5u on the ~13u river
@@ -2920,9 +2951,9 @@ export function buildChicago(scene, world, opts, K) {
   const moorings = [];
   // Real harbours: Monroe's mooring field and DuSable's slips (instanced,
   // smashable); the random scatter below is the fallback without that data
-  const harbor = !!(sailGLB && L.mill?.harbors);
+  const harbor = !!(sailGLB && L.mill?.harbors) && !winter;
   if (harbor) buildHarbor(L.mill.harbors, { K, world, scene, lite, spawn: L.spawn, animators, splash: waterSplash, kit: { sail: sailGLB, extra: ['boat_cruiser_sail', 'boat_motor_yacht', 'boat_center_console'].filter((k) => _kit(k)).map((k) => [k, _kit(k), CHICAGO_KIT_GLBS[k].len, CHICAGO_KIT_GLBS[k].sinkM]) }, S: L.scale || 0.2 });
-  if (lakes.length && !harbor) {
+  if (lakes.length && !harbor && !winter) {
     for (let i = 0; i < (lite ? 5 : 12) * (sailGLB ? 2 : 1); i++) {
       for (let tries = 0; tries < 30; tries++) {
         const x = B.minX + Math.random() * (B.maxX - B.minX), z = B.minZ + Math.random() * (B.maxZ - B.minZ);
@@ -3101,7 +3132,7 @@ export function buildChicago(scene, world, opts, K) {
     const L = new THREE.Vector3(6, 140, 50).normalize();
     const TINTS = [0xc9c1b2, 0xb7b0a6, 0xd6d4ce, 0x8f6656, 0x7e93a6, 0x5f6c78, 0x75706c, 0xa9a297];
     const pos = [], uv = [], col = [], idx = [];
-    const c = new THREE.Color(), cTop = new THREE.Color();
+    const c = new THREE.Color(), cTop = new THREE.Color(), SNOWY = new THREE.Color(1.0, 1.06, 1.16);
     const n = new THREE.Vector3();
     // One axis-aligned-in-local box (no bottom face), rotated ry about y
     function addBox(x, y0, z, w, h, d, ry, tint, roof) {
@@ -3143,7 +3174,7 @@ export function buildChicago(scene, world, opts, K) {
       const farWet = (x, z) => x > B.maxX - 2 || (z < B.minZ && x > shoreN - 8 - (B.minZ - z) * 0.75) || (z > B.maxZ && x > shoreS - 8) || lakes.some((w) => pointInPoly(x, z, w.polygon));
       for (const [x, z, w, d, h, rot] of outskirtBlocks([], { B, reach: lite ? 90 : 210, A: [0, 1], C: [1, 0], BU: 24, BV: 48, ST: 4, wet: farWet, clear: (x, z) => onRoad(x, z, -0.6) })) {
         const tint = new THREE.Color(TINTS[(Math.random() * 8) | 0]);
-        addBox(x, 0, z, w, h, d, rot, tint, tint.clone().lerp(new THREE.Color(0x8c8a86), 0.6).multiplyScalar(0.95));
+        addBox(x, 0, z, w, h, d, rot, tint, winter ? SNOWY : tint.clone().lerp(new THREE.Color(0x8c8a86), 0.6).multiplyScalar(0.95));
       }
     }
     for (let i = 0; i < N; i++) {
@@ -3156,7 +3187,7 @@ export function buildChicago(scene, world, opts, K) {
       const north = Math.max(0, -Math.sin(a));
       const roll = Math.random();
       const tint = new THREE.Color(TINTS[(Math.random() * TINTS.length) | 0]);
-      const roof = tint.clone().lerp(new THREE.Color(0x8c8a86), 0.6).multiplyScalar(0.95);
+      const roof = winter ? SNOWY : tint.clone().lerp(new THREE.Color(0x8c8a86), 0.6).multiplyScalar(0.95);
       if (roll < 0.14 + 0.22 * north) {
         // Tower: 2-3 tiers stepping in, optional crown and mast
         const h = 38 + Math.random() * 47;
@@ -3232,17 +3263,17 @@ export function buildChicago(scene, world, opts, K) {
     const S = 256, px = S / T;
     const cv = document.createElement('canvas'); cv.width = cv.height = S;
     const g2 = cv.getContext('2d');
-    g2.fillStyle = '#5e5c58'; g2.fillRect(0, 0, S, S); // asphalt
+    g2.fillStyle = winter ? '#939aa6' : '#5e5c58'; g2.fillRect(0, 0, S, S); // asphalt
     for (const bz of [0, 24]) {
       const x0 = 2 * px, z0 = (bz + 2) * px, w = 44 * px, d = 20 * px;
-      g2.fillStyle = '#b4b0a8'; g2.fillRect(x0, z0, w, d); // sidewalk rim
-      g2.fillStyle = '#9a978f'; g2.fillRect(x0 + px, z0 + px, w - 2 * px, d - 2 * px); // block pad
+      g2.fillStyle = winter ? '#e6ebf3' : '#b4b0a8'; g2.fillRect(x0, z0, w, d); // sidewalk rim
+      g2.fillStyle = winter ? '#d2d9e4' : '#9a978f'; g2.fillRect(x0 + px, z0 + px, w - 2 * px, d - 2 * px); // block pad
       // Roofs: a row of lots along each long side, varied greys and browns
       for (const side of [0, 1]) {
         let x = x0 + 1.5 * px;
         while (x < x0 + w - 4 * px) {
           const lw = (4 + Math.random() * 7) * px, ld = (5 + Math.random() * 3) * px;
-          const k = 70 + Math.random() * 70, warm = Math.random() < 0.4 ? 18 : 0;
+          const k = winter ? 214 + Math.random() * 36 : 70 + Math.random() * 70, warm = winter ? -8 : Math.random() < 0.4 ? 18 : 0;
           g2.fillStyle = `rgb(${(k + warm) | 0},${(k + warm * 0.5) | 0},${k | 0})`;
           g2.fillRect(x, side ? z0 + d - 1.5 * px - ld : z0 + 1.5 * px, Math.min(lw, x0 + w - 1.5 * px - x), ld);
           x += lw + 0.6 * px;
@@ -3278,9 +3309,23 @@ export function buildChicago(scene, world, opts, K) {
   // ---- play-area barrier ----
   const barrier = playLimit(scene, B);
 
-  animators.push(K.makePigeonFlock(scene));
+  if (!winter) animators.push(K.makePigeonFlock(scene));
 
-  if (stripes[0].length) addBatch(_geom(...stripes), M.whiteLine, false);
+  if (stripes[0].length) addBatch(_geom(...stripes), (winter ? winterPaint(M) : M).whiteLine, false);
+  if (winter) {
+    makeSnowfall(scene, () => world?.time, lite ? (glb ? 2800 : 1200) : Q_HIGH ? 9000 : 5000);
+    // The ploughs' banks (phones: along the avenues only)
+    const bank = new THREE.MeshStandardMaterial({ name: 'snow bank', color: 0x8a94a6, roughness: 0.95, metalness: 0 });
+    const banked = lite ? roads.filter((r) => r.width >= MAJOR_W) : roads;
+    for (const g of snowBanks(banked, { on: streets.on, step: lite ? 2.2 : 0.8, skip: (x, z) => isWater(x, z) || onFest(x, z) || Math.abs(x) > B.maxX + 6 || Math.abs(z) > B.maxZ + 6 || (!!CLOSED && festInside(CLOSED, x, z)) })) {
+      const m = new THREE.Mesh(g, bank); m.receiveShadow = true; m.matrixAutoUpdate = false; m.name = 'snow banks'; scene.add(m);
+    }
+    // The city's Christmas tree, in Millennium Park on Michigan Avenue where it stands every year. A prop like any tree: it
+    // goes over under a foot (propFall.js: under ten units, taller than wide)
+    const T = christmasTree(), tree = new THREE.Group();
+    for (const [g, m] of [[T.body, T.material], [T.lights, bulbMaterial()]]) { const o = new THREE.Mesh(g, m); o.receiveShadow = true; tree.add(o); }
+    tree.position.set(-50, 0, -147); tree.name = 'Christmas tree'; tree.userData.instance = true; scene.add(tree);
+  }
   instance();
   K.mergeStaticMeshes(scene);
 

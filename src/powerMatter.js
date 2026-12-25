@@ -568,7 +568,216 @@ function slug() {
   }, true);
 }
 
+// ---- Santa: wrapped, striped, gilt (their colours are in the faces, LINEAR rgb: no tile, no colour per instance) ----
+const NOEL = { red: [0.55, 0.008, 0.012], pine: [0.014, 0.16, 0.036], fern: [0.02, 0.25, 0.055], snow: [0.86, 0.91, 1], gold: [0.81, 0.44, 0.05], bark: [0.1, 0.05, 0.022], needle: [0.006, 0.075, 0.022], halo: [0.95, 0.4, 0.05], pale: [1, 0.64, 0.2] };
+const _uv4 = [[0, 0], [0.2, 0], [0.2, 0.2], [0, 0.2]], _uv3 = _uv4.slice(0, 3);
+/** A box from a to b, its faces shaded as the light of a street falls; g: how much of them glows. */
+function crate(B, a, b, k = 1, g = 0) {
+  const [x0, y0, z0] = a, [x1, y1, z1] = b, q = (p, s) => B.quad(p, _uv4, s * k, g);
+  q([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], 0.95); q([[x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0]], 0.8);
+  q([[x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1]], 0.88); q([[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]], 0.7);
+  q([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]], 1.2); q([[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], 0.5);
+}
+/** A tube along path(t) whose sides are wound about it: side k is one long stripe, coloured paint(k). Closed at both ends. (off: a
+ *  direction it never runs in, or it has no width there) */
+function wound(B, path, r, segs, sides, turns, paint, g = 0, off = [1, 0, 0]) {
+  const T = new THREE.Vector3(), X = new THREE.Vector3(), Y = new THREE.Vector3(), side = new THREE.Vector3(...off), rows = [];
+  for (let s = 0; s <= segs; s++) {
+    const t = s / segs, p = path(t), q = path(Math.min(1, t + 0.01)), o = path(Math.max(0, t - 0.01));
+    T.set(q[0] - o[0], q[1] - o[1], q[2] - o[2]).normalize(); X.copy(side).addScaledVector(T, -side.dot(T)).normalize(); Y.crossVectors(T, X);
+    rows.push(Array.from({ length: sides + 1 }, (_, k) => { const a = k / sides * TAU + t * turns * TAU, c = Math.cos(a), d = Math.sin(a), n = [X.x * c + Y.x * d, X.y * c + Y.y * d, X.z * c + Y.z * d]; return { p: p.map((v, i) => v + n[i] * r), n }; }));
+  }
+  for (let k = 0; k < sides; k++) {
+    B.tint = paint(k);
+    for (let s = 0; s < segs; s++) { const q = [rows[s][k], rows[s][k + 1], rows[s + 1][k + 1], rows[s + 1][k]]; B.quad(q.map((v) => v.p), _uv4, 1, g, q.map((v) => v.n)); }
+    B.tri([path(0), rows[0][k + 1].p, rows[0][k].p], _uv3, 0.8); B.tri([path(1), rows[segs][k].p, rows[segs][k + 1].p], _uv3, 1.1);
+  }
+}
+/** A body turned about y: rows [radius, height, tint, glow]; smooth. flip: seen from inside. */
+function turned(B, rows, sides, flip = false) {
+  const N = rows.map((q, i) => { const a = rows[Math.max(0, i - 1)], b = rows[Math.min(rows.length - 1, i + 1)], x = b[1] - a[1], y = a[0] - b[0], l = Math.hypot(x, y) || 1; return [x / l, y / l]; });
+  const at = (i, k) => { const a = k / sides * TAU; return [Math.sin(a) * rows[i][0], rows[i][1], Math.cos(a) * rows[i][0]]; }, no = (i, k) => { const a = k / sides * TAU, w = flip ? -1 : 1; return [Math.sin(a) * N[i][0] * w, N[i][1] * w, Math.cos(a) * N[i][0] * w]; };
+  for (let i = 0; i + 1 < rows.length; i++) for (let k = 0; k < sides; k++) {
+    const c = [[i, k], [i, k + 1], [i + 1, k + 1], [i + 1, k]]; if (flip) c.reverse();
+    B.tint = rows[i][2]; const s = c.map(([j, m]) => 0.72 + 0.36 * no(j, m)[1]);
+    B.quad(c.map(([j, m]) => at(j, m)), _uv4, s, rows[i][3] || 0, c.map(([j, m]) => no(j, m)));
+  }
+}
+/** A strip of ribbon through pts, `half` wide to each side of them along z; both its sides are seen. */
+const strip = (B, pts, half, turn = 0) => { const c = Math.cos(turn), s = Math.sin(turn), at = ([x, y, z], w) => [x * c + (z + w) * s, y, (z + w) * c - x * s]; for (let i = 0; i + 1 < pts.length; i++) { const a = pts[i], b = pts[i + 1], p = [at(a, -half), at(b, -half), at(b, half), at(a, half)]; B.quad(p, _uv4, 1.25, 0.5); B.quad(p.slice().reverse(), _uv4, 0.8, 0.3); } };
+/** A present: about a unit across, its middle at y 0 (standing on the street: at 0.4 of its size). Its ribbon can glow; its paper is
+ *  printed (little stars of `dot`): plain, it was a cardboard box. */
+function gift(wrap, ribbon, dot) {
+  const B = builder(); B.lit = [1, 1, 1];
+  B.tint = wrap; crate(B, [-0.46, 0, -0.46], [0.46, 0.62, 0.46]); crate(B, [-0.5, 0.6, -0.5], [0.5, 0.78, 0.5], 1.12);
+  if (!isMobile) {
+    B.tint = dot; const spot = (f, u, v, r) => { const p = Array.from({ length: 8 }, (_, k) => { const a = k / 8 * TAU, q = k % 2 ? r * 0.36 : r; return f(u - Math.sin(a) * q, v + Math.cos(a) * q); }); for (let k = 0; k < 4; k++) B.quad([f(u, v), p[(k * 2 + 7) % 8], p[k * 2], p[k * 2 + 1]], _uv4, 1.05); };
+    const faces = [(u, v) => [u, v, 0.466], (u, v) => [-u, v, -0.466], (u, v) => [0.466, v, -u], (u, v) => [-0.466, v, u]];
+    for (const f of faces) for (const [u, v, r] of [[0.3, 0.47, 0.075], [0.19, 0.31, 0.05], [0.38, 0.27, 0.055], [0.27, 0.13, 0.07], [0.18, 0.52, 0.035], [0.4, 0.06, 0.04]]) for (const s of [-1, 1]) spot(f, u * s, v, r);
+    for (const [u, v] of [[0.32, 0.33], [0.19, 0.2], [0.42, 0.17]]) for (const s of [-1, 1]) for (const w of [-1, 1]) spot((x, z) => [x, 0.786, -z], u * s, v * w, 0.06);
+  }
+  B.tint = ribbon; const w = 0.11, e = 0.014;
+  crate(B, [-w, -e, -0.46 - e], [w, 0.6, 0.46 + e], 1, 0.35); crate(B, [-0.46 - e, -e, -w], [0.46 + e, 0.6, w], 1, 0.35);
+  crate(B, [-w, 0.59, -0.5 - e], [w, 0.78 + e, 0.5 + e], 1.1, 0.35); crate(B, [-0.5 - e, 0.59, -w], [0.5 + e, 0.78 + e, w], 1.1, 0.35);
+  // (the bow: four loops, a knot, two tails; each a folded strip with two sides. Four: with two it was edge-on from half the street)
+  for (let k = 0; k < 4; k++) strip(B, [[0, 0.8, 0], [0.17, 1.06, 0], [0.33, 1.13, 0], [0.42, 1.0, 0], [0.32, 0.86, 0], [0, 0.8, 0]], 0.15, 0.5 + k * TAU / 4);
+  for (const s of [-1, 1]) strip(B, [[0, 0.81, 0], [s * 0.22, 0.85, 0], [s * 0.44, 0.81, 0], [s * 0.56, 0.62, 0]], 0.05, 0.05);
+  crate(B, [-0.09, 0.77, -0.09], [0.09, 0.96, 0.09], 1.2, 0.5);
+  const r = B.done(); r.geo.translate(0, -0.4, 0); r.hot.translate(0, -0.4, 0); // (it turns about its middle)
+  return r;
+}
+/** A candy cane, a unit tall from the street and its foot below it, the crook toward +z. */
+function cane() {
+  const B = builder(), R = 0.17, H = 0.8, foot = -FOOT, bend = Math.PI * R * 1.12, len = H - foot + bend;
+  const path = (t) => { const d = t * len; if (d <= H - foot) return [0, foot + d, 0]; const a = (d - (H - foot)) / R; return [0, H + Math.sin(a) * R, R - Math.cos(a) * R]; };
+  wound(B, path, 0.068, isMobile ? 14 : 26, 12, 2.6, (k) => (k % 4 < 2 ? NOEL.red : NOEL.snow), 0.25);
+  return B.done();
+}
+/** A length of candy rope along z, 0 to 1, a unit in radius: two red strands and two white wound about each other, half a turn to a
+ *  length, so that the next follows on from it. Each strand is lit in its own colour. */
+function twist() {
+  const B = builder(), per = isMobile ? 2 : 4, segs = isMobile ? 5 : 9, Q = Math.PI / 4, e = 0.05;
+  const at = (a, z) => { const r = 0.78 + 0.22 * Math.sqrt(Math.abs(Math.cos(2 * a))), b = a + z * Math.PI; return [Math.cos(b) * r, Math.sin(b) * r, z]; };
+  const da = new THREE.Vector3(), dz = new THREE.Vector3(), A = new THREE.Vector3();
+  for (let k = 0; k < 4; k++) {
+    const lo = (k * 2 - 1) * Q, hi = lo + 2 * Q, col = (j) => lo + j / per * 2 * Q, soft = (j) => Math.sin(j / per * Math.PI);
+    const no = (a, z) => { da.fromArray(at(Math.min(hi, a + e), z)).sub(A.fromArray(at(Math.max(lo, a - e), z))); dz.fromArray(at(a, z + 0.02)).sub(A.fromArray(at(a, z - 0.02))); return da.cross(dz).normalize().toArray(); };
+    B.tint = k % 2 ? NOEL.snow : NOEL.red; B.lit = k % 2 ? [1, 0.9, 0.82] : [1, 0.05, 0.03];
+    for (let j = 0; j < per; j++) {
+      const a = col(j), b = col(j + 1), s0 = 0.42 + 0.7 * soft(j), s1 = 0.42 + 0.7 * soft(j + 1), g0 = 0.12 + 0.5 * soft(j), g1 = 0.12 + 0.5 * soft(j + 1);
+      for (let s = 0; s < segs; s++) { const z = s / segs, y = (s + 1) / segs, q = [[a, z], [b, z], [b, y], [a, y]]; B.quad(q.map(([u, v]) => at(u, v)), _uv4, [s0, s1, s1, s0], [g0, g1, g1, g0], q.map(([u, v]) => no(u, v))); }
+      B.tri([[0, 0, 1], at(a, 1), at(b, 1)], _uv3, 0.9, 0.4);
+    }
+  }
+  return B.done();
+}
+/** A peppermint: a round of red and white wedges turned about its middle, flat in x and y, a unit in radius, thick as a cushion. */
+function mint() {
+  const B = builder(), W = 12, per = isMobile ? 1 : 3, prof = [[0.001, 0.2], [0.4, 0.2], [0.72, 0.16], [0.92, 0.08], [1, 0]], A = new THREE.Vector3(), C = new THREE.Vector3();
+  const rows = [...prof, ...prof.slice(0, -1).reverse().map(([r, h]) => [r, -h])], at = (i, k) => { const [r, h] = rows[i], a = k / (W * per) * TAU + r * 1.15; return [Math.sin(a) * r, Math.cos(a) * r, h]; };
+  const no = (i, k) => { const p = at(i, k), [r, h] = rows[i]; return A.set(p[0], p[1], 0).multiplyScalar(r * r * r / Math.max(1e-3, r)).add(C.set(0, 0, i < 4 ? 0.75 : i > 4 ? -0.75 : h)).normalize().toArray(); };
+  for (let k = 0; k < W * per; k++) {
+    const red = Math.floor(k / per) % 2; B.tint = red ? NOEL.red : NOEL.snow; B.lit = red ? [1, 0.05, 0.03] : [1, 0.9, 0.82];
+    for (let i = 0; i + 1 < rows.length; i++) { const c = [[i, k], [i + 1, k], [i + 1, k + 1], [i, k + 1]]; B.quad(c.map(([j, m]) => at(j, m)).reverse(), _uv4, 1.05, 0.34, c.map(([j, m]) => no(j, m)).reverse()); }
+  }
+  return B.done();
+}
+/** A bit broken off a cane, a unit long. */
+function crumb() { const B = builder(); wound(B, (t) => [0.05 * Math.sin(t * 3), t - 0.5, 0], 0.2, 3, 8, 0.55, (k) => (k % 4 < 2 ? NOEL.red : NOEL.snow), 0.2); return B.done(); }
+/** A scrap of gift ribbon, sprung into a curl: gold, and a red one through it. */
+function curl() {
+  const B = builder();
+  for (const [c, ph, y0] of [[NOEL.gold, 0, -0.6], [NOEL.red, 2.4, -0.35]]) {
+    B.tint = c; B.lit = c === NOEL.gold ? NOEL.pale : [1, 0.1, 0.05];
+    const at = (j, w) => { const t = j / 9, a = ph + t * 8.5, r = 0.16 + 0.16 * t; return [Math.cos(a) * r, y0 + t * 0.95 + w, Math.sin(a) * r]; };
+    for (let j = 0; j < 9; j++) { const p = [at(j, -0.09), at(j, 0.09), at(j + 1, 0.09), at(j + 1, -0.09)]; B.quad(p, _uv4, 1.2, 0.4); B.quad(p.slice().reverse(), _uv4, 0.7, 0.2); }
+  }
+  return B.done();
+}
+/** A glass ball on its gilt cap, a unit in radius. */
+function bauble(c, band) {
+  const B = builder(), n = isMobile ? 6 : 10, rows = Array.from({ length: n + 1 }, (_, i) => { const a = Math.PI * (1 - i / n), mid = Math.abs(i + 0.5 - n / 2) < 1; return [Math.max(0.001, Math.sin(a)), Math.cos(a), mid ? band : c, mid ? 0.7 : 0.15]; });
+  turned(B, rows, isMobile ? 9 : 14);
+  turned(B, [[0.24, 0.94, NOEL.gold, 0.3], [0.24, 1.14, NOEL.gold, 0.3], [0.001, 1.16, NOEL.gold, 0.3]], 8);
+  return B.done();
+}
+/** A sleigh bell's big brother: gilt, its mouth at y 0, a unit tall, a clapper in it, a red bow on it. */
+function bell() {
+  const B = builder(), G = NOEL.gold, out = [[0.62, 0], [0.6, 0.07], [0.46, 0.2], [0.38, 0.45], [0.34, 0.7], [0.22, 0.86], [0.001, 0.92]], m = isMobile ? 9 : 14;
+  B.lit = NOEL.pale;
+  turned(B, out.map(([r, y], i) => [r, y, i === 1 ? [1, 0.7, 0.2] : G, i < 2 ? 0.7 : 0.2]), m); turned(B, out.map(([r, y]) => [Math.max(0.001, r - 0.04), y + (y ? -0.03 : 0), G.map((v) => v * 0.3), 0]), m, true);
+  turned(B, [[0.001, -0.13, G], [0.12, -0.08, G], [0.12, 0.05, G], [0.001, 0.11, G]], 7); turned(B, [[0.07, 0.89, G], [0.1, 0.96, G], [0.001, 1.04, G]], 7);
+  B.tint = NOEL.red; B.lit = [1, 0.06, 0.04]; for (const s of [-1, 1]) { strip(B, [[0, 0.93, 0], [s * 0.2, 1.12, 0], [s * 0.38, 1.1, 0], [s * 0.36, 0.92, 0], [0, 0.93, 0]], 0.17); strip(B, [[0, 0.93, 0], [s * 0.2, 0.84, 0], [s * 0.42, 0.66, 0]], 0.09, 0.5); }
+  return B.done();
+}
+/** A star with five points, flat in x and y, a unit in radius, thick in its middle, every facet its own light. */
+function noelStar() {
+  const B = builder(), P = Array.from({ length: 10 }, (_, k) => { const a = k / 10 * TAU, r = k % 2 ? 0.42 : 1; return [Math.sin(a) * r, Math.cos(a) * r, 0]; });
+  B.tint = NOEL.gold; B.lit = [1, 0.86, 0.5];
+  for (const h of [1, -1]) for (let k = 0; k < 10; k++) { const a = P[k], b = P[(k + 1) % 10], c = [0, 0, h * 0.26]; B.tri(h > 0 ? [c, b, a] : [c, a, b], _uv3, k % 2 ? 1.3 : 0.75, k % 2 ? [0.9, 0.5, 0.5] : [0.5, 0.2, 0.2]); }
+  return B.done();
+}
+/** A fir out of the street, a unit tall: five tiers of dark boughs that hang at their tips, snow lying thick on the shoulders of each and
+ *  running down over it in round tongues, lamps strung along their hems, a star on top. (It had a zigzag hem of white paper.) */
+function fir() {
+  const B = builder(), n = isMobile ? 6 : 8, soft = isMobile ? [1, 0.3] : [0.25, 1, 1, 0.25], per = soft.length, M = n * per, white = [0.94, 0.93, 0.92];
+  const tiers = [[0.1, 0.44, 0.4], [0.27, 0.365, 0.56], [0.43, 0.29, 0.71], [0.585, 0.215, 0.85], [0.725, 0.14, 0.985]];
+  B.tint = NOEL.bark; turned(B, [[0.075, -FOOT, NOEL.bark], [0.06, 0.24, NOEL.bark]], 6);
+  const bulb = ([x, y, z], s) => { const q = [[x, y + s, z], [x + s, y, z], [x, y, z + s], [x - s, y, z], [x, y, z - s], [x, y - s, z]]; for (const f of [[0, 2, 1], [0, 3, 2], [0, 4, 3], [0, 1, 4], [5, 1, 2], [5, 2, 3], [5, 3, 4], [5, 4, 1]]) B.tri(f.map((i) => q[i]), _uv3, 1.1, 0.85); };
+  tiers.forEach(([y0, R, y1], j) => {
+    // (f: 1 along the middle of a bough, falling off between two; r: what sets this bough apart from the next)
+    const turn = j * 0.5, ang = (k) => turn + (k + 0.5) / M * TAU, f = (k) => soft[k % per], r = (k, a, b, s) => rs(j * 40 + s * 13 + (Math.floor(k / per) % n), a, b), at = (k, q, y) => [Math.sin(ang(k)) * q, y, Math.cos(ang(k)) * q];
+    const hemR = (k) => R * (0.8 + 0.18 * f(k) + f(k) * r(k, -0.04, 0.1, 1)), hemY = (k) => y0 + 0.012 - f(k) * r(k, 0.025, 0.045, 2), lay = (k) => R * (0.46 + f(k) * r(k, 0.22, 0.4, 3)); // (lay: how far down it the snow comes)
+    const slope = (q) => y0 + (y1 - y0) * Math.pow(1 - q / R, 1.25), no = (k, up) => { const a = ang(k), l = Math.hypot(1, up); return [Math.sin(a) / l, up / l, Math.cos(a) / l]; }, h = 0.016 + 0.02 * R;
+    for (let k = 0; k < M; k++) {
+      const e = k + 1, a = lay(k), b = lay(e), dark = (q) => 0.55 + 0.6 * f(q), s = (q) => 0.84 + 0.16 * f(q);
+      B.tint = NOEL.pine; // (the boughs, from under the snow out to the hem, and the dark beneath)
+      B.quad([at(k, hemR(k), hemY(k)), at(e, hemR(e), hemY(e)), at(e, b * 0.85, slope(b * 0.85)), at(k, a * 0.85, slope(a * 0.85))], _uv4, [dark(k) * 1.25, dark(e) * 1.25, dark(e) * 0.6, dark(k) * 0.6], 0, [no(k, 0.5), no(e, 0.5), no(e, 0.8), no(k, 0.8)]);
+      B.tint = NOEL.needle; B.tri([at(e, hemR(e), hemY(e)), at(k, hemR(k), hemY(k)), [0, y0 + 0.1, 0]], _uv3, [0.7, 0.7, 0.2]);
+      B.tint = white;
+      B.quad([at(k, a, slope(a) - 0.004), at(e, b, slope(b) - 0.004), at(e, b * 0.9, slope(b * 0.9) + h), at(k, a * 0.9, slope(a * 0.9) + h)], _uv4, [s(k) * 0.78, s(e) * 0.78, s(e), s(k)], 0, [no(k, 0.5), no(e, 0.5), no(e, 1.3), no(k, 1.3)]);
+      B.quad([at(k, a * 0.9, slope(a * 0.9) + h), at(e, b * 0.9, slope(b * 0.9) + h), at(e, 0.012, y1 + 0.01), at(k, 0.012, y1 + 0.01)], _uv4, [s(k), s(e), j < 4 ? 0.62 : 1, j < 4 ? 0.62 : 1], 0, [no(k, 1.3), no(e, 1.3), no(e, 1), no(k, 1)]);
+      if (k % per === (per >> 1) - 1 + (per < 3 ? 0 : 1) && (Math.floor(k / per) + j) % 2 === 0) { const c = [[1, 0.5, 0.1], [0.8, 0.02, 0.012], [1, 0.5, 0.1], [0.05, 0.5, 0.06]][(Math.floor(k / per / 2) + j) % 4]; B.tint = c; B.lit = c; bulb(at(k, hemR(k) * 0.97, hemY(k) + 0.012), 0.0155); }
+    }
+  });
+  // (two stars, one through the other: a single one was a kite from half of the street)
+  B.tint = NOEL.gold; B.lit = [1, 0.62, 0.16]; for (const w of [0, 1]) for (const h of [1, -1]) for (let k = 0; k < 10; k++) { const v = (x, y, z) => (w ? [z, y, -x] : [x, y, z]), at = (i) => { const a = i / 10 * TAU, r = i % 2 ? 0.04 : 0.095; return v(Math.sin(a) * r, 1.03 + Math.cos(a) * r, 0); }; const c = v(0, 1.03, h * 0.03), a = at(k), b = at(k + 1); B.tri(h > 0 ? [c, b, a] : [c, a, b], _uv3, k % 2 ? 1.3 : 0.9, 0.9); }
+  return B.done();
+}
+/** Light that has a form: near white where it is turned up, down to a deep ember below. (Alike all over it was a cut-out of yellow card) */
+function gild({ geo, hot }) {
+  const N = geo.attributes.normal, k = (i) => { const u = cl(N.getY(i) * 0.62 + 0.45); return u * u * (3 - 2 * u); };
+  for (const [c, lo, hi, w] of [[geo.attributes.color, 0.24, 0.46, 0], [hot.attributes.color, 0.3, 0.72, 0.01]]) for (let i = 0; i < c.count; i++) { const u = k(i), v = (lo + (hi - lo) * u) * rs(Math.floor(i / 6) + 3, 0.86, 1.14); c.setXYZ(i, c.getX(i) * v, c.getY(i) * v * (0.5 + 0.55 * u) + w * u, c.getZ(i) * v + w * u * u); }
+  return { geo, hot };
+}
+/** A reindeer of gold light but for its legs (hoof), looking along +z, its back a unit and a bit off the ground. */
+function deer() {
+  const B = builder(), sides = isMobile ? 6 : 9, add = (p, q, r, segs = 5, bow = [0, 0, 0], g = 0.45) => limb(B, (t) => p.map((v, i) => v + (q[i] - v) * t + bow[i] * Math.sin(Math.PI * t)), r, segs, sides, () => 1, () => g, 1, 0);
+  B.tint = NOEL.halo; B.lit = NOEL.halo;
+  add([0, 1.02, -0.66], [0, 1.06, 0.62], (t) => 0.001 + 0.31 * Math.pow(Math.sin(Math.PI * t), 0.42) * (1 - 0.16 * Math.exp(-Math.pow((t - 0.4) * 5, 2))), 10);
+  add([0, 1.05, 0.3], [0, 1.82, 0.78], (t) => 0.25 - 0.13 * t, 6, [0, -0.04, 0.05]);
+  add([0, 1.8, 0.58], [0, 1.6, 1.2], (t) => 0.001 + 0.15 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 0.8 + 0.12)), 0.6), 7);
+  B.tint = B.lit = NOEL.pale;
+  add([0, 1.12, -0.58], [0, 1.36, -0.82], (t) => 0.02 + 0.09 * Math.sin(Math.PI * t), 4);
+  for (const s of [-1, 1]) {
+    add([s * 0.08, 1.82, 0.66], [s * 0.32, 1.92, 0.56], (t) => 0.02 + 0.055 * Math.sin(Math.PI * t), 3);
+    // (the antlers: a beam that sweeps back and out and comes forward again, three tines up off it)
+    const beam = (t) => [s * (0.07 + 0.5 * Math.sin(t * 1.9) * 0.95), 1.86 + 0.68 * t, 0.68 - 0.56 * Math.sin(t * 2.6) + 0.34 * t * t];
+    limb(B, beam, (t) => 0.062 - 0.024 * t, 7, 5, () => 1, () => 0.6, 1, 0);
+    for (const [t, d] of [[0.14, [0, 0.2, 0.34]], [0.45, [s * 0.1, 0.4, 0.02]], [0.72, [s * 0.16, 0.32, -0.12]]]) { const p = beam(t); add(p, p.map((v, i) => v + d[i]), (u) => 0.052 - 0.02 * u, 3, [0, 0, 0], 0.6); }
+  }
+  B.tint = NOEL.red; B.lit = [1, 0.08, 0.04]; // (the harness)
+  for (const [z, y, r] of [[0.24, 1.05, 0.3], [-0.2, 1.04, 0.27]]) wound(B, (t) => [Math.sin(t * TAU) * r, y + Math.cos(t * TAU) * r, z], 0.036, isMobile ? 8 : 12, 4, 0, () => NOEL.red, 0.5, [0, 0, 1]);
+  return gild(B.done());
+}
+/** A pair of its legs, from the hips at the origin down to their hooves; they turn about x. */
+function hoof() {
+  const B = builder(), sides = isMobile ? 5 : 7; B.tint = B.lit = NOEL.halo;
+  for (const s of [-1, 1]) { const f = s * 0.07; limb(B, (t) => [s * 0.13, -1.0 * t + 0.06, f * t + 0.13 * Math.sin(Math.PI * t) - 0.1 * t * t], (t) => 0.105 * (1 - t) + 0.042, 7, sides, () => 1, () => 0.45, 1, 0); }
+  B.tint = B.lit = NOEL.pale; for (const s of [-1, 1]) crate(B, [s * 0.13 - 0.05, -1.0, s * 0.07 - 0.17], [s * 0.13 + 0.05, -0.88, s * 0.07 - 0.02], 1, 0.6);
+  return gild(B.done());
+}
+/** The sleigh they draw, all gilt light: its two runners curled up in front, rails on their posts, the swept dash board. Looks along +z,
+ *  its middle at the origin, about two and a half units long, its runners on y 0. */
+function sleigh() {
+  const B = builder(), m = isMobile ? 5 : 7, rod = (path, r, segs, g = 0.5, off = [1, 0, 0]) => wound(B, path, r, segs, m, 0, () => B.tint, g, off), line = (p, q) => (t) => p.map((v, i) => v + (q[i] - v) * t);
+  B.tint = B.lit = NOEL.halo;
+  for (const s of [-1, 1]) {
+    const x = s * 0.74, curl = (t) => { const d = t * 4.35; if (d < 2.45) return [x, 0.05, -1.25 + d]; const a = (d - 2.45) / 0.46 * 1.05, r = 0.46 - 0.07 * a * 0.5; return [x, 0.05 + 0.46 - Math.cos(a) * r, 1.2 + Math.sin(a) * r]; };
+    rod(curl, 0.055, isMobile ? 16 : 28, 0.7);
+    rod((t) => { const u = -1.2 + t * 2.5; return [x * (0.94 + 0.05 * t), 0.5 + 0.32 * Math.pow(Math.max(0, -u - 0.2), 1.6) + 0.25 * Math.pow(Math.max(0, u - 0.4), 2), u]; }, 0.045, 10);
+    for (const z of [-0.95, -0.2, 0.55]) rod(line([x, 0.06, z], [x * 0.95, 0.52 + (z < -0.5 ? 0.18 : 0), z]), 0.034, 2, 0.4);
+  }
+  for (const z of [-0.95, 0.55]) rod(line([-0.72, 0.3, z], [0.72, 0.3, z]), 0.032, 3, 0.4, [0, 0, 1]);
+  // (the board: red, bent up and over, with a gilt edge)
+  const board = (t) => { const a = -0.25 + t * 1.9; return [0.55 + Math.sin(a) * 0.72, 0.36 + (1 - Math.cos(a)) * 0.6 + 0.2 * t]; }, R = isMobile ? 5 : 8;
+  for (let j = 0; j < R; j++) { const [z0, y0] = board(j / R), [z1, y1] = board((j + 1) / R), p = [[-0.68, y0, z0], [0.68, y0, z0], [0.68, y1, z1], [-0.68, y1, z1]]; B.tint = NOEL.red; B.lit = [1, 0.12, 0.05]; B.quad(p, _uv4, 1, 0.25); B.quad(p.slice().reverse(), _uv4, 1.2, 0.3); }
+  B.tint = B.lit = NOEL.pale; const [ez, ey] = board(1); rod(line([-0.72, ey, ez], [0.72, ey, ez]), 0.055, 3, 0.8, [0, 0, 1]);
+  return B.done();
+}
+
 const MAKE = {
+  gift: () => gift(NOEL.red, NOEL.gold, NOEL.pale), giftG: () => gift(NOEL.fern, NOEL.snow, NOEL.gold), bauble: () => bauble(NOEL.red, NOEL.gold), cane, twist, mint, crumb, curl, bell, noelStar, fir, deer, hoof, sleigh,
   rock: () => ({ geo: shadeRock(rubbleGeometry(1.05, 7, isMobile ? 0 : 1)) }),
   spike: columns,
   crystal: () => crystals(1, 1, 0.34),

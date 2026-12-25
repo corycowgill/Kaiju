@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.30.31', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.31.0', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -14,11 +14,14 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { Pass, FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
-import { MONSTERS, buildKaiju, renderMonsterPreviews } from './monsters.js';
+import { MONSTERS, buildKaiju, renderMonsterPreviews, rosterKeys, isHidden } from './monsters.js';
+import { unlockFighter, wordWatch } from './secretFighters.js';
 import { loadKaijuModel } from './kaijuLoader.js';
 import { KaijuDuelRival, duelHealth, findDuelSpawns } from './kaijuDuel.js';
 import { KaijuWrestling } from './kaijuWrestling.js';
-import { stInnerView, Building, buildCity, spawnCars, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, releaseLevels, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, forEachPieceNear, rubbleTouched, markRubbleDirty } from './city.js';
+import { stInnerView, Building, buildCity, spawnCars, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, releaseLevels, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, forEachPieceNear, rubbleTouched, markRubbleDirty, forgetPieceKeys, forEachCarMaterial } from './city.js';
+import { setSnow, dressSnow, snowMaterial } from './levels/winterSnow.js';
+import { WINTER_LOOK } from './levels/chicagoWinter.js';
 import { createKaijuCam } from './kaijuCam/kaijuCam.js';
 import { createFpArms } from './firstPerson.js';
 import { Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought, BOSS_GLOW_COLOR, loadEnemyTemplates, cullMilitary, wakeUnit } from './enemies.js';
@@ -154,7 +157,13 @@ const LEVELS = {
   seattle: { name: 'SEATTLE', short: 'SEATTLE', jp: 'シアトル', tag: 'LATE AFTERNOON · ELLIOTT BAY', h2: 'SEATTLE DESTRUCTION', h2jp: 'シアトル破壊', arena: true, data: true, title: 'SEATTLE HEAVYWEIGHT TITLE' },
   sf: { name: 'SAN FRANCISCO', short: 'SF', jp: 'サンフランシスコ', tag: 'MORNING · SAN FRANCISCO BAY', h2: 'SAN FRANCISCO DESTRUCTION', h2jp: 'サンフランシスコ破壊', arena: true, data: true, title: 'SAN FRANCISCO HEAVYWEIGHT TITLE' },
   dc: { name: 'WASHINGTON DC', short: 'DC', jp: 'ワシントン', tag: 'LATE MORNING · THE NATIONAL MALL', h2: 'WASHINGTON DC DESTRUCTION', h2jp: 'ワシントン破壊', arena: true, data: true, title: 'NATIONAL MALL HEAVYWEIGHT TITLE' },
+  // A stage of its own on the menu over a city that is there already (base): everything but the menu, the light and the snow
+  // knows it as 'chicago' (world.level; world.stage is this key). On show with Santa: in the season, or once he is found
+  chicago_winter: { base: 'chicago', winter: true, name: 'WINTER CHICAGO', short: 'WINTER', jp: '冬のシカゴ', tag: 'SNOWY DUSK · THE LOOP', h2: 'WINTER CHICAGO DESTRUCTION', h2jp: '冬のシカゴ破壊', arena: true, data: true, title: 'CHICAGO HEAVYWEIGHT TITLE' },
 };
+/** The city under a stage: its models, layout, traffic, place names, records. */
+const _base = (lv) => LEVELS[lv]?.base || lv;
+const _stageOpen = (lv) => !LEVELS[lv].winter || !isHidden('santa');
 // data: built from a map layout (src/levels/<level>.js): GLB buildings on
 // every tier, the look layer, open water, explicit bounds and spawns
 const _dataLevel = (lv) => !!(LEVELS[lv] && LEVELS[lv].data);
@@ -181,7 +190,7 @@ let selectedLevel = _detectLevel();
 function _setLevel(level) {
   if (!LEVELS[level]) return;
   selectedLevel = level;
-  try { playerStorage.setItem(LEVEL_KEY, level); } catch (e) { /* not persisted */ }
+  try { playerStorage.setItem(LEVEL_KEY, _base(level)); } catch (e) { /* not persisted */ }
   _syncDeployment();
 }
 
@@ -1452,7 +1461,7 @@ const world = {
 
 // Level layout data (Chicago's map JSON); a failed fetch falls back to Tokyo
 try {
-  await loadLevelData(selectedLevel);
+  await loadLevelData(_base(selectedLevel));
 } catch (e) {
   reportLoadError('PreLoad', 'level ' + selectedLevel, e);
   selectedLevel = 'tokyo';
@@ -1466,7 +1475,7 @@ if (GLB_CONTENT) {
   try {
     window.__dbg && window.__dbg('DBG · loading tree + pedestrian templates…');
     await initAssetCache();
-    await Promise.all([loadTreeTemplates(undefined, selectedLevel), loadPedestrianTemplates(), loadCarTemplates(undefined, selectedLevel)]);
+    await Promise.all([loadTreeTemplates(undefined, _base(selectedLevel)), loadPedestrianTemplates(), loadCarTemplates(undefined, _base(selectedLevel))]);
     window.__dbg && window.__dbg('DBG · tree + pedestrian templates loaded', '#9f9');
   } catch (e) {
     reportLoadError('PreLoad', 'tree/pedestrian/car templates', e); // procedural fallbacks
@@ -1478,7 +1487,7 @@ if (GLB_CONTENT) {
   if (_dataLevel(selectedLevel)) {
     try {
       await initAssetCache();
-      await loadCarTemplates(undefined, selectedLevel);
+      await loadCarTemplates(undefined, _base(selectedLevel));
     } catch (e) {
       reportLoadError('PreLoad', 'car templates', e); // procedural fallback
     }
@@ -1553,7 +1562,12 @@ const _TOKYO_MAP_LOOK = {
   ..._CHICAGO_LOOK, ...TOKYO_LOOK.statics,
   bloom: bloomPass && { threshold: TOKYO_LOOK.statics.bloomThreshold, strength: bloomPass.strength * TOKYO_LOOK.statics.bloomK },
 };
-const _LAYER_LOOKS = { tokyo: _TOKYO_MAP_LOOK, chicago: _CHICAGO_LOOK, dc: _DC_LOOK, nyc: _NYC_LOOK, seattle: _SEATTLE_LOOK, sf: _SF_LOOK };
+// Winter Chicago: a snowy dusk held all match (src/levels/chicagoWinter.js)
+const _WINTER_LOOK = {
+  ..._CHICAGO_LOOK, ...WINTER_LOOK.statics,
+  bloom: bloomPass && { threshold: WINTER_LOOK.statics.bloomThreshold, strength: bloomPass.strength * WINTER_LOOK.statics.bloomK },
+};
+const _LAYER_LOOKS = { tokyo: _TOKYO_MAP_LOOK, chicago: _CHICAGO_LOOK, chicago_winter: _WINTER_LOOK, dc: _DC_LOOK, nyc: _NYC_LOOK, seattle: _SEATTLE_LOOK, sf: _SF_LOOK };
 // Sun position relative to the kaiju (shadow camera follows it). Tokyo's
 // low west rake; levels may override (see sunOffset in the looks above)
 const _TOKYO_SUN = [-100, 100, 45];
@@ -1574,7 +1588,7 @@ function applyLevelLook(level) {
   resetLookClock();
   setLookLevel(level);
   // (DC, NYC, Seattle, San Francisco: centred on the map, a long fade from its corners out over the surround)
-  buildLookMap(world, level === 'chicago' ? { x: world.center.x - 200, z: world.center.z, r0: 520, r1: 775 }
+  buildLookMap(world, _base(level) === 'chicago' ? { x: world.center.x - 200, z: world.center.z, r0: 520, r1: 775 }
     : level === 'dc' || level === 'nyc' || level === 'seattle' || level === 'sf' || level === 'tokyo' ? { x: world.center.x, z: world.center.z, r0: _dcEdge(world.bounds, 0), r1: _dcEdge(world.bounds, 650) } : null);
   if (_LAYER_LOOKS[level]) sun.position.copy(_sunOffset); // until a kaiju exists to follow
   if (changed && Q_HIGH) _captureEnv();
@@ -1632,7 +1646,9 @@ function buildWorldCity() {
   world.festStages = null; // ...and its stages (chicago_fest.js: id, name, x, z, rot, h, group, destroyed)
   world.water = null; // ...and its water surface API (chicago_water.js waterFX)
   world.arena = null; // ...and, built for the wrestling mode, its ring (chicago_arena.js)
-  const res = buildCity(scene, world, { lite: isMobile, glb: GLB_CONTENT, level: selectedLevel, mode: (world.builtMode = _runModeId(selectedLevel)) });
+  world.stage = selectedLevel; world.winter = !!LEVELS[selectedLevel].winter;
+  if (setSnow(world.winter)) forgetPieceKeys(); // (off again: every model the winter city shares with the others is as it was)
+  const res = buildCity(scene, world, { lite: isMobile, glb: GLB_CONTENT, level: _base(selectedLevel), winter: world.winter, mode: (world.builtMode = _runModeId(selectedLevel)) });
   const { buildings, grid, bodiesIM, cityAnimators, cityRadius } = res;
   world.buildings = buildings;
   world.buildingGrid = grid; world._militaryNavigation = null;
@@ -1661,7 +1677,14 @@ function buildWorldCity() {
     beltName.parentNode.setAttribute('font-size', String(Math.min(14, Math.round(14 * 19 / t.length * 10) / 10)));
   }
   window.__barrier = res.barrier || _tokyoBarrier;
-  applyLevelLook(res.level);
+  applyLevelLook(world.stage);
+  _dressStage();
+}
+/** Winter: snow for all that stands in the city (after a build, and again once its models are placed, before anything links). */
+function _dressStage() {
+  if (!world.winter) return;
+  for (const o of scene.children) if (!_sceneBaseline.has(o) && !o.isLight) dressSnow(o);
+  forEachCarMaterial(snowMaterial);
 }
 buildWorldCity();
 window.__dbg && window.__dbg('DBG · buildCity OK', '#9f9');
@@ -2764,6 +2787,7 @@ let _showLevel = () => {}; // highlights a level card (set by the block below)
       card.dataset.level = lv;
       card.innerHTML = `<b><span class="jp">${L.jp}</span><span class="nm">${L.name}</span><span class="sn">${L.short || L.name}</span></b><span>${L.tag.replace(/^(.*?·)\s*/, '<i>$1</i> ')}</span>`; // (<i>: "TIME ·" stays whole, so a tag that wraps breaks after the dot)
       card.title = L.name;
+      card.hidden = !_stageOpen(lv);
       card.addEventListener('click', () => {
         // The Title Match needs an arena: another city goes back to Kaiju Havoc
         if (modePicker.value === 'title' && !L.arena) modePicker.value = 'havoc';
@@ -2774,6 +2798,13 @@ let _showLevel = () => {}; // highlights a level card (set by the block below)
   }
   showLevel(selectedLevel);
   _showLevel = showLevel;
+  _refreshStageCards();
+}
+/** The stages on show (the holiday one comes with Santa: _findSanta). */
+function _refreshStageCards() {
+  const div = document.getElementById('levelCards');
+  for (const c of div.children) c.hidden = !_stageOpen(c.dataset.level);
+  div.classList.toggle('seven', [...div.children].filter((c) => !c.hidden).length > 6);
 }
 
 // Slot icons: 32x32 filled glyphs, drawn for a distinct silhouette at
@@ -2828,7 +2859,7 @@ const devicesPicker = document.getElementById('local-devices');
 const rivalPicker = document.getElementById('vs-rival');
 const havocLevelPicker = document.getElementById('havoc-level'); // (how hard a Havoc run is: havocRun.js HAVOC_LEVELS)
 const aiLevelPicker = document.getElementById('ai-level'); // (the Title Match rival's skill: easy / medium / hard)
-for (const [key, monster] of Object.entries(MONSTERS)) rivalPicker.add(new Option(monster.name, key));
+for (const key of rosterKeys()) rivalPicker.add(new Option(MONSTERS[key].name, key));
 const vsWarning = document.getElementById('vs-warning');
 const bossName = document.getElementById('boss-name');
 const militaryBossName = bossName.textContent;
@@ -2946,10 +2977,10 @@ function _rosterRows() {
   for (let i = 0; i < cards.length; i += columns) rows.push(cards.slice(i, i + columns));
   return rows;
 }
-for (const key of Object.keys(MONSTERS)) {
+function _addCard(key) {
   const m = MONSTERS[key];
   const card = document.createElement('div');
-  card.className = 'monster-card';
+  card.className = m.holiday ? 'monster-card holiday' : 'monster-card';
   card.dataset.key = key;
   if (m.previewVideo) card.dataset.previewVideo = m.previewVideo;
   card.innerHTML = `
@@ -2970,7 +3001,9 @@ for (const key of Object.keys(MONSTERS)) {
   });
   cardsDiv.appendChild(card);
   _cardEls[key] = card;
+  cardsDiv.classList.toggle('ten', cardsDiv.children.length > 9);
 }
+for (const key of rosterKeys()) _addCard(key);
 console.info('[KAIJU HAVOC] menu cards built:', cardsDiv.children.length, 'isMobile:', isMobile);
 // The last run's choices come back (mode, fighter, VS rival, soldier role; the stage has its own key,
 // LEVEL_KEY), and a fighter is always picked, so GO works the moment the fighter step opens: the one
@@ -2994,7 +3027,7 @@ function _saveMenuPick() {
   if (saved && has(havocLevelPicker, saved.havocLevel)) havocLevelPicker.value = saved.havocLevel;
   const role = document.getElementById('lone-role');
   if (saved && has(role, saved.role)) role.value = saved.role;
-  const key = saved && MONSTERS[saved.monster] ? saved.monster : Object.keys(MONSTERS)[0];
+  const key = saved && _cardEls[saved.monster] ? saved.monster : Object.keys(MONSTERS)[0]; // (a holiday guest picked last may be off the menu again)
   _cardEls[key]?.click();
   _syncDeployment();
 }
@@ -3028,7 +3061,7 @@ function _tryStaticImage(key) {
 }
 const _renderPreviewsLazy = () => {
   try {
-    const missing = Object.keys(MONSTERS).filter(key => !_staticCovered.has(key));
+    const missing = rosterKeys().filter(key => !_staticCovered.has(key));
     if (!missing.length) return;
     const previews = renderMonsterPreviews(isMobile ? 160 : 220, missing);
     for (const key of Object.keys(previews)) {
@@ -3040,7 +3073,7 @@ const _renderPreviewsLazy = () => {
 // Static images are probed in parallel; the 3D fallback renders right after,
 // only for a monster whose image failed (every monster ships one, so normally
 // never). Both happen under the boot screen: "Boot prewarm" waits on this.
-const _portraitsReady = Promise.all(Object.keys(MONSTERS).map(_tryStaticImage)).then((results) => {
+const _portraitsReady = Promise.all(rosterKeys().map(_tryStaticImage)).then((results) => {
   // If every monster got a static image, skip the 3D render entirely.
   if (results.every(Boolean)) return;
   _renderPreviewsLazy();
@@ -3158,7 +3191,7 @@ function _menuBack() {
 
 // Fighter showcase: the fighter under the cursor (or picked), big
 const _statMax = { hp: 0, speed: 0, melee: 0 };
-for (const m of Object.values(MONSTERS)) for (const k in _statMax) _statMax[k] = Math.max(_statMax[k], m.stats[k]);
+for (const m of Object.values(MONSTERS)) if (!m.holiday) for (const k in _statMax) _statMax[k] = Math.max(_statMax[k], m.stats[k]);
 const _fsShow = document.getElementById('fs-show');
 const _fsStats = document.getElementById('fs-stats');
 _fsStats.innerHTML = ['HEALTH', 'SPEED', 'POWER'].map((label) => `<span>${label}</span><div class="fs-bar"><i></i></div><b></b>`).join('');
@@ -3173,6 +3206,7 @@ function _showFighter(key, quiet = false) {
   if (key === _shownFighter) return;
   _shownFighter = key;
   _fsShow.dataset.kanji = m.kanji;
+  _fsShow.classList.toggle('holiday', !!m.holiday);
   document.getElementById('fs-name').textContent = m.name;
   document.getElementById('fs-jp').textContent = m.kanji;
   document.getElementById('fs-epi').textContent = m.epithet;
@@ -3215,7 +3249,7 @@ const onlineUI = createOnlineUI({ monsters: MONSTERS, profile: () => playerProfi
     _onlineAbort = '';
     onlineSession = client;
     const own = room.seats[client.seat], other = room.seats[1 - client.seat];
-    modePicker.value = room.mode; playersPicker.value = 'solo'; _setLevel(room.city); _syncDeployment();
+    modePicker.value = room.mode; playersPicker.value = 'solo'; _setLevel(room.city); _showLevel(room.city); _syncDeployment();
     _cardEls[own.fighter].click(); rivalPicker.value = other.fighter;
     localMatch = null;
     document.body.classList.add('online-play');
@@ -3255,8 +3289,8 @@ onlineUI.client.addEventListener('snapshot', ({detail:s}) => {
     gameOver(won,{keepPose:true,title:won?'YOU WIN':'OPPONENT WINS',subtitle:won?'Opponent disconnected. Match ended by forfeit.':'Connection lost. Match ended by forfeit.',waveLabel:'Falls',waveValue:`${s.match.playerFalls} – ${s.match.rivalFalls}`});
   }
 });
-document.getElementById('online-play-btn').addEventListener('click', () => onlineUI.open(modePicker.value, selectedLevel, state.monsterKey));
-document.getElementById('online-fighter-btn').addEventListener('click', () => onlineUI.open(modePicker.value, selectedLevel, state.monsterKey));
+document.getElementById('online-play-btn').addEventListener('click', () => onlineUI.open(modePicker.value, _base(selectedLevel), state.monsterKey));
+document.getElementById('online-fighter-btn').addEventListener('click', () => onlineUI.open(modePicker.value, _base(selectedLevel), state.monsterKey));
 document.getElementById('mn-back').addEventListener('click', _menuBack);
 menuEl.addEventListener('pointerdown', (e) => _menuInputFrom(e.pointerType === 'touch' ? 'touch' : 'mouse'));
 // Attract screen: a click or tap anywhere (but the quality links) starts
@@ -3279,6 +3313,37 @@ cardsDiv.addEventListener('click', (e) => {
   _showFighter(card.dataset.key);
 });
 document.getElementById('levelCards').addEventListener('click', (e) => { if (e.target.closest('.level-card')) audio.ui?.('select'); });
+// The holiday guest out of season: SANTA typed anywhere on the menu, or five quick taps on the big portrait of the
+// fighter screen, puts him on the grid for good (in December he is there already)
+function _findSanta() {
+  const known = !isHidden('santa') && !!_cardEls.santa;
+  unlockFighter('santa');
+  if (!_cardEls.santa) {
+    _addCard('santa');
+    rivalPicker.add(new Option(MONSTERS.santa.name, 'santa'));
+    _tryStaticImage('santa').then((ok) => { if (!ok) _renderPreviewsLazy(); });
+  }
+  _refreshStageCards();
+  _syncDeployment();
+  _setMenuStep('fighter');
+  _cardEls.santa.click();
+  _cardEls.santa.scrollIntoView({ block: 'nearest' });
+  if (_menuInput === 'key' || _menuInput === 'pad') _menuFocus(_cardEls.santa, true);
+  audio.init(); audio.ui?.('confirm');
+  if (!known) toast('SANTA IS COMING TO TOWN', 'good');
+}
+const _santaTyped = wordWatch('santa');
+window.addEventListener('keydown', (e) => {
+  if (!_menuVisible() || _startingGame || e.repeat || e.ctrlKey || e.metaKey || e.altKey || !/^[a-z]$/i.test(e.key)) return;
+  if (document.querySelector('dialog[open]') || e.target?.closest?.('input, select, textarea')) return;
+  if (_santaTyped(e.key)) _findSanta();
+});
+let _portraitTaps = [];
+_fsShow.addEventListener('pointerdown', () => {
+  const now = performance.now();
+  _portraitTaps = [..._portraitTaps.filter((t) => now - t < 3000), now];
+  if (_portraitTaps.length >= 5 && !_startingGame) { _portraitTaps = []; _findSanta(); }
+});
 document.getElementById('startBtn').addEventListener('click', () => { if (state.monsterKey) audio.ui?.('confirm'); });
 /** The loading screen shows who and where, however the run was started (the FIGHT button alone filled it in: a tour
  *  match, a mission or an online match showed the last run's, or no name at all). */
@@ -3409,7 +3474,7 @@ function _showMobileDataWarning() {
     // Washington DC (2026-11-15, after dc-design's detail passes; every response
     // counted incl. code and audio, 30 s of play): desktop 58.6, phone MED 35.4, phone LOW 30.1 MB.
     // New York City, Seattle, San Francisco: DC's figures until measured
-    const chi = selectedLevel === 'chicago', dc = selectedLevel === 'dc' || selectedLevel === 'nyc' || selectedLevel === 'seattle' || selectedLevel === 'sf' || selectedLevel === 'tokyo';
+    const chi = _base(selectedLevel) === 'chicago', dc = selectedLevel === 'dc' || selectedLevel === 'nyc' || selectedLevel === 'seattle' || selectedLevel === 'sf' || selectedLevel === 'tokyo';
     if (sizeEl) sizeEl.textContent = isMobile ? (GLB_CONTENT ? (chi ? '~37 MB' : dc ? '~35 MB' : '~29 MB') : (chi ? '~32 MB' : dc ? '~30 MB' : '~10 MB')) : (chi ? '~65 MB' : dc ? '~59 MB' : '~74 MB');
     warn.classList.remove('hidden');
     warn.style.display = 'flex';
@@ -3649,6 +3714,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   // Look layer: tag the level's facade / backdrop materials and the two
   // kaiju for their shader variants before anything links (look.js)
   tagLookScene(scene, world);
+  _dressStage();
   styleKaiju(kaijuRoot, 0, state.monsterKey);
   styleKaiju(rivalRoot, 1, _rivalCache ? _rivalCache.key : null);
   const stage = new THREE.Group();
@@ -4033,7 +4099,7 @@ async function _preuploadTextures(roots) {
 /** The result screen's PLAY AGAIN: the same fighter, mode, stage (and rival / unit) straight into loading. */
 function _playAgain() {
   if (onlineSession) {
-    if (!onlineSession.room?.seats[1-onlineSession.seat]?.connected) { onlineUI.open(modePicker.value, selectedLevel, state.monsterKey); return; }
+    if (!onlineSession.room?.seats[1-onlineSession.seat]?.connected) { onlineUI.open(modePicker.value, _base(selectedLevel), state.monsterKey); return; }
     onlineSession.send({type:'rematch'}); document.getElementById('goRetryBtn').textContent = 'WAITING FOR REMATCH'; return;
   }
   if (challengeRun) { challengeUI.open('missions'); return; }
@@ -4089,7 +4155,7 @@ function restartInPlace(preserveOnline = false) {
   _hudLastScore = -1;
   _hudKey = {};
   buildWorldCity();
-  if (_bldgLevelsLoaded.has(world.level)) { flushPendingGLBBuildings(scene); _detachEmptyBuildingGroups(); }
+  if (_bldgLevelsLoaded.has(world.level)) { flushPendingGLBBuildings(scene); _detachEmptyBuildingGroups(); _dressStage(); }
   document.getElementById('gameover').classList.add('hidden');
   document.getElementById('minimap').classList.add('hidden');
   document.getElementById('boss-bar').style.display = 'none';
@@ -4149,13 +4215,14 @@ function _teardownScene() {
 let _keptLevels = [world.level];
 async function _switchLevel(loadingStatus) {
   if (loadingStatus) loadingStatus.textContent = 'TRAVELLING TO ' + LEVELS[selectedLevel].name;
-  await loadLevelData(selectedLevel);
+  const city = _base(selectedLevel); // (between a stage and its base: the models are all here)
+  await loadLevelData(city);
   await _loadRingAudience(selectedLevel);
-  if (GLB_CONTENT) await loadLevelTemplates(selectedLevel);
+  if (GLB_CONTENT) await loadLevelTemplates(city);
   _teardownScene();
   // The models of this city and the one just left stay (a rematch elsewhere and back is quick); a phone
   // keeps only this one
-  _keptLevels = [selectedLevel, ...(isMobile ? [] : _keptLevels.filter((l) => l !== selectedLevel))].slice(0, 2);
+  _keptLevels = [city, ...(isMobile ? [] : _keptLevels.filter((l) => l !== city))].slice(0, 2);
   releaseLevels(_keptLevels);
   for (const l of _bldgLevelsLoaded) if (!_keptLevels.includes(l)) _bldgLevelsLoaded.delete(l);
   buildWorldCity();
@@ -4350,7 +4417,7 @@ async function _startGameInner(key) {
   let k;
   const hasGLB = Boolean(state.monsterCfg.model);
   // (also when the same level was built for another mode: Chicago with / without the ring)
-  const needSwitch = world.level !== selectedLevel || world.builtMode !== _runModeId(selectedLevel);
+  const needSwitch = world.stage !== selectedLevel || world.builtMode !== _runModeId(selectedLevel);
   if (!hasGLB && needSwitch) await _switchLevel(null);
   if (hasGLB) {
     // Show loading screen
@@ -4464,7 +4531,7 @@ async function _startGameInner(key) {
 
     // Clone + place every queued building now that templates are loaded
     if (bldgGLB) {
-      loadingStatus.textContent = 'BUILDING ' + LEVELS[world.level].name;
+      loadingStatus.textContent = 'BUILDING ' + LEVELS[world.stage].name;
       flushPendingGLBBuildings(scene);
       _detachEmptyBuildingGroups();
     }
@@ -4603,7 +4670,7 @@ async function _startGameInner(key) {
   }
   await _preloadUpgradeArt(); // (the upgrade screen's art, decoded before play)
   // Kaijupalooza!'s stage PAs (Chicago): their music fetched (desktop: decoded) before play
-  if (world.level === 'chicago') { loadingStatus.textContent = 'SOUNDCHECK'; await audio.stagePreload(); }
+  if (world.level === 'chicago' && !world.winter) { loadingStatus.textContent = 'SOUNDCHECK'; await audio.stagePreload(); }
   // (a car in the kaiju's hand is a mesh of its own, not one of the traffic's batches: its shader was built as it was picked up)
   let handCar = null;
   try {
@@ -5660,7 +5727,20 @@ function progressObjective(kind) {
   updateWaveObjectiveText(shown);
 }
 
+/** Winter: what lay on its roof comes off as it goes: a white cloud over the edge of it, and lumps down its walls. (Outside the
+ *  walls: made inside them, nobody saw it.) */
+const _ROOF_SNOW = new THREE.Color(0xbcd4ff).multiplyScalar(1.9); // (the dust sheet is tan: turned to snow, as Rimehorn's)
+function _roofSnow(b) {
+  const h = Math.max(1, b.h), wide = Math.max(b.w, b.d), n = Math.min(4, 1 + Math.round(wide / 6)), size = 1.8 + Math.min(4.2, wide * 0.24), turn = Math.floor(Math.random() * 4), at = new THREE.Vector3();
+  for (let i = 0; i < n; i++) {
+    const side = (turn + i) % 4, along = (Math.random() - 0.5) * 0.9, out = 0.5 + 0.08;
+    at.set(b.x + b.w * (side === 0 ? out : side === 2 ? -out : along), Math.max(0.4, h - size * 0.55), b.z + b.d * (side === 1 ? out : side === 3 ? -out : along));
+    world.spawnTrackDust(at, size * (0.8 + Math.random() * 0.5), _ROOF_SNOW);
+    emitGrit(scene, at, isMobile ? 6 : 16, { spread: wide * 0.22, speed: [0.5, 3.5], up: [-0.5, 2], size: [0.14, 0.5], color: 0xdfe8f4, life: 3 });
+  }
+}
 world.onBuildingDestroyed = (b) => {
+  if (world.winter && !b.isFence) _roofSnow(b);
   b.__kcFell = kcam.clock;
   b._fellBy = _dmgSrc || 'player'; // (whoever felled it is credited with what its fall lands on: _fallCrush)
   challengeMode?.building(b, _dmgSrc || 'player');
@@ -5683,7 +5763,7 @@ world.onBuildingDestroyed = (b) => {
   const run = state.run;
   if (run && !state.gameOver) {
     const name = _checklistName(b);
-    if (name && havocMeta.markLandmark(run.city, name)) {
+    if (name && !run.guest && havocMeta.markLandmark(run.city, name)) {
       run.newLandmarks++;
       const pr = havocMeta.progress(run.city);
       if (!isQuietPlace(b)) toastMini(`NEW LANDMARK · ${pr.done} / ${pr.total}`, 'good'); // (counted, not cheered)
@@ -6000,11 +6080,11 @@ function gameOver(victory, text) {
   if (localMatch && !onlineSession && _wr) {
     const m = _wr.W.match.state;
     text = { keepPose: true, title: `PLAYER ${victory ? 1 : 2} WINS`,
-      subtitle: `${state.monsterCfg.name} vs ${MONSTERS[_rivalCache.key].name} · ${LEVELS[world.level].name} · LOCAL ${localMatch.versus ? 'BRAWL' : 'WRESTLING'}`,
+      subtitle: `${state.monsterCfg.name} vs ${MONSTERS[_rivalCache.key].name} · ${LEVELS[world.stage].name} · LOCAL ${localMatch.versus ? 'BRAWL' : 'WRESTLING'}`,
       waveLabel: 'Falls · P1 – P2', waveValue: `${m.playerFalls} – ${m.rivalFalls}` };
   }
   document.getElementById('goTitle').textContent = (text && text.title)
-    || (victory ? `${LEVELS[world.level || 'tokyo'].name} FALLS` : won ? 'CITY CONQUERED' : 'DEFEATED');
+    || (victory ? `${LEVELS[world.stage || 'tokyo'].name} FALLS` : won ? 'CITY CONQUERED' : 'DEFEATED');
   document.getElementById('goSubtitle').textContent = (text && text.subtitle) || (victory
     ? 'The kaiju reigns supreme.'
     : won ? `Fell on wave ${state.wave} of the endless rampage.` : 'The military has prevailed...');
@@ -6013,7 +6093,7 @@ function gameOver(victory, text) {
     const winner = victory ? state.monsterCfg.name : duel.config.name;
     const loser = victory ? duel.config.name : state.monsterCfg.name;
     document.getElementById('goTitle').textContent = `${winner.toUpperCase()} WINS`;
-    document.getElementById('goSubtitle').textContent = `${loser} went down in ${LEVELS[world.level || 'tokyo'].name}.`;
+    document.getElementById('goSubtitle').textContent = `${loser} went down in ${LEVELS[world.stage || 'tokyo'].name}.`;
   }
   goEl.classList.toggle('victory', won);
   audio.gameOver();
@@ -6048,7 +6128,7 @@ function gameOver(victory, text) {
     _labRefresh(); }
   // PLAY AGAIN says what it replays; the cursor (keys / pad) starts on it, or on the Title Match's own first button
   { const rs = document.querySelector('#goRetryBtn small'), m = MONSTERS[state.monsterKey];
-    if (rs) rs.textContent = m ? `${m.name.toUpperCase()} · ${LEVELS[world.level || selectedLevel]?.name || ''}` : ''; }
+    if (rs) rs.textContent = m ? `${m.name.toUpperCase()} · ${LEVELS[world.stage || selectedLevel]?.name || ''}` : ''; }
   goEl.classList.remove('hidden');
   _goShownAt = performance.now();
   _menuPad.focused = 0; _sheetWasUp = false;
@@ -6675,7 +6755,7 @@ function fireRoar() {
   state.cooldowns.roar = 5.0;
   castPresence('roar', cfg.color);
   state._roarStanceT = 0.7; // pose: head tilts BACK, jaw wide open
-  if (state.kaiju.glb && !playAct(state.kaiju.glb, 'h_roar', 0.08, { commit: 0.8 })) {
+  if (state.kaiju.glb && !playAct(state.kaiju.glb, state.monsterKey === 'santa' ? 'h_hoho' : 'h_roar', 0.08, { commit: 0.8 })) {
     const v = state.monsterCfg.variant;
     const anim = profile ? 'skill2' : v === 'ghidorah' || v === 'mecha' ? 'cast2' : 'tantrum';
     kaijuOneShot([anim, 'skill2'], 0.15, 1.2, { commit: 0.7 });
@@ -8701,7 +8781,7 @@ function _miniLayer(scale) {
     wc.width = cw; wc.height = chh;
     _miniWater = { canvas: wc, water: world.mapWater, key: wk };
     const c = wc.getContext('2d');
-    c.fillStyle = '#2f7fc9';
+    c.fillStyle = world.winter ? '#86a3bd' : '#2f7fc9'; // (ice)
     // One path per body so overlaps (river mouth into the lake) don't cancel
     for (const w of world.mapWater) {
       c.beginPath();
@@ -8727,7 +8807,7 @@ function _miniLayer(scale) {
         if (last && v - last[1] < 26) last[1] = v; else runs.push([v, v]);
       }
       const edge = side === 'x' ? (far ? bx1 : bx0) : (far ? bz1 : bz0), g = side === 'x' ? c.createLinearGradient(edge, 0, far, 0) : c.createLinearGradient(0, edge, 0, far);
-      g.addColorStop(0, 'rgba(47, 127, 201, 0.8)'); g.addColorStop(1, 'rgba(47, 127, 201, 0.3)'); c.fillStyle = g;
+      const wet = world.winter ? '134, 163, 189' : '47, 127, 201'; g.addColorStop(0, `rgba(${wet}, 0.8)`); g.addColorStop(1, `rgba(${wet}, 0.3)`); c.fillStyle = g;
       for (let [a, b] of runs) {
         if (b - a < 34) continue;
         // (a shore that reaches the corner goes on round it)
@@ -8996,9 +9076,9 @@ function _hudPrewarmBegin() {
       // a background image not yet decoded is rastered around (checker-imaged),
       // so the skewed, rounded portrait frames' masked-image program was first
       // built at the bell (0.5-2.4 s)
-      for (const { portrait } of Object.values(MONSTERS)) {
+      for (const key of rosterKeys()) {
         const im = new Image();
-        im.src = `assets/${portrait}`;
+        im.src = `assets/${MONSTERS[key].portrait}`;
         _hudPrewarm.imgs.push(im);
       }
     }
@@ -9244,7 +9324,7 @@ function _labRefresh() {
   if (!list) return;
   document.getElementById('lab-bank').textContent = havocMeta.bank.toLocaleString();
   const pr = havocMeta.progress(selectedLevel), wins = havocMeta.wins(selectedLevel);
-  document.getElementById('lab-city').textContent = `${LEVELS[selectedLevel].name} · ${pr.total ? `LANDMARKS RAZED ${pr.done} / ${pr.total}` : 'NO HAVOC RUN YET'}${wins ? ` · CONQUERED ×${wins}` : ''}`;
+  document.getElementById('lab-city').textContent = `${LEVELS[selectedLevel].name} · ${LEVELS[selectedLevel].winter ? 'HOLIDAY STAGE' : pr.total ? `LANDMARKS RAZED ${pr.done} / ${pr.total}` : 'NO HAVOC RUN YET'}${wins ? ` · CONQUERED ×${wins}` : ''}`;
   list.innerHTML = '';
   for (const p of PERKS) {
     const lvl = havocMeta.perkLevel(p.id), cost = havocMeta.perkCost(p.id);
@@ -9852,9 +9932,9 @@ function _pickRivalKey(playerKey) {
   if (onlineSession) return onlineSession.room.seats[1-onlineSession.seat].fighter;
   if (localMatch) return rivalKey(playerKey);
   if (tourRun && tourRun.fighter === playerKey) return tourRun.rival;
-  const others = Object.keys(MONSTERS).filter((k) => k !== playerKey);
-  const m = location.search.match(/[?&]rival=(\w+)/); // QA: force the opponent
-  return m && others.includes(m[1]) ? m[1] : others[Math.floor(Math.random() * others.length)];
+  const others = rosterKeys().filter((k) => k !== playerKey);
+  const m = location.search.match(/[?&]rival=(\w+)/); // QA: force the opponent (a hidden one too)
+  return m && MONSTERS[m[1]] && m[1] !== playerKey ? m[1] : others[Math.floor(Math.random() * others.length)];
 }
 /** Swap the rival for another kaiju mid-run (a title defense). The caller has
  *  let go of the old one's root; resolves to the new { key, cfg, glb }. */
@@ -10445,11 +10525,12 @@ function playerMight() { return (state.upgrades?.dmgMult || 1) * (_bloodRaging()
 const _bloodRaging = () => state.upgrades.bloodRage && state.hp > 0 && state.hp < state.maxHp * 0.4;
 function _havocRunStart() {
   const lv = world.level || selectedLevel;
-  state.run = { city: lv, level: havocLevelPicker.value, diff: havocLevel(havocLevelPicker.value), waveT: 0, bounty: null, bountyTried: false, bounties: 0, bonusPicks: 0, newLandmarks: 0,
+  // (guest: a holiday stage. It pays DNA like any run; its landmarks and its conquest are not Chicago's)
+  state.run = { city: lv, guest: !!world.winter, level: havocLevelPicker.value, diff: havocLevel(havocLevelPicker.value), waveT: 0, bounty: null, bountyTried: false, bounties: 0, bonusPicks: 0, newLandmarks: 0,
     taken: new Set(), evos: new Set(), endless: false, stragT: -1, retreated: false, reinforced: false, spawned: 0, auraT: 0, blasts: [], paid: false };
   const names = new Set();
   for (const b of world.buildings || []) { const n = _checklistName(b); if (n && !b.destroyed) names.add(n); }
-  havocMeta.setTotal(lv, names.size, names);
+  if (!state.run.guest) havocMeta.setTotal(lv, names.size, names);
   // Starting perks from the Evolution Lab
   const hide = havocMeta.perkLevel('hide'), claws = havocMeta.perkLevel('claws'), fury = havocMeta.perkLevel('fury');
   if (hide) { state.maxHp = Math.round(state.maxHp * (1 + 0.1 * hide)); state.hp = state.maxHp; }
@@ -10473,12 +10554,12 @@ function _afterWave(n) {
   };
   if (!run) return upgrades();
   if (n === FINAL_WAVE && !run.endless) {
-    const city = LEVELS[world.level || 'tokyo'].name;
-    run.won = true; havocMeta.win(run.city); havocMeta.flush();
+    const city = LEVELS[world.stage || 'tokyo'].name;
+    run.won = true; if (!run.guest) havocMeta.win(run.city); havocMeta.flush();
     const prize = Math.round(400 * run.diff.dna);
     return offerCards([
       { img: './assets/ui/upgrades/claim.webp', icon: '👑', ac: '#ffd24a', name: `CLAIM ${city}`, desc: `End the run as its conqueror · +${prize} DNA`,
-        apply: () => gameOver(true, { subtitle: `${state.monsterCfg.name} broke the last line. ${CHALLENGE_NAMES[run.city] || city} is yours.` }) },
+        apply: () => gameOver(true, { subtitle: `${state.monsterCfg.name} broke the last line. ${run.guest ? 'Winter Chicago' : CHALLENGE_NAMES[run.city] || city} is yours.` }) },
       { img: './assets/ui/upgrades/endless.webp', icon: '♾️', ac: '#ff3355', name: 'ENDLESS RAMPAGE', desc: `The city is yours either way (+${prize} DNA). They will never stop coming.`,
         apply: () => { run.endless = true; } },
     ], () => evolve(), `${city} HAS FALLEN <span class="jp-sub">勝利</span>`);
@@ -10516,7 +10597,7 @@ function _bountyStart() {
     if (d < 70 || d > 520) continue;
     seen.add(name);
     // (ones never brought down in this city come first)
-    cands.push({ b, name, d, rank: d + (havocMeta.hasLandmark(run.city, name) ? 160 : 0) });
+    cands.push({ b, name, d, rank: d + (!run.guest && havocMeta.hasLandmark(run.city, name) ? 160 : 0) });
   }
   if (!cands.length) return;
   cands.sort((x, y) => x.rank - y.rank);
@@ -10810,9 +10891,9 @@ function _havocRunFinish(victory) {
   run.paid = true;
   _bountyClear();
   const dna = havocMeta.earn(Math.round(dnaForRun({ score: state.score, wave: state.wave, victory: victory || run.won, bounties: run.bounties, newLandmarks: run.newLandmarks }) * run.diff.dna));
-  if (victory && !run.won) havocMeta.win(run.city);
+  if (victory && !run.won && !run.guest) havocMeta.win(run.city);
   havocMeta.flush();
-  return { dna, bank: havocMeta.bank, fresh: run.newLandmarks, ...havocMeta.progress(run.city) };
+  return { dna, bank: havocMeta.bank, fresh: run.newLandmarks, ...(run.guest ? { done: 0, total: 0 } : havocMeta.progress(run.city)) };
 }
 let _wr = null; // the wrestling composer, built on first use
 const MODES = {

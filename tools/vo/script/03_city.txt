@@ -21,7 +21,7 @@ M: He's using the city like a turnbuckle!
 V: Urban renewal, Brannigan. He's doing them a favour.
 M: Tell that to the people who worked there!
 
-@ bldg.through aa:face
+@ bldg.through a:gorrak
 M: He threw him through a building! This is for the title, folks!
 V: Vandal! Hooligan! Somebody arrest that lizard!
 

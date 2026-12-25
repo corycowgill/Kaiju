@@ -14,7 +14,8 @@
 // ?intro=0 / ?nointro skip the intro (automated browsers skip it by default).
 
 import { isMobile } from './quality.js';
-import { MONSTERS } from './monsters.js';
+import { MONSTERS, rosterKeys } from './monsters.js';
+import './secretFighters.js'; // (who has been found: before the lists below)
 
 const VID = 'assets/video/';
 const VIDEO_V = '?v=3';                      // bump with game.js _REEL_V whenever an assets/video file changes (Pages caches by URL)
@@ -69,13 +70,13 @@ async function bootFonts() {
 const MENU_IMAGES = ['assets/ui/menu/bg_still.webp', 'assets/ui/menu/mode_havoc.webp', 'assets/ui/menu/mode_title.webp',
   'assets/ui/menu/mode_lone.webp', 'assets/ui/menu/stage_tokyo.webp', 'assets/ui/menu/stage_chicago.webp',
   'assets/ui/menu/stage_dc.webp', 'assets/ui/menu/stage_nyc.webp', 'assets/ui/menu/stage_sf.webp', 'assets/ui/menu/stage_seattle.webp',
-  ...Object.values(MONSTERS).map((m) => `assets/${m.portrait}`)];
+  ...rosterKeys().map((k) => `assets/${MONSTERS[k].portrait}`)];
 // The desktop backdrop reel (game.js _menuReel; phones and reduced motion keep the still)
 const REEL_OK = !isMobile && !(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
 // Phones (no hover: only the picked card's preview ever plays) fetch a card's clip when that card
 // first plays it (previewSrc): one 0.2-0.4 MB clip instead of all nine (2.6 MB) before the menu.
 const PREVIEWS_AT_BOOT = !isMobile;
-const MENU_VIDEOS = PREVIEWS_AT_BOOT ? [...new Set(Object.values(MONSTERS).map((m) => m.previewVideo).filter(Boolean))].map((f) => VID + f) : [];
+const MENU_VIDEOS = PREVIEWS_AT_BOOT ? [...new Set(rosterKeys().map((k) => MONSTERS[k].previewVideo).filter(Boolean))].map((f) => VID + f) : [];
 if (REEL_OK) MENU_VIDEOS.push(VID + 'menu_loop.mp4');
 const _bootImgs = [];                         // (held: the decoded copies stay in the memory cache)
 const _bootVideos = new Map();                // 'assets/video/x.mp4' -> blob: URL

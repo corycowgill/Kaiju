@@ -215,7 +215,44 @@ export const MONSTERS = {
     charge: { color: 0xefad72, name: 'COIL CRASH', damage: 240, cost: 39 },
     ultimateName: 'IRON MAELSTROM',
   },
+  // The holiday guest (see isHidden below): Havoc and the title match only. Last in the table: the first one in it is the default.
+  santa: {
+    name: 'Santa',
+    emoji: '🎅',
+    variant: 'santa',
+    holiday: true,
+    model: 'kaiju_model/santa.glb',
+    portrait: 'santa.webp',
+    previewVideo: 'preview_santa.mp4',
+    kanji: '聖夜',
+    epithet: 'THE JOLLY COLOSSUS',
+    galleryDescription: 'He knows when you are sleeping. At this size, he is also the reason you are not.',
+    description: 'A mountain of a man in a red coat. Slow to anger, hard to move, and every present lands like a bomb.',
+    bg: 'linear-gradient(135deg,#8e1a22,#1d2b45)',
+    stats: { hp: 250, speed: 1.35, melee: 68, scale: 1.04 },
+    stride: { walk: 1.35, run: 2.4 },
+    mouth: [0, -1.4, 5.2],
+    fightRadius: 13.5,
+    look: { gain: 0.8, sat: 1.05, rough: 0.9 },
+    color: 0xb0161e,
+    bellyColor: 0xf4f1ea,
+    spineColor: 0xffd76a,
+    beam: { color: 0xff3b30, glow: 0xfff1ea, name: 'CANDY CANE BEAM', damage: 236, cost: 44 },
+    roar: { color: 0xffe2a0, name: 'HO HO HO!', radius: 62, damage: 188, cost: 34 },
+    charge: { color: 0xffd76a, name: 'SLEIGH RUSH', damage: 242, cost: 39 },
+    ultimateName: 'GIFTMAGEDDON',
+  },
 };
+
+/** The nine: the tour, the trophies, the city missions and online play know only these. */
+export const CORE_FIGHTERS = Object.freeze(Object.keys(MONSTERS).filter((k) => !MONSTERS[k].holiday));
+const _found = new Set(); // (holiday fighters the secret has unlocked: secretFighters.js)
+/** 1 December to 6 January: the holiday guests are on the menu without the secret. */
+export const holidaySeason = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
+/** A holiday fighter out of season that nobody has found yet: kept off every list, picked by no dice. */
+export const isHidden = (key, d) => !!MONSTERS[key]?.holiday && !_found.has(key) && !holidaySeason(d);
+export const rosterKeys = (d) => Object.keys(MONSTERS).filter((k) => !isHidden(k, d));
+export const revealFighter = (key) => { if (MONSTERS[key]?.holiday) _found.add(key); };
 
 // Build a stylized kaiju with curved geometry and personality details:
 // snout, brow, nostrils, glowing pupils, neck, scales/scutes, claws, horn.

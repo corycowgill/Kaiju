@@ -137,6 +137,12 @@ export const PERSONAS = Object.freeze({
     pw: { beam: 1.8, roar: 1.1, charge: 1.35, stomp: .35 },
     tells: 'Waits for a whiff, then intercepts the recovery with Rail Burst or Coil Crash.',
   },
+  santa: {
+    ...bruiser, id: 'santa', space: 13, react: 1.1, guard: .55, noSell: .3, sprint: .08, walk: .85, cheap: 0, dive: 0, ropeRun: 0,
+    w: { ...bruiser.w, grab: 1.6, heavy: 1.2, feint: .2 }, lock: { ...bruiser.lock, slam: 1.9, swing: 1.0 }, sig: [3.2, 3.4],
+    taunt: 1.1, tauntDown: 1.3, bldg: 1.8, pw: { beam: .9, roar: 1.6, charge: .8, stomp: .9 },
+    tells: 'loves the lock-up: strike first and keep him off you; laughs with both hands on his belly after a knockdown (get up and hit him, a taunting fighter takes x1.4); RUN-grabs into the CHIMNEY DROP, or slings you over his shoulder and through the nearest building (SPECIAL DELIVERY)',
+  },
 });
 
 /** The difficulty model: skill k = 1 - exp(-curve x difficulty); each pair is [k = 0, k = 1]. */
@@ -245,6 +251,7 @@ const VOICE = Object.freeze({
     bldg: ['{0} pulls a building in with magnetism!', 'Steel girders and all! {0} has a building!'],
     sig: ['Magnetic grip! {0} will not let go!', '{0} has you locked in its coils!'],
   },
+  santa: { noSell: ['{0} did not feel a thing!'] },
 });
 const SIDE_YAW = { e: HALF_PI, w: -HALF_PI, s: 0, n: Math.PI };
 const _scan = { t: 2, b: null };
@@ -1388,7 +1395,7 @@ else {
         // The signatures (RUN + toward / away, signatures.js): the persona's favourites, saved for when they mean something.
         // Gorrak's LOOP BULLDOZER wants a building to run the foe through.
         const sg = SIGNATURES[me.key], sigOk = !!sg && !!P.sig && now >= S.sigCd && me.stamina > 34 && !me.tired;
-        const charger = sigOk && (sg[1].id === 'bulldozer' || sg[1].id === 'horntoss');
+        const charger = sigOk && (sg[1].id === 'bulldozer' || sg[1].id === 'horntoss' || sg[1].id === 'delivery');
         S.dozerOn = charger && dozerAim(me, sg[1].id === 'horntoss');
         opt('sig1', sigOk ? P.sig[0] * (0.6 + hurt) * lerp(0.3, 1, S.k) * (1 + 1.6 * env) : 0);
         opt('sig2', sigOk ? P.sig[1] * (0.6 + hurt) * lerp(0.3, 1, S.k) * (1 + 1.6 * env) * (!charger ? 1 : S.dozerOn ? 2.5 : 0.6) : 0);

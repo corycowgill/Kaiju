@@ -1,9 +1,11 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { chicagoTreeSurface } from './chicagoMaterials.js';
+import { bulbMaterial, treeLights } from './chicagoWinter.js';
 
 // Two shared canopy and trunk meshes per tile, with fewer cards and branches at distance.
 let templates;
+let winterWood, winterLights; // (winter: the bare trees, and the bulbs strung in each kind of them, near and far)
 const hash = (x, z) => {
   const value = Math.sin(x * 127.1 + z * 311.7) * 43758.5453;
   return value - Math.floor(value);
@@ -176,7 +178,38 @@ function makeTemplate(variant, far) {
   return [canopy, merge(wood, woodColor, false)];
 }
 
-export function createChicagoTrees(K, lite = false, glb = true) {
+/** A tree of the same growth without its leaves: more of the small wood shows, and a line of snow lies along the top of every
+ *  bough. One geometry on the bark's material: the snow is its tint. */
+function makeWinterTree(variant, far) {
+  const wood = [], snow = [], up = new THREE.Vector3(0, 1, 0);
+  const grow = (a, b, r0, r1, sides) => {
+    wood.push(branch(a, b, r0, r1, sides));
+    const level = Math.hypot(b.x - a.x, b.z - a.z) / a.distanceTo(b);
+    if (level < .28) return; // (a bough that stands up holds none)
+    const lift = (r) => up.clone().multiplyScalar(r * .7 + .02), fat = far ? 1.5 : 1;
+    snow.push(branch(a.clone().lerp(b, .06).add(lift(r0)), b.clone().add(lift(r1)), r0 * .7 * fat + (far ? .035 : .026), r1 * fat + (far ? .02 : .006), far ? 3 : 4));
+  };
+  const trunk = [[0, -.08, 0], [.035, .5, .02], [-.14, 2.7, .04], [.19, 4.7, -.13], [.38, 6.8, -.08]].map(([x, y, z]) => new THREE.Vector3(x * (variant ? 1 : -1), y, z));
+  const radii = [.4, .25, .18, .115, .035];
+  for (let i = 0; i + 1 < trunk.length; i++) wood.push(branch(trunk[i], trunk[i + 1], radii[i], radii[i + 1], far ? 5 : 7));
+  for (let i = 0; i < 11; i++) {
+    const angle = i * 2.39996 + variant * 1.1, height = 3.3 + i * .36 + hash(i, 7 + variant) * .8, spread = (1.75 + hash(i, variant) * 1.3) * (1 - i * .045) * (variant ? 1.13 : .94);
+    const start = trunk[i > 6 ? 3 : 2].clone().lerp(trunk[i > 6 ? 4 : 3], hash(i, 91) * .5), tip = new THREE.Vector3(Math.cos(angle) * spread, height, Math.sin(angle) * spread), fork = start.clone().lerp(tip, .5);
+    fork.y -= .15 + hash(i, 31) * .25;
+    grow(start, fork, .115 - i * .004, .066, far ? 4 : 5); grow(fork, tip, .066, .014, 4);
+    for (let j = 0; j < (far ? 2 : 9); j++) {
+      const from = (j % 2 ? fork : start.clone().lerp(fork, .7)).clone().lerp(tip, .12 + .8 * hash(i, j + 40)), a = angle + (j % 2 ? 1 : -1) * (.5 + hash(i + 5, j) * .9), l = .5 + hash(i, j + 60) * .85;
+      grow(from, from.clone().add(new THREE.Vector3(Math.cos(a) * l, .2 + hash(j, i + 70) * .55, Math.sin(a) * l)), .034, .006, 3);
+    }
+  }
+  const tone = (parts, color) => { const g = tint(mergeGeometries(parts), color); for (const p of parts) p.dispose(); return g; };
+  const out = mergeGeometries([tone(wood, new THREE.Color(.74, .72, .73)), tone(snow, new THREE.Color(5.6, 6.0, 6.7))]);
+  out.userData.shared = out.userData.noTwin = true;
+  return out;
+}
+
+/** winter: bare wood, no leaves; its trees take a fourth argument, true for bulbs strung in them. */
+export function createChicagoTrees(K, lite = false, glb = true, winter = false) {
   if (!templates) {
     const materials = [
       new THREE.MeshStandardMaterial({
@@ -198,9 +231,18 @@ export function createChicagoTrees(K, lite = false, glb = true) {
   for (const template of templates) for (let i = 0; i < 2; i++) {
     K.registerLod1(template.near[i], template.far[i]);
   }
-  return (x = 0, z = 0, scale = 1) => {
+  if (winter && !winterWood) {
+    winterWood = [0, 1].map(variant => ({ near: makeWinterTree(variant, false), far: makeWinterTree(variant, true) }));
+    winterLights = winterWood.map(t => ({ near: treeLights(t.near, 110, .1), far: treeLights(t.near, 40, .17) }));
+  }
+  if (winter) for (const t of [...winterWood, ...winterLights]) K.registerLod1(t.near, t.far);
+  return (x = 0, z = 0, scale = 1, lit = false) => {
     const seed = hash(x, z), template = templates[seed > .5 ? 1 : 0], root = new THREE.Group();
-    for (let i = 0; i < 2; i++) {
+    if (winter) {
+      const kind = seed > .5 ? 1 : 0, dist = glb ? 'near' : 'far', mesh = new THREE.Mesh(winterWood[kind][dist], template.materials[1]);
+      mesh.receiveShadow = true; root.add(mesh);
+      if (lit) root.add(new THREE.Mesh(winterLights[kind][dist], bulbMaterial()));
+    } else for (let i = 0; i < 2; i++) {
       const mesh = new THREE.Mesh((glb ? template.near : template.far)[i], template.materials[i]);
       mesh.receiveShadow = true;
       root.add(mesh);
@@ -209,8 +251,8 @@ export function createChicagoTrees(K, lite = false, glb = true) {
     root.rotation.y = seed * Math.PI * 2;
     root.scale.set(scale * (.94 + seed * .14), scale * (.91 + hash(z, x) * .16), scale);
     root.userData.instance = true;
-    root.userData.instanceTile = !glb ? 4000 : lite ? 480 : 240;
-    root.userData.instanceLodDistance = lite ? 360 : 240;
+    root.userData.instanceTile = !glb ? 4000 : lite && !winter ? 480 : 240; // (winter: as wide a tile was past the far trees' distance from wherever one stood)
+    root.userData.instanceLodDistance = winter ? 170 : lite ? 360 : 240;
     root.name = 'Chicago mature park tree';
     return root;
   };

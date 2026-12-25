@@ -722,6 +722,7 @@ export const MOBILE_VARIANTS = new Set([
   "kaiju_model/ferrumaw.glb",
   "kaiju_model/godzilla.glb",
   "kaiju_model/rimehorn.glb",
+  "kaiju_model/santa.glb",
   "kaiju_model/thornwake.glb",
   "kaiju_model/vesperax.glb",
   "mecha_model/mecha.glb",

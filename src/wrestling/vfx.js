@@ -557,7 +557,7 @@ registerBuilder('wrestlingFx', (opts) => {
 // [main (the beam colour when the config has one), accent]
 const SIG = { godzilla: [0x66ff66, 0x7dffb0], ghidorah: [0x5fe3ff, 0x9ff3ff], mecha: [0xff5a24, 0xffb030],
   cindervault: [0xff6627, 0xffb347], brineveil: [0x39dfd7, 0x5eafff], rimehorn: [0x73baff, 0xe7faff],
-  vesperax: [0xbe62ff, 0xf4ccff], thornwake: [0xa4c653, 0xd8b45a], ferrumaw: [0xff6589, 0x8fb0ff] };
+  vesperax: [0xbe62ff, 0xf4ccff], thornwake: [0xa4c653, 0xd8b45a], ferrumaw: [0xff6589, 0x8fb0ff], santa: [0xff3b30, 0xffd76a] };
 const C = (r, g, b) => new THREE.Color(r, g, b);
 const WHITE = C(1, 1, 1), GOLD = C(1, 0.5, 0.04), GUARD = C(0.14, 0.46, 1), STARY = C(1, 0.66, 0.06), DANGER = C(1, 0.16, 0.05), PALE = C(0.86, 0.93, 1);
 const DUST = C(0.78, 0.7, 0.58), EARTH = C(0.14, 0.1, 0.068), CONCRETE = C(0.33, 0.315, 0.29), BOARD = C(0.5, 0.34, 0.19);
@@ -568,9 +568,9 @@ const EMBER = C(1, 0.8, 0.62), MAGMA = C(1, 0.3, 0.05), LAVA = C(1, 0.55, 0.12),
 
 // What each kaiju's blows, signatures and finisher are made of, and what a blow knocks off its own body: [kind, colour, tinted
 // up to, size, how many of ten are light (a spark, a drop of lava)]
-const ELEM = { godzilla: 'atom', ghidorah: 'storm', mecha: 'core', cindervault: 'magma', brineveil: 'tide', rimehorn: 'frost', vesperax: 'prism', thornwake: 'root', ferrumaw: 'metal' };
+const ELEM = { godzilla: 'atom', ghidorah: 'storm', mecha: 'core', cindervault: 'magma', brineveil: 'tide', rimehorn: 'frost', vesperax: 'prism', thornwake: 'root', ferrumaw: 'metal', santa: 'frost' };
 const HIDE = { godzilla: [K_SCALE, C(0.1, 0.13, 0.11), 1.9], ghidorah: [K_SCALE, C(0.12, 0.3, 0.42), 1.8], mecha: [K_PLANK, STEEL, 1.6], cindervault: [K_ROCK, BASALT, 1.9], brineveil: [K_DROP, WATER, 1.5],
-  rimehorn: [K_SHARD, ICE, 2.6], vesperax: [K_SHARD, C(0.4, 0.2, 0.6), 2.2], thornwake: [K_PLANK, BARK, 2.0], ferrumaw: [K_PLANK, C(0.34, 0.3, 0.33), 1.8] };
+  rimehorn: [K_SHARD, ICE, 2.6], vesperax: [K_SHARD, C(0.4, 0.2, 0.6), 2.2], thornwake: [K_PLANK, BARK, 2.0], ferrumaw: [K_PLANK, C(0.34, 0.3, 0.33), 1.8], santa: [K_SHARD, FROST, 1.6] };
 
 const rnd = Math.random;
 const rr = (a, b) => a + rnd() * (b - a);
@@ -1954,6 +1954,13 @@ export function createVfx(ctx, W) {
         if (t > Q.freeze - 0.05 && s.last < 0) { s.last = 0; crack(_b.x, _b.y, _b.z, 19, ICE, FROST, 13); }
         break;
       }
+      case 'chimney': {     // a chimneyful of snow comes down with the foe
+        if (t < Q.peak || t > Q.hit) break;
+        chest(V, _b);
+        for (let n = due2(s, dt, 18); n > 0; n--) { smoke(_b.x + rr(-9, 9), _b.y, _b.z + rr(-9, 9), rr(-3, 3), rr(4, 14), rr(-3, 3), 1.1, 4, 11, FROST, 0.45); twinkle(_b.x, _b.y, _b.z, 1, 9, ICE, 0); }
+        break;
+      }
+      case 'delivery':      // Santa's sack run
       case 'horntoss': {    // snow and ice thrown up behind the charge
         if (t < Q.scoop) break;
         for (let n = due(s, dt, 24); n > 0; n--) smoke(p.x + rr(-9, 9), 3, p.z + rr(-9, 9), rr(-12, 12), rr(10, 24), rr(-12, 12), rr(0.7, 1.2), 5, 14, FROST, 0.55);

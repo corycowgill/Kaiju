@@ -2,6 +2,10 @@
 // English source text | Spanish | French | Japanese | Simplified Chinese
 export default `
 Atomic Breath|Aliento atómico|Souffle atomique|アトミックブレス|原子吐息
+Candy Cane Beam|Rayo bastón de caramelo|Rayon sucre d’orge|キャンディケインビーム|拐杖糖光束
+Ho Ho Ho!|¡Jo, jo, jo!|Ho ! Ho ! Ho !|ホッホッホー！|吼吼吼！
+Sleigh Rush|Embestida del trineo|Charge du traîneau|スレイラッシュ|雪橇冲锋
+Giftmageddon|Regalogedón|Cadeaugeddon|ギフトマゲドン|礼物末日
 Primal Roar|Rugido primigenio|Rugissement primal|原初の咆哮|原始咆哮
 Tail Sweep|Coletazo|Coup de queue|テールスイープ|横扫甩尾
 Volt Beam|Rayo voltaico|Rayon voltaïque|ボルトビーム|雷电光束
@@ -117,6 +121,7 @@ Reloading on {label}|Recargando en {label}|Rechargement en {label}|{label}で再
 Try graphics: {label}|Prueba gráficos: {label}|Essayez les graphismes : {label}|画質を{label}に下げてみてください|请尝试画质：{label}
 The opponent left while the match was loading|El rival se fue durante la carga|L’adversaire est parti pendant le chargement|読み込み中に相手が退出しました|对手在加载时离开了
 Golden hour|Hora dorada|Heure dorée|ゴールデンアワー|黄金时刻
+Snowy dusk|Atardecer nevado|Crépuscule enneigé|雪の夕暮れ|雪夜黄昏
 The Loop|El Loop|Le Loop|ザ・ループ|卢普区
 Afternoon|Tarde|Après-midi|午後|下午
 Midtown Manhattan|Midtown Manhattan|Midtown Manhattan|ミッドタウン・マンハッタン|曼哈顿中城

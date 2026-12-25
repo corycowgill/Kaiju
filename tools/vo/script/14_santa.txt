@@ -1,0 +1,138 @@
+# Part 14: Santa, the holiday guest. Face powerhouse: thirty storeys of him, from the North Pole.
+# Moves: CHIMNEY DROP (m:chimney), SPECIAL DELIVERY (m:delivery), finisher YULETIDE DRIVER.
+# Powers: CANDY CANE BEAM (beam), HO HO HO! (roar), SLEIGH RUSH (charge), GIFTMAGEDDON (ult).
+# (Keep out of here: "night", "tonight", "lake" and every Chicago place. venue.js would mute the line in all other cities.)
+
+@ entrance a:santa
+M: Do you hear that? Those are sleigh bells! Folks, it's SANTA!
+V: He's thirty storeys tall, Brannigan. Whose chimney was he planning on?
+
+M: Red coat, white beard, boots the size of a bus! All the way from the North Pole!
+V: Trespassing. As usual. The man has never once used a front door.
+
+M: Listen to this crowd! They've been good all year for this!
+V: I haven't. We have a history, him and me. There was coal.
+
+@ sig m:chimney
+M: Up over his head! And straight DOWN! CHIMNEY DROP!
+V: There wasn't a chimney there!
+M: There is now, Vance!
+
+M: The Chimney Drop! He stuffed him in the ground like a stocking!
+
+@ sig m:delivery
+M: Over the shoulder like a sack of toys! SPECIAL DELIVERY!
+V: Fragile! It says fragile on the box! Put him down gently!
+
+M: Santa is running with him! Right through whatever's in the way! Special Delivery!
+V: Eight reindeer, and he decides to do it on foot.
+
+@ power.beam a:santa
+M: CANDY CANE BEAM! Red and white, and right on the button!
+V: He's hitting him with SUGAR! Somebody call a dentist!
+
+M: The Candy Cane Beam! And there are presents flying down it!
+V: Is there one for me? Nobody ever checks if there's one for me.
+
+@ power.roar a:santa
+M: That laugh just blew the windows out of the whole block!
+V: That's not a laugh, that's weather!
+
+M: HO HO HO! He's laughing so hard the street is shaking!
+V: What's so funny? It had better not be my hair.
+
+@ power.charge a:santa
+M: SLEIGH RUSH! Here he comes, and nobody's holding the reins!
+V: Tie down that sack! He's dropping presents everywhere!
+
+M: The Sleigh Rush! He went through there like a runaway sleigh!
+V: No lights, no seat belt, and no reindeer. That's three tickets.
+
+@ power.ult a:santa
+M: It's raining presents! And they're EXPLODING! It's GIFTMAGEDDON!
+V: Return to sender! RETURN TO SENDER!
+
+M: GIFTMAGEDDON! There are Christmas trees bursting out of the street!
+V: Who wrapped these? The BOMB SQUAD?
+
+@ finisher.start a:santa
+M: Santa has him up! You know what's coming! The YULETIDE DRIVER!
+V: No! He's on the nice list! Check the list! CHECK THE LIST!
+
+M: Up he goes, like the star on top of the tree! Yuletide Driver!
+
+@ finisher.hit a:santa
+M: YULETIDE DRIVER! He gift-wrapped him and put him six floors down!
+V: That's the worst present I have ever seen anybody get.
+
+M: The Yuletide Driver! Do not open until spring!
+
+@ finisher.hit v:santa
+M: Santa is down! Somebody call the elves!
+V: Somebody call a carpet cleaner.
+
+@ fall.end a:santa
+M: Santa takes the fall! He made the list, and he checked it twice!
+V: Check it a third time! That shoulder was up!
+
+M: One, two, three! Merry Christmas, everybody!
+V: I wrote him a letter about this. Clearly he didn't read it.
+
+@ match.over a:santa
+M: SANTA WINS! The big man from the North Pole is the heavyweight champion of the world!
+V: Wonderful. The belt goes in the sack, and nobody sees it again until next December.
+
+M: It's a Christmas miracle, folks! Santa is your champion!
+V: It's assault with bells on. I want my cookies back.
+
+@ match.over v:santa
+M: Santa is beaten. I don't know how I'm going to tell my kids.
+V: Tell them the better monster won! And tell them there are no refunds!
+
+@ strike a:santa
+M: Santa with a big mitten to the jaw!
+
+M: That fist has a bow on it!
+V: I'd like to return that. I have the receipt.
+
+@ strike.big a:santa
+M: SANTA LEVELS HIM! It is better to give than to receive!
+V: He's supposed to be jolly! That was not jolly!
+
+@ strike.big v:santa
+M: Right in the beard! He rang Santa's bells!
+V: Did you hear that jingle? Beautiful. Do it again.
+
+@ slam a:santa
+M: Santa has him way up there! He's hanging him like an ornament!
+
+@ ko v:santa
+M: Santa is OUT! Not a creature is stirring!
+V: That's the best one you've done all year, Brannigan.
+
+@ critical v:santa
+M: Santa is in trouble! The twinkle is going out of his eye!
+V: Where's your naughty list now, big man?
+
+@ comeback a:santa
+M: Listen to those bells! Santa is FIRING UP!
+V: Who gave him a cookie? Who gave that man a COOKIE?
+
+@ pin.near v:santa
+M: SANTA GOT OUT! You cannot cancel Christmas!
+V: I was so close! I had the decorations half down!
+
+@ taunt a:santa
+M: Both hands on his belly, and he's laughing at him!
+V: What's funny? Nobody told a joke. I hate that.
+
+M: Santa's waving to the crowd! He knows every one of them by name!
+V: That's called surveillance.
+
+@ momentum a:santa
+M: The Christmas spirit is taking over! Santa is on a roll!
+V: On a roll is right. Look at the size of him.
+
+@ ai.nosell a:santa
+M: He bounced off! He hit Santa in the belly, and he bounced off!
+V: Like a bowl full of jelly. Disgusting.

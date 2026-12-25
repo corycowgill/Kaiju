@@ -11,6 +11,7 @@
 // ctx.continueRun(), W.swapRival(the other kaiju), a harder match, the score
 // carries on. A knockout is a fall too: the winner walks over and covers for
 // a three count that cannot be kicked out of.
+import { isHidden } from '../monsters.js';
 import { EV } from './events.js';
 import { FINISHERS } from './grapple.js';
 import { placeText, theName } from './venue.js';
@@ -108,7 +109,7 @@ export function createMatch(ctx, W) {
   const beaten = new Set();
   function pickChallenger() {
     beaten.add(W.rival.key);
-    const keys = Object.keys(ctx.MONSTERS || {}).filter((k) => k !== W.player.key);
+    const keys = Object.keys(ctx.MONSTERS || {}).filter((k) => k !== W.player.key && !isHidden(k));
     let left = keys.filter((k) => !beaten.has(k));
     if (!left.length) { beaten.clear(); beaten.add(W.rival.key); left = keys.filter((k) => k !== W.rival.key); } // (the whole roster beaten: round again)
     return left.length ? pick(left) : '';

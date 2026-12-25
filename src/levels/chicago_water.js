@@ -439,7 +439,72 @@ export function makeWaterMaterial(field, opts = {}) {
         #include <opaque_fragment>`);
   };
   mat.customProgramCacheKey = () => 'chi-water-lakefront-v7a';
+  if (opts.ice) {
+    // Winter Chicago: the same water with ice on it. A program of its own, laid over the text above, which stays as it is
+    const water = mat.onBeforeCompile;
+    mat.onBeforeCompile = function (sh, r) { water.call(this, sh, r); sh.fragmentShader = _iceOver(sh.fragmentShader); };
+    mat.customProgramCacheKey = () => 'chi-water-ice-v1';
+    for (const [k, hex] of Object.entries({ uDeep: 0x26384a, uMid: 0x33485a, uShallow: 0x4b6272, uShore: 0x5d7480, uRiver: 0x2c3d45, uRiverEdge: 0x3c4f57, uSky: 0x9fb0cc })) uniforms[k].value.setHex(hex);
+    uniforms.uWaveAmp.value = 0.12;
+  }
   return mat;
+}
+
+// The ice: plates frozen to one another along the walls and all over the river, floes with black water between them further
+// out. Where a kaiju has just waded (its rings, wake and trail) it lies broken open for as long as those last.
+const ICE_GLSL = `
+      float wIce;
+      vec2 iceHash(vec2 p) { return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453); }
+      // x: how far to the plate's edge, y: a number of its own
+      vec2 icePlate(vec2 p) {
+        vec2 n = floor(p), f = p - n, mr = vec2(0.0), mg = vec2(0.0); float md = 8.0;
+        for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+          vec2 g = vec2(float(i), float(j)), r = g + iceHash(n + g) * 0.86 + 0.07 - f; float d = dot(r, r);
+          if (d < md) { md = d; mr = r; mg = g; }
+        }
+        md = 8.0;
+        for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+          vec2 g = mg + vec2(float(i), float(j)), r = g + iceHash(n + g) * 0.86 + 0.07 - f, e = r - mr;
+          if (dot(e, e) > 1e-4) md = min(md, dot(0.5 * (mr + r), normalize(e)));
+        }
+        return vec2(md, iceHash(n + mg + 7.0).x);
+      }
+      // Where a kaiju has been wading: open water about its legs and behind it, freezing over again as its trail grows old
+      float iceOpen(vec2 p, float ragged) {
+        float open = 0.0;
+        for (int i = 0; i < ${NTRAIL} - 1; i++) {
+          vec4 A = uTrail[i], B = uTrail[i + 1];
+          if (uTime - A.z > ${(NTRAIL * 0.3).toFixed(1)} || uTime - B.z > ${(NTRAIL * 0.3).toFixed(1)} || A.z < 0.0 || B.z < 0.0) continue;
+          vec2 ab = B.xy - A.xy; float t = clamp(dot(p - A.xy, ab) / max(dot(ab, ab), 1e-3), 0.0, 1.0);
+          float age = (uTime - mix(A.z, B.z, t)) / ${(NTRAIL * 0.3).toFixed(1)}, d = length(p - A.xy - ab * t);
+          open = max(open, 1.0 - smoothstep(0.0, 1.6, d + ragged * 4.0 - 8.5 * (1.0 - age * age)));
+        }
+        return max(open, step(0.02, uWakeAmt) * (1.0 - smoothstep(0.0, 1.6, length(p - uWake.xy) + ragged * 4.0 - 9.0)));
+      }`;
+function _iceOver(src) {
+  const put = (a, b) => { if (!src.includes(a)) console.warn('[winter] the water shader has changed: ' + a.slice(0, 40)); src = src.replace(a, () => b); };
+  put(`uniform vec4 uTrail[${NTRAIL}];`, `uniform vec4 uTrail[${NTRAIL}];` + ICE_GLSL);
+  put('diffuseColor.rgb = mix(c, vec3(0.90, 0.94, 0.95), wFoam * 0.75);', `diffuseColor.rgb = mix(c, vec3(0.90, 0.94, 0.95), wFoam * 0.75);
+          {
+            // (bent a little by the wave map: no plate has a ruled edge)
+            vec2 ip = (vWXZ + (vec2(fn, fn2) - 0.5) * 3.0) * 0.105;
+            float offshore = smoothstep(16.0, 74.0, d + (fn - 0.5) * 26.0) * (1.0 - fld.g), aa = max(length(fwidth(ip)), 0.012);
+            vec2 big = icePlate(ip), small = icePlate(ip * 2.7 + 5.0);
+            float gap = mix(0.012, 0.13, offshore), edge = smoothstep(gap, gap + aa, big.x);
+            float keep = step(big.y, mix(1.1, 0.62, offshore));
+            float crack = 1.0 - smoothstep(0.0, 0.03 + aa * 1.6, small.x);
+            wIce = edge * keep * (1.0 - max(clamp(fx * 2.2, 0.0, 1.0), iceOpen(vWXZ, small.y))) * (1.0 - 0.35 * crack * (1.0 - smoothstep(0.03, 0.2, aa)));
+            float drift = smoothstep(0.40, 0.66, fn * 0.65 + fn2 * 0.35 + (big.y - 0.5) * 0.22);
+            vec3 ice = mix(vec3(0.27, 0.37, 0.46), vec3(0.42, 0.52, 0.60), big.y) * (0.9 + 0.2 * fn2);
+            ice = mix(ice, vec3(0.66, 0.71, 0.79), drift * 0.92);
+            // (a pale rim where the plates have ground against each other)
+            ice = mix(ice, vec3(0.62, 0.70, 0.78), (1.0 - smoothstep(gap + 0.01, gap + 0.07 + aa, big.x)) * 0.7);
+            diffuseColor.rgb = mix(diffuseColor.rgb, ice, wIce);
+            wFoam *= 1.0 - wIce;
+          }`);
+  put('uWaveAmp * calm + wFxSlope;', 'uWaveAmp * calm * (1.0 - 0.94 * wIce) + wFxSlope;');
+  put('float calmK = 1.0 - wFoam;', 'float calmK = (1.0 - wFoam) * (1.0 - 0.8 * wIce);');
+  return src;
 }
 
 /**

@@ -30,6 +30,7 @@ const PORTRAIT = {
   godzilla: { pos: '49% 18%', size: '240%' }, ghidorah: { pos: '45% 3%', size: '240%' }, mecha: { pos: '98% 24%', size: '240%' },
   cindervault: { pos: '48% 5%', size: '240%' }, brineveil: { pos: '52% 14%', size: '240%' }, rimehorn: { pos: '73% 24%', size: '240%' },
   vesperax: { pos: '52% 10%', size: '240%' }, thornwake: { pos: '45% 13%', size: '240%' }, ferrumaw: { pos: '49% 24%', size: '240%' },
+  santa: { pos: '47% 2%', size: '240%' },
 };
 const FIRST = { godzilla: true, ghidorah: true, mecha: true };   // (these three come from the venue's own waters and wreckage)
 const HOME = { player: 'FROM THE DEPTHS OF LAKE MICHIGAN', rival: 'FROM THE WRECKAGE OF THE LOOP' };

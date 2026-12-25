@@ -243,7 +243,7 @@ export function createOnlineUI({ monsters, profile, onLoad, onLeave, i18n }) {
       if (!client.room) {
         $('#on-mode').value = mode === 'vs' ? 'vs' : 'title';
         $('#on-city').value = city;
-        $('#on-fighter').value = fighter || FIGHTERS[0];
+        $('#on-fighter').value = FIGHTERS.includes(fighter) ? fighter : FIGHTERS[0];
         $('#on-connect').hidden = false;
         $('#on-room').hidden = true;
       }

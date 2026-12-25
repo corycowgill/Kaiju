@@ -23,6 +23,7 @@ import { SF_DEBRIS_GLBS } from './levels/sfManifest.js';
 import { buildTokyo as buildTokyoLevel, loadTokyoLayout, tokyoBuildingGLBs, tokyoPropGLBs, tokyoVehicleGLBs, tokyoLod1GLBs } from './levels/tokyo.js';
 import { TOKYO_DEBRIS_GLBS } from './levels/tokyoManifest.js';
 import { setArenaSite } from './levels/chicago_arena.js';
+import { snowMaterial } from './levels/winterSnow.js';
 import { carveUniforms, carveCloneMat, carveDepthMat } from './wrestling/carve.js';
 import { originalMatrix, rememberBuilding } from './online/buildings.js';
 import { addRubbleHeap, updateRubbleHeaps, stageRubbleHeaps, addRuinCap, heapTopAt } from './rubbleHeap.js';
@@ -547,6 +548,7 @@ const _c2box = new THREE.Box3(), _c2v = new THREE.Vector3(), _c2n = new THREE.Ve
  *  or facing differ, so palette colours and flat faces survive. null for
  *  anything tall, already light, or that loses a part or saves under 40%. */
 function _coarseTwin(geom, matrices) {
+  if (geom.userData.noTwin) return null; // (all of it finer than a cell: bare twigs, strung bulbs)
   if (_coarseTwins.has(geom)) return _coarseTwins.get(geom);
   let out = null;
   const pos = geom.attributes.position, uv = geom.attributes.uv, nor = geom.attributes.normal, col = geom.attributes.color;
@@ -1833,7 +1835,10 @@ function _dropCores() {
 // looked up) on top of the copy itself, and the first frame of an ultimate makes a hundred.
 // All the pieces of one building's mesh share one vertex array and one instance matrix.
 const _pieces = new Map();   // _pieceKey of a building's material -> its spares
-const _pieceKeys = new WeakMap();
+let _pieceKeys = new WeakMap();
+/** The building materials' defines have changed (winterSnow.js): their keys are read again. (The spares of a building's pieces,
+ *  _stMats, go from one city to the next by these: a wall in summer came back with snow on it.) */
+export function forgetPieceKeys() { _pieceKeys = new WeakMap(); }
 /** What decides a material's shader program: pieces of two materials that agree in all of this can stand in for each
  *  other (everything else is a uniform, and _takePiece copies those). Every flag, text and texture slot it has, and
  *  which of its numbers are not 0: more than three looks at, never less. */
@@ -6884,9 +6889,15 @@ function _paintCar(group, paints) {
     if (!o.isMesh || !o.material || Array.isArray(o.material)) return;
     const key = o.material.uuid + '|' + hex;
     let m = _painted.get(key);
-    if (!m) { m = o.material.clone(); m.name = o.material.name; m.color.multiply(new THREE.Color(hex)); m.userData.shared = true; _painted.set(key, m); }
+    if (!m) { m = o.material.clone(); m.name = o.material.name; m.color.multiply(new THREE.Color(hex)); m.userData.shared = true; snowMaterial(m); _painted.set(key, m); }
     o.material = m;
   });
+}
+
+/** Every material this city's traffic and parked cars are drawn with (a paint not yet mixed gets its snow in _paintCar). */
+export function forEachCarMaterial(fn) {
+  for (const t of _carTemplates) if (_carFor(t)) t.scene.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) fn(m); });
+  for (const m of _painted.values()) fn(m);
 }
 
 /** The level's vehicle defs (shared v2 vehicles plus the level's own). */
