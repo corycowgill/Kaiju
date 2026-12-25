@@ -1263,3 +1263,25 @@ test('a building stands more plain blows the taller it is, and working on one pa
   assert.equal(bashes.land(b,0,5),null,'nothing for beating rubble');
   const c={maxHp:120,hp:60};assert.equal(bashes.land(c,120,0).n,1);c.hp=50;assert.equal(bashes.land(c,60,0.02).n,1,'one blow in two parts is one');c.hp=40;assert.equal(bashes.land(c,50,60).n,1,'left alone, it starts again');
 });
+
+test('every module of src is in the import map under the build number, and nothing in the map is gone',async()=>{
+  const fs=await import('node:fs'),path=await import('node:path'),root=new URL('../',import.meta.url);
+  const page=fs.readFileSync(new URL('index.html',root),'utf8'),map=JSON.parse(page.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports;
+  const build=fs.readFileSync(new URL('src/game.js',root),'utf8').match(/\[KAIJU HAVOC\] build', '([\d.]+)'/)[1];
+  const files=[];(function walk(d){for(const e of fs.readdirSync(new URL(d,root),{withFileTypes:true}))if(e.isDirectory())walk(d+e.name+'/');else if(e.name.endsWith('.js'))files.push('./'+d+e.name);})('src/');
+  const tags=[...page.matchAll(/<script type="module"[^>]* src="([^"?]+)\?v=([\d.]+)"/g)].map(m=>{assert.equal(m[2],build,m[1]);return m[1];});
+  // (one that is missing keeps its address for ever: a browser that has it runs the old file beside the new ones)
+  for(const f of files)if(!tags.includes(f))assert.equal(map[f],`${f}?v=${build}`,`${f} in the import map of index.html`);
+  for(const k of Object.keys(map))if(k.startsWith('./src/'))assert.ok(files.includes(k),`${k} is in the import map but not in src`);
+  assert.deepEqual([...new Set([...page.matchAll(/\?v=([\d.]+)/g)].map(m=>m[1]))],[build],'one build number in the page');
+  assert.ok(fs.readFileSync(new URL('README.md',root),'utf8').includes(`Current build: **v${build}**`),'README.md names the build');
+});
+
+test('the tear shader takes its boxes as nine plain numbers, written corner by corner',async()=>{
+  const {carveUniforms:createCarveUniforms}=await import('../src/wrestling/carve.js');
+  const U=createCarveUniforms();
+  assert.ok(U.uCarveMin.value instanceof Float32Array&&U.uCarveMin.value.length===9);assert.ok(U.uCarveMin.at[1].x>=1e5&&U.uCarveMax.at[1].x<=-1e5,'nothing cut to begin with');
+  U.uCarveMin.at[1].set(1,2,3);U.uCarveMax.at[2].copy(new THREE.Vector3(4,5,6));U.uCarveMax.at[0].setScalar(7);U.uCarveMin.at[2].fromArray([8,9,10]);
+  assert.deepEqual([...U.uCarveMin.value.slice(3)],[1,2,3,8,9,10]);assert.deepEqual([...U.uCarveMax.value.slice(0,3),...U.uCarveMax.value.slice(6)],[7,7,7,4,5,6]);
+  assert.deepEqual(U.uCarveMin.at[2].toArray(),[8,9,10]);assert.notEqual(createCarveUniforms().uCarveMin.value,U.uCarveMin.value);
+});

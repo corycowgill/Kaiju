@@ -75,11 +75,40 @@ function clean(raw) {
   return d;
 }
 
-/** storage: getItem / setItem (the player's profile storage). Never throws. */
+/** storage: getItem / setItem (the player's profile storage). Never throws.
+ *  The game may be open in more than one tab: a save puts what this tab has changed on top of what is stored now (it wrote
+ *  back all it had read when it was opened, over whatever another tab had earned since). */
 export function createHavocMeta(storage) {
   let persistent = true;
-  let data;
-  try { data = clean(JSON.parse(storage.getItem(HAVOC_META_KEY) || 'null')); } catch { data = clean(null); persistent = false; }
+  let data, seen = null; // (seen: the text last read or written here)
+  try { seen = storage.getItem(HAVOC_META_KEY) || null; data = clean(JSON.parse(seen)); } catch { data = clean(null); persistent = false; }
+  const copy = (d) => JSON.parse(JSON.stringify(d));
+  let base = copy(data); // what is stored, as far as this tab knows: data less base is what it has changed
+  /** Takes in what another tab has stored since. */
+  function pull() {
+    let text, raw;
+    try { text = storage.getItem(HAVOC_META_KEY) || null; if (!text || text === seen) return; raw = JSON.parse(text); } catch { return; }
+    if (!record(raw) || raw.version !== 1) return;
+    const now = clean(raw), stored = copy(now);
+    // (less there than this tab knows was stored: a tab of the game as it was before saves were put together, which has
+    // written its old state back. What is known here stands)
+    const worth = (d) => PERKS.reduce((n, p) => n + p.costs.slice(0, d.perks[p.id] || 0).reduce((a, c) => a + c, 0), d.bank);
+    if (worth(now) < worth(base) || PERKS.some((p) => (now.perks[p.id] || 0) < (base.perks[p.id] || 0))) { now.bank = data.bank; now.perks = { ...data.perks }; }
+    else {
+      now.bank = Math.max(0, now.bank + data.bank - base.bank);
+      for (const p of PERKS) {
+        const l = (now.perks[p.id] || 0) + (data.perks[p.id] || 0) - (base.perks[p.id] || 0);
+        if (l > 0) now.perks[p.id] = Math.min(l, p.costs.length);
+      }
+    }
+    for (const [id, c] of Object.entries(data.cities)) {
+      const n = (now.cities[id] ||= { got: [], total: 0 });
+      n.got = [...new Set([...n.got, ...c.got])];
+      if (c.total !== (base.cities[id]?.total || 0)) n.total = c.total;
+    }
+    for (const [id, w] of Object.entries(data.wins)) now.wins[id] = Math.max(w, (now.wins[id] || 0) + w - (base.wins[id] || 0));
+    data = now; base = stored; seen = text; sets.clear();
+  }
   const sets = new Map(); // city -> Set of landmark names
   const known = new Map(); // city -> Set of the names that count there now (this session)
   const setOf = (city) => {
@@ -89,7 +118,11 @@ export function createHavocMeta(storage) {
   let dirty = false;
   function save() {
     dirty = false;
-    try { storage.setItem(HAVOC_META_KEY, JSON.stringify(data)); } catch { persistent = false; }
+    pull();
+    try {
+      const text = seen = JSON.stringify(data); // (seen first: where nothing can be stored, the profile hands this very text back, and it is not another tab's)
+      storage.setItem(HAVOC_META_KEY, text); base = copy(data);
+    } catch { persistent = false; }
   }
   const city = (id) => (data.cities[id] ||= { got: [], total: 0 });
   return {
@@ -103,8 +136,10 @@ export function createHavocMeta(storage) {
       return p && l < p.costs.length ? p.costs[l] : null;
     },
     buy(id) {
+      const shown = this.perkCost(id);
+      pull();
       const cost = this.perkCost(id);
-      if (cost === null || cost > data.bank) return false;
+      if (cost === null || cost !== shown || cost > data.bank) return false; // (shown: another tab has bought this level, and the next one costs more)
       data.bank -= cost;
       data.perks[id] = (data.perks[id] || 0) + 1;
       save();

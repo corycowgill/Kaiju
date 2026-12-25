@@ -74,14 +74,16 @@ const SAMPLER_2D = 0x8b5e, PMREM = 306, TRIANGLES = 4;
 
 /** @param renderer the game's  @param block a Float32Array uniform every material shares (look.js lookData)
  *  Returns { on } (set false: three draws everything), or null where it does not apply.
- *  OFF unless the page has ?fastdraw=1. Measured on the finished build (RTX 4060, i9-13900F, three-run
- *  medians, 900 frames): 4-6% more frames a second uncapped in Tokyo and Chicago fights (fewer in NYC),
- *  but the worst frames got worse: Tokyo spin's 1% low 112 -> 33 fps, its slowest frame 12 -> 97 ms,
- *  single GL calls held 20-36 ms by a GPU process that fell behind. At 60 Hz with vsync the two were
- *  identical (spin 1% low 58 / 55, fight 42 / 42). Kept, to be measured again on slower CPUs, where
- *  its 1.3 ms of CPU a fight frame (6.2 vs 7.5) may be worth more. */
-export function installFastDraw(renderer, block) {
-  if (THREE.REVISION !== '160' || !renderer.capabilities.isWebGL2 || !/[?&]fastdraw=1\b/.test(location.search)) return null;
+ *  on: whether it is used where the page does not say (game.js: on desktop); ?fastdraw=0 / 1 overrides.
+ *  It was off from 2026-12-11 to 12-24: worst frames had got worse uncapped, single GL calls held up by a GPU
+ *  process that fell behind. Buildings that come apart have since tripled the draws of a fight. Measured again on
+ *  v1.30.30 against v1.30.29 (RTX 4060, 60 Hz, the real clock, with that build's other savings): New York fight
+ *  47 -> 53 fps, frames over 33 ms 30 -> 19; Tokyo rampage 1% low 28-30 -> 31-33, slowest frames no longer. Drawn both ways,
+ *  some 280 moments of every mode (first person inside its own frames, where hooks change the material) were
+ *  the same picture. */
+export function installFastDraw(renderer, block, on = false) {
+  const asked = location.search.match(/[?&]fastdraw=([01])\b/);
+  if (THREE.REVISION !== '160' || !renderer.capabilities.isWebGL2 || !(asked ? asked[1] === '1' : on)) return null;
   const gl = renderer.getContext(), state = renderer.state, properties = renderer.properties, info = renderer.info;
   const slow = renderer.renderBufferDirect, render0 = renderer.render;
   if (!slow || !render0 || !state || !state.useProgram || !state.setMaterial || !properties || !info.update) return null;
@@ -103,6 +105,9 @@ export function installFastDraw(renderer, block) {
   let epoch = 0;             // up by one whenever an array's buffer is made again
   gl.bufferData = function (target, data) {
     bufferData.apply(gl, arguments);
+    // (part of an array, sent with an offset: fxBatch.js's cards, one array for every run of them. No geometry of three's,
+    // and counted as one it had every remembered draw look its buffers up again while there was any effect on screen)
+    if (arguments.length > 3) return;
     if ((target !== gl.ARRAY_BUFFER && target !== gl.ELEMENT_ARRAY_BUFFER) || !ArrayBuffer.isView(data)) return;
     const b = gl.getParameter(target === gl.ARRAY_BUFFER ? gl.ARRAY_BUFFER_BINDING : gl.ELEMENT_ARRAY_BUFFER_BINDING), old = bufOf.get(data);
     if (old !== undefined) epoch++;
@@ -146,7 +151,7 @@ export function installFastDraw(renderer, block) {
   };
   /** The draws from here on are this pass's. */
   function into(c) { C = c; curPI = curPP = null; boundT.length = 0; }
-  let inFast = false, curPI = null, curPP = null, curCW = false;
+  let inFast = false, curPI = null, curPP = null;
   const boundT = [], boundV = []; // texture and its version on each unit, while the fast draws go on
   /** The state back as three believes it is; mid: it will draw on in this pass. */
   function toThree(mid) {
@@ -524,9 +529,12 @@ export function installFastDraw(renderer, block) {
     // (mirrored: the sign of the matrix's upper 3x3)
     const e = o.matrixWorld.elements;
     const cw = e[0] * (e[5] * e[10] - e[6] * e[9]) - e[4] * (e[1] * e[10] - e[2] * e[9]) + e[8] * (e[1] * e[6] - e[2] * e[5]) < 0;
-    if (curPP !== pp) { refresh(pp, m); state.setMaterial(m, cw); curPP = pp; curCW = cw; } else {
+    if (curPP !== pp) { refresh(pp, m); state.setMaterial(m, cw); curPP = pp; } else {
       if (pp.shader && m.uniformsNeedUpdate === true) refresh(pp, m);
-      if (cw !== curCW || C.shadow) { state.setMaterial(m, cw); curCW = cw; } // (the shadow map's one material takes the side of each thing it draws)
+      // (every time, as three does: the shadow map's one material takes the side of each thing it draws, and in first person
+      // the body is drawn with its colour and depth masked by a hook, and the arms in the same skin without. What has not
+      // changed costs a comparison)
+      state.setMaterial(m, cw);
     }
     if (pi.rs) { const c = pi.rs.cache, v = o.receiveShadow; if (c[0] !== v) { gl.uniform1i(pi.rs.addr, v); c[0] = v; } }
     if (pi.mv) m4(pi.mv, o.modelViewMatrix.elements);

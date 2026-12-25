@@ -45,6 +45,21 @@ const _v = new THREE.Vector3(), _s = new THREE.Vector3(), _ax = new THREE.Vector
 const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 
 // ------------------------------------------------------------------ the shader addition
+// (the boxes: nine numbers as the shader takes them, and a Vector3's ways of writing them. As three Vector3 each, three
+// laid them out anew for every broken building on every change of material: half a millisecond a frame in New York)
+class CarveBox {
+  constructor(a, o) { this.a = a; this.o = o; }
+  get x() { return this.a[this.o]; }
+  get y() { return this.a[this.o + 1]; }
+  get z() { return this.a[this.o + 2]; }
+  set(x, y, z) { const a = this.a, o = this.o; a[o] = x; a[o + 1] = y; a[o + 2] = z; return this; }
+  setScalar(s) { return this.set(s, s, s); }
+  copy(v) { return this.set(v.x, v.y, v.z); }
+  toArray() { return [this.x, this.y, this.z]; }
+  fromArray(v) { return this.set(v[0], v[1], v[2]); }
+}
+/** A uniform vec3[3]. value: what three uploads; at[i]: the i-th corner, to read and write. */
+const corners = (s) => { const value = new Float32Array(9).fill(s); return { value, at: [0, 3, 6].map((o) => new CarveBox(value, o)) }; };
 const mkU = () => ({
   uCarveGlow: { value: 0 }, // embers along the break, 0..1
   uCarveMode: { value: 0 }, // 0 off | 1 discard inside the boxes | 2 keep inside box 0 (and still discard inside boxes 1, 2) (2.25: as 2, a low foot, little soot) | 3 nothing cut: sooted wreckage | 4 keep the cells of the mask that carry this piece's id (city.js, a building's structure)
@@ -54,8 +69,8 @@ const mkU = () => ({
   uCarveG0: { value: new THREE.Vector4() },   // the grid's middle at its foot (x, y, z), and this piece's id
   uCarveG1: { value: new THREE.Vector4(1, 0, 1, 1) },   // cos and sin of the lot's turn, cells along x and z
   uCarveG2: { value: new THREE.Vector4(1, 1, 1, 1) },   // 1 / a cell's size (x, y, z), levels
-  uCarveMin: { value: [new THREE.Vector3(BIG, BIG, BIG), new THREE.Vector3(BIG, BIG, BIG), new THREE.Vector3(BIG, BIG, BIG)] },
-  uCarveMax: { value: [new THREE.Vector3(-BIG, -BIG, -BIG), new THREE.Vector3(-BIG, -BIG, -BIG), new THREE.Vector3(-BIG, -BIG, -BIG)] },
+  uCarveMin: corners(BIG),
+  uCarveMax: corners(-BIG),
 });
 // (aPiece: a loose piece of a building's own number, plus a thousand, and its glow. All the pieces of one building share
 // one material: with one each, everything the lights and the fog are was sent again for every piece, every frame)
@@ -394,7 +409,7 @@ export function createCarver(ctx, W) {
     if (P.depth) P.depth.dispose();
     P.meshes.length = 0; P.caps.length = 0;
   }
-  const setBox = (U, i, x0, y0, z0, x1, y1, z1) => { U.uCarveMin.value[i].set(x0, y0, z0); U.uCarveMax.value[i].set(x1, y1, z1); };
+  const setBox = (U, i, x0, y0, z0, x1, y1, z1) => { U.uCarveMin.at[i].set(x0, y0, z0); U.uCarveMax.at[i].set(x1, y1, z1); };
 
   // ---- wounds ----
   function open(b, kind, by) {
@@ -562,14 +577,14 @@ export function createCarver(ctx, W) {
   return {
     TUNE: T,
     networkState() {
-      const piece=P=>P?{matrix:P.M.toArray(),mode:P.U.uCarveMode.value,glow:P.U.uCarveGlow.value,min:P.U.uCarveMin.value.map(v=>v.toArray()),max:P.U.uCarveMax.value.map(v=>v.toArray()),caps:P.caps.map(c=>c.userData.local.toArray())}:null;
+      const piece=P=>P?{matrix:P.M.toArray(),mode:P.U.uCarveMode.value,glow:P.U.uCarveGlow.value,min:P.U.uCarveMin.at.map(v=>v.toArray()),max:P.U.uCarveMax.at.map(v=>v.toArray()),caps:P.caps.map(c=>c.userData.local.toArray())}:null;
       return {wounds:wounded.map(w=>({key:buildingKey(w.b),kind:w.kind,by:w.by,removed:w.removed,tears:w.tears,bites:w.bitesAt,half:w.biteHalf,stump:piece(w.stump),upper:piece(w.upper),rest:piece(w.rest)})),chunks:[...chunks].map(ch=>({id:ch.networkId||=(++nextChunk),key:buildingKey(ch.b),piece:piece(ch.piece)}))};
     },
     applyNetworkState(state,find) {
       const sync=(wd,old,data)=>{
         if(!data){freePiece(old);return null;}const P=old||mkPiece(wd,data.mode,false);
         P.U.uCarveMode.value=data.mode;P.U.uCarveGlow.value=data.glow;
-        data.min.forEach((v,i)=>P.U.uCarveMin.value[i].fromArray(v));data.max.forEach((v,i)=>P.U.uCarveMax.value[i].fromArray(v));
+        data.min.forEach((v,i)=>P.U.uCarveMin.at[i].fromArray(v));data.max.forEach((v,i)=>P.U.uCarveMax.at[i].fromArray(v));
         while(P.caps.length<data.caps.length){const c=capMesh();c.userData.local=new THREE.Matrix4();P.caps.push(c);}
         data.caps.forEach((m,i)=>P.caps[i].userData.local.fromArray(m));setPiece(P,_m.fromArray(data.matrix));return P;
       };

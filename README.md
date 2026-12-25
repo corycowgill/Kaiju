@@ -6,7 +6,7 @@
 
 A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio that lets the model cook, then eats whatever comes out of the oven.
 
-Current build: **v1.30.29** (`index.html` import map; `src/game.js` logs it on boot).
+Current build: **v1.30.30** (`index.html` import map; `src/game.js` logs it on boot).
 
 ---
 
@@ -1043,7 +1043,7 @@ Then visit `http://localhost:8000` and start stomping.
 | `?vo=0` | Mute the announce booth |
 | `?nointro` / `?intro=0` | Skip the intro video |
 | `?vfx=legacy` | Original procedural effects |
-| `?fastdraw=1` | Try the experimental fast draw path |
+| `?fastdraw=0` / `1` | Leave all drawing to three.js / use the fast draw path (`src/renderPerf.js`; the default on desktop, not on phones) |
 | `?ktx2=0`, `?mtex=full` | Original textures instead of KTX2 / phone variants (testing) |
 | `?tod=0.5` | Fix the time of day, 0 to 1 (look testing) |
 

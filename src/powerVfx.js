@@ -19,6 +19,7 @@ const smooth01 = x => { x = clamp(x); return x * x * (3 - 2 * x); };
 // (userData.shared on geometry / material) are never disposed. game.js's START loading
 // stages every power, then warmPowerPool tops the pool up and draws it once.
 const _pool = new Map();
+const _noMatrix = new THREE.InstancedBufferAttribute(new Float32Array(16), 16);
 let _cap = 24; // parts kept per kind (raised to the warm fill)
 const _poolStats = { made: 0, reused: 0, given: 0, byKey: {} };
 if (typeof window !== 'undefined') window.__powerPool = { pool: _pool, stats: _poolStats }; // (QA: the up-front loading audit)
@@ -127,7 +128,8 @@ function _give(mesh) {
   const k = mesh.userData.poolKey;
   _poolStats.given++;
   mesh.removeFromParent();
-  if (mesh.userData.once) return; // (nothing of its own to keep or to free)
+  // (its matrices are another mesh's, back in the pool: three must not free them. What the draw path keeps for it goes)
+  if (mesh.userData.once) { if (mesh.isInstancedMesh) { const at = mesh.instanceMatrix; mesh.instanceMatrix = _noMatrix; mesh.dispose(); mesh.instanceMatrix = at; } return; }
   let a = _pool.get(k);
   if (!a) _pool.set(k, a = []);
   if (a.length < _cap) a.push(mesh);

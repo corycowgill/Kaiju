@@ -5,6 +5,7 @@ import { createPlayerHistory, HISTORY_KEY } from '../src/playerHistory.js';
 import { createAchievementTracker } from '../src/achievements.js';
 import { createChampionshipTour } from '../src/championshipTour.js';
 import { createHavocChallenges, CHALLENGES } from '../src/havocChallenges.js';
+import { createHavocMeta, PERKS } from '../src/havocRun.js';
 function fixture(seed = {}) {
   const values = new Map(Object.entries(seed)); let fail = false, id = 0;
   const storage = { getItem: (key) => values.get(key) ?? null,
@@ -133,4 +134,103 @@ test('a tab that changed nothing never writes over what another tab has earned',
   assert.equal(createChampionshipTour({ storage: s }).progress().belts, 1);
   assert.equal(createHavocChallenges({ storage: s }).summary().completed, 1);
   assert.equal(createPlayerHistory({ storage: s }).recent().length, 1);
+});
+
+// (both tabs busy: each used to write back the save as it had read it, with its own changes in it and the other's gone)
+test('two tabs that both earn keep what both have earned: DNA, perks, landmarks and wins', () => {
+  const f = fixture(); createHavocMeta(f.manager().storage).earn(1000);
+  const a = createHavocMeta(f.manager().storage), b = createHavocMeta(f.manager().storage), read = () => createHavocMeta(f.manager().storage);
+  b.earn(5000); a.earn(10);
+  assert.equal(read().bank, 6010); assert.equal(a.bank, 6010);
+  a.markLandmark('chicago', 'Willis Tower'); b.markLandmark('chicago', 'Aon Center'); b.markLandmark('nyc', 'One57'); a.flush(); b.flush(); a.win('chicago'); b.win('chicago');
+  assert.ok(read().hasLandmark('chicago', 'Willis Tower') && read().hasLandmark('chicago', 'Aon Center') && read().hasLandmark('nyc', 'One57'));
+  assert.equal(read().wins('chicago'), 2);
+  // the same level bought in both: paid for once, the second click is refused (its price has gone up), and then buys the next
+  const p = PERKS.find((x) => x.costs.length > 1), before = read().bank;
+  assert.equal(a.buy(p.id), true); assert.equal(b.buy(p.id), false);
+  assert.equal(read().perkLevel(p.id), 1); assert.equal(read().bank, before - p.costs[0]);
+  assert.equal(b.buy(p.id), true); assert.equal(read().perkLevel(p.id), 2); assert.equal(read().bank, before - p.costs[0] - p.costs[1]);
+});
+test('a save that failed keeps its earnings for the next one, and is not counted twice', () => {
+  const values = new Map(); let full = false;
+  const storage = { getItem: (k) => values.get(k) ?? null, setItem(k, v) { if (full) throw Error('Quota exceeded'); values.set(k, v); } };
+  const a = createHavocMeta(storage), b = createHavocMeta(storage);
+  a.earn(100); full = true; a.earn(50); full = false; b.earn(7); a.earn(1);
+  assert.equal(createHavocMeta(storage).bank, 158); a.flush(); b.flush(); assert.equal(createHavocMeta(storage).bank, 158);
+});
+test('trophies, belts, medals and runs of two busy tabs are all kept', () => {
+  const f = fixture(), tabs = [f.manager(), f.manager()], last = () => f.manager().storage;
+  const t = tabs.map((m) => createAchievementTracker({ storage: m.storage }));
+  t[0].beginRun({ mode: 'havoc', monster: 'godzilla', level: 'chicago' }); t[1].beginRun({ mode: 'havoc', monster: 'mecha', level: 'nyc' });
+  for (let i = 0; i < 6; i++) { t[0].havoc('building'); t[1].havoc('building'); }
+  t[1].havoc('combo', 9); t[0].havoc('combo', 4); t[0].endRun(); t[1].endRun(); t[0].beginRun({ mode: 'havoc', monster: 'godzilla', level: 'chicago' }); t[0].havoc('building'); t[0].endRun();
+  const saved = JSON.parse(last().getItem('kaiju_achievements_v1'));
+  assert.equal(saved.stats['h.buildings'], 13); assert.equal(saved.stats['h.combo'], 9);
+  assert.deepEqual([...saved.sets.roster].sort(), ['godzilla', 'mecha']); assert.deepEqual([...saved.sets.cities].sort(), ['chicago', 'nyc']);
+
+  const [ta, tb] = tabs.map((m) => createChampionshipTour({ storage: m.storage })), win = { winner: 'player', playerFalls: 2, rivalFalls: 0, time: 90 };
+  const run = (tour, r = win) => { const { ticket } = tour.prepare(); tour.start(ticket); return tour.finish(ticket, r); };
+  assert.equal(run(tb).belts, 1); assert.equal(run(tb).belts, 2);
+  const late = run(ta); // (the first stage, fought here while the other tab was two belts on)
+  assert.equal(late.won, true); assert.equal(late.belts, 2);
+  const tour = createChampionshipTour({ storage: last() }).progress(); assert.equal(tour.belts, 2); assert.deepEqual(tour.attempts.slice(0, 2), [2, 1]);
+
+  const [ca, cb] = tabs.map((m) => createHavocChallenges({ storage: m.storage })), [m0, m1] = CHALLENGES;
+  const play = (c, m, time) => { const { ticket } = c.prepare(m.id); c.start(ticket); return c.finish(ticket, { won: true, time, score: 5 }); };
+  play(cb, m1, m1.gold); play(cb, m0, m0.silver); play(ca, m0, m0.gold);
+  const c = createHavocChallenges({ storage: last() }); assert.equal(c.summary().completed, 2); assert.equal(c.record(m0.id).medal, 3); assert.equal(c.record(m0.id).bestTime, m0.gold); assert.equal(c.record(m0.id).attempts, 2);
+  play(cb, m0, m0.silver); assert.equal(createHavocChallenges({ storage: last() }).record(m0.id).bestTime, m0.gold);
+});
+test('a run played while another tab is opened is one run, with its real end', () => {
+  const f = fixture(); let clock = 1000; const open = () => createPlayerHistory({ storage: f.manager().storage, now: () => ++clock, makeId: () => `run-${++clock}` });
+  const a = open(); a.begin({ mode: 'havoc', fighter: 'mecha', city: 'nyc' }); a.advance(0.2, 10, 1); a.flush();
+  const b = open(); // (it takes the run it finds under way for one that was cut off)
+  b.begin({ mode: 'title', fighter: 'godzilla', city: 'chicago' }); b.finish('won', { seconds: 60 });
+  a.finish('won', { score: 900, seconds: 300 });
+  const h = open(); assert.deepEqual(h.recent().map((r) => [r.mode, r.outcome]), [['havoc', 'won'], ['title', 'won']]);
+  assert.deepEqual(h.summary(), { played: 2, wins: 2, losses: 0, seconds: 360 });
+  // a tab with nothing of its own under way leaves the other's run standing: closed badly, it still counts as cut off
+  const c = open(), d = open(); d.begin({ mode: 'havoc', fighter: 'mecha', city: 'sf' }); c.begin({ mode: 'havoc', fighter: 'mecha', city: 'dc' }); d.flush(); c.finish('lost');
+  assert.equal(JSON.parse(f.manager().storage.getItem(HISTORY_KEY)).active?.city, 'sf');
+});
+// (the profile keeps what it could not store, and hands it back: taken for another tab's save, it was added again and again)
+for (const [name, make] of [['storage that is blocked', () => ({ storage: createPlayerProfiles({}).storage, full() {} })],
+  ['storage that is full', () => { const f = fixture(), m = f.manager(); return { storage: m.storage, full: f.fail }; }],
+  ['a profile removed in another tab', () => { const f = fixture(), a = f.manager(), id = a.create('Sam'); a.switchTo(id); const m = f.manager(); return { storage: m.storage, full: () => { a.switchTo('player-1'); f.manager().remove(id); } }; }]]) {
+  test(`everything counts once with ${name}`, () => {
+    const { storage, full } = make(); full();
+    const meta = createHavocMeta(storage), t = createAchievementTracker({ storage }), tour = createChampionshipTour({ storage }), hc = createHavocChallenges({ storage }), log = createPlayerHistory({ storage });
+    for (let i = 0; i < 5; i++) {
+      meta.earn(100); meta.win('nyc');
+      t.beginRun({ mode: 'havoc', monster: 'godzilla', level: 'chicago' }); t.havoc('building'); t.havoc('kill', 'tank'); t.endRun();
+      const a = tour.prepare(); tour.start(a.ticket); tour.cancel(a.ticket);
+      const b = hc.prepare(CHALLENGES[0].id); hc.start(b.ticket); hc.finish(b.ticket, { won: false, time: 10, score: 1 });
+      log.begin({ mode: 'havoc', fighter: 'mecha', city: 'nyc' }); log.finish('won', { seconds: 10 }); log.flush();
+    }
+    assert.equal(meta.bank, 500); assert.equal(meta.wins('nyc'), 5); assert.equal(tour.progress().attempts[0], 5); assert.equal(hc.record(CHALLENGES[0].id).attempts, 5);
+    assert.deepEqual(log.summary(), { played: 5, wins: 5, losses: 0, seconds: 50 }); assert.equal(log.recent().length, 5);
+    assert.equal(t.progress({ id: '-', stat: 'h.buildings', goal: 1e9 }), 5); assert.equal(t.progress({ id: '-', stat: 'h.tanks', goal: 1e9 }), 5);
+    for (const k of ['ghidorah', 'mecha', 'rimehorn']) { tour.select(k); hc.selectFighter(k); assert.equal(tour.selected, k); assert.equal(hc.fighter, k); }
+  });
+}
+test('the first fighter picked stands, whatever another tab has picked since both were opened', () => {
+  const f = fixture(), a = f.manager().storage, b = f.manager().storage, ta = createChampionshipTour({ storage: a }), tb = createChampionshipTour({ storage: b }), ca = createHavocChallenges({ storage: a }), cb = createHavocChallenges({ storage: b });
+  tb.select('ghidorah'); ta.select('mecha'); assert.equal(ta.selected, 'mecha'); assert.equal(createChampionshipTour({ storage: f.manager().storage }).selected, 'mecha');
+  cb.selectFighter('ghidorah'); ca.selectFighter('mecha'); assert.equal(ca.fighter, 'mecha');
+});
+test('runs stay in the order they were played when the clock is set back', () => {
+  const f = fixture(); let clock = 1e6, id = 0; const open = () => createPlayerHistory({ storage: f.manager().storage, now: () => ++clock, makeId: () => `run-${++id}` });
+  const run = (h, city) => { h.begin({ mode: 'havoc', fighter: 'mecha', city }); h.finish('won'); };
+  const a = open(); run(a, 'nyc'); run(a, 'dc'); clock = 10; run(open(), 'sf');
+  assert.deepEqual(open().recent().map((r) => r.city), ['sf', 'dc', 'nyc']);
+});
+test('a tab of the game from before, writing its old state back, takes nothing from this one', () => {
+  const f = fixture(), key = 'kaiju_havoc_meta_v1', s = f.manager().storage; createHavocMeta(s).earn(1000);
+  const keys = PROFILE_SAVE_KEYS.filter((k) => s.getItem(k)), old = Object.fromEntries(keys.map((k) => [k, s.getItem(k)]));
+  const m = createHavocMeta(s), t = createAchievementTracker({ storage: s }); t.beginRun({ mode: 'havoc', monster: 'godzilla', level: 'chicago' }); for (let i = 0; i < 9; i++) t.havoc('building'); t.flush();
+  m.earn(5000); const p = PERKS[0]; assert.equal(m.buy(p.id), true); m.win('nyc'); const bank = m.bank;
+  for (const k of keys) s.setItem(k, old[k]); s.setItem('kaiju_achievements_v1', JSON.stringify({ version: 1, stats: { 'h.buildings': 1 }, unlocked: {}, sets: {} }));
+  m.earn(10); t.havoc('building'); t.endRun();
+  const n = createHavocMeta(f.manager().storage); assert.equal(n.bank, bank + 10); assert.equal(n.perkLevel(p.id), 1); assert.equal(n.wins('nyc'), 1);
+  assert.equal(JSON.parse(s.getItem('kaiju_achievements_v1')).stats['h.buildings'], 10);
 });

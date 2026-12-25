@@ -115,6 +115,10 @@ Back to the locker room|Volver al vestuario|Retour aux vestiaires|控室に戻�
 Data warning|Aviso de datos|Avertissement de données|データ通信の注意|流量提醒
 This game downloads|Este juego descarga|Ce jeu télécharge|初回プレイ時に|首次游玩将下载
 of 3D assets on first play.|de recursos 3D la primera vez.|de ressources 3D au premier lancement.|の3Dデータをダウンロードします。|的3D资源。
+THE GAME HIT AN ERROR|EL JUEGO HA TENIDO UN ERROR|LE JEU A RENCONTRÉ UNE ERREUR|エラーが発生しました|游戏发生错误
+Your progress is saved. Reload to play on.|Tu progreso está guardado. Recarga para seguir jugando.|Votre progression est enregistrée. Rechargez pour continuer.|進行状況は保存されました。再読み込みして続けてください|进度已保存。重新加载即可继续游戏。
+Reload to play on.|Recarga para seguir jugando.|Rechargez pour continuer.|再読み込みして続けてください|重新加载即可继续游戏。
+RELOAD THE GAME|RECARGAR EL JUEGO|RECHARGER LE JEU|ゲームを再読み込み|重新加载游戏
 Assets are cached after the first download. Wi-Fi recommended.|Los recursos se guardan tras la primera descarga. Se recomienda Wi-Fi.|Les ressources sont mises en cache après le premier téléchargement. Wi-Fi conseillé.|初回ダウンロード後はキャッシュに保存されます。Wi-Fiを推奨します。|首次下载后将缓存资源。建议使用Wi-Fi。
 Proceed|Continuar|Continuer|続行|继续
 Cancel|Cancelar|Annuler|キャンセル|取消

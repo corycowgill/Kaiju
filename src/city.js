@@ -1880,7 +1880,7 @@ function _takePiece(s, both = false) {
     im.material.copy(src);   // (as it is now: the light may have changed. Its defines are the piece's own: copy() resets them)
     im.material.defines = defines;
     im.geometry = s.g;
-    for (let i = 0; i < 3; i++) { U.uCarveMin.value[i].setScalar(_FBIG); U.uCarveMax.value[i].setScalar(-_FBIG); }
+    for (let i = 0; i < 3; i++) { U.uCarveMin.at[i].setScalar(_FBIG); U.uCarveMax.at[i].setScalar(-_FBIG); }
     im.matrix.identity(); im.matrixWorld.identity();
   } else {
     const U = carveUniforms();
@@ -2056,8 +2056,8 @@ function _startFall(world, b) {
         const im = _takePiece(s), U = im.userData.carve;
         U.uCarveMode.value = 2; U.uCarveGlow.value = 0.7;
         const m = _reach(f);
-        U.uCarveMin.value[0].set(f.x - f.w / 2 - m, i ? y0 : -_FBIG, f.z - f.d / 2 - m); U.uCarveMax.value[0].set(f.x + f.w / 2 + m, i < K - 1 ? y1 : (b._crownCut ?? _FBIG), f.z + f.d / 2 + m);
-        f.holes.forEach((h, j) => { U.uCarveMin.value[j + 1].copy(h.min); U.uCarveMax.value[j + 1].copy(h.max); });
+        U.uCarveMin.at[0].set(f.x - f.w / 2 - m, i ? y0 : -_FBIG, f.z - f.d / 2 - m); U.uCarveMax.at[0].set(f.x + f.w / 2 + m, i < K - 1 ? y1 : (b._crownCut ?? _FBIG), f.z + f.d / 2 + m);
+        f.holes.forEach((h, j) => { U.uCarveMin.at[j + 1].copy(h.min); U.uCarveMax.at[j + 1].copy(h.max); });
         im.frustumCulled = false; im.userData.fallBand = true;
         if (!isMobile && s.im.castShadow) _castPiece(im);
         world.scene.add(im);
@@ -2359,8 +2359,8 @@ function _breakBand(world, f, band, M, lying = false) {
     for (const s of f.near) {
       const im = _takePiece(s), U = im.userData.carve;
       U.uCarveMode.value = 2.25; U.uCarveGlow.value = 0.9; // (a block of a storey or two: soot five units deep left it black all through)
-      U.uCarveMin.value[0].copy(bmin); U.uCarveMax.value[0].copy(bmax);
-      f.holes.forEach((h, j) => { U.uCarveMin.value[j + 1].copy(h.min); U.uCarveMax.value[j + 1].copy(h.max); });
+      U.uCarveMin.at[0].copy(bmin); U.uCarveMax.at[0].copy(bmax);
+      f.holes.forEach((h, j) => { U.uCarveMin.at[j + 1].copy(h.min); U.uCarveMax.at[j + 1].copy(h.max); });
       im.frustumCulled = false; im.userData.fallBand = true;
       world.scene.add(im);
       blk.meshes.push(im);
@@ -2511,7 +2511,7 @@ function _damageHole(world, b, hit) {
   }
   const hi = d.holes.length;
   d.holes.push(hole);
-  for (const im of d.meshes) { const U = im.userData.carve; U.uCarveMin.value[hi].copy(hole.min); U.uCarveMax.value[hi].copy(hole.max); }
+  for (const im of d.meshes) { const U = im.userData.carve; U.uCarveMin.at[hi].copy(hole.min); U.uCarveMax.at[hi].copy(hole.max); }
   // Behind it, the bare floors: boxes within the walls, a little wider than the hole (its edge is jogged)
   const g = 1.5, lo = [hole.min.x - (onX ? 0 : g), Math.max(0.3, cy - hh - g), hole.min.z - (onX ? g : 0)], hiB = [hole.max.x + (onX ? 0 : g), Math.min(b.h * 0.97, cy + hh + g), hole.max.z + (onX ? g : 0)];
   if (onX) { if (sign > 0) { lo[0] -= g; hiB[0] = face; } else { lo[0] = face; hiB[0] += g; } } else if (sign > 0) { lo[2] -= g; hiB[2] = face - 0.3; } else { lo[2] = face + 0.3; hiB[2] += g; }
@@ -2604,7 +2604,7 @@ function _crownSnap(world, b) {
   const d = _ensureDamaged(world, b, false);
   if (!d) return false;
   // The stump: everything above the cut carved away, for good
-  for (const im of d.meshes) { const U = im.userData.carve; U.uCarveMin.value[2].set(-_FBIG, cut, -_FBIG); U.uCarveMax.value[2].set(_FBIG, _FBIG, _FBIG); }
+  for (const im of d.meshes) { const U = im.userData.carve; U.uCarveMin.at[2].set(-_FBIG, cut, -_FBIG); U.uCarveMax.at[2].set(_FBIG, _FBIG, _FBIG); }
   d.keep = true;
   // The crown: bands of its own meshes above the cut, over the far edge, away from the blows
   const x = b.group.position.x, z = b.group.position.z;
@@ -2628,7 +2628,7 @@ function _crownSnap(world, b) {
       const im = _takePiece(s), U = im.userData.carve;
       U.uCarveMode.value = 2; U.uCarveGlow.value = 0.8;
       const m = _reach(f);
-      U.uCarveMin.value[0].set(x - b.w / 2 - m, y0, z - b.d / 2 - m); U.uCarveMax.value[0].set(x + b.w / 2 + m, i < K ? y1 : _FBIG, z + b.d / 2 + m);
+      U.uCarveMin.at[0].set(x - b.w / 2 - m, y0, z - b.d / 2 - m); U.uCarveMax.at[0].set(x + b.w / 2 + m, i < K ? y1 : _FBIG, z + b.d / 2 + m);
       im.frustumCulled = false; im.userData.fallBand = true;
       if (!isMobile && s.im.castShadow) _castPiece(im);
       world.scene.add(im);
@@ -3955,7 +3955,7 @@ function _stInnerTake(g, at) {
     _stInnerAll.add(im);
   }
   const U = im.userData.carve;
-  for (let i = 0; i < 3; i++) { U.uCarveMin.value[i].setScalar(_FBIG); U.uCarveMax.value[i].setScalar(-_FBIG); }
+  for (let i = 0; i < 3; i++) { U.uCarveMin.at[i].setScalar(_FBIG); U.uCarveMax.at[i].setScalar(-_FBIG); }
   im.geometry = g; im.instanceMatrix = at;
   im.matrix.identity(); im.matrixWorld.identity();
   _stMeshes++;
@@ -3983,7 +3983,7 @@ function _stFoot(world, st) {
   const set = (im) => {
     const U = im.userData.carve;
     U.uCarveMode.value = 2.25; U.uCarveGlow.value = 0.45; U.uCarveMask.value = null;
-    U.uCarveMin.value[0].set(st.x - R, -_FBIG, st.z - R); U.uCarveMax.value[0].set(st.x + R, top, st.z + R);
+    U.uCarveMin.at[0].set(st.x - R, -_FBIG, st.z - R); U.uCarveMax.at[0].set(st.x + R, top, st.z + R);
     im.material.polygonOffset = true; im.material.polygonOffsetFactor = 1; im.material.polygonOffsetUnits = 2;
     im.frustumCulled = false; im.userData.fallDamage = true; im.userData.structId = 255;
     world.scene.add(im);
@@ -4216,6 +4216,7 @@ function _stRefresh(world, st) {
   // (only what has changed since the last time is worked out again, and what is beside it: a blow changes some hundreds of
   // cells of a hundred thousand)
   const first = !st.masked, chg = [];
+  let up = false;
   st.masked = true;
   for (let fy = 0, f = 0; fy < ny; fy++) {
     const cy = ((fy / K) | 0) * st.nz;
@@ -4223,11 +4224,12 @@ function _stRefresh(world, st) {
       const row = st.nx * (((fz / K) | 0) + cy);
       for (let fx = 0; fx < nx; fx++, f++) {
         let v = F.id[f];
-        if (v === 1 && !stand[row + ((fx / K) | 0)]) v = 0;
+        if (v === 1) { if (stand[row + ((fx / K) | 0)]) up = true; else v = 0; }
         if (first) { sid[f] = 1; px[f * 4] = 1; px[f * 4 + 3] = clip ? clip[f] : 255; if (v !== 1) { sid[f] = v; chg.push(f); } } else if (sid[f] !== v) { sid[f] = v; chg.push(f); }
       }
     }
   }
+  st.gone = !up; // (by the mask, which lags the solver: until it is made anew the walls still show the pieces that have just come off)
   if (chg.length) {
     // (each list once: a mark a cell, the number of this pass)
     if (_rfMark.length < N) { _rfMark = new Uint32Array(N); _rfPass = 0; }
@@ -4940,7 +4942,8 @@ function _stCull(camera) {
     const r = Math.hypot(st.W, st.D, st.H) * 0.5, d = Math.hypot(st.x - _cullC.x, st.H * 0.5 - _cullC.y, st.z - _cullC.z), on = seen(st.x, st.H * 0.5, st.z, r + 2);
     // (nobody sees a desk from six hundred metres)
     if (st.kit >= 0 && (!st.kitUp || d - r > 200)) { _stShow(st.meshes[st.kit], false); }
-    for (const im of st.meshes) if (st.kit < 0 || im !== st.meshes[st.kit] || (st.kitUp && d - r <= 200)) _stShow(im, im.userData.structInner ? on && d - r < 120 - 40 * _stLoad : on || (im.castShadow && d < 260 + r));
+    // (gone: not a cell of it stands. Its shell and its rooms were sent whole every frame, and the shader threw every pixel away)
+    for (const im of st.meshes) if (st.kit < 0 || im !== st.meshes[st.kit] || (st.kitUp && d - r <= 200)) _stShow(im, st.gone && im !== st.meshes[st.kit] ? false : im.userData.structInner ? on && d - r < 120 - 40 * _stLoad : on || (im.castShadow && d < 260 + r));
   }
   for (const rec of _stRecs) {
     const b = rec.body;

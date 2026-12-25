@@ -82,24 +82,36 @@ export function createAchievementTracker({ storage, now = Date.now, onUnlock = (
   let stats = {}, unlocked = {}, run = null, timer = null, dirty = false;
   let persistent = !!storage;
   const sets = { roster: new Set(), cities: new Set(), championCities: new Set() };
-  try {
-    const saved = JSON.parse(storage?.getItem(ACHIEVEMENT_KEY) || 'null');
-    if (saved?.version === 1) {
-      for (const [k, v] of Object.entries(saved.stats || {})) if (knownStats.has(k) && finite(v)) stats[k] = Math.min(v, 1e12);
-      for (const [k, v] of Object.entries(saved.unlocked || {})) if (knownIds.has(k) && finite(v)) unlocked[k] = v;
-      for (const k of Object.keys(sets)) {
-        const allowed = k === 'roster' ? TROPHY_ROSTER : TROPHY_CITIES;
-        if (Array.isArray(saved.sets?.[k])) for (const v of saved.sets[k]) if (allowed.includes(v)) sets[k].add(v);
-      }
-    }
-  } catch { /* Invalid saves start clean; unavailable storage keeps a session ledger. */ }
-  stats['m.roster'] = sets.roster.size;
-  stats['m.cities'] = sets.cities.size;
-  stats['m.championCities'] = sets.championCities.size;
-  stats['m.trophies'] = immortalRequirements.filter((a) => a.id in unlocked).length;
-
+  let seen = null;  // the text last read or written here
+  let added = {};   // what this tab has counted since
   // (a commit comes with every building, kill, score and combo step: only what is still to be earned is looked at)
-  let locked = ACHIEVEMENTS.filter((a) => !(a.id in unlocked)), totals = null;
+  let locked, totals = null;
+  /** Takes in what is stored: the save at the start, and before every write what another tab of the game has put there
+   *  since (it was written over: the older tab brought back the trophies of the hour it was opened in). Counts are added
+   *  up, bests and trophies are kept from both. */
+  function pull() {
+    try {
+      const text = storage?.getItem(ACHIEVEMENT_KEY) || null;
+      if (text && text !== seen) {
+        const saved = JSON.parse(text);
+        if (saved?.version === 1) {
+          for (const [k, v] of Object.entries(saved.stats || {})) if (knownStats.has(k) && finite(v)) stats[k] = Math.min(Math.max(v + (added[k] || 0), stats[k] || 0), 1e12);
+          for (const [k, v] of Object.entries(saved.unlocked || {})) if (knownIds.has(k) && finite(v)) unlocked[k] = k in unlocked ? Math.min(v, unlocked[k]) : v;
+          for (const k of Object.keys(sets)) {
+            const allowed = k === 'roster' ? TROPHY_ROSTER : TROPHY_CITIES;
+            if (Array.isArray(saved.sets?.[k])) for (const v of saved.sets[k]) if (allowed.includes(v)) sets[k].add(v);
+          }
+        }
+        seen = text;
+      }
+    } catch { /* Invalid saves start clean; unavailable storage keeps a session ledger. */ }
+    stats['m.roster'] = sets.roster.size;
+    stats['m.cities'] = sets.cities.size;
+    stats['m.championCities'] = sets.championCities.size;
+    stats['m.trophies'] = immortalRequirements.filter((a) => a.id in unlocked).length;
+    locked = ACHIEVEMENTS.filter((a) => !(a.id in unlocked)); totals = null;
+  }
+  pull();
 
   function flush() {
     if (timer !== null) clearTimeout(timer);
@@ -107,8 +119,11 @@ export function createAchievementTracker({ storage, now = Date.now, onUnlock = (
     if (!dirty) return;
     try {
       if (!storage) throw new Error('Storage unavailable');
-      storage.setItem(ACHIEVEMENT_KEY, JSON.stringify({ version: 1, stats, unlocked,
-        sets: Object.fromEntries(Object.entries(sets).map(([k, s]) => [k, [...s]])) }));
+      if (storage.getItem(ACHIEVEMENT_KEY) !== seen) pull();
+      const text = JSON.stringify({ version: 1, stats, unlocked,
+        sets: Object.fromEntries(Object.entries(sets).map(([k, s]) => [k, [...s]])) });
+      seen = text; // (seen first: where nothing can be stored, the profile hands this very text back, and it is not another tab's)
+      storage.setItem(ACHIEVEMENT_KEY, text); added = {};
       dirty = false; persistent = true;
     } catch { persistent = false; }
   }
@@ -128,7 +143,7 @@ export function createAchievementTracker({ storage, now = Date.now, onUnlock = (
     for (const a of earned) onUnlock(a);
     onChange();
   }
-  function inc(stat, amount = 1) { stats[stat] = Math.min(1e12, (stats[stat] || 0) + amount); }
+  function inc(stat, amount = 1) { stats[stat] = Math.min(1e12, (stats[stat] || 0) + amount); added[stat] = (added[stat] || 0) + amount; }
   function max(stat, value) {
     if (!finite(value) || value <= (stats[stat] || 0)) return false;
     stats[stat] = Math.min(1e12, value); return true;

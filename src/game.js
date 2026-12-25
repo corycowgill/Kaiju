@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.30.29', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.30.30', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -347,7 +347,7 @@ try {
     '<h2>WebGL Not Available</h2><p>This game requires WebGL support.</p></div>';
   throw e;
 }
-const _fastDraw = installFastDraw(renderer, lookData);
+const _fastDraw = installFastDraw(renderer, lookData, !isMobile);
 const QUALITY_PR = RP.pr;
 // Current (possibly dynamically lowered) pixel ratio; see _dynResTick.
 let _curPR = Math.min(window.devicePixelRatio, QUALITY_PR);
@@ -388,7 +388,14 @@ const _ANISO = isMobile ? 1 : Math.min(Q_HIGH ? 8 : Q_MED ? 4 : 1, renderer.capa
 onGLBParsed((root) => {
   root.traverse((o) => {
     for (const m of [].concat(o.material || [])) {
-      for (const k of _TEX_KEYS) { const t = m[k]; if (t && t.isTexture) _texQueue.add(t); }
+      for (const k of _TEX_KEYS) {
+        const t = m[k];
+        if (!t || !t.isTexture) continue;
+        _texQueue.add(t);
+        // (no model's texture ever moves: its matrix is worked out here, not at every change of material. One that is to
+        // move sets matrixAutoUpdate again; a clone takes the flag with it)
+        if (t.matrixAutoUpdate) { t.updateMatrix(); t.matrixAutoUpdate = false; }
+      }
       // (a street of facades is seen at a slant: without this they smear a few houses on)
       if (_ANISO > 1) for (const k of ['map', 'normalMap', 'emissiveMap']) if (m[k] && m[k].isTexture && m[k].anisotropy < _ANISO) m[k].anisotropy = _ANISO;
     }
@@ -1555,10 +1562,11 @@ bindLook({
   renderer, scene, sun, sunOffset: _sunOffset, hemi, ambient, fill: rimLight, sky, hasEnv: Q_HIGH,
   bloom: () => bloomPass, bloomK: bloomPass ? bloomPass.strength / 0.85 : 1, cine: () => window.__cinePass,
 });
-let _lookLevel = 'tokyo';
+let _lookLevel = 'tokyo', _looked = false;
 function applyLevelLook(level) {
   const changed = level !== _lookLevel;
   if (changed) _applyLevelStatics(level);
+  _looked = true;
   // Every (re)built city: the slide toward dusk starts over, and the look
   // layer gets its top-down map of the new buildings (shadows, contact
   // darkening). The world fades into the horizon inside the ground plane
@@ -1588,7 +1596,9 @@ function _applyLevelStatics(level) {
   // light-uniform uploads. Hide them outside Tokyo; the lit programs relink
   // once on a level switch (accepted on phones). A/B, emulated phone MED at
   // 4x CPU: composer CPU p50 17.7 -> 16.9 ms, frame p50 22.5 -> 21.9 ms.
-  if (isMobile) _neonLights.forEach((l) => { l.visible = false; }); // (the old Tokyo's neon: off on every level)
+  // (the old Tokyo's neon: off on every level. Desktop: only where the page opens in this city, before a program is linked
+  // with eight lights: a change of city would link them all again to save a twentieth of a millisecond)
+  if (isMobile || !_looked) _neonLights.forEach((l) => { l.visible = false; });
   for (const k of Object.keys(L.sky)) skyMat.uniforms[k].value.fromArray(L.sky[k]);
   skyMat.uniforms.nebula.value = L.nebula;
   _sunOffset.fromArray(L.sunOffset || _TOKYO_SUN);
@@ -3880,6 +3890,7 @@ function _watchLateLinks() {
   }
   _lateLinkId = last();
 }
+let _bellWarm = false; // (the page as a match's bell leaves it has been drawn once)
 async function _settleGpu(extraRoots = [], timeoutMs = 8000) {
   const t0 = performance.now();
   const ls = document.getElementById('loading-screen');
@@ -3930,7 +3941,7 @@ async function _settleGpu(extraRoots = [], timeoutMs = 8000) {
       call.className = 'wr-call t-result'; call.style.opacity = '1';
       call.children[1].textContent = 'FIGHT!'; call.children[2].textContent = (LEVELS[world.level] && LEVELS[world.level].title) || 'CHICAGO HEAVYWEIGHT TITLE';
     }
-    await _steadyFrames(1500, 3500, true);
+    if (await _steadyFrames(_bellWarm ? 0 : 1500, 3500, true)) _bellWarm = true;
     if (ticker) ticker.className = was.tk;
     if (tkLine) tkLine.textContent = wasLine;
     if (call && was.call) { call.className = was.call[0]; call.style.opacity = was.call[1]; [...call.children].forEach((c, i) => { c.textContent = was.call[2 + i]; }); }
@@ -3966,8 +3977,8 @@ async function _settleFrames(t0, timeoutMs, culled) {
   // Raster is asynchronous: 6 frames in a row under 50 ms (as _hudPrewarmEnd)
   await _steadyFrames(0, Math.max(0, timeoutMs - (performance.now() - t0)), true);
 }
-/** Resolves after minMs and 6 frames in a row under 50 ms (raster and the
- *  GPU process caught up), or after maxMs. draw: the 3D view is drawn every
+/** Resolves (true) after minMs and 6 frames in a row under 50 ms (raster and the
+ *  GPU process caught up), or (false) after maxMs. draw: the 3D view is drawn every
  *  frame meanwhile (without it the GPU idled down to its lowest clocks, and
  *  play's first frames took 40-200 ms each while it clocked back up). */
 function _steadyFrames(minMs, maxMs, draw = false) {
@@ -3978,7 +3989,7 @@ function _steadyFrames(minMs, maxMs, draw = false) {
       const now = performance.now();
       if (draw) { try { if (composer) composer.render(); else renderer.render(scene, camera); } catch (e) { draw = false; } }
       ok = now - last < 50 ? ok + 1 : 0; last = now;
-      if ((ok >= 6 && now - t0 >= minMs) || now - t0 > maxMs) resolve(); else requestAnimationFrame(step);
+      if ((ok >= 6 && now - t0 >= minMs) || now - t0 > maxMs) resolve(ok >= 6); else requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   });
@@ -4003,12 +4014,15 @@ async function _preuploadTextures(roots) {
       }
     });
   }
-  let i = 0;
+  // (it used to let the page have its turn after every six, whether there had been anything to upload or not: at PLAY AGAIN
+  // in New York that was three seconds of waiting for four thousand textures already on the card)
+  let sent = 0, turn = performance.now();
   for (const t of texs) {
-    try { renderer.initTexture(t); } catch (e) { /* uploads on first use instead */ }
-    if (++i % 6 === 0) await new Promise((r) => setTimeout(r, 0));
+    if (t.version > 0 && renderer.properties.get(t).__version === t.version) continue;
+    try { renderer.initTexture(t); sent++; } catch (e) { /* uploads on first use instead */ }
+    if (performance.now() - turn > 12) { await new Promise((r) => setTimeout(r, 0)); turn = performance.now(); }
   }
-  console.log(`[prewarm:textures] ${texs.size} textures uploaded in ${(performance.now() - t0).toFixed(0)} ms`);
+  console.log(`[prewarm:textures] ${sent} of ${texs.size} textures uploaded in ${(performance.now() - t0).toFixed(0)} ms`);
 }
 
 // "UNLEASH AGAIN": reset the run without reloading the page, so the parsed
@@ -4462,7 +4476,7 @@ async function _startGameInner(key) {
     loadingStatus.textContent = cs.hits > 0
       ? `KAIJU READY \u2022 ${cs.hits} cached / ${cs.misses} downloaded`
       : 'KAIJU READY';
-    await new Promise(r => setTimeout(r, cs.hits > 0 ? 600 : 400));
+    if (!_hudWarm.size) await new Promise(r => setTimeout(r, cs.hits > 0 ? 600 : 400)); // (PLAY AGAIN has nothing to announce)
     loadingStatus.textContent = 'WARMING UP SHADERS';
     await _prewarmShaders(glb.root, (ready, total) => {
       const pct = total ? Math.round((ready / total) * 100) : 100;
@@ -8931,6 +8945,7 @@ function _fillUpgradeCard(card, u) {
 // Raster is asynchronous, so the end waits for frames to come back to a
 // steady rate (the compositor can't commit while tiles are still compiling).
 let _hudPrewarm = null;
+const _hudWarm = new Set(); // the modes whose HUD this page has been through once: Chrome keeps the programs it built for it
 function _hudPrewarmBegin() {
   if (_hudPrewarm) return;
   const $ = (id) => document.getElementById(id);
@@ -9123,6 +9138,7 @@ function _prewarmMinimap() {
 async function _hudPrewarmEnd() {
   const pw = _hudPrewarm;
   if (!pw) return;
+  const kind = modePicker.value + (pw.wrMode ? ' match' : ''), warm = _hudWarm.has(kind); // (VS alone has the city's HUD, VS for two the match's)
   try {
     await Promise.race([Promise.all(pw.imgs.map((im) => im.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 1500))]);
     // Wait for 6 frames in a row under 50 ms (raster caught up), 4 s at most
@@ -9143,15 +9159,16 @@ async function _hudPrewarmEnd() {
     if (ls) ls.style.opacity = '0.992';
     document.body.classList.add('hud-settle');
     document.body.classList.remove('hud-prewarm');
-    await new Promise((resolve) => {
+    const settled = await new Promise((resolve) => {
       const t0 = performance.now(); let last = t0, ok = 0;
       const step = (now) => {
         ok = now - last < 50 ? ok + 1 : 0; last = now;
-        // (1.2 s at least: the looping prewarm animations go through their states)
-        if ((ok >= 6 && now - t0 > 1200) || now - t0 > 4000) resolve(); else requestAnimationFrame(step);
+        // (1.2 s at least the first time: the looping prewarm animations go through their states)
+        if ((ok >= 6 && (warm || now - t0 > 1200)) || now - t0 > 4000) resolve(ok >= 6); else requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
     });
+    if (settled) _hudWarm.add(kind);
   } finally {
     document.body.classList.remove('hud-settle');
     const ls = document.getElementById('loading-screen');
@@ -9239,7 +9256,7 @@ function _labRefresh() {
     buy.type = 'button';
     buy.textContent = cost === null ? 'MAX' : `${cost.toLocaleString()} DNA`;
     buy.disabled = cost === null || cost > havocMeta.bank;
-    buy.addEventListener('click', () => { if (havocMeta.buy(p.id)) { audio.tone(660, 0.1); audio.tone(880, 0.15); _labRefresh(); } });
+    buy.addEventListener('click', () => { if (havocMeta.buy(p.id)) { audio.tone(660, 0.1); audio.tone(880, 0.15); } _labRefresh(); });
     row.appendChild(buy);
     list.appendChild(row);
   }
@@ -9466,10 +9483,13 @@ function _viewTick() {
 // Havoc on its own (no duel, match, online or lone soldier); phones on LOW leave it off.
 const _kcMovers = {
   cars: new Map(), civs: new Map(), debris: new Set(), units: new Set(), _c: [], _v: [], _d: [],
-  // (stand-ins that are never dead: a car blown up at the end of the run still drew earlier on)
-  proxy(map, item) { let p = map.get(item); if (!p) map.set(item, p = Object.create(item, { dead: { value: false, writable: true } })); return p; },
-  carList() { this._c.length = 0; for (const p of this.cars.values()) this._c.push(p); return this._c; },
-  civList() { this._v.length = 0; for (const p of this.civs.values()) this._v.push(p); return this._v; },
+  // (stand-ins that are never dead: a car blown up at the end of the run still drew earlier on. Made when a replay first
+  // asks for them, once each: an object others inherit from is a slow one to read ever after, and made as the run was
+  // taped they slowed every loop over the traffic and the crowd, half a millisecond a frame)
+  see(map, item) { if (!map.has(item)) map.set(item, null); },
+  _standIns(map, out) { out.length = 0; for (const [item, p] of map) { if (p) { out.push(p); continue; } const s = Object.create(item, { dead: { value: false, writable: true } }); map.set(item, s); out.push(s); } return out; },
+  carList() { return this._standIns(this.cars, this._c); },
+  civList() { return this._standIns(this.civs, this._v); },
   debrisList() { this._d.length = 0; for (const d of this.debris) this._d.push(d); return this._d; },
 };
 let _kcRubble = new WeakMap(), _kcTaped = new WeakSet(); // (what this run's tape has a channel for: the rubble's sets outlive a run)
@@ -9568,8 +9588,8 @@ const kcam = createKaijuCam({
   worldTime: (t) => { if (t !== undefined) world.time = t; return world.time; },
   extraArrays: (tape) => {
     // (the traffic and the crowd: taped every few samples, blended between: kcMinor)
-    for (const c of state.cars) { _kcMovers.proxy(_kcMovers.cars, c); if (c.root) c.root.userData.kcMinor = true; }
-    for (const c of state.civilians) { _kcMovers.proxy(_kcMovers.civs, c); if (c.root) c.root.userData.kcMinor = true; }
+    for (const c of state.cars) { _kcMovers.see(_kcMovers.cars, c); if (c.root) c.root.userData.kcMinor = true; }
+    for (const c of state.civilians) { _kcMovers.see(_kcMovers.civs, c); if (c.root) c.root.userData.kcMinor = true; }
     for (const d of world.debris) _kcMovers.debris.add(d);
     for (const e of world.enemies) _kcMovers.units.add(e);
     // the rubble pools are drawn from their sets (city.js cullRubble): tape the sets
@@ -10917,10 +10937,41 @@ function _dynResTick(dtRaw) {
 let _msaaSlow = 0;
 window.__dynRes = () => ({ pr: _curPR, emaMs: +_dyn.ema.toFixed(1) });
 
+// The loop. A frame that throws costs that frame and no more: the next one is asked for all the same (it used to be asked for
+// on the frame's own last line, so one fault anywhere stopped the picture for good, without a word). A whole second of
+// nothing but faults is another matter: the run is paid out and the player is told.
+const FAULTS_MAX = 60;
+let _faults = 0; // failed frames in a row
+const _faultsSaid = new Set(); // (each told once, not sixty times a second)
 function tick(now) {
+  try { _frame(now); _faults = 0; }
+  catch (e) { _frameFailed(e); }
+  if (_faults < FAULTS_MAX) requestAnimationFrame(tick);
+}
+function _frameFailed(e) {
+  _faults++;
+  _dmgSrc = null; // (left set by a blow that did not come back, nothing the player did would have counted again)
+  clearFrameEdges(); wrestleInput.grab = wrestleInput.kick = wrestleInput.punch = false; // (a press that led into the fault is not a new press in the next frame)
+  const text = String((e && e.stack) || e);
+  if (!_faultsSaid.has(text) && _faultsSaid.size < 20) { _faultsSaid.add(text); console.error('[KAIJU HAVOC] a frame failed:', e); window.__dbg?.('FRAME FAILED: ' + ((e && e.message) || e) + ' @ ' + text.slice(0, 300), '#f99'); }
+  if (_faults < FAULTS_MAX) return;
+  let saved = false;
+  try { _payRun(); flushPlayer(); saved = playerProfiles.persistent; } catch (err) { console.error('[KAIJU HAVOC] the run could not be paid out:', err); }
+  document.exitPointerLock?.();
+  const box = document.createElement('div');
+  box.className = 'overlay'; box.style.zIndex = '9999'; box.setAttribute('role', 'alertdialog'); box.setAttribute('aria-label', 'THE GAME HIT AN ERROR');
+  box.innerHTML = '<div class="warn-card"><div class="wc-title">THE GAME HIT AN ERROR</div><div class="wc-body" style="margin-bottom:18px"></div><div class="wc-actions"><button class="start-btn" type="button">RELOAD THE GAME</button></div></div>';
+  box.querySelector('.wc-body').textContent = saved ? 'Your progress is saved. Reload to play on.' : 'Reload to play on.';
+  const b = box.querySelector('button');
+  b.addEventListener('click', () => location.reload());
+  box.addEventListener('keydown', (ev) => ev.stopPropagation()); // (Enter is for this button: the menu's keys would press PLAY AGAIN behind it)
+  box.addEventListener('mousedown', (ev) => { if (ev.target !== b) ev.preventDefault(); });
+  document.body.appendChild(box); b.focus();
+}
+function _frame(now) {
   const dtRaw = (now - last) / 1000;
   last = now;
-  if(document.hidden){if(onlineSession)onlineSession.input({});requestAnimationFrame(tick);return;}
+  if(document.hidden){if(onlineSession)onlineSession.input({});return;}
   if (localMatch && state.kaiju && !_startingGame && !state.gameOver) {
     localMatch.poll(keys, navigator.getGamepads?.() || [], now, _keyHit);
     const missing = localMatch.missing;
@@ -11099,11 +11150,11 @@ function tick(now) {
     world.viewFrustum = _viewFrustum;
     if (!kcam.driving) { cullMilitary(world.enemies, _viewFrustum, camera.position, sun); _flushTracers(); }
     const bare = _fpBodyHide();
-    if (composer) composer.render();
-    else renderer.render(scene, camera);
-    if (bare) _fpBodyShow();
+    try {
+      if (composer) composer.render();
+      else renderer.render(scene, camera);
+    } finally { if (bare) _fpBodyShow(); }
   }
-  requestAnimationFrame(tick);
 }
 // The fronts of world.bend, on the screen of this frame
 const _bends = [], _bendP = new THREE.Vector3();

@@ -23,10 +23,17 @@ const emptyRecord = () => ({ wins: [], attempts: Array(7).fill(0) });
 export function createChampionshipTour({ storage, now = Date.now, onChange = () => {} } = {}) {
   let selected = TOUR_FIGHTERS[0], records = {}, active = null, sequence = 0, persistent = !!storage;
   const record = (key) => records[key] || (records[key] = emptyRecord());
-  try {
-    const saved = JSON.parse(storage?.getItem(TOUR_SAVE_KEY) || 'null');
+  let seen = null, opened = false; // the text last read or written here; whether the page has read its save (its own picks stand from then on)
+  let tried = {};   // attempts begun in this tab since: { fighter: [seven counts] }
+  /** Takes in what is stored: at the start, and before every write what another tab of the game has won since (it was
+   *  written over). A road is won stage by stage, so the longer one holds both. */
+  function pull() {
+    const text = storage?.getItem(TOUR_SAVE_KEY) || null;
+    if (!text || text === seen) return;
+    const first = !opened, saved = JSON.parse(text);
+    seen = text;
     if (saved?.version === 1) {
-      if (TOUR_FIGHTERS.includes(saved.selected)) selected = saved.selected;
+      if (first && TOUR_FIGHTERS.includes(saved.selected)) selected = saved.selected;
       for (const key of TOUR_FIGHTERS) {
         const source = saved.records?.[key];
         if (!source || typeof source !== 'object') continue;
@@ -37,17 +44,25 @@ export function createChampionshipTour({ storage, now = Date.now, onChange = () 
           clean.wins.push({ id: win.id, playerFalls: need, rivalFalls: win.rivalFalls, time: Math.min(win.time, 86400), at: win.at });
         }
         if (Array.isArray(source.attempts)) clean.attempts = clean.attempts.map((_, i) => Number.isSafeInteger(source.attempts[i]) && source.attempts[i] >= 0 ? Math.min(source.attempts[i], 1000000) : 0);
+        const own = records[key], more = tried[key];
+        if (own && own.wins.length > clean.wins.length) clean.wins = own.wins;
+        if (more) clean.attempts = clean.attempts.map((n, i) => n + more[i]);
         records[key] = clean;
       }
     }
-  } catch (e) { if (e?.name !== 'SyntaxError') persistent = false; }
+  }
+  try { pull(); } catch (e) { if (e?.name !== 'SyntaxError') persistent = false; }
+  opened = true;
   // (dirty: a save that failed, tried again when the page goes. A tab that has changed nothing must not write: it put
   // back what it had read at its start over the belts another tab had won since)
   let dirty = false;
   function save() {
     try {
       if (!storage) throw new Error('No storage');
-      storage.setItem(TOUR_SAVE_KEY, JSON.stringify({ version: 1, selected, records }));
+      try { pull(); } catch (e) { if (e?.name !== 'SyntaxError') throw e; }
+      const text = JSON.stringify({ version: 1, selected, records });
+      seen = text; // (seen first: where nothing can be stored, the profile hands this very text back, and it is not another tab's)
+      storage.setItem(TOUR_SAVE_KEY, text); tried = {};
       persistent = true; dirty = false;
     } catch { persistent = false; dirty = true; }
     onChange();
@@ -77,6 +92,7 @@ export function createChampionshipTour({ storage, now = Date.now, onChange = () 
       if (active?.ticket !== ticket || active.started) return false;
       active.started = true;
       record(ticket.fighter).attempts[ticket.stage]++;
+      (tried[ticket.fighter] ||= Array(7).fill(0))[ticket.stage]++;
       save(); return true;
     },
     finish(ticket, result) {
@@ -86,9 +102,10 @@ export function createChampionshipTour({ storage, now = Date.now, onChange = () 
       if (!['player', 'rival'].includes(winner) || !Number.isInteger(playerFalls) || !Number.isInteger(rivalFalls) || playerFalls < 0 || rivalFalls < 0 || !validNumber(time)) return null;
       if (winner === 'player' ? playerFalls !== need || rivalFalls >= need : rivalFalls !== need || playerFalls >= need) return null;
       const r = record(ticket.fighter);
-      if (r.wins.length !== ticket.stage) return null;
+      if (r.wins.length < ticket.stage) return null;
       active = null; // a duplicate result or a disposed match cannot award twice
-      if (winner === 'player') r.wins.push({ id: TOUR_STAGES[ticket.stage].id, playerFalls, rivalFalls, time: Math.min(time, 86400), at: now() });
+      // (further on already: this stage was won in another tab while it was fought here)
+      if (winner === 'player' && r.wins.length === ticket.stage) r.wins.push({ id: TOUR_STAGES[ticket.stage].id, playerFalls, rivalFalls, time: Math.min(time, 86400), at: now() });
       save();
       return { won: winner === 'player', ...api.progress(ticket.fighter) };
     },

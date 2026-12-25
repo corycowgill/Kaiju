@@ -32,11 +32,18 @@ export function challengeMedal(mission, seconds) {
 export function createHavocChallenges({ storage, now = Date.now, onChange = () => {} } = {}) {
   let city = CHALLENGE_CITIES[0], fighter = 'godzilla', records = {}, active = null, serial = 0, persistent = !!storage;
   const fresh = () => ({ attempts: 0, medal: 0, bestTime: null, bestScore: 0, fighter: '', at: null });
-  try {
-    const saved = JSON.parse(storage?.getItem(CHALLENGE_SAVE_KEY) || 'null');
+  let seen = null, opened = false; // the text last read or written here; whether the page has read its save (its own picks stand from then on)
+  let tried = {};   // attempts begun in this tab since, by mission
+  /** Takes in what is stored: at the start, and before every write what another tab of the game has earned since (it was
+   *  written over). The better time, medal and score of the two are kept. */
+  function pull() {
+    const text = storage?.getItem(CHALLENGE_SAVE_KEY) || null;
+    if (!text || text === seen) return;
+    const first = !opened, saved = JSON.parse(text);
+    seen = text;
     if (saved?.version === 1) {
-      if (CHALLENGE_CITIES.includes(saved.city)) city = saved.city;
-      if (/^(godzilla|ghidorah|mecha|cindervault|brineveil|rimehorn|vesperax|thornwake|ferrumaw)$/.test(saved.fighter)) fighter = saved.fighter;
+      if (first && CHALLENGE_CITIES.includes(saved.city)) city = saved.city;
+      if (first && /^(godzilla|ghidorah|mecha|cindervault|brineveil|rimehorn|vesperax|thornwake|ferrumaw)$/.test(saved.fighter)) fighter = saved.fighter;
       for (const m of CHALLENGES) {
         const r = saved.records?.[m.id]; if (!r) continue;
         const clean = fresh();
@@ -48,13 +55,27 @@ export function createHavocChallenges({ storage, now = Date.now, onChange = () =
           clean.fighter = typeof r.fighter === 'string' ? r.fighter : '';
           clean.at = finite(r.at) ? r.at : 0;
         }
+        const own = records[m.id];
+        if (own) {
+          if (own.bestTime !== null && (clean.bestTime === null || own.bestTime < clean.bestTime)) { clean.bestTime = own.bestTime; clean.fighter = own.fighter; clean.at = own.at; }
+          clean.medal = Math.max(clean.medal, own.medal); clean.bestScore = Math.max(clean.bestScore, own.bestScore);
+        }
+        clean.attempts += tried[m.id] || 0;
         records[m.id] = clean;
       }
     }
-  } catch (e) { if (e?.name !== 'SyntaxError') persistent = false; }
+  }
+  try { pull(); } catch (e) { if (e?.name !== 'SyntaxError') persistent = false; }
+  opened = true;
   let dirty = false; // (a save that failed; a tab that has changed nothing does not write over another's medals)
   function save() {
-    try { if (!storage) throw Error('No storage'); storage.setItem(CHALLENGE_SAVE_KEY, JSON.stringify({ version: 1, city, fighter, records })); persistent = true; dirty = false; }
+    try {
+      if (!storage) throw Error('No storage');
+      try { pull(); } catch (e) { if (e?.name !== 'SyntaxError') throw e; }
+      const text = JSON.stringify({ version: 1, city, fighter, records });
+      seen = text; // (seen first: where nothing can be stored, the profile hands this very text back, and it is not another tab's)
+      storage.setItem(CHALLENGE_SAVE_KEY, text); tried = {}; persistent = true; dirty = false;
+    }
     catch { persistent = false; dirty = true; }
     onChange();
   }
@@ -79,7 +100,7 @@ export function createHavocChallenges({ storage, now = Date.now, onChange = () =
       const ticket = Object.freeze({ id, fighter, serial: ++serial }); active = { ticket, started: false };
       return { mission, ticket, fighter };
     },
-    start(ticket) { if (active?.ticket !== ticket || active.started) return false; active.started = true; record(ticket.id).attempts++; save(); return true; },
+    start(ticket) { if (active?.ticket !== ticket || active.started) return false; active.started = true; record(ticket.id).attempts++; tried[ticket.id] = (tried[ticket.id] || 0) + 1; save(); return true; },
     finish(ticket, result) {
       if (active?.ticket !== ticket || !active.started || !finite(result.time) || !finite(result.score)) return null;
       active = null;

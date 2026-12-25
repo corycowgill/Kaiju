@@ -1518,10 +1518,10 @@ await step('crown', () => {
     if (t.destroyed) fail('crown: the stump fell when its crown landed');
     if (city.getFallStats().crowns) fail('crown: the crown still falling after 9 s');
     const im = t._dmg && t._dmg.meshes[0];
-    if (!t._dmg || !t._dmg.keep || !im || Math.abs(im.userData.carve.uCarveMin.value[2].y - t.h) > 0.01) fail('crown: the stump is not drawn carved at its cut');
+    if (!t._dmg || !t._dmg.keep || !im || Math.abs(im.userData.carve.uCarveMin.at[2].y - t.h) > 0.01) fail('crown: the stump is not drawn carved at its cut');
     // ...and when it falls, its bands stop at the cut
     world.fallTopple = false; t.collapse(world); delete world.fallTopple;
-    const tops = scene.children.filter((o) => o.userData.fallBand).map((o) => o.userData.carve.uCarveMax.value[0].y);
+    const tops = scene.children.filter((o) => o.userData.fallBand).map((o) => o.userData.carve.uCarveMax.at[0].y);
     if (tops.length && Math.max(...tops) > t.h + 0.01) fail('crown: the stump\'s bands reach above its cut');
     settle(9);
   }
