@@ -134,12 +134,17 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/jav
 // (cross-origin isolated: performance.now at 5 us instead of 100 us)
 const ISO = { 'cross-origin-opener-policy': 'same-origin', 'cross-origin-embedder-policy': 'credentialless', 'cross-origin-resource-policy': 'cross-origin', 'cache-control': 'no-store' };
 const warnedRewrite = new Set();
+// (three draws four Math.random()s for the UUID of every object it makes: off the game's seeded stream, or making
+// one object fewer would play a different fight)
+const uuidsApart = (file) => fs.readFileSync(file, 'utf8').replace(/function generateUUID\(\) \{[\s\S]*?\n\}/, (f) => f.replace(/Math\.random\(\)/g, '__uuidRandom()'))
+  .replace(/^/, 'let __uuidSeed = 1; const __uuidRandom = () => { __uuidSeed = (Math.imul(__uuidSeed, 1664525) + 1013904223) >>> 0; return __uuidSeed / 4294967296; };\n');
 const server = http.createServer((rq, res) => {
   const p = decodeURIComponent(new URL(rq.url, 'http://x').pathname);
   const file = path.join(REPO, p === '/' ? 'index.html' : p);
   if (!file.startsWith(REPO)) { res.writeHead(403); res.end(); return; }
   fs.stat(file, (err, st) => {
-    if (err || !st.isFile()) { res.writeHead(404, ISO); res.end(); return; }
+    if (err || !st.isFile() || (flag('simple') && /[\\/]vendor[\\/]rapier/.test(file))) { res.writeHead(404, ISO); res.end(); return; }
+    if (/[\\/]vendor[\\/].*three\.module\.js$/.test(file)) { res.writeHead(200, { ...ISO, 'content-type': MIME['.js'] }); res.end(uuidsApart(file)); return; }
     // (car, tree and debris models are listed in the order their downloads finish, and the game picks them by a
     // random index, parked cars and street trees already while the city is built: kept in URL order after every
     // load, or one extra module file in a build moves which model stands where)
@@ -178,16 +183,11 @@ const page = await context.newPage();
 const problems = [];
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') problems.push(`[${m.type()}] ${m.text().slice(0, 300)}`); });
 page.on('pageerror', (e) => problems.push(`[pageerror] ${String(e && e.stack || e).slice(0, 500)}`));
+// (the libraries came from unpkg.com up to v1.31.1: answered from node_modules, for --root on an older build)
 await page.route((u) => !u.href.startsWith(base) && !u.href.startsWith('blob:') && !u.href.startsWith('data:'), (route) => {
   const m = route.request().url().match(/unpkg\.com\/(three|@dimforge\/rapier3d-compat)@[^/]+\/(.+?)(\?.*)?$/);
   const file = m && !(flag('simple') && m[1] !== 'three') && path.join(HERE, 'node_modules', m[1], m[2]);
-  // (three draws four Math.random()s for the UUID of every object it makes: off the game's seeded stream, or making
-  // one object fewer would play a different fight)
-  if (file && /three\.module\.js$/.test(file)) {
-    const src = fs.readFileSync(file, 'utf8').replace(/function generateUUID\(\) \{[\s\S]*?\n\}/, (f) => f.replace(/Math\.random\(\)/g, '__uuidRandom()'))
-      .replace(/^/, 'let __uuidSeed = 1; const __uuidRandom = () => { __uuidSeed = (Math.imul(__uuidSeed, 1664525) + 1013904223) >>> 0; return __uuidSeed / 4294967296; };\n');
-    return route.fulfill({ body: src, contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*', 'cross-origin-resource-policy': 'cross-origin' } });
-  }
+  if (file && /three\.module\.js$/.test(file)) return route.fulfill({ body: uuidsApart(file), contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*', 'cross-origin-resource-policy': 'cross-origin' } });
   if (file && fs.existsSync(file)) return route.fulfill({ path: file, contentType: MIME[path.extname(file)] || 'application/octet-stream', headers: { 'access-control-allow-origin': '*', 'cross-origin-resource-policy': 'cross-origin' } });
   return route.abort();
 });

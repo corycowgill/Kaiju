@@ -280,6 +280,18 @@ const UI_CUE = {
     a._uiNoise(t, 'bandpass', 450, 2400, 1.2, 0.16, 0.32, 0.16, 'swell');
     a._uiNoise(t, 'lowpass', 300, 700, 0.7, 0.15, 0.3, 0.08, 'swell');
   },
+  // a credit smashed (creditsUI.js): a dull blow, then what it was made of comes down
+  smash(a, t) {
+    const j = 0.85 + 0.3 * soundRandom();
+    a._uiTone(t, 'sine', 150 * j, 46, 0.12, 0.002, 0.34, 0.7);
+    a._uiNoise(t, 'lowpass', 1500 * j, 240, 0.7, 0.001, 0.22, 0.5);
+    for (let i = 0; i < 5; i++) a._uiNoise(t + 0.12 + 0.07 * i + 0.05 * soundRandom(), 'bandpass', (700 + 1900 * soundRandom()), 380, 1.6, 0.001, 0.07 + 0.05 * soundRandom(), 0.2 - 0.03 * i);
+  },
+  // ... and one that does not give
+  clang(a, t) {
+    for (const [f, d, v] of [[311, 0.9, 0.22], [523, 0.7, 0.16], [847, 0.5, 0.12], [1391, 0.35, 0.08], [2210, 0.2, 0.06]]) a._uiTone(t, 'sine', f * 1.01, f, 0.05, 0.001, d, v);
+    a._uiNoise(t, 'highpass', 2600, 2600, 0.7, 0.001, 0.04, 0.35);
+  },
   // PRESS START: the title slams down and something enormous growls
   press(a, t) {
     UI_CUE.confirm(a, t);
@@ -382,7 +394,7 @@ class Audio {
   resume() { if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); }
 
   // ============ Menu UI cues ============
-  // ui(kind): 'move' | 'select' | 'confirm' | 'back' | 'step' | 'press'. Synthesized, no files.
+  // ui(kind): 'move' | 'select' | 'confirm' | 'back' | 'step' | 'press' | 'smash' | 'clang'. Synthesized, no files.
   // Safe before init(): builds the context on the first call made inside a user activation
   // (and never loads the sample bank); outside one (a gamepad poll) it stays silent, so
   // Chrome never logs an autoplay warning.

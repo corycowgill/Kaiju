@@ -18,6 +18,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { importsOf } from './make_vendor.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LIMIT_MB = 950; // GitHub Pages takes 1 GB: stop well before it
@@ -66,8 +67,18 @@ export async function siteFaults(site, root = REPO) {
     }
   }
   const page = fs.readFileSync(at('index.html'), 'utf8'), map = JSON.parse(page.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports;
-  for (const u of Object.values(map)) if (u.startsWith('./') && !have.has(u.slice(2).replace(/\?.*$/, ''))) bad.push(`${u}: in the page's import map, not in the site`);
-  for (const [, u] of page.matchAll(/["'(](?:\.\/)?((?:assets|src)\/[\w./@-]+\.\w+)/g)) if (!have.has(u)) bad.push(`${u}: named in index.html, not in the site`);
+  for (const u of Object.values(map)) if (!u.endsWith('/') && !have.has(u.replace(/^\.\/|\?.*$/g, ''))) bad.push(`${u}: in the page's import map, not in the site`);
+  for (const [, u] of page.matchAll(/["'(](?:\.\/)?((?:assets|src)\/[\w./@-]+\.\w+)(?=["')?#])/g)) if (!have.has(u)) bad.push(`${u}: named in index.html, not in the site`);
+  // The modules, the libraries' too: what each imports is in the site, by the page's import map, and from nowhere else
+  for (const f of site) {
+    if (!/^(src|assets\/vendor)\/.*\.js$/.test(f)) continue;
+    for (const n of importsOf(fs.readFileSync(at(f), 'utf8'))) {
+      const dir = Object.keys(map).find((k) => k.endsWith('/') && n.startsWith(k));
+      const to = /^\.{1,2}\//.test(n) ? path.posix.join(path.posix.dirname(f), n) : map[n] || (dir ? map[dir] + n.slice(dir.length) : n);
+      if (!have.has(to.replace(/^\.\/|\?.*$/g, ''))) bad.push(`${f} imports ${n} (${to}): not in the site`);
+    }
+  }
+  for (const f of site) if (/^assets\/fonts\/.*\.css$/.test(f)) for (const [, u] of fs.readFileSync(at(f), 'utf8').matchAll(/url\(([^)?]+)/g)) if (!have.has(`assets/fonts/${u}`)) bad.push(`assets/fonts/${u}: a font ${f} names, not in the site`);
   for (const f of ['assets/basis/basis_transcoder.js', 'assets/basis/basis_transcoder.wasm']) if (!have.has(f)) bad.push(`${f}: unpacks the computers' textures, not in the site`);
   return bad;
 }

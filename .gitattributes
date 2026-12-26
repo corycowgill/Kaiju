@@ -1,0 +1,4 @@
+# Copies of files made elsewhere: byte for byte, on every system (tools/make_vendor.mjs, tools/make_fonts.py)
+assets/vendor/** -text
+assets/fonts/** -text
+assets/licenses.txt text eol=lf

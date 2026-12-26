@@ -4,7 +4,7 @@
 // and bodies made of boxes, steps them, and reports what hit what and how hard.
 //
 // The engine is Rapier (WebAssembly, loaded on demand: 2 MB, off the critical path). Until it
-// has loaded, or where it cannot (an old browser, a blocked CDN), bodies fall by a simple rule
+// has loaded, or where it cannot (an old browser, a download that failed), bodies fall by a simple rule
 // of their own: gravity, the ground, one bounce. The game looks the same either way up to
 // what the pieces do to each other.
 // Units: the game's (0.2 u a metre). Gravity is the game's too, GRAVITY: several times the

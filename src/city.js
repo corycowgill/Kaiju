@@ -168,7 +168,7 @@ function makeNeonSignTexture(text, colorHex, vertical = false) {
   g.fillRect(0, 0, c.width, c.height);
   const colorStr = '#' + colorHex.toString(16).padStart(6, '0');
   // Layered glow then crisp text on top
-  g.font = 'bold 56px "Noto Sans JP", "Yuji Mai", sans-serif';
+  g.font = 'bold 56px "Noto Sans JP", sans-serif';
   g.textBaseline = 'middle';
   g.textAlign = 'center';
   g.shadowColor = colorStr;
@@ -5605,7 +5605,7 @@ const _glbTemplates = new Map();
 
 /** Fetch a GLB via the asset cache, then parse with GLTFLoader. */
 // GPU-compressed building textures (desktop). Their unpacker is served with the
-// game (assets/basis: three r160's own copy; with another one, raise ASSET_VERSION); the CDN three comes from is the spare.
+// game (assets/basis: three r160's own copy; with another one, raise ASSET_VERSION); unpkg.com is the spare, asked only when that one does not arrive.
 const KTX2_UNPACKER = './assets/basis/', KTX2_SPARE = 'https://unpkg.com/three@0.160.0/examples/jsm/libs/basis/';
 const KTX2_WAITS = [500, 2000, 5000];
 async function _unpackerFile(name) {

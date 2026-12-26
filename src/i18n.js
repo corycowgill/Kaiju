@@ -5,6 +5,7 @@ import details from './locales/details.js';
 import templates from './locales/templates.js';
 import trophies from './locales/trophies.js';
 import havoc from './locales/havoc.js';
+import credits from './locales/credits.js';
 import { ACHIEVEMENTS } from './achievements.js';
 
 export const LANGUAGE_KEY = 'kaiju_language_v1';
@@ -22,7 +23,7 @@ function add(source, values) {
   messages.set(key(source), { source, values: Object.fromEntries(codes.slice(1).map((code, i) => [code, values[i]])) });
   for (const value of values) if (!reverse.has(key(value))) reverse.set(key(value), source);
 }
-for (const file of [menu, play, details, templates, online, havoc]) for (const row of file.trim().split('\n').filter((row) => row.trim())) {
+for (const file of [menu, play, details, templates, online, havoc, credits]) for (const row of file.trim().split('\n').filter((row) => row.trim())) {
   const [source, ...values] = row.split('|'); add(source, values);
 }
 for (const row of trophies.trim().split('\n').filter((row) => row.trim())) {

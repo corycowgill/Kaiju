@@ -23,37 +23,28 @@ const SUFFIX = isMobile ? '_480p' : '';       // 854x480 baseline encodes for ph
 const SEEN_KEY = 'kh_intro_seen';
 
 // ------------------------------------------------------------- boot: fonts
-// index.html's Google Fonts are split into unicode-range subsets that the
-// browser fetches the first time a glyph from one is drawn (a CJK face is
-// ~120 subsets): mid-match and on the result screen, until now. At boot every
-// face loads every glyph the game can show: printable ASCII plus BOOT_GLYPHS.
-// BOOT_GLYPHS = every non-ASCII character in src/**/*.js and index.html
-// (commentary captions included: hud.js shows commentaryLines.js text), emoji
-// left out (no webfont draws them). Generated, do not edit by hand; after
-// adding text with new characters, regenerate it with
-//   node C:/Users/coryc/kaiju3/devtools/upfront/menu/gen_glyphs.mjs [repoRoot]
-// and paste its output here. A character missed here still draws: its subset
-// is fetched on first use, as before.
-const BOOT_GLYPHS = "°·éπϟ—“”•…Ⅱ←↑→↓≈⏱▲▶▸▼◀◆☄★☢⚠✓✕✥✨❤いきくさしだてのれをイェォオカクケゲコゴシジズタチッテトドニネハバパビフホボムメモュヨラリルワンヴー一三下中乱事二五交京人体作停兵出利力勝化北卒参古召台司向君喚四地壊大定対寿居屋山工店座強得怒怪戦手択押掴撃操敗映時暴書本東械標横樹機止気氷決河波海深演火点焼獣王画番目相破磁社神竜者舞螂蟷行質選部酒鉄銀闘防隊電頭鳥";
-// The faces index.html requests (family, weight)
+// assets/fonts/fonts.css names each font in a few files by the characters in them (tools/make_fonts.py), and a browser
+// fetches one the first time a character of it is drawn: mid-match and on the result screen. So at boot every face
+// loads the files the game's text is in, by a character of each: the letters, the kana, and the one with all other
+// characters of the game's (the Japanese ornaments, the signs). Left for when they are drawn: the file of the Japanese and
+// Chinese texts, and the pieces for what a player types (fonts_rest.css).
+const BOOT_TEXT = 'Aア怪';
+// The faces of fonts.css (family, weight)
 const FONT_FACES = [['Bebas Neue', 400], ['Noto Sans JP', 400], ['Noto Sans JP', 700], ['Noto Sans JP', 900],
-  ['Stick', 400], ['Yuji Mai', 400], ['Yuji Boku', 400], ['Reggae One', 400]];
+  ['Yuji Boku', 400], ['Reggae One', 400]];
 const boot = window.__boot || { set() {}, until: () => Promise.resolve() };
 const timeout = (p, ms) => Promise.race([p, new Promise((r) => setTimeout(r, ms))]);
 async function bootFonts() {
   try {
     if (!document.fonts || !document.fonts.load) return;
-    // The faces exist once the Google Fonts stylesheet has loaded
-    const link = document.querySelector('link[href*="fonts.googleapis.com/css2"]');
+    // The faces exist once their style sheet has loaded
+    const link = document.querySelector('link[href*="assets/fonts/fonts.css"]');
     if (link && !link.sheet) {
       await timeout(new Promise((r) => { link.addEventListener('load', r, { once: true }); link.addEventListener('error', r, { once: true }); }), 15000);
     }
-    let ascii = '';
-    for (let c = 32; c < 127; c++) ascii += String.fromCharCode(c);
-    const text = ascii + BOOT_GLYPHS;
     let n = 0;
     // (offline / blocked fonts: a failed or stalled face counts as done, the fallback font draws)
-    await Promise.all(FONT_FACES.map(([family, w]) => timeout(document.fonts.load(`${w} 32px "${family}"`, text), 25000)
+    await Promise.all(FONT_FACES.map(([family, w]) => timeout(document.fonts.load(`${w} 32px "${family}"`, BOOT_TEXT), 25000)
       .catch(() => {}).then(() => boot.set('fonts', ++n / FONT_FACES.length))));
   } finally {
     boot.set('fonts', 1);

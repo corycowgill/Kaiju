@@ -22,11 +22,11 @@
 // --qs <a=b&c>   more query string for the page (e.g. kcam: Kaiju Cam on)
 // --gpu            draw on this machine's graphics card instead of in software (real looks, real frame rate): the
 //                  installed Chrome when there is one, held to the fast cores (Windows puts a browser without a window
-//                  on the slow ones: everything ran at a third of a player's speed), and the game's own web fonts load
+//                  on the slow ones: everything ran at a third of a player's speed)
 // --out <dir>      where the PNGs go                                     default ./.look (git-ignored)
 //
-// three.js is served from node_modules in place of the CDN, and other outside hosts are cut
-// off (but for the web fonts, with --gpu), so this needs no network. WebGL runs on the software rasteriser: frames are slow, so
+// Everything the game needs is in the repo; outside hosts are cut off, so this needs no network, and an address outside
+// that the game does ask for is listed at the end. WebGL runs on the software rasteriser: frames are slow, so
 // judge pictures here and frame rate on real hardware.
 import http from 'node:http';
 import fs from 'node:fs';
@@ -78,7 +78,6 @@ const page = await context.newPage();
 const problems = [];
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') problems.push(`[${m.type()}] ${m.text().slice(0, 400)}`); });
 page.on('pageerror', (e) => problems.push(`[pageerror] ${String(e && e.stack || e).slice(0, 600)}`));
-// three from node_modules where the page asks the CDN for it; nothing else leaves the machine
 // (a phone is asked before it downloads the game: yes)
 if (mobile) await page.addInitScript(() => { setInterval(() => { const b = document.getElementById('data-warn-ok'); if (b && b.offsetParent) b.click(); }, 300); });
 // A fake gamepad the page sees through navigator.getGamepads (window.__pad.press(i) / .axis(i, v)), for menu scripts
@@ -96,12 +95,10 @@ if (flag('pad')) await page.addInitScript(() => {
   };
   setTimeout(() => window.dispatchEvent(Object.assign(new Event('gamepadconnected'), { gamepad: pad })), 500);
 });
-await page.route((u) => !u.href.startsWith(base), (route) => {
-  // (three, and the rigid-body engine of the collapses: any package the page asks unpkg for that is installed here)
-  const m = route.request().url().match(/unpkg\.com\/((?:@[^/]+\/)?[^/@]+)@[^/]+\/(.+?)(\?.*)?$/);
-  const file = m && path.join(REPO, 'node_modules', m[1], m[2]);
-  if (file && fs.existsSync(file)) return route.fulfill({ path: file, contentType: MIME[path.extname(file)] || 'application/octet-stream' });
-  if (flag('gpu') && /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(route.request().url())) return route.continue();
+// (?debug brings the phone console from outside: cut off without a word)
+await page.route((u) => !u.href.startsWith(base) && !/^(blob|data):/.test(u.href), (route) => {
+  const u = route.request().url();
+  if (!/\/eruda@/.test(u)) problems.push('[outside] the game asked for ' + u);
   return route.abort();
 });
 

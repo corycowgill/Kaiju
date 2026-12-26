@@ -6,7 +6,7 @@
 
 A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio that lets the model cook, then eats whatever comes out of the oven.
 
-Current build: **v1.31.1** (`index.html` import map; `src/game.js` logs it on boot).
+Current build: **v1.31.2** (`index.html` import map; `src/game.js` logs it on boot).
 
 ---
 
@@ -894,7 +894,7 @@ and the colour taken away: lava drips and crusts, water stands up in sheets, ice
 
 ## How It Was Built
 
-This is a single-page web app -- no build step, no bundler, no npm install ritual to play. Just static files and an `<script type="importmap">` pointing at three.js on a CDN. Offline play needs only static hosting. Online rooms use the separate relay described in [Online multiplayer](docs/online-multiplayer.md) (`server/`).
+This is a single-page web app -- no build step, no bundler, no npm install ritual to play. Just static files and an `<script type="importmap">` pointing at the game's own copy of three.js (`assets/vendor/`). Nothing it needs to start comes from another server: not the engine, not the physics, not the fonts. Offline play needs only static hosting. Online rooms use the separate relay described in [Online multiplayer](docs/online-multiplayer.md) (`server/`).
 
 ### Stack
 - **[three.js](https://threejs.org/) 0.160.0** for the WebGL renderer, scene graph, custom GLSL shaders, and `EffectComposer` postprocessing (bloom, god rays, the shared stylized "look" layer in `src/look.js`)
@@ -1020,7 +1020,7 @@ The speaker button mutes everything (SFX, music and voice).
 ## Run It Locally
 
 Hosting: a push to `main` runs `.github/workflows/publish.yml`, which puts together
-what players need (`tools/build_site.mjs`: about 640 MB of the repo's 1 GB, every file
+what players need (`tools/build_site.mjs`: about 650 MB of the repo's 1 GB, every file
 as it is), checks that nothing the game names is missing, and publishes it. For that,
 **Settings → Pages → Source** must say **GitHub Actions**. With **Deploy from a branch**
 (**main**, **/ (root)**) GitHub publishes the whole repo instead; that is also the way
@@ -1031,6 +1031,12 @@ revert takes the workflow away, and with **GitHub Actions** nothing would be pub
 `npm run site` puts the same folder together on your computer (`_site/`, a new or empty
 folder). A model, texture or sound added to `assets/` goes in by itself; what stays out,
 and why, is at the top of `tools/build_site.mjs`.
+
+Two folders of `assets/` are made by tools, and `npm test` says when one has to be made again:
+- `assets/vendor/` (three.js and the Rapier physics engine): `node tools/make_vendor.mjs`, after changing a
+  version or importing a file of three.js the game did not use before.
+- `assets/fonts/`: `python tools/make_fonts.py <work-folder>`, after adding text with a character the game never
+  had. Each font is a few files, with every character of the game's text in the ones loaded before the menu.
 
 Any static server will do. Pick whichever doesn't make you sigh:
 
@@ -1117,6 +1123,16 @@ A change that alters nothing on screen comes out at 0.000% of pixels in `spin` a
 effects of every frame: with `--shots`, two runs of one build print the same. Wrestling
 (`--mode title`) is not deterministic yet: its arena crowd draws random numbers on its own schedule.
 Read the header of `perf_bench.mjs` for the rest (`--passes`, `--profile`, `--vsync`).
+
+---
+
+## Credits
+
+**CREDITS** on the mode screen (`src/creditsUI.js`): who and what the game was built with, how it came about, and the
+notices its sources ask for (OpenStreetMap, Project PLATEAU, the cities' open data, the libraries, the fonts). Every credit can be
+smashed, a building of the skyline falls with each, and the notices are kaiju-proof. The licence texts are in
+`assets/licenses.txt`. **A new source, library or tool belongs in both**; `tools/credits_test.mjs` checks that the
+notices are there, that every line is translated and that what the jokes count is true.
 
 ---
 

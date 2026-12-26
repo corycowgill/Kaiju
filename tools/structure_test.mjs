@@ -386,9 +386,9 @@ test('is a point within an outline: the same answer from a big outline sorted in
 // ---- tools/perf_bench.mjs: what it measures is what is played
 test('the speed test runs the engine the page asks for, and knows things by flags the game still sets', () => {
   const read = (f) => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'), bench = read('tools/perf_bench.mjs');
-  // (it answers the page's unpkg address with the copy in node_modules, whatever version either is)
-  const asked = read('index.html').match(/unpkg\.com\/@dimforge\/rapier3d-compat@([\d.]+)\//)[1];
-  assert.equal(JSON.parse(read('node_modules/@dimforge/rapier3d-compat/package.json')).version, asked);
+  // (it finds the engine and three by their folders: --simple leaves the one out, three's UUIDs are drawn apart)
+  assert.match(read('index.html'), /"\.\/assets\/vendor\/rapier3d-compat-[\d.]+\/rapier\.es\.js"/);
+  assert.match(read('index.html'), /"\.\/assets\/vendor\/three-[\d.]+\/build\/three\.module\.js"/);
   const src = ['src', 'src/levels'].flatMap((d) => fs.readdirSync(new URL('../' + d, import.meta.url)).filter((f) => f.endsWith('.js')).map((f) => read(d + '/' + f))).join('\n');
   const flags = [...bench.match(/const FLAGS = \{([\s\S]*?)\};/)[1].matchAll(/(\w+): '/g)].map((m) => m[1]);
   assert.ok(flags.length > 10);

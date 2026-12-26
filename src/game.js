@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.31.1', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.31.2', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -1937,6 +1937,25 @@ function _refreshControlsPanels() {
 controls.onChange(_refreshControlsPanels);
 i18n.subscribe(_refreshControlsPanels); // (the picture's own words kept the old language)
 for (const el of document.querySelectorAll('[data-open-controls]')) el.addEventListener('click', () => controlsUI.open());
+// THE END CREDITS (creditsUI.js): fetched when they are first asked for
+let creditsUI = null, _creditsComing = null, _creditsTries = 0;
+document.getElementById('creditsBtn')?.addEventListener('click', () => { // (?.: a page still cached from before there was one)
+  audio.ui?.('select');
+  // (a module whose download failed stays failed under its address: the next press asks under another)
+  _creditsComing ??= (_creditsTries++ ? import('./creditsUI.js?try=' + _creditsTries) : import('./creditsUI.js')).then(({ createCreditsUI }) => createCreditsUI({
+    sound: (kind) => audio.ui?.(kind),
+    mayOpen: () => _menuVisible() && !_startingGame && _menuStepNow() === 'mode' && !document.querySelector('dialog[open]'), // (on a slow line the player may have gone on)
+    onClose() {
+      const pad = [...(navigator.getGamepads?.() || [])].find((p) => p?.connected);
+      if (pad) for (const i of [0, 1, 9, 12, 13, 14, 15]) _menuPad.prevDown[i] = !!pad.buttons[i]?.pressed;
+    },
+  }));
+  _creditsComing.then((ui) => { creditsUI = ui; return ui.open(); }).catch((e) => {
+    if (!creditsUI) _creditsComing = null;
+    console.warn('Credits unavailable', e); toast('The credits could not be loaded. Try again.', 'bad');
+  });
+});
+
 // The SETTINGS screen (settingsUI.js) and what each setting changes in the running game
 let _settingsWasPaused = false;
 const settingsUI = createSettingsUI(settings, {
@@ -2371,7 +2390,7 @@ function confirmMenu() {
 }
 function pollMenuGamepad(dt) {
   if (_startingGame) return;
-  if (trophyUI.isOpen || tourUI.isOpen || challengeUI.isOpen || profileUI.isOpen || controlsUI.isOpen || settingsUI.isOpen || document.getElementById('online-lobby')?.open) return;
+  if (trophyUI.isOpen || tourUI.isOpen || challengeUI.isOpen || profileUI.isOpen || controlsUI.isOpen || settingsUI.isOpen || creditsUI?.isOpen || document.getElementById('online-lobby')?.open) return;
   const sheet = !_menuVisible() && !_upgradeVisible() && _sheetTargets().length > 0;
   if (!sheet) _sheetWasUp = false;
   if (!_menuVisible() && !_upgradeVisible() && !sheet) return;
@@ -11155,13 +11174,14 @@ function _frame(now) {
   clearFrameEdges();
   // Menu navigation (gamepad) -- runs whenever the menu or upgrade modal
   // is on screen, regardless of paused/gameOver state.
-  const trophyWasOpen = trophyUI.isOpen || tourUI.isOpen || challengeUI.isOpen || profileUI.isOpen || controlsUI.isOpen || settingsUI.isOpen || onlineUI.isOpen;
+  const trophyWasOpen = trophyUI.isOpen || tourUI.isOpen || challengeUI.isOpen || profileUI.isOpen || controlsUI.isOpen || settingsUI.isOpen || creditsUI?.isOpen || onlineUI.isOpen;
   trophyUI.update(dtRaw, !_startingGame && !_loadingScreenEl?.classList.contains('visible'));
   tourUI.update(dtRaw);
   challengeUI.update(dtRaw);
   profileUI.update(dtRaw);
   controlsUI.update(dtRaw);
   settingsUI.update(dtRaw);
+  creditsUI?.update(dtRaw);
   onlineUI.update(dtRaw);
   challengeMode?.pause(state.paused || state.gameOver || _startingGame);
   if (!trophyWasOpen) pollMenuGamepad(dtRaw);

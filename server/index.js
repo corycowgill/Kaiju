@@ -36,6 +36,7 @@ const mime = {
   '.mp4': 'video/mp4',
   '.ktx2': 'image/ktx2',
   '.wasm': 'application/wasm',
+  '.woff2': 'font/woff2',
 };
 export function createOnlineServer({
   allowedOrigins = [],
