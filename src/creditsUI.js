@@ -7,7 +7,7 @@ import { MONSTERS, rosterKeys } from './monsters.js';
 
 // A row: n the name (tr: translated too), t what is said of it, who a fighter's key. The headings and every t are in locales/credits.js.
 const cast = {
-  godzilla: 'Did every stomp in person.', ghidorah: 'Three heads, one dressing room, no agreement.', mecha: 'Appears courtesy of an extended warranty, now void.',
+  gorrak: 'Did every stomp in person.', tridon: 'Three heads, one dressing room, no agreement.', mecha: 'Appears courtesy of an extended warranty, now void.',
   cindervault: 'Was asked not to smoke on set.', brineveil: 'Also did the lighting.', rimehorn: 'Kept the crew’s lunch cold. Then ate it.',
   vesperax: 'Own nails, own blades, own mirror.', thornwake: 'Method actor. Stood in a park for weeks.', ferrumaw: 'Catering. The trays are missing.', santa: 'Uncredited, until now.',
 };

@@ -486,7 +486,7 @@ if (mode === 'wrestling') await step('wrestling', async () => {
   // A stub of game.js's ctx (the members the modules use; see notes/wrestling_api.md)
   const P = { hp: 220, maxHp: 220, rage: 0, yaw: 0 };
   const cfg = (name, hp) => ({ name, stats: { hp, speed: 1.4, melee: 60, scale: 1 }, beam: { name: 'BEAM', cost: 40 }, roar: { name: 'ROAR', radius: 70, cost: 30 }, charge: { name: 'CHARGE', cost: 40 } });
-  const MON = { godzilla: cfg('Gorrak', 220), mecha: cfg('Mechra', 260), ghidorah: cfg('Tridon', 170) };
+  const MON = { gorrak: cfg('Gorrak', 220), mecha: cfg('Mechra', 260), tridon: cfg('Tridon', 170) };
   const control = { external: false, move: 1, melee: true, powers: true, ult: true, look: true, loco: true, faceYaw: null, faceRate: 10, moveYaw: null, damageMult: 1 };
   const never = () => false;
   let over = null, rivalBody = null, upgradesOffered = 0, wr = null;
@@ -514,7 +514,7 @@ if (mode === 'wrestling') await step('wrestling', async () => {
     get rival() { return { key: 'mecha', cfg: MON.mecha, glb: kaijuGLB.mecha }; },
     slowMo: noop, hitStop: noop, shake: noop, shakeOffset: (o) => o.set(0, 0, 0), shakeScale: () => 1, boothVoice: () => true, setCameraOverride: noop, camClearDist: (o, d, dist) => dist,
     player: {
-      root: kaijuGLB.godzilla.root, glb: kaijuGLB.godzilla, head: kaijuGLB.godzilla.head, key: 'godzilla', cfg: MON.godzilla,
+      root: kaijuGLB.gorrak.root, glb: kaijuGLB.gorrak, head: kaijuGLB.gorrak.head, key: 'gorrak', cfg: MON.gorrak,
       get hp() { return P.hp; }, set hp(v) { P.hp = v; }, get maxHp() { return P.maxHp; }, set maxHp(v) { P.maxHp = v; },
       get rage() { return P.rage; }, set rage(v) { P.rage = Math.max(0, Math.min(100, v)); }, get yaw() { return P.yaw; }, set yaw(v) { P.yaw = v; },
       control, upgrades: { dmgMult: 1, rageGainMult: 1 }, cooldowns: { beam: 0, roar: 0, charge: 0, stomp: 0, melee: 0, ult: 0 },
@@ -563,8 +563,8 @@ if (mode === 'wrestling') await step('wrestling', async () => {
     }
     if (missing.length) fail(`wrestling: the smoke test's stub ctx lacks ${missing.join(', ')} (game.js has them: add them to the stub above)`);
   }
-  kaijuGLB.godzilla.root.position.set(res.spawn.x, 0, res.spawn.z);
-  scene.add(kaijuGLB.godzilla.root);
+  kaijuGLB.gorrak.root.position.set(res.spawn.x, 0, res.spawn.z);
+  scene.add(kaijuGLB.gorrak.root);
   wr = createWrestling(ctx);
   // Scripted input for both fighters: merged into their intents after input.js and the AI have written theirs
   const drive = { player: {}, rival: {} };
@@ -585,8 +585,8 @@ if (mode === 'wrestling') await step('wrestling', async () => {
     over = null; P.hp = P.maxHp; P.rage = 0; upgradesOffered = 0;
     blocks.length = 0;
     drive.player = {}; drive.rival = {};
-    kaijuGLB.godzilla.root.position.set(res.spawn.x, 0, res.spawn.z);
-    achievements.beginRun({ mode: 'wrestling', monster: 'godzilla', level });
+    kaijuGLB.gorrak.root.position.set(res.spawn.x, 0, res.spawn.z);
+    achievements.beginRun({ mode: 'wrestling', monster: 'gorrak', level });
     wr.start({ rival: { key: 'mecha', cfg: MON.mecha, glb: kaijuGLB.mecha } });
     const { W } = wr, qa = wr.qa, M = W.match.state;
     const pl = W.player;
@@ -803,7 +803,7 @@ if (mode === 'wrestling') await step('wrestling', async () => {
       await new Promise((r) => setTimeout(r, 0));
       await new Promise((r) => setTimeout(r, 0));
       rv = W.rival;
-      expect(rv.key === 'ghidorah' && rv.root.parent === scene && !kaijuGLB.mecha.root.parent && rivalBody === rv, 'title defense: the rival was not swapped for the third kaiju');
+      expect(rv.key === 'tridon' && rv.root.parent === scene && !kaijuGLB.mecha.root.parent && rivalBody === rv, 'title defense: the rival was not swapped for the third kaiju');
       expect(M.defense === 1 && M.phase === 'entrance' && n(EV.MATCH_START) === 2 && M.playerFalls === 0, 'title defense: no new match');
       expect(until(() => M.phase === 'fight', 15), 'title defense: the challenger\'s entrance never reached the bell');
     } else {
@@ -861,7 +861,7 @@ if (mode === 'wrestling') await step('wrestling', async () => {
     if (process.env.KAIJU_REPLAY_ROUNDS) log(`[replay ${round+1}/${replayRounds}] simulation ${(performance.now()-replayStart).toFixed(1)} ms; scene roots ${scene.children.length}`);
     if (rivalRoot.parent || kaijuGLB.mecha.root.parent) fail('wrestling: dispose() left the rival in the scene');
     if (rivalBody !== null || control.external) fail('wrestling: dispose() left the rival registered / the player under external control');
-    if (kaijuGLB.godzilla.root.rotation.order !== 'XYZ' || kaijuGLB.godzilla.root.rotation.x !== 0) fail('wrestling: dispose() left the player root tilted / with a changed rotation order');
+    if (kaijuGLB.gorrak.root.rotation.order !== 'XYZ' || kaijuGLB.gorrak.root.rotation.x !== 0) fail('wrestling: dispose() left the player root tilted / with a changed rotation order');
     // (Main Event Debut needs three matches: one real match start shows as progress)
     if (!achievements.progress(ACHIEVEMENTS.find((t) => t.id === 'main-event-debut')) || achievements.unlockedAt('and-new') === null) fail('wrestling: real match start / victory did not count toward trophies');
     achievements.endRun();
@@ -872,7 +872,7 @@ if (mode === 'wrestling') await step('wrestling', async () => {
     const { tourEncounter } = await imp('championshipTour.js');
     const results = [];
     let starts = 0;
-    ctx.tour = { ...tourEncounter('godzilla', 6), onStart: () => starts++, onResult: (e) => results.push(e) };
+    ctx.tour = { ...tourEncounter('gorrak', 6), onStart: () => starts++, onResult: (e) => results.push(e) };
     over = null;
     wr.start({ rival: { key: 'mecha', cfg: MON.mecha, glb: kaijuGLB.mecha } });
     wr.qa.ai(false); wr.W.match.skipEntrance();
@@ -1015,7 +1015,7 @@ if (mode === 'wrestling') await step('wrestling', async () => {
     }
   }
 
-  scene.remove(kaijuGLB.godzilla.root);
+  scene.remove(kaijuGLB.gorrak.root);
   if (!(A.throwables && A.throwables.items.length >= 8)) fail(`wrestling: only ${A.throwables ? A.throwables.items.length : 0} park throwables placed round the ring (spots)`);
   // The audience: the festival's rigged people where they are loaded (27 batches: nine models, three levels of
   // detail, every spectator in one of them), the box people on the procedural tier

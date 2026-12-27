@@ -1,10 +1,10 @@
 // Look at the game in a real (headless) browser: serve the repo, open it with ?debug, start a
 // run from the menu, optionally fire a power, and save screenshots plus the console's errors.
 //
-//   node tools/browser_look.mjs --level nyc --kaiju godzilla --power ult --shots 6 --every 400
+//   node tools/browser_look.mjs --level nyc --kaiju gorrak --power ult --shots 6 --every 400
 //
 // --level <key>    city (tokyo, chicago, nyc, sf, dc, seattle)          default tokyo
-// --kaiju <key>    monster key as in src/monsters.js                     default godzilla
+// --kaiju <key>    monster key as in src/monsters.js                     default gorrak
 // --q <tier>       low | med | high                                      default high
 // --power <name>   beam | roar | charge | stomp | ult, fired before the first shot
 // --shots <n>      screenshots to take                                   default 1
@@ -42,7 +42,7 @@ const opt = (name, def) => { const i = argv.indexOf('--' + name); return i >= 0 
 const flag = (name) => argv.includes('--' + name);
 const all = (name) => argv.flatMap((a, i) => (a === '--' + name && argv[i + 1] !== undefined ? [argv[i + 1]] : []));
 
-const level = opt('level', 'tokyo'), kaiju = opt('kaiju', 'godzilla'), q = opt('q', 'high'), power = opt('power', '');
+const level = opt('level', 'tokyo'), kaiju = opt('kaiju', 'gorrak'), q = opt('q', 'high'), power = opt('power', '');
 const shots = Math.max(1, +opt('shots', 1)), every = +opt('every', 500), settle = +opt('settle', 2500);
 const mobile = flag('mobile'), [W, H] = (mobile ? '844x390' : opt('size', '1280x720')).split('x').map(Number);
 const out = path.resolve(opt('out', path.join(REPO, '.look')));

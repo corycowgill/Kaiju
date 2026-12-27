@@ -227,8 +227,8 @@ const CAND_AZ = [0, 0.32, -0.32, 0.7, -0.7, 1.15, -1.15, 2.0, -2.0]; // (the las
 const CAND_EL = [0, 0.22, 0.48, 0.85];
 // Per-kaiju finisher camera style (hero angle, lens, and how the apex is shot)
 const FIN_STYLE = {
-  godzilla: { heroAz: 0.95, heroFov: 64, apex: 'low', roll: 0.05 },
-  ghidorah: { heroAz: 0.75, heroFov: 60, apex: 'high', roll: 0 },
+  gorrak: { heroAz: 0.95, heroFov: 64, apex: 'low', roll: 0.05 },
+  tridon: { heroAz: 0.75, heroFov: 60, apex: 'high', roll: 0 },
   mecha:    { heroAz: 1.1, heroFov: 54, apex: 'side', roll: -0.03 },
   santa:    { heroAz: 0.9, heroFov: 60, apex: 'high', roll: 0 },
 };
@@ -773,7 +773,7 @@ export function createFightCam(ctx, W) {
   // drop (2.35) - impact (2.8) - end (3.7), sim seconds, with slow-mo at the start, the apex and the impact.
   function shotFinisher(dt) {
     const a = shot.who, v = shot.other, sub = shot.sub, t = shot.subT, s = shot.side;
-    const st = FIN_STYLE[a.key] || FIN_STYLE.godzilla;
+    const st = FIN_STYLE[a.key] || FIN_STYLE.gorrak;
     const S = shot.subj, T = shot.subj2;
     follow(S, a, 14, dt); follow(T, v, 14, dt);
     const mx = (S.x + T.x) * 0.5, mz = (S.z + T.z) * 0.5, my = (Math.max(0, S.y) + Math.max(0, T.y)) * 0.5 + 16;
@@ -1023,7 +1023,7 @@ export function createFightCam(ctx, W) {
       if (mode !== SHOT || shot.name !== 'finisher') return;
       const b = e.beat;
       if (b === shot.sub || (b !== 'lift' && b !== 'rise' && b !== 'apex' && b !== 'drop')) return;
-      const st = FIN_STYLE[shot.who.key] || FIN_STYLE.godzilla;
+      const st = FIN_STYLE[shot.who.key] || FIN_STYLE.gorrak;
       if (b === 'lift' || b === 'rise' || (b === 'apex' && st.apex === 'low')) {
         // one continuous ground shot: keep whatever clearance the first of them found
         const keep = shot.sub === 'lift' || shot.sub === 'rise', ao = shot.azOff, eo = shot.elOff;

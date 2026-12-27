@@ -30,7 +30,7 @@ export function challengeMedal(mission, seconds) {
 }
 
 export function createHavocChallenges({ storage, now = Date.now, onChange = () => {} } = {}) {
-  let city = CHALLENGE_CITIES[0], fighter = 'godzilla', records = {}, active = null, serial = 0, persistent = !!storage;
+  let city = CHALLENGE_CITIES[0], fighter = 'gorrak', records = {}, active = null, serial = 0, persistent = !!storage;
   const fresh = () => ({ attempts: 0, medal: 0, bestTime: null, bestScore: 0, fighter: '', at: null });
   let seen = null, opened = false; // the text last read or written here; whether the page has read its save (its own picks stand from then on)
   let tried = {};   // attempts begun in this tab since, by mission
@@ -43,7 +43,7 @@ export function createHavocChallenges({ storage, now = Date.now, onChange = () =
     seen = text;
     if (saved?.version === 1) {
       if (first && CHALLENGE_CITIES.includes(saved.city)) city = saved.city;
-      if (first && /^(godzilla|ghidorah|mecha|cindervault|brineveil|rimehorn|vesperax|thornwake|ferrumaw)$/.test(saved.fighter)) fighter = saved.fighter;
+      if (first && /^(gorrak|tridon|mecha|cindervault|brineveil|rimehorn|vesperax|thornwake|ferrumaw)$/.test(saved.fighter)) fighter = saved.fighter;
       for (const m of CHALLENGES) {
         const r = saved.records?.[m.id]; if (!r) continue;
         const clean = fresh();
@@ -88,7 +88,7 @@ export function createHavocChallenges({ storage, now = Date.now, onChange = () =
       return index === 0 || index > 0 && CHALLENGES.filter((m) => m.rank < index).every((m) => record(m.id).medal > 0);
     },
     selectCity(level) { if (!api.unlocked(level)) return false; city = level; save(); return true; },
-    selectFighter(key) { if (!/^(godzilla|ghidorah|mecha|cindervault|brineveil|rimehorn|vesperax|thornwake|ferrumaw)$/.test(key)) return false; fighter = key; save(); return true; },
+    selectFighter(key) { if (!/^(gorrak|tridon|mecha|cindervault|brineveil|rimehorn|vesperax|thornwake|ferrumaw)$/.test(key)) return false; fighter = key; save(); return true; },
     summary() {
       const completed = CHALLENGES.filter((m) => record(m.id).medal > 0), gold = CHALLENGES.filter((m) => record(m.id).medal === 3).length;
       return { completed: completed.length, gold, medalPoints: CHALLENGES.reduce((sum, m) => sum + record(m.id).medal, 0),

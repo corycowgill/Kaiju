@@ -1,11 +1,11 @@
 import { EVENTS } from '../wrestling/events.js';
 // Private matches relay the original browser-hosted game, not a separate ruleset.
-export const PROTOCOL = 2;
+export const PROTOCOL = 3; // (3: Gorrak's and Tridon's fighter keys were renamed)
 export const TICK_RATE = 60;
 export const SNAPSHOT_RATE = 20;
 export const FIGHTERS = Object.freeze([
-  'godzilla',
-  'ghidorah',
+  'gorrak',
+  'tridon',
   'mecha',
   'cindervault',
   'brineveil',

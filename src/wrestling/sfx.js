@@ -471,7 +471,7 @@ export function createSfx(ctx, W) {
       audio.wr('wr_crash', 0.8 * _att, 0.85, 0.03, _pan, 1);
       // the attacker's signature on top of the blast
       const k = keyOf(e.who);
-      if (k === 'ghidorah') audio.beam(k); else if (k === 'mecha') audio.shoot('boss'); else audio.explosion(2.2);
+      if (k === 'tridon') audio.beam(k); else if (k === 'mecha') audio.shoot('boss'); else audio.explosion(2.2);
       if (k === 'santa') audio.beam(k); // (his chimes over it)
       crowd('roar', 1, 0.4);
       duck(0.25, 2.5);

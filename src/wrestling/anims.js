@@ -114,10 +114,10 @@ const GRIP = {
   strike_3:        { L: ['Head'], R: ['Head'], t0: 0.24, t1: 0.36, fade: 0.06, out: 0.8, press: 3, w: 0.7 },
   heavy:           { L: null, R: ['Head'], t0: 0.5, t1: 0.62, fade: 0.07, out: 1, press: 3, w: 0.8 },
   // signatures, per kaiju ('name.key'); windows in clip time (the clips are 2 s, stretched to the move: signatures.js)
-  'sig_a.godzilla': { L: null, R: ['neck'], t0: 0.15, t1: 1.42, fade: 0.12, out: 0.6, press: 2 },
-  'sig_b.godzilla': { L: ['Spine', 'Hips'], R: ['Spine', 'Hips'], t0: 0.18, t1: 1.54, fade: 0.12, out: 1, press: 4, split: true },
-  'sig_a.ghidorah': { L: ['Head'], R: ['Head'], t0: 0.47, t1: 1.18, fade: 0.1, out: 0.8, press: 3, w: 0.7 },
-  'sig_b.ghidorah': { L: ['Head'], R: ['Spine'], t0: 0.1, t1: 1.38, fade: 0.12, out: 0.6, press: 2.5 },
+  'sig_a.gorrak': { L: null, R: ['neck'], t0: 0.15, t1: 1.42, fade: 0.12, out: 0.6, press: 2 },
+  'sig_b.gorrak': { L: ['Spine', 'Hips'], R: ['Spine', 'Hips'], t0: 0.18, t1: 1.54, fade: 0.12, out: 1, press: 4, split: true },
+  'sig_a.tridon': { L: ['Head'], R: ['Head'], t0: 0.47, t1: 1.18, fade: 0.1, out: 0.8, press: 3, w: 0.7 },
+  'sig_b.tridon': { L: ['Head'], R: ['Spine'], t0: 0.1, t1: 1.38, fade: 0.12, out: 0.6, press: 2.5 },
   'sig_a.mecha':    { L: ['Spine', 'Hips'], R: ['Spine', 'Hips'], t0: 0.12, t1: 1.12, fade: 0.12, out: 1, press: 4, split: true },
   'sig_b.mecha':    { L: ['Hips'], R: ['Hips'], t0: 0.15, t1: 1.2, fade: 0.12, out: 0.8, press: 3.5, wrap: 3 },
 };
@@ -125,14 +125,14 @@ const GRIP = {
 // The later six borrow an original's signature (signatures.js `pose` / `grip`):
 // its grip, with the windows moved onto their own beats; the generic lifts
 // ('vault' a press-slam, 'wheel' a back suplex) hold from the reach to the drop.
-const ORIGINALS = { godzilla: 1, ghidorah: 1, mecha: 1 };
+const ORIGINALS = { gorrak: 1, tridon: 1, mecha: 1 };
 const LIFT_GRIP = {
   vault: { L: ['Spine', 'Hips'], R: ['Spine', 'Hips'], fade: 0.12, out: 1, press: 4.5, split: true },
   wheel: { L: ['Hips'], R: ['Hips'], fade: 0.12, out: 0.8, press: 3.5, wrap: 3 },
 };
 const _sigGrips = new Map();
 // The original each borrowed thrower pose comes from: [key, slot]
-const POSE_SRC = { chokeslam: ['godzilla', 0], bulldozer: ['godzilla', 1], rana: ['ghidorah', 0], ddt: ['ghidorah', 1], breaker: ['mecha', 0], piledriver: ['mecha', 1] };
+const POSE_SRC = { chokeslam: ['gorrak', 0], bulldozer: ['gorrak', 1], rana: ['tridon', 0], ddt: ['tridon', 1], breaker: ['mecha', 0], piledriver: ['mecha', 1] };
 function sigGrip(name, key) {
   const kn = name + '.' + key;
   if (_sigGrips.has(kn)) return _sigGrips.get(kn);
@@ -167,8 +167,8 @@ function sigGrip(name, key) {
 // name -> [bone, x, y, z]: an offset from the bone in rig space at the bind pose (u; +x the kaiju's left, +z forward), carried by the bone.
 // Measured by eye on the bind meshes: good to a couple of units.
 const ANCHORS = {
-  godzilla: { head: ['neck', 0, 3, 3], crown: ['neck', 0, 6.5, 1], mouth: ['neck', 0, 0, 6], chest: ['Spine', 0, -1, 6], back: ['Spine', 0, 2, -6] },
-  ghidorah: { head: ['Head', 0, 1.1, 2.3], headL: ['NeckL03', 1.1, 0.2, 2.3], headR: ['NeckR03', -1.1, 0.2, 2.3], crown: ['Head', 0, 4.3, 0], mouth: ['Head', 0, -0.4, 6.8], chest: ['Spine', 0, -0.7, 5.2], back: ['Spine', 0, 2, -4.7] },
+  gorrak: { head: ['neck', 0, 3, 3], crown: ['neck', 0, 6.5, 1], mouth: ['neck', 0, 0, 6], chest: ['Spine', 0, -1, 6], back: ['Spine', 0, 2, -6] },
+  tridon: { head: ['Head', 0, 1.1, 2.3], headL: ['NeckL03', 1.1, 0.2, 2.3], headR: ['NeckR03', -1.1, 0.2, 2.3], crown: ['Head', 0, 4.3, 0], mouth: ['Head', 0, -0.4, 6.8], chest: ['Spine', 0, -0.7, 5.2], back: ['Spine', 0, 2, -4.7] },
   mecha:    { head: ['Head', 0, 0.5, 6],   crown: ['Head', 0, 4.3, 7.4],  mouth: ['Head', 0, 1.3, 11.9], chest: ['Spine', 0, -1.8, 4.9], back: ['Spine', 0, -1.8, -4.8] },
   // the TRELLIS six: measured on the rest-pose surface (devtools/trellis/bake)
   cindervault: { head: ['Head', 0, 0.5, 3.4], crown: ['Head', 0, 6.2, 1.2],  mouth: ['Head', 0, -4.1, 6.8], chest: ['Spine', 0, -1.8, 6.5], back: ['Spine', 0, -1.8, -3.7] },

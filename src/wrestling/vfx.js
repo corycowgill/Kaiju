@@ -555,7 +555,7 @@ registerBuilder('wrestlingFx', (opts) => {
 // ---- Palette -------------------------------------------------------------------
 
 // [main (the beam colour when the config has one), accent]
-const SIG = { godzilla: [0x66ff66, 0x7dffb0], ghidorah: [0x5fe3ff, 0x9ff3ff], mecha: [0xff5a24, 0xffb030],
+const SIG = { gorrak: [0x66ff66, 0x7dffb0], tridon: [0x5fe3ff, 0x9ff3ff], mecha: [0xff5a24, 0xffb030],
   cindervault: [0xff6627, 0xffb347], brineveil: [0x39dfd7, 0x5eafff], rimehorn: [0x73baff, 0xe7faff],
   vesperax: [0xbe62ff, 0xf4ccff], thornwake: [0xa4c653, 0xd8b45a], ferrumaw: [0xff6589, 0x8fb0ff], santa: [0xff3b30, 0xffd76a] };
 const C = (r, g, b) => new THREE.Color(r, g, b);
@@ -568,8 +568,8 @@ const EMBER = C(1, 0.8, 0.62), MAGMA = C(1, 0.3, 0.05), LAVA = C(1, 0.55, 0.12),
 
 // What each kaiju's blows, signatures and finisher are made of, and what a blow knocks off its own body: [kind, colour, tinted
 // up to, size, how many of ten are light (a spark, a drop of lava)]
-const ELEM = { godzilla: 'atom', ghidorah: 'storm', mecha: 'core', cindervault: 'magma', brineveil: 'tide', rimehorn: 'frost', vesperax: 'prism', thornwake: 'root', ferrumaw: 'metal', santa: 'frost' };
-const HIDE = { godzilla: [K_SCALE, C(0.1, 0.13, 0.11), 1.9], ghidorah: [K_SCALE, C(0.12, 0.3, 0.42), 1.8], mecha: [K_PLANK, STEEL, 1.6], cindervault: [K_ROCK, BASALT, 1.9], brineveil: [K_DROP, WATER, 1.5],
+const ELEM = { gorrak: 'atom', tridon: 'storm', mecha: 'core', cindervault: 'magma', brineveil: 'tide', rimehorn: 'frost', vesperax: 'prism', thornwake: 'root', ferrumaw: 'metal', santa: 'frost' };
+const HIDE = { gorrak: [K_SCALE, C(0.1, 0.13, 0.11), 1.9], tridon: [K_SCALE, C(0.12, 0.3, 0.42), 1.8], mecha: [K_PLANK, STEEL, 1.6], cindervault: [K_ROCK, BASALT, 1.9], brineveil: [K_DROP, WATER, 1.5],
   rimehorn: [K_SHARD, ICE, 2.6], vesperax: [K_SHARD, C(0.4, 0.2, 0.6), 2.2], thornwake: [K_PLANK, BARK, 2.0], ferrumaw: [K_PLANK, C(0.34, 0.3, 0.33), 1.8], santa: [K_SHARD, FROST, 1.6] };
 
 const rnd = Math.random;
@@ -804,7 +804,7 @@ export function createVfx(ctx, W) {
   function anchor(f, name, out) {
     const A = W.anims;
     if (A && typeof A.anchor === 'function') { const r = A.anchor(f, name, out); if (r !== false && r !== null) return out; }
-    if (name === 'crown') { headPos(f, out); out.y += f.key === 'mecha' ? 2.5 : f.key === 'ghidorah' ? 6 : 5; return out; }
+    if (name === 'crown') { headPos(f, out); out.y += f.key === 'mecha' ? 2.5 : f.key === 'tridon' ? 6 : 5; return out; }
     if (name === 'hands') { bonePos(f, 'handL', out); bonePos(f, 'handR', _c); return out.add(_c).multiplyScalar(0.5); }
     if (name === 'handL' || name === 'handR') return bonePos(f, name, out);
     if (name === 'back') return bonePos(f, 'spine', out);
@@ -1202,7 +1202,7 @@ export function createVfx(ctx, W) {
     if (f.state === 'stunned') {
       s.stunT += dt;
       anchor(f, 'crown', _a);
-      const cy = _a.y + 1.5, n = 5, sr = f.key === 'ghidorah' ? 9 : 7.5;
+      const cy = _a.y + 1.5, n = 5, sr = f.key === 'tridon' ? 9 : 7.5;
       for (let i = 0; i < n; i++) {
         const a = T * 3.6 + i / n * TAU, y = cy + Math.sin(a * 2 + i) * 0.9;
         for (let j = 1; j < 4; j++) { const b = a - j * 0.13; LV(K_SPARK, M_VEL, _a.x + Math.cos(b) * sr, y, _a.z + Math.sin(b) * sr, 1.6 - 0.35 * j, STARY, 0.9 - 0.2 * j, 0, 3.4, -Math.sin(b) * 60, 0, Math.cos(b) * 60); }
@@ -1246,7 +1246,7 @@ export function createVfx(ctx, W) {
     const cb = f.comebackPhase;
     if (cb) {
       g = Math.max(g, (cb === 'fire' ? 0.46 : 0.32) + 0.1 * Math.sin(T * 14));
-      const elec = f.key === 'ghidorah'; // (Tridon: storm energy, never flame)
+      const elec = f.key === 'tridon'; // (Tridon: storm energy, never flame)
       s.cbAcc += dt * (FULL ? 30 : 11) * (elec ? 0.45 : 1);
       while (s.cbAcc >= 1) {
         s.cbAcc -= 1;
@@ -1515,7 +1515,7 @@ export function createVfx(ctx, W) {
     fin.on = true; fin.who = e.who; fin.target = e.target; fin.key = A.key; fin.t = 0; fin.hit = false; fin.acc = 0; fin.acc2 = 0;
     igniteAura(A);
     cameras(24, 1.4);
-    if (A.key === 'ghidorah') emitter(E_STORM, A.pos.x, 0, A.pos.z, 2.2, pal[e.who].alt, 55);
+    if (A.key === 'tridon') emitter(E_STORM, A.pos.x, 0, A.pos.z, 2.2, pal[e.who].alt, 55);
   }
   function tickFinisher(dt) {
     if (!fin.on) return;
@@ -2175,7 +2175,7 @@ export function createVfx(ctx, W) {
   // ---- lifecycle ----
   const on = (name, fn) => offs.push(W.bus.on(name, fn));
   function setPal(id, f) {
-    const sig = SIG[f.key] || SIG.godzilla, cfg = f.cfg || {};
+    const sig = SIG[f.key] || SIG.gorrak, cfg = f.cfg || {};
     // (as saturated as it goes: the sprites make their own dark edge and white heart out of it)
     pal[id].main.setHex(cfg.beam && cfg.beam.color !== undefined && f.key !== 'mecha' ? cfg.beam.color : sig[0]); pal[id].main.getHSL(_hsl); pal[id].main.setHSL(_hsl.h, 1, Math.min(0.56, _hsl.l)); // (Mechra: the orange she fires, game.js PLASMA; her card is crimson, and so is Ferrumaw)
     pal[id].alt.setHex(sig[1]); pal[id].alt.getHSL(_hsl); pal[id].alt.setHSL(_hsl.h, Math.max(0.85, _hsl.s), Math.min(0.5, _hsl.l));

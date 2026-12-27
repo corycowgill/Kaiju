@@ -577,7 +577,7 @@ export function createMatch(ctx, W) {
       pop(e.near ? 'ooh' : 'pop', e.near ? 1 : 0.5, f.pos.x, f.pos.z);
       if (e.finisher) {
         // Kicked out of a finisher: the moment of the match
-        const fn = (FINISHERS[f.opponent.key] || FINISHERS.godzilla).name;
+        const fn = (FINISHERS[f.opponent.key] || FINISHERS.gorrak).name;
         callout(e.at >= 2.94 ? '2.99!!' : '2.9!!', 'finisher', e.who, `${f.name} KICKED OUT OF THE ${fn}`);
         pop('pop', 1, f.pos.x, f.pos.z); pop('chant', 1, f.pos.x, f.pos.z);
         say('finKick', 'shock', f.name, fn, true);

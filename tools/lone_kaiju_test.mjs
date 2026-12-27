@@ -170,11 +170,11 @@ test('animation contact marker controls impact time and follow-through',()=>{
 
 test('all monster melee clips retain a valid contact marker within the shortened animation',()=>{
   const track=new THREE.NumberKeyframeTrack('.position[x]',[0,.5,1,1.5,2,2.5,4,8],[0,1,0,1,0,1,0,0]);
-  for(const key of ['godzilla','ghidorah','mecha']){
-    const original={stomp:new THREE.AnimationClip('stomp',key==='godzilla'?1.833333:8.033333,[track]),punch:new THREE.AnimationClip('punch',2.5,[track])};
+  for(const key of ['gorrak','tridon','mecha']){
+    const original={stomp:new THREE.AnimationClip('stomp',key==='gorrak'?1.833333:8.033333,[track]),punch:new THREE.AnimationClip('punch',2.5,[track])};
     const motions=prepareMeleeAnimations(original,key);
     for(const motion of Object.values(motions)){assert.ok(motion.contact>0);assert.ok(motion.contact<motion.duration);}
-    if(key!=='godzilla')assert.ok(motions.stomp.duration<2,'extra stomp gestures are trimmed');
+    if(key!=='gorrak')assert.ok(motions.stomp.duration<2,'extra stomp gestures are trimmed');
     assert.equal(original.stomp.name,'stomp','rampage clips stay intact');
   }
 });

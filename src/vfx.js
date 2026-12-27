@@ -1744,7 +1744,7 @@ function _spawnMissileSwarmShader(opts) {
 
 // ----- Shader-based atomic devastation (replaces makeAtomicDevastation, effects.js:827) -----
 //
-// Gojira's ultimate. Six layered meshes (flash, green fireball, stem,
+// Gorrak's ultimate. Six layered meshes (flash, green fireball, stem,
 // stem core, cap, cap core) plus 8 rising wisps and 16 ballistic debris
 // chunks span a 3.5s timeline that the player watches end-to-end. The
 // legacy version used flat MeshBasicMaterial on every layer so the cloud

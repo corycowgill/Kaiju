@@ -51,7 +51,7 @@ for (const [device, query] of [['computer', ''], ['computer', '?q=low'], ['phone
 test('what is left out is only what the rules say', () => {
   for (const f of out['originals of compressed models']) assert.ok(have.has(f.replace('assets/', 'assets/ktx2/')), `${f}: left out with no compressed copy in its place`);
   assert.equal(site.filter((f) => /\.blend$|^(tools|art|docs|server)\//.test(f)).length, 0);
-  for (const f of ['index.html', 'favicon.ico', 'src/game.js', 'assets/kaiju_model/godzilla.glb', 'assets/m/kaiju_model/godzilla.glb', 'assets/video/menu_loop.mp4', 'assets/basis/basis_transcoder.wasm']) assert.ok(have.has(f), f);
+  for (const f of ['index.html', 'favicon.ico', 'src/game.js', 'assets/kaiju_model/gorrak.glb', 'assets/m/kaiju_model/gorrak.glb', 'assets/video/menu_loop.mp4', 'assets/basis/basis_transcoder.wasm']) assert.ok(have.has(f), f);
 });
 
 test("a filter's own page, or nothing at all, is never taken for a file of the game", () => {

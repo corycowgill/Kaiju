@@ -2,7 +2,7 @@
 // the wrestling event bus can advance it; rivals, previews and other modes cannot.
 export const ACHIEVEMENT_KEY = 'kaiju_achievements_v1';
 export const TROPHY_TIERS = Object.freeze({ bronze: 15, silver: 30, gold: 90, platinum: 180 });
-export const TROPHY_ROSTER = Object.freeze(['godzilla', 'ghidorah', 'mecha', 'cindervault', 'brineveil', 'rimehorn', 'vesperax', 'thornwake', 'ferrumaw']);
+export const TROPHY_ROSTER = Object.freeze(['gorrak', 'tridon', 'mecha', 'cindervault', 'brineveil', 'rimehorn', 'vesperax', 'thornwake', 'ferrumaw']);
 export const TROPHY_CITIES = Object.freeze(['tokyo', 'chicago', 'dc', 'nyc', 'seattle', 'sf']);
 
 // The icon index is a cell in the custom 8 x 6 trophy atlas (row-major).

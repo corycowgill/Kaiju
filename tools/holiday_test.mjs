@@ -61,7 +61,7 @@ test('the secret: a typed word, remembered, and safe in a backup', () => {
   const watch = wordWatch('santa');
   assert.deepEqual([...'xsansanta'].map(watch), [false, false, false, false, false, false, false, false, true]);
   assert.equal(watch('a'), false);
-  unlockFighter('godzilla');
+  unlockFighter('gorrak');
   assert.equal(playerStorage.getItem(SECRETS_KEY), null, 'only holiday fighters are unlocked');
   unlockFighter('santa');
   assert.deepEqual(JSON.parse(playerStorage.getItem(SECRETS_KEY)), { version: 1, fighters: ['santa'] });

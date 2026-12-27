@@ -65,7 +65,7 @@ test('aborted loading, losses, duplicate and stale results never award medals', 
 
 test('bad save data cannot unlock cities, and blocked storage retains a playable session', () => {
   for (const data of ['bad json', '{"version":2}', '{"version":1,"city":"tokyo","fighter":"bad","records":{"chicago-demolition":{"medal":3,"bestTime":-1}}}']) {
-    const { ledger } = fixture(data); assert.equal(ledger.summary().completed, 0); assert.equal(ledger.city, 'chicago'); assert.equal(ledger.fighter, 'godzilla');
+    const { ledger } = fixture(data); assert.equal(ledger.summary().completed, 0); assert.equal(ledger.city, 'chicago'); assert.equal(ledger.fighter, 'gorrak');
   }
   const ledger = createHavocChallenges({ storage: { getItem() { throw Error('blocked'); }, setItem() { throw Error('full'); } } });
   recordWin(ledger, mission('demolition')); assert.equal(ledger.persistent, false); assert.equal(ledger.summary().completed, 1);
@@ -158,8 +158,8 @@ test('targets stand a walk apart where the city allows it, and no protected buil
 });
 
 test('a medal won under the first, wider limits is kept', () => {
-  const m = mission('demolition'), { ledger } = fixture(JSON.stringify({ version: 1, city: 'chicago', fighter: 'godzilla', records: { [m.id]: { attempts: 1, medal: 3, bestTime: 78, bestScore: 1, fighter: 'godzilla', at: 1 } } }));
+  const m = mission('demolition'), { ledger } = fixture(JSON.stringify({ version: 1, city: 'chicago', fighter: 'gorrak', records: { [m.id]: { attempts: 1, medal: 3, bestTime: 78, bestScore: 1, fighter: 'gorrak', at: 1 } } }));
   assert.equal(ledger.record(m.id).medal, 3); recordWin(ledger, m, 70); assert.equal(ledger.record(m.id).medal, 3);
-  const forged = fixture(JSON.stringify({ version: 1, city: 'chicago', fighter: 'godzilla', records: { [m.id]: { attempts: 1, medal: 3, bestTime: 170, bestScore: 1, fighter: 'godzilla', at: 1 } } }));
+  const forged = fixture(JSON.stringify({ version: 1, city: 'chicago', fighter: 'gorrak', records: { [m.id]: { attempts: 1, medal: 3, bestTime: 170, bestScore: 1, fighter: 'gorrak', at: 1 } } }));
   assert.equal(forged.ledger.record(m.id).medal, 1, 'but not one its own time could never have won');
 });

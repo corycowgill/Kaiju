@@ -82,8 +82,8 @@ export const GRAPPLE = {
 };
 /** Finisher per kaiju: the name on the callout and the shape of the move. */
 export const FINISHERS = Object.freeze({
-  godzilla: { name: 'ATOMIC DRIVER', apex: 58, spin: 0 },
-  ghidorah: { name: 'THUNDERFALL', apex: 88, spin: 2 },
+  gorrak: { name: 'ATOMIC DRIVER', apex: 58, spin: 0 },
+  tridon: { name: 'THUNDERFALL', apex: 88, spin: 2 },
   mecha:    { name: 'ROCKET BUSTER', apex: 72, spin: 1 },
   cindervault: { name: 'CALDERA COLLAPSE', apex: 62, spin: 0 },
   brineveil: { name: 'HADAL CRUSHER', apex: 67, spin: -1 },
@@ -994,7 +994,7 @@ export function createGrapple(ctx, W) {
     const V = A.opponent;
     if (hold.active) endHold();
     take(A, V);
-    const def = FINISHERS[A.key] || FINISHERS.godzilla;
+    const def = FINISHERS[A.key] || FINISHERS.gorrak;
     fin.active = true; fin.A = A; fin.V = V; fin.who = A.id; fin.target = V.id; fin.def = def; fin.name = def.name;
     fin.t = 0; fin.beat = 0; fin.hit = false;
     V.mid(_c);

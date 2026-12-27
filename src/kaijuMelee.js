@@ -3,8 +3,8 @@ import * as THREE from 'three';
 // Contact markers measured from the bundled foot/hand animation tracks.
 // The long dragon/mech stomp clips contain extra gestures after the first landing.
 const CONTACTS={
-  godzilla:{stomp:[.78,1.8333334],punch:[1.15,2.5]},
-  ghidorah:{stomp:[1.08,1.6],punch:[1.0,2.5]},
+  gorrak:{stomp:[.78,1.8333334],punch:[1.15,2.5]},
+  tridon:{stomp:[1.08,1.6],punch:[1.0,2.5]},
   mecha:{stomp:[.67,1.47],punch:[1.15,2.35]},
   cindervault:{stomp:[.67,1.47],punch:[1.6,2.8]},       // double-fist hammer: the 2nd, full-reach strike
   brineveil:{stomp:[.68,1.48],punch:[.63,1.83]},

@@ -36,7 +36,7 @@ function state(tick = 1) {
       rivalFalls: 0,
       time: 1,
     },
-    fighters: [fighter('godzilla'), fighter('mecha')],
+    fighters: [fighter('gorrak'), fighter('mecha')],
     events: [],
     world: { destroyed: [], damaged: [], units: [], projectiles: [], time: 1 },
     hold: {},
@@ -91,7 +91,7 @@ async function room({ reconnectMs = 20000, mode = 'title', city = 'chicago', now
     a = peer(url),
     b = peer(url);
   await Promise.all([a.ready, b.ready]);
-  a.send({ type: 'create', city, mode, fighter: 'godzilla' });
+  a.send({ type: 'create', city, mode, fighter: 'gorrak' });
   const joined = await a.wait((m) => m.type === 'joined');
   b.send({ type: 'join', code: joined.room.code, fighter: 'mecha' });
   const bj = await b.wait((m) => m.type === 'joined');
@@ -157,7 +157,7 @@ test('online input preserves the original world-space movement, facing and grapp
   assert.equal(sanitizeInput(null).power, '');
 });
 test('secure server URLs and host snapshot shape reject unsupported values', () => {
-  assert.equal(PROTOCOL, 2);
+  assert.equal(PROTOCOL, 3);
   assert.equal(serverURL('https://game.example.com'), 'wss://game.example.com/online');
   assert.throws(() => serverURL('ws://elsewhere.example.com'));
   assert.ok(validHostState(state()));
@@ -290,7 +290,7 @@ test(
     try {
       c = peer(r.url);
       await c.ready;
-      c.send({ type: 'join', code: r.code, fighter: 'godzilla' });
+      c.send({ type: 'join', code: r.code, fighter: 'gorrak' });
       assert.match((await c.wait((m) => m.type === 'error')).message, /available|full/);
       c.ws.send(JSON.stringify({ type: 'ping', protocol: 1 }));
       assert.match(
@@ -501,7 +501,7 @@ test('temporary lobby disconnect preserves the seat and token before ready', asy
       type: 'create',
       city: 'chicago',
       mode: 'title',
-      fighter: 'godzilla',
+      fighter: 'gorrak',
     });
     const host = await a.wait((m) => m.type === 'joined');
     b.send({ type: 'join', code: host.room.code, fighter: 'mecha' });
@@ -644,7 +644,7 @@ test('shader warm-up can defer pongs and still resume the loading seat after a l
   let c;
   try {
     await Promise.all([a.ready,b.ready]);
-    a.send({type:'create',city:'tokyo',mode:'title',fighter:'godzilla'});
+    a.send({type:'create',city:'tokyo',mode:'title',fighter:'gorrak'});
     const host = await a.wait(m=>m.type==='joined');
     b.send({type:'join',code:host.room.code,fighter:'mecha'});
     const guest = await b.wait(m=>m.type==='joined');
@@ -739,7 +739,7 @@ test('host skips all snapshot traversal while loading or transport is backed up'
   let visits=0;
   const world={time:0,enemies:[],shells:[],buildings:new Proxy([], {get(target,key){if(key===Symbol.iterator)visits++;return Reflect.get(target,key);}})};
   const client=new OnlineClient();client.seat=0;client.connected=true;client.room={phase:'loading'};client.ws={readyState:1,bufferedAmount:0};
-  const fighter=()=>({key:'godzilla',pos:new THREE.Vector3(),root:new THREE.Group(),vel:new THREE.Vector3(),cd:{}});
+  const fighter=()=>({key:'gorrak',pos:new THREE.Vector3(),root:new THREE.Group(),vel:new THREE.Vector3(),cd:{}});
   const mode={W:{bus:createBus(),player:fighter(),rival:fighter(),match:{state:{phase:'idle'}},grapple:{hold:{},pin:{},fin:{}},spots:{networkState(){visits++;return {};}}},start:noop,update:noop,updateIdle:noop,dispose:noop};
   const host=createOnlineHost(mode,{world},client,{timeScale:()=>1});host.start();
   visits=0;for(let i=0;i<100;i++)host.update(1/60,1/60);
@@ -796,7 +796,7 @@ test('adaptive resolution responds to sustained and severe load, respects floors
 
 test('host publishes once after all substeps, while a match result bypasses deferral', async () => {
   const {createOnlineHost}=await import('../src/online/host.js');
-  const fighter=()=>({key:'godzilla',pos:new THREE.Vector3(),root:new THREE.Group(),vel:new THREE.Vector3(),cd:{}});
+  const fighter=()=>({key:'gorrak',pos:new THREE.Vector3(),root:new THREE.Group(),vel:new THREE.Vector3(),cd:{}});
   const ctx={world:{time:0,buildings:[],enemies:[],shells:[]}};
   const frames=[];const W={bus:createBus(),player:fighter(),rival:fighter(),match:{state:{phase:'fight'}},grapple:{hold:{},pin:{},fin:{}},spots:{networkState:()=>({})}};
   const mode={W,start:noop,update:dt=>{W.player.pos.x+=dt*18;ctx.world.time+=dt;},updateIdle:noop,dispose:noop};

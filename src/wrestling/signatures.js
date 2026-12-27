@@ -23,11 +23,11 @@ function sig(id, name, dur, cost, dmg, T, pose, grip, elem) {
 
 /** Per kaiju: [sig 1 (RUN + toward), sig 2 (RUN + away)]. T = the beats (s), dur = the thrower's anim (s). */
 export const SIGNATURES = Object.freeze({
-  godzilla: Object.freeze([
+  gorrak: Object.freeze([
     Object.freeze({ id: 'chokeslam', name: 'TYRANT CHOKESLAM', dur: 2.0, cost: 18, dmg: 27, T: Object.freeze({ grip: 0.3, lift: 0.85, hang: 1.15, drop: 1.42 }) }),
     Object.freeze({ id: 'bulldozer', name: 'LOOP BULLDOZER', dur: 2.25, cost: 22, dmg: 16, T: Object.freeze({ scoop: 0.45, run: 1.45, drop: 1.73 }) }),
   ]),
-  ghidorah: Object.freeze([
+  tridon: Object.freeze([
     Object.freeze({ id: 'rana', name: 'STORM HURRICANRANA', dur: 1.7, cost: 16, dmg: 24, T: Object.freeze({ crouch: 0.28, leap: 0.62, flip: 1.18 }) }),
     Object.freeze({ id: 'ddt', name: 'SKYFALL DDT', dur: 2.1, cost: 20, dmg: 28, T: Object.freeze({ lock: 0.3, rise: 1.0, apex: 1.15, spike: 1.45, topple: 1.7 }) }),
   ]),
@@ -36,28 +36,28 @@ export const SIGNATURES = Object.freeze({
     Object.freeze({ id: 'piledriver', name: 'SYSTEM CRASH', dur: 2.0, cost: 20, dmg: 28, T: Object.freeze({ invert: 0.5, hold: 0.85, jump: 1.0, spike: 1.12, topple: 1.45 }) }),
   ]),
   cindervault: Object.freeze([
-    sig('chokebomb', 'CALDERA CHOKEBOMB', 2.0, 19, 28, { grip: .38, lift: .92, hang: 1.24, drop: 1.5 }, 'chokeslam', 'godzilla', 'magma'),
+    sig('chokebomb', 'CALDERA CHOKEBOMB', 2.0, 19, 28, { grip: .38, lift: .92, hang: 1.24, drop: 1.5 }, 'chokeslam', 'gorrak', 'magma'),
     sig('backdrop', 'BASALT BACKDROP', 2.05, 21, 27, { grip: .44, peak: .98, hit: 1.5 }, 'wheel', 'mecha', 'magma'),
   ]),
   brineveil: Object.freeze([
-    sig('powerbomb', 'PRESSURE BOMB', 1.85, 17, 24, { grip: .5, peak: .95, hit: 1.34 }, 'vault', 'godzilla', 'tide'),
+    sig('powerbomb', 'PRESSURE BOMB', 1.85, 17, 24, { grip: .5, peak: .95, hit: 1.34 }, 'vault', 'gorrak', 'tide'),
     sig('riptide', 'RIPTIDE SUPLEX', 1.95, 19, 26, { grip: .3, peak: .95, hit: 1.47 }, 'wheel', 'mecha', 'tide'),
   ]),
   rimehorn: Object.freeze([
-    sig('frostdrop', 'PERMAFROST DROP', 2.12, 21, 29, { grip: .43, peak: .95, freeze: 1.27, hit: 1.6 }, 'vault', 'godzilla', 'frost'),
-    sig('horntoss', 'TUNDRA TOSS', 2.02, 20, 27, { scoop: .42, run: 1.08, drop: 1.55 }, 'bulldozer', 'godzilla', 'frost'),
+    sig('frostdrop', 'PERMAFROST DROP', 2.12, 21, 29, { grip: .43, peak: .95, freeze: 1.27, hit: 1.6 }, 'vault', 'gorrak', 'frost'),
+    sig('horntoss', 'TUNDRA TOSS', 2.02, 20, 27, { scoop: .42, run: 1.08, drop: 1.55 }, 'bulldozer', 'gorrak', 'frost'),
   ]),
   vesperax: Object.freeze([
-    sig('scissors', 'SCYTHE SCISSORS', 1.72, 16, 23, { crouch: .24, leap: .55, flip: 1.0, topple: 1.3 }, 'rana', 'ghidorah', 'prism'),
+    sig('scissors', 'SCYTHE SCISSORS', 1.72, 16, 23, { crouch: .24, leap: .55, flip: 1.0, topple: 1.3 }, 'rana', 'tridon', 'prism'),
     sig('prismdriver', 'PRISM DRIVER', 1.83, 19, 26, { invert: .42, hold: .6, jump: .68, spike: 1.12, topple: 1.45 }, 'piledriver', 'mecha', 'prism'),
   ]),
   thornwake: Object.freeze([
-    sig('rootlock', 'ROOTLOCK SLAM', 2.1, 19, 28, { grip: .5, peak: 1.05, hit: 1.5 }, 'vault', 'godzilla', 'root'),
+    sig('rootlock', 'ROOTLOCK SLAM', 2.1, 19, 28, { grip: .5, peak: 1.05, hit: 1.5 }, 'vault', 'gorrak', 'root'),
     sig('timber', 'TIMBER SUPLEX', 2.22, 21, 29, { grip: .5, peak: 1.0, hit: 1.5, up: 2.0 }, 'wheel', 'mecha', 'root'),
   ]),
   santa: Object.freeze([
-    sig('chimney', 'CHIMNEY DROP', 2.1, 20, 28, { grip: .44, peak: 1.0, hit: 1.52 }, 'vault', 'godzilla', 'frost'),
-    sig('delivery', 'SPECIAL DELIVERY', 2.25, 21, 20, { scoop: .45, run: 1.45, drop: 1.73 }, 'bulldozer', 'godzilla', 'frost'),
+    sig('chimney', 'CHIMNEY DROP', 2.1, 20, 28, { grip: .44, peak: 1.0, hit: 1.52 }, 'vault', 'gorrak', 'frost'),
+    sig('delivery', 'SPECIAL DELIVERY', 2.25, 21, 20, { scoop: .45, run: 1.45, drop: 1.73 }, 'bulldozer', 'gorrak', 'frost'),
   ]),
   ferrumaw: Object.freeze([
     sig('coil', 'COIL SUPLEX', 1.92, 18, 25, { grip: .35, peak: .7, hit: 1.4 }, 'wheel', 'mecha', 'metal'),

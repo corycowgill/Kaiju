@@ -109,7 +109,7 @@
     "kimi_k3": {
      "score": 3,
      "verdict": "reroll",
-     "reason": "Breaks the design lock: only one head is visible in all 8 frames instead of exactly three heads on short thick necks, and the three-pronged spear tail tip disappears after frame 3. From frame 4 onward the creature fully drifts into a single-headed, upright, dorsal-plated lizard firing a mouth beam — a clear resemblance to the famous atomic film monster, with the cyan crystal crest morphing into Godzilla-style dorsal fins. Identity is not consistent across the shot, so despite strong mood, lighting, and kaiju scale, it must be rerolled."
+     "reason": "Breaks the design lock: only one head is visible in all 8 frames instead of exactly three heads on short thick necks, and the three-pronged spear tail tip disappears after frame 3. From frame 4 onward the creature fully drifts into a single-headed, upright, dorsal-plated lizard firing a mouth beam — a clear resemblance to the famous atomic film monster, with the cyan crystal crest morphing into film-monster-style dorsal fins. Identity is not consistent across the shot, so despite strong mood, lighting, and kaiju scale, it must be rerolled."
     }
    },
    "director": "rejected: drifts to a single-headed dorsal-plated lizard firing a breath beam, the famous likeness; rerolled pinned to t_attack_end"
@@ -390,8 +390,8 @@
    "provider": "fal-ai",
    "resolution": "1344x768",
    "refs": [
-    "renders\\godzilla\\ref_b_c.png",
-    "renders\\godzilla\\ref_head_c.png"
+    "renders\\gorrak\\ref_b_c.png",
+    "renders\\gorrak\\ref_head_c.png"
    ],
    "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night Tokyo in heavy rain. Wide low angle down a rain-slick avenue: a line of battle tanks firing with bright muzzle flashes and tracer streaks, attack helicopters with searchlights firing rockets, shells bursting against its hide. At the end of the street towers kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Gorrak is an original hunched horned brute: slate-blue-grey scaled hide, gorilla-heavy shoulders and long clawed forearms that nearly drag on the ground, a bony skull-like head with a heavy brow, bared teeth and two thick ram horns curling down beside its jaw, and a wild mane of long pale bone quills bristling down its back; short thick legs with talons; it is never a dinosaur and never an upright lizard. It bellows at the helicopters, long forearms spread wide, quill mane bristling with green light. Smoke, searchlight beams, neon reflections. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
    "file": "kf\\g_military.png",
@@ -405,8 +405,8 @@
    "provider": "fal-ai",
    "resolution": "1344x768",
    "refs": [
-    "renders\\godzilla\\ref_a_c.png",
-    "renders\\godzilla\\ref_head_c.png"
+    "renders\\gorrak\\ref_a_c.png",
+    "renders\\gorrak\\ref_head_c.png"
    ],
    "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night Tokyo in heavy rain. low angle on a packed scramble crosswalk: crowds of civilians flee toward camera, police officers in reflective vests wave glowing light batons, abandoned cars with headlights on, neon reflections on wet asphalt. Towering behind them: The kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Gorrak is an original hunched horned brute: slate-blue-grey scaled hide, gorilla-heavy shoulders and long clawed forearms that nearly drag on the ground, a bony skull-like head with a heavy brow, bared teeth and two thick ram horns curling down beside its jaw, and a wild mane of long pale bone quills bristling down its back; short thick legs with talons; it is never a dinosaur and never an upright lizard. It looms at the end of the avenue between skyscrapers, hunched, glowing green light seeping between its bone quills. Searchlights sweep low clouds. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
    "file": "kf\\g_evac.png",
@@ -600,8 +600,8 @@
    "provider": "fal-ai",
    "resolution": "1344x768",
    "refs": [
-    "renders\\godzilla\\ref_b_c.png",
-    "renders\\godzilla\\ref_head_c.png"
+    "renders\\gorrak\\ref_b_c.png",
+    "renders\\gorrak\\ref_head_c.png"
    ],
    "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. Night Tokyo in heavy rain. Low angle across a wrecked street, the kaiju facing camera, front view. The kaiju from image 1, exact design, proportions and colours preserved (image 2 shows its head close up). Gorrak is an original hunched horned brute: slate-blue-grey scaled hide, gorilla-heavy shoulders and long clawed forearms that nearly drag on the ground, a bony skull-like head with a heavy brow, bared teeth and two thick ram horns curling down beside its jaw, and a wild mane of long pale bone quills bristling down its back; short thick legs with talons; it is never a dinosaur and never an upright lizard. Its bone quill mane blazes bright green from root to tip and it opens its skull-like jaws, a green glow building in its throat. Rain, drifting smoke, sweeping searchlights, green light on wet asphalt. Immense scale, atmospheric haze, subtle film grain. No text, no logos, no readable signage.",
    "file": "kf\\g_attack.png",
@@ -692,7 +692,7 @@
    "resolution": "1344x768",
    "refs": [
     "kf\\g_attack.png",
-    "renders\\godzilla\\ref_head_c.png"
+    "renders\\gorrak\\ref_head_c.png"
    ],
    "prompt": "Same scene, same camera angle and same kaiju as image 1, a moment later, photoreal cinematic film still, 16:9 anamorphic, 1990s giant-monster film homage. The kaiju still faces the camera, exact design preserved (image 2 shows its head close up). Gorrak is an original hunched horned brute: slate-blue-grey scaled hide, gorilla-heavy shoulders and long clawed forearms that nearly drag on the ground, a bony skull-like head with a heavy brow, bared teeth and two thick ram horns curling down beside its jaw, and a wild mane of long pale bone quills bristling down its back; short thick legs with talons; it is never a dinosaur and never an upright lizard. Now a torrent of searing green energy breath blasts from its jaws into a row of skyscrapers at the left of frame, which explode in green-white fireballs, glass and concrete raining down; a shockwave of spray rolls up the wet street; green light glows through every bone quill. No text, no logos.",
    "file": "kf\\g_attack_end.png",
@@ -747,7 +747,7 @@
     "kimi_k3": {
      "score": 8,
      "verdict": "keep",
-     "reason": "Gorrak stays on-model across all 8 frames: single skull-like head with curled ram horns, slate-blue-grey hide, pale quill mane, and long knuckle-dragging forearms. Clear motion arc — advancing under searchlights, taking tank fire, rearing, then dropping into a low charge. No wings, no dorsal plates, no second heads, no drift toward Godzilla/King Ghidorah/Kong/Mechagodzilla territory, and no melting anatomy or broken geometry. Frames 1 and 5 are more upright than the 'hunched' lock ideally wants, but the posture reads as a rearing brute with dangling knuckle arms, not an upright lizard, so it passes."
+     "reason": "Gorrak stays on-model across all 8 frames: single skull-like head with curled ram horns, slate-blue-grey hide, pale quill mane, and long knuckle-dragging forearms. Clear motion arc — advancing under searchlights, taking tank fire, rearing, then dropping into a low charge. No wings, no dorsal plates, no second heads, no drift toward other film monsters/Kong/robot territory, and no melting anatomy or broken geometry. Frames 1 and 5 are more upright than the 'hunched' lock ideally wants, but the posture reads as a rearing brute with dangling knuckle arms, not an upright lizard, so it passes."
     }
    },
    "director": "kept: used 0-2.7 s (pale glow at 2.6-3.2 s avoided)"
@@ -790,7 +790,7 @@
     "kimi_k3": {
      "score": 5,
      "verdict": "reroll",
-     "reason": "Design drift on core identity features: the head reads as a domed multi-eye cluster of red lights rather than the locked long flat crocodile visor with slit red eyes, and the six-tube shoulder missile pod is not discernible in any frame. The prominent lashing lizard tail plus upright hunched stance pushes the silhouette toward a generic robot-lizard (Mechagodzilla-style) rather than Mechra's distinct war-machine profile. Positives: consistent chrome-gunmetal palette, red chevron chest gems, fully mechanical surface, no wings/extra heads/dorsal fins, coherent geometry and live motion across all 8 frames with strong 90s kaiju atmosphere — but the missing visor head and shoulder pod are design-lock violations."
+     "reason": "Design drift on core identity features: the head reads as a domed multi-eye cluster of red lights rather than the locked long flat crocodile visor with slit red eyes, and the six-tube shoulder missile pod is not discernible in any frame. The prominent lashing lizard tail plus upright hunched stance pushes the silhouette toward a generic robot-lizard (robot-style) rather than Mechra's distinct war-machine profile. Positives: consistent chrome-gunmetal palette, red chevron chest gems, fully mechanical surface, no wings/extra heads/dorsal fins, coherent geometry and live motion across all 8 frames with strong 90s kaiju atmosphere — but the missing visor head and shoulder pod are design-lock violations."
     }
    },
    "director": "kept for now (Kimi 5: domed head, pod unreadable at distance); reroll queued but blocked by HF 402 credits"
@@ -834,7 +834,7 @@
     "kimi_k3": {
      "score": 8,
      "verdict": "keep",
-     "reason": "Gorrak stays on-model across all 8 frames: hunched slate-blue-grey brute, single skull-like head with curled ram horns, long knuckle-dragging forearms, pale bone quill mane. No identity drift — never upright, never dorsal-plated, no wings, no extra heads, no colour swap, and it doesn't slide into any famous kaiju silhouette despite the atomic-style breath beam (the quills read as a spiky mane, not Godzilla plates). Motion progresses coherently: head turns, beam discharges, building impact and debris cascade build across frames 4-8 with no frozen frames. Anatomy holds up with no melting limbs or broken geometry. Minor nit: quills shift from head-ruff emphasis in early frames to a back-ridge look in later frames, and the green mouth-beam is an added flourish not in the lock, but neither breaks the design."
+     "reason": "Gorrak stays on-model across all 8 frames: hunched slate-blue-grey brute, single skull-like head with curled ram horns, long knuckle-dragging forearms, pale bone quill mane. No identity drift — never upright, never dorsal-plated, no wings, no extra heads, no colour swap, and it doesn't slide into any famous kaiju silhouette despite the atomic-style breath beam (the quills read as a spiky mane, not Gorrak plates). Motion progresses coherently: head turns, beam discharges, building impact and debris cascade build across frames 4-8 with no frozen frames. Anatomy holds up with no melting limbs or broken geometry. Minor nit: quills shift from head-ruff emphasis in early frames to a back-ridge look in later frames, and the green mouth-beam is an added flourish not in the lock, but neither breaks the design."
     }
    }
   },
@@ -1051,7 +1051,7 @@
     "kimi_k3": {
      "score": 7,
      "verdict": "keep",
-     "reason": "Ferrumaw holds the design lock across all 8 frames: stocky bipedal pangolin silhouette, overlapping gunmetal scales with copper-toned edges, long wedge snout, small red eyes, heavy claws. No head count changes, no wings, no colour swap, no drift toward Godzilla (no dorsal plates, pangolin scale texture and snout read clearly). It remains organic — the girders in its claws are held debris, not body machinery. Motion progresses coherently (advancing through the rail yard, swinging beams, light flares growing) with no melting anatomy or frozen frames. Docked points because the red eye glow flares so intensely in frames 5–7 that it nearly whites out the face, and the crossed-beam pose reads slightly like weapon-wielding, which skirts the organic-beast brief. Solid enough to keep."
+     "reason": "Ferrumaw holds the design lock across all 8 frames: stocky bipedal pangolin silhouette, overlapping gunmetal scales with copper-toned edges, long wedge snout, small red eyes, heavy claws. No head count changes, no wings, no colour swap, no drift toward Gorrak (no dorsal plates, pangolin scale texture and snout read clearly). It remains organic — the girders in its claws are held debris, not body machinery. Motion progresses coherently (advancing through the rail yard, swinging beams, light flares growing) with no melting anatomy or frozen frames. Docked points because the red eye glow flares so intensely in frames 5–7 that it nearly whites out the face, and the crossed-beam pose reads slightly like weapon-wielding, which skirts the organic-beast brief. Solid enough to keep."
     }
    }
   },
@@ -1072,7 +1072,7 @@
     "kimi_k3": {
      "score": 7,
      "verdict": "keep",
-     "reason": "Vesperax holds the design lock across all 8 frames: tall slender violet chitin mantis, single head, glowing pink-white compound eyes, curling antennae, two arms and two legs, violet colour throughout. The bright pink wing-like flares in frames 1-5 read as transient attack charge-up energy, not anatomy - they vanish when the forearm beams fire in frames 6-8, which show clean two-arm/two-leg silhouettes. Clear motion progression (idle, charge, beam blast with sparks), no melting or broken geometry, and no resemblance to Godzilla, Ghidorah, Kong or Mechagodzilla. Minor deductions for soft limb detail and the energy flare briefly echoing wings."
+     "reason": "Vesperax holds the design lock across all 8 frames: tall slender violet chitin mantis, single head, glowing pink-white compound eyes, curling antennae, two arms and two legs, violet colour throughout. The bright pink wing-like flares in frames 1-5 read as transient attack charge-up energy, not anatomy - they vanish when the forearm beams fire in frames 6-8, which show clean two-arm/two-leg silhouettes. Clear motion progression (idle, charge, beam blast with sparks), no melting or broken geometry, and no resemblance to other film monsters. Minor deductions for soft limb detail and the energy flare briefly echoing wings."
     }
    }
   },
@@ -1093,7 +1093,7 @@
     "kimi_k3": {
      "score": 8,
      "verdict": "keep",
-     "reason": "Ferrumaw stays on-model across all 8 frames: stocky bipedal pangolin silhouette, overlapping gunmetal scales with copper-orange edges, long wedge snout, and small red eyes visible in frames 6-8. Single head, no wings, no dorsal plates, fully organic with no mechanical parts, and it does not echo Godzilla/King Ghidorah/Kong/Mechagodzilla. Motion reads as a continuous rear-up-and-lunge beat with no frozen frames. Minor deductions: frame 3 has an ambiguous black debris/smoke mass trailing off the monster's right side that briefly reads as an extra appendage, and frame 5's close-up anatomy is cluttered with blade-like foreground shapes, but the shovel claws and scale pattern remain identifiable. Overall a coherent, design-locked shot."
+     "reason": "Ferrumaw stays on-model across all 8 frames: stocky bipedal pangolin silhouette, overlapping gunmetal scales with copper-orange edges, long wedge snout, and small red eyes visible in frames 6-8. Single head, no wings, no dorsal plates, fully organic with no mechanical parts, and it does not echo other film monsters/Kong/robot. Motion reads as a continuous rear-up-and-lunge beat with no frozen frames. Minor deductions: frame 3 has an ambiguous black debris/smoke mass trailing off the monster's right side that briefly reads as an extra appendage, and frame 5's close-up anatomy is cluttered with blade-like foreground shapes, but the shovel claws and scale pattern remain identifiable. Overall a coherent, design-locked shot."
     }
    }
   },
@@ -1103,7 +1103,7 @@
    "provider": "fal-ai",
    "resolution": "1344x768",
    "refs": [
-    "renders\\godzilla\\ref_b_c.png"
+    "renders\\gorrak\\ref_b_c.png"
    ],
    "prompt": "Transform into a photoreal cinematic film still, 16:9 anamorphic frame, vintage giant-monster movie homage. Wide low-angle night skyline of rain-soaked Tokyo: glowing neon signs, slick reflective streets, air-raid sirens on poles, military searchlights sweeping low storm clouds, drifting smoke. A lightning flash backlights an immense dark silhouette looming behind distant skyscrapers: the kaiju from image 1, exact build preserved, a hunched brute with gorilla-heavy shoulders and long forearms, a skull-like head with two thick ram horns curling down beside its jaw and a wild mane of long bone quills, faint green light glowing between the quills; otherwise almost no surface detail. It is never a dinosaur or an upright lizard. Ominous stillness, deep purple-teal palette, light film grain, immense scale. No text, no readable signage.",
    "file": "kf\\co_sirens.png",

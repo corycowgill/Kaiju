@@ -365,7 +365,7 @@ function detonate(s) {
     const at = P.clone(); if (!high) at.y = 0.1;
     const e = spawnVFX('atomicDetonation', { world, pos: at, hit: P.clone(), color: s.color, scale: s.blast, reach: s.reach, air: high, wall: false, tall: s.tall });
     if (e) world.effects?.push(e);
-    if (!high) { placeScorch(world, at, 15 * Math.min(1.4, s.blast + 0.2)); mark(world, 'gojira', at, Math.min(34, Math.max(s.reach * 0.62, s.blast * 18)), 1, 0.4); }
+    if (!high) { placeScorch(world, at, 15 * Math.min(1.4, s.blast + 0.2)); mark(world, 'gorrak', at, Math.min(34, Math.max(s.reach * 0.62, s.blast * 18)), 1, 0.4); }
   } else { const e = spawnVFX(s.blast > 1 ? 'atomicDevastation' : 'explosion', { world, pos: P.clone(), args: [s.blast > 1 ? s.color : 3] }); if (e) world.effects?.push(e); }
   const fn = s.onDetonate;
   s.onDetonate = null;

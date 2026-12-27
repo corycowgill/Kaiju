@@ -11,7 +11,7 @@ function fixture(t, initial) {
   const storage = { getItem: () => saved, setItem: (key, value) => { assert.equal(key, ACHIEVEMENT_KEY); saved = value; } };
   const tracker = createAchievementTracker({ storage, now: () => 1795536000000, onUnlock: (a) => earned.push(a.id) });
   t.after(() => tracker.endRun());
-  const begin = (mode = 'havoc', monster = 'godzilla', level = 'tokyo') => tracker.beginRun({ mode, monster, level });
+  const begin = (mode = 'havoc', monster = 'gorrak', level = 'tokyo') => tracker.beginRun({ mode, monster, level });
   const has = (id) => tracker.unlockedAt(id) !== null;
   const progress = (id) => tracker.progress(ACHIEVEMENTS.find((a) => a.id === id));
   return { tracker, earned, storage, begin, has, progress, saved: () => saved };
@@ -138,7 +138,7 @@ test('all 48 trophies are reachable through gameplay events, including the final
   for (let i = 0; i < 2400; i++) f.tracker.advance(.25, 100000);
   for (const monster of TROPHY_ROSTER) f.begin('havoc', monster);
   for (let match = 0; match < 10; match++) {
-    f.begin('wrestling', 'godzilla', TROPHY_CITIES[match % TROPHY_CITIES.length]);
+    f.begin('wrestling', 'gorrak', TROPHY_CITIES[match % TROPHY_CITIES.length]);
     const wr = (name, data = {}) => f.tracker.wrestling(name, data);
     wr('match:start');
     if (match === 0) wr('fall:end', { fall: 1, winner: 'rival' });
@@ -175,7 +175,7 @@ test('America First requires Trump Tower destruction in an active Havoc run, sav
     f.begin(mode); f.tracker.havoc('building', { landmarkId: 'trump_tower' });
     assert.ok(!f.has('america-first'));
   }
-  f.begin('havoc', 'godzilla', 'nyc');
+  f.begin('havoc', 'gorrak', 'nyc');
   for (const landmarkId of [undefined, 'trump_world_tower', 'empire_state', 'trump_tower_rear']) f.tracker.havoc('building', { landmarkId });
   assert.ok(!f.has('america-first'));
   f.tracker.havoc('building', { landmarkId: 'trump_tower' });
@@ -199,37 +199,37 @@ test('Chicago Trump Tower uses its real street-address landmark ID and shares th
   assert.ok(tower, 'Chicago landmark must exist in the actual city layout');
   const f = fixture(t);
   for (const mode of [null, 'wrestling', 'vs', 'lone', 'local-vs', 'local-title']) {
-    f.begin(mode, 'godzilla', 'chicago'); f.tracker.havoc('building', { landmarkId: tower.id });
+    f.begin(mode, 'gorrak', 'chicago'); f.tracker.havoc('building', { landmarkId: tower.id });
     assert.ok(!f.has('america-first'));
   }
-  f.begin('havoc', 'godzilla', 'nyc');
+  f.begin('havoc', 'gorrak', 'nyc');
   f.tracker.havoc('building', { landmarkId: tower.id }); // Address alias belongs to Chicago only.
   assert.ok(!f.has('america-first'));
-  f.begin('havoc', 'godzilla', 'chicago');
+  f.begin('havoc', 'gorrak', 'chicago');
   f.tracker.havoc('building', { landmarkId: 'ama_plaza_330_n_wabash' });
   assert.ok(!f.has('america-first'));
   f.tracker.havoc('building', { landmarkId: tower.id });
   assert.ok(f.has('america-first'));
   assert.ok(JSON.parse(f.saved()).unlocked['america-first']);
-  f.begin('havoc', 'godzilla', 'nyc');
+  f.begin('havoc', 'gorrak', 'nyc');
   f.tracker.havoc('building', { landmarkId: 'trump_tower' });
   assert.equal(f.earned.filter((id) => id === 'america-first').length, 1);
   assert.ok(fixture(t, f.saved()).has('america-first'));
   const reverse = fixture(t);
-  reverse.begin('havoc', 'godzilla', 'nyc'); reverse.tracker.havoc('building', { landmarkId: 'trump_tower' });
-  reverse.begin('havoc', 'godzilla', 'chicago'); reverse.tracker.havoc('building', { landmarkId: tower.id });
+  reverse.begin('havoc', 'gorrak', 'nyc'); reverse.tracker.havoc('building', { landmarkId: 'trump_tower' });
+  reverse.begin('havoc', 'gorrak', 'chicago'); reverse.tracker.havoc('building', { landmarkId: tower.id });
   assert.equal(reverse.earned.filter((id) => id === 'america-first').length, 1);
 });
 
 test('Business Continuity Activated! needs Fusion HQ (2 North Riverside Plaza) destroyed in a Chicago Havoc run', (t) => {
   const f = fixture(t);
   for (const mode of [null, 'vs', 'lone', 'wrestling']) {
-    f.begin(mode, 'godzilla', 'chicago'); f.tracker.havoc('building', { landmarkId: 'riverside_plaza_2_n' });
+    f.begin(mode, 'gorrak', 'chicago'); f.tracker.havoc('building', { landmarkId: 'riverside_plaza_2_n' });
     assert.ok(!f.has('business-continuity'));
   }
-  f.begin('havoc', 'godzilla', 'nyc'); f.tracker.havoc('building', { landmarkId: 'riverside_plaza_2_n' });
+  f.begin('havoc', 'gorrak', 'nyc'); f.tracker.havoc('building', { landmarkId: 'riverside_plaza_2_n' });
   assert.ok(!f.has('business-continuity'));
-  f.begin('havoc', 'godzilla', 'chicago');
+  f.begin('havoc', 'gorrak', 'chicago');
   for (const landmarkId of [undefined, 'civic_opera_house', '150_n_riverside']) f.tracker.havoc('building', { landmarkId });
   assert.ok(!f.has('business-continuity'));
   f.tracker.havoc('building', { landmarkId: 'riverside_plaza_2_n' }); f.tracker.havoc('building', { landmarkId: 'riverside_plaza_2_n' });

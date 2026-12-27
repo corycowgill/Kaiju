@@ -29,7 +29,7 @@ test('all nine fighters have seven deterministic distinct non-mirror opponents a
     assert.ok(route.every((e, i) => !i || e.hp > route[i - 1].hp && e.attack > route[i - 1].attack && e.difficulty > route[i - 1].difficulty));
     assert.equal(route[6].bestOf, 5); assert.ok(route.slice(0, 6).every((e) => e.bestOf === 3));
   }
-  assert.equal(tourEncounter('made-up', 0), null); assert.equal(tourEncounter('godzilla', 7), null);
+  assert.equal(tourEncounter('made-up', 0), null); assert.equal(tourEncounter('gorrak', 7), null);
 });
 
 test('six city wins unlock the world final; only three falls earn the final crown', () => {
@@ -63,8 +63,8 @@ test('each fighter keeps a separate career, including selection on reload', () =
   const { tour, reload } = fixture(); winNext(tour); winNext(tour);
   tour.select('ferrumaw'); assert.equal(tour.progress().belts, 0); winNext(tour);
   assert.equal(reload().selected, 'ferrumaw');
-  tour.select('godzilla'); assert.equal(tour.progress().belts, 2);
-  assert.equal(tour.select('fake'), false); assert.equal(tour.selected, 'godzilla');
+  tour.select('gorrak'); assert.equal(tour.progress().belts, 2);
+  assert.equal(tour.select('fake'), false); assert.equal(tour.selected, 'gorrak');
 });
 
 test('stale, duplicate, unstarted and invalid match results cannot award belts', () => {
@@ -90,11 +90,11 @@ test('reload abandons an unfinished match but retains completed cities and attem
 });
 
 test('malformed saves validate the route prefix rather than unlocking later cities', () => {
-  for (const initial of ['bad json', '{"version":3}', '{"version":1,"selected":"fake","records":{"godzilla":{"wins":[{"id":"world","playerFalls":3,"rivalFalls":0,"time":2,"at":1}],"attempts":[-1,"bad"]}}}']) {
-    const { tour } = fixture(initial); assert.equal(tour.selected, 'godzilla'); assert.equal(tour.progress().belts, 0);
+  for (const initial of ['bad json', '{"version":3}', '{"version":1,"selected":"fake","records":{"gorrak":{"wins":[{"id":"world","playerFalls":3,"rivalFalls":0,"time":2,"at":1}],"attempts":[-1,"bad"]}}}']) {
+    const { tour } = fixture(initial); assert.equal(tour.selected, 'gorrak'); assert.equal(tour.progress().belts, 0);
   }
   const f = fixture(); winNext(f.tour);
-  const saved = JSON.parse(f.saved()); saved.records.godzilla.wins.push({ id: 'dc', playerFalls: 2, rivalFalls: -1, at: 1, time: 1 });
+  const saved = JSON.parse(f.saved()); saved.records.gorrak.wins.push({ id: 'dc', playerFalls: 2, rivalFalls: -1, at: 1, time: 1 });
   assert.equal(fixture(JSON.stringify(saved)).tour.progress().belts, 1);
 });
 
@@ -115,7 +115,7 @@ test('wrestling event adapter captures only match results and releases listeners
 });
 
 test('world final text names the world title while preserving Tokyo venue references', () => {
-  const ctx = { world: { level: 'tokyo' }, tour: tourEncounter('godzilla', 6) };
+  const ctx = { world: { level: 'tokyo' }, tour: tourEncounter('gorrak', 6) };
   assert.equal(placeText(ctx, 'CHICAGO HEAVYWEIGHT CHAMPION'), 'WORLD HEAVYWEIGHT CHAMPION');
   assert.equal(placeText(ctx, 'Chicago Heavyweight title'), 'World Heavyweight title');
   assert.equal(placeText(ctx, 'Chicago'), 'Tokyo');

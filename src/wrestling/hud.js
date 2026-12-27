@@ -27,12 +27,12 @@ import { i18n } from '../i18n.js';
 // Face crop of assets/<key>.webp (640x360 in-engine renders) for the band portrait
 // (measured on the pictures: the face in the middle of the frame. Mechra's showed an elbow)
 const PORTRAIT = {
-  godzilla: { pos: '49% 18%', size: '240%' }, ghidorah: { pos: '45% 3%', size: '240%' }, mecha: { pos: '98% 24%', size: '240%' },
+  gorrak: { pos: '49% 18%', size: '240%' }, tridon: { pos: '45% 3%', size: '240%' }, mecha: { pos: '98% 24%', size: '240%' },
   cindervault: { pos: '48% 5%', size: '240%' }, brineveil: { pos: '52% 14%', size: '240%' }, rimehorn: { pos: '73% 24%', size: '240%' },
   vesperax: { pos: '52% 10%', size: '240%' }, thornwake: { pos: '45% 13%', size: '240%' }, ferrumaw: { pos: '49% 24%', size: '240%' },
   santa: { pos: '47% 2%', size: '240%' },
 };
-const FIRST = { godzilla: true, ghidorah: true, mecha: true };   // (these three come from the venue's own waters and wreckage)
+const FIRST = { gorrak: true, tridon: true, mecha: true };   // (these three come from the venue's own waters and wreckage)
 const HOME = { player: 'FROM THE DEPTHS OF LAKE MICHIGAN', rival: 'FROM THE WRECKAGE OF THE LOOP' };
 const FALL_JP = ['', '一本目', '二本目', '三本目', '四本目', '五本目'];
 const COUNT_WORD = ['', 'ONE!', 'TWO!', 'THREE!'];
@@ -700,7 +700,7 @@ export function createHud(ctx, W) {
     body.classList.add('wr-warming');
     // top band: both sides, every state class, bars part-filled, hit flashes running
     [el.p1, el.p2].forEach((s, i) => {
-      const key = i ? 'mecha' : 'godzilla', p = PORTRAIT[key];
+      const key = i ? 'mecha' : 'gorrak', p = PORTRAIT[key];
       s.port.style.backgroundImage = `url(assets/${key}.webp)`; s.port.style.backgroundPosition = p.pos; s.port.style.backgroundSize = p.size;
       s.root.classList.add(i ? 'gassed' : 'crit', i ? 'out' : 'full');
       s.chip.textContent = i ? 'STUNNED' : 'DANGER'; s.chip.className = 'chip on' + (i ? ' open' : '');
@@ -741,7 +741,7 @@ export function createHud(ctx, W) {
     // cards, fall band, letterbox, skip, touch cues
     for (const id of ['player', 'rival']) {
       const c = el.cards[id];
-      c.querySelector('.pic i').style.backgroundImage = `url(assets/${id === 'player' ? 'godzilla' : 'mecha'}.webp)`;
+      c.querySelector('.pic i').style.backgroundImage = `url(assets/${id === 'player' ? 'gorrak' : 'mecha'}.webp)`;
       loop(c, [{ opacity: 0, transform: 'translateX(-120px)' }, { opacity: 1, transform: 'translateX(0)' }]);
     }
     loop(el.inter, [{ opacity: 0, transform: 'scaleY(0.2)' }, { opacity: 1, transform: 'scaleY(1)' }]);

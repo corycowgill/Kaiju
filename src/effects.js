@@ -490,7 +490,7 @@ export function _makeChainLightningLegacy(world, a, b, color = 0xffee66, life = 
   }
   // Build a thick "bolt" via TubeGeometries along the polyline.
   // Two layers: bright white core + colored halo. Sized larger now so the
-  // bolts are visibly dominant, not subtle (Ghidorah needs to read as
+  // bolts are visibly dominant, not subtle (Tridon needs to read as
   // a lightning kaiju at gameplay distance).
   const curve = new THREE.CatmullRomCurve3(points);
   const tube = new THREE.Mesh(
@@ -585,7 +585,7 @@ export function makeAtomicDome(world, pos, maxRadius = 130, color = 0x66ff66) {
 }
 
 // Atomic dome: slow-expanding green-glowing hemisphere covering a big radius.
-// Used as Gojira's ultimate signature.
+// Used as Gorrak's ultimate signature.
 export function _makeAtomicDomeLegacy(world, pos, maxRadius = 130, color = 0x66ff66) {
   const geom = new THREE.SphereGeometry(1, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2);
   const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false });
@@ -655,7 +655,7 @@ export function makeTailSweep(world, pos, yawRad, color = 0xffee44) {
   return e || _makeTailSweepLegacy(world, pos, yawRad, color);
 }
 
-// Tail-sweep arc: dust + emissive arc trail. Used for Gojira's Tail Sweep.
+// Tail-sweep arc: dust + emissive arc trail. Used for Gorrak's Tail Sweep.
 export function _makeTailSweepLegacy(world, pos, yawRad, color = 0xffee44) {
   const inner = 4, outer = 18;
   const arc = new THREE.Mesh(
@@ -713,7 +713,7 @@ export function _makeAfterburnerTrailLegacy(world, fromPos, toPos, color = 0x66a
 }
 
 // Dust burst: kicked-up brown dust ring from the ground around `pos`.
-// Used to flesh out Gojira's roar / stomp / charge.
+// Used to flesh out Gorrak's roar / stomp / charge.
 // Public makeDustBurst shim. Routes through vfx.spawn for the shader-based
 // dust puffs in src/vfx.js, with the legacy fallback preserved.
 export function makeDustBurst(world, pos, radius = 14, count = 8) {
@@ -953,7 +953,7 @@ export function makeAtomicDevastation(world, pos, color = 0x66ff66) {
   return e || _makeAtomicDevastationLegacy(world, pos, color);
 }
 
-// ============== Atomic devastation (gojira ultimate) ==============
+// ============== Atomic devastation (gorrak ultimate) ==============
 // Layered nuclear blast: blinding flash, mushroom-cloud stem + cap that
 // rises and balloons, debris flung outward, and the cap "boils" via slow
 // rotation of an offset core. Lives 3.5s so the player sees the cloud

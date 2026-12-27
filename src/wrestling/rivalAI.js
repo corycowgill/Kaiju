@@ -52,7 +52,7 @@ const angDiff = (a, b) => { const d = a - b; return Math.atan2(Math.sin(d), Math
  */
 const BASE_PERSONAS = {
   // Gorrak: the bruising tyrant. Walks you down, trades instead of blocking, ends strings with the big right hand, slams.
-  godzilla: {
+  gorrak: {
     id: 'tyrant', react: 1.15, space: 11, burst: [2, 4], lull: [0.9, 2.0], sprint: 0.15,
     w: { string: 1.0, heavy: 1.25, grab: 1.35, rush: 0.35, feint: 0.12 },
     len: [0.15, 0.55, 0.30], ender: 0.7,          // P(1 / 2 / 3 jabs); P(the string ends in the heavy)
@@ -68,7 +68,7 @@ const BASE_PERSONAS = {
     tells: 'jab-jab-HEAVY (guard after the second jab; raise it late and the heavy is reversed); rarely guards, so strike first; loves the press slam and holds you up there (mash); roars in your face (a jab stops it); stomps or gloats over you when you are down; big hits do not always rock it (it no-sells and swings right back: block); RUN-grabs into the CHOKESLAM, or onto its shoulder and through the nearest building (LOOP BULLDOZER)',
   },
   // Tridon: the fast, showy storm dragon. In and out, running clotheslines, whips, dives, and far too much taunting.
-  ghidorah: {
+  tridon: {
     id: 'showman', react: 0.9, space: 22, burst: [1, 3], lull: [0.7, 1.6], sprint: 0.7,
     w: { string: 1.1, heavy: 0.45, grab: 0.9, rush: 1.3, feint: 0.5 },
     len: [0.35, 0.45, 0.20], ender: 0.15,
@@ -99,7 +99,7 @@ const BASE_PERSONAS = {
   },
 };
 
-const { godzilla: bruiser, ghidorah: showman, mecha: technician } = BASE_PERSONAS;
+const { gorrak: bruiser, tridon: showman, mecha: technician } = BASE_PERSONAS;
 export const PERSONAS = Object.freeze({
   ...BASE_PERSONAS,
   cindervault: {
@@ -185,14 +185,14 @@ const BRAIN_NONE = Object.freeze({ react: 1, guard: 1, reversal: 1, block: 1, gr
 
 /** What the commentary says when a persona beat happens ({0} = the rival's name). */
 const VOICE = Object.freeze({
-  godzilla: {
+  gorrak: {
     noSell: ['{0} shrugs it off!', '{0} walks right through that!', 'That only made {0} angry!'],
     building: ['{0} is looking for a building!', '{0} wants to put somebody through the skyline!', '{0} is redecorating the Loop!'],
     taunt: ['{0} beats its chest! The ground is shaking!', '{0} demands respect from Chicago!'],
     bldg: ['{0} just pulled a building out of the ground!', 'Is {0} going to THROW that?', 'Somebody call the zoning board! {0} has a building!'],
     fire: ['{0} is HULKING UP!', '{0} is shaking the whole park!', 'You just made {0} mad!'],
   },
-  ghidorah: {
+  tridon: {
     ropes: ['{0} hits the ropes!', 'Off the ropes, here comes {0}!', '{0} using the cables like a slingshot!'],
     dive: ['{0} is going up top!', '{0} is climbing the corner post!', 'Up on the tower! {0} is going to fly!'],
     lazy: ['A lazy cover! {0} is getting cocky!', 'One foot on the chest? Disrespectful, {0}!', '{0} thinks this is already over!'],
@@ -261,7 +261,7 @@ const _m = { x: 0, y: 0, z: 0, set(x, y, z) { this.x = x; this.y = y; this.z = z
 /** @returns {{ start, update, dispose, enabled, skill, setRng, onNote, debug }} */
 export function createRivalAI(ctx, W) {
   let rnd = Math.random;
-  let P = PERSONAS.godzilla;
+  let P = PERSONAS.gorrak;
   let now = 0;
   const offs = [];
   // Everything the brain remembers (reset per fall)
@@ -377,7 +377,7 @@ export function createRivalAI(ctx, W) {
     if (S.key === me.key) return;
     S.key = me.key;
     S.heel = alignOf(me.key) === 'heel';
-    P = PERSONAS[me.key] || PERSONAS.godzilla;
+    P = PERSONAS[me.key] || PERSONAS.gorrak;
     S.wantGap = P.space;
   }
 
@@ -524,7 +524,7 @@ export function createRivalAI(ctx, W) {
     if (ev === EV.TAUNT_START && e.who === 'rival') {
       if (rnd() < 0.6) voice('taunt');
       // The crowd takes its side: a heel gloating is booed, a face playing to them is cheered
-      if (S.key !== 'godzilla' && S.key !== 'ghidorah' && S.key !== 'mecha') crowd(S.heel ? 'boo' : 'pop', 0.5);
+      if (S.key !== 'gorrak' && S.key !== 'tridon' && S.key !== 'mecha') crowd(S.heel ? 'boo' : 'pop', 0.5);
     }
     else if ((ev === EV.STRIKE_REVERSED || ev === EV.GRAB_REVERSED) && e.who === 'rival' && heelP() > 0.5) voice('reversal');
     else if (ev === EV.PIN_START && e.who === 'rival' && S.lazyPin) { S.lazyPin = false; shout('LAZY COVER!'); voice('lazy', 'shock'); crowd('boo', 0.6); }

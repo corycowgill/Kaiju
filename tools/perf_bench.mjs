@@ -8,7 +8,7 @@
 //
 // --root <dir>       checkout to serve                                  default: this repo
 // --level <key>      tokyo | chicago | nyc | sf | dc | seattle          default tokyo
-// --kaiju <key>      default godzilla
+// --kaiju <key>      default gorrak
 // --mode <m>         havoc | title | vs | lone                          default havoc
 // --scenario <s>     spin | run | fight | rampage (comma list ok)       default spin,run,fight
 // --frames <n>       frames per scenario                                default 600
@@ -81,7 +81,7 @@ const argv = process.argv.slice(2);
 const opt = (name, def) => { const i = argv.indexOf('--' + name); return i >= 0 && argv[i + 1] !== undefined ? argv[i + 1] : def; };
 const flag = (name) => argv.includes('--' + name);
 const REPO = path.resolve(opt('root', HERE));
-const level = opt('level', 'tokyo'), kaiju = opt('kaiju', 'godzilla'), mode = opt('mode', 'havoc'), phone = flag('phone'), qAsk = opt('q', phone ? '' : 'high');
+const level = opt('level', 'tokyo'), kaiju = opt('kaiju', 'gorrak'), mode = opt('mode', 'havoc'), phone = flag('phone'), qAsk = opt('q', phone ? '' : 'high');
 const scenarios = opt('scenario', 'spin,run,fight').split(',');
 const frames = +opt('frames', 600), wave = +opt('wave', 7);
 const [W, H] = opt('size', phone ? '844x390' : '1920x1080').split('x').map(Number);

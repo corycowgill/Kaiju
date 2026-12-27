@@ -15,8 +15,8 @@ function _cachedGLB(loader, url) {
   )).then((gltf) => { normalizeGLTFMaterials(gltf.scene); return gltf; });
 }
 
-// ---- Godzilla (reptile kaiju) ----
-const GODZILLA_ANIMS = {
+// ---- Gorrak (reptile kaiju) ----
+const GORRAK_ANIMS = {
   idle:       'Animation_Alert_withSkin.glb',
   idle2:      'Animation_Idle_10_withSkin.glb',
   walk:       'Animation_Walking_withSkin.glb',
@@ -42,8 +42,8 @@ const GODZILLA_ANIMS = {
   cast3:      'Animation_mage_soell_cast_withSkin.glb',
 };
 
-// ---- Ghidorah (Tridon: three-headed storm brute) ----
-const GHIDORAH_ANIMS = {
+// ---- Tridon (three-headed storm brute) ----
+const TRIDON_ANIMS = {
   idle:       'Animation_Alert_withSkin.glb',
   idle2:      'Animation_Idle_3_withSkin.glb',
   walk:       'Animation_Walking_withSkin.glb',
@@ -103,8 +103,8 @@ const LOWER_BODY = /^(Hips|Tail\d*|(Left|Right)(UpLeg|Leg|Foot|ToeBase))\./, LAY
 
 // The original exports name clips after their Meshy files. New exports use game keys.
 const LEGACY_CLIPS = {
-  godzilla: GODZILLA_ANIMS,
-  ghidorah: GHIDORAH_ANIMS,
+  gorrak: GORRAK_ANIMS,
+  tridon: TRIDON_ANIMS,
   mecha: MECHA_ANIMS,
 };
 

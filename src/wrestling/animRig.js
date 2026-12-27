@@ -33,8 +33,8 @@ import * as THREE from 'three';
  *  - Mechra: a real tail chain Tail -> Tail02 -> Tail03 from the pelvis.
  *  - dig: how much of the back goes into the mat when it lies on it (share of the skin; Gorrak's coat of spikes, not its body, would rest there). */
 const QUIRKS = {
-  godzilla: { headOnNeck: true, tailBone: '', dig: 0.14, wings: 0.3, tailLen: 6, name: 'Gorrak' },
-  ghidorah: { headOnNeck: false, tailBone: 'Tail', wings: 0, clav: 0.25, tailLen: 27, name: 'Tridon' },
+  gorrak: { headOnNeck: true, tailBone: '', dig: 0.14, wings: 0.3, tailLen: 6, name: 'Gorrak' },
+  tridon: { headOnNeck: false, tailBone: 'Tail', wings: 0, clav: 0.25, tailLen: 27, name: 'Tridon' },
   mecha:    { headOnNeck: false, tailBone: 'Tail', wings: 0.4, tailLen: 33, name: 'Mechra' },
   santa:    { headOnNeck: false, tailBone: '', wings: 0.12, tailLen: 0, name: 'Santa' }, // (the coat's shoulders are cloth: they are not swung about like wings)
 };

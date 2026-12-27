@@ -628,7 +628,7 @@ test("Gorrak's moves stay within their budget, on land and on water, and leave t
     const scene = new THREE.Scene(), world = {scene, effects: [], isWater: () => wet, spawnExplosion() {}, spawnShockwave() {}, shake() {}};
     const count = () => { let draws = 0, layers = 0; scene.traverse(o => { if (o.isFxMesh) layers++; else if (o.isMesh) draws++; for (const a of o.isMesh && !o.isFxMesh ? Object.values(o.geometry.attributes) : []) assert.ok(a.array.every(Number.isFinite), 'finite'); }); return [draws, layers]; };
     const tick = dt => { updateAtomicBlasts(dt); updateKaijuPowers(dt); for (let i = world.effects.length - 1; i >= 0; i--) { world.effects[i].tick(dt); if (world.effects[i].dead) world.effects.splice(i, 1); } };
-    assert.equal(spawnPowerAccent(world, 'gojira', 'charge', new THREE.Vector3(), 19, new THREE.Vector3(0, 0, -1)), true);
+    assert.equal(spawnPowerAccent(world, 'gorrak', 'charge', new THREE.Vector3(), 19, new THREE.Vector3(0, 0, -1)), true);
     let [draws, layers] = count(); assert.ok(draws <= 10 && layers <= 14, `sweep: ${draws} draws, ${layers} card layers`);
     for (let i = 0; i < 100; i++) tick(1 / 30);
     // (straight down his own z: the way setFromUnitVectors turned over)
@@ -636,7 +636,7 @@ test("Gorrak's moves stay within their budget, on land and on water, and leave t
     for (let i = 0; i < 15; i++) tick(1 / 30);
     [draws, layers] = count(); assert.ok(draws <= 10 && layers <= 14, `breath: ${draws} draws, ${layers} card layers`);
     for (let i = 0; i < 240; i++) tick(1 / 30);
-    assert.equal(spawnPowerAftermath(world, 'gojira', new THREE.Vector3(), 97), true);
+    assert.equal(spawnPowerAftermath(world, 'gorrak', new THREE.Vector3(), 97), true);
     [draws, layers] = count(); assert.ok(draws <= 10 && layers <= 14, `ultimate: ${draws} draws, ${layers} card layers`);
     for (let i = 0; i < 300; i++) tick(1 / 30);
     resetAtomicBlasts(); resetKaijuPowers();
@@ -767,7 +767,7 @@ async function wrestlingFixture(buildings = []) {
     glb: { resetAnim() {}, mixer: {update() {}}, playOnce() {}, play() {},
       melee: {punch: {name:'punch', duration:1, contact:.4}} },
   });
-  const player = actor(MONSTERS.godzilla), rival = actor(MONSTERS.mecha);
+  const player = actor(MONSTERS.gorrak), rival = actor(MONSTERS.mecha);
   rival.root.position.z = 19;
   rival.root.rotation.y = Math.PI;
   rival.onWarning = () => {};
@@ -1201,7 +1201,7 @@ test('mover batches release their buffers on replay and expire unused debris wit
 
 test('title match: every rival has the whole set of habits', () => {
   // (a comment once swallowed the end of a line, and three kaiju lost how they punish a miss)
-  const want = Object.keys(PERSONAS.godzilla);
+  const want = Object.keys(PERSONAS.gorrak);
   for (const [k, p] of Object.entries(PERSONAS)) for (const w of want) assert.notEqual(p[w], undefined, `${k}: ${w}`);
 });
 

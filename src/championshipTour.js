@@ -1,7 +1,7 @@
 // Campaign state is independent of a run: leaving, losing or reloading never
 // erases a belt. Only an actual, completed wrestling match advances the route.
 export const TOUR_SAVE_KEY = 'kaiju_championship_tour_v1';
-export const TOUR_FIGHTERS = Object.freeze(['godzilla', 'ghidorah', 'mecha', 'cindervault', 'brineveil', 'rimehorn', 'vesperax', 'thornwake', 'ferrumaw']);
+export const TOUR_FIGHTERS = Object.freeze(['gorrak', 'tridon', 'mecha', 'cindervault', 'brineveil', 'rimehorn', 'vesperax', 'thornwake', 'ferrumaw']);
 export const TOUR_STAGES = Object.freeze([
   { id: 'chicago', level: 'chicago', name: 'Chicago', title: 'WINDY CITY TITLE', tag: 'THE OPENING BELL', hp: 1, attack: 0, difficulty: 0 },
   { id: 'dc', level: 'dc', name: 'Washington DC', title: 'NATIONAL MALL TITLE', tag: 'CAPITAL PUNISHMENT', hp: 1.06, attack: .07, difficulty: .14 },

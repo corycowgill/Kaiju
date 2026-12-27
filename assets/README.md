@@ -8,8 +8,8 @@ Each kaiju has its own directory with 18-21 separate animation GLB files (~7-9 M
 The game loads these via `kaijuLoader.js` which de-duplicates files and creates an AnimationMixer.
 
 ```
-kaiju_model/    # Gorrak (Godzilla) - 18 animations
-ghidorah_model/ # Tridon (key ghidorah) - 21 animations incl. death
+kaiju_model/    # Gorrak - 18 animations
+tridon_model/   # Tridon - 21 animations incl. death
 mecha_model/    # Mechra (Mecha)    - 20 animations
 ```
 
@@ -57,8 +57,8 @@ debris_chunk_1.glb     # Massive irregular concrete chunk
 Portrait images used on the title screen monster selection cards:
 
 ```
-godzilla.webp
-ghidorah.webp
+gorrak.webp
+tridon.webp
 mecha.webp
 ```
 

@@ -37,8 +37,8 @@ export function createPlayerProfilesUI(profiles, history, monsters, { canSwitch,
     const tour = parse(profiles.read(id, 'kaiju_championship_tour_v1'));
     const medals = Object.values(challenges?.records || {}).filter((r) => r?.medal > 0).length;
     const belts = Object.values(tour?.records || {}).reduce((sum, r) => sum + Math.min(6, Array.isArray(r?.wins) ? r.wins.length : 0), 0);
-    const pick = recent[0]?.fighter || parse(profiles.read(id, 'kaijuMenuPick'))?.monster || tour?.selected || challenges?.fighter || 'godzilla';
-    const monster = monsters[pick] || monsters.godzilla;
+    const pick = recent[0]?.fighter || parse(profiles.read(id, 'kaijuMenuPick'))?.monster || tour?.selected || challenges?.fighter || 'gorrak';
+    const monster = monsters[pick] || monsters.gorrak;
     const snapshot = { recent, totals, trophyCount, medals, belts, high: format(profiles.read(id, 'kaiju_highscore')), art: new URL(`../assets/${monster.portrait}`, import.meta.url).href };
     careerCache.set(id, snapshot); return snapshot;
   }

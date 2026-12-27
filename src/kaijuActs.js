@@ -117,7 +117,7 @@ const K = {
 };
 
 // h: the hips' height lying down (u); over: how much further than level the body goes; leg: the thighs let down; neck: the head thrown back
-const PRONE = { any: { h: 4.5, over: 0, leg: 0.05, neck: 0 }, godzilla: { h: 5.4, over: -0.42, leg: 0.08, neck: 0.9 }, ghidorah: { h: 7.6, over: -0.08, leg: 0.3, neck: 0.75 } };
+const PRONE = { any: { h: 4.5, over: 0, leg: 0.05, neck: 0 }, gorrak: { h: 5.4, over: -0.42, leg: 0.08, neck: 0.9 }, tridon: { h: 7.6, over: -0.08, leg: 0.3, neck: 0.75 } };
 
 // The charge's bounds: long strides under the lowered shoulder (ph: 0 = the left foot strikes)
 const BOUND = { S: 14.5, duty: 0.36, lift: 5.0, bob: 0.9, sway: 0.4, lean: 0.03, twist: 0.12, chest: 0.1, arms: 0, run: true };
@@ -183,7 +183,7 @@ export const ACT_DEFS = Object.freeze({
     blend(P, R, ramp(t, 0, 0.1) * (1 - ramp(t, 0.3, 0.82)), K.skid);
     P.hy += 0.6 * wobble(t, 0.12, 20, 8);
   } },
-  h_sweep: { dur: 1.0, only: ['godzilla'], pose(t, P, R) {
+  h_sweep: { dur: 1.0, only: ['gorrak'], pose(t, P, R) {
     const { wind: a, whip: b } = SWEEP, u = sweepTurn(t);
     ready(P, R);
     blend(P, R, ramp(t, 0, a) * (1 - ramp(t, a + b + 0.12, 0.98)), K.sweep);
@@ -201,7 +201,7 @@ export const ACT_DEFS = Object.freeze({
     blend(P, R, ramp(t, 0.18, 0.28) * (1 - ramp(t, 0.38, 0.76)), K.follow);
   } },
   // rocked back, down onto its knees, and over onto its face
-  h_death: { dur: 2.7, ground: 0.95, only: ['godzilla', 'ghidorah'], pose(t, P, R) {
+  h_death: { dur: 2.7, ground: 0.95, only: ['gorrak', 'tridon'], pose(t, P, R) {
     ready(P, R);
     blend(P, R, rampIn(t, 0, 0.14) * (1 - ramp(t, 0.5, 0.85)), K.struck);
     const stagger = pulse(t, 0.12, 0.3, 0.5, 0.75); torso(P, 0, 0.14 * stagger * sin(t * 9), 0.1 * stagger * sin(t * 7)); P.fRy += 1.6 * pulse(t, 0.1, 0.2, 0.2, 0.32);
@@ -274,7 +274,7 @@ const running = (speed, g, pose) => gait(speed, { duty: 0.42, lift: 5, bob: 0.8,
 // Tridon's and Mechra's never planted a foot at all. Each has its own here, with its own weight and its own arms.
 // speed: the ground speed the clip is made for, u/s (stats.speed x 18 walking, x 32 running).
 const GAITS = {
-  godzilla: {
+  gorrak: {
     walk: walking(26.1, { S: 11.5, duty: 0.6, lift: 2.8, sway: 1.0, lean: 0.06, arms: 0.18 }, (P, R) => { P.hy = -1.2; P.hpit = 0.05; torso(P, 0.34, 0, 0); P.nkp = -0.12; P.hdp = -0.18; level(P, 1.0); arms(P, 0.62, -0.62, 0.16, 1, 0.1, -0.6); }),
     run: running(46.4, { S: 13 }, (P, R) => { P.hy = -1.8; P.hpit = 0.1; torso(P, 0.42, 0, 0); P.nkp = -0.12; P.hdp = -0.25; level(P, 0.9); arms(P, 0.62, -0.5, 0.25, 1, 0.1, -0.7); }),
   },
@@ -307,7 +307,7 @@ const GAITS = {
     walk: walking(24.3, { S: 12, duty: 0.62, lift: 2.6, sway: 1.5, lean: 0.08, arms: 0.26, chest: 0.16 }, (P, R) => { P.hy = -1.2; torso(P, 0.03, 0, 0); P.hdp = -0.03; level(P, 0.7); arms(P, 0.52, -0.76, 0.16, 1, 0, -0.6); }),
     run: running(43.2, { S: 14.5, bob: 1.0, sway: 0.9, lean: 0.05, arms: 0.32 }, (P, R) => { P.hy = -2.0; P.hpit = 0.06; torso(P, 0.24, 0, 0); P.nkp = -0.05; P.hdp = -0.14; level(P, 0.6); arms(P, 0.55, -0.52, 0.34, 1, 0, -0.7); }),
   },
-  ghidorah: {
+  tridon: {
     walk: gait(30.6, { S: 13, duty: 0.6, lift: 3.4, bob: 0.55, sway: 0.9, lean: 0.045, twist: 0.12, chest: 0.12, arms: 0.2 },
       (P, R) => { P.hy = -1.3; torso(P, 0.2, 0, 0); P.nkp = -0.06; P.hdp = -0.1; level(P, 0.5); hang(P, 0.42, -0.74, 0.26); P.tlp = 0.1; }),
     run: running(54.4, { S: 14.5, twist: 0.16, chest: 0.18, arms: 0.34 },

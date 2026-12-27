@@ -2324,8 +2324,8 @@ const AFTER = {
   thornwake: { light: 0xc8f06a, haze: 0x8c7454, hazeOp: 0.22, motes: [0xd9ff7a, 0xa4c653], rise: 2.2, size: 0.9, sway: 3, mark: true },
   ferrumaw: { light: 0xff8fa8, haze: 0x5a4a50, hazeOp: 0.2, motes: [0xffc27a, 0xff8fc0], rise: 1.2, size: 0.8, twinkle: 13, arcs: 7, mark: true },
   santa: { light: 0xffc66a, haze: 0xe8f0fa, hazeOp: 0.26, motes: [0xffffff, 0xffffff, 0xffd27a, 0xff6a50, 0x66e07a], rise: -3.6, size: 1, sway: 2.4, twinkle: 3.4, mark: false },
-  gojira: { light: 0x8cff8c, haze: 0x4a5a44, hazeOp: 0.3, motes: [0xaaffaa, 0x66ff66], rise: 3.5, size: 1.1, fires: 6, mark: true },
-  ghidorah: { light: 0x9fe8ff, haze: 0x56606c, hazeOp: 0.2, motes: [0xd2f8ff, 0x5fe3ff], rise: 1.5, size: 0.8, twinkle: 12, arcs: 8, mark: true },
+  gorrak: { light: 0x8cff8c, haze: 0x4a5a44, hazeOp: 0.3, motes: [0xaaffaa, 0x66ff66], rise: 3.5, size: 1.1, fires: 6, mark: true },
+  tridon: { light: 0x9fe8ff, haze: 0x56606c, hazeOp: 0.2, motes: [0xd2f8ff, 0x5fe3ff], rise: 1.5, size: 0.8, twinkle: 12, arcs: 8, mark: true },
   mecha: { light: 0xff8844, haze: 0x3c3836, hazeOp: 0.32, motes: [0xffb060, 0xff5a3a], rise: 4.5, size: 1.0, fires: 10, mark: true },
 };
 const AFTER_LIFE = 7.5;
@@ -2345,16 +2345,16 @@ const DECALS = {
   // (core: how much of the pattern's white-hot middle is taken out, warp / broken: how far it is pushed out of true and
   //  torn, which vesp's disc of light and brine's three neat hexagons of foam needed)
   // (the three originals borrow a pattern, in their own colour)
-  gojira: { tex: 'cinder', tint: 0x7dff8c, stain: 0x070b06, op: 0.9, hot: 2.1, ember: 0.28, cool: 4, core: 0.5 },
-  ghidorah: { tex: 'cinder', tint: 0x7fd8ff, stain: 0x080c12, op: 0.75, hot: 1.9, ember: 0.22, cool: 3.2, core: 0.75, warp: 0.05 }, // (forks: the blades' broken rings were a magic circle)
+  gorrak: { tex: 'cinder', tint: 0x7dff8c, stain: 0x070b06, op: 0.9, hot: 2.1, ember: 0.28, cool: 4, core: 0.5 },
+  tridon: { tex: 'cinder', tint: 0x7fd8ff, stain: 0x080c12, op: 0.75, hot: 1.9, ember: 0.22, cool: 3.2, core: 0.75, warp: 0.05 }, // (forks: the blades' broken rings were a magic circle)
   mecha: { tex: 'cinder', stain: 0x0b0705, op: 0.9, hot: 1.7, ember: 0.24, cool: 2, core: 0.9, broken: 0.5 }, // (a burn with embers in it: at full heat her rockets opened a volcano)
 };
 // The sheets a kaiju's powers draw with: its mark (DECALS) and the surface tiles of the matter
-// its moves throw up (the `tex` of BASALT, ICEMAT, AMETHYST, ROOT / THORN, SCRAP above; gojira's
+// its moves throw up (the `tex` of BASALT, ICEMAT, AMETHYST, ROOT / THORN, SCRAP above; gorrak's
 // own roar and stomp throw basalt). vfx.js loads these per kaiju, not at boot: keep this table in
 // step with the moves. A sheet missing from it still loads, on its first use (vfx.flipTexture),
 // and that one effect is drawn plain until it is in.
-const MATTER = { cindervault: ['basalt'], brineveil: ['water'], rimehorn: ['ice'], vesperax: ['amethyst'], thornwake: ['bark'], ferrumaw: ['iron'], gojira: ['basalt'] };
+const MATTER = { cindervault: ['basalt'], brineveil: ['water'], rimehorn: ['ice'], vesperax: ['amethyst'], thornwake: ['bark'], ferrumaw: ['iron'], gorrak: ['basalt'] };
 /** The power sheets of a kaiju variant (names for vfx.loadSheets). */
 export function powerArt(variant) {
   const D = DECALS[variant];
@@ -2652,7 +2652,7 @@ function strobe(fx, world, pts, up, color, candela, dist, cool = 8) {
 }
 // ---- (end of theirs) ----
 const ORIGINALS = {
-  gojira: {
+  gorrak: {
     // PRIMAL ROAR: the street splits, burns green in the cracks and throws its dust and stone up in a ring
     roar(fx, g, R, world) {
       cinder.cracks(fx, g, 10, R * 0.8, 0.02, 3.2, ATOM.body, ATOM.deep, world, 1.3);
@@ -2660,7 +2660,7 @@ const ORIGINALS = {
       //  a heap round his feet, dust and stones out of the water)
       const K = 10, ring = Array.from({ length: K }, (_, k) => ({ a: (k / K) * TAU + rs(k + 40, -0.3, 0.3), r: R * rs(k + 41, 0.3, 0.85), wet: false }));
       if (world?.isWater) for (const q of ring) q.wet = !!world.isWater(g.position.x + Math.sin(q.a) * q.r, g.position.z + Math.cos(q.a) * q.r);
-      ORIGINALS.gojira.ground(fx, g, world, 12, R * 0.75, 0.3, 0.75, 7);
+      ORIGINALS.gorrak.ground(fx, g, world, 12, R * 0.75, 0.3, 0.75, 7);
       cloud(fx, g, 40, glow(ATOM.body), (i, T, p) => {
         const q = ring[i % K], age = T - 0.05 - (q.r / R) * 0.35 - rs(i + 5, 0, 0.12);
         if (age < 0 || age > 1.4) return;
@@ -2809,7 +2809,7 @@ const ORIGINALS = {
         p.f = (T * 44 + i * 9) % 63; p.o = env(T, 0, 0.05, 0.42, rs(i + 8, 0.66, 0.85));
       });
       for (let i = 0; i < front.n; i++) if (i % 3 === 1) front.tint(i, ATOM.deep); else if (i % 3 === 2) front.tint(i, ATOM.acid);
-      ORIGINALS.gojira.ground(fx, g, world, 10, R * 0.72, 0.6, 1.5, 11);
+      ORIGINALS.gorrak.ground(fx, g, world, 10, R * 0.72, 0.6, 1.5, 11);
       cloud(fx, g, 32, glow(ATOM.acid), (i, T, p) => {
         const d = rs(i, 0, 1), a = i * 2.399, r = 5 + d * R * 0.75, age = T - 0.04 - d * 0.5;
         if (age < 0 || age > 1.6) return;
@@ -2828,7 +2828,7 @@ const ORIGINALS = {
       shards(fx, g, 'rock', 24, BASALT, lift(40, 0.4, 1.4));
     },
   },
-  ghidorah: {
+  tridon: {
     // VOLT BEAM: it leaps from the crest to the mouth, and goes: three bolts wound round each other in a torn blue sheath, that
     // strike again and again down the same way, and throw forks at the street all along it. (Four smooth pale lines.)
     beam(fx, g, L, world) {
@@ -2893,9 +2893,9 @@ const ORIGINALS = {
       });
     },
     // STORM CRY: a bolt goes up from the crest, the sky draws together over it, and answers
-    roar(fx, g, R, world) { ORIGINALS.ghidorah.storm(fx, g, R, world, 46, isMobile ? 5 : 11, 1.5, false); },
+    roar(fx, g, R, world) { ORIGINALS.tridon.storm(fx, g, R, world, 46, isMobile ? 5 : 11, 1.5, false); },
     // THUNDERSTORM: the same sky, wider and darker, and for twice as long
-    ult(fx, g, R, world) { ORIGINALS.ghidorah.storm(fx, g, R, world, 60, isMobile ? 9 : 22, 2.8, true); },
+    ult(fx, g, R, world) { ORIGINALS.tridon.storm(fx, g, R, world, 60, isMobile ? 9 : 22, 2.8, true); },
     storm(fx, g, R, world, H, strikes, dur, great) {
       const quiet = calm(), end = dur + 1.4, on = (T) => env(T, 0, 0.3, end - 1.1, end), o = g.position;
       if (quiet) strikes = Math.floor(dur * 2);
@@ -3298,7 +3298,7 @@ const STOMPS = {
     flecks(fx, g, 26, 0xffd9a0, R, 1, 1.2);
     at(fx, 0.02, () => forks(world, g, R, 3, IRON.arc, 0.32));
   } },
-  gojira: { light: 0x45ff6a, land(fx, g, R, world, wet) {
+  gorrak: { light: 0x45ff6a, land(fx, g, R, world, wet) {
     // the green light he carries, squeezed out along the ground and up through what it split
     const on = wet ? [] : splits(fx, g, 8, R, 1.2, 0x5dff7c, 0x1fdc52, world, { hold: 0.55 });
     jets(fx, g, 12, flare(0x2fe85a), 3, 13, 0.42, 5);
@@ -3307,7 +3307,7 @@ const STOMPS = {
     flecks(fx, g, 40, 0x7dff8c, R, 1.05, 1);
     soot(fx, g, 7, R * 0.4, 0x5c665a);
   } },
-  ghidorah: { light: 0x4fd6ff, land(fx, g, R, world) {
+  tridon: { light: 0x4fd6ff, land(fx, g, R, world) {
     // the charge he fell with goes to earth: bolts that fork out over the ground, and again from where they struck
     const ends = [], ph = anyTurn(), n = isMobile ? 4 : 7;
     for (let k = 0; k < n; k++) { const a = ph + (k + rs(k, -0.3, 0.3)) / n * TAU, r = R * rs(k + 4, 0.6, 0.98); ends.push({ x: Math.sin(a) * r, z: Math.cos(a) * r, a, d: 0.01 + (k % 3) * 0.05 }); }
@@ -3439,7 +3439,7 @@ export function resetKaijuPowers() {
 export const powerKit = { KaijuFx, cloud, ribbon, evened, shards, hurl, over, env, cl, sm, glow, glint, burst, wisp, flare, smoke, dust, spray, DUST, ATOM, mark: placePowerDecal,
   /** His other moves, and those of Tridon and Mechra that have ribbons of their own, on a staging group (built, never ticked): the
    *  pool keeps their ribbons and stones for play. (20 u up: some of them are only there above the street) */
-  stage(world) { _staging = true; try { for (const [who, move, R] of [['gojira', 'charge', 20], ['gojira', 'roar', 50], ['gojira', 'ult', 90], ['ghidorah', 'beam', 90], ['mecha', 'charge', 20], ['mecha', 'impact', 16]]) { const g = new THREE.Group(); g.position.y = 20; world.scene.add(g); ORIGINALS[who][move](new KaijuFx(world, g, 1), g, R, world); } } finally { _staging = false; } },
+  stage(world) { _staging = true; try { for (const [who, move, R] of [['gorrak', 'charge', 20], ['gorrak', 'roar', 50], ['gorrak', 'ult', 90], ['tridon', 'beam', 90], ['mecha', 'charge', 20], ['mecha', 'impact', 16]]) { const g = new THREE.Group(); g.position.y = 20; world.scene.add(g); ORIGINALS[who][move](new KaijuFx(world, g, 1), g, R, world); } } finally { _staging = false; } },
 };
 /** The live powers (tests, QA; game.js keeps a beam at the mouth it comes from). */
 export function liveKaijuPowers() { return _live; }

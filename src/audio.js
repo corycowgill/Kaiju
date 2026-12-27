@@ -126,7 +126,7 @@ const STAGE_GAIN = 0.8;
 // Monster variant (monsters.js cfg.variant) or monster key -> per-kaiju SFX suffix
 // Takes the compressor node's built-in make-up gain back out (see _buildMatchMix)
 const LIMIT_TRIM = 0.7807; // -2.15 dB, measured in Chrome (devtools/audio limiter render) for the settings below
-const KAIJU_SFX = { gojira: 'gorrak', ghidorah: 'tridon', mecha: 'mechra', godzilla: 'gorrak', gorrak: 'gorrak', tridon: 'tridon', mechra: 'mechra', santa: 'santa' }; // (santa: the walk-out theme only, his voice is below)
+const KAIJU_SFX = { mecha: 'mechra', gorrak: 'gorrak', tridon: 'tridon', mechra: 'mechra', santa: 'santa' }; // (santa: the walk-out theme only, his voice is below)
 // New voices use different registers of the recorded organic and metal cues.
 const KAIJU_VOICES = {
   cindervault: { family: 'gorrak', rate: .76 },
@@ -565,7 +565,7 @@ class Audio {
   }
 
   // Kaiju-specific sample name, e.g. beam -> beam_tridon. who (optional): a monster key
-  // or variant ('godzilla' / 'gojira', 'ghidorah', 'mecha'); omitted = the player's kaiju.
+  // or variant ('gorrak', 'tridon', 'mecha'); omitted = the player's kaiju.
   _voiceFamily(who = this._kaiju) {
     return KAIJU_VOICES[who]?.family || KAIJU_SFX[who] || 'gorrak';
   }

@@ -28,11 +28,11 @@ function tail(P, R, yaw, lift = 0) {
 }
 /** A loose tail let hang off a body that is not on its feet: p < 0 brings it in along the legs. (Tridon's hangs down along
  *  them as it stands: a third of the turn, or it comes up in front.) */
-const hang = (R, p) => (R.key === 'ghidorah' ? p * 0.3 : p);
+const hang = (R, p) => (R.key === 'tridon' ? p * 0.3 : p);
 /** On its back: the whole tail out to the side along the mat (Tridon's lies between its legs). */
 function tailFlat(P, R) {
   if (R.iTail < 0) return;
-  if (R.key === 'ghidorah') { P.tly = 0; P.tlp = -0.2; } else { P.tly = -1.6; P.tlp = -0.3; }
+  if (R.key === 'tridon') { P.tly = 0; P.tlp = -0.2; } else { P.tly = -1.6; P.tlp = -0.3; }
 }
 /** Wings / spike coat / shoulder pods: raise (up +) and sweep (back +), scaled by what the body has. */
 function wings(P, R, raise, sweep = 0) {
@@ -254,7 +254,7 @@ export const DEFS = {
     P.s1p = P.s2p = P.s3p = -0.04 + 0.03 * sin(a); P.nkp = -0.1; P.hdp = -0.15 + 0.08 * sin(a + 1); P.hdy = 0.25 * sin(a * 2);
     hand(P, 'L', 0.42 + 0.06 * sin(a), 0.82, -0.25 + 0.1 * sin(a + 1)); hand(P, 'R', 0.36, 0.84 + 0.04 * sin(a + 2), -0.2 + 0.1 * sin(a + 2.6));
     elbow(P, 'L', 1, 0.2, -0.4); elbow(P, 'R', 1, 0.2, -0.4);
-    if (R.iTail >= 0) { P.tly = R.key === 'ghidorah' ? -0.3 : -1.2 + 0.12 * sin(a); P.tlp = hang(R, -0.25); }   // trailing behind the turn, not back into the one who is turning
+    if (R.iTail >= 0) { P.tly = R.key === 'tridon' ? -0.3 : -1.2 + 0.12 * sin(a); P.tlp = hang(R, -0.25); }   // trailing behind the turn, not back into the one who is turning
     wings(P, R, 0.1, 0.5);
   } },
   throw: { dur: 0.70, marks: { release: 0.28 }, pose(t, P, R) {            // heaving it down / away from overhead
@@ -333,11 +333,11 @@ export const DEFS = {
   } },
 
   // ---- taunts (2 s: TUNE.tauntDur), victory, entrance ----
-  taunt_a: { dur: 2.0, pose(t, P, R) { stance(P, R); (TAUNT_A[R.key] || TAUNT_A.godzilla)(t, P, R); } },
-  taunt_b: { dur: 2.0, pose(t, P, R) { stance(P, R); (TAUNT_B[R.key] || TAUNT_B.godzilla)(t, P, R); } },
-  taunt_win: { dur: 3.0, loop: true, pose(t, P, R, dur) { stance(P, R); (WIN[R.key] || WIN.godzilla)(t / dur, P, R); } },
+  taunt_a: { dur: 2.0, pose(t, P, R) { stance(P, R); (TAUNT_A[R.key] || TAUNT_A.gorrak)(t, P, R); } },
+  taunt_b: { dur: 2.0, pose(t, P, R) { stance(P, R); (TAUNT_B[R.key] || TAUNT_B.gorrak)(t, P, R); } },
+  taunt_win: { dur: 3.0, loop: true, pose(t, P, R, dur) { stance(P, R); (WIN[R.key] || WIN.gorrak)(t / dur, P, R); } },
   entrance: { dur: 1.0, loop: true, speed: 7 / (0.6 * 1.0), pose(t, P, R, dur) {
-    stance(P, R); level(P); (STRUT[R.key] || STRUT.godzilla)(P, R, t / dur);
+    stance(P, R); level(P); (STRUT[R.key] || STRUT.gorrak)(P, R, t / dur);
     gait(P, R, t / dur, 0, 1, 7, 0.6, 3.0, MARCH);
   } },
 
@@ -400,14 +400,14 @@ export const DEFS = {
     blend(P, R, rampIn(t, 0.05, 0.3) * (1 - ramp(t, 0.5, 0.75)), K.reach);
     blend(P, R, pulse(t, 0.45, 0.62, 0.62, 0.85), K.liftSquat);
     blend(P, R, rampIn(t, 0.66, 1.0), K.liftTop);
-    blend(P, R, ramp(t, 0.8, 1.08), FIN_POSE[R.key] || FIN_POSE.godzilla, null);
+    blend(P, R, ramp(t, 0.8, 1.08), FIN_POSE[R.key] || FIN_POSE.gorrak, null);
   } },
   finisher_strike: { dur: 0.95, hold: true, marks: { impact: 0.45 }, pose(t, P, R) {
     stance(P, R);
     blend(P, R, 1 - ramp(t, 0, 0.14), (Q) => finRise(Q, R, 0), null);
     blend(P, R, pulse(t, 0, 0.14, 0.14, 0.3), K.heaveBack);
     blend(P, R, rampIn(t, 0.16, 0.44) * (1 - ramp(t, 0.62, 0.92)), K.driveDown);
-    blend(P, R, ramp(t, 0.62, 0.93), FIN_OVER[R.key] || FIN_OVER.godzilla);
+    blend(P, R, ramp(t, 0.62, 0.93), FIN_OVER[R.key] || FIN_OVER.gorrak);
     P.hy += 0.8 * wobble(t, 0.45, 22, 7);
   } },
   finisher_victim: { dur: 0.9, hold: true, rootDriven: true, marks: { impact: 0.45 }, pose(t, P, R) {
@@ -470,7 +470,7 @@ function sprawl(P, R) {
   return P;
 }
 // How far to shift each body along its own front-back axis so its back rests on the mat when the root lies at lieY = 6
-const LIE_Z = { godzilla: 0.5, ghidorah: -1.0, mecha: -2.0 };
+const LIE_Z = { gorrak: 0.5, tridon: -1.0, mecha: -2.0 };
 
 const K = {
   // -- strikes --
@@ -720,7 +720,7 @@ const snap = (t, a, d = 0.07) => smooth((t - a) / d);
 
 const TAUNT_A = {
   // Gorrak, the tyrant: rears up, beats its chest, then bellows at the foe with its spines flared
-  godzilla(t, P, R) {
+  gorrak(t, P, R) {
     blend(P, R, ramp(t, 0, 0.28) * (1 - ramp(t, 1.15, 1.3)), (Q) => {
       Q.hy += 1.2; Q.hyaw = 0; Q.hz -= 0.4; torso(Q, -0.3, -0.1, 0); Q.hdp = -0.2; Q.fLz = 0.6; Q.fRz = -0.6; Q.fLx = 2; Q.fRx = 2;
       hand(Q, 'L', 0.85, 0.15, 0.3); hand(Q, 'R', 0.85, 0.15, 0.3); elbow(Q, 'L', 1, 0.2, -0.3); elbow(Q, 'R', 1, 0.2, -0.3); wings(Q, R, 0.5, 0);
@@ -742,7 +742,7 @@ const TAUNT_A = {
     P.hdy += 0.06 * roar * sin(t * 55); P.s3y += 0.025 * roar * sin(t * 47); P.hdr += 0.05 * roar * sin(t * 39); P.cLr += 0.05 * roar * sin(t * 50); P.cRr -= 0.05 * roar * sin(t * 50);
   },
   // Tridon, the storm dragon: folds down, then throws its wings and all three heads to the sky
-  ghidorah(t, P, R) {
+  tridon(t, P, R) {
     blend(P, R, ramp(t, 0, 0.4) * (1 - rampIn(t, 0.45, 0.62)), (Q) => {
       Q.hy -= 2.6; Q.hyaw = 0; torso(Q, 0.5, -0.1, 0); Q.hdp = 0.3; hand(Q, 'L', 0.2, -0.4, 0.4); hand(Q, 'R', 0.2, -0.4, 0.4);
       Q.cLr = -0.5; Q.cRr = -0.5; Q.cLy = 0.5; Q.cRy = 0.5; Q.tlp = 0.05;
@@ -787,7 +787,7 @@ TAUNT_A.santa = (t, P, R) => {   // Santa: hands on the belly, and three great l
 };
 const TAUNT_B = {
   // Gorrak: hammers the ground with both fists, then waves the foe in
-  godzilla(t, P, R) {
+  gorrak(t, P, R) {
     blend(P, R, ramp(t, 0, 0.4) * (1 - rampIn(t, 0.44, 0.58)), K.hammerUp);
     blend(P, R, rampIn(t, 0.44, 0.6) * (1 - ramp(t, 0.95, 1.3)), (Q) => {
       Q.hy -= 5.0; Q.hz += 2.5; Q.hyaw = 0; torso(Q, 0.9, -0.1, 0); Q.fLx = 2.6; Q.fRx = 2.6; Q.fLz = 0.5; Q.fRz = -0.5; Q.hdp = -0.7;
@@ -801,7 +801,7 @@ const TAUNT_B = {
     P.aRz -= 0.22 * c * k; P.aRy += 0.12 * c * k; P.hRp += 0.9 * c * k;
   },
   // Tridon: three beats of the wings that would flatten a city block, heads weaving
-  ghidorah(t, P, R) {
+  tridon(t, P, R) {
     const w = ramp(t, 0, 0.2) * (1 - ramp(t, 1.75, 2.0));
     blend(P, R, w, (Q) => { Q.hy -= 1.2; Q.hyaw = 0; torso(Q, 0.2, -0.1, 0); Q.fLx = 2; Q.fRx = 2; hand(Q, 'L', 0.7, -0.2, 0.4); hand(Q, 'R', 0.7, -0.2, 0.4); Q.hdp = -0.15; });
     const a = (t - 0.15) / 0.52 * TAU, beat = sin(a), lead = cos(a);
@@ -835,14 +835,14 @@ TAUNT_B.santa = (t, P, R) => {   // a big slow wave to everybody, then a finger 
   const c = pulse(t, 1.28, 1.34, 1.75, 1.82); P.aRx += 0.1 * c * sin((t - 1.28) * TAU / 0.18); P.hRr += 0.3 * c * sin((t - 1.28) * TAU / 0.18);
 };
 const WIN = {
-  godzilla(ph, P, R) {
+  gorrak(ph, P, R) {
     const a = ph * TAU;
     P.hy += 0.8 + 0.5 * sin(a * 3); P.hyaw = 0; torso(P, -0.3, 0.3 * sin(a) - 0.1, 0.05 * sin(a * 3)); P.nkp = -0.25; P.hdp = -0.45; P.hdy = 0.2 * sin(a);
     hand(P, 'L', 0.5, 0.8 + 0.1 * sin(a * 3), 0.1); hand(P, 'R', 0.5, 0.8 + 0.1 * sin(a * 3 + 1.2), 0.1); elbow(P, 'L', 1, -0.3, 0); elbow(P, 'R', 1, -0.3, 0);
     P.fLx = 2; P.fRx = 2; P.fLz = 0.5; P.fRz = -0.5; P.fLy = 1.6 * Math.max(0, sin(a * 3)); P.fRy = 1.6 * Math.max(0, -sin(a * 3));
     wings(P, R, 0.8 + 0.3 * sin(a * 3), 0); P.hdy += 0.03 * sin(ph * 300);
   },
-  ghidorah(ph, P, R) {
+  tridon(ph, P, R) {
     const a = ph * TAU, b = sin(a * 2);
     P.hy += 1.0 + 0.6 * b; P.hyaw = 0; torso(P, -0.35 - 0.08 * b, -0.1, 0); P.nkp = -0.3; P.hdp = -0.45; P.hdy = 0.4 * sin(a); P.hdr = 0.15 * sin(a + 1);
     hand(P, 'L', 0.8, 0.2, 0.2); hand(P, 'R', 0.8, 0.2, 0.2);
@@ -866,13 +866,13 @@ WIN.santa = (ph, P, R) => {      // both arms up to the crowd, waving, bouncing 
   P.fLx = 1.8; P.fRx = 1.8; P.fLz = 0.5; P.fRz = -0.5;
 };
 const STRUT = {
-  godzilla(P, R, ph) {       // knuckles low, shoulders rolling: it owns the street
+  gorrak(P, R, ph) {       // knuckles low, shoulders rolling: it owns the street
     const a = ph * TAU;
     P.hyaw = 0; P.s1y -= 0.12; torso(P, 0.1, -0.1 + 0.2 * cos(a), 0.08 * sin(a)); P.hdp = -0.2; P.hdy = -0.25 * cos(a);
     hand(P, 'L', 0.55, -0.72, 0.15 - 0.25 * cos(a)); hand(P, 'R', 0.55, -0.72, 0.15 + 0.25 * cos(a)); elbow(P, 'L', 1, 0, -0.5); elbow(P, 'R', 1, 0, -0.5);
     wings(P, R, 0.3 + 0.2 * sin(a * 2), 0);
   },
-  ghidorah(P, R, ph) {       // wings half open, heads high and swaying
+  tridon(P, R, ph) {       // wings half open, heads high and swaying
     const a = ph * TAU;
     P.hyaw = 0; P.s1y -= 0.12; P.hy += 0.5; torso(P, -0.15, -0.1, 0); P.nkp = -0.15; P.hdp = -0.25; P.hdy = 0.3 * sin(a); P.hdr = 0.1 * sin(a + 1);
     hand(P, 'L', 0.4, -0.5, 0.45); hand(P, 'R', 0.4, -0.5, 0.45);
@@ -894,8 +894,8 @@ STRUT.santa = (P, R, ph) => {     // the sack over the right shoulder, the left 
 
 // The held pose at the top of the finisher lift (mixed over the plain overhead press)
 const FIN_POSE = {
-  godzilla(Q, R) { stance(Q, R); K.liftTop(Q, R); torso(Q, -0.15, 0, 0); Q.hdp = -0.5; Q.nkp = -0.3; wings(Q, R, 1.2, -0.2); Q.hy -= 1.5; Q.fLx = 2.6; Q.fRx = 2.6; },
-  ghidorah(Q, R) { stance(Q, R); K.liftTop(Q, R); Q.hdp = -0.4; Q.cLr = 0.85; Q.cRr = 0.85; Q.cLy = -0.3; Q.cRy = -0.3; Q.tlp = 0.25; Q.hy -= 1.0; },
+  gorrak(Q, R) { stance(Q, R); K.liftTop(Q, R); torso(Q, -0.15, 0, 0); Q.hdp = -0.5; Q.nkp = -0.3; wings(Q, R, 1.2, -0.2); Q.hy -= 1.5; Q.fLx = 2.6; Q.fRx = 2.6; },
+  tridon(Q, R) { stance(Q, R); K.liftTop(Q, R); Q.hdp = -0.4; Q.cLr = 0.85; Q.cRr = 0.85; Q.cLy = -0.3; Q.cRy = -0.3; Q.tlp = 0.25; Q.hy -= 1.0; },
   mecha(Q, R) { stance(Q, R); K.liftTop(Q, R); resetTorso(Q); Q.hdp = 0; Q.fLx = 1.4; Q.fRx = 1.4; Q.fLz = 0; Q.fRz = 0; wings(Q, R, 1.0, 0); },
 };
 /** Going up with the foe overhead. Gorrak leaps (legs tucked), Tridon beats its wings, Mechra rides its thrusters ramrod straight. */
@@ -903,7 +903,7 @@ function finRise(P, R, ph) {
   const a = ph * TAU;
   stance(P, R); K.liftTop(P, R);
   P.reach = 0; P.lLfk = 1; P.lRfk = 1;
-  if (R.key === 'ghidorah') {
+  if (R.key === 'tridon') {
     P.tRp = 0.25 + 0.1 * sin(a); P.kRb = 0.7; P.kLb = 0.6; P.anRp = 0.6; P.tlp = -0.15 + 0.1 * sin(a + 1); P.tly = 0.2 * sin(a);
     P.cLr = 0.35 + 0.6 * sin(a); P.cRr = 0.35 + 0.6 * sin(a); P.cLy = -0.2 - 0.45 * cos(a); P.cRy = -0.2 - 0.45 * cos(a); P.hy += 0.5 * sin(a); P.hdp = -0.35;
   } else if (R.key === 'mecha') {
@@ -921,11 +921,11 @@ const FIN_OVER = {
     Q.hy += 0.4; Q.hz += 0.6; Q.hyaw = 0; torso(Q, -0.1, -0.1, 0); Q.hdp = 0.15; Q.fLx = 2; Q.fRx = 2; Q.fLz = 1.2; Q.fRz = -1.2;
     hand(Q, 'L', -0.08, -0.55, 0.52); hand(Q, 'R', -0.08, -0.55, 0.52); elbow(Q, 'L', 1, -0.1, -0.3); elbow(Q, 'R', 1, -0.1, -0.3);
   },
-  godzilla(Q, R) {   // crouched over it, arms cocked wide, bellowing down
+  gorrak(Q, R) {   // crouched over it, arms cocked wide, bellowing down
     Q.hy -= 2.4; Q.hz += 1.5; Q.hyaw = 0; torso(Q, 0.3, -0.1, 0); Q.nkp = -0.1; Q.hdp = -0.1; Q.fLx = 2.8; Q.fRx = 2.8; Q.fLz = 2.0; Q.fRz = -1.5;
     hand(Q, 'L', 0.75, -0.45, 0.2); hand(Q, 'R', 0.75, -0.45, 0.2); elbow(Q, 'L', 1, 0.3, -0.5); elbow(Q, 'R', 1, 0.3, -0.5); wings(Q, R, 1.2, -0.2);
   },
-  ghidorah(Q, R) {   // wings mantled over the kill, heads snaking down at it
+  tridon(Q, R) {   // wings mantled over the kill, heads snaking down at it
     Q.hy -= 1.6; Q.hz += 1.2; Q.hyaw = 0; torso(Q, 0.4, -0.1, 0); Q.nkp = 0.15; Q.hdp = 0.2; Q.fLx = 2.2; Q.fRx = 2.2; Q.fLz = 1.5; Q.fRz = -1.5;
     hand(Q, 'L', 0.6, -0.4, 0.5); hand(Q, 'R', 0.6, -0.4, 0.5); Q.cLr = 0.5; Q.cRr = 0.5; Q.cLy = -0.7; Q.cRy = -0.7; Q.cLp = 0.3; Q.cRp = 0.3; Q.tlp = 0.3; Q.tly = 0.3;
   },
@@ -942,13 +942,13 @@ const FIN_OVER = {
 // ---------------------------------------------------------------------------
 function signaturePose(t, P, R, slot) {
   stance(P, R);
-  const d = (SIGNATURES[R.key] || SIGNATURES.godzilla)[slot];
+  const d = (SIGNATURES[R.key] || SIGNATURES.gorrak)[slot];
   const time = t * d.dur / 2;
   // The later six borrow an original's thrower pose by move id (signatures.js `pose`), or the generic 'vault' / 'wheel' lift
   const pose = d.pose || '';
   if (pose !== 'vault' && pose !== 'wheel') {
     const own = (slot === 0 ? SIG_A : SIG_B)[R.key], lent = BORROWED[pose];
-    (own || (lent ? lent[0][lent[1]] : (slot === 0 ? SIG_A : SIG_B).godzilla))(time, P, R, d.T, d.dur);
+    (own || (lent ? lent[0][lent[1]] : (slot === 0 ? SIG_A : SIG_B).gorrak))(time, P, R, d.T, d.dur);
     return;
   }
   const { grip, peak, hit } = d.T;
@@ -962,7 +962,7 @@ function signaturePose(t, P, R, slot) {
 
 const SIG_A = {
   // Gorrak, TYRANT CHOKESLAM: one hand on the throat, up at full stretch, then the whole body drives it through the mat
-  godzilla(s, P, R, T, D) {
+  gorrak(s, P, R, T, D) {
     blend(P, R, 1 - ramp(s, 0.05, 0.3), K.tieUp);
     blend(P, R, ramp(s, 0.1, 0.3) * (1 - ramp(s, 0.32, 0.6)), (Q) => {
       torso(Q, 0.18, 0.15, 0); Q.hz += 1.2; Q.hy -= 1.0; Q.fLz += 1.4;
@@ -984,7 +984,7 @@ const SIG_A = {
     P.hy += 0.8 * wobble(s, T.drop, 24, 7);
   },
   // Tridon, STORM HURRICANRANA: a crouch, a leap onto the shoulders, a backflip with the legs locked, a cocky landing
-  ghidorah(s, P, R, T, D) {
+  tridon(s, P, R, T, D) {
     blend(P, R, 1 - ramp(s, 0, 0.12), K.tieUp);
     blend(P, R, ramp(s, 0, T.crouch) * (1 - ramp(s, T.crouch, T.crouch + 0.1)), K.crouch);
     blend(P, R, ramp(s, T.crouch, T.crouch + 0.15) * (1 - ramp(s, T.leap + 0.05, T.leap + 0.2)), (Q, R2) => {
@@ -1021,7 +1021,7 @@ const SIG_A = {
 
 const SIG_B = {
   // Gorrak, LOOP BULLDOZER: onto the shoulder, head down and run through the city, then the powerslam
-  godzilla(s, P, R, T, D) {
+  gorrak(s, P, R, T, D) {
     blend(P, R, 1 - ramp(s, 0.02, 0.2), K.tieUp);
     blend(P, R, pulse(s, 0.02, 0.2, 0.22, T.scoop), K.liftSquat);
     const carry = ramp(s, 0.25, T.scoop) * (1 - ramp(s, T.run, T.run + 0.1));
@@ -1037,7 +1037,7 @@ const SIG_B = {
     P.hy += 0.9 * wobble(s, T.drop, 24, 7);
   },
   // Tridon, SKYFALL DDT: front facelock, up on the wings, a dive, the sit-out
-  ghidorah(s, P, R, T, D) {
+  tridon(s, P, R, T, D) {
     blend(P, R, 1 - ramp(s, 0.02, 0.2), K.tieUp);
     const lock = ramp(s, 0.05, T.lock) * (1 - ramp(s, T.spike, T.spike + 0.08));
     blend(P, R, lock, (Q) => {
@@ -1085,6 +1085,6 @@ const SIG_B = {
 
 // An original's signature by its move id (signatures.js `pose`): [table, key]
 const BORROWED = {
-  chokeslam: [SIG_A, 'godzilla'], bulldozer: [SIG_B, 'godzilla'], rana: [SIG_A, 'ghidorah'],
-  ddt: [SIG_B, 'ghidorah'], breaker: [SIG_A, 'mecha'], piledriver: [SIG_B, 'mecha'],
+  chokeslam: [SIG_A, 'gorrak'], bulldozer: [SIG_B, 'gorrak'], rana: [SIG_A, 'tridon'],
+  ddt: [SIG_B, 'tridon'], breaker: [SIG_A, 'mecha'], piledriver: [SIG_B, 'mecha'],
 };

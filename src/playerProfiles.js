@@ -12,6 +12,8 @@ export const profileName = (name) => Array.from(String(name || '').replace(/[\u0
 
 export const PROFILE_BACKUP_FORMAT = 'kaiju-havoc-profile';
 export const MAX_PROFILE_BACKUP_BYTES = 2 * 1024 * 1024;
+// Saves and backups made before v1.31.3 used two fighters' old keys. This is the only place they are still read.
+const currentKeys = (text) => typeof text === 'string' ? text.replace(/\bgodzilla\b/g, 'gorrak').replace(/\bghidorah\b/g, 'tridon') : text;
 const record = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const date = (v) => Number.isFinite(v) && v >= 0 && v <= 8640000000000000;
 const backupError = () => Error('This is not a valid Kaiju Havoc profile backup.');
@@ -65,7 +67,7 @@ export function parseProfileBackup(text) {
   const data = {};
   for (const [key, saved] of Object.entries(value.data)) {
     if (!PROFILE_SAVE_KEYS.includes(key)) throw backupError();
-    validateSave(key, saved); data[key] = saved;
+    const current = currentKeys(saved); validateSave(key, current); data[key] = current;
   }
   return { format: PROFILE_BACKUP_FORMAT, version: 1, exportedAt: value.exportedAt,
     profile: { name: profileName(value.profile.name), created: value.profile.created }, data };
@@ -83,7 +85,7 @@ export function createPlayerProfiles({ storage, now = Date.now, makeId = localPl
   try { index = readIndex(); } catch { persistent = false; }
   if (!index) {
     const data = {};
-    for (const key of PROFILE_SAVE_KEYS) { try { const value = storage?.getItem(key); if (typeof value === 'string') data[key] = value; } catch { persistent = false; } }
+    for (const key of PROFILE_SAVE_KEYS) { try { const value = storage?.getItem(key); if (typeof value === 'string') data[key] = currentKeys(value); } catch { persistent = false; } }
     index = { version: 1, active: 'player-1', profiles: [{ id: 'player-1', name: 'Player 1', created: now() }] };
     memory.set('player-1', data);
     // Snapshot first, then publish the migration marker. Legacy saves remain
@@ -99,6 +101,7 @@ export function createPlayerProfiles({ storage, now = Date.now, makeId = localPl
     if (persistent) try {
       const raw = storage.getItem(PROFILE_PREFIX + id), value = raw ? JSON.parse(raw) : {};
       if (!value || typeof value !== 'object' || Array.isArray(value)) throw Error('Invalid profile save');
+      for (const key of Object.keys(value)) value[key] = currentKeys(value[key]);
       memory.set(id, value);
     } catch { persistent = false; }
     return memory.get(id) || {};

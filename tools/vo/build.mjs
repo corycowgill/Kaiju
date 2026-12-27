@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
-const KEY = { gorrak: 'godzilla', mechra: 'mecha', tridon: 'ghidorah', cindervault: 'cindervault', brineveil: 'brineveil', rimehorn: 'rimehorn', vesperax: 'vesperax', thornwake: 'thornwake', ferrumaw: 'ferrumaw', santa: 'santa' };
+const KEY = { gorrak: 'gorrak', mechra: 'mecha', tridon: 'tridon', cindervault: 'cindervault', brineveil: 'brineveil', rimehorn: 'rimehorn', vesperax: 'vesperax', thornwake: 'thornwake', ferrumaw: 'ferrumaw', santa: 'santa' };
 const SPEAKER = { M: 'mike', V: 'vance' };
 
 /** What the voice model is given for a caption: names it would misread respelled, shouting toned down to sentence case. */

@@ -47,7 +47,7 @@ test('shared camera frames both fighters in portrait and landscape at close and 
 });
 test('local results persist separately with guest opponent and host outcome',()=>{
  const values=new Map(),storage={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
- const h=createPlayerHistory({storage});assert.equal(h.begin({mode:'local-vs',fighter:'godzilla',opponent:'mecha',city:'chicago'}),true);h.finish('lost',{playerFalls:0,rivalFalls:1});
+ const h=createPlayerHistory({storage});assert.equal(h.begin({mode:'local-vs',fighter:'gorrak',opponent:'mecha',city:'chicago'}),true);h.finish('lost',{playerFalls:0,rivalFalls:1});
  const saved=createPlayerHistory({storage}).recent()[0];assert.equal(saved.mode,'local-vs');assert.equal(saved.opponent,'mecha');assert.equal(saved.outcome,'lost');assert.equal(saved.rivalFalls,1);
 });
 

@@ -16,12 +16,12 @@ function fixture() {
 }
 function populated() {
  const f=fixture(),p=f.manager();p.rename('🦖 Alex');
- const a=createAchievementTracker({storage:p.storage,now});a.beginRun({mode:'havoc',monster:'godzilla',level:'chicago'});a.havoc('building',{landmarkId:'tower_401_n_wabash'});a.endRun();
+ const a=createAchievementTracker({storage:p.storage,now});a.beginRun({mode:'havoc',monster:'gorrak',level:'chicago'});a.havoc('building',{landmarkId:'tower_401_n_wabash'});a.endRun();
  const tour=createChampionshipTour({storage:p.storage,now}),t=tour.prepare();tour.start(t.ticket);tour.finish(t.ticket,{winner:'player',playerFalls:2,rivalFalls:0,time:40});
  const c=createHavocChallenges({storage:p.storage,now}),m=c.prepare(CHALLENGES[0].id);c.start(m.ticket);c.finish(m.ticket,{won:true,time:20,score:900});
- const h=createPlayerHistory({storage:p.storage,now});h.begin({mode:'local-title',fighter:'godzilla',opponent:'mecha',city:'chicago'});h.finish('won',{playerFalls:2,rivalFalls:1,seconds:90,score:12345});
+ const h=createPlayerHistory({storage:p.storage,now});h.begin({mode:'local-title',fighter:'gorrak',opponent:'mecha',city:'chicago'});h.finish('won',{playerFalls:2,rivalFalls:1,seconds:90,score:12345});
  const meta=createHavocMeta(p.storage);meta.setTotal('chicago',40);meta.markLandmark('chicago','Willis Tower');meta.earn(900);meta.buy('hide');
- p.storage.setItem('kaiju_highscore','12345');p.storage.setItem('kaijuLevel','chicago');p.storage.setItem('kaijuMenuPick',JSON.stringify({mode:'title',monster:'godzilla',rival:'mecha',role:'infantry',players:'local',devices:'keyboard'}));p.storage.setItem('kaijuWrTut',JSON.stringify({strike:3,block:1}));p.storage.setItem(LANGUAGE_KEY,'zh-CN');
+ p.storage.setItem('kaiju_highscore','12345');p.storage.setItem('kaijuLevel','chicago');p.storage.setItem('kaijuMenuPick',JSON.stringify({mode:'title',monster:'gorrak',rival:'mecha',role:'infantry',players:'local',devices:'keyboard'}));p.storage.setItem('kaijuWrTut',JSON.stringify({strike:3,block:1}));p.storage.setItem(LANGUAGE_KEY,'zh-CN');
  p.storage.setItem('kaiju_secrets_v1',JSON.stringify({version:1,fighters:['santa']}));
  p.storage.setItem('kaiju_controls_v1',JSON.stringify({kb:{beam:['KeyV',null]},pad:{stomp:[0,null]}}));p.storage.setItem('kaiju_settings_v1',JSON.stringify({music:40,fov:80,invertY:true}));
  return {f,p};

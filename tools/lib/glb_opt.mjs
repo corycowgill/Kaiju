@@ -65,13 +65,13 @@ const FLOORS = [
   [/^buildings\/chicago\/(sedan_|chicago_taxi|cta_bus\.|box_truck\.|police_suv\.)/, 512],
 ];
 // Never resized or recoloured: the kaiju are seen in close-up fight cameras
-export const HERO = /^(kaiju_model|ghidorah_model|mecha_model)\//;
+export const HERO = /^(kaiju_model|tridon_model|mecha_model)\//;
 // Position quantization puts a dequantize transform on the mesh node; only the static
 // level-art folders are known to be loaded by code that keeps node transforms (the
 // phone variants have always been quantized). Everything else keeps float positions.
 const QUANT_POS_DIRS = /^(buildings|props|vehicles|trees)\//;
 // Viewed from every side, below included (thrown, tumbling, flying or animated)
-const FULL_SPHERE = /^(enemies|military|debris|vehicles|cars|kaiju_model|ghidorah_model|mecha_model)\/|^buildings\/chicago\/(boat_|sailboat|tour_boat|water_taxi|sedan_|chicago_taxi|cta_bus|box_truck|police_suv|l_train|hot_dog_cart)/;
+const FULL_SPHERE = /^(enemies|military|debris|vehicles|cars|kaiju_model|tridon_model|mecha_model)\/|^buildings\/chicago\/(boat_|sailboat|tour_boat|water_taxi|sedan_|chicago_taxi|cta_bus|box_truck|police_suv|l_train|hot_dog_cart)/;
 
 export function unitsPerModelUnit(rel, doc) {
   if (/^trees\//.test(rel)) {

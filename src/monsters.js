@@ -2,12 +2,12 @@ import * as THREE from 'three';
 
 // Monster archetypes. Each builds its own mesh hierarchy and exposes power configs.
 export const MONSTERS = {
-  godzilla: {
+  gorrak: {
     name: 'Gorrak',
     emoji: '🦖',
-    variant: 'gojira',
-    model: 'kaiju_model/godzilla.glb',
-    portrait: 'godzilla.webp',
+    variant: 'gorrak',
+    model: 'kaiju_model/gorrak.glb',
+    portrait: 'gorrak.webp',
     previewVideo: 'preview_gorrak.mp4',
     kanji: '暴君',
     epithet: 'THE ATOMIC TYRANT',
@@ -25,12 +25,12 @@ export const MONSTERS = {
     roar: { color: 0xff6644, name: 'PRIMAL ROAR', radius: 52, damage: 180, cost: 30 },
     charge: { color: 0xffee44, name: 'TAIL SWEEP', damage: 240, cost: 40 },
   },
-  ghidorah: {
+  tridon: {
     name: 'Tridon',
     emoji: '⚡',
-    variant: 'ghidorah',
-    model: 'ghidorah_model/ghidorah.glb',
-    portrait: 'ghidorah.webp',
+    variant: 'tridon',
+    model: 'tridon_model/tridon.glb',
+    portrait: 'tridon.webp',
     previewVideo: 'preview_tridon.mp4',
     kanji: '三頭獣',
     epithet: 'THE THREE-HEADED STORM',
@@ -588,7 +588,7 @@ export function buildKaiju(cfg) {
   // ------------- VARIANT-SPECIFIC ACCENTS -------------
   // Each kaiju gets a distinct silhouette so the three monsters read as
   // different creatures even before you see them attack.
-  const variant = cfg.variant || 'gojira';
+  const variant = cfg.variant || 'gorrak';
 
   // Helper: shared facial-detail builder. Adds per-variant face flourishes
   // to a head group (eyes/lids/lips/teeth/etc).
@@ -627,7 +627,7 @@ export function buildKaiju(cfg) {
       headGroup.add(cr);
     }
 
-    if (mode === 'gojira') {
+    if (mode === 'gorrak') {
       // Heavy reptilian brow scales -- 3 bumps per side
       const browBumpMat = new THREE.MeshStandardMaterial({ color: 0x1a3318, roughness: 0.95 });
       for (const sx of [-1, 1]) {
@@ -668,7 +668,7 @@ export function buildKaiju(cfg) {
       throat.scale.set(1.2, 0.4, 0.9);
       throat.position.set(0, -1.5, 0.4);
       headGroup.add(throat);
-    } else if (mode === 'ghidorah') {
+    } else if (mode === 'tridon') {
       // Slimmer dragon snout + golden slit eyes + pair of forehead horns above each eye
       // Override existing eyes/pupils with smaller, golden, slit eyes.
       const goldEyeMat = new THREE.MeshStandardMaterial({ color: 0xffcc33, emissive: 0xffaa00, emissiveIntensity: 2.4 });
@@ -761,7 +761,7 @@ export function buildKaiju(cfg) {
   }
   addFaceDetails(head, variant);
 
-  if (variant === 'ghidorah') {
+  if (variant === 'tridon') {
     // ---------- Two flanking heads on richly detailed necks ----------
     function makeSideHead(side) {
       const g = new THREE.Group();
@@ -995,7 +995,7 @@ export function buildKaiju(cfg) {
     root.add(makeWing(-1));
     root.add(makeWing(1));
 
-    // Tail crest: extra serrated dorsal blades for ghidorah's serpentine vibe
+    // Tail crest: extra serrated dorsal blades for tridon's serpentine vibe
     for (let i = 1; i < 9; i++) {
       const t = i / 9;
       const blade = new THREE.Mesh(new THREE.ConeGeometry(0.45 - t * 0.25, 1.6 - t * 0.6, 4), spineMat);
@@ -1258,7 +1258,7 @@ export function buildKaiju(cfg) {
     addLegDetails(legL);
     addLegDetails(legR);
 
-  } else { // gojira
+  } else { // gorrak
     // ---------- Iconic maple-leaf dorsal fins with atomic glow ----------
     const finMat = new THREE.MeshStandardMaterial({
       color: cfg.spineColor, emissive: cfg.spineColor, emissiveIntensity: 0.7,

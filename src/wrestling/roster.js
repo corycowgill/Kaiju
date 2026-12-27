@@ -4,8 +4,8 @@
 // the colour man backs the heels. A new kaiju gets a row here (and, to be named on air, lines in
 // tools/vo/script/); one without a row is treated as a face nobody has heard of.
 export const ROSTER = Object.freeze({
-  godzilla: Object.freeze({ align: 'face', name: 'Gorrak', home: 'Lake Michigan', style: 'brawler' }),
-  ghidorah: Object.freeze({ align: 'heel', name: 'Tridon', home: 'parts unknown', style: 'showman' }),
+  gorrak: Object.freeze({ align: 'face', name: 'Gorrak', home: 'Lake Michigan', style: 'brawler' }),
+  tridon: Object.freeze({ align: 'heel', name: 'Tridon', home: 'parts unknown', style: 'showman' }),
   mecha:    Object.freeze({ align: 'heel', name: 'Mechra', home: 'the laboratory', style: 'technician' }),
   cindervault: Object.freeze({ align: 'heel', name: 'Cindervault', home: 'a buried caldera', style: 'brawler' }),
   brineveil: Object.freeze({ align: 'heel', name: 'Brineveil', home: 'the hadal trenches', style: 'ambusher' }),

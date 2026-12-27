@@ -855,8 +855,8 @@ const KAIJU_RAMP = 0.75;
 // Albedo normalisation per model: value gain and saturation toward a common
 // range (measured on the files' base colour), specular kept under control
 const KAIJU_STYLE = {
-  godzilla: { gain: 1.25, sat: 0.74, tint: [1.07, 1, 0.92], rough: 0.72, radius: 9, height: 30 }, // (slate, as on his card: at 1.6 he was cobalt blue by day)
-  ghidorah: { gain: 1.0, sat: 1.0, rough: 0.85, radius: 11, height: 36 },
+  gorrak: { gain: 1.25, sat: 0.74, tint: [1.07, 1, 0.92], rough: 0.72, radius: 9, height: 30 }, // (slate, as on his card: at 1.6 he was cobalt blue by day)
+  tridon: { gain: 1.0, sat: 1.0, rough: 0.85, radius: 11, height: 36 },
   mecha:    { gain: 1.0, sat: 1.0, rough: 0.5, radius: 8.5, height: 28 },
 };
 /** Tag a kaiju's materials for the family treatment. slot 0: the player,

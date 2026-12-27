@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.31.2', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.31.3', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -5618,7 +5618,7 @@ world.onBossKilled = () => {
   // Flex after boss kill
   if (state.kaiju && state.kaiju.glb) {
     // (Mechra shrugged, and those without a flex cast a spell)
-    const anim = { ghidorah: 'cheer', gojira: 'none' }[state.monsterCfg.variant] || 'flex';
+    const anim = { tridon: 'cheer', gorrak: 'none' }[state.monsterCfg.variant] || 'flex';
     if (!kaijuOneShot([anim], 0.2, 1, { commit: 0.5 })) _cheer(0.2, { commit: 0.5 });
   }
 };
@@ -6366,7 +6366,7 @@ function kaijuOneShot(names, fade = 0.15, timeScale = 1, opts) {
 
 /** The victory pose. (Gorrak's model has none, only a second idle under that name: his is the title match's.) */
 function _cheer(fade, opts) {
-  if (state.monsterCfg?.variant === 'gojira' && playAct(state.kaiju?.glb, 'h_win', fade, opts)) return true;
+  if (state.monsterCfg?.variant === 'gorrak' && playAct(state.kaiju?.glb, 'h_win', fade, opts)) return true;
   return kaijuOneShot(['dance'], fade, 1, opts);
 }
 
@@ -6557,7 +6557,7 @@ const _CAST = {
 };
 const _cast = { hex: 0, peak: 0, t: 0, rise: 0.1, hold: 0, fade: 0, shown: 0, shownHex: -1, punch: 0, punchT: 0, ca0: null, vig0: null, clock: 0 };
 function castPresence(kind, colorHex) {
-  const his = state.monsterCfg?.variant === 'gojira', c = his && kind === 'beam' ? _CAST.atomic : _CAST[kind];
+  const his = state.monsterCfg?.variant === 'gorrak', c = his && kind === 'beam' ? _CAST.atomic : _CAST[kind];
   if (!c || !state.kaiju) return;
   if (his) colorHex = state.monsterCfg.beam.color; // (one fire in him: his roar lit him red and his tail yellow, over green effects)
   _cast.hex = colorHex; _cast.peak = c.glow; _cast.t = 0; _cast.rise = c.rise || 0.1; _cast.hold = c.hold; _cast.fade = c.fade;
@@ -6613,7 +6613,7 @@ function fireBeam() {
   const variant = state.monsterCfg.variant;
   const profile = KAIJU_POWERS[variant];
   // Gorrak's breath ends in an atomic detonation: a longer recharge
-  const atomic = variant === 'gojira';
+  const atomic = variant === 'gorrak';
   state.cooldowns.beam = atomic ? 6.0 : 4.0;
   castPresence('beam', variant === 'mecha' ? PLASMA : cfg.glow ?? cfg.color);
 
@@ -6623,7 +6623,7 @@ function fireBeam() {
   // away, and the beam hung in the air beside it)
   if (state.kaiju.glb && !playAct(state.kaiju.glb, atomic ? 'h_breath' : 'h_beam', 0.08, { commit: atomic ? 1.25 : 0.95 })) {
     const v = state.monsterCfg.variant;
-    const anim = v === 'ghidorah' ? 'cast1' : v === 'mecha' ? 'cast1' : 'skill1';
+    const anim = v === 'tridon' ? 'cast1' : v === 'mecha' ? 'cast1' : 'skill1';
     kaijuOneShot([anim, 'skill1'], 0.15, 1.3, { commit: 0.6 });
   }
   if (atomic) {
@@ -6689,7 +6689,7 @@ function fireBeam() {
     if (variant === 'mecha') {
       // Plasma cannon: secondary explosion ring for double-impact
       world.spawnShockwave(hp.clone().setY(0.3), PLASMA, 14);
-    } else if (variant === 'ghidorah') {
+    } else if (variant === 'tridon') {
       // Final lightning crack from origin to hit point
       world.effects.push(makeChainLightning(world, _beamOrigin, hp, cfg.color, 0.3));
     }
@@ -6706,8 +6706,8 @@ function fireBeam() {
   if (variant === 'mecha') world.spawnBeam(_beamOrigin, _beamDir, visualLength, PLASMA, 0xffb060);
   if (!profile) spawnPowerAccent(world, variant, 'beam', _beamOrigin, visualLength, _beamDir); // (the original's own extra layers)
   // Per-variant beam signature: a few extras spawned alongside the beam.
-  if (variant === 'ghidorah') {
-    // (the braid, and the forks it throws at the street: ORIGINALS.ghidorah.beam. Here: two arcs in from the shoulders, which
+  if (variant === 'tridon') {
+    // (the braid, and the forks it throws at the street: ORIGINALS.tridon.beam. Here: two arcs in from the shoulders, which
     //  keep it readable from the chase camera)
     const right = _tmpV1.crossVectors(_beamDir, THREE.Object3D.DEFAULT_UP).normalize().clone();
     const up2 = new THREE.Vector3().crossVectors(right, _beamDir).normalize();
@@ -6776,7 +6776,7 @@ function fireRoar() {
   state._roarStanceT = 0.7; // pose: head tilts BACK, jaw wide open
   if (state.kaiju.glb && !playAct(state.kaiju.glb, state.monsterKey === 'santa' ? 'h_hoho' : 'h_roar', 0.08, { commit: 0.8 })) {
     const v = state.monsterCfg.variant;
-    const anim = profile ? 'skill2' : v === 'ghidorah' || v === 'mecha' ? 'cast2' : 'tantrum';
+    const anim = profile ? 'skill2' : v === 'tridon' || v === 'mecha' ? 'cast2' : 'tantrum';
     kaijuOneShot([anim, 'skill2'], 0.15, 1.2, { commit: 0.7 });
   }
 
@@ -6810,12 +6810,12 @@ function fireRoar() {
   }
 
   // Per-variant signature VFX layered on top of the shared shockwave.
-  if (variant === 'gojira') {
+  if (variant === 'gorrak') {
     // PRIMAL ROAR: thick brown dust burst kicked up around the kaiju
     world.effects.push(makeDustBurst(world, center, cfg.radius * 0.4, 14));
-  } else if (variant === 'ghidorah') {
+  } else if (variant === 'tridon') {
     // STORM CRY: chain lightning to every enemy in the radius, one after the other.
-    // (what strikes the ground round it comes out of the storm: ORIGINALS.ghidorah.storm)
+    // (what strikes the ground round it comes out of the storm: ORIGINALS.tridon.storm)
     let arcs = 0;
     for (const e of world.enemies) {
       if (e.dead || arcs > 10) continue;
@@ -6847,20 +6847,20 @@ function fireCharge() {
   state.cooldowns.charge = 6.0;
   castPresence('charge', state.monsterCfg.charge.color);
   state._chargeStanceT = 0.45; // pose: deep forward lean, head down
-  if (state.kaiju.glb && !playAct(state.kaiju.glb, variant === 'gojira' ? 'h_sweep' : 'h_dash', 0.07, { commit: 0.8 })) {
+  if (state.kaiju.glb && !playAct(state.kaiju.glb, variant === 'gorrak' ? 'h_sweep' : 'h_dash', 0.07, { commit: 0.8 })) {
     const v = state.monsterCfg.variant;
-    const anim = profile || v === 'ghidorah' || v === 'mecha' ? 'skill3' : 'stomp';
+    const anim = profile || v === 'tridon' || v === 'mecha' ? 'skill3' : 'stomp';
     kaijuOneShot([anim, 'stomp'], 0.15, 1.2, { commit: 0.45 });
   }
 
   const startPos = state.kaiju.root.position.clone();
   const forward = new THREE.Vector3(Math.sin(state.yaw), 0, Math.cos(state.yaw));
 
-  // GOJIRA TAIL SWEEP -- doesn't dash. Plants and whips tail in a 180 arc,
+  // GORRAK TAIL SWEEP -- doesn't dash. Plants and whips tail in a 180 arc,
   // damaging everything the tail tip passes through. Animation is driven
   // by _tailSwingT in updateKaijuAnim; that function also samples the tail
   // tip's world position each frame and applies damage along its path.
-  if (variant === 'gojira') {
+  if (variant === 'gorrak') {
     if (state.kaiju.glb) {
       // GLB model: he plants his feet and turns his whole body through the lash (updatePlayer: sweepTurn), and what is
       // behind him is hit as the tail comes round (it all went off on the press, round a tail that hung still)
@@ -6923,7 +6923,7 @@ function fireCharge() {
       world.shake(0.7, 0.4);
       damageInRadius(endPos, profile ? profile.impact * .9 : 25 * POWER_RADIUS, cfg.damage * 0.5, false, false, 'charge');
       if (profile) world.spawnKaijuPower(state.monsterCfg, 'impact', endPos, { extent: profile.impact });
-      // (THUNDER SLAM: what comes down on him where he stops is kaijuPowers.js ORIGINALS.ghidorah.charge. Three wing beats on top of it
+      // (THUNDER SLAM: what comes down on him where he stops is kaijuPowers.js ORIGINALS.tridon.charge. Three wing beats on top of it
       //  lay round his feet as rings)
     },
   });
@@ -7031,7 +7031,7 @@ function fireUltimate() {
   // (every model's own was somebody else's clip: two of them threw a backflip and got up off their backs)
   if (state.kaiju.glb && !playAct(state.kaiju.glb, 'h_ult', 0.1, { commit: 1.1 })) {
     const v = state.monsterCfg.variant;
-    const anim = profile || v === 'ghidorah' || v === 'mecha' ? 'cast3' : 'stomp2';
+    const anim = profile || v === 'tridon' || v === 'mecha' ? 'cast3' : 'stomp2';
     kaijuOneShot([anim, 'stomp', 'skill2'], 0.1, 1.2, { commit: 1.0 });
   }
   slowMo(0.45, 0.5);
@@ -7054,15 +7054,15 @@ function fireUltimate() {
 
   // (what the blast leaves behind for a few seconds: embers, sparks, small fires, haze)
   spawnPowerAftermath(world, cfg.variant, center, 130 * POWER_RADIUS);
-  if (cfg.variant === 'gojira') {
+  if (cfg.variant === 'gorrak') {
     // ATOMIC DEVASTATION. Round his own feet the street goes up as far as the blast reaches (spawnPowerAftermath above:
     // kaijuPowers.js ORIGINALS), his back blazes, and what he breathes out lands ahead of him: the cloud climbs there, whole
     // in the picture behind his shoulders. (It stood on his own head, its cap out of the top of the frame.)
     world.spawnShockwave(center.clone(), cfg.beam.color, 130 * POWER_RADIUS);
     _ultimateBreath(center, dir, cfg.beam.color);
     showMessage('☢\uFE0E ATOMIC DEVASTATION ☢\uFE0E', 1.4);
-  } else if (cfg.variant === 'ghidorah') {
-    // GHIDORAH -- LIGHTNING STORM
+  } else if (cfg.variant === 'tridon') {
+    // TRIDON -- LIGHTNING STORM
     // Chain lightning from each of the kaiju's heads to every enemy in
     // range, plus a flurry of ground strikes for atmosphere.
     const heads = [state.kaiju.head];
@@ -7081,7 +7081,7 @@ function fireUltimate() {
       later(arcs * 0.05, () => world.effects.push(makeChainLightning(world, fromP, ep, cfg.beam.color, 0.55)));
       arcs++;
     }
-    // (the sky's own strikes, and what they blow up: ORIGINALS.ghidorah.storm. They all came down in one frame)
+    // (the sky's own strikes, and what they blow up: ORIGINALS.tridon.storm. They all came down in one frame)
     later(0.2, () => world.spawnShockwave(center.clone(), cfg.beam.glow, 130 * POWER_RADIUS));
     showMessage('ϟ THUNDERSTORM ϟ', 1.4);
   } else if (cfg.variant === 'mecha') {
@@ -7104,7 +7104,7 @@ function fireUltimate() {
 
   // What the great beam runs through beyond the blast (Gorrak, Mechra: it was drawn 360 u long and touched no one)
   let struckAt = 0;
-  if (cfg.variant !== 'ghidorah') for (const e of [...world.enemies]) {
+  if (cfg.variant !== 'tridon') for (const e of [...world.enemies]) {
     if (e.dead) continue;
     _tmpV1.copy(e.root.position); _tmpV1.y += e.aimY || 4;
     const along = _tmpV2.copy(_tmpV1).sub(origin).dot(dir);
@@ -7132,7 +7132,7 @@ function fireUltimate() {
     world.spawnExplosion(point, 1.4);
   }
   // (Gorrak breathes down into the street ahead of him: what he struck far beyond it is seen to be struck)
-  if (cfg.variant === 'gojira' && struckAt > 130 * POWER_RADIUS) world.spawnBeam(origin, dir, struckAt, cfg.beam.color, cfg.beam.glow);
+  if (cfg.variant === 'gorrak' && struckAt > 130 * POWER_RADIUS) world.spawnBeam(origin, dir, struckAt, cfg.beam.color, cfg.beam.glow);
 }
 
 function fireMelee() {
@@ -7642,7 +7642,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     state._groundSpeed = (state._groundSpeed || 0) + (gs - (state._groundSpeed || 0)) * (1 - Math.exp(-dt / 0.08));
   }
 
-  // --- GLB model animation (Godzilla with loaded model) ---
+  // --- GLB model animation (Gorrak with loaded model) ---
   if (k.glb) {
     const glb = k.glb;
     // Update the animation mixer, then the tail's follow-through on top of the clip
@@ -7777,7 +7777,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     }
 
   } else {
-  // --- Procedural animation (Ghidorah, Mecha, fallback) ---
+  // --- Procedural animation (Tridon, Mecha, fallback) ---
   // Walk cycle: legs swing in opposition, body bobs UP-DOWN twice per
   // step (heel/toe peaks), torso leans FORWARD when moving (more so when
   // sprinting), and ROLLS side-to-side with the planted foot. Tail follows
@@ -7879,7 +7879,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     tail.position.y = (tail.userData._baseY ?? (tail.userData._baseY = tail.position.y)) + (moving ? sw2 * 0.25 : 0);
   }
 
-  // ----- TAIL SWEEP ATTACK (gojira charge) -----
+  // ----- TAIL SWEEP ATTACK (gorrak charge) -----
   // Three-phase animation: WINDUP (cock to one side) -> WHIP (180-deg
   // sweep through 0) -> RECOVERY (ease back). During WHIP, sample the
   // tail tip's world position each frame and damage everything in radius.

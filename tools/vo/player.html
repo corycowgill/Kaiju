@@ -88,7 +88,7 @@
 const ROOT = new URL('../../', import.meta.url);
 const { VO_LINES } = await import(new URL('src/wrestling/commentaryLines.js?t=' + Date.now(), ROOT));
 const NAME = { M: 'BRANNIGAN', V: 'VANCE' };
-const KAIJU = { godzilla: 'Gorrak', mecha: 'Mechra', ghidorah: 'Tridon' };
+const KAIJU = { gorrak: 'Gorrak', mecha: 'Mechra', tridon: 'Tridon' };
 const COND = { a: 'by', v: 'to', aa: 'by a', va: 'to a', mu: 'match-up', pair: 'pair', lm: 'landmark', m: 'move' };
 const $ = (id) => document.getElementById(id);
 const list = $('list'), audio = new Audio();
