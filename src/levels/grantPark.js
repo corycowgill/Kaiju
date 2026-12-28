@@ -10,12 +10,12 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { chicagoGround } from './chicagoMaterials.js';
 
 const m = (v) => v * 0.2; // metres
-const hash = (x, z) => { const v = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return v - Math.floor(v); };
+export const hash = (x, z) => { const v = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return v - Math.floor(v); };
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // ---- materials, kept from one city to the next ----
 let _mats = null;
-function mats() {
+export function mats() {
   if (_mats) return _mats;
   const std = (color, roughness = 0.85, metalness = 0.03, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra });
   const ground = (kind, r, g, b, name, wear = 0) => {
@@ -43,7 +43,7 @@ function mats() {
 }
 
 // ---- shapes ----
-function geo(pos, nor, uv, idx) {
+export function geo(pos, nor, uv, idx) {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
@@ -54,7 +54,7 @@ function geo(pos, nor, uv, idx) {
 function merged(list) { const o = mergeGeometries(list); for (const q of list) q.dispose(); return o; }
 
 /** Low domes of leaf or flower, [x, z, radius, height] each: one geometry. */
-function tufts(list, sides = 5) {
+export function tufts(list, sides = 5) {
   const pos = [], nor = [], uv = [], idx = [];
   for (const [x, z, r, h] of list) {
     const v = pos.length / 3, a0 = hash(x, z) * 6.28;
@@ -72,7 +72,7 @@ function tufts(list, sides = 5) {
 }
 
 /** A polygon (with holes) stood up to height h: its walls and its top. */
-function slab(rings, y0, h, polygonGeom) {
+export function slab(rings, y0, h, polygonGeom) {
   const pos = [], nor = [], uv = [], idx = [];
   rings.forEach((R, k) => {
     let a2 = 0, d = 0;
@@ -121,7 +121,7 @@ function bars(list) {
 // ---- what is trodden down ----
 /** Many small fixed things (seats, clipped hedges, low walls, flowers) in one mesh, that still go down one by one: a foot or a
  *  blast presses the ones it reaches flat, where they stand. Any geometry, any number of vertices each. */
-class Trodden {
+export class Trodden {
   constructor() { this.by = new Map(); }
   add(mat, geometry, x, z, r = 0.1) { let l = this.by.get(mat); if (!l) this.by.set(mat, l = []); l.push({ g: geometry, x, z, r }); }
   build(scene, world) {

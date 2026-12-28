@@ -22,6 +22,7 @@ import { bakeShoreField, makeWaterMaterial, waterUniforms, swellGrid, waterFX } 
 import { CHICAGO_HEROES, CHICAGO_HEROES_FAR } from './chicago_heroes.js';
 import { loadFest, festBuildingGLBs, festClearFence, festCutRoads, festInside, festNoTree, buildFest } from './chicago_fest.js';
 import { buildGrantPark } from './grantPark.js';
+import { buildMuseumCampus } from './museumCampus.js';
 import { signalJunctions, mastFor, mirrored, driveBy, lightAt } from './signals.js';
 import { buildArena, arenaDisplaces, arenaNoTree } from './chicago_arena.js';
 import { setLookLayerKey } from '../look.js';
@@ -34,6 +35,8 @@ const SF_SITE_URL = './assets/levels/chicago_soldier_field_site.json';
 const MILL_URL = './assets/levels/chicago_millennium.json';
 // Grant Park surveyed: paths, beds, fields, courts, trees, monuments (tools/build_grant_park.py; built by grantPark.js)
 const GRANT_URL = './assets/levels/chicago_grantpark.json';
+const CAMPUS_URL = './assets/levels/chicago_museumcampus.json';
+const CAMPUS_OWN = new Set(['field_museum', 'shedd_aquarium', 'adler_planetarium']); // (museumCampus.js builds them)
 const SIGNALS_URL = './assets/levels/chicago_signals.json';
 // (landmarks grantPark.js makes itself)
 const GRANT_OWN = new Set(['buckingham_fountain', 'pritzker_pavilion', 'mirrored_sculpture', 'crown_fountain']);
@@ -76,6 +79,10 @@ export async function loadChicagoLayout() {
     if (gr.ok) _surveyedPark(_layout, await gr.json());
   } catch (e) { /* the old park: a grid of paths */ }
   try {
+    const cr = await fetch(CAMPUS_URL, { cache: 'no-cache' });
+    if (cr.ok) _surveyedPark(_layout, await cr.json(), 'campus');
+  } catch (e) { /* bare lawns */ }
+  try {
     const tr = await fetch(SIGNALS_URL, { cache: 'no-cache' });
     if (tr.ok) _layout.signals = (await tr.json()).signals;
   } catch (e) { /* no traffic lights */ }
@@ -86,8 +93,9 @@ export async function loadChicagoLayout() {
 
 /** Takes out of the layout what the survey of Grant Park has in its place: lawns, footpaths and pools inside it, and the BP
  *  Bridge, which the map data had as a street (asphalt, pavements and cars wound across the lawn under it). */
-function _surveyedPark(L, J) {
-  const inPark = (x, z) => J.park.some((p) => pointInPoly(x, z, p[0]) && !p.slice(1).some((h) => pointInPoly(x, z, h)));
+function _surveyedPark(L, J, as = 'grant') {
+  const land = as === 'campus' && L.grant ? [...L.grant.park, ...J.park] : J.park; // (one old lawn ran under both)
+  const inPark = (x, z) => land.some((p) => pointInPoly(x, z, p[0]) && !p.slice(1).some((h) => pointInPoly(x, z, h)));
   // (how much of a polygon is in the park: points of a grid over it)
   const share = (poly) => {
     let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity, n = 0, k = 0;
@@ -99,8 +107,9 @@ function _surveyedPark(L, J) {
     return n ? k / n : 0;
   };
   const mostly = (pts) => { let k = 0; for (const [x, z] of pts) if (inPark(x, z)) k++; return k > pts.length * 0.5; };
-  L.grant = J;
-  L.roads = L.roads.filter((r) => !J.bridgeRoads.includes(r.id));
+  L[as] = J;
+  if (J.bridgeRoads) L.roads = L.roads.filter((r) => !J.bridgeRoads.includes(r.id));
+  if (as === 'campus' && L.sfSite) L.sfSite = { ...L.sfSite, northPlaza: null, plazas: [], lawns: [], gardens: [], paths: [], water: [] }; // (its lots stay)
   L.parks = L.parks.filter((p) => share(p.polygon) < 0.5);
   L.paths = L.paths.filter((q) => !mostly(q.points));
   L.water = L.water.filter((w) => w.kind !== 'pond' || share(w.polygon) < 0.5);
@@ -2384,7 +2393,7 @@ export function buildChicago(scene, world, opts, K) {
     });
   };
   for (const lm of L.landmarks) {
-    if (GP && GRANT_OWN.has(lm.id)) continue;
+    if ((GP && GRANT_OWN.has(lm.id)) || (REAL && L.campus && CAMPUS_OWN.has(lm.id))) continue;
     const c = Math.abs(Math.cos(lm.rotY || 0)), s = Math.abs(Math.sin(lm.rotY || 0));
     const aw = lm.w * c + lm.d * s, ad = lm.w * s + lm.d * c;
     const hp = lm.hp || Math.max(120, Math.round(lm.h * 3 + lm.w * lm.d * 0.05));
@@ -2651,9 +2660,11 @@ export function buildChicago(scene, world, opts, K) {
   if (ring) buildArena(scene, world, { lite, glb, animators, grid, inside: CLOSED ? (x, z) => festInside(CLOSED, x, z) : null });
 
   // ---- Grant Park, from the survey: before the bodies too ----
-  if (GP) buildGrantPark({ K, scene, world, J: GP, M, lite, high: Q_HIGH, glb, winter, fest: !!FEST, ring: ringPoly, buildings, grid, animators, addBatch, polygonGeom, ribbon, quadAlong, geom: _geom, Massing, pointInPoly, decal,
+  const parkCtx = { K, scene, world, M, lite, high: Q_HIGH, glb, winter, fest: !!FEST, ring: ringPoly, buildings, grid, animators, addBatch, polygonGeom, ribbon, quadAlong, geom: _geom, Massing, pointInPoly, decal,
     makeParkTree, TREE, ice: winter ? iceMat() : null, festItems: festF ? festF.items : [], names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])),
-    clear: { fest: onFest, tree: (x, z) => !noTree.some((poly) => pointInPoly(x, z, poly)) && !onRoad(x, z, 0.3) && !inBuilding(x, z) } });
+    clear: { fest: onFest, tree: (x, z) => !noTree.some((poly) => pointInPoly(x, z, poly)) && !onRoad(x, z, 0.3) && !inBuilding(x, z) } };
+  if (GP) buildGrantPark({ ...parkCtx, J: GP });
+  if (REAL && L.campus) buildMuseumCampus({ ...parkCtx, J: L.campus });
 
   const bodiesIM = K.buildGlobalBodies(scene, buildings);
   const windowPulse = K.buildGlobalWindows(scene, CHI_WINDOWS);
@@ -2888,7 +2899,7 @@ export function buildChicago(scene, world, opts, K) {
           sig.position.set(m.x, 0, m.z);
           sig.rotation.y = m.ry;
           sig.matrixAutoUpdate = false; sig.updateMatrix();
-          sig.userData.instance = true;
+          sig.userData.instance = true; sig.userData.instanceLight = true; // (the light model alone: the heads and lenses are the same)
           scene.add(sig);
         }
       }
@@ -3010,7 +3021,7 @@ export function buildChicago(scene, world, opts, K) {
   // Real harbours: Monroe's mooring field and DuSable's slips (instanced,
   // smashable); the random scatter below is the fallback without that data
   const harbor = !!(sailGLB && L.mill?.harbors) && !winter;
-  if (harbor) buildHarbor(L.mill.harbors, { K, world, scene, lite, spawn: L.spawn, animators, splash: waterSplash, kit: { sail: sailGLB, extra: ['boat_cruiser_sail', 'boat_motor_yacht', 'boat_center_console'].filter((k) => _kit(k)).map((k) => [k, _kit(k), CHICAGO_KIT_GLBS[k].len, CHICAGO_KIT_GLBS[k].sinkM]) }, S: L.scale || 0.2 });
+  if (harbor) buildHarbor(L.campus ? { ...L.mill.harbors, burnham: { docks: L.campus.docks.map((points) => ({ points })), slipFingers: L.campus.fingers.map((points) => ({ points })) } } : L.mill.harbors, { K, world, scene, lite, spawn: L.spawn, animators, splash: waterSplash, kit: { sail: sailGLB, extra: ['boat_cruiser_sail', 'boat_motor_yacht', 'boat_center_console'].filter((k) => _kit(k)).map((k) => [k, _kit(k), CHICAGO_KIT_GLBS[k].len, CHICAGO_KIT_GLBS[k].sinkM]) }, S: L.scale || 0.2 });
   if (lakes.length && !harbor && !winter) {
     for (let i = 0; i < (lite ? 5 : 12) * (sailGLB ? 2 : 1); i++) {
       for (let tries = 0; tries < 30; tries++) {

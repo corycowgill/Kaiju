@@ -50,7 +50,7 @@ export function buildHarbor(H, ctx) {
   // Monroe: only the cans inside a mooring field, fuller at its middle and
   // thinning toward its edge, one row in each field left open as a lane; none
   // within 12u of the kaiju spawn (it starts in open water and wades west)
-  const cap = lite ? 80 : 150;
+  const cap = lite ? 80 : 150, capB = lite ? 34 : 150;
   const fields = FIELDS.map(([x, z, rx, rz, fill]) => ({ x, z, rx, rz, fill, swing: (rnd() - 0.5) * 0.5, lane: z + (rnd() - 0.5) * rz * 0.7, sail: 0.55 + rnd() * 0.35 }));
   for (const [x, z] of H.monroe?.moorings?.points || []) {
     if (spawn && Math.hypot(x - spawn.x, z - spawn.z) < 12) continue;
@@ -64,12 +64,13 @@ export function buildHarbor(H, ctx) {
   }
   // DuSable: a boat bow-in beside a slip finger (toward its dock); every dock
   // has its own share of slips taken, in runs with empty slips between
-  const docks = (H.dusable?.docks || []).map((d) => d.points);
+  const slips = (HB, share) => {
+  const docks = (HB?.docks || []).map((d) => d.points);
   const distToDocks = (x, z) => Math.min(...docks.map((p) => _distLine(x, z, p)));
   const nearestDock = (x, z) => { let bi = 0, bd = Infinity; docks.forEach((p, i) => { const d = _distLine(x, z, p); if (d < bd) { bd = d; bi = i; } }); return bi; };
-  const dockFill = docks.map(() => 0.25 + rnd() * 0.5);
+  const dockFill = docks.map(() => share + rnd() * 0.5);
   let run = 0;
-  for (const f of H.dusable?.slipFingers || []) {
+  for (const f of HB?.slipFingers || []) {
     if (f.points.length < 2) continue;
     const [a, b] = [f.points[0], f.points[f.points.length - 1]];
     const mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
@@ -83,8 +84,11 @@ export function buildHarbor(H, ctx) {
     const side = 0.55;
     spots.push({ x: mx - dz / l * side, z: mz + dx / l * side, ry: Math.atan2(-dz, dx) + (rnd() < 0.2 ? Math.PI : 0) + (rnd() - 0.5) * 0.06, kind: rnd() < 0.3 ? 'sail' : 'power', slip: true });
   }
+  };
+  slips(H.dusable, 0.25);
   // Keep the cap: drop at random
   while (spots.length > cap) spots.splice(Math.floor(rnd() * spots.length), 1);
+  if (H.burnham) { const n = spots.length; slips(H.burnham, 0.3); while (spots.length > n + capB) spots.splice(n + Math.floor(rnd() * (spots.length - n)), 1); } // (Burnham Harbor, by the Museum Campus)
 
   K.onTemplatesReady((sc, get) => {
     // kinds: parts + how far the keel sits below the lake surface (y 0.2)
