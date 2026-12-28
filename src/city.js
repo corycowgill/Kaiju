@@ -1,3 +1,4 @@
+import { lightAt } from './levels/signals.js';
 import * as THREE from 'three';
 import { BuildingGrid } from './buildingGrid.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -458,7 +459,9 @@ const BATCH_TILE = 120;
 // smallCull (phones): { px, maxH, keep } hides a tile of small props (under
 // maxH tall, template not matching keep) once its nearest instance would be
 // under ~px CSS pixels tall on a phone-sized view, so nothing visibly pops.
-function _instanceStaticClones(scene, tile = BATCH_TILE, lodDist = LOD1_DIST, smallCull = null) {
+// wide: the materials (a pattern on their names) of small things standing all over a map, batched into tiles four times as wide.
+const _wide = (c, re) => { let hit = false; c.traverse((o) => { if (o.isMesh && re.test(o.material.name)) hit = true; }); return hit; };
+function _instanceStaticClones(scene, tile = BATCH_TILE, lodDist = LOD1_DIST, smallCull = null, wide = null) {
   scene.updateMatrixWorld(true);
   const clones = [];
   scene.traverse((o) => { if (o.userData.instance) clones.push(o); });
@@ -466,7 +469,7 @@ function _instanceStaticClones(scene, tile = BATCH_TILE, lodDist = LOD1_DIST, sm
   for (const c of clones) {
     // userData.instanceTile: a coarser tile for one kind (lot cars: many
     // small copies spread thin, where 120u tiles cost a draw each)
-    const t = c.userData.instanceTile || tile;
+    const t = c.userData.instanceTile || (wide && _wide(c, wide) ? tile * 4 : tile);
     const prop = { parts: [], box: new THREE.Box3() }; // (what of it to tip over: propFall.js)
     c.traverse((m) => {
       if (!m.isMesh) return;
@@ -7814,6 +7817,12 @@ export class Car {
       const bump = gap - (this.len + lead.len) / 2, stop = 0.3 * this.len, near = 1.5 * this.len;
       if (bump < near) v = Math.min(v, lead.speed) * Math.max(0, Math.min(1, (bump - stop) / (near - stop)));
     }
+    // A red light (levels/signals.js): stop at its line, unless already over it, or running from the kaiju
+    const e = this.net.edges[this.edge], light = !this._flees && e.lights && e.lights[this.from === e.a ? e.b : e.a];
+    if (light) {
+      const room = light.line - this.t - this.len / 2, c = lightAt(this.net.signals.time, light.across);
+      if (room > -0.25 && (c === 'red' || (c === 'yellow' && room > this.speed * 0.5))) { const s = Math.max(0, room - 0.12) * 2.2; if (s < v) { v = s; if (this.speed > s) this.speed = s; } }
+    }
     this.speed += (v - this.speed) * Math.min(1, dt * 4);
   }
 
@@ -7888,6 +7897,7 @@ export class Car {
       this._late = (this._late || 0) + dt;
       if (far && (this._beat = (this._beat || 0) + 1) % 4) return;
       dt = this._late; this._late = 0;
+      this._flees = (this.root.position.x - kaijuPos.x) ** 2 + (this.root.position.z - kaijuPos.z) ** 2 < 28 * 28;
       this._updateNet(dt);
       this._afterMove(world, kaijuPos);
       return;
@@ -8311,6 +8321,7 @@ const CITY_KIT = {
   instanceStaticClones: _instanceStaticClones, mergeStaticMeshes: _mergeStaticMeshes,
   makeTree, makePigeonFlock, onCamera: _onCamera, lod1Of: (geom) => _lod1ByGeom.get(geom) || null, cloneProp: _cloneProp, hasProp: (n) => _propTemplates.has(n),
   registerLod1: (geometry, lod) => _lod1ByGeom.set(geometry, lod),
+  lod1Of: (geometry) => _lod1ByGeom.get(geometry),
   propSize: (n) => _propTemplates.get(n)?.size || null,
   propScene: (n) => _propTemplates.get(n)?.scene || null,
   loadTileTex: _loadTileTex, loadDataTex: _loadDataTex,
