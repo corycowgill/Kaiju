@@ -118,6 +118,48 @@ function bars(list) {
   }));
 }
 
+// ---- what is trodden down ----
+/** Many small fixed things (seats, clipped hedges, low walls, flowers) in one mesh, that still go down one by one: a foot or a
+ *  blast presses the ones it reaches flat, where they stand. Any geometry, any number of vertices each. */
+class Trodden {
+  constructor() { this.by = new Map(); }
+  add(mat, geometry, x, z, r = 0.1) { let l = this.by.get(mat); if (!l) this.by.set(mat, l = []); l.push({ g: geometry, x, z, r }); }
+  build(scene, world) {
+    const CELL = 6, key = (x, z) => Math.floor(x / CELL) * 8192 + Math.floor(z / CELL), cells = new Map(), M4 = new THREE.Matrix4();
+    let far = 0;
+    for (const [mat, list] of this.by) {
+      list.sort((a, b) => key(a.x, a.z) - key(b.x, b.z)); // (neighbours together: a footstep is a short run of the buffer)
+      const counts = list.map((q) => q.g.attributes.position.count), mesh = new THREE.Mesh(merged(list.map((q) => q.g)), mat);
+      mesh.receiveShadow = true; mesh.matrixAutoUpdate = false; mesh.name = 'park trodden'; mesh.applyMatrix4(M4); scene.add(mesh);
+      let at = 0;
+      list.forEach((q, i) => {
+        const k = key(q.x, q.z), piece = { x: q.x, z: q.z, r: q.r, at, n: counts[i], pos: mesh.geometry.attributes.position };
+        at += counts[i]; far = Math.max(far, q.r);
+        let c = cells.get(k); if (!c) cells.set(k, c = []); c.push(piece);
+      });
+    }
+    this.by.clear();
+    const state = { left: [...cells.values()].reduce((n, c) => n + c.length, 0) };
+    world?.fellHooks?.push((x, z, rad) => {
+      const R = rad + far, runs = new Map();
+      for (let cx = Math.floor((x - R) / CELL); cx <= Math.floor((x + R) / CELL); cx++) for (let cz = Math.floor((z - R) / CELL); cz <= Math.floor((z + R) / CELL); cz++) {
+        const c = cells.get(cx * 8192 + cz);
+        if (!c) continue;
+        for (let i = c.length - 1; i >= 0; i--) {
+          const p = c[i];
+          if (Math.hypot(p.x - x, p.z - z) > rad + p.r) continue;
+          c[i] = c[c.length - 1]; c.pop(); state.left--;
+          const A = p.pos.array, jx = (hash(p.x, p.z) - 0.5) * 0.12, jz = (hash(p.z, p.x) - 0.5) * 0.12;
+          for (let v = p.at * 3; v < (p.at + p.n) * 3; v += 3) { A[v] += jx; A[v + 1] = 0.068 + Math.max(0, A[v + 1] - 0.05) * 0.12; A[v + 2] += jz; }
+          const u = runs.get(p.pos); if (u) { u[0] = Math.min(u[0], p.at); u[1] = Math.max(u[1], p.at + p.n); } else runs.set(p.pos, [p.at, p.at + p.n]);
+        }
+      }
+      for (const [pos, [a, b]] of runs) { pos.addUpdateRange(a * 3, (b - a) * 3); pos.needsUpdate = true; }
+    });
+    return state;
+  }
+}
+
 // ---- Cloud Gate ----
 /** The Bean: 20 m long, 13 wide, 10 tall, standing on its two ends with a 3.7 m arch between them. Long axis X. */
 function beanGeometry(nu, nv) {
@@ -267,7 +309,8 @@ export function buildGrantPark(c) {
     scene.add(g);
   };
   const protoOf = (a) => a.build(false).children.map((q) => { q.geometry.userData.noTwin = true; return [q.geometry, q.material]; });
-  const still = (a) => { for (const q of a.build(false).children.slice()) addBatch(q.geometry, q.material); };
+
+  const trod = new Trodden();
 
   // ---- ground ----
   flat(J.park, 0.031, M.grass);
@@ -298,14 +341,15 @@ export function buildGrantPark(c) {
     }
   }
   // hedges, and the low walls of the terraces
-  for (const [h, rings] of J.hedges) if (!inRing(...rings[0][0])) addBatch(slab(rings, 0.02, h, polygonGeom), P.hedge);
+  for (const [h, rings] of J.hedges) if (!inRing(...rings[0][0])) { const b = boundsOf(rings[0]); trod.add(P.hedge, slab(rings, 0.02, h, polygonGeom), (b[0] + b[2]) / 2, (b[1] + b[3]) / 2, Math.hypot(b[2] - b[0], b[3] - b[1]) * 0.3); }
   {
-    const list = [];
     for (const w of J.walls) for (let i = 0; i + 1 < w.length; i++) {
-      const [ax, az] = w[i], [bx, bz] = w[i + 1];
-      if (Math.hypot(bx - ax, bz - az) > 0.1 && !inRing(ax, az)) list.push([V(ax, 0.07, az), V(bx, 0.07, bz), 0.05]);
+      const [ax, az] = w[i], [bx, bz] = w[i + 1], l = Math.hypot(bx - ax, bz - az), n = Math.ceil(l / 1.5);
+      if (l > 0.1 && !inRing(ax, az)) for (let k = 0; k < n; k++) {
+        const at = (t) => V(ax + (bx - ax) * t, 0.07, az + (bz - az) * t), a = at(k / n), b = at((k + 1) / n);
+        trod.add(M.concrete, bars([[a, b, 0.05]]), (a.x + b.x) / 2, (a.z + b.z) / 2, l / n / 2);
+      }
     }
-    if (list.length) addBatch(bars(list), M.wall);
   }
 
   // ---- planting ----
@@ -322,7 +366,7 @@ export function buildGrantPark(c) {
       put(leaf ? (q < 0.7 ? P.leafA : P.leafB) : bloom, x, z, (leaf ? 0.12 + q * 0.08 : 0.07 + q * 0.06) * k, 0.12 + q * 0.17);
     });
     scatter(G.meadow, 0.95 * k, (x, z) => { const q = hash(x, z * 3); put(q < 0.35 ? P.straw : q < 0.7 ? P.leafB : P.leafA, x, z, (0.09 + q * 0.09) * k, 0.09 + q * 0.1); });
-    for (const [mat, l] of by) for (let i = 0; i < l.length; i += 4000) addBatch(tufts(l.slice(i, i + 4000), lite ? 4 : 5), mat, false);
+    for (const [mat, l] of by) for (const q of l) trod.add(mat, tufts([q], lite ? 4 : 5), q[0], q[1], q[2]);
   }
   // The trees, each on its own spot. (A phone draws one in seven, a computer below HIGH one in two; bare ones, all twigs, cost several times a tree in leaf: fewer.)
   let trees = 0;
@@ -406,9 +450,11 @@ export function buildGrantPark(c) {
     place('cloud_gate', at.x, at.z, m(12.8), m(20.1), m(10), g, 260, { landmark: 'mirrored_sculpture', ry: Math.PI / 2, tint: 0xc8ced4, material: 'metal' });
     if (high && !lite && scene.environment) mirrorOnce(mesh, V(at.x, 1.4, at.z), mat);
     // the balustrade over the rink; the rink itself, a terrace of tables in summer
-    const rail = new Massing().box(M.limestone, 0.1, 0.03, 16.2, -47.45, 0.16, -148.2);
-    for (let z = -156; z <= -140.4; z += 0.5) rail.box(M.limestone, 0.05, 0.16, 0.05, -47.45, 0, z);
-    still(rail);
+    for (let z = -156; z < -140.4; z += 1) {
+      const g = [new THREE.BoxGeometry(0.1, 0.03, 1).translate(-47.45, 0.175, z + 0.5)];
+      for (const d of [0.25, 0.75]) g.push(new THREE.BoxGeometry(0.05, 0.16, 0.05).translate(-47.45, 0.08, z + d));
+      trod.add(M.concrete, merged(g), -47.45, z + 0.5, 0.5);
+    }
     const rink = T['McCormick Tribune Ice Rink']?.poly;
     if (rink) addBatch(polygonGeom(rink, Y + 0.008), winter && ice ? ice : P.plaza);
     if (rink && !winter) {
@@ -454,7 +500,8 @@ export function buildGrantPark(c) {
     place('pritzker_pavilion', at.x, at.z - 0.6, m(66), m(26), m(36), a.build(), 420, { landmark: 'pritzker_pavilion', tint: 0xaab0b6, material: 'metal' });
 
     // four thousand red seats, in rows bent round the stage
-    const cx = at.x, cz = at.z - 2.5, pos = [], nor = [], uv = [], idx = [];
+    const cx = at.x, cz = at.z - 2.5;
+    let pos = [], nor = [], uv = [], idx = [];
     const quad = (p, n) => { const v = pos.length / 3; for (const q of p) { pos.push(...q); nor.push(...n); uv.push(0, 0); } idx.push(v, v + 1, v + 2, v, v + 2, v + 3); };
     for (let r = 4.4; r < 19; r += lite ? 0.62 : 0.36) {
       const da = 0.34 / r;
@@ -465,9 +512,9 @@ export function buildGrantPark(c) {
         quad([q(A, r + 0.11, 0.12), q(b, r + 0.11, 0.12), q(b, r, 0.12), q(A, r, 0.12)], [0, 1, 0]);
         quad([q(A, r + 0.12, y0), q(A, r + 0.13, 0.25), q(b, r + 0.13, 0.25), q(b, r + 0.12, y0)], [nx, 0, nz]);
         quad([q(b, r + 0.11, y0), q(b, r + 0.12, 0.25), q(A, r + 0.12, 0.25), q(A, r + 0.11, y0)], [-nx, 0, -nz]);
+        trod.add(M.red, geo(pos, nor, uv, idx), x, z, 0.15); pos = []; nor = []; uv = []; idx = [];
       }
     }
-    if (idx.length) addBatch(geo(pos, nor, uv, idx), M.red);
 
     // The trellis over the Great Lawn: arcs from pylon to pylon that carry the loudspeakers, in two bays that come down one after the other
     const west = J.pylons.filter((p) => p[0] < -20).sort((p, q) => q[1] - p[1]), east = J.pylons.filter((p) => p[0] > -20).sort((p, q) => q[1] - p[1]);
@@ -595,11 +642,10 @@ export function buildGrantPark(c) {
     const b = place('buckingham_fountain', at.x, at.z, R[0] * 2, R[0] * 2, top[2], g, 160, { landmark: 'buckingham_fountain', tint: 0xb27a62 });
     if (jets.length) animators.push({ update(dt, time) { if (!b.destroyed) for (const j of jets) { j.q.scale.y = j.base * (1 - j.wob + j.wob * Math.sin(time * 1.6 + j.ph)); j.q.updateMatrix(); } } });
     // the four little pavilions at its corners
-    let hut = null;
     for (const n of ['Fountain Cafe', 'Bobtail Ice Cream & Coffee', 'Buckingham North Comfort Station', 'Buckingham South Comfort Station']) {
       if (lite || !T[n] || clear.fest(T[n].x, T[n].z)) continue;
-      hut ||= protoOf(new Massing().box(M.limestone, 1.9, 0.62, 1.2).box(P.awning, 1.3, 0.34, 1.24, 0, 0.12).add(P.awning, new THREE.ConeGeometry(1.45, 0.5, 4).rotateY(Math.PI / 4), 0, 0.87, 0, 0, 0, 0, 1.12, 1, 0.76));
-      prop(hut, T[n].x, T[n].z);
+      const hut = new Massing().box(M.limestone, 1.9, 0.62, 1.2).box(P.awning, 1.3, 0.34, 1.24, 0, 0.12).add(P.awning, new THREE.ConeGeometry(1.45, 0.5, 4).rotateY(Math.PI / 4), 0, 0.87, 0, 0, 0, 0, 1.12, 1, 0.76);
+      place('fountain_pavilion', T[n].x, T[n].z, 2, 1.3, 1.1, hut.build(), 25, { soft: true });
     }
   }
 
@@ -653,16 +699,16 @@ export function buildGrantPark(c) {
   {
     const at = T['Grant Skate Park'];
     if (at?.poly) {
-      const a = new Massing(), b = boundsOf(at.poly);
+      const b = boundsOf(at.poly);
       for (let i = 0; i < 16; i++) {
-        const x = b[0] + 1 + hash(i, 2) * (b[2] - b[0] - 2), z = b[1] + 1.5 + hash(3, i) * (b[3] - b[1] - 3);
+        const x = b[0] + 1 + hash(i, 2) * (b[2] - b[0] - 2), z = b[1] + 1.5 + hash(3, i) * (b[3] - b[1] - 3), h = 0.08 + 0.05 * (i % 4);
         if (!pointInPoly(x, z, at.poly) || clear.fest(x, z)) continue;
-        if (i % 3) a.box(M.concrete, 0.9, 0.08 + 0.05 * (i % 4), 0.3, x, 0, z, hash(i, 7) * 3);
-        else a.add(M.concrete, new THREE.CylinderGeometry(0.02, 0.6, 0.24, 4), x, 0.12, z, hash(i, 4) * 3);
+        const g = i % 3 ? new THREE.BoxGeometry(0.9, h, 0.3).translate(0, h / 2, 0) : new THREE.CylinderGeometry(0.02, 0.6, 0.24, 4).translate(0, 0.12, 0);
+        trod.add(M.concrete, g.rotateY(hash(i, 7) * 3).translate(x, 0, z), x, z, 0.45);
       }
-      if (a.parts.size) still(a);
     }
   }
 
-  if (world) world.grantPark = { trees, diamonds, courts: J.courts.length, hedges: J.hedges.length, fest: !!fest };
+  const trodden = trod.build(scene, world);
+  if (world) world.grantPark = { trees, diamonds, courts: J.courts.length, hedges: J.hedges.length, fest: !!fest, trodden };
 }

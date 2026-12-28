@@ -203,8 +203,12 @@ for e in osm:
         sh = a if a is not None and not a.is_empty else l.buffer(0.14, cap_style=2, join_style=2)
         sh = clean(sh.difference(unary_union([strip])).intersection(park.buffer(0.3)))
         h = height(t, 1.1)
-        for p in polys(sh.simplify(0.04)):
-            if p.area > 0.05: hedges.append([round(min(h, 5) * S, 2), [[[round(x, 2), round(z, 2)] for x, z in r.coords[:-1]] for r in [p.exterior, *p.interiors]]])
+        sh = sh.simplify(0.04); x0, z0, x1, z1 = sh.bounds if not sh.is_empty else (0, 0, 0, 0)
+        # (in pieces of 2 units: the game treads them down one by one)
+        for i in range(math.floor(x0 / 2), math.floor(x1 / 2) + 1):
+            for j in range(math.floor(z0 / 2), math.floor(z1 / 2) + 1):
+                for p in polys(clean(sh.intersection(box(i * 2, j * 2, i * 2 + 2, j * 2 + 2)))):
+                    if p.area > 0.03: hedges.append([round(min(h, 5) * S, 2), [[[round(x, 2), round(z, 2)] for x, z in r.coords[:-1]] for r in [p.exterior, *p.interiors]]])
     elif b != 'fence':
         for q in polylines(l.simplify(0.05).intersection(park.buffer(-0.15))):
             if q.length > 1: walls.append([[round(v, 2) for v in p] for p in q.coords])
