@@ -369,5 +369,7 @@ Keep attacking without holding the button: tap SMASH once to start, again to sto
 Hit pause|Pausa de impacto|Pause d’impact|ヒットストップ|打击停顿
 A split-second freeze as a heavy blow lands. Turn it off for unbroken motion.|Una breve congelación cuando conecta un golpe fuerte. Desactívala para un movimiento continuo.|Un bref arrêt sur image quand un coup lourd porte. Désactivez-le pour un mouvement continu.|強い一撃が当たった瞬間、一瞬だけ画面が止まります。オフにすると動きが途切れません。|重击命中时画面会短暂定格。关闭后动作不再停顿。
 Menus and on-screen text. Audio remains in English.|Menús y texto en pantalla. El audio permanece en inglés.|Menus et textes à l’écran. L’audio reste en anglais.|メニューと画面上の文字。音声は英語のままです。|菜单和屏幕文字。语音仍为英语。
+DESTRUCTION TEST RANGE|CAMPO DE PRUEBAS DE DESTRUCCIÓN|TERRAIN D’ESSAI DE DESTRUCTION|破壊テスト|破坏测试场
+Twenty towers far apart and no army: a place to try the destruction. Opening it reloads the game; open it again here to leave.|Veinte torres separadas y ningún ejército: un lugar para probar la destrucción. Al abrirlo se recarga el juego; ábrelo aquí otra vez para salir.|Vingt tours espacées et aucune armée : un endroit pour essayer la destruction. L’ouvrir recharge le jeu ; ouvrez-le ici à nouveau pour en sortir.|軍隊のいない場所に20のビル。破壊を試せます。開くとゲームを再読み込みします。もう一度ここで開くと戻ります。|二十座高楼，没有军队：用来测试破坏。打开会重新加载游戏；在此再次打开即可离开。
 `;
 export default rows;

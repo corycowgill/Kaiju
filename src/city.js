@@ -11,6 +11,8 @@ import { isMobile, Q_LOW, Q_HIGH } from './quality.js';
 import { CAR_UPM, PERSON_H } from './scale.js';
 import { dressBuildings } from './roofKit.js';
 import { buildChicago, loadChicagoLayout, chicagoBuildingGLBs, chicagoPropGLBs, chicagoVehicleGLBs, chicagoLod1GLBs } from './levels/chicago.js';
+import { buildRange, rangeBuildingGLBs } from './levels/range.js';
+import { LEVEL_KIT as _RANGE_KIT } from './levels/chicago.js';
 import { tipLeaves } from './levels/bridges.js';
 import { buildDc, loadDcLayout, dcBuildingGLBs, dcPropGLBs, dcVehicleGLBs, dcLod1GLBs } from './levels/dc.js';
 import { DC_DEBRIS_GLBS } from './levels/dcManifest.js';
@@ -34,8 +36,9 @@ import { roomSpaceSteps, ROOM_LODS, planRooms, fillRooms, trimRooms, roomsTick, 
 import { addGroundDust, addGroundCracks, addGroundStain, stageGroundMarks, setGroundWater } from './groundMarks.js';
 import { trimClips, hideBones } from './enemies.js';
 import { createStructure, strike, settle, fail, allocId, stressOf, crushCells, crushOf, freeChunk, splitChunk, groupsOf, shardsOf, boxesOf, bodyBoxesOf, massOf, integrity, standingLevels, shownId, columnStands, crushEnergy, insideOf } from './structure.js';
-import { createChunkWorld, loadChunkPhysics, chunkPhysicsReady, GRAVITY } from './chunkPhysics.js';
-import { placeHero, resetHero, stageHero, configureHero } from './heroDebris.js';
+import { createChunkWorld, loadChunkPhysics, chunkPhysicsReady, GRAVITY, fallScale } from './chunkPhysics.js';
+import { createSteel, stepSteel, wakeSteel, weaken, stripSteel, strikeSteel, burnSteel, dropNodes, floorHold, strainOf, steelState, steelGoing, steelBreak, poseOf, bendOf, STEEL_TUNE } from './steelFrame.js';
+import { crushHero, placeHero, resetHero, stageHero, configureHero } from './heroDebris.js';
 import { blowsFor, PLAIN_BLOW } from './buildingBash.js';
 import { woundAt, ruinDown, tickRuinFx, resetRuinFx } from './ruinFx.js';
 
@@ -1374,6 +1377,7 @@ export class Building {
     try {
       const st = world && amount > 0 ? _structFor(world, this, !razed, !razed && !!hitPoint && _stLater.length <= 160) : null;
       if (st) {
+        if (hitPoint && !razed && amount >= this.maxHp * 0.03) _steelFor(world, st);
         _seeded(this._rng || (this._rng = _rngFor(this)), () => { _stSolve(world, st, _stStrike(world, st, amount, hitPoint, blow), false, hitPoint ? amount / this.maxHp : 0); });
         const had = this.hp;
         _stHealth(st);
@@ -1381,6 +1385,7 @@ export class Building {
       }
       if (!st && !razed && hitPoint && world && _stDefer(world, this, amount, hitPoint, blow, _stCut === this)) return amount;
       if (this.hp <= 0) {
+        if (!razed && _steelHolds(world, this)) return amount;
         this.collapse(world);
         return this.maxHp; // score
       }
@@ -1495,7 +1500,8 @@ export class Building {
       const rw = festival ? rand(.3, 1.1) : this.w * rand(0.3, 0.7);
       const rd = festival ? rand(.2, .7) : this.d * rand(0.3, 0.7);
       const rh = festival ? rand(.06, .18) : rand(1.2, 2.6);
-      _placeBoxRubble(world.scene, _tintOf(this) != null ? new THREE.Color(_tintOf(this)) : _boxDebrisTint || this.body.material.color, rw, rh, rd,
+      const own = _tintOf(this) != null ? new THREE.Color(_tintOf(this)) : _boxDebrisTint || this.body.material.color;
+      _placeBoxRubble(world.scene, festival ? _stallCol(own) : own, rw, rh, rd,
         this.group.position.x + rand(-this.w / 4, this.w / 4),
         festival ? rh / 2 : rubSize * 0.15,
         this.group.position.z + rand(-this.d / 4, this.d / 4),
@@ -1569,6 +1575,9 @@ function _tintOf(b) {
   if (b._tint === undefined || b._tintFor !== b.glbUrl) { b._tintFor = b.glbUrl; b._tint = b.debrisTint ?? null; }
   return b._tint;
 }
+/** What a stall is in pieces: canvas, boards and poles, with some of its colour left in one of three. (It was all of it slabs of
+ *  the stall's own paint: bright purple blocks on the grass.) */
+const _STALL = [0xa89f8c, 0x7d6a50, 0x4d5054, 0x8f8878]; const _stallCol = (c) => { const g = new THREE.Color(_STALL[Math.floor(Math.random() * _STALL.length)]); return Math.random() < 0.33 ? g.lerp(c, 0.2) : g; };
 function _queueCollapseFx(world, b, squash = false) {
   const t = typeof world.time === 'number' ? world.time : 0;
   const kp = world.kaijuPos; // chunks fly away from the kaiju
@@ -1725,7 +1734,7 @@ function _throwChunks(world, j, n, y0, y1, up, ax, az, out = 1, sizes = null) {
     if (useGLBDebris) m = _cloneDebris(targetSize, _pickDebrisTemplate(j.tint, true));
     if (!m) {
       // Fallback to a procedural box if GLBs not loaded (pooled, see _boxDebris)
-      m = festival ? _boxDebris(j.color, vrand(.25, 1.1), vrand(.04, .16), vrand(.2, .8))
+      m = festival ? _boxDebris(_stallCol(j.color), vrand(.12, .4) * (Math.random() < 0.4 ? 0.4 : 1), vrand(.03, .09), vrand(.4, 1.3))
         : sizes ? _boxDebris(j.color, targetSize, targetSize * vrand(0.3, 0.7), targetSize * vrand(0.5, 1))
         : _boxDebris(j.color, j.w * vrand(0.18, 0.55), j.h * vrand(0.08, 0.32), j.d * vrand(0.18, 0.55));
     }
@@ -3484,6 +3493,7 @@ function _stCatchUp(world) {
       did = 1;
       _stLater.splice(k--, 1);
       const deal = () => {
+        if (st && q.amount >= b.maxHp * 0.03) _steelFor(world, st);
         if (st) _seeded(b._rng || (b._rng = _rngFor(b)), () => { const hit = _stStrike(world, st, q.amount, q.hit, q.blow); if (!q.kill || q.whole) _stSolve(world, st, hit, false, q.amount / b.maxHp); });
         const had = b.hp;
         if (st && !q.kill) _stHealth(st);
@@ -3491,7 +3501,7 @@ function _stCatchUp(world) {
         // (not known whose blow it was: it does not fall to this one)
         else if (!q.by) b.hp = Math.max(b.hp, b.maxHp * 0.02);
         if (st && q.whole && !q.kill) _stFelt(world, b, st, had, q.amount);
-        if (b.hp <= 0) b.collapse(world);
+        if (b.hp <= 0 && !_steelHolds(world, b)) b.collapse(world);
       };
       if (q.by) q.by(deal); else deal();
       if (q.from && b.destroyed && b.h >= _SQUASH_H) world.onStructStyle?.('domino', q.from, b);
@@ -3786,7 +3796,7 @@ function _structMake(world, b, own, P) {
   const st = { b, S, tris: all, slots, near, tex, x: cx, z: cz, c, s, rot: Math.atan2(s, c), W, D, H, nx, ny, nz, sx, sy, sz, fill,
     F, K, K3: K * K * K, deco, chip: new Uint8Array(N), stand: new Uint8Array(N), mat: _ST_MAT[S.type] || _ST_MAT.frame, buckets: P.buckets, sort: P.sort,
     meshes: [], chunks: new Map(), cores: new Map(), sid: new Uint8Array(F.N), brk: new Uint8Array(F.N), rev: -1, down: false, fell: false, landedBig: false,
-    fade: -1, t0: world.time, downT: -1, seq: _stSeq++, statics: false, boxes: [], blowX: 0, blowZ: 0, rams: 0, dustT: -1, inner: null, foot: null, rub: 0, scorch: -1, slab: null, undermined: 0, pancake: 0, styled: 0, hero: 0, heroTank: false, heroStairs: 0, rooms, space, hollow, own: !!own, sagK: 0, sagM: null, stress: null, creakT: -1, low: H < _ST_KICK_H, size: Math.min(1, (H + Math.max(b.w, b.d)) / 110),
+    fade: -1, t0: world.time, downT: -1, seq: _stSeq++, statics: false, boxes: [], blowX: 0, blowZ: 0, rams: 0, dustT: -1, inner: null, foot: null, rub: 0, scorch: -1, slab: null, undermined: 0, pancake: 0, styled: 0, hero: 0, heroTank: false, heroStairs: 0, rooms, space, hollow, own: !!own, sagK: 0, sagM: null, stress: null, creakT: -1, gs: isMobile ? 1 : fallScale(H), work: null, burstT: -1, steel: null, bend: null, bendOff: false, bars: null, hitAt: null, doomT: -1, by: null, low: H < _ST_KICK_H, size: Math.min(1, (H + Math.max(b.w, b.d)) / 110),
     color: tint != null ? new THREE.Color(tint) : _boxDebrisTint || b.body.material.color, tint, world, far: null, touch: null, drop: null };
   st.touch = (px, pz, radius, top) => _stTouch(st, px, pz, radius, top);
   st.drop = () => _stDrop(st, true);
@@ -4302,7 +4312,7 @@ function _stChip(st, l, r) {
   const x0 = Math.max(0, Math.floor((l[0] - R) / st.sx)), x1 = Math.min(st.nx - 1, Math.floor((l[0] + R) / st.sx));
   const y0 = Math.max(0, Math.floor((l[1] - R) / st.sy)), y1 = Math.min(st.ny - 1, Math.floor((l[1] + R) / st.sy));
   const z0 = Math.max(0, Math.floor((l[2] - R) / st.sz)), z1 = Math.min(st.nz - 1, Math.floor((l[2] + R) / st.sz));
-  let any = false;
+  let any = false; const off = st.chipped = [];
   for (let iy = y0; iy <= y1; iy++) for (let iz = z0; iz <= z1; iz++) for (let ix = x0; ix <= x1; ix++) {
     const c2 = ix + st.nx * (iz + st.nz * iy);
     if (!S.solid[c2] || S.id[c2] !== 1 || !(S.hp[c2] < S.hp0[c2])) continue;
@@ -4312,7 +4322,7 @@ function _stChip(st, l, r) {
     _stFineOf(st, c2, list);
     const d2 = (f) => ((f % F.nx + 0.5) * F.sx - l[0]) ** 2 + ((((f / F.nx) | 0) % F.nz + 0.5) * F.sz - l[2]) ** 2 + ((((f / (F.nx * F.nz)) | 0) + 0.5) * F.sy - l[1]) ** 2;
     list.sort((p, q) => d2(p) - d2(q) || p - q);
-    for (let k = 0; k < want - st.chip[c2] && k < list.length - 1; k++) { F.id[list[k]] = 0; any = true; }
+    for (let k = 0; k < want - st.chip[c2] && k < list.length - 1; k++) { F.id[list[k]] = 0; off.push(list[k]); any = true; }
     st.chip[c2] = want;
   }
   if (any) F.rev++;
@@ -4416,6 +4426,7 @@ function _stRefresh(world, st) {
       }
     }
   }
+  if (st.bendOff) _steelStraight(st);
   st.gone = !up; // (by the mask, which lags the solver: until it is made anew the walls still show the pieces that have just come off)
   if (chg.length) {
     // (each list once: a mark a cell, the number of this pass)
@@ -4558,10 +4569,611 @@ function _stStrike(world, st, amount, hit, blow) {
     // (which way the blow went: into the building from where it landed)
     const ox = st.x - hit.x, oz = st.z - hit.z, ol = Math.hypot(ox, oz);
     if (ol > 0.5) { st.blowX = ox / ol; st.blowZ = oz / ol; }
+    if (st.steel) {
+      // (into the hole it has already made: the next blow lands on what stands at the back of it, not on air)
+      const S = st.S, solid = (x, y, z) => { const i = Math.min(st.nx - 1, (x / st.sx) | 0) + st.nx * (Math.min(st.nz - 1, (z / st.sz) | 0) + st.nz * Math.min(st.ny - 1, (y / st.sy) | 0)); return S.solid[i] && S.id[i] === 1; };
+      const ix = st.c * st.blowX - st.s * st.blowZ, iz = st.s * st.blowX + st.c * st.blowZ;
+      for (let k = 0, most = 0.5 * (Math.abs(ix) * st.W + Math.abs(iz) * st.D); k < most && !solid(l[0], l[1], l[2]); k++) { const x = l[0] + ix, z = l[2] + iz; if (x < 0 || z < 0 || x > st.W || z > st.D) break; l[0] = x; l[2] = z; }
+      // (the way the fist went, where it was the kaiju's: from it through the wall. So a tower can be shoved)
+      let dx = st.blowX, dz = st.blowZ; const kp = world.kaijuPos, push = blow && blow.shove;
+      if (push) { dx = push.x; dz = push.z; }
+      else if (kp && Number.isFinite(kp.x) && Number.isFinite(kp.z)) { const kx = hit.x - kp.x, kz = hit.z - kp.z, kl = Math.hypot(kx, kz); if (kl > 0.5 && kl < 28) { dx = dx * 0.4 + kx / kl; dz = dz * 0.4 + kz / kl; const l2 = Math.hypot(dx, dz) || 1; dx /= l2; dz /= l2; } }
+      st.hitAt = { x: l[0] - st.W / 2, y: l[1], z: l[2] - st.D / 2, r, dx: st.c * dx - st.s * dz, dz: st.s * dx + st.c * dz, power: amount / Math.max(1, st.b.maxHp) * blowsFor(st.H, st.b.w * st.b.d), shove: !!push };
+      st.by = world.asNow ? world.asNow() : null;
+    }
   } else { l = _stL; l[0] = st.W / 2; l[1] = st.H * 0.6; l[2] = st.D / 2; r = Math.max(st.W, st.D, st.H); }
   const crushed = strike(st.S, l[0], l[1], l[2], r, amount).crushed;
   if (hit) _stChip(st, l, r);
   return crushed;
+}
+// (what is new in how a building goes is for a computer, and not online, where every client works out its own falls)
+const _stNew = (world) => !isMobile && !!world && world.noCrownSnap !== true;
+/** Cells of st have given way under the load: dust blown out at each level that went, on the faces it went at, grit, a
+ *  jolt; and some of what was crushed comes out as rubble, where there is room for it. */
+function _stGave(world, st, crushed) {
+  const S = st.S, F = st.F, L = S.nx * S.nz, now = world.time, staged = !!st.work, room = staged && _stChunks < _stCap() * 0.6 && _stMeshes + _stOwes < _ST_MESHES * 0.7;
+  if (room) {
+    const fine = [];
+    for (const c2 of crushed) if (Math.random() < 0.4) { _stFineOf(st, c2, fine); const d = st.deco.get(c2); if (d) for (const e of d) _stFineOf(st, e, fine); }
+    const groups = fine.length > 4 ? shardsOf(F, fine, Math.min(8, Math.ceil(fine.length / 14)), Math.random).sort((p, q) => q.length - p.length || p[0] - q[0]) : [];
+    for (const g of groups.slice(0, 3)) {
+      if (g.length < 4) break;
+      const id = allocId(F); if (!id) break;
+      for (const f of g) F.id[f] = id;
+      F.chunks.set(id, g); F.rev++;
+      const p = _stFineAt(st, g[0], _stP), ox = p.x - st.x, oz = p.z - st.z, ol = Math.hypot(ox, oz) || 1, sp = vrand(3, 7);
+      _stSpawn(world, st, id, g, null, [ox / ol * sp, vrand(-1, 3), oz / ol * sp], true, 0.7);
+    }
+  }
+  if (st.gaveQ) { for (const i of crushed) st.gaveQ.push(i); crushed = st.gaveQ; }
+  if (staged && now - st.burstT < 0.07 && now >= st.burstT) { st.gaveQ = crushed.length < 4000 ? crushed : null; return; }
+  st.burstT = now; st.gaveQ = null;
+  // (the levels that lost most of all, three at most: two or three puffs each)
+  const by = new Map();
+  for (const i of crushed) { const y = (i / L) | 0; if (!by.has(y)) by.set(y, []); by.get(y).push(i); }
+  { const low = Math.min(...by.keys()); if (staged && low > 0 && st.H > 12) _stJets(world, st, (low - vrand(0.2, 1.6)) * st.sy, 3); }
+  const levels = [...by.values()].sort((p, q) => q.length - p.length).slice(0, staged ? 3 : 1), at = _stV, wide = Math.max(st.W, st.D);
+  for (const l of levels) {
+    for (let k = 0; k < (staged ? 2 : 1); k++) {
+      at.set(0, 0, 0);
+      if (staged) { _stCellAt(st, l[Math.floor(Math.random() * l.length)], at); at.x += (at.x - st.x) * 0.25; at.z += (at.z - st.z) * 0.25; }
+      else { for (const i of l) at.add(_stCellAt(st, i, _stP)); at.multiplyScalar(1 / l.length); }
+      world.spawnDustBurst?.(at.clone(), staged ? wide * 0.26 + 1.6 : wide * 0.45 + 2, Math.min(staged ? 4 : 8, 2 + Math.round(l.length / 4)));
+    }
+    _gritAt(world, at.x, at.y, at.z, Math.min(staged ? 26 : 60, 8 + l.length * 2), wide * 0.4, 6, [0.12, 0.45], st.color, 2);
+  }
+  world.spawnSmoke?.(at.clone(), 1.4 + st.size * 1.4);
+  _stSpill(world, st, at, staged ? 14 : 26, null);
+  world.tremble?.((staged ? 0.1 : 0.15) + st.size * 0.3, 0.2);
+}
+/** What had begun to give way goes on: slowly at first, then faster than it can be followed. */
+function _stWork(world, st, now, dt) {
+  const w = st.work, age = now - w.t, b = st.b;
+  if (age < 0) w.t = now;
+  w.acc += dt * (12 + 110 * Math.max(0, age) ** 2);
+  const n = Math.floor(w.acc);
+  if (!n || _stSpent(world) > _ST_BUSY_MS && age < 3) { w.acc = Math.min(w.acc, 20); return; }
+  w.acc -= n; st.rounds = Math.min(n, 40);
+  try { _seeded(b._rng || (b._rng = _rngFor(b)), () => _stSolve(world, st, [], false)); } finally { st.rounds = 0; }
+  if (b.destroyed) return;
+  const had = b.hp;
+  _stHealth(st);
+  if (b.hp <= 0) { if (had > b.maxHp * 0.25) st.undermined = had / b.maxHp; _stFell(world, b, w.by); }
+}
+/** b comes down now, in the middle of a frame's work, to the credit of by (world.asNow). */
+function _stFell(world, b, by) {
+  const go = () => { _crushNow = true; try { b.hp = 0; b.collapse(world); } finally { _crushNow = false; } };
+  if (by) by(go); else go();
+}
+// ---- The steel of a tower (steelFrame.js): it has a frame while it is being fought, a few at a time. While it has, its
+// structure only loses its concrete (cells struck, or crushed by what lands on them); what holds is the frame, and the
+// walls are drawn through its bend (carve.js uCarveBend). When it goes, its lengths are handed to the rigid bodies as
+// they lean, and the rest fails as any building's does.
+const _ST_STEEL_H = 17, _ST_STEELS = 3, _ST_BARS = 640, _ST_GIVE = 2.8;   // (lowest building, how many awake, bars drawn x 2, s until one whose health is spent goes whatever holds it)
+// (towers of reinforced concrete: flats and hotels mostly, and the offices known to be; of the rest, one in three)
+const _CONCRETE = /aqua|340_on_the_park|marina_city|401_n_wabash|trump|two_prudential|wacker_311|st_regis|lake_point|water_tower_place|one_museum|legacy|residen|apartment|condo|hotel/;
+const _isConcrete = (b) => { const id = String(b.landmarkId || ''); return id ? _CONCRETE.test(id) : (Math.abs(Math.round(b.x * 7 + b.z * 13)) % 3) === 0; };
+function _steelFor(world, st) {
+  const b = st.b;
+  if (st.steel || st.down || st.work || st.low || st.own || st.hollow || st.S.failing || st.fade >= 0 || st.S.type !== 'frame' || st.H < _ST_STEEL_H || st.ny < 5 || b.isBridge || !_stNew(world) || !chunkPhysicsReady() || _stLoad > 0.75) return st.steel;
+  let up = 0; for (const o of _structs) if (o.steel && !o.steel.asleep) up++;
+  if (up >= _ST_STEELS) return null;
+  const F = st.steel = createSteel(st.S, GRAVITY * st.gs, _isConcrete(b));
+  F.acc = 0; F.sparkT = -1;
+  stripSteel(F);
+  // (the lean it may have had is the frame's from here on)
+  st.sagK = 0; st.sagM = null; st.joltT = undefined; st.bendOff = false;
+  for (const im of st.meshes) { im.matrix.identity(); im.matrixWorld.identity(); }
+  const tex = st.bend = new THREE.DataTexture(new Float32Array((F.fx + 1) * (F.fz + 1) * (F.fy + 1) * 4), (F.fx + 1) * (F.fz + 1), F.fy + 1, THREE.RGBAFormat, THREE.FloatType);
+  tex.magFilter = tex.minFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.flipY = false; tex.needsUpdate = true;
+  for (const m of st.mats.values()) { m.U.uCarveBend.value = tex; m.U.uCarveBN.value.set(F.fx, F.fy, F.fz, 1); }
+  return F;
+}
+/** The structure has been struck: its frame takes it. (What _stSolve is told: nothing gave way, nothing came loose.) */
+function _steelTake(st) {
+  const F = st.steel, h = st.hitAt, was = F.bare.slice();
+  stripSteel(F); st.hitAt = null;
+  if (h) strikeSteel(F, h.x, h.y, h.z, h.r, h.dx, h.dz, h.power, was, h.shove);
+  return { crushed: [], chunks: [], more: false };
+}
+/** b's health is spent, but it has a frame: that gives up now, and it goes when it can stand no longer. false: it has none. */
+function _steelHolds(world, b) {
+  const st = b._st;
+  if (!st || !st.steel || b.destroyed) return false;
+  if (st.doomT < 0) { st.doomT = world.time; b._felled = true; st.by = world.asNow ? world.asNow() : null; }
+  b.hp = Math.max(1, b.maxHp * 0.01);
+  wakeSteel(st.steel);
+  return true;
+}
+function _steelAt(st, i, out) { const F = st.steel, x = F.x[i * 3], z = F.x[i * 3 + 2]; return out.set(st.x + x * st.c + z * st.s, F.x[i * 3 + 1], st.z - x * st.s + z * st.c); }
+function _steelTick(world, st, now, dt) {
+  const F = st.steel, b = st.b;
+  // (it leans the more the less it has left; spent, it goes)
+  if (st.doomT >= 0 && now < st.doomT) st.doomT = now;
+  const hp = b.hp / Math.max(1, b.maxHp), left = st.doomT >= 0 ? STEEL_TUNE.doomed : hp > 0.75 ? 1 : 0.42 + 0.58 * hp / 0.75;
+  if (F.hold > left) weaken(F, Math.max(left, F.hold - dt * 1.6));
+  if (b._burn && !F.burn) burnSteel(F, st.H * 0.6, 13);
+  F.acc += dt;
+  let n = 0, moved = false;
+  while (F.acc >= 1 / 60 - 1e-6 && n < 2) { F.acc -= 1 / 60; n++; if (stepSteel(F)) moved = true; }
+  if (F.acc > 1 / 30) F.acc = 0;
+  if (!moved) return;
+  if (F.events2.length && _steelFloors(world, st) && (st.steel !== F || b.destroyed)) return;
+  // (what is heard and seen of it: a groan as bars bend, sparks where one tears, dust and grit shaken off)
+  if (F.events.length) {
+    const e = F.events.find((q) => q.type === 'tear') || F.events[0], at = _steelAt(st, e.a < F.n ? e.a : e.b, new THREE.Vector3());
+    F.events.length = 0;
+    if (now >= F.sparkT || now < F.sparkT - 5) {
+      F.sparkT = now + vrand(0.12, 0.3);
+      if (e.type === 'tear') world.spawnSparks?.(at.clone(), 7);
+      _gritAt(world, at.x, at.y, at.z, 9, st.sx * 0.8, 3, [0.08, 0.3], st.color, 1);
+      if (Math.random() < 0.5) world.spawnSmoke?.(at.clone(), 0.8 + st.size * 0.6);
+    }
+    if (now >= st.creakT || now < st.creakT - 5) { st.creakT = now + vrand(1.1, 2.0); world.onBuildingCritical?.(b, st.size); }
+  }
+  if (F.loose) {
+    const list = F.loose, cells = [];
+    for (const i of list) for (const c of F.cells[i]) if (st.S.id[c] === 1) cells.push(c);
+    const P = _steelPose(st, list), piece = cells.length ? _stLoose(st, cells, 0) : null;
+    dropNodes(F, list);
+    if (piece) for (const g of splitChunk(st.F, piece.id, groupsOf(st.F, piece.cells, piece.cells.length))) _stSpawn(world, st, g.id, g.cells, P, P.v, false, 0.4);
+  }
+  const s = steelState(F);
+  if (steelGoing(F, s) || (st.doomT >= 0 && now - st.doomT > _ST_GIVE)) {
+    if (st.doomT < 0 && b.hp > b.maxHp * 0.25) st.undermined = b.hp / b.maxHp;
+    _stFell(world, b, st.by);
+    return;
+  }
+  _steelPeels(world, st, now);
+  bendOf(F, st.bend.image.data); st.bend.needsUpdate = true;
+  _steelBars(world, st); _steelPlates(world, st);
+}
+/** Where nodes of the frame are, as the start of a piece (_stSpawn from): its transform from where it was built, its turning, its speed. */
+function _steelPose(st, nodes) {
+  const P = poseOf(st.steel, nodes), A = new THREE.Matrix4().makeTranslation(st.x, 0, st.z).multiply(_fM2.makeRotationY(st.rot));
+  const M = A.clone().multiply(_fM2.makeTranslation(...P.to)).multiply(_fM2.makeRotationFromQuaternion(_fQ.set(...P.q))).multiply(_fM2.makeTranslation(-P.from[0], -P.from[1], -P.from[2])).multiply(_fM2.copy(A).invert());
+  const turn = (v) => [v[0] * st.c + v[2] * st.s, v[1], -v[0] * st.s + v[2] * st.c];
+  return { M, gen: -1, landed: false, held: false, gs: st.gs, spin0: turn(P.spin), v: turn(P.v) };
+}
+/** The frame has given way: what is above the break goes as it leans, in a few lengths pinned end to end; the frame is done with. */
+function _steelLet(world, st) {
+  const F = st.steel, S = st.S, L = S.nx * S.nz, bent = steelState(F).top > 0.6, cut = steelBreak(F);
+  st.concrete = F.concrete;
+  if (bent) {
+    const from = Math.ceil(cut * st.ny / F.fy), cells = [];
+    // (concrete: the walls round its lifts are the strongest thing in it. The floors tear off them, and a jagged length of them
+    // may stand a while where the rest went over: as at the Windsor tower in Madrid)
+    const keep = F.concrete ? from + Math.round(st.ny * vrand(0.05, 0.26)) : 0;
+    for (let i = from * L; i < S.N; i++) if (S.solid[i] && S.id[i] === 1 && !(S.str[i] > 1.5 && ((i / L) | 0) < keep - ((i * 0.618) % 1) * 2.5)) cells.push(i);
+    const piece = cells.length ? _stLoose(st, cells, 0) : null;
+    if (piece) {
+      const Q = st.F, L2 = Q.nx * Q.nz, bottom = from * st.K;
+      // (one too slim to have such walls in its grid has them in the middle third of its plan: they stay up as a piece by
+      // themselves, on what is left below, and what was round them there comes off in four sides)
+      const slim = F.concrete && !F.core.some((v) => v) && Math.random() < 0.9, top = slim ? bottom + Math.round(Q.ny * vrand(0.1, 0.24)) : bottom, inner = [], round = [[], [], [], []];
+      if (slim && top < Q.ny - st.K) {
+        const rest = [];
+        for (const f of piece.cells) {
+          const y = (f / L2) | 0, u = ((f % Q.nx) + 0.5) / Q.nx - 0.5, w = (((f / Q.nx) | 0) % Q.nz + 0.5) / Q.nz - 0.5;
+          if (y >= top) { rest.push(f); continue; }
+          if (Math.abs(u) < 0.19 && Math.abs(w) < 0.24) { if (y < top - 3.2 * Math.abs(Math.sin(u * 23 + w * 31))) inner.push(f); else rest.push(f); }
+          else round[Math.abs(u) > Math.abs(w) ? (u > 0 ? 1 : 0) : w > 0 ? 3 : 2].push(f);
+        }
+        if (inner.length > 20 && rest.length > 60) {
+          const gs = splitChunk(Q, piece.id, [rest, inner, ...round.filter((g) => g.length > 3)]), main = gs.shift();
+          const mid = gs.shift(); if (mid) { const r = _stSpawn(world, st, mid.id, mid.cells, null, [0, 0, 0], false, 0.6); if (r) r.lift = true; }
+          for (const g of gs) { const at = _stFineAt(st, g.cells[g.cells.length >> 1], _stP), ox = at.x - st.x, oz = at.z - st.z, ol = Math.hypot(ox, oz) || 1; _stSpawn(world, st, g.id, g.cells, null, [ox / ol * 2.5, 0, oz / ol * 2.5], false, 0.4); }
+          if (main) { piece.id = main.id; piece.cells = main.cells; }
+        }
+      }
+      const y0 = piece.cells.reduce((m, f) => Math.min(m, (f / L2) | 0), Q.ny), span = st.ny - from, parts = span >= 16 ? 4 : span >= 10 ? 3 : span >= 5 ? 2 : 1, per = (Q.ny - y0) / parts, groups = Array.from({ length: parts }, () => []);
+      const lift = Array.from({ length: (Q.nx + 2) * (Q.nz + 2) }, () => vrand(-0.75, 0.75) * st.K);
+      for (const f of piece.cells) { const bay = ((f % Q.nx) >> 1) + Q.nx * ((((f / Q.nx) | 0) % Q.nz) >> 1); groups[Math.min(parts - 1, Math.max(0, Math.floor((((f / L2) | 0) - y0 + lift[bay]) / per)))].push(f); }
+      const recs = splitChunk(Q, piece.id, groups.filter((g) => g.length)).map((g) => {
+        const at = new Set(); for (const f of g.cells) { const k = F.of[_stCoarse(st, f)]; if (k >= 0) at.add(k); }
+        const P = at.size ? _steelPose(st, [...at]) : null;
+        return P ? _stSpawn(world, st, g.id, g.cells, P, P.v, false, 0.3) : _stSpawn(world, st, g.id, g.cells, null, null);
+      });
+      for (let k = 0; k + 1 < recs.length; k++) {
+        const a = recs[k], z = recs[k + 1];
+        if (a && z && a.body && z.body) _chunkWorld.link(a.body, z.body, (a.body.x + z.body.x) / 2, (a.body.y + z.body.y) / 2, (a.body.z + z.body.z) / 2, (st.concrete ? vrand(1, 1.8) : vrand(2.8, 4.2)) / Math.sqrt(st.gs), st.concrete ? 1.5 : 3);
+      }
+    }
+  }
+  _strap(st, 44, world.time);
+  // (it has not bent, struck down at one blow, by a beam or a stomp: its bars stay only while there is wall to hold them, _steelLeft)
+  _steelBars(world, st, bent ? Math.max(cut, 0.001) : Infinity);
+  // (the floors that hung in the hole come down with it)
+  for (let i = 0, k = 0; i < F.n && k < 16; i++) if (F.bare[i] && F.w[i]) for (let e = F.floors - F.fl[i]; e < F.floors && k < 16; e++, k++) { _floorPose(st, i, e, _plP, _plQ); _slabDrop(world, _plP, _plQ, st.W / F.fx * 0.9, 0.2, st.D / F.fz * 0.9, _slabCol(st, i * 3 + e), vrand(-1.5, 1.5), 0, vrand(-1.5, 1.5)); }
+  _platesOff(st);
+  // (the walls are drawn through its bend until the mask knows what has gone: _stRefresh)
+  st.steel = null; st.bendOff = true; st.b._felled = false;
+}
+/** The bend of st is done with: its walls are where they were built. */
+function _steelStraight(st) {
+  st.bendOff = false;
+  if (st.mats) for (const m of st.mats.values()) { m.U.uCarveBend.value = null; m.U.uCarveBN.value.w = 0; }
+  if (st.bend) { st.bend.dispose(); st.bend = null; }
+}
+// The bars that show where the walls have gone. As in a real frame it is the joints that go, not the beams: a girder torn off
+// at one end swings down from the other, or drops; a column buckles between floors and breaks at a splice, its foot left
+// standing. Nothing hangs in the air: what no longer reaches standing wall through bars falls, as a rigid body (_beamDrop).
+const _barSpare = []; let _barGeo = null, _barMat = null;
+const _barA = new THREE.Vector3(), _barB = new THREE.Vector3(), _barC = new THREE.Vector3(), _barD = new THREE.Vector3(), _barS = new THREE.Vector3(), _barQ = new THREE.Quaternion(), _barM = new THREE.Matrix4(), _barUp = new THREE.Vector3(0, 1, 0), _barCol = new THREE.Color();
+/** An I-beam, 1 long (y), 1 across the flanges (x), 1 deep (z), about its middle. */
+function _iBeam() {
+  const s = new THREE.Shape(), f = 0.17, w = 0.09;
+  [[-0.5, -0.5], [0.5, -0.5], [0.5, -0.5 + f], [w, -0.5 + f], [w, 0.5 - f], [0.5, 0.5 - f], [0.5, 0.5], [-0.5, 0.5], [-0.5, 0.5 - f], [-w, 0.5 - f], [-w, -0.5 + f], [-0.5, -0.5 + f]].forEach(([x, y], k) => (k ? s.lineTo(x, y) : s.moveTo(x, y)));
+  const g = new THREE.ExtrudeGeometry(s, { depth: 1, bevelEnabled: false }); g.translate(0, 0, -0.5); g.rotateX(-Math.PI / 2);
+  return g;
+}
+const _postSpare = [];
+/** concrete: columns and beams of that, square and rough, in place of I-beams. */
+function _barTake(concrete = false) {
+  let im = (concrete ? _postSpare : _barSpare).pop();
+  if (!im && concrete) { im = _plateMesh(_ST_BARS); im.userData.post = true; }
+  if (!im) {
+    if (!_barGeo) { _barGeo = _iBeam(); _barMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.78, metalness: 0.2 }); }
+    im = new THREE.InstancedMesh(_barGeo, _barMat, _ST_BARS);
+    im.setColorAt(0, _barCol.set(0xffffff)); im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.instanceColor.setUsage(THREE.DynamicDrawUsage);
+    im.matrixAutoUpdate = false; im.frustumCulled = false; im.castShadow = false; im.receiveShadow = true; im.userData.fallDamage = true;
+  }
+  im.count = 0;
+  return im;
+}
+function _barGive(im) { im.removeFromParent(); im.count = 0; (im.userData.post ? _postSpare : _barSpare).push(im); }
+function _barPut(im, n, p, q, w, col) {
+  _barD.copy(q).sub(p); const l = _barD.length(); if (l < 0.05 || n >= _ST_BARS) return n;
+  _barQ.setFromUnitVectors(_barUp, _barD.multiplyScalar(1 / l));
+  im.setMatrixAt(n, _barM.compose(_barS.copy(p).add(q).multiplyScalar(0.5), _barQ, _barC.set(w * 0.8, l, w)));
+  im.setColorAt(n, col);
+  return n + 1;
+}
+// Loose beams: torn out of a frame, they fall, land and lie there, then sink away
+const _beams = [], _BEAMS = 110; let _beamIm = null;
+function _beamDrop(world, p, q, w, col, vx = 0, vy = 0, vz = 0, spin = 1, post = false) {
+  if (!_chunkWorld || !world.scene) return;
+  _barD.copy(q).sub(p); const l = _barD.length(); if (l < 0.5) return;
+  if (post) { if (w < 0.2) return; _barQ.setFromUnitVectors(_barUp, _barD.multiplyScalar(1 / l)); _slabDrop(world, _barS.copy(p).add(q).multiplyScalar(0.5).clone(), _barQ.clone(), w, l * vrand(0.45, 0.85), w, col, vx, vy, vz, spin); return; }
+  if (_beams.length >= _BEAMS) { const old = _beams.find((e) => e.fade < 0 && e.rest >= 0) || _beams[0]; _beamGone(old); _beams.splice(_beams.indexOf(old), 1); }
+  _barQ.setFromUnitVectors(_barUp, _barD.multiplyScalar(1 / l));
+  const s = () => vrand(-spin, spin), x = (p.x + q.x) / 2, y = Math.max(w, (p.y + q.y) / 2), z = (p.z + q.z) / 2, t = Math.max(0.12, w / 2);
+  const body = _chunkWorld.addBody({ x, y, z, q: [_barQ.x, _barQ.y, _barQ.z, _barQ.w], boxes: [[0, 0, 0, t, l / 2, t]], density: 0.12, vel: [vx, vy, vz], spin: [s(), s() * 0.4, s()], ghost: 0.25, light: true });
+  _beams.push({ body, x, y, z, q: [_barQ.x, _barQ.y, _barQ.z, _barQ.w], l, w, col: col.clone(), t0: world.time, rest: -1, fade: -1, drawn: false });
+}
+/** A floor torn out of its bay, w x d and lying as q has it: a slab, falling. */
+let _slabs = 0, _plateIm = null, _plateGeo = null, _plateMat = null; const _PLATES = 420, _SLABS = 60, _plCol = new THREE.Color();
+function _slabDrop(world, at, q, w, t, d, col, vx, vy, vz, spin = 0.6) {
+  if (!_chunkWorld || !world.scene) return;
+  if (_slabs >= _SLABS) { const old = _beams.find((e) => e.d && e.fade < 0 && e.rest >= 0) || _beams.find((e) => e.d); _beamGone(old); _beams.splice(_beams.indexOf(old), 1); }
+  const s = () => vrand(-spin, spin), body = _chunkWorld.addBody({ x: at.x, y: Math.max(t, at.y), z: at.z, q: [q.x, q.y, q.z, q.w], boxes: [[0, 0, 0, Math.max(0.1, w * 0.44), Math.max(0.1, t / 2), Math.max(0.1, d * 0.44)]], density: 0.1, vel: [vx, vy, vz], spin: [s(), s() * 0.3, s()], ghost: 0.35, light: true });
+  _slabs++;
+  _beams.push({ body, x: at.x, y: at.y, z: at.z, q: [q.x, q.y, q.z, q.w], l: t, w, d, col: col.clone(), t0: world.time, rest: -1, fade: -1, drawn: false });
+}
+/** A floor slab, 1 x 1 x 1 about its middle, broken off all round. */
+function _plateGeom() {
+  const s = new THREE.Shape(), n = 26;
+  for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, c = Math.cos(a), v = Math.sin(a), m = Math.max(Math.abs(c), Math.abs(v)), r = (0.5 - 0.085 * ((k * 0.618 + (k % 3) * 0.31) % 1)) / m; if (k) s.lineTo(c * r, v * r); else s.moveTo(c * r, v * r); }
+  const g = new THREE.ExtrudeGeometry(s, { depth: 1, bevelEnabled: false }); g.translate(0, 0, -0.5); g.rotateX(-Math.PI / 2);
+  return g;
+}
+function _plateMesh(cap) {
+  if (!_plateGeo) { _plateGeo = _plateGeom(); _plateMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, metalness: 0 }); }
+  const im = new THREE.InstancedMesh(_plateGeo, _plateMat, cap);
+  im.setColorAt(0, _barCol.set(0xffffff)); im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.instanceColor.setUsage(THREE.DynamicDrawUsage);
+  im.matrixAutoUpdate = false; im.frustumCulled = false; im.castShadow = false; im.receiveShadow = true; im.count = 0; im.userData.fallDamage = true;
+  return im;
+}
+const _slabCol = (st, k) => _plCol.setRGB(0.36, 0.345, 0.32).lerp(st.color, 0.18).multiplyScalar(0.8 + 0.4 * ((k * 0.618) % 1));
+/** The floors that show where the walls have gone: level, sagging, or hanging by one edge; as slabs each, by the frame's own account. */
+const _plQ = new THREE.Quaternion(), _plQ2 = new THREE.Quaternion(), _plA = new THREE.Vector3(), _plP = new THREE.Vector3(), _plH = new THREE.Vector3(), _plF = [0, 0];
+function _floorPose(st, i, e, out, q) {
+  const F = st.steel, w = st.W / F.fx, d = st.D / F.fz, held = floorHold(F, i, _plF), l = Math.hypot(_plF[0], _plF[1]);
+  _steelAt(st, i, out); out.y += ((e + 0.5) / F.floors - 0.5) * st.H / F.fy;
+  q.setFromAxisAngle(_barUp, st.rot);
+  if (l < 0.2) { out.y -= F.sag[i] * 0.5; return; }
+  // (it swings about the edge that is still held)
+  const hx = _plF[0] / l, hz = _plF[1] / l, half = 0.5 * (Math.abs(hx) * w + Math.abs(hz) * d), an = F.sag[i] * (held >= 2 ? 0.8 : 1.35);
+  const wx = hx * st.c + hz * st.s, wz = -hx * st.s + hz * st.c;
+  _plQ2.setFromAxisAngle(_plA.set(-wz, 0, wx), -an); q.premultiply(_plQ2);
+  out.x += wx * half * (1 - Math.cos(an)); out.z += wz * half * (1 - Math.cos(an)); out.y -= Math.sin(an) * half;
+}
+function _steelPlates(world, st) {
+  const F = st.steel; let im = st.plates, n = 0;
+  const w = st.W / F.fx * 0.98, d = st.D / F.fz * 0.98;
+  for (let i = 0; i < F.n; i++) {
+    if (!F.bare[i] || !F.w[i] || !F.fl[i]) continue;
+    if (!im) { if (!world.scene) return; im = st.plates = _plateMesh(_PLATES); world.scene.add(im); }
+    for (let e = F.floors - F.fl[i]; e < F.floors && n < _PLATES; e++) { _floorPose(st, i, e, _plP, _plQ); im.setMatrixAt(n, _barM.compose(_plP, _plQ, _plH.set(w, 0.2, d))); im.setColorAt(n++, _slabCol(st, i * 3 + e)); }
+  }
+  if (im) { im.count = n; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; }
+}
+function _platesOff(st) { if (st.plates) { st.plates.removeFromParent(); st.plates.dispose(); st.plates = null; } }
+/** What the floors of a frame have done since it was last asked: slabs fall, dust is blown out of the bays, and a floor that goes
+ *  under what fell on it takes some of its walls with it. true: the walls have changed. */
+function _steelFloors(world, st) {
+  const F = st.steel, w = st.W / F.fx, d = st.D / F.fz, broke = []; let dust = 0;
+  for (const e of F.events2.splice(0)) {
+    const [gx, gy, gz] = F.at[e.i]; _steelAt(st, e.i, _plP);
+    const ox = _plP.x - st.x, oz = _plP.z - st.z, ol = Math.hypot(ox, oz) || 1;
+    if (e.type === 'floor') {
+      _floorPose(st, e.i, F.floors - F.fl[e.i] - 1, _plP, _plQ);
+      const edge = gx === 0 || gz === 0 || gx === F.fx - 1 || gz === F.fz - 1, out = edge ? vrand(1, 3.2) : 0;
+      _slabDrop(world, _plP, _plQ, w * 0.9, 0.2, d * 0.9, _slabCol(st, e.i * 3), ox / ol * out, 0, oz / ol * out);
+    }
+    if (dust++ < 5) {
+      const at = new THREE.Vector3(st.x + ox * 1.06, Math.max(0.6, _plP.y - (e.type === 'pancake' ? st.H / F.fy * 0.4 : 0)), st.z + oz * 1.06);
+      _gritAt(world, at.x, at.y, at.z, Math.min(26, 8 + e.load * 5), Math.max(w, d) * 0.6, 6, [0.08, 0.34], st.color, 0.6, { x: ox / ol, z: oz / ol });
+      world.spawnDustBurst?.(at, Math.max(w, d) * (e.type === 'floor' ? 0.5 : 0.75), e.type === 'floor' ? 2 : 4);
+    }
+    if (e.type === 'pancake') _stJets(world, st, (gy + 0.2) * st.H / F.fy, 2);
+    if (e.type === 'pancake') { const l = F.cells[e.i].filter((q) => st.S.id[q] === 1); for (let k = 0; k < l.length; k++) if ((k * 0.618 + e.i * 0.37) % 1 < 0.45) broke.push(l[k]); }
+  }
+  if (!broke.length) return false;
+  crushCells(st.S, broke); stripSteel(F); st.hitAt = null;
+  _stSolve(world, st, [], false);
+  st.pancake = (st.pancake || 0) + broke.length;
+  return true;
+}
+// Steel that ties one piece of a wreck to the next: a bar between two cells of the building it was. Whatever piece each of them
+// is in by now, there its end is; so it goes on holding however the pieces break up, until it is drawn out too far and tears.
+const _straps = [], _STRAPS = 170, _strA = new THREE.Vector3(), _strB = new THREE.Vector3(), _strC = new THREE.Vector3();
+function _strapEnd(st, f, out) {
+  const id = st.F.id[f]; if (!id) return null;
+  _stFineAt(st, f, out);
+  if (id === 1) return st.stand[_stCoarse(st, f)] ? st : null;
+  const rec = st.chunks.get(id); if (!rec || rec.dead || rec.fade >= 0) return null;
+  out.applyMatrix4(rec.M); return rec;
+}
+/** Bars across every break there is between the pieces of st, up its columns; most: so many and no more. */
+function _strap(st, most, now) {
+  const Q = st.F, L = Q.nx * Q.nz, step = Math.max(1, Math.round(2.4 / Q.sx)), reach = Math.max(1, Math.round(0.9 / Q.sy)), spots = [];
+  for (let z = 0; z < Q.nz; z += step) for (let x = 0; x < Q.nx; x += step) spots.push(x + Q.nx * z);
+  for (let k = spots.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [spots[k], spots[j]] = [spots[j], spots[k]]; }
+  let n = 0;
+  for (const s of spots) for (let y = 0; y + 1 < Q.ny && n < most && _straps.length < _STRAPS; y++) {
+    const f = s + L * y, a = Q.id[f], b = Q.id[f + L]; if (!a || !b || a === b) continue;
+    let lo = f, hi = f + L; for (let k = 0; k < reach; k++) { if (lo - L >= 0 && Q.id[lo - L] === a) lo -= L; if (hi + L < Q.N && Q.id[hi + L] === b) hi += L; }
+    _straps.push({ st, lo, hi, L0: (hi - lo) / L * Q.sy, w: st.concrete ? vrand(0.07, 0.11) : vrand(0.2, 0.34), t0: now, j: Math.random() * 6.28, col: new THREE.Color().setRGB(0.15, 0.1, 0.085).multiplyScalar(vrand(0.7, 1.25)) }); n++;
+  }
+  return n;
+}
+/** The straps as they are, into the beams' mesh from slot n; those drawn out too far tear, and what they were falls. */
+function _strapsDraw(world, now, n) {
+  const pairs = new Map(); let torn = 0;
+  for (let k = _straps.length - 1; k >= 0; k--) {
+    const s = _straps[k], a = _strapEnd(s.st, s.lo, _strA), b = a && _strapEnd(s.st, s.hi, _strB);
+    if (!a || !b || now < s.t0) { _straps.splice(k, 1); continue; }
+    if (a === b) continue;   // (both in one piece: it is inside its walls)
+    const d = _strA.distanceTo(_strB);
+    if (d > s.L0 * (s.st.concrete ? 1.35 : 1.7) + 0.9) {
+      _straps.splice(k, 1);
+      if (torn++ < 3 && !s.st.concrete) { const v = b.body || a.body; _strB.sub(_strA).multiplyScalar(Math.min(1, s.L0 * 1.3 / d)).add(_strA); _beamDrop(world, _strA, _strB, s.w, s.col, v ? v.vx * 0.6 : 0, v ? v.vy * 0.6 : 0, v ? v.vz * 0.6 : 0, 2.5); }
+      continue;
+    }
+    // (they hold: two pieces with two bars between them are pinned to each other, for as long as those last)
+    if (a.body && b.body && now - s.t0 < 4 && !(a.body.sleeping && b.body.sleeping)) { const key = a.id < b.id ? a.id + '|' + b.id : b.id + '|' + a.id, p = pairs.get(key); if (p) p.n++; else pairs.set(key, { a, b, n: 1, x: (_strA.x + _strB.x) / 2, y: (_strA.y + _strB.y) / 2, z: (_strA.z + _strB.z) / 2 }); }
+    if (n + 2 >= _ST_BARS) continue;
+    const slack = Math.max(0, s.L0 * s.L0 - d * d), kink = Math.min(0.45 * s.L0, 0.5 * Math.sqrt(slack));
+    if (kink < 0.1) n = _barPut(_beamIm, n, _strA, _strB, s.w, s.col);
+    else { _strC.copy(_strA).add(_strB).multiplyScalar(0.5); _strC.x += Math.cos(s.j) * kink; _strC.z += Math.sin(s.j) * kink; const m = n; n = _barPut(_beamIm, n, _strA, _strC, s.w, s.col); if (n > m) { _strB.copy(_strapEnd(s.st, s.hi, _strB) ? _strB : _strC); n = _barPut(_beamIm, n, _strC, _strB, s.w, s.col); } }
+  }
+  for (const p of pairs.values()) if (p.n >= 2 && !_chunkWorld.linked(p.a.body, p.b.body) && !(p.a.tied > 2) && now - (p.a.tieT || -9) > 0.15) { p.a.tied = (p.a.tied || 0) + 1; p.a.tieT = now; _chunkWorld.link(p.a.body, p.b.body, p.x, p.y, p.z, p.a.st.concrete ? vrand(0.4, 0.9) : vrand(1, 2), p.a.st.concrete ? 2 : 5); }
+  return n;
+}
+function _beamGone(e) { if (e.d && e.body) _slabs--; if (e.body && _chunkWorld) _chunkWorld.removeBody(e.body); e.body = null; }
+function _beamsMove(world, now) {
+  if (!_beams.length && !_straps.length) { if (_beamIm) _beamIm.count = 0; if (_plateIm) _plateIm.count = 0; return; }
+  if (!_beamIm) world.scene.add(_beamIm = _barTake());
+  if (!_plateIm) world.scene.add(_plateIm = _plateMesh(_SLABS + 20));
+  let dirty = _beamLen !== _beams.length; _beamLen = _beams.length;
+  if (_straps.length && _stRecs.some((r) => !r.dead && (r.fade >= 0 || r.body && !r.body.sleeping))) dirty = true;
+  for (let k = _beams.length - 1; k >= 0; k--) {
+    const e = _beams[k], b = e.body;
+    if (b) {
+      if (!b.sleeping || !e.drawn) { e.x = b.x; e.y = b.y; e.z = b.z; e.q[0] = b.q[0]; e.q[1] = b.q[1]; e.q[2] = b.q[2]; e.q[3] = b.q[3]; e.drawn = true; dirty = true; }
+      e.rest = b.sleeping ? (e.rest < 0 ? now : e.rest) : -1;
+      if (e.y < -20 || (world.isWater && e.y < 0.6 && world.isWater(e.x, e.z))) { _beamGone(e); e.fade = now; }
+      else if ((e.rest >= 0 && now - e.rest > 40) || now - e.t0 > 75) { _beamGone(e); e.fade = now; }
+    } else if (e.fade < 0) e.fade = now;
+    if (e.fade >= 0) { dirty = true; if (now - e.fade > 1.5 || now < e.fade) { _beams.splice(k, 1); continue; } }
+  }
+  if (!dirty) return;
+  let n = 0, m = 0;
+  for (const e of _beams) {
+    const u = e.fade < 0 ? 0 : (now - e.fade) / 1.5;
+    if (e.d) { _plateIm.setMatrixAt(m, _barM.compose(_barS.set(e.x, e.y - u * u * 2, e.z), _barQ.set(e.q[0], e.q[1], e.q[2], e.q[3]), _barC.set(e.w, e.l, e.d))); _plateIm.setColorAt(m++, e.col); continue; }
+    _beamIm.setMatrixAt(n, _barM.compose(_barS.set(e.x, e.y - u * u * 2, e.z), _barQ.set(e.q[0], e.q[1], e.q[2], e.q[3]), _barC.set(e.w * 0.8, e.l, e.w)));
+    _beamIm.setColorAt(n++, e.col);
+  }
+  n = _strapsDraw(world, now, n);
+  _beamIm.count = n; _beamIm.instanceMatrix.needsUpdate = true; _beamIm.instanceColor.needsUpdate = true;
+  _plateIm.count = m; _plateIm.instanceMatrix.needsUpdate = true; _plateIm.instanceColor.needsUpdate = true;
+}
+let _beamLen = 0;
+function _beamsClear() { for (const e of _beams.splice(0)) _beamGone(e); _straps.length = 0; _slabs = 0; if (_beamIm) { _barGive(_beamIm); _beamIm = null; } if (_plateIm) { _plateIm.removeFromParent(); _plateIm.dispose(); _plateIm = null; } }
+
+const _barCol2 = (F, i, a, b) => {
+  const u = Math.min(1, F.give[i] / F.give0[F.kind[i]]), hot = Math.max(a < F.n ? F.heat[a] : 0, F.heat[b]), v = 0.85 + 0.3 * ((i * 0.618) % 1);
+  if (F.concrete) { _barCol.setRGB(0.34 * v, 0.325 * v, 0.3 * v); if (hot > 0.05) _barCol.multiplyScalar(1 - 0.5 * Math.min(1, hot)); return _barCol; }
+  // (mill steel under old primer; where it has bent the paint has cracked off)
+  _barCol.setRGB((0.125 + 0.05 * u) * v, (0.07 + 0.055 * u) * v, (0.055 + 0.055 * u) * v);
+  if (hot > 0.05) { _barCol.r += 1.7 * hot; _barCol.g += 0.45 * hot; }
+  return _barCol;
+};
+/** The bars of st as they are now. cut: its frame has given way at that level: what is under it stays (st.left), the rest drops. */
+function _steelBars(world, st, cut = 0) {
+  const F = st.steel, n0 = F.n, thin = Math.min(1, st.sx / 2.6), W = F.concrete ? [0.62 * thin, 0.4 * thin, 0.09] : [0.42 * thin, 0.3 * thin, 0.15 * thin], keep = cut ? [] : null;
+  if (!F.fate) { F.fate = new Uint8Array(F.m); F.tornT = new Float32Array(F.m); F.under = new Int32Array(F.n).fill(-1); for (let i = 0; i < F.m; i++) if (F.kind[i] === 0) F.under[F.b[i]] = i; }
+  const lit = (a) => a >= n0 || F.bare[a] === 1, has = (a) => a >= n0 || F.w[a] > 0, lv = (a) => (a < n0 ? F.lv[a] : 0), stays = (a) => !cut || lv(a) < cut;
+  const vel = (a) => (a < n0 ? [F.v[a * 3] * st.c + F.v[a * 3 + 2] * st.s, F.v[a * 3 + 1], -F.v[a * 3] * st.s + F.v[a * 3 + 2] * st.c] : [0, 0, 0]);
+  const at = (a, out) => { _steelAt(st, a, out); if (a >= n0) out.y = 0; return out; };
+  let im = st.bars, n = 0, dropped = 0;
+  const ready = () => { if (!im && world.scene) { im = st.bars = _barTake(F.concrete); world.scene.add(im); } return !!im; };
+  const put = (p, q, w, col, a, b) => { if (!ready()) return; if (keep) keep.push({ p: p.clone(), q: q.clone(), w, col: col.clone(), a, b }); n = _barPut(im, n, p, q, w, col); };
+  const drop = (p, q, w, col, a) => { if (dropped++ > (cut ? 26 : 10)) return; const v = vel(a); _beamDrop(world, p, q, w, col, v[0] + vrand(-1, 1), v[1], v[2] + vrand(-1, 1), 1.4, F.concrete); };
+  const mid = new THREE.Vector3(), end = new THREE.Vector3();
+  for (let i = 0; i < F.m; i++) {
+    const a = F.a[i], b = F.b[i], kind = F.kind[i], w = W[kind];
+    if (!(kind === 2 ? a < n0 && lit(a) && lit(b) : a >= n0 ? lit(b) : lit(a) || lit(b))) { if (F.dead[i] && !F.fate[i]) F.fate[i] = 9; continue; }
+    at(a, _barA); at(b, _barB);
+    if (F.dead[i] || (cut && !(stays(a) && stays(b)))) {
+      // (torn just now: what becomes of it. 1 a column's foot, 2 / 3 hangs from a / from b, 9 gone)
+      if (!F.fate[i]) {
+        const r = (i * 0.7548) % 1, ha = has(a) && stays(a), hb = has(b) && stays(b), col = _barCol2(F, i, a, b), l = Math.min(_barA.distanceTo(_barB), F.L0[i]);
+        F.tornT[i] = F.t; end.copy(_barB).sub(_barA).normalize();
+        if (kind === 0) { F.fate[i] = ha ? 1 : 9; mid.copy(_barA).addScaledVector(end, l * (ha ? 0.42 : 0.1)); drop(mid, end.multiplyScalar(l * 0.95).add(_barA), w, col, b); }
+        else if (kind === 1 && r < 0.55 && (ha || hb)) F.fate[i] = ha && (!hb || r < 0.27) ? 2 : 3;
+        else { F.fate[i] = 9; if (kind === 1 || r < 0.4) drop(_barA, end.multiplyScalar(l * 0.92).add(_barA), w, col, has(b) ? b : a); }
+      }
+      const f = F.fate[i]; if (f === 9) continue;
+      const me = f === 3 ? b : a, p = f === 3 ? _barB : _barA, o = f === 3 ? _barA : _barB, col = _barCol2(F, i, a, b), l = Math.min(F.L0[i], 1.2 * p.distanceTo(o));
+      end.copy(o).sub(p).normalize();
+      if (f > 1) {
+        // (it swings down from the joint that held, and hangs there)
+        const t = Math.max(0, F.t - F.tornT[i]), droop = (0.95 + 0.4 * ((i * 0.37) % 1)) * (1 - Math.cos(Math.min(t, 6) * 4.2) * Math.exp(-t * 1.5)), h = Math.hypot(end.x, end.z) || 1e-3, an = Math.max(-1.5, Math.atan2(end.y, h) - droop);
+        end.set(end.x / h * Math.cos(an), Math.sin(an), end.z / h * Math.cos(an));
+      } else { const j = i * 2.399; end.x += Math.cos(j) * 0.22; end.z += Math.sin(j) * 0.22; end.normalize(); }
+      end.multiplyScalar(l * (f > 1 ? 0.92 : 0.4)).add(p); if (end.y < 0.1) end.y = 0.1;
+      if (!has(me) || !stays(me)) { F.fate[i] = 9; drop(p, end, w, col, me); continue; }   // (what it hung from has gone)
+      put(p, end, w, col, me, -1);
+      continue;
+    }
+    if (!has(a) || !has(b)) continue;
+    const col = _barCol2(F, i, a, b), u = Math.min(1, F.give[i] / F.give0[F.kind[i]]), j = i * 2.399, px = Math.cos(j), pz = Math.sin(j);
+    const d = _barA.distanceTo(_barB), slack = Math.max(0, F.L0[i] ** 2 - d * d), kink = Math.min(0.38 * F.L0[i], 0.5 * Math.sqrt(slack)) * (F.isBent[i] ? 1 : 0) + 0.06 * u * F.L0[i];
+    if (kink < 0.08) put(_barA, _barB, w, col, a, b);
+    else {
+      mid.copy(_barA).add(_barB).multiplyScalar(0.5); if (kind === 0) { mid.x += px * kink; mid.z += pz * kink; } else { mid.y -= kink * 0.8; mid.x += px * kink * 0.4; mid.z += pz * kink * 0.4; }
+      put(_barA, mid, w, col, a, b); put(mid, _barB, w, col, a, b);
+    }
+    // (the floors between two levels of the frame: lighter beams, carried by its columns)
+    if (kind === 1 && a < n0 && !F.isBent[i]) {
+      const ca = F.under[a], cb = F.under[b];
+      if (ca >= 0 && cb >= 0 && !F.dead[ca] && !F.dead[cb] && !F.isBent[ca] && !F.isBent[cb] && lit(a) && lit(b)) {
+        at(F.a[ca], mid); at(F.a[cb], end); const k = Math.min(3, Math.round(F.H / F.fy / 1.1));
+        for (let e = 1; e < k; e++) put(_barS.clone().copy(_barA).lerp(mid, e / k), _barM && new THREE.Vector3().copy(_barB).lerp(end, e / k), w * 0.6, col, a, b);
+      }
+    }
+  }
+  if (keep) st.left = keep.length ? { F, list: keep, rev: -1, t: -1 } : null;
+  if (im) { im.count = n; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; }
+}
+/** The bars left on the stump of st: those that reach what still stands by no more than two of them stay, the rest fall. hit: a blow
+ *  there ({ x, y, z, r, dx, dz }) knocks out the ones it lands on. */
+function _steelLeft(world, st, now, hit = null) {
+  const L = st.left, S = st.S; if (!L) return;
+  if (!hit && (S.rev === L.rev || (now - L.t < 0.12 && now >= L.t))) return;
+  L.rev = S.rev; L.t = now;
+  const F = L.F, far = new Uint8Array(F.all).fill(9), low = [];
+  for (let i = 0; i < F.n; i++) if (F.cells[i].some((c) => S.id[c] === 1 && S.solid[c] && st.chip[c] < st.K3 * 0.85)) far[i] = 0;
+  for (let i = F.n; i < F.all; i++) far[i] = 1;
+  for (let r = 0; r < 2; r++) for (const e of L.list) if (e.b >= 0) { const m = Math.min(far[e.a], far[e.b]) + 1; if (m <= 2) { if (far[e.a] > m) far[e.a] = m; if (far[e.b] > m) far[e.b] = m; } }
+  const list = L.list, was = list.length;
+  L.list = list.filter((e) => {
+    const held = far[e.a] <= 2 && (e.b < 0 || far[e.b] <= 2), x = (e.p.x + e.q.x) / 2, y = (e.p.y + e.q.y) / 2, z = (e.p.z + e.q.z) / 2;
+    const struck = hit && Math.hypot(x - hit.x, y - hit.y, z - hit.z) < hit.r;
+    if (held && !struck) return true;
+    if (low.push(e) < 30) _beamDrop(world, e.p, e.q, e.w, e.col, struck ? hit.dx * vrand(4, 10) : vrand(-1, 1), struck ? vrand(1, 5) : 0, struck ? hit.dz * vrand(4, 10) : vrand(-1, 1), struck ? 4 : 1, F.concrete);
+    return false;
+  });
+  if (L.list.length === was) return;
+  let n = 0; const im = st.bars;
+  if (im) { for (const e of L.list) n = _barPut(im, n, e.p, e.q, e.w, e.col); im.count = n; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; }
+  if (!L.list.length) { st.left = null; if (im) { _barGive(im); st.bars = null; } }
+}
+/** How far (x, z) is from the way between two points of the street. */
+function _wayDist(x, z, x0, z0, x1, z1) {
+  const dx = x1 - x0, dz = z1 - z0, u = THREE.MathUtils.clamp(((x - x0) * dx + (z - z0) * dz) / (dx * dx + dz * dz || 1), 0, 1);
+  return Math.hypot(x - x0 - dx * u, z - z0 - dz * u);
+}
+/** The small rubble lying in the street within r of the way (x0, z0) - (x, z) is trodden to dust. Returns how many pieces. */
+function _treadRubble(x0, z0, x, z, r) {
+  let n = 0;
+  for (const pool of _rubblePools.values()) for (const set of pool.sets.values()) for (let i = 0; i < set.count; i++) {
+    const a = i * 4; if (set.at[a + 1] < -900 || _wayDist(set.at[a], set.at[a + 2], x0, z0, x, z) > r) continue;
+    for (const m of set.all) m.fill(0, i * 16, i * 16 + 16);
+    set.at[a + 1] = -999; set.at[a + 3] = 0; pool.dirty = true; n++;
+    if (!set.on) { set.on = true; _rubTouched.push(set); }
+  }
+  const im = _boxRubble && _boxRubble.im;
+  if (im && im.parent) { const m = im.instanceMatrix.array; let k = 0; for (let i = 0; i < im.count; i++) if (m[i * 16 + 15] && m[i * 16 + 5] + m[i * 16] + m[i * 16 + 10] !== 0 && _wayDist(m[i * 16 + 12], m[i * 16 + 14], x0, z0, x, z) < r) { m.fill(0, i * 16, i * 16 + 15); k++; } if (k) { im.instanceMatrix.needsUpdate = true; n += k; } }
+  return n + crushHero((px, pz) => _wayDist(px, pz, x0, z0, x, z) < r);
+}
+/** What of a lying piece is under the blow is crushed to dust; the rest of it breaks up (parts > 1) or stays as it is. */
+function _stSmash(world, rec, hit) {
+  const st = rec.st, F = st.F, cells = (F.chunks.get(rec.id) || []).slice(), b0 = rec.body, gone = [], rest = [], { x0, z0, x, z, r, top, dx, dz, foot } = hit;
+  if (!cells.length) { _stKill(rec); return 0; }
+  for (const f of cells) { const p = _stFineAt(st, f, _stP).applyMatrix4(rec.M); (p.y < top && _wayDist(p.x, p.z, x0, z0, x, z) < r * (0.86 + 0.28 * ((f * 0.618) % 1)) ? gone : rest).push(f); }
+  if (!gone.length) return 0;
+  const crumb = Math.max(4, st.K3 * (foot ? 0.8 : 1.6)), lump = gone.length / st.K3;
+  crushOf(F, rec.id, gone);
+  // (dust and splinters where it was, a few places of it)
+  for (let k = 0, m = hit.fx > 0 ? Math.min(3, 1 + (lump / 8 | 0)) : 0; k < m; k++) {
+    hit.fx--;
+    const at = _stFineAt(st, gone[Math.floor((k + 0.5) * gone.length / m)], new THREE.Vector3()).applyMatrix4(rec.M); at.y = Math.max(0.4, at.y);
+    _gritAt(world, at.x, at.y, at.z, Math.min(34, 10 + lump * 2), st.sx * 1.2, 8, [0.1, 0.45], st.color, 1, foot ? null : { x: dx, z: dz });
+    world.spawnDustBurst?.(at.clone(), st.sx * (1 + Math.min(2.5, lump * 0.1)), 4);
+    if (!foot) _stDebris(world, st, at, Math.min(5, 2 + (lump / 4 | 0)), dx, dz, 9, st.sx);
+  }
+  const left = rest.length / st.K3, parts = foot || left < 4 ? 1 : THREE.MathUtils.clamp(2 + Math.round(left / 14), 2, 6);
+  const all = !rest.length ? [] : parts > 1 ? shardsOf(F, rest, parts) : groupsOf(F, rest, rest.length), groups = [];
+  all.sort((p, q) => q.length - p.length || p[0] - q[0]);
+  for (const q of all) if (q.length > crumb) groups.push(q); else crushOf(F, rec.id, q);
+  if (!groups.length) { _stKill(rec); return lump; }
+  const vel = b0 ? [b0.vx, b0.vy, b0.vz] : [0, 0, 0], made = splitChunk(F, rec.id, groups), push = foot ? 0 : 7;
+  rec.spin0 = null; _stKill(rec, false);
+  for (const q of made) {
+    const w = push / Math.sqrt(1 + q.cells.length / st.K3 * 0.12), nr = _stSpawn(world, st, q.id, q.cells, rec, [vel[0] + dx * w, vel[1] + w * 0.35, vel[2] + dz * w], !foot);
+    if (nr) { nr.landed = true; nr.gs = 1; nr.gen = Math.min(4, rec.gen + 1); nr.lastBreak = world.time; }
+  }
+  return lump;
+}
+/** A blow on what lies or still stands of buildings that are down: what is under it is crushed, the rest of what it hits breaks
+ *  up. (Nothing struck them: a wall left standing stood for good, and a slab only came apart into slabs.) at (x, y, z), radius r;
+ *  power: 1 a plain blow; (dx, dz): the way it goes; from: [x, z] where the arm came from; foot: a footstep, which treads flat
+ *  what it comes down on and leaves the rest lying. Returns how many things it broke. */
+export function strikeWreck(world, x, y, z, r, power, dx, dz, foot = false, from = null) {
+  if (!_stNew(world) || !_chunkWorld) return 0;
+  const now = world.time; let n = 0;
+  for (const st of [..._structs]) {
+    if (!st.down || st.fade >= 0 || !st.b.destroyed || now - st.downT < 0.8) continue;
+    const lx = (x - st.x) * st.c - (z - st.z) * st.s, lz = (x - st.x) * st.s + (z - st.z) * st.c, ex = Math.max(0, Math.abs(lx) - st.W / 2), ez = Math.max(0, Math.abs(lz) - st.D / 2);
+    if (Math.hypot(ex, ez) > r) continue;
+    const S = st.S, px = THREE.MathUtils.clamp(lx, -st.W / 2, st.W / 2), pz = THREE.MathUtils.clamp(lz, -st.D / 2, st.D / 2), had = S.standing;
+    if (st.left) _steelLeft(world, st, now, { x, y, z, r: r + 3, dx, dz });
+    if (had > 0) {
+      const at = new THREE.Vector3(st.x + px * st.c + pz * st.s, Math.min(y, Math.max(1, standingLevels(S) * st.sy)), st.z - px * st.s + pz * st.c), b = st.b;
+      st.blowX = dx; st.blowZ = dz;
+      const crushed = _stStrike(world, st, b.maxHp * 0.3 * power, at, { r: Math.min(8, r) });
+      _seeded(b._rng || (b._rng = _rngFor(b)), () => _stSolve(world, st, crushed, false, 0.2));
+      // (little enough of it: the rest comes loose, thrown the way the blow went)
+      if (S.standing > 0 && (S.standing < Math.max(4, S.solidCount * 0.07) || standingLevels(S) <= 1)) {
+        const cells = []; for (let i = 0; i < S.N; i++) if (S.solid[i] && S.id[i] === 1) cells.push(i);
+        const loose = _stLoose(st, cells, 0);
+        if (loose) for (const g of splitChunk(st.F, loose.id, _stCrumbs(world, st, shardsOf(st.F, loose.cells, 6), loose.id))) _stSpawn(world, st, g.id, g.cells, null, [dx * vrand(4, 9), vrand(2, 6), dz * vrand(4, 9)], true, 0.35);
+        _stRefresh(world, st);
+      }
+      if (S.standing < had) n++;
+    } else if (st.foot) {
+      for (const im of st.foot) _stGive(im);
+      st.foot = null; n++;
+      for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; _stDebris(world, st, new THREE.Vector3(st.x + Math.cos(a) * st.W * 0.4, 1, st.z + Math.sin(a) * st.D * 0.4), 2, dx, dz, 7, st.sx); }
+      world.spawnDustBurst?.(new THREE.Vector3(st.x, 0.5, st.z), Math.max(st.W, st.D) * 0.5, 6);
+    }
+  }
+  const x0 = from ? from[0] : x, z0 = from ? from[1] : z, hit = { x0, z0, x, z, r, top: foot ? 9 : y + 7 + r * 0.4, dx, dz, foot, fx: 6 }, near = [];
+  for (const rec of _stRecs) {
+    if (rec.dead || rec.held || rec.fade >= 0 || !rec.body || now - rec.t0 < 0.25) continue;
+    const b = rec.body, d = _wayDist(b.x, b.z, x0, z0, x, z) - rec.r * 1.5;
+    if (d < r && b.y - rec.r * 1.5 < hit.top) near.push([d, rec]);
+  }
+  near.sort((p, q) => p[0] - q[0]);
+  for (const [, rec] of near.slice(0, 40)) if (!rec.dead && rec.body && _stSmash(world, rec, hit) > 0) n++;
+  n += _treadRubble(x0, z0, x, z, r);
+  // (a foot comes down on a loose beam and presses it into the ground; a blow sends it flying)
+  if (foot) { for (const e of _beams) if (e.body && e.y < 4 && Math.hypot(e.x - x, e.z - z) < r) { _beamGone(e); e.fade = now; } } else for (const e of _beams) if (e.body && Math.hypot(e.x - x, e.y - y, e.z - z) < r) _chunkWorld.setVelocity(e.body, dx * vrand(6, 14), vrand(3, 8), dz * vrand(6, 14));
+  return n;
 }
 /** Cells of st have gone (struck: by a blow): solve it again, show what gave way, drop what came loose. */
 function _stSolve(world, st, struck, failNow = false, blow = 0) {
@@ -4584,7 +5196,28 @@ function _stSolve(world, st, struck, failNow = false, blow = 0) {
       flung.push({ id, cells: g });
     }
   }
-  const r = failNow && !S.failing ? fail(S) : settle(S);
+  // (a blow that broke no whole bay of it still knocks out what it chipped away: no blow lands and nothing comes off)
+  const chips = st.chipped; st.chipped = null;
+  if (chips && chips.length > 7 && (world.time - _chipAt > 0.15 || world.time < _chipAt) && blow >= 0.05 && !struck.length && st.steel && _stNew(world)) {
+    for (const g of shardsOf(F, chips, Math.min(9, Math.ceil(chips.length / mat.flung)), Math.random).sort((p, q) => q.length - p.length || p[0] - q[0]).slice(0, 6)) {
+      if (g.length < 4 || (_stChunks >= _ST_CHUNKS - 4 && !_stEvict(world, st.near.length + 1))) break;
+      const id = allocId(F); if (!id) break;
+      for (const f of g) F.id[f] = id;
+      F.chunks.set(id, g); F.rev++; flung.push({ id, cells: g });
+    }
+    if (flung.length) {
+      _chipAt = world.time;
+      const at = _stFineAt(st, flung[0].cells[0], new THREE.Vector3()), ox = at.x - st.x, oz = at.z - st.z, ol = Math.hypot(ox, oz) || 1;
+      _gritAt(world, at.x, at.y, at.z, 22, st.sx * 0.6, 7, [0.1, 0.35], st.color, 0, { x: ox / ol, z: oz / ol });
+      world.spawnDustBurst?.(at.clone(), st.sx * 0.8 * mat.dust, 3); _stGlass(world, st, at, ox / ol, oz / ol, 4);
+      _stDebris(world, st, at.clone(), 2, ox / ol, oz / ol, 9, st.sx * 0.5);
+    }
+  }
+  // (a tower's steel carries what its concrete no longer does: nothing comes loose until that has gone, _steelTick. Else
+  // what cannot hold gives way a few rounds a frame, faster and faster, _stWork: one floor is seen to bring down the next)
+  const rounds = !_stNew(world) || st.low || !chunkPhysicsReady() ? Infinity : st.rounds || 5;
+  const r = st.steel && !failNow ? _steelTake(st) : failNow && !S.failing ? fail(S, rounds) : settle(S, rounds);
+  if (r.more) { if (!st.work) st.work = { t: world.time, acc: 0, by: world.asNow ? world.asNow() : null }; } else st.work = null;
   const quiet = world.time - st.dustT < 0.12 && world.time >= st.dustT;
   if (struck.length && !quiet) {
     // The blow: the wall bursts where it landed
@@ -4601,17 +5234,7 @@ function _stSolve(world, st, struck, failNow = false, blow = 0) {
     _stDebris(world, st, at.clone(), Math.min(isMobile ? 2 : 9, 2 + n), ox / ol, oz / ol, 10, st.sx * 0.6);
     if (Math.random() < 0.12 * Math.min(3, n)) st.lit = true, _addFire(world, at.x, Math.max(0.5, at.y - st.sy * 0.4), at.z, THREE.MathUtils.clamp(st.sx * 0.5, 1.0, 2.6), rand(8, 14), st);
   }
-  if (r.crushed.length) {
-    // Given way under the load: dust blown out at that level, grit, a jolt
-    const at = _stV.set(0, 0, 0);
-    for (const i of r.crushed) at.add(_stCellAt(st, i, _stP));
-    at.multiplyScalar(1 / r.crushed.length);
-    world.spawnDustBurst?.(at.clone(), Math.max(st.W, st.D) * 0.45 + 2, Math.min(8, 3 + Math.round(r.crushed.length / 4)));
-    _gritAt(world, at.x, at.y, at.z, Math.min(60, 10 + r.crushed.length * 2), Math.max(st.W, st.D) * 0.45, 6, [0.12, 0.45], st.color, 2);
-    world.spawnSmoke?.(at.clone(), 1.4 + st.size * 1.4);
-    _stSpill(world, st, at, 26, null);
-    world.tremble?.(0.15 + st.size * 0.3, 0.2);
-  }
+  if (r.crushed.length) _stGave(world, st, r.crushed);
   for (const ch of flung) {
     // (out from the building's middle where it came out of the wall, a little along it, and up)
     const p = _stFineAt(st, ch.cells[0], _stP), ox = p.x - st.x, oz = p.z - st.z, ol = Math.hypot(ox, oz) || 1, sp = vrand(6, 11), side = vrand(-3, 3);
@@ -4637,7 +5260,7 @@ function _stSolve(world, st, struck, failNow = false, blow = 0) {
       for (let k = 0; k + 1 < recs.length; k++) {
         const a = recs[k], z = recs[k + 1];
         if (!a || !z || !a.body || !z.body) continue;
-        _chunkWorld.link(a.body, z.body, (a.body.x + z.body.x) / 2, (a.body.y + z.body.y) / 2, (a.body.z + z.body.z) / 2, vrand(2.2, 3.4));
+        _chunkWorld.link(a.body, z.body, (a.body.x + z.body.x) / 2, (a.body.y + z.body.y) / 2, (a.body.z + z.body.z) / 2, vrand(2.2, 3.4) / Math.sqrt(st.gs));
       }
       continue;
     }
@@ -4654,10 +5277,12 @@ function _stHealth(st) {
   const b = st.b, left = integrity(st.S);
   if (b.destroyed) return;
   b.hp = Math.min(b.hp, b.maxHp * (0.08 + 0.92 * left));
+  if (st.steel) { if (left < 0.25) b.hp = Math.min(b.hp, 0); return; }   // (it is down when its frame goes: _steelTick)
   if (left < _ST_DOWN || standingLevels(st.S) * st.sy < 0.3 * st.H) b.hp = Math.min(b.hp, 0);
 }
 /** b, which has a structure, is destroyed: what is left of it gives up, and stands as a ruin where it does. */
 function _stCollapse(world, b, st) {
+  if (st.steel) _steelLet(world, st);
   if (st.low && !st.S.failing) {
     // A low building has no structure worth solving: the blow that fells it kicks it apart. All of it comes loose,
     // in a handful of pieces, thrown the way the blow went and up, turning: a toy house off a table.
@@ -4709,7 +5334,7 @@ function _stCollapse(world, b, st) {
       _scorch.im.instanceMatrix.needsUpdate = true;
     }
   }
-  return { struct: true, st, ruin: false, squash: false, flat: 0.1, T: 2.2 + st.size * 1.6, obj: null, size: st.size };
+  return { struct: true, st, ruin: false, squash: false, flat: 0.1, T: (2.2 + st.size * 1.6) / Math.sqrt(st.gs), obj: null, size: st.size };
 }
 
 /** Cells of st (id, loose in the structure) become a piece: a rigid body, and copies of the building's meshes that
@@ -4725,7 +5350,7 @@ function _stSpawn(world, st, id, cells, from, kick, tumble = false, ghost = 0, d
   _stQ.set(0, Math.sin(h), 0, Math.cos(h));
   // (n: its fine cells; mass: in cells of the structure, as the energies are)
   const rec = { st, id, cells, n, mass, body: null, meshes: [], cores: null, inv0: new THREE.Matrix4().compose(_stP, _stQ, _stOne).invert(), M: new THREE.Matrix4(),
-    t0: world.time, hits: 0, landed: false, restT: -1, fade: -1, dead: false, still: false, wasMoving: true, gen: from ? from.gen + 1 : 0, lastBreak: world.time, r: Math.cbrt(mass) * Math.max(st.sx, st.sz) * 0.62 + 0.6 };
+    t0: world.time, hits: 0, landed: false, restT: -1, fade: -1, dead: false, still: false, wasMoving: true, gen: from ? from.gen + 1 : 0, gs: from ? from.gs ?? st.gs : kick ? Math.max(0.7, st.gs) : st.gs, lastBreak: world.time, r: Math.cbrt(mass) * Math.max(st.sx, st.sz) * 0.62 + 0.6 };
   let vx = 0, vy = 0, vz = 0, spin = null;
   if (from) {
     // (where the piece it came out of has carried it, and as that was moving)
@@ -4758,7 +5383,7 @@ function _stSpawn(world, st, id, cells, from, kick, tumble = false, ghost = 0, d
   const boxes = bodyBoxesOf(F, id, cells).map(([x0, y0, z0, x1, y1, z1]) => [(x0 + x1) / 2 * F.sx - m.x, (y0 + y1) / 2 * F.sy - m.y, (z0 + z1) / 2 * F.sz - m.z,
     Math.max(0.1, (x1 - x0) * F.sx / 2 - 0.1), Math.max(0.1, (y1 - y0) * F.sy / 2 - 0.1), Math.max(0.1, (z1 - z0) * F.sz / 2 - 0.1)]);
   _stWorld(world, st);
-  rec.body = _chunkWorld.addBody({ x: _stP.x, y: _stP.y, z: _stP.z, q: [_stQ.x, _stQ.y, _stQ.z, _stQ.w], boxes, density: 1 / (st.sx * st.sy * st.sz), vel: [vx, vy, vz], spin, tag: rec, ghost, apart: from && !from.landed && !from.held ? 0.25 : 0, light: mass < 0.7 });
+  rec.body = _chunkWorld.addBody({ x: _stP.x, y: _stP.y, z: _stP.z, q: [_stQ.x, _stQ.y, _stQ.z, _stQ.w], boxes, density: 1 / (st.sx * st.sy * st.sz), vel: [vx, vy, vz], spin, tag: rec, ghost, apart: from && !from.landed && !from.held ? 0.25 : 0, light: mass < 0.7, gs: rec.gs });
   st.chunks.set(id, rec);
   _stRecs.push(rec);
   _stChunks++;
@@ -4847,8 +5472,14 @@ function _stPulverise(world, st, id, cells, M) {
 function _stHit(world, h, now) {
   const rec = h.body.tag;
   if (!rec || rec.dead || rec.fade >= 0) return;
+  // (the walls round the lifts take what comes down round them; a blow, or what comes later, breaks them)
+  if (rec.lift && world.time - rec.t0 < 5 && world.time >= rec.t0) return;
   const st = rec.st, n = Math.max(1, (st.F.chunks.get(rec.id) || rec.cells).length) / st.K3;   // (its mass, in cells of the structure)
-  const before = 0.5 * h.body.mass * h.speed * h.speed, E = Math.min(before, h.energy), spec = E / n;
+  // (in the measure of full gravity: a tower's pieces fall slower (rec.gs), and must break and crush as much for the same drop)
+  const gs = rec.gs, before = 0.5 * h.body.mass * h.speed * h.speed / gs, E = Math.min(before, h.energy / gs), spec = E / n;
+  // (down in the street or the heap there, it weighs what everything else does: at a tower's slow pace a heap went on
+  // shifting and breaking up long after it lay there. What still stands up and has to topple keeps that pace)
+  if (rec.gs !== 1 && rec.body && rec.body.y < 8) { rec.gs = 1; _chunkWorld.settleDown(rec.body); }
   if (!(E > 0)) return;
   rec.hits++;
   // (a hard knock: whatever it hung by, or was pinned to, lets go)
@@ -4938,7 +5569,9 @@ function _stRam(world, rec, T, h, budget) {
   }
   if (!crushed.length) return 0;
   crushCells(S, crushed);
+  if (T.steel) { const vl = Math.hypot(h.pvx, h.pvz) || 1, dx = h.pvx / vl, dz = h.pvz / vl; T.hitAt = { x: l[0] - T.W / 2, y: THREE.MathUtils.clamp(l[1], 0, T.H), z: l[2] - T.D / 2, r: R, dx: T.c * dx - T.s * dz, dz: T.s * dx + T.c * dz, power: Math.min(1.6, crushed.length * 0.12), shove: true }; }
   _stSolve(world, T, [], false);
+  if (budget - left > 40) _stJets(world, T, Math.max(0.5, l[1] - T.sy * vrand(0.6, 2.2)), T === rec.st ? 3 : 1);
   world.tremble?.(0.1 + T.size * 0.25, 0.15);
   if (T === rec.st) {
     // (its own floors, gone under its own top: enough of them, and it has pancaked)
@@ -4947,7 +5580,7 @@ function _stRam(world, rec, T, h, budget) {
   }
   if (!T.b.destroyed) {
     _stHealth(T);
-    if (T.b.hp <= 0) { _crushNow = true; try { T.b.collapse(world); } finally { _crushNow = false; } if (T !== rec.st) world.onStructStyle?.('domino', rec.st.b, T.b); }
+    if (T.b.hp <= 0 && !_steelHolds(world, T.b)) { _crushNow = true; try { T.b.collapse(world); } finally { _crushNow = false; } if (T !== rec.st) world.onStructStyle?.('domino', rec.st.b, T.b); }
   }
   return budget - left;
 }
@@ -5055,7 +5688,7 @@ function _stBreak(world, rec, h, E, spent, before, spec, now) {
   let worn0 = full ? rec.meshes.splice(0) : null;
   if (worn0) _stOwes -= worn0.length;
   _stKill(rec, false);
-  const out = groups.length > 1 ? Math.min(7, Math.sqrt(spec) * 0.4) : 0;
+  const out = groups.length > 1 ? Math.min(7, Math.sqrt(spec) * 0.4) * Math.sqrt(rec.gs) : 0;
   try {
     for (const g of made) {
       let kick = vel;
@@ -5070,6 +5703,11 @@ function _stBreak(world, rec, h, E, spent, before, spec, now) {
       if (worn0 && nr && nr.owed && g.id === rec.id) { nr.meshes = worn0; nr.worn = worn0.length; worn0 = null; }
     }
   } finally { if (worn0) { _stOwes += worn0.length; for (const im of worn0) _stGive(im); } }
+  // (a steel frame does not come apart clean: bars hold some of it together, and a floor or two falls out of the break)
+  if (shatter && S.type === 'frame' && !isMobile && _stNew(world) && rec.mass >= 5) {
+    _strap(st, 5, now);
+    if (now - (st.slabT || -9) > 0.12 || now < st.slabT) { st.slabT = now; for (let k = 0; k < 2; k++) { const g = made[Math.min(k, made.length - 1)].cells, at = _stFineAt(st, g[Math.floor(Math.random() * g.length)], new THREE.Vector3()).applyMatrix4(rec.M); _stQ.setFromRotationMatrix(rec.M); _slabDrop(world, at, _stQ.clone(), vrand(1.6, 3.4), 0.2, vrand(1.4, 2.8), _slabCol(st, k + now * 7), vel[0] * 0.6 + vrand(-3, 3), vel[1] * 0.4, vel[2] * 0.6 + vrand(-3, 3), 1.6); } }
+  }
 }
 
 /** Of the groups a piece (id) broke into, those too small to be a piece go to dust: the rest. */
@@ -5082,9 +5720,67 @@ function _stCrumbs(world, st, groups, id) {
 /** A great piece in the air comes apart as it falls: every moment a lump of it breaks away, mostly from where it is
  *  already torn, and drops beside it. (The rest is the same piece: its mask shows the bite.) With no room for another
  *  piece the lump goes to rubble. */
+/** A sheet of the outside of a wall comes off: one cell deep, w x h, about the cell (u, y) of the face `side` (0 -x, 1 +x, 2 -z,
+ *  3 +z) of what is chunk `id` of st (1: what stands), which has gone to where `from` has it (_stSpawn). Its head goes first,
+ *  out and over. false: there is no such wall there. */
+function _stPeel(world, st, id, from, side, u0, y0, w, h) {
+  const F = st.F, L = F.nx * F.nz, alongX = side > 1, nu = alongX ? F.nx : F.nz, nd = alongX ? F.nz : F.nx, got = [];
+  const ragged = Math.random() * 9;
+  for (let y = Math.max(1, y0 - h); y <= Math.min(F.ny - 1, y0 + h); y++) for (let u = Math.max(0, u0 - w); u <= Math.min(nu - 1, u0 + w); u++) {
+    if (((u - u0) / (w + 0.5)) ** 4 + ((y - y0) / (h + 0.5)) ** 4 > 0.75 + 0.25 * Math.sin(u * 2.4 + y * 1.7 + ragged)) continue;
+    for (let k = 0; k < Math.min(nd, 5); k++) {
+      const d = side & 1 ? nd - 1 - k : k, f = (alongX ? u + F.nx * d : d + F.nx * u) + L * y, v = F.id[f];
+      if (!v) continue;
+      if (v === id && (id !== 1 || st.stand[_stCoarse(st, f)])) got.push(f);
+      break;
+    }
+  }
+  if (got.length < 6) return false;
+  const sheet = shardsOf(F, got, 1).sort((p, q) => q.length - p.length)[0]; if (!sheet || sheet.length < 6) return false;
+  const nid = allocId(F); if (!nid) return false;
+  if (id !== 1) { const gone = new Set(sheet), rec = st.chunks.get(id), rest = (F.chunks.get(id) || []).filter((i) => !gone.has(i)); if (!rec || rest.length < 20) return false; F.chunks.set(id, rec.cells = rest); }
+  for (const f of sheet) F.id[f] = nid;
+  F.chunks.set(nid, sheet); F.rev++;
+  const nx = alongX ? 0 : side & 1 ? 1 : -1, nz = alongX ? (side & 1 ? 1 : -1) : 0, ox = nx * st.c + nz * st.s, oz = -nx * st.s + nz * st.c, v = from ? (from.body ? [from.body.vx, from.body.vy, from.body.vz] : from.v || [0, 0, 0]) : [0, 0, 0], out = vrand(1, 2.6);
+  const at = _stFineAt(st, sheet[sheet.length >> 1], new THREE.Vector3()); if (from) at.applyMatrix4(from.M);
+  const r = _stSpawn(world, st, nid, sheet, from, [v[0] + ox * out, v[1] + vrand(-0.5, 0.6), v[2] + oz * out], false, 0.5);
+  if (r) { r.shed = 99; r.gen = Math.max(1, r.gen); const s = vrand(0.6, 1.7), rb = r.body && r.body.rb; if (rb) rb.setAngvel({ x: oz * s, y: vrand(-0.5, 0.5), z: -ox * s }, true); }
+  for (let k = 0, n = Math.round(3 * st.mat.glass); k < n; k++) world.spawnGlass?.(at.clone().add(_stV.set(vrand(-1, 1) * w * F.sx, vrand(-1, 1) * h * F.sy, vrand(-1, 1) * w * F.sx)), 5);
+  _gritAt(world, at.x, at.y, at.z, 9, Math.max(1, w * F.sx), 3, [0.06, 0.28], st.color, 1, { x: ox, z: oz });
+  return true;
+}
+/** Air and dust driven out through the windows of a level as what is above comes down on it: a jet from each of n places. */
+let _jetT = 0, _jetN = 0, _peelAt = 0, _chipAt = -1;
+function _stJets(world, st, y, n, from = null) {
+  if (isMobile || !_stNew(world)) return;
+  if (Math.abs(world.time - _jetT) > 0.1) { _jetT = world.time; _jetN = 0; }
+  for (let k = 0; k < n && _jetN < (_stLoad > 0.35 ? 2 : 6); k++, _jetN++) {
+    const side = Math.floor(Math.random() * 4), a = vrand(-0.42, 0.42), lx = side < 2 ? (side ? 0.5 : -0.5) * st.W : a * st.W, lz = side < 2 ? a * st.D : (side > 2 ? 0.5 : -0.5) * st.D, nx = side < 2 ? (side ? 1 : -1) : 0, nz = side < 2 ? 0 : side > 2 ? 1 : -1;
+    const at = new THREE.Vector3(st.x + lx * st.c + lz * st.s, Math.max(0.6, y + vrand(-0.4, 0.4) * st.sy), st.z - lx * st.s + lz * st.c), ox = nx * st.c + nz * st.s, oz = -nx * st.s + nz * st.c;
+    if (from) at.applyMatrix4(from);
+    emitGrit(world.scene, at, 12, { spread: 0.5, speed: [7, 17], up: [-0.5, 2.5], size: [0.05, 0.2], color: st.color, dir: { x: ox, z: oz } });
+    for (let j = 0; j < 3; j++) world.spawnDustBurst?.(at.clone().addScaledVector(_stV.set(ox, 0, oz), 0.5 + j * 1.5), 0.9 + j * 0.55, 1);
+    if (k === 0) for (let j = 0; j < 2; j++) world.spawnGlass?.(at.clone(), 8);
+  }
+}
+/** The skin of a tower whose frame is bending: glass and stone do not bend with it. Where it is bent the most a sheet comes off, a
+ *  few a second. */
+function _steelPeels(world, st, now) {
+  const F = st.steel, Q = st.F; if (now < (st.peelT || 0) && now > (st.peelT || 0) - 5 || (st.peels || 0) >= 26 || _stChunks > _stCap() * 0.9 || _stLoad > 0.35 || world.time - _peelAt < 0.07 && world.time >= _peelAt) return;
+  let best = -1, by = 0.16;
+  for (let k = 0; k < 24; k++) { const i = Math.floor(Math.random() * F.n), [x, y, z] = F.at[i]; if (F.bare[i] || !F.w[i] || y < 1 || (x && z && x < F.fx - 1 && z < F.fz - 1)) continue; const s = strainOf(F, i); if (s > by) { by = s; best = i; } }
+  if (best < 0) { st.peelT = now + 0.1; return; }
+  const [x, y, z] = F.at[best], sides = []; if (!x) sides.push(0); if (x === F.fx - 1) sides.push(1); if (!z) sides.push(2); if (z === F.fz - 1) sides.push(3);
+  const side = sides[Math.floor(Math.random() * sides.length)], nu = side > 1 ? Q.nx : Q.nz, gu = side > 1 ? (x + Math.random()) / F.fx : (z + Math.random()) / F.fz;
+  const ok = _stPeel(world, st, 1, _steelPose(st, [best]), side, Math.floor(gu * nu), Math.floor((y + Math.random()) / F.fy * Q.ny), Math.max(1, Math.round(vrand(0.8, 1.9) / Q.sx)), Math.max(2, Math.round(vrand(1, 2.8) / Q.sy)));
+  if (ok) _peelAt = world.time;
+  st.peelT = now + (ok ? vrand(0.16, 0.42) / (0.5 + by) : 0.05); if (ok) { st.peels = (st.peels || 0) + 1; world.onGlassBreak?.(st.b, st.size); }
+}
 function _stShed(world, rec, now) {
   const st = rec.st, F = st.F, cells = F.chunks.get(rec.id), L = F.nx * F.nz;
   if (!cells || cells.length < 60) return;
+  // (more often than not it is a sheet of its outside)
+  if (_stNew(world) && Math.random() < 0.6 && _stChunks < _stCap() * 0.8) { const c = cells[Math.floor(Math.random() * cells.length)], side = Math.floor(Math.random() * 4); if (_stPeel(world, st, rec.id, rec, side, side > 1 ? c % F.nx : ((c / F.nx) | 0) % F.nz, (c / L) | 0, Math.max(1, Math.round(vrand(0.8, 2.2) / F.sx)), Math.max(2, Math.round(vrand(1, 3) / F.sy)))) return; }
   let seed = -1;
   for (let t = 0; t < 14 && seed < 0; t++) { const c = cells[Math.floor(Math.random() * cells.length)]; if (st.brk[c] === 255 || t === 13) seed = c; }
   const most = THREE.MathUtils.clamp(Math.round(cells.length * vrand(0.02, 0.07)), 8, 70), sx = (seed % F.nx) * F.sx, sy = ((seed / L) | 0) * F.sy, sz = (((seed / F.nx) | 0) % F.nz) * F.sz;
@@ -5121,6 +5817,9 @@ function _stDrop(st, restore) {
   for (const rec of _stRecs) if (rec.st === st) _stKill(rec, false);
   for (const im of st.meshes) _stGive(im);
   st.meshes.length = 0;
+  st.steel = null; st.work = null; _steelStraight(st);
+  if (st.doomT >= 0 && !b.destroyed) b._felled = false;
+  if (st.bars) { _barGive(st.bars); st.bars = null; } st.left = null; _platesOff(st);
   if (st.mats) { for (const m of st.mats.values()) { m.U.uCarveMask.value = null; m.pool.push(m); } st.mats = null; }
   if (st.foot) { for (const im of st.foot) _stGive(im); st.foot = null; }
   if (st.inner) { _stInnerFree(st.inner.g); st.inner = null; }
@@ -5231,7 +5930,7 @@ function _moveStructs(world, now, dt) {
         // (thrown, it hits what is in its way as any flying piece does)
         if (hd.vel.lengthSq() > 400) world.onChunkFly?.(rec.st.b, root.position.x, root.position.y, root.position.z, rec.r, hd.vel.length(), rec.mass);
       } else {
-        rec.held = null;
+        rec.held = null; rec.gs = 1;
         const v = hd.vel, cells = rec.st.F.chunks.get(rec.id) || rec.cells, st = rec.st, id = rec.id;
         _stKill(rec, false);
         // (what it hit took most of its speed: it drops from there, and breaks as it lands)
@@ -5253,7 +5952,7 @@ function _moveStructs(world, now, dt) {
         if (moving || rec.wasMoving || !rec.still) { rec.M.compose(_stP.set(b.x, b.y, b.z), _stQ.set(b.q[0], b.q[1], b.q[2], b.q[3]), _stOne).multiply(rec.inv0); rec.still = false; }
         rec.wasMoving = moving;
         // (a great piece, falling fast: it sheds as it comes down)
-        if (!isMobile && rec.mass >= 5 && moving && b.vy < -7 && !(rec.shed >= 12) && now > (rec.shedT ??= rec.t0 + vrand(0.15, 0.5)) && shedN < 2) {
+        if (!isMobile && rec.mass >= 5 && moving && b.vy < -7 * Math.sqrt(rec.gs) && !(rec.shed >= 12) && now > (rec.shedT ??= rec.t0 + vrand(0.15, 0.5)) && shedN < 2) {
           shedN++; rec.shed = (rec.shed || 0) + 1; rec.shedT = now + vrand(0.08, 0.24) * (1 + 3 * _stLoad) * (rec.mass > 40 ? 0.6 : 1);
           _stShed(world, rec, now);
         }
@@ -5269,6 +5968,9 @@ function _moveStructs(world, now, dt) {
     }
   }
   if (coreMoved) _coresMoved();
+  // (no frame and no list of what is left of it: nothing may go on being drawn there)
+  for (const st of _structs) if (st.left) _steelLeft(world, st, now); else if (st.bars && !st.steel) { _barGive(st.bars); st.bars = null; }
+  _beamsMove(world, now);
   // (what falls trails its dust: the biggest pieces in the air, a puff each a few times a second)
   if (now - _stTrailT > 0.16 || now < _stTrailT) {
     _stTrailT = now;
@@ -5287,8 +5989,8 @@ function _moveStructs(world, now, dt) {
       const b = rec.body;
       if (!b || rec.dead || rec.restT >= 0 || rec.fade >= 0) continue;
       const s2 = b.vx * b.vx + b.vy * b.vy + b.vz * b.vz;
-      if (s2 < 64) continue;
-      world.onChunkFly(rec.st.b, b.x, b.y, b.z, rec.r, Math.sqrt(s2), rec.mass);
+      if (s2 < 64 * rec.gs) continue;
+      world.onChunkFly(rec.st.b, b.x, b.y, b.z, rec.r, Math.sqrt(s2 / rec.gs), rec.mass);
       if (++n >= 12) break;
     }
   }
@@ -5298,9 +6000,10 @@ function _moveStructs(world, now, dt) {
   for (let k = _structs.length - 1; k >= 0; k--) {
     const st = _structs[k];
     if (st.revDirty) { st.revDirty = false; st.S.rev++; }
+    if (dt > 0 && st.fade < 0) { if (st.steel) _steelTick(world, st, now, dt); else if (st.work) _stWork(world, st, now, dt); }
     _stRefresh(world, st);
     _stSag(world, st, now, dt);
-    if (st.down && !st.fell && (st.landedBig || now - st.downT > 3.2 || now < st.downT)) {
+    if (st.down && !st.fell && (st.landedBig || now - st.downT > 3.2 / Math.sqrt(st.gs) || now < st.downT)) {
       // The fall has landed: its smoke and dust, and what stood at its feet (the game's hook)
       st.fell = true;
       const at = new THREE.Vector3(st.x, 0, st.z), spread = Math.max(1.5, Math.min(24, Math.hypot(st.W, st.D) * 0.65));
@@ -5319,6 +6022,7 @@ function _moveStructs(world, now, dt) {
       _stM.makeTranslation(0, -u * u * (st.b.h + 3), 0);
       for (const im of st.meshes) { im.matrix.copy(_stM); im.matrixWorld.copy(_stM); }
       if (st.foot) for (const im of st.foot) { im.matrix.copy(_stM); im.matrixWorld.copy(_stM); }
+      if (st.bars) { st.bars.matrix.copy(_stM); st.bars.matrixWorld.copy(_stM); }
       if (_core && st.cores.size) { for (const c of st.cores.values()) if (c.id === 1) _core.im.setMatrixAt(c.slot, _fM.multiplyMatrices(_stM, c.C0)); _coresMoved(); }
     }
   }
@@ -5340,7 +6044,7 @@ function _stJolt(st, now) {
  *  it leans further; it groans, and dust and bits fall from the top of that side. What stands of it is drawn so; what
  *  comes loose of it starts from where the lean has it. */
 function _stSag(world, st, now, dt) {
-  if (st.fade >= 0 || st.low || st.own) return;
+  if (st.fade >= 0 || st.low || st.own || st.steel) return;
   const b = st.b, s = st.stress;
   const want = st.down ? st.sagK : THREE.MathUtils.clamp(Math.max(s ? (s.max - 0.7) / 0.3 : 0, b.maxHp > 0 ? (0.3 - b.hp / b.maxHp) / 0.3 : 0), 0, 1);
   const jolt = _stJolt(st, now);
@@ -5408,7 +6112,7 @@ function _stWaves(world, now) {
   }
 }
 function _resetStructs() {
-  _stLater.length = 0; _stHeldHits.length = 0;
+  _stLater.length = 0; _stHeldHits.length = 0; _beamsClear();
   for (const P of _stPlans) P.b._stPlan = null;
   _stPlans.clear(); _stAheadList.length = 0; _stAheadT = -1; _stSince = 0;
   _stWaveList.length = 0; _stTrailT = -1;
@@ -5422,12 +6126,13 @@ function _resetStructs() {
   for (const w of _stLetGo.splice(0)) { const g = w.deref(); if (g) { g.attributes = {}; g.dispose(); } }
   _stInnerAll.clear(); _stInnerBack.clear();
   dropRoomMaterial();
+  for (const im of [..._barSpare.splice(0), ..._postSpare.splice(0)]) im.dispose();
   if (_chunkWorld) { _chunkWorld.dispose(); _chunkWorld = null; }
 }
 /** For tests and the debug overlay: the structures and their pieces. */
 export function getStructStats() {
   return { structs: _structs.length, down: _structs.filter((s) => s.down).length, fading: _structs.filter((s) => s.fade >= 0).length, chunks: _stChunks, pieces: _stRecs.length,
-    resting: _stRecs.filter((r) => r.restT >= 0 && r.fade < 0).length, held: _stRecs.filter((r) => r.held).length, moving: _stRecs.filter((r) => !r.dead && r.body && r.restT < 0 && r.fade < 0).length, meshes: _stMeshes, owed: _stOwes, cores: _structs.reduce((n, s) => n + s.cores.size, 0), engine: _chunkWorld ? _chunkWorld.engine : 'none', bodies: _chunkWorld ? _chunkWorld.count : 0 };
+    resting: _stRecs.filter((r) => r.restT >= 0 && r.fade < 0).length, held: _stRecs.filter((r) => r.held).length, steel: _structs.filter((s) => s.steel).length, steelAwake: _structs.filter((s) => s.steel && !s.steel.asleep).length, giving: _structs.filter((s) => s.work).length, moving: _stRecs.filter((r) => !r.dead && r.body && r.restT < 0 && r.fade < 0).length, meshes: _stMeshes, owed: _stOwes, cores: _structs.reduce((n, s) => n + s.cores.size, 0), engine: _chunkWorld ? _chunkWorld.engine : 'none', bodies: _chunkWorld ? _chunkWorld.count : 0 };
 }
 /** The piece of a building lying nearest (x, z) within reach that a kaiju could pick up: { x, z, r, take() }, or
  *  null. take(): the piece leaves the rigid-body world and follows the handle it returns (an Object3D for the hand
@@ -5577,6 +6282,9 @@ function _stageFalls(stage, scene, buildings) {
     im.matrixAutoUpdate = false; im.castShadow = false; im.receiveShadow = sl.im.receiveShadow;
     wrecks.push(im); stage.add(im);
   }
+  // (the bars of a tower's frame)
+  const bars = isMobile ? null : _barTake();
+  if (bars) { bars.setMatrixAt(0, _barM.makeScale(0.1, 0.1, 0.1)); bars.count = 1; bars.instanceMatrix.needsUpdate = true; stage.add(bars); }
   // (the insides of a building with a structure, _stInnerTake: one program, drawn once here)
   let innerG = null, innerIm = null;
   if (!isMobile) {
@@ -5591,6 +6299,7 @@ function _stageFalls(stage, scene, buildings) {
   }
   console.log(`[prewarm:falls] ${pieces.length} pieces, ${wrecks.length} wreck materials staged in ${(performance.now() - t0).toFixed(0)} ms`);
   return () => {
+    if (bars) _barGive(bars);
     if (innerIm) { _stGive(innerIm); innerG.dispose(); }
     for (const im of pieces) _givePiece(im);
     // (their tag goes, and their vertex array: the vertices are the models')
@@ -5653,7 +6362,7 @@ function _cachedGLB(url, fresh = false) {
 
 /** Building GLB urls a level loads. */
 function _levelBuildingGLBs(level) {
-  return level === 'chicago' ? chicagoBuildingGLBs() : (MAP_LEVELS[level] || MAP_LEVELS.tokyo).buildings();
+  return level === 'range' ? rangeBuildingGLBs() : level === 'chicago' ? chicagoBuildingGLBs() : (MAP_LEVELS[level] || MAP_LEVELS.tokyo).buildings();
 }
 
 /** Load the level's unique building GLB templates (already-loaded ones are skipped). */
@@ -6766,10 +7475,10 @@ export function buildCity(scene, world, opts = {}) {
   _boxDebrisTint = MAP_LEVELS[opts.level]?.boxTint != null ? new THREE.Color(MAP_LEVELS[opts.level].boxTint) : null;
   // The ring stands on Hutchinson Field unless a level moves it (dc.js does)
   setArenaSite();
-  const res = opts.level === 'chicago' ? buildChicago(scene, world, opts, CITY_KIT)
+  const res = opts.range ? buildRange(scene, world, opts, CITY_KIT, _RANGE_KIT) : opts.level === 'chicago' ? buildChicago(scene, world, opts, CITY_KIT)
     : (MAP_LEVELS[opts.level] || MAP_LEVELS.tokyo).build(scene, world, opts, CITY_KIT);
   // Queued collapse effects, a few buildings per frame (see _drainCollapseFx)
-  (res.cityAnimators || (res.cityAnimators = [])).push({ update: () => { _drainCollapseFx(world); _updateFalls(world); } });
+  (world.strikeWreck = (...a) => strikeWreck(world, ...a), res.cityAnimators || (res.cityAnimators = [])).push({ update: () => { _drainCollapseFx(world); _updateFalls(world); } });
   // (the rigid-body engine for the pieces of a collapse: fetched now, off the loading path; until it is there they fall by the simple rule)
   // (not on phones: their few pieces fall by the simple rule, and the download and the solver's time are saved)
   if (!world.noStructure && !isMobile) loadChunkPhysics();

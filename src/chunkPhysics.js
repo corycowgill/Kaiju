@@ -11,6 +11,9 @@
 // real thing at this scale, as for every other falling thing in it; at true scale a tower's
 // top takes nine seconds to reach the street.
 export const GRAVITY = 26;
+/** The share of it a building of height H (u) comes down with: a house at the full pace, a tower slower, as it is to the eye
+ *  (57 u: half; 90 u: a third). A tower's top was in the street in two seconds, and looked like a model of one. */
+export const fallScale = (H) => (H <= 15 ? 1 : Math.max(0.36, Math.pow(15 / H, 0.55)));
 
 let RAPIER = null, _loading = null, _failed = false;
 /** Fetch and start the engine (once). Resolves true when it is there, false when it cannot be had. */
@@ -64,6 +67,8 @@ export function createChunkWorld(opts = {}) {
   return RAPIER && !opts.simple ? _rapierWorld() : _simpleWorld();
 }
 
+/** How b is turned as a sees it: a* b. */
+const _between = (a, b) => [a.w * b.x - a.x * b.w - a.y * b.z + a.z * b.y, a.w * b.y + a.x * b.z - a.y * b.w - a.z * b.x, a.w * b.z - a.x * b.y + a.y * b.x - a.z * b.w, a.w * b.w + a.x * b.x + a.y * b.y + a.z * b.z];
 // ------------------------------------------------------------------ Rapier
 function _rapierWorld() {
   const R = RAPIER;
@@ -133,8 +138,10 @@ function _rapierWorld() {
     // (light: a small piece. It lands on the street, on what stands and on nothing else: most of the cost of a heap was
     // its hundred smallest pieces shouldering each other)
     // (apart: seconds before it meets the other pieces: one that has just broken off another starts inside it)
-    addBody({ x, y, z, q = null, boxes, density = 1, vel = null, spin = null, tag = null, ghost = 0, apart = 0, light = false }) {
+    // (gs: the share of gravity it falls with)
+    addBody({ x, y, z, q = null, boxes, density = 1, vel = null, spin = null, tag = null, ghost = 0, apart = 0, light = false, gs = 1 }) {
       const desc = R.RigidBodyDesc.dynamic().setTranslation(x, y, z).setLinearDamping(0.03).setAngularDamping(0.25).setCanSleep(true);
+      if (gs !== 1) desc.setGravityScale(gs);
       if (q) desc.setRotation({ x: q[0], y: q[1], z: q[2], w: q[3] });
       if (vel) desc.setLinvel(vel[0], vel[1], vel[2]);
       if (spin) desc.setAngvel({ x: spin[0], y: spin[1], z: spin[2] });
@@ -157,7 +164,7 @@ function _rapierWorld() {
       body.grp = _groups(light ? _G_LIGHT : _G_BODY, full);
       body.ext = boxes.reduce((m, b) => Math.max(m, Math.hypot(Math.abs(b[0]) + b[3], Math.abs(b[1]) + b[4], Math.abs(b[2]) + b[5])), 0);
       // (a contact is reported once it pushes harder than the body's own weight a few times over: an impact, not a rest)
-      const thr = Math.max(1e-3, body.mass * GRAVITY * 2.5);
+      const thr = Math.max(1e-3, body.mass * GRAVITY * gs * 2.5);
       for (const c of body.colliders) { c.setActiveEvents(R.ActiveEvents.CONTACT_FORCE_EVENTS); c.setContactForceEventThreshold(thr); }
       bodies.add(body);
       return body;
@@ -172,6 +179,12 @@ function _rapierWorld() {
       for (const b of bodies) if (b.frozen && b.y > body.y - 0.3 && (b.x - body.x) ** 2 + (b.y - body.y) ** 2 + (b.z - body.z) ** 2 < (body.ext + b.ext) ** 2) thaw(b); // (what lay on it)
     },
     setVelocity(body, vx, vy, vz) { if (body.rb) { thaw(body); body.rb.setLinvel({ x: vx, y: vy, z: vz }, true); body.vx = vx; body.vy = vy; body.vz = vz; } },
+    /** Full gravity from now on (addBody gs), and contacts reported as at full gravity: it is down. */
+    settleDown(body) {
+      body.rb.setGravityScale(1, false);
+      const thr = Math.max(1e-3, body.mass * GRAVITY * 2.5);
+      for (const c of body.colliders) c.setContactForceEventThreshold(thr);
+    },
     /** The body hangs from the point (x, y, z) of the world, free to swing about it, for `seconds`: a piece of a
      *  steel frame held by what has not yet torn. */
     hang(body, x, y, z, seconds) {
@@ -180,16 +193,19 @@ function _rapierWorld() {
       joints.add(rec); (body.joints || (body.joints = [])).push(rec);
     },
     /** Two bodies pinned to each other at (x, y, z) for `seconds`: they turn about it but do not part. */
-    link(a, b, x, y, z, seconds) {
+    // (steel: what ties them resists being folded, and gives for good past about a right angle)
+    link(a, b, x, y, z, seconds, steel = 0) {
       if (!a.rb || !b.rb) return;
-      const rec = { j: world.createImpulseJoint(R.JointData.spherical(local(a.rb, x, y, z), local(b.rb, x, y, z)), a.rb, b.rb, true), t: seconds };
+      const rec = { a, b, steel, most: 1.25 + 0.5 * ((bodies.size * 0.618) % 1), q0: steel ? _between(a.rb.rotation(), b.rb.rotation()) : null, j: world.createImpulseJoint(R.JointData.spherical(local(a.rb, x, y, z), local(b.rb, x, y, z)), a.rb, b.rb, true), t: seconds };
       joints.add(rec); (a.joints || (a.joints = [])).push(rec); (b.joints || (b.joints = [])).push(rec);
     },
     /** Whatever holds the body lets go. */
     release(body) {
+      if (body.joints && body.joints.some((r) => r.j && r.steel)) { for (const r of body.joints) r.t = Math.min(r.t, r.steel ? 1.4 : 0); return; }   // (steel does not let go at a knock)
       for (const rec of body.joints || []) { if (rec.j) { world.removeImpulseJoint(rec.j, true); rec.j = null; } joints.delete(rec); }
       if (body.joints) body.joints.length = 0;
     },
+    linked(a, b) { return !!(a.joints && a.joints.some((r) => r.j && (r.a === b || r.b === b))); },
     held(body) { return !!(body.joints && body.joints.some((r) => r.j)); },
     wake(body) { if (body.rb) { thaw(body); body.rb.wakeUp(); } },
     /** Something that shoves the pieces about without being moved by them (the kaiju): a ball at (x, y, z). */
@@ -220,6 +236,13 @@ function _rapierWorld() {
           if (b.frozen) { b.pvx = b.pvy = b.pvz = 0; if (b.ghost > 0) b.ghost = Math.max(b.ghost, _STEP * 2); else continue; }
           const v = b.rb.linvel(); b.pvx = v.x; b.pvy = v.y; b.pvz = v.z;
           if (b.ghost > 0 && (b.ghost -= _STEP) <= 0) for (const c of b.colliders) c.setCollisionGroups(b.grp);
+        }
+        for (const rec of joints) if (rec.steel && rec.j && rec.a.rb && rec.b.rb && !rec.a.frozen && !rec.b.frozen) {
+          const { a, b } = rec, wa = a.rb.angvel(), wb = b.rb.angvel(), Ia = a.mass * a.ext * a.ext, Ib = b.mass * b.ext * b.ext, s = Ia + Ib || 1, f = Math.min(0.5, rec.steel * _STEP);
+          const mx = (wa.x * Ia + wb.x * Ib) / s, my = (wa.y * Ia + wb.y * Ib) / s, mz = (wa.z * Ia + wb.z * Ib) / s;
+          a.rb.setAngvel({ x: wa.x + (mx - wa.x) * f, y: wa.y + (my - wa.y) * f, z: wa.z + (mz - wa.z) * f }, false); b.rb.setAngvel({ x: wb.x + (mx - wb.x) * f, y: wb.y + (my - wb.y) * f, z: wb.z + (mz - wb.z) * f }, false);
+          const q = _between(a.rb.rotation(), b.rb.rotation()), o = rec.q0, d = Math.abs(q[0] * o[0] + q[1] * o[1] + q[2] * o[2] + q[3] * o[3]);
+          if (2 * Math.acos(Math.min(1, d)) > rec.most) rec.t = 0;
         }
         for (const rec of joints) if ((rec.t -= _STEP) <= 0) { if (rec.j) world.removeImpulseJoint(rec.j, true); rec.j = null; joints.delete(rec); }
         world.step(queue);
@@ -302,12 +325,12 @@ function _simpleWorld() {
   const api = {
     engine: 'simple',
     get count() { return bodies.size; },
-    addStatic() {}, removeStatic() {}, hasStatic() { return false; }, pusher() {}, wake() {}, hang() {}, link() {}, release() {}, held() { return false; },
-    addBody({ x, y, z, q = null, boxes, density = 1, vel = null, spin = null, tag = null, ghost = 0 }) {
+    addStatic() {}, removeStatic() {}, hasStatic() { return false; }, pusher() {}, wake() {}, hang() {}, link() {}, release() {}, held() { return false; }, settleDown(b) { b.gs = 1; },
+    addBody({ x, y, z, q = null, boxes, density = 1, vel = null, spin = null, tag = null, ghost = 0, gs = 1 }) {
       let lo = Infinity, vol = 0, ext = 0;
       for (const b of boxes) { lo = Math.min(lo, b[1] - b[4]); vol += 8 * b[3] * b[4] * b[5]; ext = Math.max(ext, Math.abs(b[0]) + b[3], Math.abs(b[2]) + b[5]); }
       const body = { rb: null, tag, x, y, z, q: q ? q.slice() : [0, 0, 0, 1], vx: vel ? vel[0] : 0, vy: vel ? vel[1] : 0, vz: vel ? vel[2] : 0, pvx: 0, pvy: 0, pvz: 0,
-        wx: spin ? spin[0] : 0, wy: spin ? spin[1] : 0, wz: spin ? spin[2] : 0, mass: vol * density, sleeping: false, colliders: [], still: 0,
+        wx: spin ? spin[0] : 0, wy: spin ? spin[1] : 0, wz: spin ? spin[2] : 0, mass: vol * density, gs, sleeping: false, colliders: [], still: 0,
         rest: Math.max(0.3, Math.min(-lo, ext)), hits: 0, live: true };
       bodies.add(body);
       return body;
@@ -319,7 +342,7 @@ function _simpleWorld() {
       if (!(dt > 0)) return;
       for (const b of bodies) {
         if (b.sleeping) continue;
-        b.vy -= GRAVITY * dt;
+        b.vy -= GRAVITY * b.gs * dt;
         b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
         const w = Math.hypot(b.wx, b.wy, b.wz);
         if (w > 1e-4) {

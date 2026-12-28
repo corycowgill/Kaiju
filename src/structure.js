@@ -328,13 +328,16 @@ export function strike(S, x, y, z, r, amount) {
 }
 
 /** Solve the structure after cells have gone. Returns { crushed: [cell, ...] (given way under load),
- *  chunks: [{ id, cells: [cell, ...] }] (loose now: rigid bodies for the game to drop) }. */
-export function settle(S) {
-  const out = { crushed: [], chunks: [] };
+ *  chunks: [{ id, cells: [cell, ...] }] (loose now: rigid bodies for the game to drop), more }.
+ *  rounds: at most this many rounds of failure now. more: there is more to come, and settle() is to be called again (a
+ *  tower's foot giving way is a hundred rounds; all of them in one frame, nobody saw one thing bring down the next). */
+export function settle(S, rounds = Infinity) {
+  const out = { crushed: [], chunks: [], more: false };
   if (!S.solidCount) return out;
   for (let it = 0; it < S.ny * 8 + 64; it++) {
     _support(S);
     if (!_stress(S, out)) break;
+    if (it + 1 >= rounds) { out.more = true; break; }
   }
   _support(S);
   // What is not held leaves, in connected groups
@@ -366,11 +369,11 @@ export function settle(S) {
 
 /** The building as a whole has given up (its health is spent): what is left carries a fraction of what it did,
  *  and if even that holds, the level worst off gives way. Then settle() as ever; returns its result. */
-export function fail(S) {
+export function fail(S, rounds = Infinity) {
   S.failing = true;
   S.capScale = STRUCT_TUNE.failing;
-  const out = settle(S);
-  if (out.chunks.length || out.crushed.length || !S.standing) return out;
+  const out = settle(S, rounds);
+  if (out.more || out.chunks.length || out.crushed.length || !S.standing) return out;
   // (still up: the level with the least left of what it was built with goes: the lowest such, so most comes down)
   const { nx, nz, ny } = S, L = nx * nz;
   let pick = -1, least = Infinity;
@@ -386,13 +389,13 @@ export function fail(S) {
   const order = [];
   for (let c = 0; c < L; c++) { const i = L * pick + c; if (S.solid[i] && S.id[i] === 1) order.push(i); }
   order.sort((a, b) => S.hp[a] / S.hp0[a] - S.hp[b] / S.hp0[b] || a - b);
-  const more = { crushed: [], chunks: [] };
+  const more = { crushed: [], chunks: [], more: false };
   for (let k = 0; k < order.length; k++) {
     _remove(S, order[k]); more.crushed.push(order[k]);
     if (k + 1 < Math.ceil(order.length * 0.45)) continue;
-    const r = settle(S);
-    more.crushed.push(...r.crushed); more.chunks.push(...r.chunks);
-    if (r.chunks.length) break;
+    const r = settle(S, rounds);
+    more.crushed.push(...r.crushed); more.chunks.push(...r.chunks); more.more = r.more;
+    if (r.more || r.chunks.length) break;
   }
   return more;
 }

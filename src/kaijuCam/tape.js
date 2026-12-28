@@ -259,17 +259,19 @@ export function createTape(opts = {}) {
   function regCarve(U) {
     if (looks.has(U)) return;
     const keys = Object.keys(U).filter((k) => _numLen(U[k].value) > 0);
-    let size = 1; for (const k of keys) size += _numLen(U[k].value);
+    let size = 2; for (const k of keys) size += _numLen(U[k].value);
     const id = regVec(size, (out, was) => {
-      out[0] = refAs(U.uCarveMask?.value || null, was[0]);
-      let i = 1; for (const k of keys) i = _numGet(U[k].value, out, i);
+      out[0] = refAs(U.uCarveMask?.value || null, was[0]); out[1] = refAs(U.uCarveBend?.value || null, was[1]);
+      let i = 2; for (const k of keys) i = _numGet(U[k].value, out, i);
     }, (v) => {
       if (U.uCarveMask) U.uCarveMask.value = refs[v[0]] || null;
-      let i = 1; for (const k of keys) i = _uSet(U[k], v, i);
+      if (U.uCarveBend) U.uCarveBend.value = refs[v[1]] || null;
+      let i = 2; for (const k of keys) i = _uSet(U[k], v, i);
     });
-    vecs[id].refs = 1;
+    vecs[id].refs = 2;
     looks.set(U, id);
     if (U.uCarveMask?.value) regTexture(U.uCarveMask.value);
+    if (U.uCarveBend?.value) regTexture(U.uCarveBend.value);
   }
   function regFx(o) {
     const fx = o.fx;
@@ -539,7 +541,7 @@ export function createTape(opts = {}) {
         // (new geometry, material or carve uniforms on a pooled mesh: track them from now. r.geo, r.mat, r.mask: the ones known already)
         if (r.dyn && o.geometry && r.geo !== o.geometry) { r.geo = o.geometry; regGeometry(o.geometry, r); }
         if (m && r.mat !== m && !Array.isArray(m)) { if (!looks.has(m)) { regMaterial(m); _dep(r, looks.get(m)); } r.mat = m; }
-        if (U) { if (!looks.has(U)) { regCarve(U); _dep(r, looks.get(U)); } else if (U.uCarveMask?.value && r.mask !== U.uCarveMask.value) { regTexture(U.uCarveMask.value); if (arrayOf.has(U.uCarveMask.value)) r.mask = U.uCarveMask.value; } }
+        if (U) { if (!looks.has(U)) { regCarve(U); _dep(r, looks.get(U)); } else if (U.uCarveMask?.value && r.mask !== U.uCarveMask.value) { regTexture(U.uCarveMask.value); if (arrayOf.has(U.uCarveMask.value)) r.mask = U.uCarveMask.value; } if (U.uCarveBend?.value && !arrayOf.has(U.uCarveBend.value)) regTexture(U.uCarveBend.value); }
         if (o.isInstancedMesh && !arrayOf.has(o.instanceMatrix)) regAttr(o.instanceMatrix, true);
         if (o.isFxMesh && o.fx && !looks.has(o.fx)) { regFx(o); _dep(r, looks.get(o.fx)); for (const a of fxArrays.get(o.fx) || []) _depA(r, a); }
         for (const d of r.deps) due(d);

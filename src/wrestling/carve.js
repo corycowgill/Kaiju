@@ -69,12 +69,36 @@ const mkU = () => ({
   uCarveG0: { value: new THREE.Vector4() },   // the grid's middle at its foot (x, y, z), and this piece's id
   uCarveG1: { value: new THREE.Vector4(1, 0, 1, 1) },   // cos and sin of the lot's turn, cells along x and z
   uCarveG2: { value: new THREE.Vector4(1, 1, 1, 1) },   // 1 / a cell's size (x, y, z), levels
+  // what stands of a tower whose steel is giving is drawn through the bend of it (steelFrame.js bendOf): how far each corner
+  // of a coarse lattice over the building is from where it was built, a texel a corner; and the lattice's cells, and whether it is on
+  uCarveBend: { value: null },
+  uCarveBN: { value: new THREE.Vector4(1, 1, 1, 0) },
   uCarveMin: corners(BIG),
   uCarveMax: corners(-BIG),
 });
 // (aPiece: a loose piece of a building's own number, plus a thousand, and its glow. All the pieces of one building share
 // one material: with one each, everything the lights and the fog are was sent again for every piece, every frame)
-const VERT_HEAD = '#ifdef KAIJU_CARVE\nattribute vec2 aPiece;\nvarying vec2 vPiece;\nvarying vec3 vCarveW;\n#endif\n';
+const VERT_HEAD = `#ifdef KAIJU_CARVE
+attribute vec2 aPiece;
+varying vec2 vPiece;
+varying vec3 vCarveW;
+uniform highp sampler2D uCarveBend;
+uniform vec4 uCarveBN;
+uniform vec4 uCarveG0;
+uniform vec4 uCarveG1;
+uniform vec4 uCarveG2;
+vec3 carveBendAt( ivec3 g, ivec3 n ) { return texelFetch( uCarveBend, ivec2( g.x + ( n.x + 1 ) * g.z, g.y ), 0 ).xyz; }
+vec3 carveBend( vec3 w ) {
+	vec3 r = w - uCarveG0.xyz, n = uCarveBN.xyz;
+	vec3 u = clamp( vec3( uCarveG1.x * r.x - uCarveG1.y * r.z, r.y, uCarveG1.y * r.x + uCarveG1.x * r.z ) * uCarveG2.xyz / vec3( uCarveG1.z, uCarveG2.w, uCarveG1.w ) + vec3( 0.5, 0.0, 0.5 ), 0.0, 1.0 ) * n;
+	ivec3 m = ivec3( n + 0.5 ), g = min( ivec3( u ), m - 1 );
+	vec3 f = u - vec3( g );
+	vec3 d = mix( mix( mix( carveBendAt( g, m ), carveBendAt( g + ivec3( 1, 0, 0 ), m ), f.x ), mix( carveBendAt( g + ivec3( 0, 0, 1 ), m ), carveBendAt( g + ivec3( 1, 0, 1 ), m ), f.x ), f.z ),
+		mix( mix( carveBendAt( g + ivec3( 0, 1, 0 ), m ), carveBendAt( g + ivec3( 1, 1, 0 ), m ), f.x ), mix( carveBendAt( g + ivec3( 0, 1, 1 ), m ), carveBendAt( g + ivec3( 1, 1, 1 ), m ), f.x ), f.z ), f.y );
+	return vec3( uCarveG1.x * d.x + uCarveG1.y * d.z, d.y, uCarveG1.x * d.z - uCarveG1.y * d.x );
+}
+#endif
+`;
 const VERT_MAIN = `
 #ifdef KAIJU_CARVE
 	vPiece = aPiece;
@@ -83,6 +107,25 @@ const VERT_MAIN = `
 	#else
 		vCarveW = position;
 	#endif
+#endif
+`;
+// (the walls go where the steel carries them; which cell a fragment is in is still told by where it was built. Loose pieces have
+// a body of their own, and are as stiff as ever)
+const VERT_BEND = `
+#ifdef KAIJU_CARVE
+	if ( uCarveBN.w > 0.5 && aPiece.x < 500.0 ) {
+		vec3 carveB = carveBend( vCarveW );
+		#ifdef KAIJU_CARVE_ROOMS
+			// (a wall is a few great triangles and stays flat between its corners; the rooms behind it are fine enough to follow
+			// every kink, and their floors came out through it. They draw in a little, the more it is bent)
+			carveB.xz -= ( vCarveW.xz - uCarveG0.xz ) * min( 0.14, 0.1 * length( carveB ) );
+		#endif
+		#ifdef USE_INSTANCING
+			transformed += inverse( mat3( instanceMatrix ) ) * carveB;
+		#else
+			transformed += carveB;
+		#endif
+	}
 #endif
 `;
 const FRAG_HEAD = `
@@ -229,7 +272,7 @@ function installCarveShader() {
   for (const id of CARVE_LIBS) {
     const L = THREE.ShaderLib[id];
     if (!L || L.fragmentShader.includes(CARVE_DEFINE) || !L.vertexShader.includes('void main() {') || !L.fragmentShader.includes('void main() {')) continue;
-    L.vertexShader = VERT_HEAD + L.vertexShader.replace('void main() {', 'void main() {' + VERT_MAIN);
+    L.vertexShader = VERT_HEAD + L.vertexShader.replace('void main() {', 'void main() {' + VERT_MAIN).replace('#include <begin_vertex>', '#include <begin_vertex>' + VERT_BEND);
     L.fragmentShader = FRAG_HEAD + L.fragmentShader.replace('void main() {', 'void main() {' + FRAG_MAIN)
       .replace('#include <dithering_fragment>', '#include <dithering_fragment>\n' + FRAG_END);
   }
@@ -241,7 +284,7 @@ function cloneMat(src, U) {
   const c = src.clone();
   c.defines = Object.assign({}, src.defines, { [CARVE_DEFINE]: '' }); // (three's clone() drops a standard material's defines)
   const hook = src.onBeforeCompile;
-  c.onBeforeCompile = function (sh, r) { hook.call(src, sh, r); sh.uniforms.uCarveMode = U.uCarveMode; sh.uniforms.uCarveGlow = U.uCarveGlow; sh.uniforms.uCarveMin = U.uCarveMin; sh.uniforms.uCarveMax = U.uCarveMax; sh.uniforms.uCarveMask = U.uCarveMask; sh.uniforms.uCarveG0 = U.uCarveG0; sh.uniforms.uCarveG1 = U.uCarveG1; sh.uniforms.uCarveG2 = U.uCarveG2; };
+  c.onBeforeCompile = function (sh, r) { hook.call(src, sh, r); sh.uniforms.uCarveMode = U.uCarveMode; sh.uniforms.uCarveGlow = U.uCarveGlow; sh.uniforms.uCarveMin = U.uCarveMin; sh.uniforms.uCarveMax = U.uCarveMax; sh.uniforms.uCarveMask = U.uCarveMask; sh.uniforms.uCarveG0 = U.uCarveG0; sh.uniforms.uCarveG1 = U.uCarveG1; sh.uniforms.uCarveG2 = U.uCarveG2; sh.uniforms.uCarveBend = U.uCarveBend; sh.uniforms.uCarveBN = U.uCarveBN; };
   c.customProgramCacheKey = () => src.customProgramCacheKey();
   return c;
 }
@@ -249,7 +292,7 @@ function cloneMat(src, U) {
 function depthMat(U) {
   const d = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
   d.defines = { [CARVE_DEFINE]: '' };
-  d.onBeforeCompile = (sh) => { sh.uniforms.uCarveMode = U.uCarveMode; sh.uniforms.uCarveGlow = U.uCarveGlow; sh.uniforms.uCarveMin = U.uCarveMin; sh.uniforms.uCarveMax = U.uCarveMax; sh.uniforms.uCarveMask = U.uCarveMask; sh.uniforms.uCarveG0 = U.uCarveG0; sh.uniforms.uCarveG1 = U.uCarveG1; sh.uniforms.uCarveG2 = U.uCarveG2; };
+  d.onBeforeCompile = (sh) => { sh.uniforms.uCarveMode = U.uCarveMode; sh.uniforms.uCarveGlow = U.uCarveGlow; sh.uniforms.uCarveMin = U.uCarveMin; sh.uniforms.uCarveMax = U.uCarveMax; sh.uniforms.uCarveMask = U.uCarveMask; sh.uniforms.uCarveG0 = U.uCarveG0; sh.uniforms.uCarveG1 = U.uCarveG1; sh.uniforms.uCarveG2 = U.uCarveG2; sh.uniforms.uCarveBend = U.uCarveBend; sh.uniforms.uCarveBN = U.uCarveBN; };
   d.customProgramCacheKey = () => _defaultKey.call(_plain);
   return d;
 }

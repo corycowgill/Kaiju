@@ -24,6 +24,7 @@ export const SETTINGS = Object.freeze([
   { id: 'shake', tab: 'DISPLAY', name: 'CAMERA SHAKE', type: 'choice', values: [[0, 'OFF'], [0.5, 'LOW'], [1, 'NORMAL'], [1.5, 'HIGH']], def: 1, desc: 'Camera shake from stomps, powers and blasts.' },
   { id: 'hud', tab: 'DISPLAY', name: 'HUD SIZE', type: 'choice', values: [[0.85, 'SMALL'], [1, 'MEDIUM'], [1.15, 'LARGE']], def: 1, desc: 'Size of the health, rage, score and powers display.' },
   { id: 'quality', tab: 'DISPLAY', name: 'GRAPHICS QUALITY', type: 'choice', values: [['low', 'LOW'], ['med', 'MED'], ['high', 'HIGH']], def: null, special: true, desc: 'Shadows, bloom, particles and texture detail. Changing it reloads the game.' },
+  { id: 'testRange', tab: 'DISPLAY', name: 'DESTRUCTION TEST RANGE', type: 'button', special: true, desc: 'Twenty towers far apart and no army: a place to try the destruction. Opening it reloads the game; open it again here to leave.' },
   // ---- CONTROLS
   { id: 'mouseSens', tab: 'CONTROLS', name: 'MOUSE SENSITIVITY', type: 'slider', min: 0.3, max: 2.5, step: 0.1, def: 1, unit: 'x', desc: 'How far the camera turns for a mouse movement.' },
   { id: 'padSens', tab: 'CONTROLS', name: 'GAMEPAD LOOK SPEED', type: 'slider', min: 0.3, max: 2.5, step: 0.1, def: 1, unit: 'x', desc: 'How fast the right stick turns the camera.' },

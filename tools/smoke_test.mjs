@@ -1862,13 +1862,18 @@ await step('rampage', async () => {
       let flown = 0;
       world.onStructStyle = (kind) => { styles.push(kind); };
       world.onChunkFly = (b, x, y, z, r, speed, mass) => { if (b && Number.isFinite(x + y + z + r + speed + mass)) flown++; else flown = -1e9; };
-      let blows = 0, spent = 0;
+      let blows = 0, spent = 0, goes = false, framed = false;
       const per = u.maxHp * 0.07;
       for (; blows < 40 && !u.destroyed; blows++) {
         u.damage(per * city.toughnessOf(u), new THREE.Vector3(u.x - u.w / 2, 2 + (blows % 2) * 3, u.z + ((blows % 5) - 2) * u.d * 0.2), world, { r: 5 });
-        spent += per;
+        // (its health gone, a tower with a steel frame leans over and goes in the next seconds: what lands on it meanwhile is not what it cost)
+        if (!goes) spent += per;
+        goes = goes || u.destroyed || !!u._felled;
+        framed = framed || city.getStructStats().steel > 0;
         runFor(0.1);
       }
+      if (device === 'desktop' ? !framed && u.h >= 17 : framed) fail(`structure: a tower ${framed ? 'has' : 'has no'} steel frame on ${device}`);
+      if (city.structOf(u)?.st.steel) fail('structure: the tower is down and its steel frame still stands');
       if (!u.destroyed) fail(`structure: ${blows} blows at its foot did not bring the tower down`);
       const su = city.structOf(u), mid = city.getStructStats();
       if (su && !su.down) fail('structure: the tower is destroyed but its structure is not down');

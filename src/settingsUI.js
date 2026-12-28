@@ -44,7 +44,7 @@ export function createSettingsUI(settings, hooks = {}) {
   document.body.appendChild(dialog);
   const $ = (q) => dialog.querySelector(q);
   const list = $('.st-list'), detail = $('.st-detail'), status = $('.cx-status');
-  let tab = 'AUDIO', focusEl = null, prev = {}, cooldown = 0.3, statusTimer = 0, resetArmed = 0, qualityArmed = null, returnFocus = null, holdT = 0;
+  let tab = 'AUDIO', focusEl = null, prev = {}, cooldown = 0.3, statusTimer = 0, resetArmed = 0, qualityArmed = null, rangeArmed = false, returnFocus = null, holdT = 0;
 
   function say(msg, kind = '') { status.textContent = msg; status.dataset.kind = kind; clearTimeout(statusTimer); statusTimer = setTimeout(() => { status.textContent = ''; }, 4000); }
   function valueOf(s) {
@@ -148,7 +148,11 @@ export function createSettingsUI(settings, hooks = {}) {
     if (!el) return;
     if (el.classList.contains('st-tab') || el.classList.contains('st-reset') || el.classList.contains('st-done')) { el.click(); return; }
     const s = settingDef(el.dataset.id); if (!s) return;
-    if (s.type === 'button') { if (s.id === 'remap') openControls(); return; }
+    if (s.type === 'button') {
+      if (s.id === 'remap') openControls();
+      else if (s.id === 'testRange' && hooks.testRange?.(rangeArmed) === 'confirm') { rangeArmed = true; say(i18n.t('PRESS AGAIN TO RELOAD · THIS RUN ENDS'), 'bad'); }
+      return;
+    }
     if (s.type === 'toggle') { settings.set(s.id, !settings.get(s.id)); sound('select'); return; }
     if (s.type === 'choice') {
       const vals = choices(s), i = vals.findIndex(([x]) => x === valueOf(s));
@@ -166,7 +170,7 @@ export function createSettingsUI(settings, hooks = {}) {
     if (dialog.open) return;
     returnFocus = document.activeElement;
     if (t && SETTING_TABS.includes(t)) tab = t;
-    qualityArmed = null; resetArmed = 0;
+    qualityArmed = null; rangeArmed = false; resetArmed = 0;
     onOpen();
     render();
     dialog.showModal();

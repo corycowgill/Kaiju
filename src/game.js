@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.31.4', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.32.0', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -160,9 +160,14 @@ const LEVELS = {
   // A stage of its own on the menu over a city that is there already (base): everything but the menu, the light and the snow
   // knows it as 'chicago' (world.level; world.stage is this key). On show with Santa: in the season, or once he is found
   chicago_winter: { base: 'chicago', winter: true, name: 'WINTER CHICAGO', short: 'WINTER', jp: '冬のシカゴ', tag: 'SNOWY DUSK · THE LOOP', h2: 'WINTER CHICAGO DESTRUCTION', h2jp: '冬のシカゴ破壊', arena: true, data: true, title: 'CHICAGO HEAVYWEIGHT TITLE' },
+  // The test range (levels/range.js): twenty of Chicago's towers on bare ground, no army, nothing to win. Not on the menu
+  // unless it was asked for: ?range=1, or RANGE typed there
+  range: { base: 'chicago', range: true, name: 'TEST RANGE', short: 'RANGE', jp: 'テスト', tag: 'TWENTY TOWERS · NO ARMY', h2: 'TEST RANGE', h2jp: 'テスト', arena: false, data: true, title: '' },
 };
 /** The city under a stage: its models, layout, traffic, place names, records. */
 const _base = (lv) => LEVELS[lv]?.base || lv;
+const _RANGE_ASKED = /[?&]range=1\b/.test(location.search);
+const _onRange = () => !!LEVELS[world.stage]?.range;
 const _stageOpen = (lv) => !LEVELS[lv].winter || !isHidden('santa');
 // data: built from a map layout (src/levels/<level>.js): GLB buildings on
 // every tier, the look layer, open water, explicit bounds and spawns
@@ -178,6 +183,7 @@ function _runModeId(level) {
 }
 const LEVEL_KEY = 'kaijuLevel';
 function _detectLevel() {
+  if (_RANGE_ASKED) return 'range';
   const m = location.search.match(/[?&]level=(\w+)/);
   if (m && LEVELS[m[1]]) return m[1];
   try {
@@ -1588,7 +1594,7 @@ function applyLevelLook(level) {
   resetLookClock();
   setLookLevel(level);
   // (DC, NYC, Seattle, San Francisco: centred on the map, a long fade from its corners out over the surround)
-  buildLookMap(world, _base(level) === 'chicago' ? { x: world.center.x - 200, z: world.center.z, r0: 520, r1: 775 }
+  buildLookMap(world, _onRange() ? { x: 0, z: 0, r0: 620, r1: 1250 } : _base(level) === 'chicago' ? { x: world.center.x - 200, z: world.center.z, r0: 520, r1: 775 }
     : level === 'dc' || level === 'nyc' || level === 'seattle' || level === 'sf' || level === 'tokyo' ? { x: world.center.x, z: world.center.z, r0: _dcEdge(world.bounds, 0), r1: _dcEdge(world.bounds, 650) } : null);
   if (_LAYER_LOOKS[level]) sun.position.copy(_sunOffset); // until a kaiju exists to follow
   if (changed && Q_HIGH) _captureEnv();
@@ -1648,7 +1654,7 @@ function buildWorldCity() {
   world.arena = null; // ...and, built for the wrestling mode, its ring (chicago_arena.js)
   world.stage = selectedLevel; world.winter = !!LEVELS[selectedLevel].winter;
   if (setSnow(world.winter)) forgetPieceKeys(); // (off again: every model the winter city shares with the others is as it was)
-  const res = buildCity(scene, world, { lite: isMobile, glb: GLB_CONTENT, level: _base(selectedLevel), winter: world.winter, mode: (world.builtMode = _runModeId(selectedLevel)) });
+  const res = buildCity(scene, world, { lite: isMobile, glb: GLB_CONTENT, level: _base(selectedLevel), winter: world.winter, range: _onRange(), mode: (world.builtMode = _runModeId(selectedLevel)) });
   const { buildings, grid, bodiesIM, cityAnimators, cityRadius } = res;
   world.buildings = buildings;
   world.buildingGrid = grid; world._militaryNavigation = null;
@@ -1677,7 +1683,7 @@ function buildWorldCity() {
     beltName.parentNode.setAttribute('font-size', String(Math.min(14, Math.round(14 * 19 / t.length * 10) / 10)));
   }
   window.__barrier = res.barrier || _tokyoBarrier;
-  applyLevelLook(world.stage);
+  applyLevelLook(_onRange() ? 'chicago' : world.stage);
   _dressStage();
 }
 /** Winter: snow for all that stands in the city (after a build, and again once its models are placed, before anything links). */
@@ -1974,6 +1980,12 @@ const settingsUI = createSettingsUI(settings, {
   sound: (k) => audio.ui?.(k),
   blocked: () => controlsUI.isOpen,
   openControls: () => controlsUI.open(),
+  testRange(confirmed) {
+    if (!confirmed && state.kaiju && !state.gameOver && !_onRange()) return 'confirm';
+    if (!_onRange()) { _payRun(); if (state.kaiju && !state.gameOver) playerHistory.finish('left', { score: state.score, wave: state.wave }); flushPlayer(); }
+    const q = new URLSearchParams(location.search); if (_RANGE_ASKED) q.delete('range'); else q.set('range', '1');
+    location.search = q.toString();
+  },
   quality: {
     get: () => QUALITY,
     // (a run in progress is thrown away by the reload: the first press only warns)
@@ -2801,6 +2813,7 @@ let _showLevel = () => {}; // highlights a level card (set by the block below)
   if (levelDiv) {
     for (const lv of Object.keys(LEVELS)) {
       const L = LEVELS[lv];
+      if (L.range) continue; // (no card: it is opened in SETTINGS, DISPLAY)
       const card = document.createElement('div');
       card.className = 'level-card';
       card.dataset.level = lv;
@@ -3515,6 +3528,7 @@ function _showMobileDataWarning() {
 // ------------------------- Start game -------------------------
 let _startingGame = false; // guard against double-start during async load
 let _worldTemplatesLoaded = false; // building/debris/enemy GLBs parsed (desktop)
+const _bldgSet = () => (_onRange() ? 'range' : world.level); // (the test range loads its own twenty towers, not the city)
 const _bldgLevelsLoaded = new Set(); // levels whose building GLB templates are parsed
 
 // The parsed kaiju GLB for the current/last run, keyed by monster. Picking
@@ -4174,7 +4188,7 @@ function restartInPlace(preserveOnline = false) {
   _hudLastScore = -1;
   _hudKey = {};
   buildWorldCity();
-  if (_bldgLevelsLoaded.has(world.level)) { flushPendingGLBBuildings(scene); _detachEmptyBuildingGroups(); _dressStage(); }
+  if (_bldgLevelsLoaded.has(_bldgSet())) { flushPendingGLBBuildings(scene); _detachEmptyBuildingGroups(); _dressStage(); }
   document.getElementById('gameover').classList.add('hidden');
   document.getElementById('minimap').classList.add('hidden');
   document.getElementById('boss-bar').style.display = 'none';
@@ -4287,7 +4301,7 @@ async function startGame(key) {
     tutorialRun = !onlineSession && !tourRun && !challengeRun && modePicker.value === 'title' && playersPicker.value === 'tutorial';
     _fillLoading(key);
     await _startGameInner(key);
-    if (modePicker.value !== 'title' && !localMatch && !onlineSession) beginPlayerHistory();
+    if (modePicker.value !== 'title' && !localMatch && !onlineSession && !_onRange()) beginPlayerHistory();
     return true;
   } catch (e) {
     reportLoadError('startGame', key, e);
@@ -4525,7 +4539,7 @@ async function _startGameInner(key) {
           loadingStatus.textContent = label.toUpperCase();
           updateLoadingUI();
         }),
-        loadBuildingTemplates(onBldgProgress, world.level),
+        loadBuildingTemplates(onBldgProgress, _bldgSet()),
         loadDebrisTemplates(world.level),
         loadEnemyTemplates((loaded, total, label) => {
           progress.enemyLoaded = loaded;
@@ -4535,14 +4549,14 @@ async function _startGameInner(key) {
         }),
       ]);
       _worldTemplatesLoaded = true;
-      _bldgLevelsLoaded.add(world.level);
+      _bldgLevelsLoaded.add(_bldgSet());
     }
     // Chicago's buildings are GLB on every tier (phone LOW included)
     const bldgGLB = GLB_CONTENT || _dataLevel(world.level);
-    if (bldgGLB && !_bldgLevelsLoaded.has(world.level)) {
+    if (bldgGLB && !_bldgLevelsLoaded.has(_bldgSet())) {
       // First run on this level (another level's templates are already parsed)
-      await Promise.all([loadBuildingTemplates(onBldgProgress, world.level), GLB_CONTENT ? loadDebrisTemplates(world.level) : null]);
-      _bldgLevelsLoaded.add(world.level);
+      await Promise.all([loadBuildingTemplates(onBldgProgress, _bldgSet()), GLB_CONTENT ? loadDebrisTemplates(world.level) : null]);
+      _bldgLevelsLoaded.add(_bldgSet());
     }
     _kaijuCache = { key, glb };
     if (rivalLoad) _rivalCache = { key: rivalKey, cfg: MONSTERS[rivalKey], glb: await rivalLoad };
@@ -4653,15 +4667,15 @@ async function _startGameInner(key) {
   // smaller cap (60 cars, 50 civilians) so the per-frame AI loop stays
   // under budget on weaker GPUs.
   prepareMilitaryNavigation(world);
-  state.cars = spawnCars(scene, isMobile ? 60 : 340, 380, isMobile ? 48 : 40);
+  state.cars = _onRange() ? [] : spawnCars(scene, isMobile ? 60 : 340, 380, isMobile ? 48 : 40);
   // Spawn ambient pedestrians who panic + flee when the kaiju approaches
-  state.civilians = spawnCivilians(scene, isMobile ? 36 : 150, 350);
+  state.civilians = _onRange() ? [] : spawnCivilians(scene, isMobile ? 36 : 150, 350);
 
   // Kick off looping background music. Tries assets/music.{mp3,ogg,wav};
   // falls back to a procedural ambient drone if no asset is present.
   audio.startMusic();
 
-  achievements.beginRun({ mode: (localMatch || onlineSession || tutorialRun) ? null : gameMode === 'title' ? 'wrestling' : gameMode === 'havoc' ? 'havoc' : null,
+  achievements.beginRun({ mode: (_onRange() || localMatch || onlineSession || tutorialRun) ? null : gameMode === 'title' ? 'wrestling' : gameMode === 'havoc' ? 'havoc' : null,
     monster: key, level: world.level || selectedLevel });
   if (gameMode === 'lone') {
     const role = document.getElementById('lone-role').value;
@@ -4689,7 +4703,7 @@ async function _startGameInner(key) {
   }
   await _preloadUpgradeArt(); // (the upgrade screen's art, decoded before play)
   // Kaijupalooza!'s stage PAs (Chicago): their music fetched (desktop: decoded) before play
-  if (world.level === 'chicago' && !world.winter) { loadingStatus.textContent = 'SOUNDCHECK'; await audio.stagePreload(); }
+  if (world.level === 'chicago' && !world.winter && !_onRange()) { loadingStatus.textContent = 'SOUNDCHECK'; await audio.stagePreload(); }
   // (a car in the kaiju's hand is a mesh of its own, not one of the traffic's batches: its shader was built as it was picked up)
   let handCar = null;
   try {
@@ -4720,6 +4734,7 @@ async function _startGameInner(key) {
 let _voKey = ''; // the match whose voice lines are loaded (audio.voPreload)
 /** Hide the in-run HUD (game over, quit to menu). */
 function _hideRunHUD() {
+  if (_range.tip) { _range.tip.remove(); _range.tip = null; }
   document.getElementById('local-controls').hidden = true;
   document.getElementById('local-markers').hidden = true;
   document.exitPointerLock?.();
@@ -5216,6 +5231,7 @@ function isLandmark(b) {
   return h >= 45 || (h >= 24 && !/^\d/.test(b.landmarkName || ''));
 }
 function havocBuildingCall(b, bounty = false) { // bounty: _bountyClaimed calls it out
+  if (_onRange()) return;
   // (an unnamed block that has its own model is a tower, not a landmark to announce)
   const name = /^block_/.test(b.landmarkId || '') ? '' : landmarkName(b);
   const t = world.time || 0;
@@ -5475,6 +5491,7 @@ function startWave(n, reinforce = false) {
 // equal or higher replaces it (the classic callers are all 0: last one wins).
 function slowMo(scale, durSec, prio = 0) {
   const now = performance.now();
+  if (_onRange() && prio < 9) return; // (nothing slows the test range but its own key)
   if (now < state.slowMoUntil && prio < _slowPrio) return;
   _slowPrio = prio;
   state.slowMoScale = scale;
@@ -5550,7 +5567,7 @@ function addRage(amount) {
 const MAX_PICKUPS = isMobile ? 10 : 24;
 let _dropT = -1, _dropN = 0;
 function maybeDropPickup(pos, source = 'building') {
-  if (_mode.id === 'wrestling') return; // (owner: no power-ups in the title match, whatever falls)
+  if (_mode.id === 'wrestling' || _onRange()) return; // (owner: no power-ups in the title match, whatever falls)
   const t = rollDrop(source);
   if (!t) return;
   const heart = t === 'hp' && state.hp < state.maxHp * 0.5;
@@ -6164,6 +6181,12 @@ function gameOver(victory, text) {
 // ('rival', 'env') gets no bonus and credits nobody, and 'rival' cannot hit
 // the rival itself. The player is never damaged here.
 // rivalScale: share of the damage main's VS rival (duel) takes from this hit.
+/** Which way a charge or a roar pushes a building at (x, z): a dash the way it went, a tail's sweep or a roar straight away from the kaiju. */
+function _shoveOf(kind, x, z) {
+  const k = state.kaiju && state.kaiju.root.position, dx = k ? x - k.x : 0, dz = k ? z - k.z : 0, l = Math.hypot(dx, dz);
+  return l < 0.5 || (kind === 'charge' && state.monsterCfg.variant !== 'gorrak') ? { x: Math.sin(state.yaw), z: Math.cos(state.yaw) } : { x: dx / l, z: dz / l };
+}
+let _treadT = 0;
 function damageInRadius(center, radius, amount, isAerialAlso = true, isTrample = false, kind = 'aoe', src = null, rivalScale = 1) {
   const other = src && src !== 'player' ? src : null;
   if (!other) amount *= playerMight();
@@ -6191,11 +6214,22 @@ function damageInRadius(center, radius, amount, isAerialAlso = true, isTrample =
         _tmpV1.set(Math.max(bx - b.w / 2, Math.min(bx + b.w / 2, ax)), Math.max(1, fist ? Math.min(b.h * 0.72, _fistAim.y) : Math.min(b.h, center.y)), Math.max(bz - b.d / 2, Math.min(bz + b.d / 2, az)));
         const before = b.hp;
         if (!other && !_chainBlast && OWN_BLOWS.has(kind)) b._ownBlow = world.time;
-        b.damage(masonry, _tmpV1, world, { r: Math.max(3, Math.min(10, radius * 0.35)) });
+        // (shove: a charge or a roar pushes a tower over, away from the kaiju; a fist cuts it, and it falls over the cut: steelFrame.js)
+        b.damage(masonry, _tmpV1, world, { r: Math.max(3, Math.min(10, radius * 0.35)), shove: !other && (kind === 'charge' || kind === 'roar') ? _shoveOf(kind, bx, bz) : null });
         if (bash) _bashLand(b, before);
       }
     });
     if (bash) _bashFeel();
+    // (and what lies or still stands of buildings already down: strikeWreck, city.js. A footstep treads it flat)
+    if (!other && kind !== 'military' && world.strikeWreck && state.kaiju) {
+      const fist = kind === 'melee' && _fistAim.on, x = center.x + (fist ? _fistAim.x : 0), z = center.z + (fist ? _fistAim.z : 0), kp = state.kaiju.root.position, dx = x - kp.x, dz = z - kp.z, l = Math.hypot(dx, dz);
+      const to = l > 1 ? [dx / l, dz / l] : [Math.sin(state.yaw), Math.cos(state.yaw)];
+      if (!isTrample) {
+        // (a blow comes from the body: what lies between it and where it lands is under the arm)
+        const near = kind === 'melee' || kind === 'charge' ? [kp.x + to[0] * 5, kp.z + to[1] * 5] : null, r = kind === 'melee' ? 7 : Math.max(6, Math.min(kind === 'ult' ? 80 : 28, radius * (kind === 'stomp' ? 0.95 : 0.65)));
+        world.strikeWreck(x, fist ? Math.min(12, _fistAim.y) : Math.min(12, Math.max(3, center.y)), z, r, Math.max(0.8, Math.min(2, amount / 60)), to[0], to[1], false, near);
+      } else if (_treadT > world.time || world.time - _treadT > 0.2) { _treadT = world.time; world.strikeWreck(center.x, 3, center.z, 6.5, 0.8, Math.sin(state.yaw), Math.cos(state.yaw), true); }
+    }
   }
   // (and what stands in the street: trees, lamps, parked cars. Not the festival's in a title match)
   if (kind !== 'military' && _mode.id !== 'wrestling' && center.y < 24) world.fellProps?.(center.x, center.z, isTrample ? 5 : radius * (kind === 'melee' ? 0.62 : kind === 'roar' ? 0.5 : 0.8));
@@ -6468,6 +6502,7 @@ function beginAtomicBreath(cfg) {
 
   fireAtomicBreath(scene, origin, dir, ATOMIC_RANGE, cfg.color, pos => {
     if (state.gameOver || state.kaiju !== kaiju) return;
+    _breathCuts(origin, dir, origin.distanceTo(pos), 6);
     if (building && !building.destroyed) { building._ownBlow = world.time; building.damage(damage, pos, world); }
     if (enemy && !enemy.dead) {
       _tmpV1.copy(enemy.root.position);
@@ -6602,6 +6637,14 @@ function updateCastPresence(dt) {
 }
 
 const PLASMA = 0xff4c16; // Mechra's cannon: red-orange (its card's pink on a blue sky was a stripe of chalk)
+/** What lies in the way of a breath is cut through: the last of its way, where it is low enough to meet a heap. */
+function _breathCuts(origin, dir, dist, r = 5) {
+  if (!world.strikeWreck || onlineSession) return;
+  const y = Math.max(0, origin.y + dir.y * dist), low = 11;
+  if (y > low) return;
+  const back = Math.min(dist, 45, dir.y < -1e-3 ? (low - y) / -dir.y : 45), l = Math.hypot(dir.x, dir.z) || 1, x = origin.x + dir.x * dist, z = origin.z + dir.z * dist;
+  world.strikeWreck(x, y, z, r, 1, dir.x / l, dir.z / l, false, [x - dir.x * back, z - dir.z * back]);
+}
 function fireBeam() {
   if (onlineSession?.seat === 1) return onlineSession.queuePower('beam');
   if (!challengePowerAllowed('beam')) return;
@@ -6699,6 +6742,7 @@ function fireBeam() {
     _beamImpact.copy(_beamOrigin).addScaledVector(_beamDir, groundDist).setY(0);
   }
   const visualLength = Math.max(1, impactDist);
+  _breathCuts(_beamOrigin, _beamDir, impactDist, Math.max(5, profile?.width ?? 5));
   const ridePowers = liveKaijuPowers().length, rideEffects = world.effects.length;
   if (profile) {
     world.spawnKaijuPower(state.monsterCfg, 'beam', _beamOrigin, { direction: _beamDir, extent: visualLength });
@@ -8683,13 +8727,13 @@ function updateWorld(dt, dtReal = dt) {
   // Trickle-respawn -- target population caps. Spawn rate scales with
   // the deficit so a big rampage triggers a flood of fresh civilians/
   // cars rather than a slow trickle.
-  const civCap = isMobile ? 34 : 135; // (what a run starts with, or nearly: the streets thinned out to half)
+  const civCap = _onRange() ? 0 : isMobile ? 34 : 135; // (what a run starts with, or nearly: the streets thinned out to half)
   const civDeficit = Math.max(0, civCap - state.civilians.length);
   if (civDeficit > 0 && Math.random() < dt * Math.min(8, civDeficit * 0.35)) {
     const news = spawnCivilians(scene, 1, 350);
     state.civilians.push(...news);
   }
-  const carCap = isMobile ? 55 : 300;
+  const carCap = _onRange() ? 0 : isMobile ? 55 : 300;
   const carDeficit = Math.max(0, carCap - state.cars.length);
   if (carDeficit > 0 && Math.random() < dt * Math.min(10, carDeficit * 0.3)) {
     const news = spawnCars(scene, 1, 380, isMobile ? 48 : 40);
@@ -9598,7 +9642,7 @@ function _kcForget() { _kcMovers.cars.clear(); _kcMovers.civs.clear(); _kcMovers
 // (SETTINGS · Kaiju Cam; ?kcam=0 in the address turns it off for a session)
 const _KC_OFF = /[?&]kcam=0\b/.test(location.search);
 function _kcEligible() {
-  return !_KC_OFF && settings.get('kaijuCam') !== false && _mode === MODES.waves && !lone && !duel && !onlineSession && !localMatch && !wrestling && !(isMobile && Q_LOW);
+  return !_KC_OFF && !_onRange() && settings.get('kaijuCam') !== false && _mode === MODES.waves && !lone && !duel && !onlineSession && !localMatch && !wrestling && !(isMobile && Q_LOW);
 }
 function _kcBegin() {
   _kcForget();
@@ -10914,14 +10958,55 @@ function _havocRunFinish(victory) {
   havocMeta.flush();
   return { dna, bank: havocMeta.bank, fresh: run.newLandmarks, ...(run.guest ? { done: 0, total: 0 } : havocMeta.progress(run.city)) };
 }
+// ---- the test range (levels/range.js) ----
+const _range = { slow: false, tip: null };
+function _rangeStart() {
+  state.run = null; state.inWave = false; state.wave = 0; _range.slow = false;
+  const o = document.getElementById('wave-objective'); if (o) o.style.display = 'none';
+  if (!_range.tip) {
+    const el = _range.tip = document.createElement('div');
+    el.style.cssText = 'position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:30;padding:7px 16px;border-radius:999px;background:rgba(8,12,18,.72);color:#e8eef6;font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.03em;pointer-events:none;white-space:nowrap';
+    document.body.appendChild(el);
+  }
+  _rangeNext(); _rangeTip();
+}
+function _rangeTip() {
+  const n = world.buildings.filter((b) => !b.destroyed).length;
+  _range.tip.textContent = `TEST RANGE (build 7) · ${n} standing · R rebuild · N next tower · T slow motion${_range.slow ? ' ON' : ''}`;
+}
+function _rangeUpdate() {
+  state.hp = state.maxHp; state.rage = state.maxRage; state.cooldowns.ult = Math.min(state.cooldowns.ult, 2);
+  if (_range.slow) slowMo(0.25, 0.5, 9);
+  if (world.time - (_range.t || 0) > 0.5 || world.time < _range.t) { _range.t = world.time; _rangeTip(); }
+}
+/** In front of the nearest tower still standing that is not the one it is at. */
+function _rangeNext() {
+  const kp = state.kaiju.root.position, d = (b) => Math.hypot(b.x - kp.x, b.z - kp.z);
+  const b = world.buildings.filter((q) => !q.destroyed && d(q) > 55).sort((p, q) => d(p) - d(q))[0] || world.buildings.find((q) => !q.destroyed);
+  if (!b) return;
+  kp.set(b.x + 9, 0, b.z + b.d / 2 + 24); state.vel.set(0, 0, 0); state.yaw = Math.PI;
+}
+window.addEventListener('keydown', (e) => {
+  if (!_onRange() || !state.kaiju || state.paused || state.gameOver || _startingGame || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.code === 'KeyR') _playAgain();
+  else if (e.code === 'KeyN') _rangeNext();
+  else if (e.code === 'KeyT') { _range.slow = !_range.slow; if (!_range.slow) state.slowMoUntil = 0; _rangeTip(); }
+});
+// (RANGE typed on the menu opens it)
+let _typed = '';
+window.addEventListener('keydown', (e) => {
+  if (state.kaiju || _startingGame || _RANGE_ASKED || !/^Key[A-Z]$/.test(e.code) || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName || '')) return;
+  _typed = (_typed + e.code[3]).slice(-5);
+  if (_typed === 'RANGE') location.search = '?range=1';
+});
 let _wr = null; // the wrestling composer, built on first use
 const MODES = {
   // needsRival: a second kaiju is loaded for the run. ownsKO: the mode ends
   // the run itself (the player's HP reaching 0 is a fall, not game over).
   waves: {
     id: 'waves', needsRival: false, ownsKO: false, onBuildingDestroyed: null,
-    start() { if (challengeRun) startCityChallenge(); else _havocRunStart(); },
-    update(dt) { _wavesUpdate(dt); },
+    start() { if (_onRange()) _rangeStart(); else if (challengeRun) startCityChallenge(); else _havocRunStart(); },
+    update(dt) { if (_onRange()) _rangeUpdate(); else _wavesUpdate(dt); },
     updateIdle() {},
     onGameOver() {},
     gameOverText() { return null; },

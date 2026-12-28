@@ -100,13 +100,15 @@ const RUST = [0.36, 0.17, 0.09], STEEL = [0.2, 0.2, 0.22], CONC = [0.62, 0.6, 0.
 const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 
 // ---- the kinds. Each about its own middle, lying as it would on the ground (y up), about 3-5 u across
-/** Steel: a tangle of I-beams, bent and wrung. */
+/** Steel: a few I-beams as they come down with a floor: most of them lying much the same way, one across, one or two kinked.
+ *  (They all crossed at their middles, and it lay in the grass like a star.) */
 function _steel(seed) {
-  const k = new Kit(seed), n = 4 + Math.floor(k.rand(0, 2));
+  const k = new Kit(seed), n = 3 + Math.floor(k.rand(0, 3)), way = k.rand(0, Math.PI * 2);
   for (let i = 0; i < n; i++) {
-    const a = k.rand(0, Math.PI * 2), len = k.rand(3.2, 5.2), col = mix(RUST, STEEL, k.rand(0, 0.8));
-    const pts = k.path(V(k.rand(-0.8, 0.8), 0.2 + i * 0.16, k.rand(-0.8, 0.8)).addScaledVector(V(Math.cos(a), 0, Math.sin(a)), -len / 2), V(Math.cos(a), k.rand(-0.05, 0.3), Math.sin(a)), 7, len / 7, k.rand(0.5, 1.6));
-    const tw = k.rand(-1.8, 1.8);
+    const a = way + (i === n - 1 ? k.rand(0.8, 1.5) : k.rand(-0.28, 0.28)), len = k.rand(2.2, 5.6), col = mix(RUST, STEEL, k.rand(0.35, 0.95)), off = (i - (n - 1) / 2) * k.rand(0.45, 0.8), along = k.rand(-1.3, 1.3);
+    const d = V(Math.cos(a), i === n - 1 ? 0.12 : k.rand(-0.02, 0.05), Math.sin(a)), mid = V(-Math.sin(way) * off + Math.cos(way) * along, 0.2 + (i === n - 1 ? 0.3 : (i % 2) * 0.16), Math.cos(way) * off + Math.sin(way) * along);
+    const pts = k.path(mid.addScaledVector(V(Math.cos(a), 0, Math.sin(a)), -len / 2), d, 7, len / 7, k.r() < 0.4 ? k.rand(0.5, 1.0) : k.rand(0.02, 0.16));
+    const tw = k.r() < 0.3 ? k.rand(-1, 1) : 0;
     // (an I: the web, and a flange either side of it)
     k.sweep(pts, 0.06, 0.3, tw, col);
     k.sweep(pts, 0.24, 0.05, tw, col, 0.165, false);
@@ -232,6 +234,16 @@ export function placeHero(scene, kind, x, y, z, yaw = 0, tip = 0, scale = 1, tin
   s.im.instanceColor.needsUpdate = true;
   s.im.count = s.count;
   return true;
+}
+/** The pieces for which at(x, z) is true are crushed: gone. Returns how many. */
+export function crushHero(at) {
+  let n = 0;
+  for (const list of _sets.values()) for (const s of list) {
+    const m = s.im.instanceMatrix.array; let k = 0;
+    for (let i = 0; i < s.count; i++) if (m[i * 16 + 5] !== 0 && at(m[i * 16 + 12], m[i * 16 + 14])) { m.fill(0, i * 16, i * 16 + 15); k++; }
+    if (k) { s.im.instanceMatrix.needsUpdate = true; n += k; }
+  }
+  return n;
 }
 /** Pieces lying about now, by kind (tests). */
 export function heroCounts() { const out = {}; for (const [k, list] of _sets) out[k] = list.reduce((n, s) => n + s.count, 0); return out; }
