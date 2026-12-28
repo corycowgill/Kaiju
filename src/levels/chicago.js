@@ -21,6 +21,7 @@ import { buildHarbor, splashPool } from './chicago_harbor.js';
 import { bakeShoreField, makeWaterMaterial, waterUniforms, swellGrid, waterFX } from './chicago_water.js';
 import { CHICAGO_HEROES, CHICAGO_HEROES_FAR } from './chicago_heroes.js';
 import { loadFest, festBuildingGLBs, festClearFence, festCutRoads, festInside, festNoTree, buildFest } from './chicago_fest.js';
+import { buildGrantPark } from './grantPark.js';
 import { buildArena, arenaDisplaces, arenaNoTree } from './chicago_arena.js';
 import { setLookLayerKey } from '../look.js';
 import { canonMaterialMaps } from '../assetCache.js';
@@ -30,6 +31,10 @@ const LAYOUT_URL = './assets/levels/chicago_layout.json';
 const SF_SITE_URL = './assets/levels/chicago_soldier_field_site.json';
 // Millennium / Maggie Daley Parks and the harbours (cartographer's geometry)
 const MILL_URL = './assets/levels/chicago_millennium.json';
+// Grant Park surveyed: paths, beds, fields, courts, trees, monuments (tools/build_grant_park.py; built by grantPark.js)
+const GRANT_URL = './assets/levels/chicago_grantpark.json';
+// (landmarks grantPark.js makes itself)
+const GRANT_OWN = new Set(['buckingham_fountain', 'pritzker_pavilion', 'mirrored_sculpture', 'crown_fountain']);
 
 /** site_dressing.json -> { lawns, gardens, plazas, northPlaza: [[x, z]...] polygons,
  *  parking [{ polygon, surface }], paths [{ points, width }], water } */
@@ -64,9 +69,35 @@ export async function loadChicagoLayout() {
     const mr = await fetch(MILL_URL, { cache: 'no-cache' });
     if (mr.ok) _layout.mill = await mr.json();
   } catch (e) { /* no park / harbour detail */ }
+  try {
+    const gr = await fetch(GRANT_URL, { cache: 'no-cache' });
+    if (gr.ok) _surveyedPark(_layout, await gr.json());
+  } catch (e) { /* the old park: a grid of paths */ }
   // Kaijupalooza! in Grant Park (see festEnabled for the default)
   _layout.fest = await loadFest();
   return _layout;
+}
+
+/** Takes out of the layout what the survey of Grant Park has in its place: lawns, footpaths and pools inside it, and the BP
+ *  Bridge, which the map data had as a street (asphalt, pavements and cars wound across the lawn under it). */
+function _surveyedPark(L, J) {
+  const inPark = (x, z) => J.park.some((p) => pointInPoly(x, z, p[0]) && !p.slice(1).some((h) => pointInPoly(x, z, h)));
+  // (how much of a polygon is in the park: points of a grid over it)
+  const share = (poly) => {
+    let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity, n = 0, k = 0;
+    for (const [x, z] of poly) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
+    for (let i = 0; i < 14; i++) for (let j = 0; j < 14; j++) {
+      const x = x0 + (i + 0.5) * (x1 - x0) / 14, z = z0 + (j + 0.5) * (z1 - z0) / 14;
+      if (pointInPoly(x, z, poly)) { n++; if (inPark(x, z)) k++; }
+    }
+    return n ? k / n : 0;
+  };
+  const mostly = (pts) => { let k = 0; for (const [x, z] of pts) if (inPark(x, z)) k++; return k > pts.length * 0.5; };
+  L.grant = J;
+  L.roads = L.roads.filter((r) => !J.bridgeRoads.includes(r.id));
+  L.parks = L.parks.filter((p) => share(p.polygon) < 0.5);
+  L.paths = L.paths.filter((q) => !mostly(q.points));
+  L.water = L.water.filter((w) => w.kind !== 'pond' || share(w.polygon) < 0.5);
 }
 
 // --------------- GLB assets (artist manifest) ---------------
@@ -1908,7 +1939,7 @@ export function buildChicago(scene, world, opts, K) {
   if (ringPoly) noTree.push(ringPoly);
   if (winter) noTree.push([[-54, -151], [-46, -151], [-46, -143], [-54, -143]]); // (the Christmas tree's own ground)
   // Maggie Daley Park: no trees on the skating ribbon or the play garden
-  const MD = REAL && L.mill?.maggieDaley;
+  const MD = REAL && L.mill?.maggieDaley, GP = REAL ? L.grant : null;
   if (MD) noTree.push(MD.skatingRibbon.surfacePolygon, ...MD.playGarden.map((g) => g.polygon));
   // ...nor on the park's pieces (climbing wall, net tower, ship, fieldhouse)
   const MD_PIECES = ['maggie_climbing_wall', 'maggie_net_tower', 'maggie_play_ship', 'maggie_fieldhouse'];
@@ -2012,7 +2043,7 @@ export function buildChicago(scene, world, opts, K) {
     let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
     for (const [x, z] of p.polygon) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
     if (p.kind === 'plaza' || p.kind === 'beach') continue;
-    const formal = REAL && /grant park/i.test(p.name) && (x1 - x0) * (z1 - z0) > 400;
+    const formal = REAL && !GP && /grant park/i.test(p.name) && (x1 - x0) * (z1 - z0) > 400;
     if (formal) {
       // Paths every 36u both ways, cut where they leave the lawn or meet a road
       const runs = [];
@@ -2071,7 +2102,7 @@ export function buildChicago(scene, world, opts, K) {
   // the ribbon itself raised on low kerb walls, the play-garden zones in
   // safety-surface colours, and its 180 footpaths ----
   if (MD) {
-    for (const lw of MD.lawns || []) if (lw.polygon?.length >= 3) addBatch(polygonGeom(lw.polygon, 0.034, 1 / 14), decal(M.lawn, 2));
+    if (!GP) for (const lw of MD.lawns || []) if (lw.polygon?.length >= 3) addBatch(polygonGeom(lw.polygon, 0.034, 1 / 14), decal(M.lawn, 2));
     const R = MD.skatingRibbon;
     const cl = R.centerline || [];
     if (cl.length > 3) {
@@ -2082,7 +2113,7 @@ export function buildChicago(scene, world, opts, K) {
       // Radius: inside the loop's nearest point, less the ribbon's half width
       let rmin = Infinity;
       for (const [x, z] of cl) rmin = Math.min(rmin, Math.hypot(x - cx, z - cz));
-      const dome = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2), M.lawn);
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2), GP ? M.grass : M.lawn);
       const rr = Math.max(2, rmin - 1.2);
       dome.scale.set(rr, 1.0, rr);
       dome.position.set(cx, 0.02, cz);
@@ -2095,9 +2126,9 @@ export function buildChicago(scene, world, opts, K) {
       addBatch(ribbon(cl, -hw, hw, 0.12, 1 / SW_TILE, true), winter ? decal(iceMat(), 3) : decal(swMat, 3)); // (an ice rink in winter, as in life)
       for (const sd of [-1, 1]) addBatch(ribbon(cl, sd * hw - 0.08, sd * hw + 0.08, 0.2, 1, true), M.curb);
     }
-    const rubber = [std2(0x2f7fc1), std2(0xe07a2e), std2(0x3aa37a)];
+    const rubber = GP ? [std2(0x4a7370), std2(0x6a5c78), std2(0x5f8768)] : [std2(0x2f7fc1), std2(0xe07a2e), std2(0x3aa37a)]; // (teal, violet and green, as laid)
     (MD.playGarden || []).forEach((g, i) => { if (g.polygon?.length >= 3) addBatch(polygonGeom(g.polygon, 0.036, 1 / 6), decal(rubber[i % 3], 3)); });
-    for (const q of MD.paths || []) {
+    if (!GP) for (const q of MD.paths || []) {
       if ((q.points || []).length < 2) continue;
       const w = Math.max(0.25, (q.width || 0.6) / 2);
       addBatch(ribbon(q.points, -w, w, 0.04, 1 / SW_TILE), decal(M.path, 4));
@@ -2135,8 +2166,8 @@ export function buildChicago(scene, world, opts, K) {
     K.onTemplatesReady(() => { b.w = 6; b.d = 4; });
     // West: a path from the Great Lawn edge to the landing; east: the mapped
     // stub carried on to where the ramp touches down, ~2u past it
-    addBatch(ribbon([[-10.9, -132.7], [-8.6, -133.0]], -0.4, 0.4, 0.045, 1 / SW_TILE), decal(M.path, 4));
-    addBatch(ribbon([[21.0, -143.1], [22.97, -141.94], [23.9, -141.4]], -0.35, 0.35, 0.045, 1 / SW_TILE), decal(M.path, 4));
+    if (!GP) addBatch(ribbon([[-10.9, -132.7], [-8.6, -133.0]], -0.4, 0.4, 0.045, 1 / SW_TILE), decal(M.path, 4));
+    if (!GP) addBatch(ribbon([[21.0, -143.1], [22.97, -141.94], [23.9, -141.4]], -0.35, 0.35, 0.045, 1 / SW_TILE), decal(M.path, 4));
   }
 
   // ---- buildings ----
@@ -2347,6 +2378,7 @@ export function buildChicago(scene, world, opts, K) {
     });
   };
   for (const lm of L.landmarks) {
+    if (GP && GRANT_OWN.has(lm.id)) continue;
     const c = Math.abs(Math.cos(lm.rotY || 0)), s = Math.abs(Math.sin(lm.rotY || 0));
     const aw = lm.w * c + lm.d * s, ad = lm.w * s + lm.d * c;
     const hp = lm.hp || Math.max(120, Math.round(lm.h * 3 + lm.w * lm.d * 0.05));
@@ -2611,6 +2643,11 @@ export function buildChicago(scene, world, opts, K) {
   const festF = FEST && ring ? { ...FEST, items: FEST.items.filter((it) => !arenaDisplaces(it)) } : FEST;
   if (festF) buildFest(scene, festF, { K, buildings, grid, animators, world, lite, glb, addBatch, polygonGeom, M, isWater, bounds: B, S: L.scale || 0.2, ring });
   if (ring) buildArena(scene, world, { lite, glb, animators, grid, inside: CLOSED ? (x, z) => festInside(CLOSED, x, z) : null });
+
+  // ---- Grant Park, from the survey: before the bodies too ----
+  if (GP) buildGrantPark({ K, scene, world, J: GP, M, lite, high: Q_HIGH, glb, winter, fest: !!FEST, ring: ringPoly, buildings, grid, animators, addBatch, polygonGeom, ribbon, quadAlong, geom: _geom, Massing, pointInPoly, decal,
+    makeParkTree, TREE, ice: winter ? iceMat() : null, festItems: festF ? festF.items : [], names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])),
+    clear: { fest: onFest, tree: (x, z) => !noTree.some((poly) => pointInPoly(x, z, poly)) && !onRoad(x, z, 0.3) && !inBuilding(x, z) } });
 
   const bodiesIM = K.buildGlobalBodies(scene, buildings);
   const windowPulse = K.buildGlobalWindows(scene, CHI_WINDOWS);
