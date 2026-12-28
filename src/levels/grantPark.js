@@ -28,9 +28,7 @@ function mats() {
     plaza: ground('pavement', 0.66, 0.63, 0.57, 'park plaza'),
     pink: ground('pavement', 0.72, 0.47, 0.39, 'park pink granite'),
     bed: ground('grass', 0.50, 0.58, 0.34, 'park planting'),
-    flower: ground('grass', 0.55, 0.50, 0.34, 'park flower bed'),
     meadow: ground('grass', 0.86, 0.82, 0.52, 'park meadow'),
-    lurie: ground('grass', 0.52, 0.56, 0.36, 'park perennials'),
     skin: ground('asphalt', 2.5, 1.38, 0.62, 'park infield clay'),
     hedge: ground('grass', 0.30, 0.42, 0.24, 'park hedge'),
     court: std(0x2e6b4f, 0.92), courtIn: std(0x2f5f93, 0.92), granite: std(0x14171a, 0.14, 0.35), pool: std(0x24484a, 0.12, 0.45),
@@ -273,8 +271,8 @@ export function buildGrantPark(c) {
 
   // ---- ground ----
   flat(J.park, 0.031, M.grass);
-  flat(G.path, Y, P.path); flat(G.plaza, Y, P.plaza); flat(G.pink, Y, P.pink); flat(G.bed, Y, P.bed); flat(G.flower, Y, P.flower);
-  flat(G.meadow, Y, P.meadow); flat(G.lurie, Y, P.lurie); flat(G.seat, Y, P.path); flat(G.court, Y, P.court); flat(G.ballast, Y, M.ballast, 1 / 6);
+  flat(G.path, Y, P.path); flat(G.plaza, Y, P.plaza); flat(G.pink, Y, P.pink); flat(G.bed, Y, P.bed); flat(G.flower, Y, P.bed);
+  flat(G.meadow, Y, P.meadow); flat(G.lurie, Y, P.bed); flat(G.seat, Y, P.path); flat(G.court, Y, P.court); flat(G.ballast, Y, M.ballast, 1 / 6);
   flat(G.skin.filter((p) => !inRing(...p[0][0], 1)), Y, P.skin);
   if (T['City Mini Golf']?.poly) flat([[T['City Mini Golf'].poly]], Y - 0.004, M.lawn);
   if (T['Grant Skate Park']?.poly) flat([[T['Grant Skate Park'].poly]], Y + 0.003, P.plaza);
@@ -313,7 +311,8 @@ export function buildGrantPark(c) {
   // ---- planting ----
   if (glb && !winter) {
     const by = new Map(), k = lite ? 2 : 1;
-    const put = (mat, x, z, r, h) => { if (clear.fest(x, z)) return; let l = by.get(mat); if (!l) by.set(mat, l = []); l.push([x, z, r, h]); };
+    const few = new Map(lite ? [[P.leafB, P.leafA], [P.white, P.blush], [P.straw, P.leafA]] : [[P.straw, P.leafB]]); // (a phone: fewer colours, a draw each)
+    const put = (mat0, x, z, r, h) => { if (clear.fest(x, z)) return; const mat = few.get(mat0) || mat0; let l = by.get(mat); if (!l) by.set(mat, l = []); l.push([x, z, r, h]); };
     scatter(G.bed, 0.62 * k, (x, z) => { const q = hash(x * 3, z), bloom = q > 0.94; put(bloom ? P.blush : q < 0.75 ? P.leafA : P.leafB, x, z, (bloom ? 0.09 : 0.14 + q * 0.13) * k, 0.1 + hash(z, x * 2) * 0.16); });
     scatter(G.flower, 0.3 * k, (x, z) => { const q = hash(x, z * 7); put(q < 0.35 ? P.leafA : [P.rose, P.blush, P.white][((Math.floor(z * 0.8) % 3) + 3) % 3], x, z, (0.1 + q * 0.05) * k, 0.12 + q * 0.05); });
     // Lurie Garden: drifts, not rows, grass and seed heads between them. The salvia runs through it as a river does
@@ -325,9 +324,9 @@ export function buildGrantPark(c) {
     scatter(G.meadow, 0.95 * k, (x, z) => { const q = hash(x, z * 3); put(q < 0.35 ? P.straw : q < 0.7 ? P.leafB : P.leafA, x, z, (0.09 + q * 0.09) * k, 0.09 + q * 0.1); });
     for (const [mat, l] of by) for (let i = 0; i < l.length; i += 4000) addBatch(tufts(l.slice(i, i + 4000), lite ? 4 : 5), mat, false);
   }
-  // The trees, each on its own spot. (A phone draws one in seven, a computer below HIGH one in two.)
+  // The trees, each on its own spot. (A phone draws one in seven, a computer below HIGH one in two; bare ones, all twigs, cost several times a tree in leaf: fewer.)
   let trees = 0;
-  const most = winter ? (lite ? 420 : high ? 2100 : 1300) : lite ? 700 : high ? 5200 : 2500, share = Math.min(1, most / J.trees.length);
+  const most = winter ? (lite ? 420 : high ? 700 : 600) : lite ? 700 : high ? 5200 : 2500, share = Math.min(1, most / J.trees.length);
   for (const [x, z] of J.trees) {
     if ((share < 1 && hash(x * 1.7, z * 2.3) > share) || !clear.tree(x, z)) continue;
     const young = x > 3 && z < -109, s = (young ? 0.3 : 0.6) + hash(z, x * 3) * (young ? 0.22 : 0.3); // (Maggie Daley Park was planted in 2014)
@@ -423,10 +422,10 @@ export function buildGrantPark(c) {
     const a = new Massing(), S = P.steel, at = T['Jay Pritzker Pavilion'];
     a.box(M.concrete, m(48), m(1.6), m(20), 0, 0, -m(6)); // stage and wings
     a.box(P.fir, m(30), m(16), m(0.6), 0, m(1.6), -m(13)).add(P.fir, new THREE.BoxGeometry(m(32), m(0.6), m(14)), 0, m(17.2), -m(6.5), 0, -0.16);
-    a.box(M.steel, m(34), m(18.5), m(9), 0, 0, -m(18));
+    a.box(P.tube, m(34), m(18.5), m(9), 0, 0, -m(18));
     for (const s of [-1, 1]) {
       a.add(P.fir, new THREE.BoxGeometry(m(0.6), m(16), m(14)), s * m(15.6), m(9.4), -m(6), s * 0.24);
-      a.add(M.steel, new THREE.BoxGeometry(m(21), m(0.5), m(17)), s * m(27), m(6.5), -m(13), 0, 0, s * -0.12);
+      a.add(P.tube, new THREE.BoxGeometry(m(21), m(0.5), m(17)), s * m(27), m(6.5), -m(13), 0, 0, s * -0.12);
     }
     for (let i = 0; i < 5; i++) a.box(M.warmLit, m(3), m(0.25), m(0.3), (i - 2) * m(5.5), m(16.4), -m(4));
     // Each ribbon hangs between two curves, its inner edge round the opening and its outer one flung up and out over the seats
@@ -504,8 +503,8 @@ export function buildGrantPark(c) {
     const at = T[n];
     if (!at?.poly) continue;
     const b = boundsOf(at.poly), w = Math.max(1, Math.min(3.4, b[2] - b[0])), d = Math.max(1, Math.min(3, b[3] - b[1])), a = new Massing().box(M.darkGlass, w, m(h), d);
-    for (const x of [-0.5, -0.17, 0.17, 0.5]) for (const s of [-1, 1]) a.box(M.blackSteel, 0.03, m(h), 0.03, x * w * 0.98, 0, s * d / 2);
-    a.box(M.blackSteel, w + 0.08, 0.05, d + 0.08, 0, m(h), 0);
+    for (const x of [-0.5, -0.17, 0.17, 0.5]) for (const s of [-1, 1]) a.box(M.darkGlass, 0.06, m(h), 0.03, x * w * 0.98, 0, s * d / 2);
+    a.box(M.darkGlass, w + 0.08, 0.05, d + 0.08, 0, m(h), 0);
     place('exelon_pavilion', at.x, at.z, w, d, m(h), a.build(), 45, { soft: true, tint: 0x2a3036 });
   }
   // The Crown Fountain: two towers of glass brick, faces on them, at either end of a sheet of black granite
@@ -582,7 +581,6 @@ export function buildGrantPark(c) {
         const y0 = i ? top[i - 1] - 0.04 : 0.1, hh = top[i] - y0, n = [44, 30, 14][i];
         for (let k = 0; k < n; k++) { const A = k / n * 6.2832; falls.push(new THREE.CylinderGeometry(0.025, 0.05, hh, 4, 1, true).translate(Math.sin(A) * r * 1.06, y0 + hh / 2, Math.cos(A) * r * 1.06)); }
       });
-      g.add(new THREE.Mesh(merged(falls), M.fountainWater));
       const jet = new THREE.CylinderGeometry(0.03, 0.12, 1, 7, 1, true).translate(0, 0.5, 0);
       add(jet, m(30), 0, 0.2).position.y = top[2];
       const small = [];
@@ -592,15 +590,16 @@ export function buildGrantPark(c) {
         for (let k = 0; k < n; k++) { const A = (k + ph) / n * 6.2832, p = (r, y) => V(Math.cos(A) * r, y, Math.sin(A) * r); l.push(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(p(r0, y0), p((r0 + r1) / 2, hi), p(r1, y1)), 8, rad, 4, false)); }
       };
       arcs(16, 1.0, top[2], R[1] * 1.12, top[1], top[2] + 1.0, 0.022, 0); arcs(24, R[1], top[1], R[0] * 1.12, top[0], top[1] + 0.9, 0.022, 0.5); arcs(24, 5.9, 0.12, R[0] * 0.9, top[0], 2.3, 0.026, 0.25);
-      add(merged(l), 1, 2, 0.08);
+      add(merged([...l, ...falls]), 1, 2, 0.05);
     }
     const b = place('buckingham_fountain', at.x, at.z, R[0] * 2, R[0] * 2, top[2], g, 160, { landmark: 'buckingham_fountain', tint: 0xb27a62 });
     if (jets.length) animators.push({ update(dt, time) { if (!b.destroyed) for (const j of jets) { j.q.scale.y = j.base * (1 - j.wob + j.wob * Math.sin(time * 1.6 + j.ph)); j.q.updateMatrix(); } } });
     // the four little pavilions at its corners
+    let hut = null;
     for (const n of ['Fountain Cafe', 'Bobtail Ice Cream & Coffee', 'Buckingham North Comfort Station', 'Buckingham South Comfort Station']) {
-      if (!T[n] || clear.fest(T[n].x, T[n].z)) continue;
-      const hut = new Massing().box(M.limestone, 1.9, 0.62, 1.2).box(P.awning, 1.3, 0.34, 1.24, 0, 0.12).add(P.awning, new THREE.ConeGeometry(1.45, 0.5, 4).rotateY(Math.PI / 4), 0, 0.87, 0, 0, 0, 0, 1.12, 1, 0.76);
-      place('fountain_pavilion', T[n].x, T[n].z, 2, 1.3, 1.1, hut.build(), 25, { soft: true });
+      if (lite || !T[n] || clear.fest(T[n].x, T[n].z)) continue;
+      hut ||= protoOf(new Massing().box(M.limestone, 1.9, 0.62, 1.2).box(P.awning, 1.3, 0.34, 1.24, 0, 0.12).add(P.awning, new THREE.ConeGeometry(1.45, 0.5, 4).rotateY(Math.PI / 4), 0, 0.87, 0, 0, 0, 0, 1.12, 1, 0.76));
+      prop(hut, T[n].x, T[n].z);
     }
   }
 
