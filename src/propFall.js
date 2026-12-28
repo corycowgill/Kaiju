@@ -14,7 +14,7 @@ const _key = (x, z) => Math.floor(x / CELL) * 8192 + Math.floor(z / CELL);
 /** A new city: nothing stands yet. */
 export function resetFallingProps(world = null) { _grid = new Map(); _tipping = []; _n = 0; _longest = 0; _world = world; if (world) { world.railCuts = []; world.fellHooks = []; } }
 /** parts: [{ ims: [InstancedMesh...], i }]; (x, z): its foot; h: how tall; long: its longer side on the ground. */
-export function addFallingProp(x, z, h, long, parts) {
+export function addFallingProp(x, z, h, long, parts, car = null) {
   const k = _key(x, z);
   let c = _grid.get(k);
   if (!c) _grid.set(k, c = []);
@@ -22,8 +22,30 @@ export function addFallingProp(x, z, h, long, parts) {
   // man-high or more, it comes down where it is (the elevated railway, its stations, a kiosk)
   const how = long <= h * 1.25 ? 'tip' : h < 1.1 ? 'flat' : 'drop', near = how === 'drop' ? long * 0.34 : 0;
   _longest = Math.max(_longest, near);
-  c.push({ x, z, h, how, near, parts, was: null, t: 0, ax: 0, az: 0, to: 0, sink: 0 });
+  c.push({ x, z, h, how, near, parts, car, was: null, t: 0, ax: 0, az: 0, to: 0, sink: 0 });
   _n++;
+}
+/** The parked car nearest (x, z) that still stands, within reach, or null: { x, z, r, label, len, take() -> a Group standing where it stood }. */
+export function nearestParked(x, z, reach) {
+  let best = null, bd = reach * reach, bc = null;
+  for (let cx = Math.floor((x - reach) / CELL); cx <= Math.floor((x + reach) / CELL); cx++) for (let cz = Math.floor((z - reach) / CELL); cz <= Math.floor((z + reach) / CELL); cz++) {
+    const c = _grid.get(cx * 8192 + cz);
+    if (c) for (const p of c) { if (!p.car) continue; const d = (p.x - x) ** 2 + (p.z - z) ** 2; if (d < bd) { bd = d; best = p; bc = c; } }
+  }
+  return best && { x: best.x, z: best.z, r: 1.5, label: best.car.label, len: best.car.len, take: () => _lift(best, bc) };
+}
+/** Out of its tiles and into a Group of its own. */
+function _lift(p, cell) {
+  const q = cell.indexOf(p);
+  if (q < 0) return null; // (flattened meanwhile)
+  cell[q] = cell[cell.length - 1]; cell.pop(); _n--;
+  const g = new THREE.Group(); g.position.set(p.x, 0, p.z);
+  for (const { ims, i } of p.parts) {
+    const m = new THREE.Mesh(ims[0].geometry, ims[0].material); m.matrixAutoUpdate = false; m.receiveShadow = true;
+    ims[0].getMatrixAt(i, _M); m.matrix.makeTranslation(-p.x, 0, -p.z).multiply(_M); g.add(m);
+    for (const im of ims) { im.setMatrixAt(i, _T.makeScale(0, 0, 0)); im.instanceMatrix.needsUpdate = true; }
+  }
+  return g;
 }
 export function fallingPropCount() { return _n; }
 

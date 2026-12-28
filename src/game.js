@@ -19,13 +19,14 @@ import { unlockFighter, wordWatch } from './secretFighters.js';
 import { loadKaijuModel } from './kaijuLoader.js';
 import { KaijuDuelRival, duelHealth, findDuelSpawns } from './kaijuDuel.js';
 import { KaijuWrestling } from './kaijuWrestling.js';
-import { stInnerView, Building, buildCity, spawnCars, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, releaseLevels, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, forEachPieceNear, rubbleTouched, markRubbleDirty, forgetPieceKeys, forEachCarMaterial } from './city.js';
+import { stInnerView, Building, buildCity, spawnCars, keepTrafficNear, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, releaseLevels, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, forEachPieceNear, rubbleTouched, markRubbleDirty, forgetPieceKeys, forEachCarMaterial } from './city.js';
 import { setSnow, dressSnow, snowMaterial } from './levels/winterSnow.js';
 import { WINTER_LOOK } from './levels/chicagoWinter.js';
 import { createKaijuCam } from './kaijuCam/kaijuCam.js';
 import { createFpArms } from './firstPerson.js';
 import { Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought, BOSS_GLOW_COLOR, loadEnemyTemplates, cullMilitary, wakeUnit } from './enemies.js';
 import { createFlight, pickFlingYaw } from './flungWreck.js';
+import { nearestParked } from './propFall.js';
 import { createGrabThrow, GRAB } from './grabThrow.js';
 import { nearestRubbleHeap } from './rubbleHeap.js';
 import { prepareMilitaryNavigation, roofAt, updateStreetFlow } from './militaryMotion.js';
@@ -4667,7 +4668,7 @@ async function _startGameInner(key) {
   // smaller cap (60 cars, 50 civilians) so the per-frame AI loop stays
   // under budget on weaker GPUs.
   prepareMilitaryNavigation(world);
-  state.cars = _onRange() ? [] : spawnCars(scene, isMobile ? 60 : 340, 380, isMobile ? 48 : 40);
+  state.cars = _onRange() ? [] : spawnCars(scene, isMobile ? 84 : 560, 380, isMobile ? 48 : 40);
   // Spawn ambient pedestrians who panic + flee when the kaiju approaches
   state.civilians = _onRange() ? [] : spawnCivilians(scene, isMobile ? 36 : 150, 350);
 
@@ -8733,8 +8734,9 @@ function updateWorld(dt, dtReal = dt) {
     const news = spawnCivilians(scene, 1, 350);
     state.civilians.push(...news);
   }
-  const carCap = _onRange() ? 0 : isMobile ? 55 : 300;
+  const carCap = _onRange() ? 0 : isMobile ? 80 : 540;
   const carDeficit = Math.max(0, carCap - state.cars.length);
+  if (!onlineSession) { keepTrafficNear(state.cars, kpos, camera, dt, !!state.cars.length && !state.cars._filled); state.cars._filled = true; }
   if (carDeficit > 0 && Math.random() < dt * Math.min(10, carDeficit * 0.3)) {
     const news = spawnCars(scene, 1, 380, isMobile ? 48 : 40);
     state.cars.push(...news);
@@ -10225,6 +10227,7 @@ const _grab = createGrabThrow({
   heap: nearestRubbleHeap,
   rubble: makeRubbleChunk,
   piece: (x, z, reach) => (onlineSession ? null : nearestPiece(x, z, reach)),
+  parked: (x, z, reach) => (onlineSession ? null : nearestParked(x, z, reach)),
   // (a throw is helped onto a unit near the aim: ~17 degrees for aircraft, ~23 for ground units)
   assist: (origin, dir) => { if (_fpOn) return _fpThrowAt(); const e = _assistTarget(origin, dir, 0.3, 190, false, 0.4); return e && e !== _rivalView ? e : null; },
   act: (what) => (what === 'grab' ? playAct(state.kaiju?.glb, 'h_grab', 0.08, { commit: 0.4 })
@@ -10256,7 +10259,7 @@ function _grabTick(dt, on) {
   _grab.update(dt, { press: _grabPressed(), smash: smashHit, active });
   let t = _grab.target;
   if (t && _fpOn) { const p = _fpTarget(420).point; if (Math.hypot(t.x - p.x, t.z - p.z) > (t.r || 0) + 14) t = null; } // (first person: what the eyes are on; GRAB itself still takes what is nearest)
-  _grabShow(_grab.state.phase === 'hold' ? 'THROW' : t ? 'GRAB ' + (_GRAB_NAMES[t.kind] || '') : '');
+  _grabShow(_grab.state.phase === 'hold' ? 'THROW' : t ? 'GRAB ' + (t.label || _GRAB_NAMES[t.kind] || '') : '');
 }
 // The contextual prompt (keyboard / pad: a key cap and a word by the reticle; touch: the button appears)
 function _grabShow(what) {

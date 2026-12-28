@@ -136,6 +136,9 @@ function makeBoulder(radius) {
  *   wake(unit)         a unit asleep off screen is woken
  *   onEvent(name, item, info)   'grab' | 'throw' | 'drop' (sound, callouts, score)
  */
+/** What a vehicle's size is worth when it lands: a motorcycle half a car, an articulated lorry three. */
+export const heft = (metres = 4.5) => Math.min(3, Math.max(0.5, metres / 4.8));
+
 export function createGrabThrow(deps) {
   const { world, scene, flight } = deps;
   const s = createGrabState();
@@ -175,7 +178,7 @@ export function createGrabThrow(deps) {
       if (c.dead || c._held || !c.root.parent) continue;
       const p = c.root.position;
       if (Math.abs(p.x - kp.x) > reach + 4 || Math.abs(p.z - kp.z) > reach + 4) continue;
-      cands.push({ x: p.x, z: p.z, r: 1.5, prio: 0, kind: 'car', car: c });
+      cands.push({ x: p.x, z: p.z, r: 1.5, prio: 0, kind: 'car', car: c, label: c.label });
     }
     frame();
     const h = deps.heap ? deps.heap(kp.x + _F.x * 8 * sc, kp.z + _F.z * 8 * sc, reach - 8 * sc) : null;
@@ -183,6 +186,9 @@ export function createGrabThrow(deps) {
     // (a piece of a building, lying where it fell: the thing itself, before a boulder out of a heap)
     const pc = deps.piece ? deps.piece(kp.x + _F.x * 8 * sc, kp.z + _F.z * 8 * sc, reach - 8 * sc) : null;
     if (pc) cands.push({ x: pc.x, z: pc.z, r: pc.r, prio: 9, kind: 'boulder', piece: pc });
+    // (a parked one, lifted off its kerb, when nothing that moves is nearer)
+    const pk = deps.parked ? deps.parked(kp.x + _F.x * 10 * sc, kp.z + _F.z * 10 * sc, reach - 10 * sc) : null;
+    if (pk) cands.push({ x: pk.x, z: pk.z, r: pk.r, prio: -3, kind: 'car', parked: pk, label: pk.label });
     return pickGrabTarget(kp.x, kp.z, _F.x, _F.z, cands, reach, GRAB.near * sc, GRAB.cone, deps.focus?.() || null);
   }
 
@@ -200,7 +206,13 @@ export function createGrabThrow(deps) {
     if (t.car) {
       if (t.car.dead) return null;
       t.car._held = true;
-      return { kind: 'car', root: t.car.root, car: t.car, r: 0.9, cy: 0, half: 0.5 };
+      return { kind: 'car', root: t.car.root, car: t.car, r: 0.9, cy: 0, half: 0.5, power: heft(t.car.metres) };
+    }
+    if (t.parked) {
+      const m = t.parked.take();
+      if (!m) return null;
+      scene.add(m);
+      return { kind: 'car', root: m, r: 0.9, cy: 0, half: 0.5, own: true, parked: true, power: heft(t.parked.len) };
     }
     if (t.piece) {
       // The piece itself: what the hand moves is a handle, and the piece (city.js) goes where the handle goes
@@ -254,7 +266,7 @@ export function createGrabThrow(deps) {
     if (_b.lengthSq() < 1e-6) _b.set(1, 0, 0);
     const proj = flight.launch({
       kind: it.kind, root, actor: it.actor || null, vx: _vel.vx, vy: _vel.vy, vz: _vel.vz, cy: it.cy,
-      spin: 5 + Math.random() * 4, roll: (Math.random() - 0.5) * 4, axis: _b.normalize().clone(), tag: 'throw',
+      spin: 5 + Math.random() * 4, roll: (Math.random() - 0.5) * 4, axis: _b.normalize().clone(), tag: 'throw', power: it.power || 1,
       onEnd: (pr) => finish(it, pr),
     });
     if (!proj) { finish(it, null); return; } // (the air is full: it breaks in the hand)
@@ -272,7 +284,10 @@ export function createGrabThrow(deps) {
     } else if (it.car) {
       it.car._held = false;
       if (!it.car.dead) it.car.explode(world);
-    } else if (root.parent) root.parent.remove(root);
+    } else if (root.parent) {
+      if (it.parked) { world.spawnExplosion(root.position.clone(), 0.45); world.onCarDestroyed?.(); }
+      root.parent.remove(root);
+    }
   }
 
   const api = {

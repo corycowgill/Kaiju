@@ -6,27 +6,36 @@
 // Everything that stands goes down: a building (place), a thing that tips over (prop), or small and trodden flat (Trodden).
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { mats as parkMats, Trodden, tufts, slab, geo, hash } from './grantPark.js';
+import { mats as parkMats, Trodden, slab, geo, hash } from './grantPark.js';
 
-// ---- one mesh a building: its colours are in its vertices ----
-let _stone = null, _glass = null;
+// ---- one mesh a building: its colours, and its glass, are cells of one small palette ----
+const CELLS = 32, _cells = new Map();
+let _stone = null, _tint = null, _gloss = null;
 function stone() {
   if (_stone) return _stone;
-  _stone = new THREE.MeshStandardMaterial({ name: 'campus stone', color: 0xffffff, roughness: 0.82, metalness: 0.02, vertexColors: true });
-  _glass = new THREE.MeshStandardMaterial({ name: 'campus glass', color: 0x5f8496, roughness: 0.18, metalness: 0.35 });
-  _stone.userData.shared = _glass.userData.shared = true;
+  const tex = (srgb) => { const t = new THREE.DataTexture(new Uint8Array(CELLS * CELLS * 4).fill(255), CELLS, CELLS); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.userData.shared = true; t.needsUpdate = true; return t; };
+  _tint = tex(true); _gloss = tex(false);
+  _stone = new THREE.MeshStandardMaterial({ name: 'campus stone', color: 0xffffff, roughness: 1, metalness: 1, map: _tint, roughnessMap: _gloss, metalnessMap: _gloss });
+  _stone.userData.shared = true;
   return _stone;
 }
-const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color();
+/** The palette cell of a colour (or 'glass'), as [u, v]. */
+function cell(color) {
+  let i = _cells.get(color);
+  if (i === undefined) {
+    stone(); _cells.set(color, i = _cells.size); const h = color === 'glass' ? 0x5f8496 : color;
+    _tint.image.data.set([h >> 16 & 255, h >> 8 & 255, h & 255, 255], i * 4); _gloss.image.data.set(color === 'glass' ? [0, 46, 90, 255] : [0, 209, 5, 255], i * 4); _tint.needsUpdate = _gloss.needsUpdate = true;
+  }
+  return [(i % CELLS + 0.5) / CELLS, (Math.floor(i / CELLS) + 0.5) / CELLS];
+}
+const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3();
 class Paint {
-  constructor() { this.list = []; this.panes = []; }
+  constructor() { this.list = []; }
   add(color, g, x = 0, y = 0, z = 0, ry = 0, rx = 0, rz = 0, sx = 1, sy = sx, sz = sx) {
     g.applyMatrix4(_m.compose(_p.set(x, y, z), _q.setFromEuler(_e.set(rx, ry, rz, 'YXZ')), _s.set(sx, sy, sz)));
-    if (color === 'glass') { this.panes.push(g); return this; }
-    _c.setHex(color);
-    const n = g.attributes.position.count, a = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) { a[i * 3] = _c.r; a[i * 3 + 1] = _c.g; a[i * 3 + 2] = _c.b; }
-    g.setAttribute('color', new THREE.BufferAttribute(a, 3));
+    const [u, v] = cell(color), a = new Float32Array(g.attributes.position.count * 2);
+    for (let i = 0; i < a.length; i += 2) { a[i] = u; a[i + 1] = v; }
+    g.setAttribute('uv', new THREE.BufferAttribute(a, 2));
     this.list.push(g); return this;
   }
   box(c, w, h, d, x = 0, y = 0, z = 0, ry = 0) { return this.add(c, new THREE.BoxGeometry(w, h, d), x, y + h / 2, z, ry); }
@@ -39,14 +48,12 @@ class Paint {
     return this.add(c, g, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
   }
   /** What another one holds, turned about the origin first. */
-  take(o, ry) { for (const g of o.list) { g.rotateY(ry); this.list.push(g); } for (const g of o.panes) { g.rotateY(ry); this.panes.push(g); } return this; }
+  take(o, ry) { for (const g of o.list) { g.rotateY(ry); this.list.push(g); } return this; }
   build() {
     const g = new THREE.Group();
-    for (const [list, mat] of [[this.list, stone()], [this.panes, _glass]]) {
-      if (!list.length) continue;
-      const q = new THREE.Mesh(mergeGeometries(list, false), mat); q.castShadow = q.receiveShadow = true; g.add(q);
-      for (const o of list) o.dispose();
-    }
+    if (!this.list.length) return g;
+    const q = new THREE.Mesh(mergeGeometries(this.list, false), stone()); q.castShadow = q.receiveShadow = true; g.add(q);
+    for (const o of this.list) o.dispose();
     return g;
   }
 }
@@ -221,11 +228,29 @@ function rider(a, x, y, z, k) {
   for (const s of [-1, 1]) a.limb(c, P(s * 0.28, 1.6, 0.05), P(s * 0.4, 0.95, 0.2), 0.1 * k, 0.07 * k, 5);
 }
 
+/** A clump of grass at x, z: n blades h high leaning out over r. */
+function blades(x, z, r, h, n) {
+  const l = [];
+  for (let i = 0; i < n; i++) {
+    const t = i / n * 6.283 + hash(x + i, z) * 1.4, c = Math.cos(t), s = Math.sin(t), w = 0.02 + r * 0.09, k = h * (0.7 + hash(z, x + i) * 0.5), a = [x + c * r * 0.2 - s * w, 0.03, z + s * r * 0.2 + c * w], b = [x + c * r * 0.2 + s * w, 0.03, z + s * r * 0.2 - c * w], p = [x + c * r, k, z + s * r];
+    l.push([a, b, p], [b, a, p]);
+  }
+  const g = quads(l), N = g.attributes.normal; for (let i = 0; i < N.count; i++) N.setXYZ(i, N.getX(i) * 0.35, 0.93, N.getZ(i) * 0.35); // (lit as the lawn is)
+  return g;
+}
+/** Blossoms over such a clump. */
+function blossoms(x, z, r, h, n) {
+  const l = [];
+  for (let i = 0; i < n; i++) { const t = i * 2.4 + hash(x, z + i) * 2, d = r * (0.2 + 0.75 * hash(z + i, x)), u = x + Math.cos(t) * d, v = z + Math.sin(t) * d, y = h * (0.8 + hash(x + i, z + i) * 0.4), q = 0.032 + r * 0.12; l.push([[u - q, y, v], [u, y + q * 0.5, v + q], [u + q, y, v], [u, y + q * 0.5, v - q]]); }
+  return quads(l);
+}
+
 /** Builds it all. c: what chicago.js hands buildGrantPark, with J this survey. */
 export function buildMuseumCampus(c) {
-  const { K, scene, world, J, M, lite, high, winter, buildings, grid, addBatch, polygonGeom, makeParkTree, pointInPoly, TREE, names } = c;
+  const { K, scene, world, J, M, lite, high, winter, ring, buildings, grid, addBatch, polygonGeom, makeParkTree, pointInPoly, TREE, names } = c;
   const P = parkMats(), G = J.ground, T = J.things, Y = 0.045, trod = new Trodden(); stone();
-  const at = (n) => T[n], area = (r) => { let s = 0; r.forEach(([x, z], i) => { const [u, v] = r[(i + 1) % r.length]; s += x * v - u * z; }); return Math.abs(s / 2); };
+  const few = lite && !!ring; // a title match on a phone, half a mile off: the museums and trees, not each memorial, flag and seat
+  const at = (n) => (few ? null : T[n]), area = (r) => { let s = 0; r.forEach(([x, z], i) => { const [u, v] = r[(i + 1) % r.length]; s += x * v - u * z; }); return Math.abs(s / 2); };
   const mid = (r) => [r.reduce((s, p) => s + p[0], 0) / r.length, r.reduce((s, p) => s + p[1], 0) / r.length];
   const flat = (list, y, mat) => { for (const p of list) addBatch(polygonGeom(p[0], y, 1, p.slice(1)), mat); };
   const place = (id, x, z, w, d, h, paint, hp, o = {}) => {
@@ -268,10 +293,20 @@ export function buildMuseumCampus(c) {
     const A = area(p[0]), [x, z] = mid(p[0]); if (under(x, z)) continue;
     if (A < 3.2 && p.length === 1 && pointInPoly(x, z, p[0])) trod.add(P.hedge, slab(p, 0.02, 0.15 + hash(x, z) * 0.06, polygonGeom), x, z, Math.sqrt(A) * 0.5); else big.push(p);
   }
-  scatter(big, lite ? 1.3 : 0.6, (x, z) => { if (under(x, z)) return; const h = hash(x * 3, z), patch = Math.floor(hash(Math.floor(x / 2.4), Math.floor(z / 2.4)) * flowers.length), q = [x, z, 0.08 + h * 0.09, 0.09 + h * 0.13]; trod.add(flowers[patch], tufts([q], lite ? 4 : 5), x, z, q[2]); });
-  scatter(G.meadow, lite ? 5 : high ? 1.7 : 2.6, (x, z) => { const h = hash(x, z * 2), q = [x, z, 0.16 + h * 0.22, 0.12 + h * 0.16]; trod.add(h < 0.62 ? P.straw : h < 0.9 ? P.leafB : winter ? P.straw : P.salvia, tufts([q], 4), x, z, q[2]); });
+  scatter(big, lite ? 1.4 : ring ? 0.95 : 0.62, (x, z) => {
+    if (under(x, z)) return;
+    const h = hash(x * 3, z), k = flowers[Math.floor(hash(Math.floor(x / 2.4), Math.floor(z / 2.4)) * flowers.length)], r = 0.17 + h * 0.13, t = 0.11 + h * 0.13, leaf = k === P.leafB || k === P.straw ? k : P.leafA;
+    trod.add(leaf, blades(x, z, r, t, lite ? 4 : 6), x, z, r);
+    if (k !== leaf && !lite) trod.add(k, blossoms(x, z, r, t, 5), x, z, r);
+  });
+  scatter(G.meadow, lite ? 5 : high && !ring ? 1.35 : 2.2, (x, z) => {
+    const h = hash(x, z * 2), r = 0.2 + h * 0.2, t = 0.2 + h * 0.26;
+    trod.add(h < 0.6 || winter ? P.straw : P.leafB, blades(x, z, r, t, lite ? 3 : 6), x, z, r);
+    if (h > 0.8 && !winter && !lite) trod.add(h > 0.9 ? P.salvia : P.white, blossoms(x, z, r, t, 4), x, z, r);
+  });
   // The trees, where each stands
-  const most = winter ? (lite ? 90 : 170) : lite ? 260 : high ? 1300 : 700, share = Math.min(1, most / J.trees.length);
+  // (a title match has its crowd to draw: fewer of them then)
+  const most = winter ? (lite ? 90 : 170) : lite ? 260 : ring ? 300 : high ? 1100 : 700, share = Math.min(1, most / J.trees.length);
   let trees = 0;
   for (const [x, z] of J.trees) if (!under(x, z) && (share >= 1 || hash(x * 1.7, z * 2.3) <= share)) { scene.add(makeParkTree(x, z, (0.52 + hash(z, x * 3) * 0.34) * TREE, winter && hash(x, z) < 0.3)); trees++; }
 
@@ -298,9 +333,10 @@ export function buildMuseumCampus(c) {
 
   // ---- statues and memorials ----
   const plinth = (w, h, col = MARBLE) => { const a = new Paint(); a.box(col, w * 1.35, h * 0.14, w * 1.35); a.box(col, w, h * 0.72, w, 0, h * 0.14); a.box(col, w * 1.15, h * 0.14, w * 1.15, 0, h * 0.86); return a; };
-  const statue = (n, h, pose, w, base, ry, col) => { if (!at(n)) return; const a = plinth(w, base, col); figure(a, h, 0, base, 0, pose); prop(proto(a), at(n)[0], at(n)[1], ry); };
-  if (at('Tadeusz Kościuszko Monument')) { const a = plinth(0.9, 1.5, 0xd6d3ca); a.box(0xd6d3ca, 1.0, 0.3, 1.5, 0, 1.3); rider(a, 0, 1.6, 0, 0.52); place('kosciuszko_monument', 136.5, 214.9, 1.6, 1.6, 3.4, a, 40, { ry: -Math.PI / 2, soft: true, name: 'Kosciuszko Monument' }); }
-  statue('Karel Havlíček Monument', 0.85, 'arm', 0.6, 0.9, -Math.PI / 2); statue('Nicolaus Copernicus Monument', 1.0, 'sit', 0.8, 0.7, -Math.PI / 2, 0x4a4644);
+  let one = null; // (phones: the lesser statues are one cast, one draw)
+  const statue = (n, h, pose, w, base, ry, col) => { if (!at(n)) return; if (lite) { if (!one) { const a = plinth(0.6, 0.5, GRANITE); figure(a, 0.85, 0, 0.5, 0, 'arm'); one = proto(a); } prop(one, at(n)[0], at(n)[1], ry, h / 0.85); return; } const a = plinth(w, base, col); figure(a, h, 0, base, 0, pose); prop(proto(a), at(n)[0], at(n)[1], ry); };
+  if (at('Tadeusz Kosciuszko Monument')) { const a = plinth(0.9, 1.5, 0xd6d3ca); a.box(0xd6d3ca, 1.0, 0.3, 1.5, 0, 1.3); rider(a, 0, 1.6, 0, 0.52); place('kosciuszko_monument', 136.5, 214.9, 1.6, 1.6, 3.4, a, 40, { ry: -Math.PI / 2, soft: true, name: 'Kosciuszko Monument' }); }
+  statue('Karel Havlicek Monument', 0.85, 'arm', 0.6, 0.9, -Math.PI / 2); statue('Nicolaus Copernicus Monument', 1.0, 'sit', 0.8, 0.7, -Math.PI / 2, 0x4a4644);
   statue('American Doughboy', 0.7, 'run', 0.5, 0.4, Math.PI, GRANITE); statue('George Halas', 0.75, '', 0.5, 0.3, 0, GRANITE); statue('Walter Payton', 0.75, 'run', 0.6, 0.3, 0, GRANITE);
   if (at('Italo Balbo Monument')) { const a = plinth(0.55, 0.9, 0xcfc6b2); a.cyl(0xb7a98c, 0.13, 0.16, 1.5, 9, 0, 0.9); a.box(0xcfc6b2, 0.4, 0.12, 0.4, 0, 2.4); prop(proto(a), at('Italo Balbo Monument')[0], at('Italo Balbo Monument')[1]); } // (a Roman column, a gift from Ostia in 1933)
   if (at('Big Beaver Totem Pole')) {
@@ -344,7 +380,7 @@ export function buildMuseumCampus(c) {
     const globe = proto(a); for (const n of ["Culture Earth and Earth's Moon", 'Geography Earth']) if (at(n)) prop(globe, at(n)[0], at(n)[1], 0, 1.3); }
   const flag = (c1, c2, c3) => { const a = new Paint(); a.cyl(0xb9bcbc, 0.018, 0.035, 3.4, 6); a.ball(0xc9a23a, 0.05, 0, 3.43, 0, 1, 1, 1, 6); for (const [k, y] of [[c1, 3.18], [c2, 3.0], [c3, 2.82]]) a.add(k, new THREE.BoxGeometry(0.85, 0.18, 0.02), 0.44, y, 0); return proto(a); };
   const us = flag(0xa8323a, 0xe0ddd4, 0xa8323a), chi = flag(0x7fb4d4, 0xe6e4de, 0x7fb4d4), team = flag(0x23456b, 0xc2562a, 0x23456b);
-  [[54, 199.4, us], [68.8, 199.4, chi], [99.2, 181.2, chi], [99.2, 190.4, us], [224.6, 209.6, us], [224.6, 216.8, chi], [57, 262, us], [60, 262, chi], [63, 262, team], [73, 262, team], [76, 262, chi], [79, 262, us]].forEach(([x, z, f]) => prop(f, x, z, -0.5 + hash(x, z) * 0.3));
+  [[54, 199.4, us], [68.8, 199.4, chi], [99.2, 181.2, chi], [99.2, 190.4, us], [224.6, 209.6, us], [224.6, 216.8, chi], [57, 262, us], [60, 262, chi], [63, 262, team], [73, 262, team], [76, 262, chi], [79, 262, us]].slice(few ? 12 : 0).forEach(([x, z, f]) => prop(f, x, z, -0.5 + hash(x, z) * 0.3));
 
   // ---- the concert pavilion on Northerly Island ----
   { // the stage: a black house open to the south-east, under a white roof on trusses, a screen each side
@@ -374,14 +410,16 @@ for (let i = 0; i < 12; i++) { const t = (i - 5.5) * 0.145; a.add(0xd9dad6, new 
     'Burnham Park Yacht Club': [0xd8d6ce, 0x3d5d7a, 1.5], 'Northerly Island Visitor Center': [0xcfcabd, 0x6f757a, 1.4], 'Maintenance Building': [0x9b9a90, 0x6b6f70, 1.3], 'Burmham Harbor Master Office': [0xc9b796, 0x4f6d62, 1.5],
     'Judd Goldman Adaptive Sailing Center': [0xd6d3c8, 0x2f5a8a, 1.0], 'Landscape Garage': [0x9a8f80, 0x5f6466, 1.0], 'Museum Campus Cafe': [0xd2c8b2, 0x3f6f5e, 0.9], 'Doane Observatory': [0xc8c2b4, 0x9aa0a0, 1.0],
   };
-  for (const [x, z, l, w, r, name, kind] of J.sheds) {
+  for (let [x, z, l, w, r, name, kind] of J.sheds) {
     if (l * w > 100 || (Math.abs(x - 199.5) < 1 && Math.abs(z - 287) < 1)) continue; // (the stadium's own bowl, the stage)
     const wide = turned(l, w, r);
+    if (few && kind === 'grandstand') continue;
     if (kind === 'grandstand') {
       const a = new Paint(), n = 6; for (let i = 0; i < n; i++) a.box(i % 2 ? 0x8a9298 : 0x7b838a, l, 0.28 * (i + 1), w / n + 0.01, 0, 0, w / 2 - w * (i + 0.5) / n);
       const cx = 206.5, cz = 294.5; // (the seats look over the lawn in front of the stage)
       place('northerly_grandstand', x, z, ...wide, 1.7, a, 45, { ry: r + (Math.sin(r) * (cx - x) + Math.cos(r) * (cz - z) < 0 ? Math.PI : 0), soft: true, tint: 0x858c92 }); continue;
     }
+    if (few && kind === 'tent') kind = 'roof';
     if (kind === 'tent') {
       const a = new Paint(); a.box(0xd4d2ca, l, 0.12, w, 0, 1.02);
       for (const s of [-1, 0, 1]) a.add(0xdedcd4, quads([0, 1, 2, 3].map((i) => { const X = l / 6, Z = w / 2, q = [[-X, Z], [X, Z], [X, -Z], [-X, -Z]], [u, v] = q[i], [p, o] = q[(i + 1) % 4]; return [[u, 0, v], [p, 0, o], [0, 1.1, 0]]; })), s * l / 3, 1.14, 0);
@@ -390,6 +428,7 @@ for (let i = 0; i < 12; i++) { const t = (i - 5.5) * 0.145; a.add(0xd9dad6, new 
     }
     if (kind === 'roof') { prop(canopy, x, z, r, new THREE.Vector3(l, 1, Math.max(w, 0.5))); continue; }
     const s = ST[name], beach = !name && l > 2.1 && w > 1.9 && x > 213 && z < 260;
+    if (lite && !beach) { prop(hut, x, z, r, new THREE.Vector3(l, s ? s[2] : 1, Math.max(w, 0.5))); continue; } // (phones: every shed the one hut)
     if (l * w < 6 && !s && !beach) { prop(hut, x, z, r, new THREE.Vector3(l, 0.85, Math.max(w, 0.5))); continue; }
     const a = new Paint(), [wall, roof, h] = s || (beach ? [0x9a5a45, 0x4d6b60, 0.95] : [0xc0b8a8, 0x6d7274, 1.0]), bays = Math.max(2, Math.round(l / 0.9));
     a.box(wall, l, h, w); a.box(roof, l + 0.35, 0.1, w + 0.35, 0, h);

@@ -2962,8 +2962,8 @@ export function buildChicago(scene, world, opts, K) {
         }
       }
     }
-    // Parked cars along the kerbs (parkedCars.js; the surface lots have theirs)
-    if (REAL && glb) parkCars({ K, scene, rng: Math.random, net, roads, inside: pointInPoly, lite, majorW: lampMinW, blocked: (x, z) => isWater(x, z) || onFest(x, z) || onLandmark(x, z) || (!!(winter ? CLOSED : festF) && festInside(winter ? CLOSED : festF, x, z)) });
+    // Parked cars along the kerbs (parkedCars.js; the surface lots have theirs) (a title match draws its crowd: fewer cars far from the ring)
+    if (REAL && glb) parkCars({ K, scene, rng: Math.random, net, roads, inside: pointInPoly, lite, majorW: lampMinW, blocked: (x, z) => (!!ringPoly && Math.hypot(x, z) > 260 && Math.random() < 0.4) || isWater(x, z) || onFest(x, z) || onLandmark(x, z) || (!!(winter ? CLOSED : festF) && festInside(winter ? CLOSED : festF, x, z)) });
     // Bus shelters and hot-dog carts on arterial sidewalks
     const art = net.edges.filter((e) => e.laneOff * 4 >= (REAL ? MAJOR_W : 11) && e.len > (REAL ? 15 : 30));
     const shelterN = lite ? 8 : 18, cartN = lite ? 6 : 14;

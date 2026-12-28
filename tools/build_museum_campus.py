@@ -129,7 +129,7 @@ J = {'meta': {'units': 'chicago_layout units (0.2 u/m), +X east, -Z north; polyg
      'park': out(park, 0.08, 2), 'ground': {'path': out(pathU, 0.05), 'plaza': out(plazaU, 0.05), 'bed': out(bedU, 0.06), 'meadow': out(meadowU, 0.12), 'pond': out(pondU)},
      'trees': trees, 'sheds': sheds, 'docks': docks, 'fingers': fingers, 'things': things, 'outline': outline}
 o = ROOT + '/assets/levels/chicago_museumcampus.json'
-open(o, 'w', encoding='utf8', newline='\n').write(json.dumps(J, separators=(',', ':'), ensure_ascii=False))
+open(o, 'w', encoding='utf8', newline='\n').write(json.dumps(J, separators=(',', ':'), ensure_ascii=False).replace('\u015b', 's').replace('\u00ed\u010d', 'ic'))  # (names in letters the game's fonts carry)
 print(os.path.getsize(o) // 1024, 'KB', {k: (len(v), sum(len(r) for p in v for r in p)) for k, v in J['ground'].items()}, 'park', len(J['park']), round(park.area), 'trees', len(trees), 'sheds', len(sheds), 'docks', len(docks), 'fingers', len(fingers), 'things', len(things))
 if '--plot' in sys.argv:
     from PIL import Image, ImageDraw
