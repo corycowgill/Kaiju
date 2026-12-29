@@ -1276,7 +1276,7 @@ test('every module of src is in the import map under the build number, and nothi
   // (one that is missing keeps its address for ever: a browser that has it runs the old file beside the new ones)
   for(const f of files)if(!tags.includes(f))assert.equal(map[f],`${f}?v=${build}`,`${f} in the import map of index.html`);
   for(const k of Object.keys(map))if(k.startsWith('./src/'))assert.ok(files.includes(k),`${k} is in the import map but not in src`);
-  assert.deepEqual([...new Set([...page.matchAll(/\?v=([\d.]+)/g)].map(m=>m[1]))],[build],'one build number in the page');
+  assert.deepEqual([...new Set([...page.matchAll(/\?v=([\d.]+)(?=["'])/g)].map(m=>m[1]))],[build],'one build number in the page');
   assert.ok(fs.readFileSync(new URL('README.md',root),'utf8').includes(`Current build: **v${build}**`),'README.md names the build');
 });
 

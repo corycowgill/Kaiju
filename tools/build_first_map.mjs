@@ -9,11 +9,11 @@ import { CHICAGO_HEROES } from '../src/levels/chicago_heroes.js';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/levels', f), 'utf8'));
 const L = read('chicago_layout.json'), S = read('chicago_signals.json');
-const PLAY = { minX: -299, maxX: -199, minZ: -127, maxZ: 22 };     // where the kaiju may go
-const NAMED = 14, LOTS = 42, ROADS = 46;                            // how far past it there are named buildings, others on their real lots, and streets
+const PLAY = { minX: -299, maxX: -199, minZ: -106, maxZ: 22 };     // where the kaiju may go
+const NAMED = 10, LOTS = 42, ROADS = 46;                            // how far past it there are named buildings, others on their real lots, and streets
 const round = (n) => ({ minX: PLAY.minX - n, maxX: PLAY.maxX + n, minZ: PLAY.minZ - n, maxZ: PLAY.maxZ + n });
 const BUILT = round(LOTS), NEAR = round(NAMED);
-const START = { x: -263.6, z: -9, rot: 2.97 };                     // where Wacker Drive meets the river, looking up it to the tower: open ground, and behind the camera too
+const START = { x: -260.6, z: -5.2, rot: 2.97 };                     // where Wacker Drive meets the river, looking up it to the tower: open ground, and behind the camera too
 const HEAVY = new Set(['board_of_trade', 'northern_trust_50_s_lasalle']); // (models of half a megabyte and more, at the edge of it)
 
 const inside = (b, x, z) => x > b.minX && x < b.maxX && z > b.minZ && z < b.maxZ;

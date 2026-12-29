@@ -863,7 +863,8 @@ export function roomAtlas() {
 export function loadRoomAtlas(url) {
   if (_loading || typeof document === 'undefined') return _loading || Promise.resolve();
   return (_loading = new Promise((done) => {
-    try { new THREE.ImageLoader().load(url, (img) => {
+    try { new THREE.ImageLoader().load(url, async (img) => {
+      if (globalThis.__taste?.on) { const t = { image: img, source: {}, flipY: roomAtlas().flipY }; await (await import('./assetCache.js')).unpackTexture(t); img = t.source.data || img; } // (it comes while the street is played)
       // (into the same texture: every material there is already draws with it)
       const t = roomAtlas();
       t.dispose(); t.source = new THREE.Source(img); t.isDataTexture = false;

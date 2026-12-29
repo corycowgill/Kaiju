@@ -456,7 +456,7 @@ const _landmarkGLB = (id) => CHICAGO_LANDMARK_GLBS.find((g) => g.ready && (g.ids
 const _genericOK = (g) => g.ready && !(isMobile && g.desktopOnly) && (!_firstKit || FIRST_KIT.has(g.file));
 // (the first visit's street makes do with these: each one is a file to wait for)
 let _firstKit = false;
-const FIRST_KIT = new Set(['gen_low3_deco_shops.glb', 'gen_low3_glass_store.glb', 'gen_low3_tavern.glb', 'gen_low3_loop_office.glb', 'gen_low3_printers_loft.glb', 'gen_low_brick_loft.glb', 'gen_low_terracotta_office.glb', 'gen_short_brick_hotel.glb', 'gen_mid_deco_setback.glb', 'gen_mid_mies_box.glb', 'gen_tall_glass_office.glb']);
+const FIRST_KIT = new Set(['gen_low3_deco_shops.glb', 'gen_low3_glass_store.glb', 'gen_low3_loop_office.glb', 'gen_low_brick_loft.glb', 'gen_low_terracotta_office.glb', 'gen_short_brick_hotel.glb', 'gen_mid_deco_setback.glb', 'gen_mid_mies_box.glb', 'gen_tall_glass_office.glb']);
 const FIRST_PIECES = ['bascule_bridge', 'l_track_segment', 'l_track_curve', 'l_train', 'l_station', 'planter_bollard', 'newspaper_box_cluster', 'bike_share_rack'];
 function _pool(bucket) {
   bucket = _ownBucket(bucket);
@@ -2557,7 +2557,7 @@ export function buildChicago(scene, world, opts, K) {
         if (def.far && !isMobile) {
           // Its column in the heroes' far atlas: merged with its neighbours beyond FAR_HERO_DIST
           b.farSlot = { u: (def.far[0] + 0.5) / CHICAGO_HEROES_FAR.cols, v0: def.far[1] / CHICAGO_HEROES_FAR.bands, vs: 1 / CHICAGO_HEROES_FAR.bands };
-          K.setFarAtlas(CHI_BASE + CHICAGO_HEROES_FAR.file);
+          if (!FIRST) K.setFarAtlas(CHI_BASE + CHICAGO_HEROES_FAR.file); // (nothing there is that far)
         }
         K.queueGLB({ url, h: def.trueHeightM * sc, building: b, maxW: 0, maxD: 0, rotY, landmark: true, atOrigin: !!def.atOrigin });
       } else if (def.front) {

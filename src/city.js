@@ -7,7 +7,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { chicagoWeather } from './levels/chicagoMaterials.js';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { cachedFetch, cachedBlobURL, normalizeGLTFMaterials, canonMaterialMaps, disposeInstance, assetURL, withParseSlot, reportLoadError, isCodeBug, setKTX2Enabled, markShared } from './assetCache.js';
+import { cachedFetch, cachedBlobURL, normalizeGLTFMaterials, canonMaterialMaps, disposeInstance, assetURL, withParseSlot, reportLoadError, isCodeBug, setKTX2Enabled, markShared, unpackTexture } from './assetCache.js';
 import { isMobile, Q_LOW, Q_HIGH } from './quality.js';
 import { CAR_UPM, PERSON_H } from './scale.js';
 import { dressBuildings } from './roofKit.js';
@@ -62,6 +62,7 @@ const TEX_BASE = './assets/textures/';
 // is a clone sharing the loaded image (three keys GPU textures by Source, and
 // repeat is a uniform, not a texture parameter). Variants are cached too, so
 // a rebuilt city (restartInPlace) reuses them.
+const WEBP = new Set(['sidewalk_normal.jpg', 'sidewalk_roughness.jpg', 'sidewalk_ao.jpg']); // (the same pictures at two fifths of the size)
 const _groundBase = new Map();     // file -> { tex, loaded, clones }
 const _groundTexCache = new Map(); // file|repeat|colourspace -> clone
 function _groundTex(file, repeatX, repeatY, srgb) {
@@ -70,7 +71,10 @@ function _groundTex(file, repeatX, repeatY, srgb) {
   let base = _groundBase.get(file);
   if (!base) {
     base = { tex: null, loaded: false, clones: [] };
-    base.tex = _texLoader.load(assetURL(TEX_BASE + file),
+    if (file === 'asphalt_color.jpg' && globalThis.__taste?.on && !globalThis.__taste.playable) { // (the ballast between the rails: the first visit starts without)
+      const t = new THREE.Texture(), b = base; base.tex = t; _groundBase.set(file, base);
+      globalThis.__taste.later(() => _texLoader.load(assetURL(TEX_BASE + file), async (x) => { x.flipY = t.flipY; await unpackTexture(x); t.source.data = x.image; b.loaded = true; for (const c of b.clones) c.needsUpdate = true; }));
+    } else base.tex = _texLoader.load(assetURL(TEX_BASE + (!isMobile && WEBP.has(file) ? file.replace('.jpg', '.webp') : file)),
       () => { base.loaded = true; for (const c of base.clones) c.needsUpdate = true; },
       undefined,
       () => reportLoadError('GroundTex', TEX_BASE + file, new Error('image load failed')));
@@ -366,7 +370,7 @@ function _loadProps(list) {
 /** The level's prop list as [{ name, url }]: the shared kit, Chicago's US street kit on the US levels
  *  (its acorn lamp is the Washington globe), and the level's own. */
 function _levelProps(level) {
-  if (level === 'first') return chicagoPropGLBs(); // (the first visit's street: what stands on it, no more)
+  if (level === 'first') return chicagoPropGLBs().filter((p) => !/hot_dog/.test(p.url)); // (the first visit's street: what stands on it, no more)
   return [...PROP_GLBS_GENERIC.filter((n) => PROP_GLBS_READY.has(n)).map((name) => ({ name, url: PROP_GLB_BASE + name + '.glb' })),
     ...(level === 'tokyo' ? [] : chicagoPropGLBs()), ...(MAP_LEVELS[level] ? MAP_LEVELS[level].props() : [])];
 }
@@ -6568,7 +6572,11 @@ let _debrisSet = 'default';
 let _boxDebrisTint = null;
 
 /** The shared debris kit, plus the level's own (call again for a level picked later). */
+let _laterDebris = false;
 export async function loadDebrisTemplates(level = 'tokyo') {
+  // (the first visit's street plays on the city's own pieces; the picture of the rooms and the plain kit come once it is played)
+  const later = globalThis.__taste?.on && globalThis.__taste.later;
+  if (later && !_laterDebris) { _laterDebris = true; later(() => { loadDebrisTemplates(level); }); return _loadDebrisList(LEVEL_DEBRIS[level], level); }
   if (!isMobile) loadRoomAtlas('./' + ROOM_ATLAS);   // (the picture of what is inside buildings: not waited for)
   if (!_debrisLoaded.has('default|' + DEBRIS_GLBS[0])) {
     await Promise.all([_loadDebrisList(DEBRIS_GLBS), loadHeldRubble()]);
@@ -7581,7 +7589,7 @@ export function buildCity(scene, world, opts = {}) {
   (world.strikeWreck = (...a) => strikeWreck(world, ...a), res.cityAnimators || (res.cityAnimators = [])).push({ update: () => { _drainCollapseFx(world); _updateFalls(world); } });
   // (the rigid-body engine for the pieces of a collapse: fetched now, off the loading path; until it is there they fall by the simple rule)
   // (not on phones: their few pieces fall by the simple rule, and the download and the solver's time are saved)
-  if (!world.noStructure && !isMobile) loadChunkPhysics();
+  if (!world.noStructure && !isMobile) (globalThis.__taste?.later || ((f) => f()))(loadChunkPhysics);
   return res;
 }
 
@@ -7738,10 +7746,10 @@ export function forEachCarMaterial(fn) {
 }
 
 // (the first visit's street: Chicago's traffic, less what is made with its people in it)
-const FIRST_CARS = /cta_bus|chicago_taxi|police_suv|box_truck|sf_(hatch_ev|sedan|suv)\./;
+const FIRST_CARS = /cta_bus|chicago_taxi|sf_(hatch_ev|sedan|suv)\./;
 /** The level's vehicle defs (shared v2 vehicles plus the level's own). */
 function _levelCars(level) {
-  if (level === 'first') return _levelCars('chicago').filter((d) => FIRST_CARS.test(d.url));
+  if (level === 'first') return [...chicagoVehicleGLBs(), ...sfVehicleGLBs().map((v) => ({ ...v, levels: ['chicago'] }))].filter((d) => FIRST_CARS.test(d.url));
   // DC drives Chicago's US fleet (less the CTA bus) plus its own; tagging
   // both levels on the shared templates leaves Chicago's traffic as it was
   // (NYC the same)

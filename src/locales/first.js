@@ -7,14 +7,12 @@ PICK UP THE BUS|LEVANTA EL AUTOBÚS|SOULEVEZ LE BUS|バスをつかめ|抓起公
 THROW IT AT THE TANK|LÁNZALO AL TANQUE|LANCEZ-LE SUR LE CHAR|戦車に投げろ|投向坦克
 BURN THE TANKS|QUEMA LOS TANQUES|BRÛLEZ LES CHARS|戦車を燃やせ|熔化坦克
 LEVEL THE WHOLE STREET|ARRASA TODA LA CALLE|RASEZ TOUTE LA RUE|通りを全て破壊しろ|摧毁整条街
-THAT WAS ONE STREET|ESO FUE SOLO UNA CALLE|CE N'ÉTAIT QU'UNE RUE|これは一つの通り|这只是一条街
-SIX CITIES ARE WAITING|TE ESPERAN SEIS CIUDADES|SIX VILLES VOUS ATTENDENT|6つの都市が待つ|六座城市在等你
-PLAY THE GAME|JUGAR|JOUER|ゲームを開始|开始游戏
+LET THE / DESTRUCTION / BEGIN!!!|¡QUE COMIENCE / LA DESTRUCCIÓN!!!|QUE LA / DESTRUCTION / COMMENCE!!!|さあ / 破壊の / 始まりだ!!!|现在 / 大破坏 / 开始!!!
+SKIP TUTORIAL|SALTAR TUTORIAL|PASSER LE TUTORIEL|チュートリアルをスキップ|跳过教程
 `;
 export default rows;
 /** What the street also says, in the words the rest of the game uses (tools/first_street_test.mjs holds the two alike). */
 export const SAME = `
-SKIP|SALTAR|PASSER|スキップ|跳过
 MOVE|MOVER|DÉPLACER|移動|移动
 SMASH|APLASTAR|ÉCRASER|破壊|粉碎
 GRAB|AGARRAR|SAISIR|つかみ|抓取

@@ -1,4 +1,4 @@
-// Records which assets the game asks for before its menu can be used, for the first visit (src/firstTasteAhead.js fetches them
+// Records which assets the game asks for before its menu can be used, for the first visit (src/firstStreetAhead.js fetches them
 // while the street is played). Run it when the menu's or the first city's files change:
 //   node tools/make_first_files.mjs        needs playwright and Chrome; writes src/firstStreetFiles.js
 import fs from 'node:fs';

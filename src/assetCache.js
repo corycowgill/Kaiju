@@ -140,7 +140,7 @@ export async function initAssetCache() {
 //   via withParseSlot(), so a phone never holds dozens of decoding images.
 const IDB_TIMEOUT_MS = 4000;
 const FETCH_TIMEOUT_MS = isMobile ? 45000 : 60000;
-const MAX_FETCHES = isMobile ? 6 : 12;
+const MAX_FETCHES = isMobile ? 6 : globalThis.__taste?.on ? 40 : 12; // (the first visit: small files, asked for just before the page is busy for a second)
 const MAX_PARSES = isMobile ? 2 : 6;
 let _writes = true;
 
@@ -254,6 +254,8 @@ export async function cachedFetch(url, opts = {}) {
   const key = _normKey(url);
   const tag = _tagFor(key);
   const netURL = `${url}${url.includes('?') ? '&' : '?'}h=${tag}`;
+  // (the first visit has nothing stored: asked for at once, so that it comes while the page is busy building)
+  const first = !!globalThis.__taste?.on && !globalThis.__taste.playable;
   if (!_enabled || !_db) {
     _misses++;
     return _fetchSlot(() => _networkFetch(netURL, opts.fresh));
@@ -261,7 +263,7 @@ export async function cachedFetch(url, opts = {}) {
 
   // Try cache first: entries are { tag, buf }; a different tag (file changed)
   // or an old-format raw buffer is a miss and gets overwritten below.
-  if (!opts.fresh) try {
+  if (!opts.fresh && !first) try {
     const cached = await _withTimeout(_idbGet(STORE_NAME, key), IDB_TIMEOUT_MS, 'IDB get');
     if (cached && cached.tag === tag && cached.buf) {
       _hits++;
@@ -301,6 +303,16 @@ export async function cachedBlobURL(url, mimeType) {
  */
 export function getCacheStats() {
   return { hits: _hits, misses: _misses, enabled: _enabled, version: ASSET_VERSION };
+}
+
+/** A texture's picture unpacked off the page's thread (a 1024 x 1024 one held the frame that sent it for 60 to 110 ms): for what
+ *  comes in while somebody plays. Resolves with the texture, as it was if the browser will not. */
+export async function unpackTexture(t) {
+  const img = t.image;
+  if (typeof HTMLImageElement !== 'undefined' && img instanceof HTMLImageElement) try {
+    t.source.data = await createImageBitmap(img, { imageOrientation: t.flipY ? 'flipY' : 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  } catch { /* sent packed */ }
+  return t;
 }
 
 // ---- Load-error reporting ----

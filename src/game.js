@@ -43,7 +43,7 @@ import {
 } from './effects.js';
 import { Pickup, rollDrop } from './pickups.js';
 import audio from './audio.js';
-import { initAssetCache, getCacheStats, disposeInstance, markShared, reportLoadError, warnOnce, onGLBParsed, canonMaterialMaps } from './assetCache.js';
+import { initAssetCache, getCacheStats, disposeInstance, markShared, reportLoadError, warnOnce, onGLBParsed, canonMaterialMaps, unpackTexture } from './assetCache.js';
 import { QUALITY, Q_HIGH, Q_MED, Q_LOW, isMobile, QUALITY_PROFILE, GLB_CONTENT, LEGACY_VFX, setQualityAndReload } from './quality.js';
 import { batchCars, batchMovers, resetMoverBatches } from './carBatch.js';
 import { cutLightCost, installFastDraw } from './renderPerf.js';
@@ -176,7 +176,7 @@ const LEVELS = {
 const _base = (lv) => LEVELS[lv]?.base || lv;
 const _RANGE_ASKED = /[?&]range=1\b/.test(location.search);
 const _onRange = () => !!LEVELS[world.stage]?.range;
-const _FIRST = !!window.__taste?.on; // (this page is the first visit's street, from its start to its end)
+const _FIRST = !!window.__taste?.on; if (_FIRST) window.__taste.wake?.(); // (this page is the first visit's street, from its start to its end)
 const _onFirst = () => !!LEVELS[world.stage]?.first;
 /** The name a stage's map and models go by in city.js: the city's, or the piece of it that a first visit plays. */
 const _mapOf = (lv) => (LEVELS[lv]?.first ? 'first' : _base(lv));
@@ -360,6 +360,8 @@ const RP = isMobile ? {
 let renderer;
 try {
   renderer = new THREE.WebGLRenderer({
+    // (the first visit: made by the page while this file was still on its way)
+    ...(window.__taste?.gl ? { canvas: window.__taste.canvas, context: window.__taste.gl } : {}),
     // Off on every tier: every tier that could afford MSAA renders through
     // the post composer, whose render targets are not multisampled, so
     // the default-framebuffer MSAA only antialiased the final full-screen
@@ -1020,7 +1022,10 @@ function _captureEnv() {
     const hidden = scene.children.filter((o) => o.visible && o !== sky && !o.isLight);
     for (const o of hidden) o.visible = false;
     // (Chicago: under a fixed mid-slide sky; the look layer tints it as dusk comes on)
+    // (the first visit: the camera hooks would show, and link, half the city again)
+    const hook = scene.onBeforeRender; if (_FIRST) scene.onBeforeRender = () => {};
     withLookEnvSky(() => cubeCam.update(renderer, scene));
+    scene.onBeforeRender = hook;
     for (const o of hidden) o.visible = true;
     _chiSkyMat.uniforms.uEnv.value = 0;
     const env = pmrem.fromCubemap(cubeTarget.texture).texture;
@@ -1032,7 +1037,7 @@ function _captureEnv() {
     pmrem.dispose();
   } catch (e) { console.warn('PMREM env failed:', e); }
 }
-if (Q_HIGH) _captureEnv();
+if (Q_HIGH && !_FIRST) _captureEnv(); // (there: once, with its city)
 
 // A stand-in play-limit barrier until the first city is built (every level brings its own: buildWorldCity
 // swaps it in); never added to the scene
@@ -1487,6 +1492,7 @@ try {
 }
 await _loadRingAudience(selectedLevel);   // (a boot straight into a title match: ?mode=wrestling)
 
+let _firstLoad = null;
 // Pre-load tree + pedestrian GLB templates so buildCity can use them.
 // Skipped only on the procedural-only path (phone on LOW); phones on MED/HIGH
 // load the same GLBs as desktop, with reduced textures (assetCache.assetURL).
@@ -1494,7 +1500,10 @@ if (GLB_CONTENT) {
   try {
     window.__dbg && window.__dbg('DBG · loading tree + pedestrian templates…');
     await initAssetCache();
-    await Promise.all([loadTreeTemplates(undefined, _mapOf(selectedLevel)), _FIRST ? null : loadPedestrianTemplates(), loadCarTemplates(undefined, _mapOf(selectedLevel))]);
+    const props = [loadTreeTemplates(undefined, _mapOf(selectedLevel)), _FIRST ? null : loadPedestrianTemplates(), loadCarTemplates(undefined, _mapOf(selectedLevel))];
+    await Promise.all(props);
+    // The first visit: all else it needs is asked for once these are in (they share one line), and comes while the city is put up
+    if (_FIRST) { _firstLoad = { buildings: loadBuildingTemplates(() => {}, 'first'), kaiju: loadKaijuModel('cindervault', () => {}) }; await new Promise((r) => setTimeout(r, 20)); }
     window.__dbg && window.__dbg('DBG · tree + pedestrian templates loaded', '#9f9');
   } catch (e) {
     reportLoadError('PreLoad', 'tree/pedestrian/car templates', e); // procedural fallbacks
@@ -3619,6 +3628,20 @@ function _linkAsync(root, target = composer ? composer.readBuffer : null, wait =
   return p.catch((e) => warnOnce('prewarm|link', '[prewarm] shader compile failed:', e && e.message));
 }
 
+/** The passes the picture goes through (bloom, grade), each linked as it will be drawn: the last one to the screen. */
+function _linkPasses() {
+  if (!composer) return;
+  const on = composer.passes.filter((p) => p.enabled), quad = new THREE.PlaneGeometry(2, 2);
+  on.forEach((pass, i) => {
+    const mats = new Set(), g = new THREE.Group();
+    for (const v of Object.values(pass)) for (const m of Array.isArray(v) ? v : [v, v?.material, v?._mesh?.material]) if (m?.isShaderMaterial) mats.add(m);
+    for (const m of mats) g.add(new THREE.Mesh(quad, m));
+    // (on their own, as they are drawn: the scene's lights and fog are in a program's key)
+    const was = renderer.getRenderTarget(); renderer.setRenderTarget(i === on.length - 1 ? null : composer.readBuffer);
+    try { renderer.compile(g, camera); } catch { /* linked when first drawn */ } finally { renderer.setRenderTarget(was); }
+  });
+}
+
 /** Shadow-depth stand-ins: the shadow pass draws every caster with a shared
  *  MeshDepthMaterial carrying the caster's side (flipped), map/alphaTest and
  *  its instancing/skinning, and compile() never builds those programs. One
@@ -3656,10 +3679,10 @@ function _depthStandIns(roots) {
 const _VFX_FIRST = ['explosion', 'sparks', 'dustBurst', 'smokePuff', 'hitPulse', 'beam', 'beamImpact', 'soundRings',
   'shockwave', 'atomicDome', 'breathCone', 'smokeColumn', 'muzzleFlash', 'tailSweep', 'wingSlash', 'chainLightning'];
 /** One Group per VFX builder (most used first), staged with a stub world. */
-function _stageVfx() {
-  const groups = [];
+function _stageVfx() { return [..._stageEach()]; }
+function* _stageEach(skip = '') {
   const P = new THREE.Vector3(0, 2, 0), D = new THREE.Vector3(0, 0, 1), B = new THREE.Vector3(0, 2, 10);
-  const all = listBuilders();
+  const all = listBuilders().filter((n) => n !== skip);
   for (const name of [..._VFX_FIRST.filter((n) => all.includes(n)), ...all.filter((n) => !_VFX_FIRST.includes(n))]) {
     const stage = new THREE.Group();
     const stubWorld = Object.create(world);
@@ -3672,10 +3695,9 @@ function _stageVfx() {
       // Builder needs a fuller world: its shaders compile on first use instead
       warnOnce('prewarm|' + name, `[prewarm] vfx '${name}' not prewarmed (compiles on first use):`, e.message);
     }
-    groups.push(stage);
+    resetPooledLights();
+    yield stage;
   }
-  resetPooledLights();
-  return groups;
 }
 let _vfxLinked = null, _vfxStaged = null;
 let _vfxWarmLevel = null; // level whose START prewarm linked and drew the whole effect set (_prewarmShaders)
@@ -3753,11 +3775,83 @@ function _linkVfxInSlices() {
   return _vfxLinked;
 }
 
+/** The first visit, once its street is on the screen: what the powers, a throw and the tanks are drawn with, linked and then
+ *  drawn once out of sight, a piece at a time between the frames (a run from the menu does all of it behind the loading screen). */
+async function _firstRest() {
+  const frame = () => new Promise((r) => requestAnimationFrame(() => r())), t0 = performance.now(), under = new THREE.Group();
+  under.position.y = -700; under.updateMatrixWorld(true);
+  const warm = async (roots, label) => {
+    const items = [], seen = new Set(), links = [];
+    for (const r of roots) r.traverse((o) => { if (o.material && !Array.isArray(o.material) && !seen.has(o.material)) { seen.add(o.material); items.push(o); } });
+    for (const o of items) { const one = o.isSkinnedMesh ? o : o.clone(false); links.push(_linkAsync(one)); await frame(); }
+    const fog = scene.fog, depth = _depthStandIns(roots); scene.fog = null; try { links.push(_linkAsync(depth)); } finally { scene.fog = fog; }
+    await Promise.all(links); await ready([...items, depth]);
+    for (const r of roots) {
+      const was = [];
+      r.traverse((o) => { was.push([o, o.visible, o.frustumCulled]); o.visible = true; o.frustumCulled = false; });
+      const undo = _drawableCounts(r);
+      under.add(r); scene.add(under); renderer.shadowMap.needsUpdate = true; await frame(); await frame(); under.remove(r); under.removeFromParent(); undo();
+      for (const [o, v, c] of was) { o.visible = v; o.frustumCulled = c; }
+    }
+    console.log(`[first visit] ${label}: ${items.length} linked and drawn at ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+  };
+  /** Their pictures sent and their programs looked up, a few a frame: the first draw has neither to wait for. */
+  const ready = async (roots) => {
+    const mats = new Set(), texs = new Set();
+    for (const r of roots) r.traverse((o) => { for (const m of [].concat(o.material || [])) mats.add(m); });
+    for (const m of mats) { for (const k of _TEX_KEYS) if (m[k]?.isTexture) texs.add(m[k]); if (m.uniforms) for (const u of Object.values(m.uniforms)) if (u?.value?.isTexture) texs.add(u.value); }
+    await Promise.all([...texs].filter((t) => !renderer.properties.get(t).__webglInit).map(unpackTexture)); for (const t of texs) _texQueue.add(t);
+    for (let i = 0; _texQueue.size && i < 240; i++) await frame(); // (sent by the frame loop, a few milliseconds' worth in each)
+    const seen = new Set();
+    for (const m of mats) for (const pr of renderer.properties.get(m).programs?.values() || []) { if (seen.has(pr)) continue; seen.add(pr); pr.getUniforms(); pr.getAttributes(); await frame(); }
+  };
+  const stub = () => { const w = Object.create(world); w.scene = new THREE.Group(); w.effects = []; w.shells = []; w.debris = []; return w; };
+  const pool = (g) => { const parts = []; g.traverse((o) => { if (o.userData.poolKey) parts.push(o); }); for (const o of parts) releasePowerPart(o); };
+  try {
+    // what a building breaks into, and the dust of it, then the player's own powers, then the rest
+    await _firstLoad.debris; await frame();
+    {
+      const stage = new THREE.Group(), destr = stageDestruction(stage, scene, world.buildings);
+      // (a flying piece is drawn batched with the cars: carBatch.js)
+      for (const d of destr.debris) d.traverse((o) => { if (o.isMesh) { const im = new THREE.InstancedMesh(o.geometry, o.material, 1); im.setMatrixAt(0, im.matrix); im.castShadow = o.castShadow; im.receiveShadow = o.receiveShadow; stage.add(im); } });
+      stage.traverse((o) => { if (o.isMesh) o.frustumCulled = false; }); await frame();
+      const all = [...stage.children], links = [];
+      for (let i = 0; i < all.length; i += 12) { const g = new THREE.Group(); g.children = all.slice(i, i + 12); links.push(_linkAsync(g)); await frame(); }
+      const fog = scene.fog, depth = _depthStandIns([stage]); scene.fog = null; try { links.push(_linkAsync(depth)); } finally { scene.fog = fog; }
+      await Promise.all(links); await ready([...all, depth]);
+      scene.add(under);
+      for (let i = 0; i < all.length; i += 4) {
+        const part = all.slice(i, i + 4); for (const o of part) under.add(o);
+        const undo = _drawableCounts(under); renderer.shadowMap.needsUpdate = true; await frame(); await frame(); undo(); for (const o of part) stage.add(o);
+      }
+      under.removeFromParent(); destr.release();
+      console.log(`[first visit] what falls: ${all.length} pieces linked and drawn at ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+    }
+    await flipbooksReady();
+    const sets = []; for (const g of _stageEach('wrestlingFx')) { sets.push(g); await frame(); } // (no bout is fought here)
+    await warm(sets, 'effects');
+    sets.forEach(pool); _vfxWarmLevel = world.level; _vfxLinked = Promise.resolve();
+    for (const t of effectTextures()) _texQueue.add(t);
+    const P = new THREE.Vector3(0, 2, 0), D = new THREE.Vector3(0, 0, 1), cfg = state.monsterCfg, w = stub();
+    await ensurePowerArt(cfg.variant);
+    for (const move of ['beam', 'impact', 'roar', 'charge', 'ult']) { spawnKaijuPower(w, cfg, move, P, { direction: D, extent: 20 }); await frame(); }
+    spawnPowerStomp(w, cfg.variant, P, 20); stagePowerDecals(w.scene, [cfg]);
+    await warm([w.scene], 'powers');
+    for (const e of w.effects) finishEffect(e);
+    pool(w.scene);
+    await loadEnemyTemplates(() => {}, ['tank']);
+    const tank = new Tank(0, 0).root, lent = _makeTracers(), rock = makeRubbleChunk(1, true), g = new THREE.Group(), held = spawnCars(g, 1, 380, 40)[0];
+    for (const o of [tank, rock, held?.root]) o?.traverse((m) => { if (m.isMesh) m.castShadow = true; });
+    await warm([tank, ...lent, rock, held?.root].filter(Boolean), 'tank and throw');
+    if (held) held.dead = true; disposeInstance(tank);
+  } catch (e) { console.warn('[first visit] not all of it is warm:', e); }
+}
+
 async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   // The fighters' power sheets, in before anything is staged: each kaiju's come with its model
   // (kaijuLoader), but a VS duel's rival is loaded after this, and a move staged without its
   // sheet links the plain variant, not the one it plays with (the `fighters` below).
-  await Promise.race([ensurePowerArt(state.monsterCfg && state.monsterCfg.variant, _rivalCache && _rivalCache.cfg.variant,
+  if (!_FIRST) await Promise.race([ensurePowerArt(state.monsterCfg && state.monsterCfg.variant, _rivalCache && _rivalCache.cfg.variant,
     modePicker.value === 'vs' && !localMatch && !onlineSession ? MONSTERS[rivalKey(state.monsterKey)].variant : null), new Promise((r) => setTimeout(r, 4000))]);
   const t0 = performance.now();
   // Look layer: tag the level's facade / backdrop materials and the two
@@ -3770,7 +3864,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   if (kaijuRoot) stage.add(kaijuRoot);
   if (rivalRoot) stage.add(rivalRoot); // a second kaiju staged like the first
   const stagedEnemies = [];
-  for (const C of [Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought, ...Object.values(VARIANT_CLASSES)]) {
+  for (const C of _FIRST ? [] : [Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought, ...Object.values(VARIANT_CLASSES)]) {
     try { const r = new C(0, 0).root; stagedEnemies.push(r); stage.add(r); } catch (e) {
       warnOnce('prewarm|' + C.name, `[prewarm] ${C.name} not prewarmed (template missing?):`, e.message);
     }
@@ -3783,7 +3877,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   // collapse of a run linked their instanced variants and made their buffers.
   let destr = null;
   const unshade = stageContactShadow(stage);
-  try { destr = stageDestruction(stage, scene, world.buildings); } catch (e) { warnOnce('prewarm|debris', '[prewarm] debris not prewarmed:', e); }
+  if (!_FIRST) try { destr = stageDestruction(stage, scene, world.buildings); } catch (e) { warnOnce('prewarm|debris', '[prewarm] debris not prewarmed:', e); }
   for (const t of ['hp', 'rage', 'score']) stage.add(new Pickup(t, 0, 0, 0).root); // the first building's drop
   // ...the artillery shell, its ground marker and the air-strike ring (made when the first one is
   // fired: their unlit transparent double-sided variant linked mid-run, measured by the up-front
@@ -3796,7 +3890,8 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   // instead of making buffers (resetKaijuPowers after the warm frame). A VS duel's rival is
   // loaded after this (startDuel), but who it is is known now: its beam and impact (another
   // element's programs and mark) were first built in play, the first time it fired from range.
-  const fighters = [state.monsterCfg, _rivalCache && _rivalCache.cfg,
+  // (the first visit's street comes up on what walks, falls and drives in it: the rest while its title is up, _firstRest)
+  const fighters = _FIRST ? [] : [state.monsterCfg, _rivalCache && _rivalCache.cfg,
     modePicker.value === 'vs' && !localMatch && !onlineSession ? MONSTERS[rivalKey(state.monsterKey)] : null];
   {
     const stub = Object.create(world);
@@ -3813,12 +3908,12 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   // ...and what a Havoc run makes when it first needs it: every tracer in the air (two instanced
   // draws), the elites' and command tanks' markers, the gold lines and rings of their orders, the
   // bounty's beam. Their unlit variants were linked on the frame of the first shot / wave 3 / bounty.
-  const lent = [..._makeTracers(), _cmdLinkMesh(), _bountyBeamMesh()];
+  const lent = _FIRST ? [] : [..._makeTracers(), _cmdLinkMesh(), _bountyBeamMesh()];
   for (const o of lent) { o.visible = true; stage.add(o); }
-  for (const m of [ELITE_MAT, CMD_MAT]) stage.add(new THREE.Mesh(ELITE_GEOM, m));
-  stage.add(new THREE.Mesh(CMD_RING_GEOM, _cmdRimMat())); stage.add(new THREE.Mesh(CMD_PULSE_GEOM, _cmdRingMat()));
+  if (!_FIRST) for (const m of [ELITE_MAT, CMD_MAT]) stage.add(new THREE.Mesh(ELITE_GEOM, m));
+  if (!_FIRST) stage.add(new THREE.Mesh(CMD_RING_GEOM, _cmdRimMat())); stage.add(new THREE.Mesh(CMD_PULSE_GEOM, _cmdRingMat()));
   try { batchMovers([[spawnCars(stage, 16, 10, 40).concat(destr ? destr.cars : []), (c) => c.root], [destr ? destr.debris : null, (d) => d]], stage, camera, false); } catch (e) { warnOnce('prewarm|cars', '[prewarm] car spawn failed:', e); }
-  try { spawnCivilians(stage, 2, 10); } catch (e) { warnOnce('prewarm|civs', '[prewarm] civilian spawn failed:', e); }
+  if (!_FIRST) try { spawnCivilians(stage, 2, 10); } catch (e) { warnOnce('prewarm|civs', '[prewarm] civilian spawn failed:', e); }
   // Gameplay set first: kaiju + enemies, and the whole scene (the GLB
   // buildings were just flushed in; after a level switch nothing of the new
   // city is linked yet). Awaited in full, with linked/total on the bar.
@@ -3835,7 +3930,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   // Staged after the flipbook sheets are in: a builder staged without its
   // sheet takes the procedural fallback, not the variant it plays with.
   let fxLink = null; const bolts = [];
-  if (_vfxWarmLevel !== world.level) {
+  if (_vfxWarmLevel !== world.level && !_FIRST) {
     await Promise.race([flipbooksReady(), new Promise((r) => setTimeout(r, 4000))]);
     _vfxStaged = new THREE.Group();
     for (const g of _stageVfx()) _vfxStaged.add(g);
@@ -3938,7 +4033,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   for (const o of lent) o.removeFromParent(); // (each goes into the scene when it is first used)
   resetKaijuPowers(); resetPooledLights(); // (the staged powers: their parts into the pool; the marks away; and the lamps of their blasts, never ticked, that stayed lit at the level's middle)
   // ...topped up to a run's worth of simultaneous effects and drawn once (no buffers made in play)
-  try { warmPowerPool(renderer, camera, scene.fog, isMobile ? 4 : 8, isMobile ? 24 : 80); } catch (e) { warnOnce('prewarm|pool', '[prewarm] power pool not warmed:', e && e.message); }
+  if (!_FIRST) try { warmPowerPool(renderer, camera, scene.fog, isMobile ? 4 : 8, isMobile ? 24 : 80); } catch (e) { warnOnce('prewarm|pool', '[prewarm] power pool not warmed:', e && e.message); }
   if (kaijuRoot) stage.remove(kaijuRoot);
   if (rivalRoot) stage.remove(rivalRoot);
   stage.traverse((n) => { if (n.isSkinnedMesh && n.skeleton) n.skeleton.dispose(); });
@@ -4474,7 +4569,7 @@ async function _startGameInner(key) {
     loadingBar.style.width = '0%';
     loadingPct.textContent = '0%';
     loadingStatus.textContent = 'INITIALIZING';
-    _hudPrewarmBegin(); // drawn under the downloads; settled by _hudPrewarmEnd
+    if (!_FIRST) _hudPrewarmBegin(); // drawn under the downloads; settled by _hudPrewarmEnd
 
     // Initialize asset cache (IndexedDB) before any loads
     const cacheWarm = await initAssetCache();
@@ -4547,6 +4642,15 @@ async function _startGameInner(key) {
         loadingStatus.textContent = label.toUpperCase();
         updateLoadingUI();
       });
+    } else if (_FIRST) {
+      // (what is there already is linked while the rest is on its way: the city, then the kaiju. What things break into comes last, _firstRest)
+      _linkPasses(); await _firstLoad.buildings;
+      _worldTemplatesLoaded = true; _bldgLevelsLoaded.add(_bldgSet());
+      flushPendingGLBBuildings(scene); _detachEmptyBuildingGroups();
+      tagLookScene(scene, world); _linkAsync(scene);
+      { const fog = scene.fog; scene.fog = null; try { _linkAsync(_depthStandIns([scene])); } finally { scene.fog = fog; } }
+      glb = await _firstLoad.kaiju; styleKaiju(glb.root, 0, key);
+      _firstLoad.debris = loadDebrisTemplates('chicago');
     } else {
       [glb] = await Promise.all([
         loadKaijuModel(key, (loaded, total, label) => {
@@ -4562,7 +4666,7 @@ async function _startGameInner(key) {
           progress.enemyTotal = total;
           loadingStatus.textContent = 'ENEMY: ' + label.toUpperCase();
           updateLoadingUI();
-        }, _FIRST ? ['tank'] : null),
+        }),
       ]);
       _worldTemplatesLoaded = true;
       _bldgLevelsLoaded.add(_bldgSet());
@@ -4579,7 +4683,7 @@ async function _startGameInner(key) {
     else if (rivalKey) _rivalCache.glb.resetAnim(); // same rival as last run: reused like the player's
 
     // Clone + place every queued building now that templates are loaded
-    if (bldgGLB) {
+    if (bldgGLB && !_FIRST) {
       loadingStatus.textContent = 'BUILDING ' + LEVELS[world.stage].name;
       flushPendingGLBBuildings(scene);
       _detachEmptyBuildingGroups();
@@ -4623,7 +4727,7 @@ async function _startGameInner(key) {
         _voKey = voKey;
       }
     }
-    await _hudPrewarmEnd();
+    if (!_FIRST) await _hudPrewarmEnd();
 
     k = { root: glb.root, head: glb.head, tail: glb.tail, mixer: glb.mixer, glb };
   } else {
@@ -4723,13 +4827,13 @@ async function _startGameInner(key) {
   if (world.level === 'chicago' && !world.winter && !_onRange() && !_onFirst()) { loadingStatus.textContent = 'SOUNDCHECK'; await audio.stagePreload(); }
   // (a car in the kaiju's hand is a mesh of its own, not one of the traffic's batches: its shader was built as it was picked up)
   let handCar = null;
-  try {
+  if (!_FIRST) try {
     handCar = spawnCars(scene, 1, 380, 40)[0];
     if (handCar && state.kaiju) { handCar.root.position.copy(state.kaiju.root.position).add(_tmpV1.set(3, 1, 3)); handCar.root.traverse((o) => { if (o.isMesh) o.castShadow = true; }); }
   } catch (e) { warnOnce('prewarm|hand', '[prewarm] no car for the hand:', e && e.message); }
   // (and a hunk of the city's rubble, which it throws the same way)
   let handRock = null;
-  try { handRock = makeRubbleChunk(1, true); if (handRock && state.kaiju) { handRock.position.copy(state.kaiju.root.position).add(_tmpV1.set(-3, 1, 3)); handRock.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  if (!_FIRST) try { handRock = makeRubbleChunk(1, true); if (handRock && state.kaiju) { handRock.position.copy(state.kaiju.root.position).add(_tmpV1.set(-3, 1, 3)); handRock.traverse((o) => { if (o.isMesh) o.castShadow = true; });
       // (thrown and fallen, its pieces are drawn as a batch: the shadow of a one-sided batch was a shader of its own too)
       let one = null; handRock.traverse((o) => { if (o.isMesh && !one && o.material.side === THREE.FrontSide) one = o; });
       if (one) { const im = new THREE.InstancedMesh(one.geometry, one.material, 1); im.setMatrixAt(0, new THREE.Matrix4().makeScale(0.2, 0.2, 0.2)); im.castShadow = true; handRock.add(im); }
@@ -4743,7 +4847,7 @@ async function _startGameInner(key) {
   // Effects not linked behind the menu: phones queue them all now, desktop
   // links them one at a time after the first frames
   // (only a run that skipped the START prewarm: the procedural kaiju)
-  if (_vfxWarmLevel === world.level) { /* linked and drawn behind the loading screen */ }
+  if (_FIRST || _vfxWarmLevel === world.level) { /* linked and drawn behind the loading screen */ }
   else if (isMobile) _queueVfxLinks();
   else setTimeout(_linkVfxInSlices, 500);
   if (!touchUI) _requestPointerLock();
@@ -11574,5 +11678,5 @@ if (_FIRST) {
     bodyHeight: () => state.kaiju?._camH || 22,
   });
   if (window.__qa) window.__qa.first = _firstStreet;
-  startGame('cindervault').then((ok) => { if (ok) { window.__taste.ready(); _firstStreet.show(); } else window.__taste.leave(null); });
+  startGame('cindervault').then((ok) => { if (ok) { window.__taste.ready(); _firstStreet.show(); _firstRest().then(() => import('./firstStreetAhead.js')).then((m) => m.fetchAhead()).catch(() => { /* the menu loads as it always does */ }); } else window.__taste.leave(null); });
 }

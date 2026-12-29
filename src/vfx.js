@@ -15,7 +15,7 @@ import * as THREE from 'three';
 import { powerBuilders, puffs, PowerEffect, randStable } from './powerVfx.js';
 import { FxMesh, installFxBatch, sheetLayer, warmSheets, setFxLamps, FX_FLIP, FX_RAMP, FLIP_MAX_SIZE, FLIP_MAX_ANG, FLIP_FADE_NEAR, FLIP_FADE_FAR } from './fxBatch.js';
 import { QUALITY_PROFILE, LEGACY_VFX, Q_HIGH, isMobile } from './quality.js';
-import { disposeInstance, markShared, warnOnce, reportLoadError } from './assetCache.js';
+import { disposeInstance, markShared, warnOnce, reportLoadError, unpackTexture } from './assetCache.js';
 
 let initialized = false;
 
@@ -71,6 +71,7 @@ const FLIPBOOKS = ['explosion_fireball_8x8', 'smoke_plume_8x8', 'dust_burst_8x8'
   'energy_burst_8x8', 'impact_glow_decal', 'arc_strip_1x8', 'energy_wisp_8x8',
   // Water thrown up (tools/vfx_energy.py draws this one, and the energy, explosion and arc sheets):
   'water_splash_8x8'];
+const FIRST_SHEETS = new Set(['explosion_fireball_8x8', 'smoke_plume_8x8', 'dust_burst_8x8', 'scorch_decal', 'impact_glow_decal']);
 // The kaiju powers' art (tools/build_power_textures.py): a ground mark per element
 // (power_decal_*: RGB its glow, A the stain it leaves) and surface tiles for the matter they
 // throw up (matter_*_color / _normal). Each kaiju uses two or three of these sixteen sheets, so
@@ -84,7 +85,7 @@ const _sheetAsked = new Map();   // name -> promise, settled once the sheet is i
 function _askSheet(name) {
   let p = _sheetAsked.get(name);
   if (!p) {
-    p = loadFlipbook(name).then((tex) => { _flipTex[name] = tex; })
+    p = loadFlipbook(name).then((tex) => (globalThis.__taste?.on && globalThis.__taste.playable ? unpackTexture(tex) : tex)).then((tex) => { _flipTex[name] = tex; })
       .catch((e) => reportLoadError('Flipbook', name, e instanceof Error ? e : new Error('image load failed'))); // procedural fallback
     _sheetAsked.set(name, p);
   }
@@ -104,7 +105,10 @@ export function init(_scene, renderer = null) {
   while (_vfxLightPool.length < _MAX_LIGHTS) _acquireLight(_scene);
   setFxLamps(_vfxLightPool);
   if (LEGACY_VFX) return;
-  for (const name of FLIPBOOKS) _askSheet(name);
+  const later = globalThis.__taste?.on && globalThis.__taste.later;
+  for (const name of FLIPBOOKS) if (!later || FIRST_SHEETS.has(name)) _askSheet(name);
+  // (the first visit starts on what a falling building needs; the powers' sheets are in seconds later)
+  if (later) later(() => { for (const name of FLIPBOOKS) _askSheet(name); });
 }
 
 /** Resolves once every flipbook sheet has loaded (or failed). The shader
@@ -114,7 +118,7 @@ export function init(_scene, renderer = null) {
 export function flipbooksReady() {
   if (LEGACY_VFX || !initialized) return Promise.resolve();
   // (the boot set, and every power sheet asked for so far)
-  for (const name of FLIPBOOKS) _askSheet(name);
+  if (!globalThis.__taste?.on || globalThis.__taste.playable) for (const name of FLIPBOOKS) _askSheet(name);
   return Promise.all([..._sheetAsked.values()]);
 }
 
