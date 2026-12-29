@@ -16,6 +16,8 @@ export const SETTINGS = Object.freeze([
   { id: 'sfx', tab: 'AUDIO', name: 'SOUND EFFECTS', type: 'slider', min: 0, max: 100, step: 5, def: 100, unit: '%', desc: 'Roars, powers, explosions, collapsing buildings, the crowd and menu sounds.' },
   { id: 'voice', tab: 'AUDIO', name: 'COMMENTARY VOLUME', type: 'slider', min: 0, max: 100, step: 5, def: 100, unit: '%', desc: 'The announcers in the Title Match broadcast booth.' },
   { id: 'commentary', tab: 'AUDIO', name: 'COMMENTARY', type: 'toggle', def: true, desc: 'Voiced commentary in matches. Captions still show when it is off.' },
+  // ---- GAMEPLAY
+  { id: 'miniKaiju', tab: 'GAMEPLAY', name: 'MINI KAIJU', type: 'toggle', def: false, desc: 'Havoc as a kaiju one sixth the size that does one sixth of the damage. Its health stays the same. Challenges, matches and online play are not affected.' },
   // ---- DISPLAY
   { id: 'fov', tab: 'DISPLAY', name: 'FIELD OF VIEW', type: 'slider', min: 55, max: 95, step: 5, def: 70, unit: '°', desc: 'How wide the chase camera sees. Wider shows more of the city; narrower makes the kaiju look bigger.' },
   { id: 'kaijuCam', tab: 'DISPLAY', name: 'KAIJU CAM', type: 'toggle', def: true, desc: 'Records each Havoc run: its highlights play behind the result screen, and WATCH REPLAY opens the whole run from any camera. Uses memory while you play; turn it off on a slow computer.' },
@@ -37,7 +39,7 @@ export const SETTINGS = Object.freeze([
   { id: 'holdAttack', tab: 'ACCESSIBILITY', name: 'SMASH', type: 'choice', values: [['hold', 'HOLD'], ['toggle', 'TAP TO TOGGLE']], def: 'hold', desc: 'Keep attacking without holding the button: tap SMASH once to start, again to stop.' },
   { id: 'language', tab: 'ACCESSIBILITY', name: 'TEXT LANGUAGE', type: 'choice', values: [], def: null, special: true, desc: 'Menus and on-screen text. Audio remains in English.' },
 ]);
-export const SETTING_TABS = Object.freeze(['AUDIO', 'DISPLAY', 'CONTROLS', 'ACCESSIBILITY']);
+export const SETTING_TABS = Object.freeze(['GAMEPLAY', 'AUDIO', 'DISPLAY', 'CONTROLS', 'ACCESSIBILITY']);
 const BY_ID = new Map(SETTINGS.map((s) => [s.id, s]));
 export const settingDef = (id) => BY_ID.get(id);
 const stored = (s) => !s.special && s.type !== 'button';

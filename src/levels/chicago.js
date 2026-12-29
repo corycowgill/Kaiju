@@ -3566,7 +3566,8 @@ function makeTrain(scene, world, pts, y, M, trackW = 6.4, car = null) {
         const [x, z, ry] = path.at(head - dir * i * (CAR_L + GAP));
         fleet.pose(i, x, y, z, ry);
         pos[i] = [x, z];
-        if (kp && Math.abs(kp.x - x) < 4 + CAR_L * 0.3 && Math.abs(kp.z - z) < 4 + CAR_L * 0.3) dead = true;
+        const tr = world.tread ?? 1; // (a small kaiju goes under the tracks)
+        if (kp && (tr === 1 || (kp.y || 0) + 32 * tr > y) && Math.abs(kp.x - x) < 4 * tr + CAR_L * 0.3 && Math.abs(kp.z - z) < 4 * tr + CAR_L * 0.3) dead = true;
         // (or it runs into the gap where the track is down: propFall.js)
         for (const [cx, cz] of world.railCuts || []) if (Math.abs(cx - x) < 3.5 && Math.abs(cz - z) < 3.5) { dead = true; break; }
       }
@@ -3624,7 +3625,8 @@ function makeRiverBoats(scene, r, n, ps = 1, parts = null, phase0 = 0, world = n
         const off = r.width * 0.22;
         b.x = x - dz * off; b.z = z + dx * off; b.ry = Math.atan2(dx, dz) || 1e-6;
         fleet.pose(i, b.x, 0.15 + Math.sin(time * 1.1 + b.ph) * 0.08, b.z, b.ry);
-        if (kp && Math.abs(kp.x - b.x) < 6 && Math.abs(kp.z - b.z) < 6 && (kp.y || 0) < 6) smash(b);
+        const rr = (world.tread ?? 1) < 1 ? 2.2 : 6;
+        if (kp && Math.abs(kp.x - b.x) < rr && Math.abs(kp.z - b.z) < rr && (kp.y || 0) < 6) smash(b);
       }
       fleet.flush();
     },

@@ -1125,7 +1125,7 @@ export function buildTokyo(scene, world, opts, K) {
         if (check) acc = 0;
         for (const run of elevated) {
           for (const s of run.segs) {
-            if (check && kp && s.t < 0 && Math.abs(kp.x - s.x) < 6 && Math.abs(kp.z - s.z) < 6 && Math.hypot(kp.x - s.x, kp.z - s.z) < 5.6) { s.t = 0; world.onCarDestroyed?.(); }
+            if (check && kp && s.t < 0 && Math.abs(kp.x - s.x) < 6 && Math.abs(kp.z - s.z) < 6 && Math.hypot(kp.x - s.x, kp.z - s.z) < 5.6 * (world.tread ?? 1)) { s.t = 0; world.onCarDestroyed?.(); }
             if (s.t >= 0 && s.t < RT) { s.t = Math.min(RT, s.t + dt); const k = s.t / RT; run.pose(s, k * k); run.ims[s.c].instanceMatrix.needsUpdate = true; }
           }
         }

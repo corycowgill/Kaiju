@@ -4,6 +4,7 @@
 // (fxBatch.js: FX_RAMP). No full-screen additive shells or domes.
 import * as THREE from 'three';
 import { isMobile, QUALITY_PROFILE } from './quality.js';
+import { miniOf } from './miniKaiju.js';
 import { FxMesh, sheetLayer, FX_MATTER, FX_FIRE, FX_HOT, FX_ENERGY, FX_STAR, FX_NOISE, FX_RAMP, fxEye, laid, LAY } from './fxBatch.js';
 
 const TAU = Math.PI * 2;
@@ -220,11 +221,11 @@ export function puffs(group, n, getTexture, { sheet = 'smoke_plume_8x8', hot = f
 
 const TRAIL_VS = `
 attribute vec3 tangent; attribute float side;
-uniform float width; uniform float len; varying vec2 vUv; varying float vS; varying float vLen; varying float vFace; uniform float energy; uniform float dash;
+uniform float width; uniform float mini; uniform float len; varying vec2 vUv; varying float vS; varying float vLen; varying float vFace; uniform float energy; uniform float dash;
 #include <fog_pars_vertex>
 void main() {
  // (vS: how far along it, in world units, whatever its group is scaled by)
- vLen=len*length(mat3(modelMatrix)*tangent)/max(1e-4,length(tangent)); vUv=uv; vS=uv.x*vLen; vec4 mvPosition=modelViewMatrix*vec4(position,1.0);
+ vLen=len*length(mat3(modelMatrix)*tangent)/max(1e-4,length(tangent)*mini); vUv=uv; vS=uv.x*vLen; vec4 mvPosition=modelViewMatrix*vec4(position,1.0);
  vec3 tv=normalize((modelViewMatrix*vec4(tangent,0.0)).xyz);
  vec3 eye=normalize(-mvPosition.xyz);
  vec3 across=cross(tv,eye); float d=length(across);
@@ -232,8 +233,8 @@ void main() {
  // (a ring of mist seen from its side folds over where it runs toward the lens: stars of torn paper. A beam may do that)
  vFace=mix(smoothstep(.3,.75,d),1.0,min(1.0,energy));
  // (current that jumps past the lens is not there: a thread of it was a pipe across the picture)
- vFace*=mix(1.0,smoothstep(4.0,24.0,-mvPosition.z),dash);
- mvPosition.xyz+=across*side*width*.5;
+ vFace*=mix(1.0,smoothstep(4.0*mini,24.0*mini,-mvPosition.z),dash);
+ mvPosition.xyz+=across*side*width*mini*.5;
  gl_Position=projectionMatrix*mvPosition;
  #include <fog_vertex>
 }`;
@@ -282,6 +283,8 @@ void main() {
  gl_FragColor.a*=mix(1.0,.66,e);
 }`;
 // points: one polyline [[x,y,z], ...], or several ([[[x,y,z], ...], ...]) drawn as one mesh
+// (a small kaiju's powers stand in a group a sixth of the size: miniKaiju.js)
+function trailSize() { this.material.uniforms.mini.value = miniOf(this); }
 export function trail(group, points, color, width, energy = 1, thin = 0, dash = 0) {
   const pos = [], tangents = [], uv = [], sides = [], idx = [];
   const strips = Array.isArray(points[0][0]) ? points : [points];
@@ -301,7 +304,7 @@ export function trail(group, points, color, width, energy = 1, thin = 0, dash = 
     old.geometry.computeBoundingSphere();
     const u = old.material.uniforms;
     u.color.value.setHex(color); u.width.value = width; u.time.value = 0; u.opacity.value = 1; u.reveal.value = 1.03; u.energy.value = energy; u.len.value = len; u.loop.value = loop; u.thin.value = thin; u.dash.value = dash;
-    _reset(old); group.add(old);
+    _reset(old); old.onBeforeRender = trailSize; group.add(old); // (a clone in the pool has not got it)
     return { mesh: old, uniforms: u };
   }
   let base = 0;
@@ -320,12 +323,12 @@ export function trail(group, points, color, width, energy = 1, thin = 0, dash = 
   for (const [name, values, size] of [['position', pos, 3], ['tangent', tangents, 3], ['uv', uv, 2], ['side', sides, 1]]) g.setAttribute(name, new THREE.Float32BufferAttribute(values, size));
   g.setIndex(idx);
   const uniforms = THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
-    color: { value: new THREE.Color(color) }, width: { value: width }, time: { value: 0 },
+    color: { value: new THREE.Color(color) }, width: { value: width }, mini: { value: 1 }, time: { value: 0 },
     opacity: { value: 1 }, reveal: { value: 1.03 }, energy: { value: energy }, len: { value: len }, loop: { value: loop }, thin: { value: thin }, dash: { value: dash },
   }]);
   const mat = new THREE.ShaderMaterial({ uniforms, vertexShader: TRAIL_VS, fragmentShader: TRAIL_FS,
     transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: true, premultipliedAlpha: true });
-  const mesh = new THREE.Mesh(g, mat); mesh.name = 'power_directional_trail'; mesh.frustumCulled = false; group.add(mesh);
+  const mesh = new THREE.Mesh(g, mat); mesh.name = 'power_directional_trail'; mesh.frustumCulled = false; mesh.onBeforeRender = trailSize; group.add(mesh);
   mesh.userData.poolKey = key;
   return { mesh, uniforms };
 }

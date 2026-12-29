@@ -49,9 +49,11 @@ import { cutLightCost, installFastDraw } from './renderPerf.js';
 import { createResolutionState, resolutionForFrame, stepOnlineFrame, frameSeconds } from './framePerformance.js';
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
 import { addGroundCracks } from './groundMarks.js';
-import { KAIJU_POWERS, spawnKaijuPower, spawnPowerAftermath, spawnPowerAccent, spawnPowerStomp, stompFront, updateKaijuPowers, resetKaijuPowers, liveKaijuPowers, stagePowerDecals, ensurePowerArt } from './kaijuPowers.js';
+import { MINI, MINI_SIZE, MINI_DAMAGE, MINI_PACE, MINI_REACH, miniWorld, miniOf } from './miniKaiju.js';
+import { KAIJU_POWERS, bigLens, spawnKaijuPower, spawnPowerAftermath, spawnPowerAccent, spawnPowerStomp, stompFront, updateKaijuPowers, resetKaijuPowers, liveKaijuPowers, stagePowerDecals, ensurePowerArt } from './kaijuPowers.js';
 import { puffs, releasePowerPart, warmPowerPool } from './powerVfx.js';
 import { bindWater, wadeSpeedMult, wadeSink, updateWading, footfall as waterFootfall, impact as waterImpact, boatSunk, waterDepth } from './waterPlay.js';
+import { fxNear } from './fxBatch.js';
 import vfx, { listBuilders, resetPooledLights, flipbookWarmMeshes, effectTextures, flipbooksReady, emitParticles as _vfxEmit, tickParticles as _vfxTick, resetParticles, setParticleRecorder, warnMark, landingMark, landingClock, landingDone, shellCore } from './vfx.js';
 import { emitGrit, tickGrit, resetGrit, setGritRecorder } from './grit.js';
 import { createLocalMatch } from './localMultiplayer.js';
@@ -1398,7 +1400,7 @@ const world = {
     const front = vfx.spawn('shockwave', { world: this, pos: at, args: [0xffcc44, r, stompFront(variant)] });
     if (front) this.effects.push(front);
     // (one star of cracks to a place: stamping on one spot laid them on each other until it was black)
-    if (!wet && Math.hypot(at.x - _lastCrack.x, at.z - _lastCrack.z) > 9) { _lastCrack.copy(at); addGroundCracks(this.scene, at.x, at.z, 11.5); }
+    if (!wet && Math.hypot(at.x - _lastCrack.x, at.z - _lastCrack.z) > 9) { const m = this.mini || 1; _lastCrack.copy(at); addGroundCracks(scene, at.x * m, at.z * m, 11.5 * m); }
     spawnPowerStomp(this, variant, at, r);
   },
   spawnMuzzleFlash: function (pos, s, dir = null) { if (!dir && this.time === _howitzer.t && _howitzer.at.distanceToSquared(pos) < 4) dir = _howitzer.way; if (this._fxRoom()) this.effects.push(makeMuzzleFlash(this, pos, s, dir)); }, // (dir: the way the shot goes)
@@ -2004,6 +2006,7 @@ function _applySettings(id) {
   }
   if (id === 'camDist' && CAM_RIGS[v.camDist]) _camRigKey = v.camDist; // (live changes only, like the field of view)
   if (id === 'kaijuCam' && !v.kaijuCam && kcam.recording) { kcam.giveUp(); _kcForget(); } // (off in the middle of a run: at once)
+  if (id === 'miniKaiju') _miniApply();
   if (id === 'camView') _camView = v.camView === 'first' ? 'first' : 'third';
   if (!id || id === 'hud') document.documentElement.style.setProperty('--hud-scale', String(v.hud));
   if (!id || id === 'reduceFlash') document.body.classList.toggle('reduce-flash', !!v.reduceFlash);
@@ -4265,7 +4268,7 @@ window.__restartInPlace = restartInPlace;
 // ?debug test hooks (QA scripts): inspect state and trigger abilities
 if (/[?&]debug\b/.test(location.search)) {
   // composer(): the post chain (bloom, grade) for in-game-look screenshots
-  window.__qa = { state, world, camera, renderer, locale: i18n,
+  window.__qa = { state, world, camera, renderer, settings, locale: i18n,
     online: () => onlineSession, onlineUI: () => onlineUI, onlineView: () => _wr?.W,
     challenge: () => challengeMode,
     history: playerHistory,
@@ -4617,6 +4620,7 @@ async function _startGameInner(key) {
   k.root.position.set(world.spawn.x, 0, world.spawn.z); // Tokyo: the open plaza at the origin
   if (world.spawn.rot !== undefined) state.yaw = world.spawn.rot; // face the level's skyline
   k.root.rotation.set(0, 0, 0); // clear a previous run's death topple (cached GLB)
+  _miniApply(k);
   // Yaw-invariant body bounds for the camera: a vertical cylinder of radius
   // camR (max horizontal half-extent, wings included) and height camH.
   {
@@ -6172,6 +6176,36 @@ function gameOver(victory, text) {
   requestAnimationFrame(() => _setFocus(_sheetTargets(), 0));
 }
 
+// ------------------------- Mini kaiju (SETTINGS > GAMEPLAY; miniKaiju.js) -------------------------
+// A run of Havoc on one's own only: a challenge has its marks to meet, and a match, a duel and online play two bodies.
+let _miniW = null, _miniRoot = null;
+const _miniWanted = () => settings.get('miniKaiju') === true && _mode === MODES.waves && modePicker.value === 'havoc' && !lone && !duel && !wrestling && !localMatch && !onlineSession && !challengeRun && !tourRun && !tutorialRun;
+/** Bring the player's body to the size it should have now: as a run begins (k: not in the scene yet), and at once when the setting changes in the middle of one. */
+function _miniApply(k = state.kaiju, on = _miniWanted()) {
+  const live = !!k && k === state.kaiju, root = k ? k.root : _miniRoot;
+  if (!root) return;
+  MINI.k = on ? MINI_SIZE : 1; world.tread = MINI.k; fxNear.value = on ? 0.3 : 1;
+  // (the model is kept from run to run: what it is scaled by now is written on it)
+  const f = MINI.k / (root.userData.miniK || 1);
+  root.userData.miniK = MINI.k; _miniRoot = root;
+  if (f === 1) return;
+  root.scale.multiplyScalar(f);
+  if (_apexGrown && _apexGrown.root === root) _apexGrown.scale.multiplyScalar(f);
+  camera.near = _camNear(); camera.updateProjectionMatrix();
+  if (!live) return;
+  k._camH *= f; k._camR *= f;
+  _fpInit = false; _chase.reset(); _camRigNow = null;
+}
+const _camNear = () => (_fpOn ? FP_NEAR : 0.5) * (MINI.k < 1 ? 0.25 : 1);
+/** The world the player's own effects are made in, and a place in its measure (themselves, unless it is a small kaiju's). */
+const _fxW = () => (MINI.k < 1 ? (_miniW ||= miniWorld(world, bigLens)) : world);
+const _fxP = (v) => (MINI.k < 1 ? v.clone().divideScalar(MINI_SIZE) : v);
+const _fxDo = (fn) => (MINI.k < 1 ? bigLens(fn) : fn());
+/** How far a beam of that range carries. */
+const _beamReach = (range) => (MINI.k < 1 ? Math.min(range, MINI_REACH) : range);
+const _bodyR = () => KAIJU_BODY_RADIUS * (state.monsterCfg.stats.scale || 1) * MINI.k;
+const _splashK = () => (MINI.k < 1 ? 0.35 : 1);
+
 // ------------------------- Powers / damage -------------------------
 // isTrample = true means the damage source is a footstep stomp. Armoured
 // enemies (mech, boss) shrug most of it off - the player has to commit
@@ -6193,6 +6227,7 @@ function damageInRadius(center, radius, amount, isAerialAlso = true, isTrample =
   if (!other) amount *= playerMight();
   const srcWas = _dmgSrc;
   _dmgSrc = other;
+  const m = !other && kind !== 'military' ? MINI.k : 1, small = m < 1; // (a small kaiju's blow: what it does beyond its circle is small too)
   const radiusSq = radius * radius;
   // (the player's own blows on buildings are counted and paid for: _bashLand. The ultimate is made for them: it
   // still levels all but the towers)
@@ -6216,7 +6251,7 @@ function damageInRadius(center, radius, amount, isAerialAlso = true, isTrample =
         const before = b.hp;
         if (!other && !_chainBlast && OWN_BLOWS.has(kind)) b._ownBlow = world.time;
         // (shove: a charge or a roar pushes a tower over, away from the kaiju; a fist cuts it, and it falls over the cut: steelFrame.js)
-        b.damage(masonry, _tmpV1, world, { r: Math.max(3, Math.min(10, radius * 0.35)), shove: !other && (kind === 'charge' || kind === 'roar') ? _shoveOf(kind, bx, bz) : null });
+        b.damage(masonry, _tmpV1, world, { r: Math.max(small ? 1.3 : 3, Math.min(10, radius * 0.35)), shove: !other && (kind === 'charge' || kind === 'roar') ? _shoveOf(kind, bx, bz) : null });
         if (bash) _bashLand(b, before);
       }
     });
@@ -6227,13 +6262,13 @@ function damageInRadius(center, radius, amount, isAerialAlso = true, isTrample =
       const to = l > 1 ? [dx / l, dz / l] : [Math.sin(state.yaw), Math.cos(state.yaw)];
       if (!isTrample) {
         // (a blow comes from the body: what lies between it and where it lands is under the arm)
-        const near = kind === 'melee' || kind === 'charge' ? [kp.x + to[0] * 5, kp.z + to[1] * 5] : null, r = kind === 'melee' ? 7 : Math.max(6, Math.min(kind === 'ult' ? 80 : 28, radius * (kind === 'stomp' ? 0.95 : 0.65)));
-        world.strikeWreck(x, fist ? Math.min(12, _fistAim.y) : Math.min(12, Math.max(3, center.y)), z, r, Math.max(0.8, Math.min(2, amount / 60)), to[0], to[1], false, near);
-      } else if (_treadT > world.time || world.time - _treadT > 0.2) { _treadT = world.time; world.strikeWreck(center.x, 3, center.z, 6.5, 0.8, Math.sin(state.yaw), Math.cos(state.yaw), true); }
+        const near = kind === 'melee' || kind === 'charge' ? [kp.x + to[0] * 5 * m, kp.z + to[1] * 5 * m] : null, r = kind === 'melee' ? (small ? 1.7 : 7) : Math.max(small ? 1.5 : 6, Math.min(kind === 'ult' ? 80 : 28, radius * (kind === 'stomp' ? 0.95 : 0.65)));
+        world.strikeWreck(x, fist ? Math.min(12, _fistAim.y) : Math.min(12, Math.max(small ? 1 : 3, center.y)), z, r, Math.max(small ? 0.3 : 0.8, Math.min(2, amount / 60)), to[0], to[1], false, near);
+      } else if (_treadT > world.time || world.time - _treadT > 0.2) { _treadT = world.time; world.strikeWreck(center.x, small ? 1 : 3, center.z, small ? 1.4 : 6.5, small ? 0.3 : 0.8, Math.sin(state.yaw), Math.cos(state.yaw), true); }
     }
   }
   // (and what stands in the street: trees, lamps, parked cars. Not the festival's in a title match)
-  if (kind !== 'military' && _mode.id !== 'wrestling' && center.y < 24) world.fellProps?.(center.x, center.z, isTrample ? 5 : radius * (kind === 'melee' ? 0.62 : kind === 'roar' ? 0.5 : 0.8));
+  if (kind !== 'military' && _mode.id !== 'wrestling' && center.y < 24) world.fellProps?.(center.x, center.z, isTrample ? (small ? 1.2 : 5) : radius * (kind === 'melee' ? 0.62 : kind === 'roar' ? 0.5 : 0.8));
   // Damage enemies
   let militaryContacts = 0, armoredContact = false;
   for (let i = 0; i < world.enemies.length; i++) {
@@ -6329,9 +6364,9 @@ const _SOLID_TYPES = new Set(['boss', 'mech', 'rival']);
 const _solidBox = new THREE.Box3();
 const _solidSize = new THREE.Vector3();
 function resolveBigEnemyCollisions(pos) {
-  const kr = KAIJU_BODY_RADIUS * (state.monsterCfg.stats.scale || 1);
+  const kr = _bodyR();
   for (const e of world.enemies) {
-    if (e.dead || !_SOLID_TYPES.has(e.type)) continue;
+    if (e.dead || !(_SOLID_TYPES.has(e.type) || MINI.k < 1 && e.type !== 'soldier' && _CRUSH_TYPES.has(e.type))) continue; // (a tank stops a small one)
     if (e._bodyR === undefined) {
       _solidBox.setFromObject(e.root).getSize(_solidSize);
       e._bodyR = Math.max(2, Math.max(_solidSize.x, _solidSize.z) * 0.35);
@@ -6354,10 +6389,10 @@ const _CRUSH_TYPES = new Set(['tank', 'artillery', 'soldier']);
 function crushUnderfoot() {
   const k = state.kaiju;
   if (!k) return;
-  const r = KAIJU_BODY_RADIUS * (state.monsterCfg.stats.scale || 1) + 2.5;
+  const r = _bodyR() + 2.5 * MINI.k;
   const p = k.root.position;
   for (const e of world.enemies) {
-    if (e.dead || !_CRUSH_TYPES.has(e.type)) continue;
+    if (e.dead || !_CRUSH_TYPES.has(e.type) || MINI.k < 1 && e.type !== 'soldier') continue;
     const ep = e.root.position;
     const dx = ep.x - p.x, dz = ep.z - p.z;
     if (dx * dx + dz * dz < r * r) {
@@ -6379,12 +6414,12 @@ function _updateTopple(dt) {
   tp.t = Math.min(1, tp.t + dt / 1.1);
   const e = tp.t * tp.t; // accelerate like a falling body
   k.root.rotation.z = tp.side * e * Math.PI * 0.47;
-  k.root.position.y = -e * 1.5;
+  k.root.position.y = -e * 1.5 * MINI.k;
   if (tp.t >= 1 && !tp.landed) {
     tp.landed = true;
     world.shake(1.2, 0.5);
     _tmpV1.copy(k.root.position).setY(0);
-    tp.fx = makeDustBurst(world, _tmpV1, 26, 10);
+    tp.fx = makeDustBurst(_fxW(), _fxP(_tmpV1), 26, 10);
     audio.collapse && audio.collapse();
     if (k.glb) k.glb.mixer.timeScale = 0;
   }
@@ -6421,13 +6456,13 @@ function _atomicDetonate(pos) {
   // (the crack, the fireball, the front and the cloud are atomicBlast.js's: here the street's dust, and the smoke that is
   //  left standing when the cloud thins. A plain orange explosion went off in the middle of it)
   const at = ground.clone();
-  world.spawnShockwave(at, cfg.color, ATOMIC_OUTER_R);
-  later(2.3, () => world.spawnSmokeColumn(at.setY(0), isMobile ? 28 : 55));
+  _fxW().spawnShockwave(_fxP(at), cfg.color, ATOMIC_OUTER_R);
+  later(2.3, () => _fxW().spawnSmokeColumn(_fxP(at.setY(0)), isMobile ? 28 : 55));
   if (!isMobile) audio.explosion(3);
   world.shake(1.5, 0.9);
-  damageInRadius(pos, ATOMIC_CORE_R, cfg.damage * 2.2, true, false, 'atomic', null, .3);
-  damageInRadius(pos, ATOMIC_OUTER_R, cfg.damage * 0.5, true, false, 'atomic', null, .3);
-  waterImpact(world, pos.x, pos.z, 3, 'ult');
+  damageInRadius(pos, ATOMIC_CORE_R * MINI.k, cfg.damage * 2.2, true, false, 'atomic', null, .3);
+  damageInRadius(pos, ATOMIC_OUTER_R * MINI.k, cfg.damage * 0.5, true, false, 'atomic', null, .3);
+  waterImpact(world, pos.x, pos.z, 3 * _splashK(), 'ult');
   if (typeof audio.atomicBlast === 'function') audio.atomicBlast(isMobile ? 0.8 : 1);
   else audio.explosion(3);
 }
@@ -6439,8 +6474,8 @@ const atomicCoverQuery = new StructureRayQuery();
 function _mouthAt(out) {
   const k = state.kaiju;
   if (k.glb?.mouth) return k.glb.mouth.getWorldPosition(out);
-  k.head.getWorldPosition(out); out.y += 1;
-  return out.addScaledVector(_fwd.set(Math.sin(state.yaw), 0, Math.cos(state.yaw)), 5.5);
+  k.head.getWorldPosition(out); out.y += MINI.k;
+  return out.addScaledVector(_fwd.set(Math.sin(state.yaw), 0, Math.cos(state.yaw)), 5.5 * MINI.k);
 }
 /** Where it will be in a tenth of a second, when the head is out over the aim: a beam starts there. */
 function _breathFrom(out) {
@@ -6481,7 +6516,7 @@ function _breathTick(k, dt) {
 function _breathCarry(by) {
   const B = _breath;
   _tmpV2.copy(by).sub(B.moved); B.moved.copy(by);
-  for (const e of B.ride) if (!e.dead && e.mesh?.parent) (e.rides || e.mesh).position.add(_tmpV2);
+  for (const e of B.ride) if (!e.dead && e.mesh?.parent) { const o = e.rides || e.mesh; o.position.addScaledVector(_tmpV2, 1 / miniOf(o)); }
 }
 
 function beginAtomicBreath(cfg) {
@@ -6500,24 +6535,26 @@ function beginAtomicBreath(cfg) {
   };
   _breathAim(aim, 1.1);
   getMouth(origin);
+  const m = MINI.k, range = _beamReach(ATOMIC_RANGE), mouthFx = m < 1 ? (point) => { getMouth(point); point.divideScalar(m); } : getMouth;
 
-  fireAtomicBreath(scene, origin, dir, ATOMIC_RANGE, cfg.color, pos => {
+  fireAtomicBreath(scene, _fxP(origin), dir, range / m, cfg.color, at => {
     if (state.gameOver || state.kaiju !== kaiju) return;
-    _breathCuts(origin, dir, origin.distanceTo(pos), 6);
+    const pos = at.clone().multiplyScalar(m);
+    _breathCuts(origin, dir, origin.distanceTo(pos), 6 * m);
     if (building && !building.destroyed) { building._ownBlow = world.time; building.damage(damage, pos, world); }
     if (enemy && !enemy.dead) {
       _tmpV1.copy(enemy.root.position);
       _tmpV1.y += enemy.aimY || 3;
-      if (_tmpV1.distanceToSquared(pos) <= 100) enemy.damage(damage * (enemy === duel ? .55 : .7), world);
+      if (_tmpV1.distanceToSquared(pos) <= (m < 1 ? 16 : 100)) enemy.damage(damage * (enemy === duel ? .55 : .7), world);
     }
     _atomicDetonate(pos);
   }, {
-    kaijuRoot: kaiju.root, world, getMouth, follow: !!kaiju.glb, first: _fpOn, // (seen from behind its own teeth: thinner, or it is all there is to see)
+    kaijuRoot: kaiju.root, world: _fxW(), getMouth: mouthFx, follow: !!kaiju.glb, first: _fpOn, // (seen from behind its own teeth: thinner, or it is all there is to see)
     onRelease() {
       getMouth(origin);
       if (!reducedCombatMotion) { _cast.punch = Math.max(_cast.punch, 0.6); _cast.punchT = 0; } // (the lens kicks as it leaves him)
       sent = _fpOn ? _fpEye.clone() : null;
-      const target = _fpOn ? _fpTarget(ATOMIC_RANGE).enemy : _assistTarget(origin, aim, .25, ATOMIC_RANGE, false, .35);
+      const target = _fpOn ? _fpTarget(range).enemy : _assistTarget(origin, aim, .25, range, false, .35);
       if (target) {
         dir.copy(target.root.position);
         dir.y += target.aimY || 3;
@@ -6525,7 +6562,7 @@ function beginAtomicBreath(cfg) {
         _breathAim(dir, 1.1);
       }
 
-      let distance = ATOMIC_RANGE;
+      let distance = range;
       if (dir.y < -1e-3) distance = Math.min(distance, -origin.y / dir.y);
       const cover = atomicCoverQuery.nearest(world, ray, distance, true, .5);
       if (cover) {
@@ -6539,7 +6576,7 @@ function beginAtomicBreath(cfg) {
         const along = _tmpV1.dot(dir);
         if (along <= 0 || along >= distance) continue;
         const lateralSq = Math.max(0, _tmpV1.lengthSq() - along * along);
-        if (lateralSq > 36) continue;
+        if (lateralSq > (m < 1 ? 5 : 36)) continue;
         distance = along;
         enemy = candidate;
         building = null;
@@ -6555,7 +6592,7 @@ function beginAtomicBreath(cfg) {
       }
       world.shake(.3, .4);
       audio.beam();
-      return { origin, dir, distance };
+      return { origin: _fxP(origin), dir, distance: distance / m };
     },
   });
   audio.atomicCharge?.();
@@ -6565,17 +6602,17 @@ function beginAtomicBreath(cfg) {
  *  the atomic cloud where it lands. For the eye only: the damage was dealt round him and along his aim as he let go (fireUltimate). */
 const ATOMIC_AHEAD = 78;
 function _ultimateBreath(center, aim, color) {
-  const kaiju = state.kaiju, first = _fpOn, from = new THREE.Vector3(), way = new THREE.Vector3(), to = new THREE.Vector3(aim.x, 0, aim.z).normalize().multiplyScalar(ATOMIC_AHEAD).add(center).setY(0.5);
-  const getMouth = (p) => { if (first) _fpMouth(p, way); else _mouthAt(p); };
+  const m = MINI.k, kaiju = state.kaiju, first = _fpOn, from = new THREE.Vector3(), way = new THREE.Vector3(), to = new THREE.Vector3(aim.x, 0, aim.z).normalize().multiplyScalar(ATOMIC_AHEAD * m).add(center).setY(0.5 * m).divideScalar(m); // (in the measure of its effects)
+  const getMouth = (p) => { if (first) _fpMouth(p, way); else _mouthAt(p); p.divideScalar(m); };
   const shot = () => { getMouth(from); const distance = way.subVectors(to, from).length(); way.divideScalar(distance); return { origin: from, dir: way, distance }; };
   const { distance } = shot();
   _breathAim(way, 1.25);
   fireAtomicBreath(scene, from, way, distance, color, (p) => {
     if (state.gameOver || state.kaiju !== kaiju) return;
-    world.bend(p, 80, 0.022, 1.0);
+    world.bend(p.clone().multiplyScalar(m), 80 * m, 0.022, 1.0);
     world.shake(2.0, 0.9);
-    waterImpact(world, p.x, p.z, 3, 'ult');
-  }, { kaijuRoot: kaiju.root, world, getMouth, follow: !first && !!kaiju.glb, first, onRelease: shot, charge: 0.16, quick: 0.13, hold: 0.95, girth: 1.9, blast: 1.9, tall: 0.74, reach: 24 }); // (its front ends where the blast does, 97 u from his feet)
+    waterImpact(world, p.x * m, p.z * m, 3 * _splashK(), 'ult');
+  }, { kaijuRoot: kaiju.root, world: _fxW(), getMouth, follow: !first && !!kaiju.glb, first, onRelease: shot, charge: 0.16, quick: 0.13, hold: 0.95, girth: 1.9, blast: 1.9, tall: 0.74, reach: 24 }); // (its front ends where the blast does, 97 u from his feet)
 }
 
 // ---- A power as the kaiju's own act, not only what leaves its mouth: its body glows in the
@@ -6597,7 +6634,10 @@ function castPresence(kind, colorHex) {
   if (!c || !state.kaiju) return;
   if (his) colorHex = state.monsterCfg.beam.color; // (one fire in him: his roar lit him red and his tail yellow, over green effects)
   _cast.hex = colorHex; _cast.peak = c.glow; _cast.t = 0; _cast.rise = c.rise || 0.1; _cast.hold = c.hold; _cast.fade = c.fade;
-  if (c.gather && state.kaiju.head) world.spawnKaijuCharge(_fpOn ? _fpMouthObj : state.kaiju.glb?.mouth || state.kaiju.head, c.gather, colorHex, true);
+  if (c.gather && state.kaiju.head) {
+    const src = _fpOn ? _fpMouthObj : state.kaiju.glb?.mouth || state.kaiju.head;
+    _fxW().spawnKaijuCharge(MINI.k < 1 ? { getWorldPosition: (v) => src.getWorldPosition(v).divideScalar(MINI_SIZE) } : src, c.gather, colorHex, true);
+  }
   // (a still frame for those who ask for less motion: the glow stays, the lens does not kick)
   if (!reducedCombatMotion && c.punch > _cast.punch) { _cast.punch = c.punch; _cast.punchT = 0; }
 }
@@ -6678,7 +6718,7 @@ function fireBeam() {
   if (_fpOn) _fpMouth(_beamOrigin, _beamDir);
   else { _aimDir(_beamDir); _breathFrom(_beamOrigin); }
 
-  const length = profile?.range ?? 260;
+  const m = MINI.k, W = _fxW(), length = _beamReach(profile?.range ?? 260), tubeR = m < 1 ? 1.8 : profile?.width ?? 6; // (the tube that hits: a small beam still finds what it is aimed at)
   // Snap onto an enemy near the aim (horizontal angle only): ground units
   // within ~20 deg (they sit far below the beam's pitch and are small),
   // air units within ~14 deg. The snapped target is hit directly below,
@@ -6727,15 +6767,15 @@ function fireBeam() {
     const before = hitB.hp;
     hitB.damage(beamDmg, hp, world);
     _bashLand(hitB, before); _bashFeel();
-    world.spawnExplosion(hp, 0.8);
-    if (!profile) spawnPowerAccent(world, variant, 'impact', hp, 16);
+    world.spawnExplosion(hp, 0.8 * _splashK());
+    if (!profile) _fxDo(() => spawnPowerAccent(W, variant, 'impact', _fxP(hp), 16));
     // Variant-specific impact signature at the hit point
     if (variant === 'mecha') {
       // Plasma cannon: secondary explosion ring for double-impact
-      world.spawnShockwave(hp.clone().setY(0.3), PLASMA, 14);
+      W.spawnShockwave(_fxP(hp.clone().setY(0.3)), PLASMA, 14);
     } else if (variant === 'tridon') {
       // Final lightning crack from origin to hit point
-      world.effects.push(makeChainLightning(world, _beamOrigin, hp, cfg.color, 0.3));
+      world.effects.push(makeChainLightning(W, _fxP(_beamOrigin), _fxP(hp), cfg.color, 0.3));
     }
   }
   if (groundDist > 0 && groundDist < impactDist) {
@@ -6743,13 +6783,13 @@ function fireBeam() {
     _beamImpact.copy(_beamOrigin).addScaledVector(_beamDir, groundDist).setY(0);
   }
   const visualLength = Math.max(1, impactDist);
-  _breathCuts(_beamOrigin, _beamDir, impactDist, Math.max(5, profile?.width ?? 5));
+  _breathCuts(_beamOrigin, _beamDir, impactDist, Math.max(5, profile?.width ?? 5) * m);
   const ridePowers = liveKaijuPowers().length, rideEffects = world.effects.length;
   if (profile) {
-    world.spawnKaijuPower(state.monsterCfg, 'beam', _beamOrigin, { direction: _beamDir, extent: visualLength });
+    W.spawnKaijuPower(state.monsterCfg, 'beam', _fxP(_beamOrigin), { direction: _beamDir, extent: visualLength / m });
   }
-  if (variant === 'mecha') world.spawnBeam(_beamOrigin, _beamDir, visualLength, PLASMA, 0xffb060);
-  if (!profile) spawnPowerAccent(world, variant, 'beam', _beamOrigin, visualLength, _beamDir); // (the original's own extra layers)
+  if (variant === 'mecha') W.spawnBeam(_fxP(_beamOrigin), _beamDir, visualLength / m, PLASMA, 0xffb060);
+  if (!profile) _fxDo(() => spawnPowerAccent(W, variant, 'beam', _fxP(_beamOrigin), visualLength / m, _beamDir)); // (the original's own extra layers)
   // Per-variant beam signature: a few extras spawned alongside the beam.
   if (variant === 'tridon') {
     // (the braid, and the forks it throws at the street: ORIGINALS.tridon.beam. Here: two arcs in from the shoulders, which
@@ -6758,18 +6798,18 @@ function fireBeam() {
     const up2 = new THREE.Vector3().crossVectors(right, _beamDir).normalize();
     for (const side of [-1, 1]) {
       const wing = _beamOrigin.clone()
-        .addScaledVector(right, side * 11).addScaledVector(up2, 4).addScaledVector(_beamDir, -2);
-      const meet = _beamOrigin.clone().addScaledVector(_beamDir, Math.min(visualLength, 32 + Math.random() * 15));
-      world.effects.push(makeChainLightning(world, wing, meet, cfg.color, 0.7, 10));
+        .addScaledVector(right, side * 11 * m).addScaledVector(up2, 4 * m).addScaledVector(_beamDir, -2 * m);
+      const meet = _beamOrigin.clone().addScaledVector(_beamDir, Math.min(visualLength, (32 + Math.random() * 15) * m));
+      world.effects.push(makeChainLightning(W, _fxP(wing), _fxP(meet), cfg.color, 0.7, 10));
     }
   }
   _breathRide(_beamOrigin, ridePowers, rideEffects);
 
   if (impactDist < length) {
-    if (_beamImpact.y < 1.5) waterImpact(world, _beamImpact.x, _beamImpact.z, 2, 'beam');
-    if (profile) world.spawnKaijuPower(state.monsterCfg, 'impact', _beamImpact, { extent: profile.width * 2 });
-    else if (!hitB || impactDist === groundDist) spawnPowerAccent(world, variant, 'impact', _beamImpact, 16);
-    const fx = vfx.spawn('beamImpact', { world, pos: _beamImpact.clone(), color: variant === 'mecha' ? PLASMA : cfg.color });
+    if (_beamImpact.y < 1.5) waterImpact(world, _beamImpact.x, _beamImpact.z, 2 * _splashK(), 'beam');
+    if (profile) W.spawnKaijuPower(state.monsterCfg, 'impact', _fxP(_beamImpact), { extent: profile.width * 2 });
+    else if (!hitB || impactDist === groundDist) _fxDo(() => spawnPowerAccent(W, variant, 'impact', _fxP(_beamImpact), 16));
+    const fx = vfx.spawn('beamImpact', { world: W, pos: _fxP(_beamImpact.clone()), color: variant === 'mecha' ? PLASMA : cfg.color });
     if (fx) world.effects.push(fx);
     else world.spawnHitPulse(_beamImpact.clone(), cfg.color);
   }
@@ -6777,7 +6817,7 @@ function fireBeam() {
     _tmpV1.copy(tgt.root.position); _tmpV1.y += tgt.aimY || 4;
     if (_tmpV1.distanceTo(_beamOrigin) <= impactDist) { // (what stands behind the building that stopped it is not hit)
       tgt.damage(beamDmg * 0.7, world);
-      world.spawnExplosion(_tmpV1, 0.7);
+      world.spawnExplosion(_tmpV1, 0.7 * _splashK());
     }
   }
   // Enemy hits along beam (sphere check; uses module-level scratch vectors)
@@ -6789,9 +6829,9 @@ function fireBeam() {
     if (along < 0 || along > impactDist) continue;
     _tmpV3.copy(_beamOrigin).addScaledVector(_beamDir, along);
     const distSq = _tmpV3.distanceToSquared(_tmpV1);
-    if (distSq < (profile?.width ?? 6) ** 2) {
+    if (distSq < tubeR ** 2) {
       e.damage(beamDmg * 0.7, world);
-      world.spawnExplosion(_tmpV1, 0.7);
+      world.spawnExplosion(_tmpV1, 0.7 * _splashK());
     }
   }
   // The rival kaiju, when the aim didn't snap to it: the same tube around its chest, grown by its body
@@ -6801,7 +6841,7 @@ function fireBeam() {
     const tube = (profile?.width ?? 6) + _rival.radius;
     if (along > 0 && along < impactDist && _tmpV3.copy(_beamOrigin).addScaledVector(_beamDir, along).distanceToSquared(_tmpV1) < tube * tube) {
       _rivalView.damage(beamDmg * 0.7, world);
-      world.spawnExplosion(_tmpV1, 0.7);
+      world.spawnExplosion(_tmpV1, 0.7 * _splashK());
     }
   }
 }
@@ -6825,17 +6865,17 @@ function fireRoar() {
     kaijuOneShot([anim, 'skill2'], 0.15, 1.2, { commit: 0.7 });
   }
 
-  const center = state.kaiju.root.position.clone();
+  const center = state.kaiju.root.position.clone(), m = MINI.k, W = _fxW();
   if (state._stompJumpT > 0) center.y = 0; // (in the middle of a stomp's leap: it is the street that answers, not the air under it)
-  if (!world.spawnKaijuPower(state.monsterCfg, 'roar', center, { extent: cfg.radius })) {
-    world.spawnShockwave(center, cfg.color, cfg.radius);
-    spawnPowerAccent(world, variant, 'roar', center, cfg.radius);
+  if (!W.spawnKaijuPower(state.monsterCfg, 'roar', _fxP(center), { extent: cfg.radius })) {
+    W.spawnShockwave(_fxP(center), cfg.color, cfg.radius);
+    _fxDo(() => spawnPowerAccent(W, variant, 'roar', _fxP(center), cfg.radius));
   }
   world.shake(0.8, 0.5);
-  const roarR = cfg.radius * (state.upgrades.stunRoar ? 1.4 : 1);
+  const roarR = cfg.radius * m * (state.upgrades.stunRoar ? 1.4 : 1);
   damageInRadius(center, roarR, cfg.damage, true, false, 'roar');
   if (state.upgrades.stunRoar) {
-    world.spawnShockwave(center, 0xc9a2ff, roarR);
+    W.spawnShockwave(_fxP(center), 0xc9a2ff, roarR / m);
     for (const e of world.enemies) {
       if (e.dead || e.type === 'boss' || e === duel) continue;
       if (Math.hypot(e.root.position.x - center.x, e.root.position.z - center.z) <= roarR) e._stunT = 3;
@@ -6850,14 +6890,14 @@ function fireRoar() {
   if (_fpOn || !state.kaiju.glb) state.kaiju.head.getWorldPosition(roarHeadPos); else _breathFrom(roarHeadPos);
   const roarDir = new THREE.Vector3(Math.sin(state.yaw), 0.05, Math.cos(state.yaw));
   if (!profile && variant !== 'mecha') {
-    world.effects.push(makeSoundWaveRings(world, roarHeadPos, cfg.color, 3, cfg.radius * 0.95, 1.4));
-    world.effects.push(makeBreathCone(world, roarHeadPos, roarDir, 45, cfg.color, 0.8));
+    world.effects.push(makeSoundWaveRings(W, _fxP(roarHeadPos), cfg.color, 3, cfg.radius * 0.95, 1.4));
+    world.effects.push(makeBreathCone(W, _fxP(roarHeadPos), roarDir, 45, cfg.color, 0.8));
   }
 
   // Per-variant signature VFX layered on top of the shared shockwave.
   if (variant === 'gorrak') {
     // PRIMAL ROAR: thick brown dust burst kicked up around the kaiju
-    world.effects.push(makeDustBurst(world, center, cfg.radius * 0.4, 14));
+    world.effects.push(makeDustBurst(W, _fxP(center), cfg.radius * 0.4, 14));
   } else if (variant === 'tridon') {
     // STORM CRY: chain lightning to every enemy in the radius, one after the other.
     // (what strikes the ground round it comes out of the storm: ORIGINALS.tridon.storm)
@@ -6866,16 +6906,16 @@ function fireRoar() {
       if (e.dead || arcs > 10) continue;
       const ep = e.root.position.clone();
       const dx = ep.x - center.x, dz = ep.z - center.z;
-      if (dx * dx + dz * dz > cfg.radius * cfg.radius) continue;
+      if (dx * dx + dz * dz > (cfg.radius * m) ** 2) continue;
       ep.y += 4;
-      later(arcs * 0.04, () => world.effects.push(makeChainLightning(world, roarHeadPos, ep, cfg.color, 0.4)));
+      later(arcs * 0.04, () => world.effects.push(makeChainLightning(W, _fxP(roarHeadPos), _fxP(ep), cfg.color, 0.4)));
       arcs++;
     }
   } else if (variant === 'mecha') {
     // MISSILE BARRAGE: 8 missiles arcing outward, each exploding on impact.
-    makeMissileSwarm(world, roarHeadPos.clone().setY(Math.max(12, roarHeadPos.y * .7)), cfg.radius, 8);
+    makeMissileSwarm(W, _fxP(roarHeadPos.clone().setY(Math.max(12 * m, roarHeadPos.y * .7))), cfg.radius, 8);
     // Visible launch flash at the kaiju so the player sees the source
-    world.effects.push(makeMissileLaunchFlash(world, roarHeadPos));
+    world.effects.push(makeMissileLaunchFlash(W, _fxP(roarHeadPos)));
   }
 }
 
@@ -6898,7 +6938,7 @@ function fireCharge() {
     kaijuOneShot([anim, 'stomp'], 0.15, 1.2, { commit: 0.45 });
   }
 
-  const startPos = state.kaiju.root.position.clone();
+  const startPos = state.kaiju.root.position.clone(), m = MINI.k, W = _fxW();
   const forward = new THREE.Vector3(Math.sin(state.yaw), 0, Math.cos(state.yaw));
 
   // GORRAK TAIL SWEEP -- doesn't dash. Plants and whips tail in a 180 arc,
@@ -6914,14 +6954,14 @@ function fireCharge() {
         const S = state._sweep, k = state.kaiju;
         if (!S || !k) return;
         const at = k.root.position, f = _fwd.set(Math.sin(S.yaw), 0, Math.cos(S.yaw));
-        spawnPowerAccent(world, variant, 'charge', at, 25 * POWER_RADIUS, f);
+        _fxDo(() => spawnPowerAccent(W, variant, 'charge', _fxP(at), 25 * POWER_RADIUS, f));
       });
       later(SWEEP.wind + SWEEP.whip * 0.5, () => {
         const S = state._sweep, k = state.kaiju;
         if (!S || !k) return;
-        const sweepCenter = new THREE.Vector3(Math.sin(S.yaw), 0, Math.cos(S.yaw)).multiplyScalar(-11).add(k.root.position);
-        damageInRadius(sweepCenter, 25 * POWER_RADIUS, cfg.damage, false, false, 'charge');
-        world.spawnShockwave(sweepCenter, cfg.color, 28 * POWER_RADIUS);
+        const sweepCenter = new THREE.Vector3(Math.sin(S.yaw), 0, Math.cos(S.yaw)).multiplyScalar(-11 * m).add(k.root.position);
+        damageInRadius(sweepCenter, 25 * POWER_RADIUS * m, cfg.damage, false, false, 'charge');
+        W.spawnShockwave(_fxP(sweepCenter), cfg.color, 28 * POWER_RADIUS);
         world.shake(0.8, 0.4);
       });
     } else {
@@ -6935,10 +6975,10 @@ function fireCharge() {
   }
 
   // Other variants DASH forward.
-  const dash = profile?.dash ?? 32;
+  const dash = (profile?.dash ?? 32) * m;
   const rootPos = state.kaiju.root.position;
   if (profile) {
-    const steps = Math.ceil(dash / 6);
+    const steps = Math.ceil(dash / (6 * m));
     const bounds = world.bounds;
     for (let i = 0; i < steps; i++) {
       rootPos.addScaledVector(forward, dash / steps);
@@ -6960,14 +7000,14 @@ function fireCharge() {
   if (state._stompJumpT > 0) startPos.y = endPos.y = 0; // (its trail and its blow lie on the street)
   // The way is clear and its end known: the body now covers it on its feet (_dashTick; it used to be there on the next
   // frame, and then ran on the spot). What it runs into is hit as it gets there.
-  const cone = profile ? startPos.clone().lerp(endPos, .53) : startPos.clone().addScaledVector(forward, 17);
+  const cone = profile ? startPos.clone().lerp(endPos, .53) : startPos.clone().addScaledVector(forward, 17 * m);
   _dashStart(startPos, endPos, {
-    mid: () => damageInRadius(cone, profile ? profile.impact : 28 * POWER_RADIUS, cfg.damage, false, false, 'charge'),
+    mid: () => damageInRadius(cone, (profile ? profile.impact : 28 * POWER_RADIUS) * m, cfg.damage, false, false, 'charge'),
     end: () => {
-      world.spawnShockwave(endPos, cfg.color, profile?.impact ?? 32 * POWER_RADIUS);
+      W.spawnShockwave(_fxP(endPos), cfg.color, profile?.impact ?? 32 * POWER_RADIUS);
       world.shake(0.7, 0.4);
-      damageInRadius(endPos, profile ? profile.impact * .9 : 25 * POWER_RADIUS, cfg.damage * 0.5, false, false, 'charge');
-      if (profile) world.spawnKaijuPower(state.monsterCfg, 'impact', endPos, { extent: profile.impact });
+      damageInRadius(endPos, (profile ? profile.impact * .9 : 25 * POWER_RADIUS) * m, cfg.damage * 0.5, false, false, 'charge');
+      if (profile) W.spawnKaijuPower(state.monsterCfg, 'impact', _fxP(endPos), { extent: profile.impact });
       // (THUNDER SLAM: what comes down on him where he stops is kaijuPowers.js ORIGINALS.tridon.charge. Three wing beats on top of it
       //  lay round his feet as rings)
     },
@@ -6976,20 +7016,20 @@ function fireCharge() {
 
   // Universal motion read: 10 wind streaks fanning forward from the dash
   // start so the player sees the impact direction even from behind.
-  const streakOrigin = startPos.clone(); streakOrigin.y += 11;
+  const streakOrigin = startPos.clone(); streakOrigin.y += 11 * m;
   if (profile) {
     const path = endPos.clone().sub(startPos);
-    world.spawnKaijuPower(state.monsterCfg, 'charge', startPos, { direction: path, extent: Math.max(8, path.length()) });
+    W.spawnKaijuPower(state.monsterCfg, 'charge', _fxP(startPos), { direction: path, extent: Math.max(8, path.length() / m) });
   } else {
-    world.effects.push(makeWindStreaks(world, streakOrigin, forward, 0xffffff, 10));
+    world.effects.push(makeWindStreaks(W, _fxP(streakOrigin), forward, 0xffffff, 10));
     const path = endPos.clone().sub(startPos);
-    if (path.lengthSq() > 16) spawnPowerAccent(world, variant, 'charge', startPos, path.length(), path);
+    if (path.length() > 4 * m) _fxDo(() => spawnPowerAccent(W, variant, 'charge', _fxP(startPos), path.length() / m, path));
   }
 
   // Per-variant signature trail
   if (variant === 'mecha') {
     // ROCKET DASH: blue afterburner cone behind the dash path
-    const trail = makeAfterburnerTrail(world, startPos, endPos, cfg.color);
+    const trail = makeAfterburnerTrail(W, _fxP(startPos), _fxP(endPos), cfg.color);
     if (trail) world.effects.push(trail);
   }
 }
@@ -7003,9 +7043,9 @@ function _dashStart(a, b, on) {
   state.vel.set(0, 0, 0);
 }
 function _dashTick(k, dt) {
-  const D = state._dash, left = D.len - D.s;
-  if (left < DASH.brake && !D.skid) { D.skid = true; if (!(state._stompJumpT > 0)) playAct(k.glb, 'h_skid', 0.09, { commit: 0.34 }); } // (in the air of a stomp there is nothing to skid on)
-  D.s = Math.min(D.len, D.s + (DASH.stop + (DASH.speed - DASH.stop) * Math.min(1, left / DASH.brake)) * dt);
+  const D = state._dash, left = D.len - D.s, m = MINI.k;
+  if (left < DASH.brake * m && !D.skid) { D.skid = true; if (!(state._stompJumpT > 0)) playAct(k.glb, 'h_skid', 0.09, { commit: 0.34 }); } // (in the air of a stomp there is nothing to skid on)
+  D.s = Math.min(D.len, D.s + (DASH.stop + (DASH.speed - DASH.stop) * Math.min(1, left / (DASH.brake * m))) * m * dt);
   const p = k.root.position, x = p.x = D.x + D.dx * D.s, z = p.z = D.z + D.dz * D.s;
   resolveBigEnemyCollisions(p);
   resolveRivalCollision(p);
@@ -7013,9 +7053,9 @@ function _dashTick(k, dt) {
   if (D.on.mid && D.s >= D.len * .4) { const f = D.on.mid; D.on.mid = null; f(); }
   if (D.s < D.len) return;
   state._dash = null;
-  state.vel.set(D.dx * DASH.stop, 0, D.dz * DASH.stop); // (what is left of it runs out over the skid)
+  state.vel.set(D.dx * DASH.stop * m, 0, D.dz * DASH.stop * m); // (what is left of it runs out over the skid)
   D.on.end();
-  if (!waterImpact(world, p.x, p.z, 1, 'stomp')) world.effects.push(makeDustBurst(world, p, 12, 8));
+  if (!waterImpact(world, p.x, p.z, _splashK(), 'stomp')) world.effects.push(makeDustBurst(_fxW(), _fxP(p), 12, 8));
 }
 
 function fireStomp() {
@@ -7040,7 +7080,7 @@ function fireStomp() {
   }
   audio.charge && audio.charge(); // launch whoosh
   // (and what its feet kick up as they leave the ground)
-  if (state.kaiju) { const p = state.kaiju.root.position.clone().setY(0); later(LEAP.crouch, () => { if (!waterImpact(world, p.x, p.z, 1, 'stomp')) world.spawnDustBurst(p, 11, 10); }); }
+  if (state.kaiju) { const p = state.kaiju.root.position.clone().setY(0); later(LEAP.crouch, () => { if (!waterImpact(world, p.x, p.z, _splashK(), 'stomp')) _fxW().spawnDustBurst(_fxP(p), 11, 10); }); }
 }
 
 // Aftershock (upgrade): a second, wider ring half a second after a stomp lands
@@ -7048,9 +7088,9 @@ function _aftershock(pos) {
   if (!state.upgrades.aftershock) return;
   const at = pos.clone();
   later(0.45, () => {
-    world.spawnShockwave(at, 0xffb347, 60 * POWER_RADIUS);
+    _fxW().spawnShockwave(_fxP(at), 0xffb347, 60 * POWER_RADIUS);
     world.shake(0.7, 0.35);
-    damageInRadius(at, 60 * POWER_RADIUS, 130, true, false, 'stomp');
+    damageInRadius(at, 60 * POWER_RADIUS * MINI.k, 130, true, false, 'stomp');
   });
 }
 
@@ -7081,29 +7121,29 @@ function fireUltimate() {
   }
   slowMo(0.45, 0.5);
 
-  const origin = new THREE.Vector3();
+  const origin = new THREE.Vector3(), m = MINI.k, W = _fxW(), R = 130 * POWER_RADIUS, far = _beamReach(360);
   const dir = _aimDir(new THREE.Vector3());
-  if (_fpOn || !state.kaiju.glb) { state.kaiju.head.getWorldPosition(origin); origin.addScaledVector(dir, 7.0); }
+  if (_fpOn || !state.kaiju.glb) { state.kaiju.head.getWorldPosition(origin); origin.addScaledVector(dir, 7.0 * m); }
   else _breathFrom(origin);
 
   world.shake(2.5, 1.4);
   const center = state.kaiju.root.position.clone();
   if (state._stompJumpT > 0) center.y = 0;
-  damageInRadius(center, profile?.ult ?? 130 * POWER_RADIUS, 250, true, false, 'ult');
-  waterImpact(world, center.x, center.z, 3, 'ult');
+  damageInRadius(center, (profile?.ult ?? R) * m, 250, true, false, 'ult');
+  waterImpact(world, center.x, center.z, 3 * _splashK(), 'ult');
   if (profile) {
-    const surface = center.clone().setY(Math.max(.3, center.y));
-    world.spawnKaijuPower(cfg, 'ult', surface, { extent: profile.ult }); // (its own shockwave, on its own beat)
+    const surface = center.clone().setY(Math.max(.3 * m, center.y));
+    W.spawnKaijuPower(cfg, 'ult', _fxP(surface), { extent: profile.ult }); // (its own shockwave, on its own beat)
     return;
   }
 
   // (what the blast leaves behind for a few seconds: embers, sparks, small fires, haze)
-  spawnPowerAftermath(world, cfg.variant, center, 130 * POWER_RADIUS);
+  _fxDo(() => spawnPowerAftermath(W, cfg.variant, _fxP(center), R));
   if (cfg.variant === 'gorrak') {
     // ATOMIC DEVASTATION. Round his own feet the street goes up as far as the blast reaches (spawnPowerAftermath above:
     // kaijuPowers.js ORIGINALS), his back blazes, and what he breathes out lands ahead of him: the cloud climbs there, whole
     // in the picture behind his shoulders. (It stood on his own head, its cap out of the top of the frame.)
-    world.spawnShockwave(center.clone(), cfg.beam.color, 130 * POWER_RADIUS);
+    W.spawnShockwave(_fxP(center.clone()), cfg.beam.color, R);
     _ultimateBreath(center, dir, cfg.beam.color);
     showMessage('☢\uFE0E ATOMIC DEVASTATION ☢\uFE0E', 1.4);
   } else if (cfg.variant === 'tridon') {
@@ -7118,33 +7158,33 @@ function fireUltimate() {
       if (e.dead || arcs > 16) continue;
       const ep = e.root.position.clone();
       const dx = ep.x - center.x, dz = ep.z - center.z;
-      if (dx * dx + dz * dz > (130 * POWER_RADIUS) ** 2) continue;
+      if (dx * dx + dz * dz > (R * m) ** 2) continue;
       ep.y += 4;
       const fromH = heads[arcs % heads.length];
       const fromP = new THREE.Vector3();
       fromH.getWorldPosition(fromP);
-      later(arcs * 0.05, () => world.effects.push(makeChainLightning(world, fromP, ep, cfg.beam.color, 0.55)));
+      later(arcs * 0.05, () => world.effects.push(makeChainLightning(W, _fxP(fromP), _fxP(ep), cfg.beam.color, 0.55)));
       arcs++;
     }
     // (the sky's own strikes, and what they blow up: ORIGINALS.tridon.storm. They all came down in one frame)
-    later(0.2, () => world.spawnShockwave(center.clone(), cfg.beam.glow, 130 * POWER_RADIUS));
+    later(0.2, () => W.spawnShockwave(_fxP(center.clone()), cfg.beam.glow, R));
     showMessage('ϟ THUNDERSTORM ϟ', 1.4);
   } else if (cfg.variant === 'mecha') {
     // MECHAKAI -- MISSILE BARRAGE + PLASMA BEAM
     // 16 missiles ringing outward in two staggered waves + a giant plasma
     // beam covering the front arc + secondary shockwaves.
-    world.spawnBeam(origin, dir, 360, PLASMA, 0xffb060);
-    spawnPowerAccent(world, cfg.variant, 'beam', origin, 360, dir); // (its muzzle and its vents)
+    W.spawnBeam(_fxP(origin), dir, far / m, PLASMA, 0xffb060);
+    _fxDo(() => spawnPowerAccent(W, cfg.variant, 'beam', _fxP(origin), far / m, dir)); // (its muzzle and its vents)
     // (off the shoulders: they came out of its shins)
-    const rails = center.clone().setY(center.y + Math.max(14, (origin.y - center.y) * .9));
-    makeMissileSwarm(world, rails, 120 * POWER_RADIUS, 10);
-    later(0.28, () => makeMissileSwarm(world, rails, 130 * POWER_RADIUS, 8));
-    later(0.18, () => world.spawnShockwave(center.clone(), PLASMA, 130 * POWER_RADIUS));
+    const rails = center.clone().setY(center.y + Math.max(14 * m, (origin.y - center.y) * .9));
+    makeMissileSwarm(W, _fxP(rails), 120 * POWER_RADIUS, 10);
+    later(0.28, () => makeMissileSwarm(W, _fxP(rails), 130 * POWER_RADIUS, 8));
+    later(0.18, () => W.spawnShockwave(_fxP(center.clone()), PLASMA, R));
     showMessage('☄\uFE0E MISSILE BARRAGE ☄\uFE0E', 1.4);
   } else {
     // Generic fallback (shouldn't hit, but kept for safety)
-    world.spawnBeam(origin, dir, 360, cfg.beam.color, cfg.beam.glow);
-    world.spawnShockwave(center, 0xffffff, 100 * POWER_RADIUS);
+    W.spawnBeam(_fxP(origin), dir, far / m, cfg.beam.color, cfg.beam.glow);
+    W.spawnShockwave(_fxP(center), 0xffffff, 100 * POWER_RADIUS);
   }
 
   // What the great beam runs through beyond the blast (Gorrak, Mechra: it was drawn 360 u long and touched no one)
@@ -7153,13 +7193,13 @@ function fireUltimate() {
     if (e.dead) continue;
     _tmpV1.copy(e.root.position); _tmpV1.y += e.aimY || 4;
     const along = _tmpV2.copy(_tmpV1).sub(origin).dot(dir);
-    if (along > 0 && along < 360 && _tmpV3.copy(origin).addScaledVector(dir, along).distanceToSquared(_tmpV1) < 100) { struckAt = Math.max(struckAt, along); e.damage(250 * playerMight(), world); }
+    if (along > 0 && along < far && _tmpV3.copy(origin).addScaledVector(dir, along).distanceToSquared(_tmpV1) < (m < 1 ? 6 : 100)) { struckAt = Math.max(struckAt, along); e.damage(250 * playerMight(), world); }
   }
   // Beam line damage too -- pierce up to 3 buildings along the path.
   // Procedural instances (bodiesIM) and GLB towers (AABB test) are merged
   // and sorted by distance; a Set guards against hitting one twice.
-  const ray = new THREE.Raycaster(origin, dir, 0.5, 360);
-  const cands = _rayGLBBuildingsAll(ray.ray, 360);
+  const ray = new THREE.Raycaster(origin, dir, 0.5, far);
+  const cands = _rayGLBBuildingsAll(ray.ray, far);
   if (world.bodiesIM) {
     for (const h of ray.intersectObject(world.bodiesIM, false)) {
       const b = world.buildings[h.instanceId];
@@ -7174,10 +7214,10 @@ function fireUltimate() {
     pierced.add(b); struckAt = Math.max(struckAt, cands[i].d);
     b._ownBlow = world.time;
     b.damage(450 * playerMight(), point, world);
-    world.spawnExplosion(point, 1.4);
+    world.spawnExplosion(point, 1.4 * _splashK());
   }
   // (Gorrak breathes down into the street ahead of him: what he struck far beyond it is seen to be struck)
-  if (cfg.variant === 'gorrak' && struckAt > 130 * POWER_RADIUS) world.spawnBeam(origin, dir, struckAt, cfg.beam.color, cfg.beam.glow);
+  if (cfg.variant === 'gorrak' && struckAt > R * m) W.spawnBeam(_fxP(origin), dir, struckAt / m, cfg.beam.color, cfg.beam.glow);
 }
 
 function fireMelee() {
@@ -7279,13 +7319,21 @@ function _meleeCentre(step, out) {
   // in the middle of the view takes it at that height (a fist into the tenth floor breaks the
   // tenth floor); looking down at the street, it lands where the look meets the ground.
   if (_fpOn && _fpAim(step, out)) return null;
-  const mt = _assistTarget(kp, forward, 1.2, 36, true);
+  const mt = _assistTarget(kp, forward, 1.2, 36 * MINI.k, true);
   if (mt) {
     out.copy(mt.root.position).setY(0);
     _tmpV3.subVectors(out, kp).setY(0);
-    if (_tmpV3.length() > step.reach + 16) out.copy(kp).addScaledVector(_tmpV3.normalize(), step.reach + 16);
+    if (_tmpV3.length() > step.reach + 16 * MINI.k) out.copy(kp).addScaledVector(_tmpV3.normalize(), step.reach + 16 * MINI.k);
   }
   return mt;
+}
+/** A small kaiju's blow: the same one, its circle and its reach a sixth. */
+const _miniSteps = new Map();
+function _stepNow(step) {
+  if (!(MINI.k < 1)) return step;
+  let s = _miniSteps.get(step);
+  if (!s) _miniSteps.set(step, s = Object.freeze({ ...step, radius: step.radius * MINI_SIZE, reach: step.reach * MINI_SIZE }));
+  return s;
 }
 const _fpRay = new THREE.Ray(), _fpRayQ = new StructureRayQuery(), _fpGround = new THREE.Vector3();
 /** First person: out = the point the eyes look at within the blow's reach. False when they
@@ -7296,19 +7344,19 @@ function _fpAim(step, out) {
   const foe = _fpTarget(90).enemy;
   if (foe && foe.type !== 'heli' && foe.type !== 'jet') {
     const p = foe.root.position;
-    if (Math.hypot(p.x - kp.x, p.z - kp.z) <= step.reach + step.radius) { out.set(p.x, 2, p.z); return true; }
+    if (Math.hypot(p.x - kp.x, p.z - kp.z) <= step.reach + step.radius) { out.set(p.x, Math.min(2, _bodyR()), p.z); return true; }
   }
   camera.getWorldDirection(_fpRay.direction);
   _fpRay.origin.copy(camera.position);
   const flat = Math.max(0.2, Math.hypot(_fpRay.direction.x, _fpRay.direction.z));
-  const reach = step.reach + step.radius + 10;            // (from the kaiju, along the ground)
+  const reach = step.reach + step.radius + 10 * MINI.k;            // (from the kaiju, along the ground)
   const eyeAhead = Math.hypot(camera.position.x - kp.x, camera.position.z - kp.z);
   const len = (reach + eyeAhead) / flat;
   const hit = _fpRayQ.nearest(world, _fpRay, len, true, 0);
   if (hit && Math.hypot(hit.point.x - kp.x, hit.point.z - kp.z) <= reach) {
     // (a little into the wall: the footprint clamp in damageInRadius puts it back on the face)
-    out.copy(hit.point).addScaledVector(_fpRay.direction, 1.5);
-    out.y = Math.max(1, hit.point.y);
+    out.copy(hit.point).addScaledVector(_fpRay.direction, 1.5 * MINI.k);
+    out.y = Math.max(MINI.k, hit.point.y);
     return true;
   }
   // the ground in reach
@@ -7320,10 +7368,10 @@ function _fpAim(step, out) {
   return false;
 }
 function _kaijuHeadH() {
-  const k = state.kaiju, sc = state.monsterCfg.stats.scale || 1;
+  const k = state.kaiju, sc = (state.monsterCfg.stats.scale || 1) * MINI.k;
   if (!k.head) return 22 * sc;
   k.head.getWorldPosition(_swatHead);
-  return Math.max(8, _swatHead.y - k.root.position.y);
+  return Math.max(8 * MINI.k, _swatHead.y - k.root.position.y);
 }
 function _swingStart(index, step) {
   const k = state.kaiju;
@@ -7351,7 +7399,7 @@ function _swingLand(index, step) {
   // one each side of the body, the finisher across the middle. First person aims for itself: _fpAim)
   _fistAim.on = !_fpOn && !low;
   if (_fistAim.on) {
-    const side = step.heavy ? 0 : index % 2 ? -7 : 7, up = _kaijuHeadH() * (step.heavy ? 0.5 : index % 2 ? 0.62 : 0.8);
+    const side = (step.heavy ? 0 : index % 2 ? -7 : 7) * MINI.k, up = _kaijuHeadH() * (step.heavy ? 0.5 : index % 2 ? 0.62 : 0.8);
     _fistAim.x = -Math.cos(state.yaw) * side; _fistAim.z = Math.sin(state.yaw) * side; _fistAim.y = (k.root.position.y || 0) + up;
   }
   damageInRadius(_impact, step.radius, state.monsterCfg.stats.melee * step.dmg, false, false, 'melee');
@@ -7379,14 +7427,14 @@ function _swingLand(index, step) {
   }
   if (step.heavy) {
     // the finisher shows its bigger circle; a slam also throws up the street
-    _tmpV2.copy(_impact).setY(0.3);
-    world.spawnShockwave(_tmpV2.clone(), 0xffcc66, step.radius);
-    if (!waterImpact(world, _impact.x, _impact.z, 1, 'stomp')) world.effects.push(makeDustBurst(world, _tmpV2, low ? 14 : 9, low ? 10 : 6));
+    _tmpV2.copy(_impact).setY(0.3 * MINI.k);
+    _fxW().spawnShockwave(_fxP(_tmpV2.clone()), 0xffcc66, step.radius / MINI.k);
+    if (!waterImpact(world, _impact.x, _impact.z, _splashK(), 'stomp')) world.effects.push(makeDustBurst(_fxW(), _fxP(_tmpV2), low ? 14 : 9, low ? 10 : 6));
     rumble(0.6, 0.8, 140);
   } else if (low && material && !waterDepth(_impact.x, _impact.z)) {
-    world.effects.push(makeDustBurst(world, _tmpV2.copy(_impact).setY(0.3), 6, 4));
+    world.effects.push(makeDustBurst(_fxW(), _fxP(_tmpV2.copy(_impact).setY(0.3 * MINI.k)), 6, 4));
   }
-  _scorePop(_tmpV2.copy(_impact).setY(_fpOn ? Math.max(4, _impact.y) : low ? 5 : 11), state.score - score0, step.heavy);
+  _scorePop(_tmpV2.copy(_impact).setY(_fpOn ? Math.max(4 * MINI.k, _impact.y) : (low ? 5 : 11) * MINI.k), state.score - score0, step.heavy);
 }
 function _meleeTick(dt, held) {
   // (modes with a strike of their own: unchanged)
@@ -7395,8 +7443,8 @@ function _meleeTick(dt, held) {
   // Adrenal Glands shortens every cooldown: the chain (and its clips) run that much faster
   _swing.rate = Math.min(1.6, Math.max(1, state.upgrades?.cdMult || 1));
   for (const ev of _combo.update(dt * _swing.rate, held)) {
-    if (ev.type === 'start') _swingStart(ev.index, ev.step);
-    else if (ev.type === 'contact') _swingLand(ev.index, ev.step);
+    if (ev.type === 'start') _swingStart(ev.index, _stepNow(ev.step));
+    else if (ev.type === 'contact') _swingLand(ev.index, _stepNow(ev.step));
   }
   state.cooldowns.melee = _combo.cooldown / _swing.rate;
   _swatTick(dt);
@@ -7453,10 +7501,10 @@ const _swatHead = new THREE.Vector3();
 const _swatFound = [];
 function _swatReach(mult, hit) {
   const k = state.kaiju;
-  const kp = k.root.position, sc = state.monsterCfg.stats.scale || 1;
+  const kp = k.root.position, m = MINI.k, sc = (state.monsterCfg.stats.scale || 1) * m;
   let headY = 22 * sc;
-  if (k.head) { k.head.getWorldPosition(_swatHead); headY = Math.max(8, _swatHead.y - kp.y); }
-  const top = kp.y + (headY * 1.8 + 4) * mult, reach = 34 * sc * mult, near = 16 * sc, cosMax = Math.cos(1.4);
+  if (k.head) { k.head.getWorldPosition(_swatHead); headY = Math.max(8 * m, _swatHead.y - kp.y); }
+  const top = kp.y + (headY * 1.8 + 4 * m) * mult, reach = 34 * sc * mult, near = 16 * sc, cosMax = Math.cos(1.4);
   const fx = Math.sin(state.yaw), fz = Math.cos(state.yaw);
   _swatFound.length = 0;
   for (let i = 0; i < world.enemies.length; i++) {
@@ -7487,8 +7535,8 @@ function _swatTick(dt) {
     world.spawnHitPulse(p.clone(), 0xffcc66);
     world.spawnSparks(p.clone(), 10);
     e._fling = { x: dx + fx * 14, z: dz + fz * 14 }; // (the blow's direction: it is flung that way and crashes, flungWreck.js)
-    e.damage(Math.max(e.hp + 1, state.monsterCfg.stats.melee), world);
-    n++;
+    e.damage(MINI.k < 1 ? state.monsterCfg.stats.melee * playerMight() : Math.max(e.hp + 1, state.monsterCfg.stats.melee), world);
+    if (e.dead) n++; // (a small one's blow may only hurt it)
   }
   if (n) {
     _swat.n += n;
@@ -7544,7 +7592,7 @@ function _pushOutOfStructure(pos, radius, b, dt, wearDps) {
 function resolveBuildingCollisions(pos, dt, radius = 0, wearDps = 35) {
   if (!radius) {
     if (!state.monsterCfg) return null;
-    radius = KAIJU_BODY_RADIUS * (state.monsterCfg.stats.scale || 1);
+    radius = _bodyR();
   }
   const grid = world.buildingGrid;
   if (!grid) return null;
@@ -7554,7 +7602,7 @@ function resolveBuildingCollisions(pos, dt, radius = 0, wearDps = 35) {
     // (wearDps 35: the classic contact, low structures crushed outright - buildingCollision.js)
     if (b.destroyed) return;
     const px = pos.x, pz = pos.z, hp = b.hp;
-    if (wearDps === 35) resolveStructureContact(pos, radius, b, dt, world, _tmpV1);
+    if (wearDps === 35) resolveStructureContact(pos, radius, b, dt, world, _tmpV1, MINI.k < 1 ? MINI_DAMAGE : 1);
     else _pushOutOfStructure(pos, radius, b, dt, wearDps);
     if (pos.x !== px || pos.z !== pz || b.hp !== hp || b.destroyed) _bumped = b;
   });
@@ -7600,7 +7648,8 @@ function updatePlayer(dt, lookDt = 1 / 60) {
   // Speed multipliers bumped: walk ~16 (was 11), sprint ~28 (was 18). Combined
   // with the per-monster `stats.speed` scalar this is roughly +50% across the
   // board so the kaiju actually feels like a kaiju.
-  const speed = state.monsterCfg.stats.speed * (sprint ? 32 : 18) * state.upgrades.speedMult * (_bloodRaging() ? 1.2 : 1) * wadeSpeedMult() * C.move * _shockSlow() * _react.moveScale;
+  const small = MINI.k < 1;
+  const speed = state.monsterCfg.stats.speed * (sprint ? 32 : 18) * (small ? MINI_PACE : 1) * state.upgrades.speedMult * (_bloodRaging() ? 1.2 : 1) * wadeSpeedMult() * C.move * _shockSlow() * _react.moveScale;
 
   let mx = 0, mz = 0;
   if (actDown('fwd')) mz += 1;
@@ -7750,8 +7799,8 @@ function updatePlayer(dt, lookDt = 1 / 60) {
       else loco = sprint && glb.actions.run ? 'run' : 'walk';
       fade = mecha ? .2 : .25;
       const nominal = state.monsterCfg.stats.speed * 18 * (loco === 'run' ? 1.78 : 1);
-      const pace = THREE.MathUtils.clamp((state._groundSpeed || 0) / nominal * 18 / k.root.scale.x, .35, 1.35); // (grown by APEX FORM, it takes longer steps)
-      rate = THREE.MathUtils.clamp(locoRate(state.monsterCfg, loco) * pace, .3, 2) * (back && loco === 'walk' ? -1 : 1);
+      const pace = THREE.MathUtils.clamp((state._groundSpeed || 0) / nominal * 18 / k.root.scale.x, .35, small ? 3 : 1.35); // (grown by APEX FORM, it takes longer steps)
+      rate = THREE.MathUtils.clamp(locoRate(state.monsterCfg, loco) * pace, .3, small ? 3.4 : 2) * (back && loco === 'walk' ? -1 : 1);
     } else {
       loco = 'idle'; fade = 0.3;
     }
@@ -7781,16 +7830,16 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     } else if (state._stompJumpT > 0) {
       const dur = (state._stompJumpD || LEAP.land) - LEAP.crouch;
       const t = Math.max(0, 1 - state._stompJumpT / dur); // (it gathers itself first)
-      const JUMP_PEAK_H = 28;
+      const JUMP_PEAK_H = 28 * MINI.k;
       k.root.position.y = JUMP_PEAK_H * 4 * t * (1 - t);
     } else {
       if (!state._stompImpacted && state._stompJumpD) {
         state._stompImpacted = true;
         state._stompJumpD = 0;
         const impactPos = _impact.copy(k.root.position);
-        world.spawnStomp(impactPos, state.monsterCfg.variant); // (its front stops where the damage does: it ran on half as far again)
+        _fxW().spawnStomp(_fxP(impactPos), state.monsterCfg.variant); // (its front stops where the damage does: it ran on half as far again)
         world.shake(1.2, 0.55);
-        damageInRadius(impactPos, 36 * POWER_RADIUS, 220, true, false, 'stomp');
+        damageInRadius(impactPos, 36 * POWER_RADIUS * MINI.k, 220, true, false, 'stomp');
         audio.stomp();
         _aftershock(impactPos);
       }
@@ -7805,11 +7854,11 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     // Walk phase for footstep damage (keep it ticking for game logic)
     if (moving) {
       const sprint = actDown('sprint') || touchInput.sprint || padInput.sprint;
-      state.walkPhase += dt * (sprint ? 6.5 : 4.5);
+      state.walkPhase += dt * (sprint ? 6.5 : 4.5) * (small ? 1.8 : 1);
       const phase = state.walkPhase % (Math.PI * 2);
       if (!state._lastPhase) state._lastPhase = phase;
       if ((state._lastPhase < Math.PI && phase >= Math.PI) || (state._lastPhase > phase)) {
-        damageInRadius(k.root.position, 11, 60, false, true);
+        damageInRadius(k.root.position, 11 * MINI.k, 60, false, true);
         world.shake(0.10, 0.12);
         if (!waterFootfall(world, k.root.position, sprint)) audio.footstep();
       }
@@ -7862,7 +7911,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     const dur = state._stompJumpD || 0.55;
     const t = 1 - state._stompJumpT / dur; // 0..1
     // Parabolic arc: peaks at t=0.5, lands at t=1
-    const JUMP_PEAK_H = 28;
+    const JUMP_PEAK_H = 28 * MINI.k;
     k.root.position.y = JUMP_PEAK_H * 4 * t * (1 - t);
     // Heavy forward pitch during the slam-down half (looks like a body slam)
     if (t > 0.55) {
@@ -7879,9 +7928,9 @@ function updatePlayer(dt, lookDt = 1 / 60) {
       state._stompImpacted = true;
       state._stompJumpD = 0;
       const impactPos = _impact.copy(k.root.position);
-      world.spawnStomp(impactPos, state.monsterCfg.variant, 38 * POWER_RADIUS);
+      _fxW().spawnStomp(_fxP(impactPos), state.monsterCfg.variant, 38 * POWER_RADIUS);
       world.shake(1.1, 0.5);
-      damageInRadius(impactPos, 38 * POWER_RADIUS, 220, true);
+      damageInRadius(impactPos, 38 * POWER_RADIUS * MINI.k, 220, true);
       audio.stomp();
       _aftershock(impactPos);
     }
@@ -7948,7 +7997,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
       _tmpV1.set(0, -3, -10);
       tail.localToWorld(_tmpV1);
       const dmg = chargeCfg ? chargeCfg.damage * 0.07 : 8;
-      damageInRadius(_tmpV1, 14 * POWER_RADIUS, dmg, false);
+      damageInRadius(_tmpV1, 14 * POWER_RADIUS * MINI.k, dmg, false);
       // Sparks + dust along the tip path for readability
       if (Math.random() < 0.55) world.effects.push(makeSparks(world, _tmpV1, 5));
       if (Math.random() < 0.30) world.effects.push(makeDustBurst(world, _tmpV1, 8, 4));
@@ -8040,7 +8089,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     if ((state._lastPhase < Math.PI && phase >= Math.PI) || (state._lastPhase > phase)) {
       // crossed step -- foot impact hits a small radius hard enough to
       // demolish vehicles / soldiers walked over and chip nearby buildings
-      damageInRadius(k.root.position, 7, 60, false, true);
+      damageInRadius(k.root.position, 7 * MINI.k, 60, false, true);
       world.shake(0.08, 0.12);
       if (!waterFootfall(world, k.root.position, sprint)) audio.footstep();
     }
@@ -8205,7 +8254,7 @@ function updateCamera(dt=1/60) {
     sun.position.copy(k.root.position).add(_sunOffset);
   }
   if (kcam.applyCamera(camera)) { _kcCam = true; return; } // (the highlights and the replay theater frame their own shots)
-  if (_kcCam) { _kcCam = false; _fpLeave(); camera.near = 0.5; camera.fov = CAM_FOV; camera.updateProjectionMatrix(); }
+  if (_kcCam) { _kcCam = false; _fpLeave(); camera.near = _camNear(); camera.fov = CAM_FOV; camera.updateProjectionMatrix(); }
   if (localMatch && _wr?.W.running) {
     frameLocalPlayers(camera, _wr.W.player, _wr.W.rival, _wr.W.cam.hidden, dt);
     for (const [i, f] of [_wr.W.player, _wr.W.rival].entries()) {
@@ -8233,7 +8282,8 @@ function updateCamera(dt=1/60) {
   const rigKey = _mode === MODES.waves && !duel && !wrestling && !paired ? _camRigKey : 'far';
   const rig = CAM_RIGS[rigKey];
   if (rigKey !== _camRigNow) { _camRigNow = rigKey; _camRigBlend = 0; }
-  let desiredDist = rig.len, side = 0;
+  const m = MINI.k; // (every length of the rig goes by the body's size)
+  let desiredDist = rig.len * m, side = 0;
   if (paired) {
     const a = grapple.attacker.root.position, b = grapple.defender.root.position;
     _camHead.addVectors(a, b).multiplyScalar(.5);
@@ -8248,7 +8298,7 @@ function updateCamera(dt=1/60) {
     const rp = k.root.position, tall = k._camH || CAM_REF_TALL;
     _camHead.set(rp.x, rp.y + tall * CAM_PIVOT, rp.z);
     // (sized to the kaiju: the nine stand 0.9-1.2 of Gorrak's height)
-    const s = THREE.MathUtils.clamp(tall / CAM_REF_TALL, .85, 1.25);
+    const s = THREE.MathUtils.clamp(tall / (CAM_REF_TALL * m), .85, 1.25) * m;
     desiredDist = rig.len * s;
     // While his beam burns the lens leans out past his shoulder and up, as far as the houses leave it room: from straight behind him he hid
     // what he breathed
@@ -8258,13 +8308,13 @@ function updateCamera(dt=1/60) {
     // over the right shoulder: the kaiju stands left of centre and the street ahead is clear
     _camOffset.x += -cosY * side; _camOffset.z += sinY * side;
     // never under the street
-    if (_camHead.y + _camOffset.y < CAM_FLOOR) _camOffset.y = CAM_FLOOR - _camHead.y;
+    if (_camHead.y + _camOffset.y < CAM_FLOOR * m) _camOffset.y = CAM_FLOOR * m - _camHead.y;
     desiredDist = _camOffset.length();
     _camOffset.multiplyScalar(1 / desiredDist);
   } else {
   _camOffset.set(
     -sinY,
-    (rig.up - state.pitch * rig.pitchCam) / desiredDist,
+    (rig.up - state.pitch * rig.pitchCam) * m / desiredDist,
     -cosY
   ).normalize();
   }
@@ -8289,9 +8339,9 @@ function updateCamera(dt=1/60) {
     const A = _chaseArm, tall = k._camH || CAM_REF_TALL, rp = k.root.position;
     A.sin = sinY; A.cos = cosY; A.side = side;
     A.up = _camOffset.y * desiredDist;
-    A.back = Math.sqrt(Math.max(1, desiredDist * desiredDist - A.up * A.up - side * side));
+    A.back = Math.sqrt(Math.max(m, desiredDist * desiredDist - A.up * A.up - side * side));
     A.vx = state.vel.x; A.vz = state.vel.z;
-    A.girth = fightRadius(state.monsterKey) + 1; A.crown = Math.max(4, rp.y + tall - _camHead.y); A.body = collideRadius(state.monsterKey);
+    A.girth = (fightRadius(state.monsterKey) + 1) * m; A.crown = Math.max(4 * m, rp.y + tall - _camHead.y); A.body = collideRadius(state.monsterKey) * m; A.k = m;
     if (_camRigBlend === 0) _chase.reset();
     _chase.solve(world.buildingGrid, _camHead, A, dt, target);
   } else {
@@ -8318,22 +8368,22 @@ function updateCamera(dt=1/60) {
   }
   // Camera shake
   if (world._shakeTime > 0 && !state.paused) {
-    target.x += (Math.random() - 0.5) * world._shakeMag * 2;
-    target.y += (Math.random() - 0.5) * world._shakeMag * 2;
-    target.z += (Math.random() - 0.5) * world._shakeMag * 2;
+    target.x += (Math.random() - 0.5) * world._shakeMag * 2 * m;
+    target.y += (Math.random() - 0.5) * world._shakeMag * 2 * m;
+    target.z += (Math.random() - 0.5) * world._shakeMag * 2 * m;
     world._shakeTime -= dt;
     if (world._shakeTime <= 0) world._shakeMag = 0;
   }
   camera.position.lerp(target, cameraFollowAlpha(dt));
-  if (chase) _chase.settle(_camHead, camera.position, Math.max(_chaseArm.girth, _chaseArm.crown) + 5);
+  if (chase) _chase.settle(_camHead, camera.position, Math.max(_chaseArm.girth, _chaseArm.crown) + 5 * m);
   _camLook.copy(_camHead);
   if (!paired) {
     // The look point: down the facing, where the beam goes, so the middle of the screen is
     // what the kaiju is aimed at (the far rig looks at the head itself)
     // (from a raised boom, nearer and lower: the kaiju and the street before it)
     const up = chase ? _chase.raised : 0, ahead = rig.ahead + (Math.min(rig.ahead, 30) - rig.ahead) * up;
-    _camLook.x += sinY * ahead; _camLook.z += cosY * ahead;
-    _camLook.y += rig.lift * (1 - up) + state.pitch * rig.pitchLook - 14 * up * (rig.shoulder ? 1 : 0);
+    _camLook.x += sinY * ahead * m; _camLook.z += cosY * ahead * m;
+    _camLook.y += (rig.lift * (1 - up) + state.pitch * rig.pitchLook - 14 * up * (rig.shoulder ? 1 : 0)) * m;
     if (chase) _camKeepIn(k, _camLook);
   }
   // A change of rig (the setting, the wheel) eases the look point over instead of snapping it
@@ -8349,11 +8399,11 @@ function updateCamera(dt=1/60) {
 const _leanArm = { sin: 0, cos: 1, back: 40, up: 0, side: 0, vx: 0, vz: 0, body: 0 };
 function _beamRoom(k, rig, s, sinY, cosY) {
   if (reducedCombatMotion) return 0;
-  const A = _leanArm; A.sin = sinY; A.cos = cosY; A.vx = state.vel.x; A.vz = state.vel.z; A.body = collideRadius(state.monsterKey);
+  const A = _leanArm; A.sin = sinY; A.cos = cosY; A.vx = state.vel.x; A.vz = state.vel.z; A.body = collideRadius(state.monsterKey) * MINI.k; A.k = MINI.k;
   let room = 0;
   for (let f = 0.25; f <= 1; f += 0.25) {
     const t = (rig.up + BEAM_LEAN.up * f - state.pitch * rig.pitchCam) / rig.len, d = rig.len * s / Math.sqrt(1 + t * t);
-    A.back = d; A.up = Math.max(t * d, CAM_FLOOR - _camHead.y); A.side = (rig.side + BEAM_LEAN.side * f) * s;
+    A.back = d; A.up = Math.max(t * d, CAM_FLOOR * MINI.k - _camHead.y); A.side = (rig.side + BEAM_LEAN.side * f) * s;
     if (!_chase.room(world.buildingGrid, _camHead, A)) break;
     room = f;
   }
@@ -8551,10 +8601,15 @@ function _aftermath(dt) {
 const _lastCrack = new THREE.Vector3(1e6, 0, 0);
 /** A round bursts on a hide (centre c, r out from it), thrown back the way it came. (It went off 5 u from the middle of the body:
  *  inside it, where nobody could see that they were being hit.) */
-function _shellOnHide(s, c, r) {
+/** How near the shell came to c on the way it went this step (it covers more than a small kaiju's width in one). */
+function _shellNear(s, c, dt) {
+  const p = s.mesh.position, v = s.vel, l2 = v.lengthSq() || 1, back = THREE.MathUtils.clamp(((p.x - c.x) * v.x + (p.y - c.y) * v.y + (p.z - c.z) * v.z) / l2, 0, dt);
+  return Math.hypot(p.x - v.x * back - c.x, p.y - v.y * back - c.y, p.z - v.z * back - c.z);
+}
+function _shellOnHide(s, c, r, m = 1) {
   const back = s.vel.clone().normalize().negate(), p = s.mesh.position;
   audio.explosion(0.5);
-  world.spawnBallisticImpact(new THREE.Vector3(c.x + back.x * r + (Math.random() - 0.5) * 3, Math.max(2, p.y + (Math.random() - 0.25) * 8), c.z + back.z * r + (Math.random() - 0.5) * 3), back, s.type === 'rifle' ? 'helicopter' : 'shell', 'kaiju');
+  world.spawnBallisticImpact(new THREE.Vector3(c.x + back.x * r + (Math.random() - 0.5) * 3 * m, Math.max(2 * m, p.y + (Math.random() - 0.25) * 8 * m), c.z + back.z * r + (Math.random() - 0.5) * 3 * m), back, s.type === 'rifle' ? 'helicopter' : 'shell', 'kaiju');
 }
 function updateWorld(dt, dtReal = dt) {
   if (state.paused || state.gameOver) return;
@@ -8586,7 +8641,7 @@ function updateWorld(dt, dtReal = dt) {
 
   // Shells -- compute kaiju centre once per frame, not per shell
   if (state.kaiju) {
-    _tmpV3.copy(state.kaiju.root.position); _tmpV3.y += 8;
+    _tmpV3.copy(state.kaiju.root.position); _tmpV3.y += 8 * MINI.k;
   }
   for (let i = world.shells.length - 1; i >= 0; i--) {
     const s = world.shells[i];
@@ -8595,9 +8650,9 @@ function updateWorld(dt, dtReal = dt) {
     if (s.smoke) { s.smokeT -= dt; if (s.smokeT <= 0) { s.smokeT = s.smoke; world.spawnSmoke(s.mesh.position.clone(), 0.42, true); } } // (a rocket's smoke trail)
     // Hit kaiju?
     if (state.kaiju) {
-      if (s.mesh.position.distanceTo(_tmpV3) < 5) {
+      if (MINI.k < 1 ? _shellNear(s, _tmpV3, dt) < 1.7 : s.mesh.position.distanceTo(_tmpV3) < 5) {
         const dealt = hurtKaiju(s.damage);
-        _shellOnHide(s, state.kaiju.root.position, 7.5);
+        _shellOnHide(s, state.kaiju.root.position, 7.5 * MINI.k, MINI.k);
         world.shake(0.25, 0.2);
         state.damageFlash = Math.min(1, state.damageFlash + dealt / 60);
         // Point the damage indicator back along the shell's flight path.
@@ -9534,16 +9589,16 @@ function _fpTarget(max) {
 /** Where a breath leaves from, under the eyes, and the way from there to what the reticle is on */
 function _fpMouth(out, dir) {
   camera.getWorldDirection(_fpFwd); _fpUp.setFromMatrixColumn(camera.matrixWorld, 1);
-  out.copy(camera.position).addScaledVector(_fpFwd, 7).addScaledVector(_fpUp, -4.5);
+  out.copy(camera.position).addScaledVector(_fpFwd, 7 * MINI.k).addScaledVector(_fpUp, -4.5 * MINI.k);
   dir.subVectors(_fpTarget(420).point, out);
   // (something right in front of the face: straight ahead)
-  if (dir.lengthSq() < 36 || dir.normalize().dot(_fpFwd) < 0.5) dir.copy(_fpFwd);
+  if (dir.lengthSq() < 36 * MINI.k * MINI.k || dir.normalize().dot(_fpFwd) < 0.5) dir.copy(_fpFwd);
   return out;
 }
 /** Where a held thing is held: over the open palm on the right, nearer the smaller it is (a
  *  storey torn off a block, held at arm's length, was one more small ruin on the skyline) */
 function _fpHand(out, r = 3) {
-  const far = 5.2 + Math.min(4.5, r) * 2;
+  const far = (5.2 + Math.min(4.5, r) * 2) * (MINI.k < 1 ? 0.55 : 1);
   camera.getWorldDirection(_fpFwd); _fpUp.setFromMatrixColumn(camera.matrixWorld, 1); _fpSide.setFromMatrixColumn(camera.matrixWorld, 0);
   out.copy(camera.position).addScaledVector(_fpFwd, far).addScaledVector(_fpSide, far * 0.5).addScaledVector(_fpUp, -far * 0.2 - r * 0.5);
   if (_grab.state.phase === 'windup') { // (it goes back with the hand: firstPerson.js HOLD to COCKED)
@@ -9784,7 +9839,7 @@ function _firstPersonCam(k, dt) {
   if (want !== _fpOn) {
     if (!want) _fpLeave();
     _fpOn = want; _fpInit = false;
-    camera.near = want ? FP_NEAR : 0.5; camera.fov = CAM_FOV; camera.updateProjectionMatrix();
+    camera.near = _camNear(); camera.fov = CAM_FOV; camera.updateProjectionMatrix();
     _camRigNow = null; // (back in third person the chase cam eases in from where the eyes were)
   }
   if (!want) return false;
@@ -9808,15 +9863,15 @@ function _firstPersonCam(k, dt) {
   const down = Math.abs(Math.cos(ph)), dip = down * down * down;
   // (a wall between the body and the eyes: they stay on this side of it)
   _fpWall.origin.set(rp.x, rp.y + V.up, rp.z); _fpWall.direction.set(sinY, 0, cosY);
-  const wall = _fpWallQ.nearest(world, _fpWall, V.ahead + 1.5, true, 0), out = wall ? Math.max(0, wall.distance - 1.5) : V.ahead;
+  const wall = _fpWallQ.nearest(world, _fpWall, V.ahead + 1.5 * MINI.k, true, 0), out = wall ? Math.max(0, wall.distance - 1.5 * MINI.k) : V.ahead;
   _fpEye.set(rp.x + sinY * out - cosY * Math.sin(ph) * bob * 0.6, rp.y + V.up - dip * bob, rp.z + cosY * out + sinY * Math.sin(ph) * bob * 0.6);
   camera.position.copy(_fpEye);
   if (_breath.eye && _breath.ride.length) _breathCarry(_tmpV1.copy(_fpEye).sub(_breath.eye)); // (the beam goes along: it used to stay behind)
   if (world._shakeTime > 0) {
     if (!state.paused) {
-      camera.position.x += (Math.random() - 0.5) * world._shakeMag * 0.9;
-      camera.position.y += (Math.random() - 0.5) * world._shakeMag * 0.9;
-      camera.position.z += (Math.random() - 0.5) * world._shakeMag * 0.9;
+      camera.position.x += (Math.random() - 0.5) * world._shakeMag * 0.9 * MINI.k;
+      camera.position.y += (Math.random() - 0.5) * world._shakeMag * 0.9 * MINI.k;
+      camera.position.z += (Math.random() - 0.5) * world._shakeMag * 0.9 * MINI.k;
       world._shakeTime -= dt;
     }
     if (world._shakeTime <= 0) world._shakeMag = 0;
@@ -9832,7 +9887,7 @@ function _firstPersonCam(k, dt) {
   if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
   camera.updateMatrixWorld();
   camera.getWorldDirection(_fpFwd); _fpUp.setFromMatrixColumn(camera.matrixWorld, 1);
-  _fpMouthObj.position.copy(camera.position).addScaledVector(_fpFwd, 13).addScaledVector(_fpUp, -7); _fpMouthObj.updateMatrixWorld(true);
+  _fpMouthObj.position.copy(camera.position).addScaledVector(_fpFwd, 13 * MINI.k).addScaledVector(_fpUp, -7 * MINI.k); _fpMouthObj.updateMatrixWorld(true);
   // ---- the arms
   if (stop > 0) {
     const turned = Math.atan2(Math.sin(state.yaw - V.yaw), Math.cos(state.yaw - V.yaw)) / stop;
@@ -9854,7 +9909,7 @@ function _firstPersonCam(k, dt) {
   // ---- the reticle: lit when a blow would land, red on a unit
   let el = document.getElementById('fp-reticle');
   if (!el) { el = document.createElement('div'); el.id = 'fp-reticle'; el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); }
-  const T = _fpTarget(420), near = Math.hypot(T.point.x - rp.x, T.point.z - rp.z) <= 41;
+  const T = _fpTarget(420), near = Math.hypot(T.point.x - rp.x, T.point.z - rp.z) <= 41 * MINI.k;
   el.classList.toggle('on', !state.paused);
   document.body.classList.add('fp-view');
   el.classList.toggle('foe', !!T.enemy); el.classList.toggle('reach', near && (!!T.enemy || !!T.building));
@@ -9877,8 +9932,9 @@ function _aimDir(out) {
   if (CAM_RIGS[_camRigNow]?.shoulder || _chasing) { // (_chasing: between towers the far boom is raised as well, and looks down)
     // The shoulder rigs look up the street, and a beam along that line would clear every
     // tank. It keeps the line it always had: the far boom's forward for this yaw and pitch.
+    // (flatter from a small kaiju's height: that line met the street a few steps on)
     const f = CAM_RIGS.far, t = (f.up - state.pitch * f.pitchCam) / f.len, h = f.len / Math.sqrt(1 + t * t);
-    return out.set(Math.sin(state.yaw) * h, (state.pitch * f.pitchLook - h * t) * 0.4, Math.cos(state.yaw) * h).normalize();
+    return out.set(Math.sin(state.yaw) * h, (state.pitch * f.pitchLook - h * t) * (MINI.k < 1 ? 0.15 : 0.4), Math.cos(state.yaw) * h).normalize();
   }
   camera.getWorldDirection(out);
   out.y *= 0.4;
@@ -10219,7 +10275,7 @@ document.getElementById('hud')?.appendChild(_grabEl.prompt); // (in the HUD: hid
 const _GRAB_NAMES = { tank: 'TANK', artillery: 'ARTILLERY', car: 'CAR', boulder: 'RUBBLE', statue: 'SCULPTURE' };
 const _grab = createGrabThrow({
   world, scene, flight: _flight,
-  kaiju: () => state.kaiju, yaw: () => state.yaw, scale: () => state.monsterCfg?.stats.scale || 1,
+  kaiju: () => state.kaiju, yaw: () => state.yaw, scale: () => (state.monsterCfg?.stats.scale || 1) * MINI.k,
   aim: (out) => _aimDir(out),
   // (first person: what is held is held up in the view, and the hand goes for what the eyes are on)
   handAt: (out, r) => _fpOn && _fpHand(out, r), focus: () => (_fpOn ? _fpTarget(120).point : null),
@@ -10584,11 +10640,12 @@ const EVOLUTIONS = [
 let _apexGrown = null;
 function _havocRunReset() {
   if (_apexGrown) { _apexGrown.root.scale.copy(_apexGrown.scale); _apexGrown = null; }
+  _miniApply(null, false); // (and the model back at its full size)
   _bountyClear();
   havocMeta.flush();
 }
 /** What the player's own blows, powers and throws are multiplied by (CRUSHING BLOWS, BLOOD RAGE) */
-function playerMight() { return (state.upgrades?.dmgMult || 1) * (_bloodRaging() ? 1.6 : 1); }
+function playerMight() { return (state.upgrades?.dmgMult || 1) * (_bloodRaging() ? 1.6 : 1) * (MINI.k < 1 ? MINI_DAMAGE : 1); }
 const _bloodRaging = () => state.upgrades.bloodRage && state.hp > 0 && state.hp < state.maxHp * 0.4;
 function _havocRunStart() {
   const lv = world.level || selectedLevel;
@@ -10728,9 +10785,9 @@ function _havocRunUpdate(dt) {
   if (state.upgrades.aura && (run.auraT -= dt) <= 0) {
     const kp = state.kaiju.root.position;
     let near = false;
-    for (const e of world.enemies) if (!e.dead && Math.hypot(e.root.position.x - kp.x, e.root.position.z - kp.z) < 48) { near = true; break; }
+    for (const e of world.enemies) if (!e.dead && Math.hypot(e.root.position.x - kp.x, e.root.position.z - kp.z) < 48 * MINI.k) { near = true; break; }
     run.auraT = near ? 5 : 0.5;
-    if (near) { world.spawnShockwave(kp.clone(), 0x7fe0ff, 48); damageInRadius(kp.clone(), 48, 70, true, false, 'aoe'); }
+    if (near) { _fxW().spawnShockwave(_fxP(kp.clone()), 0x7fe0ff, 48); damageInRadius(kp.clone(), 48 * MINI.k, 70, true, false, 'aoe'); }
   }
   _commandTanks(dt);
   _eliteAttacks(dt);

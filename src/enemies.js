@@ -7,6 +7,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { Rig, weld } from './armyRig.js';
 import { ARMY_K } from './scale.js';
 import { cachedFetch, normalizeGLTFMaterials, disposeInstance, withParseSlot, reportLoadError, assetURL } from './assetCache.js';
+import { MINI } from './miniKaiju.js';
 
 // Module-level scratch vectors reused by every AI tick to avoid GC churn.
 const _aiVA = new THREE.Vector3();
@@ -391,7 +392,7 @@ function muzzleShot(actor, world, target, type, lead = .2, size = .4) {
   const skill = world.militarySkill ? world.militarySkill() : 0;
   const flight = Math.min(1.5, Math.hypot(target.x - _aiVB.x, target.z - _aiVB.z) / (SHELL_SPEED[type] || 80));
   const t = lead + (flight - lead) * skill, spread = (1 - skill) * (type === 'rifle' ? .05 : .03);
-  _aiVC.set(target.x + actor._targetVX * t, target.y * .5 + 8, target.z + actor._targetVZ * t).sub(_aiVB).normalize();
+  _aiVC.set(target.x + actor._targetVX * t, target.y * .5 + 8 * MINI.k, target.z + actor._targetVZ * t).sub(_aiVB).normalize();
   if (spread) { _aiVC.x += (Math.random() - .5) * 2 * spread; _aiVC.y += (Math.random() - .5) * spread; _aiVC.z += (Math.random() - .5) * 2 * spread; _aiVC.normalize(); }
   world.spawnShell(_aiVB, _aiVC, type); world.spawnMuzzleFlash(_aiVB, size * (.5 + .5 * (actor._k || 1)), _aiVC); actor._recoil = 1;
 }
@@ -401,7 +402,7 @@ function fireBlocked(actor, world, target) {
   if (!world.fireBlocked) return false;
   actor._muzzle?.getWorldPosition(_aiVB);
   if (!actor._muzzle) _aiVB.copy(actor.root.position);
-  _aiVC.set(target.x, target.y * .5 + 8, target.z);
+  _aiVC.set(target.x, target.y * .5 + 8 * MINI.k, target.z);
   return world.fireBlocked(_aiVB, _aiVC);
 }
 
@@ -651,7 +652,7 @@ export class Tank {
     if (this.dead || !(dt > 0)) return;
     observeTarget(this, kaijuPos, dt);
     const p = this.root.position, dx = kaijuPos.x - p.x, dz = kaijuPos.z - p.z, dist = Math.hypot(dx, dz);
-    if (dist < 4.5) { this._crushed = true; this.die(world); return; }
+    if (dist < 4.5 * MINI.k) { this._crushed = true; this.die(world); return; }
     const nx = dx / dist, nz = dz / dist;
     this.cooldown -= dt;
     const skill = world.militarySkill ? world.militarySkill() : 0;
@@ -881,7 +882,7 @@ export class Mech {
     if (this.dead || !(dt > 0)) return;
     observeTarget(this, kaijuPos, dt);
     const p = this.root.position, dx = kaijuPos.x - p.x, dz = kaijuPos.z - p.z, dist = Math.hypot(dx, dz);
-    if (dist < 5) { this.die(world); return; }
+    if (dist < 5 * MINI.k) { this.die(world); return; }
     const nx = dx / dist, nz = dz / dist;
     this.cooldown -= dt; this._attackHold = Math.max(0, this._attackHold - dt);
     const skill = world.militarySkill ? world.militarySkill() : 0;
@@ -1079,7 +1080,7 @@ export class Artillery {
     if (this.dead || !(dt > 0)) return;
     observeTarget(this, kaijuPos, dt);
     const p = this.root.position, dx = kaijuPos.x - p.x, dz = kaijuPos.z - p.z, dist = Math.hypot(dx, dz);
-    if (dist < 5) { this.die(world); return; }
+    if (dist < 5 * MINI.k) { this.die(world); return; }
     const nx = dx / dist, nz = dz / dist;
     const retreat = dist < 95;
     // (left behind, it comes up: it used to stand where it was dropped, too far off to fire, and hold the wave open)
@@ -1213,7 +1214,7 @@ export class Soldier {
     if (this.dead || !(dt > 0)) return;
     observeTarget(this, kaijuPos, dt);
     const p = this.root.position, dx = kaijuPos.x - p.x, dz = kaijuPos.z - p.z, dist = Math.hypot(dx, dz);
-    if (dist < 4) { this.damage(999, world); return; }
+    if (dist < 4 * MINI.k) { this.damage(999, world); return; }
     const nx = dx / dist, nz = dz / dist;
     this.cooldown -= dt;
     if (dist > 64) this._burst = 0;
@@ -1416,7 +1417,7 @@ export class BossMech {
         if (this._actions) this._playAnim('attack');
         for (const muzzle of [this._muzzleL, this._muzzleR]) {
           muzzle.getWorldPosition(_aiVB);
-          _aiVC.set(kaijuPos.x, kaijuPos.y * 0.5 + 8, kaijuPos.z).sub(_aiVB).normalize();
+          _aiVC.set(kaijuPos.x, kaijuPos.y * 0.5 + 8 * MINI.k, kaijuPos.z).sub(_aiVB).normalize();
           world.spawnShell(_aiVB, _aiVC, 'boss');
           world.spawnMuzzleFlash(_aiVB, 0.6);
         }
@@ -1565,7 +1566,7 @@ export class Dreadnought {
     const aimOff = Math.abs(_wrapPi(want - this._turretYaw));
     const ease = 1 - Math.exp(-dt * 6);
     // Guns: elevate onto the kaiju's chest, kick back on a shot and run out again
-    const pitch = Math.max(-0.1, Math.min(0.4, Math.atan2(kaijuPos.y * 0.5 + 8 - this.height * MUZ[0], Math.max(20, dist))));
+    const pitch = Math.max(-0.1, Math.min(0.4, Math.atan2(kaijuPos.y * 0.5 + 8 * MINI.k - this.height * MUZ[0], Math.max(20, dist))));
     this._gunPitch += (pitch - this._gunPitch) * ease;
     this._gunKick *= Math.exp(-dt * 5);
     // Racks: raised while a salvo is coming or leaving, stowed otherwise
@@ -1593,7 +1594,7 @@ export class Dreadnought {
     const fire = () => {
       for (const muzzle of [this._muzzleL, this._muzzleR]) {
         muzzle.getWorldPosition(_aiVB);
-        _aiVC.set(kaijuPos.x, kaijuPos.y * 0.5 + 8, kaijuPos.z).sub(_aiVB).normalize();
+        _aiVC.set(kaijuPos.x, kaijuPos.y * 0.5 + 8 * MINI.k, kaijuPos.z).sub(_aiVB).normalize();
         world.spawnShell(_aiVB, _aiVC, 'boss');
         world.spawnMuzzleFlash(_aiVB, 1.6, _aiVC);
       }

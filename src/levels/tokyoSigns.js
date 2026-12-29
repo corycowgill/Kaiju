@@ -440,7 +440,7 @@ export function buildTokyoSigns(scene, { lots, onRoad, onMajor, spans = [], lite
       if (wireMesh && kp) {
         for (const s of wireSpans) {
           if (s.cut || Math.abs(s.x - kp.x) > s.r + 4 || Math.abs(s.z - kp.z) > s.r + 4) continue;
-          if (Math.hypot(s.x - kp.x, s.z - kp.z) < s.r + 2.5) { s.cut = true; collapse(wireMesh.geometry, s.start, s.count); }
+          if (Math.hypot(s.x - kp.x, s.z - kp.z) < s.r + 2.5 * (world.tread ?? 1)) { s.cut = true; collapse(wireMesh.geometry, s.start, s.count); }
         }
       }
     },

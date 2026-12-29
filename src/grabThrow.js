@@ -169,7 +169,8 @@ export function createGrabThrow(deps) {
   function scan(k) {
     cands.length = 0;
     const kp = k.root.position, sc = deps.scale(), reach = GRAB.reach * sc;
-    for (const e of world.enemies) {
+    const small = sc < 0.5; // (a small kaiju lifts cars, people's statues and lumps of rubble; not a tank)
+    if (!small) for (const e of world.enemies) {
       if (e.dead || !e.root || !(GRAB_UNITS[e.type] || e.grabbable) || e.type === 'boss') continue;
       const p = e.root.position;
       if (Math.abs(p.x - kp.x) > reach + 8 || Math.abs(p.z - kp.z) > reach + 8) continue;
@@ -186,10 +187,10 @@ export function createGrabThrow(deps) {
     if (h) cands.push({ x: h.x, z: h.z, r: h.r, prio: 6, kind: 'boulder', heap: h });
     // (a piece of a building, lying where it fell: the thing itself, before a boulder out of a heap)
     const pc = deps.piece ? deps.piece(kp.x + _F.x * 8 * sc, kp.z + _F.z * 8 * sc, reach - 8 * sc) : null;
-    if (pc) cands.push({ x: pc.x, z: pc.z, r: pc.r, prio: 9, kind: 'boulder', piece: pc });
+    if (pc && !(small && pc.r > 1.6)) cands.push({ x: pc.x, z: pc.z, r: pc.r, prio: 9, kind: 'boulder', piece: pc });
     // (a sculpture, pulled up off its bed: the Bean itself)
     const st = deps.statue ? deps.statue(kp.x + _F.x * 8 * sc, kp.z + _F.z * 8 * sc, reach - 8 * sc) : null;
-    if (st) cands.push({ x: st.x, z: st.z, r: st.r, prio: 12, kind: 'statue', statue: st, label: st.label });
+    if (st && !(small && st.h > 2.6)) cands.push({ x: st.x, z: st.z, r: st.r, prio: 12, kind: 'statue', statue: st, label: st.label });
     // (a parked one, lifted off its kerb, when nothing that moves is nearer)
     const pk = deps.parked ? deps.parked(kp.x + _F.x * 10 * sc, kp.z + _F.z * 10 * sc, reach - 10 * sc) : null;
     if (pk) cands.push({ x: pk.x, z: pk.z, r: pk.r, prio: -3, kind: 'car', parked: pk, label: pk.label });
@@ -235,7 +236,7 @@ export function createGrabThrow(deps) {
       return { kind: 'boulder', root: m, r, cy: 0, half: r * 0.6, own: true, piece: true };
     }
     // A boulder out of the heap: from the side of it nearest the kaiju
-    const h = t.heap, dx = kp.x - h.x, dz = kp.z - h.z, d = Math.hypot(dx, dz) || 1, radius = 2.1 + Math.random() * 0.6;
+    const h = t.heap, dx = kp.x - h.x, dz = kp.z - h.z, d = Math.hypot(dx, dz) || 1, radius = (2.1 + Math.random() * 0.6) * (deps.scale() < 0.5 ? 0.35 : 1);
     const m = deps.rubble?.(radius) || makeBoulder(radius);
     const edge = Math.min(d, h.r * 0.7);
     m.position.set(h.x + dx / d * edge, 1, h.z + dz / d * edge);
@@ -272,7 +273,7 @@ export function createGrabThrow(deps) {
       const q = tgt.root.position;
       tv = { dx: q.x - _a.x, dy: q.y + (tgt.aimY || 2) - _a.y, dz: q.z - _a.z };
     }
-    throwVelocity(aim, tv, GRAB.speed * (0.94 + 0.12 * Math.min(1.2, sc)), _vel);
+    throwVelocity(aim, tv, GRAB.speed * (sc < 0.5 ? 0.55 : 1) * (0.94 + 0.12 * Math.min(1.2, sc)), _vel);
     _b.set(_vel.vz, 0, -_vel.vx);
     if (_b.lengthSq() < 1e-6) _b.set(1, 0, 0);
     const proj = flight.launch({

@@ -12,6 +12,7 @@ import vfx, { flipTexture, placeScorch, acquirePooledLight, loadSheets } from '.
 import { puffs, trail, randStable as rs, releasePowerPart, takePowerPart, fxStep, frontTime } from './powerVfx.js';
 import { matterShape } from './powerMatter.js';
 import { fxStar, fxEye, laid, LAY } from './fxBatch.js';
+import { MINI_SIZE } from './miniKaiju.js';
 import { lookData } from './look.js';
 import { QUALITY_PROFILE, isMobile } from './quality.js';
 
@@ -2440,6 +2441,7 @@ function _decalMesh() {
 /** Lay variant's mark at pos, radius R (strength scales its glow and stain; spread is how
  *  long it takes to reach its rim). Re-heats a fresh mark of the same kind under it instead. */
 function placePowerDecal(world, variant, pos, R, strength = 1, spread = 0.45) {
+  if (world?.mini > 0) return placePowerDecal(world.real, variant, new THREE.Vector3(pos.x, pos.y, pos.z).multiplyScalar(world.mini), Math.max(1.01, R * world.mini), strength, spread);
   const D = DECALS[variant], map = D && flipTexture(`power_decal_${D.tex}`);
   if (!map || !world?.scene || !(R > 1) || pos.y > 6) return null;
   for (const d of _decals) {
@@ -3420,11 +3422,19 @@ export function spawnKaijuPower(world, cfg, move, position, opts) {
 const _live = [], MAX_LIVE = 24;
 /** Whatever solid pieces still stand sink away now (the title match: a hold, a cover or a finisher begins among them). */
 export function settleKaijuPowers() { for (const fx of _live) if (fx.solidEnd > fx.T) fx.solidEnd = fx.T; }
+let _lensed = false;
+/** Run fn with the lens and the kaiju where they are in the large measure a small kaiju's powers are made in (miniKaiju.js). */
+export function bigLens(fn) {
+  if (_lensed) return fn();
+  const { x, y, z } = fxEye, sx = fxStar.x, sy = fxStar.y, sz = fxStar.z, sw = fxStar.w;
+  _lensed = true; fxEye.multiplyScalar(1 / MINI_SIZE); fxStar.multiplyScalar(1 / MINI_SIZE);
+  try { return fn(); } finally { _lensed = false; fxEye.set(x, y, z); fxStar.set(sx, sy, sz, sw); }
+}
 /** Tick the live powers (game.js, next to updateAtomicBlasts). */
 export function updateKaijuPowers(dt) {
   for (let i = _live.length - 1; i >= 0; i--) {
     const fx = _live[i];
-    fx.tick(dt);
+    if (fx.world?.mini > 0) bigLens(() => fx.tick(dt)); else fx.tick(dt);
     if (fx.dead) _live.splice(i, 1);
   }
   for (const d of _decals) if (d.on) _tickDecal(d, dt);

@@ -1212,7 +1212,7 @@ export function buildSf(scene, world, opts, K) {
           car.ry = at(car, car.s * car.total, car.base) + (car.dir < 0 ? Math.PI : 0);
           car.g.position.copy(car.base);
           car.g.rotation.set(0, car.ry, 0);
-          if (kp && acc > 0.1 && Math.hypot(kp.x - car.base.x, kp.z - car.base.z) < 3.2) {
+          if (kp && acc > 0.1 && Math.hypot(kp.x - car.base.x, kp.z - car.base.z) < ((world.tread ?? 1) < 1 ? 1.8 : 3.2)) {
             car.fall = 0;
             world.onCarDestroyed?.();
           }
@@ -1459,7 +1459,7 @@ export function buildSf(scene, world, opts, K) {
           if (kp && acc > 0.1) {
             acc = 0;
             segs.forEach((s) => {
-              if (s.t < 0 && Math.hypot(kp.x - s.x, kp.z - s.z) < 3.5 + SEG / 2) {
+              if (s.t < 0 && Math.hypot(kp.x - s.x, kp.z - s.z) < 3.5 * (world.tread ?? 1) + SEG / 2) {
                 s.t = 0;
                 waterSplash?.burst(s.x, s.z, lite ? 10 : 30, 1.6);
                 world.onCarDestroyed?.();

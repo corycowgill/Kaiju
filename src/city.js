@@ -43,6 +43,7 @@ import { createSteel, stepSteel, wakeSteel, weaken, stripSteel, strikeSteel, bur
 import { crushHero, placeHero, resetHero, stageHero, configureHero } from './heroDebris.js';
 import { blowsFor, PLAIN_BLOW } from './buildingBash.js';
 import { woundAt, ruinDown, tickRuinFx, resetRuinFx } from './ruinFx.js';
+import { MINI } from './miniKaiju.js';
 
 // Shared GLTFLoader instance — must be declared early because loadTreeTemplates()
 // and loadPedestrianTemplates() run at module-load time via top-level await in game.js.
@@ -8030,7 +8031,7 @@ export class Car {
         for (const l of this._lodMeshes) l.mesh.geometry = far ? l.g1 : l.g0;
       }
     }
-    if (dx * dx + dz * dz < 5 * 5) {
+    if (dx * dx + dz * dz < (MINI.k < 1 ? 1.5 : 5 * 5)) { // (a small kaiju must step on it)
       this.explode(world);
     }
   }
@@ -8293,7 +8294,7 @@ export class Civilian {
     }
 
     // Squashed
-    if (distSq < 9) { this.die(world); return; }
+    if (distSq < (MINI.k < 1 ? 0.8 : 9)) { this.die(world); return; }
 
     let speed = this.speed;
     let panicking = false;

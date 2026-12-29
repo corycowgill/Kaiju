@@ -16,6 +16,7 @@ import { spawn as spawnVFX, registerBuilder, placeScorch, acquirePooledLight } f
 import { trail, randStable as rs } from './powerVfx.js';
 import { powerKit } from './kaijuPowers.js';
 import { LEGACY_VFX } from './quality.js';
+import { bigLens } from './kaijuPowers.js';
 
 const { KaijuFx, cloud, ribbon, hurl, over, env, cl, sm, glow, glint, burst, flare, smoke, dust, DUST, mark } = powerKit;
 const TAU = Math.PI * 2;
@@ -116,6 +117,7 @@ function spines(s, root) {
     hot = 0; pulse = T > s.charge ? Math.exp(-(T - s.charge) * 5) : 0; last = -1;
     for (let k = 0; k < N; k++) {
       if (back) { back.mesh.getVertexPosition(back.at[k * 2], _v).applyMatrix4(back.mesh.matrixWorld).toArray(F, k * 3); back.mesh.getVertexPosition(back.at[k * 2 + 1], _v).applyMatrix4(back.mesh.matrixWorld).toArray(E, k * 3); }
+      if (back && s.world.mini > 0) for (let c = k * 3; c < k * 3 + 3; c++) { F[c] /= s.world.mini; E[c] /= s.world.mini; }
       Z[k] = cl((T - s.end - 0.3 * k / N) / 0.6);
       H[k] = cl((T - on(k)) / 0.07) * (1 - Z[k]); hot += H[k] / N;
       if (T >= on(k)) last = k;
@@ -339,7 +341,7 @@ export function fireAtomicBreath(scene, origin, dir, dist, color, onDetonate, op
 export function updateAtomicBlasts(dt) {
   for (let i = _slots.length - 1; i >= 0; i--) {
     const s = _slots[i];
-    step(s, dt);
+    if (s.world.mini > 0) bigLens(() => step(s, dt)); else step(s, dt);
     if (s.detonated && s.jet?.dead !== false && s.spine?.dead !== false && _slots[i] === s) _slots.splice(i, 1);
   }
 }

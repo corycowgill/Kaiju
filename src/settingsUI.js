@@ -1,4 +1,4 @@
-// The SETTINGS screen: AUDIO / DISPLAY / CONTROLS / ACCESSIBILITY tabs over the
+// The SETTINGS screen: GAMEPLAY / AUDIO / DISPLAY / CONTROLS / ACCESSIBILITY tabs over the
 // settings.js schema, a detail panel describing the selected row, reset per tab.
 // Mouse, touch, keys (arrows move and adjust, Enter, Esc, Q / E tabs) and a pad
 // (d-pad / stick, A, B, LB / RB, Y reset) all drive it. Changes apply live.
@@ -7,8 +7,8 @@ import { i18n, LANGUAGES } from './i18n.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const tr = (s) => esc(i18n.t(s));
-const TAB_ICON = { AUDIO: '♪', DISPLAY: '▣', CONTROLS: '🎮', ACCESSIBILITY: '♿' };
-const TAB_JP = { AUDIO: '音声', DISPLAY: '画面', CONTROLS: '操作', ACCESSIBILITY: '補助' };
+const TAB_ICON = { GAMEPLAY: '◆', AUDIO: '♪', DISPLAY: '▣', CONTROLS: '🎮', ACCESSIBILITY: '♿' };
+const TAB_JP = { GAMEPLAY: '怪獣', AUDIO: '音声', DISPLAY: '画面', CONTROLS: '操作', ACCESSIBILITY: '補助' };
 
 /**
  * hooks: onOpen / onClose (pause the run), sound(kind), blocked() (another screen on top),
@@ -44,7 +44,7 @@ export function createSettingsUI(settings, hooks = {}) {
   document.body.appendChild(dialog);
   const $ = (q) => dialog.querySelector(q);
   const list = $('.st-list'), detail = $('.st-detail'), status = $('.cx-status');
-  let tab = 'AUDIO', focusEl = null, prev = {}, cooldown = 0.3, statusTimer = 0, resetArmed = 0, qualityArmed = null, rangeArmed = false, returnFocus = null, holdT = 0;
+  let tab = 'GAMEPLAY', focusEl = null, prev = {}, cooldown = 0.3, statusTimer = 0, resetArmed = 0, qualityArmed = null, rangeArmed = false, returnFocus = null, holdT = 0;
 
   function say(msg, kind = '') { status.textContent = msg; status.dataset.kind = kind; clearTimeout(statusTimer); statusTimer = setTimeout(() => { status.textContent = ''; }, 4000); }
   function valueOf(s) {

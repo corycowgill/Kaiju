@@ -1,6 +1,7 @@
 // Circle/AABB contact shared by normal walking and charge. Low structures
 // collapse before displacement so tents cannot steal a frame of movement.
-export function resolveStructureContact(pos, radius, b, dt, world, hit) {
+// might: how hard it leans (1, or a small kaiju's share: miniKaiju.js).
+export function resolveStructureContact(pos, radius, b, dt, world, hit, might = 1) {
   if (b.destroyed) return;
   // A building with a structure (city.js): the contact is with what still stands of it at the body's height,
   // cell by cell, so a kaiju walks into the holes it has made and its push lands where it touches
@@ -11,7 +12,7 @@ export function resolveStructureContact(pos, radius, b, dt, world, hit) {
     // (a low house goes under the foot whether or not it has been hit before; its height as built: a tower cut down is still a tower)
     if (!b.isBridge && (b.crushOnContact || b.isFence || b._st.H <= radius * 0.85)) { b.damage(Infinity, hit, world); return; }
     // (less than against a building without one, 35: here it all lands on the few cells at the body's height, and that is the building's foot)
-    b.damage(24 * dt, hit, world, { r: radius * 0.9 });
+    b.damage(24 * dt * might, hit, world, { r: radius * 0.9 });
     const t2 = !b.destroyed && b._st ? b._st.touch(pos.x, pos.z, radius) : null;
     if (!t2) return;
     if (t2.d2 > 1e-6) {
@@ -31,7 +32,7 @@ export function resolveStructureContact(pos, radius, b, dt, world, hit) {
     if (!t) return;
     hit.set(t.x, Math.min(b.h * 0.6, radius), t.z);
     if (!b.isBridge && (b.crushOnContact || b.isFence || b.h <= radius * 0.85)) { b.damage(Infinity, hit, world); return; }
-    b.damage(35 * dt, hit, world);
+    b.damage(35 * dt * might, hit, world);
     if (!b.destroyed) obbPush(pos, radius, b, t);
     return;
   }
@@ -53,7 +54,7 @@ export function resolveStructureContact(pos, radius, b, dt, world, hit) {
     // inside the footprint beside a hole: the hole's own wall stops it (not a jump to the outer wall)
     if (d2 <= 1e-6 && best && bd < radius * radius) {
       hit.set(pos.x, Math.min(b.h * 0.6, radius), pos.z);
-      b.damage(35 * dt, hit, world);
+      b.damage(35 * dt * might, hit, world);
       if (b.destroyed) return;
       pos.x = Math.max(best.x - hs, Math.min(best.x + hs, pos.x));
       pos.z = Math.max(best.z - hs, Math.min(best.z + hs, pos.z));
@@ -67,7 +68,7 @@ export function resolveStructureContact(pos, radius, b, dt, world, hit) {
     return;
   }
   // Damage first: a building that falls this frame must not push us back.
-  b.damage(35 * dt, hit, world);
+  b.damage(35 * dt * might, hit, world);
   if (b.destroyed) return;
   if (d2 > 1e-6) {
     const d = Math.sqrt(d2);

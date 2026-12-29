@@ -17,6 +17,7 @@ import { observeTarget, moveMilitary, damageMilitary, flightFloor } from './mili
 import { disposeInstance } from './assetCache.js';
 import { BLUR_MAT, DRONE_DISCS, FIRST } from './armyRig.js';
 import { Tank, Helicopter, Artillery, fitModel, kickUpDust, gunBlast, setupMilitary, faceMilitary, animateMilitary, muzzleShot, fireBlocked, hurtSmoke } from './enemies.js';
+import { MINI } from './miniKaiju.js';
 
 const _vA = new THREE.Vector3(), _vB = new THREE.Vector3();
 const shared = (geom) => { geom.userData.shared = true; return geom; };
@@ -43,7 +44,7 @@ export class Juggernaut extends Tank {
     if (this.dead || !(dt > 0)) return;
     observeTarget(this, kaijuPos, dt);
     const p = this.root.position, dx = kaijuPos.x - p.x, dz = kaijuPos.z - p.z, dist = Math.hypot(dx, dz) || 1;
-    if (dist < 6.5) { this._crushed = true; this.die(world); return; }
+    if (dist < 6.5 * MINI.k) { this._crushed = true; this.die(world); return; }
     const nx = dx / dist, nz = dz / dist;
     const skill = world.militarySkill ? world.militarySkill() : 0;
     this.cooldown -= dt;
@@ -124,7 +125,7 @@ export class Drone {
     if (this.dead || !(dt > 0)) return;
     observeTarget(this, kaijuPos, dt);
     const p = this.root.position, dx = kaijuPos.x - p.x, dz = kaijuPos.z - p.z, dist = Math.hypot(dx, dz) || 1;
-    const nx = dx / dist, nz = dz / dist, chest = kaijuPos.y + 9;
+    const nx = dx / dist, nz = dz / dist, chest = kaijuPos.y + 9 * MINI.k;
     if (this.state === 'swarm') {
       this._armT -= dt;
       const radial = dist > 58 ? 1 : dist < 40 ? -1 : 0;
@@ -139,7 +140,7 @@ export class Drone {
       p.x += this._vx * dt; p.z += this._vz * dt; this._moveSpeed = v;
       const over = dist > 24 ? flightFloor(this, dt, world, .4, 1) : 0; // (over the roofs on its way, not through them)
       p.y += (Math.max(chest, over) - p.y) * (1 - Math.exp(-dt * (dist < 30 || over > chest ? 5 : 1.6)));
-      if (dist < DRONE_STRIKE_RADIUS && Math.abs(p.y - chest) < 9) { this._strike(world); return; }
+      if (dist < Math.max(2, DRONE_STRIKE_RADIUS * MINI.k) && Math.abs(p.y - chest) < Math.max(2, 9 * MINI.k)) { this._strike(world); return; }
       if (this._diveT <= 0) { this.state = 'swarm'; this._armT = 2.5 + (this._unitId % 5) * 0.5; }
     }
     this.tactic = this.state;
@@ -262,7 +263,7 @@ export class ShockTruck extends Artillery {
     if (this.dead || !(dt > 0)) return;
     observeTarget(this, kaijuPos, dt);
     const p = this.root.position, dx = kaijuPos.x - p.x, dz = kaijuPos.z - p.z, dist = Math.hypot(dx, dz) || 1;
-    if (dist < 5) { this.die(world); return; }
+    if (dist < 5 * MINI.k) { this.die(world); return; }
     const nx = dx / dist, nz = dz / dist;
     this.cooldown -= dt;
     this._blocked = Math.max(0, (this._blocked || 0) - dt);
@@ -283,7 +284,7 @@ export class ShockTruck extends Artillery {
       if (this._windup <= 0) {
         this._windup = 0;
         if (dist < SHOCK_RANGE + 8 && !fireBlocked(this, world, kaijuPos)) {
-          this._muzzle.getWorldPosition(_vA); _vB.set(kaijuPos.x, kaijuPos.y + 9, kaijuPos.z);
+          this._muzzle.getWorldPosition(_vA); _vB.set(kaijuPos.x, kaijuPos.y + 9 * MINI.k, kaijuPos.z);
           // (the arc: a run of flashes from the coil to the hide)
           for (let i = 1; i <= 7; i++) world.spawnHitPulse?.(new THREE.Vector3().lerpVectors(_vA, _vB, i / 7).add(new THREE.Vector3((Math.random() - 0.5) * 3, (Math.random() - 0.5) * 3, (Math.random() - 0.5) * 3)), 0x9fe8ff);
           world.onShockStrike?.(this, SHOCK_SLOW_TIME);

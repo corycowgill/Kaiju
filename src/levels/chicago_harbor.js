@@ -209,11 +209,11 @@ export function buildHarbor(H, ctx) {
     let acc = 0;
     animators.push({
       update(dt) {
-        const kp = world.kaijuPos;
+        const kp = world.kaijuPos, own = (world.tread ?? 1) < 1 ? 0.7 : 0; // (a small kaiju must reach the hull)
         acc += dt;
         let dirty = null;
         for (const b of all) {
-          if (b.alive && kp && acc > 0.1 && Math.abs(kp.x - b.sp.x) < 8 && Math.abs(kp.z - b.sp.z) < 8) {
+          if (b.alive && kp && acc > 0.1 && Math.abs(kp.x - b.sp.x) < 8 * (world.tread ?? 1) + own && Math.abs(kp.z - b.sp.z) < 8 * (world.tread ?? 1) + own) {
             b.alive = false; b.sinkT = 0;
             fx.burst(b.sp.x, b.sp.z, lite ? 12 : 28);
             world.onCarDestroyed?.();

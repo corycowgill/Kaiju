@@ -73,3 +73,23 @@ test('camera distance: the row, its choices and its help line are translated in 
     for (const text of [s.name, s.desc, ...s.values.map(([, label]) => label)]) assert.notEqual(l.t(text), text, `${code}: ${text}`);
   }
 });
+
+test('mini kaiju: off by default, its row translated, and its powers in a world a sixth of the size', async () => {
+  const row = settingDef('miniKaiju');
+  assert.equal(row.tab, 'GAMEPLAY'); assert.equal(row.def, false);
+  const l = createLocalization({ storage: storage() });
+  for (const { code } of LANGUAGES) if (code !== 'en') {
+    l.setLanguage(code);
+    for (const text of [row.tab, row.name, row.desc]) assert.notEqual(l.t(text), text, `${code}: ${text}`);
+  }
+  const { MINI, MINI_SIZE, miniWorld, miniOf } = await import('../src/miniKaiju.js');
+  const THREE = await import('three');
+  assert.equal(MINI.k, 1); assert.equal(MINI_SIZE, 1 / 6);
+  const asked = [], world = { scene: new THREE.Scene(), effects: [], isWater: (x, z) => { asked.push([x, z]); return true; }, spawnThing(p) { this.effects.push(p); this._fxSpawned = 7; return this.mini; } };
+  const W = miniWorld(world), o = new THREE.Object3D();
+  W.scene.add(o); o.position.set(6, 12, 18); o.updateWorldMatrix(true, false);
+  assert.deepEqual(new THREE.Vector3().setFromMatrixPosition(o.matrixWorld).toArray().map((v) => Math.round(v * 1e6) / 1e6), [1, 2, 3]);
+  assert.equal(miniOf(o), 1 / 6); assert.equal(miniOf(world.scene), 1);
+  W.isWater(60, 120); assert.deepEqual(asked[0].map(Math.round), [10, 20]);
+  assert.equal(W.spawnThing('x'), 1 / 6); assert.deepEqual(world.effects, ['x']); assert.equal(world._fxSpawned, 7);
+});

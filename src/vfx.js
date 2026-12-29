@@ -290,6 +290,11 @@ export function setParticleRecorder(fn) { _pRec = fn || null; }
 export function resetParticles() { _pCount = 0; if (_pIM) _pIM.count = 0; }
 export function emitParticles(world, pos, n, o) {
   if (!world || !world.scene || n <= 0) return;
+  if (world.mini > 0) { // (a small kaiju's: miniKaiju.js)
+    const K = world.mini, by = (r, d) => (r || d).map((v) => v * K);
+    emitParticles(world.real, { x: pos.x * K, y: pos.y * K, z: pos.z * K }, n, { ...o, speed: by(o.speed, [2, 6]), up: by(o.up, [2, 8]), gravity: (o.gravity ?? 18) * K, size: (o.size || 0.15) * 0.4 });
+    return;
+  }
   if (_pRec) _pRec(pos, n, o);
   _ensurePool(world.scene);
   _pTmpCol.set(o.color !== undefined ? o.color : 0xffcc66).multiplyScalar(o.hdr || 2.0);
@@ -526,6 +531,7 @@ const _scorchMaterial = (map) => new THREE.MeshStandardMaterial({
 const _G_SCORCH = new THREE.PlaneGeometry(1, 1);
 _G_SCORCH.rotateX(-Math.PI / 2);
 function _placeScorch(world, pos, radius) {
+  if (world.mini > 0) { _placeScorch(world.real, new THREE.Vector3(pos.x, pos.y, pos.z).multiplyScalar(world.mini), radius * world.mini); return; }
   const tex = _flipTex.scorch_decal;
   if (!tex || pos.y > 4 || world.isWater?.(pos.x, pos.z)) return; // (nothing scorches open water)
   let d = _scorchPool[_scorchCursor];
@@ -844,6 +850,7 @@ export function resetPooledLights() {
   for (const l of _vfxLightPool) { l.intensity = 0; l.color.setHex(0xffaa33); l._seq = (l._seq || 0) + 1; }
 }
 function _acquireLight(scene) {
+  if (scene.userData.mini) return new THREE.PointLight(0xffaa33, 0, 60); // (a small kaiju's powers, miniKaiju.js: their lamps are made in a larger measure, and light nothing)
   if (_vfxLightPool.length < _MAX_LIGHTS) {
     const l = new THREE.PointLight(0xffaa33, 0, 60);
     scene.add(l);

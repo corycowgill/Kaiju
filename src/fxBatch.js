@@ -14,6 +14,7 @@
 // alpha (additive = the same colour with an alpha of 0).
 import * as THREE from 'three';
 import { QUALITY_PROFILE, Q_HIGH, isMobile } from './quality.js';
+import { MINI, miniOf } from './miniKaiju.js';
 
 // What a card is: atlas matter (normal or additive blending), a hot ember, a flipbook sprite
 export const FX_MATTER = 0, FX_FIRE = 1, FX_HOT = 2, FX_FLIP = 3;
@@ -46,6 +47,8 @@ vec3 fxRamp(vec3 t, float I) {
 
 /** The player's kaiju, for the cards: the middle of its body and how wide it is (w 0: nobody there), and the lens.
  *  look.js writes them every frame. */
+/** How near the lens a card fades out, x what it was set to (game.js: a small kaiju's camera stands closer to everything). */
+export const fxNear = { value: 1 };
 export const fxStar = new THREE.Vector4(0, 0, 0, 0), fxEye = new THREE.Vector3();
 
 /** The lamps the effects light (vfx.js: its pooled point lights): smoke and dust take their light too, on the side that faces
@@ -70,7 +73,7 @@ function feedLamps() {
 // (texture weight: a hot card's is 0 for an ember, a bright speck in a faint halo, and 1 for a soft ball of light;
 //  2 more on matter says its sheet is fire, which no daylight shades. A spark's frame, rotation and sheet are its velocity instead)
 const VS = `
-attribute mat4 inst; uniform vec4 uStar; uniform vec4 uLampAt[${FX_LAMPS}]; uniform vec3 uLampCol[${FX_LAMPS}];
+attribute mat4 inst; uniform float uNear; uniform vec4 uStar; uniform vec4 uLampAt[${FX_LAMPS}]; uniform vec3 uLampCol[${FX_LAMPS}];
 varying vec2 vUv; varying vec4 vState; varying vec4 vTint; varying vec3 vMore; varying vec3 vLamp; varying vec4 vSide; // (vSide: where that light comes from, how long a spark is, how near a big card)
 #include <fog_pars_vertex>
 // How much a card at c (view space) hangs between the lens and the kaiju's body: its own dust used to cover it from
@@ -102,7 +105,7 @@ void main() {
   float sc=min(inst[1].x,min(${FLIP_MAX_SIZE.toFixed(1)},dist*${FLIP_MAX_ANG.toFixed(2)}));
   vec4 mid=mvPosition;
   mvPosition.xy+=mat2(c,s,-s,c)*(position.xy*sc);
-  near=smoothstep(${FLIP_FADE_NEAR.toFixed(1)},${FLIP_FADE_FAR.toFixed(1)},dist);
+  near=smoothstep(${FLIP_FADE_NEAR.toFixed(1)}*uNear,${FLIP_FADE_FAR.toFixed(1)}*uNear,dist);
   if(vTint.a<=0.0) near*=1.0-0.4*veil(mid.xyz,sc);
   vFoot=vTint.a>0.0?clamp(sc*.13,.25,1.5):clamp(sc*.17,.4,3.5);
   vSide.w=smoothstep(.10,.30,sc/dist);
@@ -119,7 +122,7 @@ void main() {
    mvPosition.xy+=v*(position.y*(len+sz)-len*.5)+vec2(v.y,-v.x)*(position.x*sz*(1.0-.3*vSide.z)); // (x to the RIGHT of v: to its left the card is seen from behind, and is not drawn)
   } else mvPosition.xy+=mat2(c,s,-s,c)*(position.xy*inst[1].xy)*lim;
   vSide.w=inst[3].y<.5?smoothstep(.10,.30,size*lim/max(1.0,-mvPosition.z)):0.0;
-  near=smoothstep(2.0,mix(9.0,20.0,ember),-mvPosition.z);
+  near=smoothstep(2.0*uNear,mix(9.0,20.0,ember)*uNear,-mvPosition.z);
   if(inst[3].y<1.5) near*=1.0-(inst[3].y>.5?.35:.62)*veil(mid.xyz,size);
   // (flames too: their sheet is cut flat along its foot)
   vFoot=inst[3].y<1.5?clamp(size*.17,.3,3.5):.2;
@@ -265,7 +268,7 @@ function fxMaterial() {
     transparent: true, depthWrite: false, fog: true, premultipliedAlpha: true,
   });
   _mat.uniforms.sheets.value = _array;
-  _mat.uniforms.uStar = { value: fxStar }; _mat.uniforms.uLampAt = { value: fxLampAt }; _mat.uniforms.uLampCol = { value: fxLampCol };
+  _mat.uniforms.uNear = fxNear; _mat.uniforms.uStar = { value: fxStar }; _mat.uniforms.uLampAt = { value: fxLampAt }; _mat.uniforms.uLampCol = { value: fxLampCol };
   _mat.userData.shared = true;
   return _mat;
 }
@@ -405,6 +408,7 @@ export function layOut(code, m, x, y, z, i = 0) {
 function gather(mesh) {
   const f = mesh.fx;
   if (!f) return;
+  const own = MINI.k < 1 ? miniOf(mesh) : 1; // (the cap on what a card may cover goes by its size in the scene)
   const m = mesh.matrixWorld.elements, scale = Math.sqrt(m[0] * m[0] + m[1] * m[1] + m[2] * m[2]);
   const need = _n + (f.n || 1) * STRIDE;
   if (need > _buf.length) { const b = new Float32Array(Math.max(_buf.length * 2, need)); b.set(_buf); _buf = b; }
@@ -430,7 +434,7 @@ function gather(mesh) {
       B[o + 3] = m0 * vx + m4 * vy + m8 * vz; B[o + 6] = m1 * vx + m5 * vy + m9 * vz; B[o + 14] = m2 * vx + m6 * vy + m10 * vz;
       B[o + 4] = B[o + 5] = w * scale; B[o + 7] = op;
       B[o + 8] = t[j]; B[o + 9] = t[j + 1]; B[o + 10] = t[j + 2]; B[o + 11] = i * 2.31;
-      B[o + 12] = w; B[o + 13] = kind; B[o + 15] = 0;
+      B[o + 12] = w * own; B[o + 13] = kind; B[o + 15] = 0;
       o += STRIDE;
     }
     _n = o;
@@ -448,7 +452,7 @@ function gather(mesh) {
     B[o + 3] = d[k + 7];
     B[o + 4] = w * scale; B[o + 5] = h * scale; B[o + 6] = r; B[o + 7] = op;
     B[o + 8] = t[j]; B[o + 9] = t[j + 1]; B[o + 10] = t[j + 2]; B[o + 11] = i * 2.31;
-    B[o + 12] = size; B[o + 13] = kind; B[o + 14] = sheet; B[o + 15] = weight;
+    B[o + 12] = size * own; B[o + 13] = kind; B[o + 14] = sheet; B[o + 15] = weight;
     o += STRIDE;
   }
   _n = o;

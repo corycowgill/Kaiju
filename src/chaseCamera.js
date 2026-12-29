@@ -20,9 +20,9 @@ export function createChaseCamera() {
   const boxes = [];
   let count = 0;
   const S = { raise: 0, rate: 0, side: 1, dist: 0, raiseTo: 0, sideTo: 1, calm: 0, turn: 0, on: false };
-  let gx = 0, gz = 0, gr = 0, gb = 0;
+  let gx = 0, gz = 0, gr = 0, gb = 0, K = 1; // (K: the body's size, 1 or a small kaiju's: every distance kept goes by it)
   function take(b) {
-    if (b.destroyed || !(b.h > 3) || b.isBridge || b.isFence) return; // (a bridge's box is mostly air)
+    if (b.destroyed || !(b.h > 3 * K) || b.isBridge || b.isFence) return; // (a bridge's box is mostly air)
     const o = b.obb, hw = o ? o.hw : b.w / 2, hd = o ? o.hd : b.d / 2, c = o ? o.c : 1, s = o ? o.s : 0;
     const rx = gx - b.x, rz = gz - b.z, ax = rx * c - rz * s, az = rx * s + rz * c, lx = Math.abs(ax) - hw, lz = Math.abs(az) - hd, off = Math.max(lx, lz);
     if (off > gr) return;
@@ -78,10 +78,10 @@ export function createChaseCamera() {
   /** What is wrong with a boom: how high it is, how short the walls cut it, how close to the body that is. */
   function cost(p, phi, side, vx, vz, o) {
     const len = boom(phi, side);
-    let c = clear(p.x, p.y, p.z, D.x, D.y, D.z, len, SOFT);
-    if (vx || vz) for (let i = 0; i < AHEAD.length; i++) c = Math.min(c, clear(p.x + vx * AHEAD[i], p.y, p.z + vz * AHEAD[i], D.x, D.y, D.z, len, SOFT) + 2 + 5 * i);
+    let c = clear(p.x, p.y, p.z, D.x, D.y, D.z, len, SOFT * K);
+    if (vx || vz) for (let i = 0; i < AHEAD.length; i++) c = Math.min(c, clear(p.x + vx * AHEAD[i], p.y, p.z + vz * AHEAD[i], D.x, D.y, D.z, len, SOFT * K) + (2 + 5 * i) * K);
     // out of the body: past its girth, or over its head
-    const flat = Math.hypot(D.x, D.z), out = Math.min(flat > 1e-3 ? o.girth / flat : 1e9, D.y > 1e-3 ? o.crown / D.y : 1e9) + 4;
+    const flat = Math.hypot(D.x, D.z), out = Math.min(flat > 1e-3 ? o.girth / flat : 1e9, D.y > 1e-3 ? o.crown / D.y : 1e9) + 4 * K;
     const short = Math.max(0, 1 - c / (len * 0.82)), inBody = Math.max(0, 1 - c / Math.min(out, len * 0.8));
     return 0.55 * phi / MAX_RAISE + (side < 0 ? SIDE_COST : 0) + 2.4 * short * short + 3 * inBody;
   }
@@ -93,9 +93,10 @@ export function createChaseCamera() {
     reset() { S.on = false; },
     /**
      * Plan the boom. p: the pivot over the kaiju; o: { sin, cos (of the yaw), back, up, side (the rig's offset, u), vx, vz (its
-     * velocity), girth (of the body), crown (its top over the pivot), body (how near to a wall it can stand) }; dt real seconds. out: { x, y, z } where the camera should be.
+     * velocity), girth (of the body), crown (its top over the pivot), body (how near to a wall it can stand), k (its size, 1 unless it is a small one) }; dt real seconds. out: { x, y, z } where the camera should be.
      */
     solve(grid, p, o, dt, out) {
+      K = o.k || 1;
       B.sin = o.sin; B.cos = o.cos; B.back = o.back; B.up = o.up; B.side = o.side; B.len = Math.hypot(o.back, o.up, o.side);
       gather(grid, p.x, p.z, B.len + 14, o.body);
       const fresh = !S.on;
@@ -121,7 +122,7 @@ export function createChaseCamera() {
         S.rate = (S.rate - w * t) * e; S.raise = clamp(S.raiseTo + (x + t) * e, 0, MAX_RAISE);
       }
       S.side += (S.sideTo - S.side) * (fresh ? 1 : 1 - Math.exp(-dt / 0.28));
-      const len = boom(S.raise, S.side), free = clear(p.x, p.y, p.z, D.x, D.y, D.z, len, SOFT);
+      const len = boom(S.raise, S.side), free = clear(p.x, p.y, p.z, D.x, D.y, D.z, len, SOFT * K);
       S.dist += (free - S.dist) * (fresh ? 1 : 1 - Math.exp(-dt / (free < S.dist ? 0.05 : 0.45)));
       const d = Math.min(S.dist, free);
       out.x = p.x + D.x * d; out.y = p.y + D.y * d; out.z = p.z + D.z * d;
@@ -131,12 +132,13 @@ export function createChaseCamera() {
      *  roofs already? (Asked before the rig leans out: solve() would cut, raise or swing a boom that has none.) */
     room(grid, p, o) {
       if (S.on && (S.raiseTo > 0 || S.raise > 0.02)) return false;
+      K = o.k || 1;
       B.sin = o.sin; B.cos = o.cos; B.back = o.back; B.up = o.up; B.side = o.side; B.len = Math.hypot(o.back, o.up, o.side);
       gather(grid, p.x, p.z, B.len + 14, o.body);
       if (!count) return true;
       const len = boom(0, S.on ? S.sideTo : 1), vx = o.vx || 0, vz = o.vz || 0;
-      if (clear(p.x, p.y, p.z, D.x, D.y, D.z, len, SOFT) < len - 0.01) return false;
-      if (vx || vz) for (let i = 0; i < AHEAD.length; i++) if (clear(p.x + vx * AHEAD[i], p.y, p.z + vz * AHEAD[i], D.x, D.y, D.z, len, SOFT) + 2 + 5 * i < len * 0.82) return false;
+      if (clear(p.x, p.y, p.z, D.x, D.y, D.z, len, SOFT * K) < len - 0.01) return false;
+      if (vx || vz) for (let i = 0; i < AHEAD.length; i++) if (clear(p.x + vx * AHEAD[i], p.y, p.z + vz * AHEAD[i], D.x, D.y, D.z, len, SOFT * K) + (2 + 5 * i) * K < len * 0.82) return false;
       return true;
     },
     /**
@@ -149,7 +151,7 @@ export function createChaseCamera() {
       if (!count) return false;
       const dx = c.x - p.x, dy = c.y - p.y, dz = c.z - p.z, l = Math.hypot(dx, dy, dz);
       if (l < 1e-3) return false;
-      const d = clear(p.x, p.y, p.z, dx / l, dy / l, dz / l, l, HARD);
+      const d = clear(p.x, p.y, p.z, dx / l, dy / l, dz / l, l, HARD * K);
       if (d >= l - 1e-4 && l >= keep) return false;
       const k = Math.min(1, d / l), hx = dx * k, hz = dz * k;
       c.x = p.x + hx; c.z = p.z + hz;

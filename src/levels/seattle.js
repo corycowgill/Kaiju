@@ -1197,7 +1197,7 @@ export function buildSeattle(scene, world, opts, K) {
         acc += dt;
         // spans the kaiju wades into come down (checked ten times a second)
         if (kp && acc > 0.1) {
-          for (const s of spans) if (s.t < 0 && Math.hypot(kp.x - s.x, kp.z - s.z) < 2.6 + s.l / 2) {
+          for (const s of spans) if (s.t < 0 && Math.hypot(kp.x - s.x, kp.z - s.z) < 2.6 * (world.tread ?? 1) + s.l / 2) {
             s.t = 0;
             if (waterSplash && isWater(s.x, s.z)) waterSplash.burst(s.x, s.z, lite ? 6 : 14);
             world.onCarDestroyed?.();

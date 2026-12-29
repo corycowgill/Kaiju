@@ -371,5 +371,8 @@ A split-second freeze as a heavy blow lands. Turn it off for unbroken motion.|Un
 Menus and on-screen text. Audio remains in English.|Menús y texto en pantalla. El audio permanece en inglés.|Menus et textes à l’écran. L’audio reste en anglais.|メニューと画面上の文字。音声は英語のままです。|菜单和屏幕文字。语音仍为英语。
 DESTRUCTION TEST RANGE|CAMPO DE PRUEBAS DE DESTRUCCIÓN|TERRAIN D’ESSAI DE DESTRUCTION|破壊テスト|破坏测试场
 Twenty towers far apart and no army: a place to try the destruction. Opening it reloads the game; open it again here to leave.|Veinte torres separadas y ningún ejército: un lugar para probar la destrucción. Al abrirlo se recarga el juego; ábrelo aquí otra vez para salir.|Vingt tours espacées et aucune armée : un endroit pour essayer la destruction. L’ouvrir recharge le jeu ; ouvrez-le ici à nouveau pour en sortir.|軍隊のいない場所に20のビル。破壊を試せます。開くとゲームを再読み込みします。もう一度ここで開くと戻ります。|二十座高楼，没有军队：用来测试破坏。打开会重新加载游戏；在此再次打开即可离开。
+GAMEPLAY|JUEGO|JEU|ゲームプレイ|玩法
+MINI KAIJU|KAIJU MINI|MINI-KAIJU|ミニ怪獣|迷你怪兽
+Havoc as a kaiju one sixth the size that does one sixth of the damage. Its health stays the same. Challenges, matches and online play are not affected.|Havoc con un kaiju de un sexto de su tamaño que hace un sexto del daño. Su salud no cambia. No afecta a los desafíos, los combates ni el juego en línea.|Havoc avec un kaiju six fois plus petit qui inflige un sixième des dégâts. Sa santé ne change pas. Les défis, les combats et le jeu en ligne ne sont pas concernés.|大きさも攻撃力も6分の1の怪獣でHavocを遊びます。体力は変わりません。チャレンジ、対戦、オンラインには影響しません。|以六分之一的体型和六分之一的伤害进行 Havoc。生命值不变。不影响挑战、对战和在线游戏。
 `;
 export default rows;

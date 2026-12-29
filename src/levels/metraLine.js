@@ -94,7 +94,7 @@ function trains(c, lines, stops) {
     dt = Math.min(dt, 0.1); let moved = false;
     for (const t of fleet) { const h = t.head, d = t.dir; run(t, dt); if (h !== t.head || d !== t.dir) { set(t); moved = true; } for (const o of t.cars) if (o.state === 1 && o.over < 1) { o.over = Math.min(1, o.over + dt * 1.7); moved = true; } }
     const kp = world?.kaijuPos; tread -= dt;
-    if (kp && (kp.y || 0) < 2 && tread <= 0) { tread = 0.12; near(kp.x, kp.z, 1.5); moved = true; }
+    if (kp && (kp.y || 0) < 2 && tread <= 0) { tread = 0.12; near(kp.x, kp.z, (world.tread ?? 1) < 1 ? 1 : 1.5); moved = true; }
     if (moved) pose();
   } });
   /** Is one in the way of a street that crosses at z, or about to be? */

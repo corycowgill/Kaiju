@@ -8,6 +8,7 @@
 import audio from './audio.js';
 import vfx from './vfx.js';
 import { isMobile, LEGACY_VFX } from './quality.js';
+import { MINI } from './miniKaiju.js';
 
 let _world = null;
 
@@ -82,7 +83,7 @@ export function updateWading(world, pos, vx, vz, dt, airborne) {
   const k = 1 - Math.exp(-dt / 0.4);
   WADE.depth += (raw - WADE.depth) * k;
   WADE.inWater = raw > 0;
-  WADE.sink = SINK_DEEP * WADE.depth;
+  WADE.sink = SINK_DEEP * WADE.depth * MINI.k;
   const w = world.water;
   if (w && WADE.inWater) {
     const sp = Math.hypot(vx, vz);
@@ -114,8 +115,9 @@ export function updateWading(world, pos, vx, vz, dt, airborne) {
 export function footfall(world, pos, sprint) {
   if (!WADE.inWater) return false;
   const d = WADE.depth, w = world.water;
-  w?.ripple?.(pos.x, pos.z, (sprint ? 0.7 : 0.4) * (0.5 + 0.5 * d));
-  w?.splash?.(pos.x, pos.z, (sprint ? 0.7 : 0.5) * (0.6 + 0.6 * d), 'foot');
+  const m = MINI.k < 1 ? 0.3 : 1; // (a small kaiju's foot)
+  w?.ripple?.(pos.x, pos.z, (sprint ? 0.7 : 0.4) * (0.5 + 0.5 * d) * m);
+  w?.splash?.(pos.x, pos.z, (sprint ? 0.7 : 0.5) * (0.6 + 0.6 * d) * m, 'foot');
   if (typeof audio.waterStep === 'function') { audio.waterStep(d, !!sprint); return true; }
   return false; // no wading sound: keep the dry step so it isn't silent
 }

@@ -32,6 +32,7 @@
 import * as THREE from 'three';
 import { MONSTERS } from './monsters.js';
 import { fxStar, fxEye } from './fxBatch.js';
+import { MINI } from './miniKaiju.js';
 
 const N = 28;
 // Shadow height field range: the map's R channel is height / HS_RANGE
@@ -830,7 +831,7 @@ export function updateLook(dt, time, camera, p0, p1) {
   lookData[IDX.CTR * 4 + 3] = time;
   // (the effect cards keep clear of the player's kaiju: fxBatch.js)
   if (camera) fxEye.copy(camera.position);
-  if (p0 && p0.parent && p0.visible) fxStar.set(p0.position.x, p0.position.y + 17, p0.position.z, 11); else fxStar.w = 0;
+  if (p0 && p0.parent && p0.visible) fxStar.set(p0.position.x, p0.position.y + 17 * MINI.k, p0.position.z, 11 * MINI.k); else fxStar.w = 0;
   if (!LAYER[L.level]) return;
   L.clock += dt;
   _applyTime(L.todFixed != null ? L.todFixed : _todFromClock());
@@ -841,7 +842,7 @@ export function updateLook(dt, time, camera, p0, p1) {
 function _blob(i, root, slot) {
   if (!root || !root.parent || !root.visible) { setW(i, 0); lookData[i * 4 + 2] = 0; return; }
   const k = _kaiju[slot];
-  set4(i, root.position.x, root.position.z, k.radius, k.height + root.position.y);
+  const m = slot ? 1 : MINI.k; set4(i, root.position.x, root.position.z, k.radius * m, k.height * m + root.position.y);
 }
 
 // ---------------------------------------------------------------- kaiju
