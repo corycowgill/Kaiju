@@ -1,6 +1,6 @@
 // Records which assets the game asks for before its menu can be used, for the first visit (src/firstTasteAhead.js fetches them
 // while the street is played). Run it when the menu's or the first city's files change:
-//   node tools/make_first_files.mjs        needs playwright and Chrome; writes src/firstTasteFiles.js
+//   node tools/make_first_files.mjs        needs playwright and Chrome; writes src/firstStreetFiles.js
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -23,5 +23,5 @@ for (const [name, opt] of [['computer', { viewport: { width: 1280, height: 720 }
 }
 await browser.close(); srv.close();
 const size = (l) => (l.reduce((n, f) => n + fs.statSync(path.join(REPO, f.replace(/\?.*/, ''))).size, 0) / 1e6).toFixed(1);
-fs.writeFileSync(path.join(REPO, 'src/firstTasteFiles.js'), `// Made by tools/make_first_files.mjs: do not edit. What the game fetches on its way to the menu, in order.\nexport const FILES = {\n${Object.entries(FILES).map(([k, l]) => `  ${k}: ${JSON.stringify(l).replaceAll('","', '",\n    "')},`).join('\n')}\n};\n`);
+fs.writeFileSync(path.join(REPO, 'src/firstStreetFiles.js'), `// Made by tools/make_first_files.mjs: do not edit. What the game fetches on its way to the menu, in order.\nexport const FILES = {\n${Object.entries(FILES).map(([k, l]) => `  ${k}: ${JSON.stringify(l).replaceAll('","', '",\n    "')},`).join('\n')}\n};\n`);
 for (const [k, l] of Object.entries(FILES)) console.log(k, l.length, 'files', size(l), 'MB');

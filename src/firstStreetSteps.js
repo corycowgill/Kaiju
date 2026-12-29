@@ -1,5 +1,5 @@
-// What the first visit's street teaches, in order, and when a lesson is learned: no DOM, no three.js (firstTaste.js plays it,
-// tools/first_taste_test.mjs tests it). A lesson ends by doing the thing, never by a clock, and never blocks what was learned before.
+// What the first visit's street teaches, in order, and when a lesson is learned: no DOM, no three.js (firstStreet.js plays it,
+// tools/first_street_test.mjs tests it). A lesson ends by doing the thing, never by a clock, and never blocks what was learned before.
 import rows, { SAME } from './locales/first.js';
 
 export const FLAG = 'kaiju_first_taste_v1';

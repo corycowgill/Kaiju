@@ -12,7 +12,7 @@ import { isMobile, Q_LOW, Q_HIGH } from './quality.js';
 import { CAR_UPM, PERSON_H } from './scale.js';
 import { dressBuildings } from './roofKit.js';
 import { kitTints } from './levels/kitTints.js';
-import { buildChicago, loadChicagoLayout, chicagoBuildingGLBs, chicagoPropGLBs, chicagoVehicleGLBs, chicagoLod1GLBs } from './levels/chicago.js';
+import { buildChicago, loadChicagoLayout, loadFirstLayout, firstBuildingGLBs, chicagoBuildingGLBs, chicagoPropGLBs, chicagoVehicleGLBs, chicagoLod1GLBs } from './levels/chicago.js';
 import { buildRange, rangeBuildingGLBs } from './levels/range.js';
 import { LEVEL_KIT as _RANGE_KIT } from './levels/chicago.js';
 import { tipLeaves } from './levels/bridges.js';
@@ -366,6 +366,7 @@ function _loadProps(list) {
 /** The level's prop list as [{ name, url }]: the shared kit, Chicago's US street kit on the US levels
  *  (its acorn lamp is the Washington globe), and the level's own. */
 function _levelProps(level) {
+  if (level === 'first') return chicagoPropGLBs(); // (the first visit's street: what stands on it, no more)
   return [...PROP_GLBS_GENERIC.filter((n) => PROP_GLBS_READY.has(n)).map((name) => ({ name, url: PROP_GLB_BASE + name + '.glb' })),
     ...(level === 'tokyo' ? [] : chicagoPropGLBs()), ...(MAP_LEVELS[level] ? MAP_LEVELS[level].props() : [])];
 }
@@ -6460,7 +6461,7 @@ function _cachedGLB(url, fresh = false) {
 
 /** Building GLB urls a level loads. */
 function _levelBuildingGLBs(level) {
-  return level === 'range' ? rangeBuildingGLBs() : level === 'chicago' ? chicagoBuildingGLBs() : (MAP_LEVELS[level] || MAP_LEVELS.tokyo).buildings();
+  return level === 'range' ? rangeBuildingGLBs() : level === 'first' ? firstBuildingGLBs() : level === 'chicago' ? chicagoBuildingGLBs() : (MAP_LEVELS[level] || MAP_LEVELS.tokyo).buildings();
 }
 
 /** Load the level's unique building GLB templates (already-loaded ones are skipped). */
@@ -7539,7 +7540,7 @@ export function flushPendingGLBBuildings(scene) {
 
 /** Fetch the level's map data before buildCity (Tokyo is procedural: none). */
 export function loadLevelData(level) {
-  return level === 'chicago' ? loadChicagoLayout() : MAP_LEVELS[level] ? MAP_LEVELS[level].load() : Promise.resolve();
+  return level === 'first' ? loadFirstLayout() : level === 'chicago' ? loadChicagoLayout() : MAP_LEVELS[level] ? MAP_LEVELS[level].load() : Promise.resolve();
 }
 
 /** Build the selected level's city. opts.level: 'tokyo' (default) | 'chicago'.
@@ -7736,8 +7737,11 @@ export function forEachCarMaterial(fn) {
   for (const m of _painted.values()) fn(m);
 }
 
+// (the first visit's street: Chicago's traffic, less what is made with its people in it)
+const FIRST_CARS = /cta_bus|chicago_taxi|police_suv|box_truck|sf_(hatch_ev|sedan|suv)\./;
 /** The level's vehicle defs (shared v2 vehicles plus the level's own). */
 function _levelCars(level) {
+  if (level === 'first') return _levelCars('chicago').filter((d) => FIRST_CARS.test(d.url));
   // DC drives Chicago's US fleet (less the CTA bus) plus its own; tagging
   // both levels on the shared templates leaves Chicago's traffic as it was
   // (NYC the same)
@@ -8204,6 +8208,30 @@ export function spawnCars(scene, count, cityRadius = 380, blockSize = 36) {
     cars.push(c);
   }
   return cars;
+}
+
+/** Points of the streets round (x, z), from r0 to r1 away: [{ x, z, dx, dz, d, edge, t }] (dx, dz: which way the street runs). */
+export function streetPoints(x, z, r0, r1, step = 6) {
+  const out = [];
+  for (const [edge, e] of (_carNet?.edges || []).entries()) {
+    if (e.deck) continue;
+    const A = _carNet.nodes[e.a];
+    for (let t = Math.min(step / 2, e.len / 2); t < e.len; t += step) {
+      const px = A.x + e.dx * t, pz = A.z + e.dz * t, d = Math.hypot(px - x, pz - z);
+      if (d >= r0 && d <= r1) out.push({ x: px, z: pz, dx: e.dx, dz: e.dz, d, edge, t, wide: e.laneOff * 4 });
+    }
+  }
+  return out;
+}
+/** A vehicle of one kind (its file's name) standing in the street at a point streetPoints gave. */
+export function standCar(scene, kind, at, from = null) {
+  const tpl = _carTemplates.find((t) => _carFor(t) && t.url.includes(kind));
+  if (!tpl || !_carNet) return null;
+  const c = new Car(0, 0, 'z', 1, tpl), e = _carNet.edges[at.edge], back = from === e.b;
+  c._placeOnNet(_carNet, at.edge, back ? e.b : e.a, back ? e.len - at.t : at.t);
+  c.speed = c.cruise = 0;
+  scene.add(c.root);
+  return c;
 }
 
 // -------------------- Civilians --------------------

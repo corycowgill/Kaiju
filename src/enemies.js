@@ -176,9 +176,9 @@ async function _loadBipedSet(file, animFiles, label, onProgress, startIdx, total
  * Load all enemy GLB templates. Call once at startup before spawning enemies.
  * @param {Function} [onProgress] - (loaded, total, label) callback
  */
-export async function loadEnemyTemplates(onProgress) {
+export async function loadEnemyTemplates(onProgress, only = null /* these vehicles and nobody on foot: the first visit's street */) {
   // The vehicles, and the Havoc finale's boss (rigid: front faces +Z, bottom-centre origin)
-  const staticFiles = [...Object.keys(ARMY), 'dreadnought'].map((key) => ({ key, url: `./assets/military/${key}.glb` }));
+  const staticFiles = (only || [...Object.keys(ARMY), 'dreadnought']).map((key) => ({ key, url: `./assets/military/${key}.glb` }));
   const soldierAnimCount = Object.keys(SOLDIER_ANIMS).length;
   const mechAnimCount = Object.keys(MECH_ANIMS).length;
   const total = staticFiles.length + soldierAnimCount + mechAnimCount;
@@ -201,6 +201,7 @@ export async function loadEnemyTemplates(onProgress) {
     if (onProgress) onProgress(loaded, total, key);
   }
 
+  if (only) return;
   // Load soldier biped
   const soldierResult = await _loadBipedSet(SOLDIER_FILE, SOLDIER_ANIMS, 'soldier', onProgress, loaded, total);
   if (soldierResult.scene) {

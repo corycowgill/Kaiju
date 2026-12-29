@@ -44,6 +44,7 @@ const MILL_URL = './assets/levels/chicago_millennium.json';
 const GRANT_URL = './assets/levels/chicago_grantpark.json';
 const CAMPUS_URL = './assets/levels/chicago_museumcampus.json';
 const PIER_URL = './assets/levels/chicago_navypier.json';
+const FIRST_URL = './assets/levels/chicago_first.json'; // (the first visit's few blocks: tools/build_first_map.mjs)
 const AIC_URL = './assets/levels/chicago_artinstitute.json';
 const STATUES_URL = './assets/levels/chicago_statues.json';
 const CAMPUS_OWN = new Set(['field_museum', 'shedd_aquarium', 'adler_planetarium']); // (museumCampus.js builds them)
@@ -64,7 +65,17 @@ function _normalizeSite(S) {
     paths: (S.paths || []).map((q) => ({ points: q.points.map(_pt), width: +(q.width || 1) })).filter((q) => q.points.length >= 2),
   };
 }
-let _layout = null;
+let _layout = null, _firstLayout = null;
+/** The first visit's map: the blocks round the Willis Tower, cut out of the whole one. No park, lake or festival in it. */
+export async function loadFirstLayout() {
+  if (_firstLayout) return _firstLayout;
+  const r = await fetch(FIRST_URL, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`first street: HTTP ${r.status}`);
+  const J = await r.json(), L = _normalizeLayout(J, { freeway: 5, least: { side: 1.6, h: 1.1 } }), oneOff = new Set(_HEROES.map((h) => h.id));
+  L.buildings = settleLots(L, { made: (lm) => !oneOff.has(lm.id), keep: (o) => o.podiumOf });
+  L.first = true; L.play = J.play; L.signals = J.signals; L.fest = null; L.pier = null;
+  return (_firstLayout = L);
+}
 
 /** Fetch the layout once (revalidated, so an updated JSON is picked up). */
 export async function loadChicagoLayout() {
@@ -442,7 +453,11 @@ const PROC_FACE = { chicago_theatre: 'west' }; // faces State St
 const _landmarkGLB = (id) => CHICAGO_LANDMARK_GLBS.find((g) => g.ready && (g.ids ? g.ids.includes(id) : g.id === id));
 // desktopOnly on a generic entry: phones skip that template (the phone
 // draw budget caps how many kit types a bucket can use; never boxes)
-const _genericOK = (g) => g.ready && !(isMobile && g.desktopOnly);
+const _genericOK = (g) => g.ready && !(isMobile && g.desktopOnly) && (!_firstKit || FIRST_KIT.has(g.file));
+// (the first visit's street makes do with these: each one is a file to wait for)
+let _firstKit = false;
+const FIRST_KIT = new Set(['gen_low3_deco_shops.glb', 'gen_low3_glass_store.glb', 'gen_low3_tavern.glb', 'gen_low3_loop_office.glb', 'gen_low3_printers_loft.glb', 'gen_low_brick_loft.glb', 'gen_low_terracotta_office.glb', 'gen_short_brick_hotel.glb', 'gen_mid_deco_setback.glb', 'gen_mid_mies_box.glb', 'gen_tall_glass_office.glb']);
+const FIRST_PIECES = ['bascule_bridge', 'l_track_segment', 'l_track_curve', 'l_train', 'l_station', 'planter_bollard', 'newspaper_box_cluster', 'bike_share_rack'];
 function _pool(bucket) {
   bucket = _ownBucket(bucket);
   const own = CHICAGO_GENERIC_GLBS.filter((g) => _genericOK(g) && g.bucket === bucket).map((g) => CHI_BASE + g.file);
@@ -524,6 +539,12 @@ function _faceRot(rot, face, alongX = false) {
   return best;
 }
 
+/** Building GLB urls the first visit's street loads (its layout is in by then). */
+export function firstBuildingGLBs() {
+  const had = _firstKit; _firstKit = true;
+  const kit = [..._pool('tall'), ..._pool('medium'), ..._pool('short'), ..._pool('low')]; _firstKit = had;
+  return [..._firstLayout.landmarks.map((lm) => _landmarkGLB(lm.id)).filter(Boolean).map((g) => CHI_BASE + g.file), ...FIRST_PIECES.filter((id) => !(isMobile && CHICAGO_KIT_GLBS[id].desktopOnly)).map(_kit).filter(Boolean), ...kit];
+}
 /** Building GLB urls the Chicago level loads. */
 export function chicagoBuildingGLBs() {
   return [
@@ -594,10 +615,11 @@ function _normalizeLayout(L, opts = {}) {
   const out = {};
   // (only on Chicago's own layout: the other cities normalise theirs through here too)
   if (_HEROES.length && L.buildings && L.landmarks && /^Chicago/.test(L.meta?.name || '')) {
+    const HEROES = L.heroes ? _HEROES.filter((h) => L.heroes.includes(h.id)) : _HEROES; // (a piece of the map has those that stand in it)
     // Each hero stands in for its kit blocks, as one more landmark
-    const gone = new Set(_HEROES.flatMap((h) => h.replaces));
+    const gone = new Set(HEROES.flatMap((h) => h.replaces));
     L = { ...L, buildings: L.buildings.filter((o) => !gone.has(o.id) && !STANDINS.has(o.id) && !PIER_LOTS.has(o.id) && !PLAZA_BLOCKS.includes(o.id)).map((o) => (o.id === 'gap_175' ? { ...o, height: 1.8, levels: 2 } : o)), // (gap_175: the Marine Safety Station, two storeys; the survey gave no height)
-      landmarks: [...L.landmarks, ...(_HEROES.map((h) => ({ id: h.id, name: h.name, x: h.x, z: h.z, rot: 0, w: h.w, d: h.d, height: h.height, heightMetres: h.heightMetres, kind: 'building', fromMap: true })))] };
+      landmarks: [...L.landmarks, ...(HEROES.map((h) => ({ id: h.id, name: h.name, x: h.x, z: h.z, rot: 0, w: h.w, d: h.d, height: h.height, heightMetres: h.heightMetres, kind: 'building', fromMap: true })))] };
   }
   // Real-scale map (0.2 u/m): street furniture and sidewalks shrink to match
   out.scale = L.meta?.scale || L.unitsPerMeter || 0;
@@ -1645,7 +1667,8 @@ function makeChiLamp() {
 
 // --------------- the builder ---------------
 export function buildChicago(scene, world, opts, K) {
-  const L = _layout;
+  const L = opts.first ? _firstLayout : _layout, FIRST = !!opts.first;
+  _firstKit = FIRST;
   if (!L) throw new Error('buildChicago: layout not loaded (call loadLevelData first)');
   const M = mats();
   const buildings = [];
@@ -2214,7 +2237,7 @@ export function buildChicago(scene, world, opts, K) {
 
   // ---- BP Pedestrian Bridge over Columbus Dr (Columbus traffic runs under
   // its 5 m clearance) and the path ends it lands on ----
-  if (REAL && _kit('bp_bridge')) {
+  if (REAL && !FIRST && _kit('bp_bridge')) {
     const d = CHICAGO_KIT_GLBS.bp_bridge, Sc = L.scale || 0.2;
     const b = new K.Building(d.at[0], d.at[1], 4, 4, d.heightM * Sc, { skipWindows: true });
     b._skipBodyIM = true;
@@ -2717,7 +2740,7 @@ export function buildChicago(scene, world, opts, K) {
   if (GP) buildGrantPark({ ...parkCtx, J: GP, small: (trod) => layMedians(trod, parkCtx, lanes) });
   if (REAL && L.campus) buildMuseumCampus({ ...parkCtx, J: L.campus });
   if (REAL && L.aic) buildArtInstitute({ ...parkCtx, J: L.aic });
-  if (REAL) buildYachtClub(parkCtx);
+  if (REAL && !FIRST) buildYachtClub(parkCtx);
   if (REAL && L.pier) buildNavyPier({ ...parkCtx, J: L.pier });
   if (REAL && GP) { buildParkLandmarks({ ...parkCtx, statues: L.statues }); buildMetraLine(parkCtx, carNet); buildLoopLandmarks(parkCtx, { thompson: L.landmarks.find((lm) => lm.id === 'thompson_center') }); }
   parkCtx.whole?.build(scene); parkCtx.minor?.build(scene);
@@ -3296,16 +3319,16 @@ export function buildChicago(scene, world, opts, K) {
       // (the shore bears away west as it goes north: past the edge it is guessed from where it crosses it)
       const shore = (z) => { for (let x = B.minX; x < B.maxX; x += 3) if (lakes.some((w) => pointInPoly(x, z, w.polygon)) && lakes.some((w) => pointInPoly(x + 12, z, w.polygon))) return x; return B.maxX; };
       const shoreN = shore(B.minZ + 3), shoreS = shore(B.maxZ - 3);
-      const farWet = (x, z) => x > B.maxX - 2 || (z < B.minZ && x > shoreN - 8 - (B.minZ - z) * 0.75) || (z > B.maxZ && x > shoreS - 8) || lakes.some((w) => pointInPoly(x, z, w.polygon));
-      for (const [x, z, w, d, h, rot] of outskirtBlocks([], { B, reach: lite ? 90 : 210, A: [0, 1], C: [1, 0], BU: 24, BV: 48, ST: 4, wet: farWet, clear: (x, z) => onRoad(x, z, -0.6) })) {
-        const tint = new THREE.Color(TINTS[(Math.random() * 8) | 0]);
+      const farWet = (x, z) => !FIRST && x > B.maxX - 2 || (z < B.minZ && x > shoreN - 8 - (B.minZ - z) * 0.75) || (z > B.maxZ && x > shoreS - 8) || (FIRST ? isWater(x, z) : lakes.some((w) => pointInPoly(x, z, w.polygon)));
+      for (const [x, z, w, d, low, rot] of outskirtBlocks([], { B, reach: lite ? 90 : 210, A: [0, 1], C: [1, 0], BU: 24, BV: 48, ST: 4, wet: farWet, clear: (x, z) => onRoad(x, z, -0.6) })) {
+        const tint = new THREE.Color(TINTS[(Math.random() * 8) | 0]), h = FIRST ? Math.min(34 + low, low * (1.4 + Math.random() ** 2 * 8)) : low; // (round the first street it is all downtown)
         addBox(x, 0, z, w, h, d, rot, tint, winter ? SNOWY : tint.clone().lerp(new THREE.Color(0x8c8a86), 0.6).multiplyScalar(0.95));
       }
     }
     for (let i = 0; i < N; i++) {
       // Angles from north (-z) round through west to south: x < lake
-      const a = Math.PI * (0.5 + Math.random());
-      const r = 470 + Math.random() * 260;
+      const a = Math.PI * (FIRST ? Math.random() * 2 : 0.5 + Math.random());
+      const r = FIRST ? 190 + Math.random() * 190 : 470 + Math.random() * 260;
       const x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r;
       const ry = Math.random() * Math.PI;
       // River North / Gold Coast (north) is the densest high-rise district
@@ -3412,7 +3435,7 @@ export function buildChicago(scene, world, opts, K) {
     // The ground plane's extent, minus the play bounds; nothing east of them
     const gx = (B.minX + B.maxX) / 2 - 200, gz = (B.minZ + B.maxZ) / 2;
     const RX0 = gx - 800, RZ0 = gz - 800, RZ1 = gz + 800;
-    const rects = [[RX0, B.minX, RZ0, RZ1], [B.minX, B.maxX, RZ0, B.minZ], [B.minX, B.maxX, B.maxZ, RZ1]];
+    const rects = [...(FIRST ? [[B.maxX, B.maxX + 900, RZ0, RZ1]] : []), [RX0, B.minX, RZ0, RZ1], [B.minX, B.maxX, RZ0, B.minZ], [B.minX, B.maxX, B.maxZ, RZ1]];
     const pos = [], uv = [], idx = [];
     for (const [x0, x1, z0, z1] of rects) {
       if (x1 <= x0 || z1 <= z0) continue;
@@ -3432,7 +3455,7 @@ export function buildChicago(scene, world, opts, K) {
   }
 
   // ---- play-area barrier ----
-  const barrier = playLimit(scene, B);
+  const barrier = playLimit(scene, L.play || B);
 
   if (!winter) animators.push(K.makePigeonFlock(scene));
 
@@ -3476,12 +3499,12 @@ export function buildChicago(scene, world, opts, K) {
     }
     return [L.spawn.x, L.spawn.z];
   };
-  K.setPedCfg({ blocked: isWater, bounds: B, spawn: sidewalkPoint });
+  K.setPedCfg({ blocked: isWater, bounds: L.play || B, spawn: sidewalkPoint });
 
   return {
     buildings, grid, bodiesIM, cityAnimators: animators,
     cityRadius: Math.max(B.maxX - B.minX, B.maxZ - B.minZ) / 2,
-    level: 'chicago', bounds: { ...B }, center: { x: (B.minX + B.maxX) / 2, z: (B.minZ + B.maxZ) / 2 },
+    level: 'chicago', bounds: { ...(L.play || B) }, center: { x: (B.minX + B.maxX) / 2, z: (B.minZ + B.maxZ) / 2 },
     spawn: { ...L.spawn }, isWater, barrier, landPoint: sidewalkPoint,
     // Minimap: lake / river / pond outlines
     mapWater: L.water.map((w) => ({ kind: w.kind, polygon: w.polygon, holes: w.holes })),

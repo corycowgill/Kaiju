@@ -11,27 +11,25 @@
 <title>怪獣ハヴォック · Kaiju Havoc</title>
 <link rel="icon" href="data:,"><!-- (no favicon: stops the browser's own /favicon.ico request at the menu) -->
 <script>
-// The first visit: a street to play in at once (src/firstTaste.js), and the game fetched behind it. Only for someone who has
-// nothing stored here and came to the plain address: any link that means something (a room, a challenge, a setting) goes
-// straight to the game. ?taste=1 plays it again, ?taste=0 leaves it out. Decided here, before anything is asked for.
+// The first visit: a few blocks of Chicago to play in at once, in the game itself (src/firstStreet.js), and the rest fetched
+// behind it. Only for someone who has nothing stored here and came to the plain address: any link that means something (a
+// room, a challenge, a setting) goes straight to the menu. ?taste=1 plays it again, ?taste=0 leaves it out. Decided here,
+// before anything is asked for.
 window.__taste = (function () {
-  var q = location.search, on = false;
+  var q = location.search, on = false, KEY = 'kaiju_first_taste_v1';
   try {
-    var known = false;
+    var known = false, was = localStorage.getItem(KEY);
     for (var i = 0; i < localStorage.length; i++) if (/^(kaiju|kh_)/.test(localStorage.key(i))) known = true;
     var plain = q.slice(1).split('&').every(function (p) { return !p || /^(utm_\w+|fbclid|gclid|ref)(=|$)/.test(p); }) && location.hash.length < 2;
-    on = plain && !known && !navigator.webdriver;
+    on = plain && (!known || was === 'begun') && !navigator.webdriver; // (begun: the page was loaded again in the middle of it)
   } catch (e) { /* no storage: it could not be remembered, and would come every time */ }
   if (/[?&]taste=1\b/.test(q)) on = true;
   if (/[?&]taste=0\b/.test(q)) on = false;
-  function early(href, as, low) { var l = document.createElement('link'); l.rel = 'preload'; l.as = as; if (as !== 'image') l.crossOrigin = 'anonymous'; l.href = href; document.head.appendChild(l); }
-  if (on) {
-    document.documentElement.classList.add('first-taste'); // (the menu under it asks for its pictures and fonts later)
-    ['firstTaste', 'firstTasteCut', 'firstTasteSteps', 'controls', 'padGlyphs', 'locales/first'].forEach(function (f) { early('./src/' + f + '.js?v=1.39.0', 'script'); });
-    ['build/three.module.js', 'examples/jsm/loaders/GLTFLoader.js', 'examples/jsm/utils/BufferGeometryUtils.js', 'examples/jsm/libs/meshopt_decoder.module.js'].forEach(function (f) { early('./assets/vendor/three-0.160.0/' + f, 'script'); });
-    early('./assets/m/kaiju_model/cindervault.glb', 'fetch');
-  } else { early('./src/game.js?v=1.39.0', 'script'); early('./assets/ui/achievements/trophies.webp', 'image'); }
-  return { on: on };
+  function early(href, as, low) { var l = document.createElement('link'); l.rel = as === 'module' ? 'modulepreload' : 'preload'; if (as !== 'module') l.as = as; if (as === 'fetch' || as === 'script') l.crossOrigin = 'anonymous'; if (low) l.fetchPriority = 'low'; l.href = href; document.head.appendChild(l); }
+  if (on) { document.documentElement.classList.add('first-taste'); try { localStorage.setItem(KEY, 'begun'); } catch (e) { /* once more next time */ } }
+  early('./src/game.js?v=1.39.0', 'script');
+  if (!on) early('./assets/ui/achievements/trophies.webp', 'image');
+  return { on: on, key: KEY, early: early };
 })();
 </script>
 <link rel="stylesheet" href="./src/achievements.css?v=1.39.0">
@@ -2514,15 +2512,65 @@ body[data-input="pad"] #menu .deployment-bar #startBtn::before { content: attr(d
      follows the files fetched), 'fonts' and 'media' (src/intro.js), 'warm' (game.js "Boot prewarm"), which
      calls __boot.finish(). A run started under it (QA scripts) hides it at once. -->
 <style>
-#first-taste{position:fixed;inset:0;z-index:10000;overflow:hidden;background:#120b08;font-family:'Noto Sans JP',system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
-.first-taste body>:not(#first-taste){display:none!important}
-#ft-load{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#120b08;font:400 clamp(44px,8vw,96px)/1 'Bebas Neue','Noto Sans JP',sans-serif;letter-spacing:.04em}
-#ft-load span{width:min(320px,60vw);height:4px;background:rgba(255,255,255,.16)}#ft-bar{display:block;height:100%;background:#ff6a2b;transform:scaleX(.05);transform-origin:left;transition:transform .2s}
-#ft-skip{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));z-index:3;min-width:92px;min-height:46px;padding:0 20px;border:2px solid rgba(255,255,255,.75);background:rgba(12,9,8,.6);color:#fff;font:400 24px/1 'Bebas Neue','Noto Sans JP',sans-serif;letter-spacing:.08em;cursor:pointer;touch-action:manipulation}
+#first-taste{position:fixed;inset:0;pointer-events:none;font-family:'Noto Sans JP',system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
+.first-taste #menu,.first-taste #boot-screen,.first-taste #loading-screen{display:none!important}
+/* (the way in is a picture: the run's own instruments come with the first lesson) */
+.first-taste body:not(.ft-play)>:not(#game,#first-taste){opacity:0!important}
+.first-taste body.ft-play>:is(#hud,#powers,#mobile-ui){transition:opacity .9s}
+.first-taste .stat-line:has(#waveText){visibility:hidden}
+#ft-black{position:fixed;inset:0;z-index:10000;background:#000;transition:opacity 1.9s cubic-bezier(.3,0,.4,1)}
+#ft-load{position:fixed;left:50%;bottom:max(11vh,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10001;width:min(300px,56vw);height:3px;background:rgba(255,255,255,.16);transition:opacity .4s}
+#ft-bar{display:block;height:100%;background:#ff6a2b;transform:scaleX(.03);transform-origin:left;transition:transform .35s ease-out}
+#ft-title{position:fixed;inset:0;z-index:10001;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:7vh;font-family:'Bebas Neue','Noto Sans JP',sans-serif;opacity:0;transform:scale(1.045);transition:opacity 1s ease,transform 3.4s cubic-bezier(.15,.6,.3,1);background:radial-gradient(ellipse 60% 42% at 50% 46%,rgba(0,0,0,.42),transparent)}
+#ft-title.on{opacity:1;transform:none}
+#ft-hello{font-size:clamp(20px,3.1vw,46px);letter-spacing:.42em;margin-right:-.42em;line-height:1.2;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+#ft-title b{font-weight:400;font-size:clamp(64px,13.5vw,220px);line-height:.92;letter-spacing:.035em;text-shadow:0 .03em 0 #7d1210,0 .06em 0 #2b0303,0 .1em .5em rgba(0,0,0,.6)}
+#ft-title i{width:min(420px,46vw);height:3px;margin-top:18px;background:linear-gradient(90deg,transparent,#ff6a2b,transparent)}
+#ft-skip{position:fixed;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:10002;pointer-events:auto;min-width:84px;min-height:44px;padding:0 20px;border:1px solid rgba(255,255,255,.45);background:rgba(8,8,10,.5);color:#fff;font:400 20px/1 'Bebas Neue','Noto Sans JP',sans-serif;letter-spacing:.12em;cursor:pointer}
 #ft-skip:hover,#ft-skip:focus-visible{background:#ff6a2b;border-color:#ff6a2b;color:#17100d;outline:none}
+#ft-say{position:fixed;left:50%;bottom:calc(max(24px,env(safe-area-inset-bottom)) + 17vh);transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:16px;padding:12px 26px 12px 16px;background:linear-gradient(90deg,rgba(10,9,10,.88),rgba(10,9,10,.72));border-left:4px solid #ff6a2b;font:400 clamp(24px,2.5vw,36px)/1 'Bebas Neue','Noto Sans JP',sans-serif;letter-spacing:.05em;white-space:nowrap;opacity:0;visibility:hidden}
+#ft-say.on{opacity:1;visibility:visible;animation:ft-in .4s cubic-bezier(.2,.8,.3,1)}@keyframes ft-in{from{transform:translate(-50%,24px);opacity:0}}
+#ft-keys{display:flex;gap:5px}#ft-keys kbd,#ft-keys em{min-width:40px;height:40px;padding:0 10px;display:grid;place-items:center;border-radius:6px;background:#f4ead8;color:#17100d;font:700 18px/1 'Noto Sans JP',sans-serif;box-shadow:0 3px 0 #a3957a}#ft-keys em{background:#ff6a2b;box-shadow:none;font:400 22px/1 'Bebas Neue','Noto Sans JP',sans-serif}
+#ft-dots{position:absolute;left:0;right:0;bottom:-10px;display:flex;gap:5px}#ft-dots i{flex:1;height:3px;background:rgba(255,255,255,.28)}#ft-dots .d{background:#ff6a2b}#ft-dots .n{background:#fff}
+.ft-now{animation:ft-now 1s ease-in-out infinite}@keyframes ft-now{50%{filter:brightness(1.7) drop-shadow(0 0 14px #ff8a3c)}}
+#ft-end{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;font-family:'Bebas Neue','Noto Sans JP',sans-serif;background:rgba(6,4,4,.66);opacity:0;visibility:hidden;transition:opacity .9s}
+.over #ft-end{opacity:1;visibility:visible;pointer-events:auto}
+#ft-over{font-size:clamp(24px,3.4vw,48px);letter-spacing:.16em;line-height:1.1;color:#ffcfae}#ft-next{font-size:clamp(46px,8.2vw,128px);line-height:.95;letter-spacing:.03em}
+#ft-play{margin-top:26px;min-height:64px;padding:0 46px;border:0;background:#ff6a2b;color:#17100d;font:400 36px/1 'Bebas Neue','Noto Sans JP',sans-serif;letter-spacing:.06em;cursor:pointer}#ft-play:hover,#ft-play:focus-visible{background:#ffd24a;outline:none}
+#first-taste.open #ft-black{opacity:0}#first-taste.open #ft-load{opacity:0}#first-taste.play #ft-skip{z-index:40}#first-taste.over #ft-skip{display:none}
+#first-taste.shut #ft-black{opacity:1;transition-duration:.55s;z-index:10003}
+.touch #ft-say{bottom:auto;top:calc(max(16px,env(safe-area-inset-top)) + 56px);font-size:24px;padding:10px 18px}
+@media (max-width:640px){#ft-say{white-space:normal;width:max-content;max-width:calc(100vw - 28px);font-size:21px}}
+@media (prefers-reduced-motion:reduce){#ft-say.on,.ft-now{animation:none}#ft-title{transform:none;transition:opacity .6s}}
 </style>
-<div id="first-taste" hidden><div id="ft-load">KAIJU HAVOC<span><i id="ft-bar"></i></span></div><button id="ft-skip" type="button">SKIP</button></div>
-<script>if (window.__taste.on) document.getElementById('first-taste').hidden = false; else document.getElementById('first-taste').remove();</script>
+<div id="first-taste" translate="no" hidden>
+  <div id="ft-black"></div><div id="ft-load"><i id="ft-bar"></i></div>
+  <div id="ft-title"><span id="ft-hello">WELCOME TO</span><b>KAIJU HAVOC</b><i></i></div>
+  <div id="ft-say" role="status"><span id="ft-keys"></span><span id="ft-line"></span><span id="ft-dots"></span></div>
+  <div id="ft-end"><span id="ft-over"></span><span id="ft-next"></span><button id="ft-play" type="button"></button></div>
+  <button id="ft-skip" type="button">SKIP</button>
+</div>
+<script>
+(function () {
+  var taste = window.__taste, el = document.getElementById('first-taste');
+  if (!taste.on) { el.remove(); return; }
+  el.hidden = false;
+  var bar = document.getElementById('ft-bar'), n = 0, gone = false, FILES = 460; // (FILES: about how many it asks for on its way in)
+  function fill(k) { bar.style.transform = 'scaleX(' + Math.min(1, k).toFixed(3) + ')'; }
+  try { var po = new PerformanceObserver(function (l) { n += l.getEntries().length; if (!taste.playable) fill(0.03 + 0.92 * Math.min(1, n / FILES)); }); po.observe({ type: 'resource', buffered: true }); } catch (e) { /* the bar stands still */ }
+  /** The street can be played: the black goes. */
+  taste.ready = function () { taste.playable = true; taste.ms = Math.round(performance.now()); taste.files = n; fill(1); console.info('[first visit] playable in ' + (taste.ms / 1000).toFixed(1) + ' s, ' + n + ' files'); };
+  /** To the menu, the same way out of it every time: black, and the page again without it. how: 'played' or 'skipped'. */
+  taste.leave = function (how) {
+    if (gone) return; gone = true; el.classList.add('shut');
+    try { localStorage.setItem(taste.key, how || 'failed'); sessionStorage.setItem('kh_intro_seen', '1'); } catch (e) { /* it is asked again next time */ }
+    var q = location.search.replace(/([?&])taste=1(&|$)/, function (m, a, b) { return b ? a : ''; });
+    setTimeout(function () { try { localStorage.length; } catch (e) { q = '?taste=0'; } location.replace(location.pathname + q + (location.hash || '')); }, taste.playable ? 600 : 0);
+  };
+  document.getElementById('ft-skip').onclick = function () { taste.leave('skipped'); };
+  setTimeout(function () { if (!taste.playable) taste.leave(null); }, 90000); // (never in the way: the menu, if the street does not come)
+})();
+</script>
 <div id="boot-screen" role="progressbar" aria-label="Loading">
   <div class="bt-title">KAIJU HAVOC</div>
   <div class="bt-bar"><i></i></div>
@@ -3122,11 +3170,6 @@ window.__boot = (function () {
     "three": "./assets/vendor/three-0.160.0/build/three.module.js",
     "three/addons/": "./assets/vendor/three-0.160.0/examples/jsm/",
     "@dimforge/rapier3d-compat": "./assets/vendor/rapier3d-compat-0.14.0/rapier.es.js",
-    "./src/firstTaste.js": "./src/firstTaste.js?v=1.39.0",
-    "./src/firstTasteAhead.js": "./src/firstTasteAhead.js?v=1.39.0",
-    "./src/firstTasteCut.js": "./src/firstTasteCut.js?v=1.39.0",
-    "./src/firstTasteFiles.js": "./src/firstTasteFiles.js?v=1.39.0",
-    "./src/firstTasteSteps.js": "./src/firstTasteSteps.js?v=1.39.0",
     "./src/locales/first.js": "./src/locales/first.js?v=1.39.0",
     "./src/steelFrame.js": "./src/steelFrame.js?v=1.39.0",
     "./src/structure.js": "./src/structure.js?v=1.39.0",
@@ -3194,6 +3237,10 @@ window.__boot = (function () {
     "./src/enemies.js": "./src/enemies.js?v=1.39.0",
     "./src/flungWreck.js": "./src/flungWreck.js?v=1.39.0",
     "./src/grabThrow.js": "./src/grabThrow.js?v=1.39.0",
+    "./src/firstStreet.js": "./src/firstStreet.js?v=1.39.0",
+    "./src/firstStreetAhead.js": "./src/firstStreetAhead.js?v=1.39.0",
+    "./src/firstStreetFiles.js": "./src/firstStreetFiles.js?v=1.39.0",
+    "./src/firstStreetSteps.js": "./src/firstStreetSteps.js?v=1.39.0",
     "./src/firstPersonLighting.js": "./src/firstPersonLighting.js?v=1.39.0",
     "./src/game.js": "./src/game.js?v=1.39.0",
     "./src/intro.js": "./src/intro.js?v=1.39.0",
@@ -3359,21 +3406,11 @@ window.__boot = (function () {
 </script>
 <script>
 (function () {
-  var taste = window.__taste, gone = false;
   function add(src, attrs) { var s = document.createElement('script'); s.type = 'module'; s.src = src; for (var k in attrs) s[k] = attrs[k]; document.body.appendChild(s); }
-  /** The game: at once, or when the first visit's street is over or skipped. */
-  taste.go = function () {
-    if (gone) return; gone = true; document.documentElement.classList.remove('first-taste');
-    if (taste.playable) import('./src/firstTasteAhead.js').then(function (m) { m.stopAhead(); });
-    window.__boot.arm();
-    add('./src/game.js?v=1.39.0', { async: false, onerror: function () { window.__boot.fail(); } });
-    add('./src/intro.js?v=1.39.0', { async: true });
-  };
-  if (!taste.on) { taste.go(); return; }
-  function out() { if (taste.fail) { taste.fail('too slow'); return; } if (taste.left) return; taste.left = true; taste.on = false; var e = document.getElementById('first-taste'); if (e) e.remove(); taste.go(); }
-  document.getElementById('ft-skip').onclick = function () { try { localStorage.setItem('kaiju_first_taste_v1', 'skipped'); } catch (e) { /* asked again next time */ } out(); };
-  add('./src/firstTaste.js?v=1.39.0', { onerror: out });
-  setTimeout(function () { if (!taste.playable) out(); }, 25000); // (never in the way: the game, if the street does not come)
+  var taste = window.__taste;
+  if (!taste.on) window.__boot.arm();
+  add('./src/game.js?v=1.39.0', { async: false, onerror: function () { if (taste.on) taste.leave(null); else window.__boot.fail(); } });
+  if (!taste.on) add('./src/intro.js?v=1.39.0', { async: true }); // (the menu's pictures, clips and fonts)
 })();
 </script>
 </body>

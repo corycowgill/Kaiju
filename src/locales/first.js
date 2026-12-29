@@ -1,5 +1,6 @@
-// The first visit's street (firstTaste.js). On its own, so that it need not wait for the game's other texts.
+// The first visit's street (firstStreet.js). On its own, so that it need not wait for the game's other texts.
 const rows = `
+WELCOME TO|TE DAMOS LA BIENVENIDA A|BIENVENUE DANS|ようこそ|欢迎来到
 WALK DOWN THE STREET|CAMINA POR LA CALLE|DESCENDEZ LA RUE|通りを進め|向前走
 BRING THAT BUILDING DOWN|DERRIBA ESE EDIFICIO|ABATTEZ CET IMMEUBLE|あのビルを倒せ|击倒那座建筑
 PICK UP THE BUS|LEVANTA EL AUTOBÚS|SOULEVEZ LE BUS|バスをつかめ|抓起公交车
@@ -11,7 +12,7 @@ SIX CITIES ARE WAITING|TE ESPERAN SEIS CIUDADES|SIX VILLES VOUS ATTENDENT|6つ�
 PLAY THE GAME|JUGAR|JOUER|ゲームを開始|开始游戏
 `;
 export default rows;
-/** What the street also says, in the words the rest of the game uses (tools/first_taste_test.mjs holds the two alike). */
+/** What the street also says, in the words the rest of the game uses (tools/first_street_test.mjs holds the two alike). */
 export const SAME = `
 SKIP|SALTAR|PASSER|スキップ|跳过
 MOVE|MOVER|DÉPLACER|移動|移动
