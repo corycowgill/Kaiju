@@ -29,6 +29,7 @@ import { buildYachtClub, isHull, CLUB_BOATS } from './columbiaYachtClub.js';
 import { buildParkLandmarks, STANDINS } from './parkLandmarks.js';
 import { buildMetraLine } from './metraLine.js';
 import { buildArtInstitute } from './artInstitute.js';
+import { buildNavyPier, PIER_LOTS } from './navyPier.js';
 import { signalJunctions, mastFor, mirrored, driveBy, lightAt } from './signals.js';
 import { buildArena, arenaDisplaces, arenaNoTree } from './chicago_arena.js';
 import { setLookLayerKey } from '../look.js';
@@ -42,6 +43,7 @@ const MILL_URL = './assets/levels/chicago_millennium.json';
 // Grant Park surveyed: paths, beds, fields, courts, trees, monuments (tools/build_grant_park.py; built by grantPark.js)
 const GRANT_URL = './assets/levels/chicago_grantpark.json';
 const CAMPUS_URL = './assets/levels/chicago_museumcampus.json';
+const PIER_URL = './assets/levels/chicago_navypier.json';
 const AIC_URL = './assets/levels/chicago_artinstitute.json';
 const STATUES_URL = './assets/levels/chicago_statues.json';
 const CAMPUS_OWN = new Set(['field_museum', 'shedd_aquarium', 'adler_planetarium']); // (museumCampus.js builds them)
@@ -94,6 +96,11 @@ export async function loadChicagoLayout() {
     const ar = await fetch(AIC_URL, { cache: 'no-cache' });
     if (ar.ok) _layout.aic = await ar.json();
   } catch (e) { /* the museum as a model on a lawn */ }
+  _layout.pier = { gardens: [], trees: [] };
+  try {
+    const pr = await fetch(PIER_URL, { cache: 'no-cache' });
+    if (pr.ok) _layout.pier = await pr.json();
+  } catch (e) { /* the pier without its trees and beds */ }
   try {
     const tr = await fetch(SIGNALS_URL, { cache: 'no-cache' });
     if (tr.ok) _layout.signals = (await tr.json()).signals;
@@ -589,7 +596,7 @@ function _normalizeLayout(L, opts = {}) {
   if (_HEROES.length && L.buildings && L.landmarks && /^Chicago/.test(L.meta?.name || '')) {
     // Each hero stands in for its kit blocks, as one more landmark
     const gone = new Set(_HEROES.flatMap((h) => h.replaces));
-    L = { ...L, buildings: L.buildings.filter((o) => !gone.has(o.id) && !STANDINS.has(o.id) && !PLAZA_BLOCKS.includes(o.id)).map((o) => (o.id === 'gap_175' ? { ...o, height: 1.8, levels: 2 } : o)), // (gap_175: the Marine Safety Station, two storeys; the survey gave no height)
+    L = { ...L, buildings: L.buildings.filter((o) => !gone.has(o.id) && !STANDINS.has(o.id) && !PIER_LOTS.has(o.id) && !PLAZA_BLOCKS.includes(o.id)).map((o) => (o.id === 'gap_175' ? { ...o, height: 1.8, levels: 2 } : o)), // (gap_175: the Marine Safety Station, two storeys; the survey gave no height)
       landmarks: [...L.landmarks, ...(_HEROES.map((h) => ({ id: h.id, name: h.name, x: h.x, z: h.z, rot: 0, w: h.w, d: h.d, height: h.height, heightMetres: h.heightMetres, kind: 'building', fromMap: true })))] };
   }
   // Real-scale map (0.2 u/m): street furniture and sidewalks shrink to match
@@ -2433,7 +2440,7 @@ export function buildChicago(scene, world, opts, K) {
     });
   };
   for (const lm of L.landmarks) {
-    if ((GP && GRANT_OWN.has(lm.id)) || (REAL && L.campus && CAMPUS_OWN.has(lm.id)) || (REAL && L.aic && lm.id === 'art_institute') || (REAL && GP && (lm.id === 'cultural_center' || lm.id === 'thompson_center'))) continue;
+    if ((GP && GRANT_OWN.has(lm.id)) || (REAL && L.campus && CAMPUS_OWN.has(lm.id)) || (REAL && L.pier && lm.id === 'navy_pier_festival_hall') || (REAL && L.aic && lm.id === 'art_institute') || (REAL && GP && (lm.id === 'cultural_center' || lm.id === 'thompson_center'))) continue;
     const c = Math.abs(Math.cos(lm.rotY || 0)), s = Math.abs(Math.sin(lm.rotY || 0));
     const aw = lm.w * c + lm.d * s, ad = lm.w * s + lm.d * c;
     const hp = lm.hp || Math.max(120, Math.round(lm.h * 3 + lm.w * lm.d * 0.05));
@@ -2706,12 +2713,14 @@ export function buildChicago(scene, world, opts, K) {
     clear: { fest: onFest, tree: (x, z) => !noTree.some((poly) => pointInPoly(x, z, poly)) && !onRoad(x, z, 0.3) && !inBuilding(x, z) } };
   parkCtx.cuts = cuts; parkCtx.lines = [...(GP?.rails || []), ...(L.aic?.rails || [])]; parkCtx.beds = [...(L.aic?.ground.ballast || []), ...(GP?.ground.ballast || [])].map((p) => p[0]); parkCtx.sink = sink;
   parkCtx.whole = lite && REAL ? new OneMesh(campusStone()) : null; // (phones: the museums' and the yacht club's buildings, one mesh)
+  parkCtx.minor = !lite && REAL ? new OneMesh(campusStone()) : null; // (elsewhere: the sheds, kiosks and boats of the lakefront, one mesh)
   if (GP) buildGrantPark({ ...parkCtx, J: GP, small: (trod) => layMedians(trod, parkCtx, lanes) });
   if (REAL && L.campus) buildMuseumCampus({ ...parkCtx, J: L.campus });
   if (REAL && L.aic) buildArtInstitute({ ...parkCtx, J: L.aic });
   if (REAL) buildYachtClub(parkCtx);
+  if (REAL && L.pier) buildNavyPier({ ...parkCtx, J: L.pier });
   if (REAL && GP) { buildParkLandmarks({ ...parkCtx, statues: L.statues }); buildMetraLine(parkCtx, carNet); buildLoopLandmarks(parkCtx, { thompson: L.landmarks.find((lm) => lm.id === 'thompson_center') }); }
-  parkCtx.whole?.build(scene);
+  parkCtx.whole?.build(scene); parkCtx.minor?.build(scene);
 
   const bodiesIM = K.buildGlobalBodies(scene, buildings);
   const windowPulse = K.buildGlobalWindows(scene, CHI_WINDOWS);

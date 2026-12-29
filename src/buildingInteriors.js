@@ -501,7 +501,7 @@ export function planRooms(rc) {
     if (e >= 0) core[e] = face(e);
   }
   const hs = sy / spc, size = Math.max(W / 2, D / 2, ny * sy) * 1.01 + 1;
-  return { rc, mus, nx, ny, nz, N, W, D, sx, sy, sz, seq, tx, tz, spc, hs, th: Math.min(0.14, hs * 0.2), rooms, full, core, top, foot, size, flats: type === 'masonry', K: rc.K || 1, clip: rc.clip || null, inst: rc.inset || null,
+  return { rc, mus, nx, ny, nz, N, W, D, sx, sy, sz, seq, tx, tz, spc, hs, th: Math.min(0.14, hs * 0.2), rooms, full, core, top, foot, size, flats: type === 'masonry', use: USES[rc.use] ? rc.use : '', K: rc.K || 1, clip: rc.clip || null, inst: rc.inset || null,
     side: new THREE.Color(0.62, 0.6, 0.57).lerp(rc.color, 0.18) };
 }
 /** Is there room for rooms at x, y, z (in the building's own axes, its foot in the middle)? */
@@ -517,8 +517,11 @@ function anyRoom(p, ix, iz, ya, yb) {
   for (let b = b0; b <= b1; b++) for (let c = iz * K; c < iz * K + K; c++) for (let a = ix * K; a < ix * K + K; a++) if (p.clip[a + fx * (c + fz * b)]) return true;
   return false;
 }
+// (a building of one use: what its ground floor is, what the floors over it are)
+const USES = { hotel: [[L_LOBBY, L_CAFE], [L_HOTEL]], halls: [[L_LOBBY, L_LOBBY, L_CAFE], [L_MEET, L_CAFE, L_LOBBY, L_LUNCH]] };
 /** What this storey of this cell is: an index of LAYOUTS. */
 function useOf(p, ix, iz, storey, roof) {
+  if (p.use) return USES[p.use][storey ? 1 : 0][Math.floor(_h(p.seq, ix, iz, storey) * USES[p.use][storey ? 1 : 0].length)];
   const { seq, flats } = p, r = _h(seq, ix, iz, storey), r2 = _h(seq, storey, 7, 3), tenant = Math.floor(_h(seq, storey / 4 | 0, 2, 8) * 3);
   if (storey === 0) return r < 0.7 || p.nx * p.nz < 3 ? L_LOBBY : L_CAFE;
   if (roof && !flats) return L_PLANT;

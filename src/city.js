@@ -3681,7 +3681,8 @@ function* _stPlanSteps(P, b, own) {
   // (hollow: there are no rooms in it: a bridge, a wheel or a pavilion, a lattice the slices make nothing of)
   // (nor in a landmark that is a bridge: flats with wallpaper and floors stood in the Queensboro's granite pier when it was down)
   // (but in a museum, however low, there is what it shows: museumRooms.js)
-  let hollow = !!b.isBridge || (!museumOf(b.landmarkId) && (!!own || (b.h < _SQUASH_H && !!b.landmarkId))) || /(^|_)bridge(_|$)/.test(b.landmarkId || '');
+  // (and in one that says what its rooms are: furnished, 'hotel' or 'halls', buildingInteriors.js)
+  let hollow = !!b.isBridge || (!museumOf(b.landmarkId) && !b.furnished && (!!own || (b.h < _SQUASH_H && !!b.landmarkId))) || /(^|_)bridge(_|$)/.test(b.landmarkId || '');
   if (tris) {
     let low = 0;
     for (let iy = 0; iy < ny; iy++) {
@@ -4017,7 +4018,7 @@ function _stInnerGeometry(st) {
   // memory of the machine. Let go, they are made again when a replay shows them: stInnerView)
   const S = st.S, core = new Uint8Array(S.N);
   for (let i = 0; i < S.N; i++) core[i] = S.str[i] > 1.5 ? 1 : 0;
-  const rc = { S: { nx: S.nx, ny: S.ny, nz: S.nz, N: S.N, type: S.type, solid: S.solid.slice() }, core, rooms: st.rooms, inset: st.space.inset, clip: st.space.clip, K: st.K, W: st.W, D: st.D, sx: st.sx, sy: st.sy, sz: st.sz, seq: st.seq, color: st.color.clone(), land: st.b.landmarkId || '',
+  const rc = { S: { nx: S.nx, ny: S.ny, nz: S.nz, N: S.N, type: S.type, solid: S.solid.slice() }, core, rooms: st.rooms, inset: st.space.inset, clip: st.space.clip, K: st.K, W: st.W, D: st.D, sx: st.sx, sy: st.sy, sz: st.sz, seq: st.seq, color: st.color.clone(), land: st.b.landmarkId || '', use: st.b.furnished || '',
     order: [], lods: [] };   // (the cells made, as they came, and how much there is to each: made again so, every corner has the number it had)
   const plan = planRooms(rc);
   if (!plan) return null;

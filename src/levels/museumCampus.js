@@ -87,7 +87,7 @@ export class Paint {
   ball(c, r, x, y, z, sx = 1, sy = 1, sz = 1, n = 8) { return this.add(c, new THREE.SphereGeometry(r, n, Math.max(4, n >> 1)), x, y, z, 0, 0, 0, sx, sy, sz); }
   /** A round limb from a to b. */
   limb(c, a, b, r0, r1 = r0, n = 6) {
-    const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), l = d.length(), g = new THREE.CylinderGeometry(r1, r0, l, n);
+    const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), l = d.length(), g = new THREE.CylinderGeometry(r1, r0, l, n, 1, n < 6); // (a rail or a wire: nobody sees its ends)
     g.applyQuaternion(_q.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.divideScalar(l)));
     return this.add(c, g, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
   }
@@ -301,7 +301,7 @@ export function makers({ K, scene, buildings, grid, names }, one = null) { // (o
   const place = (id, x, z, w, d, h, paint, hp, o = {}) => {
     const mesh = paint.isGroup ? paint : paint.build(), b = new K.Building(x, z, w, d, h, { skipWindows: true });
     b._skipBodyIM = true; b.maxHp = b.hp = hp; b.landmarkId = o.landmark || id; if (names.has(b.landmarkId)) b.landmarkName = names.get(b.landmarkId); else if (o.name) b.landmarkName = o.name;
-    b.pendingGLB = id + ' (procedural)'; b.debrisTint = o.tint || 0xc4beb0; if (o.soft) b.crushOnContact = true;
+    b.pendingGLB = id + ' (procedural)'; b.debrisTint = o.tint || 0xc4beb0; if (o.soft) b.crushOnContact = true; if (o.rooms) b.furnished = o.rooms;
     b.group.matrixAutoUpdate = false; b.group.updateMatrix(); scene.add(b.group); buildings.push(b); grid.add(b);
     const m0 = o.at || [x, z];
     if (one && !paint.isGroup) { one.add(b, mesh.children[0].geometry, m0[0], m0[1], o.ry || 0); return b; }
@@ -328,7 +328,7 @@ export function buildMuseumCampus(c) {
   const flat = (list, y, mat) => { for (const p of list) addBatch(polygonGeom(p[0], y, 1, p.slice(1)), mat); };
   /** A turned lot's box: how wide and deep it is along the map's axes. */
   const turned = (l, w, r) => { const k = Math.abs(Math.cos(r)), s = Math.abs(Math.sin(r)); return [l * k + w * s, l * s + w * k]; };
-  const { place, prop, proto } = makers(c, c.whole);
+  const { place, prop, proto } = makers(c, c.whole), minor = makers(c, c.whole || c.minor).place;
   const scatter = (list, step, f) => {
     for (const p of list) {
       const xs = p[0].map((q) => q[0]), zs = p[0].map((q) => q[1]), x1 = Math.max(...xs), z1 = Math.max(...zs);
@@ -477,14 +477,14 @@ for (let i = 0; i < 12; i++) { const t = (i - 5.5) * 0.145; a.add(0xd9dad6, new 
     if (kind === 'grandstand') {
       const a = new Paint(), n = 6; for (let i = 0; i < n; i++) a.box(i % 2 ? 0x8a9298 : 0x7b838a, l, 0.28 * (i + 1), w / n + 0.01, 0, 0, w / 2 - w * (i + 0.5) / n);
       const cx = 206.5, cz = 294.5; // (the seats look over the lawn in front of the stage)
-      place('northerly_grandstand', x, z, ...wide, 1.7, a, 45, { ry: r + (Math.sin(r) * (cx - x) + Math.cos(r) * (cz - z) < 0 ? Math.PI : 0), soft: true, tint: 0x858c92 }); continue;
+      minor('northerly_grandstand', x, z, ...wide, 1.7, a, 45, { ry: r + (Math.sin(r) * (cx - x) + Math.cos(r) * (cz - z) < 0 ? Math.PI : 0), soft: true, tint: 0x858c92 }); continue;
     }
     if (few && kind === 'tent') kind = 'roof';
     if (kind === 'tent') {
       const a = new Paint(); a.box(0xd4d2ca, l, 0.12, w, 0, 1.02);
       for (const s of [-1, 0, 1]) a.add(0xdedcd4, quads([0, 1, 2, 3].map((i) => { const X = l / 6, Z = w / 2, q = [[-X, Z], [X, Z], [X, -Z], [-X, -Z]], [u, v] = q[i], [p, o] = q[(i + 1) % 4]; return [[u, 0, v], [p, 0, o], [0, 1.1, 0]]; })), s * l / 3, 1.14, 0);
       for (let i = 0; i < 5; i++) for (const s of [-1, 1]) a.cyl(0x9aa0a0, 0.04, 0.04, 1.05, 5, -l / 2 + 0.1 + (l - 0.2) * i / 4, 0, s * (w / 2 - 0.1));
-      place('lakefront_tent', x, z, ...wide, 2, a, 30, { ry: r, soft: true, tint: 0xd8d6ce }); continue;
+      minor('lakefront_tent', x, z, ...wide, 2, a, 30, { ry: r, soft: true, tint: 0xd8d6ce }); continue;
     }
     if (kind === 'roof') { prop(canopy, x, z, r, new THREE.Vector3(l, 1, Math.max(w, 0.5))); continue; }
     const s = ST[name], beach = !name && l > 2.1 && w > 1.9 && x > 213 && z < 260;
@@ -495,7 +495,7 @@ for (let i = 0; i < 12; i++) { const t = (i - 5.5) * 0.145; a.add(0xd9dad6, new 
     if (name === 'Doane Observatory') { a.cyl(0xc8c2b4, 0.85, 0.9, 0.5, 14, 0, h); a.add(0xb9bebe, new THREE.SphereGeometry(0.88, 14, 6, 0, Math.PI * 2, 0, Math.PI / 2), 0, h + 0.5, 0); a.box(DARK, 0.2, 0.8, 0.5, 0, h + 0.55, 0.62); }
     else a.add(roof, gable(w + 0.35, Math.min(0.9, w * 0.2), l + 0.35), 0, h + 0.1, 0, Math.PI / 2);
     for (const f of [0, Math.PI]) windows(a, l * 0.94, 0.1, h * 0.82, 0, (f ? -1 : 1) * w / 2, f, bays, [[0.3, 0.52]], wall);
-    place((name || (beach ? 'beach_house' : 'campus_shed')).toLowerCase().replace(/ /g, '_'), x, z, ...wide, h + 0.6, a, 40, { ry: r, soft: true, tint: wall, name: beach ? '12th Street Beach House' : name === 'Burmham Harbor Master Office' ? 'Burnham Harbor Master' : name });
+    minor((name || (beach ? 'beach_house' : 'campus_shed')).toLowerCase().replace(/ /g, '_'), x, z, ...wide, h + 0.6, a, 40, { ry: r, soft: true, tint: wall, name: beach ? '12th Street Beach House' : name === 'Burmham Harbor Master Office' ? 'Burnham Harbor Master' : name });
   }
 
   const trodden = trod.build(scene, world);

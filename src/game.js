@@ -1594,11 +1594,11 @@ function applyLevelLook(level) {
   // Every (re)built city: the slide toward dusk starts over, and the look
   // layer gets its top-down map of the new buildings (shadows, contact
   // darkening). The world fades into the horizon inside the ground plane
-  // (1600u square centred 200u west of the map)
+  // (1600u square centred 200u west of the map; the end of Navy Pier, 625u from the middle of this, stands clear of it)
   resetLookClock();
   setLookLevel(level);
   // (DC, NYC, Seattle, San Francisco: centred on the map, a long fade from its corners out over the surround)
-  buildLookMap(world, _onRange() ? { x: 0, z: 0, r0: 620, r1: 1250 } : _base(level) === 'chicago' ? { x: world.center.x - 200, z: world.center.z, r0: 520, r1: 775 }
+  buildLookMap(world, _onRange() ? { x: 0, z: 0, r0: 620, r1: 1250 } : _base(level) === 'chicago' ? { x: world.center.x - 150, z: world.center.z, r0: 610, r1: 790 }
     : level === 'dc' || level === 'nyc' || level === 'seattle' || level === 'sf' || level === 'tokyo' ? { x: world.center.x, z: world.center.z, r0: _dcEdge(world.bounds, 0), r1: _dcEdge(world.bounds, 650) } : null);
   if (_LAYER_LOOKS[level]) sun.position.copy(_sunOffset); // until a kaiju exists to follow
   if (changed && Q_HIGH) _captureEnv();
