@@ -17,11 +17,11 @@ function fixture(t, initial) {
   return { tracker, earned, storage, begin, has, progress, saved: () => saved };
 }
 
-test('catalogue has 56 unique illustrated trophies with mode, tier and valid targets', () => {
-  assert.equal(ACHIEVEMENTS.length, 56);
-  assert.equal(new Set(ACHIEVEMENTS.map((a) => a.id)).size, 56);
-  assert.equal(new Set(ACHIEVEMENTS.map((a) => a.icon)).size, 56);
-  assert.deepEqual(['havoc', 'wrestling', 'legacy'].map((mode) => ACHIEVEMENTS.filter((a) => a.mode === mode).length), [32, 20, 4]);
+test('catalogue has 57 unique illustrated trophies with mode, tier and valid targets', () => {
+  assert.equal(ACHIEVEMENTS.length, 57);
+  assert.equal(new Set(ACHIEVEMENTS.map((a) => a.id)).size, 57);
+  assert.equal(new Set(ACHIEVEMENTS.map((a) => a.icon)).size, 57);
+  assert.deepEqual(['havoc', 'wrestling', 'legacy'].map((mode) => ACHIEVEMENTS.filter((a) => a.mode === mode).length), [33, 20, 4]);
   for (const a of ACHIEVEMENTS) { assert.ok(a.goal > 0); assert.ok(a.points > 0); assert.ok(a.description); }
   const atlas = fs.readFileSync(new URL('../assets/ui/achievements/trophies.webp', import.meta.url));
   assert.equal(atlas.toString('ascii', 8, 12), 'WEBP');
@@ -241,4 +241,16 @@ test('Business Continuity Activated! needs Fusion HQ (2 North Riverside Plaza) d
   // The trophy's landmark is a placed Chicago hero, also on phones
   const heroes = fs.readFileSync(new URL('../src/levels/chicago_heroes.js', import.meta.url), 'utf8');
   assert.match(heroes, /"id": "riverside_plaza_2_n".*"desktopOnly": false/);
+});
+
+test('Time for a New Stadium needs Soldier Field destroyed in a Chicago Havoc run', (t) => {
+  const layout = JSON.parse(fs.readFileSync(new URL('../assets/levels/chicago_layout.json', import.meta.url), 'utf8'));
+  assert.ok(layout.landmarks.some((b) => b.id === 'soldier_field'));
+  const f = fixture(t), hit = (landmarkId) => f.tracker.havoc('building', { landmarkId });
+  for (const mode of [null, 'vs', 'lone', 'wrestling']) { f.begin(mode, 'gorrak', 'chicago'); hit('soldier_field'); assert.ok(!f.has('new-stadium')); }
+  f.begin('havoc', 'gorrak', 'nyc'); hit('soldier_field'); assert.ok(!f.has('new-stadium'));
+  f.begin('havoc', 'gorrak', 'chicago'); hit('field_museum'); assert.ok(!f.has('new-stadium'));
+  hit('soldier_field'); hit('soldier_field');
+  assert.equal(f.earned.filter((id) => id === 'new-stadium').length, 1);
+  assert.match(fs.readFileSync(new URL('../assets/ui/achievements/new-stadium.svg', import.meta.url), 'utf8'), /<svg/);
 });

@@ -189,12 +189,11 @@ const CHICAGO_LANDMARK_GLBS = [
   // Scaled up to its site (the 180 x 146 m model vs the 348 x 208 m
   // layout outline, height up to 1.4x); colonnade sides (+Z) east and west,
   // open ends north-south
-  // Hero v2 (301 x 215 m, rims 60 m, west canopy truss to 72.35 m = its
-  // bbox height): exact map scale, origin = shell centre on the layout shell
-  // centre, model +X = south / +Z = west matching the layout rot (no face).
-  // Phones get the artist's 9.8k-tri soldier_field_mobile.glb as the
-  // assets/m/ variant (pinned in make_mobile_assets), with its own LOD1
-  { id: 'soldier_field', file: 'soldier_field.glb', trueHeightM: 72.35, exact: true, atOrigin: true, ready: true },
+  // Built from the 2017 laser scan (tools/build_soldier_field.py), 46 m to the
+  // tubes over the west stand: exact map scale and place, model +X = south /
+  // +Z = west matching the layout rot (no face). Phones get the generator's
+  // lighter pair as the assets/m/ variant (pinned in make_mobile_assets)
+  { id: 'soldier_field', file: 'soldier_field.glb', trueHeightM: 46.43, exact: true, atOrigin: true, ready: true },
   // Portico (+Z) and grand steps face north
   { id: 'field_museum', file: 'field_museum.glb', trueHeightM: 30, face: 'north', ready: true },
   // Only the 1930 tower (57 x 60 m, statue at 184 m), clock face (+Z) north up
@@ -495,8 +494,8 @@ const GENERIC_TILES = {
   // x the uniform fit)
   gap_3: { file: 'parking_deck.glb', nx: 1, nz: 1, hM: 16, stretch: 2.2 },
   // Soldier Field's north wing walls (one wall model, length along X)
-  b_soldier_field_wing_nw: { file: 'soldier_field_wing.glb', nx: 1, nz: 1, hM: 20 },
-  b_soldier_field_wing_ne: { file: 'soldier_field_wing.glb', nx: 1, nz: 1, hM: 20 },
+  b_soldier_field_wing_nw: { file: 'soldier_field_wing.glb', nx: 1, nz: 1, hM: 14.5 },
+  b_soldier_field_wing_ne: { file: 'soldier_field_wing.glb', nx: 1, nz: 1, hM: 14.5 },
 };
 // Every block gets a kit GLB: 'low' (< 7u, the gen_low2_* kit) borrows the
 // short kit until its own pieces are ready

@@ -69,6 +69,7 @@ export const ACHIEVEMENTS = Object.freeze([
   // Fusion Risk Management's HQ: 2 North Riverside Plaza, Chicago (the hero
   // building riverside_plaza_2_n from tools/chicago_buildings)
   { ...trophy('business-continuity', 'Business Continuity Activated!', 'Destroyed Fusion HQ at 2 North Riverside Plaza, Chicago, in Havoc mode.', 'havoc', 'gold', 'h.fusionHQ', 1), art: 'business-continuity' },
+  { ...trophy('new-stadium', 'Time for a New Stadium', 'Destroy Soldier Field in a Chicago Havoc run. Breaking news: Arlington Heights and Hammond, Indiana have both offered free parking.', 'havoc', 'gold', 'h.soldierField', 1), art: 'new-stadium' },
 ].map((a, icon) => Object.freeze({ ...a, icon })));
 
 // New content never revokes or expands the original Platinum requirement.
@@ -177,6 +178,7 @@ export function createAchievementTracker({ storage, now = Date.now, onUnlock = (
         inc('h.buildings'); max('h.buildingsRun', ++run.buildings);
         if (value?.landmarkId === 'trump_tower' || (run.level === 'chicago' && value?.landmarkId === 'tower_401_n_wabash')) max('h.trumpTower', 1);
         if (run.level === 'chicago' && value?.landmarkId === 'riverside_plaza_2_n') max('h.fusionHQ', 1);
+        if (run.level === 'chicago' && value?.landmarkId === 'soldier_field') max('h.soldierField', 1);
       }
       else if (event === 'kill') {
         if (!['tank', 'heli', 'jet', 'mech', 'boss', 'soldier', 'artillery', 'drone'].includes(value)) return;

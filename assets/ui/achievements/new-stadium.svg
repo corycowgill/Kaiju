@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Time for a New Stadium achievement</title>
+  <desc id="desc">A broken stadium bowl on a colonnade, a moving van leaving, and two signposts pointing opposite ways, framed in gold on navy.</desc>
+  <defs>
+    <linearGradient id="gold" x2=".8" y2="1"><stop stop-color="#fff1b1"/><stop offset=".45" stop-color="#d9a647"/><stop offset="1" stop-color="#8a5420"/></linearGradient>
+    <linearGradient id="stone" x2="1" y2=".5"><stop stop-color="#efe6cf"/><stop offset=".55" stop-color="#cdbf9f"/><stop offset="1" stop-color="#8f8468"/></linearGradient>
+    <linearGradient id="glass" y2="1"><stop stop-color="#cfe6ea"/><stop offset="1" stop-color="#6d97a8"/></linearGradient>
+    <radialGradient id="night"><stop stop-color="#2a4d6e"/><stop offset="1" stop-color="#0b1529"/></radialGradient>
+    <clipPath id="shield"><path d="M128 19 220 52v87c0 44-52 76-92 98-40-22-92-54-92-98V52Z"/></clipPath>
+  </defs>
+  <rect x="3" y="3" width="250" height="250" rx="28" fill="#0a111f" stroke="#d6a94f" stroke-width="5"/>
+  <path d="M128 19 220 52v87c0 44-52 76-92 98-40-22-92-54-92-98V52Z" fill="url(#night)" stroke="url(#gold)" stroke-width="6"/>
+  <g clip-path="url(#shield)"><path d="M36 176h184v70H36Z" fill="#39424c"/><path d="M50 212h30m16 0h30m16 0h30m16 0h20" stroke="#f0c75e" stroke-width="4"/></g>
+  <!-- the two signs -->
+  <path d="M125 34h6v64h-6Z" fill="#5b5038"/>
+  <path d="M121 38H72l-12 10 12 10h49Z" fill="#2f7a4b" stroke="#fff4d0" stroke-width="2.5"/>
+  <path d="M135 62h49l12 10-12 10h-49Z" fill="#b5482b" stroke="#fff4d0" stroke-width="2.5"/>
+  <path d="M80 48h34M142 72h34" stroke="#fff4d0" stroke-width="5" stroke-linecap="round" stroke-dasharray="9 7"/>
+  <!-- the bowl, broken in two -->
+  <path d="M48 104c16-10 40-13 62-13l-6 16 14 8-10 21H62Z" fill="url(#glass)" stroke="#26343c" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M132 92c30-4 58 0 78 14l-16 30h-68l12-20-13-7Z" fill="url(#glass)" stroke="#26343c" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M53 113c16-7 34-9 50-9M57 123c14-5 34-7 52-7M130 104c26-4 54 0 74 10M136 117c22-2 46 0 62 7" stroke="#33505c" stroke-width="4" fill="none"/>
+  <!-- the colonnade -->
+  <path d="M56 136h60l-5 8H56Zm72 0h72v8h-66Z" fill="url(#stone)" stroke="#5b5038" stroke-width="2.5"/>
+  <path d="M61 144v30M73 144v30M85 144v30M97 144v30M145 144v30M157 144v30M169 144v30M181 144v30M193 144v30" stroke="url(#stone)" stroke-width="7"/>
+  <path d="m108 150 10 24" stroke="#cdbf9f" stroke-width="7"/>
+  <path d="M52 174h152v8H52Z" fill="url(#stone)" stroke="#5b5038" stroke-width="2.5"/>
+  <path d="m100 182 8-14 12 6 8-10 10 9 9-5 9 14Z" fill="#8d7d5e" stroke="#e8b65b" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- the moving van -->
+  <path d="M82 188h62v32H82Z" fill="#f4efe2" stroke="#1d232b" stroke-width="3"/><path d="M144 197h17l10 12v11h-27Z" fill="#d8652f" stroke="#1d232b" stroke-width="3" stroke-linejoin="round"/><path d="M150 201h9l6 8h-15Z" fill="#bfe3ee"/>
+  <path d="M103 198c6-6 16-6 20 0 2 8-6 14-10 16-4-2-12-8-10-16Z" fill="#8a5a2b" stroke="#1d232b" stroke-width="2"/><path d="M108 204h10M111 202v4M115 202v4" stroke="#fff" stroke-width="1.6"/>
+  <g fill="#1d232b" stroke="#c9ced4" stroke-width="3"><circle cx="98" cy="221" r="7"/><circle cx="157" cy="221" r="7"/></g>
+</svg>

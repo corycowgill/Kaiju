@@ -146,6 +146,7 @@
 
 .america-first-trophy-art { background-image:url('../assets/ui/achievements/america-first.svg');background-size:contain; }
 .business-continuity-trophy-art { background-image:url('../assets/ui/achievements/business-continuity.svg');background-size:contain; }
+.new-stadium-trophy-art { background-image:url('../assets/ui/achievements/new-stadium.svg');background-size:contain; }
 /* Phones (portrait or landscape): a slim one-line strip in the top corner, so it never covers play.
    Last in the file: it also overrides the reduced-motion transform above. */
 @media (max-width: 560px), (max-height: 550px), (pointer: coarse) and (max-width: 950px) {

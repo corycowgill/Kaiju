@@ -3,7 +3,7 @@ import { ACHIEVEMENTS } from './achievements.js';
 
 const number = (n) => i18n.formatNumber(Math.floor(n));
 const icon = (a, extra = '') => {
-  const own = a.art === 'america-first' || a.art === 'business-continuity'; // its own SVG
+  const own = ['america-first', 'business-continuity', 'new-stadium'].includes(a.art); // its own SVG
   const artClass = own ? `${a.art}-trophy-art` : a.art === 'challenges' ? 'challenge-trophy-art' : '';
   const position = own ? '50% 50%' : a.art === 'challenges'
     ? `${a.artIndex % 3 * 50}% ${Math.floor(a.artIndex / 3) * 100}%`

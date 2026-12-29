@@ -619,6 +619,7 @@ export const KTX2_VARIANTS = new Set([
   "buildings/chicago/six_north_michigan.glb",
   "buildings/chicago/sky55_1255_s_michigan.glb",
   "buildings/chicago/soldier_field.glb",
+  "buildings/chicago/soldier_field_lod1.glb",
   "buildings/chicago/soldier_field_wing.glb",
   "buildings/chicago/sonder_plymouth.glb",
   "buildings/chicago/sony_and_nikeown.glb",

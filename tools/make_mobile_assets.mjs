@@ -24,7 +24,7 @@ const filter = process.argv[2] ? new RegExp(process.argv[2]) : null;
 // textures) live in assets/m/ already: never regenerate them, only list them
 // (tools/optimize_assets.mjs compresses them in place)
 const PINNED = new Set([
-  'buildings/chicago/soldier_field.glb',      // = artist's soldier_field_mobile.glb (9.8k tris)
+  'buildings/chicago/soldier_field.glb',      // = build_soldier_field.py's m/soldier_field.glb (12.9k tris)
   'buildings/chicago/soldier_field_lod1.glb', // its matching LOD1
   // Seattle generic kit: trimmed phone meshes (side windows painted, fewer small parts; 41-85% fewer tris), built by
   // devtools/seattle/design/tools/build_seattle_kit.py's TRIM pass; desktop keeps the full meshes (seattle-design)
