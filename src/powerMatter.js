@@ -804,4 +804,6 @@ function shadeRock(g) {
 }
 const _made = {};
 /** { geo, hot }: a shape and, where something in it glows, that light alone (null: nothing does). */
+/** What there is to make: a few milliseconds each, for who wants them made one at a time. */
+export const matterShapes = () => Object.keys(MAKE);
 export function matterShape(name) { return _made[name] || (_made[name] = { hot: null, ...MAKE[name]() }); }

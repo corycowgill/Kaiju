@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { createLessons, firstLanguage, texts, STEPS } from './firstStreetSteps.js';
 
 const $ = (id) => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
-const OPEN = { fly: 4.4, hands: 2.8, first: 3.4 }; // (seconds from the first frame shown: the camera is down, the controls answer, the first lesson. The logo goes by itself: index.html)
+const OPEN = { still: 1.3, fly: 5, hands: 2.8, first: 3.4 }; // (seconds from the first frame shown: the camera sets off, for what is made ready behind the logo holds a frame up here and there; it is down, the controls answer, the first lesson. The logo goes by itself: index.html)
 const END = { see: 6.5, black: 1.5, stay: 2.4 }; // (s: the last blow is watched, the picture goes, the last line stands; then the menu's page takes it over)
 const READ = 2.2; // (s: the title stands at least this long before the city shows behind it)
 
@@ -76,14 +76,22 @@ export function createFirstStreet(g) {
     if (!s.act) return pad ? chip('L') : ['fwd', 'left', 'back', 'right'].map((a) => chip(g.key(a))).join('');
     return chip(pad ? g.padName(g.pad(s.act)) : g.key(s.act));
   }
+  function fill(s) {
+    $('ft-line').textContent = t(s.say); $('ft-keys').innerHTML = keys(s);
+    $('ft-dots').innerHTML = STEPS.map((_, i) => `<i${i < lessons.index ? ' class="d"' : i === lessons.index ? ' class="n"' : ''}></i>`).join('');
+  }
+  /** The lesson's line and the word over a car, drawn once behind the logo, too faint to see: either's first drawing holds the picture up for a tenth of a second. */
+  function rehearse() {
+    fill(lessons.now()); const car = $('grab-prompt'); if (!car) return;
+    const write = (what, key) => { car.querySelector('.what').textContent = what; car.querySelector('.kk').textContent = key; car.hidden = !what; };
+    write('GRAB CAR', 'E'); setTimeout(() => { if (at < OPEN.hands) write('', ''); }, 700);
+  }
   function say() {
     const s = at > OPEN.first && !left ? lessons.now() : null, box = $('ft-say'), line = s ? `${s.id}|${pad}` : '';
     if (line === shown) return; shown = line;
     for (const o of document.querySelectorAll('.ft-now')) o.classList.remove('ft-now');
     if (!s) { box.classList.remove('on'); return; }
-    $('ft-line').textContent = t(s.say); $('ft-keys').innerHTML = keys(s);
-    $('ft-dots').innerHTML = STEPS.map((_, i) => `<i${i < lessons.index ? ' class="d"' : i === lessons.index ? ' class="n"' : ''}></i>`).join('');
-    box.classList.remove('on'); void box.offsetWidth; box.classList.add('on');
+    fill(s); box.classList.remove('on'); void box.offsetWidth; box.classList.add('on');
     const hud = { move: 'joystick', smash: 'attack-btn', grab: 'grab-btn', throw: 'grab-btn', beam: 'pw-beam', ult: 'pw-ult' }[s.id];
     if (hud) $(hud)?.classList.add('ft-now');
   }
@@ -99,7 +107,7 @@ export function createFirstStreet(g) {
     /** The run is set up, still behind the black. */
     start() { state.rage = state.maxRage; hands(false); begin(lessons.now()); },
     /** The first frame is there to be seen (game.js, once the run has loaded). */
-    show() { setTimeout(() => { at = 0; clock = performance.now(); $('ft-title').classList.add('on'); el.classList.add('open'); document.body.classList.add('ft-open'); }, Math.max(0, READ * 1000 - (performance.now() - (taste.titled || performance.now())))); },
+    show() { setTimeout(() => { at = 0; clock = performance.now(); $('ft-title').classList.add('on'); el.classList.add('open'); document.body.classList.add('ft-open'); rehearse(); }, Math.max(0, READ * 1000 - (performance.now() - (taste.titled || performance.now())))); },
     /** A building came down: by the player's own blow, or big enough not to have been trodden on by the way. */
     fell(b) { if (at > OPEN.hands && !b.isBridge && (b.h > 5 || state.cooldowns.melee > 0)) lessons.tell('fell'); },
     hand(name) { if (name === 'throw') thrown = 1; },
@@ -135,7 +143,7 @@ export function createFirstStreet(g) {
       pose.on = at < OPEN.fly;
       if (!pose.on) return;
       pose.p.copy(cam.position); pose.q.copy(cam.quaternion);
-      const k = 1 - ease(clamp(at / OPEN.fly, 0, 1)), sn = Math.sin(state.yaw), cs = Math.cos(state.yaw), p = me();
+      const k = 1 - ease(clamp((at - OPEN.still) / (OPEN.fly - OPEN.still), 0, 1)), sn = Math.sin(state.yaw), cs = Math.cos(state.yaw), p = me();
       from.set(p.x - sn * 46 + cs * 30, 62, p.z - cs * 46 - sn * 30); at0.set(p.x + sn * 60 - cs * 8, 30, p.z + cs * 60 + sn * 8);
       q0.setFromRotationMatrix(m4.lookAt(from, at0, look.set(0, 1, 0)));
       cam.position.lerp(from, k); cam.quaternion.slerp(q0, k);

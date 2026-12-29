@@ -6,8 +6,9 @@
 // README.md).
 //
 // It also does the menu's share of the boot screen (window.__boot, index.html):
-// every webfont glyph the game can show, and every image / video the title menu
-// can show, are in memory before the menu is revealed (bootFonts, bootMedia).
+// every webfont glyph the game can show, and every image the title menu can
+// show, are in memory before the menu is revealed (bootFonts, bootMedia). Its
+// videos come in behind it (menuVideos): each has a picture standing in for it.
 // The trailer (intro and WATCH TRAILER) is the one thing that still streams:
 // 11 MB, played only on a first visit or when asked for.
 //
@@ -54,10 +55,10 @@ async function bootFonts() {
 // ------------------------------------------------------------- boot: media
 // Every image the title menu shows (CSS backgrounds in index.html, the
 // portraits game.js puts on the cards and the showcase) decoded and held, so
-// the CSS reuses the in-memory copy; every menu video fetched whole into a
-// blob: URL (bootVideoURL), so nothing streams when a card is hovered. The
-// card videos are then played once under the boot screen, so their decoders
-// and first frames are up before the first hover.
+// the CSS reuses the in-memory copy. Once the menu is up its videos follow,
+// each fetched whole into a blob: URL (bootVideoURL), so nothing streams when
+// a card is hovered: the backdrop reel first (it fades in over the still),
+// then the cards' clips, a card in use before the others.
 const MENU_IMAGES = ['assets/ui/menu/bg_still.webp', 'assets/ui/menu/mode_havoc.webp', 'assets/ui/menu/mode_title.webp',
   'assets/ui/menu/mode_lone.webp', 'assets/ui/menu/stage_tokyo.webp', 'assets/ui/menu/stage_chicago.webp',
   'assets/ui/menu/stage_dc.webp', 'assets/ui/menu/stage_nyc.webp', 'assets/ui/menu/stage_sf.webp', 'assets/ui/menu/stage_seattle.webp',
@@ -65,90 +66,39 @@ const MENU_IMAGES = ['assets/ui/menu/bg_still.webp', 'assets/ui/menu/mode_havoc.
 // The desktop backdrop reel (game.js _menuReel; phones and reduced motion keep the still)
 const REEL_OK = !isMobile && !(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
 // Phones (no hover: only the picked card's preview ever plays) fetch a card's clip when that card
-// first plays it (previewSrc): one 0.2-0.4 MB clip instead of all nine (2.6 MB) before the menu.
-const PREVIEWS_AT_BOOT = !isMobile;
-const MENU_VIDEOS = PREVIEWS_AT_BOOT ? [...new Set(rosterKeys().map((k) => MONSTERS[k].previewVideo).filter(Boolean))].map((f) => VID + f) : [];
-if (REEL_OK) MENU_VIDEOS.push(VID + 'menu_loop.mp4');
+// first plays it (previewSrc): one 0.2-0.4 MB clip instead of all nine (2.6 MB).
+const CARD_VIDEOS = isMobile ? [] : [...new Set(rosterKeys().map((k) => MONSTERS[k].previewVideo).filter(Boolean))].map((f) => VID + f);
+const REEL = VID + 'menu_loop.mp4';
 const _bootImgs = [];                         // (held: the decoded copies stay in the memory cache)
 const _bootVideos = new Map();                // 'assets/video/x.mp4' -> blob: URL
 window.__bootMedia = _bootVideos;             // (game.js reads the reel's)
-/** The blob: URL of a menu video loaded at boot, else its own URL (streams). */
-function bootVideoURL(path) { return _bootVideos.get(path) || path + VIDEO_V; }
-async function fetchWhole(url, onBytes) {
+async function fetchWhole(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
-  const type = res.headers.get('content-type') || 'video/mp4';
-  if (!res.body || !res.body.getReader) { const b = await res.blob(); onBytes(b.size, b.size); return b; }
-  const total = +res.headers.get('content-length') || 0;
-  const reader = res.body.getReader(), chunks = [];
-  let got = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    chunks.push(value); got += value.byteLength;
-    onBytes(got, total);
-  }
-  return new Blob(chunks, { type });
-}
-function cardsBuilt() {
-  return new Promise((resolve) => {
-    const has = () => document.querySelector('#monsterCards .monster-card');
-    if (has()) { resolve(); return; }
-    const mo = new MutationObserver(() => { if (has()) { mo.disconnect(); resolve(); } });
-    mo.observe(document.getElementById('monsterCards') || document.body, { childList: true, subtree: true });
-  });
+  return res.blob();
 }
 async function bootMedia() {
+  let n = 0;
   try {
-    // progress: bytes of the videos (guessed at 250 KB until their headers say), plus 30 KB an image
-    const IMG = 30e3, prog = new Map();
-    for (const p of MENU_VIDEOS) prog.set(p, [0, 250e3]);
-    for (const p of MENU_IMAGES) prog.set(p, [0, IMG]);
-    const report = () => {
-      let a = 0, b = 0;
-      for (const [got, tot] of prog.values()) { a += Math.min(got, tot); b += tot; }
-      boot.set('media', 0.9 * a / b);
-    };
-    await Promise.all([
-      ...MENU_IMAGES.map((p) => {
-        const im = new Image();
-        im.src = p;
-        _bootImgs.push(im);
-        return timeout(im.decode(), 30000).catch(() => {}).then(() => { prog.set(p, [IMG, IMG]); report(); });
-      }),
-      ...MENU_VIDEOS.map((p) => timeout(fetchWhole(p + VIDEO_V, (got, tot) => { prog.set(p, [got, Math.max(tot, got)]); report(); })
-        .then((blob) => { if (blob) _bootVideos.set(p, URL.createObjectURL(blob)); }), 60000)
-        .catch(() => { /* streams on demand instead, as before */ })
-        .then(() => { const v = prog.get(p); prog.set(p, [v[1], v[1]]); report(); })),
-    ]);
-    // The card videos' decoders and first frames, under the boot screen
-    await timeout(cardsBuilt(), 90000);
-    await timeout(warmCardVideos(), 5000);
+    await Promise.all(MENU_IMAGES.map((p) => {
+      const im = new Image();
+      im.src = p;
+      _bootImgs.push(im);
+      return timeout(im.decode(), 30000).catch(() => {}).then(() => boot.set('media', 0.98 * ++n / MENU_IMAGES.length));
+    }));
   } finally {
     boot.set('media', 1);
   }
 }
-/** Plays each card's preview once (muted, under the boot screen) and parks it on its first frame. */
-function warmCardVideos() {
-  // (only the clips that are in memory: a phone's arrive with the first card that plays one)
-  const cards = [...document.querySelectorAll('#monsterCards .monster-card')].filter((c) => c.dataset.previewVideo && _bootVideos.has(VID + c.dataset.previewVideo));
-  return Promise.all(cards.map((card) => new Promise((resolve) => {
-    const v = ensurePreview(card);
-    if (!v) { resolve(); return; }
-    let done = false;
-    const end = () => {
-      if (done) return;
-      done = true;
-      if (!(menuShown() && (card.classList.contains('selected') || card.classList.contains('pad-focus') || card.matches(':hover')))) {
-        v.pause(); v.classList.remove('on');
-        try { v.currentTime = 0; } catch (e) { /* not seekable yet */ }
-      }
-      resolve();
-    };
-    v.addEventListener('playing', () => setTimeout(end, 250), { once: true });
-    v.addEventListener('error', end, { once: true });
-    v.play().catch(end);
-  })));
+/** The menu's videos, once it is up: one at a time, and none while a run is loading or played (they would share its line). */
+async function menuVideos() {
+  const idle = async () => { while (!menuShown() || document.getElementById('loading-screen')?.classList.contains('visible')) await new Promise((r) => setTimeout(r, 500)); };
+  if (REEL_OK) {
+    await idle();
+    await fetchWhole(REEL + VIDEO_V).then((b) => URL.createObjectURL(b), () => REEL + VIDEO_V).then((u) => _bootVideos.set(REEL, u));
+    window.dispatchEvent(new Event('kh-reel')); // (game.js _menuReel)
+  }
+  for (const p of CARD_VIDEOS) { await idle(); await askPreview(p); }
 }
 
 function sessionGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
@@ -262,27 +212,27 @@ function playIntro() {
 
 // ------------------------------------------------------ card video previews
 // Cards are built by game.js; we hook them by delegation so load order
-// doesn't matter. The <video> is made at boot (warmCardVideos) from the
-// blob: URL bootMedia fetched, and plays when a card is hovered, focused by
-// keyboard/gamepad, or selected, and only while the title menu is up: a run
+// doesn't matter. The <video> is made from the clip's blob: URL the first
+// time it plays: when a card is hovered, focused by keyboard/gamepad, or selected, and only while the title menu is up: a run
 // hides #menu, which stops every preview and drops its decoder (the selected
 // card used to keep looping behind the game); back at the menu it reloads
 // from the same blob: URL, no network.
 const menuEl = document.getElementById('menu');
 const menuShown = () => !!menuEl && !menuEl.classList.contains('hidden');
-// A card's preview source. Loaded at boot: its blob: URL. On demand (phones): fetched whole the
-// first time the card plays it and kept as a blob: URL like the boot ones (back at the menu after
-// a run it reloads from memory); '' until it is in, and the card shows its portrait meanwhile, as
-// it does until any preview's first frame. A failed fetch streams from the file instead.
-const _previewAsked = new Map();              // path -> true once fetched (or failed)
+// A card's preview source: its blob: URL once the clip is in (menuVideos, or asked for here the
+// first time the card plays it), kept so that a menu shown again after a run plays it from memory;
+// '' until then, and the card shows its portrait meanwhile, as it does until any preview's first
+// frame. A failed fetch streams from the file instead.
+const _previewAsked = new Map();              // path -> promise, settled once fetched (or failed)
+function askPreview(path) {
+  let p = _previewAsked.get(path);
+  if (!p) _previewAsked.set(path, p = fetchWhole(path + VIDEO_V).then((b) => URL.createObjectURL(b), () => path + VIDEO_V).then((u) => { _bootVideos.set(path, u); }));
+  return p;
+}
 function previewSrc(card) {
   const path = VID + card.dataset.previewVideo;
-  if (PREVIEWS_AT_BOOT || _bootVideos.has(path) || _previewAsked.get(path) === true) return bootVideoURL(path);
-  if (!_previewAsked.has(path)) {
-    _previewAsked.set(path, false);
-    fetchWhole(path + VIDEO_V, () => {}).then((blob) => { _bootVideos.set(path, URL.createObjectURL(blob)); }, () => {})
-      .then(() => { _previewAsked.set(path, true); updateCard(card, card.matches(':hover')); });
-  }
+  if (_bootVideos.has(path)) return _bootVideos.get(path);
+  if (!card._waits) { card._waits = true; askPreview(path).then(() => { card._waits = false; updateCard(card, card.matches(':hover')); }); }
   return '';
 }
 function ensurePreview(card) {
@@ -414,3 +364,4 @@ hookCards();
 hookTrailer();
 bootFonts();
 bootMedia();
+boot.until('menu').then(menuVideos);

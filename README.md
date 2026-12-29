@@ -6,7 +6,7 @@
 
 A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio that lets the model cook, then eats whatever comes out of the oven.
 
-Current build: **v1.39.1** (`index.html` import map; `src/game.js` logs it on boot).
+Current build: **v1.39.2** (`index.html` import map; `src/game.js` logs it on boot).
 
 ---
 
@@ -1021,7 +1021,8 @@ The speaker button mutes everything (SFX, music and voice).
 
 Hosting: a push to `main` runs `.github/workflows/publish.yml`, which puts together
 what players need (`tools/build_site.mjs`: about 650 MB of the repo's 1 GB, every file
-as it is), checks that nothing the game names is missing, and publishes it. For that,
+as it is but the game's own code, which goes without its comments and indentation), checks
+that nothing the game names is missing, and publishes it. For that,
 **Settings → Pages → Source** must say **GitHub Actions**. With **Deploy from a branch**
 (**main**, **/ (root)**) GitHub publishes the whole repo instead; that is also the way
 back, as long as the repo stays under GitHub Pages' 1 GB. To undo the release that

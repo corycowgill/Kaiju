@@ -1,7 +1,9 @@
 // Put together the folder that is published: everything a player's browser can ask for, and nothing else.
-// The files are copied as they are (no bundling, no shrinking), so the game plays the same from it as from the repo.
+// The files are copied as they are, so the game plays the same from it as from the repo. Only the game's own code goes without
+// its comments and indentation (tools/lean_code.mjs: the same program word for word, a quarter less to download).
 //
-// usage: node tools/build_site.mjs [out-folder]     default: _site, a new or empty folder   (no npm install needed)
+// usage: node --expose-internals tools/build_site.mjs [out-folder]     default: _site, a new or empty folder   (no npm install
+//        needed; without --expose-internals the code is copied as it is too)
 //        node tools/build_site.mjs --list           only say what goes in and what stays out
 //
 // What stays out, and why no browser asks for it:
@@ -17,12 +19,17 @@ import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { importsOf } from './make_vendor.mjs';
+import { canLean, leanCode } from './lean_code.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LIMIT_MB = 950; // GitHub Pages takes 1 GB: stop well before it
 const data = (f) => import(pathToFileURL(path.join(REPO, f)).href);
+
+/** A file as it is published. */
+const published = (f) => { const b = fs.readFileSync(path.join(REPO, f)); return canLean() && /^src\/.+\.js$/.test(f) ? Buffer.from(leanCode(b.toString('utf8'))) : b; };
 
 /** What is published and what is left out, by name. Files git ignores are neither. */
 export async function siteFiles(files = null) {
@@ -93,13 +100,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (!only) {
     // (it only ever writes, and only to a new or empty folder: it deletes nothing)
     if (fs.existsSync(OUT) && fs.readdirSync(OUT).length) { console.error(`${OUT} has files in it: name a new folder`); process.exit(1); }
-    for (const f of site) { const to = path.join(OUT, f); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(REPO, f), to); }
+    for (const f of site) { const to = path.join(OUT, f); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.writeFileSync(to, published(f)); }
     fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
-    for (const f of site) if (!fs.readFileSync(path.join(OUT, f)).equals(fs.readFileSync(path.join(REPO, f)))) bad.push(`${f}: the copy differs`);
+    for (const f of site) if (!fs.readFileSync(path.join(OUT, f)).equals(published(f))) bad.push(`${f}: the copy differs`);
+    const code = site.filter((f) => /^src\/.+\.js$/.test(f)), kb = (root) => code.reduce((n, f) => n + zlib.gzipSync(fs.readFileSync(path.join(root, f))).length, 0) / 1000;
+    console.log(canLean() ? `the game's code on the line: ${kb(OUT).toFixed(0)} KB, ${kb(REPO).toFixed(0)} with its comments` : 'the code is copied with its comments (start this with node --expose-internals)');
   }
   bad = bad.concat(await siteFaults(site, only ? REPO : OUT));
   if (size(site) > LIMIT_MB) bad.push(`${size(site).toFixed(0)} MB: over ${LIMIT_MB} MB, and GitHub Pages takes 1,000`);
   for (const b of bad.slice(0, 40)) console.error('  ! ' + b);
   if (bad.length) { console.error(`${bad.length} faults: not fit to publish`); process.exit(1); }
-  console.log(only ? 'nothing the game names is missing' : `written to ${OUT}: every copy the same as its source, nothing the game names is missing`);
+  console.log(only ? 'nothing the game names is missing' : `written to ${OUT}: every copy true to its source, nothing the game names is missing`);
 }

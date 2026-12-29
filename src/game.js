@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.39.1', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.39.2', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -19,7 +19,7 @@ import { unlockFighter, wordWatch } from './secretFighters.js';
 import { loadKaijuModel } from './kaijuLoader.js';
 import { KaijuDuelRival, duelHealth, findDuelSpawns } from './kaijuDuel.js';
 import { KaijuWrestling } from './kaijuWrestling.js';
-import { buildingParts, partGone, tearFacade, nearestStatue, stInnerView, Building, buildCity, spawnCars, keepTrafficNear, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, releaseLevels, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, forEachPieceNear, rubbleTouched, markRubbleDirty, forgetPieceKeys, forEachCarMaterial, streetPoints, standCar } from './city.js';
+import { buildingParts, partGone, tearFacade, nearestStatue, stInnerView, Building, buildCity, spawnCars, keepTrafficNear, spawnCivilians, flushBodiesIM, loadBuildingTemplates, readBuildingsAhead, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelData, releaseLevels, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, forEachPieceNear, rubbleTouched, markRubbleDirty, forgetPieceKeys, forEachCarMaterial, streetPoints, standCar } from './city.js';
 import { setSnow, dressSnow, snowMaterial } from './levels/winterSnow.js';
 import { WINTER_LOOK } from './levels/chicagoWinter.js';
 import { createKaijuCam } from './kaijuCam/kaijuCam.js';
@@ -43,7 +43,8 @@ import {
 } from './effects.js';
 import { Pickup, rollDrop } from './pickups.js';
 import audio from './audio.js';
-import { initAssetCache, getCacheStats, disposeInstance, markShared, reportLoadError, warnOnce, onGLBParsed, canonMaterialMaps, unpackTexture } from './assetCache.js';
+import { matterShape, matterShapes } from './powerMatter.js';
+import { initAssetCache, getCacheStats, disposeInstance, markShared, reportLoadError, warnOnce, onGLBParsed, canonMaterialMaps, unpackTexture, prefetch } from './assetCache.js';
 import { QUALITY, Q_HIGH, Q_MED, Q_LOW, isMobile, QUALITY_PROFILE, GLB_CONTENT, LEGACY_VFX, setQualityAndReload } from './quality.js';
 import { batchCars, batchMovers, resetMoverBatches } from './carBatch.js';
 import { cutLightCost, installFastDraw } from './renderPerf.js';
@@ -56,7 +57,7 @@ import { KAIJU_POWERS, bigLens, spawnKaijuPower, spawnPowerAftermath, spawnPower
 import { puffs, releasePowerPart, warmPowerPool } from './powerVfx.js';
 import { bindWater, wadeSpeedMult, wadeSink, updateWading, footfall as waterFootfall, impact as waterImpact, boatSunk, waterDepth, riverDrop } from './waterPlay.js';
 import { fxNear } from './fxBatch.js';
-import vfx, { listBuilders, resetPooledLights, flipbookWarmMeshes, effectTextures, flipbooksReady, emitParticles as _vfxEmit, tickParticles as _vfxTick, resetParticles, setParticleRecorder, warnMark, landingMark, landingClock, landingDone, shellCore } from './vfx.js';
+import vfx, { listBuilders, resetPooledLights, flipbookWarmMeshes, effectTextures, flipbooksReady, askFlipbooks, emitParticles as _vfxEmit, tickParticles as _vfxTick, resetParticles, setParticleRecorder, warnMark, landingMark, landingClock, landingDone, shellCore } from './vfx.js';
 import { emitGrit, tickGrit, resetGrit, setGritRecorder } from './grit.js';
 import { createLocalMatch } from './localMultiplayer.js';
 import { createOnlineUI } from './online/ui.js';
@@ -1022,10 +1023,9 @@ function _captureEnv() {
     const hidden = scene.children.filter((o) => o.visible && o !== sky && !o.isLight);
     for (const o of hidden) o.visible = false;
     // (Chicago: under a fixed mid-slide sky; the look layer tints it as dusk comes on)
-    // (the first visit: the camera hooks would show, and link, half the city again)
-    const hook = scene.onBeforeRender; if (_FIRST) scene.onBeforeRender = () => {};
-    withLookEnvSky(() => cubeCam.update(renderer, scene));
-    scene.onBeforeRender = hook;
+    // (the camera hooks would show, and link, half the city again: two seconds and more at every change of city)
+    const hook = scene.onBeforeRender; scene.onBeforeRender = () => {};
+    try { withLookEnvSky(() => cubeCam.update(renderer, scene)); } finally { scene.onBeforeRender = hook; }
     for (const o of hidden) o.visible = true;
     _chiSkyMat.uniforms.uEnv.value = 0;
     const env = pmrem.fromCubemap(cubeTarget.texture).texture;
@@ -1037,7 +1037,6 @@ function _captureEnv() {
     pmrem.dispose();
   } catch (e) { console.warn('PMREM env failed:', e); }
 }
-if (Q_HIGH && !_FIRST) _captureEnv(); // (there: once, with its city)
 
 // A stand-in play-limit barrier until the first city is built (every level brings its own: buildWorldCity
 // swaps it in); never added to the scene
@@ -1483,47 +1482,30 @@ const world = {
   showMessage,
 };
 
-// Level layout data (Chicago's map JSON); a failed fetch falls back to Tokyo
-try {
-  await loadLevelData(_mapOf(selectedLevel));
-} catch (e) {
-  reportLoadError('PreLoad', 'level ' + selectedLevel, e);
-  selectedLevel = 'tokyo';
-}
-await _loadRingAudience(selectedLevel);   // (a boot straight into a title match: ?mode=wrestling)
-
-let _firstLoad = null;
-// Pre-load tree + pedestrian GLB templates so buildCity can use them.
-// Skipped only on the procedural-only path (phone on LOW); phones on MED/HIGH
-// load the same GLBs as desktop, with reduced textures (assetCache.assetURL).
-if (GLB_CONTENT) {
+/** The trees, people and vehicles a city is built with (what is already here is not loaded again; what fails has its procedural
+ *  stand-in). Phones on LOW take the vehicles only: one mesh a car, where the procedural one is ~6 draws, the biggest draw cost there. */
+async function _cityModels(map, tell = null /* (0..1) */) {
+  let n = 0; const car = (_, of) => tell?.(Math.min(1, ++n / of)); // (in whatever order they come)
   try {
-    window.__dbg && window.__dbg('DBG · loading tree + pedestrian templates…');
+    if (!GLB_CONTENT && !_dataLevel(selectedLevel)) return;
     await initAssetCache();
-    const props = [loadTreeTemplates(undefined, _mapOf(selectedLevel)), _FIRST ? null : loadPedestrianTemplates(), loadCarTemplates(undefined, _mapOf(selectedLevel))];
-    await Promise.all(props);
-    // The first visit: all else it needs is asked for once these are in (they share one line), and comes while the city is put up
-    if (_FIRST) { _firstLoad = { buildings: loadBuildingTemplates(() => {}, 'first'), kaiju: loadKaijuModel('cindervault', () => {}) }; await new Promise((r) => setTimeout(r, 20)); }
-    window.__dbg && window.__dbg('DBG · tree + pedestrian templates loaded', '#9f9');
+    await Promise.all(GLB_CONTENT ? [loadTreeTemplates(undefined, map), _FIRST ? null : loadPedestrianTemplates(), loadCarTemplates(car, map)] : [loadCarTemplates(car, map)]);
   } catch (e) {
-    reportLoadError('PreLoad', 'tree/pedestrian/car templates', e); // procedural fallbacks
-  }
-} else {
-  window.__dbg && window.__dbg('DBG · LOW phone: skipping tree/ped GLB preload');
-  // Chicago on phone LOW still gets its GLB vehicles: one mesh a car (the
-  // procedural fallback car is ~6 draws, the level's biggest draw cost there)
-  if (_dataLevel(selectedLevel)) {
-    try {
-      await initAssetCache();
-      await loadCarTemplates(undefined, _mapOf(selectedLevel));
-    } catch (e) {
-      reportLoadError('PreLoad', 'car templates', e); // procedural fallback
-    }
+    reportLoadError('PreLoad', 'tree/pedestrian/car templates', e);
   }
 }
+// No city stands behind the menu. It is opaque: one was built, lit and drawn there unseen, twelve of the eighteen seconds
+// before the menu came up, and thrown away whenever another was picked. START builds the one that is played (_switchLevel),
+// and what that takes is fetched and read while the player chooses (_getAhead). Only the first visit's street is put up here.
+let _firstLoad = null;
+if (_FIRST) {
+  try { await loadLevelData(_mapOf(selectedLevel)); }
+  catch (e) { reportLoadError('PreLoad', 'level ' + selectedLevel, e); selectedLevel = 'tokyo'; }
+  await _cityModels(_mapOf(selectedLevel));
+  // All else it needs is asked for once these are in (they share one line), and comes while the city is put up
+  if (GLB_CONTENT) { _firstLoad = { buildings: loadBuildingTemplates(() => {}, 'first'), kaiju: loadKaijuModel('cindervault', () => {}) }; await new Promise((r) => setTimeout(r, 20)); }
+}
 
-// Build city
-window.__dbg && window.__dbg('DBG · buildCity starting…');
 // Everything in the scene before the city is built (lights, sky, barrier)
 // survives an in-place restart; everything added after is torn down.
 const _sceneBaseline = new Set(scene.children);
@@ -1604,7 +1586,7 @@ bindLook({
   renderer, scene, sun, sunOffset: _sunOffset, hemi, ambient, fill: rimLight, sky, hasEnv: Q_HIGH,
   bloom: () => bloomPass, bloomK: bloomPass ? bloomPass.strength / 0.85 : 1, cine: () => window.__cinePass,
 });
-let _lookLevel = 'tokyo', _looked = false;
+let _lookLevel = null, _looked = false; // (null: no city's yet)
 function applyLevelLook(level) {
   const changed = level !== _lookLevel;
   if (changed) _applyLevelStatics(level);
@@ -1714,8 +1696,7 @@ function _dressStage() {
   for (const o of scene.children) if (!_sceneBaseline.has(o) && !o.isLight) dressSnow(o);
   forEachCarMaterial(snowMaterial);
 }
-buildWorldCity();
-window.__dbg && window.__dbg('DBG · buildCity OK', '#9f9');
+if (_FIRST) buildWorldCity();
 
 /** Building groups with nothing under them once the GLB buildings are placed
  *  (their visuals are per-tile InstancedMeshes; the group only carries the
@@ -1735,21 +1716,15 @@ function _detachEmptyBuildingGroups() {
   }
   for (const g of gone) { g.parent = null; g.dispatchEvent({ type: 'removed' }); }
 }
-// The menu backdrop's first flipbook (once its sheet loads, ~0.3 s into the
-// menu) linked on first use: up to a 1 s menu freeze. Its two programs link
-// now, before the first backdrop frame, first-use lookups included.
-const _flipWarm = new THREE.Group();
-for (const m of flipbookWarmMeshes()) _flipWarm.add(m);
-_linkAsync(_flipWarm).then(() => _flipWarm.children.forEach((m) => {
-  const pr = renderer.properties.get(m.material).currentProgram;
-  if (pr) { pr.getUniforms(); pr.getAttributes(); }
-}));
-// Desktop: link the effect set at once, behind the boot screen (it waits for
-// _vfxMenuDone before revealing the menu); a START before then skips this.
-// (The links used to start 3.7 s after the menu showed: 1-6 s menu stalls.)
-// (on the next task: its state is declared further down this module)
-let _vfxMenuDone = null;
-if (!isMobile && !_FIRST) setTimeout(() => { if (!state.kaiju && !_startingGame) _linkVfxBehindMenu(); }, 0);
+// The first visit: the two programs its first explosion draws with, linked while the street is loading
+if (_FIRST) {
+  const _flipWarm = new THREE.Group();
+  for (const m of flipbookWarmMeshes()) _flipWarm.add(m);
+  _linkAsync(_flipWarm).then(() => _flipWarm.children.forEach((m) => {
+    const pr = renderer.properties.get(m.material).currentProgram;
+    if (pr) { pr.getUniforms(); pr.getAttributes(); }
+  }));
+}
 
 // ------------------------- Game state -------------------------
 const state = {
@@ -3416,15 +3391,15 @@ const _reelOk = !isMobile && !(typeof matchMedia === 'function' && matchMedia('(
 let _reel = null;
 const _REEL_URL = 'assets/video/menu_loop.mp4';
 const _REEL_V = '?v=3';  // keep in step with intro.js VIDEO_V
-let _reelWait = null; // the boot media wait: a promise, then true
+let _reelWait = false; // waiting for the file (intro.js menuVideos), the still standing in for it
 function _menuReel(on) {
   if (_FIRST) return;
   if (!_reelOk) return;
   // The session's intro trailer plays over the menu first: wait for it
   if (on && document.getElementById('intro-video')) { setTimeout(() => _menuReel(_menuVisible()), 700); return; }
-  // At boot it plays from the blob: URL intro.js fetched whole (window.__bootMedia), never streaming
-  if (on && window.__boot && _reelWait !== true && !window.__bootMedia?.has(_REEL_URL)) {
-    if (!_reelWait) _reelWait = window.__boot.until('media').then(() => { _reelWait = true; _menuReel(_menuVisible() && !menuEl.classList.contains('mn-loading')); });
+  // It plays from the blob: URL intro.js fetched whole once the menu was up (window.__bootMedia), never streaming
+  if (on && window.__boot && !window.__bootMedia?.has(_REEL_URL)) {
+    if (!_reelWait) { _reelWait = true; window.addEventListener('kh-reel', () => _menuReel(_menuVisible() && !menuEl.classList.contains('mn-loading')), { once: true }); }
     return;
   }
   if (on) {
@@ -3475,9 +3450,9 @@ new MutationObserver(() => {
 }).observe(_menuLoadingEl, { attributes: true, attributeFilter: ['class'] });
 // Boot prewarm (see .mn-warm in index.html) behind the boot screen (window.__boot,
 // index.html): the menu is drawn under it with every step showing until the
-// webfonts, the menu's images and videos (intro.js bootFonts / bootMedia) and the
-// portraits are in memory, then until the menu's first raster and the city's
-// first frames behind it have settled (30 frames in a row under 50 ms). Only then
+// webfonts, the menu's images (intro.js bootFonts / bootMedia) and the
+// portraits are in memory, then until its first raster has settled (12 frames
+// in a row under 50 ms). Only then
 // is the menu revealed. A step change (a run started under it) ends the warm early.
 _showFighter(Object.keys(MONSTERS)[0], true);
 if (!_FIRST) menuEl.classList.add('mn-warm');
@@ -3488,23 +3463,51 @@ if (!_FIRST) {
   (async () => {
     // (a face or file that never arrives fails open: the menu still shows, that asset loads on use)
     await wait(Promise.all([boot?.until('fonts'), boot?.until('media'), _portraitsReady]), 60000);
-    // desktop: the effect set's programs, linked behind the boot screen too (_linkVfxBehindMenu)
-    if (!isMobile) await wait(_vfxMenuDone || Promise.resolve(), 20000);
     let calm = 0, last = performance.now();
     const warmStarted = last;
     // Font/layout cost varies by language and device; a low frame rate must
     // never leave a translated menu behind the loading screen indefinitely.
-    while (calm < 30 && menuEl.classList.contains('mn-warm') && performance.now() - warmStarted < 6000) {
+    while (calm < 12 && menuEl.classList.contains('mn-warm') && performance.now() - warmStarted < 6000) {
       await frame();
       const now = performance.now();
       calm = now - last < 50 ? calm + 1 : 0;
       last = now;
-      boot?.set('warm', calm / 30);
+      boot?.set('warm', calm / 12);
     }
     menuEl.classList.remove('mn-warm');
     await frame(); await frame(); // (the steps back to hidden, under the boot screen)
     boot?.finish();
+    _getAhead();
   })();
+}
+/** What START is going to need, fetched and read while the player chooses: the city's map, streets and traffic as soon as the
+ *  menu is up, and once they have gone past the title, its fighter, army and buildings. A few at a time (the menu goes on
+ *  moving), and START takes over where this stops. Not on phones: what they fetch is asked about first (_showMobileDataWarning). */
+let _army = null, _armyTell = null; // (asked for once; whoever asks last is told how far it is)
+function _loadArmy(tell) { _armyTell = tell; return (_army ??= loadEnemyTemplates((...a) => _armyTell?.(...a))); }
+async function _getAhead() {
+  if (isMobile || navigator.connection?.saveData) return;
+  const later = (ms) => new Promise((r) => setTimeout(r, ms)), free = () => !_startingGame && !state.kaiju && !_worldTemplatesLoaded;
+  await initAssetCache();
+  let had = '';
+  while (free()) {
+    const map = _mapOf(selectedLevel), same = () => free() && _mapOf(selectedLevel) === map, past = _menuStepNow() !== 'title';
+    const chosen = state.monsterKey && MONSTERS[state.monsterKey]?.model, now = `${map}|${past}|${chosen}`;
+    if (now === had) { await later(300); continue; }
+    try {
+      await loadLevelData(map); if (!same()) continue;
+      await _cityModels(map); if (!same()) continue;
+      askFlipbooks();
+      if (past) {
+        if (chosen) await prefetch(`./assets/${chosen}`);
+        _preloadUpgradeArt();
+        await _loadArmy(null); if (!same()) continue;
+        await loadDebrisTemplates(map); if (!same()) continue;
+        await readBuildingsAhead(map, () => same() && (state.monsterKey && MONSTERS[state.monsterKey]?.model) === chosen);
+      }
+    } catch (e) { console.info('[menu] not all of the city came ahead; START asks again:', e?.message || e); }
+    had = now;
+  }
 }
 if (/[?&]debug\b/.test(location.search)) window.__menuQA = { pad: _menuPad, rows: () => _menuRows().map((r) => r.length), step: (s) => _setMenuStep(s) };
 
@@ -3597,11 +3600,10 @@ function _disposeKaijuGLB(glb) {
 //  - START, behind the loading screen: the kaiju, one of each enemy and the
 //    whole scene (GLB buildings just flushed in), awaited in full, then one
 //    warm frame links the shadow-depth variants with nothing else queued;
-//  - the effects: desktop, behind the idle title menu, two programs in
-//    flight at a time (_linkVfxBehindMenu); phones all at once from the
-//    first gameplay frame, never waited on (_queueVfxLinks); whatever a
-//    desktop START leaves unlinked, one builder at a time after the first
-//    frames (_linkVfxInSlices).
+//  - the effects: with them, at START. (Only a run that skipped that, the
+//    procedural kaiju's: phones all at once from the first gameplay frame,
+//    never waited on (_queueVfxLinks), desktop one builder at a time after
+//    the first frames (_linkVfxInSlices).)
 // Staged throwaways are dropped without disposing their materials, which
 // would release the programs again.
 
@@ -3654,12 +3656,12 @@ function _depthStandIns(roots) {
     r.traverse((o) => {
       const m = o.material;
       if (!o.isMesh || !o.castShadow || !m || Array.isArray(m)) return;
-      const side = m.shadowSide != null ? m.shadowSide : _SHADOW_SIDE[m.side];
+      const side = m.shadowSide != null ? m.shadowSide : _SHADOW_SIDE[m.side], own = o.customDepthMaterial;
       const key = [o.isInstancedMesh, o.isSkinnedMesh, !!o.morphTargetInfluences, side, !!m.map, m.alphaTest > 0, !!m.alphaMap,
-        !!(m.displacementMap && m.displacementScale), o.receiveShadow, o.geometry.attributes.uv ? 1 : 0].join('|');
+        !!(m.displacementMap && m.displacementScale), o.receiveShadow, o.geometry.attributes.uv ? 1 : 0, own ? own.customProgramCacheKey() + JSON.stringify(own.defines || 0) : ''].join('|');
       if (seen.has(key)) return;
       seen.add(key);
-      const d = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+      const d = own || new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); // (own: a torn building's; three sets the same on it, as it is drawn)
       d.side = side; d.map = m.map; d.alphaTest = m.alphaTest; d.alphaMap = m.alphaMap;
       d.displacementMap = m.displacementMap; d.displacementScale = m.displacementScale; d.displacementBias = m.displacementBias;
       let px;
@@ -3712,56 +3714,6 @@ function _queueVfxLinks() {
   for (const g of _stageVfx()) _vfxStaged.add(g);
   _vfxLinked = _linkAsync(_vfxStaged, undefined, false);
   console.log(`[prewarm:vfx] effect set queued in ${(performance.now() - t0).toFixed(0)} ms (${renderer.info.programs.length} programs)`);
-}
-/** Behind the idle menu: at most two programs in flight (one staged mesh's
- *  material each, compile() only), topped up every 100 ms as they finish
- *  linking; materials whose program already exists go straight through.
- *  The whole set in flight at once held up the GPU process's other work for
- *  ~1.6 s and froze the menu's frames; two at a time they don't (~7 s for
- *  the set, cold). Stops when START is pressed: what's left is linked after
- *  the first frames (_linkVfxInSlices). */
-function _linkVfxBehindMenu() {
-  if (_vfxLinked) return;
-  let done;
-  _vfxMenuDone = new Promise((r) => { done = r; });
-  const t0 = performance.now();
-  _vfxStaged = new THREE.Group();
-  const items = [], seen = new Set();
-  for (const g of _stageVfx()) {
-    _vfxStaged.add(g);
-    g.traverse((o) => {
-      if (!o.material || Array.isArray(o.material) || seen.has(o.material)) return;
-      seen.add(o.material);
-      items.push(o.clone(false)); // that one material, without the children
-    });
-  }
-  // Once linked, the program's first-use work too (error log and uniform
-  // and attribute lookups, each a sync round trip to the GPU process; on a
-  // first draw in play they waited 2 s behind a busy GPU process)
-  const pending = (o) => {
-    const pr = renderer.properties.get(o.material).currentProgram;
-    if (!pr) return false;
-    if (!pr.isReady()) return true;
-    pr.getUniforms(); pr.getAttributes();
-    return false;
-  };
-  const CAP = 2;
-  let i = 0;
-  const inFlight = [];
-  const next = () => {
-    if (state.kaiju || _startingGame) { _vfxLinked = null; done(); return; }
-    for (let k = inFlight.length - 1; k >= 0; k--) if (!pending(inFlight[k])) inFlight.splice(k, 1);
-    while (i < items.length && inFlight.length < CAP) {
-      const o = items[i++];
-      _linkAsync(o, undefined, false);
-      if (pending(o)) inFlight.push(o);
-    }
-    if (inFlight.length) { setTimeout(next, 100); return; }
-    console.log(`[prewarm:vfx] ${items.length} effect materials linked behind the menu in ${(performance.now() - t0).toFixed(0)} ms (${renderer.info.programs.length} programs)`);
-    done();
-  };
-  _vfxLinked = Promise.resolve();
-  next();
 }
 function _linkVfxInSlices() {
   if (_vfxLinked) return _vfxLinked;
@@ -3828,6 +3780,7 @@ async function _firstRest() {
       console.log(`[first visit] what falls: ${all.length} pieces linked and drawn at ${((performance.now() - t0) / 1000).toFixed(1)} s`);
     }
     await flipbooksReady();
+    for (const name of matterShapes()) { matterShape(name); await frame(); } // (made inside the first effect that has them they held a frame up for 75 ms)
     const sets = []; for (const g of _stageEach('wrestlingFx')) { sets.push(g); await frame(); } // (no bout is fought here)
     await warm(sets, 'effects');
     sets.forEach(pool); _vfxWarmLevel = world.level; _vfxLinked = Promise.resolve();
@@ -4356,13 +4309,14 @@ function _teardownScene() {
 
 /** The menu picked a different level than the one built: swap the city
  *  (its boot-time props/vehicles and layout load first, only what's missing). */
-let _keptLevels = [world.level];
-async function _switchLevel(loadingStatus) {
+let _keptLevels = []; // (cities whose models are in memory)
+async function _switchLevel(loadingStatus, tell = () => {} /* how far it is, 0..1 */) {
   if (loadingStatus) loadingStatus.textContent = 'TRAVELLING TO ' + LEVELS[selectedLevel].name;
   const city = _base(selectedLevel); // (between a stage and its base: the models are all here)
-  await loadLevelData(city);
+  await loadLevelData(city); tell(.2);
   await _loadRingAudience(selectedLevel);
-  if (GLB_CONTENT) await loadLevelTemplates(city);
+  await _cityModels(city, (f) => tell(.2 + .5 * f)); tell(.7);
+  if (loadingStatus) await new Promise((r) => setTimeout(r, 40)); // (drawn before the page is busy with the city)
   _teardownScene();
   // The models of this city and the one just left stay (a rematch elsewhere and back is quick); a phone
   // keeps only this one
@@ -4574,7 +4528,8 @@ async function _startGameInner(key) {
     // Initialize asset cache (IndexedDB) before any loads
     const cacheWarm = await initAssetCache();
     loadingStatus.textContent = cacheWarm ? 'LOADING FROM CACHE' : 'DOWNLOADING ASSETS';
-    if (needSwitch) await _switchLevel(loadingStatus);
+    const streets = needSwitch ? 15 : 0, bar = (pct) => { loadingBar.style.width = pct + '%'; loadingPct.textContent = pct + '%'; }; // (the city's streets and traffic: the bar's first part)
+    if (needSwitch) await _switchLevel(loadingStatus, (f) => bar(Math.round(streets * f)));
 
     // The mode this level plays and, for one that fields a rival kaiju
     // (wrestling), which opponent it is. A cached rival that isn't
@@ -4598,9 +4553,7 @@ async function _startGameInner(key) {
     function updateLoadingUI() {
       const totalItems = progress.kaijuTotal + progress.bldgTotal + progress.enemyTotal + progress.rivalTotal;
       const loadedItems = progress.kaijuLoaded + progress.bldgLoaded + progress.enemyLoaded + progress.rivalLoaded;
-      const pct = Math.round((loadedItems / totalItems) * 100);
-      loadingBar.style.width = pct + '%';
-      loadingPct.textContent = pct + '%';
+      bar(Math.round(streets + (100 - streets) * loadedItems / totalItems));
     }
     // The rival's model loads alongside the player's and the world templates
     // (awaited once those are in; a failure surfaces there, not as an
@@ -4661,7 +4614,7 @@ async function _startGameInner(key) {
         }),
         loadBuildingTemplates(onBldgProgress, _bldgSet()),
         loadDebrisTemplates(world.level),
-        loadEnemyTemplates((loaded, total, label) => {
+        _loadArmy((loaded, total, label) => {
           progress.enemyLoaded = loaded;
           progress.enemyTotal = total;
           loadingStatus.textContent = 'ENEMY: ' + label.toUpperCase();
@@ -9334,11 +9287,13 @@ let _upgradeArtLoaded = false;
 const _upgradeImgs = new Map();
 function _preloadUpgradeArt() {
   if (_upgradeArtLoaded) return _upgradeArtLoaded;
-  _upgradeArtLoaded = Promise.all([...UPGRADE_POOL, ...EVOLUTIONS].filter((u) => u.img).map((u) => {
+  const trophies = new Image(); trophies.src = './assets/ui/achievements/trophies.webp'; // (achievements.css: one may be won in the first minute)
+  _upgradeArtLoaded = Promise.all([trophies.decode().catch(() => {}), ...[...UPGRADE_POOL, ...EVOLUTIONS].filter((u) => u.img).map((u) => {
     const im = new Image(); im.decoding = 'async'; im.src = u.img;
     _upgradeImgs.set(u.img, im);
     return im.decode().catch(() => { _upgradeImgs.delete(u.img); });
-  }));
+  })]);
+  _upgradeImgs.set('trophies', trophies); // (held)
   return _upgradeArtLoaded;
 }
 
@@ -11517,7 +11472,7 @@ function _frame(now) {
     if (_FIRST) _firstStreet.camera(camera);
     updateHUD();
     // Minimap is a full canvas redraw; ~15Hz is plenty
-    if (now - (state._lastMini || 0) > 66) { drawMinimap(); state._lastMini = now; }
+    if (state.kaiju && now - (state._lastMini || 0) > 66) { drawMinimap(); state._lastMini = now; }
   } else if (state.kaiju) {
     // KAIJU CAM: once the run is over its highlights play behind the result screen (and the
     // replay theater over it); while they do, they own the scene
@@ -11600,7 +11555,7 @@ function _frame(now) {
     window.__cinePass.uniforms.godStr.value = off ? 0.0 : (Q_HIGH ? 0.55 : 0.30) * (_LAYER_LOOKS[_lookLevel] ? lookSunUp() * 0.8 : 1);
   }
   vfx.tick(dt);
-  // Behind the title/monster menu, loading screen and pause overlay the
+  // Behind the pause overlay the
   // city only needs ~15 fps (it cost ~6 ms GPU per frame at full rate).
   // Input, gamepad and menu logic above still run every frame.
   const idleScreen = !state.kaiju || state.paused;
@@ -11612,7 +11567,9 @@ function _frame(now) {
   // No draws behind the (opaque) loading screen: a draw there would link the
   // just-flushed GLB buildings' programs on first use, behind the
   // compileAsync queue (_prewarmShaders).
-  if (!loadingUp && (!idleScreen || now - _lastIdleRender >= IDLE_RENDER_MS)) {
+  // ...nor behind the menu, as opaque: the city that is left there after a run was drawn for nobody.
+  const unseen = !state.kaiju && _menuVisible() && !kcam.driving;
+  if (!loadingUp && !unseen && (!idleScreen || now - _lastIdleRender >= IDLE_RENDER_MS)) {
     _lastIdleRender = now;
     if (RP.shadows && RP.shadowEvery > 1 && ++_shadowFrame >= RP.shadowEvery) {
       _shadowFrame = 0;

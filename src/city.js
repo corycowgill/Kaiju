@@ -440,16 +440,11 @@ function _loadTreeList(list, onProgress) {
 }
 
 /** Load tree GLB templates (and the level's v2 street props, which buildCity
- *  also needs before it runs). Call once at startup. */
-export async function loadTreeTemplates(onProgress, level = 'tokyo') {
-  await Promise.all([_loadTreeList(TREE_GLBS, onProgress), loadPropTemplates(level)]);
-  if (_treeTemplates.length === 0) await _loadTreeList(TREE_GLBS_FALLBACK, onProgress);
-}
-
-/** Boot-time templates (props, vehicles) for a level picked after boot;
- *  loads only what is missing. Trees and pedestrians are shared. */
-export function loadLevelTemplates(level, onProgress) {
-  return Promise.all([loadPropTemplates(level), loadCarTemplates(onProgress, level)]);
+ *  also needs before it runs). What is already here, or on its way, is not loaded again. */
+let _treesAsked = null; // (one kit for every city, read once)
+export function loadTreeTemplates(onProgress, level = 'tokyo') {
+  _treesAsked ??= _loadTreeList(TREE_GLBS, onProgress).then(() => (_treeTemplates.length ? null : _loadTreeList(TREE_GLBS_FALLBACK, onProgress)));
+  return Promise.all([_treesAsked, loadPropTemplates(level)]);
 }
 
 // --------------- Static batching (draw-call reduction) ---------------
@@ -6468,33 +6463,39 @@ function _levelBuildingGLBs(level) {
   return level === 'range' ? rangeBuildingGLBs() : level === 'first' ? firstBuildingGLBs() : level === 'chicago' ? chicagoBuildingGLBs() : (MAP_LEVELS[level] || MAP_LEVELS.tokyo).buildings();
 }
 
-/** Load the level's unique building GLB templates (already-loaded ones are skipped). */
-export function loadBuildingTemplates(onProgress, level = 'tokyo') {
-  const unique = [...new Set(_levelBuildingGLBs(level))].filter((u) => !_glbTemplates.has(u));
-  let loaded = 0;
-  const total = unique.length;
+const _glbAsked = new Map(); // url -> promise, while a building's model is on its way
+function _loadBuilding(url) {
   // Two more goes per template: a flaky fetch/decode shouldn't cost a building. At the same file, straight from the
   // server: the published site has one copy of a model for each kind of device (tools/build_site.mjs).
-  const loadOnce = (url, waits = [400, 2000]) => _cachedGLB(url, waits.length < 2).catch((err) => {
+  const loadOnce = (waits = [400, 2000]) => _cachedGLB(url, waits.length < 2).catch((err) => {
     if (isCodeBug(err) || !waits.length) throw err; // (a retry can't fix our own code)
     console.warn('[BuildingGLB] retrying', url, err.message);
-    return new Promise((r) => setTimeout(r, waits[0])).then(() => loadOnce(url, waits.slice(1)));
+    return new Promise((r) => setTimeout(r, waits[0])).then(() => loadOnce(waits.slice(1)));
   });
-  return Promise.all(unique.map((url) =>
-    loadOnce(url).then((gltf) => {
-      const s = gltf.scene;
-      s.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-      tipLeaves(url, s);
-      _glbTemplates.set(url, { scene: s, box: new THREE.Box3().setFromObject(s) });
-      loaded++;
-      if (onProgress) onProgress(loaded, total, url.split('/').pop().replace('.glb', ''));
-      return _attachLod1(url, s); // listed buildings only (Chicago landmarks, L track)
-    }).catch((err) => {
-      reportLoadError('BuildingGLB', url, err);
-      loaded++;
-      if (onProgress) onProgress(loaded, total, 'error');
-    })
-  ));
+  if (!_glbAsked.has(url)) _glbAsked.set(url, loadOnce().then((gltf) => {
+    const s = gltf.scene;
+    s.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    tipLeaves(url, s);
+    _glbTemplates.set(url, { scene: s, box: new THREE.Box3().setFromObject(s) });
+    return _attachLod1(url, s); // listed buildings only (Chicago landmarks, L track)
+  }).then(() => true, (err) => { reportLoadError('BuildingGLB', url, err); return false; }).finally(() => _glbAsked.delete(url)));
+  return _glbAsked.get(url);
+}
+const _buildingsLeft = (level) => [...new Set(_levelBuildingGLBs(level))].filter((u) => _glbAsked.has(u) || !_glbTemplates.has(u));
+
+/** Load the level's unique building GLB templates (already-loaded ones are skipped, those on their way waited for). */
+export function loadBuildingTemplates(onProgress, level = 'tokyo') {
+  const left = _buildingsLeft(level);
+  let loaded = 0;
+  return Promise.all(left.map((url) => _loadBuilding(url).then((ok) => {
+    loaded++;
+    if (onProgress) onProgress(loaded, left.length, ok ? url.split('/').pop().replace('.glb', '') : 'error');
+  })));
+}
+/** The same behind the menu, a few at a time for as long as go() says so. */
+export async function readBuildingsAhead(level, go, at = 3) {
+  const left = _buildingsLeft(level);
+  await Promise.all(Array.from({ length: at }, async () => { while (left.length && go()) { await _loadBuilding(left.shift()); await _breath(); } }));
 }
 
 /** Let go of the models only cities outside keep use: a session that went round all six held ~12,000 textures
@@ -6565,7 +6566,7 @@ const LEVEL_DEBRIS = Object.fromEntries(Object.entries(MAP_LEVELS).filter(([, v]
 // (Chicago is of brick, limestone and steel as New York is, and shares its pieces: the plain kit's painted concrete and
 // blue glass lay about the Loop like slices of cake)
 LEVEL_DEBRIS.chicago = NYC_DEBRIS_GLBS.filter((u) => !/glazed/.test(u));
-const _debrisLoaded = new Set(); // set|url requested (two levels may share a piece)
+const _debrisLoaded = new Map(); // set|url -> promise (two levels may share a piece)
 let _debrisSet = 'default';
 // Phone LOW's procedural chunks and rubble take the building's colour; a
 // level may tint them instead (DC: stone, not brick / glass)
@@ -6573,22 +6574,20 @@ let _boxDebrisTint = null;
 
 /** The shared debris kit, plus the level's own (call again for a level picked later). */
 let _laterDebris = false;
+let _plainDebris = null;
 export async function loadDebrisTemplates(level = 'tokyo') {
   // (the first visit's street plays on the city's own pieces; the picture of the rooms and the plain kit come once it is played)
   const later = globalThis.__taste?.on && globalThis.__taste.later;
   if (later && !_laterDebris) { _laterDebris = true; later(() => { loadDebrisTemplates(level); }); return _loadDebrisList(LEVEL_DEBRIS[level], level); }
   if (!isMobile) loadRoomAtlas('./' + ROOM_ATLAS);   // (the picture of what is inside buildings: not waited for)
-  if (!_debrisLoaded.has('default|' + DEBRIS_GLBS[0])) {
-    await Promise.all([_loadDebrisList(DEBRIS_GLBS), loadHeldRubble()]);
-    if (!_debrisTemplates.some((t) => t.set === 'default')) await _loadDebrisList(DEBRIS_GLBS_FALLBACK);
-  }
+  await (_plainDebris ??= Promise.all([_loadDebrisList(DEBRIS_GLBS), loadHeldRubble()])
+    .then(() => (_debrisTemplates.some((t) => t.set === 'default') ? null : _loadDebrisList(DEBRIS_GLBS_FALLBACK))));
   if (LEVEL_DEBRIS[level]) await _loadDebrisList(LEVEL_DEBRIS[level], level);
 }
 
 function _loadDebrisList(list, set = 'default') {
-  list = list.filter((u) => !_debrisLoaded.has(set + '|' + u));
-  for (const u of list) _debrisLoaded.add(set + '|' + u);
-  return Promise.all(list.map((url) =>
+  const once = (url, load) => { const key = set + '|' + url; if (!_debrisLoaded.has(key)) _debrisLoaded.set(key, load()); return _debrisLoaded.get(key); };
+  return Promise.all(list.map((url) => once(url, () =>
     _cachedGLB(url).then((gltf) => {
       const s = gltf.scene;
       s.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
@@ -6597,7 +6596,7 @@ function _loadDebrisList(list, set = 'default') {
     }).catch((err) => {
       reportLoadError('DebrisGLB', url, err);
     })
-  ));
+  )));
 }
 
 /** A debris template for the level in play; tint (0xRRGGBB, a level's own
@@ -7546,8 +7545,13 @@ export function flushPendingGLBBuildings(scene) {
   _pendingGLBBuildings.length = 0;
 }
 
-/** Fetch the level's map data before buildCity (Tokyo is procedural: none). */
+/** Fetch the level's map data before buildCity (once: the menu asks ahead of START). */
+const _dataAsked = new Map();
 export function loadLevelData(level) {
+  if (!_dataAsked.has(level)) _dataAsked.set(level, _loadLevelData(level).catch((e) => { _dataAsked.delete(level); throw e; }));
+  return _dataAsked.get(level);
+}
+function _loadLevelData(level) {
   return level === 'first' ? loadFirstLayout() : level === 'chicago' ? loadChicagoLayout() : MAP_LEVELS[level] ? MAP_LEVELS[level].load() : Promise.resolve();
 }
 
@@ -7690,17 +7694,21 @@ function _carTargetLen(tpl) {
   return (tpl.len || 4.5) * CAR_UPM;
 }
 
-const _carLoading = new Set(); // urls requested (each vehicle loads once)
+const _carLoading = new Map(); // url -> promise (each vehicle loads once)
 // Level whose traffic is spawned (buildCity sets it); templates tagged with
 // other levels are skipped.
 let _carLevel = 'tokyo';
 const _carFor = (t) => !t.levels || t.levels.includes(_carLevel);
 
+let _making = Promise.resolve();
+/** The page's other work first (a timer would be held back to one a second in a tab that is not looked at). */
+const _breath = () => new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
 function _loadCarList(list, onProgress) {
-  list = list.filter((d) => !_carLoading.has(d.url));
-  for (const d of list) _carLoading.add(d.url);
-  return Promise.all(list.map((def, idx) =>
-    (def.build ? Promise.resolve(def.ready).then(() => ({ scene: def.build() })) : _cachedGLB(def.url)).then((gltf) => { // (build: a model made here, fleet.js)
+  // (a model made here, fleet.js, takes 20 ms, and there are fifty with the light ones: each has a turn of its own, or the page stands still for a second)
+  const turn = (fn) => { const p = _making.then(_breath).then(fn); _making = p.catch(() => {}); return p; };
+  const once = (def, load) => { if (!_carLoading.has(def.url)) _carLoading.set(def.url, load()); return _carLoading.get(def.url); };
+  return Promise.all(list.map((def, idx) => once(def, () =>
+    (def.build ? Promise.resolve(def.ready).then(() => turn(() => ({ scene: def.build() }))) : _cachedGLB(def.url)).then(async (gltf) => {
       const s = gltf.scene;
       let meshCount = 0;
       s.traverse((o) => { if (o.isMesh) { meshCount++; o.castShadow = true; o.receiveShadow = true; } });
@@ -7712,13 +7720,13 @@ function _loadCarList(list, onProgress) {
       if (def.albedo) s.traverse((o) => { if (o.isMesh && o.material.color) o.material.color.multiplyScalar(def.albedo); });
       _carTemplates.push({ url: def.url, scene: s, box: new THREE.Box3().setFromObject(s), len: def.len, parked: def.parked !== false, kerb: !!def.kerb, paints: def.paints || null, weight: def.weight ?? 1, levels: def.levels, minRoadW: def.minRoadW, lightBar: !!def.lightBar, flash: _flashMats(s) });
       if (onProgress) onProgress(idx + 1, list.length, def.url.split('/').pop().replace('.glb', ''));
-      if (def.build) { if (!isMobile) { const g0 = [], g1 = []; s.traverse((o) => { if (o.isMesh) g0.push(o.geometry); }); def.build(true).traverse((o) => { if (o.isMesh) g1.push(o.geometry); }); g0.forEach((g, i) => _lod1ByGeom.set(g, g1[i])); } return undefined; } // (its light model, for far off)
+      if (def.build) { if (!isMobile) { const g0 = [], g1 = [], low = await turn(() => def.build(true)); s.traverse((o) => { if (o.isMesh) g0.push(o.geometry); }); low.traverse((o) => { if (o.isMesh) g1.push(o.geometry); }); g0.forEach((g, i) => _lod1ByGeom.set(g, g1[i])); } return undefined; } // (its light model, for far off)
       return _attachLod1(def.url, s);
     }).catch((err) => {
       reportLoadError('CarGLB', def.url, err);
       if (onProgress) onProgress(idx + 1, list.length, 'error');
     })
-  ));
+  )));
 }
 
 // The paints a model comes in (its own colour times these; none: as it is). A model listed here is what stands parked.
@@ -8261,7 +8269,9 @@ const PED_ANIMS = {
 let _pedTemplate = null; // { scene, animations: { name: clip } }
 
 /** Load pedestrian GLB templates. Call once at startup. */
-export async function loadPedestrianTemplates(onProgress) {
+let _pedsAsked = null;
+export function loadPedestrianTemplates(onProgress) { return (_pedsAsked ??= _loadPedestrians(onProgress)); }
+async function _loadPedestrians(onProgress) {
   const animNames = Object.keys(PED_ANIMS);
   let scene = null;
   const animations = {};

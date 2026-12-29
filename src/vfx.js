@@ -105,11 +105,13 @@ export function init(_scene, renderer = null) {
   while (_vfxLightPool.length < _MAX_LIGHTS) _acquireLight(_scene);
   setFxLamps(_vfxLightPool);
   if (LEGACY_VFX) return;
-  const later = globalThis.__taste?.on && globalThis.__taste.later;
-  for (const name of FLIPBOOKS) if (!later || FIRST_SHEETS.has(name)) _askSheet(name);
+  // (the menu shows none of them: they come in behind it, askFlipbooks, or at START, flipbooksReady)
+  if (!globalThis.__taste?.on) return;
   // (the first visit starts on what a falling building needs; the powers' sheets are in seconds later)
-  if (later) later(() => { for (const name of FLIPBOOKS) _askSheet(name); });
+  for (const name of FIRST_SHEETS) _askSheet(name);
+  globalThis.__taste.later(askFlipbooks);
 }
+export function askFlipbooks() { if (!LEGACY_VFX) for (const name of FLIPBOOKS) _askSheet(name); }
 
 /** Resolves once every flipbook sheet has loaded (or failed). The shader
  *  prewarm waits on it: a builder staged before its sheet is in takes the

@@ -1,6 +1,6 @@
 // While the first visit's street is played (firstStreet.js), the game's own files come in behind it, a few at a time and at the
 // lowest priority, into the browser's cache: nothing is run or unpacked before the street is over, so it does not stutter.
-// Which files the game asks for on its way to the menu: src/firstStreetFiles.js, recorded by tools/make_first_files.mjs. A file
+// Which files the menu asks for, and what it then begins to fetch behind itself: src/firstStreetFiles.js, recorded by tools/make_first_files.mjs. A file
 // missing from that list, or one too many, costs a little time and nothing else.
 let stopped = false;
 export async function fetchAhead(at = 3) {

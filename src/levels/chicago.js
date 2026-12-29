@@ -1025,9 +1025,11 @@ function quadAlong(pos, uv, idx, cx, cz, dx, dz, l, w, y) {
 
 function pointInPoly(x, z, poly) {
   let inside = false;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const [xi, zi] = poly[i], [xj, zj] = poly[j];
-    if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) inside = !inside;
+  // (asked a few million times while a city is put up: the corners are read by number, unpacked they took five times as long)
+  for (let i = 0, n = poly.length, q = poly[n - 1]; i < n; i++) {
+    const p = poly[i], zi = p[1], zj = q[1];
+    if ((zi > z) !== (zj > z) && x < (q[0] - p[0]) * (z - zi) / (zj - zi) + p[0]) inside = !inside;
+    q = p;
   }
   return inside;
 }

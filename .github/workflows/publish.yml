@@ -31,7 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Put the site together and check it
-        run: node tools/build_site.mjs _site
+        run: node --expose-internals tools/build_site.mjs _site
       - name: Is the site published from here?
         id: source
         env:

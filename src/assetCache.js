@@ -246,6 +246,14 @@ function _disableCache(why) {
  * Fetch an asset, returning an ArrayBuffer.
  * Serves from IndexedDB cache if available, otherwise fetches from network and caches.
  */
+const _onWay = new Map(); // key -> promise: files the menu has asked for ahead of START (prefetch)
+/** Bring a file into the store and no further. What asks for it meanwhile waits for it instead of fetching it twice. */
+export function prefetch(url) {
+  const key = _normKey(assetURL(url));
+  if (!_db) return Promise.resolve();
+  if (!_onWay.has(key)) _onWay.set(key, cachedFetch(url, { ahead: true }).then(() => {}, () => {}).finally(() => _onWay.delete(key)));
+  return _onWay.get(key);
+}
 export async function cachedFetch(url, opts = {}) {
   // opts.fresh: past our store and the browser's, from the server (a retry: what was stored may be the trouble)
   url = assetURL(url);
@@ -254,6 +262,7 @@ export async function cachedFetch(url, opts = {}) {
   const key = _normKey(url);
   const tag = _tagFor(key);
   const netURL = `${url}${url.includes('?') ? '&' : '?'}h=${tag}`;
+  if (!opts.ahead && _onWay.has(key)) await _onWay.get(key);
   // (the first visit has nothing stored: asked for at once, so that it comes while the page is busy building)
   const first = !!globalThis.__taste?.on && !globalThis.__taste.playable;
   if (!_enabled || !_db) {
@@ -310,7 +319,9 @@ export function getCacheStats() {
 export async function unpackTexture(t) {
   const img = t.image;
   if (typeof HTMLImageElement !== 'undefined' && img instanceof HTMLImageElement) try {
-    t.source.data = await createImageBitmap(img, { imageOrientation: t.flipY ? 'flipY' : 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+    // (from the file, which the browser still has: made from the picture's element it is unpacked on the page's thread after all, 15 to 85 ms each)
+    const file = await (await fetch(img.currentSrc || img.src, { cache: 'force-cache' })).blob();
+    t.source.data = await createImageBitmap(file, { imageOrientation: t.flipY ? 'flipY' : 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
   } catch { /* sent packed */ }
   return t;
 }
