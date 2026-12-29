@@ -371,7 +371,7 @@ export function buildGrantPark(c) {
   }
   // The trees, each on its own spot. (A phone draws one in seven, a computer below HIGH one in two; bare ones, all twigs, cost several times a tree in leaf: fewer.)
   let trees = 0;
-  const most = winter ? (lite ? 420 : high ? (c.ring ? 620 : 700) : 600) : lite ? 700 : high ? (c.ring ? 4500 : 5200) : 2500, share = Math.min(1, most / J.trees.length);
+  const most = winter ? (lite ? 420 : high ? (c.ring ? 620 : 700) : 600) : lite ? 700 : high ? (c.ring ? 3700 : 5200) : 2500, share = Math.min(1, most / J.trees.length);
   for (const [x, z] of J.trees) {
     if (x > -32.2 && x < -29 && z < -108 && z > -135) continue; // (under the Nichols Bridgeway: artInstitute.js)
     if ((share < 1 && hash(x * 1.7, z * 2.3) > share) || !clear.tree(x, z)) continue;
@@ -631,14 +631,17 @@ export function buildGrantPark(c) {
         for (let k = 0; k < n; k++) { const A = k / n * 6.2832; falls.push(new THREE.CylinderGeometry(0.025, 0.05, hh, 4, 1, true).translate(Math.sin(A) * r * 1.06, y0 + hh / 2, Math.cos(A) * r * 1.06)); }
       });
       const jet = new THREE.CylinderGeometry(0.03, 0.12, 1, 7, 1, true).translate(0, 0.5, 0);
-      add(jet, m(30), 0, 0.2).position.y = top[2];
+      // (the great jet: 150 ft up, thick at its foot, its spray falling back round it)
+      add(merged([new THREE.CylinderGeometry(0.085, 0.2, 1, 9, 1, true).translate(0, 0.5, 0), new THREE.CylinderGeometry(0.02, 0.17, 0.09, 8, 1, true).translate(0, 1.03, 0), jet.clone().scale(3.4, 0.36, 3.4), jet.clone().scale(2.4, 0.62, 2.4)]), m(43), 0, 0.09).position.y = top[2];
       const small = [];
-      for (let k = 0; k < 9; k++) { const A = k / 9 * 6.2832; small.push(jet.clone().scale(1, m(7 + (k % 3) * 2), 1).translate(Math.cos(A) * 0.42, 0, Math.sin(A) * 0.42)); }
+      for (let k = 0; k < 14; k++) { const A = k / 14 * 6.2832; small.push(jet.clone().scale(1.3, m(8 + (k % 3) * 3), 1.3).translate(Math.cos(A) * 0.42, 0, Math.sin(A) * 0.42)); }
       add(merged(small), 1, 0.9).position.y = top[2];
       const l = [], arcs = (n, r0, y0, r1, y1, hi, rad, ph) => {
         for (let k = 0; k < n; k++) { const A = (k + ph) / n * 6.2832, p = (r, y) => V(Math.cos(A) * r, y, Math.sin(A) * r); l.push(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(p(r0, y0), p((r0 + r1) / 2, hi), p(r1, y1)), 8, rad, 4, false)); }
       };
       arcs(16, 1.0, top[2], R[1] * 1.12, top[1], top[2] + 1.0, 0.022, 0); arcs(24, R[1], top[1], R[0] * 1.12, top[0], top[1] + 0.9, 0.022, 0.5); arcs(24, 5.9, 0.12, R[0] * 0.9, top[0], 2.3, 0.026, 0.25);
+      // (and from the pool, a fan of spray by each pair of sea horses)
+      if (!lite) for (let k = 0; k < 4; k++) { const A = k * Math.PI / 2 + Math.PI / 4, cx = Math.cos(A) * 4.3, cz = Math.sin(A) * 4.3; for (let i = 0; i < 6; i++) { const t = (i - 2.5) * 0.3, tx = -Math.sin(A) * t, tz = Math.cos(A) * t, h = 0.95 - Math.abs(t) * 0.45; l.push(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(V(cx, 0.12, cz), V(cx + tx * 0.7, h * 1.7, cz + tz * 0.7), V(cx + tx * 1.5, 0.12, cz + tz * 1.5)), 8, 0.03, 4, false)); } }
       add(merged([...l, ...falls]), 1, 2, 0.05);
     }
     const b = place('buckingham_fountain', at.x, at.z, R[0] * 2, R[0] * 2, top[2], g, 160, { landmark: 'buckingham_fountain', tint: 0xb27a62 });

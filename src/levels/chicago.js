@@ -24,6 +24,8 @@ import { loadFest, festBuildingGLBs, festClearFence, festCutRoads, festInside, f
 import { buildGrantPark } from './grantPark.js';
 import { buildMuseumCampus, stone as campusStone } from './museumCampus.js';
 import { buildYachtClub, isHull, CLUB_BOATS } from './columbiaYachtClub.js';
+import { buildParkLandmarks, STANDINS } from './parkLandmarks.js';
+import { buildMetraLine } from './metraLine.js';
 import { buildArtInstitute } from './artInstitute.js';
 import { signalJunctions, mastFor, mirrored, driveBy, lightAt } from './signals.js';
 import { buildArena, arenaDisplaces, arenaNoTree } from './chicago_arena.js';
@@ -581,7 +583,7 @@ function _normalizeLayout(L, opts = {}) {
   if (_HEROES.length && L.buildings && L.landmarks && /^Chicago/.test(L.meta?.name || '')) {
     // Each hero stands in for its kit blocks, as one more landmark
     const gone = new Set(_HEROES.flatMap((h) => h.replaces));
-    L = { ...L, buildings: L.buildings.filter((o) => !gone.has(o.id)),
+    L = { ...L, buildings: L.buildings.filter((o) => !gone.has(o.id) && !STANDINS.has(o.id)).map((o) => (o.id === 'gap_175' ? { ...o, height: 1.8, levels: 2 } : o)), // (gap_175: the Marine Safety Station, two storeys; the survey gave no height)
       landmarks: [...L.landmarks, ...(_HEROES.map((h) => ({ id: h.id, name: h.name, x: h.x, z: h.z, rot: 0, w: h.w, d: h.d, height: h.height, heightMetres: h.heightMetres, kind: 'building', fromMap: true })))] };
   }
   // Real-scale map (0.2 u/m): street furniture and sidewalks shrink to match
@@ -2402,7 +2404,7 @@ export function buildChicago(scene, world, opts, K) {
     });
   };
   for (const lm of L.landmarks) {
-    if ((GP && GRANT_OWN.has(lm.id)) || (REAL && L.campus && CAMPUS_OWN.has(lm.id)) || (REAL && L.aic && lm.id === 'art_institute')) continue;
+    if ((GP && GRANT_OWN.has(lm.id)) || (REAL && L.campus && CAMPUS_OWN.has(lm.id)) || (REAL && L.aic && lm.id === 'art_institute') || (REAL && GP && lm.id === 'cultural_center')) continue;
     const c = Math.abs(Math.cos(lm.rotY || 0)), s = Math.abs(Math.sin(lm.rotY || 0));
     const aw = lm.w * c + lm.d * s, ad = lm.w * s + lm.d * c;
     const hp = lm.hp || Math.max(120, Math.round(lm.h * 3 + lm.w * lm.d * 0.05));
@@ -2665,6 +2667,7 @@ export function buildChicago(scene, world, opts, K) {
   // its ringside crowd go in after the festival (they share its crowdHit).
   const ring = opts.mode === 'wrestling';
   const festF = FEST && ring ? { ...FEST, items: FEST.items.filter((it) => !arenaDisplaces(it)) } : FEST;
+  if (festF && L.aic) festF.railGap = [-40, -35.6, -40]; // (across the Metra line, at Jackson Drive)
   if (festF) buildFest(scene, festF, { K, buildings, grid, animators, world, lite, glb, addBatch, polygonGeom, M, isWater, bounds: B, S: L.scale || 0.2, ring });
   if (ring) buildArena(scene, world, { lite, glb, animators, grid, inside: CLOSED ? (x, z) => festInside(CLOSED, x, z) : null });
 
@@ -2677,6 +2680,7 @@ export function buildChicago(scene, world, opts, K) {
   if (REAL && L.campus) buildMuseumCampus({ ...parkCtx, J: L.campus });
   if (REAL && L.aic) buildArtInstitute({ ...parkCtx, J: L.aic });
   if (REAL) buildYachtClub(parkCtx);
+  if (REAL && GP) { buildParkLandmarks(parkCtx); buildMetraLine(parkCtx, carNet); }
   parkCtx.whole?.build(scene);
 
   const bodiesIM = K.buildGlobalBodies(scene, buildings);

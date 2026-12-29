@@ -833,6 +833,7 @@ export function buildFest(scene, F, ctx) {
         const x = a[0] + dx * t, z = a[1] + dz * t;
         if (gates.some((g) => Math.hypot(x - g.x, z - g.z) < g.w / 2 + pl * 0.5)) { flush(); continue; }
         if (ctx.ring && festRingGap(x, z)) { flush(); continue; }
+        if (F.railGap && x > F.railGap[0] && x < F.railGap[1] && z < F.railGap[2]) { flush(); continue; } // (where the trains come through: levels/metraLine.js)
         if (run.length && Math.abs(Math.sin(ry - run[0].ry)) > 0.5) flush();
         run.push({ x, z, ry });
         if (run.length >= 14) flush();

@@ -7882,6 +7882,11 @@ export class Car {
       const room = light.line - this.t - this.len / 2, c = lightAt(this.net.signals.time, light.across);
       if (room > -0.25 && (c === 'red' || (c === 'yellow' && room > this.speed * 0.5))) { const s = Math.max(0, room - 0.12) * 2.2; if (s < v) { v = s; if (this.speed > s) this.speed = s; } }
     }
+    // A train on the line across the street (levels/metraLine.js): wait for it, unless already over the rails
+    if (e.rail && !this._flees) for (const r of e.rail) {
+      const room = (this.from === e.a ? r.t : e.len - r.t) - 2.4 - this.t - this.len / 2;
+      if (room > -0.6 && room < 12 && r.busy()) { const s = Math.max(0, room - 0.12) * 2.2; if (s < v) { v = s; if (this.speed > s) this.speed = s; } }
+    }
     this.speed += (v - this.speed) * Math.min(1, dt * 4);
   }
 
