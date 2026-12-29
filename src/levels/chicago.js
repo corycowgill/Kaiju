@@ -15,6 +15,8 @@ import { outskirtBlocks } from './outskirts.js';
 import { layStreets, chainRoads, offFreeways } from './streets.js';
 import { settleLots } from './lots.js';
 import { Decks, waterCrossings, levelBridges } from './bridges.js';
+import { PLAZA_BLOCKS, buildLoopLandmarks, layMedians } from './loopLandmarks.js';
+import { Cuts, RIVER_Y, uprights, walkLengths } from './sunken.js';
 import { OneMesh } from './oneMesh.js';
 import { chicagoHall } from './chicagoHalls.js';
 import { buildHarbor, splashPool } from './chicago_harbor.js';
@@ -22,7 +24,7 @@ import { bakeShoreField, makeWaterMaterial, waterUniforms, swellGrid, waterFX } 
 import { CHICAGO_HEROES, CHICAGO_HEROES_FAR } from './chicago_heroes.js';
 import { loadFest, festBuildingGLBs, festClearFence, festCutRoads, festInside, festNoTree, buildFest } from './chicago_fest.js';
 import { buildGrantPark } from './grantPark.js';
-import { buildMuseumCampus, stone as campusStone } from './museumCampus.js';
+import { Paint, buildMuseumCampus, stone as campusStone } from './museumCampus.js';
 import { buildYachtClub, isHull, CLUB_BOATS } from './columbiaYachtClub.js';
 import { buildParkLandmarks, STANDINS } from './parkLandmarks.js';
 import { buildMetraLine } from './metraLine.js';
@@ -588,7 +590,7 @@ function _normalizeLayout(L, opts = {}) {
   if (_HEROES.length && L.buildings && L.landmarks && /^Chicago/.test(L.meta?.name || '')) {
     // Each hero stands in for its kit blocks, as one more landmark
     const gone = new Set(_HEROES.flatMap((h) => h.replaces));
-    L = { ...L, buildings: L.buildings.filter((o) => !gone.has(o.id) && !STANDINS.has(o.id)).map((o) => (o.id === 'gap_175' ? { ...o, height: 1.8, levels: 2 } : o)), // (gap_175: the Marine Safety Station, two storeys; the survey gave no height)
+    L = { ...L, buildings: L.buildings.filter((o) => !gone.has(o.id) && !STANDINS.has(o.id) && !PLAZA_BLOCKS.includes(o.id)).map((o) => (o.id === 'gap_175' ? { ...o, height: 1.8, levels: 2 } : o)), // (gap_175: the Marine Safety Station, two storeys; the survey gave no height)
       landmarks: [...L.landmarks, ...(_HEROES.map((h) => ({ id: h.id, name: h.name, x: h.x, z: h.z, rot: 0, w: h.w, d: h.d, height: h.height, heightMetres: h.heightMetres, kind: 'building', fromMap: true })))] };
   }
   // Real-scale map (0.2 u/m): street furniture and sidewalks shrink to match
@@ -642,7 +644,8 @@ function _normalizeLayout(L, opts = {}) {
     ...(W.lake || L.lake ? [{ kind: 'lake', polygon: (W.lake || L.lake).polygon || W.lake || L.lake }] : []),
     ...[].concat(W.river || W.rivers || L.river || []).filter((r) => r.polygon).map((r) => ({ kind: 'river', polygon: r.polygon })),
   ];
-  out.water = waters.map((w) => ({ id: w.id, kind: w.kind || 'lake', polygon: (w.polygon || []).map(_pt), holes: (w.holes || []).map((h) => h.map(_pt)).filter((h) => !isHull(h)) }))
+  // (Wolf Point's pool and Ogden Slip belong to the river, whatever the map calls them)
+  out.water = waters.map((w) => ({ id: w.id, kind: ['lake_2', 'lake_4'].includes(w.id) ? 'river' : w.kind || 'lake', polygon: (w.polygon || []).map(_pt), holes: (w.holes || []).map((h) => h.map(_pt)).filter((h) => !isHull(h)) }))
     .filter((w) => w.polygon.length >= 3);
   const rivers = L.riverCenterlines || [].concat(Array.isArray(W) ? [] : (W.river || W.rivers || L.river || []));
   out.rivers = rivers.map((r) => ({
@@ -1526,36 +1529,35 @@ const LANDMARK_BUILDERS = {
  *  sides) over a bulb-lit marquee, on the front (+Z) of a landmark w x d
  *  wide and h tall. Returned as a Group in the landmark's local frame. */
 function makeTheatreSign(h, w, d, K, bladeX = 0) {
-  const g = new THREE.Group();
-  const red = 0xff3a2a, warm = 0xffe2b0;
-  const dark = new THREE.MeshStandardMaterial({ color: 0x2a0d0a, roughness: 0.6, metalness: 0.4 });
-  // Marquee: a deep box with lit edges and the name on its front
-  const mq = new THREE.Mesh(new THREE.BoxGeometry(w * 0.85, h * 0.14, h * 0.22),
-    new THREE.MeshStandardMaterial({ color: 0x551511, emissive: red, emissiveIntensity: 0.9, roughness: 0.5 }));
-  mq.position.set(0, h * 0.22, d / 2 + h * 0.11);
-  g.add(mq);
-  const name = K.signTex('CHICAGO', warm);
-  const front = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.6, w * 0.6 * 96 / 256),
-    new THREE.MeshStandardMaterial({ map: name, emissiveMap: name, emissive: 0xffffff, emissiveIntensity: 1.5 }));
-  front.position.set(0, h * 0.22, d / 2 + h * 0.22 + 0.02);
-  front.scale.y = Math.min(1, (h * 0.13) / (w * 0.6 * 96 / 256));
-  g.add(front);
-  // Blade: perpendicular to the facade, above the marquee, letters stacked
-  // Taller than the facade, like the real one; seven letters, cells a touch wider than tall
-  const bh = h * 0.95, bw = bh / 7 * 1.15;
-  const blade = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.18, bh, bw), dark);
-  const by = h * 0.29 + bh / 2, bz = d / 2 + bw / 2 + 0.05;
-  blade.position.set(bladeX, by, bz);
-  g.add(blade);
-  const letters = K.signTex('CHICAGO', red, true);
-  const lm = new THREE.MeshStandardMaterial({ map: letters, emissiveMap: letters, emissive: 0xffffff, emissiveIntensity: 1.8 });
-  for (const sx of [-1, 1]) {
-    // One plane per side, each facing outward so neither reads mirrored
-    const pl = new THREE.Mesh(new THREE.PlaneGeometry(bw * 0.95, bh * 0.97), lm);
-    pl.rotation.y = sx * Math.PI / 2;
-    pl.position.set(bladeX + sx * (bw * 0.09 + 0.02), by, bz);
-    g.add(pl);
-  }
+  const g = new THREE.Group(), red = 0xff3a2a, a = new Paint(), bulbs = [], boards = [], z0 = d / 2;
+  const RED = 0x8f1d16, GOLD = 0xc79a45, DARK = 0x2a0d0a;
+  // The marquee: a shallow canopy, its three faces white letter boards in a red and gold frame, a scrolled crest in the middle
+  const mw = w * 0.62, mh = h * 0.1, md = h * 0.2, my = h * 0.17;
+  a.box(DARK, mw, mh * 0.16, md, 0, my - mh * 0.1, z0 + md / 2); a.box(RED, mw, mh, md, 0, my, z0 + md / 2);
+  for (const y of [my - mh * 0.06, my + mh]) a.box(GOLD, mw + 0.06, mh * 0.12, md + 0.03, 0, y, z0 + md / 2);
+  const crest = new THREE.Shape(); crest.moveTo(-mw * 0.24, 0); crest.quadraticCurveTo(-mw * 0.17, mh * 0.35, -mw * 0.13, mh * 0.75); crest.quadraticCurveTo(0, mh * 1.5, mw * 0.13, mh * 0.75); crest.quadraticCurveTo(mw * 0.17, mh * 0.35, mw * 0.24, 0);
+  const cg = (k, t) => { const e = new THREE.ExtrudeGeometry(crest, { depth: t, bevelEnabled: false, curveSegments: 8 }).scale(k, k, 1); e.clearGroups(); e.setIndex([...Array(e.attributes.position.count).keys()]); return e; };
+  a.add(GOLD, cg(1.08, 0.06), 0, my + mh, z0 + md - 0.05); a.add(RED, cg(1, 0.06), 0, my + mh, z0 + md - 0.03);
+  for (const s of [-1, 1]) a.limb(DARK, [s * mw * 0.36, my + mh, z0 + md * 0.8], [s * mw * 0.36, my + mh * 3.6, z0], 0.02, 0.02, 4); // (the chains it hangs by)
+  const board = (bw, bh) => new THREE.PlaneGeometry(bw, bh);
+  boards.push(board(mw * 0.9, mh * 0.62).translate(0, my + mh * 0.53, z0 + md + 0.012)); for (const s of [-1, 1]) boards.push(board(md * 0.86, mh * 0.62).rotateY(s * Math.PI / 2).translate(s * (mw / 2 + 0.012), my + mh * 0.53, z0 + md / 2));
+  const bulb = (x, y, z) => bulbs.push(new THREE.OctahedronGeometry(0.028).translate(x, y, z));
+  for (let i = 0, n = Math.round(mw / 0.16); i <= n; i++) for (const y of [my, my + mh + 0.03]) bulb(-mw / 2 + mw * i / n, y, z0 + md + 0.03);
+  for (const s of [-1, 1]) for (let i = 1, n = Math.round(md / 0.16); i < n; i++) for (const y of [my, my + mh + 0.03]) bulb(s * (mw / 2 + 0.03), y, z0 + md * i / n);
+  // The blade: seven letters down it, a border of bulbs, a crest at its head
+  const bh = h * 0.92, bw = bh / 7 * 0.98, by = h * 0.31 + bh / 2, bz = z0 + bw / 2 + 0.16;
+  a.box(RED, bw * 0.22, bh, bw, bladeX, by - bh / 2, bz); a.box(GOLD, bw * 0.26, bh * 0.012, bw * 1.08, bladeX, by - bh / 2, bz); a.box(GOLD, bw * 0.26, bh * 0.012, bw * 1.08, bladeX, by + bh / 2, bz);
+  a.add(RED, new THREE.CylinderGeometry(bw * 0.42, bw * 0.42, bw * 0.2, 14), bladeX, by + bh / 2 + bw * 0.18, bz, 0, 0, Math.PI / 2); a.add(GOLD, new THREE.TorusGeometry(bw * 0.42, 0.03, 4, 16), bladeX, by + bh / 2 + bw * 0.18, bz, Math.PI / 2);
+  for (let i = 0; i < 4; i++) a.limb(DARK, [bladeX, by - bh / 2 + bh * (i + 0.5) / 4, z0 - 0.1], [bladeX, by - bh / 2 + bh * (i + 0.5) / 4, bz - bw / 2], 0.03, 0.03, 4);
+  for (const s of [-1, 1]) for (const e of [-1, 1]) for (let i = 0, n = Math.round(bh / 0.17); i <= n; i++) bulb(bladeX + s * bw * 0.115, by - bh / 2 + bh * i / n, bz + e * bw * 0.47);
+  g.add(a.build().children[0]);
+  const warm = new THREE.Mesh(mergeGeometries(bulbs), new THREE.MeshStandardMaterial({ color: 0xffe2b0, emissive: 0xffd08a, emissiveIntensity: 1.7 })); g.add(warm);
+  const c = document.createElement('canvas'); c.width = 512; c.height = 64; const x = c.getContext('2d');
+  if (x) { x.fillStyle = '#f4eee0'; x.fillRect(0, 0, 512, 64); x.fillStyle = 'rgba(60,50,40,.35)'; x.fillRect(0, 31, 512, 1.5); x.fillStyle = '#1b1513'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '700 25px Arial, sans-serif'; x.fillText('KAIJUPALOOZA  AFTER PARTY', 256, 16); x.fillText('TONIGHT 8 PM  SOLD OUT', 256, 48); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  g.add(new THREE.Mesh(mergeGeometries(boards), new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: 0.55, roughness: 0.6 })));
+  const letters = K.signTex('CHICAGO', red, true), sides = [-1, 1].map((s) => new THREE.PlaneGeometry(bw * 0.86, bh * 0.97).rotateY(s * Math.PI / 2).translate(bladeX + s * (bw * 0.11 + 0.02), by, bz)); // (a plane a side, each facing outward, so neither reads mirrored)
+  g.add(new THREE.Mesh(mergeGeometries(sides), new THREE.MeshStandardMaterial({ map: letters, emissiveMap: letters, emissive: 0xffffff, emissiveIntensity: 1.6 })));
   return g;
 }
 
@@ -1667,7 +1669,7 @@ export function buildChicago(scene, world, opts, K) {
   // lamps, the L and the riverwalk carry the far view and stay
   const smallCull = glb && lite ? { px: 3, maxH: 2, keep: /tree|lamp|l_track|l_station|riverwalk/i } : null;
   // (4000 used to mean one tile, but tiles split at the map's axes: four quadrant draws per part. Infinity is one.)
-  const instance = () => K.instanceStaticClones(scene, !glb ? Infinity : lite ? 240 : 120, lite ? 185 : 150, smallCull, /traffic_signal|bike_share|planter_bollard|newspaper|bus_shelter|hot_dog|trail_bench/);
+  const instance = () => K.instanceStaticClones(scene, !glb ? Infinity : lite ? 240 : 120, lite ? 185 : 150, smallCull, lite ? /traffic_signal|bike_share|planter_bollard|newspaper|bus_shelter|hot_dog|trail_bench/ : /streetlamp|traffic_signal|bike_share|planter_bollard|newspaper|bus_shelter|hot_dog|trail_bench/);
   // GLB buildings: the generic kit is a dozen tiny (<300 tri) templates, so
   // big batch tiles keep their draws down at almost no triangle cost
   // (perf) phone LOW: one tile for the whole map, one draw per kit part (the quadrants cost ~90 of its 450-draw
@@ -1717,11 +1719,14 @@ export function buildChicago(scene, world, opts, K) {
     ground.rotation.x = -Math.PI / 2;
     ground.position.set((B.minX + B.maxX) / 2 - 200, 0, (B.minZ + B.maxZ) / 2);
     ground.receiveShadow = true;
+    ground.userData.ground = true;
     ground.renderOrder = 1; // after the city: depth test rejects most of it
     ground.matrixAutoUpdate = false; ground.updateMatrix();
     scene.add(ground);
   }
 
+  // What is open below the streets (sunken.js): the river's bed and its Riverwalk, the Metra line's cut
+  const cuts = new Cuts(), sunk = REAL, RIVER = sunk ? RIVER_Y : 0.2, sink = (m) => { m.userData.sunk = true; return m; };
   let waterSplash = null; // the level's pooled water spray (water block below)
   // ---- water: lake, river, ponds ----
   const rivers = L.rivers;
@@ -1763,7 +1768,29 @@ export function buildChicago(scene, world, opts, K) {
   };
   {
     let east = -Infinity;
-    const shore = [[], [], []];
+    const shore = [[], [], []], banks = [], lows = sunk ? L.water.filter((w) => w.kind === 'river').map((w) => w.polygon) : [], low = (x, z) => lows.some((p) => pointInPoly(x, z, p));
+    for (const p of lows) cuts.add(p);
+    if (sunk && L.riverwalk.length) {
+      // The Riverwalk lies down at the water: its strip of the bank is taken out, and walled off at its ends
+      const strips = walkLengths(L.riverwalk, isWater, (x, z) => L.bridges.some((br) => { const c = Math.cos(br.rotY), s = Math.sin(br.rotY), dx = x - br.x, dz = z - br.z; return Math.abs(dx * s + dz * c) < br.length / 2 + 0.6 && Math.abs(dx * c - dz * s) < br.width / 2 + 0.4; }));
+      L.walkStrips = strips;
+      const floor = [[], [], []];
+      for (const q of strips) { // (how far out the river begins: the bank between goes too)
+        const x = (q.a[0] + q.b[0]) / 2, z = (q.a[1] + q.b[1]) / 2; let r = q.w / 2 + 0.4; while (r < 9 && !low(x - q.dz * q.side * r, z + q.dx * q.side * r)) r += 0.4; q.out = (r < 9 ? r : q.w / 2) + 1.6;
+      }
+      for (const [i, q] of strips.entries()) { // (the wedge outside each bend)
+        const o = strips[i + 1]; if (!o || o.side !== q.side || Math.hypot(o.a[0] - q.b[0], o.a[1] - q.b[1]) > 0.4) continue;
+        for (const [w, v] of [[q.out, o.out], [-q.w / 2, -o.w / 2]]) cuts.add([q.b, [q.b[0] - q.dz * q.side * w, q.b[1] + q.dx * q.side * w], [o.a[0] - o.dz * o.side * v, o.a[1] + o.dx * o.side * v]]);
+      }
+      for (const q of strips) {
+        const rx = -q.dz * q.side, rz = q.dx * q.side, h = q.w / 2, at = (p, o) => [p[0] + rx * o, p[1] + rz * o];
+        cuts.add([at(q.a, -h), at(q.b, -h), at(q.b, q.out), at(q.a, q.out)]);
+        banks.push([at(q.a, -h), at(q.b, -h), RIVER - 0.4, 0.09]);
+        for (const [p, k] of [[q.a, 'a'], [q.b, 'b']]) if (!strips.some((o) => o !== q && (Math.hypot(o.a[0] - p[0], o.a[1] - p[1]) < 0.4 || Math.hypot(o.b[0] - p[0], o.b[1] - p[1]) < 0.4))) banks.push([at(p, -h), at(p, h), RIVER - 0.4, 0.09]);
+        quadAlong(floor[0], floor[1], floor[2], (q.a[0] + q.b[0]) / 2 + rx * (q.out - h) / 2, (q.a[1] + q.b[1]) / 2 + rz * (q.out - h) / 2, q.dx, q.dz, q.l + 1.6, h + q.out, RIVER - 0.03);
+      }
+      sink(addBatch(_geom(...floor), M.seawall));
+    }
     // Every water surface gets the shared water material once the shore
     // field is baked (below), from the polygons plus the horizon planes
     const waterMeshes = [], waterRects = [];
@@ -1774,7 +1801,7 @@ export function buildChicago(scene, world, opts, K) {
       // them out made the triangulator drop big wedges of water, so the lake
       // is drawn whole and the breakwaters sit on top as concrete strips
       const holes = w.kind === 'lake' ? [] : w.holes;
-      const wm = new THREE.Mesh(polygonGeom(w.polygon, w.kind === 'pond' ? 0.08 : 0.2, 1, holes), w.kind === 'lake' ? M.lake : M.water);
+      const wm = new THREE.Mesh(polygonGeom(w.polygon, w.kind === 'pond' ? 0.08 : w.kind === 'river' ? RIVER : 0.2, 1, holes), w.kind === 'lake' ? M.lake : M.water);
       if (w.kind === 'lake') for (const h of w.holes) addBatch(polygonGeom(h, 0.22, 1), M.seawall);
       wm.receiveShadow = true;
       wm.matrixAutoUpdate = false; wm.updateMatrix();
@@ -1790,11 +1817,22 @@ export function buildChicago(scene, world, opts, K) {
           if (onEdge(a) && onEdge(b)) continue;
           const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz);
           if (l < 0.05) continue;
+          if (sunk && w.kind === 'river') { // (an upright bank, a length at a time: none where the water runs on, nor along the Riverwalk)
+            const n = Math.max(1, Math.round(l / 1.5)), nx = -dz / l * 0.35, nz = dx / l * 0.35;
+            for (let k = 0; k < n; k++) {
+              const p = [a[0] + dx * k / n, a[1] + dz * k / n], q = [a[0] + dx * (k + 1) / n, a[1] + dz * (k + 1) / n], x = (p[0] + q[0]) / 2, z = (p[1] + q[1]) / 2;
+              if (cuts.has(x + nx, z + nz) && cuts.has(x - nx, z - nz)) continue;
+              banks.push([p, q, RIVER - 0.4, 0.35]); quadAlong(shore[0], shore[1], shore[2], x, z, dx / l, dz / l, l / n + 0.1, 0.6, 0.35);
+            }
+            continue;
+          }
           quadAlong(shore[0], shore[1], shore[2], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, dx / l, dz / l, l + 0.3, REAL ? 0.6 : 1.6, 0.35);
         }
       }
     }
     if (shore[0].length) addBatch(_geom(...shore), M.seawall);
+    if (banks.length) sink(addBatch(uprights(banks), M.seawall));
+    if (sunk) { const bed = new THREE.PlaneGeometry(1000, 1100); bed.rotateX(-Math.PI / 2); bed.translate(0, -1.75, 0); sink(addBatch(bed, M.seawall)); } // (under it all, so that no seam shows the sky)
     if (lakes.length) {
       // Open water out to the horizon past the east edge of the map
       const far = new THREE.Mesh(new THREE.PlaneGeometry(1800, 3000), M.lake);
@@ -1842,10 +1880,11 @@ export function buildChicago(scene, world, opts, K) {
     // splash / depthAt, see waterPlay.js). One splash pool for the whole
     // level, shared with the harbours (their boat smashes burst into it)
     waterSplash = splashPool(scene, lite ? 200 : 600, lite ? 12 : 32);
+    if (sunk) waterSplash.level = (x, z) => (x < 217 && isWater(x, z) && low(x, z) ? RIVER : 0.2);
     animators.push(waterSplash);
     const wfx = waterFX(waterMat, field, waterSplash, lite);
     animators.push(wfx);
-    if (world) world.water = wfx;
+    if (world) { world.water = wfx; if (sunk) { world.drop = (x, z) => (x < 217 && low(x, z) ? 0.2 - RIVER : 0); world.cut = (x, z) => cuts.has(x, z); } } // (how much lower than the lake; what soldiers walk round)
     // Later water (fountain pools, dev-layout river ribbons) shares it too
     M.water = M.lake = waterMat;
   }
@@ -1862,39 +1901,18 @@ export function buildChicago(scene, world, opts, K) {
     K.onTemplatesReady((sc, get) => {
       const tpl = get(riverwalkGLB);
       if (!tpl) {
-        for (const r of L.riverwalk) addBatch(ribbon(r.points, -r.width / 2, r.width / 2, 0.3, 1 / SW_TILE), swMat);
+        for (const r of L.riverwalk) sink(addBatch(ribbon(r.points, -r.width / 2, r.width / 2, RIVER + 0.25, 1 / SW_TILE), swMat));
         K.mergeStaticMeshes(scene);
         return;
       }
       const def = CHICAGO_KIT_GLBS.riverwalk;
       const S = L.scale || 0.2;
-      const sy = 0.55 / def.street; // 6 m street level -> 0.55u above the waterline
-      const tiles = [];
-      // (its wall stops at a bridge: the deck comes down to the street there, and the wall stood across the lanes)
-      const atBridge = (x, z) => L.bridges.some((br) => { const c = Math.cos(br.rotY), s = Math.sin(br.rotY), dx = x - br.x, dz = z - br.z; return Math.abs(dx * s + dz * c) < br.length / 2 && Math.abs(dx * c - dz * s) < br.width * 0.42; });
-      for (const r of L.riverwalk) {
-        for (let k = 0; k + 1 < r.points.length; k++) {
-          const [ax, az] = r.points[k], [bx, bz] = r.points[k + 1];
-          const l = Math.hypot(bx - ax, bz - az);
-          if (l < 0.5) continue;
-          const dx = (bx - ax) / l, dz = (bz - az) / l;
-          const n = Math.max(1, Math.round(l / (def.len * S)));
-          // Local +Z = right of travel for ry = atan2(-dz, dx); flip if the water is on the left
-          const mx = (ax + bx) / 2, mz = (az + bz) / 2;
-          const right = isWater(mx - dz * 3, mz + dx * 3) ? 1 : isWater(mx + dz * 3, mz - dx * 3) ? -1 : 1;
-          const ry = Math.atan2(-dz, dx) + (right > 0 ? 0 : Math.PI);
-          for (let q = 0; q < n; q++) {
-            const t = (q + 0.5) * l / n;
-            if (atBridge(ax + dx * t, az + dz * t)) continue;
-            tiles.push({ x: ax + dx * t, z: az + dz * t, ry, sl: l / n / (def.len * S) });
-          }
-        }
-      }
-      placeStatic(scene, tpl, true, tiles, (t) => new THREE.Vector3(S * t.sl, sy, S), 0.2);
+      const tiles = (L.walkStrips || []).map((q) => ({ x: (q.a[0] + q.b[0]) / 2, z: (q.a[1] + q.b[1]) / 2, ry: Math.atan2(-q.dz, q.dx) + (q.side > 0 ? 0 : Math.PI), sl: q.l / (def.len * S) })), sy = (0.07 - RIVER) / def.street; // (its wall reaches the street)
+      placeStatic(scene, tpl, true, tiles, (t) => new THREE.Vector3(S * t.sl, sy, S), RIVER);
       instance();
     });
   } else if (L.riverwalk.length) {
-    for (const r of L.riverwalk) addBatch(ribbon(r.points, -r.width / 2, r.width / 2, 0.3, 1 / SW_TILE), swMat);
+    for (const q of L.walkStrips || []) sink(addBatch(ribbon([q.a, q.b], -q.w / 2, q.w / 2, RIVER + 0.25, 1 / SW_TILE), swMat));
   } else {
     for (const r of rivers) {
       // Dev layout: water ribbon, embankment walls and a Riverwalk on both banks
@@ -1911,6 +1929,7 @@ export function buildChicago(scene, world, opts, K) {
   }
 
   // ---- roads ----
+  const lanes = []; // (where a median stands: { pts, barrier })
   let roadMat = null, streets = null; // the asphalt, shared with the Soldier Field lots
   // (past the west edge the expressways' many carriageways were one sheet of asphalt a hundred units deep: they end there)
   const westCut = (list) => (!REAL ? list : list.flatMap((r) => {
@@ -1946,7 +1965,13 @@ export function buildChicago(scene, world, opts, K) {
     // (streets.js: pavements, kerbs, carriageways and paint, the same for every city.) Festival on: the closed streets inside
     // its fence are paved promenade, no asphalt and no paint
     streets = layStreets({ K, scene, roads, addBatch, swMat, asphalt, M: winter ? winterPaint(M) : M, swTile: SW_TILE, sw: SIDEWALK_W, majorW: REAL ? MAJOR_W : 11, freeways: 'dressed',
-      paved: CLOSED ? (x, z) => festInside(CLOSED, x, z) : null });
+      paved: CLOSED ? (x, z) => festInside(CLOSED, x, z) : null,
+      median: REAL ? (r, pts) => { const lsd = r.kind === 'lsd', z = pts[0][1]; if (!lsd && !(/Michigan Avenue/.test(r.name) && z < 150)) return false; lanes.push({ pts, barrier: lsd }); return true; } : null });
+    for (const n of new Set([net, carNet])) for (const e of n.edges) { // (the lanes beside a median stand off it; and no lorry may use the Drive)
+      const x = n.nodes[e.a].x + e.dx * e.len / 2, z = n.nodes[e.a].z + e.dz * e.len / 2;
+      if (e.laneOff * 4 > 11.5) e.noTrucks = true;
+      if (lanes.some((l) => l.pts.some((p, i) => { const q = l.pts[i + 1]; if (!q) return false; const ux = q[0] - p[0], uz = q[1] - p[1], len = Math.hypot(ux, uz) || 1, t = ((x - p[0]) * ux + (z - p[1]) * uz) / len; return t > -3 && t < len + 3 && Math.abs((x - p[0]) * uz - (z - p[1]) * ux) / len < 1.5 && Math.abs(ux * e.dx + uz * e.dz) / len > 0.9; }))) e.median = 0.3;
+    }
   }
   levelBridges(carNet, L.bridges.filter((br) => br.carries !== 'rail'));
   K.setCarNet(carNet);
@@ -1968,7 +1993,7 @@ export function buildChicago(scene, world, opts, K) {
   noTree.push(...festPolys);
   const ringPoly = opts.mode === 'wrestling' ? arenaNoTree() : null; // nothing planted or stood in the ring or at ringside
   if (ringPoly) noTree.push(ringPoly);
-  if (winter) noTree.push([[-54, -151], [-46, -151], [-46, -143], [-54, -143]]); // (the Christmas tree's own ground)
+  if (winter) noTree.push([[-54.3, -163], [-46.3, -163], [-46.3, -155.2], [-54.3, -155.2]]); // (the Christmas tree's own ground)
   // Maggie Daley Park: no trees on the skating ribbon or the play garden
   const MD = REAL && L.mill?.maggieDaley, GP = REAL ? L.grant : null;
   if (MD) noTree.push(MD.skatingRibbon.surfacePolygon, ...MD.playGarden.map((g) => g.polygon));
@@ -2013,7 +2038,7 @@ export function buildChicago(scene, world, opts, K) {
       quadAlong(stripes[0], stripes[1], stripes[2], along ? x - STALL / 2 : x, along ? z : z - STALL / 2, along ? 0 : 1, along ? 1 : 0, STALL_LONG * 0.94, 0.045, 0.045);
       if (lotCars.n >= lotCars.cap || Math.random() < 0.3) return;
       const car = K.makeParkedCar(x, z, yaw + (Math.random() < 0.5 ? 0 : Math.PI) + (Math.random() - 0.5) * 0.08);
-      if (car) { car.userData.instanceTile = 480; car.userData.instanceLight = true; scene.add(car); lotCars.n++; }
+      if (car) { car.userData.instanceTile = 960; car.userData.instanceLight = true; scene.add(car); lotCars.n++; }
     });
     // Planters just inside the corners of the lot's bounding box
     for (const [cx, cz] of [[x0, z0], [x1, z0], [x0, z1], [x1, z1]]) {
@@ -2409,7 +2434,7 @@ export function buildChicago(scene, world, opts, K) {
     });
   };
   for (const lm of L.landmarks) {
-    if ((GP && GRANT_OWN.has(lm.id)) || (REAL && L.campus && CAMPUS_OWN.has(lm.id)) || (REAL && L.aic && lm.id === 'art_institute') || (REAL && GP && lm.id === 'cultural_center')) continue;
+    if ((GP && GRANT_OWN.has(lm.id)) || (REAL && L.campus && CAMPUS_OWN.has(lm.id)) || (REAL && L.aic && lm.id === 'art_institute') || (REAL && GP && (lm.id === 'cultural_center' || lm.id === 'thompson_center'))) continue;
     const c = Math.abs(Math.cos(lm.rotY || 0)), s = Math.abs(Math.sin(lm.rotY || 0));
     const aw = lm.w * c + lm.d * s, ad = lm.w * s + lm.d * c;
     const hp = lm.hp || Math.max(120, Math.round(lm.h * 3 + lm.w * lm.d * 0.05));
@@ -2634,7 +2659,7 @@ export function buildChicago(scene, world, opts, K) {
     });
     const mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
     L.bridges.forEach((br, i) => {
-      mtx.compose(new THREE.Vector3(br.x, 0, br.z), q.setFromAxisAngle(up, br.rotY), new THREE.Vector3(br.width / W0, 1, br.length / L0));
+      mtx.compose(new THREE.Vector3(br.x, sunk ? -1.09 : 0, br.z), q.setFromAxisAngle(up, br.rotY), new THREE.Vector3(br.width / W0, 1, br.length / L0));
       for (const im of ims) im.setMatrixAt(i, mtx);
       const c = Math.abs(Math.cos(br.rotY)), s = Math.abs(Math.sin(br.rotY));
       const b = new K.Building(br.x, br.z, br.width * c + br.length * s, br.width * s + br.length * c, 3, { skipWindows: true });
@@ -2680,12 +2705,13 @@ export function buildChicago(scene, world, opts, K) {
   const parkCtx = { K, scene, world, M, lite, high: Q_HIGH, glb, winter, fest: !!FEST, ring: ringPoly, buildings, grid, animators, addBatch, polygonGeom, ribbon, quadAlong, geom: _geom, Massing, pointInPoly, decal,
     makeParkTree, TREE, ice: winter ? iceMat() : null, festItems: festF ? festF.items : [], names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])),
     clear: { fest: onFest, tree: (x, z) => !noTree.some((poly) => pointInPoly(x, z, poly)) && !onRoad(x, z, 0.3) && !inBuilding(x, z) } };
+  parkCtx.cuts = cuts; parkCtx.lines = [...(GP?.rails || []), ...(L.aic?.rails || [])]; parkCtx.beds = [...(L.aic?.ground.ballast || []), ...(GP?.ground.ballast || [])].map((p) => p[0]); parkCtx.sink = sink;
   parkCtx.whole = lite && REAL ? new OneMesh(campusStone()) : null; // (phones: the museums' and the yacht club's buildings, one mesh)
-  if (GP) buildGrantPark({ ...parkCtx, J: GP });
+  if (GP) buildGrantPark({ ...parkCtx, J: GP, small: (trod) => layMedians(trod, parkCtx, lanes) });
   if (REAL && L.campus) buildMuseumCampus({ ...parkCtx, J: L.campus });
   if (REAL && L.aic) buildArtInstitute({ ...parkCtx, J: L.aic });
   if (REAL) buildYachtClub(parkCtx);
-  if (REAL && GP) { buildParkLandmarks({ ...parkCtx, statues: L.statues }); buildMetraLine(parkCtx, carNet); }
+  if (REAL && GP) { buildParkLandmarks({ ...parkCtx, statues: L.statues }); buildMetraLine(parkCtx, carNet); buildLoopLandmarks(parkCtx, { thompson: L.landmarks.find((lm) => lm.id === 'thompson_center') }); }
   parkCtx.whole?.build(scene);
 
   const bodiesIM = K.buildGlobalBodies(scene, buildings);
@@ -2913,7 +2939,7 @@ export function buildChicago(scene, world, opts, K) {
         let k = 0;
         for (const w of j.ways) {
           if (lite && ++k > 2) break;
-          const m = mastFor(net, j, w, (x, z, pad) => streets.on(x, z, pad), (x, z) => !isWater(x, z) && !onFest(x, z) && !walls(x, z) && !(ringPoly && pointInPoly(x, z, ringPoly)) && !masts.some((q) => Math.hypot(q.x - x, q.z - z) < 0.5));
+          const m = mastFor(net, j, w, (x, z, pad) => streets.on(x, z, pad), (x, z) => !isWater(x, z) && !onFest(x, z) && !walls(x, z) && !(REAL && x > -53 && x < -30 && z > -3 && z < 14) /* (Congress Plaza: no lights stand in it) */ && !(ringPoly && pointInPoly(x, z, ringPoly)) && !masts.some((q) => Math.hypot(q.x - x, q.z - z) < 0.5));
           if (!m) continue;
           masts.push({ ...m, dx: w.dx, dz: w.dz });
           const sig = K.cloneProp('chi_traffic_signal', REAL ? 1.7 : 6.4);
@@ -3031,12 +3057,12 @@ export function buildChicago(scene, world, opts, K) {
       }).filter(Boolean);
       for (const r of rivers) {
         const n = lite ? 2 : 4;
-        if (!kinds.length) { animators.push(makeRiverBoats(scene, r, n, PS, null, 0, world, waterSplash)); continue; }
-        kinds.forEach((parts, ki) => animators.push(makeRiverBoats(scene, r, Math.max(1, Math.round(n / kinds.length)), PS, parts, ki * 0.37, world, waterSplash)));
+        if (!kinds.length) { animators.push(makeRiverBoats(scene, r, n, PS, null, 0, world, waterSplash, RIVER)); continue; }
+        kinds.forEach((parts, ki) => animators.push(makeRiverBoats(scene, r, Math.max(1, Math.round(n / kinds.length)), PS, parts, ki * 0.37, world, waterSplash, RIVER)));
       }
     });
   } else {
-    for (const r of rivers) animators.push(makeRiverBoats(scene, r, lite ? 2 : 4, PS, null, 0, world, waterSplash));
+    for (const r of rivers) animators.push(makeRiverBoats(scene, r, lite ? 2 : 4, PS, null, 0, world, waterSplash, RIVER));
   }
   const sailGLB = glb ? _kit('sailboat_moored') : null;
   const moorings = [];
@@ -3411,17 +3437,26 @@ export function buildChicago(scene, world, opts, K) {
     for (const g of snowBanks(banked, { on: streets.on, step: lite ? 2.2 : 0.8, skip: (x, z) => isWater(x, z) || onFest(x, z) || Math.abs(x) > B.maxX + 6 || Math.abs(z) > B.maxZ + 6 || (!!CLOSED && festInside(CLOSED, x, z)) })) {
       const m = new THREE.Mesh(g, bank); m.receiveShadow = true; m.matrixAutoUpdate = false; m.name = 'snow banks'; scene.add(m);
     }
-    // The city's Christmas tree, in Millennium Park on Michigan Avenue where it stands every year. A prop like any tree: it
+    // The city's Christmas tree, in Millennium Park where Washington Street meets Michigan Avenue, by the rink, where it stands every year. A prop like any tree: it
     // goes over under a foot (propFall.js: under ten units, taller than wide)
     const T = christmasTree(), tree = new THREE.Group();
     for (const [g, m] of [[T.body, T.material], [T.lights, bulbMaterial()]]) { const o = new THREE.Mesh(g, m); o.receiveShadow = true; tree.add(o); }
-    tree.position.set(-50, 0, -147); tree.name = 'Christmas tree'; tree.userData.instance = true; scene.add(tree);
+    tree.position.set(-50.3, 0, -159.1); tree.name = 'Christmas tree'; tree.userData.instance = true; scene.add(tree);
   }
   instance();
+  if (sunk) cuts.open(scene);
   K.mergeStaticMeshes(scene);
 
   // Pedestrians: on land inside the bounds, spawned on sidewalks
+  // (half of them where Chicago walks: Michigan Avenue's pavements, State Street, round the Bean and up its steps)
+  const busy = !REAL ? [] : net.edges.filter((e) => { const n = net.nodes[e.a]; return e.median && n.z > -330 && n.z < 60 || Math.abs(e.dz) > 0.95 && Math.abs(n.x + 117) < 4 && n.z > -230 && n.z < -40; }), busyLen = busy.reduce((s, e) => s + e.len, 0);
   const sidewalkPoint = () => {
+    if (busyLen && Math.random() < 0.55) for (let k = 0; k < 8; k++) {
+      let x, z;
+      if (Math.random() < 0.3) { const a = Math.random() * 6.28, r = 3.6 + Math.random() * 4; x = -42.9 + Math.cos(a) * r; z = -147.9 + Math.sin(a) * r * 1.3; }
+      else { let r = Math.random() * busyLen, i = 0; while (i < busy.length - 1 && r > busy[i].len) r -= busy[i++].len; const e = busy[i], n = net.nodes[e.a], off = (Math.random() < 0.5 ? 1 : -1) * (e.laneOff * 2 + 0.5 + Math.random() * 0.4); x = n.x + e.dx * r - e.dz * off; z = n.z + e.dz * r + e.dx * off; }
+      if (!isWater(x, z) && !inBuilding(x, z) && !(CLOSED && festInside(CLOSED, x, z))) return [x, z];
+    }
     for (let k = 0; k < 20; k++) {
       let r = Math.random() * net.total, ei = 0;
       while (ei < net.edges.length - 1 && r > net.edges[ei].len) { r -= net.edges[ei].len; ei++; }
@@ -3587,7 +3622,7 @@ function makeTrain(scene, world, pts, y, M, trackW = 6.4, car = null) {
 // River tour boats cruising the river on either side of the centreline
 // parts: GLB boat parts ({ geom, mat, m }, bow +Z) or null for procedural;
 // phase0 staggers fleets sharing a river
-function makeRiverBoats(scene, r, n, ps = 1, parts = null, phase0 = 0, world = null, splash = null) {
+function makeRiverBoats(scene, r, n, ps = 1, parts = null, phase0 = 0, world = null, splash = null, level = 0.2) {
   const P = propKit();
   const M = P.M;
   const s = 1.8 * ps;
@@ -3613,7 +3648,7 @@ function makeRiverBoats(scene, r, n, ps = 1, parts = null, phase0 = 0, world = n
         if (b.sink >= 0) {
           b.sink += dt;
           const k = Math.min(1, b.sink / 1.2), down = Math.max(0, (b.sink - 1.2) / 2);
-          if (b.sink > 3.2) fleet.hide(i); else fleet.pose(i, b.x, 0.15 - down ** 1.5 * 3.6, b.z, b.ry, 1, (1 - (1 - k) * (1 - k)) * 1.35);
+          if (b.sink > 3.2) fleet.hide(i); else fleet.pose(i, b.x, level - 0.05 - down ** 1.5 * 3.6, b.z, b.ry, 1, (1 - (1 - k) * (1 - k)) * 1.35);
           continue;
         }
         b.d += b.dir * 5 * dt;
@@ -3624,7 +3659,7 @@ function makeRiverBoats(scene, r, n, ps = 1, parts = null, phase0 = 0, world = n
         const dx = Math.sin(ry) * b.dir, dz = Math.cos(ry) * b.dir;
         const off = r.width * 0.22;
         b.x = x - dz * off; b.z = z + dx * off; b.ry = Math.atan2(dx, dz) || 1e-6;
-        fleet.pose(i, b.x, 0.15 + Math.sin(time * 1.1 + b.ph) * 0.08, b.z, b.ry);
+        fleet.pose(i, b.x, level - 0.05 + Math.sin(time * 1.1 + b.ph) * 0.08, b.z, b.ry);
         const rr = (world.tread ?? 1) < 1 ? 2.2 : 6;
         if (kp && Math.abs(kp.x - b.x) < rr && Math.abs(kp.z - b.z) < rr && (kp.y || 0) < 6) smash(b);
       }

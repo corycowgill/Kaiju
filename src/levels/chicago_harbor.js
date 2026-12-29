@@ -308,17 +308,19 @@ function _splashPool(scene, n, r) {
   let di = 0, ri = 0, live = 0;
   const m = new THREE.Matrix4(), rq = new THREE.Quaternion(), sc = new THREE.Vector3(), pos = new THREE.Vector3();
   return {
+    level: null, // (x, z): how high the water lies there, if it is not the lake
     burst(x, z, count, size = 1, ring = true) {
+      const y = this.level ? this.level(x, z) : 0.2;
       for (let k = 0; k < count; k++) {
         const d = D[di]; di = (di + 1) % n;
         const a = Math.random() * Math.PI * 2, sp = (0.6 + Math.random() * 1.8) * size;
         d.t = 0; d.s = (0.6 + Math.random() * 0.5) * size;
-        d.p.set(x + Math.cos(a) * 0.6, 0.3, z + Math.sin(a) * 0.6);
+        d.floor = y - 0.05; d.p.set(x + Math.cos(a) * 0.6, y + 0.1, z + Math.sin(a) * 0.6);
         d.v.set(Math.cos(a) * sp, (3 + Math.random() * 3) * size, Math.sin(a) * sp);
       }
       if (ring) {
         const g = R[ri]; ri = (ri + 1) % r;
-        g.t = 0; g.x = x; g.z = z; g.s = size; g.ry = Math.random() * Math.PI * 2;
+        g.t = 0; g.x = x; g.y = y; g.z = z; g.s = size; g.ry = Math.random() * Math.PI * 2;
       }
       live = 2.2;
     },
@@ -330,7 +332,7 @@ function _splashPool(scene, n, r) {
         d.t += dt;
         d.v.y -= 9 * dt;
         d.p.addScaledVector(d.v, dt);
-        if (d.p.y < 0.15 || d.t > 1.6) { d.t = -1; dpos[i * 3 + 1] = -1000; return; }
+        if (d.p.y < d.floor || d.t > 1.6) { d.t = -1; dpos[i * 3 + 1] = -1000; return; }
         dpos[i * 3] = d.p.x; dpos[i * 3 + 1] = d.p.y; dpos[i * 3 + 2] = d.p.z;
         // Bright at the burst, fading as it falls back
         const f = d.s * 0.9 * Math.max(0, 1 - d.t / 1.4) * (d.v.y > 0 ? 1 : 0.7);
@@ -343,7 +345,7 @@ function _splashPool(scene, n, r) {
         // Spreads from ~1.5u to ~4u, fading out (ease-out) as it goes
         const k = g.t / RING_T, rad = (1.5 + 2.6 * (1 - (1 - k) * (1 - k))) * g.s, a = 0.5 * (1 - k) * (1 - k * 0.3);
         sc.set(rad, 1, rad);
-        pos.set(g.x, 0.24, g.z);
+        pos.set(g.x, g.y + 0.04, g.z);
         rings.setMatrixAt(i, m.compose(pos, rq.setFromAxisAngle(up, g.ry), sc));
         rings.setColorAt(i, col.setRGB(a, a, a));
       });

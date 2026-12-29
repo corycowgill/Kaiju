@@ -19,7 +19,7 @@ import { unlockFighter, wordWatch } from './secretFighters.js';
 import { loadKaijuModel } from './kaijuLoader.js';
 import { KaijuDuelRival, duelHealth, findDuelSpawns } from './kaijuDuel.js';
 import { KaijuWrestling } from './kaijuWrestling.js';
-import { nearestStatue, stInnerView, Building, buildCity, spawnCars, keepTrafficNear, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, releaseLevels, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, forEachPieceNear, rubbleTouched, markRubbleDirty, forgetPieceKeys, forEachCarMaterial } from './city.js';
+import { buildingParts, partGone, tearFacade, nearestStatue, stInnerView, Building, buildCity, spawnCars, keepTrafficNear, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, releaseLevels, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, forEachPieceNear, rubbleTouched, markRubbleDirty, forgetPieceKeys, forEachCarMaterial } from './city.js';
 import { setSnow, dressSnow, snowMaterial } from './levels/winterSnow.js';
 import { WINTER_LOOK } from './levels/chicagoWinter.js';
 import { createKaijuCam } from './kaijuCam/kaijuCam.js';
@@ -49,10 +49,11 @@ import { cutLightCost, installFastDraw } from './renderPerf.js';
 import { createResolutionState, resolutionForFrame, stepOnlineFrame, frameSeconds } from './framePerformance.js';
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
 import { addGroundCracks } from './groundMarks.js';
+import { createClimb, shapeFrom, boxShape } from './miniClimb.js';
 import { MINI, MINI_SIZE, MINI_DAMAGE, MINI_PACE, MINI_REACH, miniWorld, miniOf } from './miniKaiju.js';
 import { KAIJU_POWERS, bigLens, spawnKaijuPower, spawnPowerAftermath, spawnPowerAccent, spawnPowerStomp, stompFront, updateKaijuPowers, resetKaijuPowers, liveKaijuPowers, stagePowerDecals, ensurePowerArt } from './kaijuPowers.js';
 import { puffs, releasePowerPart, warmPowerPool } from './powerVfx.js';
-import { bindWater, wadeSpeedMult, wadeSink, updateWading, footfall as waterFootfall, impact as waterImpact, boatSunk, waterDepth } from './waterPlay.js';
+import { bindWater, wadeSpeedMult, wadeSink, updateWading, footfall as waterFootfall, impact as waterImpact, boatSunk, waterDepth, riverDrop } from './waterPlay.js';
 import { fxNear } from './fxBatch.js';
 import vfx, { listBuilders, resetPooledLights, flipbookWarmMeshes, effectTextures, flipbooksReady, emitParticles as _vfxEmit, tickParticles as _vfxTick, resetParticles, setParticleRecorder, warnMark, landingMark, landingClock, landingDone, shellCore } from './vfx.js';
 import { emitGrit, tickGrit, resetGrit, setGritRecorder } from './grit.js';
@@ -85,7 +86,7 @@ import { createHavocChallengeMode, missionClock } from './havocChallengeMode.js'
 import { prebakeAnims } from './wrestling/anims.js';
 import { COMBO, createCombo, createHitStopBudget, createHitReact, attackKind, targetClass, impactMaterial, isArmored } from './meleeCombo.js';
 import { prebakeMeleeClips, playMeleeSwing, applyHitTilt } from './meleeAnims.js';
-import { prebakeActs, playAct, breathMouth, aimHead, twistSpine, unpose, sweepTurn, diesOnItsFace, LEAP, DASH, SWEEP } from './kaijuActs.js';
+import { loopAct, prebakeActs, playAct, breathMouth, aimHead, twistSpine, unpose, sweepTurn, diesOnItsFace, LEAP, DASH, SWEEP } from './kaijuActs.js';
 import { createScorePops } from './hitFeedback.js';
 import { createBashes } from './buildingBash.js';
 import { matchVoiceIds } from './wrestling/commentary.js';
@@ -4268,7 +4269,7 @@ window.__restartInPlace = restartInPlace;
 // ?debug test hooks (QA scripts): inspect state and trigger abilities
 if (/[?&]debug\b/.test(location.search)) {
   // composer(): the post chain (bloom, grade) for in-game-look screenshots
-  window.__qa = { state, world, camera, renderer, settings, locale: i18n,
+  window.__qa = { state, world, camera, renderer, settings, locale: i18n, get climb() { return _climb; },
     online: () => onlineSession, onlineUI: () => onlineUI, onlineView: () => _wr?.W,
     challenge: () => challengeMode,
     history: playerHistory,
@@ -4674,7 +4675,7 @@ async function _startGameInner(key) {
   prepareMilitaryNavigation(world);
   state.cars = _onRange() ? [] : spawnCars(scene, isMobile ? 84 : 560, 380, isMobile ? 48 : 40);
   // Spawn ambient pedestrians who panic + flee when the kaiju approaches
-  state.civilians = _onRange() ? [] : spawnCivilians(scene, isMobile ? 36 : 150, 350);
+  state.civilians = _onRange() ? [] : spawnCivilians(scene, isMobile ? 36 : 175, 350);
 
   // Kick off looping background music. Tries assets/music.{mp3,ogg,wav};
   // falls back to a procedural ambient drone if no asset is present.
@@ -4810,6 +4811,7 @@ _initStaticHUDRefs();
  *  its tile says why - what it costs, or that it is still cooling - with a dull knock. It used
  *  to do nothing at all, and a new player took the key for broken. */
 function _powerAsked(id, tap = false) {
+  if (_climb.on && (id === 'stomp' || id === 'charge')) return; // (up there they are leaps, and cost nothing)
   if (!tap) {
     const [a, b] = controls.kb(id);
     if (!((a !== null && _keyHit[a]) || (b !== null && _keyHit[b]) || padInput.pressed[id])) return;
@@ -5554,7 +5556,9 @@ function addScore(base) {
 }
 function addRage(amount) {
   if (_dmgSrc) return;
-  // (a Havoc run pays out a fifth less: the ultimate is earned, not waited for)
+  // (a Havoc run pays out a fifth less: the ultimate is earned, not waited for. And what the ultimate itself brings down in the
+  // seconds after it pays for no other: the bar stood at 100 again before its dust had settled)
+  if (state.run && state.cooldowns.ult > 11) amount *= 0.12;
   state.rage = Math.min(state.maxRage, state.rage + amount * (state.run ? 0.8 * state.run.diff.rage : 1) * (state.upgrades?.rageGainMult || 1));
   if (state.rage >= state.maxRage && !state._announcedUlt) {
     state._announcedUlt = true;
@@ -5789,15 +5793,16 @@ world.onBuildingDestroyed = (b) => {
   if (_mode.onBuildingDestroyed) _mode.onBuildingDestroyed(b, _dmgSrc || 'player');
   // Brought down by someone else (the rival kaiju): no score, rage, combo, objective or pickup
   if (_dmgSrc) { audio.collapse(); return; }
-  state.buildingsDestroyed++;
+  const petty = !!(b.fest || b.isFence) || b.h < 1.1; // (a festival's tent, a fence, a kiosk: broken, but no building)
+  if (!petty) state.buildingsDestroyed++;
   achievements.havoc('building', b);
   const bounty = !!state.run?.bounty && !state.gameOver && (state.run.bounty.target === b || _checklistName(b) === state.run.bounty.name);
   if (_mode.id !== 'wrestling') havocBuildingCall(b, bounty); // (the title match calls its own: spots.js, match.js)
   audio.collapse();
-  progressObjective('buildings');
+  if (!petty) progressObjective('buildings');
   const base = Math.floor(b.maxHp * 1.5);
   addScore(base);
-  addRage(6);
+  addRage(petty ? 1 : state.run ? Math.min(6, 2 + b.maxHp / 45) : 6);
   bumpCombo();
   // Drop a pickup at the rubble
   maybeDropPickup(b.group.position.clone(), 'building');
@@ -6061,6 +6066,7 @@ function gameOver(victory, text) {
     _grab.reset(true); _grabShow('');
     if (!own && root) { root.position.y = 0; root.rotation.set(0, root.rotation.y, 0); }
   }
+  if (_climb.on) { _climb.off(); state._deadFall = 0; }
   if ((state._stompJumpT || 0) > 0) { state._stompJumpT = state._stompJumpD = 0; state._deadFall = 0; } // (in the air: it comes down, _deadFallTick)
   _castEnd();
   if (kcam.recording) kcam.end(victory ? 'VICTORY' : 'FINAL STAND');
@@ -6184,6 +6190,7 @@ const _miniWanted = () => settings.get('miniKaiju') === true && _mode === MODES.
 function _miniApply(k = state.kaiju, on = _miniWanted()) {
   const live = !!k && k === state.kaiju, root = k ? k.root : _miniRoot;
   if (!root) return;
+  if (_climb.on && root) root.position.y = 0; _climb.off(); _climbShapes.clear();
   MINI.k = on ? MINI_SIZE : 1; world.tread = MINI.k; fxNear.value = on ? 0.3 : 1;
   // (the model is kept from run to run: what it is scaled by now is written on it)
   const f = MINI.k / (root.userData.miniK || 1);
@@ -6203,6 +6210,50 @@ const _fxP = (v) => (MINI.k < 1 ? v.clone().divideScalar(MINI_SIZE) : v);
 const _fxDo = (fn) => (MINI.k < 1 ? bigLens(fn) : fn());
 /** How far a beam of that range carries. */
 const _beamReach = (range) => (MINI.k < 1 ? Math.min(range, MINI_REACH) : range);
+// Up the walls (miniClimb.js): only as a small kaiju
+const _climbShapes = new Map(); // (the last few buildings it has been at, read once each)
+const _climb = createClimb({
+  near: (x, z, r, fn) => world.buildingGrid.forEachNear(x, z, r + Math.max(world.buildingGrid.maxHalfX || 0, world.buildingGrid.maxHalfZ || 0), (b) => { if (Math.abs(x - b.x) <= b.w / 2 + r + 1 && Math.abs(z - b.z) <= b.d / 2 + r + 1) fn(b); }),
+  shapeOf(b) {
+    let s = _climbShapes.get(b);
+    if (s === undefined) { const parts = buildingParts(b); s = (parts && shapeFrom(parts)) || boxShape(b); if (_climbShapes.size >= 24) _climbShapes.delete(_climbShapes.keys().next().value); _climbShapes.set(b, s); }
+    return s;
+  },
+  gone: partGone,
+  reach: () => 0.95 * (state.monsterCfg.stats.scale || 1),
+  tall: () => (state.kaiju._camH || 22 * MINI.k),
+  tear(S, x, y, z) {
+    if (y < 0.4 || y > S.shape.h - 0.2) y = Math.max(0.4, S.shape.h - 0.5);
+    if (tearFacade(world, S.b, x, y, z, S.nx, S.nz)) { addScore(10); addRage(0.25); }
+    audio.meleeHit?.('structure', 0.3, false); world.shake(0.05, 0.08);
+  },
+  grab(S) { _climbYaw = Math.atan2(-S.nx, -S.nz); if (!_climbTold) { _climbTold = true; toastMini('STOMP: LEAP OFF', 'good'); } },
+  catch() { world.shake(0.25, 0.18); audio.meleeHit?.('structure', 0.7, true); },
+  land(drop, S) {
+    if (drop < 3) return;
+    const at = _impact.set(S.x, S.y, S.z), k = Math.min(1, drop / 30);
+    _fxW().spawnStomp(_fxP(at), state.monsterCfg.variant); world.shake(0.4 + 0.8 * k, 0.4); audio.stomp();
+    damageInRadius(at, 36 * POWER_RADIUS * MINI.k * (0.6 + 0.6 * k), 90 + 200 * k, true, false, 'stomp');
+  },
+});
+let _climbYaw = null, _climbTold = false;
+/** The small kaiju on a wall, on a roof or in the air between: this frame's step, from what the player asks for. */
+function _climbTick(k, dt, mx, mz, move, speed, fast) {
+  const p = k.root.position, S = _climb.S, l = Math.hypot(mx, mz) || 1, s = l > 1 ? 1 / l : 1;
+  S.x = p.x; S.z = p.z;
+  _climb.step(Math.min(dt, 0.05), { up: mz * s, side: mx * s, mx: move.x, mz: move.z, speed, fast, pace: state.monsterCfg.stats.speed * state.upgrades.speedMult * _shockSlow() * _react.moveScale });
+  const bd = world.bounds; p.x = S.x = THREE.MathUtils.clamp(S.x, bd.minX, bd.maxX); p.z = S.z = THREE.MathUtils.clamp(S.z, bd.minZ, bd.maxZ); p.y = S.y;
+  // (the view comes round behind it as it takes hold, and with it round a corner; after that it is the player's)
+  if (_climb.wall && _climbYaw !== null) { const d = Math.atan2(Math.sin(_climbYaw - state.yaw), Math.cos(_climbYaw - state.yaw)); state.yaw += d * (1 - Math.exp(-dt * 9)); if (Math.abs(d) < 0.03) _climbYaw = null; } else if (!_climb.wall) _climbYaw = null;
+  if (S.turn) { if (_climbYaw !== null) _climbYaw += S.turn; else if (Math.abs(S.turn) > 0.5) _climbYaw = Math.atan2(-S.nx, -S.nz); else state.yaw += S.turn; }
+}
+/** STOMP and the charge, up there, are leaps. */
+function _climbLeap(long) {
+  if (!_climb.on) return false;
+  if (_climb.S.mode === 'air' || _climb.S.over || _climb.S.since < 0.25) return true;
+  const f = _fwd.set(Math.sin(state.yaw), 0, Math.cos(state.yaw)), v = state._climbMove, go = v && v.lengthSq() > 0.05 && !_climb.wall ? v : long || _climb.wall && f.x * _climb.S.nx + f.z * _climb.S.nz > 0 ? f : _tmpV3.set(0, 0, 0);
+  _climb.leap(go.x, go.z, long); audio.charge?.(); return true;
+}
 const _bodyR = () => KAIJU_BODY_RADIUS * (state.monsterCfg.stats.scale || 1) * MINI.k;
 const _splashK = () => (MINI.k < 1 ? 0.35 : 1);
 
@@ -6222,6 +6273,8 @@ function _shoveOf(kind, x, z) {
   return l < 0.5 || (kind === 'charge' && state.monsterCfg.variant !== 'gorrak') ? { x: Math.sin(state.yaw), z: Math.cos(state.yaw) } : { x: dx / l, z: dz / l };
 }
 let _treadT = 0;
+// A run's blows on buildings: a city has to last past the fifth wave (by then much of the Loop lay flat)
+const HAVOC_MASONRY = 0.7;
 function damageInRadius(center, radius, amount, isAerialAlso = true, isTrample = false, kind = 'aoe', src = null, rivalScale = 1) {
   const other = src && src !== 'player' ? src : null;
   if (!other) amount *= playerMight();
@@ -6251,7 +6304,7 @@ function damageInRadius(center, radius, amount, isAerialAlso = true, isTrample =
         const before = b.hp;
         if (!other && !_chainBlast && OWN_BLOWS.has(kind)) b._ownBlow = world.time;
         // (shove: a charge or a roar pushes a tower over, away from the kaiju; a fist cuts it, and it falls over the cut: steelFrame.js)
-        b.damage(masonry, _tmpV1, world, { r: Math.max(small ? 1.3 : 3, Math.min(10, radius * 0.35)), shove: !other && (kind === 'charge' || kind === 'roar') ? _shoveOf(kind, bx, bz) : null });
+        b.damage(!other && state.run ? masonry * HAVOC_MASONRY : masonry, _tmpV1, world, { r: Math.max(small ? 1.3 : 3, Math.min(10, radius * 0.35)), shove: !other && (kind === 'charge' || kind === 'roar') ? _shoveOf(kind, bx, bz) : null });
         if (bash) _bashLand(b, before);
       }
     });
@@ -6923,6 +6976,7 @@ function fireCharge() {
   if (onlineSession?.seat === 1) return onlineSession.queuePower('charge');
   if (!challengePowerAllowed('charge')) return;
   if (lone || (wrestling && wrestling.locked(wrestling.player))) return;
+  if (_climbLeap(true)) return;
   const cfg = state.monsterCfg.charge;
   const variant = state.monsterCfg.variant;
   const profile = KAIJU_POWERS[variant];
@@ -7062,6 +7116,7 @@ function fireStomp() {
   if (onlineSession?.seat === 1) return onlineSession.queuePower('stomp');
   if (!challengePowerAllowed('stomp')) return;
   if (lone || (wrestling && wrestling.locked(wrestling.player))) return;
+  if (_climbLeap(false)) return;
   if (state.rage < 15 || state.cooldowns.stomp > 0) return;
   state.rage -= 15;
   achievements.havoc('power', 'stomp');
@@ -7705,11 +7760,15 @@ function updatePlayer(dt, lookDt = 1 / 60) {
   const ext = C.external || _onlineInputBlocked;
   const _px = k.root.position.x, _pz = k.root.position.z;
   if (ext) {
+    if (_climb.on) { _climb.off(); k.root.position.y = 0; }
     state.vel.x = 0; state.vel.z = 0;
     state._dash = state._sweep = null; // (taken over in the middle of it: it ends there)
   } else if (state._dash) {
     _dashTick(k, dt);
     crushUnderfoot();
+  } else if (_climb.on || small && !(state._stompJumpT > 0) && !state._sweep && k.glb && mz > 0.2 && _climb.ground(dt, k.root.position.x, k.root.position.z, move.x, move.z)) {
+    (state._climbMove ||= new THREE.Vector3()).copy(move);
+    _climbTick(k, dt, mx, mz, move, speed, sprint);
   } else {
   if (state._sweep && state._sweep.t < SWEEP.wind + SWEEP.whip) state.vel.multiplyScalar(Math.exp(-dt / .05)); // (his feet planted)
   k.root.position.x += state.vel.x * dt;
@@ -7763,7 +7822,8 @@ function updatePlayer(dt, lookDt = 1 / 60) {
       k.root.rotation.y = swept.yaw + sweepTurn(swept.t);
       if (swept.t >= SWEEP.wind + SWEEP.whip + SWEEP.back) state._sweep = null;
     }
-    if (ext || swept) { /* an outside system owns the root's facing; the sweep turns him itself */ }
+    if (_climb.wall) { const w = Math.atan2(-_climb.S.nx, -_climb.S.nz), d = Math.atan2(Math.sin(w - k.root.rotation.y), Math.cos(w - k.root.rotation.y)); k.root.rotation.y += d * (1 - Math.exp(-dt * 16)); state._bodyYawRate = 0; }
+    else if (ext || swept) { /* an outside system owns the root's facing; the sweep turns him itself */ }
     else if (state._dash || glb.currentName === 'h_dash') { const D = state._dash; if (D) k.root.rotation.y = Math.atan2(D.dx, D.dz); }
     else if (!free || k._faceInit !== true) { k.root.rotation.y = state.yaw; k._faceInit = true; state._bodyYawRate = 0; }
     else {
@@ -7804,7 +7864,8 @@ function updatePlayer(dt, lookDt = 1 / 60) {
     } else {
       loco = 'idle'; fade = 0.3;
     }
-    if (C.loco && !ext) {
+    if (_climb.wall && loopAct(glb, 'h_climb', _climb.S.phase) || _climb.S.mode === 'air' && loopAct(glb, 'h_fall')) { /* (miniClimb.js) */ }
+    else if (C.loco && !ext) {
       // (a short hold between two gaits, so a stick on the edge of one does not flutter;
       // stopping and starting are never held)
       const held = loco !== glb.currentName && loco !== 'idle' && glb.currentName !== 'idle' && state._locoHoldT > 0 && !glb.oneShotActive;
@@ -7843,7 +7904,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
         audio.stomp();
         _aftershock(impactPos);
       }
-      k.root.position.y = 0;
+      k.root.position.y = _climb.on ? _climb.S.y : 0;
     }
 
     // Stance timers tick down
@@ -7858,9 +7919,8 @@ function updatePlayer(dt, lookDt = 1 / 60) {
       const phase = state.walkPhase % (Math.PI * 2);
       if (!state._lastPhase) state._lastPhase = phase;
       if ((state._lastPhase < Math.PI && phase >= Math.PI) || (state._lastPhase > phase)) {
-        damageInRadius(k.root.position, 11 * MINI.k, 60, false, true);
-        world.shake(0.10, 0.12);
-        if (!waterFootfall(world, k.root.position, sprint)) audio.footstep();
+        if (!_climb.on) { damageInRadius(k.root.position, 11 * MINI.k, 60, false, true); world.shake(0.10, 0.12); }
+        if (_climb.wall || _climb.S.mode === 'air') { /* (no footfall) */ } else if (_climb.on) audio.footstep(); else if (!waterFootfall(world, k.root.position, sprint)) audio.footstep();
       }
       state._lastPhase = phase;
     }
@@ -8100,7 +8160,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
   // Wading: depth under the kaiju eases the body down into the water and
   // feeds the wake. The GLB path leaves root y alone outside a stomp jump,
   // the procedural path rewrites it every frame (bob), so set vs. offset.
-  const airborne = (state._stompJumpT || 0) > 0;
+  const airborne = (state._stompJumpT || 0) > 0 || _climb.on;
   if (!ext) {
     updateWading(world, k.root.position, state.vel.x * (moving ? 1 : 0), state.vel.z * (moving ? 1 : 0), dt, airborne);
     if (!airborne) {
@@ -8343,7 +8403,7 @@ function updateCamera(dt=1/60) {
     A.vx = state.vel.x; A.vz = state.vel.z;
     A.girth = (fightRadius(state.monsterKey) + 1) * m; A.crown = Math.max(4 * m, rp.y + tall - _camHead.y); A.body = collideRadius(state.monsterKey) * m; A.k = m;
     if (_camRigBlend === 0) _chase.reset();
-    _chase.solve(world.buildingGrid, _camHead, A, dt, target);
+    if (_climb.wall) { _climbCam(_camHead, desiredDist, side, m, target); _climbSeen = true; } else { if (_climbSeen) { _climbSeen = false; _chase.reset(); } _chase.solve(world.buildingGrid, _camHead, A, dt, target); if (_climb.on) _roofCam(_camHead, target, m, dt); else _roof.b = null; }
   } else {
   let dist = desiredDist;
   _camRay.set(_camHead, _camOffset);
@@ -8375,6 +8435,7 @@ function updateCamera(dt=1/60) {
     if (world._shakeTime <= 0) world._shakeMag = 0;
   }
   camera.position.lerp(target, cameraFollowAlpha(dt));
+  if (chase && _climb.on && !_climb.wall) _roofKeep(_camHead, camera.position, m);
   if (chase) _chase.settle(_camHead, camera.position, Math.max(_chaseArm.girth, _chaseArm.crown) + 5 * m);
   _camLook.copy(_camHead);
   if (!paired) {
@@ -8382,9 +8443,11 @@ function updateCamera(dt=1/60) {
     // what the kaiju is aimed at (the far rig looks at the head itself)
     // (from a raised boom, nearer and lower: the kaiju and the street before it)
     const up = chase ? _chase.raised : 0, ahead = rig.ahead + (Math.min(rig.ahead, 30) - rig.ahead) * up;
+    if (_climb.wall) _camLook.y += (2.5 + state.pitch * 22) * m; else {
     _camLook.x += sinY * ahead * m; _camLook.z += cosY * ahead * m;
     _camLook.y += (rig.lift * (1 - up) + state.pitch * rig.pitchLook - 14 * up * (rig.shoulder ? 1 : 0)) * m;
     if (chase) _camKeepIn(k, _camLook);
+    }
   }
   // A change of rig (the setting, the wheel) eases the look point over instead of snapping it
   if (_camRigBlend < 1) {
@@ -8393,6 +8456,47 @@ function updateCamera(dt=1/60) {
   }
   _camLookPrev.copy(_camLook);
   camera.lookAt(_camLook);
+}
+
+/** The lens while it climbs: out from the wall and a little below its shoulders, round it as far as the wall lets the player look, and
+ *  nearer where a house across the street is in the way. (The chase's own boom, with a street behind it, rose to look down on the roof.) */
+let _climbSeen = false;
+/** On a ledge or a roof: the building stood on is no box to the chase camera (it is inside that box), and its upper floors stood
+ *  between the lens and the kaiju, or round the lens. The boom is raised over them, or cut short of them, by the model itself. */
+const _roof = { b: null, shape: null, up: 0 };
+function _roofFree(p, dx, dy, dz, len, m) { // how far along that way before the building stood on
+  const s = _roof.shape, flat = Math.hypot(dx, dz); if (!s || flat < 1e-3) return len;
+  for (let i = 0; i <= 8; i++) { const at = len * i / 8, y = p.y + dy * at; if (y > s.h) return len; const w = s.wall(p.x, y, p.z, dx / flat, dz / flat, flat * at + 1.3 * m); if (w) return Math.max(0, Math.min(at, w.t / flat - 1.3 * m)); if (i && s.top(p.x + dx * at, p.z + dz * at) > y - 0.6 * m) return len * (i - 1) / 8; }
+  return len;
+}
+function _roofCam(p, out, m, dt) {
+  const b = _climb.S.b, fresh = !_roof.b; if (b && b !== _roof.b) { _roof.b = b; _roof.shape = _climbShapes.get(b) || null; }
+  if (!_roof.shape) return;
+  const x = out.x - p.x, y = out.y - p.y, z = out.z - p.z, len = Math.hypot(x, y, z), flat = Math.hypot(x, z); if (flat < 1e-3) return;
+  const u0 = Math.atan2(y, flat), hx = x / flat, hz = z / flat; let to = 0, best = -1;
+  for (let i = 0; i < 6; i++) { const u = Math.min(1.35, u0 + i * 0.22), f = _roofFree(p, hx * Math.cos(u), Math.sin(u), hz * Math.cos(u), len, m) / len - i * 0.06; if (f > best + 0.02) { best = f; to = u - u0; } }
+  _roof.up += (Math.max(0, to) - _roof.up) * (fresh ? 1 : 1 - Math.exp(-dt * (to > _roof.up ? 9 : 2.5)));
+  const u = Math.min(1.4, u0 + _roof.up), dx = hx * Math.cos(u), dy = Math.sin(u), dz = hz * Math.cos(u), l = Math.max(1.5 * m, _roofFree(p, dx, dy, dz, len, m));
+  out.set(p.x + dx * l, p.y + dy * l, p.z + dz * l);
+}
+/** The lens on its way there (it lags): in along its line until it is out of the building. */
+function _roofKeep(p, c, m) {
+  const x = c.x - p.x, y = c.y - p.y, z = c.z - p.z, len = Math.hypot(x, y, z); if (!_roof.shape || len < 1e-3) return;
+  const f = _roofFree(p, x / len, y / len, z / len, len, m); if (f < len) { const k = Math.max(f, 1.5 * m) / len; c.set(p.x + x * k, p.y + y * k, p.z + z * k); }
+}
+const _CLIMB_VIEWS = [[0, 0], [-0.5, 0], [0.5, 0], [0, 0.45], [-0.95, 0.1], [0.95, 0.1], [0, 0.9], [-1.3, 0.2], [1.3, 0.2]], _climbView = { a: 0, u: 0, len: 0, i: 0, t: -1 };
+function _climbCam(p, dist, side, m, out) {
+  const S = _climb.S, V = _climbView, w = Math.atan2(-S.nx, -S.nz), d = Math.atan2(Math.sin(state.yaw - w), Math.cos(state.yaw - w)), fresh = !(world.time - V.t < 0.2 && world.time >= V.t), dt = fresh ? 1 : world.time - V.t; V.t = world.time;
+  const sx = p.x + S.nx * 0.5, sz = p.z + S.nz * 0.5, want = dist * 1.1, dir = _tmpV3;
+  const aim = (da, du) => { const a = w + THREE.MathUtils.clamp(THREE.MathUtils.clamp(d, -1.2, 1.2) + da, -1.4, 1.4), u = THREE.MathUtils.clamp(-0.08 - state.pitch * 0.9 + du, -1.1, 1.2), f = Math.cos(u); return dir.set(-Math.sin(a) * f, Math.sin(u), -Math.cos(a) * f); };
+  const free = () => _chase.clear(sx, p.y, sz, dir.x, dir.y, dir.z, want, 1.4 * m);
+  _chase.gather(world.buildingGrid, p.x, p.z, want + 4, collideRadius(state.monsterKey) * m);
+  // (straight out from the wall if the street has room; else along it or from above, whichever is clear. The present view keeps its place for a small gain)
+  let best = -1e9, at = 0;
+  for (let i = 0; i < _CLIMB_VIEWS.length; i++) { const [da, du] = _CLIMB_VIEWS[i]; aim(da, du); const c = free() / want - 0.13 * (Math.abs(da) + Math.abs(du)) + (i === V.i ? 0.08 : 0); if (c > best) { best = c; at = i; } }
+  V.i = at; const k = fresh ? 1 : 1 - Math.exp(-dt * 6); V.a += (_CLIMB_VIEWS[at][0] - V.a) * k; V.u += (_CLIMB_VIEWS[at][1] - V.u) * k;
+  aim(V.a, V.u); const c = free(); V.len = fresh || c < V.len ? c : V.len + (c - V.len) * (1 - Math.exp(-dt * 3));
+  out.set(sx + dir.x * V.len, Math.max(0.5, p.y + dir.y * V.len), sz + dir.z * V.len);
 }
 
 /** How far (0..1) the lens can lean out while a beam burns: the furthest of four steps that has the boom clear of the houses all the way there. */
@@ -8783,7 +8887,7 @@ function updateWorld(dt, dtReal = dt) {
   // Trickle-respawn -- target population caps. Spawn rate scales with
   // the deficit so a big rampage triggers a flood of fresh civilians/
   // cars rather than a slow trickle.
-  const civCap = _onRange() ? 0 : isMobile ? 34 : 135; // (what a run starts with, or nearly: the streets thinned out to half)
+  const civCap = _onRange() ? 0 : isMobile ? 34 : 160; // (what a run starts with, or nearly: the streets thinned out to half)
   const civDeficit = Math.max(0, civCap - state.civilians.length);
   if (civDeficit > 0 && Math.random() < dt * Math.min(8, civDeficit * 0.35)) {
     const news = spawnCivilians(scene, 1, 350);
@@ -10001,7 +10105,7 @@ function resolveRivalCollision(pos) {
 // water, and whatever it stands on crushed (cars, civilians, crowd, small
 // military) with nobody scoring. Skipped while it is in the air (root above
 // 8 u) or has body.crushes === false.
-const _rw = { depth: 0, x: 0, z: 0, rippleT: 0, wasIn: false };
+const _rw = { depth: 0, low: 0, x: 0, z: 0, rippleT: 0, wasIn: false };
 function _rivalWorldTick(dt) {
   const b = _rival, p = b.root.position;
   const grounded = p.y < 8;
@@ -10009,7 +10113,8 @@ function _rivalWorldTick(dt) {
   const raw = grounded ? waterDepth(p.x, p.z) : 0;
   _rw.depth += (raw - _rw.depth) * (1 - Math.exp(-dt / 0.4));
   b.waterDepth = _rw.depth;
-  b.waterSink = 3.2 * _rw.depth;
+  _rw.low += ((grounded ? riverDrop(world, p.x, p.z) : 0) - _rw.low) * (1 - Math.exp(-dt / 0.4));
+  b.waterSink = 3.2 * _rw.depth + _rw.low;
   b.waterSlow = 1 - 0.22 * _rw.depth;
   const moved = Math.hypot(p.x - _rw.x, p.z - _rw.z);
   _rw.x = p.x; _rw.z = p.z;

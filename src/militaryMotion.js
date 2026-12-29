@@ -104,6 +104,7 @@ export function prepareMilitaryNavigation(world) { world._flowOf = world.buildin
 function obstruction(world, x, z, radius) {
   const b = world.bounds;
   if (b && (x < b.minX + radius || x > b.maxX - radius || z < b.minZ + radius || z > b.maxZ - radius)) return Infinity;
+  if (world.cut?.(x, z)) return Infinity; // (the railway's cut, the Riverwalk)
   if (world.isWater) {
     if (world.isWater(x, z)) return Infinity;
     // (nor half its hull over the quay)

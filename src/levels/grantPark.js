@@ -71,6 +71,17 @@ export function tufts(list, sides = 5) {
   return geo(pos, nor, uv, idx);
 }
 
+/** Clumps of blades, or of flower spikes, [x, z, radius, height] each: what a prairie bed is seen from the path. */
+export function sprays(list, blades = 7, spike = false) {
+  const P = [], N = [], U = [], I = [];
+  for (const [x, z, r, h] of list) for (let i = 0; i < blades; i++) {
+    const a = hash(x + i * 0.37, z) * 6.28 + i * 2.4, q = hash(z, x + i), l = r * (0.25 + q * 0.95), c = Math.cos(a), s = Math.sin(a), bx = x + c * r * 0.2, bz = z + s * r * 0.2, tx = x + c * l, tz = z + s * l, y = 0.04 + h * (0.72 + 0.5 * hash(i, x + z)), w = spike ? 0.021 : 0.017, ym = spike ? y * 0.62 : y * 0.45, k = spike ? 0.75 : 0.4, mx = bx + (tx - bx) * k, mz = bz + (tz - bz) * k, v = P.length / 3;
+    P.push(bx, 0.04, bz, mx - s * w, ym, mz + c * w, mx + s * w, ym, mz - c * w, tx, y, tz); for (let j = 0; j < 4; j++) { N.push(c * 0.35, 0.9, s * 0.35); U.push(0.5, 0.5); }
+    I.push(v, v + 1, v + 2, v, v + 2, v + 1, v + 1, v + 3, v + 2, v + 1, v + 2, v + 3);
+  }
+  return geo(P, N, U, I);
+}
+
 /** A polygon (with holes) stood up to height h: its walls and its top. */
 export function slab(rings, y0, h, polygonGeom) {
   const pos = [], nor = [], uv = [], idx = [];
@@ -240,20 +251,8 @@ function crownMaterials() {
     for (let i = 0; i < 256; i++) { g.fillStyle = `rgba(${150 + (i % 60)},${165 + (i % 50)},175,${0.05 + 0.16 * hash(i, 1)})`; g.fillRect((i % 8) * 16, Math.floor(i / 8) * 8, 16, 8); }
     bricks(g, w, h, 'rgba(24,32,38,.5)');
   });
-  // (one of the thousand Chicagoans: no one in particular)
-  const face = (skin, shade, hair, lip) => canvas((g, w, h) => {
-    const oval = (color, x, y, rx, ry) => { g.fillStyle = color; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };
-    const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, shade); bg.addColorStop(0.5, skin); bg.addColorStop(1, shade);
-    g.fillStyle = bg; g.fillRect(0, 0, w, h);
-    oval(hair, 64, -6, 84, 44);
-    for (const s of [-1, 1]) {
-      oval(shade, 64 + s * 30, 100, 21, 13); oval('#efe9e0', 64 + s * 30, 102, 15, 7); oval('#2b1c14', 64 + s * 30, 102, 6.5, 6.5);
-      g.strokeStyle = hair; g.lineWidth = 5; g.beginPath(); g.moveTo(64 + s * 12, 82); g.quadraticCurveTo(64 + s * 30, 72, 64 + s * 50, 84); g.stroke();
-    }
-    g.strokeStyle = shade; g.lineWidth = 5; g.beginPath(); g.moveTo(58, 104); g.quadraticCurveTo(50, 146, 54, 154); g.quadraticCurveTo(64, 162, 75, 154); g.stroke();
-    oval(lip, 64, 190, 24, 11); oval('#3a1512', 64, 190, 13, 5);
-    bricks(g, w, h, 'rgba(0,0,0,.30)');
-  });
+  // (two of the festival's people, filmed close with their eyes shut, seen through the glass bricks: no one in particular)
+  const face = (n) => { const t = new THREE.TextureLoader().load(`./assets/textures/chicago/crown_face_${n}.webp`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.userData.shared = true; return t; };
   const lit = (t) => {
     const q = new THREE.MeshStandardMaterial({ map: t, roughness: 0.35, metalness: 0.1, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.55 });
     q.userData.shared = true; q.userData.snow = 0;
@@ -261,7 +260,7 @@ function crownMaterials() {
   };
   const g = new THREE.MeshStandardMaterial({ map: glass, roughness: 0.22, metalness: 0.45 });
   g.userData.shared = true;
-  return (_crown = { glass: g, faces: [lit(face('#c98d68', '#8a5638', '#2a1a12', '#a34a42')), lit(face('#7d4f35', '#4d2e1e', '#120c0a', '#7a3631'))] });
+  return (_crown = { glass: g, faces: [lit(face(1)), lit(face(2))] });
 }
 
 /** Trees, ground and monuments. c: chicago.js's own helpers and what it is building. */
@@ -357,17 +356,18 @@ export function buildGrantPark(c) {
   if (glb && !winter) {
     const by = new Map(), k = lite ? 2 : 1;
     const few = new Map(lite ? [[P.leafB, P.leafA], [P.white, P.blush], [P.straw, P.leafA]] : [[P.straw, P.leafB]]); // (a phone: fewer colours, a draw each)
-    const put = (mat0, x, z, r, h) => { if (clear.fest(x, z)) return; const mat = few.get(mat0) || mat0; let l = by.get(mat); if (!l) by.set(mat, l = []); l.push([x, z, r, h]); };
+    const put = (mat0, x, z, r, h, wild = false) => { if (clear.fest(x, z)) return; const mat = few.get(mat0) || mat0; const id = wild ? mat.uuid + '~' : mat.uuid; let l = by.get(id); if (!l) by.set(id, l = Object.assign([], { mat, wild })); l.push([x, z, r, h]); };
     scatter(G.bed, 0.62 * k, (x, z) => { const q = hash(x * 3, z), bloom = q > 0.94; put(bloom ? P.blush : q < 0.75 ? P.leafA : P.leafB, x, z, (bloom ? 0.09 : 0.14 + q * 0.13) * k, 0.1 + hash(z, x * 2) * 0.16); });
     scatter(G.flower, 0.3 * k, (x, z) => { const q = hash(x, z * 7); put(q < 0.35 ? P.leafA : [P.rose, P.blush, P.white][((Math.floor(z * 0.8) % 3) + 3) % 3], x, z, (0.1 + q * 0.05) * k, 0.12 + q * 0.05); });
     // Lurie Garden: drifts, not rows, grass and seed heads between them. The salvia runs through it as a river does
     scatter(G.lurie, 0.3 * k, (x, z) => {
       const u = Math.sin(x * 0.55 + Math.sin(z * 0.4) * 1.6) + Math.sin(z * 0.75 + x * 0.3) * 0.7, q = hash(x, z * 5), leaf = hash(z * 3, x) < 0.5;
       const bloom = u > 0.35 ? P.salvia : u > -0.1 ? P.rose : u > -0.8 ? P.white : P.straw;
-      put(leaf ? (q < 0.7 ? P.leafA : P.leafB) : bloom, x, z, (leaf ? 0.12 + q * 0.08 : 0.07 + q * 0.06) * k, 0.12 + q * 0.17);
+      put(leaf ? (q < 0.7 ? P.leafA : P.leafB) : bloom, x, z, (leaf ? 0.15 + q * 0.09 : 0.13 + q * 0.08) * k, (leaf ? 0.1 : 0.16) + q * 0.13, true);
     });
-    scatter(G.meadow, 0.95 * k, (x, z) => { const q = hash(x, z * 3); put(q < 0.35 ? P.straw : q < 0.7 ? P.leafB : P.leafA, x, z, (0.09 + q * 0.09) * k, 0.09 + q * 0.1); });
-    for (const [mat, l] of by) for (const q of l) trod.add(mat, tufts([q], lite ? 4 : 5), q[0], q[1], q[2]);
+    scatter(G.meadow, 0.95 * k, (x, z) => { const q = hash(x, z * 3); put(q < 0.35 ? P.straw : q < 0.7 ? P.leafB : P.leafA, x, z, (0.13 + q * 0.1) * k, 0.1 + q * 0.1, true); });
+    const leafy = new Set([P.leafA, P.leafB, P.straw]);
+    for (const l of by.values()) for (const q of l) trod.add(l.mat, l.wild ? sprays([q], lite ? 3 : leafy.has(l.mat) ? 7 : 6, !leafy.has(l.mat)) : tufts([q], lite ? 4 : 5), q[0], q[1], q[2]);
   }
   // The trees, each on its own spot. (A phone draws one in seven, a computer below HIGH one in two; bare ones, all twigs, cost several times a tree in leaf: fewer.)
   let trees = 0;
@@ -551,10 +551,10 @@ export function buildGrantPark(c) {
   for (const [n, h] of [['Southwest Exelon Pavilion', 5.6], ['Southeast Exelon Pavilion', 5.6], ['Northeast Exelon Pavilion', 9], ['Northwest Exelon Pavilion / Millennium Park Information Center', 9]]) {
     const at = T[n];
     if (!at?.poly) continue;
-    const b = boundsOf(at.poly), w = Math.max(1, Math.min(3.4, b[2] - b[0])), d = Math.max(1, Math.min(3, b[3] - b[1])), a = new Massing().box(M.darkGlass, w, m(h), d);
+    const b = boundsOf(at.poly), w = Math.max(1, Math.min(3.4, b[2] - b[0])), south = /^South/.test(n), d = south ? 1.7 : Math.max(1, Math.min(3, b[3] - b[1])), zc = south ? -113.75 : at.z, a = new Massing().box(M.darkGlass, w, m(h), d);
     for (const x of [-0.5, -0.17, 0.17, 0.5]) for (const s of [-1, 1]) a.box(M.darkGlass, 0.06, m(h), 0.03, x * w * 0.98, 0, s * d / 2);
     a.box(M.darkGlass, w + 0.08, 0.05, d + 0.08, 0, m(h), 0);
-    place('exelon_pavilion', at.x, at.z, w, d, m(h), a.build(), 45, { soft: true, tint: 0x2a3036 });
+    place('exelon_pavilion', at.x, zc, w, d, m(h), a.build(), 45, { soft: true, tint: 0x2a3036 });
   }
   // The Crown Fountain: two towers of glass brick, faces on them, at either end of a sheet of black granite
   {
@@ -595,12 +595,14 @@ export function buildGrantPark(c) {
 
   // ---- Buckingham Fountain ----
   {
-    const at = T['Buckingham Fountain'], g = new THREE.Group(), a = new Massing(), R = [m(15.7), m(9.2), m(3.9)], top = [m(2.5), m(4.7), m(7.6)];
+    const at = T['Buckingham Fountain'], g = new THREE.Group(), wet = new THREE.Group(), a = new Massing(), R = [m(15.7), m(9.2), m(3.9)], top = [m(2.5), m(4.7), m(7.6)];
     const still2 = winter && ice ? ice : pool, rel = at.poly.map(([x, z]) => [x - at.x, z - at.z]);
     const grow = (k) => rel.map(([x, z]) => { const l = Math.hypot(x, z) || 1; return [x * (1 + k / l), z * (1 + k / l)]; });
     // the pool: a cross of four half rounds, its coping pink granite, a ring of grass outside it
-    a.add(P.marble, slab([grow(0.16), grow(-0.16)], 0, 0.17, polygonGeom), 0, 0, 0);
-    const surfaces = [polygonGeom(grow(-0.05), 0.11)];
+    // (the pool is dug in the ground and stays, whatever becomes of the basins in it; its coping breaks a length at a time)
+    addBatch(polygonGeom(grow(-0.05).map(([x, z]) => [x + at.x, z + at.z]), 0.11), still2);
+    { const O = grow(0.16), I = grow(-0.16); for (let i = 0; i < O.length; i++) { const j = (i + 1) % O.length, R4 = [O[i], O[j], I[j], I[i]].map(([x, z]) => [x + at.x, z + at.z]), cx = (R4[0][0] + R4[2][0]) / 2, cz = (R4[0][1] + R4[2][1]) / 2; trod.add(P.marble, slab([R4], 0, 0.17, polygonGeom), cx, cz, Math.hypot(O[j][0] - O[i][0], O[j][1] - O[i][1]) / 2); } }
+    const surfaces = [];
     // three basins, each on a carved drum, lobed; the lip overhangs
     R.forEach((r, i) => {
       const y0 = i ? top[i - 1] - 0.06 : 0, y1 = top[i], n = [24, 20, 12][i], hh = y1 - y0;
@@ -609,7 +611,7 @@ export function buildGrantPark(c) {
       for (let k = 0; k < n; k++) { const A = (k + 0.5) / n * 6.2832, big = k % 2 === 0; a.box(P.marble, big ? 0.3 : 0.16, hh * (big ? 1.12 : 0.6), big ? 0.2 : 0.12, Math.sin(A) * r * 0.97, y0, Math.cos(A) * r * 0.97, A); }
       surfaces.push(new THREE.CircleGeometry(r * 0.92, 32).rotateX(-Math.PI / 2).translate(0, y1 - 0.03, 0));
     });
-    { const w = new THREE.Mesh(merged(surfaces), still2); w.receiveShadow = true; g.add(w); }
+    { const w = new THREE.Mesh(merged(surfaces), still2); w.receiveShadow = true; wet.add(w); }
     // four pairs of bronze sea horses, green with age, one pair for each state on the lake
     const parts = [
       tubeOf([V(-0.95, 0.16, 0.1), V(-0.7, 0.34, -0.12), V(-0.42, 0.14, 0.05), V(-0.1, 0.26, 0), V(0.2, 0.34, 0), V(0.36, 0.62, 0), V(0.5, 0.74, 0)], 0.13, 16, 7),
@@ -624,7 +626,7 @@ export function buildGrantPark(c) {
     // the water: a plume of jets over the top bowl, sheets off the lips, arcs in from the pool
     const jets = [];
     if (!winter) {
-      const add = (geometry, base, ph, wob = 0.15) => { const q = new THREE.Mesh(geometry, M.fountainWater); g.add(q); jets.push({ q, base, ph, wob }); return q; };
+      const add = (geometry, base, ph, wob = 0.15) => { const q = new THREE.Mesh(geometry, M.fountainWater); wet.add(q); jets.push({ q, base, ph, wob }); return q; };
       const falls = []; // (off the lips, in streaks: the marble shows between them)
       R.forEach((r, i) => {
         const y0 = i ? top[i - 1] - 0.04 : 0.1, hh = top[i] - y0, n = [44, 30, 14][i];
@@ -645,7 +647,9 @@ export function buildGrantPark(c) {
       add(merged([...l, ...falls]), 1, 2, 0.05);
     }
     const b = place('buckingham_fountain', at.x, at.z, R[0] * 2, R[0] * 2, top[2], g, 160, { landmark: 'buckingham_fountain', tint: 0xb27a62 });
-    if (jets.length) animators.push({ update(dt, time) { if (!b.destroyed) for (const j of jets) { j.q.scale.y = j.base * (1 - j.wob + j.wob * Math.sin(time * 1.6 + j.ph)); j.q.updateMatrix(); } } });
+    // The water is no part of the stone: it fails as the fountain is broken (the high jet sinks, then the arcs stop), and is off when it is down
+    wet.position.set(at.x, 0, at.z); wet.name = 'Buckingham Fountain water'; scene.add(wet);
+    animators.push({ update(dt, time) { const k = b.destroyed ? 0 : b.hp / b.maxHp; wet.visible = k > 0; if (k > 0) for (const [i, j] of jets.entries()) { j.q.visible = i === 0 || k > (i === 1 ? 0.35 : 0.6); if (i === 0) { j.q.scale.y = j.base * (0.12 + 0.88 * k) * (1 - j.wob + j.wob * Math.sin(time * 1.6 + j.ph)); j.q.updateMatrix(); continue; } j.q.scale.y = j.base * (1 - j.wob + j.wob * Math.sin(time * 1.6 + j.ph)); j.q.updateMatrix(); } } });
     // the four little pavilions at its corners
     for (const n of ['Fountain Cafe', 'Bobtail Ice Cream & Coffee', 'Buckingham North Comfort Station', 'Buckingham South Comfort Station']) {
       if (lite || !T[n] || clear.fest(T[n].x, T[n].z)) continue;
@@ -714,6 +718,17 @@ export function buildGrantPark(c) {
     }
   }
 
+  // Congress Plaza: beds of flowers in stone kerbs either side of the way between the horsemen, and benches along them
+  if (T['Equestrian Indians (The Bowman)'] && T['Equestrian Indians (The Spearman)']) {
+    const A = T['Equestrian Indians (The Bowman)'], B = T['Equestrian Indians (The Spearman)'], x0 = Math.max(A.x, B.x), zm = [A.z, B.z];
+    const free = (x, z) => !clear.fest(x, z) && !c.cuts?.has(x, z);
+    for (const z of zm) for (let i = 0; i < 4; i++) {
+      const x = x0 + 2.6 + i * 2.3; if (![-0.9, 0, 0.9].every((o) => free(x + o, z - 0.5) && free(x + o, z + 0.5))) continue;
+      for (const [w, d, ox, oz] of [[1.8, 0.1, 0, -0.45], [1.8, 0.1, 0, 0.45], [0.1, 0.8, -0.85, 0], [0.1, 0.8, 0.85, 0]]) trod.add(M.limestone, new THREE.BoxGeometry(w, 0.13, d).translate(x + ox, 0.1, z + oz), x + ox, z + oz, w / 2);
+      const n = lite ? 4 : 14; for (let k = 0; k < n; k++) { const u = (k + 0.5) / n * 1.5 - 0.75, v = (hash(x + k, z) - 0.5) * 0.56, m = winter ? P.leafA : k % 3 ? [P.rose, P.salvia, P.white, P.blush][i % 4] : P.leafA; trod.add(lite ? P.leafA : m, tufts([[x + u, z + v, 0.13, 0.14 + hash(z, k) * 0.08]], lite ? 4 : 5), x + u, z + v, 0.13); }
+    }
+  }
+  c.small?.(trod);
   const trodden = trod.build(scene, world);
   if (world) world.grantPark = { trees, diamonds, courts: J.courts.length, hedges: J.hedges.length, fest: !!fest, trodden };
 }

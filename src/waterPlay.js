@@ -58,11 +58,19 @@ const WADE = {
   sink: 0,      // how far the body has settled below y 0 (world units)
   inWater: false,
   idleT: 0,     // idle ripple timer
+  low: 0,       // how far under the streets the ground lies here (the Chicago River, a railway cut)
   surgeT: 0,    // shore surge cooldown
 };
 const SLOW_DEEP = 0.22; // speed lost in fully deep water
 const SINK_DEEP = 3.2;  // body settles this far at full depth (kaiju ~32u tall)
 const SHALLOW = 0.15;   // depth under which a moving kaiju pushes a surge at the shore
+
+/** How far below the streets a kaiju's feet come down here. A large one's foot does not fit into the railway's cut. */
+function _below(world, x, z) {
+  const river = world.drop?.(x, z) || 0;
+  return river || (MINI.k < 1 && world.cutDepth ? world.cutDepth(x, z) : 0);
+}
+export const riverDrop = (world, x, z) => world.drop?.(x, z) || 0;
 
 /** Movement speed multiplier for the kaiju at its current depth. */
 export function wadeSpeedMult() { return 1 - SLOW_DEEP * WADE.depth; }
@@ -83,7 +91,8 @@ export function updateWading(world, pos, vx, vz, dt, airborne) {
   const k = 1 - Math.exp(-dt / 0.4);
   WADE.depth += (raw - WADE.depth) * k;
   WADE.inWater = raw > 0;
-  WADE.sink = SINK_DEEP * WADE.depth * MINI.k;
+  WADE.low += ((airborne ? 0 : _below(world, pos.x, pos.z)) - WADE.low) * k;
+  WADE.sink = SINK_DEEP * WADE.depth * MINI.k + WADE.low;
   const w = world.water;
   if (w && WADE.inWater) {
     const sp = Math.hypot(vx, vz);

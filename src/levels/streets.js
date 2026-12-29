@@ -100,10 +100,11 @@ function _grow(pts, by) {
  * o: K (city.js CITY_KIT), scene, roads ([{ kind, expressway, width, points }]), addBatch(geometry, material, shadow), swMat, asphalt,
  * M (LEVEL_KIT.mats()), swTile, sw (how wide a pavement), majorW (from here up an avenue has a double centre line and lanes),
  * paved(x, z) (optional: closed to cars, laid with paving and left unmarked), freeways ('dressed' | 'plain' | 'none'),
+ * median(road, points) (optional: true if a planted strip or a barrier will stand along these; only its edges are painted then),
  * decks (optional, bridges.js: what lies on a bridge is laid at its height and handed over to it; with the chains it was made from).
  * Returns { on(x, z, pad): on a carriageway; signal(net, node, w): where a mast stands }.
  */
-export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile = 3, sw = 1.2, majorW = 6.9, minorW = 4, paved = null, freeways = 'plain', chains = chainRoads(roads), decks = null }) {
+export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile = 3, sw = 1.2, majorW = 6.9, minorW = 4, paved = null, freeways = 'plain', chains = chainRoads(roads), decks = null, median = null }) {
   const { ribbon, quadAlong, geom } = LK;
   const idx = new Pieces(chains, 0.6, decks), wide = new Pieces(chains.filter((c) => c.ave || c.free), 7.6, decks), on = LK.roadIndex(roads, 0, 2);
   const uv = 1 / swTile, streets = chains.filter((c) => !c.free), free = chains.filter((c) => c.free);
@@ -327,7 +328,7 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
         const body = cut(pts, t0, t1), gaps = [];
         along(body, 0.3, t1 - t0, 0.6, (x, z, dx, dz, t) => { const h = up(x, z)?.h || 0; if (across(x - dz * 0.5, z + dx * 0.5, dx, dz, c, q.twins, 0, h) && across(x + dz * 0.5, z - dx * 0.5, dx, dz, c, q.twins, 0, h)) gaps.push(t); });
         let from = 0;
-        const line = (a, b) => { if (b - a > 0.8) { const p = _straighten(cut(body, a, b)); for (const o of [-LW * 1.4, LW * 1.4]) strip(yel, p, o, LW / 2); } };
+        const line = (a, b) => { if (b - a > 0.8) { const p = _straighten(cut(body, a, b)); if (b - a > 4 && median && median(c.road, cut(body, a + 0.5, b - 0.5))) { for (const o of [-0.36, 0.36]) strip(yel, p, o, LW / 2); return; } for (const o of [-LW * 1.4, LW * 1.4]) strip(yel, p, o, LW / 2); } };
         for (const g of gaps) { line(from, g - 0.3); from = g + 0.3; }
         line(from, t1 - t0);
         const lanes = Math.max(2, Math.round(q.half / 1.95));

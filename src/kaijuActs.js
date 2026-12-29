@@ -183,6 +183,23 @@ export const ACT_DEFS = Object.freeze({
     blend(P, R, ramp(t, 0, 0.1) * (1 - ramp(t, 0.3, 0.82)), K.skid);
     P.hy += 0.6 * wobble(t, 0.12, 20, 8);
   } },
+  // up a wall, hand over hand (miniClimb.js: its place in the cycle is set from the wall gone by, so a hand that holds stays put).
+  // The left hand takes hold at 0, the right one half a cycle on; each foot goes up with the other side's hand
+  h_climb: { dur: 1.0, loop: true, raw: true, pose(t, P, R) {
+    ready(P, R); const ph = t % 1;
+    P.hz = 1.4; P.hy = 1.0; torso(P, -0.1, 0, 0); P.nkp = -0.12; P.hdp = -0.3; wings(P, R, 0.25, -0.1); tail(P, R, 0.12 * sin(ph * TAU), -0.1);
+    for (let s = 0; s < 2; s++) {
+      const p = (ph + (s ? 0.5 : 0)) % 1, hold = p < 0.62, q = hold ? p / 0.62 : (p - 0.62) / 0.38, e = q * q * (3 - 2 * q), y = hold ? 0.98 - 0.95 * q : 0.03 + 0.95 * e, back = hold ? 0 : sin(PI * q), S = s ? 'R' : 'L';
+      hand(P, S, 0.34 + 0.12 * back, y, 0.52 - 0.28 * back); elbow(P, S, 1, -0.45, -0.35); P[s ? 'hRp' : 'hLp'] = hold ? -0.5 : 0.3;
+      const f = (p + 0.5) % 1, fh = f < 0.62, u = fh ? f / 0.62 : (f - 0.62) / 0.38, fe = u * u * (3 - 2 * u), fy = fh ? 8.2 - 7.4 * u : 0.8 + 7.4 * fe;
+      if (s) { P.fRx = 2.4; P.fRy = fy; P.fRz = 3.2 - (fh ? 0 : 2 * sin(PI * u)); P.fRpit = -0.55; P.kRo = 0.5; } else { P.fLx = 2.4; P.fLy = fy; P.fLz = 3.2 - (fh ? 0 : 2 * sin(PI * u)); P.fLpit = -0.55; P.kLo = 0.5; }
+    }
+    const w = cos(ph * TAU); torso(P, 0, -0.16 * w, 0.1 * w); P.hrol += 0.08 * w; P.hx += 0.5 * w;
+  } },
+  // falling: arms and legs out, ready to catch hold
+  h_fall: { dur: 0.8, loop: true, raw: true, pose(t, P, R) {
+    ready(P, R); K.drop(P, R); const a = t / 0.8 * TAU; P.aLy += 0.16 * sin(a); P.aRy -= 0.16 * sin(a); P.fLz += 1.4 * sin(a); P.fRz -= 1.4 * sin(a); torso(P, 0, 0.06 * cos(a), 0);
+  } },
   h_sweep: { dur: 1.0, only: ['gorrak'], pose(t, P, R) {
     const { wind: a, whip: b } = SWEEP, u = sweepTurn(t);
     ready(P, R);
@@ -334,13 +351,21 @@ export const GAIT_DEFS = GAITS;
 // ---------------------------------------------------------------------------
 // Playing them
 // ---------------------------------------------------------------------------
-const ensureAct = (glb, key) => ensureClip(glb, key, ACT_DEFS[key], ACT_DEFS[key].ground ? lieDown : undefined);
+const ensureAct = (glb, key) => ensureClip(glb, key, ACT_DEFS[key], ACT_DEFS[key].ground ? lieDown : ACT_DEFS[key].raw ? () => {} : undefined);
 // Acts the legs may walk on under; the rest take the whole body. full: until then (s) the legs have it as well
 const OVER = { h_beam: 0, h_breath: 0, h_roar: 0, h_hoho: 0, h_ult: 0, h_grab: 0, h_throw: 0, h_leap: LEAP.land + 0.12 };
 /** Play an act; false when this kaiju has no usable rig (the caller falls back on the model's own clips). */
 export function playAct(glb, key, fade = 0.1, opts) {
   if (!glb || !ensureAct(glb, key)) return false;
   return OVER[key] === undefined || !glb.playLayer ? glb.playOnce(key, fade, 1, opts) : glb.playLayer(key, fade, 1, { ...opts, full: OVER[key] });
+}
+/** Loop one (h_climb, h_fall) for as long as this is called each frame. phase (0..1): where in it to be; none: it runs. */
+export function loopAct(glb, key, phase = null, fade = 0.12) {
+  if (!glb || !glb.loop || !ensureAct(glb, key)) return false;
+  const a = glb.actions[key]; a.setLoop(THREE.LoopRepeat, Infinity); a.clampWhenFinished = false;
+  if (glb.oneShotActive || !glb.loop(key, fade, phase === null ? 1 : 1e-3)) return false; // (a blow or a roar first: it goes on after)
+  if (phase !== null) a.time = (((phase % 1) + 1) % 1) * a.getClip().duration;
+  return true;
 }
 /** Those two whose model's own death leaves them sunk in the street or standing on all fours. */
 export const diesOnItsFace = (glb) => !!glb && ACT_DEFS.h_death.only.includes(glb.key);

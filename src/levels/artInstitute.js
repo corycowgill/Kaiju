@@ -208,6 +208,31 @@ function bridge(t0, t1, cx, cz, lite) {
   return a;
 }
 
+/** The front, cut upright at x = -cut and cut into its south wing, its middle and its north wing: each breaks by itself. */
+function sections(a, cut) {
+  const D = 13.4, out = [-1, 0, 1].map(() => new Paint()), at = ['position', 'normal', 'uv'];
+  for (const g of a.list) {
+    if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox, whole = b.max.x <= -cut ? 0 : b.min.x >= cut ? 2 : b.min.x >= -cut && b.max.x <= cut ? 1 : -1;
+    if (whole >= 0) { out[whole].list.push(g); continue; }
+    const n = g.index ? g.toNonIndexed() : g, N = n.attributes.position.count, size = [3, 3, 2], get = (i) => at.flatMap((k, j) => Array.from({ length: size[j] }, (_, q) => n.attributes[k].getComponent(i, q)));
+    for (const [k, lo, hi] of [[0, -Infinity, -cut], [1, -cut, cut], [2, cut, Infinity]]) {
+      const V = [];
+      for (let i = 0; i < N; i += 3) {
+        let p = [get(i), get(i + 1), get(i + 2)];
+        for (const [x, s] of [[lo, 1], [hi, -1]]) { if (!Number.isFinite(x)) continue; const o = []; p.forEach((v, q) => { const w = p[(q + 1) % p.length], d = (v[0] - x) * s, e = (w[0] - x) * s; if (d >= 0) o.push(v); if (d * e < 0) o.push(v.map((c, j) => c + (w[j] - c) * d / (d - e))); }); p = o; }
+        for (let q = 1; q + 1 < p.length; q++) V.push(p[0], p[q], p[q + 1]);
+      }
+      if (!V.length) continue;
+      const h = new THREE.BufferGeometry(); let o = 0; at.forEach((key, j) => { const F = new Float32Array(V.length * size[j]); V.forEach((v, i) => { for (let q = 0; q < size[j]; q++) F[i * size[j] + q] = v[o + q]; }); o += size[j]; h.setAttribute(key, new THREE.BufferAttribute(F, size[j])); });
+      h.setIndex([...Array(V.length).keys()]); out[k].list.push(h);
+    }
+    g.dispose();
+  }
+  // (the party walls between them, seen once a neighbour is gone)
+  out[0].box(SHADE, 0.05, 2.95, D - 0.1, -cut - 0.03); out[2].box(SHADE, 0.05, 2.95, D - 0.1, cut + 0.03); for (const s of [-1, 1]) out[1].box(SHADE, 0.05, 2.95, D - 0.1, s * (cut - 0.03));
+  return out;
+}
+
 /** c: chicago.js's own helpers and what it is building; J the survey. */
 export function buildArtInstitute(c) {
   const { K, scene, world, J, M, lite, winter, ring, glb, addBatch, polygonGeom, ribbon, decal, pointInPoly, makeParkTree, TREE } = c;
@@ -228,7 +253,7 @@ export function buildArtInstitute(c) {
   for (const [x, z0, z1] of [[-32.6, -103, -81.2], [-32.6, -77.2, -63]]) for (let z = z0; z < z1; z += 1.4) { const l = Math.min(1.4, z1 - z); trod.add(M.concrete, new THREE.BoxGeometry(0.1, 0.24, l).translate(x, 0.15, z + l / 2), x, z + l / 2, 0.6); }
 
   // ---- Michigan Avenue: the front, and the lions either side of its steps, looking west ----
-  place('art_institute', -47.2, -78.85, 14.6, 19.5, 4.6, front(plain, winter), 420, { ry: -Math.PI / 2, tint: LIME });
+  for (const [i, a] of sections(front(plain, winter), 3.6).entries()) { const mid = i === 1; place('art_institute', mid ? -47.2 : -46.8, -78.85 + (i - 1) * 6.675, mid ? 14.6 : 13.6, mid ? 7.2 : 6.15, mid ? 4.6 : 3.4, a, mid ? 170 : 130, { landmark: 'art_institute', ry: -Math.PI / 2, tint: LIME, at: [-47.2, -78.85] }); }
   if (glb) for (const [which, z, name] of [['south', -74.75, 'South Lion'], ['north', -82.95, 'North Lion']]) {
     const b = new K.Building(-55.35, z, 1.2, 0.8, 1.42, { skipWindows: true });
     b._skipBodyIM = true; b.maxHp = b.hp = 24; b.landmarkId = 'art_institute_lion_' + which; b.landmarkName = name; b.debrisTint = 0x4f8a78; b.uproot = { label: 'BRONZE LION', power: 0.8 };

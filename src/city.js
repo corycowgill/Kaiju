@@ -11,6 +11,7 @@ import { cachedFetch, cachedBlobURL, normalizeGLTFMaterials, canonMaterialMaps, 
 import { isMobile, Q_LOW, Q_HIGH } from './quality.js';
 import { CAR_UPM, PERSON_H } from './scale.js';
 import { dressBuildings } from './roofKit.js';
+import { kitTints } from './levels/kitTints.js';
 import { buildChicago, loadChicagoLayout, chicagoBuildingGLBs, chicagoPropGLBs, chicagoVehicleGLBs, chicagoLod1GLBs } from './levels/chicago.js';
 import { buildRange, rangeBuildingGLBs } from './levels/range.js';
 import { LEVEL_KIT as _RANGE_KIT } from './levels/chicago.js';
@@ -2115,7 +2116,8 @@ function _startFall(world, b) {
     if (f.ruin) {
       // (no further than lifts its edge by some of its own height: the walls of the FDR Memorial, 45 u long and 0.8 high,
       // stood up on end, five units into the sky)
-      const most = 0.8 * b.h / Math.max(b.w, b.d, 0.1);
+      // (a broad low hall hardly at all: the Art Institute's front went down at one end as a ship does)
+      const wide = Math.max(b.w, b.d, 0.1), most = (wide > b.h * 3 ? 0.22 : 0.8) * b.h / wide;
       f.lean = THREE.MathUtils.clamp(f.lean, -most, most); f.roll = THREE.MathUtils.clamp(f.roll, -most, most);
     }
     f.twist = rand(-0.12, 0.12);
@@ -4392,6 +4394,47 @@ function _stTouch(st, px, pz, radius, top = radius * 2) {
   if (!any) return null;
   const gx = bx - st.W / 2, gz = bz - st.D / 2;
   return { x: st.x + gx * st.c + gz * st.s, z: st.z - gx * st.s + gz * st.c, d2: bd };
+}
+
+/** What b is made of, in the world, as it was built: [{ V, ix, n }] for miniClimb.js's shapeFrom, or null (too detailed, or nothing to read). */
+export function buildingParts(b) {
+  const near = b._st ? b._st.near : b._dmg ? b._dmg.near : b._glbSlots && b._glbSlots.length ? b._glbSlots.filter((s) => !s.im.userData.lodFar).map((s) => { const m0 = new THREE.Matrix4(); originalMatrix(b, s.im, s.idx, m0); return { im: s.im, m0 }; }) : _stOwnSlots(b);
+  return near && near.length ? _nearTris(near) : null;
+}
+/** Has the part of b round (x, y, z) come down? (Only one with a structure can lose a part.) */
+export function partGone(b, x, y, z) {
+  if (b.destroyed) return true;
+  const st = b._st; if (!st) return false;
+  if (st.fade >= 0) return true;
+  const S = st.S, l = _stLocal(st, x, y, z, _stL), cx = Math.floor(l[0] / st.sx), cy = THREE.MathUtils.clamp(Math.floor(l[1] / st.sy), 0, st.ny - 1), cz = Math.floor(l[2] / st.sz);
+  for (let i = cx - 1; i <= cx + 1; i++) for (let k = cz - 1; k <= cz + 1; k++) { if (i < 0 || k < 0 || i >= st.nx || k >= st.nz) continue; for (let j = Math.max(0, cy - 1); j <= cy; j++) { const c = i + st.nx * (k + st.nz * j); if (S.solid[c] && S.id[c] === 1) return false; } }
+  return true;
+}
+/** A hand torn into the wall of b at (x, y, z), whose outside looks along (nx, nz): a piece of the facade a few metres across comes away
+ *  and falls (the building's own wall, by the fine cells of its structure), with grit, glass and dust. It takes the skin and not the
+ *  frame: a tower is not felled by being climbed. Returns whether a piece came off. */
+export function tearFacade(world, b, x, y, z, nx, nz) {
+  if (!b || b.destroyed || !world.scene) return false;
+  const st = _structFor(world, b, true, true); let torn = false;
+  if (st && st.K > 1) {
+    const F = st.F, S = st.S, l = _stLocal(st, x - nx * 0.3 * Math.min(F.sx, F.sz), y, z - nz * 0.3 * Math.min(F.sx, F.sz), _stL).slice();
+    const at = (v, n) => THREE.MathUtils.clamp(Math.floor(v), 0, n - 1), ix = at(l[0] / F.sx, F.nx), iy = at(l[1] / F.sy, F.ny), iz = at(l[2] / F.sz, F.nz);
+    let f = -1, bd = 1e9;
+    for (let j = Math.max(0, iy - 1); j <= Math.min(F.ny - 1, iy + 1); j++) for (let k = Math.max(0, iz - 1); k <= Math.min(F.nz - 1, iz + 1); k++) for (let i = Math.max(0, ix - 1); i <= Math.min(F.nx - 1, ix + 1); i++) {
+      const q = i + F.nx * (k + F.nz * j); if (F.id[q] !== 1 || !F.solid[q]) continue;
+      const c = _stCoarse(st, q); if (!S.solid[c] || S.id[c] !== 1 || st.chip[c] >= st.K3 * 0.5) continue;
+      const e = ((i + 0.5) * F.sx - l[0]) ** 2 + ((j + 0.5) * F.sy - l[1]) ** 2 * 1.5 + ((k + 0.5) * F.sz - l[2]) ** 2; if (e < bd) { bd = e; f = q; }
+    }
+    if (f >= 0) {
+      const c = _stCoarse(st, f), id = _stChunks < _stCap() - 6 ? allocId(F) : 0; st.chip[c]++; torn = true;
+      if (id) { F.id[f] = id; F.chunks.set(id, [f]); const a = vrand(-2, 2); F.rev++; _stSpawn(world, st, id, [f], null, [nx * vrand(3, 5) - nz * a, vrand(0.5, 3), nz * vrand(3, 5) + nx * a], true, 0.4); } else { F.id[f] = 0; F.rev++; }
+      _stRefresh(world, st);
+    }
+  }
+  const p = new THREE.Vector3(x + nx * 0.2, y, z + nz * 0.2);
+  _shed(world, b, p, isMobile ? 1 : torn ? 2 : 3, nx, nz, [0.18, torn ? 0.5 : 0.75], 4, 0.5);
+  _gritAt(world, p.x, p.y, p.z, isMobile ? 4 : 9, 0.5, 4, [0.04, 0.14], _tintOf(b), torn ? 1 : 0, { x: nx, z: nz });
+  return torn;
 }
 
 /** The structure has changed: the mask, the floors that show behind the breaks, what the pieces can land on,
@@ -7527,6 +7570,7 @@ export function buildCity(scene, world, opts = {}) {
   _boxDebrisTint = MAP_LEVELS[opts.level]?.boxTint != null ? new THREE.Color(MAP_LEVELS[opts.level].boxTint) : null;
   // The ring stands on Hutchinson Field unless a level moves it (dc.js does)
   setArenaSite();
+  kitTints(!opts.range && opts.level === 'chicago');
   const res = opts.range ? buildRange(scene, world, opts, CITY_KIT, _RANGE_KIT) : opts.level === 'chicago' ? buildChicago(scene, world, opts, CITY_KIT)
     : (MAP_LEVELS[opts.level] || MAP_LEVELS.tokyo).build(scene, world, opts, CITY_KIT);
   // Queued collapse effects, a few buildings per frame (see _drainCollapseFx)
@@ -7621,9 +7665,12 @@ const ROAD_Y = 0.27;
 function laneOffset(e, lane) {
   const half = e.laneOff * 2;
   if (half < 2) return half * 0.42;
-  const room = half - 0.75, n = Math.min(4, Math.max(1, Math.floor(room / 0.78)));
-  return (Math.min(n - 1, Math.floor(lane * n)) + 0.5) * room / n;
+  const mid = e.median || 0, room = half - 0.75 - mid, n = Math.min(4, Math.max(1, Math.floor(room / 0.78))); // (median: half of what stands down the middle)
+  return mid + (Math.min(n - 1, Math.floor(lane * n)) + 0.5) * room / n;
 }
+/** May this vehicle go down that street? (Long ones keep to wide streets, lorries off Lake Shore Drive: levels mark it noTrucks.) */
+const _LORRY = /^fleet:(garbage|cement|dump|tow|flatbed|semi|tanker|taco|parcel|bread)/;
+const _mayUse = (c, e) => !(c.minRoadW && e.laneOff * 4 < c.minRoadW) && !(e.noTrucks && c.lorry);
 const _carTemplates = []; // array of { scene, box, len, parked } after loading
 
 /** Car clone length in world units (old templates have no len: a 4.5 m sedan). */
@@ -7771,6 +7818,7 @@ export class Car {
       // major streets: Loop bus routes run on State, Michigan, Madison,
       // Jackson... not 4.5u side streets
       this.minRoadW = tpl.minRoadW ?? (tpl.len && tpl.len >= 10 ? 6.5 : 0);
+      this.lorry = _LORRY.test(tpl.url);
       const size = tpl.box.getSize(new THREE.Vector3());
       const targetLen = _carTargetLen(tpl);
       this.len = targetLen; this.label = _vehicleLabel(tpl); this.kind = tpl.url; this.metres = tpl.len || 4.5;
@@ -7942,7 +7990,7 @@ export class Car {
       // Any edge but the one we came along (U-turn only at dead ends)
       let next = this.edge;
       if (out.length > 1) {
-        const wide = this.minRoadW ? out.filter((ei) => ei !== this.edge && net.edges[ei].laneOff * 4 >= this.minRoadW) : [];
+        const wide = this.minRoadW || this.lorry ? out.filter((ei) => ei !== this.edge && _mayUse(this, net.edges[ei])) : [];
         if (wide.length) next = wide[Math.floor(Math.random() * wide.length)];
         else do { next = out[Math.floor(Math.random() * out.length)]; } while (next === this.edge);
       }
@@ -8108,7 +8156,7 @@ export function keepTrafficNear(cars, pos, camera, dt, fill = false /* a run is 
     if (c.dead || c._held || c.net !== net || d2(p) < TRAFFIC.far ** 2 || (d2(p) < 340 ** 2 && seen(p.x, p.z))) continue;
     for (let q = 0; q < 24; q++) {
       const ei = _busyEdge(net), e = net.edges[ei];
-      if (e.deck || (c.minRoadW && e.laneOff * 4 < c.minRoadW)) continue;
+      if (e.deck || !_mayUse(c, e)) continue;
       const from = Math.random() < 0.5 ? e.a : e.b, t = Math.random() * e.len, A = net.nodes[from], s = from === e.a ? 1 : -1, x = A.x + e.dx * s * t, z = A.z + e.dz * s * t, r2 = (x - pos.x) ** 2 + (z - pos.z) ** 2;
       if (r2 < 30 ** 2 || r2 > TRAFFIC.near ** 2 || (r2 < 150 ** 2 && seen(x, z)) || !_clearAt(net, c, ei, from, t)) continue;
       c._posedEdge = null; c._cut = 0; c._placeOnNet(net, ei, from, t); _tfNear++;
@@ -8127,9 +8175,9 @@ export function spawnCars(scene, count, cityRadius = 380, blockSize = 36) {
       if (net.edges[ei].deck?.broken) ei = Math.max(0, net.edges.findIndex((q) => !q.deck)); // (not out over a broken bridge)
       let e = net.edges[ei];
       const c = new Car(0, 0, 'z', 1);
-      if (c.minRoadW && e.laneOff * 4 < c.minRoadW) {
+      if (!_mayUse(c, e)) {
         // A bus spawns on a major street
-        const wide = net.edges.map((x, k) => k).filter((k) => net.edges[k].laneOff * 4 >= c.minRoadW);
+        const wide = net.edges.map((x, k) => k).filter((k) => _mayUse(c, net.edges[k]));
         if (wide.length) { ei = wide[Math.floor(Math.random() * wide.length)]; e = net.edges[ei]; }
       }
       let from = e.a, t = 0;

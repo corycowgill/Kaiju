@@ -2,18 +2,21 @@
 // wires over the tracks, and its two stations here, Van Buren Street and Museum Campus / 11th Street.
 // Tracks and platforms from the survey (OpenStreetMap), the rest from photographs. Units: .2 u a metre. +X east, -Z north.
 //
-// In life the line lies in a cut, with the streets on bridges over it. The map is flat: here the street traffic waits for a train
-// (net.edges[i].rail, read by Car in city.js). While the festival stands on the tracks the trains turn back short of its crowds.
+// The line lies in a cut (sunken.js), with Jackson, Congress and Balbo on bridges over it, and comes up to the ground south of Balbo.
+// While the festival stands on the tracks the trains turn back short of its crowds, and the cut is boarded over from there.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Trodden } from './grantPark.js';
 import { Paint, stone, makers } from './museumCampus.js';
+import { CUT_Y, band, uprights } from './sunken.js';
 
 // the two running lines, north to south, from under the Art Institute to Roosevelt Road
 const LINES = [
   [[-38.0, -101.0], [-39.2, -82.0], [-38.6, -54.2], [-38.55, -47.3], [-37.67, -1.7], [-37.2, 12.76], [-33.8, 37.76], [-33.22, 47.08], [-33.01, 58.7], [-32.87, 66.1], [-33.0, 84.3], [-32.7, 92.58], [-30.95, 106.89], [-30.13, 110.79], [-27.31, 120.08], [-23.09, 139.9], [-9.87, 182.64]],
   [[-37.3, -101.0], [-38.0, -77.5], [-37.79, -54.15], [-37.8, -47.35], [-36.94, -1.72], [-36.39, 12.74], [-32.96, 37.65], [-31.92, 58.69], [-31.86, 66.09], [-31.78, 77.65], [-31.53, 92.67], [-29.7, 108.2], [-27.49, 115.77], [-23.05, 126.38], [-16.95, 144.59], [-5.0, 182.53]],
 ];
+const RAMP = [66.3, 96]; // (from z to z it climbs)
+const bedAt = (z) => (z <= RAMP[0] ? CUT_Y : z >= RAMP[1] ? 0 : CUT_Y * (RAMP[1] - z) / (RAMP[1] - RAMP[0]));
 const LEN = 5.1, GAP = 0.12, WIDE = 0.62, TALL = 0.9, RAIL = 0.09; // a car, 26 m
 const SILVER = 0xb9bdbf, DARK = 0x20262b, BLUE = 0x2a6fbd, RED = 0xc8322c, WHITE = 0xeceae4, IRON = 0x2b2725, CONC = 0xb0aba0, LIME = 0xb9aa8c, PALE = 0xd2c8b2, YELLOW = 0xe0b43a, ROOF = 0x8d9294;
 
@@ -58,7 +61,7 @@ function trains(c, lines, stops) {
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(0, 0, 0, 'YXZ'), v = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), none = new THREE.Matrix4().makeScale(0, 0, 0), at = new THREE.Vector3();
   const span = CARS * (LEN + GAP) - GAP;
   const fleet = lines.map((path, k) => ({ path, head: k ? path.total - 2 - span : span + 2, dir: k ? -1 : 1, v: 0, wait: 3 + k * 9, stop: -1, wreck: false, cars: Array.from({ length: CARS }, () => ({ x: 0, z: 0, ry: 0, over: 0, side: 1, state: 0, dx: 0, dz: 0 })) }));
-  const boom = (o, s) => { at.set(o.x, 0.7, o.z); world.spawnExplosion?.(at.clone(), s); };
+  const boom = (o, s) => { at.set(o.x, 0.7 + bedAt(o.z), o.z); world.spawnExplosion?.(at.clone(), s); };
   const hit = (t, o, x, z) => {
     if (o.state === 2) return;
     if (o.state === 1) { if (o.over < 1) return; o.state = 2; boom(o, 0.9); world.onCarDestroyed?.(); return; }
@@ -75,7 +78,7 @@ function trains(c, lines, stops) {
     if (o.state === 2) { im.setMatrixAt(i++, none); continue; }
     const r = Math.min(1, o.over), a = (1 - (1 - r) * (1 - r)) * 1.5, nx = Math.cos(o.ry), nz = -Math.sin(o.ry), out = o.dx + o.side * r * 0.55;
     e.set(0, o.ry + (o.state ? o.side * r * 0.12 : o.dx), -o.side * a); q.setFromEuler(e);
-    im.setMatrixAt(i++, m.compose(v.set(o.x + nx * out, RAIL + Math.sin(r * Math.PI) * 0.35 + Math.sin(a) * WIDE / 2, o.z + nz * out), q, one));
+    im.setMatrixAt(i++, m.compose(v.set(o.x + nx * out, bedAt(o.z) + RAIL + Math.sin(r * Math.PI) * 0.35 + Math.sin(a) * WIDE / 2, o.z + nz * out), q, one));
   } im.instanceMatrix.needsUpdate = true; };
   const run = (t, dt) => {
     if (t.wreck) { t.v = 0; return; }
@@ -112,16 +115,39 @@ export function buildMetraLine(c, net) {
   let south = 182.4; const L0 = LINES.map(sampler);
   for (let z = -90; z < 182; z += 1) if (L0.some((p) => { const [x] = p.at(p.of(z)); return clear.fest(x, z) || clear.fest(x + 1.2, z) || clear.fest(x - 1.2, z); })) { south = z - 5; break; }
   const lines = LINES.map((pts, k) => { const p = L0[k], cut = p.at(p.of(south)), l = pts.filter((q) => q[1] < south - 0.5); return sampler([...l, [cut[0], cut[1]]]); });
-  // the rails across the streets, where the park's own leave off
-  for (let k = 0; k < 2; k++) for (const [a, b] of [[-54.4, -47.2], [-1.9, 12.9], [58.5, 66.3]]) {
-    if (clear.fest(-37, (a + b) / 2) && a > south) continue;
-    const p = L0[k], pts = [a, b].map((z) => { const [x, y] = p.at(p.of(z)); return [x, y]; });
-    for (const s of [-1, 1]) addBatch(ribbon(pts, s * 0.1435 - 0.022, s * 0.1435 + 0.022, winter ? 0.13 : 0.1), M.railSteel, false);
+  // ---- the cut: its floor and rails, its walls, and the mouths under the streets ----
+  const fest = south < 182, S = fest ? Math.min(58.5, south + 1) : 58.5, OPEN = [[-103, -54.4], [-47.2, -1.9], [12.9, S], ...(fest ? [] : [RAMP])];
+  const open = (z) => OPEN.some(([a, b]) => z > a && z < b), rings = [], bedMesh = (g, m) => c.sink(addBatch(g, m));
+  for (const r of [...c.beds, [[-39.9, -46.6], [-38.8, -46.6], [-38.8, -1.9], [-39.9, -1.9]], [[-41.6, -34], [-39.6, -34], [-39.6, -12], [-41.6, -12]]]) for (const [a, b] of OPEN) { const q = band(r, a, b); if (q.length > 2) { rings.push(q); c.cuts.add(q); } }
+  if (world) world.cutDepth = (x, z) => (open(z) && c.cuts.has(x, z) ? -bedAt(z) : 0);
+  const steps = (z0, z1) => { const l = [z0]; for (const z of [RAMP[0]]) if (z > z0 && z < z1) l.push(z); if (z1 > RAMP[0]) for (let z = Math.max(z0, RAMP[0]) + 3; z < z1; z += 3) l.push(z); l.push(z1); return l; };
+  const down = (g) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + bedAt(p.getZ(i))); return g; };
+  const walls = [], mouths = [], caps = [];
+  for (const r of rings) {
+    const zs = r.map((p) => p[1]), z = steps(Math.min(...zs), Math.max(...zs)); for (let i = 1; i < z.length; i++) { const q = band(r, z[i - 1], z[i]); if (q.length > 2) bedMesh(down(c.polygonGeom(q, 0, 1 / 6)), M.ballast); }
+    r.forEach((p, i) => {
+      const q = r[(i + 1) % r.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l < 0.02) return; const n = Math.ceil(l / 2), nx = -(q[1] - p[1]) / l * 0.12, nz = (q[0] - p[0]) / l * 0.12;
+      for (let k = 0; k < n; k++) {
+        const u = [p[0] + (q[0] - p[0]) * k / n, p[1] + (q[1] - p[1]) * k / n], v = [p[0] + (q[0] - p[0]) * (k + 1) / n, p[1] + (q[1] - p[1]) * (k + 1) / n], x = (u[0] + v[0]) / 2, y = (u[1] + v[1]) / 2;
+        const A = c.cuts.has(x + nx, y + nz), B = c.cuts.has(x - nx, y - nz); if (A && B) continue;
+        const across = Math.abs(q[1] - p[1]) < 0.05 && OPEN.some((o) => o.some((e) => Math.abs(e - p[1]) < 0.05)); if (across && Math.abs(p[1] - RAMP[1]) < 0.05) continue;
+        walls.push([u, v, bedAt(u[1]), 0.24, bedAt(v[1]), 0.24]); caps.push([u, v]);
+        if (across) { const s = A ? 1 : -1, o = [nx * 0.2 * s, nz * 0.2 * s]; mouths.push([[u[0] + o[0], u[1] + o[1]], [v[0] + o[0], v[1] + o[1]], bedAt(u[1]), -0.2]); } // (dark under the street's beam)
+      }
+    });
   }
-  if (winter) for (const p of L0) { const pts = []; for (let d = 0; d <= p.total; d += 4) { const [x, z] = p.at(d); pts.push([x, z]); } for (const s of [-1, 1]) addBatch(ribbon(pts, s * 0.1435 - 0.03, s * 0.1435 + 0.03, 0.12), M.railSteel, false); } // (kept clear of the snow)
+  bedMesh(uprights(walls), M.concrete); bedMesh(uprights(mouths), M.roofCap);
+  { const g = [[], [], []]; for (const [u, v] of caps) { const l = Math.hypot(v[0] - u[0], v[1] - u[1]); c.quadAlong(g[0], g[1], g[2], (u[0] + v[0]) / 2, (u[1] + v[1]) / 2, (v[0] - u[0]) / l, (v[1] - u[1]) / l, l + 0.08, 0.13, 0.25); } bedMesh(c.geom(...g), M.concrete); }
+  for (const r of c.lines) { // the survey's rails, where they lie down there
+    let run = []; const lay = () => { if (run.length > 1) { bedMesh(down(ribbon(run, -0.24, 0.24, 0.012, 1 / 3)), M.trackBed); for (const s of [-1, 1]) bedMesh(down(ribbon(run, s * 0.1435 - 0.022, s * 0.1435 + 0.022, 0.03)), M.railSteel); } run = []; };
+    for (let i = 1; i < r.length; i++) { const [a, b] = [r[i - 1], r[i]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 1.2)); for (let k = i > 1 ? 1 : 0; k <= n; k++) { const x = a[0] + (b[0] - a[0]) * k / n, z = a[1] + (b[1] - a[1]) * k / n; if (open(z) && c.cuts.has(x, z)) run.push([x, z]); else lay(); } }
+    lay();
+  }
+  if (fest) for (const r of c.beds) { const q = band(r, S, 96); if (q.length > 2) bedMesh(c.polygonGeom(q, 0.085, 1 / 6), M.path); } // (the festival's boards over it)
+  if (winter) for (const p of L0) { const pts = []; for (let d = p.of(RAMP[1]); d <= p.total; d += 4) { const [x, z] = p.at(d); pts.push([x, z]); } for (const s of [-1, 1]) addBatch(ribbon(pts, s * 0.1435 - 0.03, s * 0.1435 + 0.03, 0.12), M.railSteel, false); } // (kept clear of the snow)
 
   // ---- the bents and the wires ----
-  const across = (z) => { const x = L0.map((p) => p.at(p.of(z))[0]); return [Math.min(...x) - 0.75, Math.max(...x) + (z < 58 ? 2.6 : 1.0)]; };
+  const across = (z) => { const x = L0.map((p) => p.at(p.of(z))[0]); return z < -54 ? [-39.2, -33.4] : [Math.min(...x) - 0.75, Math.max(...x) + (z < 58 ? 2.6 : 1.0)]; };
   const bent = (w) => { // two lattice posts, and the lattice between them
     const a = new Paint(), H = 1.34, h = 0.2, n = Math.max(3, Math.round(w / (lite ? 0.9 : 0.4)));
     for (const s of [-1, 1]) { const x = s * w / 2; for (const d of [-0.055, 0.055]) a.box(IRON, 0.035, H + h, 0.035, x + d, 0, 0); if (!lite) for (let i = 0; i < 7; i++) a.limb(IRON, [x - 0.055, i * 0.19, 0], [x + 0.055, (i + 1) * 0.19, 0], 0.011, 0.011, 3); a.box(CONC, 0.24, 0.12, 0.24, x, 0, 0); }
@@ -129,15 +155,15 @@ export function buildMetraLine(c, net) {
     return a;
   };
   const W0 = 4.1, pr = lite ? null : proto(bent(W0)), free = (z) => { const [a, b] = across(z); return !clear.fest(a, z) && !clear.fest(b, z) && !clear.fest((a + b) / 2, z); };
-  const bents = [-58, -47.6, -36, -24, -12, -2.6, 13.6, 24.5, 35, 46.5, 57.8, 67, 78, 89.5, 101, 112, 122, 133, 144, 156, 168, 180], held = [];
+  const bents = [-100, -90, -80, -70, -58, -46.4, -36, -24, -12, -2.6, 13.6, 24.5, 35, 46.5, 57.8, 67, 78, 89.5, 101, 112, 122, 133, 144, 156, 168, 180], held = [];
   for (const z of bents) {
-    if (!free(z)) { held.push(null); continue; }
+    if (!free(z) || (z < RAMP[1] && !open(z))) { held.push(null); continue; }
     const [a, b] = across(z), x = (a + b) / 2, w = b - a; held.push(z);
-    if (!lite) prop(pr, x, z, z > 110 ? 0.3 : z > 12 && z < 40 ? -0.12 : 0, new THREE.Vector3(w / W0, 1, 1)); else for (const g of bent(w).list) trod.add(stone(), g.translate(x, 0, z), x, z, 1.2);
+    if (!lite) prop(pr, x, z, z > 110 ? 0.3 : z > 12 && z < 40 ? -0.12 : 0, new THREE.Vector3(w / W0, 1, 1), bedAt(z)); else for (const g of bent(w).list) trod.add(stone(), g.translate(x, bedAt(z), z), x, z, 1.2);
   }
   for (let i = 1; i < held.length; i++) if (held[i] !== null && held[i - 1] !== null) for (const p of L0) { // (the contact wire, and the one it hangs from)
-    const A = p.at(p.of(held[i - 1])), B = p.at(p.of(held[i])), n = lite ? 2 : 4;
-    for (let k = 0; k < n; k++) { const at = (t, y) => [A[0] + (B[0] - A[0]) * t, y, A[1] + (B[1] - A[1]) * t], t0 = k / n, t1 = (k + 1) / n, sag = (t) => 1.5 - Math.sin(t * Math.PI) * 0.14, P = new Paint(); P.limb(IRON, at(t0, 1.3), at(t1, 1.3), 0.008, 0.008, 3); if (!lite) P.limb(IRON, at(t0, sag(t0)), at(t1, sag(t1)), 0.008, 0.008, 3).limb(IRON, at(t0, 1.3), at(t0, sag(t0)), 0.005, 0.005, 3); const q = at((t0 + t1) / 2, 0); for (const g of P.list) trod.add(stone(), g, q[0], q[2], 0.5); }
+    const A = p.at(p.of(held[i - 1])), B = p.at(p.of(held[i])), n = lite ? 2 : 4; if (B[1] < RAMP[1] && !open((A[1] + B[1]) / 2)) continue; // (none across the streets' bridges)
+    for (let k = 0; k < n; k++) { const at = (t, y) => { const z = A[1] + (B[1] - A[1]) * t; return [A[0] + (B[0] - A[0]) * t, y + bedAt(z), z]; }, t0 = k / n, t1 = (k + 1) / n, sag = (t) => 1.5 - Math.sin(t * Math.PI) * 0.14, P = new Paint(); P.limb(IRON, at(t0, 1.3), at(t1, 1.3), 0.008, 0.008, 3); if (!lite) P.limb(IRON, at(t0, sag(t0)), at(t1, sag(t1)), 0.008, 0.008, 3).limb(IRON, at(t0, 1.3), at(t0, sag(t0)), 0.005, 0.005, 3); const q = at((t0 + t1) / 2, 0); for (const g of P.list) trod.add(stone(), g, q[0], q[2], 0.5); }
   }
 
   // ---- platforms, a length at a time ----
@@ -153,16 +179,18 @@ export function buildMetraLine(c, net) {
         if (roof === 'hump') { p.add(ROOF, new THREE.CylinderGeometry(w * 0.62, w * 0.62, L, lite ? 7 : 12, 1, true, -Math.PI * 0.36, Math.PI * 0.72), 0, 0.66, 0, 0, -Math.PI / 2); p.box(0x6f7375, w * 1.12, 0.03, L, 0, 0.9, 0); if (!lite) for (let j = 0; j < 8; j++) p.box(0x787d7f, 0.3, 0.014, 0.03, 0, 1.225, -L / 2 + L * (j + 0.5) / 8); } else for (const e of [-1, 1]) p.add(0x9aa7a2, new THREE.BoxGeometry(w * 0.62, 0.035, L), e * w * 0.29, 0.98, 0, 0, 0, e * 0.2);
       } else { p.cyl(IRON, 0.02, 0.03, 0.7, 5, 0, 0.28, 0); p.box(0xf4ecd0, 0.3, 0.05, 0.1, 0, 0.97, 0); }
       if (i % 2 === 0) { p.box(BLUE, 0.02, 0.1, 0.8, w * 0.22, 0.62, 0); p.box(WHITE, 0.026, 0.035, 0.6, w * 0.22, 0.65, 0); p.box(IRON, 0.02, 0.36, 0.02, w * 0.22, 0.28, 0.36); p.box(IRON, 0.02, 0.36, 0.02, w * 0.22, 0.28, -0.36); } else { p.box(0x5a4a3a, 0.12, 0.04, 0.6, 0, 0.36, 0.8); p.cyl(0x2f5fa8, 0.05, 0.05, 0.15, 7, 0, 0.28, -1.0); }
+      if (z < RAMP[1]) for (const g of p.list) g.translate(0, bedAt(z), 0);
       place(sign, x, z, w * k + L * s, w * s + L * k, covered ? 1.2 : 0.95, p, 14, { landmark: sign, name, at: [x, z], ry, soft: true, tint: CONC });
     }
   };
-  platform([-39.35, -44.4], [-38.55, 4.6], 0.72, null, VB, 'van_buren_station'); platform([-36.55, -41], [-36.0, -10.4], 0.78, 'hump', VB, 'van_buren_station');
+  platform([-39.35, -44.4], [-38.62, -2.3], 0.72, null, VB, 'van_buren_station'); platform([-36.55, -41], [-36.0, -10.4], 0.78, 'hump', VB, 'van_buren_station');
   if (!clear.fest(-40.4, -23)) { // the station house against the garden's wall: rubble below, a white-framed waiting room, a balustrade on its roof
     for (let i = 0; i < 3; i++) {
       const a = new Paint(), l = 7.1, w = 1.35; a.box(LIME, w, 0.98, l); a.box(PALE, w + 0.14, 0.07, l, 0, 0.94, 0); a.box(0x6b4a35, 0.03, 0.12, l, w / 2, 0.76, 0);
       for (let j = 0; j < 9; j++) { const z = -l / 2 + l * (j + 0.5) / 9; a.box(PALE, 0.04, 0.58, 0.09, w / 2, 0.14, z - l / 18); a.box(DARK, 0.03, j % 4 === 2 ? 0.56 : 0.36, 0.52, w / 2, j % 4 === 2 ? 0.14 : 0.34, z); a.box(DARK, 0.03, 0.3, 0.4, -w / 2, 0.34, z); }
       for (const s of [-1, 1]) { a.box(PALE, 0.09, 0.05, l, s * w / 2, 1.23, 0); for (let j = 0; j <= (lite ? 6 : 20); j++) a.box(j % 5 ? PALE : LIME, j % 5 ? 0.05 : 0.12, 0.22, j % 5 ? 0.05 : 0.12, s * w / 2, 1.01, -l / 2 + l * j / (lite ? 6 : 20)); }
       if (i === 1) { a.box(BLUE, 0.03, 0.13, 2.0, w / 2 + 0.03, 0.8, 0); a.box(WHITE, 0.036, 0.05, 1.6, w / 2 + 0.03, 0.84, 0); }
+      for (const g of a.list) g.translate(0, CUT_Y + 0.12, 0); // (its roof is the terrace beside the street)
       const z = -23.1 + (i - 1) * 7.12; place('van_buren_station_house', -40.75, z, w, l, 1.3, a, 40, { landmark: 'van_buren_station', name: VB, tint: LIME });
     }
   }
@@ -184,7 +212,7 @@ export function buildMetraLine(c, net) {
     for (const p of LINES) for (let i = 1; i < p.length; i++) {
       const [x, z] = p[i - 1], u = p[i][0] - x, v = p[i][1] - z, dx = B.x - A.x, dz = B.z - A.z, d = dx * v - dz * u; if (Math.abs(d) < 1e-6) continue;
       const t = ((x - A.x) * v - (z - A.z) * u) / d, k = ((x - A.x) * dz - (z - A.z) * dx) / d; if (t < 0 || t > 1 || k < 0 || k > 1) continue;
-      const at = z + v * k; if (at > south) continue; (e.rail ||= []).push({ t: t * e.len, busy: () => T.busy(at) }); crossings++;
+      const at = z + v * k; if (at > south || at < RAMP[1]) continue; // (elsewhere the street is on a bridge) (e.rail ||= []).push({ t: t * e.len, busy: () => T.busy(at) }); crossings++;
     }
   }
   if (world) world.metra = { fleet: T.fleet, south, crossings };

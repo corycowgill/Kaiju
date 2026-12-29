@@ -24,6 +24,7 @@ export function createStreetFlow(world) {
     cellsOf.set(b, mine);
   }
   if (world.isWater) for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) if (world.isWater(x0 + (i + 0.5) * CELL, z0 + (j + 0.5) * CELL)) wet[j * nx + i] = 1;
+  if (world.cut) for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) if (world.cut(x0 + (i + 0.5) * CELL, z0 + (j + 0.5) * CELL)) wet[j * nx + i] = 1;
   const open = (k) => !solid[k] && !wet[k];
   // The streets proper: the largest stretch of open ground that hangs together (a pier or a courtyard is an island, and
   // with the kaiju in the river beside a pier the way led nowhere)

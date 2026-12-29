@@ -1397,7 +1397,8 @@ if (DATA && res && res.bounds) {
   for (const [kind, list] of [['car', traffic.cars], ['civilian', traffic.civs]]) {
     for (const a of list) {
       const p = a.root.position;
-      if (!(p.y >= 0 && p.y < 2) || p.x < B.minX - 40 || p.x > B.maxX + 40 || p.z < B.minZ - 40 || p.z > B.maxZ + 40) {
+      if (!(p.y >= 0 && p.y < (a._up ? 5 : 2)) // (_up: on a bridge's deck)
+        || p.x < B.minX - 40 || p.x > B.maxX + 40 || p.z < B.minZ - 40 || p.z > B.maxZ + 40) {
         fail(`${level}: ${kind} spawned at (${p.x.toFixed(1)}, ${p.y.toFixed(2)}, ${p.z.toFixed(1)})`);
       } else if (kind === 'civilian' && res.isWater(p.x, p.z)) fail(`${level}: civilian spawned on water at (${p.x.toFixed(1)}, ${p.z.toFixed(1)})`);
     }

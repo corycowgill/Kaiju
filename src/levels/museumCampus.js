@@ -260,10 +260,10 @@ export function makers({ K, scene, buildings, grid, names }, one = null) { // (o
     return b;
   };
   const proto = (a) => a.build().children.map((q) => { q.geometry.userData.noTwin = true; return [q.geometry, q.material]; });
-  const prop = (pr, x, z, ry = 0, s = 1) => {
+  const prop = (pr, x, z, ry = 0, s = 1, y = 0) => {
     const g = new THREE.Group();
     for (const [geometry, mat] of pr) { const q = new THREE.Mesh(geometry, mat); q.receiveShadow = true; g.add(q); }
-    g.position.set(x, 0, z); g.rotation.y = ry; if (s.isVector3) g.scale.copy(s); else g.scale.setScalar(s);
+    g.position.set(x, y, z); g.rotation.y = ry; if (s.isVector3) g.scale.copy(s); else g.scale.setScalar(s);
     g.userData.instance = true; g.userData.instanceTile = Infinity; scene.add(g);
   };
   return { place, prop, proto };
