@@ -141,7 +141,7 @@ function fragPars(cfg) {
   #endif
   #if LOOK_Q > 1 && defined( STANDARD )
     #define LOOK_DETAIL
-    varying vec2 vLookR;
+    varying vec4 vLookR;
     #ifdef USE_AOMAP
       // A facade's picture close up: many are 64 texels wide, and blown up they were a blur. Texel edges are kept a third
       // of a texel wide (a pixel at the least), so frames, sills and seams stay lines. Further off it is the plain picture.
@@ -154,6 +154,8 @@ function fragPars(cfg) {
       }
       #define LOOK_TEX lookTex
     #endif
+  #elif defined( STANDARD ) && defined( KAIJU_CARVE )
+    varying vec4 vLookR;
   #endif
   // Lit windows: world-space bays x floors on a wall with normal n
   vec3 lookWin(vec3 wp, vec3 n) {
@@ -166,18 +168,19 @@ function fragPars(cfg) {
     // lit slabs across a front, larger than anything on it)
     vec2 g = vec2(t / 0.62, wp.y / 0.68);
     vec2 c = floor(g), f = fract(g), side = floor(n.xz * 2.0 + 0.5) * 17.0;
-    float span = lookHash(vec2(floor(c.x / 4.0), c.y) + side + 5.7), wide = span > 0.82 ? 4.0 : span > 0.42 ? 2.0 : 1.0;
+    float span = lookHash(vec2(floor(c.x / 4.0), c.y) + side + 5.7), wide = span > 0.94 ? 4.0 : span > 0.5 ? 2.0 : 1.0;
     f.x = fract(g.x / wide); c.x = floor(c.x / wide) * wide;
     float h = lookHash(c + side);
-    float zone = lookNoise(vec2(t * 0.07, wp.y * 0.10) + 3.1);
+    // (asked once for the whole room: along a room it wandered, and a curved edge wiped across the glass as the evening came)
+    float zone = lookNoise((c + vec2(wide, 1.0) * 0.5) * vec2(0.0434, 0.068) + 3.1);
     // (now and then a whole floor working late)
     float late = step(0.955, lookHash(vec2(floor(t / 14.0), c.y) + side + 1.3)) * 0.55;
     float thr = 1.0 - max(uLook[10].x * (0.35 + 1.1 * zone), late * step(0.02, uLook[10].x));
-    float lit = step(thr, h);
+    float lit = smoothstep(thr - 0.003, thr + 0.003, h);
     float soft = 0.16 / wide;
     float edge = smoothstep(0.0, soft, f.x) * (1.0 - smoothstep(1.0 - soft, 1.0, f.x)) * smoothstep(0.0, 0.16, f.y) * (1.0 - smoothstep(0.84, 1.0, f.y));
     float k = dot(uLook[9].rgb, vec3(0.3333));
-    vec3 col = mix(uLook[9].rgb, vec3(0.62, 0.82, 1.0) * k, step(0.84, fract(h * 7.31)));
+    vec3 col = mix(uLook[9].rgb, vec3(0.62, 0.82, 1.0) * k, step(0.95, fract(h * 7.31)));
     float br = fract(h * 3.7);
     vec3 cell = col * (lit * edge * (0.22 + 0.78 * br * br));
     // Past the point where a cell is a pixel: its average, so far towers glow instead of sparkling
@@ -196,7 +199,7 @@ const FOG_VERT_PARS = `
 // what it had where it stood (carve.js), so the bricks don't swim over it as it falls
 const DETAIL_PARS = `
 #if defined( USE_FOG ) && defined( STANDARD )
-  varying vec2 vLookR;
+  varying vec4 vLookR; // (zw: the way it faced, for its windows)
 #endif`;
 const DETAIL_VERT = `
 #if defined( USE_FOG ) && defined( STANDARD )
@@ -213,7 +216,7 @@ const DETAIL_VERT = `
     #endif
     lkRN = normalize( lkRN + vec3( 0.0, 1e-6, 0.0 ) );
     vec2 lkRT = vec2( - lkRN.z, lkRN.x ) / max( length( lkRN.xz ), 1e-4 );
-    vLookR = vec2( dot( lkRP.xz, lkRT ), lkRN.y );
+    vLookR = vec4( dot( lkRP.xz, lkRT ), lkRN.y, lkRN.xz );
   }
 #endif`;
 const FOG_VERT = `
@@ -305,7 +308,13 @@ const ALBEDO = `
       // Street lamps: the palette's white globe texels glow as the windows do
       if ( lkCls > 2.5 ) totalEmissiveRadiance += uLook[9].rgb * ( smoothstep( 0.5, 0.8, lkL ) * uLook[9].w * 1.6 );
       if ( lkFacade ) {
-        totalEmissiveRadiance += lookWin( vLookW, lkFlat ) * ( lkGlass * uLook[9].w );
+        // (a building that shakes, leans or comes down keeps its lit rooms where they are in it: by where they are in the city
+        //  they stood still while the front slid under them, like a reflection)
+        #ifdef KAIJU_CARVE
+          totalEmissiveRadiance += lookWin( vCarveW, vec3( vLookR.z, 0.0, vLookR.w ) ) * ( lkGlass * uLook[9].w );
+        #else
+          totalEmissiveRadiance += lookWin( vLookW, lkFlat ) * ( lkGlass * uLook[9].w );
+        #endif
         vec3 lkVd = normalize( vLookW - cameraPosition );
         // (and a pane is flat: the noise its picture's bumps are packed with caught the sun as specks)
         normal = normalize( mix( normal, nonPerturbedNormal, lkGlass ) );
@@ -504,8 +513,9 @@ export function initLook(cfg) {
   const C = THREE.ShaderChunk;
   C.common = DECL + '\n' + C.common;
   C.fog_pars_vertex = FOG_VERT_PARS;
-  C.fog_vertex = FOG_VERT + (cfg.q > 1 ? DETAIL_VERT : '');
-  if (cfg.q > 1) C.fog_pars_vertex += DETAIL_PARS;
+  const built = (s) => (cfg.q > 1 ? s : s.replace('#if defined( USE_FOG )', '#if defined( KAIJU_CARVE ) && defined( USE_FOG )')); // (no detail: only what can come loose needs to know)
+  C.fog_vertex = FOG_VERT + built(DETAIL_VERT);
+  C.fog_pars_vertex += built(DETAIL_PARS);
   // (the facades' own pictures: lookTex, in the fog's block. LOOK_TEX is plain texture2D wherever that is not compiled)
   for (const [k, a] of [['map_fragment', 'texture2D( map, vMapUv )'], ['normal_fragment_maps', 'texture2D( normalMap, vNormalMapUv )'], ['emissivemap_fragment', 'texture2D( emissiveMap, vEmissiveMapUv )']]) {
     if (!C[k].includes(a)) console.warn('[look] ' + k + ' has changed');
@@ -625,7 +635,7 @@ const KEYS = [
     haze: lin(0xcdb9ac), hazeSun: lin(0xffac6a), hazeExp: 1.5, fogD: 0.00125, fogK: 0.011, fogMax: 0.93,
     zen: lin(0x3460ae), mid: lin(0x7c9ed6), glow: lin(0xffa050), disc: 9,
     env: [0.75, 0.71, 0.68], fillW: lin(0xffa868), fillWI: 0.3,
-    win: lin(0xffc37a), winI: 0.45, winFrac: 0.13, glass: 0.55,
+    win: lin(0xffc37a), winI: 0.40, winFrac: 0.07, glass: 0.45,
     sat: 0.86, val: 0.8, ao: 0.62, shadow: 0.9, groundVar: 0.34,
     unlit: [0.64, 0.56, 0.50],
     cloud: lin(0xffd6a4), cloudShade: lin(0x9a8ca6), cover: 0.50, stars: 0,
@@ -642,7 +652,7 @@ const KEYS = [
     haze: lin(0x7f88ad), hazeSun: lin(0xff9d62), hazeExp: 2.0, fogD: 0.00135, fogK: 0.011, fogMax: 0.93,
     zen: lin(0x2f4f96), mid: lin(0x7489c8), glow: lin(0xff8c4a), disc: 8,
     env: [0.64, 0.64, 0.70], fillW: lin(0xff9860), fillWI: 0.30,
-    win: lin(0xffbf74), winI: 0.85, winFrac: 0.26, glass: 0.6,
+    win: lin(0xffbf74), winI: 0.80, winFrac: 0.20, glass: 0.5,
     sat: 0.86, val: 0.8, ao: 0.64, shadow: 0.88, groundVar: 0.34,
     unlit: [0.50, 0.42, 0.44],
     cloud: lin(0xffb087), cloudShade: lin(0x6f6590), cover: 0.52, stars: 0,

@@ -68,3 +68,7 @@ test('its words are in the five languages, and those the game has too are the sa
   }
   assert.equal(firstLanguage(null, ['de-DE', 'fr-CA', 'en']), 'fr'); assert.equal(firstLanguage('ja', ['fr']), 'ja'); assert.equal(firstLanguage(null, ['zh-TW']), 'zh-CN'); assert.equal(firstLanguage(null, []), 'en');
 });
+test('the logo goes by itself: nothing a player presses can keep it there', () => {
+  assert.match(page, /#ft-title\.on\{[^}]*animation:ft-away 1s [^;}]* 3\.4s forwards\}@keyframes ft-away\{to\{opacity:0/);
+  const code = fs.readFileSync(new URL('src/firstStreet.js', root), 'utf8'); assert.ok(!/classList\.add\('off'\)|OPEN\.gone/.test(code));
+});

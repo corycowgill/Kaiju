@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { createLessons, firstLanguage, texts, STEPS } from './firstStreetSteps.js';
 
 const $ = (id) => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
-const OPEN = { fly: 4.6, gone: 2.5, hands: 3.2, first: 4.2 }; // (seconds from the first frame shown: the camera is down, the title (up since the page came) goes, the controls answer, the first lesson)
+const OPEN = { fly: 4.4, hands: 2.8, first: 3.4 }; // (seconds from the first frame shown: the camera is down, the controls answer, the first lesson. The logo goes by itself: index.html)
 const END = { see: 6.5, black: 1.5, stay: 2.4 }; // (s: the last blow is watched, the picture goes, the last line stands; then the menu's page takes it over)
 const READ = 2.2; // (s: the title stands at least this long before the city shows behind it)
 
@@ -89,7 +89,7 @@ export function createFirstStreet(g) {
   }
 
   function hands(on) { Object.assign(control, { move: on ? 1 : 0, melee: on, powers: on, ult: on, look: on }); }
-  function hurry() { if (at >= 0.6 && at < OPEN.hands) { at = Math.max(at, OPEN.gone); } }
+  let haste = 1; const hurry = () => { if (at >= 0.6 && at < OPEN.hands) haste = 1.8; }; // (a key on the way in: the rest of it goes faster)
   for (const e of ['keydown', 'pointerdown']) window.addEventListener(e, (ev) => { if (ev.target?.id !== 'ft-skip') { g.audio.init?.(); g.audio.resume?.(); hurry(); } });
   window.addEventListener('gamepadconnected', () => { pad = true; say(); }); window.addEventListener('keydown', () => { if (pad) { pad = false; say(); } });
 
@@ -127,11 +127,10 @@ export function createFirstStreet(g) {
     /** After: on the way in, down from over the rooftops to where the game has it. */
     camera(cam) {
       if (at < 0) return;
-      const now = performance.now(), dt = Math.min(0.1, (now - clock) / 1000), was = at; clock = now; at = this.hold || at + dt;
+      const now = performance.now(), dt = Math.min(0.1, (now - clock) / 1000), was = at; clock = now; at = this.hold || at + dt * haste;
       const pads = navigator.getGamepads?.() || []; for (const p of pads) if (p?.buttons[8]?.pressed) taste.leave('skipped'); // (VIEW / SELECT)
       if (pad !== padWas) { padWas = pad; $('ft-skip').lastElementChild.textContent = pad ? 'SELECT' : 'TAB'; }
       if (!left && was < OPEN.hands && at >= OPEN.hands) hands(true);
-      if (was < OPEN.gone && at >= OPEN.gone) $('ft-title').classList.add('off');
       if (!left && was < OPEN.first && at >= OPEN.first) { el.classList.add('play'); document.body.classList.add('ft-play'); say(); }
       pose.on = at < OPEN.fly;
       if (!pose.on) return;
