@@ -10,13 +10,36 @@
 <meta name="theme-color" content="#000000" />
 <title>怪獣ハヴォック · Kaiju Havoc</title>
 <link rel="icon" href="data:,"><!-- (no favicon: stops the browser's own /favicon.ico request at the menu) -->
+<script>
+// The first visit: a street to play in at once (src/firstTaste.js), and the game fetched behind it. Only for someone who has
+// nothing stored here and came to the plain address: any link that means something (a room, a challenge, a setting) goes
+// straight to the game. ?taste=1 plays it again, ?taste=0 leaves it out. Decided here, before anything is asked for.
+window.__taste = (function () {
+  var q = location.search, on = false;
+  try {
+    var known = false;
+    for (var i = 0; i < localStorage.length; i++) if (/^(kaiju|kh_)/.test(localStorage.key(i))) known = true;
+    var plain = q.slice(1).split('&').every(function (p) { return !p || /^(utm_\w+|fbclid|gclid|ref)(=|$)/.test(p); }) && location.hash.length < 2;
+    on = plain && !known && !navigator.webdriver;
+  } catch (e) { /* no storage: it could not be remembered, and would come every time */ }
+  if (/[?&]taste=1\b/.test(q)) on = true;
+  if (/[?&]taste=0\b/.test(q)) on = false;
+  function early(href, as, low) { var l = document.createElement('link'); l.rel = 'preload'; l.as = as; if (as !== 'image') l.crossOrigin = 'anonymous'; l.href = href; document.head.appendChild(l); }
+  if (on) {
+    document.documentElement.classList.add('first-taste'); // (the menu under it asks for its pictures and fonts later)
+    ['firstTaste', 'firstTasteCut', 'firstTasteSteps', 'controls', 'padGlyphs', 'locales/first'].forEach(function (f) { early('./src/' + f + '.js?v=1.38.0', 'script'); });
+    ['build/three.module.js', 'examples/jsm/loaders/GLTFLoader.js', 'examples/jsm/utils/BufferGeometryUtils.js', 'examples/jsm/libs/meshopt_decoder.module.js'].forEach(function (f) { early('./assets/vendor/three-0.160.0/' + f, 'script'); });
+    early('./assets/m/kaiju_model/cindervault.glb', 'fetch');
+  } else { early('./src/game.js?v=1.38.0', 'script'); early('./assets/ui/achievements/trophies.webp', 'image'); }
+  return { on: on };
+})();
+</script>
 <link rel="stylesheet" href="./src/achievements.css?v=1.38.0">
 <link rel="stylesheet" href="./src/championshipTour.css?v=1.38.0">
 <link rel="stylesheet" href="./src/havocChallenges.css?v=1.38.0">
 <link rel="stylesheet" href="./src/playerProfiles.css?v=1.38.0">
 <link rel="stylesheet" href="./src/controls.css?v=1.38.0">
 <link rel="stylesheet" href="./src/kaijuCam/kaijuCam.css?v=1.38.0">
-<link rel="preload" as="image" href="./assets/ui/achievements/trophies.webp">
 
 <!-- Japanese-inspired display fonts, served with the game (tools/make_fonts.py). The pieces for rare characters a player
      may type are in a second sheet, at the end of the page, which nothing waits for. -->
@@ -2490,6 +2513,16 @@ body[data-input="pad"] #menu .deployment-bar #startBtn::before { content: attr(d
      subsets fetched on first use). Parts report into window.__boot: 'city' (game.js top-level build: the bar
      follows the files fetched), 'fonts' and 'media' (src/intro.js), 'warm' (game.js "Boot prewarm"), which
      calls __boot.finish(). A run started under it (QA scripts) hides it at once. -->
+<style>
+#first-taste{position:fixed;inset:0;z-index:10000;overflow:hidden;background:#120b08;font-family:'Noto Sans JP',system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
+.first-taste body>:not(#first-taste){display:none!important}
+#ft-load{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#120b08;font:400 clamp(44px,8vw,96px)/1 'Bebas Neue','Noto Sans JP',sans-serif;letter-spacing:.04em}
+#ft-load span{width:min(320px,60vw);height:4px;background:rgba(255,255,255,.16)}#ft-bar{display:block;height:100%;background:#ff6a2b;transform:scaleX(.05);transform-origin:left;transition:transform .2s}
+#ft-skip{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));z-index:3;min-width:92px;min-height:46px;padding:0 20px;border:2px solid rgba(255,255,255,.75);background:rgba(12,9,8,.6);color:#fff;font:400 24px/1 'Bebas Neue','Noto Sans JP',sans-serif;letter-spacing:.08em;cursor:pointer;touch-action:manipulation}
+#ft-skip:hover,#ft-skip:focus-visible{background:#ff6a2b;border-color:#ff6a2b;color:#17100d;outline:none}
+</style>
+<div id="first-taste" hidden><div id="ft-load">KAIJU HAVOC<span><i id="ft-bar"></i></span></div><button id="ft-skip" type="button">SKIP</button></div>
+<script>if (window.__taste.on) document.getElementById('first-taste').hidden = false; else document.getElementById('first-taste').remove();</script>
 <div id="boot-screen" role="progressbar" aria-label="Loading">
   <div class="bt-title">KAIJU HAVOC</div>
   <div class="bt-bar"><i></i></div>
@@ -2550,7 +2583,7 @@ window.__boot = (function () {
     po.observe({ type: 'resource', buffered: true });
   } catch (e) { /* no PerformanceObserver: the bar jumps when the city is built */ }
   // Keys don't drive the menu underneath (the intro video handles its own)
-  function onKey(e) { if (!document.getElementById('intro-video')) { e.preventDefault(); e.stopImmediatePropagation(); } }
+  function onKey(e) { if (!window.__taste.on && !document.getElementById('intro-video')) { e.preventDefault(); e.stopImmediatePropagation(); } }
   window.addEventListener('keydown', onKey, true);
   function hide(fade) {
     if (gone) return;
@@ -2584,7 +2617,8 @@ window.__boot = (function () {
     if (ls) new MutationObserver(function () { if (ls.classList.contains('visible')) hide(false); }).observe(ls, { attributes: true, attributeFilter: ['class'] });
   });
   // Never strand the player: whatever has not finished after 2 minutes, show the menu
-  setTimeout(function () { if (!api.done) { console.warn('[KAIJU HAVOC] boot timed out; showing the menu'); api.finish(); } }, 120000);
+  // (counted from when the game's code is asked for: after the first visit's street, if there is one)
+  api.arm = function () { setTimeout(function () { if (!api.done) { console.warn('[KAIJU HAVOC] boot timed out; showing the menu'); api.finish(); } }, 120000); };
   render();
   return api;
 })();
@@ -3088,6 +3122,12 @@ window.__boot = (function () {
     "three": "./assets/vendor/three-0.160.0/build/three.module.js",
     "three/addons/": "./assets/vendor/three-0.160.0/examples/jsm/",
     "@dimforge/rapier3d-compat": "./assets/vendor/rapier3d-compat-0.14.0/rapier.es.js",
+    "./src/firstTaste.js": "./src/firstTaste.js?v=1.38.0",
+    "./src/firstTasteAhead.js": "./src/firstTasteAhead.js?v=1.38.0",
+    "./src/firstTasteCut.js": "./src/firstTasteCut.js?v=1.38.0",
+    "./src/firstTasteFiles.js": "./src/firstTasteFiles.js?v=1.38.0",
+    "./src/firstTasteSteps.js": "./src/firstTasteSteps.js?v=1.38.0",
+    "./src/locales/first.js": "./src/locales/first.js?v=1.38.0",
     "./src/steelFrame.js": "./src/steelFrame.js?v=1.38.0",
     "./src/structure.js": "./src/structure.js?v=1.38.0",
     "./src/chunkPhysics.js": "./src/chunkPhysics.js?v=1.38.0",
@@ -3317,7 +3357,24 @@ window.__boot = (function () {
     document.body.appendChild(s);
   })();
 </script>
-<script type="module" src="./src/game.js?v=1.38.0" onerror="window.__boot &amp;&amp; __boot.fail()"></script>
-<script type="module" async src="./src/intro.js?v=1.38.0"></script>
+<script>
+(function () {
+  var taste = window.__taste, gone = false;
+  function add(src, attrs) { var s = document.createElement('script'); s.type = 'module'; s.src = src; for (var k in attrs) s[k] = attrs[k]; document.body.appendChild(s); }
+  /** The game: at once, or when the first visit's street is over or skipped. */
+  taste.go = function () {
+    if (gone) return; gone = true; document.documentElement.classList.remove('first-taste');
+    if (taste.playable) import('./src/firstTasteAhead.js').then(function (m) { m.stopAhead(); });
+    window.__boot.arm();
+    add('./src/game.js?v=1.38.0', { async: false, onerror: function () { window.__boot.fail(); } });
+    add('./src/intro.js?v=1.38.0', { async: true });
+  };
+  if (!taste.on) { taste.go(); return; }
+  function out() { if (taste.fail) { taste.fail('too slow'); return; } if (taste.left) return; taste.left = true; taste.on = false; var e = document.getElementById('first-taste'); if (e) e.remove(); taste.go(); }
+  document.getElementById('ft-skip').onclick = function () { try { localStorage.setItem('kaiju_first_taste_v1', 'skipped'); } catch (e) { /* asked again next time */ } out(); };
+  add('./src/firstTaste.js?v=1.38.0', { onerror: out });
+  setTimeout(function () { if (!taste.playable) out(); }, 25000); // (never in the way: the game, if the street does not come)
+})();
+</script>
 </body>
 </html>
