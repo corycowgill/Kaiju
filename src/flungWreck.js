@@ -137,6 +137,7 @@ export const FLING_SPECS = Object.freeze({
   tank:      { r: 2.0, building: 320, unit: 400, blast: 14, blastDmg: 150, boom: 1.8, fire: false },
   artillery: { r: 2.1, building: 340, unit: 400, blast: 15, blastDmg: 160, boom: 1.9, fire: false },
   boulder:   { r: 2.4, building: 240, unit: 260, blast: 10, blastDmg: 80,  boom: 0,   fire: false },
+  statue:    { r: 1.6, building: 380, unit: 500, blast: 16, blastDmg: 170, boom: 1.0, fire: false },
   car:       { r: 0.9, building: 90,  unit: 120, blast: 8,  blastDmg: 60,  boom: 1.0, fire: false },
 });
 export const MAX_FLUNG = 8;
@@ -227,7 +228,7 @@ export function createFlight(deps) {
         this.smokeT = this.spec.fire ? 0.045 : 0.12;
         P.set(b.x, b.y, b.z);
         if (this.spec.fire) { world.spawnSmoke?.(P.clone(), 1.1); deps.embers?.(P, 3); }
-        else if (this.kind !== 'boulder' && this.kind !== 'car') world.spawnSmoke?.(P.clone(), 0.6);
+        else if (this.kind !== 'boulder' && this.kind !== 'car' && this.kind !== 'statue') world.spawnSmoke?.(P.clone(), 0.6);
       }
     }
   }

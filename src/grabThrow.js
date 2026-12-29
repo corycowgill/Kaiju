@@ -131,6 +131,7 @@ function makeBoulder(radius) {
  *   cars()             the traffic ([{ root, dead }])
  *   heap(x, z, reach)  the rubble heap within reach ({ x, z, r }) or null
  *   rubble(radius)     a hunk of the level's rubble to hold (an Object3D centred on its origin), or null
+ *   statue(x, z, reach)  the sculpture within reach that comes up whole (city.js nearestStatue), or null
  *   assist(origin, dir)  the unit a throw along dir is helped onto, or null
  *   act(name)          the kaiju's own part: 'grab' (it stoops) | 'throw' (it hurls: the hand comes over at GRAB.windup)
  *   wake(unit)         a unit asleep off screen is woken
@@ -186,6 +187,9 @@ export function createGrabThrow(deps) {
     // (a piece of a building, lying where it fell: the thing itself, before a boulder out of a heap)
     const pc = deps.piece ? deps.piece(kp.x + _F.x * 8 * sc, kp.z + _F.z * 8 * sc, reach - 8 * sc) : null;
     if (pc) cands.push({ x: pc.x, z: pc.z, r: pc.r, prio: 9, kind: 'boulder', piece: pc });
+    // (a sculpture, pulled up off its bed: the Bean itself)
+    const st = deps.statue ? deps.statue(kp.x + _F.x * 8 * sc, kp.z + _F.z * 8 * sc, reach - 8 * sc) : null;
+    if (st) cands.push({ x: st.x, z: st.z, r: st.r, prio: 12, kind: 'statue', statue: st, label: st.label });
     // (a parked one, lifted off its kerb, when nothing that moves is nearer)
     const pk = deps.parked ? deps.parked(kp.x + _F.x * 10 * sc, kp.z + _F.z * 10 * sc, reach - 10 * sc) : null;
     if (pk) cands.push({ x: pk.x, z: pk.z, r: pk.r, prio: -3, kind: 'car', parked: pk, label: pk.label });
@@ -214,6 +218,13 @@ export function createGrabThrow(deps) {
       scene.add(m);
       return { kind: 'car', root: m, r: 0.9, cy: 0, half: 0.5, own: true, parked: true, power: heft(t.parked.len) };
     }
+    if (t.statue) {
+      const m = t.statue.take();
+      if (!m) return null;
+      scene.add(m);
+      world.spawnDustBurst?.(m.position.clone().setY(0.4), 10, 7); world.spawnSparks?.(m.position.clone().setY(0.6), 8);
+      return { kind: 'statue', root: m, r: Math.max(t.statue.r, t.statue.h / 2), cy: 0, half: t.statue.h / 2, own: true, mid: true, statue: t.statue, power: t.statue.power };
+    }
     if (t.piece) {
       // The piece itself: what the hand moves is a handle, and the piece (city.js) goes where the handle goes
       const m = t.piece.take();
@@ -237,14 +248,14 @@ export function createGrabThrow(deps) {
   function place(k, up, on) {
     const root = item.root, y = k.root.rotation.y;
     // (what the hand goes down to: the top of it)
-    const low = up < 1 ? _c.set(from.x, from.y + (item.kind === 'boulder' ? 0 : item.half) + item.half + skin, from.z) : null;
+    const low = up < 1 ? _c.set(from.x, from.y + (item.kind === 'boulder' || item.mid ? 0 : item.half) + item.half + skin, from.z) : null;
     const hp = handPoint(k, up, pose, low);
     // (first person: held up in the view, not in the body's hand behind it; it comes up with that hand, all through the lift)
     if (deps.handAt?.(hp, item.r) && up < 1) on = up * up * (3 - 2 * up);
     if (on <= 0) return;
     // lying against the palm: on it when it is held up, under it as it is taken
     _a.copy(hp).addScaledVector(face, item.half + skin);
-    if (item.kind !== 'boulder') _a.y -= item.half;
+    if (item.kind !== 'boulder' && !item.mid) _a.y -= item.half;
     if (on < 1) root.position.lerpVectors(from, _a, on); else root.position.copy(_a);
     if (item.kind !== 'boulder') { _q.setFromEuler(_e.set(-0.12, y + 0.5, 0.08)); if (on < 1) root.quaternion.slerpQuaternions(turn, _q, on); else root.quaternion.copy(_q); }
   }
@@ -285,6 +296,7 @@ export function createGrabThrow(deps) {
       it.car._held = false;
       if (!it.car.dead) it.car.explode(world);
     } else if (root.parent) {
+      if (it.statue) it.statue.down(root.position);
       if (it.parked) { world.spawnExplosion(root.position.clone(), 0.45); world.onCarDestroyed?.(); }
       root.parent.remove(root);
     }
@@ -322,7 +334,7 @@ export function createGrabThrow(deps) {
       } else if (ev === 'throw') {
         if (item) { place(k, 1, 1); release(k); }
       } else if (ev === 'drop') {
-        if (item) { const it = item; item = null; if (it.actor && !it.actor.dead && it.root.parent) finish(it); else if (it.own && it.root.parent) it.root.parent.remove(it.root); deps.onEvent?.('drop', it); }
+        if (item) { const it = item; item = null; if (it.actor && !it.actor.dead && it.root.parent) finish(it); else if (it.statue && it.root.parent) finish(it); else if (it.own && it.root.parent) it.root.parent.remove(it.root); deps.onEvent?.('drop', it); }
       }
       // The arm is ours while something is in the hand; the throw is the clip's
       const lift = s.phase === 'lift';

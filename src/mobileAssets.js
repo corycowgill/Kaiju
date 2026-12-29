@@ -9,6 +9,8 @@ export const MOBILE_VARIANTS = new Set([
   "buildings/chicago/aon_center.glb",
   "buildings/chicago/aqua.glb",
   "buildings/chicago/art_institute.glb",
+  "buildings/chicago/art_institute_lion_north.glb",
+  "buildings/chicago/art_institute_lion_south.glb",
   "buildings/chicago/art_institute_rear.glb",
   "buildings/chicago/board_of_trade.glb",
   "buildings/chicago/boat_center_console.glb",
@@ -716,7 +718,6 @@ export const MOBILE_VARIANTS = new Set([
   "debris/debris_twisted_1.glb",
   "enemies/pedestrian/pedestrian.glb",
   "enemies/soldier/soldier.glb",
-  "tridon_model/tridon.glb",
   "kaiju_model/brineveil.glb",
   "kaiju_model/cindervault.glb",
   "kaiju_model/ferrumaw.glb",
@@ -762,5 +763,6 @@ export const MOBILE_VARIANTS = new Set([
   "textures/sidewalk_normal.jpg",
   "textures/sidewalk_roughness.jpg",
   "trees/normal_tree.glb",
-  "trees/tree_zelkova.glb"
+  "trees/tree_zelkova.glb",
+  "tridon_model/tridon.glb"
 ]);

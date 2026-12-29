@@ -6,12 +6,13 @@
 // Everything that stands goes down: a building (place), a thing that tips over (prop), or small and trodden flat (Trodden).
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { OneMesh } from './oneMesh.js';
 import { mats as parkMats, Trodden, slab, geo, hash } from './grantPark.js';
 
 // ---- one mesh a building: its colours, and its glass, are cells of one small palette ----
 const CELLS = 32, _cells = new Map();
 let _stone = null, _tint = null, _gloss = null;
-function stone() {
+export function stone() {
   if (_stone) return _stone;
   const tex = (srgb) => { const t = new THREE.DataTexture(new Uint8Array(CELLS * CELLS * 4).fill(255), CELLS, CELLS); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.userData.shared = true; t.needsUpdate = true; return t; };
   _tint = tex(true); _gloss = tex(false);
@@ -29,7 +30,7 @@ function cell(color) {
   return [(i % CELLS + 0.5) / CELLS, (Math.floor(i / CELLS) + 0.5) / CELLS];
 }
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3();
-class Paint {
+export class Paint {
   constructor() { this.list = []; }
   add(color, g, x = 0, y = 0, z = 0, ry = 0, rx = 0, rz = 0, sx = 1, sy = sx, sz = sx) {
     g.applyMatrix4(_m.compose(_p.set(x, y, z), _q.setFromEuler(_e.set(rx, ry, rz, 'YXZ')), _s.set(sx, sy, sz)));
@@ -58,7 +59,7 @@ class Paint {
   }
 }
 /** Quads (or triangles), each one's corners going round anticlockwise as seen from outside. */
-function quads(list) {
+export function quads(list) {
   const pos = [], nor = [], uv = [], idx = [], a = new THREE.Vector3(), b = new THREE.Vector3();
   for (const q of list) {
     const v = pos.length / 3;
@@ -69,7 +70,7 @@ function quads(list) {
   return geo(pos, nor, uv, idx);
 }
 /** A gabled roof, w across, d along z, h to its ridge (it stands on y 0). */
-const gable = (w, h, d) => { const x = w / 2, z = d / 2; return quads([[[-x, 0, z], [x, 0, z], [0, h, z]], [[x, 0, -z], [-x, 0, -z], [0, h, -z]], [[x, 0, z], [x, 0, -z], [0, h, -z], [0, h, z]], [[-x, 0, -z], [-x, 0, z], [0, h, z], [0, h, -z]]]); };
+export const gable = (w, h, d) => { const x = w / 2, z = d / 2; return quads([[[-x, 0, z], [x, 0, z], [0, h, z]], [[x, 0, -z], [-x, 0, -z], [0, h, -z]], [[x, 0, z], [x, 0, -z], [0, h, -z], [0, h, z]], [[-x, 0, -z], [-x, 0, z], [0, h, z], [0, h, -z]]]); };
 /** A length of a ring from angle a0 to a1 (x = cos, z = sin), r0..r1, its top at h0 inside and h1 outside. */
 function sector(r0, r1, a0, a1, y, h0, h1, n) {
   const l = [], at = (r, i, up) => { const a = a0 + (a1 - a0) * i / n; return [Math.cos(a) * r, up, Math.sin(a) * r]; };
@@ -245,6 +246,28 @@ function blossoms(x, z, r, h, n) {
   return quads(l);
 }
 
+/** What puts up a building (it falls), and a small thing that tips over; proto: a thing's parts, for prop. */
+export function makers({ K, scene, buildings, grid, names }, one = null) { // (one: phones draw them all as a single OneMesh; each still falls by itself)
+  const place = (id, x, z, w, d, h, paint, hp, o = {}) => {
+    const mesh = paint.isGroup ? paint : paint.build(), b = new K.Building(x, z, w, d, h, { skipWindows: true });
+    b._skipBodyIM = true; b.maxHp = b.hp = hp; b.landmarkId = o.landmark || id; if (names.has(b.landmarkId)) b.landmarkName = names.get(b.landmarkId); else if (o.name) b.landmarkName = o.name;
+    b.pendingGLB = id + ' (procedural)'; b.debrisTint = o.tint || 0xc4beb0; if (o.soft) b.crushOnContact = true;
+    b.group.matrixAutoUpdate = false; b.group.updateMatrix(); scene.add(b.group); buildings.push(b); grid.add(b);
+    const m0 = o.at || [x, z];
+    if (one && !paint.isGroup) { one.add(b, mesh.children[0].geometry, m0[0], m0[1], o.ry || 0); return b; }
+    mesh.position.set(m0[0], 0, m0[1]); mesh.rotation.y = o.ry || 0; mesh.name = id; mesh.userData.procedural = true; mesh.matrixAutoUpdate = false; mesh.updateMatrix(); scene.add(mesh); b.customMesh = mesh;
+    return b;
+  };
+  const proto = (a) => a.build().children.map((q) => { q.geometry.userData.noTwin = true; return [q.geometry, q.material]; });
+  const prop = (pr, x, z, ry = 0, s = 1) => {
+    const g = new THREE.Group();
+    for (const [geometry, mat] of pr) { const q = new THREE.Mesh(geometry, mat); q.receiveShadow = true; g.add(q); }
+    g.position.set(x, 0, z); g.rotation.y = ry; if (s.isVector3) g.scale.copy(s); else g.scale.setScalar(s);
+    g.userData.instance = true; g.userData.instanceTile = Infinity; scene.add(g);
+  };
+  return { place, prop, proto };
+}
+
 /** Builds it all. c: what chicago.js hands buildGrantPark, with J this survey. */
 export function buildMuseumCampus(c) {
   const { K, scene, world, J, M, lite, high, winter, ring, buildings, grid, addBatch, polygonGeom, makeParkTree, pointInPoly, TREE, names } = c;
@@ -253,24 +276,9 @@ export function buildMuseumCampus(c) {
   const at = (n) => (few ? null : T[n]), area = (r) => { let s = 0; r.forEach(([x, z], i) => { const [u, v] = r[(i + 1) % r.length]; s += x * v - u * z; }); return Math.abs(s / 2); };
   const mid = (r) => [r.reduce((s, p) => s + p[0], 0) / r.length, r.reduce((s, p) => s + p[1], 0) / r.length];
   const flat = (list, y, mat) => { for (const p of list) addBatch(polygonGeom(p[0], y, 1, p.slice(1)), mat); };
-  const place = (id, x, z, w, d, h, paint, hp, o = {}) => {
-    const mesh = paint.isGroup ? paint : paint.build(), b = new K.Building(x, z, w, d, h, { skipWindows: true });
-    b._skipBodyIM = true; b.maxHp = b.hp = hp; b.landmarkId = o.landmark || id; if (names.has(b.landmarkId)) b.landmarkName = names.get(b.landmarkId); else if (o.name) b.landmarkName = o.name;
-    b.pendingGLB = id + ' (procedural)'; b.debrisTint = o.tint || 0xc4beb0; if (o.soft) b.crushOnContact = true;
-    b.group.matrixAutoUpdate = false; b.group.updateMatrix(); scene.add(b.group); buildings.push(b); grid.add(b);
-    const m0 = o.at || [x, z];
-    mesh.position.set(m0[0], 0, m0[1]); mesh.rotation.y = o.ry || 0; mesh.name = id; mesh.userData.procedural = true; mesh.matrixAutoUpdate = false; mesh.updateMatrix(); scene.add(mesh); b.customMesh = mesh;
-    return b;
-  };
   /** A turned lot's box: how wide and deep it is along the map's axes. */
   const turned = (l, w, r) => { const k = Math.abs(Math.cos(r)), s = Math.abs(Math.sin(r)); return [l * k + w * s, l * s + w * k]; };
-  const proto = (a) => a.build().children.map((q) => { q.geometry.userData.noTwin = true; return [q.geometry, q.material]; });
-  const prop = (pr, x, z, ry = 0, s = 1) => {
-    const g = new THREE.Group();
-    for (const [geometry, mat] of pr) { const q = new THREE.Mesh(geometry, mat); q.receiveShadow = true; g.add(q); }
-    g.position.set(x, 0, z); g.rotation.y = ry; if (s.isVector3) g.scale.copy(s); else g.scale.setScalar(s);
-    g.userData.instance = true; g.userData.instanceTile = Infinity; scene.add(g);
-  };
+  const whole = lite ? new OneMesh(stone()) : null, { place, prop, proto } = makers(c, whole);
   const scatter = (list, step, f) => {
     for (const p of list) {
       const xs = p[0].map((q) => q[0]), zs = p[0].map((q) => q[1]), x1 = Math.max(...xs), z1 = Math.max(...zs);
@@ -438,6 +446,7 @@ for (let i = 0; i < 12; i++) { const t = (i - 5.5) * 0.145; a.add(0xd9dad6, new 
     place((name || (beach ? 'beach_house' : 'campus_shed')).toLowerCase().replace(/ /g, '_'), x, z, ...wide, h + 0.6, a, 40, { ry: r, soft: true, tint: wall, name: beach ? '12th Street Beach House' : name === 'Burmham Harbor Master Office' ? 'Burnham Harbor Master' : name });
   }
 
+  whole?.build(scene);
   const trodden = trod.build(scene, world);
   if (world) world.museumCampus = { trees, trodden, docks: J.docks.length };
 }

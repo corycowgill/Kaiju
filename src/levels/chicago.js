@@ -23,6 +23,7 @@ import { CHICAGO_HEROES, CHICAGO_HEROES_FAR } from './chicago_heroes.js';
 import { loadFest, festBuildingGLBs, festClearFence, festCutRoads, festInside, festNoTree, buildFest } from './chicago_fest.js';
 import { buildGrantPark } from './grantPark.js';
 import { buildMuseumCampus } from './museumCampus.js';
+import { buildArtInstitute } from './artInstitute.js';
 import { signalJunctions, mastFor, mirrored, driveBy, lightAt } from './signals.js';
 import { buildArena, arenaDisplaces, arenaNoTree } from './chicago_arena.js';
 import { setLookLayerKey } from '../look.js';
@@ -36,6 +37,7 @@ const MILL_URL = './assets/levels/chicago_millennium.json';
 // Grant Park surveyed: paths, beds, fields, courts, trees, monuments (tools/build_grant_park.py; built by grantPark.js)
 const GRANT_URL = './assets/levels/chicago_grantpark.json';
 const CAMPUS_URL = './assets/levels/chicago_museumcampus.json';
+const AIC_URL = './assets/levels/chicago_artinstitute.json';
 const CAMPUS_OWN = new Set(['field_museum', 'shedd_aquarium', 'adler_planetarium']); // (museumCampus.js builds them)
 const SIGNALS_URL = './assets/levels/chicago_signals.json';
 // (landmarks grantPark.js makes itself)
@@ -82,6 +84,10 @@ export async function loadChicagoLayout() {
     const cr = await fetch(CAMPUS_URL, { cache: 'no-cache' });
     if (cr.ok) _surveyedPark(_layout, await cr.json(), 'campus');
   } catch (e) { /* bare lawns */ }
+  try {
+    const ar = await fetch(AIC_URL, { cache: 'no-cache' });
+    if (ar.ok) _layout.aic = await ar.json();
+  } catch (e) { /* the museum as a model on a lawn */ }
   try {
     const tr = await fetch(SIGNALS_URL, { cache: 'no-cache' });
     if (tr.ok) _layout.signals = (await tr.json()).signals;
@@ -136,7 +142,7 @@ const CHICAGO_REAR_GLBS = {
   // scaled to its height and centred in the annex site, no fit / stretch
   cbot_annex: { file: 'cbot_annex.glb', uniform: true, ready: true },
   // TRELLIS: +Z is the Modern Wing glass face and bridge, toward Millennium Park (north)
-  art_institute_rear: { file: 'art_institute_rear.glb', face: 'north', ready: true },
+  art_institute_rear: { file: 'art_institute_rear.glb', face: 'north', ready: false },
 };
 const CHICAGO_LANDMARK_GLBS = [
   { id: 'willis_tower', file: 'willis_tower.glb', trueHeightM: 527.3, face: 'east', ready: true },
@@ -167,7 +173,9 @@ const CHICAGO_LANDMARK_GLBS = [
   // The Beaux-Arts front block only (lions, +Z on Michigan Ave): placed at the
   // Michigan edge of the 246 m site, the procedural galleries and Modern
   // Wing (rear) fill the rest
-  { id: 'art_institute', file: 'art_institute.glb', trueHeightM: 20, face: 'west', fit: 'footprint', maxH: 2.0, front: true, rearGLB: 'art_institute_rear', ready: true },
+  { id: 'art_institute', file: 'art_institute.glb', trueHeightM: 20, face: 'west', fit: 'footprint', maxH: 2.0, front: true, rearGLB: 'art_institute_rear', ready: false }, // (artInstitute.js builds it)
+  { id: 'art_institute_lion_south', file: 'art_institute_lion_south.glb', trueHeightM: 4.77, lod1: false, ready: true },
+  { id: 'art_institute_lion_north', file: 'art_institute_lion_north.glb', trueHeightM: 4.77, lod1: false, ready: true },
   // Scaled up to its site (the 180 x 146 m model vs the 348 x 208 m
   // layout outline, height up to 1.4x); colonnade sides (+Z) east and west,
   // open ends north-south
@@ -2393,7 +2401,7 @@ export function buildChicago(scene, world, opts, K) {
     });
   };
   for (const lm of L.landmarks) {
-    if ((GP && GRANT_OWN.has(lm.id)) || (REAL && L.campus && CAMPUS_OWN.has(lm.id))) continue;
+    if ((GP && GRANT_OWN.has(lm.id)) || (REAL && L.campus && CAMPUS_OWN.has(lm.id)) || (REAL && L.aic && lm.id === 'art_institute')) continue;
     const c = Math.abs(Math.cos(lm.rotY || 0)), s = Math.abs(Math.sin(lm.rotY || 0));
     const aw = lm.w * c + lm.d * s, ad = lm.w * s + lm.d * c;
     const hp = lm.hp || Math.max(120, Math.round(lm.h * 3 + lm.w * lm.d * 0.05));
@@ -2665,6 +2673,7 @@ export function buildChicago(scene, world, opts, K) {
     clear: { fest: onFest, tree: (x, z) => !noTree.some((poly) => pointInPoly(x, z, poly)) && !onRoad(x, z, 0.3) && !inBuilding(x, z) } };
   if (GP) buildGrantPark({ ...parkCtx, J: GP });
   if (REAL && L.campus) buildMuseumCampus({ ...parkCtx, J: L.campus });
+  if (REAL && L.aic) buildArtInstitute({ ...parkCtx, J: L.aic });
 
   const bodiesIM = K.buildGlobalBodies(scene, buildings);
   const windowPulse = K.buildGlobalWindows(scene, CHI_WINDOWS);

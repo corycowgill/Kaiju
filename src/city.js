@@ -5844,6 +5844,52 @@ function _stDrop(st, restore) {
   }
 }
 
+/** The sculpture nearest (x, z) that can be pulled up whole (a building with .uproot = { label, power }), within reach, or null:
+ *  { x, z, r, h, label, power, take() -> it as a Group about its own middle, down(at) breaks it where it landed }. Once a blow has cracked it, it goes in pieces. */
+export function nearestStatue(world, x, z, reach) {
+  const grid = world.buildingGrid; let best = null, bd = reach;
+  if (!grid) return null;
+  grid.forEachNear(x, z, reach + 4, (b) => {
+    if (!b.uproot || b.destroyed || b._felled || b._st) return;
+    const d = Math.hypot(b.x - x, b.z - z) - Math.min(b.w, b.d) / 2;
+    if (d < bd) { bd = d; best = b; }
+  });
+  const b = best;
+  return b && { x: b.x, z: b.z, r: Math.max(b.w, b.d) / 2, h: b.h, label: b.uproot.label, power: b.uproot.power || 1, take: () => _uproot(b), down: (at) => _statueDown(world, b, at) };
+}
+function _uproot(b) {
+  if (b.destroyed || b._st) return null; // (broken meanwhile)
+  const g = new THREE.Group(), y = b.h / 2, back = new THREE.Matrix4().makeTranslation(-b.x, -y, -b.z), own = b.customMesh !== _GLB_MARKER ? b.customMesh : null;
+  const add = (geometry, material, at) => { const m = new THREE.Mesh(geometry, material); m.matrixAutoUpdate = false; m.matrix.multiplyMatrices(back, at); m.castShadow = m.receiveShadow = true; g.add(m); };
+  g.position.set(b.x, y, b.z);
+  if (own) {
+    own.updateMatrixWorld(true);
+    own.traverse((m) => { if (m.isMesh && !m.userData.stays) add(m.geometry, m.material, m.matrixWorld); }); // (a fountain's water stays behind)
+    own.parent?.remove(own);
+  }
+  const at = new THREE.Matrix4(), seen = new Set();
+  for (const s of b._glbSlots || []) {
+    if (!s.im.userData.lodFar && !seen.has(s.im.geometry)) { seen.add(s.im.geometry); s.im.getMatrixAt(s.idx, at); add(s.im.geometry, s.im.material, at.premultiply(s.im.matrixWorld)); }
+    s.im.setMatrixAt(s.idx, _zeroMatrix); s.im.instanceMatrix.needsUpdate = true;
+  }
+  if (b._farProxy) { const { index, start, count } = b._farProxy; index.array.fill(0, start, start + count); index.needsUpdate = true; b._farProxy = null; }
+  if (b._bodyIM && b._bodyIndex >= 0) { b._bodyIM.setMatrixAt(b._bodyIndex, _zeroMatrix); b._bodyIM._matrixDirty = true; }
+  if (_chunkWorld) _chunkWorld.removeStatic(b);
+  if (b._stPlan) _stPlanDrop(b);
+  if (b._grid) b._grid.remove(b);
+  b.destroyed = true; b.hp = 0;
+  return g;
+}
+/** ...and where it comes down it breaks: its rubble, its dust, and it counts as brought down. */
+function _statueDown(world, b, at) {
+  b.group.position.set(at.x, 0, at.z);
+  const big = Math.max(b.w, b.d);
+  if (_debrisTemplates.length && !world.isWater?.(at.x, at.z)) for (let i = 0; i < 5; i++) _placeRubbleInstanced(world.scene, Math.max(0.4, big * (0.16 + Math.random() * 0.16)), _tintOf(b), at.x + (Math.random() - 0.5) * big * 1.6, 0.05, at.z + (Math.random() - 0.5) * big * 1.6, Math.random() - 0.5, Math.random() * 3, Math.random() - 0.5);
+  _queueCollapseFx(world, b, true);
+  world.onBuildingDestroyed?.(b);
+  b.group.parent?.remove(b.group);
+}
+
 // What the camera cannot see is not drawn: an opened building and every piece of one are draws of their own, a thousand
 // in a rampage, and half of them were behind the player. (A piece that casts a shadow is kept a little past the edge of
 // the picture; a standing shell always, unless it is far off; rooms and specks go first.) Not in a replay: the tape

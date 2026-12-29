@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.34.0', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.35.0', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -19,7 +19,7 @@ import { unlockFighter, wordWatch } from './secretFighters.js';
 import { loadKaijuModel } from './kaijuLoader.js';
 import { KaijuDuelRival, duelHealth, findDuelSpawns } from './kaijuDuel.js';
 import { KaijuWrestling } from './kaijuWrestling.js';
-import { stInnerView, Building, buildCity, spawnCars, keepTrafficNear, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, releaseLevels, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, forEachPieceNear, rubbleTouched, markRubbleDirty, forgetPieceKeys, forEachCarMaterial } from './city.js';
+import { nearestStatue, stInnerView, Building, buildCity, spawnCars, keepTrafficNear, spawnCivilians, flushBodiesIM, loadBuildingTemplates, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelTemplates, loadLevelData, releaseLevels, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, forEachPieceNear, rubbleTouched, markRubbleDirty, forgetPieceKeys, forEachCarMaterial } from './city.js';
 import { setSnow, dressSnow, snowMaterial } from './levels/winterSnow.js';
 import { WINTER_LOOK } from './levels/chicagoWinter.js';
 import { createKaijuCam } from './kaijuCam/kaijuCam.js';
@@ -5209,7 +5209,7 @@ function landmarkCallout(name, h = 0, prize = '') { // prize: this one was the b
     const won = L.queue.findIndex((q) => q[2]);
     if (won >= 0) L.queue = [L.queue[won]]; // (what else came down with it is in the count at the top)
     const paid = won >= 0 ? L.queue[0][2] : '';
-    const names = L.queue.splice(0).sort((a, b) => b[1] - a[1]).map((q) => q[0]);   // (the tallest are named)
+    const names = [...new Set(L.queue.splice(0).sort((a, b) => b[1] - a[1]).map((q) => q[0]))];   // (the tallest are named)
     if (paid) havocCallout(names[0].toUpperCase() + '!', paid, 'landmark', 'BOUNTY CLAIMED');
     else if (names.length === 1) havocCallout(names[0].toUpperCase() + '!', 'LANDMARK DESTROYED', 'landmark', 'DOWN GOES');
     // (an ultimate in Seattle brought down 44 named places at once: a few are landmarks, dozens are buildings)
@@ -10216,7 +10216,7 @@ const _grabEl = { prompt: document.createElement('div'), btn: document.getElemen
 _grabEl.prompt.id = 'grab-prompt'; _grabEl.prompt.hidden = true; _grabEl.prompt.setAttribute('role', 'status');
 _grabEl.prompt.innerHTML = '<span class="key" data-l10n-skip><span class="kk"></span><span class="pk"></span></span><span class="what"></span>';
 document.getElementById('hud')?.appendChild(_grabEl.prompt); // (in the HUD: hidden with it on the menus and the result screen)
-const _GRAB_NAMES = { tank: 'TANK', artillery: 'ARTILLERY', car: 'CAR', boulder: 'RUBBLE' };
+const _GRAB_NAMES = { tank: 'TANK', artillery: 'ARTILLERY', car: 'CAR', boulder: 'RUBBLE', statue: 'SCULPTURE' };
 const _grab = createGrabThrow({
   world, scene, flight: _flight,
   kaiju: () => state.kaiju, yaw: () => state.yaw, scale: () => state.monsterCfg?.stats.scale || 1,
@@ -10226,6 +10226,7 @@ const _grab = createGrabThrow({
   cars: () => state.cars,
   heap: nearestRubbleHeap,
   rubble: makeRubbleChunk,
+  statue: (x, z, reach) => (onlineSession ? null : nearestStatue(world, x, z, reach)),
   piece: (x, z, reach) => (onlineSession ? null : nearestPiece(x, z, reach)),
   parked: (x, z, reach) => (onlineSession ? null : nearestParked(x, z, reach)),
   // (a throw is helped onto a unit near the aim: ~17 degrees for aircraft, ~23 for ground units)

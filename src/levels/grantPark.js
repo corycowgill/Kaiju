@@ -292,6 +292,7 @@ export function buildGrantPark(c) {
     b._skipBodyIM = true; b.maxHp = b.hp = hp; b.landmarkId = o.landmark || id; if (names.has(b.landmarkId)) b.landmarkName = names.get(b.landmarkId);
     b.pendingGLB = id + ' (procedural)'; b.debrisTint = o.tint || 0xb3ada3;
     if (o.soft) b.crushOnContact = true;
+    if (o.uproot) b.uproot = o.uproot; // (it can be pulled up whole, and thrown: city.js nearestStatue)
     if (o.material) b.destructionMaterial = o.material;
     b.group.matrixAutoUpdate = false; b.group.updateMatrix(); scene.add(b.group); buildings.push(b); grid.add(b);
     mesh.position.set(x, 0, z); mesh.rotation.y = o.ry || 0; mesh.name = id; mesh.userData.procedural = true;
@@ -372,6 +373,7 @@ export function buildGrantPark(c) {
   let trees = 0;
   const most = winter ? (lite ? 420 : high ? 700 : 600) : lite ? 700 : high ? 5200 : 2500, share = Math.min(1, most / J.trees.length);
   for (const [x, z] of J.trees) {
+    if (x > -32.2 && x < -29 && z < -108 && z > -135) continue; // (under the Nichols Bridgeway: artInstitute.js)
     if ((share < 1 && hash(x * 1.7, z * 2.3) > share) || !clear.tree(x, z)) continue;
     const young = x > 3 && z < -109, s = (young ? 0.3 : 0.6) + hash(z, x * 3) * (young ? 0.22 : 0.3); // (Maggie Daley Park was planted in 2014)
     scene.add(makeParkTree(x, z, s * TREE, winter && hash(x, z) < 0.3)); trees++;
@@ -447,7 +449,7 @@ export function buildGrantPark(c) {
     const at = T['Cloud Gate'], mat = P.chrome, mesh = new THREE.Mesh(beanGeometry(lite ? 32 : 56, lite ? 22 : 40), mat), g = new THREE.Group();
     if (!scene.environment) { mat.metalness = 0.55; mat.roughness = 0.25; } // (with nothing to mirror a full metal is black)
     mat.userData.snow = 0; mesh.castShadow = mesh.receiveShadow = true; g.add(mesh);
-    place('cloud_gate', at.x, at.z, m(12.8), m(20.1), m(10), g, 260, { landmark: 'mirrored_sculpture', ry: Math.PI / 2, tint: 0xc8ced4, material: 'metal' });
+    place('cloud_gate', at.x, at.z, m(12.8), m(20.1), m(10), g, 170, { uproot: { label: 'THE BEAN', power: 1.4 }, landmark: 'mirrored_sculpture', ry: Math.PI / 2, tint: 0xc8ced4, material: 'metal' });
     if (high && !lite && scene.environment) mirrorOnce(mesh, V(at.x, 1.4, at.z), mat);
     // the balustrade over the rink; the rink itself, a terrace of tables in summer
     for (let z = -156; z < -140.4; z += 1) {
@@ -561,8 +563,8 @@ export function buildGrantPark(c) {
       const g = new THREE.Group(), body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d).translate(0, h / 2, 0), C.glass);
       body.castShadow = body.receiveShadow = true;
       g.add(body, new THREE.Mesh(new THREE.PlaneGeometry(w * 0.94, h * 0.97).translate(0, h * 0.5, d / 2 + 0.012), C.faces[k]));
-      if (!winter) g.add(new THREE.Mesh(tubeOf([V(0, h * 0.255, d / 2), V(0, h * 0.25, d / 2 + 0.35), V(0, h * 0.14, d / 2 + 0.62), V(0, 0.06, d / 2 + 0.74)], 0.045, 8, 5), M.fountainWater));
-      place('crown_fountain', at.x + k * 0.12, at.z + k * 10.25, w, d, h, g, 120, { landmark: 'crown_fountain', ry: k ? Math.PI : 0, tint: 0x6a747a });
+      if (!winter) { const jet = new THREE.Mesh(tubeOf([V(0, h * 0.255, d / 2), V(0, h * 0.25, d / 2 + 0.35), V(0, h * 0.14, d / 2 + 0.62), V(0, 0.06, d / 2 + 0.74)], 0.045, 8, 5), M.fountainWater); jet.userData.stays = true; g.add(jet); }
+      place('crown_fountain', at.x + k * 0.12, at.z + k * 10.25, w, d, h, g, 90, { uproot: { label: 'VIDEO TOWER', power: 1.1 }, landmark: 'crown_fountain', ry: k ? Math.PI : 0, tint: 0x6a747a });
     }
   }
   // The Millennium Monument in Wrigley Square: a half ring of paired Doric columns

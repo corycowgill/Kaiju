@@ -121,6 +121,8 @@ export const KTX2_VARIANTS = new Set([
   "buildings/chicago/arrive_michigan_avenue.glb",
   "buildings/chicago/art_institute.glb",
   "buildings/chicago/art_institute_dormitory.glb",
+  "buildings/chicago/art_institute_lion_north.glb",
+  "buildings/chicago/art_institute_lion_south.glb",
   "buildings/chicago/art_institute_rear.glb",
   "buildings/chicago/astoria_tower.glb",
   "buildings/chicago/atandt.glb",
