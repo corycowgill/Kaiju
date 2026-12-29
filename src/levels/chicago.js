@@ -22,7 +22,8 @@ import { bakeShoreField, makeWaterMaterial, waterUniforms, swellGrid, waterFX } 
 import { CHICAGO_HEROES, CHICAGO_HEROES_FAR } from './chicago_heroes.js';
 import { loadFest, festBuildingGLBs, festClearFence, festCutRoads, festInside, festNoTree, buildFest } from './chicago_fest.js';
 import { buildGrantPark } from './grantPark.js';
-import { buildMuseumCampus } from './museumCampus.js';
+import { buildMuseumCampus, stone as campusStone } from './museumCampus.js';
+import { buildYachtClub, isHull, CLUB_BOATS } from './columbiaYachtClub.js';
 import { buildArtInstitute } from './artInstitute.js';
 import { signalJunctions, mastFor, mirrored, driveBy, lightAt } from './signals.js';
 import { buildArena, arenaDisplaces, arenaNoTree } from './chicago_arena.js';
@@ -634,7 +635,7 @@ function _normalizeLayout(L, opts = {}) {
     ...(W.lake || L.lake ? [{ kind: 'lake', polygon: (W.lake || L.lake).polygon || W.lake || L.lake }] : []),
     ...[].concat(W.river || W.rivers || L.river || []).filter((r) => r.polygon).map((r) => ({ kind: 'river', polygon: r.polygon })),
   ];
-  out.water = waters.map((w) => ({ id: w.id, kind: w.kind || 'lake', polygon: (w.polygon || []).map(_pt), holes: (w.holes || []).map((h) => h.map(_pt)) }))
+  out.water = waters.map((w) => ({ id: w.id, kind: w.kind || 'lake', polygon: (w.polygon || []).map(_pt), holes: (w.holes || []).map((h) => h.map(_pt)).filter((h) => !isHull(h)) }))
     .filter((w) => w.polygon.length >= 3);
   const rivers = L.riverCenterlines || [].concat(Array.isArray(W) ? [] : (W.river || W.rivers || L.river || []));
   out.rivers = rivers.map((r) => ({
@@ -2671,9 +2672,12 @@ export function buildChicago(scene, world, opts, K) {
   const parkCtx = { K, scene, world, M, lite, high: Q_HIGH, glb, winter, fest: !!FEST, ring: ringPoly, buildings, grid, animators, addBatch, polygonGeom, ribbon, quadAlong, geom: _geom, Massing, pointInPoly, decal,
     makeParkTree, TREE, ice: winter ? iceMat() : null, festItems: festF ? festF.items : [], names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])),
     clear: { fest: onFest, tree: (x, z) => !noTree.some((poly) => pointInPoly(x, z, poly)) && !onRoad(x, z, 0.3) && !inBuilding(x, z) } };
+  parkCtx.whole = lite && REAL ? new OneMesh(campusStone()) : null; // (phones: the museums' and the yacht club's buildings, one mesh)
   if (GP) buildGrantPark({ ...parkCtx, J: GP });
   if (REAL && L.campus) buildMuseumCampus({ ...parkCtx, J: L.campus });
   if (REAL && L.aic) buildArtInstitute({ ...parkCtx, J: L.aic });
+  if (REAL) buildYachtClub(parkCtx);
+  parkCtx.whole?.build(scene);
 
   const bodiesIM = K.buildGlobalBodies(scene, buildings);
   const windowPulse = K.buildGlobalWindows(scene, CHI_WINDOWS);
@@ -3030,7 +3034,7 @@ export function buildChicago(scene, world, opts, K) {
   // Real harbours: Monroe's mooring field and DuSable's slips (instanced,
   // smashable); the random scatter below is the fallback without that data
   const harbor = !!(sailGLB && L.mill?.harbors) && !winter;
-  if (harbor) buildHarbor(L.campus ? { ...L.mill.harbors, burnham: { docks: L.campus.docks.map((points) => ({ points })), slipFingers: L.campus.fingers.map((points) => ({ points })) } } : L.mill.harbors, { K, world, scene, lite, spawn: L.spawn, animators, splash: waterSplash, kit: { sail: sailGLB, extra: ['boat_cruiser_sail', 'boat_motor_yacht', 'boat_center_console'].filter((k) => _kit(k)).map((k) => [k, _kit(k), CHICAGO_KIT_GLBS[k].len, CHICAGO_KIT_GLBS[k].sinkM]) }, S: L.scale || 0.2 });
+  if (harbor) buildHarbor(L.campus ? { ...L.mill.harbors, burnham: { docks: L.campus.docks.map((points) => ({ points })), slipFingers: L.campus.fingers.map((points) => ({ points })) } } : L.mill.harbors, { club: ring ? null : CLUB_BOATS, K, world, scene, lite, spawn: L.spawn, animators, splash: waterSplash, kit: { sail: sailGLB, extra: ['boat_cruiser_sail', 'boat_motor_yacht', 'boat_center_console'].filter((k) => _kit(k)).map((k) => [k, _kit(k), CHICAGO_KIT_GLBS[k].len, CHICAGO_KIT_GLBS[k].sinkM]) }, S: L.scale || 0.2 });
   if (lakes.length && !harbor && !winter) {
     for (let i = 0; i < (lite ? 5 : 12) * (sailGLB ? 2 : 1); i++) {
       for (let tries = 0; tries < 30; tries++) {

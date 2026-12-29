@@ -6,7 +6,6 @@
 // Everything that stands goes down: a building (place), a thing that tips over (prop), or small and trodden flat (Trodden).
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { OneMesh } from './oneMesh.js';
 import { mats as parkMats, Trodden, slab, geo, hash } from './grantPark.js';
 
 // ---- one mesh a building: its colours, and its glass, are cells of one small palette ----
@@ -63,7 +62,9 @@ export function quads(list) {
   const pos = [], nor = [], uv = [], idx = [], a = new THREE.Vector3(), b = new THREE.Vector3();
   for (const q of list) {
     const v = pos.length / 3;
-    a.set(q[1][0] - q[0][0], q[1][1] - q[0][1], q[1][2] - q[0][2]); b.set(q[2][0] - q[0][0], q[2][1] - q[0][1], q[2][2] - q[0][2]); a.cross(b).normalize();
+    a.set(q[1][0] - q[0][0], q[1][1] - q[0][1], q[1][2] - q[0][2]); b.set(q[2][0] - q[0][0], q[2][1] - q[0][1], q[2][2] - q[0][2]); a.cross(b);
+    if (a.lengthSq() < 1e-14 && q.length > 3) { a.set(q[3][0] - q[0][0], q[3][1] - q[0][1], q[3][2] - q[0][2]); b.cross(a); a.copy(b); } // (its first corner is no corner)
+    a.normalize();
     q.forEach((p, i) => { pos.push(...p); nor.push(a.x, a.y, a.z); uv.push(i === 1 || i === 2 ? 1 : 0, i > 1 ? 1 : 0); });
     idx.push(v, v + 1, v + 2); if (q.length > 3) idx.push(v, v + 2, v + 3);
   }
@@ -278,7 +279,7 @@ export function buildMuseumCampus(c) {
   const flat = (list, y, mat) => { for (const p of list) addBatch(polygonGeom(p[0], y, 1, p.slice(1)), mat); };
   /** A turned lot's box: how wide and deep it is along the map's axes. */
   const turned = (l, w, r) => { const k = Math.abs(Math.cos(r)), s = Math.abs(Math.sin(r)); return [l * k + w * s, l * s + w * k]; };
-  const whole = lite ? new OneMesh(stone()) : null, { place, prop, proto } = makers(c, whole);
+  const { place, prop, proto } = makers(c, c.whole);
   const scatter = (list, step, f) => {
     for (const p of list) {
       const xs = p[0].map((q) => q[0]), zs = p[0].map((q) => q[1]), x1 = Math.max(...xs), z1 = Math.max(...zs);
@@ -446,7 +447,6 @@ for (let i = 0; i < 12; i++) { const t = (i - 5.5) * 0.145; a.add(0xd9dad6, new 
     place((name || (beach ? 'beach_house' : 'campus_shed')).toLowerCase().replace(/ /g, '_'), x, z, ...wide, h + 0.6, a, 40, { ry: r, soft: true, tint: wall, name: beach ? '12th Street Beach House' : name === 'Burmham Harbor Master Office' ? 'Burnham Harbor Master' : name });
   }
 
-  whole?.build(scene);
   const trodden = trod.build(scene, world);
   if (world) world.museumCampus = { trees, trodden, docks: J.docks.length };
 }

@@ -6,7 +6,6 @@
 //
 // Everything that stands goes down: a building (place), a thing that tips over (prop), or small and trodden flat (Trodden).
 import * as THREE from 'three';
-import { OneMesh } from './oneMesh.js';
 import { mats as parkMats, Trodden, slab, hash } from './grantPark.js';
 import { Paint, quads, gable, stone, makers } from './museumCampus.js';
 
@@ -212,7 +211,7 @@ function bridge(t0, t1, cx, cz, lite) {
 /** c: chicago.js's own helpers and what it is building; J the survey. */
 export function buildArtInstitute(c) {
   const { K, scene, world, J, M, lite, winter, ring, glb, addBatch, polygonGeom, ribbon, decal, pointInPoly, makeParkTree, TREE } = c;
-  const P = parkMats(), G = J.ground, Y = 0.045, trod = new Trodden(), one = lite ? new OneMesh(stone()) : null, { place, prop, proto } = makers(c, one), AIC = 'Art Institute of Chicago'; stone();
+  const P = parkMats(), G = J.ground, Y = 0.045, trod = new Trodden(), { place, prop, proto } = makers(c, c.whole), AIC = 'Art Institute of Chicago'; stone();
   const HEDGE = lite ? P.leafA : P.hedge;
   const flat = (list, y, mat, uv = 1) => { for (const p of list) addBatch(polygonGeom(p[0], y, uv, p.slice(1)), mat); };
   const span = (r) => { const x = r.map((p) => p[0]), z = r.map((p) => p[1]); return [Math.min(...x), Math.min(...z), Math.max(...x), Math.max(...z)]; };
@@ -318,7 +317,6 @@ export function buildArtInstitute(c) {
     }
     thing(f, -43.9, -62.0, -Math.PI / 2);
   }
-  one?.build(scene);
   const trodden = trod.build(scene, world);
   if (world) world.artInstitute = { trees, trodden };
 }

@@ -90,6 +90,8 @@ export function buildHarbor(H, ctx) {
   while (spots.length > cap) spots.splice(Math.floor(rnd() * spots.length), 1);
   if (H.burnham) { const n = spots.length; slips(H.burnham, 0.3); while (spots.length > n + capB) spots.splice(n + Math.floor(rnd() * (spots.length - n)), 1); } // (Burnham Harbor, by the Museum Campus)
 
+  for (const [x, z, ry, kind] of ctx.club || []) if (!lite || kind === 'sail') spots.push({ x, z, ry, kind, slip: true }); // (the Columbia Yacht Club's dock)
+
   K.onTemplatesReady((sc, get) => {
     // kinds: parts + how far the keel sits below the lake surface (y 0.2)
     const kinds = {}, sinkOf = {};

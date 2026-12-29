@@ -2056,6 +2056,7 @@ function _startFall(world, b) {
     color: _tintOf(b) != null ? new THREE.Color(_tintOf(b)) : _boxDebrisTint || b.body.material.color, tint: _tintOf(b), fest: false,
     rng: _rnd, lean: rand(0.14, 0.3) * (_rnd() < 0.85 ? 1 : -0.5), twist: rand(-0.16, 0.16),
     flat: THREE.MathUtils.clamp(3.2 / b.h, 0.03, 0.16) };
+  if (real) real.matrixAutoUpdate = true; // (a level may have frozen what never moves: it moves now, or it is razed and stands there whole)
   // In bands, if it is in view as its own meshes and the budget allows two or more
   const near = slots.filter((s) => !s.im.userData.lodFar);
   const shown = !squash && near.length && near.length <= 8 && near.every((s) => s.im.visible !== false && s.im.parent);

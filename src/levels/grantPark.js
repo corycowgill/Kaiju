@@ -371,7 +371,7 @@ export function buildGrantPark(c) {
   }
   // The trees, each on its own spot. (A phone draws one in seven, a computer below HIGH one in two; bare ones, all twigs, cost several times a tree in leaf: fewer.)
   let trees = 0;
-  const most = winter ? (lite ? 420 : high ? 700 : 600) : lite ? 700 : high ? 5200 : 2500, share = Math.min(1, most / J.trees.length);
+  const most = winter ? (lite ? 420 : high ? (c.ring ? 620 : 700) : 600) : lite ? 700 : high ? (c.ring ? 4500 : 5200) : 2500, share = Math.min(1, most / J.trees.length);
   for (const [x, z] of J.trees) {
     if (x > -32.2 && x < -29 && z < -108 && z > -135) continue; // (under the Nichols Bridgeway: artInstitute.js)
     if ((share < 1 && hash(x * 1.7, z * 2.3) > share) || !clear.tree(x, z)) continue;
