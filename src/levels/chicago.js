@@ -41,6 +41,7 @@ const MILL_URL = './assets/levels/chicago_millennium.json';
 const GRANT_URL = './assets/levels/chicago_grantpark.json';
 const CAMPUS_URL = './assets/levels/chicago_museumcampus.json';
 const AIC_URL = './assets/levels/chicago_artinstitute.json';
+const STATUES_URL = './assets/levels/chicago_statues.json';
 const CAMPUS_OWN = new Set(['field_museum', 'shedd_aquarium', 'adler_planetarium']); // (museumCampus.js builds them)
 const SIGNALS_URL = './assets/levels/chicago_signals.json';
 // (landmarks grantPark.js makes itself)
@@ -95,6 +96,10 @@ export async function loadChicagoLayout() {
     const tr = await fetch(SIGNALS_URL, { cache: 'no-cache' });
     if (tr.ok) _layout.signals = (await tr.json()).signals;
   } catch (e) { /* no traffic lights */ }
+  try {
+    const st = await fetch(STATUES_URL, { cache: 'no-cache' });
+    if (st.ok) _layout.statues = await st.json();
+  } catch (e) { /* bare pedestals */ }
   // Kaijupalooza! in Grant Park (see festEnabled for the default)
   _layout.fest = await loadFest();
   return _layout;
@@ -2680,7 +2685,7 @@ export function buildChicago(scene, world, opts, K) {
   if (REAL && L.campus) buildMuseumCampus({ ...parkCtx, J: L.campus });
   if (REAL && L.aic) buildArtInstitute({ ...parkCtx, J: L.aic });
   if (REAL) buildYachtClub(parkCtx);
-  if (REAL && GP) { buildParkLandmarks(parkCtx); buildMetraLine(parkCtx, carNet); }
+  if (REAL && GP) { buildParkLandmarks({ ...parkCtx, statues: L.statues }); buildMetraLine(parkCtx, carNet); }
   parkCtx.whole?.build(scene);
 
   const bodiesIM = K.buildGlobalBodies(scene, buildings);

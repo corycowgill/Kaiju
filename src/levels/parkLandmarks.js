@@ -206,24 +206,36 @@ function harborLock(c, place) {
 }
 
 // ---------------------------------------------------------------- the park's monuments
+/** One of the statues (assets/levels/chicago_statues.json, tools/build_chicago_statues.py), 1 high, its foot at the origin, facing +z. */
+function statue(o) {
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(o.p, (v) => v / 1000), 3)); g.setIndex(o.i); g.computeVertexNormals();
+  return g;
+}
 /** The Rosenberg Fountain: a little round temple of granite, six Doric columns round a basin, a stepped dome for Hebe to stand on. */
-function rosenberg(lite) {
+function rosenberg(lite, S) {
   const a = new Paint(), n = lite ? 12 : 20; a.cyl(CONC, 1.1, 1.14, 0.08, n, 0, 0, 0); a.cyl(GRANITE, 0.52, 0.56, 0.42, n, 0, 0.08, 0); a.cyl(PALE, 0.56, 0.54, 0.05, n, 0, 0.5, 0);
   for (let i = 0; i < 6; i++) { const t = (i + 0.5) / 6 * 6.2832, x = Math.sin(t) * 0.42, z = Math.cos(t) * 0.42; a.cyl(GRANITE, 0.068, 0.085, 0.82, lite ? 6 : 10, x, 0.55, z); a.cyl(PALE, 0.1, 0.075, 0.06, lite ? 6 : 10, x, 1.36, z); }
   a.cyl(PALE, 0.22, 0.08, 0.13, 12, 0, 0.72, 0); a.cyl(WATER, 0.19, 0.19, 0.02, 12, 0, 0.84, 0); a.cyl(GRANITE, 0.05, 0.1, 0.2, 8, 0, 0.55, 0);
   a.cyl(GRANITE, 0.55, 0.55, 0.2, n, 0, 1.42, 0); if (!lite) for (let i = 0; i < 18; i++) { const t = i / 18 * 6.2832; a.box(PALE, 0.07, 0.13, 0.03, Math.sin(t) * 0.55, 1.46, Math.cos(t) * 0.55, t); }
   a.cyl(PALE, 0.66, 0.6, 0.07, n, 0, 1.62, 0); [[0.6, 0.55], [0.5, 0.44], [0.38, 0.32], [0.26, 0.22]].forEach(([b, t], i) => a.cyl(GRANITE, t, b, 0.085, n, 0, 1.69 + i * 0.08, 0));
   a.cyl(VERD, 0.13, 0.17, 0.06, 10, 0, 2.02, 0);
+  if (S) a.add(VERD, statue(S.hebe), 0, 2.03, 0, -Math.PI / 2, 0, 0, 0.67); // (3.35 m of her, looking out over Michigan Avenue)
   return a;
 }
 /** The Theodore Thomas memorial, facing +z: three broad steps, the figure's pedestal, the long granite screen behind it, urns. */
-function musicTerrace(lite, winter) {
+function musicTerrace(lite, winter, S) {
   const a = new Paint(), C = 0xb6b2a8, D = 0x8f8b82;
   for (let i = 0; i < 3; i++) a.box(i % 2 ? C : 0xc2beb4, 6.2 - i * 0.44, 0.07, 3.8 - i * 0.44, 0, i * 0.07, 0); a.box(0xc6c1b5, 4.9, 0.02, 2.5, 0, 0.21, 0);
   a.box(C, 4.0, 0.78, 0.2, 0, 0.21, -1.15); a.box(D, 4.12, 0.07, 0.28, 0, 0.99, -1.15); a.box(D, 4.1, 0.1, 0.26, 0, 0.21, -1.15); for (const s of [-1, 1]) a.add(C, new THREE.BoxGeometry(1.0, 0.8, 0.2), s * 2.35, 0.61, -0.86, -s * 0.62);
   if (!lite) for (let i = 0; i < 7; i++) a.box(D, 0.012, 0.76, 0.012, -1.7 + i * 0.57, 0.22, -1.045); a.box(D, 3.8, 0.14, 0.02, 0, 0.36, -0.94); a.box(D, 3.9, 0.09, 0.32, 0, 0.36, -0.94);
-  a.box(0x57524a, 0.78, 0.1, 0.78, 0, 0.23, 0.45); a.box(0x6a645a, 0.62, 0.66, 0.62, 0, 0.33, 0.45); a.box(0x57524a, 0.68, 0.05, 0.68, 0, 0.97, 0.45); a.add(0x4a4038, new THREE.SphereGeometry(0.27, lite ? 8 : 14, 5, 0, Math.PI * 2, 0, Math.PI / 2), 0, 1.02, 0.45, 0, 0, 0, 1, 0.8, 1);
+  a.box(0x57524a, 0.78, 0.1, 0.78, 0, 0.23, 0.45); a.box(0x6a645a, 0.62, 0.66, 0.62, 0, 0.33, 0.45); a.box(0x57524a, 0.68, 0.05, 0.68, 0, 0.97, 0.45); if (S) a.add(0x5e5145, statue(S.spirit), 0, 1.01, 0.45, 0, 0, 0, 0.98); else a.add(0x4a4038, new THREE.SphereGeometry(0.27, lite ? 8 : 14, 5, 0, Math.PI * 2, 0, Math.PI / 2), 0, 1.02, 0.45, 0, 0, 0, 1, 0.8, 1);
   for (const s of [-1, 1]) { a.cyl(PALE, 0.11, 0.17, 0.12, 8, s * 1.75, 0.23, 0.75); a.cyl(PALE, 0.27, 0.13, 0.26, 10, s * 1.75, 0.35, 0.75); a.cyl(PALE, 0.3, 0.3, 0.04, 10, s * 1.75, 0.61, 0.75); if (!winter) for (let i = 0; i < 6; i++) a.ball(i % 3 ? 0xd9c84a : 0x5c8a3a, 0.1, s * 1.75 + Math.cos(i * 1.05) * 0.15, 0.68, 0.75 + Math.sin(i * 1.05) * 0.15, 1, 0.7, 1, 5); }
+  return a;
+}
+/** Sir Georg Solti, by Elisabeth Frink: the bronze head on its granite block, looking toward +z. (A third over its size: it is a small thing.) */
+function solti(S) {
+  const a = new Paint(); a.box(CONC, 0.62, 0.05, 0.62); a.box(GRANITE, 0.3, 0.3, 0.3, 0, 0.05, 0); a.box(SHADE, 0.34, 0.03, 0.34, 0, 0.35, 0);
+  a.add(0x5f7a72, statue(S.solti), 0, 0.375, 0, 0, 0, 0, 0.26);
   return a;
 }
 /** The 8th Street Fountain, red granite: a wide pool, a balustered drum in it, a tall bowl over all. */
@@ -257,15 +269,16 @@ function metroEntrance(lite) {
 
 /** Builds it all. c: what chicago.js hands buildGrantPark; c.whole: the phones' one mesh. */
 export function buildParkLandmarks(c) {
-  const { lite, winter, ring, clear } = c, plain = lite || !!ring, few = lite && !!ring; stone();
+  const { lite, winter, ring, clear } = c, plain = lite || !!ring, few = lite && !!ring, S = c.statues; stone();
   const { place } = makers(c, c.whole);
   place('cultural_center', -70.25, -174.25, 9.4, 22.2, 6.4, library(plain), 260, { name: 'Chicago Cultural Center', tint: LIME });
   yachtClub(place, plain, winter);
   harborLock(c, place);
   if (few) return; // (a title match on a phone: half a mile off)
   const free = (x, z, r = 1) => [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]].every(([u, v]) => !clear.fest(x + u, z + v));
-  if (free(-50.6, 161.8)) place('rosenberg_fountain', -50.6, 161.8, 1.3, 1.3, 2.1, rosenberg(plain), 24, { name: 'Rosenberg Fountain', soft: true, tint: GRANITE });
-  if (free(-46, 57, 2)) place('spirit_of_music', -46, 57, 3.8, 6.2, 1.4, musicTerrace(plain, winter), 34, { name: 'Theodore Thomas Memorial', ry: -Math.PI / 2, soft: true, tint: 0xb6b2a8 });
+  if (free(-50.6, 161.8)) place('rosenberg_fountain', -50.6, 161.8, 1.3, 1.3, S ? 2.7 : 2.1, rosenberg(plain, S), 24, { name: 'Rosenberg Fountain', soft: true, tint: GRANITE });
+  if (free(-46, 57, 2)) place('spirit_of_music', -46, 57, 3.8, 6.2, S ? 2 : 1.4, musicTerrace(plain, winter, S), 34, { name: 'Theodore Thomas Memorial', ry: -Math.PI / 2, soft: true, tint: 0xb6b2a8 });
+  if (S && free(-47.8, -41.5, 0.4)) place('solti_bust', -47.8, -41.5, 0.6, 0.6, 0.65, solti(S), 8, { name: 'Sir Georg Solti Bust', ry: -Math.PI / 2, soft: true, tint: GRANITE });
   if (free(-43.2, 91, 0.5)) place('eighth_street_fountain', -43.2, 91, 3.8, 3.8, 1.4, eighthStreet(plain, winter), 40, { name: '8th Street Fountain', soft: true, tint: RED });
   if (free(-48.7, -20.9)) place('van_buren_metro_entrance', -48.7, -20.9, 3.2, 1.7, 1.8, metroEntrance(plain), 14, { name: 'Van Buren Street Station', ry: -Math.PI / 2, soft: true, tint: 0x4c7a5c });
 }
