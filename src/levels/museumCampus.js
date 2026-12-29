@@ -29,6 +29,50 @@ function cell(color) {
   return [(i % CELLS + 0.5) / CELLS, (Math.floor(i / CELLS) + 0.5) / CELLS];
 }
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3();
+/** Of a list of parts, what of their boxes' sides is buried in another box is cut out: nobody sees it from the street, and with a wall torn
+ *  open a plinth's top lay over the museum's floors like a sheet. */
+export function unbury(list) {
+  const all = [];
+  for (const g of list) {
+    if (g.type !== 'BoxGeometry') continue;
+    g.computeBoundingBox(); const { min, max } = g.boundingBox, P = g.attributes.position, lo = min.toArray(), hi = max.toArray();
+    let square = true;
+    for (let i = 0; i < P.count && square; i++) for (let k = 0; k < 3; k++) { const v = P.getComponent(i, k); if (Math.abs(v - lo[k]) > 1e-4 && Math.abs(v - hi[k]) > 1e-4) square = false; }
+    if (square) all.push({ g, lo, hi });
+  }
+  const E = 0.004, IN = 0.008, wide = all.filter((o) => (o.hi[0] - o.lo[0]) * (o.hi[2] - o.lo[2]) > 0.3 || o.hi[1] - o.lo[1] > 0.5);
+  for (const o of all) {
+    const pos = [], nor = [], idx = [];
+    let cut = false;
+    for (let k = 0; k < 3; k++) for (const s of [-1, 1]) {
+      const u = (k + 1) % 3, v = (k + 2) % 3, at = s > 0 ? o.hi[k] : o.lo[k], out = at + s * E;
+      let left = [[o.lo[u], o.hi[u], o.lo[v], o.hi[v]]];
+      for (const q of wide) {
+        if (q === o || !left.length || q.lo[k] > out || q.hi[k] < out) continue;
+        const a0 = q.lo[u] + IN, a1 = q.hi[u] - IN, b0 = q.lo[v] + IN, b1 = q.hi[v] - IN, next = [];
+        for (const r of left) {
+          const c0 = Math.max(a0, r[0]), c1 = Math.min(a1, r[1]), d0 = Math.max(b0, r[2]), d1 = Math.min(b1, r[3]);
+          // (a piece worth it: not a nick out of a wall for every pier on it)
+          if (c1 <= c0 || d1 <= d0 || ((c1 - c0) * (d1 - d0) < 0.6 && (c0 > r[0] || c1 < r[1] || d0 > r[2] || d1 < r[3]))) { next.push(r); continue; }
+          cut = true;
+          if (c0 > r[0]) next.push([r[0], c0, r[2], r[3]]); if (c1 < r[1]) next.push([c1, r[1], r[2], r[3]]);
+          if (d0 > r[2]) next.push([c0, c1, r[2], d0]); if (d1 < r[3]) next.push([c0, c1, d1, r[3]]);
+        }
+        left = next;
+      }
+      for (const [a, b, c, d] of left) {
+        const n = pos.length / 3;
+        for (const [x, y] of s > 0 ? [[a, c], [b, c], [b, d], [a, d]] : [[a, c], [a, d], [b, d], [b, c]]) { const p = [0, 0, 0], m = [0, 0, 0]; p[k] = at; p[u] = x; p[v] = y; m[k] = s; pos.push(...p); nor.push(...m); }
+        idx.push(n, n + 1, n + 2, n, n + 2, n + 3);
+      }
+    }
+    if (!cut) continue;
+    const U = o.g.attributes.uv, uv = new Float32Array(pos.length / 3 * 2);
+    for (let i = 0; i < uv.length; i += 2) { uv[i] = U.getX(0); uv[i + 1] = U.getY(0); }
+    o.g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); o.g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); o.g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); o.g.setIndex(idx);
+  }
+  return list.filter((g) => g.index === null || g.index.count > 0);
+}
 export class Paint {
   constructor() { this.list = []; }
   add(color, g, x = 0, y = 0, z = 0, ry = 0, rx = 0, rz = 0, sx = 1, sy = sx, sz = sx) {
@@ -52,7 +96,7 @@ export class Paint {
   build() {
     const g = new THREE.Group();
     if (!this.list.length) return g;
-    const q = new THREE.Mesh(mergeGeometries(this.list, false), stone()); q.castShadow = q.receiveShadow = true; g.add(q);
+    const q = new THREE.Mesh(mergeGeometries(unbury(this.list), false), stone()); q.castShadow = q.receiveShadow = true; g.add(q);
     for (const o of this.list) o.dispose();
     return g;
   }
@@ -163,8 +207,8 @@ function shedd() {
     for (const s of [-1, 1]) windows(a, 3, 0.6, 2.7, s > 0 ? 4.02 : -5.22, f * 7.2, s * Math.PI / 2, 2, [[0.2, 0.5]], W);
   }
   for (const y of [1.2, 1.9, 2.6]) a.box(SHADE, 9.24, 0.025, 17.84, -0.6, y);
-  const oct = (c, r0, r1, y, h) => a.add(c, new THREE.CylinderGeometry(r1, r0, h, 8), 0.4, y + h / 2, 0, Math.PI / 8);
-  oct(W, 5.1, 5.1, 3.6, 1.5); oct(W, 5.4, 5.4, 5.0, 0.18);
+  const oct = (c, r0, r1, y, h, open = false) => a.add(c, new THREE.CylinderGeometry(r1, r0, h, 8, 1, open), 0.4, y + h / 2, 0, Math.PI / 8);
+  oct(W, 5.1, 5.1, 3.6, 1.5, true); oct(W, 5.4, 5.4, 5.0, 0.18);
   for (let i = 0; i < 8; i++) { const t = i * Math.PI / 4, k = Math.cos(Math.PI / 8) * 5.1 + 0.02; for (const u of [-1.1, 0, 1.1]) a.add(DARK, new THREE.PlaneGeometry(0.6, 0.75), 0.4 + Math.sin(t) * k + Math.cos(t) * u, 4.35, Math.cos(t) * k - Math.sin(t) * u, t); }
   oct(0x6f8f83, 5.2, 0.7, 5.18, 1.7); oct(W, 0.7, 0.62, 6.8, 0.5); oct(0x6f8f83, 0.75, 0.05, 7.3, 0.55); a.cyl(BRONZE, 0.02, 0.03, 0.7, 5, 0.4, 7.8, 0);
   const q = new Paint();
@@ -184,8 +228,13 @@ function oceanarium() {
 }
 /** The Adler of 1930: three twelve-sided drums of rainbow granite and the dome. Its door and steps to the west (-x). */
 function adler() {
-  const a = new Paint(), G2 = 0x9c8877, dodeca = (c, r, y, h) => a.add(c, new THREE.CylinderGeometry(r, r, h, 12), 0, y + h / 2, 0, Math.PI / 12);
-  dodeca(0x6e6157, 5.1, 0, 0.35); dodeca(GRANITE, 4.6, 0.35, 1.45); dodeca(G2, 4.75, 1.8, 0.14); dodeca(GRANITE, 4.0, 1.94, 0.75); dodeca(G2, 4.1, 2.69, 0.1); dodeca(GRANITE, 3.45, 2.79, 0.55); dodeca(0x6b6d68, 3.3, 3.34, 0.12);
+  const a = new Paint(), G2 = 0x9c8877, // (each open where the next stands on it, over, and where it stands on another, under: nothing lies across its rooms)
+    dodeca = (c, r, y, h, over = 0, under = 0) => {
+      a.add(c, new THREE.CylinderGeometry(r, r, h, 12, 1, true), 0, y + h / 2, 0, Math.PI / 12);
+      const cap = (inner, up) => { const l = []; for (let i = 0; i < 12; i++) { const p = (k, q) => { const t = (i + k) * Math.PI / 6 + Math.PI / 12; return [Math.sin(t) * q, y + up * h, Math.cos(t) * q]; }; l.push(up ? [p(0, inner), p(0, r), p(1, r), p(1, inner)] : [p(0, inner), p(1, inner), p(1, r), p(0, r)]); } a.add(c, quads(l)); };
+      cap(Math.max(0.001, over - 0.02), 1); if (under && under < r) cap(under - 0.02, 0);
+    };
+  dodeca(0x6e6157, 5.1, 0, 0.35, 4.6); dodeca(GRANITE, 4.6, 0.35, 1.45, 4.6); dodeca(G2, 4.75, 1.8, 0.14, 4.0, 4.6); dodeca(GRANITE, 4.0, 1.94, 0.75, 4.0); dodeca(G2, 4.1, 2.69, 0.1, 3.45, 4.0); dodeca(GRANITE, 3.45, 2.79, 0.55, 3.3); dodeca(0x6b6d68, 3.3, 3.34, 0.12, 3.08);
   for (let i = 0; i < 12; i++) {
     const t = i * Math.PI / 6 + Math.PI / 12; // a pier at each corner, a bronze sign of the zodiac on it
     a.box(G2, 0.5, 1.6, 0.5, Math.sin(t) * 4.52, 0.35, Math.cos(t) * 4.52, t); a.box(BRONZE, 0.28, 0.4, 0.04, Math.sin(t) * 4.79, 1.2, Math.cos(t) * 4.79, t);
@@ -296,6 +345,8 @@ export function buildMuseumCampus(c) {
     || (x > 119 && Math.hypot(x - 119.9, z - 186) < 13.9) || Math.hypot(x - 231.2, z - 213.15) < (x > 231 ? 10.8 : 5.4) || (x > 223.6 && x < 231 && Math.abs(z - 213.15) < 2);
   flat(J.park, 0.031, M.grass); flat(G.path, Y, P.path); flat(G.plaza, Y, P.plaza); flat(G.bed, Y, P.bed); flat(G.meadow, Y, P.meadow);
   flat(G.pond, Y + 0.01, winter ? M.path : P.pool);
+  // (what each stands on, seen once a wall is down: no lawn under a museum)
+  for (const R of [[[40.5, 207], [40.5, 226], [82.3, 226], [82.3, 207]], [[106, 176.6], [106, 194.8], [118.2, 194.8], [118.2, 176.6]], Array.from({ length: 24 }, (_, i) => [231.2 + Math.cos(i * 0.2618) * 4.6, 213.15 + Math.sin(i * 0.2618) * 4.6]), [[119.9, 186], ...Array.from({ length: 20 }, (_, i) => { const t = -1.5 + 2.74 * i / 19; return [119.9 + Math.cos(t) * 12.7, 186 + Math.sin(t) * 12.7]; })]]) addBatch(polygonGeom(R, Y + 0.003), M.concrete);
   // Beds: a small one is a clipped hedge, a large one flowers and shrubs; the prairie stands in tufts
   const flowers = winter ? [P.straw, P.leafA] : [P.leafA, P.leafB, P.leafA, P.rose, P.salvia, P.white, P.blush], big = [];
   for (const p of G.bed) {

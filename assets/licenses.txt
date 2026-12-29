@@ -60,6 +60,9 @@ Announcers' voices: synthetic, generated with Qwen3-TTS. No real person's voice 
 Trailer and battle footage: shots AI-generated with MiniMax H3 from stills made with FLUX.2, and shots rendered in
 Blender over the game's own cities.
 Reference pictures and some textures: AI-generated with OpenAI's image models.
+Pictures in the museums' rooms: paintings from the Art Institute of Chicago's open access collection (CC0); space pictures
+from NASA; animals from the US National Park Service, the US Fish and Wildlife Service, NOAA and photographers who gave
+theirs to the public domain or under CC0. Each is listed in tools/data/museums/SOURCES.md. None of them endorses this game.
 "Jingle Bells" by James Pierpont, 1857: public domain.
 
 

@@ -7,7 +7,7 @@
 // Everything that stands goes down: a building (place), a thing that tips over (prop), or small and trodden flat (Trodden).
 import * as THREE from 'three';
 import { mats as parkMats, Trodden, slab, hash } from './grantPark.js';
-import { Paint, quads, gable, stone, makers } from './museumCampus.js';
+import { Paint, quads, gable, stone, makers, unbury } from './museumCampus.js';
 
 const LIME = 0xcfc3a6, PALE = 0xddd3ba, SHADE = 0xaa9e84, JOINT = 0xb9ad91, BLIND = 0xbcb092, DARK = 0x1f2427, ROOF = 0x77806f;
 const GREY = 0xb4b1a8, WHITE = 0xe9eae6, STEEL = 0xc3c8ca, IRON = 0x2c2f31, SKY = 0x9fadae, TAN = 0xd3c7af;
@@ -128,7 +128,9 @@ function range(rings, h, o, polygonGeom) {
     const s = turnOf(R) * (q ? -1 : 1) * k * 0.7, unit = (p, r) => { const l = Math.hypot(r[0] - p[0], r[1] - p[1]) || 1; return [(r[0] - p[0]) / l, (r[1] - p[1]) / l]; };
     return R.map((p, i) => { const e = unit(R[(i + R.length - 1) % R.length], p), f = unit(p, R[(i + 1) % R.length]); return [p[0] + s * (e[1] + f[1]), p[1] - s * (e[0] + f[0])]; });
   });
-  a.add(c, slab(rings, 0, h, polygonGeom)); a.add(trim, slab(grow(0.05), 0, 0.3, polygonGeom)); a.add(trim, slab(grow(0.12), h - 0.18, 0.14, polygonGeom)); a.add(ROOF, slab(grow(-0.25), h - 0.05, 0.1, polygonGeom));
+  // (a band goes round the wall and not across the rooms within)
+  const within = grow(-0.02), band = (k, y, t) => grow(k).forEach((R, q) => a.add(trim, slab(q ? [within[q], R] : [R, within[q]], y, t, polygonGeom)));
+  a.add(c, slab(rings, 0, h, polygonGeom)); band(0.05, 0, 0.3); band(0.12, h - 0.18, 0.14); a.add(ROOF, slab(grow(-0.25), h - 0.05, 0.1, polygonGeom));
   rings.forEach((R, k) => {
     const s = turnOf(R) * (k ? -1 : 1);
     R.forEach((p, i) => {
@@ -211,7 +213,7 @@ function bridge(t0, t1, cx, cz, lite) {
 /** The front, cut upright at x = -cut and cut into its south wing, its middle and its north wing: each breaks by itself. */
 function sections(a, cut) {
   const D = 13.4, out = [-1, 0, 1].map(() => new Paint()), at = ['position', 'normal', 'uv'];
-  for (const g of a.list) {
+  for (const g of unbury(a.list)) {
     if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox, whole = b.max.x <= -cut ? 0 : b.min.x >= cut ? 2 : b.min.x >= -cut && b.max.x <= cut ? 1 : -1;
     if (whole >= 0) { out[whole].list.push(g); continue; }
     const n = g.index ? g.toNonIndexed() : g, N = n.attributes.position.count, size = [3, 3, 2], get = (i) => at.flatMap((k, j) => Array.from({ length: size[j] }, (_, q) => n.attributes[k].getComponent(i, q)));
@@ -252,6 +254,9 @@ export function buildArtInstitute(c) {
   }
   for (const [x, z0, z1] of [[-32.6, -103, -81.2], [-32.6, -77.2, -63]]) for (let z = z0; z < z1; z += 1.4) { const l = Math.min(1.4, z1 - z); trod.add(M.concrete, new THREE.BoxGeometry(0.1, 0.24, l).translate(x, 0.15, z + l / 2), x, z + l / 2, 0.6); }
 
+  // (what each stands on, seen once a wall is down: no lawn under a museum)
+  const base = (R) => addBatch(polygonGeom(R, Y + 0.003), M.concrete);
+  base([[-53.7, -88.5], [-53.7, -69.2], [-40.6, -69.2], [-40.6, -88.5]]); for (const [x0, z0, x1, z1] of [[-29.1, -102.4, -9.6, -97.2], [-28, -97.2, -20.5, -87.4], [-20.5, -97.2, -9.6, -95.5]]) base([[x0, z0], [x0, z1], [x1, z1], [x1, z0]]);
   // ---- Michigan Avenue: the front, and the lions either side of its steps, looking west ----
   for (const [i, a] of sections(front(plain, winter), 3.6).entries()) { const mid = i === 1; place('art_institute', mid ? -47.2 : -46.8, -78.85 + (i - 1) * 6.675, mid ? 14.6 : 13.6, mid ? 7.2 : 6.15, mid ? 4.6 : 3.4, a, mid ? 170 : 130, { landmark: 'art_institute', ry: -Math.PI / 2, tint: LIME, at: [-47.2, -78.85] }); }
   if (glb) for (const [which, z, name] of [['south', -74.75, 'South Lion'], ['north', -82.95, 'North Lion']]) {
@@ -263,6 +268,7 @@ export function buildArtInstitute(c) {
 
   // ---- the ranges behind, each on its surveyed plan ----
   const lay = (id, ring0, h, hp, name, o, holes = []) => {
+    addBatch(polygonGeom(ring0, Y + 0.003, 1, holes), M.concrete);
     const [x0, z0, x1, z1] = span(ring0), cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, rel = (r) => r.map(([u, v]) => [u - cx, v - cz]);
     place(id, cx, cz, x1 - x0, z1 - z0, h + 0.3, range([ring0, ...holes].map(rel), h, { ...o, sky: o.sky.map(([u, v, ...r]) => [u - cx, v - cz, ...r]) }, polygonGeom), hp, { name, tint: o.wall || LIME });
   };

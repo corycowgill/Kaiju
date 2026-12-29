@@ -1,5 +1,6 @@
 // What tools/build_interiors.py needs to know of src/buildingInteriors.js: where everything is on the picture, the
 // plans, and the boxes each piece of furniture throws its shadow as. Prints JSON.
+import { PAINTINGS } from '../src/museumRooms.js';
 import { SPRITES, LAYOUTS, ATLAS_W, ATLAS_H } from '../src/buildingInteriors.js';
 // [x0, z0, x1, z1, from, to] in metres
 const chairs = (n, z) => Array.from({ length: n }, (_, i) => [-0.8 * (n - 1) + i * 1.6 - 0.26, z - 0.26, -0.8 * (n - 1) + i * 1.6 + 0.26, z + 0.26, 0.4, 1]);
@@ -15,4 +16,4 @@ const shadow = {
   desk: [[-0.95, -0.45, 0.95, 0.45, 0.7, 0.75], [-0.95, 0.38, 0.95, 0.44, 0, 0.7], [-0.26, -1.2, 0.26, -0.7, 0.4, 1]],
   boxes: b(1.3, 1, 1.25), tv: b(1.8, 0.42, 0.42), gate: [-1.5, -0.5, 0.5, 1.5].map((x) => [x - 0.08, -0.6, x + 0.08, 0.6, 0, 1]),
 };
-console.log(JSON.stringify({ w: ATLAS_W, h: ATLAS_H, sprites: SPRITES, shadow, layouts: LAYOUTS.map((l) => ({ walls: l.walls, shadows: l.items.map(([n, x, z, r = 0]) => [n, x, z, r]) })) }));
+console.log(JSON.stringify({ w: ATLAS_W, h: ATLAS_H, sprites: SPRITES, shadow, paintings: PAINTINGS, layouts: LAYOUTS.filter((l) => !l.museum).map((l) => ({ walls: l.walls, shadows: l.items.map(([n, x, z, r = 0]) => [n, x, z, r]) })) }));
