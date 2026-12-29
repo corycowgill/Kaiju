@@ -72,7 +72,7 @@ export function createFirstStreet(g) {
   // ---- the line on the screen
   const chip = (s) => `<kbd>${String(s).replace(/[<&]/g, '')}</kbd>`;
   function keys(s) {
-    if (g.touchUI) return `<em>${t(s.label)}</em>`;
+    if (g.touchUI) return `<em>${(s.act && document.querySelector(`.power-wrap.${s.act} .lbl`)?.textContent || t(s.label)).replace(/[<&]/g, '')}</em>`; // (a power is called what its button says)
     if (!s.act) return pad ? chip('L') : ['fwd', 'left', 'back', 'right'].map((a) => chip(g.key(a))).join('');
     return chip(pad ? g.padName(g.pad(s.act)) : g.key(s.act));
   }
