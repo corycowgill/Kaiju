@@ -205,6 +205,9 @@ for f in load('sf_shops.json')['features']:
 
 # (what is written over Chinatown's doors, sfFronts.js)
 WORDS = {'wine': '酒家', 'dimsum': '點心', 'roast': '燒臘', 'noodle': '麵家', 'greens': '菜市', 'grocer': '雜貨', 'sea': '海鮮', 'cakes': '餅家', 'tea': '茶莊', 'jewels': '珠寶', 'gifts': '禮品', 'curios': '古玩', 'silk': '絲綢', 'herbs': '藥材', 'bank': '銀行', 'books': '書局', 'flowers': '花店', 'barber': '理髮'}
+# the parklets: decks with tables in the parking lane
+_g = json.load(open(os.path.join(sys.argv[1], 'sf_grounds.json'), encoding='utf8')); _g = _g['features'] if isinstance(_g, dict) else _g
+fur['parklet'] = [[round(sum(p[i] for p in f['poly']) / len(f['poly']), 1) for i in (0, 1)] for f in _g if f.get('leisure') == 'parklet' and 'poly' in f]
 # the ground inside the blocks that the map leaves bare: boxes [x0, z0, x1, z1] (the survey's list: sfQuarters.js yards)
 YARD = [e['box'] for e in json.load(open(os.path.join(sys.argv[1], 'empty_ground.json'), encoding='utf8'))]
 out = {'source': 'OpenStreetMap contributors, ODbL 1.0', 'ways': WAYS, 'route': ROUTE, 'track': TRACK, 'fstop': FSTOP, 'cstop': CSTOP, 'reserve': RESERVE, 'metro': [[R2(p) for p in simple(l, 0.05)] for l in (LRT_A, LRT_B)], 'mstop': MSTOP, 'wires': wires, 'fur': dict(fur), 'shops': dict(sorted(shops.items())), 'words': WORDS, 'yard': YARD}

@@ -1610,7 +1610,7 @@ export function buildSf(scene, world, opts, K) {
     cityLights({ K, scene, world, animators, buildings, lite, roads, points: L.signals, traffic: net, prop: 'sf_traffic_signal', height: propH('sf_traffic_signal', 1.6), tile: lite ? Infinity : 480,
       post: { c: { pole: [4, 0], base: [5, 0], head: [8, 0], red: [9, 0], amber: [10, 0], green: [11, 0] }, two: true }, paint: { '7,0': [8, 0] }, lit: true,
       arm: (w) => /^(van ness|the embarcadero|king st|3rd st|bryant st|harrison st|lombard st)/i.test(w.name),
-      on: (x, z, pad) => streets.on(x, z, pad), free: (x, z) => !isWater(x, z) && !inWater(x, z) && !onRing(x, z) && !inRingBox(x, z) });
+      on: (x, z, pad) => streets.on(x, z, pad), free: (x, z) => !isWater(x, z) && !inWater(x, z) && !onRing(x, z) && !inRingBox(x, z) && !(!lite && L.town?.decked?.(x, z)) });
     if (transit) stats.transit = runTransit({ K, world, J: L.town, lite, ...transit, net, animators }).trains;
     // Bus shelters on the avenues
     const art = net.edges.filter((e) => e.laneOff * 4 >= MAJOR_W && e.len > 15);
