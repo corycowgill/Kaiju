@@ -64,7 +64,9 @@ function supremeCourt(m) {
   });
   m.at(9.6, 0, E, () => { portico(m, { m: st, w: 6.4, d: 2.3, n: 8, y: 1, h: 2.7, r: 0.15, order: 'doric', ent, ped: 1.05, back: 1.4, roof: 'white', field: 'marble', side: 1, steps: { w: 5, run: 1.4, n: 8, cheek: 0.4 } }); });
   // the plaza: an ellipse of marble a step up, a bench and a basin at each end, two flagstaffs on their bronze feet
-  const s = m.far ? 16 : 40, el = (k) => Array.from({ length: s }, (_, i) => { const a = -i / s * 2 * PI; return [-16.1 + Math.cos(a) * 3.2 * k, -Math.sin(-a) * 7.6 * k]; }).reverse(), R = el(1).map((p) => p); m.walls(st, [R], 0, 0.12); m.cap(st, [R], 0.12);
+  const s = m.far ? 16 : 40, el = (k) => Array.from({ length: s }, (_, i) => { const a = -i / s * 2 * PI; return [-16.1 + Math.cos(a) * 3.2 * k, -Math.sin(-a) * 7.6 * k]; }).reverse(), R = el(1).map((p) => p); m.walls(st, [R], 0, 0.12); m.cap(0xb9b6ac, [R], 0.12);
+  // (its paving: squares and rounds of white marble in a field of grey, a border round it)
+  if (!m.far) { const C = 0xd9d6cc, D = 0x9c9a92, y = 0.122, g = el(0.93), G = el(0.88); m.cap(D, [g, [...G].reverse()], y); for (let i = -2; i <= 2; i++) for (let j = -6; j <= 6; j++) { const a = -16.1 + i * 1.12, b = j * 1.12; if (((a + 16.1) / 2.7) ** 2 + (b / 6.7) ** 2 > 0.8 || Math.hypot(a + 16.1, Math.abs(b) - 4.7) < 1.4) continue; if ((i + j) % 2) m.quad(C, [a - 0.4, y, b + 0.4], [a + 0.4, y, b + 0.4], [a + 0.4, y, b - 0.4], [a - 0.4, y, b - 0.4]); else { m.quad(D, [a - 0.46, y, b + 0.46], [a + 0.46, y, b + 0.46], [a + 0.46, y, b - 0.46], [a - 0.46, y, b - 0.46]); m.disc(C, 0.38, 14, a, y + 0.002, b); } } }
   for (const z of [-4.7, 4.7]) { m.lathe(st, [[0.95, 0.12], [0.95, 0.3], [0.8, 0.3], [0.8, 0.2]], m.far ? 8 : 20, -16.1, z); m.disc(0x5f97a0, 0.8, m.far ? 8 : 20, -16.1, 0.22, z); m.cyl(0x54482f, 0.32, 0.16, 0.34, 8, -14.4, 0.12, z * 0.72); m.flag(-14.4, 0.4, z * 0.72, 4.2); }
 }
 
@@ -85,7 +87,7 @@ function jeffersonLibrary(m, r) {
     m.band(st, [rect(-4.6, 0, 4.6, 2.2)], 4.65, 0.14, 0.12); m.skirt('slate', [rect(-4.5, 0.1, 4.5, 2.2).map(([x, z]) => [x, z])], 4.79, 0.7, 0.7, 0x6b6e70); flags(m, [[0, 1]], 5.4, 2.2);
     // the double stair, and the basin of Neptune under it (his court of bronze is not made here)
     for (const s of [-1, 1]) m.at(s * 1.9, 4.2, s * PI / 2, () => m.steps(st, 1.5, 1.05, 2.6, 10, 0, 0, 0.16)); m.box(st, 3.9, 1.05, 2.0, 0, 0, 3.4, 'n'); m.box(st, 9.6, 1.05, 1.3, 0, 0, 2.8, 'n'); m.rail(st, [-4.7, 3.42], [-1.95, 3.42], 1.05, 0.22, 0.9); m.rail(st, [1.95, 3.42], [4.7, 3.42], 1.05, 0.22, 0.9); m.rail(st, [-1.9, 4.4], [1.9, 4.4], 1.05, 0.22, 0.95);
-    for (const x of [-1.2, 0, 1.2]) m.arch(0x4a4740, 0.7, 0.85, x, 0.05, 4.42); m.lathe(st, [[2.5, 0], [2.5, 0.26], [2.36, 0.26], [2.36, 0.16]], m.far ? 8 : 20, 0, 4.42, { a0: PI, a1: 2 * PI }); m.disc(0x4c7f86, 2.36, m.far ? 8 : 20, 0, 0.18, 4.42);
+    for (const x of [-1.2, 0, 1.2]) { m.arch(0x2c2a25, 0.78, 0.92, x, 0.05, 4.42); if (!m.far) for (let k = 0; k < 7; k++) { const a = PI * k / 6; m.at(x + Math.cos(a) * 0.43, 4.42, 0, () => m.at(0, 0, 0, () => m.box(st, 0.13, 0.13, 0.1, 0, 0, 0.03, 'n'), 0.51 + Math.sin(a) * 0.43)); } } m.lathe(st, [[2.5, 0], [2.5, 0.26], [2.36, 0.26], [2.36, 0.16]], m.far ? 8 : 20, 0, 4.42, { a0: PI, a1: 2 * PI }); m.disc(0x4c7f86, 2.36, m.far ? 8 : 20, 0, 0.18, 4.42);
   });
   m.at(8.1, 0, E, () => { m.box(st, 9, 4.3, 2, 0, 0, 1, 'n'); m.box('white', 4.6, 3.6, 3.2, 0, 0, 3.4, 'n'); m.at(0, 5, 0, () => m.storey('white', -2.3, 2.3, 0, 3.6, [-1.4, 0, 1.4].map((x) => ({ x, w: 0.6, y: 0.4, t: 2.6, pic: 'tall', deep: 0.1 })))); });
   // the arms to the octagon, the octagon, its eight great half-round windows, the collar and the lantern with the torch
