@@ -19,9 +19,10 @@ import { TOWN } from './seattleTown.js';
 import { OLD } from './seattleStone.js';
 import { HIGH, HIGH_GROUND } from './seattleHigh.js';
 import { CENTER_ART, SCULPTURE_ART } from './seattleMonuments.js';
-import { WATERFRONT_WORKS, SCULPTURE_WORKS, FREIGHT } from './seattleParkWorks.js';
+import { WATERFRONT_WORKS, SCULPTURE_WORKS, FREIGHT, LAKE_WORKS } from './seattleParkWorks.js';
+import { SHIPS } from './seattleBoats.js';
 
-const AREAS = [[CENTER, CENTER_GROUND], [HALLS, HALLS_GROUND], [DOWNTOWN], [CORE], [SHORE, SHORE_GROUND], [SOUTH, SOUTH_GROUND], [NORTH, NORTH_GROUND], [TOWN], [OLD], [HIGH, HIGH_GROUND], [CENTER_ART], [WATERFRONT_WORKS], [SCULPTURE_WORKS], [SCULPTURE_ART], [FREIGHT]];
+const AREAS = [[CENTER, CENTER_GROUND], [HALLS, HALLS_GROUND], [DOWNTOWN], [CORE], [SHORE, SHORE_GROUND], [SOUTH, SOUTH_GROUND], [NORTH, NORTH_GROUND], [TOWN], [OLD], [HIGH, HIGH_GROUND], [CENTER_ART], [WATERFRONT_WORKS], [SCULPTURE_WORKS], [SCULPTURE_ART], [FREIGHT], [LAKE_WORKS], [SHIPS]];
 const PUT = { ...MOVED, ...SHORE_MOVED, calder_eagle: { x: -202.3, z: -174.9 } }; // (the Eagle on its lawn: Elliott Avenue is wider here)
 const ALL = AREAS.flatMap((a) => a[0]);
 /** The landmarks built here (the level's own loop leaves them out). */

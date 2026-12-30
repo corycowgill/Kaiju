@@ -139,5 +139,24 @@ def sculpture(B):
     for x, y in ((-232, -196.2), (-243, -203.4), (-256, -219), (-268, -232), (-280, -248), (-217, -173.0), (-206, -163.6)): z.put('timber', x, y, .85, 1.3)
     return [z]
 
+def lake(B):
+    """Lake Union Park: the old naval pier with its lawns between arcs of path, the shore walk under the trees by Westlake Avenue."""
+    A = B.area; lk = B.U(*[B.clean(Polygon(w['polygon'])) for w in B.L['water'] if w['kind'] == 'lake'])
+    z = B.Zone('lake_union', poly=P(38, -444.7, 96, -444.7, 95.8, -404, 100, -400.4, 104.4, -401.4, 104, -384, 62, -384, 47.6, -408, 46.2, -418, 40, -434).difference(lk.buffer(0.2)), base='conc')
+    z.paint('lawn', P(36, -446, 60, -446, 58.4, -414, 57, -408, 60, -398, 64.4, -393, 68, -392.6, 68, -384, 60, -384, 44, -410, 40, -430)); z.auto(skip=('w340372211',), wood='wood'); z.paint('beach', A('w340372211'))
+    z.walks(wide=0.7, within=P(36, -446, 58, -446, 58, -400, 68, -386, 56, -386, 40, -420)); z.paint('asph', strip(0.9, 42.6, -441, 46.6, -431, 49.0, -424, 50.2, -416, 51.6, -409.6, 57.6, -397.4, 63.6, -390.4))
+    # terraces of timber and concrete down to the water on the west and north
+    z.paint('deck', B.U(box(66.4, -431.4, 67.8, -402), box(66.4, -431.4, 81, -429.6))); z.paint('asph', box(81.4, -418.2, 91.4, -414.2)); z.paint('asph', box(82, -393, 93.4, -389.2))
+    z.paint('stone', box(68, -413.9, 91.4, -413.1)); z.paint('stone', C(72.2, -408.4, 4.0).difference(C(72.2, -408.4, 3.0)))
+    for a in ((68.0, -429.2, 68.0, -414.4), (68.0, -412.4, 68.0, -402.4)): z.line('low', *a)
+    z.add_trees('elm', 'grove', pick=lambda e: None); z.furnish(); z.barriers()
+    for a in ((49, -440, 5), (52.6, -404, 4), (71.8, -418.6, 3), (71.4, -425.4, 3), (77.4, -413.6, 3), (77.4, -404.8, 3), (71.8, -401.6, 3)): z.grove(C(a[0], a[1], 2.6), ['elm', 'square', 'shorepine'], 2.4, a[2])
+    z.lamps('mast', 7, (67.2, -430, 67.2, -403, 80.4, -399.6), (80.6, -429, 80.6, -400), off=0.0); z.lamps('post', 6, (45.8, -432, 49.6, -418, 51.8, -409, 58, -397, 64, -390.6), off=0.7)
+    for y in range(6): z.put('timber', 68.9, -427.6 + y * 4.4, 1.5708, 1.5)
+    for x in (70.6, 73.4, 76.2, 79): z.put('timber', x, -428.6, 0, 1.3)
+    for x, y in ((84, -404), (87, -407), (89.6, -403.6), (86, -411)): z.put('picnic', x, y, x)
+    z.put('flag', 83, -431.0); z.edge_rail(lk, kind='riprap', inset=-0.15, gap=P(65.6, -446, 98, -446, 98, -404, 65.6, -400))
+    return [z]
+
 def zones(B):
-    return [center(B), *waterfront(B), *piers(B), *sculpture(B)]
+    return [center(B), *waterfront(B), *piers(B), *sculpture(B), *lake(B)]

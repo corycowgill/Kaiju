@@ -37,6 +37,7 @@ import { BERTHS } from './seattleShore.js';
 import { OWN, onOwn, stoodIn, settleLandmarks, raiseLandmarks } from './seattleLandmarks.js';
 import { loadParks, settleParks, inParks, buildParks } from './seattleParks.js';
 import { Waters } from './seattleParkKit.js';
+import { launchBoats } from './seattleBoats.js';
 
 // Real buildings from tools/chicago_buildings (KAIJU_CITY=seattle): one-off models at true size on their
 // own footprints, each replacing the layout's kit blocks it lists. Desktop only unless marked.
@@ -992,6 +993,7 @@ export function buildSeattle(scene, world, opts, K) {
   // ---- landmarks ----
   stats.landmarkTris = raiseLandmarks({ waters, animators, world, K, scene, buildings, grid, lite, roads, high: glb && !lite, names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])), free: (x, z, hw, hd) => !onMat(x, z, hw, hd), cityW: world });
   waters.build(scene, world, animators, lite);
+  stats.boats = launchBoats({ scene, world, animators, lite, splash: waterSplash, wet: (x, z) => isWater(x, z) && !pierPolys.some((p) => pointInPoly(x, z, p)) }).boats;
   for (const lm of LMS) {
     if (OWN.has(lm.id)) continue;
     const c = Math.abs(Math.cos(lm.rotY || 0)), s = Math.abs(Math.sin(lm.rotY || 0));
@@ -1428,13 +1430,6 @@ export function buildSeattle(scene, world, opts, K) {
       const g = m.build(false);
       g.traverse((o) => { if (o.isMesh) { o.matrixAutoUpdate = false; o.updateMatrix(); o.userData.backdrop = false; } });
       scene.add(g);
-    }
-    // Floatplanes moored off the Lake Union seaplane dock (landmark lake_union_seaplane), on the water
-    const dock = L.landmarks.find((l) => l.id === 'lake_union_seaplane'), kPlane = _kit('seattle_floatplane') || _kit('seattle_seaplane');
-    if (dock && kPlane) {
-      for (const [dx, dz, ry] of [[-3.2, -1.5, 0.3], [3.4, -2.5, -0.25], [0.4, -5.2, 0.1]].slice(0, lite ? 1 : 3)) {
-        if (isWater(dock.x + dx, dock.z + dz)) placeKit(kPlane, dock.x + dx, dock.z + dz, ry);
-      }
     }
   }
 
