@@ -20,7 +20,7 @@ const THINGS = {
   barrier: (a) => { a.box(0xc8c4b8, 1.1, 0.12, 0.2, 0, 0, 0).box(0xc8c4b8, 1.1, 0.16, 0.09, 0, 0.12, 0); for (const x of [-0.35, 0.35]) a.box(0xd9742a, 0.18, 0.05, 0.092, x, 0.2, 0); },
 };
 /** data: seattle_blocks.json; tree(x, z, s, kind); ok(x, z): is the place free. */
-export function layBlocks({ scene, world, lite, data, tree, ok }) {
+export function layBlocks({ scene, world, lite, lean, data, tree, ok }) {
   for (const [kind, list] of Object.entries(data.ground)) {
     const T = [];
     for (const R of list) {
@@ -37,7 +37,7 @@ export function layBlocks({ scene, world, lite, data, tree, ok }) {
     for (let i = 0; i < S.length; i += 4) {
       const [ax, az, bx, bz] = [S[i], S[i + 1], S[i + 2], S[i + 3]], l = Math.hypot(bx - ax, bz - az), nx = -(bz - az) / l * 0.23, nz = (bx - ax) / l * 0.23; if (!ok(ax, az) || !ok(bx, bz)) continue;
       T.push(ax - nx, az - nz, ax + nx, az + nz, bx + nx, bz + nz, ax - nx, az - nz, bx + nx, bz + nz, bx - nx, bz - nz);
-      if (!lite && kind !== 'turf') for (let t = 0.35; t < l; t += 0.8 + hash(t, ax) * 0.8) { const x = ax + (bx - ax) * t / l, z = az + (bz - az) * t / l, k = hash(x, z); of(x, z).piece(x, z, 0.25, (b) => (kind === 'meadow' || k < 0.3 ? blades(b, x, z, 0.24, 0.24 + k * 0.2, [0xa39a55, 0x8f9a52, 0xb7a763][Math.floor(k * 3)], 6, KERB) : shrub(b, x, z, 0.2, 0.16 + k * 0.16, k < 0.7 ? 'bush' : 'bushL', KERB, 5))); n++; }
+      if (!lite && kind !== 'turf') for (let t = 0.35; t < l; t += (0.8 + hash(t, ax) * 0.8) * (lean ? 2 : 1)) { const x = ax + (bx - ax) * t / l, z = az + (bz - az) * t / l, k = hash(x, z); of(x, z).piece(x, z, 0.25, (b) => (kind === 'meadow' || k < 0.3 ? blades(b, x, z, 0.24, 0.24 + k * 0.2, [0xa39a55, 0x8f9a52, 0xb7a763][Math.floor(k * 3)], 6, KERB) : shrub(b, x, z, 0.2, 0.16 + k * 0.16, k < 0.7 ? 'bush' : 'bushL', KERB, 5))); n++; }
     }
     if (!T.length) continue;
     const m = new THREE.Mesh(flat(T, KERB), groundOf(kind)); m.receiveShadow = true; m.matrixAutoUpdate = false; m.userData.batch = true; m.name = 'strips ' + kind; scene.add(m);
@@ -46,7 +46,7 @@ export function layBlocks({ scene, world, lite, data, tree, ok }) {
   for (const [kind, S] of Object.entries(data.things)) for (let i = 0; i < S.length; i += 3) {
     const x = S[i], z = S[i + 1], ry = S[i + 2], k = hash(x, z); if (!ok(x, z)) continue;
     if (kind === 'tree') { if (!(lite && i % 9)) { tree(x, z, 0.75 + k * 0.35, k < 0.24 ? 'evergreen' : k < 0.5 ? 'park' : 'street'); trees++; } continue; }
-    if (lite && /shrub|grass|racks|bench|table/.test(kind)) continue;
+    if (lite && /shrub|grass|racks|bench|table/.test(kind) || lean && i % 2 && /shrub|grass/.test(kind)) continue;
     of(x, z).piece(x, z, 0.5, (b) => b.at(x, 0.02, z, ry, () => THINGS[kind](b, k))); n++;
   }
   for (const [k, b] of beds) b.build(scene, world, 'blocks things ' + k);

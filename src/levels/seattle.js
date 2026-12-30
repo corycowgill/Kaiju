@@ -559,7 +559,7 @@ export function buildSeattle(scene, world, opts, K) {
   const stats = { trees: 0 };
   if (world) world.levelStats = stats;
   const grid = new K.BuildingGrid(60);
-  const lite = !!opts.lite;
+  const lite = !!opts.lite, lean = !lite && !Q_HIGH; // (lean: a desktop on LOW or MED, with fewer trees, parked cars, tufts and people)
   const glb = opts.glb !== undefined ? !!opts.glb : !lite;
   K.setBuildingLite(lite);
   setLookLayerKey('seattle', SEATTLE_LOOK.key, SEATTLE_LOOK.az); // (seattle-design's light: seattleLook.js)
@@ -830,12 +830,12 @@ export function buildSeattle(scene, world, opts, K) {
   // then the street trees thinned evenly.
   // Instanced (draws by template, not by tree); phone LOW keeps the park.
   // (phones with GLB trees: 2000, the survey's park and evergreen trees first; the VS walk view sat over the 2M budget)
-  const TREE_CAP = L.trees ? (!glb ? 1400 : lite ? 2000 : 7500) : lite ? 260 : 900;
+  const TREE_CAP = L.trees ? (!glb ? 1400 : lite ? 2000 : lean ? 3800 : 7500) : lite ? 260 : 900;
   const tree = (x, z, s, kind) => { if (trees < TREE_CAP && !inWater(x, z) && !onQuay(x, z)) { scene.add(makeParkTree(x, z, s * PS, kind)); trees++; } };
   // The parks and squares as surveyed (seattleParks.js): ground, beds, trees, benches, lamps; and the water of the fountains
   const waters = new Waters();
   stats.parks = buildParks({ scene, world, lite, high: Q_HIGH, animators, tree: (x, z, s, kind, y = 0) => { if (trees >= TREE_CAP || dug?.has(x, z)) return; const o = makeParkTree(x, z, s * PS, kind); if (y) { o.position.y += y; o.updateMatrix(); } scene.add(o); trees++; }, dry: (x, z) => !inWater(x, z) && !dug?.has(x, z), clear: (x, z) => !inBuilding(x, z) && !onHero(x, z), free: (x, z) => !onRing(x, z) && !inRingBox(x, z) });
-  if (L.blocks) stats.blocks = layBlocks({ scene, world, lite, data: L.blocks, tree, ok: (x, z) => !inRingBox(x, z, 0.6, 0.6) && !onLandmark(x, z) && !(L.rails?.buses && inYard(x, z)) });
+  if (L.blocks) stats.blocks = layBlocks({ scene, world, lite, lean, data: L.blocks, tree, ok: (x, z) => !inRingBox(x, z, 0.6, 0.6) && !onLandmark(x, z) && !(L.rails?.buses && inYard(x, z)) });
   {
     const beds = new Beds(lite);
     layTerminal({ beds, ok: (x, z) => !inRingBox(x, z), addFlat: (T, y, c) => { const g = flatOf(T, y); const m = new THREE.Mesh(g, LK.decal(new THREE.MeshStandardMaterial({ color: c, roughness: 0.9 }), 2)); m.receiveShadow = true; m.matrixAutoUpdate = false; m.name = 'terminal paint'; scene.add(m); } });
@@ -1604,7 +1604,7 @@ export function buildSeattle(scene, world, opts, K) {
     }
     // Parked cars along the kerbs and in the surface lots (parkedCars.js)
     {
-      const { kerb, lot } = parkCars({ K, scene, rng, net: { ...net, edges: net.edges.filter((e) => !e.busOnly) }, roads, lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, lite, majorW: MAJOR_W,
+      const { kerb, lot } = parkCars({ K, scene, rng, net: { ...net, edges: net.edges.filter((e) => !e.busOnly) }, roads, lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, lite, majorW: MAJOR_W, ...(lean && { kerbCap: 1400, lotCap: 620 }),
         blocked: (x, z) => isWater(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) || onPikePlace(x, z, 3) || onBell(x, z) || !!cycle?.on(x, z) });
       stats.parkedKerb = kerb; stats.parkedLots = lot;
       Object.assign(stats, count);
@@ -1747,7 +1747,7 @@ export function buildSeattle(scene, world, opts, K) {
     if (kerbAt) stats.signs = hangSigns({ scene, world, lite, animators, edgeAt: kerbAt, walls: people.walls, houseAt: wallsOf(buildings, true), ok: clear, free: (x, z) => clear(x, z) && !streets?.on(x, z) && !people.walls(x, z), people,
       park: (x, z, ry, only) => { const c = K.makeParkedCar(x, z, ry, only); if (c) scene.add(c); return !!c; } });
     layMarket({ beds, addBatch, ribbon, lite, ok: clear }); beds.build(scene, world, 'market street');
-    stats.people = peopleTown({ people, zones: parkZones(), roads, lite, edgeAt: kerbAt, buildings, seats: stats.fronts?.seats, free: (x, z) => clear(x, z) && !streets?.on(x, z, 0.1) && !people.walls(x, z) }); { const a = new Skin(lite); bicycle(a); people.bike = a.build().children[0]; } if (stats.fronts) delete stats.fronts.seats; people.build(scene);
+    stats.people = peopleTown({ people, zones: parkZones(), roads, lite, lean, edgeAt: kerbAt, buildings, seats: stats.fronts?.seats, free: (x, z) => clear(x, z) && !streets?.on(x, z, 0.1) && !people.walls(x, z) }); { const a = new Skin(lite); bicycle(a); people.bike = a.build().children[0]; } if (stats.fronts) delete stats.fronts.seats; people.build(scene);
     // Gulls on the lamps and timbers of the piers, dogs in their parks, steam from the mains (seattleAir.js)
     if (!lite) {
       const spots = parkZones().filter((z) => /waterfront|pier|greenway|sculpture|lake_union/.test(z.name)).flatMap((z) => [...(z.things['lamp:mast'] || []).map(([x, q]) => [x, (z.y || 0) + 2.33, q]), ...(z.things.timber || []).map(([x, q]) => [x, (z.y || 0) + 0.19, q])]).filter(([x, , q]) => clear(x, q));

@@ -47,8 +47,8 @@ const WALKS = [[/^(Pike|Pine|Stewart|1st|2nd|3rd|4th|5th|6th|7th|Union|Universit
 // Those who cross on foot above: [the bridge's id, from, to, how high, how many]
 const OVER = [['marion_bridge_1', [70.4, 122.7], [78.6, 117.5], 2.2, 5], ['marion_bridge_2', [78.6, 117.5], [84.4, 113.95], 2.2, 4], ['marion_bridge_3', [84.4, 113.95], [91.8, 109.4], 2.2, 4], ['marion_bridge_4', [91.8, 109.4], [100.4, 104.05], 2.2, 4], ['union_bridge', [33, 27.2], [26.5, 31.1], 2, 3], ['lenora_bridge', [-50.9, -40.8], [-45.6, -46.7], 2.2, 2], ['bell_bridge_1', [-97, -64.7], [-93.4, -68.8], 2.4, 2], ['weller_bridge_1', [199, 242.7], [193.2, 242.7], 0.09, 4], ['weller_bridge_2', [193.2, 242.7], [187.4, 242.7], 0.09, 4]];
 /** Everyone. people: TownPeople; zones: the parks' (seattle_parks.json); free(x, z): no house, no lane, no water there. */
-export function peopleTown({ people, zones, roads, lite, free, edgeAt, buildings, seats = [] }) {
-  const k = lite ? 0.24 : 1, H = people;
+export function peopleTown({ people, zones, roads, lite, lean, free, edgeAt, buildings, seats = [] }) {
+  const k = lite ? 0.24 : lean ? 0.6 : 1, H = people;
   for (const z of zones) {
     const share = CROWD[z.name]; if (!share) continue; const y = 0.045 + (z.y || 0);
     for (const [g, list] of Object.entries(z.ground)) { if (!PAVED[g]) continue; for (const P of list) { const X = P[0].map((p) => p[0]), Z = P[0].map((p) => p[1]), x0 = Math.min(...X), x1 = Math.max(...X), z0 = Math.min(...Z), z1 = Math.max(...Z), n = (x1 - x0) * (z1 - z0) * share * PAVED[g] * k / 2; for (let i = 0; i < n || H._r() < n - i && i < n + 1; i++) { const x = lerp(x0, x1, H._r()), q = lerp(z0, z1, H._r()); if (within(x, q, P) && free(x, q)) H.knot(x, q, [1, 2, 2, 3, 2, 4][Math.floor(H._r() * 6)], y); } } }
