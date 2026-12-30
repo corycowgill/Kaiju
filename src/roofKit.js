@@ -34,10 +34,24 @@ const SIGNS = {
 };
 const HUES = ['#b3262b', '#1f6f4a', '#1f4f9a', '#c9831d'];
 
-function _paint(words) {
-  const S = 128, mk = () => { const c = document.createElement('canvas'); c.width = S * 8; c.height = S * 4; return c; };
-  const cv = mk(), g = cv.getContext('2d'), ce = mk(), e = ce.getContext('2d');
-  e.fillStyle = '#000'; e.fillRect(0, 0, ce.width, ce.height);
+// A city can have fronts of its own (setTown, levels/sfFronts.js): then what hangs on its walls comes from it and not from here,
+// and its pictures stand beside these ones, on a larger sheet. town: { sheet: [w, h] pixels, regions: { name: [x, y, w, h] },
+// paint(draw, glow), dress(site) }
+const _towns = {};
+export function setTown(level, town) { _towns[level] = town; }
+let _sheet = [1024, 512], _regions = null; // (the sheet that is painted now)
+/** Where a picture is on the sheet: [u0, v0, u1, v1], a hair inside its edges. */
+function uvOf(cell) {
+  const r = _regions?.[cell], [W, H] = _sheet;
+  if (r) { const e = Math.min(1, r[2] * 0.06, r[3] * 0.06); return [(r[0] + e) / W, 1 - (r[1] + r[3] - e) / H, (r[0] + r[2] - e) / W, 1 - (r[1] + e) / H]; }
+  const k = CELL[cell], x = (k % 8) * 128, y = (k >> 3) * 128, e = 1.5;
+  return [(x + e) / W, 1 - (y + 128 - e) / H, (x + 128 - e) / W, 1 - (y + e) / H];
+}
+
+function _paint(words, town) {
+  const S = 128, [W, H] = _sheet, mk = (k) => { const c = document.createElement('canvas'); c.width = W * k; c.height = H * k; return c; }, ke = town ? 0.5 : 1; // (what glows at night, at half the size)
+  const cv = mk(1), g = cv.getContext('2d'), ce = mk(ke), e = ce.getContext('2d'); e.scale(ke, ke);
+  e.fillStyle = '#000'; e.fillRect(0, 0, W, H);
   let seed = 7;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   const cell = (name, base, fn, noise = 0.05) => {
@@ -100,12 +114,13 @@ function _paint(words) {
   lit(CELL.shop, (q) => front(q, true));
   lit(CELL.lamp, (q) => { q.fillStyle = '#ff3a20'; q.fillRect(0, 0, S, S); });
   lit(CELL.door, (q) => { q.fillStyle = '#ffd98a'; q.fillRect(56, 6, 16, 7); });
+  if (town) town.paint(g, e);
   const tex = (c) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.flipY = true; return t; };
   return { map: tex(cv), emissiveMap: tex(ce) };
 }
 
 // ------------------------------------------------------------------ the models (in metres, standing on y = 0)
-class Shape {
+export class Shape {
   constructor(full) { this.full = full; this.p = []; this.n = []; this.u = []; this.i = []; }
   quad(a, b, c, d, cell) {
     const o = this.p.length / 3, ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = d[0] - a[0], vy = d[1] - a[1], vz = d[2] - a[2];
@@ -115,7 +130,7 @@ class Shape {
       if (l < 1e-9) { nx = 0; ny = 1; nz = 0; l = 1; }
     }
     nx /= l; ny /= l; nz /= l;
-    const k = CELL[cell], e = 0.012, u0 = (k % 8) / 8 + e / 8, u1 = (k % 8 + 1) / 8 - e / 8, v1 = 1 - (k >> 3) / 4 - e / 4, v0 = 1 - ((k >> 3) + 1) / 4 + e / 4;
+    const [u0, v0, u1, v1] = uvOf(cell);
     this.p.push(...a, ...b, ...c, ...d); for (let q = 0; q < 4; q++) this.n.push(nx, ny, nz);
     this.u.push(u0, v0, u1, v0, u1, v1, u0, v1); this.i.push(o, o + 1, o + 2, o, o + 2, o + 3);
     return this;
@@ -134,9 +149,9 @@ class Shape {
     const at = (k, q, rr) => [x + Math.cos(k / seg * 6.28319) * rr, q, z - Math.sin(k / seg * 6.28319) * rr];
     for (let k = 0; k < seg; k++) this.quad(at(k, y, r), at(k + 1, y, r), at(k + 1, y + h, r1), at(k, y + h, r1), s);
     // (the lid: fans of quads round the middle, its picture laid flat across it)
-    const o = this.p.length / 3, c = CELL[t], cu = (c % 8 + 0.5) / 8, cv = 1 - ((c >> 3) + 0.5) / 4;
+    const o = this.p.length / 3, q0 = uvOf(t), cu = (q0[0] + q0[2]) / 2, cv = (q0[1] + q0[3]) / 2, ku = (q0[2] - q0[0]) * 0.48, kv = (q0[3] - q0[1]) * 0.48;
     this.p.push(x, y + h, z); this.n.push(0, 1, 0); this.u.push(cu, cv);
-    for (let k = 0; k < seg; k++) { const q = at(k, y + h, r1); this.p.push(...q); this.n.push(0, 1, 0); this.u.push(cu + (q[0] - x) / (r1 || 1) * 0.47 / 8, cv - (q[2] - z) / (r1 || 1) * 0.47 / 4); }
+    for (let k = 0; k < seg; k++) { const q = at(k, y + h, r1); this.p.push(...q); this.n.push(0, 1, 0); this.u.push(cu + (q[0] - x) / (r1 || 1) * ku, cv - (q[2] - z) / (r1 || 1) * kv); }
     for (let k = 0; k < seg; k++) this.i.push(o, o + 1 + k, o + 1 + (k + 1) % seg);
     return this;
   }
@@ -245,11 +260,13 @@ function geomsOf(kind) {
   return g;
 }
 function materialFor(level) {
-  const st = STYLES[level] || STYLES.nyc;
+  const st = STYLES[level] || STYLES.nyc, town = _towns[level] || null, sheet = town ? town.sheet : [1024, 512], key = st.words + (town ? level : '');
   if (!_mat) _mat = new THREE.MeshStandardMaterial({ name: 'kp_roofkit', roughness: 0.78, metalness: 0.08 }); // (kp_: not a facade to the look layer)
-  if (_matWords !== st.words) {
+  if (_matWords !== key) {
+    if (sheet[0] !== _sheet[0] || sheet[1] !== _sheet[1]) _geoms.clear(); // (their pictures lie elsewhere now)
+    _sheet = sheet; _regions = town ? town.regions : null;
     _mat.map?.dispose(); _mat.emissiveMap?.dispose();
-    Object.assign(_mat, _paint(SIGNS[st.words])); _matWords = st.words; _mat.needsUpdate = true;
+    Object.assign(_mat, _paint(SIGNS[st.words], town)); _matWords = key; _mat.needsUpdate = true;
   }
   _mat.emissive.setScalar(st.glow);
   return _mat;
@@ -272,6 +289,22 @@ function _trisOf(scene) {
   });
   return out;
 }
+/** Which way a model's walls run (radians off its own axes): blocks drawn from the maps lie as their streets do. T: _trisOf, y: how high to look. */
+function _turnOf(T, y) {
+  const bin = new Float32Array(90), E = [0, 0, 0, 0], segs = [];
+  for (const t of T) for (let i = 0; i < t.length; i += 9) {
+    let m = 0;
+    for (let q = 0; q < 3 && m < 2; q++) { const a = i + q * 3, b = i + ((q + 1) % 3) * 3, ha = t[a + 1] - y, hb = t[b + 1] - y; if ((ha > 0) === (hb > 0)) continue; const u = ha / (ha - hb); E[m * 2] = t[a] + (t[b] - t[a]) * u; E[m * 2 + 1] = t[a + 2] + (t[b + 2] - t[a + 2]) * u; m++; }
+    if (m < 2) continue;
+    const dx = E[2] - E[0], dz = E[3] - E[1], l = Math.hypot(dx, dz); if (l < 1e-6) continue;
+    const a = ((Math.atan2(dz, dx) * 180 / Math.PI) % 90 + 90) % 90; bin[Math.floor(a) % 90] += l; segs.push(a, l);
+  }
+  let best = 0, at = 0; for (let i = 0; i < 90; i++) { const v = bin[i] + (bin[(i + 1) % 90] + bin[(i + 89) % 90]) * 0.6; if (v > best) { best = v; at = i + 0.5; } }
+  let s = 0, w = 0; for (let i = 0; i < segs.length; i += 2) { const d = ((segs[i] - at + 135) % 90) - 45; if (Math.abs(d) < 2.5) { s += d * segs[i + 1]; w += segs[i + 1]; } }
+  let a = at + (w ? s / w : 0); if (a > 45) a -= 90;
+  return a * Math.PI / 180;
+}
+const _turnM = new THREE.Matrix4(), _turned = new THREE.Matrix4();
 const _sites = new Map(); // a model -> its triangles; and about how big it stands -> { T, roof, at: its walls by height }. For as long as a city is being dressed
 /** The top of the model over a grid of its plan (heights in its own units), and which of it is flat. sx, sy, sz: its scale. */
 function _roofOf(T, sx, sy, sz) {
@@ -320,15 +353,21 @@ function _choose(table, rnd) { let sum = 0; for (const k in table) sum += table[
 
 /** What goes on one placed model. job: { b, url, scene (its template), m (where it stands) }; rnd: the building's stream;
  *  open(x, z): nothing stands there. Calls put(kind, matrix). */
-function dressOne(job, style, rnd, open, put) {
-  const { b, m } = job, e = m.elements;
+function dressOne(job, style, rnd, open, put, town, soup) {
+  const { b } = job; let m = job.m, name = job.url;
+  if (town && b.farSlot && Math.abs(Math.hypot(m.elements[0], m.elements[2]) - Math.hypot(m.elements[8], m.elements[10])) < 0.002) { // (turned to its walls: straight runs, a tighter roof)
+    let q = _sites.get(name + '|turn');
+    if (!q) { let T = _trisOf(job.scene); const e = m.elements, a = _turnOf(T, (0.56 - e[13]) / Math.hypot(e[4], e[5], e[6])), c = Math.cos(a), s = Math.sin(a); if (Math.abs(a) > 0.008) T = T.map((t) => { const o = t.slice(); for (let i = 0; i < t.length; i += 3) { o[i] = t[i] * c + t[i + 2] * s; o[i + 2] = t[i + 2] * c - t[i] * s; } return o; }); _sites.set(name + '|turn', q = { T, a: Math.abs(a) > 0.008 ? a : 0 }); }
+    if (q.a) { name += '|t'; if (!_sites.has(name)) _sites.set(name, q.T); m = _turned.copy(m).multiply(_turnM.makeRotationY(-q.a)); }
+  }
+  const e = m.elements;
   const sx = Math.hypot(e[0], e[1], e[2]), sy = Math.hypot(e[4], e[5], e[6]), sz = Math.hypot(e[8], e[9], e[10]);
   if (!(sx > 0 && sy > 0 && sz > 0) || Math.abs(e[5]) < 0.99 * sy) return;
   // (a model is read once, and its roof and walls once for about each size it stands at: a third larger, a new grid)
-  const key = job.url + '|' + Math.round(Math.log2(sx) * 2.4) + '|' + Math.round(Math.log2(sz) * 2.4);
+  const key = name + '|' + Math.round(Math.log2(sx) * 2.4) + '|' + Math.round(Math.log2(sz) * 2.4);
   let site = _sites.get(key);
   if (!site) {
-    let T = _sites.get(job.url); if (!T) _sites.set(job.url, T = _trisOf(job.scene));
+    let T = _sites.get(name); if (!T) _sites.set(name, T = _trisOf(job.scene));
     _sites.set(key, site = { T, roof: _roofOf(T, sx, sy, sz), at: new Map() });
   }
   const wallsAt = (h) => { const y = (h - e[13]) / sy, k = h + '|' + Math.round(Math.log2(sy) * 3); let w = site.at.get(k); if (!w) site.at.set(k, w = _wallsOf(site.T, y, site.roof)); return w; };
@@ -365,6 +404,43 @@ function dressOne(job, style, rnd, open, put) {
     }
     return false;
   };
+  /** The model as a town's own dresser sees it: the straight runs of its walls that nothing stands before, and its roof. */
+  const siteOf = () => {
+    // (doorways and bays set back between the piers of a ground floor are no end to a wall: closed over, where they are narrow)
+    const shut = (h) => { const k = h + '|' + Math.round(Math.log2(sy) * 3) + '|shut'; let w = site.at.get(k); if (!w) site.at.set(k, w = wallsAt(h).map((W, side) => { const out = side % 2 ? -1 : 1, n = W.length, r = Math.max(1, Math.round(0.42 / (side < 2 ? cd : cw))), A = new Float32Array(n), O = new Float32Array(n); for (let i = 0; i < n; i++) { let v = -1e9; for (let j = Math.max(0, i - r); j <= i + r && j < n; j++) v = Math.max(v, W[j] * out); A[i] = v; } for (let i = 0; i < n; i++) { let v = 1e9; for (let j = Math.max(0, i - r); j <= i + r && j < n; j++) v = Math.min(v, A[j]); O[i] = v * out; } return O; })); return w; };
+    const runs = [], base = shut(0.56);
+    for (let side = 0; side < 4; side++) {
+      const alongZ = side < 2, out = side % 2 ? -1 : 1, W = base[side], n = W.length, cell = alongZ ? cd : cw, far = alongZ ? R.dx * nx * sx : R.dz * nz * sz, scaleOut = alongZ ? sx : sz;
+      const turn = alongZ ? (out > 0 ? Math.PI / 2 : -Math.PI / 2) : (out > 0 ? 0 : Math.PI), edge = alongZ ? (out > 0 ? R.x0 + R.dx * nx : R.x0) : (out > 0 ? R.z0 + R.dz * nz : R.z0), dir = turn === Math.PI / 2 || turn === Math.PI ? -1 : 1;
+      for (let c0 = 0; c0 < n;) {
+        const w = W[c0]; let c1 = c0 + 1;
+        while (c1 < n && Math.abs(W[c1] - w) * scaleOut < 0.045) c1++;
+        const len = (c1 - c0) * cell, mid = (c0 + c1) / 2;
+        if (Math.abs(w) < 1e8 && len > 0.9 && Math.abs(w - edge) * scaleOut < 0.35 * far) {
+          // u: along the wall from its middle, to the right as one looks at it from the street; h: above the ground; z: out from it
+          const at3 = (u, h, z = 0) => { const c = mid + dir * u / cell, q = w + out * z / scaleOut, y = (h - e[13]) / sy; return _p.set(alongZ ? q : R.x0 + c * R.dx, y, alongZ ? R.z0 + c * R.dz : q).applyMatrix4(m); };
+          runs.push({ side, len, yaw: yaw + turn, at: at3,
+            /** how far the wall at (u, h) stands out from the foot of it; null: there is none */
+            out: (u, h) => { const c = Math.floor(mid + dir * u / cell); if (c < 0 || c >= n) return null; const v = shut(h)[side][c]; return Math.abs(v) < 1e8 ? (v - w) * out * scaleOut : null; } });
+        }
+        c0 = c1;
+      }
+    }
+    const taken = (w, d, tries) => { // a free flat place on the roof, w by d units: its middle, or null
+      for (let q = 0; q < tries; q++) {
+        const iw = Math.ceil(w / cw + 0.5), id = Math.ceil(d / cd + 0.5); if (iw + 2 > nx || id + 2 > nz) return null;
+        const j0 = 1 + Math.floor(rnd() * (nx - iw - 1)), k0 = 1 + Math.floor(rnd() * (nz - id - 1)), h = H[k0 * nx + j0]; if (!flat[k0 * nx + j0] || h * sy + e[13] < 0.9) continue;
+        let ok = true; for (let k = k0; k < k0 + id && ok; k++) for (let j = j0; j < j0 + iw; j++) { const o = k * nx + j; if (!flat[o] || _used[o] || Math.abs(H[o] - h) > eps) { ok = false; break; } }
+        if (!ok) continue;
+        for (let k = k0; k < k0 + id; k++) for (let j = j0; j < j0 + iw; j++) _used[k * nx + j] = 1;
+        return _p.set(R.x0 + (j0 + iw / 2) * R.dx, h, R.z0 + (k0 + id / 2) * R.dz).applyMatrix4(m).clone();
+      }
+      return null;
+    };
+    return { b, url: job.url, roofOnly: !!job.drawn, named: !!job.named, rnd, runs, yaw, roof: taken, open: (x, z) => open(x, z, b),
+      /** draw(shape), in metres, +z out of the wall, at a point of the city turned by yaw; far: it is seen a long way off too */
+      add: (draw, p, turn, far = false, size = 1) => soup(b, draw, p, turn, far, size) };
+  };
   if (sqm > 24) {
     const n = Math.min(high ? 9 : 12, Math.round(1 + sqm / (sqm > 500 ? 95 : 55) * (0.7 + rnd() * 0.6)));
     if (b.h > 2.4 && rnd() < 0.8) place(style.head, 14);
@@ -374,6 +450,7 @@ function dressOne(job, style, rnd, open, put) {
     // a railing round the topmost roof, if that is a plain rectangle with no wall round it already
     if (rnd() < 0.5) _railing(R, top, eps, cw, cd, at);
   }
+  if (town) { town.dress(siteOf()); return; }
   // ---- the walls over the pavement, where they face a street
   if (job.roofOnly || b.h < 1.7 || b.h > 26) return;
   const shop = rnd() < style.awn, units = rnd() < style.wallac, first = Math.floor(rnd() * 4);
@@ -450,7 +527,7 @@ class KitSlot {
     const e = this.at.elements, gone = Math.hypot(e[0], e[1], e[2]) < 0.001; // (hidden: city.js shrinks a mesh to a ten-thousandth, carve.js to nothing)
     for (const it of this.items) {
       const mt = gone ? _zero : _w.multiplyMatrices(this.at, it.matrix);
-      it.im.setMatrixAt(it.idx, mt); uploadSpan(it.im.instanceMatrix, it.idx, it.idx + 1); // (one range a mesh: of a mesh out of sight the list only grew)
+      it.im.setMatrixAt(it.idx, mt); if (!it.im.isSoup) uploadSpan(it.im.instanceMatrix, it.idx, it.idx + 1); // (one range a mesh: of a mesh out of sight the list only grew)
     }
   }
   /** All of it as one mesh, as it stands. Made when first asked for; release() lets it go again. */
@@ -458,11 +535,11 @@ class KitSlot {
     if (this._geo) return this._geo;
     let nv = 0, ni = 0;
     const items = this.items.filter((it) => it.drawn);
-    for (const it of items) { const g = it.im.geometry; nv += g.attributes.position.count; ni += g.index.count; }
+    for (const it of items) { const g = it.im.isSoup ? (it.part = it.im.part(it.idx)) : it.im.geometry; nv += g.attributes.position.count; ni += g.index.count; }
     const P = new Float32Array(nv * 3), N = new Float32Array(nv * 3), U = new Float32Array(nv * 2), I = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
     let v = 0, o = 0;
     for (const it of items) {
-      const g = it.im.geometry, p = g.attributes.position.array, n = g.attributes.normal.array, ix = g.index.array, e = it.matrix.elements, c = p.length / 3;
+      const g = it.part || it.im.geometry, p = g.attributes.position.array, n = g.attributes.normal.array, ix = g.index.array, e = it.matrix.elements, c = p.length / 3;
       const kx = 1 / Math.hypot(e[0], e[1], e[2]), ky = 1 / Math.hypot(e[4], e[5], e[6]), kz = 1 / Math.hypot(e[8], e[9], e[10]);
       for (let i = 0; i < c; i++) {
         const x = p[i * 3], y = p[i * 3 + 1], z = p[i * 3 + 2], a = n[i * 3] * kx, b = n[i * 3 + 1] * ky, d = n[i * 3 + 2] * kz, q = (v + i) * 3;
@@ -472,7 +549,7 @@ class KitSlot {
       }
       U.set(g.attributes.uv.array, v * 2);
       for (let i = 0; i < ix.length; i++) I[o++] = ix[i] + v;
-      v += c;
+      v += c; it.part = null;
     }
     const g = this._geo = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.BufferAttribute(U, 2)); g.setIndex(new THREE.BufferAttribute(I, 1));
@@ -483,6 +560,34 @@ class KitSlot {
   computeBoundingSphere() {}
 }
 
+/** What a town hangs on its walls, a mesh a tile: a run of its vertices is one building's, and moves as that building does. */
+class Soup {
+  constructor() { this.isSoup = true; this.s = new Shape(true); this.runs = []; this.mesh = null; this.was = null; }
+  /** A piece drawn in metres, at p, turned by yaw, for building number i (what comes for one building comes in one go). */
+  add(i, draw, full, p, yaw, size) {
+    const s = this.s, v0 = s.p.length; s.full = full; draw(s);
+    const k = M * size, c = Math.cos(yaw), n = Math.sin(yaw), P = s.p, N = s.n;
+    for (let v = v0; v < P.length; v += 3) { const x = P[v], z = P[v + 2], a = N[v], b = N[v + 2]; P[v] = p.x + (x * c + z * n) * k; P[v + 1] = p.y + P[v + 1] * k; P[v + 2] = p.z + (z * c - x * n) * k; N[v] = a * c + b * n; N[v + 2] = b * c - a * n; }
+    const r = this.runs[i]; if (!r) this.runs[i] = [v0 / 3, P.length / 3]; else r[1] = P.length / 3;
+  }
+  build(material) {
+    const g = this.s.done(); g.userData.template = false; this.s = null;
+    this.mesh = new THREE.InstancedMesh(g, material, 1); this.mesh.setMatrixAt(0, new THREE.Matrix4()); this.mesh.computeBoundingSphere(); // (of one: with the shader the rest has)
+    this.pos = g.attributes.position; return this.mesh;
+  }
+  setMatrixAt(i, m) {
+    const [a, b] = this.runs[i], P = this.pos.array, e = m.elements; if (!this.was) this.was = P.slice(); const O = this.was;
+    for (let v = a * 3; v < b * 3; v += 3) { const x = O[v], y = O[v + 1], z = O[v + 2]; P[v] = e[0] * x + e[4] * y + e[8] * z + e[12]; P[v + 1] = e[1] * x + e[5] * y + e[9] * z + e[13]; P[v + 2] = e[2] * x + e[6] * y + e[10] * z + e[14]; }
+    this.pos.addUpdateRange(a * 3, (b - a) * 3); this.pos.needsUpdate = true;
+  }
+  part(i) {
+    const [a, b] = this.runs[i], g = this.mesh.geometry, ix = g.index.array, I = [], P = this.was || g.attributes.position.array; let lo = 0, hi = ix.length; // (its triangles lie together: the first of them by halving)
+    while (lo < hi) { const q = (lo + hi) >> 1; if (ix[q] < a) lo = q + 1; else hi = q; }
+    for (let k = lo - lo % 3; k < ix.length && ix[k] < b; k++) if (ix[k] >= a) I.push(ix[k] - a);
+    return { attributes: { position: { array: P.slice(a * 3, b * 3), count: b - a }, normal: { array: g.attributes.normal.array.slice(a * 3, b * 3) }, uv: { array: g.attributes.uv.array.slice(a * 2, b * 2) } }, index: { array: I, count: I.length } };
+  }
+}
+
 /** Dress a city. jobs: [{ b, url, scene, m }], a model of a building each; opts: { level, rngFor(b), open(x, z, b),
  *  onCamera(scene, fn), canon(material), ownVAO(geometry) }. Adds a slot to each building it puts anything on. */
 export function dressBuildings(scene, jobs, opts) {
@@ -491,7 +596,10 @@ export function dressBuildings(scene, jobs, opts) {
   const tiles = new Map(), slots = new Map(), streams = new Map(), _box = new THREE.Matrix4(), _bs = new THREE.Vector3(), _bp = new THREE.Vector3(), _bq = new THREE.Quaternion();
   const list = (t, kind, far) => { const k = (far ? 'far ' : '') + kind; let l = t.lists.get(k); if (!l) t.lists.set(k, l = { kind, far, items: [] }); return l.items; };
   let n = 0;
-  const had = new Map();
+  const had = new Map(), town = _towns[opts.level] || null, soups = new Map(), _one = new THREE.Matrix4();
+  const soupAt = (key, far, b) => { let t = tiles.get(key); if (!t) tiles.set(key, t = { lists: new Map() }); const k = far ? 'soupFar' : 'soup', q = t[k] || (t[k] = { s: new Soup(), who: new Map() }); let i = q.who.get(b); if (i === undefined) q.who.set(b, i = q.who.size); return [q.s, i]; };
+  const soup = (b, draw, p, yaw, far, size) => { const l = soups.get(b); if (l) l.push([draw, p.clone(), yaw, far, size]); else soups.set(b, [[draw, p.clone(), yaw, far, size]]); n++; };
+  if (town?.begin) town.begin();
   for (const job of jobs) {
     const b = job.b; if (b.destroyed) continue;
     let rnd = streams.get(b); if (!rnd) streams.set(b, rnd = opts.rngFor(b)); // (a lot filled with several models: one stream for them all)
@@ -502,7 +610,11 @@ export function dressBuildings(scene, jobs, opts) {
       list(t, kind, false).push({ b, matrix }); n++;
       const B = BOXES[kind];
       if (B) list(t, B.length > 1 ? 'box_' + B[0] : B[0], true).push({ b, matrix: B.length > 1 ? matrix.clone().multiply(_box.compose(_bp, _bq, _bs.set(B[1], B[2], B[3]))) : matrix });
-    });
+    }, town, soup);
+  }
+  for (const [b, l] of soups) { // (a building's things one after another)
+    const key = Math.floor(b.x / KIT_TILE) + ',' + Math.floor(b.z / KIT_TILE);
+    for (const far of [false, true]) { if (far && !l.some((q) => q[3])) continue; const [s, i] = soupAt(key, far, b); for (const [draw, p, yaw, f, size] of l) if (!far || f) s.add(i, draw, !far, p, yaw, size); if (!s.runs[i]) s.runs[i] = [0, 0]; }
   }
   _sites.clear();
   const groups = [];
@@ -522,6 +634,11 @@ export function dressBuildings(scene, jobs, opts) {
         let k = slots.get(it.b); if (!k) slots.set(it.b, k = new KitSlot(scene, material));
         if (l.far) k.addFar(im, i, it.matrix); else k.add(im, i, it.matrix);
       });
+    }
+    for (const [k, to] of [['soup', near], ['soupFar', far]]) if (t[k]) {
+      const { s, who } = t[k], im = s.build(material); im.castShadow = false; im.receiveShadow = to === near; im.matrixAutoUpdate = false; im.userData.lodFar = to === far; im.userData.roofKit = true; im.name = 'kit_' + k; to.add(im); meshes++;
+      if (to === near) { if (S.isEmpty()) S.copy(im.boundingSphere); else S.union(im.boundingSphere); }
+      for (const [b, i] of who) { let q = slots.get(b); if (!q) slots.set(b, q = new KitSlot(scene, material)); if (to === far) q.addFar(s, i, _one); else q.add(s, i, _one); }
     }
     near.visible = far.visible = false; scene.add(near, far);
     groups.push({ near, far, c: S.center, r: S.radius, big: near.children.filter((o) => !o.userData.small), was: -1 });

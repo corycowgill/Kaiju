@@ -660,12 +660,14 @@ function _normalizeLayout(L, opts = {}) {
     : pts.map((p) => carriage.moved.get(_vkey(p)) || p));
   for (const r of out.roads) r.points = onMid(r.points, r.id);
   out.roads = out.roads.filter((r) => !carriage.dropped.has(r.id));
+  out.twinned = new Set(carriage.dense.keys());
   // Car network: the explicit road graph when there is one. Minor roads are
   // left out, and so are expressways: planar noding makes false junctions
   // where they fly over the street grid.
   out.netRoads = L.roadGraph
     ? L.roadGraph.edges.filter((e) => e.class !== 'minor' && !expressway.has(e.road) && !swallowed.has(e.road))
-      .map((e) => ({ width: Math.max(minW(e.class), +e.width), points: onMid(e.points.map(_pt), e.road) }))
+      .map((e) => ({ width: Math.max(minW(e.class), +e.width), points: onMid(e.points.map(_pt), e.road), road: e.road }))
+    // (road: whose piece it is; twinned: the roads that are two carriageways in one)
     : out.roads.filter((r) => r.kind !== 'alley');
   const W = L.water || {};
   const waters = Array.isArray(W) ? W : [

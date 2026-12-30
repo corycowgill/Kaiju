@@ -89,6 +89,7 @@ export class TownPeople {
   hit(x, z, r2) { let n = 0; for (const q of this.all) { if (q.gone) continue; const d = (q.x - x) ** 2 + (q.z - z) ** 2; if (q.left && (q.left[0] - x) ** 2 + (q.left[1] - z) ** 2 < r2) q.left = null; if (d < r2) { q.gone = true; n++; } else if (d < r2 + 700 && !q.fear) q.fear = 9; } return n; }
 
   _flee(q, k, dt) {
+    if (q.on && !q.way) { q.fear = 0; return; } // (standing at a rail up there)
     if (q.on) { const n = (q.x - k.x) ** 2 + (q.z - k.z) ** 2 < 1900; q.fear = n ? 9 : q.fear - dt; const r = q.fear > 0; q.fear = Math.max(0, q.fear); q.pose = r ? 'run' : 'walk'; q.v = r ? 2.6 + q.ph : 0.7; this._on(q, dt); return; } // (on a bridge there is one way to run)
     const dx = q.x - k.x, dz = q.z - k.z, d = Math.hypot(dx, dz) || 1; q.fear = d < FEAR + 14 ? 9 : q.fear - dt;
     if (q.fear <= 0) { q.fear = 0; q.pose = 'stand'; q.way = null; return; } // (out of breath, wherever that is)

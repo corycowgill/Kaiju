@@ -349,6 +349,9 @@ const ALBEDO = `
             vec2 cs = brick ? vec2( 0.15, 0.05 ) : vec2( 0.62, 0.33 );
             // (not over the windows painted on it: they are not the wall's colour)
             float on = brick ? smoothstep( 1.12, 1.4, ( diffuseColor.r + 0.004 ) / ( diffuseColor.b + 0.004 ) ) : 1.0;
+            #ifdef USE_METALNESSMAP
+              on *= texelMetalness.a; // (sfPaint.js: doors, frames and signs are no masonry. Every other picture is 1 here)
+            #endif
             #ifdef USE_AOMAP
               on *= step( 0.5, aoMapIntensity - 10.0 * lkCls ); // (OWN_MASONRY)
             #endif
