@@ -539,7 +539,7 @@ function _instanceStaticClones(scene, tile = BATCH_TILE, lodDist = LOD1_DIST, sm
     const fx = e[12], fz = e[14], own = fx > p.box.min.x - 0.6 && fx < p.box.max.x + 0.6 && fz > p.box.min.z - 0.6 && fz < p.box.max.z + 0.6;
     // (what stands on the ground, and no taller than a big tree: San Francisco's redwoods and Seattle's firs, over 6 u, stood in the blast)
     const long = Math.max(p.box.max.x - p.box.min.x, p.box.max.z - p.box.min.z);
-    if (h > 0.12 && (h < 6 || (h < 10 && long <= h * 1.25)) && p.box.min.y < 0.5) addFallingProp(own ? fx : (p.box.min.x + p.box.max.x) / 2, own ? fz : (p.box.min.z + p.box.max.z) / 2, h, long, p.parts, c.userData.parkedCar);
+    if (h > 0.12 && (h < 6 || (h < 10 && long <= h * 1.25)) && (p.box.min.y < 0.5 || c.userData.floor)) addFallingProp(own ? fx : (p.box.min.x + p.box.max.x) / 2, own ? fz : (p.box.min.z + p.box.max.z) / 2, h, long, p.parts, c.userData.parkedCar, c.userData.floor); // (floor: the deck it stands on)
   }
 }
 const _propBox = new THREE.Box3();

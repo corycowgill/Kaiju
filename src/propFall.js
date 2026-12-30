@@ -13,8 +13,8 @@ const _key = (x, z) => Math.floor(x / CELL) * 8192 + Math.floor(z / CELL);
 
 /** A new city: nothing stands yet. */
 export function resetFallingProps(world = null) { _grid = new Map(); _tipping = []; _n = 0; _longest = 0; _world = world; if (world) { world.railCuts = []; world.fellHooks = []; } }
-/** parts: [{ ims: [InstancedMesh...], i }]; (x, z): its foot; h: how tall; long: its longer side on the ground. */
-export function addFallingProp(x, z, h, long, parts, car = null) {
+/** parts: [{ ims: [InstancedMesh...], i }]; (x, z): its foot; h: how tall; long: its longer side on the ground; y: the floor it stands on. */
+export function addFallingProp(x, z, h, long, parts, car = null, y = 0) {
   const k = _key(x, z);
   let c = _grid.get(k);
   if (!c) _grid.set(k, c = []);
@@ -22,7 +22,7 @@ export function addFallingProp(x, z, h, long, parts, car = null) {
   // man-high or more, it comes down where it is (the elevated railway, its stations, a kiosk)
   const how = long <= h * 1.25 ? 'tip' : h < 1.1 ? 'flat' : 'drop', near = how === 'drop' ? long * 0.34 : 0;
   _longest = Math.max(_longest, near);
-  c.push({ x, z, h, how, near, parts, car, was: null, t: 0, ax: 0, az: 0, to: 0, sink: 0 });
+  c.push({ x, y, z, h, how, near, parts, car, was: null, t: 0, ax: 0, az: 0, to: 0, sink: 0 });
   _n++;
 }
 /** The parked car nearest (x, z) that still stands, within reach, or null: { x, z, r, label, len, take() -> a Group standing where it stood }. */
@@ -55,7 +55,7 @@ function _pose(p, k) {
     _R.makeRotationAxis(_ax.set(p.ax, 0, p.az), p.how === 'drop' ? p.to * k : 0);
     _R.multiply(_M.makeScale(1 + 0.05 * k, 1 - (p.how === 'drop' ? 0.74 : 0.66) * k, 1 + 0.05 * k));
   }
-  _T.makeTranslation(p.x, -p.sink * k, p.z).multiply(_R).multiply(_M.makeTranslation(-p.x, 0, -p.z));
+  _T.makeTranslation(p.x, p.y - p.sink * k, p.z).multiply(_R).multiply(_M.makeTranslation(-p.x, -p.y, -p.z));
   let n = 0;
   for (const { ims, i } of p.parts) {
     _M.multiplyMatrices(_T, p.was[n++]);
@@ -78,7 +78,7 @@ export function fellProps(x, z, r) {
       const a = Math.atan2(dz, dx) + (Math.random() - 0.5) * (d < 1 ? 6 : 0.9);
       p.ax = Math.sin(a); p.az = -Math.cos(a);           // (the way it falls is across this)
       p.to = p.how === 'drop' ? (Math.random() - 0.5) * 0.22 : -(1.42 + Math.random() * 0.13);
-      if (_world?.isWater?.(p.x, p.z)) p.sink = p.h * 1.3; // (a moored boat goes down)
+      if (!p.y && _world?.isWater?.(p.x, p.z)) p.sink = p.h * 1.3; // (a moored boat goes down)
       if (p.how === 'drop' && p.h > 2) { _world?.railCuts?.push([p.x, p.z]); _world?.spawnDustBurst?.(new THREE.Vector3(p.x, 1, p.z), 4, 4); }
       p.was = p.parts.map(({ ims, i }) => { const m = new THREE.Matrix4(); ims[0].getMatrixAt(i, m); return m; });
       if (_tipping.length < SHOW) { p.t = -Math.min(0.25, d * 0.006); _tipping.push(p); } else { _pose(p, 1); p.was = null; }

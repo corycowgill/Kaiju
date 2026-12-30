@@ -47,6 +47,7 @@ import { THEATERS } from './sfTheaters.js';
 import { WATERFRONT } from './sfWaterfront.js';
 import { DOWNTOWN } from './sfDowntown.js';
 import { CIVIC } from './sfCivic.js';
+import { loadParks, clearForParks, buildSfParks } from './sfParks.js';
 
 // Real San Francisco buildings from public data (tools/chicago_buildings/, KAIJU_CITY=sf): each
 // replaces the layout's kit blocks in `replaces` with its own model, in world axes at exact
@@ -63,6 +64,7 @@ const LAYOUT_URL = './assets/levels/sf_layout.json';
 const TREES_URL = './assets/levels/sf_trees.json';
 // Where the traffic lights are, from the survey (tools/build_chicago_signals.py): { signals: [[x, z], ...] }
 const SIGNALS_URL = './assets/levels/sf_signals.json';
+const PARKS_URL = './assets/levels/sf_parks.json'; // (tools/build_sf_parks.py)
 // The city past the bounds from the footprint data (boxes, the bay and the lakes over the fetch area: cartographer)
 const SURROUND_URL = './assets/levels/sf_surround.json';
 // Dressing detail: the cable-car and streetcar lines, the ferry routes, the Bay Bridge, Alcatraz (cartographer)
@@ -101,6 +103,15 @@ function tunnelMouth(m, wall, dark, { x, z, ry }) {
   }
   box(wall, W + 0.2, 0.16, D + 0.16, 0, H, D / 2 + 0.04);
 }
+/** The lot, at its own angle, of a model that is drawn to the map's axes (sf_heroes.js: its w x d is the box round it, which in the
+ *  slanting streets holds twice the ground, and half a park). From the footprints it takes the place of; null: the box will do. */
+function turnedLot(list, h) {
+  const big = list.filter((o) => o.footprint?.length > 2).sort((a, b) => b.w * b.d - a.w * a.d)[0];
+  if (!big) return null;
+  const r = big.rot || 0, c = Math.cos(r), s = Math.sin(r); let w = 0, d = 0;
+  for (const o of list) for (const [x, z] of o.footprint || []) { const dx = x - h.x, dz = z - h.z; w = Math.max(w, Math.abs(dx * c - dz * s)); d = Math.max(d, Math.abs(dx * s + dz * c)); }
+  return w > 0.5 && d > 0.5 && w * d * 4 < h.w * h.d * 0.86 ? { w: w * 2, d: d * 2, rotY: r } : null;
+}
 let _layout = null;
 /** Fetch the layout once (revalidated, so an updated JSON is picked up). */
 export async function loadSfLayout() {
@@ -119,6 +130,7 @@ export async function loadSfLayout() {
   const mine = Object.entries(OWN).filter(([, o]) => o.site && !(isMobile && o.site.desk));
   if (_HEROES.length) {
     const gone = new Set(_HEROES.flatMap((h) => h.replaces));
+    for (const h of _HEROES) h.lot = turnedLot(raw.buildings.filter((o) => h.replaces.includes(o.id)), h);
     raw.buildings = raw.buildings.filter((o) => !gone.has(o.id));
     raw.landmarks = [...raw.landmarks, ..._HEROES.map((h) => ({ id: h.id, name: h.name, x: h.x, z: h.z, rot: 0, w: h.w, d: h.d, height: h.height, heightMetres: h.heightMetres, kind: 'building' }))];
   }
@@ -146,6 +158,7 @@ export async function loadSfLayout() {
     const r = rawLm.get(lm.id) || {};
     lm.frontDir = Array.isArray(r.frontDir) ? [+r.frontDir[0], +r.frontDir[1]] : null;
     lm.onPier = !!r.onPier; lm.onWater = !!r.onWater;
+    lm.lot = _HEROES.find((h) => h.id === lm.id)?.lot || null;
   }
   // (what stands in a landmark, or whole in another lot, is not built: lots.js)
   const oneOff = new Set(_HEROES.map((h) => h.id));
@@ -172,6 +185,8 @@ export async function loadSfLayout() {
     const sg = await fetch(SIGNALS_URL, { cache: 'no-cache' });
     if (sg.ok) _layout.signals = (await sg.json()).signals;
   } catch (e) { /* no traffic lights */ }
+  _layout.survey = await loadParks(PARKS_URL);
+  if (_layout.survey) clearForParks(_layout, _layout.survey);
   return _layout;
 }
 
@@ -830,13 +845,11 @@ export function buildSf(scene, world, opts, K) {
 
   // ---- parks: Union Square, Washington Square, Yerba Buena Gardens, Civic Center Plaza, the piers and plazas ----
   const onRoad = LK.roadIndex(roads, SIDEWALK_W, 2);
-  const lmBoxes = LMS.map((lm) => {
-    const c = Math.abs(Math.cos(lm.rotY || 0)), s = Math.abs(Math.sin(lm.rotY || 0));
-    return [lm.x, lm.z, (lm.w * c + lm.d * s) / 2 + 2, (lm.w * s + lm.d * c) / 2 + 2];
-  });
+  // (by the lot as it lies: the boxes round the slanting ones took five thousand trees)
+  const lmLots = LMS.map((lm) => { const q = lm.lot || lm, r = q.rotY || 0; return { x: lm.x, z: lm.z, c: Math.cos(r), s: Math.sin(r), hw: q.w / 2 + 0.7, hd: q.d / 2 + 0.7, r: Math.hypot(q.w, q.d) / 2 + 1 }; });
   const noTree = ringPoly ? [ringPoly] : [];
   const onRing = (x, z) => !!ringPoly && pointInPoly(x, z, ringPoly);
-  const onLandmark = (x, z) => lmBoxes.some(([lx, lz, hw, hd]) => Math.abs(x - lx) < hw && Math.abs(z - lz) < hd)
+  const onLandmark = (x, z) => lmLots.some((q) => { const dx = x - q.x, dz = z - q.z; return Math.abs(dx) < q.r && Math.abs(dz) < q.r && Math.abs(dx * q.c - dz * q.s) < q.hw && Math.abs(dx * q.s + dz * q.c) < q.hd; })
     || noTree.some((poly) => pointInPoly(x, z, poly));
   for (const q of L.paths) for (const pts of clipVenue(q.points, 0)) addBatch(ribbon(pts, -Math.max(0.3, q.width / 2), Math.max(0.3, q.width / 2), 0.04), D.gravel);
   const inBuilding = LK.lotIndex(L.buildings, 0.25); // (the survey's trees and the map's outlines do not agree everywhere: crowns came up through the roofs)
@@ -921,9 +934,10 @@ export function buildSf(scene, world, opts, K) {
     return l > 1 && l < 60 ? [{ surface: 'pier', polygon: [[B.maxX - 0.1, a[1]], [B.maxX - 0.1, b[1]], [B.maxX + l + 1.5, b[1]], [B.maxX + l + 1.5, a[1]]] }] : [];
   }));
   const piers = pierDecks({ parks: [...L.parks, ...beyond], roads: roads.filter((r) => !r.expressway), sw: SIDEWALK_W, tile: 1 / SW_TILE });
+  let deckMat = null;
   if (piers) {
     // (sf-design's timber deck)
-    const deckMat = sfGround(new THREE.MeshStandardMaterial({ roughness: 1 }), 'pier');
+    deckMat = sfGround(new THREE.MeshStandardMaterial({ roughness: 1 }), 'pier');
     deckMat.userData.shared = true;
     addBatch(piers.deck, deckMat);
     addBatch(piers.wall, D.quay);
@@ -1064,7 +1078,7 @@ export function buildSf(scene, world, opts, K) {
     if (onMat(lm.x, lm.z, aw / 2, ad / 2) || (lm.kind === 'prop' && lm.h < 4 && inRingBox(lm.x, lm.z))) { console.info('[sf] landmark inside the ring venue, left out:', lm.id); continue; }
     const hp = lm.hp || Math.max(120, Math.round(lm.h * 3 + lm.w * lm.d * 0.05));
     const b = new K.Building(lm.x, lm.z, aw, ad, OWN[lm.id]?.h ?? lm.h, { skipWindows: true }); // (h: where the map is wrong about it)
-    orient(b, lm.w, lm.d, lm.rotY);
+    if (lm.lot) orient(b, lm.lot.w, lm.lot.d, lm.lot.rotY); else orient(b, lm.w, lm.d, lm.rotY);
     b._skipBodyIM = true;
     b.maxHp = hp; b.hp = hp;
     b.landmarkId = lm.id;
@@ -1608,6 +1622,10 @@ export function buildSf(scene, world, opts, K) {
       }
     }
   }
+
+  // ---- the parks, squares and shores, from the survey ----
+  if (L.survey) buildSfParks({ K, scene, world, J: L.survey, L, M, D, S: { lawn: lawnMat, grass: grassMat, walk: swMat, plaza: plazaMat, asphalt: roadMat, deck: deckMat }, lite, glb, buildings, grid, animators, addBatch, polygonGeom, pointInPoly, tree, piers, isWater, splash: waterSplash, placeKit, kit: _kit, B,
+    blocked: (x, z) => onRing(x, z) || inRingBox(x, z) || (inWater(x, z) && !piers?.on(x, z)) });
 
   // ---- the Title Match venue (wrestling mode only) ----
   if (ring) buildArena(scene, world, { lite, glb, animators, grid, inside: null });

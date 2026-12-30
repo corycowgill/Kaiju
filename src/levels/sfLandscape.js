@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { chicagoTreeSurface } from './chicagoMaterials.js';
 
 // San Francisco trees. Same build as Seattle's / Chicago's / DC's / NYC's
-// park trees (one canopy + one wood mesh per tree, alpha-tested leaf cards,
+// park trees (one mesh per tree, its leaves and its bark side by side in one picture: half the draws; alpha-tested leaf cards,
 // near / far LOD twins registered with the city kit, the shared tree shader
 // family via chicagoTreeSurface: no new onBeforeCompile) with the city's species:
 //  - 'palm': Canary Island date palm, the Embarcadero's and Market Street's
@@ -18,6 +18,9 @@ import { chicagoTreeSurface } from './chicagoMaterials.js';
 //  - 'ficus': Indian laurel fig, the commonest downtown street tree: smooth
 //    grey trunk, a dense dark glossy ball of small leaves (~11 m).
 //  - 'cherry': flowering plum / cherry, low and spreading, pale pink blossom (~7 m).
+//  - 'poplar': Lombardy poplar (Washington Square, Walton Square): a narrow upright flame of small leaves (~19 m).
+//  - 'pollard': the Civic Center's London planes, cut back to their knuckles every winter: a stout trunk, short thick
+//    limbs, each with a ball of leaves on its fist (~6 m).
 // Layout kinds: 'palm', 'plane', 'park' (cypress, plane, ficus with the odd
 // redwood and palm), 'street' (ficus / plane / flowering plum), 'evergreen'
 // (and its alias 'conifer': cypress and redwood). Unknown kinds fall back to 'park'.
@@ -25,14 +28,15 @@ import { chicagoTreeSurface } from './chicagoMaterials.js';
 // scale of 0.8 (sf.js PS x 1.0) lands on the species' true height at the
 // level's 0.2 u/m; pass s ~ 0.9-1.1 x PS for natural variation.
 let templates;
+const ONE_SHAPE = new Set(['poplar', 'pollard']);
 const hash = (x, z) => {
   const value = Math.sin(x * 127.1 + z * 311.7) * 43758.5453;
   return value - Math.floor(value);
 };
 const UPM = 0.2, REF_SCALE = 0.8;
 
-function dataTexture(pixels, size) {
-  const texture = new THREE.DataTexture(pixels, size, size);
+function dataTexture(pixels, width, height) {
+  const texture = new THREE.DataTexture(pixels, width, height);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.generateMipmaps = true;
   texture.minFilter = THREE.LinearMipmapLinearFilter;
@@ -50,6 +54,8 @@ const LEAF = {
   plane: { shape: 'lobed', bg: [74, 96, 50], count: 70, len: [6, 6], green: [84, 54] },
   ficus: { shape: 'lobed', bg: [48, 74, 40], count: 150, len: [3.2, 2.4], green: [66, 40] },
   cherry: { shape: 'blossom', bg: [214, 168, 184], count: 150, len: [2.6, 2.2], green: [96, 50] },
+  poplar: { shape: 'lobed', bg: [66, 92, 44], count: 150, len: [3.4, 2.6], green: [78, 46] },
+  pollard: { shape: 'lobed', bg: [78, 104, 48], count: 84, len: [5.4, 4.4], green: [92, 50] },
   palm: { shape: 'pinnate', bg: [70, 96, 50], green: [88, 44], tint: [.74, .42] },
 };
 
@@ -68,7 +74,7 @@ function paintBlade(pixels, size, tileX, tileY, x, y, heading, length, width, rg
 }
 
 function leafAtlas(kind) {
-  const spec = LEAF[kind], size = 256, tileSize = size / 2;
+  const spec = LEAF[kind], size = 256, tileSize = size / 2, bark = barkPixels(kind);
   const pixels = new Uint8Array(size * size * 4);
   for (let i = 0; i < pixels.length; i += 4) pixels.set([...spec.bg, 0], i);
   const green = (i, tile) => {
@@ -151,7 +157,13 @@ function leafAtlas(kind) {
       paintBlade(pixels, size, tileX, tileY, x, y, heading, length, width, rgb, shape);
     }
   }
-  return dataTexture(pixels, size);
+  // (the bark beside them, twice over: 512 x 256)
+  const both = new Uint8Array(size * 2 * size * 4);
+  for (let y = 0; y < size; y++) {
+    both.set(pixels.subarray(y * size * 4, (y + 1) * size * 4), y * size * 8);
+    for (let x = 0; x < size; x += 128) both.set(bark.subarray((y % 128) * 128 * 4, ((y % 128) + 1) * 128 * 4), (y * size * 2 + size + x) * 4);
+  }
+  return dataTexture(both, size * 2, size);
 }
 
 // tiling value noise on a size/cell grid (128 px textures), 0..1
@@ -162,7 +174,7 @@ function vnoise(x, y, cell, seed, size = 128) {
   return (v(x0, y0) * (1 - sx) + v(x0 + 1, y0) * sx) * (1 - sy) + (v(x0, y0 + 1) * (1 - sx) + v(x0 + 1, y0 + 1) * sx) * sy;
 }
 
-function barkTexture(kind) {
+function barkPixels(kind) {
   const size = 128, pixels = new Uint8Array(size * size * 4);
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
     let rgb;
@@ -181,7 +193,7 @@ function barkTexture(kind) {
       const edge = Math.abs(fx) * 1.6 + Math.abs(fy) * 1.9;
       const v = 96 + (edge > .78 ? -34 : 14 * (1 - edge)) + hash(x, y) * 10;
       rgb = [v * 1.05, v * .96, v * .82];
-    } else if (kind === 'plane') { // exfoliating jigsaw patches: cream, olive, grey-brown
+    } else if (kind === 'plane' || kind === 'pollard') { // exfoliating jigsaw patches: cream, olive, grey-brown
       const p = vnoise(x, y, 16, 3) * .65 + vnoise(x, y, 8, 5) * .35, q = vnoise(x, y, 11, 9);
       const n = hash(x, y) * 8;
       rgb = p > .62 ? [196, 188, 152] : p < .36 ? [118, 112, 96] : q > .5 ? [146, 144, 112] : [162, 154, 126];
@@ -197,9 +209,7 @@ function barkTexture(kind) {
     }
     pixels.set([...rgb, 255], (y * size + x) * 4);
   }
-  const texture = dataTexture(pixels, size);
-  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-  return texture;
+  return pixels;
 }
 
 function tint(geometry, color, canopy, h) {
@@ -216,12 +226,14 @@ function tint(geometry, color, canopy, h) {
 
 function branch(start, end, baseRadius, tipRadius, sides) {
   const direction = end.clone().sub(start);
-  const geometry = new THREE.CylinderGeometry(tipRadius, baseRadius, direction.length(), sides, 1, true);
+  const long = Math.max(1, Math.round(direction.length() * .35));
+  const geometry = new THREE.CylinderGeometry(tipRadius, baseRadius, direction.length(), sides, long, true);
   const rotation = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize());
   const center = start.clone().lerp(end, .5);
   geometry.applyQuaternion(rotation).translate(center.x, center.y, center.z);
   const uv = geometry.attributes.uv;
-  for (let i = 0; i < uv.count; i++) uv.setY(i, (start.y + uv.getY(i) * (end.y - start.y)) * .7);
+  // (up its half of the picture and down again, a ring of points at each turn)
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, .51 + uv.getX(i) * .48, .01 + .98 * (Math.round(uv.getY(i) * long) % 2));
   return geometry;
 }
 
@@ -230,7 +242,7 @@ function leafCard(center, width, height, yaw, pitch, tile) {
   geometry.rotateX(pitch).rotateY(yaw).translate(center.x, center.y, center.z);
   const uv = geometry.attributes.uv;
   for (let i = 0; i < uv.count; i++) {
-    uv.setXY(i, (tile % 2) * .5 + .007 + uv.getX(i) * .486, Math.floor(tile / 2) * .5 + .007 + uv.getY(i) * .486);
+    uv.setXY(i, ((tile % 2) * .5 + .007 + uv.getX(i) * .486) * .5, Math.floor(tile / 2) * .5 + .007 + uv.getY(i) * .486);
   }
   return geometry;
 }
@@ -245,6 +257,8 @@ const SPECIES = {
   plane: { form: 'fork', trunkH: 3.0, trunkR: .62, limbs: 6, tipH: [7.4, 10.6], spread: [4.4, 5.6], arch: .15, cards: 22, card: 2.0, h: 11.6, crownFill: 18, leaf: [0xc4d2a8, 0xccd8ae], wood: [0xe0dccc, 0xd8d2be] },
   ficus: { form: 'fork', trunkH: 2.8, trunkR: .4, limbs: 6, tipH: [6.6, 8.6], spread: [3.0, 3.8], arch: .1, cards: 20, card: 1.6, h: 9.0, crownFill: 20, leaf: [0xc0d0b0, 0xc8d6b4], wood: [0xdcdad4, 0xd4d2cc] },
   cherry: { form: 'fork', trunkH: 1.4, trunkR: .3, limbs: 6, tipH: [3.6, 5.2], spread: [3.0, 4.0], arch: .15, cards: 9, card: 1.5, h: 5.6, leaf: [0xf8f0f2, 0xf4ecee], wood: [0xd0c6b8, 0xc8bcac] },
+  poplar: { form: 'conifer', h: 14, trunkR: .36, base: .1, R: 1.15, whorls: 17, per: 5, droop: -1.5, upturn: .6, cards: 3, card: 1.25, pitch: .5, bulge: 1, leaf: [0xc6d6a8, 0xcedcae], wood: [0xd8d4cc, 0xd0ccc2] },
+  pollard: { form: 'fork', trunkH: 3.4, trunkR: .5, limbs: 8, tipH: [4.7, 5.5], spread: [1.9, 2.6], arch: .5, cards: 13, card: 1.25, h: 6.2, crownFill: 12, fist: .3, leaf: [0xc8d6aa, 0xd0dcb0], wood: [0xe0dccc, 0xd8d2be] },
   palm: { form: 'palm', h: 10.6, trunkH: 7.4, trunkR: .5, fronds: 26, frondL: 4.6, frondW: 1.7, card: 1, leaf: [0xd0dcb8, 0xc8d6b2], wood: [0xd8d0c0, 0xd0c8b8] },
 };
 // layout kinds -> [cumulative pick, species, true height (m)] picked by the tree's position hash
@@ -255,6 +269,8 @@ const KINDS = {
   plane: [[1, 'plane', 13]],
   ficus: [[1, 'ficus', 11]],
   cherry: [[1, 'cherry', 7]],
+  poplar: [[1, 'poplar', 19]],
+  pollard: [[1, 'pollard', 6]],
   park: [[.36, 'cypress', 20], [.6, 'plane', 17], [.82, 'ficus', 14], [.93, 'redwood', 30], [1, 'palm', 16]],
   street: [[.5, 'ficus', 11], [.86, 'plane', 12], [1, 'cherry', 7]],
   evergreen: [[.74, 'cypress', 21], [1, 'redwood', 32]],
@@ -298,7 +314,7 @@ function makeTemplate(kind, variant, far) {
         for (let c = 0; c < 2; c++) {
           const j = r * 2 + c, sx = (c ? .5 : -.5) * w * (.35 + .65 * Math.sin(Math.PI * Math.min(1, .15 + t * .85)));
           p.setXYZ(j, nut.x + dir.x * (out + .3) + side.x * sx, nut.y + up - .1, nut.z + dir.z * (out + .3) + side.z * sx);
-          uv.setXY(j, (tile % 2) * .5 + .007 + c * .486, Math.floor(tile / 2) * .5 + .007 + (1 - t) * .486);
+          uv.setXY(j, ((tile % 2) * .5 + .007 + c * .486) * .5, Math.floor(tile / 2) * .5 + .007 + (1 - t) * .486);
         }
       }
       g.computeVertexNormals();
@@ -318,7 +334,7 @@ function makeTemplate(kind, variant, far) {
     for (let w = 0; w < whorls; w++) {
       const f = w / (whorls - 1);                                       // 0 crown base .. 1 top
       const y0 = sp.h * (sp.base + (.97 - sp.base) * f);
-      const spread = (sp.R * Math.pow(1 - f, .95) + .35) * (.85 + hash(w, variant + 30) * .3);
+      const spread = (sp.R * (sp.bulge ? Math.sin(Math.PI * (.16 + .8 * f)) : Math.pow(1 - f, .95)) + .35) * (.85 + hash(w, variant + 30) * .3);
       const per = far ? Math.max(3, sp.per - 2) : sp.per;
       for (let k = 0; k < per; k++) {
         const angle = k * (Math.PI * 2 / per) + w * 2.39996 + variant * .7 + (hash(w * 7 + k, variant) - .5) * .5;
@@ -353,7 +369,8 @@ function makeTemplate(kind, variant, far) {
         wood.push(branch(mid, tip, sp.trunkR * .3, .05, 5));
         const twig = tip.clone().add(dir.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), 1.0).multiplyScalar(spread * .3));
         twig.y -= sp.h * .06;
-        wood.push(branch(mid, twig, sp.trunkR * .18, .02, 4));
+        if (!sp.fist) wood.push(branch(mid, twig, sp.trunkR * .18, .02, 4));
+        else { const g = new THREE.SphereGeometry(sp.fist, 6, 4).translate(tip.x, tip.y, tip.z), uv = g.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, .51 + uv.getX(k) * .4, uv.getY(k) * .4); wood.push(g); }
       }
       addCards(mid, tip, i, far ? Math.ceil(sp.cards / 2.5) : sp.cards);
     }
@@ -373,10 +390,13 @@ function makeTemplate(kind, variant, far) {
     geometry.userData.shared = true;
     return geometry;
   };
-  const canopy = merge(leaves, leafColor, true);
-  canopy.userData.soldierOccluder = true;
-  return [canopy, merge(wood, woodColor, false)];
+  const g = mergeGeometries([merge(leaves, leafColor, true), merge(wood, woodColor, false)]);
+  g.userData.shared = true; g.userData.soldierOccluder = true;
+  return g;
 }
+
+/** The leaves of shrubs and of flowers: the ficus's and the cherry's pictures, tinted by whoever plants them (sfParks.js). */
+export const shrubLeaves = () => ({ leaf: templates.ficus[0].material, bloom: templates.cherry[0].material });
 
 /** San Francisco tree factory: (x, z, scale, kind) => Object3D, like createNycTrees.
  *  kind: 'palm' | 'cypress' | 'redwood' | 'plane' | 'ficus' | 'cherry' | layout kinds 'park' | 'street' | 'evergreen'
@@ -385,34 +405,26 @@ export function createSfTrees(K, lite = false, glb = true) {
   if (!templates) {
     templates = {};
     for (const kind of Object.keys(SPECIES)) {
-      const materials = [
-        new THREE.MeshStandardMaterial({ name: `SF ${kind} canopy`, map: leafAtlas(kind), side: THREE.DoubleSide, roughness: .95 }),
-        new THREE.MeshStandardMaterial({ name: `SF ${kind} bark`, map: barkTexture(kind), side: THREE.DoubleSide, roughness: 1 }),
-      ];
-      for (const material of materials) { material.userData.shared = true; chicagoTreeSurface(material); }
-      // phones: one shape per species (fewer instanced batches)
-      templates[kind] = (lite ? [0] : [0, 1]).map((variant) => {
+      const material = chicagoTreeSurface(new THREE.MeshStandardMaterial({ name: `SF ${kind} canopy`, map: leafAtlas(kind), side: THREE.DoubleSide, roughness: .96 }));
+      material.userData.shared = true;
+      // phones, and the kinds that stand in one or two places only: one shape per species (fewer instanced batches)
+      templates[kind] = (lite || ONE_SHAPE.has(kind) ? [0] : [0, 1]).map((variant) => {
         const near = makeTemplate(kind, variant, false), far = makeTemplate(kind, variant, true);
-        near[0].computeBoundingBox(); near[1].computeBoundingBox();
-        const h = Math.max(near[0].boundingBox.max.y, near[1].boundingBox.max.y);
-        return { near, far, materials, h };
+        near.computeBoundingBox();
+        return { near, far, material, h: near.boundingBox.max.y };
       });
     }
   }
-  for (const kind in templates) for (const template of templates[kind]) for (let i = 0; i < 2; i++) {
-    K.registerLod1(template.near[i], template.far[i]);
-  }
+  for (const kind in templates) for (const template of templates[kind]) K.registerLod1(template.near, template.far);
   return (x = 0, z = 0, scale = 1, kind = 'park') => {
     const seed = hash(x, z), pick = hash(z * 1.7, x * .3);
     const mix = KINDS[kind] || KINDS.park;
     const [, species, trueM] = mix.find(([p]) => pick <= p) || mix[mix.length - 1];
     const set = templates[species];
     const template = set[seed > .5 ? set.length - 1 : 0], root = new THREE.Group();
-    for (let i = 0; i < 2; i++) {
-      const mesh = new THREE.Mesh((glb ? template.near : template.far)[i], template.materials[i]);
-      mesh.receiveShadow = true;
-      root.add(mesh);
-    }
+    const mesh = new THREE.Mesh(glb ? template.near : template.far, template.material);
+    mesh.receiveShadow = true;
+    root.add(mesh);
     root.position.set(x, 0, z);
     root.rotation.y = seed * Math.PI * 2;
     // fit: template height -> true metres at 0.2 u/m when scale = 0.8 (sf.js PS)
