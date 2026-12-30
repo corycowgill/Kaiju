@@ -3,6 +3,7 @@
 // Fifth Avenue, jewellers on West 47th, Korean signs up the walls of West 32nd, kitchens on Ninth and Restaurant Row, trimmings
 // and fabrics in the Thirties, lobbies on Park, canopies on the Upper East Side. One picture for them all, drawn here at load
 // (every name in it is made up, or only says what is sold), and a draw for each piece of town: Hung, nycHang.js.
+import { Q_HIGH } from '../quality.js';
 import * as THREE from 'three';
 import { rnd } from './nycKit.js';
 import { Hung } from './nycHang.js';
@@ -259,7 +260,7 @@ export function buildShops(c) {
   if (!lite) for (const [id, [x, z, y, r]] of Object.entries(S.roofs || {})) roofTop(on, by.get(id), id, x, z, y, r);
   if (!lite) for (const [id, l] of Object.entries(S.painted || {})) { const b = by.get(id); if (b && !b.destroyed) for (const [x0, z0, x1, z1, y, t, k] of l) { on.face(b, [x0, y, z0], [x1, y, z1], [x1, y + t, z1], [x0, y + t, z0], MISC.painted[k]); on.piece(b, (x0 + x1) / 2, y + t / 2, (z0 + z1) / 2); } } // (what a painter wrote on a side wall, long ago)
   // the kit's houses turn their fronts to the side streets: at a corner the avenue had a bare brick wall. Shops there too, once the models stand
-  if (!lite) c.K.onTemplatesReady(() => {
+  if (Q_HIGH && !lite) c.K.onTemplatesReady(() => {
     const t0 = performance.now(), hung = new Hung(c, shopMaterial(lite), { name: 'corner shops', tile: 420 }); let k = 0;
     for (const [b, wall] of cornerWalls(c)) { dress(b, (b.layoutId || 'k') + Math.round(b.x) + ',' + Math.round(b.z), [wall], hung); k++; }
     const n = { walls: k, draws: hung.done(), ms: Math.round(performance.now() - t0) }; if (c.world?.nycOwn) c.world.nycOwn.corners = n;

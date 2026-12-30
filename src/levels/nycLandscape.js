@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { chicagoTreeSurface } from './chicagoMaterials.js';
+import { Q_HIGH } from '../quality.js';
 
 // New York City trees (owner: nyc-design). Same build as Chicago's / DC's park
 // trees (one canopy + one wood mesh per tree, alpha-tested leaf cards, near /
@@ -282,6 +283,7 @@ function makeTemplate(kind, variant, far) {
  *  kind: 'elm' | 'plane' | 'oak' | 'ornamental' | layout kinds 'park' | 'street'.
  *  scale: nyc.js passes s * PS (PS 0.8); s = 1 lands on the true height. */
 export function createNycTrees(K, lite = false, glb = true) {
+  const near = glb && (lite || Q_HIGH); // (a desktop on LOW: near and far the light tree, or the parks' five thousand alone are a quarter of its triangles)
   if (!templates) {
     templates = {};
     for (const kind of Object.keys(SPECIES)) {
@@ -310,7 +312,7 @@ export function createNycTrees(K, lite = false, glb = true) {
     const set = templates[species];
     const template = set[seed > .5 ? set.length - 1 : 0], root = new THREE.Group();
     for (let i = 0; i < 2; i++) {
-      const mesh = new THREE.Mesh((glb ? template.near : template.far)[i], template.materials[i]);
+      const mesh = new THREE.Mesh((near ? template.near : template.far)[i], template.materials[i]);
       mesh.receiveShadow = true;
       root.add(mesh);
     }

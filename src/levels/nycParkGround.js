@@ -3,6 +3,7 @@
 // OpenStreetMap: ODbL 1.0). Every surface is a set of polygons that overlap no other, in its own colour on one of three maps
 // (turf, asphalt, stone): three draws for all of it. What stands on it is trodden flat bit by bit, or falls as one of the
 // city's buildings does. Units: .2 u a metre. +X east, -Z north.
+import { Q_HIGH } from '../quality.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { nycGround } from './nycMaterials.js';
@@ -129,7 +130,7 @@ const FENCES = {
 };
 /** A fence along a line of [x, z]: each length is trodden down by itself. */
 export function fence(Q, kind, P, y, c) {
-  const f = FENCES[kind], lite = c.lite; if (!f) return;
+  const f = FENCES[kind], lite = c.lite || !Q_HIGH; if (!f) return;
   for (let i = 0; i + 1 < P.length; i++) {
     const [ax, az] = P[i], [bx, bz] = P[i + 1], len = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(len / (lite ? f.step * 1.8 : f.step))), ry = Math.atan2(-(bz - az), bx - ax);
     if (len > 0.05) for (let k = 0; k < n; k++) {
@@ -156,10 +157,10 @@ const PLAY = {
 export function dressParks(c, Q) {
   const { L, scene, lite, tree, inRingBox, pointInPoly } = c, J = L.park; if (!J) return {};
   const out = { trees: 0, benches: 0, lamps: 0 };
-  // trees (a phone: one in three)
+  // trees (a phone: one in three; a desktop on LOW: a good half)
   for (let i = 0; i < J.trees.length; i += 4) {
     const x = J.trees[i] / 10, z = J.trees[i + 1] / 10, k = J.trees[i + 2], kind = J.kinds[k % 100];
-    if ((lite && hash(x * 1.3, z) > 0.32) || inRingBox(x, z)) continue;
+    if (hash(x * 1.3, z) > (lite ? 0.32 : Q_HIGH ? 1 : 0.55) || inRingBox(x, z)) continue;
     tree(x, z, J.trees[i + 3] / 100, kind, k > 99 ? DECK_Y : 0); out.trees++;
   }
   // rocks
@@ -181,7 +182,7 @@ export function dressParks(c, Q) {
   }
   for (const [hi, r] of J.beds || []) {
     const P = ring(r), [cx, cz] = middle(P); if (inRingBox(cx, cz)) continue;
-    const S = planting(new Skin(), P, cx, cz, hi ? DECK_Y : 0.03, lite ? 1.6 : 5.5, pointInPoly); if (S.list.length) Q.small(S, cx, cz, 0, 1.2);
+    const S = planting(new Skin(), P, cx, cz, hi ? DECK_Y : 0.03, lite ? 1.6 : Q_HIGH ? 5.5 : 2.6, pointInPoly); if (S.list.length) Q.small(S, cx, cz, 0, 1.2);
   }
   // playgrounds and courts
   for (const [thing, x, z, r, hi] of J.play || []) { if (inRingBox(x, z, 1, 1)) continue; const S = new Skin(); PLAY[thing](S, hi ? DECK_Y : 0.03); Q.small(S, x, z, r, 0.7); }
