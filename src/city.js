@@ -7697,9 +7697,9 @@ function laneOffset(e, lane) {
 }
 const _lanes = (e) => (e.laneOff < 1 ? 1 : Math.min(4, Math.max(1, Math.floor((e.laneOff * 2 - 0.75 - (e.median || 0)) / 0.78))));
 const _laneNo = (e, lane) => { const n = _lanes(e); return Math.min(n - 1, Math.floor(lane * n)); };
-/** May this vehicle go down that street? (Long ones keep to wide streets, lorries off Lake Shore Drive: levels mark it noTrucks.) */
+/** May this vehicle go down that street? (Long ones keep to wide streets, lorries off Lake Shore Drive: levels mark it noTrucks; a street for buses alone: busOnly, and the net too.) */
 const _LORRY = /^fleet:(garbage|cement|dump|tow|flatbed|semi|tanker|taco|parcel|bread)/;
-const _mayUse = (c, e) => !(c.minRoadW && e.laneOff * 4 < c.minRoadW) && !(e.noTrucks && c.lorry);
+const _mayUse = (c, e) => !(c.minRoadW && e.laneOff * 4 < c.minRoadW) && !(e.noTrucks && c.lorry) && !(e.busOnly && !c.bus);
 const _carTemplates = []; // array of { scene, box, len, parked } after loading
 
 /** Car clone length in world units (old templates have no len: a 4.5 m sedan). */
@@ -7854,7 +7854,7 @@ export class Car {
       // major streets: Loop bus routes run on State, Michigan, Madison,
       // Jackson... not 4.5u side streets
       this.minRoadW = tpl.minRoadW ?? (tpl.len && tpl.len >= 10 ? 6.5 : 0);
-      this.lorry = _LORRY.test(tpl.url);
+      this.lorry = _LORRY.test(tpl.url); this.bus = /bus/.test(tpl.url);
       const size = tpl.box.getSize(new THREE.Vector3());
       const targetLen = _carTargetLen(tpl);
       this.len = targetLen; this.label = _vehicleLabel(tpl); this.kind = tpl.url; this.metres = tpl.len || 4.5;
@@ -8032,11 +8032,12 @@ export class Car {
     while (this.t > e.len && guard++ < 4) {
       this.t -= e.len;
       const node = this.from === e.a ? e.b : e.a;
-      const out = net.nodes[node].edges;
+      let out = net.nodes[node].edges;
+      if (net.busOnly && !this.bus) { const mine = out.filter((ei) => ei === this.edge || !net.edges[ei].busOnly); if (mine.length > 1) out = mine; }
       // Any edge but the one we came along (U-turn only at dead ends)
       let next = this.edge;
       if (out.length > 1) {
-        const wide = this.minRoadW || this.lorry ? out.filter((ei) => ei !== this.edge && _mayUse(this, net.edges[ei])) : [];
+        const wide = this.minRoadW || this.lorry || net.busOnly ? out.filter((ei) => ei !== this.edge && _mayUse(this, net.edges[ei])) : [];
         // (queue: rather into a street with room in it than into the tail of those who wait at its lights)
         const room = net.signals?.queue && out.length > 2 ? (wide.length ? wide : out).filter((ei) => ei !== this.edge && _clearAt(net, this, ei, node, 0)) : [];
         if (room.length) next = room[Math.floor(Math.random() * room.length)];
@@ -8179,7 +8180,7 @@ export function buildRoadNet(roads, snap = 1.5) {
 
 /** An edge of the net at random: by its length, and an avenue of many lanes before a side street. */
 function _busyEdge(net) {
-  if (!net._busy) { let t = 0; net._busy = net.edges.map((e) => (t += e.deck?.broken ? 0 : e.len * Math.min(5, Math.max(1, (e.laneOff * 4 / 5) ** 1.3)))); }
+  if (!net._busy) { let t = 0; net._busy = net.edges.map((e) => (t += e.deck?.broken || e.busOnly ? 0 : e.len * Math.min(5, Math.max(1, (e.laneOff * 4 / 5) ** 1.3)))); }
   const w = net._busy, r = Math.random() * w[w.length - 1];
   let a = 0, b = w.length - 1;
   while (a < b) { const m = (a + b) >> 1; if (w[m] < r) a = m + 1; else b = m; }

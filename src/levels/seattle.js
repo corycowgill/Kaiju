@@ -29,8 +29,9 @@ import { sinkFreeway } from './seattleFreeway.js';
 import { layBlocks, flat as flatOf } from './seattleBlocks.js';
 import { hood } from './seattleHoods.js';
 import { hangFronts } from './seattleFronts.js';
-import { digRails, layRails } from './seattleRails.js';
+import { digRails, layRails, amongCars, inlaid } from './seattleRails.js';
 import { hangWires } from './seattleWires.js';
+import { busVehicles, runBuses, dressBuses, inYard } from './seattleBuses.js';
 import { clearTerminal, layTerminal, inTerminal, CRANES } from './seattleTerminal.js';
 import { assetURL } from '../assetCache.js';
 import { splashPool } from './chicago_harbor.js';
@@ -58,7 +59,7 @@ for (const h of _HEROES) SEATTLE_LANDMARK_GLBS.push({ id: h.id, file: h.file, tr
 // The cartographer's layout (the integrator's placeholder before it: seattle_layout_placeholder.json,
 // devtools/seattle/integrator/make_placeholder.mjs)
 const LAYOUT_URL = './assets/levels/seattle_layout.json';
-const I5_URL = './assets/levels/seattle_i5.json', BLOCKS_URL = './assets/levels/seattle_blocks.json', FRONTS_URL = './assets/levels/seattle_fronts.json', RAILS_URL = './assets/levels/seattle_rails.json';
+const I5_URL = './assets/levels/seattle_i5.json', BLOCKS_URL = './assets/levels/seattle_blocks.json', FRONTS_URL = './assets/levels/seattle_fronts.json', RAILS_URL = './assets/levels/seattle_rails.json', BUSES_URL = './assets/levels/seattle_buses.json';
 // The cartographer's tree survey ([x, z, kind, osm]; layout meta.trees: false when there is none)
 const TREES_URL = './assets/levels/seattle_trees.json';
 // Where the traffic lights are, from the survey (tools/build_chicago_signals.py): { signals: [[x, z], ...] }
@@ -84,7 +85,8 @@ export async function loadSeattleLayout() {
   settleLandmarks(raw, SEATTLE_HEROES);
   clearTerminal(raw);
   const rails = await fetch(RAILS_URL, { cache: 'no-cache' }).then((q) => (q.ok ? q.json() : null)).catch(() => null);
-  if (rails) { const off = new Set(rails.drop); raw.buildings = raw.buildings.filter((o) => !off.has(o.id)); raw.parks = raw.parks.filter((o) => !off.has(o.id)); } // (what filled the railway's yard)
+  if (rails) rails.buses = await fetch(BUSES_URL, { cache: 'no-cache' }).then((q) => (q.ok ? q.json() : null)).catch(() => null);
+  if (rails) { const off = new Set([...rails.drop, ...(rails.buses?.drop || [])]); raw.buildings = raw.buildings.filter((o) => !off.has(o.id)); raw.parks = raw.parks.filter((o) => !off.has(o.id)); } // (what filled the railway's yard and the bus bases)
   settleParks(raw, await loadParks()); // (the parks and squares as surveyed take the place of the map's: seattleParks.js)
   if (_HEROES.length) {
     const gone = new Set(_HEROES.flatMap((h) => h.replaces));
@@ -275,7 +277,7 @@ export function seattlePropGLBs() {
 }
 /** Seattle-only vehicle defs for loadCarTemplates. */
 export function seattleVehicleGLBs() {
-  return SEATTLE_VEHICLE_GLBS.filter((v) => v.ready).map((v) => ({ ...v, levels: ['seattle'] }));
+  return [...SEATTLE_VEHICLE_GLBS.filter((v) => v.ready), ...busVehicles(isMobile)].map((v) => ({ ...v, levels: ['seattle'] }));
 }
 
 // --------------- materials ---------------
@@ -786,6 +788,10 @@ export function buildSeattle(scene, world, opts, K) {
     if (run.length >= 2) netRoads.push({ width: r.width, points: run });
   }
   const net = K.buildRoadNet(netRoads, 0.3);
+  if (L.rails?.buses) { // (Third Avenue is the buses' own, from Stewart Street to Yesler Way)
+    const T = roads.filter((r) => r.name === '3rd Avenue'), on = (x, z) => T.some((r) => r.points.some((p, i) => { if (!i) return false; const q = r.points[i - 1], X = p[0] - q[0], Z = p[1] - q[1], t = Math.max(0, Math.min(1, ((x - q[0]) * X + (z - q[1]) * Z) / (X * X + Z * Z || 1))); return Math.hypot(x - q[0] - X * t, z - q[1] - Z * t) < 0.5; }));
+    for (const e of net.edges) { const a = net.nodes[e.a], b = net.nodes[e.b], z = (a.z + b.z) / 2; if (z > -86 && z < 146 && [0.1, 0.5, 0.9].every((k) => on(a.x + (b.x - a.x) * k, a.z + (b.z - a.z) * k))) e.busOnly = net.busOnly = true; }
+  }
   let roadMat = null, streets = null;
   {
     const asphalt = roadMat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 });
@@ -809,7 +815,7 @@ export function buildSeattle(scene, world, opts, K) {
   for (const q of L.paths) for (const pts of clipVenue(q.points, 0)) addBatch(ribbon(pts, -Math.max(0.3, q.width / 2), Math.max(0.3, q.width / 2), 0.04), D.gravel);
   const inBuilding = LK.lotIndex(L.buildings, 0.25); // (the survey's trees and the map's outlines do not agree everywhere: crowns came up through the roofs)
   const treeOK = (x, z, poly) => (!poly || pointInPoly(x, z, poly)) && !isWater(x, z) && !onRoad(x, z, 1.2) && !onLandmark(x, z) && !inBuilding(x, z);
-  let trees = 0;
+  let trees = 0, kerbAt = null;
   // The surveyed trees, in order until the cap: the park trees and conifers,
   // then the street trees thinned evenly.
   // Instanced (draws by template, not by tree); phone LOW keeps the park.
@@ -819,7 +825,7 @@ export function buildSeattle(scene, world, opts, K) {
   // The parks and squares as surveyed (seattleParks.js): ground, beds, trees, benches, lamps; and the water of the fountains
   const waters = new Waters();
   stats.parks = buildParks({ scene, world, lite, high: Q_HIGH, animators, tree: (x, z, s, kind, y = 0) => { if (trees >= TREE_CAP || dug?.has(x, z)) return; const o = makeParkTree(x, z, s * PS, kind); if (y) { o.position.y += y; o.updateMatrix(); } scene.add(o); trees++; }, dry: (x, z) => !inWater(x, z) && !dug?.has(x, z), clear: (x, z) => !inBuilding(x, z) && !onHero(x, z), free: (x, z) => !onRing(x, z) && !inRingBox(x, z) });
-  if (L.blocks) stats.blocks = layBlocks({ scene, world, lite, data: L.blocks, tree, ok: (x, z) => !inRingBox(x, z, 0.6, 0.6) && !onLandmark(x, z) });
+  if (L.blocks) stats.blocks = layBlocks({ scene, world, lite, data: L.blocks, tree, ok: (x, z) => !inRingBox(x, z, 0.6, 0.6) && !onLandmark(x, z) && !(L.rails?.buses && inYard(x, z)) });
   {
     const beds = new Beds(lite);
     layTerminal({ beds, ok: (x, z) => !inRingBox(x, z), addFlat: (T, y, c) => { const g = flatOf(T, y); const m = new THREE.Mesh(g, LK.decal(new THREE.MeshStandardMaterial({ color: c, roughness: 0.9 }), 2)); m.receiveShadow = true; m.matrixAutoUpdate = false; m.name = 'terminal paint'; scene.add(m); } });
@@ -846,7 +852,7 @@ export function buildSeattle(scene, world, opts, K) {
       }
     }
     // (nearest carriageway edge: its foot, the way out from it, its direction and half width)
-    const edgeAt = (x, z, within) => {
+    const edgeAt = kerbAt = (x, z, within) => {
       const list = segs.get(Math.floor(x / SC) + ':' + Math.floor(z / SC));
       let best = null, bd = within;
       for (let j = 0; list && j < list.length; j += 2) {
@@ -874,7 +880,7 @@ export function buildSeattle(scene, world, opts, K) {
       }
       return null;
     };
-    const settled = L.trees.filter((t) => !inTerminal(t[0], t[1])).map(settle).filter(Boolean); // (L itself is kept from run to run)
+    const settled = L.trees.filter((t) => !inTerminal(t[0], t[1]) && !(L.rails?.buses && inYard(t[0], t[1]))).map(settle).filter(Boolean); // (L itself is kept from run to run)
     stats.treesSurvey = L.trees.length; stats.treesDropped = L.trees.length - settled.length;
     const list = [];
     for (const kinds of [['park', 'evergreen'], ['plane'], ['street', null]]) {
@@ -1305,7 +1311,7 @@ export function buildSeattle(scene, world, opts, K) {
     if (i5) stats.i5 = i5.build({ scene, world, addBatch, polygonGeom, tree: (x, z, s, kind) => { scene.add(makeParkTree(x, z, s * PS, kind)); trees++; }, clear: (x, z) => !inBuilding(x, z) && !onRoad(x, z, 0.4) });
     if (dug) {
       const deep = world.cutDepth, beds = new Beds(lite); world.cutDepth = (x, z) => (dug.pit(x, z) ? Math.max(0, -dug.y(x, z)) : deep(x, z));
-      const { stock, ...n } = layRails({ scene, world, lite, animators, net, data: L.rails, dig: dug, addBatch, polygonGeom, onRoad, decal: LK.decal, beds });
+      const { stock, ...n } = layRails({ scene, world, lite, animators, net, data: L.rails, dig: dug, addBatch, polygonGeom, onRoad, decal: LK.decal, beds, more: (stock) => { if (L.rails.buses) stats.buses = runBuses({ stock, net, data: L.rails.buses, lite, among: amongCars }); } });
       stats.rails = { ...n, wires: hangWires({ beds, lite, streets: roads.filter((q) => !q.expressway), tracks: [...L.rails.paths.slu, ...L.rails.paths.fh].map((P) => P.filter((p) => p[0] < 292 && p[1] > -441)), onRoad, ok: (x, z) => !inBuilding(x, z) }) };
       beds.build(scene, world, 'stops and wires'); world.rails = stock;
     }
@@ -1532,23 +1538,13 @@ export function buildSeattle(scene, world, opts, K) {
     // Traffic lights (signals.js: what to say there to add one or refuse one)
     cityLights({ K, scene, world, animators, buildings, lite, roads, points: L.signals, traffic: net, prop: 'seattle_traffic_signal', height: propH('seattle_traffic_signal', 1.6), tile: lite ? Infinity : 480,
       on: (x, z, pad) => streets.on(x, z, pad), free: (x, z) => !isWater(x, z) && !inWater(x, z) && !onRing(x, z) && !inRingBox(x, z) });
-    // Bus shelters on the avenues
     const art = net.edges.filter((e) => e.laneOff * 4 >= MAJOR_W && e.len > 15);
-    const shelterName = K.hasProp('seattle_bus_shelter') ? 'seattle_bus_shelter' : 'chi_bus_shelter';
-    // (Third Ave is a transit mall: shelters on many avenue blocks; phones a handful)
-    for (let i = 0; i < (lite ? 8 : 60) && art.length; i++) {
-      const e = art[Math.floor(Math.random() * art.length)];
-      const w = e.laneOff * 4, t = e.len * (0.2 + Math.random() * 0.6), s = Math.random() < 0.5 ? 1 : -1;
-      const off = s * (w / 2 + 0.3);
-      const x = net.nodes[e.a].x + e.dx * t - e.dz * off, z = net.nodes[e.a].z + e.dz * t + e.dx * off;
-      if (isWater(x, z) || onRing(x, z) || streets.on(x, z)) continue;
-      const p = K.hasProp(shelterName) ? K.cloneProp(shelterName, propH(shelterName, 0.9)) : LK.makeShelter();
-      if (!K.hasProp(shelterName)) p.scale.setScalar(PS);
-      p.position.set(x, 0, z);
-      p.rotation.y = Math.atan2(e.dx, e.dz) + (s > 0 ? -Math.PI / 2 : Math.PI / 2);
-      p.matrixAutoUpdate = false; p.updateMatrix();
-      p.userData.instance = true;
-      scene.add(p);
+    // The bus lanes, the stops with their flags and shelters (seattleBuses.js)
+    if (L.rails?.buses && kerbAt) {
+      const name = K.hasProp('seattle_bus_shelter') ? 'seattle_bus_shelter' : null, beds = new Beds(lite), free = (x, z) => !isWater(x, z) && !inRingBox(x, z) && !streets.on(x, z) && !inBuilding(x, z) && !onLandmark(x, z);
+      Object.assign(stats.buses ||= {}, dressBuses({ scene, world, lite, net, data: L.rails.buses, beds, inlaid: inlaid(LK.decal), edgeAt: kerbAt, free,
+        shelter: (x, z, ry) => { if (!name) return false; const p = K.cloneProp(name, propH(name, 0.9)); p.position.set(x, 0, z); p.rotation.y = ry; p.matrixAutoUpdate = false; p.updateMatrix(); p.userData.instance = true; scene.add(p); return true; } }));
+      beds.build(scene, world, 'bus stops');
     }
     // One prop at true size, instanced (seeded so a run looks the same each time)
     const rng = _seeded('seattle-dressing');
@@ -1580,7 +1576,7 @@ export function buildSeattle(scene, world, opts, K) {
     }
     // Parked cars along the kerbs and in the surface lots (parkedCars.js)
     {
-      const { kerb, lot } = parkCars({ K, scene, rng, net, roads, lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, lite, majorW: MAJOR_W,
+      const { kerb, lot } = parkCars({ K, scene, rng, net: { ...net, edges: net.edges.filter((e) => !e.busOnly) }, roads, lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, lite, majorW: MAJOR_W,
         blocked: (x, z) => isWater(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) });
       stats.parkedKerb = kerb; stats.parkedLots = lot;
       Object.assign(stats, count);

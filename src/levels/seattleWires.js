@@ -48,7 +48,7 @@ export function hangWires({ beds, lite, streets, tracks, onRoad, ok }) {
       for (const p of E) if (p) beds.piece(p[0], p[1], 0.25, (b) => b.at(p[0], 0.03, p[1], 0, () => { b.cyl(POLE, 0.055, 0.065, 0.16, 6).limb(POLE, [0, 0.1, 0], [0, WIRE_Y + 0.3, 0], 0.036, 0.026, 5); }));
     });
   };
-  for (const [name, ...box] of lite ? BUS.slice(0, 1) : BUS) for (const P of streetLine(streets, name, ...box)) if (lengthOf(P) > 12) { const w = streets.find((r) => r.name === name).width; strung(P, w > 4 ? [-1.32, -1.16, 1.16, 1.32] : [-0.86, -0.72, 0.72, 0.86], w / 2 + 0.32, 8.5); }
+  for (const [name, ...box] of lite ? BUS.slice(0, 1) : BUS) for (const P of streetLine(streets, name, ...box)) if (lengthOf(P) > 12) { const w = streets.find((r) => r.name === name).width; strung(P, w > 4 ? (name === '3rd Avenue' ? [-2.32, -2.16, 2.16, 2.32] : [-1.77, -1.61, 1.61, 1.77]) : [-0.86, -0.72, 0.72, 0.86], w / 2 + 0.32, 8.5); }
   for (const [name, ...box] of TRAM) for (const P of streetLine(streets, name, ...box)) if (lengthOf(P) > 9) strung(P, [], streets.find((r) => r.name === name).width / 2 + 0.32, 9);
   for (const P of tracks) for (let i = 0; i + 1 < P.length; i++) { const p = P[i], q = P[i + 1], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l < 0.3) continue; const k = Math.ceil(l / 9); for (let j = 0; j < k; j++) { const A = [p[0] + (q[0] - p[0]) * j / k, p[1] + (q[1] - p[1]) * j / k], B = [p[0] + (q[0] - p[0]) * (j + 1) / k, p[1] + (q[1] - p[1]) * (j + 1) / k]; beds.piece((A[0] + B[0]) / 2, (A[1] + B[1]) / 2, 0.9, (b) => wire(b, A, B, WIRE_Y - 0.04)); } }
   // (over the light rail: masts between its tracks, an arm to each)

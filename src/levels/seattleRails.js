@@ -16,6 +16,9 @@ const ramp = (Y, v) => { if (v <= Y[0][0]) return Y[0][1]; for (let i = 0; i + 1
 const boxOf = (r) => [Math.min(...r.map((q) => q[0])), Math.max(...r.map((q) => q[0])), Math.min(...r.map((q) => q[1])), Math.max(...r.map((q) => q[1]))];
 const inBox = (b, x, z) => x > b[0] && x < b[1] && z > b[2] && z < b[3];
 
+/** The kit's sheet once more, to lie on a street without flicker. */
+export const inlaid = (decal) => _inlaid ||= decal(skin().clone(), 3);
+
 /** The cuts, before the ground is opened (cuts: the freeway's). */
 export function digRails(R, cuts) {
   for (const p of R.pits) cuts.add(p.ring);
@@ -73,7 +76,7 @@ class Stock {
       if (!K.n) continue;
       K.im = K.parts.map((g, i) => { const m = new THREE.InstancedMesh(g, skin(), K.n); m.name = 'rail ' + id; m.frustumCulled = false; m.receiveShadow = true; m.castShadow = !lite && i === K.parts.length - 1; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(m); return m; });
     }
-    for (const t of this.trains) if (t.tint) for (const q of t.cars) this.kinds[q.k].im[0].setColorAt(q.i, _c.set(t.tint));
+    for (const t of this.trains) if (t.tint) for (const q of t.cars) if (this.kinds[q.k].im.length > 1) this.kinds[q.k].im[0].setColorAt(q.i, _c.set(t.tint));
     for (const t of this.trains) { this.set(t); this.pose(t); }
   }
 
@@ -131,7 +134,7 @@ class Stock {
 }
 
 /** A streetcar's place among the cars: told to those behind it, and what it waits for: a red light, the car in front, another streetcar. */
-function amongCars(net, stock, legs, lanes) {
+export function amongCars(net, stock, legs, lanes) {
   const N = net.nodes;
   for (const L of legs) {
     L.on = []; const P = L.path; // (every half a unit: on which street, from which end, how far along)
@@ -149,7 +152,7 @@ function amongCars(net, stock, legs, lanes) {
   const leave = (g) => { if (g._occEdge === undefined) return; const l = occ.get(g._occEdge), k = l ? l.indexOf(g) : -1; if (k >= 0) l.splice(k, 1); g._occEdge = undefined; };
   const mine = (e, c) => { for (const n of lanes) if (laneNo(e, n) === laneNo(e, c.lane)) return true; return false; };
   return (t) => {
-    const L = t.legs[t.leg], now = performance.now(); t.ghosts ||= lanes.map((lane) => ({ tram: true, len: t.span, lane, from: 0, t: 0, speed: 0, dead: false, _seen: 0, _occEdge: undefined }));
+    const L = t.legs[t.leg], now = performance.now(); t.ghosts ||= lanes.map((lane) => ({ tram: true, line: t.line, len: t.span, lane, from: 0, t: 0, speed: 0, dead: false, _seen: 0, _occEdge: undefined }));
     const mid = L.on[Math.max(0, Math.min(L.on.length - 1, Math.round((t.head - t.span / 2) * 2)))];
     for (const g of t.ghosts) {
       if (!mid || t.cars[0].hid) { leave(g); continue; }
@@ -162,7 +165,7 @@ function amongCars(net, stock, legs, lanes) {
       let l = e.lights && e.lights[o[1] === e.a ? e.b : e.a];
       while (l) { const r = l.line - o[2]; if (r >= 0 && r < 0.5) { const c = lightAt(net.signals?.time || 0, l.across); if (c === 'red' || (c === 'yellow' && ahead > 1.2)) v = Math.min(v, Math.max(0, ahead - 0.2) * 1.6); } l = l.next; }
       if (last === o[0]) continue; last = o[0]; const list = occ.get(o[0]); if (!list) continue;
-      for (const c of list) { if (c.dead || c.tram || c.from !== o[1] || now - c._seen > 500 || !mine(e, c)) continue; const gap = c.t - o[2] + ahead - c.len / 2; if (gap > -0.4 && gap < 4) v = Math.min(v, (c.speed || 0) + Math.max(0, gap - 0.5) * 1.1); }
+      for (const c of list) { if (c.dead || (c.tram && c.line === t.line) || c.from !== o[1] || now - c._seen > 500 || !mine(e, c)) continue; const gap = c.t - o[2] + ahead - c.len / 2; if (gap > -0.4 && gap < 4) v = Math.min(v, (c.speed || 0) + Math.max(0, gap - 0.5) * 1.1); }
     }
     for (const s of stock.trains) if (s !== t && s.line === t.line && s.leg === t.leg) { const gap = s.head - s.span - t.head; if (gap > -1 && gap < 6) v = Math.min(v, Math.max(0, gap - 1) * 1.2); }
     return v;
@@ -170,7 +173,7 @@ function amongCars(net, stock, legs, lanes) {
 }
 
 /** What the survey's rails look like in the level. dig: digRails'; onRoad(x, z, by); decal: a material that lies on what is under it. */
-export function layRails({ scene, world, lite, animators, net, data: R, dig, addBatch, polygonGeom, onRoad, decal, beds }) {
+export function layRails({ scene, world, lite, animators, net, data: R, dig, addBatch, polygonGeom, onRoad, decal, beds, more }) {
   const a = new Skin(lite), PI = Math.PI;
   // ---- the cuts: walls, the bed, a rail round the top, the dark where a line goes under ----
   const tracks = Object.values(R.paths).flat();
@@ -213,7 +216,7 @@ export function layRails({ scene, world, lite, animators, net, data: R, dig, add
   {
     const t = new Skin(lite), strip = (A, B, o, w, y, c) => { const l = Math.hypot(B[0] - A[0], B[1] - A[1]); if (l < 0.01) return; const nx = -(B[1] - A[1]) / l, nz = (B[0] - A[0]) / l, a0 = o - w / 2, a1 = o + w / 2; t.quad(c, [A[0] + nx * a0, y, A[1] + nz * a0], [A[0] + nx * a1, y, A[1] + nz * a1], [B[0] + nx * a1, y, B[1] + nz * a1], [B[0] + nx * a0, y, B[1] + nz * a0]); };
     for (const [w, y, c, o] of [[0.8, 0.0575, 0x6c6a66, [0]], [0.075, 0.0625, 0x2b2b2c, [-0.2, 0.2]], [0.034, 0.0665, 0xa4a4a8, [-0.2, 0.2]]]) for (const T of R.tram) for (let i = 0; i + 1 < T.length; i++) for (const s of o) strip(T[i], T[i + 1], s, w, y, c);
-    const m = t.build().children[0]; m.material = _inlaid ||= decal(skin().clone(), 3); m.name = 'streetcar rails'; m.castShadow = false; m.receiveShadow = true; m.matrixAutoUpdate = false; m.updateMatrix(); scene.add(m); // (the sheet itself is shared: only what it lies on is this one's own)
+    const m = t.build().children[0]; m.material = inlaid(decal); m.name = 'streetcar rails'; m.castShadow = false; m.receiveShadow = true; m.matrixAutoUpdate = false; m.updateMatrix(); scene.add(m); // (the sheet itself is shared: only what it lies on is this one's own)
   }
 
   // ---- the trains ----
@@ -240,6 +243,7 @@ export function layRails({ scene, world, lite, animators, net, data: R, dig, add
   // (the light rail: under the station plaza, out by its portal, along the busway past the stadiums)
   const deepL = (x, z) => dig.deep('link', x, z), link = R.paths.link.map((P, i) => leg(i ? P : [...P].reverse(), far, deepL)); for (const L of link) L.stops = [L.path.of(217.85, 225.5)[0], L.path.of(230.3, 386.7)[0]];
   for (const [l, head, wait] of [[0, 70, 0], [1, 40, 6]]) S.train({ ...heavy, line: 'link', cars: Array(lite ? 2 : 4).fill('link'), gap: 0.12, legs: link, leg: l, head, wait, speed: 7.5, pull: 1.4, brake: 1.6, dwell: 7, rest: 10 });
+  more?.(S);
   S.build(); world?.fellHooks?.push((x, z, r) => S.near(x, z, r));
 
   // ---- the platforms: a low edge with the yellow strip, roofs on posts at the big stations ----

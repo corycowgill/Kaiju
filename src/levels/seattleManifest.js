@@ -162,7 +162,6 @@ export const SEATTLE_VEHICLE_GLBS = [
   { url: SEATTLE_BASE + 'seattle_suv.glb', len: 4.7, weight: 10, ready: true }, // dark green SUV
   { url: SEATTLE_BASE + 'seattle_delivery_van.glb', len: 5.9, weight: 4, ready: true }, // white delivery van
   { url: SEATTLE_BASE + 'seattle_box_truck.glb', len: 7.6, weight: 3, ready: true }, // white box truck
-  { url: SEATTLE_BASE + 'seattle_bus.glb', len: 12.5, weight: 3, parked: false, minRoadW: 6.5, ready: true }, // Metro-style 40 ft bus, invented livery
   { url: SEATTLE_BASE + 'seattle_police.glb', len: 5.2, weight: 3, lightBar: true, parked: false, ready: true }, // white-and-blue POLICE car (invented livery)
 ];
 
