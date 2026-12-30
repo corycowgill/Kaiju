@@ -948,9 +948,9 @@ export function buildDc(scene, world, opts, K) {
       }
     };
     const rnd = (k) => { const v = Math.sin(k * 12.9898) * 43758.5453; return v - Math.floor(v); };
-    const STONE = [0xd8d0bf, 0xcfc6b2, 0xe0dacd, 0xbfb7a6], BRICK = [0x9a6452, 0x8c5c4c, 0xa87660, 0x7c5a4e], GLASSY = [0x8597a8, 0x6f8090, 0xa9b3ba];
+    const STONE = [0xe6dfd0, 0xddd4c2, 0xeee9de, 0xd2cab9], BRICK = [0xc08a76, 0xb27c6a, 0xcb9c86, 0xb98f7e], GLASSY = [0xa3b4c2, 0x93a4b2, 0xc0c9ce]; // (lighter than they are to look: the look layer takes the brick down to near black)
     const pick = (arr, k) => new THREE.Color(arr[Math.floor(rnd(k) * arr.length) % arr.length]);
-    const ROOFS = [new THREE.Color(0x6e6a66), new THREE.Color(0x5b5f63), new THREE.Color(0x7d848a)];
+    const ROOFS = [new THREE.Color(0xa8a5a0), new THREE.Color(0x8d9093), new THREE.Color(0x9aa0a4), new THREE.Color(0xd4d2cb)];
     const rosslyn = { x: B.minX - 240, z: B.minZ + 10 }; // across the Key Bridge, north-west: far back in the haze
     const keep = lite ? 0.45 : 1, inner = BLOCK - STREET * 2;
     let k = 0;
@@ -986,7 +986,13 @@ export function buildDc(scene, world, opts, K) {
       const ht = 2.2 + rnd(k * 4.3) * (dEdge < 120 ? 3 : 2), dep = inner * 0.3;
       const tint = pick(rnd(k * 6.7) < 0.55 ? BRICK : STONE, k + 7), roof = ROOFS[rnd(k * 8.9) < 0.5 ? 0 : 1];
       [[0, -(inner - dep) / 2, inner, dep], [0, (inner - dep) / 2, inner, dep], [-(inner - dep) / 2, 0, dep, inner - dep * 2], [(inner - dep) / 2, 0, dep, inner - dep * 2]]
-        .forEach(([ox, oz, w, d], q) => { if (rnd(k * 11.3 + q) >= 0.12) addBox(x + ox, z + oz, w, ht * (0.85 + rnd(k + q * 7.7) * 0.3), d, tint, roof); });
+        .forEach(([ox, oz, w, d], q) => {
+          if (rnd(k * 11.3 + q) < 0.12) return;
+          if (dEdge > 90 || lite) { addBox(x + ox, z + oz, w, ht * (0.85 + rnd(k + q * 7.7) * 0.3), d, tint, roof); return; }
+          // (near the edge of the map a strip is a row of houses: runs of them, each its own height, brick and roof)
+          const long = Math.max(w, d), n = Math.round(long / 2.6), st = long / n;
+          for (let i = 0; i < n; i++) { const e = k * 5.1 + q * 31.7 + Math.floor(i * 0.6) * 3.3, o = -long / 2 + st * (i + 0.5); addBox(x + ox + (w > d ? o : 0), z + oz + (w > d ? 0 : o), w > d ? st : w, ht * (0.72 + rnd(e) * 0.42), w > d ? d : st, rnd(e * 1.9) < 0.6 ? pick(BRICK, e + 1) : pick(STONE, e + 2), ROOFS[Math.floor(rnd(e * 2.3) * 4) % 4]); }
+        });
     }
     // The Arlington ridge and the Cemetery west of the river, the shore to its south
     // (three overlapping rises, so its skyline undulates)
