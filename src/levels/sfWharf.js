@@ -37,7 +37,7 @@ function wheelRim(a) {
     a.limb(c, [x0, y0, -0.3], [x0, y0, 0.3], 0.022, 0.022, 4); }
   a.add(0xb4babc, disc(), 0, 0, 0, 0, V, 0, 0.2, 1.0, 0.2);
 }
-function gondola(a) { const c = 0xf0f0ec; a.box(c, 0.3, 0.07, 0.4, 0, -0.38, 0).box('glassD', 0.28, 0.2, 0.38, 0, -0.31, 0).box(c, 0.3, 0.06, 0.4, 0, -0.11, 0).box(0xc84a30, 0.305, 0.03, 0.405, 0, -0.32, 0); for (const s of [-1, 1]) a.limb(c, [0, 0, s * 0.24], [0, -0.1, s * 0.12], 0.014, 0.014, 3); }
+function gondola(a) { const c = 0xf0f0ec; a.box(c, 0.3, 0.07, 0.4, 0, -0.38, 0).box('glassD', 0.28, 0.2, 0.38, 0, -0.31, 0).box(c, 0.3, 0.06, 0.4, 0, -0.11, 0).box(0x1c84a30, 0.305, 0.03, 0.405, 0, -0.32, 0); for (const s of [-1, 1]) a.limb(c, [0, 0, s * 0.24], [0, -0.1, s * 0.12], 0.014, 0.014, 3); }
 /** Its rim turns, its cars hang; struck down, the rim leans over and goes down with the rest. */
 function turnWheel({ scene, animators, lite, rotY }, b) {
   const g = new THREE.Group(), rim = new THREE.Mesh(sfModel(wheelRim, lite).geometry, sfStone()), cars = new THREE.InstancedMesh(sfModel(gondola, lite).geometry, sfStone(), WHEEL.n), M = new THREE.Matrix4();
@@ -57,7 +57,7 @@ function grotto(a) {
   a.block(R, [{ k: 'rect', h: 0.95, w: 0.7, oh: 0.62, oy: 0.18, glass: 'glassWarm', frame: 0x3a4a6a, mv: 3, mh: 2, pitch: 1.3 }, { k: 'arch', h: 0.8, w: 0.36, oh: 0.6, oy: 0.18, glass: 'glass', frame: 0x3a4a6a, sill: true, pitch: 1.0 }], { c, para: 0.05 });
   a.sides(R, (b, l) => b.face(TILE, [-l / 2 - 0.2, 1.62, 0.26], [l / 2 + 0.2, 1.62, 0.26], [l / 2 - 0.3, 2.02, -0.4], [-l / 2 + 0.3, 2.02, -0.4]).face(c, [l / 2, 1.62, 0.24], [-l / 2, 1.62, 0.24], [-l / 2, 1.6, 0], [l / 2, 1.6, 0]));
   a.at(5.0, 1.75, -1.4, V, (b) => { b.box(c, 1.5, 1.1, 1.5).hip(TILE, 1.8, 1.8, 0.5, 0, 1.1, 0).pane('glass', 0.4, 0.5, 0, 0.4, 0.76); });
-  a.at(6.1, 0, 0.6, V, (b) => { for (let i = 0; i < 7; i++) { const u = (i - 3) * 0.72; b.limb(0x8a8f90, [u, 1.7, -0.5], [u, 3.0, -0.1], 0.02, 0.02, 4).limb(0x8a8f90, [u, 1.7, 0], [u, 3.0, -0.1], 0.02, 0.02, 4); if (i < 6) b.limb(0x8a8f90, [u, 1.9, -0.2], [u + 0.72, 2.9, -0.1], 0.014, 0.014, 4); } b.box(0xd9c15a, 4.6, 0.72, 0.08, 0.3, 2.4, 0).box(0x2f4f8a, 0.86, 1.3, 0.12, -2.2, 2.2, 0.02); for (const s of [0, 1]) b.at(0.3, 2.4, 0, s * Math.PI, (f) => f.text(0x27457c, "FISHERMEN'S GROTTO", 0.27, s ? -0.1 : 0.1, 0.22, 0.05, 0.02, 0.24)); b.at(-2.2, 2.2, 0.09, 0, (f) => f.text('neonY', '9', 0.86, 0, 0.22, 0, 0.04, 0.26)); });
+  a.at(6.1, 0, 0.6, V, (b) => { for (let i = 0; i < 7; i++) { const u = (i - 3) * 0.72; b.limb(0x8a8f90, [u, 1.7, -0.5], [u, 3.0, -0.1], 0.02, 0.02, 4).limb(0x8a8f90, [u, 1.7, 0], [u, 3.0, -0.1], 0.02, 0.02, 4); if (i < 6) b.limb(0x8a8f90, [u, 1.9, -0.2], [u + 0.72, 2.9, -0.1], 0.014, 0.014, 4); } b.box(0x1d9c15a, 4.6, 0.72, 0.08, 0.3, 2.4, 0).box(0x2f4f8a, 0.86, 1.3, 0.12, -2.2, 2.2, 0.02); for (const s of [0, 1]) b.at(0.3, 2.4, 0, s * Math.PI, (f) => f.text(0x27457c, "FISHERMEN'S GROTTO", 0.27, s ? -0.1 : 0.1, 0.22, 0.05, 0.02, 0.24)); b.at(-2.2, 2.2, 0.09, 0, (f) => f.text('neonY', '9', 0.86, 0, 0.22, 0, 0.04, 0.26)); });
   a.run([-6.3, 0.1], [3.5, 0.1], (b) => { for (const u of [-3.4, -0.6, 2.2]) b.awning(0x2f4f8a, 2.0, 0.26, 0.6, u, 0.78, 0xe6dfcd); });
 }
 /** Boudin's bakery on Jefferson: a glass hall under a tall gable, the word on the roof. */

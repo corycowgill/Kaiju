@@ -114,27 +114,27 @@ function cityHall(a) {
 // letters stand on the ridge and are read from the bay: from the city they are seen from behind
 const FG = 0xe6e6e1, FG2 = 0xd2d3cf, FS = 0xb9bab6, FROOF = 0x8b8f90;
 function ferryBuilding(a) {
-  const lite = a.lite, L = 40.3, X = 4.9, H = 3.02, V = Math.PI / 2, WIN = { glass: 'glass', frame: 0x5a6468, bar: 0.02 };
+  const lite = a.lite, L = 40.3, X = 4.9, H = 3.02, V = Math.PI / 2, D = 0.8, WIN = { glass: 'glass', frame: 0x5a6468, bar: 0.02 };
   const cap = (b, w, x, y, z, k = 1) => { b.lump(FG, w, 0.16 * k, 0.05, x, y, z).lump(FG, w + 0.06, 0.1 * k, 0.16, x, y + 0.16 * k, z).lump(FG, w + 0.12, 0.08 * k, 0.24, x, y + 0.26 * k, z); if (!lite) { const n = Math.round(w / 0.24); for (let i = 0; i < n; i++) b.lump(FG2, 0.09, 0.07, 0.1, x - w / 2 + (i + 0.5) * w / n, y + 0.1 * k, z + 0.04); } };
   const wing = (b, w, n, x) => b.at(x, 0, 0, 0, (c) => { // (one arch over another, with flat piers between)
-    c.wall(FG, w, 0, 1.4, c.row(n, w, { w: w / n * 0.62, h: 1.16, arch: true, ...WIN, glass: 'glassD', mv: 3, mh: 3, hood: 0.05 }), { deep: 0.16 });
+    c.wall(FG, w, -D, 1.4 + D, c.row(n, w, { w: w / n * 0.62, h: 1.16 + D, arch: true, ...WIN, glass: 'glassD', mv: 3, mh: 5, hood: 0.05 }), { deep: 0.16 });
     c.lump(FG, w, 0.12, 0.09, 0, 1.4 - 0.06);
     c.wall(FG, w, 1.4, H - 1.4, c.row(n, w, { w: w / n * 0.68, h: 1.16, y: 0.12, arch: true, ...WIN, mv: 3, mh: 4, hood: 0.07, trim: FG2 }), { deep: 0.2 });
     if (!lite) for (let i = 0; i <= n; i++) { const u = -w / 2 + w * i / n; c.lump(FG, 0.15, 0.78, 0.05, u, 1.46).lump(FG, 0.3, 0.06, 0.08, u, 2.2); }
     cap(c, w, 0, H - 0.3, 0);
   });
-  const end = (b, w, x) => b.at(x, 0, 0.26, 0, (c) => { // (the pavilions at its ends: a great arch between paired columns, three windows over it)
-    for (const s of [-1, 1]) c.jamb(FG, s * w / 2, -0.4, 0, 0, H + 0.12, s);
-    c.wall(FG, w, 0, 1.95, [{ u: 0, w: 1.3, h: 1.6, arch: true, ...WIN, glass: 'glassD', mv: 5, mh: 4, hood: 0.12, key: true }], { deep: 0.3 }).wall(FG, w, 1.95, H - 1.95, c.row(3, 1.5, { w: 0.3, h: 0.42, y: 0.18, ...WIN, sill: true }), { deep: 0.08 });
-    for (const u of [-1.18, -0.86, 0.86, 1.18]) c.lump(FG, 0.24, 0.3, 0.16, u, 0).column(FG, 0.1, H - 0.72, u, 0.3, 0.04, 'leaf', { half: true, n: 12 });
+  const end = (b, w, x, D = 0) => b.at(x, 0, 0.26, 0, (c) => { // (the pavilions at its ends: a great arch between paired columns, three windows over it)
+    for (const s of [-1, 1]) c.jamb(FG, s * w / 2, -0.4, 0, -D, H + 0.12 + D, s);
+    c.wall(FG, w, -D, 1.95 + D, [{ u: 0, w: 1.3, h: 1.6 + D, arch: true, ...WIN, glass: 'glassD', mv: 5, mh: 4, hood: 0.12, key: true }], { deep: 0.3 }).wall(FG, w, 1.95, H - 1.95, c.row(3, 1.5, { w: 0.3, h: 0.42, y: 0.18, ...WIN, sill: true }), { deep: 0.08 });
+    for (const u of [-1.18, -0.86, 0.86, 1.18]) c.lump(FG, 0.24, 0.3 + D, 0.16, u, -D).column(FG, 0.1, H - 0.72, u, 0.3, 0.04, 'leaf', { half: true, n: 12 });
     cap(c, w, 0, H - 0.3, 0, 1.25); c.lump(FG, w, 0.3, 0.05, 0, H + 0.06);
   });
-  const wings = (b, l, bay) => { for (const s of [-1, 1]) { end(b, 2.9, s * (l / 2 - 1.45)); if (!bay) wing(b, (l - 8.1 - 5.8) / 2, 11, s * (8.1 / 2 + (l - 8.1 - 5.8) / 4)); } };
+  const wings = (b, l, bay) => { for (const s of [-1, 1]) { end(b, 2.9, s * (l / 2 - 1.45), D); if (!bay) wing(b, (l - 8.1 - 5.8) / 2, 11, s * (8.1 / 2 + (l - 8.1 - 5.8) / 4)); } };
   a.at(-X, 0, 0, -V, (b) => {
-    wings(b, L);
+    wings(b, L); for (const s of [-1, 1]) b.jamb(FG, s * L / 2, -0.95, 0.3, -D, D, s); // (its street side goes down to the pavement: the floor is that of the piers, D higher)
     b.at(0, 0, 0.36, 0, (c) => { // the middle: three great arches between pairs of columns, over the doors
-      const w = 8.1, h = 3.42; for (const s of [-1, 1]) c.jamb(FG, s * w / 2, -0.5, 0, 0, h + 0.1, s);
-      c.wall(FG, w, 0, 1.4, [-1.65, 0, 1.65].map((u) => ({ u, w: 1.16, h: 1.16, ...WIN, glass: 'glassWarm', mv: 4, mh: 3 })).concat([-3.4, 3.4].map((u) => ({ u, w: 0.6, h: 1.05, arch: true, ...WIN, glass: 'glassD', hood: 0.05 }))), { deep: 0.3 });
+      const w = 8.1, h = 3.42; for (const s of [-1, 1]) c.jamb(FG, s * w / 2, -0.5, 0, -D, h + 0.1 + D, s);
+      c.wall(FG, w, -D, 1.4 + D, [-1.65, 0, 1.65].map((u) => ({ u, w: 1.16, h: 1.16 + D, ...WIN, glass: 'glassWarm', mv: 4, mh: 4 })).concat([-3.4, 3.4].map((u) => ({ u, w: 0.6, h: 1.05 + D, arch: true, ...WIN, glass: 'glassD', hood: 0.05 }))), { deep: 0.3 });
       c.lump(FG, w, 0.16, 0.12, 0, 1.38);
       c.wall(FG, w, 1.54, h - 1.54, [-1.65, 0, 1.65].map((u) => ({ u, w: 1.14, h: 1.06, y: 0.12, arch: true, ...WIN, mv: 5, mh: 4, hood: 0.1, key: true })).concat([-3.4, 3.4].flatMap((u) => [{ u: u - 0.24, w: 0.26, h: 0.6, y: 0.3, ...WIN, sill: true }, { u: u + 0.24, w: 0.26, h: 0.6, y: 0.3, ...WIN, sill: true }])), { deep: 0.2 });
       for (const q of [-2.48, -0.82, 0.82, 2.48]) for (const e of [-0.13, 0.13]) c.column(FG, 0.09, 1.32, q + e, 1.54, 0.07, 'leaf', { half: true, n: 12 });

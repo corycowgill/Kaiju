@@ -237,10 +237,38 @@ function malloch(a) {
   a.at(4.0, 0, Z0 + 1.0, 0, (b) => { for (const [i, w] of [[1, 1.5], [2, 1.2], [3, 0.8]]) { const G = rect(w, 2.1, 0.85 + w / 2 - 0.05, 0); b.prism(c, G, 0.66 + (i - 1) * 0.7, 0.1, { under: c2 }); if (!lite) b.sides(G, (q, l, s) => { if (s !== 3) for (const y of [0.18, 0.28]) q.box('steel', l, 0.016, 0.016, 0, 0.66 + (i - 1) * 0.7 + y, -0.02); }); } });
 }
 
+/** Taylor Street at the Wharf: the crab stands under their awnings, kettles steaming on the pavement, and where Alioto's stood (gone in 2026) the open deck of
+ *  Alioto's Plaza, with picnic tables and steps to sit on over the lagoon. */
+function taylorStands(a) {
+  const c = 0xdedad0, wood = smooth(0x8b7a62), lite = a.lite, P = [[-4.4, 5.5], [3.5, 5.6], [3.5, -1.3], [-0.6, -1.25], [-0.7, -0.2], [-3.7, -0.2], [-3.6, 3.2], [-4.8, 3.2], [-4.8, 4.8], [-4.4, 4.8]], blue = smooth(0x2f5f9a), red = smooth(0xb03028);
+  a.block(P, [{ k: 'rect', h: 1.0, w: 0.8, oh: 0.74, oy: 0.06, glass: 'glassD', frame: 'white', mv: 3, pitch: 1.35 }, { ...band(0.08, 0.07), c: 0xc9c4b8 }, floors(0.62, 1, 0.9, { pier: 0.5 })], { c, para: 0.14 });
+  a.hip(0x9a5a44, 2.6, 2.8, 0.5, 2.0, 1.82, 4.0, 0.8); a.box(0xa9a59a, 1.4, 0.5, 1.4, -1.6, 1.7, 2.6);
+  a.run([3.5, 5.6], [3.5, -1.3], (b) => {
+    [["NICK'S LIGHTHOUSE", blue], ['GUARDINO\'S', red], ['SABELLA & LA TORRE', smooth(0x2f6a50)]].forEach(([w, k], i) => { const u = (i - 1) * 2.25; b.awning(k, 2.05, 0.26, 0.62, u, 0.8, 0xe8e4da).box(k, 2.05, 0.3, 0.08, u, 1.12, 0.05).text('white', w, 0.15, u, 1.19, 0.1); b.box('white', 1.9, 0.42, 0.34, u, 0, 0.36).box('steel', 1.8, 0.04, 0.3, u, 0.42, 0.36);
+      for (let j = 0; j < (lite ? 2 : 6); j++) b.ball(smooth(j % 3 ? 0xc4502c : 0xd8d2c2), 0.055, u + (j - 2.5) * 0.28, 0.47, 0.36, 1.3, 0.6, 1, 6); if (!lite) b.cyl('steel', 0.13, 0.13, 0.34, 10, u + 0.95, 0.1, 0.72).cyl('chrome', 0.14, 0.12, 0.05, 10, u + 0.95, 0.44, 0.72); });
+  });
+  const D = [[-1.2, -1.4], [3.4, -1.4], [3.4, -5.6], [-0.4, -6.2]]; a.prism(wood, D, 0, 0.16, { top: wood }); if (!lite) a.run([-0.4, -6.2], [-1.2, -1.4], (b, l) => { for (let i = 1; i < 16; i++) b.pane(smooth(0x6f6150), 0.02, 0.16, (i / 16 - 0.5) * l, 0, 0.012); });
+  a.run([3.4, -5.6], [-0.4, -6.2], (b, l) => { for (let i = 0; i <= 6; i++) b.box('steel', 0.03, 0.24, 0.03, (i / 6 - 0.5) * l, 0.16, -0.04); b.box('steel', l, 0.03, 0.03, 0, 0.39, -0.04).box('steel', l, 0.015, 0.015, 0, 0.28, -0.04); }); a.run([-0.4, -6.2], [-1.2, -1.4], (b, l) => { for (let i = 0; i < 3; i++) b.box(wood, l * 0.8, 0.3 - i * 0.09, 0.22, 0, 0.1, -0.7 + i * 0.22); b.box('steel', l, 0.03, 0.03, 0, 0.39, -0.03); for (let i = 0; i <= 7; i++) b.box('steel', 0.03, 0.24, 0.03, (i / 7 - 0.5) * l, 0.16, -0.03); });
+  for (const [x, z, r] of [[0.6, -2.2, 0.1], [1.9, -2.3, -0.1], [2.7, -3.3, V], [1.3, -3.6, 0.05], [0.5, -4.9, 0.2], [2.0, -4.9, 0]]) a.at(x, 0.16, z, r, (b) => { b.box(0xa8906c, 0.62, 0.025, 0.26, 0, 0.15, 0); for (const s of [-1, 1]) { b.box(0xa8906c, 0.62, 0.02, 0.09, 0, 0.085, s * 0.24); b.box(0x6f6150, 0.03, 0.15, 0.5, s * 0.22, 0, 0); } });
+}
+
+/** The Ferry Plaza farmers' market before the Ferry Building: white canopies in a row, crates of fruit beneath. */
+const market = (n) => (a) => {
+  const w = smooth(0xf0eee6), F = [0xc8402c, 0xd88a2a, 0x6f9a3c, 0xd8c24a, 0x7a3a5c, 0xe0a058].map(smooth), t = 0.62, p = 0.76;
+  for (let i = 0; i < n; i++) a.at((i - (n - 1) / 2) * p, 0, 0, 0, (b) => {
+    for (const x of [-1, 1]) for (const z of [-1, 1]) b.box('steel', 0.018, 0.46, 0.018, x * t * 0.47, 0, z * t * 0.47); b.hip(w, t, t, 0.2, 0, 0.46, 0, 0.05); b.sides(rect(t, t), (q, l) => q.pane(w, l, 0.06, 0, 0.42, 0).face(w, [l / 2, 0.42, -0.002], [-l / 2, 0.42, -0.002], [-l / 2, 0.48, -0.002], [l / 2, 0.48, -0.002]));
+    b.box(smooth(0x8b7a62), 0.5, 0.15, 0.2, 0, 0, 0.12); for (let j = 0; j < (b.lite ? 1 : 3); j++) b.box(F[(i * 5 + j * 2) % 6], 0.13, 0.05, 0.16, (j - 1) * 0.165, 0.15, 0.12); if (!b.lite && i % 3 === 1) b.box(F[(i + 2) % 6], 0.4, 0.09, 0.012, 0, 0.35, 0.3);
+  });
+};
+const ferry = (x, z) => ({ x: 194.3 + x * Math.cos(0.634) + z * Math.sin(0.634), z: -55.8 - x * Math.sin(0.634) + z * Math.cos(0.634) });
+
 const at = (draw, stone, o = {}) => ({ draw, stone, ...o });
 export const FAMOUS = {
   grace_cathedral: at(grace, 0xb3ada2), sts_peter_and_paul: at(peterPaul, 0xd7d2c6), westin_st_francis: at(stFrancis, 0x7a7468), phelan_building: at(phelan, 0xcdc7b8), hobart_building: at(hobart, 0xb0a692), sf_main_library: at(library, 0xbdbcb6), davies_symphony_hall: at(davies, 0xcfccc3),
   vaillancourt_fountain: at(vaillancourt, 0xa39d92), cupids_span: at(cupid, 0xd08a2c, { size: [0.9, 5.6], h: 3.8 }), contemporary_jewish_museum: at(jewish, 0x84503f),
+  block_b280: at(taylorStands, 0xdedad0, { rotY: 0.148 }),
+  ferry_market_n: at(market(16), 0xe4e2da, { rotY: 0.634 - V, y0: 0, site: { name: "Ferry Plaza farmers' market", ...ferry(-6.3, -12.2), rot: 0.634 - V, w: 12.2, d: 0.7, h: 0.66, desk: true } }),
+  ferry_market_s: at(market(16), 0xe4e2da, { rotY: 0.634 - V, y0: 0, site: { name: "Ferry Plaza farmers' market", ...ferry(-6.3, 12.2), rot: 0.634 - V, w: 12.2, d: 0.7, h: 0.66, desk: true } }),
   sing_fat_building: at(singFat, 0xb08a64, { rotY: 0.163, site: { name: 'Sing Fat Building', x: -29, z: 21.2, rot: 0.163, w: 6.6, d: 11.8, h: 3.2, gone: ['b1680'] } }),
   malloch_building: at(malloch, 0xe4e2da, { rotY: 0.16, site: { name: 'Malloch Building', x: 5.14, z: -196.2, rot: 0.16, w: 9.6, d: 4.4, h: 2.9, gone: ['b735'] } }),
 };

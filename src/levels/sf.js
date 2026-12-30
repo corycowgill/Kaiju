@@ -332,7 +332,8 @@ function sfMats(M) {
   _D = {
     limestone: std(0xd2c6ae, 0.85), limeShade: std(0xb8ab94, 0.88), brick: std(0x9a6a52, 0.9), granite: std(0x8f8a82, 0.8),
     glass: std(0x3e5366, 0.3, 0.1), glassLight: std(0x8ea4b6, 0.32, 0.1), steel: std(0xb6bcc2, 0.35, 0.1),
-    steelDark: std(0x37403c, 0.6, 0.2), // (pier piles, rails)
+    steelDark: std(0x37403c, 0.6, 0.2), // (rails)
+    quay: std(0x7d7a72, 0.95), // (the skirts of the piers, the sea wall: concrete)
     gold: std(0xc8a040, 0.5, 0.2), // (City Hall's gilding)
     ferryBlue: std(0x2a5a8c, 0.6), // (the Bay ferries' band)
     copper: std(0x6c9c86, 0.7), roofDark: std(0x4a4c50, 0.85), slate: std(0x5c6066, 0.8),
@@ -925,7 +926,7 @@ export function buildSf(scene, world, opts, K) {
     const deckMat = sfGround(new THREE.MeshStandardMaterial({ roughness: 1 }), 'pier');
     deckMat.userData.shared = true;
     addBatch(piers.deck, deckMat);
-    addBatch(piers.wall, D.steelDark);
+    addBatch(piers.wall, D.quay);
   }
   // (the height a building of w x d stands at: on the boards if most of it is over a deck)
   const deckUnder = (x, z, w, d, r = 0) => {
