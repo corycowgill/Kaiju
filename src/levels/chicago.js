@@ -30,7 +30,7 @@ import { buildParkLandmarks, STANDINS } from './parkLandmarks.js';
 import { buildMetraLine } from './metraLine.js';
 import { buildArtInstitute } from './artInstitute.js';
 import { buildNavyPier, PIER_LOTS } from './navyPier.js';
-import { signalJunctions, mastFor, mirrored, driveBy, lightAt } from './signals.js';
+import { signalJunctions, driveBy, plantSignals } from './signals.js';
 import { buildArena, arenaDisplaces, arenaNoTree } from './chicago_arena.js';
 import { setLookLayerKey } from '../look.js';
 import { canonMaterialMaps } from '../assetCache.js';
@@ -2957,91 +2957,10 @@ export function buildChicago(scene, world, opts, K) {
     if (K.hasProp('chi_traffic_signal')) {
       const list = signalJunctions(net, L.signals || [], { minHalf: 1.2 });
       if (carNet === net) driveBy(net, list); else driveBy(carNet, signalJunctions(carNet, L.signals || [], { minHalf: 1.2 }));
-      const stand = new Map(); // (the walls as they were built: a landmark's outline on the map runs out over the pavement)
-      for (const b of buildings) for (let i = Math.floor((b.x - b.w / 2) / 16); i <= Math.floor((b.x + b.w / 2) / 16); i++) for (let k = Math.floor((b.z - b.d / 2) / 16); k <= Math.floor((b.z + b.d / 2) / 16); k++) {
-        const c = i * 4096 + k, l = stand.get(c); if (l) l.push(b); else stand.set(c, [b]);
-      }
-      const walls = (x, z) => (stand.get(Math.floor(x / 16) * 4096 + Math.floor(z / 16)) || []).some((b) => {
-        const o = b.obb, dx = x - b.x, dz = z - b.z;
-        return o ? Math.abs(dx * o.c - dz * o.s) < o.hw && Math.abs(dx * o.s + dz * o.c) < o.hd : Math.abs(dx) < b.w / 2 && Math.abs(dz) < b.d / 2;
-      });
-      const flip = new Map(), masts = []; // (LOD0 geometry -> its mirror image, with the coarse one's)
-      const mirror = (g) => { let m = flip.get(g); if (!m) { flip.set(g, m = mirrored(g)); const far = K.lod1Of(g); if (far) K.registerLod1(m, mirrored(far)); } return m; };
-      for (const j of list) {
-        if (lite && !j.ways.some((w) => w.half * 2 >= lampMinW)) continue; // (phones: the avenues' only, two masts each)
-        let k = 0;
-        for (const w of j.ways) {
-          if (lite && ++k > 2) break;
-          const m = mastFor(net, j, w, (x, z, pad) => streets.on(x, z, pad), (x, z) => !isWater(x, z) && !onFest(x, z) && !walls(x, z) && !(REAL && x > -53 && x < -30 && z > -3 && z < 14) /* (Congress Plaza: no lights stand in it) */ && !(ringPoly && pointInPoly(x, z, ringPoly)) && !masts.some((q) => Math.hypot(q.x - x, q.z - z) < 0.5));
-          if (!m) continue;
-          masts.push({ ...m, dx: w.dx, dz: w.dz });
-          const sig = K.cloneProp('chi_traffic_signal', REAL ? 1.7 : 6.4);
-          if (m.mirror) sig.traverse((o) => { if (o.isMesh) { o.geometry = mirror(o.geometry); o.position.x *= -1; o.updateMatrix(); } });
-          sig.position.set(m.x, 0, m.z);
-          sig.rotation.y = m.ry;
-          sig.matrixAutoUpdate = false; sig.updateMatrix();
-          sig.userData.instance = true; sig.userData.instanceLight = true; // (the light model alone: the heads and lenses are the same)
-          scene.add(sig);
-        }
-      }
-      if (world) world.trafficSignals = { junctions: list, masts };
-      animators.push({ update(dt, time) { if (carNet.signals) carNet.signals.time = time; } });
-      // One city-wide cycle on the shared lens materials: green 7 s, amber 2 s, red 7 s
-      const lens = {};
-      K.propScene('chi_traffic_signal')?.traverse((o) => {
-        if (o.isMesh && /lens_(red|yellow|green)/.test(o.material.name)) lens[o.material.name.match(/lens_(\w+)/)[1]] = o.material;
-      });
-      const col = { red: 0xff2a1a, yellow: 0xffaa22, green: 0x33ff88 };
-      for (const [k, m] of Object.entries(lens)) m.emissive.setHex(col[k]);
-      if (Object.keys(lens).length) {
-        let lit = '';
-        animators.push({
-          update(dt, time) {
-            const on = lightAt(time, false);
-            if (on === lit) return;
-            lit = on;
-            for (const [k, m] of Object.entries(lens)) m.emissiveIntensity = k === on ? 1.6 : 0.04;
-          },
-        });
-      } else {
-        // Merged signal (one material, ~4x fewer draws): its emissive map is a
-        // lens MASK (R red, G green, B amber lens faces, black elsewhere); a
-        // shader hook turns it into the lit lens colour per a 3-float uniform
-        // driven by the same city-wide cycle
-        let pal = null;
-        K.propScene('chi_traffic_signal')?.traverse((o) => { if (o.isMesh && o.material.emissiveMap && /traffic_signal/.test(o.material.name)) pal = o.material; });
-        if (pal) {
-          const uLens = { value: new THREE.Vector3(0, 0, 0) }, uCross = { value: new THREE.Vector3(0, 0, 0) }; // red, amber, green: for traffic along z, and along x
-          pal.emissive.setRGB(1, 1, 1); pal.emissiveIntensity = 1.6;
-          pal.onBeforeCompile = (sh) => {
-            sh.uniforms.uLens = uLens; sh.uniforms.uCross = uCross;
-            // (which of the two a mast shows: the way its lenses, the model's +Z, look)
-            sh.vertexShader = 'uniform vec3 uLens;\nuniform vec3 uCross;\nflat varying vec3 vLens;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
-              vec3 lookTo = vec3( 0.0, 0.0, 1.0 );
-              #ifdef USE_INSTANCING
-                lookTo = mat3( instanceMatrix ) * lookTo;
-              #endif
-              lookTo = mat3( modelMatrix ) * lookTo;
-              vLens = abs( lookTo.x ) > abs( lookTo.z ) ? uCross : uLens;`);
-            // Off lenses: base colour x0.25 so they read unlit, not half-lit
-            sh.fragmentShader = 'flat varying vec3 vLens;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-            #ifdef USE_EMISSIVEMAP
-              vec3 lensOff = texture2D( emissiveMap, vEmissiveMapUv ).rbg * ( 1.0 - step( 0.5, vLens ) );
-              diffuseColor.rgb *= 1.0 - 0.75 * clamp( lensOff.x + lensOff.y + lensOff.z, 0.0, 1.0 );
-            #endif`).replace('#include <emissivemap_fragment>', `#ifdef USE_EMISSIVEMAP
-              vec4 lensMask = texture2D( emissiveMap, vEmissiveMapUv );
-              totalEmissiveRadiance *= vec3( 1.0, 0.024, 0.01 ) * lensMask.r * vLens.x + vec3( 1.0, 0.4, 0.016 ) * lensMask.b * vLens.y + vec3( 0.02, 0.62, 0.16 ) * lensMask.g * vLens.z;
-            #endif`);
-          };
-          pal.customProgramCacheKey = () => 'chi-signal-lens-2';
-          pal.needsUpdate = true;
-          animators.push({
-            update(dt, time) {
-              for (const [u, across] of [[uLens, false], [uCross, true]]) { const c = lightAt(time, across); u.value.set(c === 'red' ? 1 : 0.025, c === 'yellow' ? 1 : 0.025, c === 'green' ? 1 : 0.025); }
-            },
-          });
-        }
-      }
+      plantSignals({ K, scene, world, animators, buildings, lite, list, at: net, traffic: carNet, prop: 'chi_traffic_signal', height: REAL ? 1.7 : 6.4, on: (x, z, pad) => streets.on(x, z, pad),
+        free: (x, z) => !isWater(x, z) && !onFest(x, z) && !(REAL && x > -53 && x < -30 && z > -3 && z < 14) /* (Congress Plaza: no lights stand in it) */ && !(ringPoly && pointInPoly(x, z, ringPoly)),
+        // (phones: the avenues' only, two masts each)
+        shown: (j) => (!lite ? j.ways : j.ways.some((w) => w.half * 2 >= lampMinW) ? j.ways.slice(0, 2) : []) });
     }
     // Parked cars along the kerbs (parkedCars.js; the surface lots have theirs) (a title match draws its crowd: fewer cars far from the ring)
     if (REAL && glb) parkCars({ K, scene, rng: Math.random, net, roads, inside: pointInPoly, lite, majorW: lampMinW, blocked: (x, z) => (!!ringPoly && Math.hypot(x, z) > 260 && Math.random() < 0.4) || isWater(x, z) || onFest(x, z) || onLandmark(x, z) || (!!(winter ? CLOSED : festF) && festInside(winter ? CLOSED : festF, x, z)) });

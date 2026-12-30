@@ -13,6 +13,7 @@ import { configureChicagoWear } from './chicagoMaterials.js';
 import { isMobile } from '../quality.js';
 import { furnitureUPM } from '../scale.js';
 import { parkCars } from './parkedCars.js';
+import { cityLights } from './signals.js';
 import { crown } from './outskirts.js';
 import { nycGround } from './nycMaterials.js';
 import { splashPool } from './chicago_harbor.js';
@@ -34,6 +35,8 @@ for (const h of _HEROES) DC_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHei
 const LAYOUT_URL = './assets/levels/dc_layout.json';
 // The cartographer's tree survey ([x, z, kind, osm]: elm / cherry / park / street)
 const TREES_URL = './assets/levels/dc_trees.json';
+// Where the traffic lights are, from the survey (tools/build_chicago_signals.py): { signals: [[x, z], ...] }
+const SIGNALS_URL = './assets/levels/dc_signals.json';
 // Dressing detail (the Monument's flag circle; the WWII Memorial is its GLB)
 const DETAIL_URL = './assets/levels/dc_mall_detail.json';
 /** The Title Match belt on DC (mat, banners, HUD). */
@@ -77,6 +80,10 @@ export async function loadDcLayout() {
     const dr = await fetch(DETAIL_URL, { cache: 'no-cache' });
     if (dr.ok) _layout.detail = await dr.json();
   } catch (e) { /* no detail */ }
+  try {
+    const sg = await fetch(SIGNALS_URL, { cache: 'no-cache' });
+    if (sg.ok) _layout.signals = (await sg.json()).signals;
+  } catch (e) { /* no traffic lights */ }
   return _layout;
 }
 
@@ -861,27 +868,10 @@ export function buildDc(scene, world, opts, K) {
         }
       }
     }
-    const sigName = K.hasProp('dc_traffic_signal') ? 'dc_traffic_signal' : 'chi_traffic_signal';
-    if (K.hasProp(sigName)) {
-      const placed = [];
-      const cap = lite ? 24 : 60;
-      for (const node of net.nodes) {
-        if (node.edges.length < 4 || placed.length >= cap) continue;
-        const e = net.edges[node.edges[0]];
-        const w = e.laneOff * 4;
-        if (w < MAJOR_W || placed.some(([x, z]) => Math.abs(x - node.x) < 30 && Math.abs(z - node.z) < 30)) continue;
-        const mast = streets.signal(net, node); // (on a corner that is a corner: at a slant the first one was often out in the lanes)
-        if (!mast || isWater(mast[0], mast[1]) || onRing(mast[0], mast[1])) continue;
-        const [x, z, turn] = mast;
-        placed.push([node.x, node.z]);
-        const sig = K.cloneProp(sigName, 1.7);
-        sig.position.set(x, 0, z);
-        sig.rotation.y = turn;
-        sig.matrixAutoUpdate = false; sig.updateMatrix();
-        sig.userData.instance = true;
-        scene.add(sig);
-      }
-    }
+    // Traffic lights (signals.js: what to say there to add one or refuse one): on posts at the kerb, as Washington has them
+    cityLights({ K, scene, world, animators, buildings, lite, roads, points: L.signals, traffic: net, prop: 'chi_traffic_signal', height: 1.7, tile: lite ? Infinity : 480,
+      post: { c: { pole: [0, 15], head: [1, 15], red: [2, 15], amber: [3, 15], green: [4, 15] }, H: 4.4, two: true }, arm: () => false,
+      on: (x, z, pad) => streets.on(x, z, pad), free: (x, z) => !isWater(x, z) && !onRing(x, z) && !inRingBox(x, z) && !decks.at(x, z, null, 0.5) });
     // Parked cars along the kerbs and in the surface lots (parkedCars.js)
     {
       const { kerb, lot } = parkCars({ K, scene, rng: Math.random, net, roads, lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, lite, majorW: MAJOR_W,

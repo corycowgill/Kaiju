@@ -18,6 +18,7 @@ import { configureChicagoWear } from './chicagoMaterials.js';
 import { isMobile } from '../quality.js';
 import { furnitureUPM, CAR_UPM } from '../scale.js';
 import { parkCars } from './parkedCars.js';
+import { cityLights } from './signals.js';
 import { outskirtBlocks, outskirtTrees, treeClump } from './outskirts.js';
 import { horizonMesh, outerGround } from './horizon.js';
 import { settleLots, cellTaken, cellOffRoad, isNeedle } from './lots.js';
@@ -44,6 +45,8 @@ for (const h of _HEROES) SF_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHei
 const LAYOUT_URL = './assets/levels/sf_layout.json';
 // The cartographer's tree survey ([x, z, kind, osm]; layout meta.trees: false when there is none)
 const TREES_URL = './assets/levels/sf_trees.json';
+// Where the traffic lights are, from the survey (tools/build_chicago_signals.py): { signals: [[x, z], ...] }
+const SIGNALS_URL = './assets/levels/sf_signals.json';
 // The city past the bounds from the footprint data (boxes, the bay and the lakes over the fetch area: cartographer)
 const SURROUND_URL = './assets/levels/sf_surround.json';
 // Dressing detail: the cable-car and streetcar lines, the ferry routes, the Bay Bridge, Alcatraz (cartographer)
@@ -142,6 +145,10 @@ export async function loadSfLayout() {
       if (r.ok) _layout[key] = await r.json();
     } catch (e) { /* optional */ }
   }
+  try {
+    const sg = await fetch(SIGNALS_URL, { cache: 'no-cache' });
+    if (sg.ok) _layout.signals = (await sg.json()).signals;
+  } catch (e) { /* no traffic lights */ }
   return _layout;
 }
 
@@ -1621,28 +1628,12 @@ export function buildSf(scene, world, opts, K) {
         }
       }
     }
-    const sigName = K.hasProp('sf_traffic_signal') ? 'sf_traffic_signal' : 'chi_traffic_signal';
-    if (K.hasProp(sigName)) {
-      const placed = [];
-      // (signals at most avenue crossings downtown: one every ~80 m of grid; phones fewer)
-      const cap = lite ? 30 : 180;
-      for (const node of net.nodes) {
-        if (node.edges.length < 4 || placed.length >= cap) continue;
-        const e = net.edges[node.edges[0]];
-        const w = e.laneOff * 4;
-        if (w < MAJOR_W || placed.some(([x, z]) => Math.abs(x - node.x) < (lite ? 30 : 16) && Math.abs(z - node.z) < (lite ? 30 : 16))) continue;
-        const mast = streets.signal(net, node); // (on a corner that is a corner: at a slant the first one was often out in the lanes)
-        if (!mast || isWater(mast[0], mast[1]) || onRing(mast[0], mast[1])) continue;
-        const [x, z, turn] = mast;
-        placed.push([node.x, node.z]);
-        const sig = K.cloneProp(sigName, propH(sigName, 1.6));
-        sig.position.set(x, 0, z);
-        sig.rotation.y = turn;
-        sig.matrixAutoUpdate = false; sig.updateMatrix();
-        sig.userData.instance = true;
-        scene.add(sig);
-      }
-    }
+    // Traffic lights (signals.js: what to say there to add one or refuse one): on posts at the corners, two dark heads each, and arms
+    // only over the widest streets (the model's yellow heads painted as they are there)
+    cityLights({ K, scene, world, animators, buildings, lite, roads, points: L.signals, traffic: net, prop: 'sf_traffic_signal', height: propH('sf_traffic_signal', 1.6), tile: lite ? Infinity : 480,
+      post: { c: { pole: [4, 0], base: [5, 0], head: [8, 0], red: [9, 0], amber: [10, 0], green: [11, 0] }, two: true }, paint: { '7,0': [8, 0] }, lit: true,
+      arm: (w) => /^(van ness|the embarcadero|king st|3rd st|bryant st|harrison st|lombard st)/i.test(w.name),
+      on: (x, z, pad) => streets.on(x, z, pad), free: (x, z) => !isWater(x, z) && !inWater(x, z) && !onRing(x, z) && !inRingBox(x, z) });
     // Bus shelters on the avenues
     const art = net.edges.filter((e) => e.laneOff * 4 >= MAJOR_W && e.len > 15);
     const shelterName = K.hasProp('sf_bus_shelter') ? 'sf_bus_shelter' : 'chi_bus_shelter';

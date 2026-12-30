@@ -2,8 +2,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const src = fs.readFileSync(new URL('../src/levels/signals.js', import.meta.url), 'utf8').replace("import * as THREE from 'three';", 'const THREE = {};');
-const S = await import('data:text/javascript;base64,' + Buffer.from(src).toString('base64'));
+// (the levels load their layouts as the game does: from the files here)
+globalThis.window ??= globalThis; globalThis.location ??= { search: '?fest=0', href: 'http://localhost/', hostname: 'localhost' };
+globalThis.fetch = async (u) => {
+  const f = new URL('../' + String(u).replace(/^\.\//, '').split('?')[0], import.meta.url);
+  if (!/\.json$/.test(f.pathname) || /_fest/.test(f.pathname) || !fs.existsSync(f)) return { ok: false, status: 404 };
+  const t = fs.readFileSync(f, 'utf8'); return { ok: true, json: async () => JSON.parse(t), text: async () => t };
+};
+const S = await import('../src/levels/signals.js'), { LEVEL_KIT } = await import('../src/levels/chicago.js');
+const buildRoadNet = new Function(fs.readFileSync(new URL('../src/city.js', import.meta.url), 'utf8').match(/export function buildRoadNet[\s\S]*?\n}\r?\n/)[0].replace('export ', '') + 'return buildRoadNet;')();
 
 // a crossroads at the origin, streets 7 wide
 const net = { nodes: [[0, 0], [20, 0], [-20, 0], [0, 20], [0, -20]].map(([x, z]) => ({ x, z, edges: [] })), edges: [] };
@@ -27,4 +34,87 @@ test('a surveyed crossroads has a mast for each of its four ways in, one a corne
 test('no lights where the survey has none', () => assert.equal(S.signalJunctions(net, [[40, 40]]).length, 0));
 test('the two ways are never both let go', () => {
   for (let t = 0; t < S.CYCLE; t += 0.1) assert.ok(S.lightAt(t, true) === 'red' || S.lightAt(t, false) === 'red');
+});
+
+// ---- the other cities: their junctions found in the streets as they are drawn ----
+const road = (width, ...points) => ({ width, points, name: 'w' + width });
+const cross = [road(7, [-30, 0], [30, 0]), road(5, [0, -30], [0, 30])];
+test('a crossing is found where the drawn streets meet, though they share no point', () => {
+  const { list, lost } = S.crossings(cross, [[1.2, 0.8], [-1.5, 1]]);
+  assert.equal(list.length, 1); assert.equal(lost.length, 0); assert.equal(list[0].ways.length, 4);
+  assert.deepEqual(list[0].ways.map((w) => w.across === (Math.abs(w.dx) > 0.5)), [true, true, true, true]);
+  assert.deepEqual([...new Set(list[0].ways.map((w) => +w.row.toFixed(1)))].sort(), [2.5, 3.5], 'the far kerb of the street across');
+});
+test('a slanted grid has its two phases, and a street keeps its own from one junction to the next', () => {
+  const turn = (a) => ([x, z]) => [x * Math.cos(a) - z * Math.sin(a), x * Math.sin(a) + z * Math.cos(a)];
+  for (let deg = 0; deg < 180; deg += 5) {
+    const t = turn(deg * Math.PI / 180), R = [road(7, [-60, 0], [60, 0]), road(5, [-20, -30], [-20, 30]), road(5, [20, -30], [20, 30])].map((r) => ({ ...r, points: r.points.map(t) }));
+    const { list } = S.crossings(R, [t([-20, 0]), t([20, 0])]);
+    assert.equal(list.length, 2, deg + ' degrees');
+    const main = list.map((j) => j.ways.filter((w) => w.half === 3.5).map((w) => w.across)).flat(), side = list.map((j) => j.ways.filter((w) => w.half === 2.5).map((w) => w.across)).flat();
+    assert.equal(new Set(main).size, 1, deg + ' degrees'); assert.equal(new Set(side).size, 1); assert.notEqual(main[0], side[0]);
+  }
+});
+test('no lights at a bend, under a freeway, or where the builder will not have them; and one more where he will', () => {
+  const why = (roads, points, o) => S.crossings(roads, points, o).lost.map((l) => l[2]).join();
+  assert.match(why([road(7, [-30, 0], [0, 0]), road(7, [0, 0], [0, 30])], [[0, 0]]), /bend/);
+  assert.match(why([cross[0], { ...cross[1], expressway: true }], [[0, 0]]), /freeway/);
+  assert.equal(why(cross, [[0, 0]], { drop: [[1, 1, 3]] }), 'refused');
+  assert.equal(S.crossings(cross, [], {}).list.length, 0); assert.equal(S.crossings(cross, [[1, 1]]).list.length, 1);
+});
+test('a divided street is one junction, with one mast for each way it is driven', () => {
+  const R = [road(4, [-30, -2.2], [30, -2.2]), road(4, [-30, 2.2], [30, 2.2]), road(7, [0, -30], [0, 30])];
+  const { nodes, list } = S.crossings(R, [[0, -2.2], [0, 2.2]]);
+  assert.equal(list.length, 1); assert.equal(list[0].ways.filter((w) => !w.across).length, 2);
+  const onR = LEVEL_KIT.roadIndex(R, 0, 2);
+  for (const w of list[0].ways.filter((w) => !w.across)) assert.ok(S.mastFor({ nodes }, list[0], w, onR).z * w.dz > 4, 'past both carriageways');
+});
+test('the cars are told: stop lines before the crossing, on the edges driven up to it as well', () => {
+  const net = buildRoadNet([road(7, [-30, 0], [-6, 0], [30, 0]), road(5, [0, -30], [0, 30])], 0.3), { list } = S.crossings(cross, [[0, 0]]);
+  assert.equal(S.driveTo(net, list), 4); assert.equal(net.signals.queue, true);
+  const at = (n) => net.nodes.findIndex((q) => Math.hypot(q.x - n[0], q.z - n[1]) < 0.5), bend = at([-6, 0]), edge = net.edges.find((e) => (e.a === bend || e.b === bend) && (e.a === at([-30, 0]) || e.b === at([-30, 0])));
+  assert.ok(bend >= 0 && edge, 'the street is two edges in the net');
+  const l = edge.lights[bend]; assert.ok(l && l.across, 'the light is seen from the edge before'); assert.ok(l.line > edge.len, 'and its line is beyond that edge');
+});
+test('a post: its lenses to +Z, its second head to -X, every face turned outwards', () => {
+  const c = { pole: [0, 0], head: [1, 0], red: [2, 0], amber: [3, 0], green: [4, 0] };
+  for (const two of [false, true]) {
+    const g = S.postGeometry({ c, two }), P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv, I = g.index.array, looks = new Set();
+    for (let i = 0; i < I.length; i += 3) {
+      const [a, b, d] = [0, 1, 2].map((k) => [P.getX(I[i + k]), P.getY(I[i + k]), P.getZ(I[i + k])]), u = b.map((v, k) => v - a[k]), v = d.map((q, k) => q - a[k]);
+      const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+      assert.ok(n[0] * N.getX(I[i]) + n[1] * N.getY(I[i]) + n[2] * N.getZ(I[i]) > 0);
+      if (Math.floor(U.getX(I[i]) * 16) >= 2) looks.add([N.getX(I[i]), N.getY(I[i]), N.getZ(I[i])].map(Math.round).join());
+    }
+    assert.deepEqual([...looks].map((l) => l.replace('-0', '0')).sort(), two ? ['-1,0,0', '0,0,1'] : ['0,0,1']);
+    assert.ok(I.length / 3 < 200, 'light: ' + I.length / 3);
+  }
+});
+
+// [the level's file, its loader, points the survey has, the junctions they must find]
+for (const [city, load, points, least] of [['dc', 'loadDcLayout', 476, 280], ['nyc', 'loadNycLayout', 951, 700], ['seattle', 'loadSeattleLayout', 457, 350], ['sf', 'loadSfLayout', 585, 435]]) test(`${city}: the survey's lights are at its junctions, a mast for each way in, and the cars know them`, async () => {
+  const L = await (await import(`../src/levels/${city}.js`))[load](), B = L.bounds;
+  assert.ok(L.signals.length >= points, L.signals.length + ' points');
+  for (const [x, z] of L.signals) assert.ok(x > B.minX - 1 && x < B.maxX + 1 && z > B.minZ - 1 && z < B.maxZ + 1, 'in the city');
+  const { nodes, list, lost } = S.crossings(L.roads, L.signals), on = LEVEL_KIT.roadIndex(L.roads, 0, 2);
+  assert.ok(list.length >= least, list.length + ' junctions'); assert.ok(lost.length < points * 0.13, lost.length + ' points without one');
+  const net = buildRoadNet(L.netRoads.filter((r) => r.points.length > 1), 0.3), lines = S.driveTo(net, list); assert.ok(lines > list.length * 1.7, lines + ' stop lines');
+  let ways = 0, none = 0, right = 0;
+  for (const j of list) {
+    assert.ok(j.ways.some((w) => w.across) && j.ways.some((w) => !w.across), 'both phases');
+    for (const w of j.ways) {
+      const m = S.mastFor({ nodes }, j, w, on, () => true, 5); ways++; if (!m) { none++; continue; }
+      assert.ok(!on(m.x, m.z, -1), `in the road: ${m.x}, ${m.z}`);
+      if (m.corner === 'far right') right++;
+      assert.ok(Math.abs(Math.sin(m.ry) + w.dx) + Math.abs(Math.cos(m.ry) + w.dz) < 1e-6, 'its lenses look back at them');
+    }
+  }
+  assert.ok(none < ways * 0.01, none + ' ways without a place'); assert.ok(right > ways * 0.9, 'most on the far right corner');
+  for (const e of net.edges) for (const k in e.lights || {}) for (let l = e.lights[k], was = -1; l; was = l.line, l = l.next) assert.ok(l.line > was, 'the nearest first');
+});
+test('every city that has the survey asks for its lights through cityLights, and loads them with its layout', () => {
+  for (const c of ['dc', 'nyc', 'seattle', 'sf']) {
+    const s = fs.readFileSync(new URL(`../src/levels/${c}.js`, import.meta.url), 'utf8');
+    assert.ok(s.includes(`./assets/levels/${c}_signals.json`)); assert.match(s, /cityLights\(\{/); assert.equal(s.includes('streets.signal('), false);
+  }
 });

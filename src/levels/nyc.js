@@ -15,6 +15,7 @@ import { configureChicagoWear } from './chicagoMaterials.js';
 import { isMobile } from '../quality.js';
 import { furnitureUPM } from '../scale.js';
 import { parkCars } from './parkedCars.js';
+import { cityLights } from './signals.js';
 import { crown } from './outskirts.js';
 import { assetURL } from '../assetCache.js';
 import { splashPool } from './chicago_harbor.js';
@@ -58,6 +59,8 @@ for (const h of _HEROES) NYC_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHe
 const LAYOUT_URL = './assets/levels/nyc_layout.json';
 // The cartographer's tree survey ([x, z, kind, osm]: elm / plane / street; layout meta.trees: false when there is none)
 const TREES_URL = './assets/levels/nyc_trees.json';
+// Where the traffic lights are, from the survey (tools/build_chicago_signals.py): { signals: [[x, z], ...] }
+const SIGNALS_URL = './assets/levels/nyc_signals.json';
 // The city past the bounds from the footprint data (boxes, the rivers over the fetch area: cartographer)
 const SURROUND_URL = './assets/levels/nyc_surround.json';
 // Dressing detail: Times Square's sign faces, the High Line (cartographer)
@@ -111,6 +114,10 @@ export async function loadNycLayout() {
       if (r.ok) _layout[key] = await r.json();
     } catch (e) { /* optional */ }
   }
+  try {
+    const sg = await fetch(SIGNALS_URL, { cache: 'no-cache' });
+    if (sg.ok) _layout.signals = (await sg.json()).signals;
+  } catch (e) { /* no traffic lights */ }
   return _layout;
 }
 
@@ -1307,27 +1314,10 @@ export function buildNyc(scene, world, opts, K) {
         dstats.lamps++;
       }
     }
-    const sigName = K.hasProp('nyc_traffic_signal') ? 'nyc_traffic_signal' : 'chi_traffic_signal';
-    if (K.hasProp(sigName)) {
-      const placed = [];
-      const cap = lite ? 24 : 60;
-      for (const node of net.nodes) {
-        if (node.edges.length < 4 || placed.length >= cap) continue;
-        const e = net.edges[node.edges[0]];
-        const w = e.laneOff * 4;
-        if (w < MAJOR_W || placed.some(([x, z]) => Math.abs(x - node.x) < 30 && Math.abs(z - node.z) < 30)) continue;
-        const mast = streets.signal(net, node); // (on a corner that is a corner: at a slant the first one was often out in the lanes)
-        if (!mast || isWater(mast[0], mast[1]) || onRing(mast[0], mast[1])) continue;
-        const [x, z, turn] = mast;
-        placed.push([node.x, node.z]);
-        const sig = K.cloneProp(sigName, propH(sigName, 1.6));
-        sig.position.set(x, 0, z);
-        sig.rotation.y = turn;
-        sig.matrixAutoUpdate = false; sig.updateMatrix();
-        sig.userData.instance = true;
-        scene.add(sig);
-      }
-    }
+    // Traffic lights (signals.js: what to say there to add one or refuse one): arms out over the avenues, posts at the side streets
+    cityLights({ K, scene, world, animators, buildings, lite, roads, points: L.signals, traffic: net, prop: 'nyc_traffic_signal', height: propH('nyc_traffic_signal', 1.6), tile: lite ? Infinity : 480,
+      post: { c: { pole: [0, 15], head: [1, 15], red: [3, 15], amber: [4, 15], green: [5, 15] } }, arm: (w) => w.half > 2.5,
+      on: (x, z, pad) => streets.on(x, z, pad), free: (x, z) => !isWater(x, z) && !onDeck(x, z, 0.5) && !onRing(x, z) && !inRingBox(x, z) });
     // Bus shelters on the avenues
     const art = net.edges.filter((e) => e.laneOff * 4 >= MAJOR_W && e.len > 15);
     dstats.avenueEdges = art.length;

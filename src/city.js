@@ -36,7 +36,7 @@ import { fleetVehicles } from './fleet.js';
 import { resetFallingProps, addFallingProp, fellProps, tickFallingProps } from './propFall.js';
 import { emitGrit, tickGrit, resetGrit, stageGrit } from './grit.js';
 import { museumOf } from './museumRooms.js';
-import { roomSpaceSteps, ROOM_LODS, planRooms, fillRooms, trimRooms, roomsTick, roomMaterial, roomStub, loadRoomAtlas, dropRoomMaterial, ROOM_ATLAS } from './buildingInteriors.js';
+import { roomSpaceSteps, ROOM_LODS, planRooms, hallsReady, hallCells, fillRooms, trimRooms, roomsTick, roomMaterial, roomStub, loadRoomAtlas, dropRoomMaterial, ROOM_ATLAS } from './buildingInteriors.js';
 import { addGroundDust, addGroundCracks, addGroundStain, stageGroundMarks, setGroundWater } from './groundMarks.js';
 import { trimClips, hideBones } from './enemies.js';
 import { createStructure, strike, settle, fail, allocId, stressOf, crushCells, crushOf, freeChunk, splitChunk, groupsOf, shardsOf, boxesOf, bodyBoxesOf, massOf, integrity, standingLevels, shownId, columnStands, crushEnergy, insideOf } from './structure.js';
@@ -3592,11 +3592,13 @@ function _stHide(sl, back = false) {
   if (sl.real) { sl.im.visible = back; return; }
   sl.im.setMatrixAt(sl.idx, back ? sl.m0 : _zeroMatrix); sl.im.instanceMatrix.needsUpdate = true;
 }
+/** How high a building must be to have a structure, u: a museum less, there is something to see in it. */
+const _stLeast = (b) => { const m = museumOf(b.landmarkId, _carLevel); return !m ? _ST_MIN_H : m.min || (m.ground ? 2 : _ST_MIN_H); };
 /** The meshes b's structure would be made of, or null: it can have none. (Its near model may be hidden for the moment, a
  *  tower hit from across the river: the structure draws copies of it all the same.) */
 function _stMay(world, b, low) {
   if (world.noStructure || world.noCrownSnap === true || !world.scene || typeof world.time !== 'number') return null;
-  if (b.fest || b.isFence || b.comesDownWhole || b._wound || b._crownCut || !(b.h >= (low ? (museumOf(b.landmarkId) ? 2 : _ST_MIN_H) : _SQUASH_H))) return null;
+  if (b.fest || b.isFence || b.comesDownWhole || b._wound || b._crownCut || !(b.h >= (low ? _stLeast(b) : _SQUASH_H))) return null;
   const own = b._glbSlots && b._glbSlots.length ? null : _stOwnSlots(b);
   if (!own && !(b._glbSlots && b._glbSlots.length)) return null;
   const near0 = own || b._glbSlots.filter((s) => !s.im.userData.lodFar);
@@ -3682,7 +3684,7 @@ function* _stPlanSteps(P, b, own) {
   // (nor in a landmark that is a bridge: flats with wallpaper and floors stood in the Queensboro's granite pier when it was down)
   // (but in a museum, however low, there is what it shows: museumRooms.js)
   // (and in one that says what its rooms are: furnished, 'hotel' or 'halls', buildingInteriors.js)
-  let hollow = !!b.isBridge || (!museumOf(b.landmarkId) && !b.furnished && (!!own || (b.h < _SQUASH_H && !!b.landmarkId))) || /(^|_)bridge(_|$)/.test(b.landmarkId || '');
+  let hollow = !!b.isBridge || (!museumOf(b.landmarkId, _carLevel) && !b.furnished && (!!own || (b.h < _SQUASH_H && !!b.landmarkId))) || /(^|_)bridge(_|$)/.test(b.landmarkId || '');
   if (tris) {
     let low = 0;
     for (let iy = 0; iy < ny; iy++) {
@@ -3739,7 +3741,14 @@ function* _stPlanSteps(P, b, own) {
   const space = seek && seek.result, rooms = space && space.rooms;
   // (what goes with no cell of the structure has none: it would hang there when all is down)
   if (rooms) for (let i = 0; i < N; i++) if (!S.solid[i] && !(S.owner[i] >= 0)) rooms[i] = 0;
-  Object.assign(P, { S, N, K, W, D, H, x: cx, z: cz, c, s, nx, ny, nz, sx, sy, sz, fill, hollow, space, rooms });
+  // (the halls of a great building, a theatre, a nave, are the most work of all that is in it: greatRooms.js)
+  let halls = null;
+  if (rooms && museumOf(b.landmarkId, _carLevel)?.halls) {
+    const plan = planRooms({ S, core: new Uint8Array(N), rooms, inset: space.inset, clip: space.clip, K, W, D, sx, sy, sz, seq: 0, color: _coreWhite, land: b.landmarkId, city: _carLevel, use: '' });
+    while (plan && !hallsReady(plan, P.till - performance.now())) yield;
+    halls = plan && plan.halls;
+  }
+  Object.assign(P, { S, N, K, W, D, H, x: cx, z: cz, c, s, nx, ny, nz, sx, sy, sz, fill, hollow, space, rooms, halls });
 }
 /** b's plan: the one there is, if it is still so, or a new one, not begun. */
 function _stPlanOf(b, own) {
@@ -3812,7 +3821,7 @@ function _structMake(world, b, own, P) {
   st.touch = (px, pz, radius, top) => _stTouch(st, px, pz, radius, top);
   st.drop = () => _stDrop(st, true);
   st.slab = new THREE.Color(0.62, 0.6, 0.56).lerp(st.color, 0.25);
-  st.inner = isMobile || !rooms ? null : _stInnerGeometry(st);
+  st.inner = isMobile || !rooms ? null : _stInnerGeometry(st, P.halls);
   st.kit = near.findIndex((s) => s.im.isKit); st.kitUp = true; // (which of its meshes is what stood on its roof, or -1)
   _readyNear(near);
   for (const sl of near) {
@@ -4013,14 +4022,14 @@ function _stInnerSubset(st, coarse) {
 const _stInnerSpare = [];
 const _stSteel = new THREE.Color(0x2b2724);
 /** The insides of st: a geometry with nothing in it yet, and the recipe it is made from. */
-function _stInnerGeometry(st) {
+function _stInnerGeometry(st, halls) {
   // (the recipe is kept: Kaiju Cam holds on to every building of the run, and megabytes of rooms each filled the
   // memory of the machine. Let go, they are made again when a replay shows them: stInnerView)
   const S = st.S, core = new Uint8Array(S.N);
   for (let i = 0; i < S.N; i++) core[i] = S.str[i] > 1.5 ? 1 : 0;
-  const rc = { S: { nx: S.nx, ny: S.ny, nz: S.nz, N: S.N, type: S.type, solid: S.solid.slice() }, core, rooms: st.rooms, inset: st.space.inset, clip: st.space.clip, K: st.K, W: st.W, D: st.D, sx: st.sx, sy: st.sy, sz: st.sz, seq: st.seq, color: st.color.clone(), land: st.b.landmarkId || '', use: st.b.furnished || '',
+  const rc = { S: { nx: S.nx, ny: S.ny, nz: S.nz, N: S.N, type: S.type, solid: S.solid.slice() }, core, rooms: st.rooms, inset: st.space.inset, clip: st.space.clip, K: st.K, W: st.W, D: st.D, sx: st.sx, sy: st.sy, sz: st.sz, seq: st.seq, color: st.color.clone(), land: st.b.landmarkId || '', city: _carLevel, use: st.b.furnished || '',
     order: [], lods: [] };   // (the cells made, as they came, and how much there is to each: made again so, every corner has the number it had)
-  const plan = planRooms(rc);
+  const plan = planRooms(rc, halls);
   if (!plan) return null;
   // (its corners are whole numbers of 1 / 32767 of its size: `at`, which places it, puts them back)
   const g = new THREE.BufferGeometry(), q = 1 / plan.size;
@@ -4087,7 +4096,7 @@ function _stLateRooms(st) {
 /** Rooms a break will let be seen, nearest first: a few of them now, the rest over the next frames, behind the dust of
  *  the blow (all at once, a wide tower's were 20 ms of the frame it was hit in). */
 function _stSoonRooms(st, cells) {
-  const inn = st.inner, due = new Set(cells);
+  const inn = st.inner, due = new Set(hallCells(inn.plan, [...cells]));   // (into a hall one sees all of it)
   for (const i of inn.due) due.add(i);
   inn.due = [...due].filter((i) => inn.plan.full[i] && inn.ranges[i * 2] < 0);
   if (inn.due.length && _stSpent(st.world) < _ST_BUSY_MS) { const now = inn.due.splice(0, 3); _stMakeRooms(inn, now, inn.due.length); }
@@ -7681,9 +7690,11 @@ const ROAD_Y = 0.27;
 function laneOffset(e, lane) {
   const half = e.laneOff * 2;
   if (half < 2) return half * 0.42;
-  const mid = e.median || 0, room = half - 0.75 - mid, n = Math.min(4, Math.max(1, Math.floor(room / 0.78))); // (median: half of what stands down the middle)
+  const mid = e.median || 0, room = half - 0.75 - mid, n = _lanes(e); // (median: half of what stands down the middle)
   return mid + (Math.min(n - 1, Math.floor(lane * n)) + 0.5) * room / n;
 }
+const _lanes = (e) => (e.laneOff < 1 ? 1 : Math.min(4, Math.max(1, Math.floor((e.laneOff * 2 - 0.75 - (e.median || 0)) / 0.78))));
+const _laneNo = (e, lane) => { const n = _lanes(e); return Math.min(n - 1, Math.floor(lane * n)); };
 /** May this vehicle go down that street? (Long ones keep to wide streets, lorries off Lake Shore Drive: levels mark it noTrucks.) */
 const _LORRY = /^fleet:(garbage|cement|dump|tow|flatbed|semi|tanker|taco|parcel|bread)/;
 const _mayUse = (c, e) => !(c.minRoadW && e.laneOff * 4 < c.minRoadW) && !(e.noTrucks && c.lorry);
@@ -7936,12 +7947,21 @@ export class Car {
     // Cars that stopped updating (removed without dying, e.g. the menu's
     // shader-prewarm traffic) drop out after half a second
     const now = this._seen = performance.now();
+    // (queue: where the lights stand by the survey, levels/signals.js driveTo, those in one lane wait behind one another, and
+    //  behind who waits over the end of this edge)
+    const e = this.net.edges[this.edge], queue = this.net.signals?.queue, mine = queue ? _laneNo(e, this.lane) : 0;
     let lead = null, gap = Infinity;
     for (let i = list.length - 1; i >= 0; i--) {
       const c = list[i];
       if (c.dead || now - c._seen > 500) { list.splice(i, 1); if (c !== this && !c.dead) c._occEdge = undefined; continue; }
-      if (c === this || c.from !== this.from || c.lane !== this.lane || c.t <= this.t) continue;
+      if (c === this || c.from !== this.from || (queue ? _laneNo(e, c.lane) !== mine : c.lane !== this.lane) || c.t <= this.t) continue;
       if (c.t - this.t < gap) { gap = c.t - this.t; lead = c; }
+    }
+    if (queue && !lead) for (let q = e, from = this.from, run = e.len - this.t; run < this.len * 1.5 + 3 && q.on?.[from] !== undefined;) {
+      const k = q.on[from]; from = from === q.a ? q.b : q.a; q = this.net.edges[k];
+      for (const c of this.net._occ.get(k) || []) if (!c.dead && c !== this && c.from === from && now - c._seen < 500 && _laneNo(q, c.lane) === mine && run + c.t < gap) { gap = run + c.t; lead = c; }
+      if (lead) break;
+      run += q.len;
     }
     let v = this.cruise;
     if (lead) {
@@ -7949,7 +7969,8 @@ export class Car {
       if (bump < near) v = Math.min(v, lead.speed) * Math.max(0, Math.min(1, (bump - stop) / (near - stop)));
     }
     // A red light (levels/signals.js): stop at its line, unless already over it, or running from the kaiju
-    const e = this.net.edges[this.edge], light = !this._flees && e.lights && e.lights[this.from === e.a ? e.b : e.a];
+    let light = !this._flees && e.lights && e.lights[this.from === e.a ? e.b : e.a];
+    while (light && light.next && light.line - this.t - this.len / 2 <= -0.25) light = light.next; // (several junctions on one edge: the next of them)
     if (light) {
       const room = light.line - this.t - this.len / 2, c = lightAt(this.net.signals.time, light.across);
       if (room > -0.25 && (c === 'red' || (c === 'yellow' && room > this.speed * 0.5))) { const s = Math.max(0, room - 0.12) * 2.2; if (s < v) { v = s; if (this.speed > s) this.speed = s; } }
@@ -8014,7 +8035,10 @@ export class Car {
       let next = this.edge;
       if (out.length > 1) {
         const wide = this.minRoadW || this.lorry ? out.filter((ei) => ei !== this.edge && _mayUse(this, net.edges[ei])) : [];
-        if (wide.length) next = wide[Math.floor(Math.random() * wide.length)];
+        // (queue: rather into a street with room in it than into the tail of those who wait at its lights)
+        const room = net.signals?.queue && out.length > 2 ? (wide.length ? wide : out).filter((ei) => ei !== this.edge && _clearAt(net, this, ei, node, 0)) : [];
+        if (room.length) next = room[Math.floor(Math.random() * room.length)];
+        else if (wide.length) next = wide[Math.floor(Math.random() * wide.length)];
         else do { next = out[Math.floor(Math.random() * out.length)]; } while (next === this.edge);
       }
       this.edge = next;
