@@ -315,7 +315,7 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
     }
     return out;
   };
-  const LW = 0.1, DASH = 1.8, GAP = 3.2, WALK = 1.3;
+  const LW = 0.1, DASH = 1.8, GAP = 3.2, WALK = 1.3, zebras = []; // (zebras: the crossings laid: x, z, along, half the width, 1: with bars)
   for (const c of streets) {
     if (!c.ave || c.hw * 2 < minorW) continue;
     cur = c;
@@ -327,6 +327,7 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
       for (const t of [A && 0.2 + WALK / 2, B && len - 0.2 - WALK / 2]) {
         if (!t || c.road.noZebra) continue; // (a tunnel's mouth: nobody crosses there)
         along(pts, t, t, 1, (x, z, dx, dz) => {
+          zebras.push([x, z, dx, dz, q.half, 1]);
           const w = q.half * 2 - 0.5, n = Math.max(3, Math.floor(w / 0.5));
           for (let k = 0; k < n; k++) { const o = -w / 2 + (k + 0.5) * w / n; dab(zeb, x - dz * o, z + dx * o, dx, dz, WALK, 0.25, Y_ZEBRA); }
         });
@@ -417,7 +418,7 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
       for (const q of stretches(c, 0.6)) {
         const len = length(q.pts), pts = _straighten(q.pts), h = q.half, at = (t, off, l, w) => along(pts, t, t, 1, (x, z, dx, dz) => dab(wht, x - dz * off, z + dx * off, dx, dz, l, w, Y_LINE));
         if (len < 4.5) continue;
-        for (const end of [0, 1]) if ((end ? q.to : q.from) === 'junction') { const T = (t) => (end ? len - t : t), one = c.road.look.way; for (const t of [0.35, 1.25]) at(T(t), 0, 0.09, h * 2 - 0.2); if (!one || end) at(T(1.7), one ? 0 : (end ? h : -h) / 2, 0.15, (one ? h * 2 : h) - 0.3); }
+        for (const end of [0, 1]) if ((end ? q.to : q.from) === 'junction') { const T = (t) => (end ? len - t : t), one = c.road.look.way; for (const t of [0.35, 1.25]) at(T(t), 0, 0.09, h * 2 - 0.2); along(pts, T(0.8), T(0.8), 1, (x, z, dx, dz) => zebras.push([x, z, dx, dz, h, 0])); if (!one || end) at(T(1.7), one ? 0 : (end ? h : -h) / 2, 0.15, (one ? h * 2 : h) - 0.3); }
         if (c.road.look.mid) dashes(c, pts, 2.2, len - 2.2);
       }
       continue;
@@ -522,6 +523,7 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
   }
 
   return {
+    zebras,
     on: (x, z, pad = 0) => on(x, z, pad),
     /** Where a signal mast stands at a junction: at the kerb on the left of the traffic coming in by one of its avenues,
      *  its arm over their lanes: [x, z, ry], or null when every such corner is in some other street's lanes. */

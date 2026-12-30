@@ -159,7 +159,7 @@ export function medians(lines, { open, off = 1.84, half = 0.2, y = 0.09, tile = 
  *  an avenue. { pos, uv, idx } of flat quads. */
 const LETTERS = { S: [[0, 0, 3, 1], [0, 1, 1, 1], [0, 2, 3, 1], [2, 3, 1, 1], [0, 4, 3, 1]], T: [[0, 0, 3, 1], [1, 1, 1, 4]], O: [[0, 0, 1, 5], [2, 0, 1, 5], [1, 0, 1, 1], [1, 4, 1, 1]], P: [[0, 0, 1, 5], [1, 0, 2, 1], [2, 1, 1, 1], [1, 2, 2, 1]] };
 export function stopMarks(net, { ave = () => false, lit = () => false, words = true, y = 0.07 } = {}) {
-  const pos = [], uv = [], idx = [], N = net.nodes, C = 8, near = new Map(), key = (x, z) => Math.floor(x / C) * 8192 + Math.floor(z / C); let corners = 0;
+  const pos = [], uv = [], idx = [], at = [], N = net.nodes, C = 8, near = new Map(), key = (x, z) => Math.floor(x / C) * 8192 + Math.floor(z / C); let corners = 0;
   const meets = (n) => n.edges.length > 2; for (const n of N) if (meets(n)) { const k = key(n.x, n.z), l = near.get(k); if (l) l.push(n); else near.set(k, [n]); }
   const alone = (n) => { for (let i = -1; i < 2; i++) for (let k = -1; k < 2; k++) for (const o of near.get(key(n.x + i * C, n.z + k * C)) || []) if (o !== n && Math.hypot(o.x - n.x, o.z - n.z) < 7.5) return false; return true; };
   for (const n of N) {
@@ -173,11 +173,12 @@ export function stopMarks(net, { ave = () => false, lit = () => false, words = t
       // t: on from the corner; o: to the right of who drives up to it; l along the street, w across
       const quad = (t, o, l, w) => { const v = pos.length / 3; for (const [p, q] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const T = t + p * l / 2, O = o + q * w / 2; pos.push(n.x + a.x * T + a.z * O, y, n.z + a.z * T - a.x * O); uv.push(p, q); } idx.push(v, v + 1, v + 2, v, v + 2, v + 3); };
       for (const t of [0.35, 1.25]) quad(from + t, 0, 0.09, a.half * 2 - 0.2);
+      at.push([n.x + a.x * (from + 0.8), n.z + a.z * (from + 0.8), a.x, a.z, a.half, 0]);
       if (a.one > 0) continue; quad(from + 1.7, a.one ? 0 : a.half / 2, 0.15, (a.one ? 2 : 1) * a.half - 0.3);
       if (words && a.len > 9 && !lit(n.x, n.z)) [...'STOP'].forEach((c, i) => { for (const [u, r, w, h] of LETTERS[c]) quad(from + 2.1 + (r + h / 2) * 0.18, a.half / 2 + (i - 1.5) * 0.42 + (u + w / 2 - 1.5) * 0.1, h * 0.18, w * 0.1); });
     }
   }
-  return { pos, uv, idx, corners };
+  return { pos, uv, idx, corners, at };
 }
 
 /** The street that runs at (x, z) as (dx, dz) does, the nearest: { half, off (its middle, to the right of the point), way (1: driven that way, -1: the
@@ -223,6 +224,13 @@ export function mendWays(list, reach = 6.5) {
 export function openWays(net, rim) {
   const { nodes: N, edges: E } = net, S = E.length * 2, shut = new Uint8Array(S), ends = (s) => { const e = E[s >> 1]; return s & 1 ? [e.b, e.a] : [e.a, e.b]; };
   for (let s = 0; s < S; s++) if (s & 1 && E[s >> 1].way) shut[s] = 2;
+  // (a stub no longer than a car or two, off a street and nowhere: cars turned round in it, in the lanes of the street)
+  for (let n = 0; n < N.length; n++) if (N[n].edges.length === 1 && !rim(N[n].x, N[n].z)) {
+    const way = []; let at = n, l = 0; for (let k = N[n].edges[0]; k !== undefined;) { way.push(k); l += E[k].len; at = E[k].a === at ? E[k].b : E[k].a; k = N[at].edges.length === 2 ? N[at].edges.find((q) => !way.includes(q)) : undefined; if (l > 6) break; }
+    if (l < 6 && N[at].edges.length > 2) for (const k of way) for (const s of [k * 2, k * 2 + 1]) if (!shut[s]) shut[s] = 1;
+  }
+  // (Broadway comes to the Embarcadero twice on the map, a metre apart: the cars of the one drove through those of the other)
+  for (const [x, z] of [[147.8, -79.3], [144.25, -77.66]]) for (const q of N) if (Math.hypot(q.x - x, q.z - z) < 0.12) for (const k of q.edges) for (const s of [k * 2, k * 2 + 1]) if (!shut[s]) shut[s] = 1;
   net.gates = []; for (let s = 0; s < S; s++) { const [from] = ends(s), q = N[from]; if (!shut[s] && rim(q.x, q.z) && q.edges.every((k) => E[k].way && E[k].a === from)) net.gates.push([s >> 1, from]); }
   const gates = net.gates.map(([k, from]) => k * 2 + (from === E[k].a ? 0 : 1));
   if (gates.length) for (let n = 0; n < N.length; n++) if (N[n].edges.length && rim(N[n].x, N[n].z) && N[n].edges.every((k) => E[k].way && E[k].b === n)) N[n].leaves = true;
@@ -250,9 +258,80 @@ export function keepClear(net, J) {
     const lim = half - 0.42; e.keep = e.way ? (() => { const o = offs.reduce((a, b) => a + b, 0) / offs.length; return Math.max(-lim, Math.min(lim, o > 0 ? o - 0.95 : o + 0.95)); })() : Math.min(lim, Math.max(...offs.map(Math.abs)) + 0.85);
     if (half < 2.6) tight.push(e);
   }
+  // (and where the houses come up to the kerb: one lane each way, the pavement takes the outer one: J.kerbs, tools/build_sf_kerbs.py)
+  const slim = new Set((J.narrow || []).map(([x, z]) => Math.round(x * 10) * 65536 + Math.round(z * 10)));
+  if (slim.size) for (const e of net.edges) {
+    if (e.keep !== undefined || e.median) continue; const A = net.nodes[e.a], X = Math.round((A.x + e.dx * e.len / 2) * 10), Z = Math.round((A.z + e.dz * e.len / 2) * 10);
+    let is = false; for (let i = -1; i < 2 && !is; i++) for (let j = -1; j < 2 && !is; j++) is = slim.has((X + i) * 65536 + Z + j);
+    if (is) { e.slim = true; const room = e.laneOff * 2 - 0.75; e.keep = e.way ? 0 : room / Math.min(4, Math.max(1, Math.floor(room / 0.78))) / 2; }
+  }
+  const kerbs = [];
   const cells = new Set(), C = 1.5, k = (x, z) => Math.round(x / C) * 8192 + Math.round(z / C);
   for (const e of tight) { const A = net.nodes[e.a], H = e.laneOff * 2 + 0.3; for (let t = 0; t <= e.len; t += 1) for (let o = -H; o <= H; o += 1) cells.add(k(A.x + e.dx * t - e.dz * o, A.z + e.dz * t + e.dx * o)); }
-  J.noPark = (x, z) => cells.has(k(x, z));
+  const at = new Map(), K = 6; for (const r of J.kerbs || []) { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < r.length; i += 2) { x0 = Math.min(x0, r[i]); x1 = Math.max(x1, r[i]); z0 = Math.min(z0, r[i + 1]); z1 = Math.max(z1, r[i + 1]); } const o = kerbs.push(r) - 1; for (let i = Math.floor((x0 - 1) / K); i <= Math.floor((x1 + 1) / K); i++) for (let j = Math.floor((z0 - 1) / K); j <= Math.floor((z1 + 1) / K); j++) { const c = i * 8192 + j, l = at.get(c); if (l) l.push(o); else at.set(c, [o]); } }
+  const inside = (r, x, z) => { let w = false; for (let i = 0, n = r.length, q = n - 2; i < n; q = i, i += 2) if ((r[i + 1] > z) !== (r[q + 1] > z) && x < (r[q] - r[i]) * (z - r[i + 1]) / (r[q + 1] - r[i + 1]) + r[i]) w = !w; return w; };
+  J.onKerb = (x, z) => (at.get(Math.floor(x / K) * 8192 + Math.floor(z / K)) || []).some((o) => inside(kerbs[o], x, z));
+  const AROUND = [[0, 0], [0.4, 0], [-0.4, 0], [0, 0.4], [0, -0.4], [0.62, 0.62], [-0.62, 0.62], [0.62, -0.62], [-0.62, -0.62], [0.85, 0], [-0.85, 0], [0, 0.85], [0, -0.85]];
+  J.noPark = (x, z) => cells.has(k(x, z)) || (kerbs.length > 0 && AROUND.some(([a, b]) => J.onKerb(x + a, z + b)));
+}
+
+/** The pavement built out over asphalt no car crosses (J.kerbs), raised, with its edge: { top, side } as [pos, uv, idx]. */
+export function builtOut(J, triangulate, tile, Y = 0.085) {
+  const top = [[], [], []], side = [[], [], []];
+  for (const r of J.kerbs || []) {
+    const n = r.length / 2, v = top[0].length / 3; for (let i = 0; i < n; i++) { top[0].push(r[i * 2], Y, r[i * 2 + 1]); top[1].push(r[i * 2] / tile, r[i * 2 + 1] / tile); }
+    for (const [a, b, c] of triangulate(r)) { const s = (r[b * 2] - r[a * 2]) * (r[c * 2 + 1] - r[a * 2 + 1]) - (r[b * 2 + 1] - r[a * 2 + 1]) * (r[c * 2] - r[a * 2]); top[2].push(v + a, v + (s > 0 ? c : b), v + (s > 0 ? b : c)); }
+    let area = 0; for (let i = 0; i < n; i++) { const j = (i + 1) % n; area += r[i * 2] * r[j * 2 + 1] - r[j * 2] * r[i * 2 + 1]; }
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n, [p, q] = area > 0 ? [i, j] : [j, i], ax = r[p * 2], az = r[p * 2 + 1], bx = r[q * 2], bz = r[q * 2 + 1], w = side[0].length / 3, l = Math.hypot(bx - ax, bz - az) || 1;
+      side[0].push(ax, 0.03, az, bx, 0.03, bz, bx, Y, bz, ax, Y, az); side[1].push(0, 0, l, 0, l, 0.1, 0, 0.1); side[2].push(w, w + 2, w + 1, w, w + 3, w + 2);
+    }
+  }
+  return { top, side };
+}
+
+/** A crossing on every arm of every corner. laid: those that are there, [[x, z, dx, dz, half, bars], ..] (streets.js, stopMarks): the ones of two
+ *  lines get their bars; and where an arm has none, because it comes in at a slant or its corner lies close to another, one is laid as near the corner
+ *  as the whole of it lies on this street alone. */
+export function crossings(chains, laid, { side = true, y = 0.075, skip = () => false } = {}) {
+  const WALK = 1.3, pos = [], uv = [], idx = [], C = 5, cells = new Map(), key = (i, k) => i * 8192 + k, added = [];
+  const bar = (x, z, dx, dz, l, w) => { const v = pos.length / 3; for (const [p, q] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { pos.push(x + dx * p * l / 2 - dz * q * w / 2, y, z + dz * p * l / 2 + dx * q * w / 2); uv.push(p, q); } idx.push(v, v + 2, v + 1, v, v + 3, v + 2); };
+  const ladder = (x, z, dx, dz, half, l) => { const w = half * 2 - 0.5, n = Math.max(3, Math.floor(w / 0.5)); for (let k = 0; k < n; k++) { const o = -w / 2 + (k + 0.5) * w / n; bar(x - dz * o, z + dx * o, dx, dz, l, 0.25); } };
+  const near = new Map(), note = (q) => { const k = key(Math.floor(q[0] / C), Math.floor(q[1] / C)), l = near.get(k); if (l) l.push(q); else near.set(k, [q]); };
+  const by = (x, z, reach, dx, dz) => { for (let i = -1; i < 2; i++) for (let k = -1; k < 2; k++) for (const q of near.get(key(Math.floor(x / C) + i, Math.floor(z / C) + k)) || []) { const d = Math.hypot(q[0] - x, q[1] - z); if (d < reach * (Math.abs(q[2] * dx + q[3] * dz) > 0.9 ? 1 : 0.5)) return true; } return false; };
+  for (const q of laid) { note(q); if (!q[5] && side) ladder(q[0], q[1], q[2], q[3], q[4] + 0.1, 0.76); }
+  const streets = chains.filter((c) => !c.free && c.kind !== 'alley');
+  for (const c of streets) for (let i = 0; i + 1 < c.pts.length; i++) {
+    const [ax, az] = c.pts[i], [bx, bz] = c.pts[i + 1], l = Math.hypot(bx - ax, bz - az); if (l < 1e-6) continue; const s = { c, ax, az, dx: (bx - ax) / l, dz: (bz - az) / l, l }, T = c.hw;
+    for (let q = Math.floor((Math.min(ax, bx) - T) / C); q <= Math.floor((Math.max(ax, bx) + T) / C); q++) for (let k = Math.floor((Math.min(az, bz) - T) / C); k <= Math.floor((Math.max(az, bz) + T) / C); k++) { const o = key(q, k), t = cells.get(o); if (t) t.push(s); else cells.set(o, [s]); }
+  }
+  // (what other street than c lies here: 1 across, 2 beside it, 0 none)
+  const over = (x, z, dx, dz, c) => {
+    let v = 0;
+    for (const s of cells.get(key(Math.floor(x / C), Math.floor(z / C))) || []) {
+      if (s.c === c) continue; const rx = x - s.ax, rz = z - s.az, t = rx * s.dx + rz * s.dz; if (t < -0.05 || t > s.l + 0.05 || Math.abs(rz * s.dx - rx * s.dz) > s.c.hw) continue;
+      if (Math.abs(s.dx * dx + s.dz * dz) < 0.95) return 1; v = 2;
+    }
+    return v;
+  };
+  for (const c of streets) {
+    if (c.road?.noZebra || c.road?.look?.key === 'water' || (!side && !c.ave)) continue;
+    const S = 0.2, P = []; // (the street walked by steps: [x, z, dx, dz, free])
+    for (let i = 0, t = 0; i + 1 < c.pts.length; i++) { const [ax, az] = c.pts[i], [bx, bz] = c.pts[i + 1], l = Math.hypot(bx - ax, bz - az); if (l < 1e-6) continue; const dx = (bx - ax) / l, dz = (bz - az) / l; for (; t < l; t += S) P.push([ax + dx * t, az + dz * t, dx, dz]); t -= l; }
+    for (const p of P) { let v = 0; for (const o of [0, -0.5, 0.5, -0.92, 0.92]) { const r = over(p[0] - p[3] * o * c.hw, p[1] + p[2] * o * c.hw, p[2], p[3], c); if (r === 1) { v = 1; break; } if (r > v) v = r; } p.push(v); }
+    const need = Math.ceil((WALK + 0.3) / S);
+    for (let a = 0; a < P.length;) {
+      if (P[a][4]) { a++; continue; } let b = a; while (b + 1 < P.length && !P[b + 1][4]) b++;
+      const lead = a > 0 && P[a - 1][4] === 1, tail = b + 1 < P.length && P[b + 1][4] === 1, n = b - a + 1;
+      for (const [yes, m] of [[lead, a + (need >> 1)], [tail, b - (need >> 1)]]) {
+        if (!yes || n < need || (lead && tail && n < need * 2.6 && m !== a + (need >> 1))) continue; const [x, z, dx, dz] = P[m];
+        if (by(x, z, 4.2, dx, dz) || skip(x, z)) continue;
+        const q = [x, z, dx, dz, c.hw, 1]; note(q); added.push(q); ladder(x, z, dx, dz, c.hw, WALK);
+      }
+      a = b + 1;
+    }
+  }
+  return { pos, uv, idx, added };
 }
 
 /** Where the reserve is whole and where a street runs through it: [[i0, i1], ..], runs of its points. cross(x, z, pad): on a street

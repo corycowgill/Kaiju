@@ -53,7 +53,7 @@ import { loadParks, clearForParks, buildSfParks } from './sfParks.js';
 import { SOUTH_PARK } from './sfGardens.js';
 import { sfTown } from './sfFronts.js';
 import { sfFleet } from './sfVehicles.js';
-import { alignWaterfront, joinNet, stopMarks, medians, mendWays, openWays, lookOfRoads, slantedLots, reserveRuns, reservePalms, roadFinder, keepClear, offReserve } from './sfStreets.js';
+import { alignWaterfront, joinNet, stopMarks, medians, mendWays, openWays, lookOfRoads, slantedLots, reserveRuns, reservePalms, roadFinder, keepClear, offReserve, builtOut, crossings } from './sfStreets.js';
 import { layTransit, runTransit } from './sfTransit.js';
 import { dressQuarters } from './sfQuarters.js';
 import { sfLife } from './sfLife.js';
@@ -1650,7 +1650,9 @@ export function buildSf(scene, world, opts, K) {
     if (bulbs.idx.length) addBatch(LK.geom(bulbs.pos, bulbs.uv, bulbs.idx), swMat);
     stats.bulbs = bulbs.idx.length / 36;
     if (L.town) { const lights = world?.trafficSignals?.junctions || [], side = K.buildRoadNet(joinNet(roads.filter((r) => r.kind === 'minor' && !r.expressway).map((r) => ({ width: r.width, points: r.points, net: { way: r.look?.way || 0 } }))), 0.3); // (the side streets are not in the cars' net)
-      const s = stopMarks(side, { ave: LK.roadIndex(roads.filter((r) => r.kind !== 'minor' && r.kind !== 'alley'), 0, 0), words: !lite && Q_HIGH, lit: (x, z) => lights.some((j) => Math.hypot(j.x - x, j.z - z) < 5) }); stats.stopMarks = s.corners; if (s.idx.length) addBatch(LK.geom(s.pos, s.uv, s.idx), M.whiteLine, false); }
+      const s = stopMarks(side, { ave: LK.roadIndex(roads.filter((r) => r.kind !== 'minor' && r.kind !== 'alley'), 0, 0), words: !lite && Q_HIGH, lit: (x, z) => lights.some((j) => Math.hypot(j.x - x, j.z - z) < 5) }); stats.stopMarks = s.corners; if (s.idx.length) addBatch(LK.geom(s.pos, s.uv, s.idx), M.whiteLine, false);
+      const x = crossings(LK.chainRoads(roads), [...streets.zebras, ...s.at], { side: !lite, skip: (x, z) => isWater(x, z) || x < B.minX + 2 || x > B.maxX - 2 || z > B.maxZ - 2 }); stats.crossings = x.added.length; if (x.idx.length) addBatch(LK.geom(x.pos, x.uv, x.idx), M.whiteLine, false);
+      const { top, side: edge } = builtOut(L.town, (r) => THREE.ShapeUtils.triangulateShape(Array.from({ length: r.length / 2 }, (_, i) => new THREE.Vector2(r[i * 2], r[i * 2 + 1])), []), SW_TILE); if (top[2].length) { addBatch(LK.geom(...top), swMat); addBatch(LK.geom(...edge), M.curb); } }
     if (transit) stats.transit = runTransit({ K, world, J: L.town, lite, ...transit, net, animators }).trains;
     // Bus shelters on the avenues
     const art = net.edges.filter((e) => e.laneOff * 4 >= MAJOR_W && e.len > 15);
