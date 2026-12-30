@@ -10,9 +10,10 @@ import * as THREE from 'three';
 import { LEVEL_KIT as LK } from './chicago.js';
 import { dcGround, dcFacade, tickDcMaterials, createDcTrees, dcWater } from './dcMaterials.js';
 import { configureChicagoWear } from './chicagoMaterials.js';
-import { isMobile } from '../quality.js';
+import { isMobile, Q_HIGH, Q_LOW } from '../quality.js';
 import { furnitureUPM } from '../scale.js';
 import { parkCars } from './parkedCars.js';
+import { apart, driven, keepClear, lanesInLayout, lookAhead } from './dcLanes.js';
 import { cityLights } from './signals.js';
 import { crown } from './outskirts.js';
 import { nycGround } from './nycMaterials.js';
@@ -25,10 +26,34 @@ import { DC_BASE, DC_LANDMARK_GLBS, DC_GENERIC_GLBS, DC_TOWN_GLBS, DC_PROP_GLBS,
 import { DC_MEMORIALS } from './dcMemorials.js';
 import { DC_HEROES, DC_HEROES_FAR } from './dc_heroes.js';
 import { settleLots } from './lots.js';
+import { siteBuilt, builtOf, builtModel, madeProp, TAKEN } from './dcBuildings.js';
+import { clearTheLine, buildRail, inYard } from './dcRail.js';
+import { buildFreeways, tunnelMouths } from './dcFreeways.js';
+import { buildChinatown } from './dcChinatown.js';
+import { layStreetThings } from './dcStreets.js';
+import { layGreens } from './dcGreens.js';
+import { edgeRoads, buildEdge } from './dcEdge.js';
+import { sky } from './dcSky.js';
+import { GONE, buildYards, markLots } from './dcYards.js';
+import { hangFronts } from './dcFronts.js';
+import { layGrounds } from './dcGrounds.js';
+import { houseOn } from './dcLots.js';
+import { PARKS_URL, survey, layParks, grounds } from './dcParks.js';
+import { sites } from './dcSites.js';
+import { HERE, OPEN, buildMonuments } from './dcMonuments.js';
+import { buildSquares, onTheKerb } from './dcSquares.js';
+import { standVehicles } from './dcStanding.js';
+import { buildWaterfront } from './dcWaterfront.js';
+import { buildHonor } from './dcHonor.js';
+import { TownPeople, loadTownPeople, wallsOf } from './townPeople.js';
+import { loadStatues } from './dcStatues.js';
+import { peopleTown } from './dcPeople.js';
 
 // Real buildings from tools/chicago_buildings (KAIJU_CITY=dc): one-off models at true size on their
 // own footprints, each replacing the layout's kit blocks it lists. Desktop only unless marked.
-const _HEROES = DC_HEROES.filter((h) => !(isMobile && h.desktopOnly));
+// (what dcBuildings.js makes in code has no model to fetch)
+const _HEROES = DC_HEROES.filter((h) => !(isMobile && h.desktopOnly) && !h.replaces.some((id) => TAKEN.has(id)));
+for (let i = DC_LANDMARK_GLBS.length - 1; i >= 0; i--) if (builtOf(DC_LANDMARK_GLBS[i].id)) DC_LANDMARK_GLBS.splice(i, 1);
 for (const h of _HEROES) DC_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: true, lod1: false, ready: true, far: h.far, stone: parseInt(h.stone || 'd8d2c2', 16) });
 
 // The cartographer's layout once delivered; the integrator's placeholder until then
@@ -37,6 +62,13 @@ const LAYOUT_URL = './assets/levels/dc_layout.json';
 const TREES_URL = './assets/levels/dc_trees.json';
 // Where the traffic lights are, from the survey (tools/build_chicago_signals.py): { signals: [[x, z], ...] }
 const SIGNALS_URL = './assets/levels/dc_signals.json';
+// (Columbus Circle: three corners between its lanes were left as splinters of pavement out in the carriageway; asphalt over them)
+const CIRCLE = [[[387.4, -200.9], [393, -200.9]], [[423.6, -190.9], [430.6, -191.1]], [[412.2, -177.8], [417.8, -178.2]], [[381.6, -195.9], [385.8, -198.1]]];
+// (the feet of the Agriculture's two bridges over Independence Avenue, a traffic light on the corner of 12th Street: no lane is driven through them)
+const IN_THE_WAY = [{ x: -21.7, z: 9.7 }, { x: 21.4, z: 9.55 }, { x: 36.18, z: -150.92 }];
+// (five signals that found no kerb within reach stood out in the junction, or on a ramp: they look for another corner)
+const NO_POST = [[288.1, 94], [360.8, 189.1], [-302.6, -174.9], [345, -87]];
+const WAYS = { rail: './assets/levels/dc_rail.json', freeways: './assets/levels/dc_freeways.json', lanes: './assets/levels/dc_lanes.json', streets: './assets/levels/dc_streets.json', fronts: './assets/levels/dc_fronts.json', grounds: './assets/levels/dc_grounds.json', greens: './assets/levels/dc_greens.json', edge: './assets/levels/dc_edge.json' };
 // Dressing detail (the Monument's flag circle; the WWII Memorial is its GLB)
 const DETAIL_URL = './assets/levels/dc_mall_detail.json';
 /** The Title Match belt on DC (mat, banners, HUD). */
@@ -49,6 +81,7 @@ export async function loadDcLayout() {
   const r = await fetch(LAYOUT_URL, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`dc layout: HTTP ${r.status}`);
   const raw = await r.json();
+  siteBuilt(raw, isMobile);
   if (_HEROES.length) {
     const gone = new Set(_HEROES.flatMap((h) => h.replaces));
     raw.buildings = raw.buildings.filter((o) => !gone.has(o.id));
@@ -61,10 +94,19 @@ export async function loadDcLayout() {
   // stand square they were one huddle, wall in wall: the two outer rows are left)
   const yard = new Set(['b1864', 'b1865', 'b1878', 'b1880']);
   raw.buildings = raw.buildings.filter((o) => !yard.has(o.id));
+  // (the two circles below the Capitol: their lanes, drawn as wide as an avenue's, ran under the monuments; they go round further out, as in
+  //  life, and the monuments stand on islands of five yards' paving)
+  for (const [x, z, id] of [[306.4, -58.6, 'road_1658'], [306.4, -21.9, 'road_1663']]) {
+    const out = (p) => { const d = Math.hypot(p[0] - x, p[1] - z); return d > 3 && d < 4 ? [x + (p[0] - x) * 4.25 / d, z + (p[1] - z) * 4.25 / d] : p; };
+    for (const r of raw.roads) if (r.points.some((p) => Math.hypot(p[0] - x, p[1] - z) < 4)) { r.points = r.points.map(out); if (r.id === id) r.width = 3.2; }
+    if (raw.roadGraph) { raw.roadGraph.nodes = raw.roadGraph.nodes.map(out); for (const e of raw.roadGraph.edges) if (e.points.some((p) => Math.hypot(p[0] - x, p[1] - z) < 4)) { e.points = e.points.map(out); if (e.road === id) e.width = 3.2; } }
+  }
   _layout = LK.normalizeLayout(raw, { freeway: 5, least: { side: 1.3, h: 1.1 } });
+  if (!isMobile) _layout.plain = _HEROES.map((h) => ({ id: h.id, name: h.name, hm: h.heightMetres, stone: parseInt(h.stone || 'd8d2c2', 16), x: h.x, z: h.z, file: h.file })); // (the blocks whose ground floors dcGrounds.js lays)
+  clearTheLine(_layout); _layout.buildings = _layout.buildings.filter((b) => !GONE.has(b.id)); // (the railway's bed: dcRail.js; the filling station: dcYards.js)
   // (what stands in a landmark, or whole in another lot, is not built, and a lot a house wide gets a house: lots.js)
   const oneOff = new Set(_HEROES.map((h) => h.id));
-  _layout.buildings = settleLots(_layout, { made: (lm) => !oneOff.has(lm.id), keep: (o) => o.podiumOf });
+  _layout.buildings = settleLots(_layout, { made: (lm) => !oneOff.has(lm.id) && !(builtOf(lm.id) && lm.kind === 'building' && builtOf(lm.id).name), keep: (o) => o.podiumOf });
   const pt = (p) => (p ? { x: +p.x, z: +p.z, rot: p.rot !== undefined ? +p.rot : undefined } : null);
   // DC extras: the ring site, VS spawns, the Lone Soldier start, wave entry points
   _layout.ring = pt(raw.ring);
@@ -76,6 +118,10 @@ export async function loadDcLayout() {
     const tr = await fetch(TREES_URL, { cache: 'no-cache' });
     if (tr.ok) _layout.trees = (await tr.json()).trees || null;
   } catch (e) { /* no tree survey */ }
+  try { // (the parks as surveyed: their ground, trees and furniture; without it, plain lawns)
+    const pk = await fetch(PARKS_URL, { cache: 'no-cache' });
+    if (pk.ok) _layout.survey = await pk.json();
+  } catch (e) { /* plain lawns */ }
   try {
     const dr = await fetch(DETAIL_URL, { cache: 'no-cache' });
     if (dr.ok) _layout.detail = await dr.json();
@@ -84,6 +130,14 @@ export async function loadDcLayout() {
     const sg = await fetch(SIGNALS_URL, { cache: 'no-cache' });
     if (sg.ok) _layout.signals = (await sg.json()).signals;
   } catch (e) { /* no traffic lights */ }
+  const folk = Promise.all([loadTownPeople(), loadStatues()]); // (the people of the streets: dcPeople.js; the figures of the monuments)
+  for (const k in WAYS) if (!(isMobile && k === 'grounds')) try { // (the railway; the freeways as they stand on their piers: without the file they lie on the ground)
+    const f = await fetch(WAYS[k], { cache: 'no-cache' });
+    if (f.ok) _layout[k] = await f.json();
+  } catch (e) { /* none */ }
+  if (_layout.edge) edgeRoads(_layout);
+  if (_layout.lanes) lanesInLayout(_layout, _layout.lanes);
+  await folk;
   return _layout;
 }
 
@@ -146,6 +200,7 @@ function _stoneOf(file) { // (asked at every collapse: found once per file)
   return stone;
 }
 const _stones = new Map();
+const _spot = (x, z) => { const v = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return v - Math.floor(v); };
 function _findStone(file) {
   const all = [...DC_LANDMARK_GLBS, ...DC_GENERIC_GLBS, ...DC_TOWN_GLBS, ...Object.values(DC_KIT_GLBS)];
   const def = all.find((g) => g.file === file || g.url === file || DC_BASE + g.file === file);
@@ -348,7 +403,7 @@ export function buildDc(scene, world, opts, K) {
   const glb = opts.glb !== undefined ? !!opts.glb : !lite;
   K.setBuildingLite(lite);
   setLookLayerKey('dc', DC_LOOK.key, DC_LOOK.az); // (dc-design's light: dcLook.js)
-  const smallCull = glb && lite ? { px: 3, maxH: 2, keep: /tree|lamp/i } : null;
+  const smallCull = glb && lite ? { px: 3, maxH: 2, keep: /tree|lamp|flagpole/i } : null;
   const instance = () => K.instanceStaticClones(scene, !glb ? Infinity : lite ? 240 : 120, lite ? 185 : 150, smallCull);
   K.setBuildingTile(!glb || lite ? Infinity : 400, 0, !glb || lite ? 0 : Infinity); // (the street kit's light pieces: one draw each for the whole map)
   const B = L.bounds;
@@ -414,11 +469,11 @@ export function buildDc(scene, world, opts, K) {
   // ---- ground ----
   const GROUND = Math.max(B.maxX - B.minX, B.maxZ - B.minZ) + 1000;
   {
-    const rep = GROUND / 6;
+    const rep = GROUND / (L.greens ? 2.4 : 6);
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(GROUND, GROUND, 1, 1), new THREE.MeshStandardMaterial({
       map: K.loadTileTex('sidewalk_color.jpg', rep, rep), normalMap: K.loadDataTex('sidewalk_normal.jpg', rep, rep),
       normalScale: new THREE.Vector2(0.8, 0.8), roughnessMap: K.loadDataTex('sidewalk_roughness.jpg', rep, rep),
-      roughness: 0.95, color: 0x9c9a94,
+      roughness: 0.95, color: L.greens ? 0xb2aea4 : 0x9c9a94,
     }));
     ground.rotation.x = -Math.PI / 2;
     ground.position.set(cxB, 0, czB);
@@ -483,6 +538,7 @@ export function buildDc(scene, world, opts, K) {
       }
     }
   }
+  if (L.edge?.south) farWater.push([426, L.edge.south[3] + 0.6, B.maxX + 300, L.edge.south[3] + 76]); // (the Anacostia, behind the ballpark)
   if (L.water.length) {
     const shore = [[], [], []], waterMeshes = [];
     for (const [x0, z0, x1, z1] of farWater) {
@@ -493,8 +549,10 @@ export function buildDc(scene, world, opts, K) {
       scene.add(fm);
       waterMeshes.push(fm);
     }
+    const inStreet = LK.roadIndex(L.roads, SIDEWALK_W, 0);
     const onEdge = (p) => p[0] >= B.maxX - 0.5 || p[0] <= B.minX + 0.5 || p[1] <= B.minZ + 0.5 || p[1] >= B.maxZ - 0.5;
     for (const w of L.water) {
+      if (L.survey && w.kind === 'pond') continue; // (still water, with the parks' ground: dcParks.js)
       const wm = new THREE.Mesh(polygonGeom(w.polygon, w.kind === 'pond' ? 0.08 : 0.2, 1, w.holes), M.water);
       wm.receiveShadow = true;
       wm.matrixAutoUpdate = false; wm.updateMatrix();
@@ -508,7 +566,12 @@ export function buildDc(scene, world, opts, K) {
           if (onEdge(a) && onEdge(b)) continue;
           const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz);
           if (l < 0.05) continue;
-          quadAlong(shore[0], shore[1], shore[2], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, dx / l, dz / l, l + 0.3, w.kind === 'pond' ? 0.4 : 0.6, w.kind === 'pond' ? 0.16 : 0.35);
+          // (not across the mouth of a bridge: the wall stood in the carriageway there)
+          const n = Math.ceil(l / 0.8), dry = Array.from({ length: n }, (_, k) => !inStreet(a[0] + dx * (k + 0.5) / n, a[1] + dz * (k + 0.5) / n, 0));
+          for (let k = 0; k < n; k++) if (dry[k]) {
+            let e = k; while (e + 1 < n && dry[e + 1]) e++;
+            const t = (k + e + 1) / 2 / n; quadAlong(shore[0], shore[1], shore[2], a[0] + dx * t, a[1] + dz * t, dx / l, dz / l, l * (e + 1 - k) / n + (e + 1 - k === n ? 0.3 : 0), w.kind === 'pond' ? 0.4 : 0.6, w.kind === 'pond' ? 0.16 : 0.35); k = e;
+          }
         }
       }
     }
@@ -553,19 +616,23 @@ export function buildDc(scene, world, opts, K) {
     if (run.length >= 2) runs.push(run);
     return runs;
   };
-  const roads = L.roads.filter((r) => !(lite && r.kind === 'alley')).flatMap((r) => (ringBox ? clipVenue(r.points, r.width / 2).map((points) => ({ ...r, points })) : [r]));
+  const roads = L.roads.filter((r) => !(lite && r.kind === 'alley') && !(L.freeways && r.expressway)).flatMap((r) => (ringBox ? clipVenue(r.points, r.width / 2).map((points) => ({ ...r, points })) : [r]));
   const inB = ([x, z]) => x > B.minX - 10 && x < B.maxX + 10 && z > B.minZ - 10 && z < B.maxZ + 10;
   const netRoads = [];
   for (const r0 of L.netRoads) for (const points of clipVenue(r0.points, r0.width / 2)) {
-    const r = { width: r0.width, points };
+    const { road: _id, ...r } = { ...r0, points };
     let run = [];
     for (const p of r.points) {
       if (inB(p)) run.push(p);
-      else { if (run.length >= 2) netRoads.push({ width: r.width, points: run }); run = []; }
+      else { if (run.length >= 2) netRoads.push({ ...r, points: run }); run = []; }
     }
-    if (run.length >= 2) netRoads.push({ width: r.width, points: run });
+    if (run.length >= 2) netRoads.push({ ...r, points: run });
   }
   const net = K.buildRoadNet(netRoads, 0.3);
+  if (L.lanes) apart(net);
+  const onLane = L.lanes ? driven(net) : () => false, circle = ringBox ? [] : CIRCLE;
+  const inLane = (x, z) => circle.some((l) => distToPolyline(x, z, l) < 2.3) || onLane(x, z); // (nor in that asphalt)
+  circle.forEach((points, i) => roads.push({ id: 'circle_' + i, name: '', kind: 'alley', expressway: false, width: i === 2 ? 3.2 : 3.6, points })); // (after the net: nobody drives by it)
   // ---- the bridges: a street that crosses water rides over it on a deck of its own (bridges.js) ----
   // (they were laid on the river bed with the rest, and the traffic drove over the open Potomac)
   const pools = L.water.map((w) => ({ w, x0: Math.min(...w.polygon.map((p) => p[0])), x1: Math.max(...w.polygon.map((p) => p[0])), z0: Math.min(...w.polygon.map((p) => p[1])), z1: Math.max(...w.polygon.map((p) => p[1])) }));
@@ -582,18 +649,31 @@ export function buildDc(scene, world, opts, K) {
     const on = [p[0] + d[0] * (t + 14), p[1] + d[1] * (t + 14)];
     roads[i] = { ...roads[i], points: end ? [...P, on] : [on, ...P] };
   }
-  const chains = LK.chainRoads(roads);
-  const decks = new LK.Decks(LK.waterCrossings(chains, { wet: (x, z) => inWater(x, z) || farWet(x, z), sw: SIDEWALK_W,
+  const chains = LK.chainRoads(L.lanes ? roads.map((r) => (r.rule && r.kind === 'minor' ? { ...r, kind: 'major' } : r)) : roads); // (every crossing has its ladder, a side street's too)
+  // (H Street's hump over the tracks behind Union Station: open under it from curb to curb)
+  const hump = L.rail && !lite ? LK.waterCrossings(chains.filter((c) => /^H Street Northeast/.test(c.road.name) && c.pts.some(([x, z]) => inYard(x, z, 1))), { wet: (x) => x > 409 && x < 452, sw: SIDEWALK_W, H: 2.1, shore: (x) => Math.min(x - 407, (453.5 - x) * 2), style: () => 'beam' }) : [];
+  const crossings = LK.waterCrossings(chains, { wet: (x, z) => inWater(x, z) || farWet(x, z), sw: SIDEWALK_W,
     shore: (x, z) => Math.min(...banks.map((b) => distToPolyline(x, z, b)), ...farWater.map(([x0, z0, x1, z1]) => (x < x0 || x > x1 || z < z0 || z > z1 ? Infinity : x < B.minX ? x - x0 : z > B.maxZ ? Math.min(x - x0, x1 - x) : Infinity))),
-    style: (c) => (/Arlington Memorial/.test(c.road.name) ? 'arch' : 'beam') }), nycGround(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 'asphalt'),
+    style: (c) => (/Arlington Memorial/.test(c.road.name) ? 'arch' : 'beam') });
+  for (const p of crossings) if (p.style === 'arch') { p.stone = [0.42, 0.405, 0.37]; p.balusters = !lite; } // (the Memorial Bridge: pale granite, a balustrade)
+  // (and none under the river's own level at its ends: a strip of water lay across the carriageway)
+  for (const p of crossings) p.h = p.h.map((h, i) => {
+    const [ax, az] = p.pts[Math.max(0, i - 1)], [bx, bz] = p.pts[Math.min(p.pts.length - 1, i + 1)], l = Math.hypot(bx - ax, bz - az) || 1, [x, z] = p.pts[i], wet = (f, o) => { const u = x + (bx - ax) / l * f - (bz - az) / l * o * p.hw, v = z + (bz - az) / l * f + (bx - ax) / l * o * p.hw; return inWater(u, v); };
+    return h < 0.26 && [-1, 0, 1].some((o) => wet(-0.8, o) || wet(0, o) || wet(0.8, o)) ? 0.26 : h;
+  });
+  crossings.push(...hump);
+  const decks = new LK.Decks(crossings, nycGround(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 'asphalt'),
     { road: [0.039, 0.0376, 0.035], walk: [0.195, 0.168, 0.128], kerb: [0.18, 0.155, 0.118], stone: [0.28, 0.245, 0.19] });
   decks.mark(net);
-  let roadMat = null, streets = null;
+  let roadMat = null, streets = null, freewayMats = null;
   {
     const asphalt = roadMat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 });
     dcGround(asphalt, 'asphalt');
     // (streets.js: pavements, kerbs, carriageways and paint, the same for every city)
-    streets = LK.layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, majorW: MAJOR_W, freeways: 'dressed', chains, decks });
+    const tint = L.lanes ? dcGround(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 'asphalt') : null;
+    if (tint) tint.color.copy(asphalt.color);
+    streets = LK.layStreets({ K, scene, roads, ...(L.lanes ? { tint, wear: !lite, minorW: 2, walk: 1.1, bar: 0.42, rails: 0.09, walks: grounds(M, D), guides: 6 } : null), addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, bend: 0.55 /* (cut back further, a signal at the corner stood in the gutter) */, majorW: MAJOR_W, freeways: 'dressed', chains, decks });
+    freewayMats = { concrete: M.concrete, asphalt, white: M.whiteLine, yellow: M.yellow, under: asphalt };
   }
   K.setCarNet(net);
   // (dressing counts for the smoke test's summary: world.levelStats)
@@ -611,27 +691,28 @@ export function buildDc(scene, world, opts, K) {
   const onLandmark = (x, z) => lmBoxes.some(([lx, lz, hw, hd]) => Math.abs(x - lx) < hw && Math.abs(z - lz) < hd)
     || noTree.some((poly) => pointInPoly(x, z, poly));
   const onFoot = LK.offFreeways(roads);
-  for (const q of L.paths) for (const way of onFoot(q.points)) for (const pts of clipVenue(way, 0)) addBatch(ribbon(pts, -Math.max(0.3, q.width / 2), Math.max(0.3, q.width / 2), 0.04), D.gravel);
+  if (!L.survey) for (const q of L.paths) for (const way of onFoot(q.points)) for (const pts of clipVenue(way, 0)) addBatch(ribbon(pts, -Math.max(0.3, q.width / 2), Math.max(0.3, q.width / 2), 0.04), D.gravel);
   const inBuilding = LK.lotIndex(L.buildings, 0.25); // (the survey's trees and the map's outlines do not agree everywhere: crowns came up through the roofs)
   const treeOK = (x, z, poly) => (!poly || pointInPoly(x, z, poly)) && !isWater(x, z) && !onRoad(x, z, 1.2) && !onLandmark(x, z) && !inBuilding(x, z);
   let trees = 0;
   // (the surveyed trees: every elm and cherry, the rest thinned to the cap)
-  const TREE_CAP = L.trees ? (!glb ? 700 : lite ? 1300 : 3200) : lite ? 260 : 900;
+  const TREE_CAP = L.trees ? (!glb ? 2000 : lite ? 3000 : Q_HIGH ? 20000 : 6000) : lite ? 260 : 900;
   const tree = (x, z, s, kind) => { if (trees < TREE_CAP) { scene.add(makeParkTree(x, z, s * PS, kind)); trees++; } };
-  if (L.trees) {
-    const special = L.trees.filter((t) => t[2] === 'elm' || t[2] === 'cherry'), other = L.trees.filter((t) => t[2] !== 'elm' && t[2] !== 'cherry');
-    const room = Math.max(0, TREE_CAP - special.length), step = other.length > room ? other.length / Math.max(1, room) : 1;
-    const list = [...special];
-    for (let i = 0; i < other.length && list.length < TREE_CAP; i += step) list.push(other[Math.floor(i)]);
-    const SIZE = { elm: [1.0, 0.18], cherry: [0.62, 0.12], park: [0.85, 0.35], street: [0.75, 0.2] };
-    for (const [x, z, kind] of list) {
-      if (isWater(x, z) || onRoad(x, z, 0.3) || onLandmark(x, z) || inRingBox(x, z) || decks.at(x, z, null, 0.6)) continue;
-      const [s0, sv] = SIZE[kind] || SIZE.park;
-      tree(x, z, s0 + Math.random() * sv, kind === 'cherry' ? 'cherry' : 'elm');
+  const standing = L.survey ? survey(L.survey).trees : (L.trees || []).map(([x, z, kind]) => [x, z, kind === 'park' ? 'oak' : kind === 'street' ? 'linden' : kind]);
+  {
+    // (all of them; a phone every cherry and of the rest every few, the same ones each time)
+    const pink = standing.filter((t) => t[2] === 'cherry').length, share = Math.min(1, (TREE_CAP - pink) / Math.max(1, standing.length - pink));
+    const small = (x, z) => { for (const [x0, z0, x1, z1, k] of L.survey?.small || []) if (x > x0 && x < x1 && z > z0 && z < z1) return k; return 1; }; // (the young and the clipped trees of the small gardens)
+    for (const [x, z, kind] of standing) {
+      if (OPEN.some(([a, b, r]) => (x - a) ** 2 + (z - b) ** 2 < r * r)) continue;
+      if (share < 1 && kind !== 'cherry' && _spot(x, z) > share) continue;
+      if (isWater(x, z) && !L.survey || !L.survey && onRoad(x, z, 0.3) || onLandmark(x, z) && !L.survey || inRingBox(x, z) || inLane(x, z) || streets.bare(x, z, 0.05) || decks.at(x, z, null, 0.6)) continue;
+      scene.add(makeParkTree(x, z, (0.84 + _spot(z, x) * 0.3) * small(x, z), kind)); trees++;
     }
   }
   const layers = LK.parkLayers(L.parks);
   for (const p of L.parks) {
+    if (L.survey && p.surface !== 'parking') continue;
     const plaza = { parking: roadMat, gravel: D.gravel, paved: swMat }[p.surface] || M.lot;
     const uv = p.kind === 'plaza' && p.surface === 'parking' ? 1 / ASPHALT_TILE : p.surface === 'paved' ? 1 / SW_TILE : 1 / 14;
     const base = p.kind === 'plaza' ? plaza : p.kind === 'lawn' ? M.lawn : M.grass;
@@ -665,6 +746,8 @@ export function buildDc(scene, world, opts, K) {
     }
   }
 
+  const park = L.survey ? layParks({ K, scene, world, J: L.survey, M, D, lite, glb, addBatch, polygonGeom, pointInPoly, shut: (x, z) => inRingBox(x, z) }) : null;
+
   // ---- buildings: federal and museum blocks from the kit ----
   const picked = new Map();
   // The Federal Triangle: between Constitution Ave (south), Pennsylvania Ave
@@ -678,6 +761,7 @@ export function buildDc(scene, world, opts, K) {
     const nearZ = (list, x) => { let best = null; for (const p of list) if (!best || Math.abs(p[0] - x) < Math.abs(best[0] - x)) best = p; return best[1]; };
     return (x, z) => x > x15 + 2 && x < x6 - 2 && z < nearZ(cons, x) - 2 && z > nearZ(penn, x) + 2;
   })();
+  const way = (x, z) => { let best = Infinity; for (const r of roads) if (r.kind !== 'alley' && !r.expressway) for (let i = 1; i < r.points.length; i++) { const [a, b] = r.points[i - 1], [c, d] = r.points[i]; if (Math.abs(a - x) > 60 && Math.abs(c - x) > 60) continue; const ux = c - a, uz = d - b, t = Math.max(0, Math.min(1, ((x - a) * ux + (z - b) * uz) / (ux * ux + uz * uz || 1))); best = Math.min(best, Math.hypot(a + ux * t - x, b + uz * t - z) - r.width / 2); } return best; };
   const placeBlock = (o) => {
     const color = LK.facadeColor();
     const c = Math.abs(Math.cos(o.rotY || 0)), s = Math.abs(Math.sin(o.rotY || 0));
@@ -692,6 +776,14 @@ export function buildDc(scene, world, opts, K) {
       scene.add(b.group); buildings.push(b); grid.add(b);
       b.debrisTint = _stoneOf(own.file);
       K.queueGLB({ url: DC_BASE + own.file, h: o.h, building: b, maxW: aw, maxD: ad, rotY: o.rotY || 0, stretch: 1.6 });
+      return;
+    }
+    if (!lite) { // (a house of its own in the city's masonry: dcLots.js)
+      const e = houseOn(o, way), b = new K.Building(o.x, o.z, aw, ad, o.h, { skipWindows: true, color }), { url, make, far } = builtModel(e, false);
+      b.layoutId = o.id; b._skipBodyIM = true; b.debrisTint = e.stone; b.farModel = far;
+      b.group.matrixAutoUpdate = false; b.group.updateMatrix();
+      scene.add(b.group); buildings.push(b); grid.add(b);
+      K.queueGLB({ url, make, building: b, h: o.h, maxW: 0, maxD: 0, rotY: e.rot, landmark: true, atOrigin: true });
       return;
     }
     const rnd = _seeded(o.id + ':' + Math.round(o.x) + ':' + Math.round(o.z)), tri = fedTriAt(o.x, o.z);
@@ -741,6 +833,7 @@ export function buildDc(scene, world, opts, K) {
   // (the small memorials and the bridges, one of a kind each, in one draw: oneMesh.js)
   const one = new LK.OneMesh(decks.material);
   for (const lm of L.landmarks) {
+    if (park && HERE.has(lm.id)) continue;
     const c = Math.abs(Math.cos(lm.rotY || 0)), s = Math.abs(Math.sin(lm.rotY || 0));
     const aw = lm.w * c + lm.d * s, ad = lm.w * s + lm.d * c;
     if (onMat(lm.x, lm.z, aw / 2, ad / 2) || (lm.kind === 'prop' && lm.h < 4 && inRingBox(lm.x, lm.z))) { console.info('[dc] landmark inside the ring venue, left out:', lm.id); continue; }
@@ -750,9 +843,16 @@ export function buildDc(scene, world, opts, K) {
     b.maxHp = hp; b.hp = hp;
     b.landmarkId = lm.id;
     b.landmarkName = lm.name; // "THROUGH THE LINCOLN MEMORIAL!" (wrestling callouts)
-    b.debrisTint = _stoneOf(_landmarkGLB(lm.id)?.file || lm.id);
+    const own = builtOf(lm.id);
+    b.debrisTint = own?.stone || (own ? 0xd8d4c8 : _stoneOf(_landmarkGLB(lm.id)?.file || lm.id));
     b.group.matrixAutoUpdate = false; b.group.updateMatrix();
     scene.add(b.group); buildings.push(b); grid.add(b);
+    if (own) {
+      const { url, make, far } = builtModel(own, lite);
+      b.farModel = far; // (merged with its neighbours' at a distance: city.js _buildFarHeroProxies)
+      K.queueGLB({ url, make, building: b, h: lm.h, maxW: 0, maxD: 0, rotY: lm.rotY || 0, landmark: true, atOrigin: true });
+      continue;
+    }
     const def = _landmarkGLB(lm.id);
     if (def) {
       // dc-design's models are built at true size: uniform 0.2 u/m (a dome or a
@@ -802,30 +902,36 @@ export function buildDc(scene, world, opts, K) {
   decks.raise({ K, scene, buildings, grid, one, bounds: B });
   one.build(scene);
 
-  // ---- the Washington Monument's circle of 50 flags (GLB tiers) ----
-  // dc-design's flag-ring model when it is ready (one mesh, true size, centred on the obelisk), else 50 instanced poles
-  // (not when the Title Match venue reaches the circle: the separate poles inside it are left out)
+  // ---- the freeways on their piers ----
+  const freeway = L.freeways ? buildFreeways({ K, scene, world, buildings, grid, animators, roads, isWater, splash: waterSplash, bounds: B, lite, addBatch, mats: freewayMats, wetFar: (x, z) => isWater(x, z) || farWet(x, z) }, L.freeways) : null;
+
+  // ---- the monuments, the squares' and gardens' things, the water that runs ----
+  if (park) {
+    const S = sites({ K, scene, world, splash: waterSplash, buildings, grid, lite, L, J: L.survey, animators, prop: park.prop, trod: park.trod, isWater, shut: (x, z, r = 0) => inRingBox(x, z, r, r), tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)) });
+    S.c.onStreet = (x, z, pad = 0) => streets.on(x, z, pad);
+    buildMonuments(S); buildSquares(S); buildWaterfront(S); buildHonor(S); if (L.rail) buildRail(S, L.rail); if (L.freeways) tunnelMouths(S); if (L.streets) { buildChinatown(S); buildYards(S); } S.build();
+  }
+
+  // ---- the Washington Monument's circle of 50 flags, and the marble benches inside it ----
+  // (props like the lamps: a blow lays them down. Not where the Title Match venue reaches the circle)
   const mon = L.landmarks.find((lm) => lm.id === 'washington_monument');
-  const ringKit = glb && mon && !inRingBox(mon.x, mon.z, 6.6, 6.6) && _kit('dc_flag_ring');
-  if (ringKit) {
-    K.onTemplatesReady((sc, get) => {
-      const tpl = get(ringKit);
-      if (tpl) { LK.placeStatic(scene, tpl, false, [{ x: mon.x, z: mon.z, ry: 0 }], () => new THREE.Vector3(S, S, S)); instance(); }
+  if (mon) {
+    K.onTemplatesReady(() => {
+      const round = (r, list, turn) => list.map((a) => ({ x: mon.x + Math.cos(a) * r, z: mon.z - Math.sin(a) * r, ry: turn ? a + Math.PI / 2 : 0 })).filter((q) => !inRingBox(q.x, q.z)), one = () => new THREE.Vector3(1, 1, 1);
+      LK.placeStatic(scene, madeProp('flagpole', lite), false, round(7.1, Array.from({ length: 50 }, (_, i) => (i + 0.5) / 25 * Math.PI)), one);
+      const seat = []; for (const [c, n] of [[90, 4], [270, 4], [0, 2], [180, 2], [32, 2], [148, 2], [212, 2], [328, 2]]) for (let i = 0; i < n; i++) seat.push((c + (i - (n - 1) / 2) * 11.6) * Math.PI / 180);
+      LK.placeStatic(scene, madeProp('bench', lite), false, round(6.15, seat, true), one); instance();
     });
   }
-  const poles = !ringKit && L.detail?.monumentFlags?.poles;
-  if (glb && poles?.length) {
-    const ph = (L.detail.monumentFlags.poleHeightMetres || 7.6) * S;
-    const pole = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.035, 0.05, ph, 5).translate(0, ph / 2, 0), M.steel, poles.length);
-    const flag = new THREE.InstancedMesh(new THREE.BoxGeometry(0.02, 0.32, 0.5).translate(0, 0, 0.27), D.flag, poles.length);
-    const dm = new THREE.Object3D();
-    poles.forEach(([x, z], i) => {
-      if (onRing(x, z)) { dm.scale.setScalar(0); } else dm.scale.setScalar(1);
-      dm.position.set(x, 0, z); dm.rotation.set(0, 0.6, 0); dm.updateMatrix(); pole.setMatrixAt(i, dm.matrix);
-      dm.position.set(x, ph - 0.2, z); dm.updateMatrix(); flag.setMatrixAt(i, dm.matrix);
-    });
-    for (const im of [pole, flag]) { im.castShadow = true; im.receiveShadow = true; im.computeBoundingSphere(); scene.add(im); }
-  }
+
+  if (park && L.streets) layStreetThings({ K, scene, world, lite, shut: (x, z) => inRingBox(x, z) || inLane(x, z), tar: (x, z) => streets.bare(x, z), trod: park.trod, prop: park.prop }, L.streets);
+  if (park && L.greens) layGreens({ shut: (x, z) => inRingBox(x, z) || inLane(x, z), tar: (x, z) => streets.bare(x, z, 0.05), trod: park.trod, prop: park.prop, tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)), lawn: (rings, y) => addBatch(polygonGeom(rings[0], y, 1, rings.slice(1)), grounds(M, D).green) }, L.greens, lite);
+  if (park && L.streets) { const lane = LK.roadIndex(roads, 0, 1); markLots({ lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, onRoad: lane, shut: (x, z) => inRingBox(x, z) || isWater(x, z), lite, paint: (g) => addBatch(g, LK.decal(M.whiteLine, 1)), prop: park.prop, trod: park.trod, near: (x, z) => { let d = 99; for (const r of roads) d = Math.min(d, distToPolyline(x, z, r.points) - r.width / 2); return d; } }); }
+  if (L.streets) sky({ scene, world, animators, lite });
+  if (L.edge) buildEdge({ scene, lite, K: LK, Building: K.Building, grid, tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)), lawn: (ring, y) => addBatch(polygonGeom(ring, y, 1), grounds(M, D).green) }, L.edge);
+  park?.trod.build(scene, world);
+  if (L.fronts) hangFronts({ scene, world, animators, buildings, lite, shut: (x, z) => inRingBox(x, z) }, L.fronts); // ---- the shops ----
+  if (L.plain && L.grounds) layGrounds({ scene, world, animators, buildings, shut: (x, z) => inRingBox(x, z) }, L.plain, L.grounds.walls);
 
   // ---- the Title Match venue (wrestling mode only) ----
   if (ring) buildArena(scene, world, { lite, glb, animators, grid, inside: null });
@@ -844,7 +950,7 @@ export function buildDc(scene, world, opts, K) {
     const hasLamp = K.hasProp(lampName);
     const lampEvery = lite ? 40 : 18;
     let n = 0;
-    for (const e of net.edges) {
+    for (const e of L.streets ? [] : net.edges) { // (the District's own list knows better: dcStreets.js)
       const w = e.laneOff * 4;
       if (w < MAJOR_W) continue;
       for (let t = Math.min(6, e.len / 2); t < e.len - 3; t += lampEvery) {
@@ -870,19 +976,22 @@ export function buildDc(scene, world, opts, K) {
     }
     // Traffic lights (signals.js: what to say there to add one or refuse one): on posts at the kerb, as Washington has them
     cityLights({ K, scene, world, animators, buildings, lite, roads, points: L.signals, traffic: net, prop: 'chi_traffic_signal', height: 1.7, tile: lite ? Infinity : 480,
-      post: { c: { pole: [0, 15], head: [1, 15], red: [2, 15], amber: [3, 15], green: [4, 15] }, H: 4.4, two: true }, arm: () => false,
-      on: (x, z, pad) => streets.on(x, z, pad), free: (x, z) => !isWater(x, z) && !onRing(x, z) && !inRingBox(x, z) && !decks.at(x, z, null, 0.5) });
+      post: { c: { pole: [0, 15], head: [1, 15], red: [2, 15], amber: [3, 15], green: [4, 15] }, H: 4.4, two: true, walk: !Q_LOW }, arm: () => false,
+      on: (x, z, pad) => streets.bare(x, z, Math.max(pad, -0.2)) /* (on the kerbstone at most, not out in the lane beside it: rather another corner) */, free: (x, z) => !isWater(x, z) && !onRing(x, z) && !inRingBox(x, z) && !decks.at(x, z, null, 0.5) && !NO_POST.some(([a, b]) => Math.hypot(x - a, z - b) < 2.2) });
+    if (L.lanes) lookAhead(net);
     // Parked cars along the kerbs and in the surface lots (parkedCars.js)
     {
+      const wet = (x, z) => isWater(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5), rows = lite || !L.lanes ? null : standVehicles({ K, scene, roads, extra: onTheKerb(), free: (x, z) => !wet(x, z) && !decks.at(x, z) });
+      if (rows) { dstats.standing = rows.count; keepClear(net, [...rows.at, ...IN_THE_WAY]); }
       const { kerb, lot } = parkCars({ K, scene, rng: Math.random, net, roads, lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, lite, majorW: MAJOR_W,
-        blocked: (x, z) => isWater(x, z) || !!decks.at(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) });
+        blocked: (x, z) => rows?.stood(x, z, 0.5) || isWater(x, z) || !!decks.at(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) });
       dstats.parkedKerb = kerb; dstats.parkedLots = lot;
     }
     // Bus shelters on the avenues
     const art = net.edges.filter((e) => e.laneOff * 4 >= MAJOR_W && e.len > 15);
     dstats.avenueEdges = art.length;
     const shelterName = K.hasProp('dc_bus_shelter') ? 'dc_bus_shelter' : 'chi_bus_shelter';
-    for (let i = 0; i < (lite ? 6 : 14) && art.length; i++) {
+    for (let i = 0; i < (L.streets ? 0 : lite ? 6 : 14) && art.length; i++) {
       const e = art[Math.floor(Math.random() * art.length)];
       const w = e.laneOff * 4, t = e.len * (0.2 + Math.random() * 0.6), s = Math.random() < 0.5 ? 1 : -1;
       const off = s * (w / 2 + 0.3);
@@ -907,6 +1016,7 @@ export function buildDc(scene, world, opts, K) {
   // baked sun shading (no lit program, one draw) plus the ground (one draw).
   const G = GROUND / 2, RX0 = cxB - G, RX1 = cxB + G, RZ0 = czB - G, RZ1 = czB + G;
   const BLOCK = 24, STREET = 3.5; // a DC block (~105 m) with its streets, in u
+  const OUT = L.edge ? { n: Math.floor(B.minZ / BLOCK) * BLOCK - L.edge.north, e: L.edge.east - Math.ceil(B.maxX / BLOCK) * BLOCK, x0: -456, x1: 360, z0: Math.floor(B.minZ / BLOCK) * BLOCK, z1: 264, s: L.edge.south ? L.edge.south[3] - 288 : 0 } : null;
   const wetFar = (x, z, pad = 0) => farWater.some(([x0, z0, x1, z1]) => x > x0 - pad && x < x1 + pad && z > z0 - pad && z < z1 + pad);
   {
     const sunL = new THREE.Vector3(0.55, 1.2, 0.65).normalize();
@@ -931,7 +1041,7 @@ export function buildDc(scene, world, opts, K) {
     const RISES = [[-260, 40, 200, 150, 10], [-300, 170, 170, 130, 8], [-230, -80, 150, 110, 6]].filter(([ox, oz]) => !wetFar(B.minX + ox, czB + oz));
     const riseAt = (x, z) => Math.max(0, ...RISES.map(([ox, oz, rx, rz, h]) => { const t = Math.hypot((x - B.minX - ox) / rx, (z - czB - oz) / rz); return t < 1 ? h * Math.cos(t * Math.PI / 2) : 0; }));
     // Hains Point: between the river and the Washington Channel the map's south edge runs on into a golf course, not into streets
-    const south = farWater.filter(([, z0, , z1]) => z0 > B.maxZ - 2 && z1 > B.maxZ + 100).sort((a, b) => a[0] - b[0]), HP = south.length >= 2 ? { x0: south[south.length - 2][2], x1: south[south.length - 1][0], z0: B.maxZ, z1: B.maxZ + 620 } : null;
+    const south = farWater.filter(([, z0, , z1]) => z0 > B.maxZ - 2 && z0 < B.maxZ + 2 && z1 > B.maxZ + 100).sort((a, b) => a[0] - b[0]), HP = south.length >= 2 ? { x0: south[south.length - 2][2], x1: south[south.length - 1][0], z0: B.maxZ, z1: B.maxZ + 620 } : null;
     const inHains = (x, z) => !!HP && x > HP.x0 - 2 && x < HP.x1 + 2 && z > HP.z0 && z < HP.z1;
     // A low wooded rise (the Arlington ridge): rings of quads on the roof texel, shaded by slope
     const addMound = (x, z, rx, rz, h, tint) => {
@@ -950,15 +1060,16 @@ export function buildDc(scene, world, opts, K) {
       }
     };
     const rnd = (k) => { const v = Math.sin(k * 12.9898) * 43758.5453; return v - Math.floor(v); };
-    const STONE = [0xd8d0bf, 0xcfc6b2, 0xe0dacd, 0xbfb7a6], BRICK = [0x9a6452, 0x8c5c4c, 0xa87660, 0x7c5a4e], GLASSY = [0x8597a8, 0x6f8090, 0xa9b3ba];
+    const STONE = [0xe6dfd0, 0xddd4c2, 0xeee9de, 0xd2cab9], BRICK = [0xc08a76, 0xb27c6a, 0xcb9c86, 0xb98f7e], GLASSY = [0xa3b4c2, 0x93a4b2, 0xc0c9ce]; // (lighter than they are to look: the look layer takes the brick down to near black)
     const pick = (arr, k) => new THREE.Color(arr[Math.floor(rnd(k) * arr.length) % arr.length]);
-    const ROOFS = [new THREE.Color(0x6e6a66), new THREE.Color(0x5b5f63), new THREE.Color(0x7d848a)];
+    const ROOFS = [new THREE.Color(0xa8a5a0), new THREE.Color(0x8d9093), new THREE.Color(0x9aa0a4), new THREE.Color(0xd4d2cb)];
     const rosslyn = { x: B.minX - 240, z: B.minZ + 10 }; // across the Key Bridge, north-west: far back in the haze
     const keep = lite ? 0.45 : 1, inner = BLOCK - STREET * 2;
     let k = 0;
     for (let gx = Math.floor(RX0 / BLOCK) * BLOCK; gx < RX1; gx += BLOCK) for (let gz = Math.floor(RZ0 / BLOCK) * BLOCK; gz < RZ1; gz += BLOCK) {
       k++;
-      const x = gx + BLOCK / 2, z = gz + BLOCK / 2;
+      // (behind the row that is built there, dcEdge.js, the blocks stand so much further out)
+      const x = gx + BLOCK / 2 + (OUT && gx >= B.maxX && gz + BLOCK > B.minZ && gz < OUT.z1 ? OUT.e : 0), z = gz + BLOCK / 2 - (OUT && gz + BLOCK < B.minZ && gx >= OUT.x0 && gx + BLOCK <= OUT.x1 ? OUT.n : 0) + (OUT && gz > B.maxZ && gx + BLOCK > L.edge.south?.[0] && gx < B.maxX ? OUT.s : 0);
       // outside the play rectangle (+ a street), off the far water
       if (x > B.minX - BLOCK / 2 - 2 && x < B.maxX + BLOCK / 2 + 2 && z > B.minZ - BLOCK / 2 - 2 && z < B.maxZ + BLOCK / 2 + 2) continue;
       if (wetFar(x, z, BLOCK / 2)) continue;
@@ -988,7 +1099,13 @@ export function buildDc(scene, world, opts, K) {
       const ht = 2.2 + rnd(k * 4.3) * (dEdge < 120 ? 3 : 2), dep = inner * 0.3;
       const tint = pick(rnd(k * 6.7) < 0.55 ? BRICK : STONE, k + 7), roof = ROOFS[rnd(k * 8.9) < 0.5 ? 0 : 1];
       [[0, -(inner - dep) / 2, inner, dep], [0, (inner - dep) / 2, inner, dep], [-(inner - dep) / 2, 0, dep, inner - dep * 2], [(inner - dep) / 2, 0, dep, inner - dep * 2]]
-        .forEach(([ox, oz, w, d], q) => { if (rnd(k * 11.3 + q) >= 0.12) addBox(x + ox, z + oz, w, ht * (0.85 + rnd(k + q * 7.7) * 0.3), d, tint, roof); });
+        .forEach(([ox, oz, w, d], q) => {
+          if (rnd(k * 11.3 + q) < 0.12) return;
+          if (dEdge > 90 || lite) { addBox(x + ox, z + oz, w, ht * (0.85 + rnd(k + q * 7.7) * 0.3), d, tint, roof); return; }
+          // (near the edge of the map a strip is a row of houses: runs of them, each its own height, brick and roof)
+          const long = Math.max(w, d), n = Math.round(long / 2.6), st = long / n;
+          for (let i = 0; i < n; i++) { const e = k * 5.1 + q * 31.7 + Math.floor(i * 0.6) * 3.3, o = -long / 2 + st * (i + 0.5); addBox(x + ox + (w > d ? o : 0), z + oz + (w > d ? 0 : o), w > d ? st : w, ht * (0.72 + rnd(e) * 0.42), w > d ? d : st, rnd(e * 1.9) < 0.6 ? pick(BRICK, e + 1) : pick(STONE, e + 2), ROOFS[Math.floor(rnd(e * 2.3) * 4) % 4]); }
+        });
     }
     // The Arlington ridge and the Cemetery west of the river, the shore to its south
     // (three overlapping rises, so its skyline undulates)
@@ -1059,12 +1176,12 @@ export function buildDc(scene, world, opts, K) {
     }
     const tex = new THREE.CanvasTexture(cv);
     tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 8;
-    const rects = [[RX0, B.minX, RZ0, RZ1], [B.maxX, RX1, RZ0, RZ1], [B.minX, B.maxX, RZ0, B.minZ], [B.minX, B.maxX, B.maxZ, RZ1]];
+    const rects = [[RX0, B.minX, RZ0, RZ1], ...(OUT ? [[B.maxX, RX1, RZ0, OUT.z0], [L.edge.east, RX1, OUT.z0, OUT.z1, OUT.e, 0], [B.maxX, RX1, OUT.z1, RZ1], [B.minX, OUT.x0, RZ0, B.minZ], [OUT.x0, OUT.x1, RZ0, L.edge.north, 0, -OUT.n], [OUT.x1, B.maxX, RZ0, B.minZ]] : [[B.maxX, RX1, RZ0, RZ1], [B.minX, B.maxX, RZ0, B.minZ]]), ...(L.edge?.south ? [[B.minX, L.edge.south[0], B.maxZ, RZ1], [L.edge.south[0], B.maxX, L.edge.south[3], RZ1, 0, OUT.s]] : [[B.minX, B.maxX, B.maxZ, RZ1]])];
     const pos = [], uv = [], idx = [];
-    for (const [x0, x1, z0, z1] of rects) {
+    for (const [x0, x1, z0, z1, sx = 0, sz = 0] of rects) {
       if (x1 <= x0 || z1 <= z0) continue;
       const v = pos.length / 3;
-      for (const [x, z] of [[x0, z0], [x0, z1], [x1, z1], [x1, z0]]) { pos.push(x, 0.03, z); uv.push(x / T, -z / T); }
+      for (const [x, z] of [[x0, z0], [x0, z1], [x1, z1], [x1, z0]]) { pos.push(x, 0.03, z); uv.push((x - sx) / T, -(z - sz) / T); }
       idx.push(v, v + 1, v + 2, v, v + 2, v + 3);
     }
     const geo = new THREE.BufferGeometry();
@@ -1085,6 +1202,15 @@ export function buildDc(scene, world, opts, K) {
   instance();
   K.mergeStaticMeshes(scene);
 
+  // The people of the Mall, the squares and the pavements (dcPeople.js, townPeople.js)
+  if (park) {
+    const people = new TownPeople({ world, lite, walls: null }), houses = wallsOf(buildings); people.walls = (x, z) => houses(x, z) || isWater(x, z);
+    const flat = buildings.filter((b) => b.h < 0.4 && !b.isBridge && b.landmarkId), low = (x, z) => flat.some((b) => { const X = x - b.x, Z = z - b.z, o = b.obb; return o ? Math.abs(X * o.c - Z * o.s) < o.hw + 0.12 && Math.abs(X * o.s + Z * o.c) < o.hd + 0.12 : Math.abs(X) < b.w / 2 + 0.12 && Math.abs(Z) < b.d / 2 + 0.12; });
+    const free = (x, z) => x > B.minX + 1 && x < B.maxX - 1 && z > B.minZ + 1 && z < B.maxZ - 1 && !onRing(x, z) && !inRingBox(x, z, 1, 1) && !people.walls(x, z) && !streets.on(x, z, 0.1) && !decks.at(x, z, null, 0.5);
+    dstats.people = peopleTown({ people, J: park.J, roads, landmarks: L.landmarks, buildings, lite, lean: !Q_HIGH, free, low, inside: pointInPoly }); people.build(scene);
+    animators.push(people); if (world) { world.people = people; const prev = world.crowdHit; world.crowdHit = (x, z, r2) => people.hit(x, z, r2) + (prev ? prev(x, z, r2) : 0); }
+  }
+
   // Pedestrians: on land inside the bounds, spawned on sidewalks
   const sidewalkPoint = () => {
     for (let k = 0; k < 20; k++) {
@@ -1098,7 +1224,19 @@ export function buildDc(scene, world, opts, K) {
     }
     return [L.spawn.x, L.spawn.z];
   };
-  K.setPedCfg({ blocked: (x, z) => isWater(x, z) || onRing(x, z), bounds: B, spawn: sidewalkPoint });
+  // (a third of them where the visitors go, a third in the parks, by a bench: this city's crowds are on the Mall, not in its office streets)
+  const SIGHTS = [[-331, -28, 9], [-196, -33, 14], [-91, -33, 16], [70, -56, 9], [176, -14, 9], [332, -40, 12], [-114, -237, 9], [149, -262, 5], [398, -186, 12], [104, 224, 9], [-247, 40, 6], [-114, 128, 9], [36, -30, 12], [123, -92, 7]];
+  const seats = L.survey?.benches || [], walled = (x, z) => buildings.some((b) => Math.abs(x - b.x) < b.w / 2 + 0.3 && Math.abs(z - b.z) < b.d / 2 + 0.3);
+  const strollPoint = () => {
+    const q = Math.random();
+    if (q < 0.67) for (let k = 0; k < 8; k++) {
+      let x, z, r = 1.4; if (q < 0.34 || !seats.length) [x, z, r] = SIGHTS[Math.floor(Math.random() * SIGHTS.length)]; else { const i = Math.floor(Math.random() * (seats.length / 3)) * 3; x = seats[i] / 100; z = seats[i + 1] / 100; }
+      const a = Math.random() * 6.283, d = r * Math.sqrt(Math.random()); x += Math.sin(a) * d; z += Math.cos(a) * d;
+      if (!isWater(x, z) && !onRing(x, z) && !walled(x, z) && x > B.minX && x < B.maxX && z > B.minZ && z < B.maxZ) return [x, z];
+    }
+    return sidewalkPoint();
+  };
+  K.setPedCfg({ blocked: (x, z) => isWater(x, z) || onRing(x, z), bounds: B, spawn: strollPoint });
 
   return {
     buildings, grid, bodiesIM, cityAnimators: animators,

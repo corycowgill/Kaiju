@@ -56,6 +56,8 @@ test('a hidden guest stays hidden: nothing of Santa in the credits until Santa i
 test('what the credits count is so', async () => {
   const said = (re) => assert.ok(rows.some((r) => re.test(r.t) || re.test(r.n)), String(re));
   const heroes = []; for (const f of fs.readdirSync(at('src/levels')).filter((n) => n.endsWith('_heroes.js'))) heroes.push(...Object.values(await import(at('src/levels/' + f))).filter(Array.isArray).flat());
+  // (Washington's made in code instead of from files: one of a kind all the same, as high as the map has the block each stands on)
+  globalThis.window ??= { innerWidth: 1440, innerHeight: 900 }; globalThis.location ??= { search: '', href: 'http://localhost/', hostname: 'localhost' }; const map = new Map(JSON.parse(read('assets/levels/dc_layout.json')).buildings.map((b) => [b.id, b])); heroes.push(...(await import(at('src/levels/dcBuildings.js'))).BUILT.filter((e) => map.has(e.of)).map((e) => ({ id: e.id, heightMetres: e.hm || map.get(e.of).heightMetres })));
   said(/^About 5,000 real ones/); assert.ok(heroes.length > 4750 && heroes.length < 5500, `${heroes.length} one-off models`);
   const km = heroes.reduce((n, h) => n + (h.heightMetres || 0), 0) / 1000; said(/^More than 270 kilometers/); assert.ok(km > 270 && km < 330, `${km} km`);
   said(/^FOURTEEN PIGEONS$/); assert.match(read('src/city.js'), /COUNT = 14\b/);

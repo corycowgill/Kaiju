@@ -345,7 +345,12 @@ const ALBEDO = `
             #else
               vec3 av = diffuse;
             #endif
-            float fine = uLook[27].w; bool brick = av.r > av.b * ( 1.35 + 0.25 * fine ) + 0.01;
+            float fine = uLook[27].w;
+            #ifdef LOOK_BRICK
+              bool brick = vMapUv.y > LOOK_BRICK.x && vMapUv.y < LOOK_BRICK.y; // (a sheet of many stones: its bricks lie from here to here. By colour, tan concrete and cream marble were laid in bricks)
+            #else
+              bool brick = av.r > av.b * ( 1.35 + 0.25 * fine ) + 0.01;
+            #endif
             vec2 cs = ( brick ? vec2( 0.15, 0.05 ) : vec2( 0.62, 0.33 ) ) * ( 1.0 - 0.5 * fine );
             // (not over the windows painted on it: they are not the wall's colour)
             float on = brick ? smoothstep( 1.12, 1.4, ( diffuseColor.r + 0.004 ) / ( diffuseColor.b + 0.004 ) ) : 1.0;
@@ -354,6 +359,11 @@ const ALBEDO = `
             #endif
             #ifdef USE_AOMAP
               on *= step( 0.5, aoMapIntensity - 10.0 * lkCls ); // (OWN_MASONRY)
+            #endif
+            #if defined( LOOK_PICS ) && defined( USE_MAP )
+              // (a sheet that holds pictures as well, shop windows, doors, names: LOOK_PICS is from where to where down it, and
+              // from where to its end, they stand; a wall's joints ran on right across them)
+              { const vec3 pk = LOOK_PICS; on *= 1.0 - max( step( pk.x, vMapUv.y ) * step( vMapUv.y, pk.y ), step( pk.z, vMapUv.y ) ); }
             #endif
             float jw = ( brick ? 0.007 : 0.008 ) * ( 1.0 - 0.4 * fine ), vis = on * ( 1.0 - smoothstep( cs.y * 0.16, cs.y * 0.42, lkPx ) );
             if ( vis > 0.0 ) {

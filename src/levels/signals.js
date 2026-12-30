@@ -247,8 +247,9 @@ const repaint = (cells) => (geometry) => {
 /** A signal on a post at the kerb, no arm: its head held out to the lane's side (+X) at the height drivers look, a smaller one below
  *  for those on foot; two: another head on the other side, for the traffic coming past the post out of the cross street (its lenses
  *  look to -X, and show that street's light). In metres, painted from the palette of the city's mast model.
+ *  walk: the walkers' own boxes at the height of a head and a half, one to each crossing, a raised hand of light in them.
  *  c: the palette's cells { pole, base, head, red, amber, green }; H: the post's height. */
-export function postGeometry({ c, H = 4.3, two = false }) {
+export function postGeometry({ c, H = 4.3, two = false, walk = false }) {
   const pos = [], nor = [], uv = [], idx = [];
   const face = (P, n, cell) => { const v = pos.length / 3; for (const p of P) { pos.push(...p); nor.push(...n); uv.push((cell[0] + 0.5) / 16, (cell[1] + 0.5) / 16); } for (let i = 2; i < P.length; i++) idx.push(v, v + i - 1, v + i); };
   const tube = (r0, r1, y0, y1, n, cell, cap) => {
@@ -277,6 +278,11 @@ export function postGeometry({ c, H = 4.3, two = false }) {
   head(H - 0.62, (p) => p);
   if (two) head(H - 1.75, ([x, y, z]) => [-z, y, x]);
   else box(0.3, H - 1.75, 0, 0.36, 0.4, 0.2, c.head);
+  if (walk) for (const put of [(p) => p, ([x, y, z]) => [z, y, -x]]) {
+    const y = 2.02, z = 0.3, rect = (x0, x1, y0, y1) => face([[x0, y + y0, z + 0.106], [x1, y + y0, z + 0.106], [x1, y + y1, z + 0.106], [x0, y + y1, z + 0.106]].map((p) => put(p)), put([0, 0, 1], true), c.amber);
+    box(0, y, z, 0.42, 0.44, 0.2, c.head, put); box(0, y + 0.235, z + 0.13, 0.42, 0.03, 0.2, c.head, put); box(0, y, 0.15, 0.08, 0.06, 0.16, c.pole, put);
+    rect(-0.07, 0.07, -0.15, 0.01); for (let k = 0; k < 4; k++) rect(-0.07 + k * 0.038, -0.044 + k * 0.038, 0.01, [0.1, 0.14, 0.14, 0.1][k]); rect(0.07, 0.115, -0.07, -0.035); rect(0.09, 0.115, -0.035, 0.03);
+  }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(nor), 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(uv), 2));
   g.setIndex(idx); g.name = 'signal post';

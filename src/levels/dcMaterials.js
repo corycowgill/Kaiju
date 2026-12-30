@@ -62,5 +62,5 @@ export function dcWater(WU) {
   WU.uShallow.value.setHex(0x4c665d); WU.uShore.value.setHex(0x627a6e);
   WU.uRiver.value.setHex(0x1f2a2a); WU.uRiverEdge.value.setHex(0x2b3836);
   WU.uSky.value.setHex(0xc4d6ea);
-  WU.uWaveAmp.value = 0.16;
+  WU.uWaveAmp.value = 0.16; WU.uSurf.value = 0.22; // (behind its sea walls the Potomac only laps)
 }

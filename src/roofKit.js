@@ -214,6 +214,16 @@ const KINDS = {
     s.box(0, 0, 0, 7, 0.22, 5.4, 'wood'); s.box(-3.1, 0.22, 0, 0.7, 0.55, 5, 'wood', 'leaf').box(0.4, 0.22, -2.35, 5.6, 0.55, 0.6, 'wood', 'leaf');
     if (s.full) { for (const [x, z] of [[0.2, 0.4], [2.2, -0.6]]) { s.cyl(x, 0.22, z, 0.55, 0.72, 8, 'white', 'cap'); post(s, x, 0.9, z, 1.5, 0.07, 'dark'); s.cyl(x, 2.2, z, 1.35, 0.45, 8, 'stripeR', 'stripeR', 0.05); } for (const z of [-1.8, -0.6, 0.6, 1.8]) s.box(-3.1, 0.7, z, 0.75, 0.55 + (z > 0 ? 0.2 : 0), 0.8, 'leaf'); s.box(2.4, 0.22, 1.8, 1.8, 0.42, 0.6, 'wood'); }
   } },
+  // (Washington's: beds of stonecrop between gravel walks; a terrace with a pergola, planters and sunshades)
+  sedum: { w: 13, d: 8.4, make: (s) => {
+    s.box(0, 0, 0, 12.4, 0.12, 7.8, 'concrete'); const beds = s.full ? [[-4.1, -2, 3.8, 3.2], [0, -2, 3.6, 3.2], [4.1, -2, 3.8, 3.2], [-4.1, 2, 3.8, 3.2], [0.9, 2, 5.4, 3.2]] : [[0, -2, 12, 3.2], [-1.2, 2, 9.4, 3.2]];
+    for (const [x, z, w, d] of beds) s.box(x, 0.12, z, w, 0.2, d, 'metal', 'leaf'); if (s.full) { s.box(5.2, 0.12, 2, 1.4, 0.9, 1.4, 'metal', 'panel'); for (const [x, z] of [[-5.2, 1.2], [-3.4, 2.8], [2.6, 2.6], [-0.9, -2.7], [4.9, -1.4], [3.6, -2.8]]) s.cyl(x, 0.3, z, 0.42, 0.42, 6, 'leaf', 'leaf', 0.16); }
+  } },
+  terrace: { w: 10.4, d: 7, make: (s) => {
+    s.box(0, 0, 0, 9.8, 0.16, 6.4, 'concrete', 'wood'); s.box(0, 0.16, -2.9, 9.6, 0.7, 0.6, 'metal', 'leaf').box(-4.6, 0.16, 0.2, 0.6, 0.7, 5.4, 'metal', 'leaf');
+    for (const x of [1.0, 4.3]) for (const z of [-2.0, 1.4]) post(s, x, 0.16, z, 2.5, 0.16, 'white'); for (let k = 0; k < (s.full ? 8 : 3); k++) s.box(2.65, 2.66, -2.1 + k * (s.full ? 0.52 : 1.8), 4, 0.14, 0.1, 'white'); for (const z of [-2.0, 1.4]) s.box(2.65, 2.5, z, 4.2, 0.18, 0.14, 'white');
+    if (s.full) { s.box(2.65, 0.16, -0.3, 2.2, 0.72, 0.9, 'wood').box(2.65, 0.16, 0.8, 2.2, 0.42, 0.4, 'wood').box(2.65, 0.16, -1.4, 2.2, 0.42, 0.4, 'wood'); for (const [x, z] of [[-2.7, -1.0], [-1.0, 1.4]]) { s.cyl(x, 0.16, z, 0.5, 0.72, 8, 'metal', 'cap'); post(s, x, 0.8, z, 1.6, 0.07, 'dark'); s.cyl(x, 2.2, z, 1.35, 0.42, 8, 'white', 'white', 0.05); } }
+  } },
   mast: { w: 3.4, d: 3.4, cast: true, make: (s) => {
     const h = 11; for (const [x, z] of [[-0.6, -0.6], [0.6, -0.6], [0, 0.6]]) post(s, x, 0, z, h, 0.11, 'red');
     if (s.full) for (let y = 1; y < h; y += 1.6) { s.box(0, y, -0.6, 1.2, 0.07, 0.07, 'white').box(-0.3, y, 0, 0.07, 0.07, 1.2, 'white').box(0.3, y, 0, 0.07, 0.07, 1.2, 'white'); }
@@ -245,13 +255,13 @@ const STYLES = {
   tokyo: { any: { ac3: 5, ac1: 4, frptank: 4, vents: 3, dishes: 3 }, big: { ahu: 4, cooltower: 3, ac3: 5, frptank: 3, vents: 2 }, tall: { cooltower: 4, ahu: 3, mast: 2.4, bulkheadC: 3, ac3: 3 }, head: 'bulkheadC', words: 'jp', blades: 1, glow: 1.15, wallac: 0.9, awn: 0.55 },
   sf: { any: { vents: 5, skylight: 4, solar: 3.4, ac1: 2, deck: 2.4, dishes: 2, pipes: 1.4, ac3: 1.4 }, big: { ahu: 4, solar: 4, skylight: 3, ac3: 3, vents: 3 }, tall: { cooltower: 3, ahu: 3, mast: 1.4, bulkheadC: 3, vents: 3 }, head: 'bulkheadC', words: 'en', glow: 0.25, wallac: 0.05, awn: 0.7 },
   seattle: { any: { vents: 3, ac3: 3, skylight: 3, solar: 2, ac1: 2, deck: 2, dishes: 2, pipes: 2 }, big: { ahu: 5, solar: 2.5, ac3: 3, skylight: 2.5, cooltower: 2, vents: 3 }, tall: { cooltower: 3, ahu: 3, mast: 1.6, bulkheadC: 3, vents: 3 }, head: 'bulkheadC', words: 'en', glow: 0.3, wallac: 0.08, awn: 0.6 },
-  dc: { any: { ac3: 4, vents: 5, skylight: 2, ac1: 3, pipes: 2, deck: 1.2 }, big: { ahu: 5, cooltower: 2.4, ac3: 4, vents: 3, skylight: 1.6, pipes: 2 }, tall: { cooltower: 3, ahu: 3, vents: 3 }, head: 'bulkheadC', words: 'en', glow: 0.25, wallac: 0.1, awn: 0.5 },
+  dc: { any: { ac3: 4, vents: 5, skylight: 2, ac1: 3, pipes: 2, terrace: 2, sedum: 1 }, big: { ahu: 5, cooltower: 2.4, ac3: 4, vents: 3, skylight: 1.6, sedum: 3.4, terrace: 2.2 }, tall: { cooltower: 3, ahu: 3, vents: 3 }, head: 'bulkheadC', words: 'en', glow: 0.25, wallac: 0.1, awn: 0.5 },
 };
 
 // Further off: a box of this colour, so wide, high and deep (metres). The shops keep their shape, two of the four
 const BOXES = { ac3: ['metal', 6.4, 1.6, 1.15], ahu: ['metal', 6.6, 2.3, 2.2], bulkhead: ['brick', 3.6, 3, 4.4], bulkheadC: ['metal', 3.3, 3.1, 4.1], skylight: ['glass', 4.4, 0.9, 2.3], cooltower: ['metal', 8.3, 3.6, 3.8],
-  solar: ['solar', 6.8, 0.7, 5], deck: ['brick', 7, 0.6, 5.4], mast: ['metal', 0.5, 12, 0.5], frptank: ['metal', 3.7, 2.7, 2.7], shop0: ['shop0'], shop1: ['shop2'], shop2: ['shop2'], shop3: ['shop0'] };
-for (const c of ['metal', 'brick', 'glass', 'solar']) KINDS['box_' + c] = { make: (s) => s.box(0, 0, 0, 1, 1, 1, c, c === 'brick' ? 'tar' : c) };
+  solar: ['solar', 6.8, 0.7, 5], deck: ['brick', 7, 0.6, 5.4], sedum: ['leaf', 12.2, 0.3, 7.6], terrace: ['brick', 9.8, 0.6, 6.4], mast: ['metal', 0.5, 12, 0.5], frptank: ['metal', 3.7, 2.7, 2.7], shop0: ['shop0'], shop1: ['shop2'], shop2: ['shop2'], shop3: ['shop0'] };
+for (const c of ['metal', 'brick', 'glass', 'solar', 'leaf']) KINDS['box_' + c] = { make: (s) => s.box(0, 0, 0, 1, 1, 1, c, c === 'brick' ? 'tar' : c) };
 const _geoms = new Map();   // kind -> { near, far }
 let _mat = null, _matWords = '';
 function geomsOf(kind) {

@@ -32,6 +32,8 @@ export function chainRoads(roads) {
   }
   const used = new Set(), out = [];
   const like = (a, b) => a.kind === b.kind && !!a.expressway === !!b.expressway && Math.abs(a.width - b.width) < 0.3 && (a.look?.key || '') === (b.look?.key || '');
+  // (rule.key: what is marked at its left and at its right, along its points)
+  const alike = (a, b, on) => { const p = a.rule?.key, q = b.rule?.key; return !p && !q || (!!p && !!q && p[on ? 0 : 1] === q[0] && p[on ? 1 : 0] === q[1]); };
   for (const r of roads) {
     if (used.has(r)) continue;
     used.add(r);
@@ -41,7 +43,7 @@ export function chainRoads(roads) {
         const p = way ? pts[pts.length - 1] : pts[0], k = _key(p), e = ends.get(k);
         if (!e || e.length !== 2 || inner.has(k)) break;
         const next = e.find(([q]) => !used.has(q));
-        if (!next || !like(next[0], r) || (r.look?.way && next[1] !== (way ? 0 : 1)) || (next[0].way || 0) * (next[1] === (way ? 0 : 1) ? 1 : -1) !== (r.way || 0)) break; // (a one-way street runs on one way; way: 1 as its points run, -1 against them)
+        if (!next || !like(next[0], r) || (r.look?.way && next[1] !== (way ? 0 : 1)) || (next[0].way || 0) * (next[1] === (way ? 0 : 1) ? 1 : -1) !== (r.way || 0) || !alike(next[0], r, next[1] === (way ? 0 : 1))) break; // (a one-way street runs on one way; way: 1 as its points run, -1 against them)
         used.add(next[0]); ways.push(next[0]);
         const q = next[1] === (way ? 0 : 1) ? next[0].points : next[0].points.slice().reverse();
         pts = way ? [...pts, ...q.slice(1)] : [...q.slice(0, -1), ...pts];
@@ -111,17 +113,20 @@ function _grow(pts, by) {
  * with a line down it), bare (its lines are drawn by whoever gave it the look) }. Without one it is marked as it always was.
  * decks (optional, bridges.js: what lies on a bridge is laid at its height and handed over to it; with the chains it was made from),
  * walk, bar, bend (how long a crossing, how far apart its bars, how far a corner is cut back), tint (the asphalt with vertex colours: coloured lanes), wear (patches, plates and manholes on the streets with a rule).
+ * guides (from this length on, a street's way over a junction is dashed on: 0 none).
  * A road with a `rule` is marked by it: { lo, hi (where its traffic runs, right of the way it goes), n lanes, bus (of them, at the right),
+ * walk ('edge' or 'all': brick along the kerb or all over, of the option walks { brick, green }), kerb (how far from its middle the kerb comes in before the houses: a pavement is laid on what is left), tracks ([{ o (its middle, right of the road's points), w, two (both ways in it), way, posts, green (at its ends only) }]: cycle lanes anywhere across it), open (no line down the middle), loose (beside another carriageway it is marked as one street with it),
  * bike (how wide a cycle lane at the left kerb), median, two (both ways) }, with road.way 1 or -1 where it is one-way.
  * Returns { on(x, z, pad): on a carriageway; signal(net, node, w): where a mast stands }.
  */
-export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile = 3, sw = 1.2, majorW = 6.9, minorW = 4, walk: WALK = 1.3, bar: BAR = 0.5, bend = 0.85, tint = null, paved = null, freeways = 'plain', chains = chainRoads(roads), decks = null, median = null, wear = false }) {
+export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile = 3, sw = 1.2, majorW = 6.9, minorW = 4, walk: WALK = 1.3, bar: BAR = 0.5, rails = 0, bend = 0.85, tint = null, paved = null, freeways = 'plain', chains = chainRoads(roads), decks = null, median = null, wear = false, walks = null, guides = 0 }) {
   const { ribbon, quadAlong, geom } = LK;
   const idx = new Pieces(chains, 0.6, decks), wide = new Pieces(chains.filter((c) => c.ave || c.free), 7.6, decks), on = LK.roadIndex(roads, 0, 2);
   const uv = 1 / swTile, streets = chains.filter((c) => !c.free), free = chains.filter((c) => c.free);
   // (a deck is one mesh a length: what the street lays on it goes to it in the deck's own tones. c: the street at work; what
   //  only passes under a bridge stays where it is)
   let cur = null;
+  const laid = [], patches = []; // (the pavements laid on the carriageway before the houses: apron; asphalt laid beside the streets' own: [ring, at a corner])
   const TONE = decks ? decks.tone : {}, up = (x, z, pad = 0) => (decks && cur ? decks.under(cur, x, z, pad) : null);
   const onDeck = (pts) => pts.some((p) => up(p[0], p[1]));
   /** What of a ribbon lies on a deck goes to the deck; the rest of it comes back as geometry (or null). */
@@ -180,7 +185,7 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
     const most = Math.max(...n.rays.map((r) => r.hw));
     if (n.ends && most > through + 0.3) {
       const disc = (r) => Array.from({ length: 12 }, (_, i) => [n.p[0] + Math.cos(i * Math.PI / 6) * r, n.p[1] + Math.sin(i * Math.PI / 6) * r]);
-      poly(walk, disc(most + sw), Y_WALK); poly(kerb, disc(most + KERB), Y_KERB); poly(tar, disc(most), Y_ROAD);
+      poly(walk, disc(most + sw), Y_WALK); poly(kerb, disc(most + KERB), Y_KERB); poly(tar, disc(most), Y_ROAD); patches.push([disc(most), false]);
     }
     const rays = n.rays.slice().sort((a, b) => a.a - b.a);
     // (two pieces of one street that end here and bend a little: outside the bend a wedge of kerb was left between them, as wide as a car on a wide street)
@@ -198,7 +203,7 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
       const r = Math.min(bend, a.len - s - 0.4, b.len - t - 0.4);
       if (!(s > 0 && t > 0 && r > 0.3)) continue;
       const cut = (q) => [X, [X[0] + a.dx * q, X[1] + a.dz * q], [X[0] + b.dx * q, X[1] + b.dz * q]];
-      poly(kerb, cut(r + KERB * 1.7), Y_KERB); poly(tar, cut(r), Y_ROAD);
+      poly(kerb, cut(r + KERB * 1.7), Y_KERB); poly(tar, cut(r), Y_ROAD); patches.push([cut(r), true]);
     }
   }
   // (a scrap of pavement no bigger than a car, asphalt all round it, is no island: it lay in the middle of a junction like a dropped slab)
@@ -218,7 +223,7 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
         if (!q) break;
         rim.push([x + ux * (q + 0.15), z + uz * (q + 0.15)]);
       }
-      if (rim.length === 12) { filled.push([x, z]); poly(tar, rim, Y_ROAD); }
+      if (rim.length === 12) { filled.push([x, z]); poly(tar, rim, Y_ROAD); patches.push([rim, false]); }
     }
   }
   for (const [g, mat] of [[walk, swMat], [kerb, M.curb], [tar, asphalt]]) if (g[0].length) addBatch(geom(...g), mat);
@@ -279,6 +284,7 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
     for (const b of beside) if (b.in) { const e = Math.abs(b.d - mid) - Math.abs(mid); if (e < -0.05 || (e < 0.05 && b.c.id < c.id)) own = false; if (Math.abs(b.d) > 1.2) two = true; }
     return { twins, mid, half: (R - L) / 2, own, two };
   };
+  const bare = []; // (guides: the lengths of a street that run over a junction too wide to be left unmarked)
   const right = (p, dx, dz, o) => [p[0] - dz * o, p[1] + dx * o];
   /** The stretches of c that are clear, as [{ pts (its middle), n (pieces), half, two, from, to }]: from / to say what ends it. */
   const stretches = (c, step) => {
@@ -292,7 +298,7 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
       if (!u.own) { shut('other'); continue; }
       let hit = 0;
       for (const o of [u.mid, u.mid - u.half + 0.4, u.mid + u.half - 0.4]) { const v = across(x - dz * o, z + dx * o, dx, dz, c, u.twins, 0, h); if (v === 2) { hit = 2; break; } if (v > hit) hit = v; }
-      if (hit >= 2) { shut(hit === 2 ? 'junction' : 'slant'); continue; }
+      if (hit >= 2) { shut(hit === 2 ? 'junction' : 'slant'); if (guides) { const w = bare.at(-1); if (w && w.c === c && w.i === i) { w.pts.push(b); w.i++; } else bare.push({ c, i: i + 1, pts: [a, b], open: i > 0 }); } continue; }
       if (run && (Math.abs(u.mid - run.mid) > 0.3 || Math.abs(u.half - run.half) > 0.5 || u.two !== run.two)) shut('other');
       if (!run) run = { pts: [right(a, dx, dz, u.mid)], from: was, mid: u.mid, half: u.half, two: u.two, twins: u.twins };
       run.pts.push(right(b, dx, dz, u.mid)); run.mid = u.mid; run.half = u.half;
@@ -337,11 +343,12 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
           zebras.push([x, z, dx, dz, q.half, 1]);
           const w = q.half * 2 - BAR, n = Math.max(3, Math.floor(w / BAR));
           for (let k = 0; k < n; k++) { const o = -w / 2 + (k + 0.5) * w / n; dab(zeb, x - dz * o, z + dx * o, dx, dz, WALK, BAR / 2, Y_ZEBRA); }
+          if (rails) for (const e of [-1, 1]) dab(zeb, x + dx * e * WALK / 2, z + dz * e * WALK / 2, dz, -dx, w + BAR, rails, Y_ZEBRA); // (a ladder: a line along either side of the bars)
         });
       }
       if (c.road.look) { looks(q, pts, len, A, B, t0, t1, c.road.look); continue; }
       if (t1 - t0 < 1.5) continue;
-      if (c.road.rule) { if (!q.twins) ruled(c, c.road.rule, cut(pts, t0, t1), t1 - t0, A, B); continue; }
+      if (c.road.rule && !(q.twins && c.road.rule.loose)) { if (!q.twins) { ruled(c, c.road.rule, cut(pts, t0, t1), t1 - t0, A, B); if (c.road.rule.kerb) apron(c, c.road.rule, pts, len, A, B); if (walks && c.road.rule.walk) paving(c, c.road.rule, pts, len, A, B); } continue; }
       if (q.half * 2 >= majorW) {
         // Double yellow down the middle (it opens where a side street crosses right through), white dashes between the lanes
         const body = cut(pts, t0, t1), gaps = [];
@@ -405,10 +412,28 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
     if (k.bus === 'c' && L > 5) for (const s of [-1, 1]) { run(red, s * 0.88, 1.16, Y_TINT); strip(wht, body, s * 1.55, LW * 0.6); for (let t = 3; t < L - 5; t += 30) words(s > 0 ? body : body.slice().reverse(), t, 0.88, ['BUS', 'ONLY'], 0.86); }
     if (h > 1.8) for (const s of [-1, 1]) lane(s, 0, h - P);
   }
+  if (guides) guide();
+  /** Over a wide junction the lanes are led on in dashes, those of the longest way first; none within a hand of other paint, nor across another way's. */
+  function guide() {
+    const at = new Map(), key = (x, z) => _hash(Math.floor(x), Math.floor(z)), put = (x, z, who) => { const k = key(x, z); (at.get(k) || at.set(k, []).get(k)).push([x, z, who]); };
+    const taken = (x, z, r, who) => { for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) for (const p of at.get(key(x + a, z + b)) || []) if ((who === undefined || p[2] !== who) && Math.hypot(p[0] - x, p[1] - z) < r) return true; return false; };
+    for (const [g, who] of [[wht, 0], [yel, 0], [zeb, 0]]) for (let i = 0; i < g[2].length; i += 3) for (let e = 0; e < 3; e++) { const a = g[2][i + e] * 3, b = g[2][i + (e + 1) % 3] * 3, dx = g[0][b] - g[0][a], dz = g[0][b + 2] - g[0][a + 2], n = Math.ceil(Math.hypot(dx, dz) / 0.45); for (let k = 0; k < n; k++) put(g[0][a] + dx * k / n, g[0][a + 2] + dz * k / n, who); }
+    const runs = bare.map((q) => ({ ...q, len: length(q.pts) })).filter((q) => q.len >= guides).sort((a, b) => b.len * b.c.hw - a.len * a.c.hw);
+    runs.forEach((q, id) => {
+      const { c } = q, r = c.road.rule, one = !!c.road.way, lines = []; cur = c;
+      if (r) { const W = (r.hi - r.lo) / r.n; for (const s of r.two ? [1, -1] : [c.road.way || 1]) for (let k = r.two ? 0 : 1; k < r.n; k++) if (k || s > 0) lines.push([k ? s * (r.lo + W * k) : 0, k ? wht : yel]); }
+      else { const n = Math.max(2, Math.round(c.hw * 2 / 1.75)); for (let k = 1; k < n; k++) { const o = -c.hw + c.hw * 2 * k / n; lines.push([o, !one && n % 2 === 0 && k === n / 2 ? yel : wht]); } }
+      const P = _straighten(q.pts);
+      for (const [o, to] of lines) along(P, 0.7, q.len - 0.7, 2.3, (x, z, dx, dz) => {
+        const X = x - dz * o, Z = z + dx * o; for (const t of [-0.55, 0, 0.55]) if (taken(X + dx * t, Z + dz * t, 0.62, id + 1) || !on(X + dx * t, Z + dz * t, -0.2)) return;
+        dab(to, X, Z, dx, dz, 1.0, LW * 0.75, Y_LINE); for (const t of [-0.5, 0, 0.5]) put(X + dx * t, Z + dz * t, id + 1);
+      });
+    });
+  }
   /** The marks of a street with a rule: lanes, bus lanes in red, the cycle lane in green, what divides the two ways, the stop lines. */
   function ruled(c, r, body, len, A, B) {
     const line = (to, o, w = LW * 0.7, a = 0, b = len) => { if (b - a > 0.6) strip(to, _straighten(cut(body, a, b)), o, w / 2); };
-    const field = (tone, o0, o1) => { const g = ribbon(_straighten(body), Math.min(o0, o1), Math.max(o0, o1), Y_ROAD + 0.01, uv), v = col[0].length / 3; col[0].push(...g.attributes.position.array); col[1].push(...g.attributes.uv.array); for (const i of g.index.array) col[2].push(i + v); for (let i = 0; i < g.attributes.position.count; i++) col[3].push(...tone); g.dispose(); };
+    const field = (tone, o0, o1, a = 0, b = len) => { if (b - a < 0.3) return; const g = ribbon(_straighten(cut(body, a, b)), Math.min(o0, o1), Math.max(o0, o1), Y_ROAD + 0.01, uv), v = col[0].length / 3; col[0].push(...g.attributes.position.array); col[1].push(...g.attributes.uv.array); for (const i of g.index.array) col[2].push(i + v); for (let i = 0; i < g.attributes.position.count; i++) col[3].push(...tone); g.dispose(); };
     if (wear && tint) { // what the diggers have left: patches old and new, a steel plate, the lids of manholes
       let q = Math.abs(Math.sin(body[0][0] * 12.9898 + body[0][1] * 78.233)) * 43758.5453; const rnd = () => ((q = q * 16.807 + 0.37), q - Math.floor(q)), W = (r.hi - r.lo) / r.n, free = r.n - (r.bus || 0);
       const lie = (t, o, l, w, tone, n = 0) => along(body, t, t, 1, (x, z, dx, dz) => {
@@ -435,7 +460,53 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
       if (r.bus) for (let t = 2.6; t < len - 2.5; t += 11) for (let k = 0; k < r.bus; k++) symbol(body, near(t), at(r.hi - W * (k + 0.5)), s, 'bus', W);
       if (stop && len > 4) { const o0 = r.two ? Math.max(r.lo, r.median || 0.06) : r.lo, o = at((o0 + r.hi) / 2); along(body, near(0.12), near(0.12), 1, (x, z, dx, dz) => dab(wht, x - dz * o, z + dx * o, dz, -dx, r.hi - o0, 0.13, Y_LINE)); if (r.big && !r.two && r.n > 2) symbol(body, near(1.9), at(r.lo + W * 0.5), s, 'turnL', W); }
     }
+    for (const k of r.tracks || []) { // (green where the turning cars cross them, white marks and lines between)
+      const e = k.w / 2, rail = [k.o - e, k.o + e];
+      if (tint && k.green) for (const [a, b] of [[A ? 0 : len, Math.min(len / 2, 2.4)], [Math.max(len / 2, len - 2.4), B ? len : 0]]) field(LANE.green, rail[0], rail[1], a, b);
+      for (const o of rail) line(wht, o, LW * 0.6);
+      for (const s of k.posts === 2 ? [-1, 1] : k.posts ? [k.posts] : []) line(wht, k.o + s * (e + 0.15), LW * 0.5);
+      if (k.two) along(body, 0.5, len - 0.5, 1.5, (x, z, dx, dz) => dab(yel, x - dz * k.o, z + dx * k.o, dx, dz, 0.7, LW * 0.5, Y_LINE));
+      for (const s of k.two ? [1, -1] : [k.way]) for (let t = 1.4; t < len - 1; t += 9) symbol(body, s > 0 ? len - t : t, k.o + (k.two ? s * e / 2 : 0), s, 'bike', k.two ? e : k.w);
+    }
+    if (r.open) { for (const o of [-1, 1]) line(yel, o * (r.lo - 0.02), LW * 0.6); return; }
     if (r.two) { const m = r.median; if (m && median && median(c.road, body)) for (const o of [-1, 1]) line(yel, o * (m + 0.06), LW * 0.6); else if (r.big) for (const o of [-LW * 0.8, LW * 0.8]) line(yel, o, LW * 0.7); else along(body, 0.6, len - 0.6, DASH + GAP, (x, z, dx, dz) => dab(yel, x, z, dx, dz, DASH, LW, Y_LINE)); }
+  }
+  /** Where the kerb comes in before the houses (r.kerb from the middle): a pavement on the carriageway's outer lane, its kerb, and the kerb's face.
+   *  At a crossing it runs on to the other street's kerb, over the ends of the crosswalk; the corner itself belongs to the one of the two that came first. */
+  function apron(c, r, pts, len, A, B) {
+    const y = Y_LINE + 0.03, shut = (x, z) => idx.near(x, z).some((q) => {
+      if (q.c === c || q.c.free) return false;
+      const rx = x - q.ax, rz = z - q.az, t = rx * q.dx + rz * q.dz, k = q.c.road.rule?.kerb;
+      return t > -0.05 && t < q.len + 0.05 && Math.abs(rz * q.dx - rx * q.dz) < (k && c.id < q.c.id ? k : q.c.hw);
+    });
+    const reach = (p, dx, dz, s) => { // (how far past the end p of the stretch, going (dx, dz), the pavement of side s goes: to the lanes of the street across, or to its middle where that one ends here)
+      const o = [r.kerb + 0.1, (r.kerb + c.hw) / 2, c.hw - 0.1]; let most = 0, t = -0.6;
+      for (const q of idx.near(p[0] + dx * 0.7, p[1] + dz * 0.7)) if (q.c !== c && !q.c.free) most = Math.max(most, q.c.hw + 0.02);
+      for (let e = t; e <= most; e += 0.06) { if (o.some((w) => shut(p[0] + dx * e - dz * w * s, p[1] + dz * e + dx * w * s))) break; t = e; }
+      return t;
+    };
+    for (const s of [-1, 1]) {
+      const n = pts.length - 1, u = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]) || 1, w = Math.hypot(pts[n][0] - pts[n - 1][0], pts[n][1] - pts[n - 1][1]) || 1, d0 = [(pts[0][0] - pts[1][0]) / u, (pts[0][1] - pts[1][1]) / u], d1 = [(pts[n][0] - pts[n - 1][0]) / w, (pts[n][1] - pts[n - 1][1]) / w];
+      const a0 = A ? reach(pts[0], ...d0, -s) : 0, a1 = B ? reach(pts[n], ...d1, s) : 0, Q = cut(pts, Math.max(0, -a0), len + Math.min(0, a1));
+      if (Q.length < 2) continue;
+      if (a0 > 0) Q[0] = [pts[0][0] + d0[0] * a0, pts[0][1] + d0[1] * a0]; if (a1 > 0) Q[Q.length - 1] = [pts[n][0] + d1[0] * a1, pts[n][1] + d1[1] * a1];
+      const P = _straighten(Q), o0 = s * (r.kerb + 0.09), o1 = s * (c.hw + 0.06), g = ribbon(P, Math.min(o0, o1), Math.max(o0, o1), y, uv), v0 = g.attributes.position.array;
+      laid.push({ width: Math.abs(o1 - o0) + 0.1, points: P.map((_, i) => [(v0[i * 6] + v0[i * 6 + 3]) / 2, (v0[i * 6 + 2] + v0[i * 6 + 5]) / 2]) }); addBatch(g, swMat);
+      addBatch(ribbon(P, Math.min(s * r.kerb, o0), Math.max(s * r.kerb, o0), y + 0.004), M.curb);
+      const e = ribbon(P, s * r.kerb, s * r.kerb + 0.001, 0), a = e.attributes.position.array, out = [[], [], []]; e.dispose();
+      for (let i = 0; i + 1 < P.length; i++) { const k = i * 6, v = out[0].length / 3, p = [a[k], a[k + 2]], q = [a[k + 6], a[k + 8]]; out[0].push(p[0], Y_ROAD, p[1], q[0], Y_ROAD, q[1], q[0], y + 0.004, q[1], p[0], y + 0.004, p[1]); out[1].push(0, 0, 1, 0, 1, 1, 0, 1); if (s > 0) out[2].push(v, v + 1, v + 2, v, v + 2, v + 3); else out[2].push(v, v + 2, v + 1, v, v + 3, v + 2); }
+      // (its ends, down to the crossing)
+      for (const [u, w, f] of [[P[0], P[1], 1], [P.at(-1), P.at(-2), -1]]) { const l = Math.hypot(w[0] - u[0], w[1] - u[1]) || 1, dx = (w[0] - u[0]) / l * f, dz = (w[1] - u[1]) / l * f, v = out[0].length / 3, at = (o, h) => out[0].push(u[0] - dz * o, h, u[1] + dx * o); at(s * r.kerb, Y_ROAD); at(o1, Y_ROAD); at(o1, y + 0.004); at(s * r.kerb, y + 0.004); out[1].push(0, 0, 1, 0, 1, 1, 0, 1); if (s * f > 0) out[2].push(v, v + 2, v + 1, v, v + 3, v + 2); else out[2].push(v, v + 1, v + 2, v, v + 2, v + 3); }
+      addBatch(geom(...out), M.curb);
+    }
+  }
+  /** What a pavement is laid with (r.walk: 'edge' a strip of brick along the kerb, 'all' brick with planted strips under the trees), on the pavement or on what is laid before the houses. */
+  function paving(c, r, pts, len, A, B) {
+    const y = (r.kerb ? Y_LINE + 0.03 : Y_WALK) + 0.012, k = r.kerb || c.hw, wide = r.kerb ? c.hw - r.kerb : sw - 0.04, lay = (mat, o0, o1, a, b) => { if (b - a < 0.25) return; const P = _straighten(cut(pts, a, b)); if (P.length > 1) for (const s of [-1, 1]) addBatch(ribbon(P, Math.min(s * (k + o0), s * (k + o1)), Math.max(s * (k + o0), s * (k + o1)), y, mat === walks.brick ? 1.6 : 1), mat, false); };
+    if (r.walk === 'edge') { lay(walks.brick, 0.13, 0.43, 0, len); return; }
+    const e = 0.38, a = A ? 1.7 : 0, b = len - (B ? 1.7 : 0); lay(walks.brick, e, wide, 0, len); lay(walks.brick, 0.13, e, 0, Math.max(a, 0)); let t = a;
+    for (; t + 2.2 < b; t += 2.5) { lay(walks.green, 0.13, e, t, t + 1.8); lay(walks.brick, 0.13, e, t + 1.8, t + 2.5); }
+    lay(walks.brick, 0.13, e, t, len);
   }
   /** What is written on a lane, t along the body and o right of it, read by who drives the way s: 'bus' (BUS ONLY), 'bike', 'turnL'. */
   function symbol(body, t, o, s, what, w) {
@@ -575,9 +646,17 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
     scene.add(zm);
   }
 
+  const cells = new Map(), cellAt = (x, z) => Math.floor(x / 8) * 73856093 ^ Math.floor(z / 8) * 19349663; let sorted = false;
+  const onPatch = (x, z, pad) => { // (a post that may stand on the kerbstone may stand at a cut corner)
+    if (!sorted) { sorted = true; for (const q of patches) { const X = q[0].map((p) => p[0]), Z = q[0].map((p) => p[1]); for (let i = Math.floor(Math.min(...X) / 8); i <= Math.floor(Math.max(...X) / 8); i++) for (let j = Math.floor(Math.min(...Z) / 8); j <= Math.floor(Math.max(...Z) / 8); j++) { const k = cellAt(i * 8, j * 8); (cells.get(k) || cells.set(k, []).get(k)).push(q); } } }
+    return (cells.get(cellAt(x, z)) || []).some(([ring, corner]) => !(corner && pad < 0) && LK.pointInPoly(x, z, ring));
+  };
+  const onLaid = laid.length ? LK.roadIndex(laid, 0, 0) : () => false;
   return {
     zebras,
     on: (x, z, pad = 0) => on(x, z, pad),
+    /** On the carriageway as it is seen: not where a pavement is laid on it before the houses. */
+    bare: (x, z, pad = 0) => !onLaid(x, z, 0) && (on(x, z, pad) || onPatch(x, z, pad)),
     /** Where a signal mast stands at a junction: at the kerb on the left of the traffic coming in by one of its avenues,
      *  its arm over their lanes: [x, z, ry], or null when every such corner is in some other street's lanes. */
     signal(net, node, w0 = majorW) {

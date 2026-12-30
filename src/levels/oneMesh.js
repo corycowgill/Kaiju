@@ -75,7 +75,7 @@ export class OneMesh {
       b.comeOut = () => {
         b.comeOut = null; if (b.destroyed || !mesh.parent) return;
         const index = mesh.geometry.index;
-        index.array.fill(0, p.start, p.start + p.count); index.needsUpdate = true;
+        index.array.fill(0, p.start, p.start + p.count); index.addUpdateRange(p.start, p.count); index.needsUpdate = true; // (only its own stretch goes up again)
         const own = new THREE.Mesh(p.g, this.material);
         own.position.set(p.x, 0, p.z); own.rotation.y = p.ry; own.castShadow = own.receiveShadow = true; own.updateMatrixWorld(true);
         mesh.parent.add(own); b.customMesh = own;

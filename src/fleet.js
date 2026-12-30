@@ -13,8 +13,10 @@ import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometr
 const S = 1024, SH = 2048, PAL_Y = 768, CW = 16, CH = 64; // (its lower half: the people)
 // surface: [gloss 0..255 rough, metal, glow]
 const SURF = { paint: [62, 40, 0], satin: [120, 30, 0], glass: [22, 120, 0], rubber: [235, 0, 0], plastic: [165, 0, 0], chrome: [70, 200, 0], steel: [105, 190, 0], lamp: [30, 60, 90], tail: [40, 40, 95], cargo: [225, 0, 0] };
+// The firms' names are Chicago's, where the traffic was first made; another city's own, line for line
+const NAMES = { dc: { sanitation: ['PUBLIC WORKS'], bread: ['Cherry Tree'], concrete: ['TIDEWATER CONCRETE'], plumb: ['DISTRICT'] } };
 const PICS = {}; // name -> [x, y, w, h] on the canvas
-let _half = 1, _ready = null, _people = null, _mat = null, _cv = null, _cells = new Map(), _tex = [];
+let _city = '', _letter = null, _half = 1, _ready = null, _people = null, _mat = null, _cv = null, _cells = new Map(), _tex = [];
 const rgb = (h, k = 1) => `rgb(${(h >> 16 & 255) * k | 0},${(h >> 8 & 255) * k | 0},${(h & 255) * k | 0})`;
 
 function atlas() {
@@ -56,22 +58,30 @@ function atlas() {
   pic('doors', 640, 192, 128, 128, 'satin', (c, w, h) => { g0(c, w, h, '#c4c6c5'); c.fillStyle = '#26282a'; c.fillRect(w / 2 - 1.5, 0, 3, h); for (const x of [28, 46, 82, 100]) { c.fillStyle = '#7d8284'; c.fillRect(x, 4, 4, h - 8); c.fillStyle = '#3e4244'; c.fillRect(x - 5, h * 0.62, 14, 6); } c.strokeStyle = '#7b7f81'; c.lineWidth = 5; c.strokeRect(0, 0, w, h); for (const x of [6, 108]) { c.fillStyle = '#b3201c'; c.fillRect(x, h - 10, 16, 5); } });
   pic('locker', 768, 192, 128, 128, 'steel', (c, w, h) => { const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#9da2a5'); g.addColorStop(0.5, '#cfd2d3'); g.addColorStop(1, '#8a8f92'); c.fillStyle = g; c.fillRect(0, 0, w, h); for (let y = 6; y < h; y += 10) { c.fillStyle = 'rgba(0,0,0,.28)'; c.fillRect(6, y, w - 12, 1.6); } c.strokeStyle = '#5b5f62'; c.lineWidth = 5; c.strokeRect(1, 1, w - 2, h - 2); c.fillStyle = '#2f3234'; c.fillRect(w / 2 - 13, h - 18, 26, 7); });
   pic('gauges', 896, 192, 128, 128, 'steel', (c, w, h) => { c.fillStyle = '#8f9497'; c.fillRect(0, 0, w, h); for (let i = 0; i < 9; i++) { const x = 22 + (i % 3) * 42, y = 20 + (i / 3 | 0) * 30; disc(c, x, y, 11, '#26282a'); disc(c, x, y, 9, '#e8e8e2'); c.fillStyle = '#b3201c'; c.fillRect(x - 1, y - 7, 2, 8); } for (const x of [30, 64, 98]) { disc(c, x, 110, 12, '#c4a04a'); disc(c, x, 110, 7, '#2a2c2e'); } });
-  const words = (name, x, y, w, h, bg, fg, lines, surf = 'paint') => pic(name, x, y, w, h, surf, (c) => { c.fillStyle = bg; c.fillRect(0, 0, w, h); c.textAlign = 'center'; for (const [t, size, ty, col, font] of lines) { c.fillStyle = col || fg; c.font = `${font || 'bold'} ${size}px Arial`; c.fillText(t, w / 2, ty, w - 8); } });
+  const words = (name, x, y, w, h, bg, fg, all, surf = 'paint') => pic(name, x, y, w, h, surf, (c) => { const own = NAMES[_city]?.[name], lines = all.map((l, i) => (own?.[i] ? [own[i], ...l.slice(1)] : l)); c.fillStyle = bg; c.fillRect(0, 0, w, h); c.textAlign = 'center'; for (const [t, size, ty, col, font] of lines) { c.fillStyle = col || fg; c.font = `${font || 'bold'} ${size}px Arial`; c.fillText(t, w / 2, ty, w - 8); } });
   words('school', 512, 320, 256, 48, '#d99a1a', '#17181a', [['SCHOOL BUS', 38, 38]]);
   words('ambulance', 768, 320, 256, 64, '#d4d5d1', '#c4401a', [['AMBULANCE', 38, 42]]);
   words('fire', 512, 368, 256, 48, '#a11a17', '#e8d9a0', [['FIRE DEPT', 38, 37]]);
-  words('sanitation', 768, 384, 256, 64, '#c6c8c4', '#22528c', [['STREETS & SANITATION', 21, 26], ['KEEP IT CLEAN', 20, 52, '#3d7a45']]);
-  words('bread', 512, 416, 256, 96, '#cfcdc4', '#23568c', [['Lakeside', 40, 42, '#a0321f', 'italic bold'], ['BAKING CO.', 30, 78]]);
   words('parcel', 768, 448, 256, 64, '#4a3222', '#d2a63c', [['PARCELWAY', 36, 45]]);
+  _letter = () => {
+    words('sanitation', 768, 384, 256, 64, '#c6c8c4', '#22528c', [['STREETS & SANITATION', 21, 26], ['KEEP IT CLEAN', 20, 52, '#3d7a45']]);
+    words('bread', 512, 416, 256, 96, '#cfcdc4', '#23568c', [['Lakeside', 40, 42, '#a0321f', 'italic bold'], ['BAKING CO.', 30, 78]]);
+    words('concrete', 768, 512, 256, 64, '#d2d3cf', '#a82f1a', [['PRAIRIE CONCRETE', 26, 42]]);
+    words('plumb', 512, 576, 256, 96, '#cccdc9', '#22528c', [['HALSTED', 36, 40], ['PLUMBING & HEATING', 23, 72, '#b0301f']]);
+  }; _letter(); // (what is lettered anew for a city: NAMES)
   words('taco', 0, 448, 256, 96, '#c7852a', '#7e1f17', [['TACOS', 50, 52], ['AL CARB\u00d3N', 26, 82, '#f0e4c4']]);
   words('ice', 256, 448, 256, 96, '#e4dfd2', '#c65a84', [['Swirly\u2019s', 48, 50, '#c65a84', 'italic bold'], ['ICE CREAM', 28, 82, '#3f8a9c']]);
   words('tours', 512, 512, 256, 64, '#961b20', '#f0d9a0', [['SKYLINE TOURS', 32, 43]]);
-  words('concrete', 768, 512, 256, 64, '#d2d3cf', '#a82f1a', [['PRAIRIE CONCRETE', 26, 42]]);
   words('towing', 0, 544, 256, 64, '#8f1a1f', '#f1ece0', [['METRO TOWING', 32, 32], ['24 HR', 20, 56, '#e8c23a']]);
   words('fuel', 256, 544, 256, 64, '#b9bdbf', '#2a4f86', [['MIDWAY FUELS', 32, 43]], 'steel');
-  words('plumb', 512, 576, 256, 96, '#cccdc9', '#22528c', [['HALSTED', 36, 40], ['PLUMBING & HEATING', 23, 72, '#b0301f']]);
   words('electric', 768, 576, 256, 96, '#2f4f78', '#eceadf', [['VOLT BROS.', 38, 42, '#e8c23a'], ['ELECTRIC', 28, 76]]);
   words('cab', 0, 704, 128, 32, '#e8a80c', '#17181a', [['TAXI', 28, 17]]); words('dsny', 128, 704, 256, 32, '#d4d6d2', '#3d6b3a', [['CITY SANITATION', 25, 17]]);
+  // (Washington's: the names on its police cars are those they bear; the food trucks' are nobody's)
+  words('mpd', 768, 672, 128, 24, '#d3d5d3', '#1c2f66', [['METROPOLITAN', 14, 11], ['POLICE', 12, 22, '#a3202a']]); words('parkpolice', 896, 672, 128, 24, '#1d3f7a', '#e9eae6', [['U.S. PARK POLICE', 14, 17]]);
+  words('uscp', 768, 696, 128, 24, '#d3d5d3', '#16181c', [['U.S. CAPITOL', 13, 11], ['POLICE', 13, 23]]); words('usss', 896, 696, 128, 24, '#d3d5d3', '#1a1c20', [['SECRET SERVICE', 13, 11], ['POLICE', 12, 22, '#8a6a1c']]);
+  words('metrobus', 768, 720, 128, 24, '#a81f27', '#f0efec', [['metrobus', 23, 18]]); words('dest', 896, 720, 128, 24, '#0a0b0c', '#f2a21c', [['D70  ARCHIVES', 16, 18]], 'lamp');
+  words('dctaxi', 768, 744, 128, 24, '#8f9698', '#7c1519', [['D.C. TAXI', 21, 20]]); words('mail', 896, 744, 128, 24, '#d6d8d6', '#1d3a7c', [['U.S. MAIL', 20, 19, '#1d3a7c', 'italic bold']]);
+  words('halal', 0, 736, 128, 32, '#1f6b46', '#f3e9c8', [['HALAL GYRO', 20, 23]]); words('arepa', 128, 736, 128, 32, '#d9a51f', '#7a1c18', [['EMPANADAS', 21, 24]]); words('noodle', 256, 736, 128, 32, '#6f2150', '#f4d9a2', [['BUBBLE TEA', 20, 24]]);
   pic('star', 0, 608, 96, 96, 'paint', (c, w) => { c.fillStyle = '#d4d5d1'; c.fillRect(0, 0, w, w); c.fillStyle = '#1f5cae'; for (let i = 0; i < 3; i++) { c.save(); c.translate(48, 48); c.rotate(i * Math.PI / 3); c.fillRect(-10, -42, 20, 84); c.restore(); } c.fillStyle = '#eef0ee'; c.fillRect(46, 18, 4, 60); });
   pic('stop', 96, 608, 96, 96, 'paint', (c, w) => { c.fillStyle = '#222'; c.fillRect(0, 0, w, w); c.beginPath(); for (let i = 0; i < 8; i++) c.lineTo(48 + Math.cos(i * 0.785 + 0.39) * 46, 48 + Math.sin(i * 0.785 + 0.39) * 46); c.fillStyle = '#b81f1c'; c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 4; c.stroke(); c.fillStyle = '#fff'; c.font = 'bold 30px Arial'; c.textAlign = 'center'; c.fillText('STOP', 48, 59); });
   pic('chevron', 192, 608, 192, 96, 'paint', (c, w, h) => { c.fillStyle = '#d9c22e'; c.fillRect(0, 0, w, h); c.fillStyle = '#b3201c'; for (let x = -h; x < w; x += 48) for (const s of [0, 1]) { c.beginPath(); const X = s ? w - x : x; const d = s ? -1 : 1; c.save(); c.beginPath(); c.rect(s ? w / 2 : 0, 0, w / 2, h); c.clip(); c.beginPath(); c.moveTo(X, h); c.lineTo(X + d * 24, h); c.lineTo(X + d * (24 + h), 0); c.lineTo(X + d * h, 0); c.fill(); c.restore(); } });
@@ -299,6 +309,9 @@ function tractor(k, c, zf) {
 }
 const ladderOf = (k, len, w, x, y, z) => { for (const s of [-1, 1]) k.box(0xbcc1c3, 0.05, 0.14, len, x + s * w, y, z, 0, 'steel'); for (let i = 0; i < len / (k.low ? 1.2 : 0.36); i++) k.rod(0xbcc1c3, 0.022, w * 2, x, y + 0.07, z - len / 2 + (i + 0.5) * (k.low ? 1.2 : 0.36), 'x', 'steel', 0.022, 5); };
 
+/** A band of paint along both sides, a hair off x, as wide at each z as it is asked to be: [[z, y0, y1], ...] from front to back. */
+const sweep = (k, c, x, P) => { for (const s of [-1, 1]) { const Q = s > 0 ? P : [...P].reverse(); k.skin([Q.map(([z, y]) => [s * x, y, z]), Q.map(([z, , y]) => [s * x, y, z])], () => [c, 'paint']); } };
+
 const BUILD = {
   sedan(k, c) {
     const w = 1.86, W = [1.42, -1.42]; k.shell({ c, z0: -2.42, z1: 2.42, w, r: 0.335, wheels: W, deck: [[-2.42, 0.66], [-2.36, 0.96], [-1.5, 1.05], [0.95, 0.97], [1.9, 0.86], [2.3, 0.72], [2.42, 0.56]], roof: [[-1.78, 1.06], [-0.98, 1.4], [-0.35, 1.455], [0.18, 1.42], [1.02, 0.98]], pillars: [-0.42] });
@@ -364,7 +377,7 @@ const BUILD = {
     const w = 2.3; k.shell({ c, z0: 1.7, z1: 3.2, w: 2.2, sill: 0.45, r: 0.41, wheels: [2.35], nose: 0.12, tumble: 0.03, deck: [[1.7, 1.42], [2.35, 1.38], [3.0, 1.2], [3.2, 0.85]] }); k.box(c, w, 2.35, 5.2, 0, 0.62, -0.85, 0.1); k.box(c, w - 0.02, 1.2, 0.7, 0, 1.75, 1.95, 0.12); k.box(0x33434e, 1.94, 0.82, 0.03, 0, 1.68, 2.3, 0, 'glass', -0.06); k.box(BLACK, 0.05, 0.82, 0.035, 0, 1.68, 2.3, 0, 'plastic', -0.06);
     for (const s of [-1, 1]) { k.box(0x33434e, 0.02, 0.72, 0.62, s * 1.148, 1.72, 1.32, 0, 'glass'); k.box(0x1b1c1e, 0.012, 2.0, 0.02, s * 1.152, 0.7, 0.85, 0, 'rubber'); k.box(BLACK, 0.14, 0.36, 0.09, s * 1.32, 1.62, 2.2, 0.03, 'plastic'); k.box(0x2a2c2e, 0.03, 0.12, 5.1, s * 1.15, 0.66, -0.85, 0, 'plastic'); k.box(CHROME, 0.02, 0.03, 5.1, s * 1.155, 2.7, -0.85, 0, 'steel'); }
     k.face('truckgrille', 0.86, 0.34, 0, 0.84); k.corner('headlamp', 0.22, 0.84, 1, -0.3, 0.42); for (const s of [-1, 1]) k.pic('taillamp', 0.15, 0.24, s * 1.0, 0.95, -3.462, Math.PI); k.box(0x232527, 2.2, 0.2, 0.16, 0, 0.42, 3.2, 0.05, 'plastic'); k.box(0x232527, 2.2, 0.16, 0.2, 0, 0.45, -3.5, 0.04, 'plastic'); k.pic('roller', 1.75, 1.95, 0, 1.75, -3.46, Math.PI); k.plates(0.56, 3.3, 0.56, -3.61); k.wheels(0.41, 2.25, [2.35], 0.27, 'trucksteel'); k.wheels(0.41, 2.28, [-2.0], 0.5, 'trucksteel'); for (const x of [-0.7, 0, 0.7]) k.box(0xd9841c, 0.11, 0.05, 0.05, x, 2.93, 2.12, 0.01, 'lamp');
-    if (sign) { if (open) k.pic(sign, 2.6, 0.95, -1.158, 1.85, -1.25, -Math.PI / 2); else k.sides(sign, 3.0, sign === 'parcel' ? 0.75 : 1.1, 1.158, 1.9, -1.15); }
+    if (sign) { if (open) k.pic(sign, 2.6, sign === 'taco' ? 0.95 : 0.65, -1.158, 1.85, -1.25, -Math.PI / 2); else k.sides(sign, 3.0, sign === 'parcel' ? 0.75 : 1.1, 1.158, 1.9, -1.15); }
   },
   ambulance(k) {
     const c = WHITE, o = 0xc4501f; k.shell({ c, z0: 0.55, z1: 3.3, w: 2.02, sill: 0.42, r: 0.4, wheels: [2.35], nose: 0.11, tumble: 0.12, deck: [[0.55, 1.18], [1.9, 1.17], [2.95, 1.06], [3.22, 0.94], [3.3, 0.7]], roof: [[0.56, 1.9], [0.62, 1.96], [1.05, 1.94], [1.92, 1.19]], rear: false }); k.box(c, 2.32, 2.05, 3.95, 0, 0.72, -1.32, 0.07); k.box(c, 2.0, 0.42, 0.42, 0, 2.05, 0.72, 0.14);
@@ -432,10 +445,75 @@ const BUILD = {
     const rows = k.low ? 5 : 9; for (let i = 0; i < rows; i++) for (const [q, x] of [-0.85, -0.42, 0.42, 0.85].entries()) { const z = 3.7 - i * 8.1 / rows, who = (i * 5 + q * 7) % 13; k.box(0x23486e, 0.4, 0.5, 0.1, x, 2.72, z - 0.24, 0.03, 'plastic'); k.box(0x23486e, 0.4, 0.1, 0.42, x, 2.9, z, 0.03, 'plastic'); if (who < 9 && (!k.low || q % 2 === i % 2)) k.person('sit_' + (who + 1), x, 3.0, z - 0.04); }
     k.lamps(2.36, 0.75, 4.87, -4.87, { hh: 0.22, turn: 0.04, yb: 1.1 }); k.box(0x17181a, 2.44, 0.18, 0.12, 0, 0.34, 4.86, 0.04, 'plastic'); k.plates(0.5, 4.93, 0.58, -4.88); k.wheels(0.48, 2.52, [2.9], 0.3, 'trucksteel'); k.wheels(0.48, 2.52, [-2.75], 0.54, 'trucksteel');
   },
-  foodtruck(k, c) {
-    BUILD.stepvan(k, c, 'taco', true); k.box(0x1d1512, 0.02, 0.92, 2.5, 1.152, 1.52, -1.2, 0, 'cargo'); k.box(0xe6cf93, 0.02, 0.1, 2.3, 1.158, 2.3, -1.2, 0, 'lamp'); k.box(STEEL, 0.42, 0.05, 2.6, 1.36, 1.46, -1.2, 0.02, 'steel'); for (let i = 0; i < 8; i++) k.add(i % 2 ? 0xd9d5c6 : 0x9c2f24, 'cargo', new THREE.BoxGeometry(1.0, 0.03, 0.34), 1.6, 2.62, 0.0 - i * 0.34, 0, 0, -0.3); for (const z of [0.1, -2.5]) k.rod(STEEL, 0.02, 1.0, 1.65, 2.28, z, 'x', 'steel'); k.person('serve_3', 1.1, 0.6, -0.7, Math.PI / 2).person('serve_6', 1.1, 0.6, -1.75, Math.PI / 2);
-    k.pic('taco', 1.6, 0.6, 1.162, 1.1, -2.6 + 0.0, Math.PI / 2); k.box(STEEL, 0.75, 0.32, 0.75, 0.3, 2.97, -2.3, 0.05, 'steel'); k.rod(STEEL, 0.11, 0.6, -0.55, 3.2, -1.4, 'y', 'steel'); k.pic('menu' in PICS ? 'menu' : 'vent', 0.5, 0.8, 1.16, 1.9, 0.35, Math.PI / 2);
+  foodtruck(k, c, sign = 'taco', awn = 0x9c2f24) {
+    BUILD.stepvan(k, c, sign, true); k.box(0x1d1512, 0.02, 0.92, 2.5, 1.152, 1.52, -1.2, 0, 'cargo'); k.box(0xe6cf93, 0.02, 0.1, 2.3, 1.158, 2.3, -1.2, 0, 'lamp'); k.box(STEEL, 0.42, 0.05, 2.6, 1.36, 1.46, -1.2, 0.02, 'steel'); for (let i = 0; i < 8; i++) k.add(i % 2 ? 0xd9d5c6 : awn, 'cargo', new THREE.BoxGeometry(1.0, 0.03, 0.34), 1.6, 2.62, 0.0 - i * 0.34, 0, 0, -0.3); for (const z of [0.1, -2.5]) k.rod(STEEL, 0.02, 1.0, 1.65, 2.28, z, 'x', 'steel'); k.person('serve_3', 1.1, 0.6, -0.7, Math.PI / 2).person('serve_6', 1.1, 0.6, -1.75, Math.PI / 2);
+    k.pic(sign, 1.6, sign === 'taco' ? 0.6 : 0.4, 1.162, 1.1, -2.6 + 0.0, Math.PI / 2); k.box(STEEL, 0.75, 0.32, 0.75, 0.3, 2.97, -2.3, 0.05, 'steel'); k.rod(STEEL, 0.11, 0.6, -0.55, 3.2, -1.4, 'y', 'steel'); k.pic('menu' in PICS ? 'menu' : 'vent', 0.5, 0.8, 1.16, 1.9, 0.35, Math.PI / 2);
   },
+  // ---- Washington's own ----
+  /** The city's bus: a low floor, red over silver, doors to the kerb, the batteries under a cowl on its roof, a rack for bicycles on its nose. */
+  metrobus(k) {
+    const w = 2.55, r = 0xa81f27, v = 0xb6babc, n = k.low ? 4 : 7, G = 0x2b3840;
+    k.box(v, w, 0.98, 11.9, 0, 0.3, -0.05, 0.08).box(0x101315, w - 0.03, 1.2, 11.86, 0, 1.2, -0.05, 0.05, 'plastic').box(r, w, 0.62, 11.9, 0, 2.3, -0.05, 0.14).box(0xc9cbca, w - 0.5, 0.34, 8.6, 0, 2.88, -1.0, 0.12).box(r, w - 0.46, 0.35, 1.0, 0, 2.87, 3.7, 0.12);
+    k.box(r, w + 0.006, 2.0, 1.15, 0, 0.32, 5.36, 0.12).box(r, w + 0.006, 2.05, 1.5, 0, 0.32, -5.24, 0.1); sweep(k, r, w / 2 + 0.005, [[-1.9, 0.33, 0.34], [-2.6, 0.33, 0.62], [-3.4, 0.33, 0.95], [-4.5, 0.33, 1.27]]);
+    for (const s of [-1, 1]) {
+      for (let i = 0; i < n; i++) { const l = 8.3 / n, z = 4.05 - i * l; if (s < 0 && !k.low && Math.abs(z + 0.72) < 0.75) continue; k.box(G, 0.02, 0.92, l - 0.09, s * (w / 2 - 0.01), 1.32, z, 0, 'glass'); if (!k.low) k.box(0x55606a, 0.024, 0.025, l - 0.16, s * (w / 2 - 0.008), 1.98, z, 0, 'steel'); }
+      k.sides('metrobus', 2.2, 0.41, w / 2 + 0.006, 2.56, 2.2); k.box(BLACK, 0.13, 0.4, 0.1, s * (w / 2 + 0.2), 1.72, 5.86, 0.04, 'plastic'); k.rod(BLACK, 0.018, 0.3, s * (w / 2 + 0.1), 2.18, 5.84, 'x', 'plastic'); k.box(0xd9841c, 0.02, 0.05, 0.12, s * (w / 2 + 0.008), 0.95, 3.2, 0, 'lamp');
+      k.pic('taillamp', 0.16, 0.3, s * 1.08, 1.32, -6.012, Math.PI); k.pic('headlamp', 0.4, 0.19, s * 0.98, 0.84, 5.955, s * 0.1); if (!k.low) for (const z of [0.6, -1.4, -4.7]) k.box(0x3a3f43, 0.01, 0.9, 0.018, s * (w / 2 + 0.003), 0.34, z, 0, 'rubber');
+    }
+    for (const [z, l] of [[5.08, 0.92], [-0.72, 1.15]]) { k.box(0x15181a, 0.02, 2.02, l, -w / 2 - 0.004, 0.36, z, 0, 'plastic'); for (const q of [-1, 1]) k.box(G, 0.02, 1.72, l / 2 - 0.08, -w / 2 - 0.009, 0.5, z + q * l / 4, 0, 'glass'); }
+    k.box(0x0d0f11, w - 0.16, 1.5, 0.04, 0, 1.16, 5.93, 0, 'plastic').box(G, w - 0.24, 1.06, 0.03, 0, 1.2, 5.945, 0, 'glass').pic('dest', 1.75, 0.33, 0, 2.47, 5.968).pic('dest', 1.0, 0.19, 0, 2.62, -6.01, Math.PI); k.pic('dest', 1.1, 0.2, -w / 2 - 0.012, 2.44, 3.9, -Math.PI / 2);
+    k.box(0x1b1d1f, w - 0.1, 0.3, 0.16, 0, 0.28, 5.95, 0.05, 'plastic').box(0x1b1d1f, w - 0.1, 0.3, 0.14, 0, 0.3, -5.98, 0.05, 'plastic').pic('vent', 1.7, 0.72, 0, 0.98, -6.0, Math.PI).pic('backglass', 1.7, 0.5, 0, 2.02, -6.0, Math.PI).plates(0.44, 6.04, 0.5, -6.06);
+    if (!k.low) { for (const s of [-1, 1]) k.box(BLACK, 0.7, 0.015, 0.02, s * 0.5, 1.3, 5.97, 0, 'plastic'); for (const y of [0.62, 0.78, 0.94]) k.rod(BLACK, 0.018, 1.5, 0, y, 6.16, 'x', 'plastic', 0.018, 6); for (const x of [-0.7, 0, 0.7]) k.rod(BLACK, 0.018, 0.5, x, 0.76, 6.16, 'y', 'plastic', 0.018, 6); for (const x of [-0.5, -0.25, 0, 0.25, 0.5]) k.box(0xd9841c, 0.09, 0.05, 0.05, x, 2.9, 5.78, 0.01, 'lamp'); }
+    k.wheels(0.48, 2.54, [3.35], 0.3, 'trucksteel').wheels(0.48, 2.54, [-2.95], 0.52, 'trucksteel'); if (!k.low) for (const s of [-1, 1]) for (const z of [3.35, -2.95]) k.add(0x0d0f10, 'rubber', new THREE.CircleGeometry(0.62, 18, 0, Math.PI), s * (w / 2 + 0.001), 0.5, z, 0, s * Math.PI / 2);
+  },
+  /** A touring coach, 13.7 m on three axles: dark glass from end to end, the lockers under it, mirrors held out in front. */
+  coach(k, c, line) {
+    const w = 2.59, L = 13.5, zf = 6.75, G = 0x222c33; k.box(c, w, 1.36, L, 0, 0.42, 0, 0.14).box(0x0e1113, w - 0.03, 1.24, L - 0.35, 0, 1.76, -0.04, 0.05, 'plastic').box(c, w, 0.62, L - 0.1, 0, 2.94, -0.05, 0.24).box(0xb9bcbb, 1.7, 0.16, 2.6, 0, 3.52, -3.6, 0.06, 'plastic').box(0xb9bcbb, 1.5, 0.13, 1.6, 0, 3.53, 2.6, 0.05, 'plastic');
+    for (const s of [-1, 1]) {
+      const X = s * (w / 2 + 0.003), n = k.low ? 4 : 7; for (let i = 0; i < n; i++) { const l = (L - 1.9) / n; k.box(G, 0.02, 1.02, l - 0.06, s * (w / 2 - 0.008), 1.88, zf - 1.5 - (i + 0.5) * l, 0, 'glass'); }
+      // the sweep of colour from the nose up to the tail
+      if (s > 0) sweep(k, line, w / 2 + 0.005, Array.from({ length: k.low ? 6 : 14 }, (_, i) => { const t = i / (k.low ? 5 : 13), z = zf - 0.6 - t * (L - 1.2); return [z, 0.55 + 0.72 * t * t, 0.62 + 0.42 * t + 0.72 * t * t]; }));
+      if (!k.low) { for (let i = 0; i < 4; i++) k.box(0x26292b, 0.012, 0.86, 0.016, X, 0.5, 2.55 - i * 1.55, 0, 'rubber'); k.box(0x26292b, 0.012, 0.016, 4.7, X, 1.36, 0.22, 0, 'rubber'); for (let i = 0; i < 6; i++) k.box(0xd9841c, 0.014, 0.05, 0.12, X, 1.62, 5.6 - i * 2.2, 0, 'lamp'); }
+      k.box(BLACK, 0.17, 0.62, 0.12, s * 1.42, 1.9, zf + 0.42, 0.05, 'plastic'); k.rod(BLACK, 0.025, 0.55, s * 1.32, 2.72, zf + 0.22, 'z', 'plastic'); k.pic('headlamp', 0.46, 0.22, s * 0.97, 0.9, zf + 0.012, s * 0.12); k.pic('taillamp', 0.17, 0.42, s * 1.1, 1.1, -zf - 0.008, Math.PI); k.box(0x151719, 0.36, 0.05, 0.36, s * 0.7, 3.5, 0.2, 0, 'plastic');
+    }
+    k.box(0x15181a, 0.02, 2.25, 0.85, -w / 2 - 0.004, 0.5, 5.75, 0, 'plastic').box(G, 0.02, 1.9, 0.7, -w / 2 - 0.009, 0.72, 5.75, 0, 'glass');
+    k.box(G, w - 0.12, 1.95, 0.05, 0, 1.28, zf - 0.03, 0.02, 'glass').box(BLACK, 0.035, 1.95, 0.055, 0, 1.28, zf - 0.03, 0, 'plastic').box(0x0e1113, 2.0, 0.28, 0.05, 0, 3.02, zf - 0.03, 0, 'plastic').box(0x1a1c1e, w - 0.04, 0.24, 0.16, 0, 0.32, zf, 0.05, 'plastic').pic('mesh', 1.2, 0.24, 0, 0.72, zf + 0.012);
+    k.pic('backglass', 1.7, 0.75, 0, 2.5, -zf - 0.006, Math.PI).pic('vent', 1.8, 0.62, 0, 1.0, -zf - 0.006, Math.PI).box(0x1a1c1e, w - 0.04, 0.26, 0.16, 0, 0.36, -zf, 0.05, 'plastic').plates(0.47, zf + 0.09, 0.55, -zf - 0.09); if (!k.low) for (const s of [-1, 1]) k.box(BLACK, 0.95, 0.018, 0.02, s * 0.55, 1.36, zf + 0.012, 0, 'plastic');
+    k.wheels(0.52, 2.56, [4.45], 0.32, 'trucksteel').wheels(0.52, 2.56, [-3.35, -4.6], 0.5, 'trucksteel'); if (!k.low) for (const s of [-1, 1]) for (const z of [4.45, -3.35, -4.6]) k.add(0x0d0f10, 'rubber', new THREE.CircleGeometry(0.61, 18, 0, Math.PI), s * (w / 2 + 0.002), 0.56, z, 0, s * Math.PI / 2);
+  },
+  /** The long utility wagon of the government and its police: 5.4 m, tall and square. */
+  bigsuv(k, c, tint = 0x141a1e) {
+    const w = 2.05, W = [1.68, -1.62]; k.shell({ c, z0: -2.7, z1: 2.7, w, sill: 0.36, r: 0.41, wheels: W, trim: 0x1a1b1d, nose: 0.1, tumble: 0.1, deck: [[-2.7, 0.92], [-2.64, 1.16], [1.25, 1.17], [2.3, 1.1], [2.6, 1.0], [2.7, 0.74]], roof: [[-2.62, 1.18], [-2.48, 1.8], [-1.6, 1.9], [0.3, 1.86], [1.28, 1.18]], pillars: [-0.52, -1.62] });
+    dress(k, c, { w, zf: 2.7, zb: -2.7, belt: 1.18, doors: [-1.55, -0.52, 0.82], cowl: 1.28, y: 0.92, yb: 1.12, grille: [1.12, 0.34, 0.86], wheels: W, r: 0.41, tyre: 0.28, pb: 0.9 }); for (const s of [-1, 1]) k.box(0x232527, 0.045, 0.05, 2.5, s * 0.7, 1.9, -0.9, 0.012, 'plastic'); void tint;
+  },
+  /** A police car, by whose it is: Metropolitan, Park, Capitol, or the uniformed Secret Service. */
+  patrol(k, whose) {
+    const [name, a, b] = { mpd: ['mpd', 0x1c2f66, 0xa3202a], park: ['parkpolice', 0x1d3f7a, 0x1d3f7a], uscp: ['uscp', 0x16181c, 0x9c7a28], usss: ['usss', 0x9c7a28, 0x16181c] }[whose]; BUILD.bigsuv(k, 0xd3d5d3);
+    k.sides(name, 1.55, 0.29, 1.034, 0.92, 0.12); for (const s of [-1, 1]) { k.box(a, 0.01, 0.075, 3.5, s * 1.03, 0.66, 0.02, 0); k.box(b, 0.01, 0.035, 3.5, s * 1.03, 0.61, 0.02, 0); }
+    k.box(0x15171a, 1.2, 0.05, 0.3, 0, 1.92, -0.35, 0.01, 'plastic'); for (let i = 0; i < 6; i++) k.box(i < 3 ? 0x2450e0 : 0xd0201c, 0.19, 0.1, 0.27, -0.5 + i * 0.2, 1.97, -0.35, 0.02, 'lamp'); k.box(0xe6e8e6, 0.14, 0.11, 0.28, 0, 1.965, -0.35, 0.02, 'lamp');
+    k.box(0x141517, 0.95, 0.09, 0.07, 0, 0.62, 2.8, 0.02, 'plastic'); for (const s of [-1, 1]) k.box(0x141517, 0.07, 0.52, 0.08, s * 0.36, 0.42, 2.8, 0.02, 'plastic'); k.pic(name, 1.1, 0.21, 0, 1.08, -2.735, Math.PI); k.rod(0x17181a, 0.012, 0.55, -0.6, 2.15, -1.9, 'y', 'plastic', 0.006, 5);
+  },
+  /** One of a motorcade's wagons: black, lamps behind its grille and over its glass, aerials on its roof. */
+  blacksuv(k) { BUILD.bigsuv(k, 0x0f1012); for (const s of [-1, 1]) { k.box(s < 0 ? 0x2450e0 : 0xd0201c, 0.2, 0.05, 0.03, s * 0.32, 0.84, 2.735, 0, 'lamp'); k.box(s < 0 ? 0x2450e0 : 0xd0201c, 0.3, 0.05, 0.05, s * 0.3, 1.8, 0.42, 0.01, 'lamp'); } if (!k.low) for (const [x, z] of [[0.5, -2.0], [-0.5, -2.0], [0, -1.2]]) k.rod(0x17181a, 0.012, 0.5, x, 2.14, z, 'y', 'plastic', 0.005, 5); },
+  /** The police's motorcycle: a screen, white boxes at the back, blue lamps. */
+  copbike(k) {
+    BUILD.motorcycle(k, 0xd3d5d3); k.box(0xd3d5d3, 0.52, 0.36, 0.3, 0, 0.74, 0.62, 0.1); k.box(0x4a5860, 0.46, 0.36, 0.025, 0, 1.06, 0.66, 0.01, 'glass', -0.35); for (const s of [-1, 1]) { k.box(0xd3d5d3, 0.2, 0.34, 0.5, s * 0.29, 0.44, -0.72, 0.05); k.box(0x1c2f66, 0.006, 0.06, 0.46, s * 0.393, 0.6, -0.72, 0); k.box(s < 0 ? 0xd0201c : 0x2450e0, 0.08, 0.06, 0.05, s * 0.2, 1.0, 0.8, 0.01, 'lamp'); k.box(BLACK, 0.06, 0.3, 0.05, s * 0.24, 0.35, 0.26, 0.01, 'plastic'); }
+    k.box(0xd3d5d3, 0.3, 0.2, 0.24, 0, 0.84, -1.0, 0.04); k.rod(0x17181a, 0.01, 0.5, 0.12, 1.25, -1.05, 'y', 'plastic', 0.005, 5); k.box(0x2450e0, 0.09, 0.07, 0.07, -0.1, 1.04, -1.02, 0.01, 'lamp');
+  },
+  /** The District's cab: red with a grey sweep, its lamp on the roof. */
+  dccab(k) {
+    BUILD.sedan(k, 0x9e1c20); sweep(k, 0x8f9698, 0.937, [[1.0, 0.57, 0.6], [0.4, 0.56, 0.68], [-0.3, 0.56, 0.75], [-0.95, 0.57, 0.8]]);
+    k.sides('dctaxi', 0.95, 0.18, 0.944, 0.66, -0.75); k.box(0x1a1b1d, 0.5, 0.04, 0.24, 0, 1.47, -0.4, 0.01, 'plastic'); k.box(0xf0e6c4, 0.44, 0.13, 0.17, 0, 1.51, -0.4, 0.03, 'lamp'); k.pic('dctaxi', 0.36, 0.09, 0, 1.575, -0.31).pic('dctaxi', 0.36, 0.09, 0, 1.575, -0.49, Math.PI);
+  },
+  /** A pedicab of the Mall: its driver before, two visitors on the bench behind under the hood. */
+  pedicab(k, c) {
+    const n = k.low ? 8 : 18, bar = (x, y, z, l, rx) => k.add(0x23272b, 'paint', new THREE.CylinderGeometry(0.028, 0.028, l, 5), x, y, z, rx), wheel = (x, z) => { k.add(0x1b1c1d, 'rubber', new THREE.TorusGeometry(0.31, 0.03, k.low ? 3 : 6, n), x, 0.34, z, 0, Math.PI / 2); k.add(0x9aa0a3, 'steel', new THREE.CylinderGeometry(0.05, 0.05, 0.08, 8), x, 0.34, z, 0, 0, Math.PI / 2); if (!k.low) for (let i = 0; i < 4; i++) k.box(0xb9bdc0, 0.006, 0.58, 0.008, 0, 0.05, 0, 0, 'steel', 0), k.list.at(-1).translate(0, -0.34, 0).rotateX(i * Math.PI / 4).translate(x, 0.34, z); };
+    wheel(0, 0.86); wheel(0.56, -1.05); wheel(-0.56, -1.05); bar(0, 0.6, 0.42, 0.7, 0.95); bar(0, 0.62, 0.06, 0.6, -0.35); bar(0, 0.84, 0.38, 0.62, 1.5); bar(0, 0.68, 0.76, 0.75, -0.28); bar(0, 0.36, -0.4, 1.1, 1.57); k.rod(0x17181a, 0.018, 0.56, 0, 1.02, 0.67, 'x', 'rubber'); k.box(0x15161a, 0.17, 0.07, 0.28, 0, 0.9, -0.02, 0.03, 'cargo');
+    k.box(c, 1.0, 0.1, 1.0, 0, 0.42, -1.0, 0.03).box(c, 1.0, 0.36, 0.42, 0, 0.5, -1.2, 0.04).box(0x26292c, 0.94, 0.09, 0.44, 0, 0.84, -1.16, 0.03, 'cargo').box(0x26292c, 0.94, 0.55, 0.09, 0, 0.9, -1.42, 0.03, 'cargo'); for (const s of [-1, 1]) { k.box(c, 0.05, 0.3, 0.55, s * 0.5, 0.82, -1.15, 0.02); k.rod(0x9aa0a3, 0.014, 1.15, s * 0.5, 1.5, -1.42, 'y', 'steel', 0.014, 5); k.rod(0x9aa0a3, 0.014, 0.6, s * 0.5, 1.9, -0.62, 'y', 'steel', 0.014, 5); k.box(c, 0.06, 0.03, 0.72, s * 0.56, 0.68, -1.05, 0.01); }
+    k.box(c, 1.08, 0.035, 1.05, 0, 2.08, -1.0, 0.015, 'cargo', 0.06); k.box(c, 1.08, 0.5, 0.03, 0, 1.6, -1.46, 0.01, 'cargo'); k.person('rider', 0, 0.92, 0.04); k.person('sit_3', 0.24, 0.93, -1.12); k.person('sit_7', -0.24, 0.93, -1.12); k.box(0xb0201a, 0.08, 0.05, 0.02, 0.4, 0.62, -1.5, 0, 'tail');
+  },
+  /** The post's van. */
+  mailvan(k) { BUILD.stepvan(k, 0xd6d8d6, 'mail'); for (const s of [-1, 1]) { k.box(0x1d3a7c, 0.01, 0.12, 5.0, s * 1.157, 1.12, -0.85, 0); k.box(0xa3202a, 0.01, 0.05, 5.0, s * 1.157, 1.02, -0.85, 0); } },
   icecream(k) {
     BUILD.van(k, 0xdcd7ca, 'ice', false); k.box(0x1d1f21, 0.03, 0.7, 1.2, 0.99, 1.5, -0.1, 0, 'glass'); k.box(STEEL, 0.32, 0.04, 1.3, 1.12, 1.46, -0.1, 0.01, 'steel'); k.box(0x3f8a9c, 0.6, 0.04, 1.4, 1.22, 2.28, -0.1, 0.01); for (const s of [-1, 1]) k.box(0xc65a84, 0.012, 0.1, 5.2, s * 1.0, 1.12, -0.2, 0, 'paint');
     k.add(0xb9824a, 'cargo', new THREE.ConeGeometry(0.27, 0.8, k.low ? 8 : 16), 0, 2.95, 0.2, Math.PI); for (const [r, y] of [[0.33, 3.36], [0.27, 3.58], [0.18, 3.78], [0.08, 3.93]]) k.add(0xe6dfcd, 'plastic', new THREE.SphereGeometry(r, k.low ? 8 : 16, k.low ? 5 : 10).scale(1, 0.62, 1), 0, y, 0.2);
@@ -457,12 +535,19 @@ const KINDS = [
   ['dump_truck', 'dump', [0xb96c12], 7.9, 4, { big: true }], ['tow_truck', 'tow', [0x8f1a1f], 7.6, 3], ['flatbed_pipes', 'flatbed', [0x2a5542, 'pipes'], 9.7, 3, { big: true }], ['flatbed_steel', 'flatbed', [0x26354f, 'beams'], 9.7, 3, { big: true }],
   ['semi_red', 'semi', [0x861f1b, 0xc6c8c6, 'trailer'], 14.95, 4, { big: true, phone: true }], ['semi_blue', 'semi', [0x20406c, 0xc6c8c6, 'trailerblue'], 14.95, 3, { big: true }], ['tanker', 'tanker', [0x2b2e33], 13.6, 3, { big: true }],
   ['yellow_cab', 'cab', [], 4.86, 0, { own: 'nyc', phone: true }], ['white_garbage_truck', 'garbage', [0xd4d6d2, 0xc4c7c3, 'dsny'], 9.3, 0, { big: true, own: 'nyc' }], ['courier', 'ebike', [0x23272b, 0xd8601a], 1.9, 0, { own: 'nyc' }], ['courier_green', 'ebike', [0x9a1f1c, 0x2a8a5a], 1.9, 0, { own: 'nyc' }],
+  ['metrobus', 'metrobus', [], 12.2, 0, { big: true, own: 'dc', phone: true }], ['coach_white', 'coach', [0xd8d9d6, 0x8c2430], 13.7, 0, { big: true, own: 'dc' }], ['coach_blue', 'coach', [0x1c2c4a, 0xb8bcc0], 13.7, 0, { big: true, own: 'dc' }], ['coach_silver', 'coach', [0xaeb3b6, 0x1f5a52], 13.7, 0, { big: true, own: 'dc' }],
+  ['dc_cab', 'dccab', [], 4.84, 0, { own: 'dc', phone: true }], ['patrol_mpd', 'patrol', ['mpd'], 5.6, 0, { own: 'dc', phone: true }], ['patrol_park', 'patrol', ['park'], 5.6, 0, { own: 'dc' }], ['patrol_uscp', 'patrol', ['uscp'], 5.6, 0, { own: 'dc' }], ['patrol_usss', 'patrol', ['usss'], 5.6, 0, { own: 'dc' }],
+  ['black_suv', 'blacksuv', [], 5.5, 0, { own: 'dc' }], ['police_bike', 'copbike', [], 2.3, 0, { own: 'dc' }], ['pedicab', 'pedicab', [0x9e2a22], 2.7, 0, { own: 'dc' }], ['mail_truck', 'mailvan', [], 6.75, 0, { own: 'dc' }],
+  ['food_halal', 'foodtruck', [0x1f6b46, 'halal', 0x1f6b46], 6.75, 0, { own: 'dc' }], ['food_empanada', 'foodtruck', [0xd9a51f, 'arepa', 0x7a1c18], 6.75, 0, { own: 'dc' }], ['food_tea', 'foodtruck', [0x6f2150, 'noodle', 0x6f2150], 6.75, 0, { own: 'dc' }],
   ['sightseeing_bus', 'sightseer', [], 9.8, 3, { big: true }], ['taco_truck', 'foodtruck', [0xc7852a], 6.75, 3], ['ice_cream_van', 'icecream', [], 5.96, 3],
 ];
 
 // A city's own traffic, where it is not the common one: each name its weight there (what is not named has a fifth of its usual one).
 // New York: a cab for every third car, black cars for hire, vans and lorries bringing things, couriers; hardly anything that is only for show.
-const MIX = { nyc: { yellow_cab: 26, sedan_black: 7, sedan_silver: 4, sedan_white: 4, suv_grey: 5, suv_white: 4, van_white: 4, parcel_van: 5, bread_van: 3, white_garbage_truck: 2.5, garbage_truck: 0, ambulance: 2, courier: 4, courier_green: 3, sightseeing_bus: 2, tanker: 0, school_bus: 0.6, limo: 1 } };
+const MIX = { nyc: { yellow_cab: 26, sedan_black: 7, sedan_silver: 4, sedan_white: 4, suv_grey: 5, suv_white: 4, van_white: 4, parcel_van: 5, bread_van: 3, white_garbage_truck: 2.5, garbage_truck: 0, ambulance: 2, courier: 4, courier_green: 3, sightseeing_bus: 2, tanker: 0, school_bus: 0.6, limo: 1 },
+  // Washington: red cabs and red buses, the visitors' coaches, black wagons of the government, the police of four authorities, pedicabs by the Mall
+  dc: { dc_cab: 12, metrobus: 9, coach_white: 3, coach_blue: 2, coach_silver: 1.5, sightseeing_bus: 3, black_suv: 8, patrol_mpd: 3, patrol_park: 1.5, patrol_uscp: 1.5, patrol_usss: 1.5, police_bike: 2, pedicab: 2, mail_truck: 3, food_halal: 0.7, food_empanada: 0.7, food_tea: 0.7, taco_truck: 0.7,
+    sedan_silver: 8, sedan_black: 9, sedan_white: 8, sedan_blue: 5, suv_grey: 8, suv_white: 8, van_white: 5, parcel_van: 4, ambulance: 2, fire_engine: 1, school_bus: 2, semi_red: 0.2, semi_blue: 0.2, tanker: 0, flatbed_steel: 0.4, cement_mixer: 0.5 } };
 
 /** Somebody on a bicycle, for whoever moves them (levels/nycRiders.js): one mesh in metres, its nose to +z. Null until the people are here. */
 export function cyclist() { if (!_people?.rider) return null; const k = new Kit(false); BUILD.ebike(k, 0x2456a0, 0); return k.scene().children[0]; }
@@ -471,8 +556,8 @@ export function cyclist() { if (!_people?.rider) return null; const k = new Kit(
 export const peopleMaterial = () => (_people ? atlas() : null);
 
 /** The fleet as vehicle defs (city.js _levelCars): url is only a name, build(low) the model or its light one once ready; load fetches a GLB. */
-export function fleetVehicles(levels, phone, load) {
-  _half = phone ? 0.5 : 1;
+export function fleetVehicles(levels, phone, load, city = '') {
+  _half = phone ? 0.5 : 1; if (city !== _city) { _city = city; if (_mat) { _letter(); for (const t of _tex) t.needsUpdate = true; } }
   const ready = _ready = load('./assets/vehicles/people.glb').then(({ scene }) => { const o = {}; scene.traverse((m) => { if (m.isMesh) { o[m.name] = m.geometry; o.picture = m.material.map?.image; } }); if (o.picture) _people = o; }).catch((e) => console.warn('fleet: no people', e));
   return KINDS.filter((v) => !phone || v[5]?.phone).map(([name, make, args, len, weight, o = {}]) => ({
     url: 'fleet:' + name, len, weight, levels: o.own ? [o.own] : levels, mix: Object.fromEntries(Object.entries(MIX).map(([k, m]) => [k, m[name] ?? weight * 0.2])), parked: false, minRoadW: o.big ? 6.5 : 0,

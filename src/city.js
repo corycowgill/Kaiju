@@ -1452,8 +1452,9 @@ export class Building {
     // as one sinking mass), and only then leaves the scene (_startFall / _updateFalls).
     // null: it goes at once, as every building used to.
     // (with a structure: what is left of it gives up, _stCollapse, and comes down as its pieces)
-    const st = world ? _structFor(world, this) : null;   // (a low one only if a blow has given it one: see damage)
-    const fall = world ? (st ? _stCollapse(world, this, st) : _startFall(world, this)) : null;
+    // (a boat, or a float: no pieces and no rubble, it goes under whole: levels/dcWaterfront.js)
+    const st = world && !this.sinks ? _structFor(world, this) : null;   // (a low one only if a blow has given it one: see damage)
+    const fall = world && !this.sinks ? (st ? _stCollapse(world, this, st) : _startFall(world, this)) : null;
     if (_chunkWorld && !st) _chunkWorld.removeStatic(this);
     if (this._dmg) _dropDamage(this, false);   // (its bands and blocks have its holes now)
     if (this._stPlan) _stPlanDrop(this);       // (it came down without a structure: there was no room for one)
@@ -1497,8 +1498,8 @@ export class Building {
     const useGLBDebris = !festival && _debrisTemplates.length > 0;
     // (the pile is as big as the lot: a pair of pieces for a kiosk, nine across a city block)
     // A low building lies crushed on its own lot (_startFall squash): a few smaller pieces at its feet
-    const ruin = !!(fall && fall.ruin), big = Math.max(this.w, this.d);
-    const rubbleCount = festival ? 2 : ruin ? THREE.MathUtils.clamp(2 + Math.round(this.w * this.d / 40), 3, 6)
+    const ruin = !!(fall && fall.ruin) || !!this.sinks, big = Math.max(this.w, this.d);
+    const rubbleCount = this.sinks ? 0 : festival ? 2 : ruin ? THREE.MathUtils.clamp(2 + Math.round(this.w * this.d / 40), 3, 6)
       : THREE.MathUtils.clamp(4 + Math.round(this.w * this.d / 42) + Math.floor(_rnd() * 2), 5, 16);
     // (no piece bigger than the building it came from: a 2 u shop used to leave 2.5 u slabs)
     const rubMin = Math.min(1.1, Math.max(0.4, big * 0.18));
@@ -7461,7 +7462,7 @@ function _buildGLBBuildingInstances(scene) {
       if (b.cast && !Array.isArray(b.material) && b.material.side === THREE.FrontSide && tris(geoms[1]) * 2 <= tris(geoms[0])) shadowTwins.push({ near: ims[0], far: ims[1], on: false });
     }
     const one = b.items.length === 1 && ims.length === 1 ? b.items[0] : null;
-    if (one && !one.building.destroyed && (one.building.farLean || (one.building.farSlot && _farAtlasURL))) farHeroes.push({ im: ims[0], geometry: b.geometry, matrix: one.matrix, building: one.building, material: b.material });
+    if (one && !one.building.destroyed && (one.building.farModel || one.building.farLean || (one.building.farSlot && _farAtlasURL))) farHeroes.push({ im: ims[0], geometry: b.geometry, matrix: one.matrix, building: one.building, material: b.material, own: one.building.farModel || (one.building.farLean ? () => one.building.farLean : null) });
   }
   if (lodPairs.length) _makeLodController(scene, lodPairs);
   if (farHeroes.length) _buildFarHeroProxies(scene, farHeroes);
@@ -7473,30 +7474,32 @@ function _buildGLBBuildingInstances(scene) {
 // a FAR_HERO_TILE tile of them is drawn as one merged mesh instead, textured from the atlas
 // column (the building's colours up its height, averaged across the facade): at that range a
 // tower is a few dozen pixels tall. A destroyed building's triangles are cut from the mesh
-// (Building.destroy -> _farProxy). building.farLean instead of a farSlot: a light geometry of its own that wears the model's
-// own material (Seattle's houses: seattleHouses.js).
-const FAR_HERO_TILE = 120, FAR_HERO_DIST = 240, FAR_HERO_MIN = 2;
+// (Building.destroy -> _farProxy). A building may bring a plainer model of itself instead of a slot, in the material it has
+// near by, merged the same way: farModel (() => geometry; one made in code, swapped nearer, at FAR_OWN_DIST) or farLean (a
+// geometry: Seattle's houses, seattleHouses.js).
+const FAR_HERO_TILE = 120, FAR_HERO_DIST = 240, FAR_HERO_MIN = 2, FAR_OWN_DIST = 130;
 let _farAtlasURL = null, _farAtlasTex = null;
 function _buildFarHeroProxies(scene, heroes) {
   const groups = new Map();
   for (const h of heroes) {
-    const e = h.matrix.elements, k = `${Math.floor(e[12] / FAR_HERO_TILE)},${Math.floor(e[14] / FAR_HERO_TILE)}${h.building.farLean ? ',' + h.material.uuid : ''}`;
+    const e = h.matrix.elements, k = `${h.own ? h.material.uuid : ''}${Math.floor(e[12] / FAR_HERO_TILE)},${Math.floor(e[14] / FAR_HERO_TILE)}`;
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k).push(h);
   }
-  const inked = heroes.find((h) => !h.building.farLean);
-  if (inked && (!_farAtlasTex || _farAtlasTex.userData.url !== _farAtlasURL)) {
+  const slots = heroes.some((h) => !h.own);
+  if (slots && (!_farAtlasTex || _farAtlasTex.userData.url !== _farAtlasURL)) {
     _farAtlasTex = _texLoader.load(assetURL(_farAtlasURL));
     _farAtlasTex.userData.url = _farAtlasURL;
     _farAtlasTex.flipY = false; // rows as in the heroes' own (glTF) maps
     _farAtlasTex.colorSpace = THREE.SRGBColorSpace;
   }
-  const src = inked?.material, mat = src && new THREE.MeshStandardMaterial({ map: _farAtlasTex, roughness: src.roughness, metalness: src.metalness, side: src.side });
+  const src = (heroes.find((h) => !h.own) || heroes[0]).material;
+  const mat = slots && new THREE.MeshStandardMaterial({ map: _farAtlasTex, roughness: src.roughness, metalness: src.metalness, side: src.side });
   const sets = [];
   for (const g of groups.values()) {
-    if (g.length < FAR_HERO_MIN) continue;
+    if (g.length < FAR_HERO_MIN && !g[0].own) continue;
     const parts = g.map((h) => {
-      if (h.building.farLean) return h.building.farLean.clone().applyMatrix4(h.matrix);
+      if (h.own) return h.own().clone().applyMatrix4(h.matrix);
       const f = _floatGeom(h.geometry), slot = h.building.farSlot;
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', f.attributes.position);
@@ -7514,22 +7517,22 @@ function _buildFarHeroProxies(scene, heroes) {
     const merged = mergeGeometries(parts, false);
     let at = 0;
     g.forEach((h, i) => { const n = parts[i].index.count; h.building._farProxy = { index: merged.index, start: at, count: n }; at += n; });
-    const mesh = new THREE.Mesh(merged, g[0].building.farLean ? g[0].material : mat);
+    const mesh = new THREE.Mesh(merged, g[0].own ? g[0].material : mat);
     mesh.matrixAutoUpdate = false;
     mesh.castShadow = false; mesh.receiveShadow = false; // (far past the shadow frustum)
     mesh.visible = false;
     mesh.userData.lodFar = true;
     merged.computeBoundingSphere();
     scene.add(mesh);
-    sets.push({ mesh, nears: g.map((h) => h.im), center: merged.boundingSphere.center, r: merged.boundingSphere.radius });
+    sets.push({ mesh, nears: g.map((h) => h.im), center: merged.boundingSphere.center, r: merged.boundingSphere.radius, dist: g[0].building.farModel ? FAR_OWN_DIST : FAR_HERO_DIST });
   }
   if (!sets.length) return;
   const camPos = new THREE.Vector3(), rest = scene.rest; let first = true;
   _onCamera(scene, (camera) => {
     camera.getWorldPosition(camPos);
     for (const s of sets) {
-      // (by the tile's nearest edge, so a building never swaps closer than FAR_HERO_DIST)
-      const far = s.center.distanceTo(camPos) - s.r > FAR_HERO_DIST;
+      // (by the tile's nearest edge, so a building never swaps closer than that)
+      const far = s.center.distanceTo(camPos) - s.r > s.dist;
       if (s.mesh.visible === far && !first) continue;
       s.mesh.visible = far; if (rest) if (far) rest.show(s.mesh); else rest.hide(s.mesh);
       for (const im of s.nears) { im.visible = !far; if (rest) if (far) rest.hide(im); else rest.show(im); }
@@ -7760,7 +7763,7 @@ function laneOffset(e, lane) {
 const _lanes = (e) => (e.keep !== undefined ? 1 : e.rule ? e.rule.n : e.way && !e.median ? Math.min(4, Math.max(1, Math.round((e.laneOff * 4 - 1.5) / 1.45))) : e.laneOff < 1 ? 1 : Math.min(e.most || 4, Math.max(1, Math.floor((e.laneOff * 2 - 0.75 - (e.median || 0)) / 0.78))));
 const _laneNo = (e, lane) => { const n = _lanes(e); return Math.min(n - 1, Math.floor(lane * n)); };
 /** May this vehicle go down that street? (Long ones keep to wide streets, lorries off Lake Shore Drive: levels mark it noTrucks; a street for buses alone: busOnly, and the net too.) */
-const _LORRY = /^fleet:(garbage|cement|dump|tow|flatbed|semi|tanker|taco|parcel|bread)/;
+const _LORRY = /^fleet:(garbage|cement|dump|tow|flatbed|semi|tanker|taco|parcel|bread|mail|food)/;
 const _mayUse = (c, e) => !(c.minRoadW && (e.rule ? !e.rule.big : e.laneOff * 4 < c.minRoadW)) && !(e.noTrucks && c.lorry) && !(e.busOnly && !c.bus);
 /** Down a one-way street only its own way (e.way: 1 from a to b, -1 from b to a): the node one enters it by, or either. */
 const _enter = (e) => (e.way ? (e.way > 0 ? e.a : e.b) : Math.random() < 0.5 ? e.a : e.b);
@@ -7849,9 +7852,9 @@ function _levelCars(level) {
   // (its three scanned saloons are out: what a private car looks like is San Francisco's three clean models in the paints
   // below, in every American city. A quarter of the triangles, and a street of cars is not three cars over and over)
   const american = ['chicago', ...Object.keys(MAP_LEVELS).filter((k) => k !== 'tokyo')];
-  const us = chicagoVehicleGLBs().filter((v) => !/sedan_(red|blue|silver)/.test(v.url)).map((v) => ({ ...v, levels: /cta_bus/.test(v.url) ? ['chicago'] : /chicago_taxi/.test(v.url) ? american.filter((k) => k !== 'nyc') : american }));
+  const us = chicagoVehicleGLBs().filter((v) => !/sedan_(red|blue|silver)/.test(v.url)).map((v) => ({ ...v, levels: /cta_bus/.test(v.url) ? ['chicago'] : /chicago_taxi/.test(v.url) ? american.filter((k) => k !== 'nyc' && k !== 'dc') : /police_suv/.test(v.url) ? american.filter((k) => k !== 'dc') : american })); // (Washington's cabs and police are its own: fleet.js)
   const private_ = sfVehicleGLBs().filter((v) => /sf_(hatch_ev|sedan|suv)\./.test(v.url)).map((v) => ({ ...v, levels: american }));
-  const fleet = level === 'tokyo' ? [] : fleetVehicles(american, isMobile, _cachedGLB);
+  const fleet = level === 'tokyo' ? [] : fleetVehicles(american, isMobile, _cachedGLB, level);
   const own = level === 'chicago' ? [...us, ...private_, ...fleet] : MAP_LEVELS[level] ? [...us.filter((v) => v.levels.includes(level)), ...(level === 'tokyo' ? [] : [...private_, ...fleet]), ...MAP_LEVELS[level].vehicles()] : [];
   const all = new Map();
   for (const d of [...CAR_GLBS.filter((d) => !d.levels || d.levels.includes(level)), ...own]) {
@@ -7897,7 +7900,7 @@ const markSharedGeom = (g) => { g.userData.shared = true; return g; };
 /** What the GRAB prompt calls a vehicle. */
 function _vehicleLabel(tpl) {
   const u = tpl.url || '', m = /^fleet:(.*)$/.exec(u);
-  if (m) return [[/sedan/, 'CAR'], [/suv/, 'SUV'], [/pickup/, 'PICKUP'], [/sports|convertible/, 'SPORTS CAR'], [/jeep/, 'JEEP'], [/limo/, 'LIMO'], [/motorcycle/, 'MOTORCYCLE'], [/ambulance/, 'AMBULANCE'], [/fire|ladder/, 'FIRE TRUCK'], [/garbage/, 'GARBAGE TRUCK'], [/school/, 'SCHOOL BUS'], [/mixer/, 'CEMENT MIXER'], [/tanker/, 'TANKER'],
+  if (m) return [[/patrol/, 'POLICE CAR'], [/police_bike/, 'MOTORCYCLE'], [/pedicab/, 'PEDICAB'], [/metrobus|coach/, 'BUS'], [/^food/, 'FOOD TRUCK'], [/mail/, 'MAIL TRUCK'], [/sedan/, 'CAR'], [/suv/, 'SUV'], [/pickup/, 'PICKUP'], [/sports|convertible/, 'SPORTS CAR'], [/jeep/, 'JEEP'], [/limo/, 'LIMO'], [/motorcycle/, 'MOTORCYCLE'], [/ambulance/, 'AMBULANCE'], [/fire|ladder/, 'FIRE TRUCK'], [/garbage/, 'GARBAGE TRUCK'], [/school/, 'SCHOOL BUS'], [/mixer/, 'CEMENT MIXER'], [/tanker/, 'TANKER'],
     [/sightseeing|coach/, 'BUS'], [/cab$/, 'TAXI'], [/courier/, 'BICYCLE'], [/cable/, 'CABLE CAR'], [/pcc|tram|light_rail/, 'STREETCAR'], [/train/, 'TRAIN'], [/bicycle/, 'BICYCLE'], [/moped/, 'SCOOTER'], [/robot/, 'CAR'], [/taco/, 'FOOD TRUCK'], [/ice_cream/, 'ICE CREAM VAN'], [/van/, 'VAN'], [/./, 'TRUCK']].find(([re]) => re.test(m[1]))[1];
   return /bus/.test(u) ? 'BUS' : /taxi/.test(u) ? 'TAXI' : /police/.test(u) ? 'POLICE CAR' : /truck/.test(u) ? 'TRUCK' : /van/.test(u) ? 'VAN' : 'CAR';
 }
@@ -8783,10 +8786,11 @@ const CITY_KIT = {
   },
   buildRoadNet,
   /** A parked car (random level-appropriate template) at x, z facing yaw, tagged for instancing; null if none loaded. */
-  makeParkedCar: (x, z, yaw, only = null) => { // (only: of this url, food trucks say)
-    const all = _carTemplates.filter((t) => (only ? only.test(t.url) : t.parked) && _carFor(t)), kerb = all.filter((t) => t.kerb), parkable = kerb.length ? kerb : all;
+  /** A car standing there (url: this model of them, or a RegExp of several, not one of the kerb's own by weight; null where it is not loaded). */
+  makeParkedCar: (x, z, yaw, url = null) => {
+    const all = _carTemplates.filter((t) => (url ? (url.test ? url.test(t.url) : t.url === url) : t.parked) && _carFor(t)), kerb = all.filter((t) => t.kerb), parkable = kerb.length ? kerb : all;
     if (!parkable.length) return null;
-    let pick = Math.random() * parkable.reduce((s, t) => s + t.weight, 0), tpl = parkable[0];
+    let pick = Math.random() * parkable.reduce((s, t) => s + t.weight, 0), tpl = parkable[0]; if (url) pick = -1;
     for (const t of parkable) { pick -= t.weight; if (pick < 0) { tpl = t; break; } }
     const clone = _cloneCarScene(tpl);
     if (tpl.paints) _paintCar(clone, tpl.paints);
