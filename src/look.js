@@ -345,7 +345,11 @@ const ALBEDO = `
             #else
               vec3 av = diffuse;
             #endif
-            bool brick = av.r > av.b * 1.35 + 0.01;
+            #ifdef LOOK_BRICK
+              bool brick = vMapUv.y > LOOK_BRICK.x && vMapUv.y < LOOK_BRICK.y; // (a sheet of many stones: its bricks lie from here to here. By colour, tan concrete and cream marble were laid in bricks)
+            #else
+              bool brick = av.r > av.b * 1.35 + 0.01;
+            #endif
             vec2 cs = brick ? vec2( 0.15, 0.05 ) : vec2( 0.62, 0.33 );
             // (not over the windows painted on it: they are not the wall's colour)
             float on = brick ? smoothstep( 1.12, 1.4, ( diffuseColor.r + 0.004 ) / ( diffuseColor.b + 0.004 ) ) : 1.0;

@@ -222,7 +222,7 @@ export function material() {
   _tex = new THREE.CanvasTexture(cv); _tex.flipY = false; _tex.colorSpace = THREE.SRGBColorSpace; _tex.wrapS = THREE.RepeatWrapping; _tex.anisotropy = isMobile ? 2 : 8; _tex.userData.shared = true;
   _mat = new THREE.MeshStandardMaterial({ name: 'dc masonry', map: _tex, roughness: 0.8, metalness: 0 }); _mat.color.setRGB(GAIN, GAIN, GAIN);
   _mat.userData.shared = true; _mat.userData.dcFacade = true;
-  const v = (y) => (y / PH).toFixed(5); _mat.defines.LOOK_PICS = `vec3( ${v(BAND.pics[0])}, ${v(BAND.fluteM[0])}, ${v(BAND.text[0])} )`; // (look.js: no joints over these)
+  const v = (y) => (y / PH).toFixed(5); _mat.defines.LOOK_PICS = `vec3( ${v(BAND.pics[0])}, ${v(BAND.fluteM[0])}, ${v(BAND.text[0])} )`; _mat.defines.LOOK_BRICK = `vec2( ${v(BAND.brick[0])}, ${v(BAND.blue[0])} )`; // (look.js: no joints over those, courses of brick on these)
   return _mat;
 }
 /** The same, for what is not laid in courses: the look layer draws joints of masonry over the walls of the great buildings' material (look.js). */
@@ -427,6 +427,15 @@ export class Mason {
       const i0 = PICS.indexOf(pic), X = (i0 % 32) * 64 + 1, Y = picY(i0) + 1;
       for (let i = 0; i < n; i++) { const a = [w * i / n, wave(i)], b = [w * (i + 1) / n, wave(i + 1)], u0 = X + 62 * i / n, u1 = X + 62 * (i + 1) / n, d = 0.03 * w * i, e = 0.03 * w * (i + 1); const A = [a[0], y1 - t - d, a[1]], B = [b[0], y1 - t - e, b[1]], C = [b[0], y1 - e, b[1]], D = [a[0], y1 - d, a[1]]; this.q(A, B, C, D, [[u0, Y + 126], [u1, Y + 126], [u1, Y], [u0, Y]]); this.q(B, A, D, C, [[u1, Y + 126], [u0, Y + 126], [u0, Y], [u1, Y]]); }
     }, y); return this;
+  }
+  /** The dimness under a porch: what stands between x0 and x1, y0 and y1, z0 and z1 already turns its light away toward the ground, the more the further back (z0). */
+  dusk(x0, x1, y0, y1, z0, z1, k) {
+    const { P, N, c, s, tx, ty, tz } = this;
+    for (let i = 0; i < P.length; i += 3) {
+      const X = P[i] - tx, Z = P[i + 2] - tz, x = c * X - s * Z, y = P[i + 1] - ty, z = s * X + c * Z; if (x < x0 || x > x1 || y < y0 || y > y1 || z < z0 || z > z1) continue;
+      const q = k * (1 - 0.7 * Math.max(0, z) / z1), a = N[i] * (1 - q), b = N[i + 1] * (1 - q) - q, d = N[i + 2] * (1 - q), l = Math.hypot(a, b, d) || 1; N[i] = a / l; N[i + 1] = b / l; N[i + 2] = d / l;
+    }
+    return this;
   }
   /** Lettering on a wall facing +z, h high, its middle at x (as wide as it comes, w at most). */
   text(name, h, x, y, z, w = 99) { material(); const r = _text.get(name); if (!r) return this; const W0 = Math.min(w, h * r[2] / r[3]); return this.pic(name, [x - W0 / 2, z], [x + W0 / 2, z], y, y + h); }

@@ -7,9 +7,10 @@ import { grow, rect, tidy, turn, area } from './dcMason.js';
 export function portico(m, o) {
   const st = o.m || 'marble', { w, d, n, h, r } = o, y = o.y || 0, ent = o.ent ?? h * 0.22, ord = o.order || 'corinthian', zc = d - r * 1.35, xc = w / 2 - r * 1.35, gap = 2 * xc / Math.max(1, n - 1);
   if (y > 0.01) m.box(st, w, y, d, 0, 0, d / 2, 'n');
-  m.row(st, [-xc, zc], [xc, zc], n, y, h, r, ord);
   if (o.rows > 1) for (let k = 1; k < o.rows; k++) m.row(st, [-xc + (o.thin ? gap : 0), zc - gap * k], [xc - (o.thin ? gap : 0), zc - gap * k], n - (o.thin ? 2 : 0), y, h, r, ord);
   const side = o.side ?? Math.max(0, Math.round(zc / gap - 0.6) - 0); if (!(o.rows > 1 && !o.thin)) for (let k = 1; k <= side; k++) for (const s of [-1, 1]) if (zc - gap * k > r * 0.7) m.column(st, s * xc, y, zc - gap * k, h, r, ord);
+  m.dusk(-w / 2 - 0.05, w / 2 + 0.05, y - 0.02, y + h + 0.02, -0.4, zc - r, 0.8); // (without this white columns are lost on a white wall)
+  m.row(st, [-xc, zc], [xc, zc], n, y, h, r, ord);
   const e = r * 1.35 - r * 0.95, Y = y + h, B = -(o.back || 0), ring = [[-w / 2 + e, B], [-w / 2 + e, d - e], [w / 2 - e, d - e], [w / 2 - e, B]];
   m.entablature(st, [ring], Y, ent, ent * 0.42); m.cap(st, [ring], Y + 0.002, true);
   if (o.ped) m.pediment(st, w - 2 * e, o.ped, d - e - B, 0, Y + ent, d - e, o.roof || st, o.field || st); else m.cap(o.top || st, [grow(ring, ent * 0.4)], Y + ent);
