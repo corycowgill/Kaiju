@@ -49,6 +49,8 @@ import { WATERFRONT } from './sfWaterfront.js';
 import { DOWNTOWN } from './sfDowntown.js';
 import { CIVIC } from './sfCivic.js';
 import { PIER39 } from './sfShore.js';
+import { TownPeople, loadTownPeople, wallsOf } from './townPeople.js';
+import { peopleTown } from './sfPeople.js';
 import { loadParks, clearForParks, buildSfParks } from './sfParks.js';
 import { SOUTH_PARK } from './sfGardens.js';
 import { sfTown } from './sfFronts.js';
@@ -204,7 +206,7 @@ export async function loadSfLayout() {
     const sg = await fetch(SIGNALS_URL, { cache: 'no-cache' });
     if (sg.ok) _layout.signals = (await sg.json()).signals;
   } catch (e) { /* no traffic lights */ }
-  _layout.survey = await loadParks(PARKS_URL);
+  [_layout.survey] = await Promise.all([loadParks(PARKS_URL), loadTownPeople()]);
   if (_layout.survey) clearForParks(_layout, _layout.survey);
   return _layout;
 }
@@ -1917,6 +1919,14 @@ export function buildSf(scene, world, opts, K) {
   instance();
   K.mergeStaticMeshes(scene);
   if (!lite) { let eye = null; K.onCamera(scene, (q) => { eye = q.position; }); stats.life = sfLife({ scene, world, animators, lite, camera: () => eye, steam: stats.quarters?.vents || [], gate: LMS.some((lm) => lm.id === 'golden_gate_bridge') ? { x: -340, z0: -395, z1: -850 } : null }); }
+
+  // The people of the squares and pavements (sfPeople.js, townPeople.js)
+  if (glb && L.survey && L.town) {
+    const people = new TownPeople({ world, lite, walls: null }), houses = wallsOf(buildings), pier = (x, z) => piers?.on(x, z); people.walls = (x, z) => houses(x, z) || (isWater(x, z) && !pier(x, z)); people.ground = (x, z) => 0.045 + (pier(x, z) ? PIER_Y : 0);
+    const free = (x, z) => x > B.minX + 1 && x < B.maxX - 1 && z < B.maxZ - 1 && !onRing(x, z) && !inRingBox(x, z, 1, 1) && !people.walls(x, z) && (!streets.on(x, z, 0.1) || !!L.town.onKerb?.(x, z)) && !(transit?.near?.(x, z, 0.5));
+    stats.people = peopleTown({ people, J: L.survey, roads: L.roads, parks: L.parks, lite, lean: !Q_HIGH, free, deck: (x, z) => (pier(x, z) ? PIER_Y : 0), buildings, inside: pointInPoly }); people.build(scene);
+    animators.push(people); if (world) { world.people = people; const prev = world.crowdHit; world.crowdHit = (x, z, r2) => people.hit(x, z, r2) + (prev ? prev(x, z, r2) : 0); }
+  }
 
   // Pedestrians: on land inside the bounds, spawned on sidewalks
   const sidewalkPoint = () => {

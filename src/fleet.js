@@ -448,6 +448,9 @@ const KINDS = [
   ['sightseeing_bus', 'sightseer', [], 9.8, 3, { big: true }], ['taco_truck', 'foodtruck', [0xc7852a], 6.75, 3], ['ice_cream_van', 'icecream', [], 5.96, 3],
 ];
 
+/** The sheet with the people's picture on it, once that is there (townPeople.js), else null. */
+export const peopleMaterial = () => (_people ? atlas() : null);
+
 /** The fleet as vehicle defs (city.js _levelCars): url is only a name, build(low) the model or its light one once ready; load fetches a GLB. */
 export function fleetVehicles(levels, phone, load) {
   _half = phone ? 0.5 : 1;
