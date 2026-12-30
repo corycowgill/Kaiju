@@ -15,7 +15,7 @@ import { LEVEL_KIT as LK } from './chicago.js';
 import { sfGround, sfFacade, tickSfMaterials, createSfTrees, sfWater } from './sfMaterials.js';
 import { createSfHills, sfHillHeight } from './sfLandscape.js';
 import { configureChicagoWear } from './chicagoMaterials.js';
-import { isMobile, Q_HIGH } from '../quality.js';
+import { isMobile, Q_HIGH, GLB_CONTENT } from '../quality.js';
 import { furnitureUPM, CAR_UPM } from '../scale.js';
 import { parkCars } from './parkedCars.js';
 import { cityLights } from './signals.js';
@@ -208,7 +208,7 @@ export async function loadSfLayout() {
     const sg = await fetch(SIGNALS_URL, { cache: 'no-cache' });
     if (sg.ok) _layout.signals = (await sg.json()).signals;
   } catch (e) { /* no traffic lights */ }
-  [_layout.survey] = await Promise.all([loadParks(PARKS_URL), loadTownPeople()]);
+  [_layout.survey] = await Promise.all([loadParks(PARKS_URL), GLB_CONTENT ? loadTownPeople() : null]); // (a phone on LOW draws none of them: not fetched there)
   if (_layout.survey) clearForParks(_layout, _layout.survey);
   return _layout;
 }
