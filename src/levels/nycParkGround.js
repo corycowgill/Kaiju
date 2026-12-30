@@ -223,7 +223,8 @@ function cart(S, a, b) {
 }
 const _kinds = new Map();
 /** Things of the parks that there are many of: each kind one instanced draw, each tips over by itself. prop(kind, x, z, turn, y). */
-export function props({ scene }) {
+export function props({ scene, lite }) {
+  const LITE = { chair: 0, table: 'umbrella', urn: 0, planter: 0, bin: 0, modelboat: 0, cart2: 'cart', carriage2: 'carriage', pierlamp: 'lamp' }; // (a phone draws fewer kinds)
   const DRAW = {
     bench(S) { for (const e of [-1, 1]) S.add(0x2b2f2c, new THREE.BoxGeometry(0.035, 0.3, 0.16), e * 0.24, 0.13, -0.01, 0, -0.18); S.box(0x4d5a3d, 0.62, 0.02, 0.15, 0, 0.14, 0.01); for (const y of [0.2, 0.265]) S.box(0x4d5a3d, 0.62, 0.045, 0.016, 0, y, -0.085); },
     lamp(S) { S.cyl('iron', 0.028, 0.055, 0.16, 6, 0, 0, 0, true).cyl('iron', 0.016, 0.026, 0.86, 6, 0, 0.16, 0, true).cyl('iron', 0.05, 0.03, 0.05, 6, 0, 1.02, 0, true).cyl('cream', 0.075, 0.045, 0.17, 6, 0, 1.07, 0, true).cyl('iron', 0.012, 0.08, 0.07, 6, 0, 1.24, 0, true); },
@@ -247,6 +248,7 @@ export function props({ scene }) {
     bin(S) { S.cyl(0x2c3a30, 0.075, 0.065, 0.22, 8, 0, 0, 0, true); S.cyl(0x1c2420, 0.075, 0.075, 0.01, 8, 0, 0.2, 0); },
   };
   return (kind, x, z, ry = 0, y = 0) => {
+    if (lite && kind in LITE) { kind = LITE[kind]; if (!kind) return null; }
     let g = _kinds.get(kind); if (!g) { const S = new Skin(); DRAW[kind](S); g = S.geometry(); g.userData.noTwin = true; g.userData.shared = true; _kinds.set(kind, g); }
     const q = new THREE.Group(), m = new THREE.Mesh(g, skin()); m.receiveShadow = true; q.add(m); q.position.set(x, y, z); q.rotation.y = ry; q.userData.instance = true; q.userData.instanceTile = Infinity; scene.add(q); return q;
   };

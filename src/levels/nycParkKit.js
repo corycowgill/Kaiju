@@ -140,9 +140,15 @@ export class Jets {
     return mesh;
   }
 }
+/** On a phone all the fountains' water is one draw (finish: once the last is built). */
+export function parkJets(c) {
+  if (!c.lite) return new Jets(); if (c.parkJ) return c.parkJ;
+  const j = c.parkJ = new Jets(), build = j.build.bind(j); j.finish = () => build(c.scene, c.animators); j.build = () => null; return j;
+}
 /** Something that turns on its own axis (a carousel, the beasts of a clock) as long as its house stands. */
 export function turning(c, b, paint, x, z, r, speed) {
   if (!b) { for (const g of paint.list) g.dispose(); return null; }
+  if (c.parkQ) { c.parkQ.one.add(b, paint.geometry(), x, z, r); return null; } // (a phone: it stands still, in the one draw)
   const m = new THREE.Mesh(paint.geometry(), skin()); m.position.set(x, 0, z); m.rotation.y = r; m.receiveShadow = true; m.name = 'turning'; m.userData.procedural = true; c.scene.add(m);
   c.animators.push({ update(dt) { if (b.destroyed) { m.visible = false; return; } m.rotation.y += dt * speed; } });
   return m;

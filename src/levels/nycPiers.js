@@ -3,10 +3,10 @@
 // boats at Piers 81 and 83, the propeller of the SS United States at Pier 76, the great bottle in Clinton Cove; north of the city's
 // edge the transfer bridge of 69th Street and Pier I. Places: OpenStreetMap contributors, ODbL 1.0. Units: .2 u a metre.
 import * as THREE from 'three';
-import { Skin, Quarter, GRID, rnd, world } from './nycKit.js';
+import { Skin, parkQuarter, GRID, rnd, world } from './nycKit.js';
 import { quads } from './museumCampus.js';
 import { props, planting } from './nycParkGround.js';
-import { TAU, frame, ngon, Jets, turning } from './nycParkKit.js';
+import { TAU, frame, ngon, parkJets, turning } from './nycParkKit.js';
 import { roundabout } from './nycCentralPark.js';
 
 const CH = -0.138, BLUE = 0x2f5f93, STEEL = 0x8d979b, WOOD = 0x8a6d50, D = 0.8, WESTOF = GRID - Math.PI / 2, both = (l) => l.flatMap((q) => [q, [...q].reverse()]);
@@ -33,14 +33,14 @@ function bowl(S, P, h, x, z, e = 0.35) {
 const oval = (n, a, b, t = 0, w = 0) => Array.from({ length: n }, (_, i) => { const p = i / n * TAU, r = 1 + w * Math.cos(p * 2 + 0.7), u = Math.cos(p) * a * r, v = Math.sin(p) * b * r; return [u * Math.cos(t) + v * Math.sin(t), -u * Math.sin(t) + v * Math.cos(t)]; });
 
 export function buildPiers(c) {
-  const { lite, inRingBox } = c, Q = new Quarter(c), J = new Jets(), prop = props(c), WET = { onWater: true };
+  const { lite, inRingBox } = c, Q = parkQuarter(c), J = parkJets(c), prop = props(c), WET = { onWater: true };
   const put = (id, name, x, z, r, box, S, o = {}) => Q.put(id, x, z, r, box, S, { one: true, name, ...o }), small = (S, x, z, r = 0, reach = 0.4) => { if (!inRingBox(x, z, reach, reach)) Q.small(S, x, z, r, reach); };
   /** What stands on a pier's deck is drawn from y 0: lifted by that much. */
   const up = (S, y = D) => { for (const g of S.list) g.translate(0, y, 0); return S; };
 
   // ---- Chelsea Piers: Pier 61 (the ice rinks), Pier 60, Pier 59 (the golf range) ----
   Q.put('pier_61', -452.8, 307.7, CH, [20.4, 8, 4.1], shed(20.4, 8, 3), { ...WET, one: lite, land: 'chelsea_piers', name: 'Chelsea Piers', hp: 120, tint: 0xb9c8d2 }); Q.put('pier_60', -453.3, 330.6, CH, [20, 8, 4.1], shed(20, 8, 3, 'PIER 60'), { ...WET, one: lite, land: 'chelsea_piers', name: 'Chelsea Piers', hp: 120, tint: 0xb9c8d2 });
-  for (const [x, z] of [[-452.8, 307.7], [-453.3, 330.6]]) Q.ground(shed(13.4, 8, 3), ...world(x, z, CH, -17.2, 0), CH); // (they run on past the city's edge, and so does the range)
+  for (const [x, z, l] of [[-452.8, 307.7, 20.4], [-453.3, 330.6, 20]]) Q.ground(shed(13.6, 8, 3), ...world(x, z, CH, -l / 2 - 6.8, 0), CH); // (they run on past the city's edge, and so does the range)
   {
     const G = frame(-456, 353.6, CH), len = 15.6, w = 8.4, S = new Skin(); S.lid(0x4f8f4a, len + 15, w, -7.5, 0.066, 0); for (const [u, v, r] of [[-1, 1.6, 1], [-3.6, -1.8, 1.3], [-6, 1.4, 1.1], [2.6, -1.2, 0.8], [-10.5, -1, 1.5], [-14, 1.5, 1.2], [-18.5, -0.4, 1.7]]) { S.flat(0x79b866, ngon(18, r, 0, u, v), 0.08); S.cyl('white', 0.012, 0.012, 0.6, 4, u, 0.08, v, true); S.box(0xd8432f, 0.2, 0.12, 0.012, u + 0.1, 0.56, v); } Q.ground(S, G.x, G.z, CH);
     for (const s of [-1, 1]) for (const k of [-1, 1]) { const [x, z] = G(k * len / 4, s * w / 2); put('golf_net_' + s + k, 'The Golf Club at Chelsea Piers', x, z, CH, [len / 2, 0.25, 6.6], net(len / 2, 6.6, 3), { ...WET, soft: true, land: 'golf_club', hp: 14, tint: 0x4f5b62 }); }

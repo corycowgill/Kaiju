@@ -420,6 +420,11 @@ export const FLAGS = [
   [[0x1f8a4c, 0xf4f0ea, 0x1f8a4c], 1], [[0xc8202a, 0x17171a, 0x1f8a4c]], [[0xc8202a, 0x1f8a4c]], [[0xe8b830, 0x1f8a4c, 0xc8202a]], [[0x2a4a9a, 0xf4f0ea, 0x2a4a9a]], [[0xc8202a, 0xf4f0ea, 0x17171a]], [[0x1f8a4c, 0xc8202a], 1], [[0x7fc0e8, 0xf4f0ea, 0x7fc0e8]],
 ];
 
+/** The parks', squares', piers' and boats' quarter: on a phone one for them all (finish: once the last of them is built). */
+export function parkQuarter(c) {
+  if (!c.lite) return new Quarter(c); if (c.parkQ) return c.parkQ;
+  const q = c.parkQ = new Quarter(c), done = q.done.bind(q); q.finish = done; q.done = () => ({ own: 0 }); return q;
+}
 /** One neighbourhood's worth: what stands (put: each falls by itself), and what is trodden flat (trod). The low and small things of
  *  it, and on a phone all of it, are one draw. */
 export class Quarter {

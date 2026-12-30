@@ -3,10 +3,10 @@
 // Herald and Greeley Squares. Their statues of people stand on the wants list: here are the plinths. Places: OpenStreetMap
 // contributors, ODbL 1.0, and the city's own list of its monuments (NYC Open Data 6rrm-vxj9).
 import * as THREE from 'three';
-import { Skin, Quarter, GRID, rnd } from './nycKit.js';
+import { Skin, parkQuarter, GRID, rnd, world } from './nycKit.js';
 import { quads } from './museumCampus.js';
 import { props, fence, along } from './nycParkGround.js';
-import { TAU, frame, hip, cone, basin, balustrade, arcade, plinth, pergola, Jets, turning } from './nycParkKit.js';
+import { TAU, frame, hip, cone, basin, balustrade, arcade, plinth, pergola, parkJets, turning } from './nycParkKit.js';
 import { roundabout } from './nycCentralPark.js';
 
 const PALE = 0xd8d0c0, PINK = 0xb08a78, GREEN = 0x2b4438, GRANITE = 0x9a938a, WEST = GRID - Math.PI / 2;
@@ -66,7 +66,7 @@ function globe(R) {
 }
 
 export function buildSquares(c) {
-  const { L, lite, inRingBox, tree } = c, Q = new Quarter(c), prop = props(c), jets = new Jets();
+  const { L, lite, inRingBox, tree } = c, Q = parkQuarter(c), prop = props(c), jets = parkJets(c);
   const small = (S, x, z, r = 0, reach = 0.4) => { if (!inRingBox(x, z, reach, reach)) Q.small(S, x, z, r, reach); }, stand = (kind, x, z, r = 0, y = 0) => { if (!inRingBox(x, z)) prop(kind, x, z, r, y); };
   const put = (id, name, x, z, r, box, S, o = {}) => Q.put(id, x, z, r, box, S, { one: true, name, ...o }), statue = (id, name, x, z, r, w, h, col, line) => { const S = new Skin(), y = plinth(S, col, w, w, h, line, { step: 0.08 }); put(id, name, x, z, r, [w + 0.2, w + 0.2, y], S, { tint: col, soft: true, hp: 9 }); };
   const T = [], J = L.park; if (J) for (let i = 0; i < J.trees.length; i += 4) { const x = J.trees[i] / 10, z = J.trees[i + 1] / 10; if (x > -34 && x < 10 && z > 150 && z < 196) T.push([x, z]); }
@@ -119,11 +119,22 @@ export function buildSquares(c) {
 
   // ---- Herald Square and Greeley Square: trees over gravel, tables, a kiosk each ----
   for (const [T0, trees, tables, kx, kz, kr] of [
-    [frame(-82.2, 247.6, GRID), [[-83.3, 244.4], [-81.6, 246.3], [-83.8, 248.0], [-82.0, 249.6], [-83.9, 251], [-80.0, 247.9]], [-83.9, 243.6, -80.8, 252.4], -82.7, 246.1, GRID],
+    [frame(-82.2, 247.6, GRID), [[-83.3, 244.4], [-81.6, 246.3], [-83.8, 248.0], [-82.9, 249.7], [-83.9, 251.6]], [-83.9, 243.6, -80.8, 252.4], -82.7, 246.1, GRID],
     [frame(-86.6, 285, GRID), [[-85.6, 282], [-84.4, 284], [-86.9, 284.2], [-85.2, 286.4], [-87.7, 286.4], [-86, 288.8]], [-88.6, 281, -84, 289.6], -85.9, 283.9, GRID]]) {
     for (const [x, z] of trees) tree(x, z, 0.62, 'plane'); put('square_kiosk_' + Math.round(kz), 'Kiosk', kx, kz, kr, [1.4, 0.95, 1.2], kiosk(0.95, 0x24523a), { land: null, tint: GREEN, hp: 9 });
     for (let i = 0, n = 0; i < 90 && n < (lite ? 5 : 16); i++) { const x = tables[0] + rnd(i * 3.3) * (tables[2] - tables[0]), z = tables[1] + rnd(i * 6.1) * (tables[3] - tables[1]); if (c.onRoad(x, z, 0.7) || c.buildings.some((b) => Math.abs(b.x - x) < b.w / 2 + 0.4 && Math.abs(b.z - z) < b.d / 2 + 0.4) || trees.some(([a, b]) => Math.hypot(a - x, b - z) < 0.45) || Math.hypot(kx - x, kz - z) < 1.1) continue; n++; table(x, z, i + T0.x, i % 3 === 0); }
   }
+  // the James Gordon Bennett Memorial (1940): a shaft of granite twelve metres high, a niche to the square, a clock to 35th Street;
+  // the bell of the old Herald building hangs before the niche. Minerva and the two men who strike it are on the wants list.
+  { let at = null; for (let i = 0; i < 400 && !at; i++) { const a = i * 2.4, r = 0.11 * Math.sqrt(i), x = -78.6 + Math.cos(a) * r, z = 247.2 + Math.sin(a) * r; if ([[0.72, 0.55], [-0.72, 0.55], [0.72, -0.55], [-0.72, -0.55]].every(([u, v]) => { const [X, Z] = world(x, z, GRID, u, v); return !c.onRoad(X, Z, -1.15); }) && Math.hypot(x + 76.4, z - 245.2) > 1.2) at = [x, z]; }
+    const S = new Skin(), G = 0xbdb3a4, K = 0xa79d8f, w = 1.12, d = 0.8, n = 0.33, y0 = 0.98, ys = 1.92, y1 = 2.62, f = d / 2, b = f - 0.36, bar = (x0, x1, z0, z1, a, e) => S.bar('ashlar', x0, x1, z0, z1, a, e, { top: G });
+    S.box(K, 1.46, 0.07, 1.12, 0, 0.03, 0).box(G, 1.34, 0.08, 1.0, 0, 0.1, 0); bar(-w / 2 - 0.05, w / 2 + 0.05, -f - 0.04, f + 0.04, 0.18, y0 - 0.06); S.box(G, w + 0.2, 0.06, d + 0.18, 0, y0 - 0.06, 0); bar(-w / 2, w / 2, -f, b, y0, y1); for (const s of [-1, 1]) { bar(s > 0 ? n : -w / 2, s > 0 ? w / 2 : -n, b, f, y0, y1); S.box(G, 0.17, 0.09, 0.03, s * (n + 0.115), ys + 0.24, f + 0.012); }
+    const A = Array.from({ length: 13 }, (_, i) => [Math.cos(Math.PI * i / 12) * n, ys + Math.sin(Math.PI * i / 12) * n]), face = [], soffit = [], back = [[[-n, y0, b + 0.012], [n, y0, b + 0.012], [n, ys, b + 0.012], [-n, ys, b + 0.012]]]; for (let i = 0; i < 12; i++) { const p = A[i], q = A[i + 1]; face.push([[q[0], q[1], f], [p[0], p[1], f], [p[0], y1, f], [q[0], y1, f]]); soffit.push([[p[0], p[1], f], [q[0], q[1], f], [q[0], q[1], b], [p[0], p[1], b]]); back.push([[0, ys, b + 0.012], [p[0], p[1], b + 0.012], [q[0], q[1], b + 0.012]]); S.limb(0xcdc4b6, [...p, f + 0.008], [...q, f + 0.008], 0.022, 0.022, 4); }
+    S.add(G, quads(face)); S.add(K, quads(soffit)); S.add(0x94897b, quads(back)); S.box(0xcdc4b6, 0.09, 0.13, 0.05, 0, ys + n - 0.01, f + 0.015); S.box(G, w + 0.1, 0.06, d + 0.1, 0, y1, 0).box(K, w + 0.22, 0.06, d + 0.22, 0, y1 + 0.06, 0).box(G, w + 0.32, 0.07, d + 0.32, 0, y1 + 0.12, 0).box(G, w - 0.1, 0.14, d - 0.1, 0, y1 + 0.19, 0);
+    S.box('bronze', 1.0, 0.05, 0.5, 0, y0, f - 0.13); S.add('bronze', new THREE.LatheGeometry([[0, 0.46], [0.06, 0.45], [0.105, 0.4], [0.12, 0.28], [0.14, 0.15], [0.2, 0.02], [0.2, 0], [0.17, 0.02], [0.1, 0.12]].map(([r, y]) => new THREE.Vector2(r, y)).reverse(), 16), 0, y0 + 0.16, f - 0.02); S.cyl('bronze', 0.035, 0.05, 0.16, 8, 0, y0 + 0.05, f - 0.02); S.cyl('bronze', 0.03, 0.03, 0.06, 6, 0, y0 + 0.61, f - 0.02);
+    S.sign('JAMES GORDON BENNETT', 'stone', 0.075, 0, 0.72, f + 0.055, 0, { w: 0.98 }); S.sign('1795-1872   1841-1918', 'stone', 0.055, 0, 0.6, f + 0.055, 0, { w: 0.8 });
+    const T1 = (r, h, col, z) => S.add(col, new THREE.CylinderGeometry(r, r, h, 20), 0, 2.2, z, 0, Math.PI / 2); T1(0.29, 0.08, G, -f - 0.03); T1(0.235, 0.03, 'bronze', -f - 0.08); T1(0.205, 0.02, 'cream', -f - 0.095); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; S.box('dark', 0.018, 0.018, 0.01, Math.sin(a) * 0.165, 2.191 + Math.cos(a) * 0.165, -f - 0.11); } S.limb('dark', [0, 2.2, -f - 0.112], [-0.09, 2.27, -f - 0.112], 0.011, 0.007, 4); S.limb('dark', [0, 2.2, -f - 0.115], [0.02, 2.35, -f - 0.115], 0.009, 0.005, 4); S.box(0x3a4a3e, 0.3, 0.62, 0.02, 0, 0.2, -f - 0.05);
+    if (at) put('bennett_memorial', 'James Gordon Bennett Memorial', ...at, GRID, [1.34, 1.0, 2.9], S, { one: lite, tint: G, hp: 26 }); }
   statue('horace_greeley', 'Horace Greeley', -90, 286.6, GRID + Math.PI * 0.75, 0.75, 0.9, 0x5c5a58, 'HORACE GREELEY'); { const S = new Skin(); S.cyl(0xb9a99a, 0.2, 0.24, 0.05, 10, 0, 0, 0).cyl(0xb9a99a, 0.08, 0.1, 0.24, 10, 0, 0.05, 0, true).cyl(0xb9a99a, 0.14, 0.1, 0.05, 10, 0, 0.29, 0); small(S, -88.4, 281.9, 0, 0.3); }
 
   jets.build(c.scene, c.animators); return Q.done();

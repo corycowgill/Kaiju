@@ -3,7 +3,7 @@
 // Piers 66 and 86. A kaiju that wades into a boat, or a blow that lands on it, rolls it over and it sinks. The big ships go down
 // length by length, as buildings do. Boats at about 1.25 times their size, ships at theirs. Units: .2 u a metre; the rivers at y .2.
 import * as THREE from 'three';
-import { Skin, Quarter, skin, GRID, rnd, world } from './nycKit.js';
+import { Skin, parkQuarter, skin, GRID, rnd, world } from './nycKit.js';
 import { quads } from './museumCampus.js';
 import { TAU, frame } from './nycParkKit.js';
 
@@ -176,7 +176,7 @@ function concorde(S) {
 }
 
 export function buildBoats(c) {
-  const { lite } = c, Q = new Quarter(c), F = new Fleet(c), WET = { onWater: true };
+  const { lite } = c, Q = parkQuarter(c), F = new Fleet(c), WET = { onWater: true };
   // ---- ships that lie there ----
   const ship = (id, name, o, x, z, r, cuts) => cuts.slice(0, -1).forEach((a, i) => { const b = cuts[i + 1], [S, m, h] = liner(o, a, b, lite), [X, Z] = world(x, z, r, m, 0); Q.put(id + '_' + (i + 1), X, Z, r, [b - a - 0.05, o.B, h], S, { ...WET, land: id, name, hp: 190, tint: 0xd9dcdc }); });
   ship('cruise_ship_88', 'Cruise ship', { L: 58, B: 7.4, n: 10, boats: 13, c: 'white', stripe: 0x2a6fa8, f: 0x25507e, slide: true }, -280.5, -122.2, GRID, [-29, -10, 9, 29]); ship('cruise_ship_90', 'Cruise ship', { L: 47, B: 6.2, n: 7, boats: 9, c: 0x22324e, stripe: 'cream', f: 0xb8302a }, -266.1, -146.7, GRID, [-23.5, -8, 7, 23.5]);
@@ -193,7 +193,7 @@ export function buildBoats(c) {
   const lines = { lincoln: [[-532, -1], [-506, -25], [-471, -34], [-441, -32], [-410, -21], [-374, 6]], imperial: [[-372, 0], [-385, -19], [-393, -36], [-398, -56], [-398, -256], [-405, -282], [-419, -304], [-446, -327]], battery: [[-540, 410], [-487, 208], [-445, 49], [-430, 30], [-410, 21], [-378, 17]], down: [[-270, -430], [-345, -200], [-402, -60], [-440, 60], [-498, 200], [-512, 420]], out: [[-320, -430], [-405, -170], [-455, -50], [-505, 80], [-545, 240], [-556, 420]], lic: [[262, 400], [300, 361], [332, 346], [366, 307], [392, 296], [420, 288.5]], island: [[423, 281], [425, 262], [430, 243], [471, 187], [512, 121], [520, 60]], west: [[262, 425], [285, 315], [330, 246], [372, 179], [410, 122], [464, 49], [525, -35]] }, R = Object.fromEntries(Object.entries(lines).map(([k, p]) => [k, course(p)]));
   F.sail('ferry2', R.lincoln, 4.2, 0.3, { lie: 7 }); F.sail('ferry2', R.imperial, 4.4, 0.55, { lie: 7 }); F.sail('ferry2', R.imperial, 4.4, 0.1, { back: true, lie: 7 }); F.sail('ferry', R.battery, 4.4, 0.45, { lie: 6 }); F.sail('ferry', R.lic, 4, 0.35, { lie: 7, off: 1.4 }); F.sail('ferry', R.island, 4, 0.6, { lie: 6, off: 1.4 }); F.sail('ferry', R.west, 4.4, 0.6, { off: 4 });
   F.sail('sightseer', R.down, 3, 0.4, { off: 5 }); F.sail('sightseer', R.west, 2.8, 0.25, { back: true, off: 4 }); F.sail('schooner', R.out, 1.7, 0.52, { off: 7 }); F.sail('schooner', R.down, 1.6, 0.68, { back: true, off: 9 }); F.sail('yacht', R.out, 3.4, 0.3, { back: true, off: 5 }); F.sail('yacht', R.west, 3.6, 0.8, { off: 5 }); if (!lite) F.sail('dinner', R.down, 2.4, 0.2, { back: true, off: 6 });
-  for (const [r, s, o] of [[R.out, 0.4, {}], [R.west, 0.42, { back: true, off: 3 }]]) { F.sail('tug', r, 1.9, s, { off: 3, ...o }); F.sail('barge', r, 1.9, s, { off: 3, ...o, ahead: 13.1 }); }
+  if (!lite) for (const [r, s, o] of [[R.out, 0.4, {}], [R.west, 0.42, { back: true, off: 3 }]]) { F.sail('tug', r, 1.9, s, { off: 3, ...o }); F.sail('barge', r, 1.9, s, { off: 3, ...o, ahead: 13.1 }); }
   const kinds = F.build(), { own } = Q.done();
   return { own: own + kinds };
 }

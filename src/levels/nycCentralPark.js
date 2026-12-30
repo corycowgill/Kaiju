@@ -4,11 +4,11 @@
 // arches, and the plinths of its statues. (The figures of people on them are not made of blocks: where no model of one stands,
 // the plinth stands alone.) Places and outlines: OpenStreetMap contributors, ODbL 1.0.
 import * as THREE from 'three';
-import { Skin, Quarter, GRID, rnd } from './nycKit.js';
+import { Skin, parkQuarter, GRID, rnd } from './nycKit.js';
 import { quads } from './museumCampus.js';
 import { sprays } from './grantPark.js';
 import { dressParks, props, parkRing, mounds, along, backstop } from './nycParkGround.js';
-import { TAU, frame, hip, gableRoof, cone, ngon, basin, urn, balustrade, arcade, plinth, beast, eagle, pergola, Jets, turning } from './nycParkKit.js';
+import { TAU, frame, hip, gableRoof, cone, ngon, basin, urn, balustrade, arcade, plinth, beast, eagle, pergola, parkJets, turning } from './nycParkKit.js';
 
 const STONE = 0xcdbf9f, PALE = 0xd8cfba, CAST = 0xd6cdb8, BRONZE = 0x4f5f4c, WOOD = 0x6b543c, GRANITE = 0x9a938a;
 
@@ -184,7 +184,7 @@ function imagine() {
 
 export function buildCentralPark(c) {
   const { L, lite, animators, inRingBox } = c, J = L.park; if (!J) return {};
-  const Q = new Quarter(c), prop = props(c), jets = new Jets(), out = dressParks(c, Q), small = (S, x, z, r = 0, reach = 0.4) => { if (!inRingBox(x, z, reach, reach)) Q.small(S, x, z, r, reach); };
+  const Q = parkQuarter(c), prop = props(c), jets = parkJets(c), out = dressParks(c, Q), small = (S, x, z, r = 0, reach = 0.4) => { if (!inRingBox(x, z, reach, reach)) Q.small(S, x, z, r, reach); };
   const put = (id, name, x, z, r, box, S, o = {}) => Q.put(id, x, z, r, box, S, { one: true, name, ...o }), stand = (kind, x, z, r = 0, y = 0) => { if (!inRingBox(x, z)) prop(kind, x, z, r, y); };
 
   // ---- the Lake ----

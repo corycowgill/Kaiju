@@ -3,7 +3,7 @@
 // and the sculptures that stand alone in the streets of Midtown. Statues of people stand on the wants list, not here. Places:
 // OpenStreetMap contributors, ODbL 1.0, and the city's list of its monuments (NYC Open Data 6rrm-vxj9).
 import * as THREE from 'three';
-import { Skin, Quarter, GRID, rnd, world } from './nycKit.js';
+import { Skin, parkQuarter, GRID, rnd, world } from './nycKit.js';
 import { quads } from './museumCampus.js';
 import { props, mounds } from './nycParkGround.js';
 import { TAU, frame, hip, ngon, cone, basin, balustrade, plinth, beast } from './nycParkKit.js';
@@ -79,7 +79,7 @@ function gantry(word) {
 }
 
 export function buildEastSide(c) {
-  const { lite, inRingBox } = c, Q = new Quarter(c), prop = props(c);
+  const { lite, inRingBox } = c, Q = parkQuarter(c), prop = props(c);
   const put = (id, name, x, z, r, box, S, o = {}) => Q.put(id, x, z, r, box, S, { one: true, name, ...o }), small = (S, x, z, r = 0, reach = 0.4) => { if (!inRingBox(x, z, reach, reach)) Q.small(S, x, z, r, reach); };
   const art = (id, name, x, z, r, box, S, o = {}) => put(id, name, x, z, r, box, S, { soft: true, hp: 12, tint: BRONZE, uproot: LIFT, ...o });
   /** The nearest place to (x, z) that keeps out of the lanes and of the houses by k. */
