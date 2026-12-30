@@ -6,11 +6,6 @@ import { portico, base, palace, dome, tower, fl, grow, rect, tidy, turn, flags, 
 
 const PI = Math.PI, N = PI, E = PI / 2, W = -PI / 2;
 const court = (...q) => turn(rect(...q), true);
-/** The man in his chair, k to each of its metres: its arms are bundles of rods, a flag is thrown over them (that is of a piece with him: dcStatues.js). */
-function seatOfLincoln(m, k) {
-  const st = 'sMarble', b = (w, h, d, x, y, z) => m.box(st, w * k, h * k, d * k, x * k, y * k, z * k); if (figure(m, 'lincoln', 'marble', k), !m.far) for (const s of [-1, 1]) for (let i = 0; i < 9; i++) { const a = PI * (i / 8 - 0.0); m.cyl(st, 0.02 * k, 0.02 * k, 0.84 * k, 5, (s * 0.52 + Math.cos(a) * 0.082) * k, 0, (0.24 + Math.sin(a) * 0.082) * k); }
-  for (const s of [-1, 1]) { b(0.19, 0.86, 0.62, s * 0.52, 0, -0.05); m.cyl(st, 0.085 * k, 0.085 * k, 0.865 * k, 10, s * 0.52 * k, 0, 0.24 * k); } b(0.9, 0.47, 0.62, 0, 0, -0.05); b(1.2, 1.0, 0.1, 0, 0, -0.41);
-}
 /** The Lincoln Memorial. Thirty-six Doric columns round a cella, the attic with its festoons over them; the terrace it stands on. He sits in the chamber, looking east. */
 function lincoln(m) {
   const st = 'marble', T = 0.86, B = 1.46, h = 2.56, Y = B + h; // terrace, floor, columns
@@ -20,10 +15,10 @@ function lincoln(m) {
   const O = rect(-3.62, -5.67, 3.62, 5.67); m.entablature(st, [O], Y, 0.82, 0.24); m.cap(st, [O], Y + 0.002, true); m.cap(st, [O], Y + 0.82);
   const A = rect(-2.72, -4.36, 2.72, 4.36), a0 = Y + 0.82; m.walls(st, [A], a0, 6.02); m.band(st, [A], a0, 0.12, 0.09); m.band(st, [A], 5.86, 0.16, 0.09); m.cap(0xd9d7d0, [A], 6.02); m.box('pale', 3.6, 0.12, 7, 0, 6.02, 0, 'b', 0xb8c4c2);
   if (!m.far) A.forEach((a, k) => along(m, a, A[(k + 1) % 4], (L) => { const n = L > 6 ? 12 : 8; for (let i = 0; i < n; i++) { const x = (i + 0.5) / n * L - L / 2, p = (j) => [x + (-0.5 + j / 5) * 0.52, 5.62 - Math.sin(j / 5 * PI) * 0.17]; for (let j = 0; j < 5; j++) { const [u, v] = p(j), [u2, v2] = p(j + 1); m.quad(0xc2bcad, [u, v - 0.08, 0.03], [u2, v2 - 0.08, 0.03], [u2, v2, 0.05], [u, v, 0.05]); } } }));
-  // the cella: walls with the great opening east, two Ionic screens within, the pedestal at its west end
+  // the cella: walls with the great opening east, two Ionic screens within, the pedestal at its west end; the walls inside are limestone, darker than he is
   const c = rect(-2.4, -4.05, 2.4, 4.05), out = [[2.4, 1.3], [2.4, 4.05], [-2.4, 4.05], [-2.4, -4.05], [2.4, -4.05], [2.4, -1.3]], inn = [[2.2, 1.3], [2.2, 3.85], [-2.2, 3.85], [-2.2, -3.85], [2.2, -3.85], [2.2, -1.3]];
-  for (let i = 0; i < 5; i++) { m.wall(st, out[i + 1], out[i], B, Y); m.wall(st, inn[i], inn[i + 1], B, Y); } m.wall(st, out[0], inn[0], B, Y); m.wall(st, inn[5], out[5], B, Y); m.cap(0xb9b2a4, [c], B + 0.004); m.cap(0xcfc8b8, [c], Y - 0.002, true);
-  for (const x of [-1.2, 0, 1.2]) for (const z of [-1.55, 1.55]) m.column(st, x, B, z, h, 0.13, 'ionic'); m.box(st, 1.0, 0.62, 1.05, -1.35, B, 0); m.box(st, 1.25, 0.12, 1.3, -1.35, B + 0.62, 0); m.at(-1.47, 0, E, () => seatOfLincoln(m, 0.95), B + 0.74); m.row(st, [2.3, -0.62], [2.3, 0.62], 2, B, h, 0.17, 'doric');
+  for (let i = 0; i < 5; i++) { m.wall(st, out[i + 1], out[i], B, Y); m.wall('buff', inn[i], inn[i + 1], B, Y); } m.wall(st, out[0], inn[0], B, Y); m.wall(st, inn[5], out[5], B, Y); m.cap(0xb9b2a4, [c], B + 0.004); m.cap(0xcfc8b8, [c], Y - 0.002, true);
+  for (const x of [-1.2, 0, 1.2]) for (const z of [-1.55, 1.55]) m.column(st, x, B, z, h, 0.13, 'ionic'); m.box(st, 1.05, 0.62, 1.05, -1.42, B, 0); m.box(st, 1.3, 0.12, 1.3, -1.42, B + 0.62, 0); figure(m, 'lincoln', 'marble', 1.42, -1.42, B + 0.74, 0, E); m.row(st, [2.3, -0.62], [2.3, 0.62], 2, B, h, 0.17, 'doric');
   // the stairs: the short flight from the terrace, the long one between its cheek walls with the two urns' blocks
   m.at(3.7, 0, E, () => m.steps(st, 4.6, B, 1.4, 7, 0, 0.45, 0.3, T)); m.at(5.7, 0, E, () => { m.steps('granite', 4.8, T, 1.8, 9, 0, 0, 0.55); for (const s of [-1, 1]) { m.box('granite', 0.85, 0.55, 0.85, s * 2.7, 0, 2.3); m.cyl(st, 0.2, 0.32, 0.28, 10, s * 2.7, 0.55, 2.3); } });
 }
