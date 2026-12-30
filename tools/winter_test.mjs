@@ -53,7 +53,7 @@ test('ice is laid over the summer water: that keeps its text and its key', async
   const square = [[-20, -20], [20, -20], [20, 20], [-20, 20]], field = bakeShoreField([{ kind: 'lake', polygon: square, holes: [] }], [], { x0: -40, z0: -40, x1: 40, z1: 40 });
   const compile = (m) => { const sh = { uniforms: {}, vertexShader: THREE.ShaderLib.physical.vertexShader, fragmentShader: THREE.ShaderLib.physical.fragmentShader }; m.onBeforeCompile(sh); return sh; };
   const summer = makeWaterMaterial(field), ice = makeWaterMaterial(field, { ice: true }), a = compile(summer), b = compile(ice);
-  assert.equal(summer.customProgramCacheKey(), 'chi-water-lakefront-v7a'); assert.notEqual(ice.customProgramCacheKey(), summer.customProgramCacheKey());
+  assert.equal(summer.customProgramCacheKey(), 'chi-water-lakefront-v7b'); assert.notEqual(ice.customProgramCacheKey(), summer.customProgramCacheKey());
   assert.doesNotMatch(a.fragmentShader, /wIce/); assert.equal(a.vertexShader, b.vertexShader);
   assert.ok((b.fragmentShader.match(/wIce/g) || []).length >= 6, 'the plates, the waves and the reflection all know the ice');
   assert.deepEqual(Object.keys(a.uniforms), Object.keys(b.uniforms));

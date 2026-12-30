@@ -206,6 +206,7 @@ export function makeWaterMaterial(field, opts = {}) {
     uSunDir: { value: new THREE.Vector3(6, 140, 50).normalize() },
     uSunCol: { value: new THREE.Color(0xfff3e2) },
     uWaveAmp: { value: 0.25 },
+    uSurf: { value: 1 }, // (0: a pond, with no surf along its shore: calmWater)
     uGrid: { value: new THREE.Vector3(0, 0, 0) },
     // Dusk / night water (off at 0, 0: Chicago's noon lake). uDusk: xy the
     // bearing of the afterglow where the look layer gives no sun, z how
@@ -243,7 +244,7 @@ export function makeWaterMaterial(field, opts = {}) {
     sh.fragmentShader = `varying vec2 vWXZ;
       varying float vSwellH;
       uniform sampler2D uWave;
-      uniform float uTime, uWaveAmp, uSwellOn;
+      uniform float uTime, uWaveAmp, uSwellOn, uSurf;
       ${SWELL_GLSL}
       uniform vec3 uDeep, uMid, uShallow, uShore, uRiver, uRiverEdge, uSky, uSunDir, uSunCol;
       float wShore, wPool, wFoam, wRiver, wHgt;
@@ -346,7 +347,7 @@ export function makeWaterMaterial(field, opts = {}) {
           float wash = smoothstep(.78, .98, shoreWave) * (1.0 - smoothstep(1.0, 7.0, d));
           band = max(band, wash * .65 * (1.0 - fld.g));
           // Calmer river / pond edges: a thin lapping line only
-          band *= mix(1.0, 0.45, fld.g);
+          band *= mix(1.0, 0.45, fld.g) * uSurf;
           wFoam = clamp(band * smoothstep(0.38, 0.68, fn2 * 0.6 + fn * 0.5), 0.0, 1.0) * (1.0 - wPool);
           float crest = smoothstep(.77, .90, fn * .65 + fn2 * .45);
           float openLake = smoothstep(12.0, 45.0, d) * (1.0 - fld.g) * (1.0 - wPool);
@@ -438,7 +439,7 @@ export function makeWaterMaterial(field, opts = {}) {
         }
         #include <opaque_fragment>`);
   };
-  mat.customProgramCacheKey = () => 'chi-water-lakefront-v7a';
+  mat.customProgramCacheKey = () => 'chi-water-lakefront-v7b';
   if (opts.ice) {
     // Winter Chicago: the same water with ice on it. A program of its own, laid over the text above, which stays as it is
     const water = mat.onBeforeCompile;
@@ -447,6 +448,14 @@ export function makeWaterMaterial(field, opts = {}) {
     for (const [k, hex] of Object.entries({ uDeep: 0x26384a, uMid: 0x33485a, uShallow: 0x4b6272, uShore: 0x5d7480, uRiver: 0x2c3d45, uRiverEdge: 0x3c4f57, uSky: 0x9fb0cc })) uniforms[k].value.setHex(hex);
     uniforms.uWaveAmp.value = 0.12;
   }
+  return mat;
+}
+
+/** The same water, the same ripples in it, as a pond or a park's lake has it: no surf, its own colours { uRiver: hex .. }. */
+export function calmWater(base, colours = {}) {
+  const mat = makeWaterMaterial({}), own = _uniforms.get(mat), from = _uniforms.get(base);
+  for (const k of Object.keys(own)) if (k !== 'uSurf' && !(k in colours)) own[k] = from[k];
+  own.uSurf.value = 0; for (const [k, hex] of Object.entries(colours)) own[k].value.setHex(hex);
   return mat;
 }
 

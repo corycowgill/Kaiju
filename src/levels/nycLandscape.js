@@ -43,6 +43,7 @@ const LEAF = {
   elm: { shape: 'serrate', bg: [86, 108, 58], count: 130, len: [3.5, 6], green: [92, 58] },
   plane: { shape: 'lobed', bg: [74, 96, 50], count: 70, len: [6, 6], green: [84, 54] },
   oak: { shape: 'oak', bg: [52, 78, 40], count: 120, len: [4, 4], green: [70, 46] },
+  wood: { shape: 'serrate', bg: [66, 90, 46], count: 430, len: [2.4, 3.4], green: [84, 60] },
   ornamental: { shape: 'blossom', bg: [196, 120, 150], count: 150, len: [2.6, 2.2], green: [90, 50] },
 };
 function leafAtlas(kind) {
@@ -177,6 +178,8 @@ const SPECIES = {
   elm: { form: 'fork', trunkH: 3.6, trunkR: .5, limbs: 5, tipH: [9.6, 12.4], spread: [3.8, 4.9], arch: .55, cards: 22, card: 1.35, h: 12.6, trueM: 23, leaf: [0xcfdcb8, 0xdde8bc], wood: [0xd0cdc1, 0xc8bba6] },
   plane: { form: 'fork', trunkH: 3.0, trunkR: .62, limbs: 6, tipH: [7.4, 10.6], spread: [4.4, 5.6], arch: .15, cards: 22, card: 2.0, h: 11.6, trueM: 21, crownFill: 18, leaf: [0xc4d2a8, 0xccd8ae], wood: [0xe0dccc, 0xd8d2be] },
   oak: { form: 'leader', trunkH: 11.5, trunkR: .45, limbs: 14, spread: [1.4, 4.2], cards: 16, card: 1.5, h: 12.2, trueM: 18, leaf: [0xb8c8a0, 0xc2d0a6], wood: [0xd4d2cc, 0xccc8c0] },
+  // what fills the woods and the groves: a round crown of outward cards on a short stem, a third of the triangles of the others
+  wood: { form: 'dome', trunkH: 4.6, trunkR: .34, cards: 50, card: 3.7, h: 12, trueM: 18, leaf: [0xd2e0b4, 0xdce8bc], wood: [0xc8c4bc, 0xc0baae] },
   ornamental: { form: 'fork', trunkH: 1.4, trunkR: .3, limbs: 6, tipH: [3.6, 5.2], spread: [3.0, 4.0], arch: .15, cards: 9, card: 1.5, h: 5.6, trueM: 8, leaf: [0xf4e8ec, 0xf0e0e6], wood: [0xd0c6b8, 0xc8bcac] },
 };
 // layout kinds -> [species, true height (m)] picked by the tree's position hash
@@ -184,6 +187,7 @@ const KINDS = {
   elm: [[1, 'elm', 23]],
   plane: [[1, 'plane', 21]],
   oak: [[1, 'oak', 18]],
+  wood: [[.6, 'wood', 17], [1, 'wood', 14]],
   ornamental: [[1, 'ornamental', 8]],
   park: [[.42, 'oak', 18], [.78, 'plane', 20], [.92, 'elm', 21], [1, 'ornamental', 8]],
   street: [[.5, 'oak', 11], [1, 'plane', 12]],
@@ -206,7 +210,16 @@ function makeTemplate(kind, variant, far) {
       leaves.push(leafCard(center, size * 1.2, size, heading, pitch, (i + j) % 4));
     }
   };
-  if (sp.form === 'leader') {
+  if (sp.form === 'dome') {
+    const mid = sp.h * .6, rx = 5.0, ry = sp.h * .36;
+    wood.push(branch(new THREE.Vector3(0, -.1, 0), new THREE.Vector3(0, sp.trunkH, 0), sp.trunkR, sp.trunkR * .6, 5));
+    for (let i = 0; i < 3; i++) { const a = i * 2.1 + variant; wood.push(branch(new THREE.Vector3(0, sp.trunkH * .8, 0), new THREE.Vector3(Math.cos(a) * 2.4, sp.h * .62, Math.sin(a) * 2.4), sp.trunkR * .45, .06, 3)); }
+    for (let i = 0; i < sp.cards; i++) {
+      const y = 1 - (i + .5) / sp.cards * 1.62, r = Math.sqrt(1 - y * y), a = i * 2.39996 + variant, lobe = 1 + .2 * Math.sin(a * 3 + y * 2) + .12 * Math.sin(a * 5 - y * 4), k = lobe * (.7 + .42 * hash(i, variant + 4)), n = new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r);
+      const size = sp.card * (.8 + .4 * hash(i, 31 + variant));
+      leaves.push(leafCard(new THREE.Vector3(n.x * rx * k, mid + n.y * ry * k, n.z * rx * k), size * 1.15, size, Math.atan2(n.x, n.z) + (hash(i, 2) - .5) * .9, -Math.asin(Math.max(-.9, Math.min(.98, n.y))) * .8 + (hash(i, 7) - .5) * .7, i % 4));
+    }
+  } else if (sp.form === 'leader') {
     // pin oak: stem to the top, tiers of limbs; low limbs droop, high ones climb, spread shrinks upward
     const top = new THREE.Vector3(variant ? .1 : -.08, sp.trunkH, variant ? -.05 : .06);
     wood.push(branch(new THREE.Vector3(0, -.1, 0), top, sp.trunkR, .06, far ? 5 : 8));
@@ -278,7 +291,7 @@ export function createNycTrees(K, lite = false, glb = true) {
       ];
       for (const material of materials) { material.userData.shared = true; chicagoTreeSurface(material); }
       // phones: one shape per species (fewer instanced batches)
-      templates[kind] = (lite ? [0] : [0, 1]).map((variant) => {
+      templates[kind] = (lite || SPECIES[kind].form === 'dome' ? [0] : [0, 1]).map((variant) => {
         const near = makeTemplate(kind, variant, false), far = makeTemplate(kind, variant, true);
         near[0].computeBoundingBox(); near[1].computeBoundingBox();
         const h = Math.max(near[0].boundingBox.max.y, near[1].boundingBox.max.y);
@@ -287,6 +300,7 @@ export function createNycTrees(K, lite = false, glb = true) {
     }
   }
   for (const kind in templates) for (const template of templates[kind]) for (let i = 0; i < 2; i++) {
+    if (SPECIES[kind].form === 'dome') { template.near[i].userData.noTwin = true; continue; } // (light enough as it is)
     K.registerLod1(template.near[i], template.far[i]);
   }
   return (x = 0, z = 0, scale = 1, kind = 'elm') => {

@@ -665,7 +665,7 @@ function _normalizeLayout(L, opts = {}) {
   // where they fly over the street grid.
   out.netRoads = L.roadGraph
     ? L.roadGraph.edges.filter((e) => e.class !== 'minor' && !expressway.has(e.road) && !swallowed.has(e.road))
-      .map((e) => ({ width: Math.max(minW(e.class), +e.width), points: onMid(e.points.map(_pt), e.road) }))
+      .map((e) => ({ road: e.road, width: Math.max(minW(e.class), +e.width), points: onMid(e.points.map(_pt), e.road) }))
     : out.roads.filter((r) => r.kind !== 'alley');
   const W = L.water || {};
   const waters = Array.isArray(W) ? W : [

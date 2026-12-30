@@ -19,7 +19,7 @@ import { cityLights } from './signals.js';
 import { crown } from './outskirts.js';
 import { assetURL } from '../assetCache.js';
 import { splashPool } from './chicago_harbor.js';
-import { bakeShoreField, makeWaterMaterial, waterUniforms, waterFX } from './chicago_water.js';
+import { bakeShoreField, makeWaterMaterial, waterUniforms, waterFX, calmWater } from './chicago_water.js';
 import { buildArena, arenaNoTree, setArenaSite } from './chicago_arena.js';
 import { setLookLayerKey } from '../look.js';
 import { NYC_LOOK } from './nycLook.js';
@@ -28,6 +28,7 @@ import { NYC_HEROES, NYC_HEROES_FAR } from './nyc_heroes.js';
 import { settleLots } from './lots.js';
 import { OWN, OWN_IDS, MOVED, RETIRED, LOTS_OUT, HIGH_LINE_STRIPS, CLEAR, cutLots } from './nycOwn.js';
 import { buildNycOwn } from './nycLandmarks.js';
+import { parksInLayout, layParkGround } from './nycParkGround.js';
 
 let _parkTones = null;
 /** A house of Central Park, w along x and d along z, h to its ridge: brick on a stone foot under a hipped slate roof. */
@@ -69,6 +70,8 @@ const SIGNALS_URL = './assets/levels/nyc_signals.json';
 const SURROUND_URL = './assets/levels/nyc_surround.json';
 // Dressing detail: Times Square's sign faces, the High Line (cartographer)
 const DETAIL_URL = './assets/levels/nyc_detail.json';
+// The parks, squares and piers as surveyed: their ground, water, trees, walls (tools/build_nyc_parks.py)
+const PARKS_URL = './assets/levels/nyc_parks.json';
 /** The Title Match belt on NYC (mat, banners, HUD). */
 export const NYC_TITLE = 'NEW YORK HEAVYWEIGHT CHAMPIONSHIP';
 
@@ -123,6 +126,10 @@ export async function loadNycLayout() {
     const sg = await fetch(SIGNALS_URL, { cache: 'no-cache' });
     if (sg.ok) _layout.signals = (await sg.json()).signals;
   } catch (e) { /* no traffic lights */ }
+  try {
+    const pk = await fetch(PARKS_URL, { cache: 'no-cache' });
+    if (pk.ok) parksInLayout(_layout, await pk.json(), LK.pointInPoly);
+  } catch (e) { console.warn('[nyc] the parks as they were:', e.message); }
   return _layout;
 }
 
@@ -689,9 +696,10 @@ export function buildNyc(scene, world, opts, K) {
       const wm = new THREE.Mesh(polygonGeom(w.polygon, w.kind === 'pond' ? 0.08 : 0.2, 1, w.holes), M.water);
       wm.receiveShadow = true;
       wm.matrixAutoUpdate = false; wm.updateMatrix();
-      wm.userData.batch = true;
+      wm.userData.batch = true; wm.userData.pond = w.kind === 'pond';
       scene.add(wm);
       waterMeshes.push(wm);
+      if (w.natural) continue; // (a lake's own shore: reeds and stones, nycCentralPark.js)
       // Granite coping round the pools and the basin, a seawall on the river
       for (const ring of [w.polygon, ...w.holes]) {
         for (let i = 0; i < ring.length; i++) {
@@ -707,7 +715,8 @@ export function buildNyc(scene, world, opts, K) {
     // (the same rivers past the edge of the map: as a lake they turned another colour there, in a dead straight line)
     const field = bakeShoreField([...L.water, ...farWater.map((p) => ({ kind: 'river', polygon: p.polygon, holes: p.holes }))], [], { x0: B.minX - 100, z0: B.minZ - 100, x1: B.maxX + 100, z1: B.maxZ + 100 });
     const waterMat = makeWaterMaterial(field);
-    for (const wm of waterMeshes) wm.material = waterMat;
+    const ponds = calmWater(waterMat, { uRiver: 0x2c3a2e, uRiverEdge: 0x46523a }); // (the parks' lakes and basins: green, and no surf on their shores)
+    for (const wm of waterMeshes) wm.material = wm.userData.pond ? ponds : waterMat;
     const WU = waterUniforms(waterMat);
     nycWater(WU); // (nyc-design's river colours)
     animators.push({ update(dt, time) { WU.uTime.value = time; } });
@@ -805,14 +814,14 @@ export function buildNyc(scene, world, opts, K) {
   const onLandmark = (x, z) => lmBoxes.some(([lx, lz, hw, hd]) => Math.abs(x - lx) < hw && Math.abs(z - lz) < hd)
     || noTree.some((poly) => pointInPoly(x, z, poly));
   const onFoot = LK.offFreeways(roads);
-  for (const q of L.paths) for (const way of onFoot(q.points)) for (const pts of clipVenue(way, 0)) addBatch(ribbon(pts, -Math.max(0.3, q.width / 2), Math.max(0.3, q.width / 2), 0.04), D.gravel);
+  for (const q of L.paths) if (!q.laid) for (const way of onFoot(q.points)) for (const pts of clipVenue(way, 0)) addBatch(ribbon(pts, -Math.max(0.3, q.width / 2), Math.max(0.3, q.width / 2), 0.04), D.gravel);
   const inBuilding = LK.lotIndex(L.buildings, 0.25); // (the survey's trees and the map's outlines do not agree everywhere: crowns came up through the roofs)
   const treeOK = (x, z, poly) => (!poly || pointInPoly(x, z, poly)) && !isWater(x, z) && !onRoad(x, z, 1.2) && !onLandmark(x, z) && !inBuilding(x, z);
   let trees = 0;
   // The surveyed trees, in order until the cap: every elm (the Mall), Central
   // Park's woodland, the plane trees, then the street trees thinned evenly.
   // Instanced (draws by template, not by tree); phone LOW keeps the park.
-  const TREE_CAP = L.trees ? (!glb ? 1400 : lite ? 2800 : 7500) : lite ? 260 : 900;
+  const TREE_CAP = L.trees ? (!glb ? 1400 : lite ? 2800 : 7500) - (L.treesGone || 0) : lite ? 260 : 900; // (the parks' own come with their ground: nycParkGround.js)
   const tree = (x, z, s, kind) => { if (trees < TREE_CAP) { scene.add(makeParkTree(x, z, s * PS, kind)); trees++; } };
   if (L.trees) {
     // (open lawns stay open: Sheep Meadow, the Great Lawn, the ring box)
@@ -852,6 +861,7 @@ export function buildNyc(scene, world, opts, K) {
     g.computeVertexNormals();
     addBatch(g, D.steelDark);
   }
+  layParkGround({ L, addBatch, polygonGeom, base: lawnMat });
   const cpPoly = L.parks.find((q) => /^central park$/i.test(q.name))?.polygon || null;
   const layers = LK.parkLayers(L.parks);
   for (const p of L.parks) {
@@ -918,7 +928,7 @@ export function buildNyc(scene, world, opts, K) {
   };
   // Central Park's own houses (one draw with the bridge's decks), where the kit had city buildings for them: diners by the rink, row
   // houses at the head of the Mall
-  const one = decks ? new LK.OneMesh(decks.material) : null, centralPark = L.parks.filter((p) => /^central park$/i.test(p.name || ''));
+  const one = decks ? new LK.OneMesh(decks.material) : null, centralPark = L.centralPark ? [L.centralPark] : L.parks.filter((p) => /^central park$/i.test(p.name || ''));
   const placeBlock = (o) => {
     if (one && !o.cell && o.h < 2.4 && centralPark.some((p) => pointInPoly(o.x, o.z, p.polygon))) {
       const b = new K.Building(o.x, o.z, o.w, o.d, o.h, { skipWindows: true });
@@ -1386,7 +1396,7 @@ export function buildNyc(scene, world, opts, K) {
   const inPlay = (x, z, pad) => x > B.minX - pad && x < B.maxX + pad && z > B.minZ - pad && z < B.maxZ + pad;
   // Central Park past the bounds: the v range of the layout's park polygon, from its south edge north
   const cpark = (() => {
-    const p = L.parks.find((q) => /^central park$/i.test(q.name));
+    const p = L.centralPark || L.parks.find((q) => /^central park$/i.test(q.name));
     if (!p) return null;
     const vs = p.polygon.map(([x, z]) => toV(x, z)), us = p.polygon.map(([x, z]) => toU(x, z));
     return { v0: Math.min(...vs), v1: Math.max(...vs), u0: Math.min(...us) };
