@@ -1652,6 +1652,7 @@ function _applyLevelStatics(level) {
 }
 
 function buildWorldCity() {
+  world.pedShare = 1; // (a level with people of its own wants fewer of the walkers)
   world.crowdHit = null; // a level with festival crowds sets it (Chicago)
   world.festStages = null; // ...and its stages (chicago_fest.js: id, name, x, z, rot, h, group, destroyed)
   world.water = null; // ...and its water surface API (chicago_water.js waterFX)
@@ -4744,7 +4745,7 @@ async function _startGameInner(key) {
   prepareMilitaryNavigation(world);
   state.cars = _onRange() ? [] : spawnCars(scene, _onFirst() ? FIRST_TRAFFIC : isMobile ? 84 : 560, 380, isMobile ? 48 : 40);
   // Spawn ambient pedestrians who panic + flee when the kaiju approaches
-  state.civilians = _onRange() || _onFirst() ? [] : spawnCivilians(scene, isMobile ? 36 : 175, 350);
+  state.civilians = _onRange() || _onFirst() ? [] : spawnCivilians(scene, Math.round((isMobile ? 36 : 175) * (world.pedShare ?? 1)), 350);
 
   // Kick off looping background music. Tries assets/music.{mp3,ogg,wav};
   // falls back to a procedural ambient drone if no asset is present.
@@ -8957,7 +8958,7 @@ function updateWorld(dt, dtReal = dt) {
   // Trickle-respawn -- target population caps. Spawn rate scales with
   // the deficit so a big rampage triggers a flood of fresh civilians/
   // cars rather than a slow trickle.
-  const civCap = _onRange() ? 0 : _onFirst() ? _firstCivs : isMobile ? 34 : 160; // (what a run starts with, or nearly: the streets thinned out to half)
+  const civCap = _onRange() ? 0 : _onFirst() ? _firstCivs : Math.round((isMobile ? 34 : 160) * (world.pedShare ?? 1)); // (what a run starts with, or nearly: the streets thinned out to half)
   const civDeficit = Math.max(0, civCap - state.civilians.length);
   if (civDeficit > 0 && Math.random() < dt * Math.min(8, civDeficit * 0.35)) {
     const news = spawnCivilians(scene, 1, 350);

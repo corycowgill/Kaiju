@@ -30,6 +30,8 @@ import { layBlocks, flat as flatOf } from './seattleBlocks.js';
 import { hood } from './seattleHoods.js';
 import { hangFronts } from './seattleFronts.js';
 import { TownPeople, loadTownPeople, wallsOf } from './townPeople.js';
+import { Skin } from './seattleKit.js';
+import { planCycle, layCycle, layBell, onBell, districtLamps, districtOf, alongKerbs, furnishKerbs, bicycle } from './seattleKerb.js';
 import { layMarket, peopleTown, onPikePlace, marketStreet } from './seattleStreetLife.js';
 import { digRails, layRails, amongCars, inlaid } from './seattleRails.js';
 import { hangWires } from './seattleWires.js';
@@ -61,7 +63,7 @@ for (const h of _HEROES) SEATTLE_LANDMARK_GLBS.push({ id: h.id, file: h.file, tr
 // The cartographer's layout (the integrator's placeholder before it: seattle_layout_placeholder.json,
 // devtools/seattle/integrator/make_placeholder.mjs)
 const LAYOUT_URL = './assets/levels/seattle_layout.json';
-const I5_URL = './assets/levels/seattle_i5.json', BLOCKS_URL = './assets/levels/seattle_blocks.json', FRONTS_URL = './assets/levels/seattle_fronts.json', RAILS_URL = './assets/levels/seattle_rails.json', BUSES_URL = './assets/levels/seattle_buses.json';
+const I5_URL = './assets/levels/seattle_i5.json', BLOCKS_URL = './assets/levels/seattle_blocks.json', FRONTS_URL = './assets/levels/seattle_fronts.json', RAILS_URL = './assets/levels/seattle_rails.json', BUSES_URL = './assets/levels/seattle_buses.json', CYCLE_URL = './assets/levels/seattle_cycle.json';
 // The cartographer's tree survey ([x, z, kind, osm]; layout meta.trees: false when there is none)
 const TREES_URL = './assets/levels/seattle_trees.json';
 // Where the traffic lights are, from the survey (tools/build_chicago_signals.py): { signals: [[x, z], ...] }
@@ -137,7 +139,7 @@ export async function loadSeattleLayout() {
   }
   // (the freeway's cut: seattleFreeway.js; the ground of the blocks: seattleBlocks.js; the shops: seattleFronts.js)
   _layout.rails = rails;
-  for (const [k, u] of [['i5', I5_URL], ['blocks', BLOCKS_URL], ['fronts', FRONTS_URL]]) { const q = await fetch(u, { cache: 'no-cache' }); if (q.ok) _layout[k] = await q.json(); }
+  for (const [k, u] of [['i5', I5_URL], ['blocks', BLOCKS_URL], ['fronts', FRONTS_URL], ['cycle', CYCLE_URL]]) { const q = await fetch(u, { cache: 'no-cache' }); if (q.ok) _layout[k] = await q.json(); }
   try {
     const sg = await fetch(SIGNALS_URL, { cache: 'no-cache' });
     if (sg.ok) _layout.signals = (await sg.json()).signals;
@@ -802,10 +804,12 @@ export function buildSeattle(scene, world, opts, K) {
     seattleGround(asphalt, 'asphalt');
     // (streets.js: pavements, kerbs, carriageways and paint, the same for every city)
     // (the freeways stand on their piers: below, freeway.js)
-    streets = LK.layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, majorW: MAJOR_W, freeways: 'none', paved: (x, z) => onPikePlace(x, z, 0.4) });
+    streets = LK.layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, majorW: MAJOR_W, freeways: 'none', paved: (x, z) => onPikePlace(x, z, 0.4) || onBell(x, z) });
   }
   K.setCarNet(net);
   stats.netEdges = net.edges.length; stats.netMajor = net.edges.filter((e) => e.laneOff * 4 >= MAJOR_W).length;
+
+  const people = new TownPeople({ world, lite, walls: null }); // (the town's: told below where they are)
 
   // ---- parks: Seattle Center, the Olympic Sculpture Park, Occidental and Victor Steinbrueck, the plazas ----
   const onRoad = LK.roadIndex(roads, SIDEWALK_W, 2);
@@ -1505,8 +1509,11 @@ export function buildSeattle(scene, world, opts, K) {
     // the side streets; phones: the avenues only, sparser. Chicago's / Tokyo's stand-ins sparser still
     const own = lampName === 'seattle_streetlamp';
     const lampEvery = own ? (lite ? 20 : 8) : lite ? 40 : 24;
+    const districtLamps_ = districtLamps(scene, lite);
     const putLamp = (x, z, ry) => {
       if (inWater(x, z) || onRing(x, z) || inRingBox(x, z) || streets.on(x, z)) return; // (a lamp of one street stood in the lanes of the next)
+      if (dug?.has(x, z) || i5?.has(x, z)) return;
+      if (glb && districtLamps_(x, z, ry)) { stats.lamps = (stats.lamps || 0) + 1; return; }
       const lamp = hasLamp ? K.cloneProp(lampName, propH(lampName, 2)) : LK.makeLamp();
       if (!hasLamp) lamp.scale.setScalar(PS);
       lamp.position.set(x, 0, z);
@@ -1539,6 +1546,8 @@ export function buildSeattle(scene, world, opts, K) {
         }
       }
     }
+    // (where an avenue is cut small by its crossings the districts' own lamps stood too far apart)
+    if (glb && !lite) { const lit = []; for (const l of Object.values(districtLamps.at || {})) lit.push(...l); alongKerbs(LK.chainRoads(roads), 7, (x, z, ry) => { const X = x + Math.sin(ry) * 0.25, Z = z + Math.cos(ry) * 0.25; if (districtOf(X, Z) && !lit.some((p) => Math.abs(p[0] - X) < 5.5 && Math.hypot(p[0] - X, p[1] - Z) < 5.5) && !inBuilding(X, Z)) { putLamp(X, Z, ry + Math.PI); lit.push([X, Z]); } }); }
     // Traffic lights (signals.js: what to say there to add one or refuse one)
     cityLights({ K, scene, world, animators, buildings, lite, roads, points: L.signals, traffic: net, prop: 'seattle_traffic_signal', height: propH('seattle_traffic_signal', 1.6), tile: lite ? Infinity : 480,
       on: (x, z, pad) => streets.on(x, z, pad), free: (x, z) => !isWater(x, z) && !inWater(x, z) && !onRing(x, z) && !inRingBox(x, z) });
@@ -1549,6 +1558,14 @@ export function buildSeattle(scene, world, opts, K) {
       Object.assign(stats.buses ||= {}, dressBuses({ scene, world, lite, net, data: L.rails.buses, beds, inlaid: inlaid(LK.decal), edgeAt: kerbAt, free,
         shelter: (x, z, ry) => { if (!name) return false; const p = K.cloneProp(name, propH(name, 0.9)); p.position.set(x, 0, z); p.rotation.y = ry; p.matrixAutoUpdate = false; p.updateMatrix(); p.userData.instance = true; scene.add(p); return true; } }));
       beds.build(scene, world, 'bus stops');
+    }
+    // The cycle tracks and who rides there, Bell Street, clocks, letter boxes and the rest of the kerb (seattleKerb.js)
+    let cycle = null;
+    if (glb && kerbAt) {
+      const beds = new Beds(lite), ok = (x, z) => !isWater(x, z) && !inRingBox(x, z) && !onRing(x, z) && !dug?.has(x, z) && !i5?.has(x, z), free = (x, z) => ok(x, z) && !streets.on(x, z) && !inBuilding(x, z) && !onLandmark(x, z), knots = net.nodes.filter((n) => n.edges.length > 2);
+      if (L.cycle) { cycle = planCycle({ data: L.cycle, edgeAt: kerbAt, clear: (x, z) => ok(x, z) && !inBuilding(x, z) }); stats.cycle = layCycle({ scene, world, lite, plan: cycle, inlaid: inlaid(LK.decal), big: (x, z) => knots.some((n) => Math.abs(n.x - x) < 4.3 && Math.abs(n.z - z) < 4.3 && Math.hypot(n.x - x, n.z - z) < 4.3), people }); }
+      layBell({ beds, addBatch, ribbon, free: (x, z) => ok(x, z) && !inBuilding(x, z), people, lite });
+      stats.kerb = furnishKerbs({ scene, world, beds, lite, chains: LK.chainRoads(roads), racks: L.blocks?.things.racks || [], free, ok, edgeAt: kerbAt }); beds.build(scene, world, 'kerb things'); stats.kerb.lampsAt = districtLamps.at;
     }
     // One prop at true size, instanced (seeded so a run looks the same each time)
     const rng = _seeded('seattle-dressing');
@@ -1581,7 +1598,7 @@ export function buildSeattle(scene, world, opts, K) {
     // Parked cars along the kerbs and in the surface lots (parkedCars.js)
     {
       const { kerb, lot } = parkCars({ K, scene, rng, net: { ...net, edges: net.edges.filter((e) => !e.busOnly) }, roads, lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, lite, majorW: MAJOR_W,
-        blocked: (x, z) => isWater(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) || onPikePlace(x, z, 3) });
+        blocked: (x, z) => isWater(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) || onPikePlace(x, z, 3) || onBell(x, z) || !!cycle?.on(x, z) });
       stats.parkedKerb = kerb; stats.parkedLots = lot;
       Object.assign(stats, count);
     }
@@ -1719,9 +1736,9 @@ export function buildSeattle(scene, world, opts, K) {
 
   // The Market's street, and the people of the town (seattleStreetLife.js, townPeople.js)
   if (glb) {
-    const beds = new Beds(lite), people = new TownPeople({ world, lite, walls: wallsOf(buildings) }), clear = (x, z) => !isWater(x, z) && !onRing(x, z) && !inRingBox(x, z, 1, 1) && !dug?.has(x, z) && !i5?.has(x, z);
+    people.walls = wallsOf(buildings); const beds = new Beds(lite), clear = (x, z) => !isWater(x, z) && !onRing(x, z) && !inRingBox(x, z, 1, 1) && !dug?.has(x, z) && !i5?.has(x, z);
     layMarket({ beds, addBatch, ribbon, lite, ok: clear }); beds.build(scene, world, 'market street');
-    stats.people = peopleTown({ people, zones: parkZones(), roads, lite, free: (x, z) => clear(x, z) && !streets?.on(x, z, 0.1) && !people.walls(x, z) }); people.build(scene);
+    stats.people = peopleTown({ people, zones: parkZones(), roads, lite, edgeAt: kerbAt, free: (x, z) => clear(x, z) && !streets?.on(x, z, 0.1) && !people.walls(x, z) }); { const a = new Skin(lite); bicycle(a); people.bike = a.build().children[0]; } people.build(scene);
     animators.push(people); world.people = people; { const prev = world.crowdHit; world.crowdHit = (x, z, r2) => people.hit(x, z, r2) + (prev ? prev(x, z, r2) : 0); } // (the ring has its own audience)
   }
 
@@ -1739,6 +1756,7 @@ export function buildSeattle(scene, world, opts, K) {
     return [L.spawn.x, L.spawn.z];
   };
   K.setPedCfg({ blocked: (x, z) => isWater(x, z) || onRing(x, z), bounds: B, spawn: sidewalkPoint });
+  if (world.people?.group) world.pedShare = 0.45; // (the town has people of its own; each of the walkers is a draw)
 
   return {
     buildings, grid, bodiesIM, cityAnimators: animators,

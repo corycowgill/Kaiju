@@ -45,7 +45,7 @@ const PAVED = { pale: 1, brick: 1, stone: 1, weave: 1, setts: 1, conc: 1, deck: 
 const WALKS = [[/^(Pike|Pine|Stewart|1st|2nd|3rd|4th|5th|6th|7th|Union|University|Seneca|Olive|Westlake)/, [-30, -125, 165, 90], 5], [/^(1st Avenue|2nd|Bell|Blanchard|Battery|Wall|Western|Vine)/, [-140, -215, 0, -60], 9], [/^(South|1st Avenue South|Occidental|Yesler|2nd|Cherry|James)/, [100, 135, 200, 262], 7], [/^(South (King|Jackson|Weller|Main)|Maynard|6th|7th|8th)/, [200, 195, 292, 262], 8], [/^(Westlake|Terry|Boren|Harrison|Thomas|Republican|Mercer|Fairview|9th)/, [40, -400, 160, -210], 12], [/^(Queen Anne|1st Avenue N|Mercer|Roy|Thomas|Denny)/, [-240, -400, -160, -225], 11], [/^Alaskan Way/, [-120, -90, 95, 205], 8], [/^(1st Avenue South|Occidental|South (Royal|Edgar)|Edgar|4th Avenue South)/, [100, 262, 210, 445], 8], [/^(Broadway|Pike|Pine|Melrose|Bellevue|Summit|Boylston)/, [205, -200, 293, -90], 10]];
 
 /** Everyone. people: TownPeople; zones: the parks' (seattle_parks.json); free(x, z): no house, no lane, no water there. */
-export function peopleTown({ people, zones, roads, lite, free }) {
+export function peopleTown({ people, zones, roads, lite, free, edgeAt }) {
   const k = lite ? 0.24 : 1, H = people;
   for (const z of zones) {
     const share = CROWD[z.name]; if (!share) continue; const y = 0.045 + (z.y || 0);
@@ -59,7 +59,9 @@ export function peopleTown({ people, zones, roads, lite, free }) {
   for (let i = 0; i < 30 * k; i++) { const t = H._r(), q = lerp(29.5, -13.6, t), z = q > 10 ? lerp(-3.9, -21.1, (29.5 - q) / 19.5) : lerp(-21.1, -42, (10 - q) / 23.6); H.knot(q + (H._r() - 0.5) * 2, z + (H._r() - 0.5) * 2, 2 + Math.floor(H._r() * 2), 0.07); }
   for (const [x, z, n, X, Z, pose] of [[32.6, -5.4, 9, 26, -1, 'photo'], [30.6, 1.5, 3, 31.6, 1.4, 'photo'], [31.6, 3.2, 3, 32.9, 3.1, 'photo'], [-103, -274, 8, -106, -262, 'photo'], [21, -1.6, 4, 20, -4, 'stand']]) for (let i = 0; i < n * (lite ? 0.4 : 1); i++) { const px = x + (H._r() - 0.5) * 2.2, pz = z + (H._r() - 0.5) * 1.6; H.add(px, pz, Math.atan2(X - px, Z - pz), H._r() < 0.6 ? pose : 'stand'); }
   // the promenade, the piers, the way to the boats, the terraces up to the Market
-  H.stroll([[-48, -26], [-20, -3], [2, 17], [19, 41], [38, 72], [56, 104], [66, 122]], Math.round(60 * k), 0.8); H.stroll([[-124, -98], [-106, -84], [-76, -58], [-50, -35]], Math.round(18 * k), 0.4); H.stroll([[-205, -170], [-235, -190], [-262, -205]], Math.round(12 * k), 0.5);
+  // (the water's side of Alaskan Way, however wide the game has made that)
+  const shore = (P, n, w) => { let run = []; const cut = () => { if (run.length > 1) H.stroll(run, Math.max(1, Math.round(n * run.length)), w); run = []; }; along(P, 3, (p, q, x, z) => { for (let i = 0; i < 4; i++) { const e = edgeAt?.(x, z, w + 0.5); if (!e) break; const s = -e[2] + e[3] > 0 ? 1 : -1, o = e[6] + w + 0.55; x = e[0] + e[2] * s * o; z = e[1] + e[3] * s * o; } if (edgeAt?.(x, z, 0.1) || !free(x, z)) cut(); else run.push([x, z]); }); cut(); };
+  shore([[-48, -26], [-20, -3], [2, 17], [19, 41], [38, 72], [56, 104], [66, 122]], 0.95 * k, 0.6); shore([[-124, -98], [-106, -84], [-76, -58], [-50, -35]], 0.55 * k, 0.35); H.stroll([[-205, -170], [-235, -190], [-262, -205]], Math.round(12 * k), 0.5);
   // the pavements
   for (const r of roads) {
     if (r.expressway || !r.name) continue; const W = WALKS.find(([re, box]) => re.test(r.name) && r.points.some((p) => p[0] > box[0] && p[0] < box[2] && p[1] > box[1] && p[1] < box[3])); if (!W) continue;
