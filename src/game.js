@@ -1703,12 +1703,14 @@ if (_FIRST) buildWorldCity();
  *  position gameplay reads) still cost every frame's matrix update and
  *  render traversal: ~4,000 of Chicago's ~9,000 scene objects. Taken out of
  *  the scene graph after each flush; Building.collapse only ever removes its
- *  group from its parent, and nothing adds to one after the flush. */
+ *  group from its parent, and nothing adds to one after the flush.
+ *  (handle: not drawn either, only the house's hold on its stretch of a shared mesh, levels/nycHang.js: 2,000 houses
+ *  of New York had one, 4,000 objects walked every frame.) */
 function _detachEmptyBuildingGroups() {
   const gone = new Set();
   for (const b of world.buildings || []) {
     const g = b.group;
-    if (g && g.parent && g.children.length === 0) gone.add(g);
+    if (g && g.parent && g.children.every((c) => c.userData.handle)) gone.add(g);
   }
   // One pass per parent (Object3D.remove one by one splices ~4,000 times)
   for (const parent of new Set([...gone].map((g) => g.parent))) {

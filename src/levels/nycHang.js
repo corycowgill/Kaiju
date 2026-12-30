@@ -30,7 +30,7 @@ export class Hung {
         if (!this.c.lite) { // (what the walls' breaking sees: a mesh of the house's own, that is a stretch of this one)
           const o = new THREE.Object3D(), view = { count: n, getX: (k) => idx[at + k], setX: (k, w) => { idx[at + k] = w; }, set needsUpdate(on) { if (on) sent(); } }, home = b.group.position;
           const p = { getX: (k) => pos[k * 3] - home.x, getY: (k) => pos[k * 3 + 1], getZ: (k) => pos[k * 3 + 2] - home.z };
-          o.name = this.name; o.matrixAutoUpdate = false; o.userData.tears = true; o.userData.pieces = e.pieces; o.geometry = { index: view, attributes: { position: p }, userData: { shared: true }, dispose() {} }; b.group.add(o);
+          o.name = this.name; o.matrixAutoUpdate = false; o.userData.tears = true; o.userData.handle = true; o.userData.pieces = e.pieces; o.geometry = { index: view, attributes: { position: p }, userData: { shared: true }, dispose() {} }; b.group.add(o);
         }
         const collapse = b.collapse;
         b.collapse = (world) => { if (!b.destroyed) { idx.fill(0, at, at + n); sent(); } b.collapse = collapse; return b.collapse(world); };
