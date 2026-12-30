@@ -165,6 +165,53 @@ export function words(text, fg = '#f2f2ee', bg = '#22262a', o = {}) {
   g.restore(); _text.set(key, [x + 1, y + 1, W - 2, h - 2]); _tex.needsUpdate = true; return key;
 }
 
+// ---------------------------------------------------------------- behind the panes of the ground floors
+/** What the plain ground floors ('shop', 'storefront') show: 128 x 192 each, a room seen through its glass, lit from its ceiling. */
+const ROOMS = {
+  shop: ['clothes', 'books', 'goods', 'cafe'], storefront: ['desk', 'lounge', 'blinds', 'gates'],
+};
+const room = (kind) => words('', '#fff', '#2a2c2c', { key: 'room ' + kind, h: 192, w: 128, draw: (g, w, h, u) => {
+  const R = rng(kind.length * 131 + kind.charCodeAt(0) * 7), fill = (c, x, y, a, b, k = 1) => { g.globalAlpha = k; g.fillStyle = c[0] === '#' ? u(c) : c; g.fillRect(x, y, a, b); g.globalAlpha = 1; };
+  const shape = (c, l, k = 1) => { g.globalAlpha = k; g.fillStyle = u(c); g.beginPath(); l.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.fill(); g.globalAlpha = 1; };
+  const round = (c, x, y, a, b) => { g.fillStyle = u(c); g.beginPath(); g.ellipse(x, y, a, b, 0, 0, 7); g.fill(); };
+  const W = { clothes: ['#b8ae9c', '#7d6a54'], books: ['#7a6048', '#5a4636'], goods: ['#c4c4bb', '#9a9a92'], cafe: ['#6d5340', '#4c3a2e'], desk: ['#b4a78f', '#8f8778'], lounge: ['#a39a8a', '#6f665a'], blinds: ['#8f9490', '#5c6062'], gates: ['#a8a69c', '#7f7d76'] }[kind];
+  const B = 146; // (where the back wall meets the floor)
+  fill('#4a4a46', 0, 0, w, 52); fill(W[0], 14, 46, w - 28, B - 46); shape(W[0], [[0, 0], [14, 46], [14, B], [0, h]], 0.72); shape(W[0], [[w, 0], [w - 14, 46], [w - 14, B], [w, h]], 0.6); shape(W[1], [[0, h], [14, B], [w - 14, B], [w, h]]);
+  for (const [y, a, t] of [[12, 34, 4], [26, 28, 3], [38, 24, 2]]) for (const s of [-1, 1]) fill('#fff3d4', w / 2 + s * a - 9 + (s < 0 ? -1 : 1), y, 18, t);
+  const wash = g.createLinearGradient(0, 46, 0, B); wash.addColorStop(0, 'rgba(255,240,205,.34)'); wash.addColorStop(1, 'rgba(20,16,12,.22)'); g.fillStyle = wash; g.fillRect(0, 46, w, B - 46);
+  const T = (l) => l[Math.floor(R() * l.length)], cloth = ['#39465a', '#6b3a3a', '#a89c84', '#2f3233', '#7d8a86', '#c8bfae', '#5c5140', '#8c7a8a'];
+  if (kind === 'clothes') {
+    for (const y of [64, 82]) { fill('#6a5a48', 20, y, 88, 2); for (let x = 22; x < 104; x += 11) for (let k = 0; k < 4; k++) fill(T(cloth), x, y - 3 - k * 3, 9, 2.4); }
+    fill('#50565a', 10, 100, 52, 1.6); fill('#50565a', 12, 100, 1.6, 60); fill('#50565a', 59, 100, 1.6, 60); for (let x = 14; x < 56; x += 5.4) { const c = T(cloth), l = 28 + R() * 16; shape(c, [[x, 104], [x + 2.6, 101], [x + 5.6, 104], [x + 6.2, 104 + l], [x - 0.6, 104 + l]]); fill('rgba(0,0,0,.22)', x + 4.4, 104, 1.4, l); }
+    fill('#8a6c4c', 70, 142, 48, 5); fill('#5e4833', 73, 147, 4, 32); fill('#5e4833', 111, 147, 4, 32); for (let x = 73; x < 110; x += 14) for (let k = 0; k < 5; k++) fill(T(cloth), x, 138 - k * 3.6, 12, 3);
+  } else if (kind === 'books') {
+    for (let r = 0; r < 5; r++) { fill('#3d2c20', 16, 66 + r * 17, 96, 2); for (let x = 17; x < 109;) { const a = 1.6 + R() * 2.4, b = 9 + R() * 5; if (R() < 0.94) fill(T(['#7a3a30', '#33506a', '#d0c4a4', '#45604a', '#b08a44', '#2b2b30', '#8f8a80', '#5c3a5a']), x, 66 + r * 17 - b, a, b); x += a + 0.4; } } for (const x of [16, 63, 110]) fill('#3d2c20', x, 50, 2, B - 50);
+    fill('#8a6844', 22, 152, 84, 6); fill('#5a422c', 26, 158, 76, 26); for (let x = 27; x < 98; x += 12) for (let k = 0, n = 2 + R() * 5; k < n; k++) fill(T(['#a8483a', '#33506a', '#e0d6ba', '#557a5a', '#c09a50']), x + R(), 149 - k * 3, 10, 2.6);
+  } else if (kind === 'goods') {
+    for (let r = 0; r < 6; r++) { const y = 64 + r * 16; for (let x = 17; x < 110;) { const a = 4 + R() * 4, c = T(['#a8453c', '#3a688c', '#c8aa50', '#4f7f5c', '#dad6c8', '#76557c', '#b8733c', '#6f8a94']), n = 1 + Math.floor(R() * 3), b = 7 + R() * 5; for (let k = 0; k < n && x < 110; k++) { fill(c, x, y - b, a, b); fill('#f0ece0', x + 1, y - b * 0.62, a - 2, b * 0.22, 0.75); x += a + 0.5; } } fill('#d4d2c8', 15, y, 98, 2); fill('#e4c860', 15, y + 2, 98, 1, 0.7); }
+    fill('#8c9296', 20, 154, 30, 2); for (let k = 0; k < 8; k++) fill('#8c9296', 21 + k * 4, 154, 1, 20); fill('#8c9296', 20, 172, 30, 2);
+  } else if (kind === 'cafe') {
+    fill('#23241f', 20, 54, 88, 26); for (let c = 0; c < 3; c++) for (let r = 0; r < 5; r++) fill('#ddd6bc', 24 + c * 28, 58 + r * 4, 8 + R() * 13, 1.2, 0.8); fill('#4a3626', 18, 84, 92, 2); for (let x = 20; x < 106; x += 5) round(T(['#c8c0ae', '#8a5a3a', '#5c7068', '#d8d4c8']), x + 2, 81, 1.9, 3);
+    fill('#d6c6a6', 14, 108, 100, 4); fill('#7f5c3e', 14, 112, 100, 36); for (let x = 18; x < 112; x += 8) fill('rgba(30,18,10,.28)', x, 112, 1, 36); fill('#9fa8aa', 26, 92, 24, 16); fill('#3a4042', 29, 96, 18, 5); round('#b86a3a', 82, 104, 5, 3); round('#c98a4c', 94, 104, 5, 3); fill('rgba(210,225,228,.3)', 74, 94, 30, 14);
+    for (const x of [34, 64, 94]) { fill('#1d1a17', x - 0.6, 0, 1.2, 22); round('#1d1a17', x, 26, 7, 5); round('#ffe7ae', x, 30, 5, 2.4); } for (const x of [30, 58, 86]) { round('#3a2a1e', x + 4, 158, 8, 2.4); fill('#2a2320', x + 3, 158, 2, 26); round('#2a2320', x + 4, 184, 6, 1.6); }
+  } else if (kind === 'desk') {
+    for (let y = 46; y < B; y += 25) fill('rgba(70,58,42,.4)', 14, y, w - 28, 1); for (let x = 14; x < w - 14; x += 33) fill('rgba(70,58,42,.4)', x, 46, 1, B - 46); for (const x of [74, 93]) { fill('#5f676b', x, 78, 16, B - 78); fill('#8b9498', x + 1.5, 80, 6, B - 80); fill('#8b9498', x + 8.5, 80, 6, B - 80); fill('#ffd98a', x + 6, 73, 4, 2); }
+    fill('#5a4230', 18, 128, 46, 30); fill('#d9d4c8', 15, 124, 52, 4.5); fill('#25282a', 30, 113, 12, 9); fill('#25282a', 35, 121, 2, 4); fill('rgba(255,236,196,.4)', 18, 156, 46, 3); shape('#e8dcc0', [[40, h], [52, B], [76, B], [88, h]], 0.24);
+  } else if (kind === 'lounge') {
+    fill('#e4ddcd', 26, 62, 42, 30); for (const [c, x, y, a, b] of [['#7e96a4', 29, 65, 18, 14], ['#b8895a', 45, 73, 20, 16], ['#4e5f56', 33, 77, 14, 12]]) fill(c, x, y, a, b); fill('#4e565c', 18, 126, 58, 15); fill('#5e686e', 16, 138, 62, 15); for (const x of [18, 38, 58]) fill('rgba(0,0,0,.24)', x + 19, 126, 1, 26); fill('#24282a', 18, 153, 3, 6); fill('#24282a', 73, 153, 3, 6);
+    fill('#d2cabc', 94, 142, 14, 20); for (let k = 0; k < 40; k++) round(T(['#3f5f3a', '#557a48', '#2f4a2e']), 101 + (R() - 0.5) * 24, 120 + (R() - 0.5) * 42, 3.2, 1.8); round('#8a7458', 46, 170, 20, 4); fill('#4a3c2e', 45, 170, 2, 14); shape('#7a5f52', [[8, h], [20, 156], [84, 156], [92, h]], 0.35);
+  } else if (kind === 'blinds') {
+    for (const x of [18, 68]) { fill('#b9b4a8', x, 124, 44, 3); fill('#6a6c6c', x + 2, 127, 2, 26); fill('#6a6c6c', x + 40, 127, 2, 26); fill('#1f2426', x + 8, 107, 17, 12); fill('#7fa0b4', x + 9.5, 108.5, 14, 9); fill('#1f2426', x + 15, 119, 3, 5); fill('#33383b', x + 28, 118, 12, 22); } fill('#c9c6b8', 40, 76, 48, 22); for (let k = 0; k < 6; k++) fill('#8a4038', 44 + k * 7, 94 - 3 - R() * 11, 4, 3 + R() * 9);
+    for (let y = 0; y < 84; y += 3.4) { fill('#c9c5b7', 0, y, w, 2.4); fill('#6d6a60', 0, y + 2.4, w, 1); } fill('#a8a498', 0, 84, w, 3);
+  } else {
+    for (const [x, a] of [[18, 26], [84, 26]]) { fill('#5f6769', x, 66, a, B - 66); fill('#7f8a8d', x + 2, 68, a / 2 - 3, B - 70); fill('#7f8a8d', x + a / 2 + 1, 68, a / 2 - 3, B - 70); } fill('#3e4244', 48, 70, 32, 20); fill('#a4b8bc', 50, 72, 28, 16); for (let x = 12; x < 116; x += 26) { fill('#a3a9aa', x, 132, 7, 36); fill('#c9cdcc', x, 129, 7, 4); fill('rgba(170,205,210,.5)', x + 7, 138, 9, 20); fill('#58c070', x + 2, 134, 3, 2); }
+  }
+  const veil = g.createLinearGradient(0, 0, 0, h); veil.addColorStop(0, 'rgba(18,26,32,.5)'); veil.addColorStop(0.35, 'rgba(18,26,32,.22)'); veil.addColorStop(1, 'rgba(18,24,28,.34)'); g.fillStyle = veil; g.fillRect(0, 0, w, h);
+  shape('#c4d4dc', [[20, 0], [46, 0], [8, h], [0, h], [0, 96]], 0.09); shape('#c4d4dc', [[92, 0], [102, 0], [70, h], [58, h]], 0.07);
+  const F = kind === 'cafe' || kind === 'books' ? '#2b2a28' : ROOMS.shop.includes(kind) ? '#34383a' : '#777a7a', D = 'rgba(0,0,0,.3)';
+  for (const x of [0, 61, w - 5]) { fill(F, x, 0, 5 + (x === 61), h); fill(D, x + 5 + (x === 61), 0, 1.4, h); } for (const [y, t] of [[0, 6], [42, 4], [h - 13, 13]]) { fill(F, 0, y, w, t); fill(D, 0, y + t, w, 1.4); }
+} });
+
 /** A picture's or some words' four corners in the sheet's own measure, anticlockwise from the lower left: for quads not made by a mason. */
 export function corners(name) { const [x, y, w, h] = new Mason(1).frame(name); return [[x / PW, (y + h) / PH], [(x + w) / PW, (y + h) / PH], [(x + w) / PW, y / PH], [x / PW, y / PH]]; }
 /** The one material. */
@@ -175,6 +222,7 @@ export function material() {
   _tex = new THREE.CanvasTexture(cv); _tex.flipY = false; _tex.colorSpace = THREE.SRGBColorSpace; _tex.wrapS = THREE.RepeatWrapping; _tex.anisotropy = isMobile ? 2 : 8; _tex.userData.shared = true;
   _mat = new THREE.MeshStandardMaterial({ name: 'dc masonry', map: _tex, roughness: 0.8, metalness: 0 }); _mat.color.setRGB(GAIN, GAIN, GAIN);
   _mat.userData.shared = true; _mat.userData.dcFacade = true;
+  const v = (y) => (y / PH).toFixed(5); _mat.defines.LOOK_PICS = `vec3( ${v(BAND.pics[0])}, ${v(BAND.fluteM[0])}, ${v(BAND.text[0])} )`; // (look.js: no joints over these)
   return _mat;
 }
 /** The same, for what is not laid in courses: the look layer draws joints of masonry over the walls of the great buildings' material (look.js). */
@@ -249,7 +297,10 @@ export class Mason {
   /** A picture on any four corners, anticlockwise from its lower left. */
   panel(name, a, b, c, d) { const [x, y, w, h] = this.frame(name); return this.q(a, b, c, d, [[x, y + h], [x + w, y + h], [x + w, y], [x, y]]); }
   /** Where a picture, or a piece of lettering, is in the sheet: [x, y, w, h]. */
-  frame(name) { const i = PICS.indexOf(name); if (i >= 0) return [(i % 32) * 64 + 1, picY(i) + 1, 62, 126]; material(); return _text.get(name) || [0, BAND.cells[0], 8, 8]; }
+  frame(name) {
+    // (a ground floor's window shows a room; two together the same, and a house's near and far model alike: its height says which comes first)
+    const l = ROOMS[name]; if (l) name = room(l[(Math.round((this.H || 0) * 37) + (((this.seen = (this.seen ?? -1) + 1) >> 1) * 5 >> 1)) % 4]);
+    const i = PICS.indexOf(name); if (i >= 0) return [(i % 32) * 64 + 1, picY(i) + 1, 62, 126]; material(); return _text.get(name) || [0, BAND.cells[0], 8, 8]; }
   strip(m, a, b, y0, y1, u0 = 0) { return this.quad(m, [a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]], true, u0); }
   /** A box w x h x d on (x, y, z); skip: faces left out, of n e s w t b (its bottom is, near the ground). */
   box(m, w, h, d, x = 0, y = 0, z = 0, skip = '', top = m) {

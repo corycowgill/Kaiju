@@ -939,7 +939,7 @@ export function buildDc(scene, world, opts, K) {
     }
     // Traffic lights (signals.js: what to say there to add one or refuse one): on posts at the kerb, as Washington has them
     cityLights({ K, scene, world, animators, buildings, lite, roads, points: L.signals, traffic: net, prop: 'chi_traffic_signal', height: 1.7, tile: lite ? Infinity : 480,
-      post: { c: { pole: [0, 15], head: [1, 15], red: [2, 15], amber: [3, 15], green: [4, 15] }, H: 4.4, two: true }, arm: () => false,
+      post: { c: { pole: [0, 15], head: [1, 15], red: [2, 15], amber: [3, 15], green: [4, 15] }, H: 4.4, two: true, walk: true }, arm: () => false,
       on: (x, z, pad) => streets.on(x, z, pad), free: (x, z) => !isWater(x, z) && !onRing(x, z) && !inRingBox(x, z) && !decks.at(x, z, null, 0.5) });
     // Parked cars along the kerbs and in the surface lots (parkedCars.js)
     {

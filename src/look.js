@@ -352,6 +352,11 @@ const ALBEDO = `
             #ifdef USE_AOMAP
               on *= step( 0.5, aoMapIntensity - 10.0 * lkCls ); // (OWN_MASONRY)
             #endif
+            #if defined( LOOK_PICS ) && defined( USE_MAP )
+              // (a sheet that holds pictures as well, shop windows, doors, names: LOOK_PICS is from where to where down it, and
+              // from where to its end, they stand; a wall's joints ran on right across them)
+              { const vec3 pk = LOOK_PICS; on *= 1.0 - max( step( pk.x, vMapUv.y ) * step( vMapUv.y, pk.y ), step( pk.z, vMapUv.y ) ); }
+            #endif
             float jw = brick ? 0.007 : 0.008, vis = on * ( 1.0 - smoothstep( cs.y * 0.16, cs.y * 0.42, lkPx ) );
             if ( vis > 0.0 ) {
               vec2 g = q / cs; float row = floor( g.y ); g.x += 0.5 * mod( row, 2.0 );
