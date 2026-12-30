@@ -25,6 +25,13 @@ own('rockefeller_rink', 'The Rink at Rockefeller Center', ROCK(-5, -2.61), 5.2, 
 own('radio_city_music_hall', 'Radio City Music Hall', ROCK(-30.35, -19.4), 14.1, 9.2, 6.6);
 own('1270_avenue_of_the_americas', '1270 Avenue of the Americas', ROCK(-40.75, -19.4), 6.7, 9.2, 24.9);
 own('international_building', 'International Building', ROCK(0.7, -19.4), 17.8, 9.2, 31.2);
+const HY = frame(-332.9, 182.6);
+own('the_shed', 'The Shed', HY(1.1, -0.35), 15, 8.5, 7.9);
+own('hudson_yards_15', '15 Hudson Yards', HY(-9.4, 0), 5.6, 8.8, 55.7);
+own('hudson_yards_55', '55 Hudson Yards', frame(-316.8, 139.6)(0.25, -0.2), 11.8, 10.8, 47.5);
+own('via_57_west', 'VIA 57 West', frame(-169.1, -221.5)(0.4, -0.35), 29.2, 10.8, 28.4);
+own('sky_42', 'Sky', frame(-268.9, -1.4)(-0.3, 0), 26.2, 11.3, 41.2);
+own('sutton_tower', 'Sutton Tower', frame(366.8, 71.5)(0, 0.3), 4.8, 4.8, 51.6);
 
 /** As landmarks of the layout. */
 export const OWN = list;
@@ -34,7 +41,7 @@ export const ownAt = (id) => list.find((o) => o.id === id);
 /** Landmarks of the layout that stood off their place: where they are. */
 export const MOVED = {};
 /** One-off models and landmarks that give way to what is built here. */
-export const RETIRED = new Set(['david_h_koch_theater', 'irene_diamond_building', 'block_b1245', 'block_b1322', '1270_avenue_of_the_americas', 'british_empire_building', 'la_maison_fran_aise']);
+export const RETIRED = new Set(['david_h_koch_theater', 'irene_diamond_building', 'block_b1245', 'block_b1322', '1270_avenue_of_the_americas', 'british_empire_building', 'la_maison_fran_aise', 'park_425', 'block_b1404']);
 /** Lots that are not built: what stood on open ground (plazas, parks, piers, ramps, the rail yard), and what gives way to the above. */
 export const LOTS_OUT = new Set([
   'b2724', // the UN's low library, its outline bent round the Secretariat's foot: as a box it ran right through the tower
@@ -48,13 +55,14 @@ export const LOTS_OUT = new Set([
   'b2859', // on Grand Central's viaduct
   'b2853', // on the High Line
   'b1417', 'b1405', 'b320', 'b59', 'b39', 'b2839', 'b2867', // Rockefeller Center, built in code
+  'b20', 'b1872', 'b2557', 'b1771', // 15 and 55 Hudson Yards, VIA 57 West, Sky
 ]);
 
 /** Lots that give up a part to what is built here: what is left of them, each [u0, u1] or [u0, u1, v0, v1] from the lot's middle. */
 export const PARTS = {
   b2022: [], b2080: [[3.1, 7.3, 0, 6.1], [-2.9, 0.1, -6.1, 0]], b2100: [[-10.7, -1.5, -6.15, 0], [-10.7, 0, 0, 6.15], [0, 10.7, 0, 6.15]], b2017: [[1.7, 7.3]], b2135: [[-12.8, -3], [-3, 6.8]], b2159: [[-10.65, -3], [-3, 4.4]], b1693: [[-7.3, -4.9], [1.1, 7.3]],
   b1940: [[-11.4, -2.7, -6.05, 0], [-2.7, 5.9, -6.05, 0], [-11.4, -5.6, 0, 6.05], [-0.8, 5.3, 0, 6.05]], b2211: [[-8.4, -2.35], [3.95, 8.4]], b2219: [], b1837: [[-6.7, -1.6, -6, 0], [5.15, 6.7, -6, 0], [-6.7, 6.7, 0, 6]], b2283: [[-8.6, -5.35, -6.1, 0], [2.95, 8.6, -6.1, 0], [-8.6, 0, 0, 6.1], [0, 8.6, 0, 6.1]],
-  b1245: [], b1750: [[-10.65, -6.25, -6.15, -6.1]], b1574: [], b1739: [], b1322: [],
+  b1245: [], b1750: [[-10.65, -6.25, -6.15, -6.1]], b1574: [], b1739: [], b1322: [], b1404: [[-4.55, 3.35]],
 };
 const parts = (o) => {
   const P = PARTS[o.id]; if (!P) return [o];
