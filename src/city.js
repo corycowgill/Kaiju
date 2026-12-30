@@ -7832,7 +7832,7 @@ function _levelCars(level) {
   const american = ['chicago', ...Object.keys(MAP_LEVELS).filter((k) => k !== 'tokyo')];
   const us = chicagoVehicleGLBs().filter((v) => !/sedan_(red|blue|silver)/.test(v.url)).map((v) => ({ ...v, levels: /cta_bus/.test(v.url) ? ['chicago'] : /chicago_taxi/.test(v.url) ? american.filter((k) => k !== 'nyc' && k !== 'dc') : /police_suv/.test(v.url) ? american.filter((k) => k !== 'dc') : american })); // (Washington's cabs and police are its own: fleet.js)
   const private_ = sfVehicleGLBs().filter((v) => /sf_(hatch_ev|sedan|suv)\./.test(v.url)).map((v) => ({ ...v, levels: american }));
-  const fleet = level === 'tokyo' ? [] : fleetVehicles(american, isMobile, _cachedGLB);
+  const fleet = level === 'tokyo' ? [] : fleetVehicles(american, isMobile, _cachedGLB, level);
   const own = level === 'chicago' ? [...us, ...private_, ...fleet] : MAP_LEVELS[level] ? [...us.filter((v) => v.levels.includes(level)), ...(level === 'tokyo' ? [] : [...private_, ...fleet]), ...MAP_LEVELS[level].vehicles()] : [];
   const all = new Map();
   for (const d of [...CAR_GLBS.filter((d) => !d.levels || d.levels.includes(level)), ...own]) {

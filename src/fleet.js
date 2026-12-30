@@ -13,8 +13,10 @@ import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometr
 const S = 1024, SH = 2048, PAL_Y = 768, CW = 16, CH = 64; // (its lower half: the people)
 // surface: [gloss 0..255 rough, metal, glow]
 const SURF = { paint: [62, 40, 0], satin: [120, 30, 0], glass: [22, 120, 0], rubber: [235, 0, 0], plastic: [165, 0, 0], chrome: [70, 200, 0], steel: [105, 190, 0], lamp: [30, 60, 90], tail: [40, 40, 95], cargo: [225, 0, 0] };
+// The firms' names are Chicago's, where the traffic was first made; another city's own, line for line
+const NAMES = { dc: { sanitation: ['PUBLIC WORKS'], bread: ['Cherry Tree'], concrete: ['TIDEWATER CONCRETE'], plumb: ['DISTRICT'] } };
 const PICS = {}; // name -> [x, y, w, h] on the canvas
-let _half = 1, _people = null, _mat = null, _cv = null, _cells = new Map(), _tex = [];
+let _city = '', _letter = null, _half = 1, _people = null, _mat = null, _cv = null, _cells = new Map(), _tex = [];
 const rgb = (h, k = 1) => `rgb(${(h >> 16 & 255) * k | 0},${(h >> 8 & 255) * k | 0},${(h & 255) * k | 0})`;
 
 function atlas() {
@@ -56,20 +58,22 @@ function atlas() {
   pic('doors', 640, 192, 128, 128, 'satin', (c, w, h) => { g0(c, w, h, '#c4c6c5'); c.fillStyle = '#26282a'; c.fillRect(w / 2 - 1.5, 0, 3, h); for (const x of [28, 46, 82, 100]) { c.fillStyle = '#7d8284'; c.fillRect(x, 4, 4, h - 8); c.fillStyle = '#3e4244'; c.fillRect(x - 5, h * 0.62, 14, 6); } c.strokeStyle = '#7b7f81'; c.lineWidth = 5; c.strokeRect(0, 0, w, h); for (const x of [6, 108]) { c.fillStyle = '#b3201c'; c.fillRect(x, h - 10, 16, 5); } });
   pic('locker', 768, 192, 128, 128, 'steel', (c, w, h) => { const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#9da2a5'); g.addColorStop(0.5, '#cfd2d3'); g.addColorStop(1, '#8a8f92'); c.fillStyle = g; c.fillRect(0, 0, w, h); for (let y = 6; y < h; y += 10) { c.fillStyle = 'rgba(0,0,0,.28)'; c.fillRect(6, y, w - 12, 1.6); } c.strokeStyle = '#5b5f62'; c.lineWidth = 5; c.strokeRect(1, 1, w - 2, h - 2); c.fillStyle = '#2f3234'; c.fillRect(w / 2 - 13, h - 18, 26, 7); });
   pic('gauges', 896, 192, 128, 128, 'steel', (c, w, h) => { c.fillStyle = '#8f9497'; c.fillRect(0, 0, w, h); for (let i = 0; i < 9; i++) { const x = 22 + (i % 3) * 42, y = 20 + (i / 3 | 0) * 30; disc(c, x, y, 11, '#26282a'); disc(c, x, y, 9, '#e8e8e2'); c.fillStyle = '#b3201c'; c.fillRect(x - 1, y - 7, 2, 8); } for (const x of [30, 64, 98]) { disc(c, x, 110, 12, '#c4a04a'); disc(c, x, 110, 7, '#2a2c2e'); } });
-  const words = (name, x, y, w, h, bg, fg, lines, surf = 'paint') => pic(name, x, y, w, h, surf, (c) => { c.fillStyle = bg; c.fillRect(0, 0, w, h); c.textAlign = 'center'; for (const [t, size, ty, col, font] of lines) { c.fillStyle = col || fg; c.font = `${font || 'bold'} ${size}px Arial`; c.fillText(t, w / 2, ty, w - 8); } });
+  const words = (name, x, y, w, h, bg, fg, all, surf = 'paint') => pic(name, x, y, w, h, surf, (c) => { const own = NAMES[_city]?.[name], lines = all.map((l, i) => (own?.[i] ? [own[i], ...l.slice(1)] : l)); c.fillStyle = bg; c.fillRect(0, 0, w, h); c.textAlign = 'center'; for (const [t, size, ty, col, font] of lines) { c.fillStyle = col || fg; c.font = `${font || 'bold'} ${size}px Arial`; c.fillText(t, w / 2, ty, w - 8); } });
   words('school', 512, 320, 256, 48, '#d99a1a', '#17181a', [['SCHOOL BUS', 38, 38]]);
   words('ambulance', 768, 320, 256, 64, '#d4d5d1', '#c4401a', [['AMBULANCE', 38, 42]]);
   words('fire', 512, 368, 256, 48, '#a11a17', '#e8d9a0', [['FIRE DEPT', 38, 37]]);
-  words('sanitation', 768, 384, 256, 64, '#c6c8c4', '#22528c', [['STREETS & SANITATION', 21, 26], ['KEEP IT CLEAN', 20, 52, '#3d7a45']]);
-  words('bread', 512, 416, 256, 96, '#cfcdc4', '#23568c', [['Lakeside', 40, 42, '#a0321f', 'italic bold'], ['BAKING CO.', 30, 78]]);
   words('parcel', 768, 448, 256, 64, '#4a3222', '#d2a63c', [['PARCELWAY', 36, 45]]);
+  _letter = () => {
+    words('sanitation', 768, 384, 256, 64, '#c6c8c4', '#22528c', [['STREETS & SANITATION', 21, 26], ['KEEP IT CLEAN', 20, 52, '#3d7a45']]);
+    words('bread', 512, 416, 256, 96, '#cfcdc4', '#23568c', [['Lakeside', 40, 42, '#a0321f', 'italic bold'], ['BAKING CO.', 30, 78]]);
+    words('concrete', 768, 512, 256, 64, '#d2d3cf', '#a82f1a', [['PRAIRIE CONCRETE', 26, 42]]);
+    words('plumb', 512, 576, 256, 96, '#cccdc9', '#22528c', [['HALSTED', 36, 40], ['PLUMBING & HEATING', 23, 72, '#b0301f']]);
+  }; _letter(); // (what is lettered anew for a city: NAMES)
   words('taco', 0, 448, 256, 96, '#c7852a', '#7e1f17', [['TACOS', 50, 52], ['AL CARB\u00d3N', 26, 82, '#f0e4c4']]);
   words('ice', 256, 448, 256, 96, '#e4dfd2', '#c65a84', [['Swirly\u2019s', 48, 50, '#c65a84', 'italic bold'], ['ICE CREAM', 28, 82, '#3f8a9c']]);
   words('tours', 512, 512, 256, 64, '#961b20', '#f0d9a0', [['SKYLINE TOURS', 32, 43]]);
-  words('concrete', 768, 512, 256, 64, '#d2d3cf', '#a82f1a', [['PRAIRIE CONCRETE', 26, 42]]);
   words('towing', 0, 544, 256, 64, '#8f1a1f', '#f1ece0', [['METRO TOWING', 32, 32], ['24 HR', 20, 56, '#e8c23a']]);
   words('fuel', 256, 544, 256, 64, '#b9bdbf', '#2a4f86', [['MIDWAY FUELS', 32, 43]], 'steel');
-  words('plumb', 512, 576, 256, 96, '#cccdc9', '#22528c', [['HALSTED', 36, 40], ['PLUMBING & HEATING', 23, 72, '#b0301f']]);
   words('electric', 768, 576, 256, 96, '#2f4f78', '#eceadf', [['VOLT BROS.', 38, 42, '#e8c23a'], ['ELECTRIC', 28, 76]]);
   words('cab', 0, 704, 128, 32, '#e8a80c', '#17181a', [['TAXI', 28, 17]]); words('dsny', 128, 704, 256, 32, '#d4d6d2', '#3d6b3a', [['CITY SANITATION', 25, 17]]);
   // (Washington's: the names on its police cars are those they bear; the food trucks' are nobody's)
@@ -536,8 +540,8 @@ const MIX = { nyc: { yellow_cab: 26, sedan_black: 7, sedan_silver: 4, sedan_whit
     sedan_silver: 8, sedan_black: 9, sedan_white: 8, sedan_blue: 5, suv_grey: 8, suv_white: 8, van_white: 5, parcel_van: 4, ambulance: 2, fire_engine: 1, school_bus: 2, semi_red: 0.2, semi_blue: 0.2, tanker: 0, flatbed_steel: 0.4, cement_mixer: 0.5 } };
 
 /** The fleet as vehicle defs (city.js _levelCars): url is only a name, build(low) the model or its light one once ready; load fetches a GLB. */
-export function fleetVehicles(levels, phone, load) {
-  _half = phone ? 0.5 : 1;
+export function fleetVehicles(levels, phone, load, city = '') {
+  _half = phone ? 0.5 : 1; if (city !== _city) { _city = city; if (_mat) { _letter(); for (const t of _tex) t.needsUpdate = true; } }
   const ready = load('./assets/vehicles/people.glb').then(({ scene }) => { const o = {}; scene.traverse((m) => { if (m.isMesh) { o[m.name] = m.geometry; o.picture = m.material.map?.image; } }); if (o.picture) _people = o; }).catch((e) => console.warn('fleet: no people', e));
   return KINDS.filter((v) => !phone || v[5]?.phone).map(([name, make, args, len, weight, o = {}]) => ({
     url: 'fleet:' + name, len, weight, levels: o.own ? [o.own] : levels, mix: Object.fromEntries(Object.entries(MIX).map(([k, m]) => [k, m[name] ?? weight * 0.2])), parked: false, minRoadW: o.big ? 6.5 : 0,
