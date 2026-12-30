@@ -78,8 +78,9 @@ export function arcade(S, c, w, h, d, n, ow, sp, o = {}) {
 export function plinth(S, c, w, d, h, name = '', o = {}) {
   const e = o.step ?? 0.14, y0 = e ? 0.12 : 0;
   if (e) S.box(o.foot || c, w + e * 4, 0.06, d + e * 4, 0, 0, 0).box(o.foot || c, w + e * 2, 0.06, d + e * 2, 0, 0.06, 0);
-  S.box(c, w * 1.08, h * 0.12, d * 1.08 + 0.02, 0, y0, 0); S.box(c, w * 0.94, h * 0.76, d * 0.94, 0, y0 + h * 0.12, 0); S.box(c, w * 1.1, h * 0.12, d * 1.1, 0, y0 + h * 0.88, 0);
-  if (name) { const lines = name.split('/'), lh = Math.min(h * 0.2, 0.16); lines.forEach((t, i) => S.sign(t, o.ink || 'stone', lh, 0, y0 + h * 0.6 - i * lh * 1.15, d * 0.47 + 0.012, 0, { w: w * 0.84 })); }
+  const lum = (c >> 16 & 255) + (c >> 8 & 255) + (c & 255), warm = (c >> 16 & 255) - (c & 255) > 9; // (the die in courses of cut stone; the darkest granites are polished and plain)
+  S.box(c, w * 1.08, h * 0.12, d * 1.08 + 0.02, 0, y0, 0); if (lum > 290) S.block(warm ? 'granite' : 'greystone', w * 0.94, h * 0.76, d * 0.94, 0, y0 + h * 0.12, 0, 0, { top: null }); else S.box(c, w * 0.94, h * 0.76, d * 0.94, 0, y0 + h * 0.12, 0); S.box(c, w * 1.1, h * 0.12, d * 1.1, 0, y0 + h * 0.88, 0);
+  if (name) { const lines = name.split('/'), lh = Math.min(h * 0.2, 0.16); lines.forEach((t, i) => S.sign(t, o.ink || 'dark', lh, 0, y0 + h * 0.6 - i * lh * 1.15, d * 0.47 + 0.012, 0, { w: w * 0.84 })); }
   return y0 + h;
 }
 /** Beasts of bronze, facing +x, l long: { body, legs, neck, head, tail } in parts of l. kind: horse, dog, bear, cat, goat. */

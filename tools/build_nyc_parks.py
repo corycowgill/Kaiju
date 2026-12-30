@@ -416,7 +416,7 @@ def seat(x, z, r, high=False):
     if not near(taken_b, x, z, 0.5): mark(taken_b, x, z); OUT['benches'].append((round(x, 2), round(z, 2), round(r, 2)) + ((1,) if high else ()))
 def lamp(x, z, high=False): mark(taken_l, x, z); OUT['lamps'].append((round(x, 2), round(z, 2)) + ((1,) if high else ()))
 REGIONS = {'cp': clean(cp)}; HIGH = {'cp': False}
-DRY = {'water_15'}; wat_n = U([clean(Polygon(w['polygon'], [h for h in w.get('holes', []) if len(h) > 2])) for w in L['water'] if w['id'] not in DRY])
+DRY = {'water_13', 'water_15'}; wat_n = U([clean(Polygon(w['polygon'], [h for h in w.get('holes', []) if len(h) > 2])) for w in L['water'] if w['id'] not in DRY])
 GONE = set()
 
 # what is built there already (src/levels/nycOwn.js): lots that are gone, and houses with ground of their own

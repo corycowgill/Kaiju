@@ -169,7 +169,7 @@ function penn(c, Q) {
   const S1 = ownAt('penn_1_shops'), t = new Skin(); t.bar('curtaindk', -3.9, 3.9, -6, 6, 0, 1.9, { m: 2, rim: 0.16, rimc: 0x3a3e42 }); for (const [len, x, y, r] of [[11.6, 3.912, 0, Math.PI / 2], [11.6, -3.912, 0, -Math.PI / 2], [7.4, 0, 6.012, 0], [7.4, 0, -6.012, Math.PI]]) t.wall('shops', len, 0.92, x, 0.03, y, r); t.box('steel', 8, 0.1, 12.2, 0, 0.98, 0); t.bar('louver', -2, 1.5, -3, 1, 1.9, 2.5, {});
   Q.put('penn_1_shops', S1.x, S1.z, GRID, [7.8, 12, 1.9], t, { hp: 60, tint: 0x3a3e42, land: null });
   // the old post office's whole inscription, its lamps and flags
-  const f = new Skin(), z = 105.62 * M; f.sign('NEITHER SNOW NOR RAIN NOR HEAT NOR GLOOM OF NIGHT STAYS THESE COURIERS FROM THE SWIFT COMPLETION OF THEIR APPOINTED ROUNDS', 'stone', 0.27, 0, 21.9 * M, z, 0, { w: 16.7, back: STONE, board: 0.07, full: 17, thick: 0.04 });
+  const f = new Skin(), z = 105.62 * M; f.sign('NEITHER SNOW NOR RAIN NOR HEAT NOR GLOOM OF NIGHT STAYS THESE COURIERS FROM THE SWIFT COMPLETION OF THEIR APPOINTED ROUNDS', 'stone', 0.27, 0, 22.93 * M, z, 0, { w: 16.9, back: STONE, board: 0.07, full: 17.4, thick: 0.05 });
   for (const s of [-1, 1]) { f.flag([0xb22234, 0xf4f0ea, 0xb22234, 0xf4f0ea, 0xb22234], s * 9.8, 32.3 * M * 0.8, 107.5 * M, 2.2, 1.1, { l: 0.8, hh: 0.48, r: 0.025 }); for (const u of [47.5, 54.5]) lamp(f, s * u * M, 110.4 * M, 0.9, { n: 1, r: 0.09, c: BRONZE }); }
   Q.hang('moynihan_train_hall', f, -0.508 + Math.PI / 2, {});
   const ny = new Skin(); ny.wall('shops', 11.6, 0.95, 0, 0.03, 26.72 * M); ny.box(0x8c1f2a, 3, 0.12, 0.9, 0, 1.05, 27.5 * M); ny.sign('NEW YORKER', 'gold', 0.3, 0, 1.18, 29.6 * M, 0, { board: 0.05, back: 0x8c1f2a }); Q.hang('new_yorker_hotel', ny, -0.505 + Math.PI / 2, {});
