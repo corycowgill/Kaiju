@@ -1,6 +1,6 @@
 // The rest of San Francisco's best known by hand: Grace Cathedral with its two towers and its gilded doors, the white spires of Saints Peter and Paul, the
 // St. Francis on Union Square, the Phelan and Hobart buildings, the Main Library, Davies Hall. In a landmark's own frame, x and z along its lot.
-import { rect, grow } from './sfPaint.js';
+import { rect, grow, smooth } from './sfPaint.js';
 import { shop, band, crown } from './sfBlocks.js';
 
 const PI = Math.PI, V = PI / 2, FR = 0x3c4644, ROOF = 0x8c8a84, SL = 0x646b6d;
@@ -149,7 +149,98 @@ function davies(a) {
   a.run([10.95, 8.2], [10.95, 1.2], (b) => { b.box(c, 3.0, 0.16, 1.4, 0, 1.36, 0.5); b.text(0x55534e, 'DAVIES SYMPHONY HALL', 0.26, 0, 3.12, 0.16); });
 }
 
+/** A pipe of square section through pts, a path in the wall's plane ([along, up]), w across the plane and s thick in it (a number, or one a point), mitred at
+ *  its bends; open: its last end is a dark hole with a lip. */
+function tube(a, c, pts, w, s, open = null) {
+  const n = pts.length, dir = (i) => { const p = pts[i], q = pts[i + 1], l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(q[0] - p[0]) / l, (q[1] - p[1]) / l]; }, z = w / 2;
+  const off = pts.map((p, i) => { const e = dir(Math.max(0, i - 1)), f = dir(Math.min(n - 2, i)), d = 1 + e[0] * f[0] + e[1] * f[1], t = (Array.isArray(s) ? s[i] : s) / 2 / Math.max(0.35, d); return [-(e[1] + f[1]) * t, (e[0] + f[0]) * t]; });
+  const P = (i, k, u) => [pts[i][0] + off[i][0] * k, pts[i][1] + off[i][1] * k, u];
+  for (let i = 0; i + 1 < n; i++) a.face(c, P(i, -1, z), P(i + 1, -1, z), P(i + 1, 1, z), P(i, 1, z)).face(c, P(i + 1, -1, -z), P(i, -1, -z), P(i, 1, -z), P(i + 1, 1, -z)).face(c, P(i, 1, z), P(i + 1, 1, z), P(i + 1, 1, -z), P(i, 1, -z)).face(c, P(i, -1, -z), P(i + 1, -1, -z), P(i + 1, -1, z), P(i, -1, z));
+  a.face(c, P(0, -1, -z), P(0, -1, z), P(0, 1, z), P(0, 1, -z)).face(c, P(n - 1, -1, z), P(n - 1, -1, -z), P(n - 1, 1, -z), P(n - 1, 1, z));
+  if (open !== null) { const e = dir(n - 2), k = 0.62, h = z * k, m = [pts[n - 1][0] + e[0] * 0.012, pts[n - 1][1] + e[1] * 0.012], O = off[n - 1], Q = (t, u) => [m[0] + O[0] * t * k, m[1] + O[1] * t * k, u]; a.face(open, Q(-1, h), Q(-1, -h), Q(1, -h), Q(1, h)); }
+}
+
+/** The Vaillancourt Fountain, 1971: a jumble of square concrete pipes, forty feet high, thrown up along the two landward sides of a five-cornered pool; their open
+ *  ends pour into it, square slabs lead out over the water. */
+function vaillancourt(a) {
+  const c = 0xa39d92, c2 = 0x8b857a, d = smooth(0x2b2925), w = smooth(0xb9cdd2), pool = [[-4.7, -0.4], [-3.7, 3.6], [0.3, 4.8], [3.1, 3.7], [0.5, -0.95]], lite = a.lite, S = 0.42;
+  a.prism(c, grow(pool, 0.16), 0, 0.2, { top: c }); a.prism(c2, grow(pool, 0), 0.2, 0.06, { top: 'glassG' });
+  for (const [x, z, r] of [[-2.6, 2.6, 0.2], [-1.7, 2.1, 0.2], [-0.9, 2.7, 0.2], [-0.2, 1.9, 0.2], [0.6, 2.5, 0.2], [1.2, 3.2, 0.2], [-0.5, 3.6, 0.2], [-2.7, 1.5, 0.2]]) a.at(x, 0, z, r, (b) => b.box(c, 0.62, 0.36, 0.62, 0, 0, 0));
+  // the walks behind, a wall on the pool and a rail, two flights up
+  a.run([-3.6, -1.35], [0.7, -1.75], (b, l) => { b.box(c, l, 0.85, 0.8, 0, 0, -0.4); b.pane(d, 0.5, 0.5, -1.2, 0.2, 0.01).pane(d, 0.5, 0.5, 0.9, 0.2, 0.01); for (let i = 0; i < 6; i++) b.box(c2, 0.2, 0.85 - i * 0.14, 0.7, -l / 2 - 0.1 - i * 0.2, 0, -0.42); if (!lite) for (const y of [1.0, 1.14]) b.box('steel', l, 0.025, 0.025, 0, y, -0.04); });
+  a.run([0.7, -1.75], [3.75, 3.2], (b, l) => { b.box(c, l, 0.85, 0.8, 0, 0, -0.4); for (const u of [-1.8, 0.2, 2.0]) b.pane(d, 0.5, 0.5, u, 0.2, 0.01); for (let i = 0; i < 6; i++) b.box(c2, 0.2, 0.85 - i * 0.14, 0.7, l / 2 + 0.1 + i * 0.2, 0, -0.42); if (!lite) for (const y of [1.0, 1.14]) b.box('steel', l, 0.025, 0.025, 0, y, -0.04); });
+  // the pipes along either wall: [turn, how far out, path, open]; water falls from the open ends
+  const pour = (b, p, s) => { const [x, y] = p[p.length - 1]; if (y > 0.3) for (const r of [0, PI]) b.at(x, 0, 0, r, (q) => q.pane(w, 0.2, y - 0.3, 0, 0.27, 0.05)); };
+  const N = [[0.0, 0.25, [[-2.3, 0], [-2.2, 1.35], [-1.5, 1.95], [-0.5, 1.75], [-0.1, 1.05]], 1], [0.25, 0.9, [[-2.0, 0], [-1.9, 0.75], [-1.2, 0.85], [-0.8, 0.5]], 1], [-0.12, -0.3, [[-0.9, 0.6], [-0.2, 2.2], [0.5, 2.0], [0.7, 1.5]], 1], [0.1, 0.55, [[1.7, 0], [1.6, 2.4]], 0], [0.1, 0.9, [[1.65, 1.5], [0.9, 1.2], [0.55, 0.75]], 1]];
+  const E = [[0.1, 0.2, [[-2.3, 0], [-2.4, 2.1], [-1.6, 2.4], [-1.2, 1.85]], 1], [-0.2, 0.8, [[-1.9, 0.05], [-0.2, 1.45]], 0], [0.0, 0.3, [[-0.5, 0], [-0.55, 1.5], [0.2, 2.15], [0.75, 1.6]], 1], [0.15, 1.0, [[0.3, 0], [0.45, 0.8], [1.1, 0.85], [1.4, 0.45]], 1], [-0.1, 0.1, [[1.2, 0], [1.2, 2.4]], 0], [-0.1, 0.5, [[1.2, 1.35], [1.9, 1.75], [2.35, 1.3]], 1], [0.1, 0.0, [[2.6, 0], [2.6, 1.95], [3.3, 1.95], [3.5, 1.35]], 1]];
+  for (const [p, q, L] of [[[-3.6, -1.35], [0.7, -1.75], N], [[0.7, -1.75], [3.75, 3.2], E]]) a.run(p, q, (b) => { for (const [r, z, P, o] of L) b.at(0, 0, z, r, (t) => { tube(t, c, P, S, S, o ? d : null); if (o) pour(t, P, S); }); });
+}
+
+/** Cupid's Span in Rincon Park (Oldenburg and van Bruggen, 2002): a drawn bow of ochre, half sunk in the ground, sixty feet high, its silver arrow shot
+ *  into the lawn, the feathers red, the string a blue cable. */
+function cupid(a) {
+  const o = smooth(0xd08a2c), o2 = smooth(0xb8741e), red = smooth(0xc42a26), lite = a.lite;
+  a.at(0, 0, 0, V, (b) => { // (as it is seen from the bay: along the wall to the right is north)
+    const T = [[1.0, -0.25], [1.5, 0.55], [2.0, 1.4], [2.6, 2.25], [3.2, 2.85], [3.75, 3.1], [4.25, 3.12]], L = [[-1.6, -0.25], [-2.1, 0.35], [-2.7, 0.85], [-3.3, 1.08], [-3.9, 0.95], [-4.4, 0.6]];
+    tube(b, o, T, 0.62, [0.56, 0.54, 0.48, 0.4, 0.33, 0.26, 0.2]); tube(b, o, L, 0.62, [0.54, 0.52, 0.45, 0.37, 0.28, 0.2]);
+    if (!lite) for (const P of [T, L]) for (const s of [-1, 1]) b.at(0, 0, s * 0.32, 0, (q) => tube(q, o2, P, 0.06, 0.1));
+    // the arrow
+    const f = [0.75, -0.1], n = [-0.75, 3.75], d = [(n[0] - f[0]), (n[1] - f[1])], l = Math.hypot(...d), e = [d[0] / l, d[1] / l], at = (k, u = 0) => [f[0] + e[0] * k - e[1] * u, f[1] + e[1] * k + e[0] * u];
+    b.limb('steel', [...f, 0], [...at(l * 0.99), 0], 0.1, 0.085, lite ? 6 : 10);
+    for (const t of [0, 2.094, 4.189]) { const S = Math.sin(t + 0.5), C = Math.cos(t + 0.5), W = (k, u, z = 0) => { const p = at(l * k, u * C); return [p[0], p[1], u * S + z]; }, m = lite ? 3 : 9;
+      for (let i = 0; i < m; i++) { const k = 0.62 + i / m * 0.36, q = 0.62 + (i + 1) / m * 0.36, u = (r) => 0.52 * Math.min(1, (r - 0.6) * 9) , z = i % 2 ? 0.03 : -0.03, A = [W(k, 0.08), W(q, 0.08), W(q + 0.035, u(q), z), W(k + 0.035, u(k), z)]; b.face(red, ...A).face(red, ...[...A].reverse()); } }
+    const s = [...at(l * 0.965), 0], c = smooth(0x2f7fa0); b.limb(c, s, [4.05, 3.18, 0], 0.022, 0.022, 4).limb(c, s, [-4.2, 0.82, 0], 0.022, 0.022, 4);
+  });
+}
+
+/** The Contemporary Jewish Museum: the Jessie Street substation of 1907 (Willis Polk), red brick with a cream arch and an ornate little door, and through it
+ *  Daniel Libeskind's blue steel of 2008: a cube on its corner at the west end, a long skewed box along the roof. */
+function jewish(a) {
+  const c = 0x84503f, t = 0xd8d1c2, b2 = 'blueSteel', lite = a.lite, y = 2.45, P = [[-6.2, 2.0], [8.4, 2.05], [8.4, -2.75], [-7.6, -2.8], [-7.7, 0.9]];
+  a.run([-6.2, 2.0], [8.4, 2.05], (b, l) => {
+    b.wall(c, l, 0, y, [{ u: -5.0, w: 0.72, h: 1.0, y: 0.05, glass: 'glassD', frame: FR }, { arch: true, u: -1.6, w: 1.5, h: 2.05, y: 0.02, glass: 'glassD', frame: FR, mv: 5, mh: 6, hood: 0.2, hoodc: t, jamb: 0.2, key: t }, { u: 2.4, w: 0.95, h: 0.95, y: 0.1, glass: 'glassD', frame: FR }, { u: 4.0, w: 0.95, h: 0.95, y: 0.1, glass: 'glassD', frame: FR }], { deep: 0.16 });
+    b.lump(t, 1.4, 0.16, 0.1, -1.6, 0.86).pane('glass', 0.9, 0.8, -1.6, 0.04, -0.12).lump(t, 0.16, 1.05, 0.08, -5.45, 0).lump(t, 0.16, 1.05, 0.08, -4.55, 0).lump(t, 1.2, 0.16, 0.12, -5.0, 1.05).box(t, 0.5, 0.42, 0.12, -5.0, 1.21, 0.06);
+    b.entab(t, l, 0, 2.08, 0.2, 0.16, lite ? 0 : 0.16).lump(c, l, 0.34, 0.02, 0, 2.28); b.text(0x26282a, 'CONTEMPORARY', 0.13, -3.3, 0.98, 0.02, 0.02).text(0x26282a, 'JEWISH MUSEUM', 0.13, -3.3, 0.8, 0.02, 0.02); b.lump(0x9a9892, l, 0.1, 0.03, 0, 0);
+    for (const u of [-2.9, -0.3]) if (!lite) b.lump(0x2a2c2c, 0.08, 0.2, 0.1, u, 1.25);
+  });
+  a.sides(P, (b, l, i) => { if (i) { b.wall(c, l, 0, y, i === 1 ? b.row(3, 3.6, { arch: true, w: 0.7, h: 1.6, y: 0.3, glass: 'glassD', frame: FR, hood: 0.1, hoodc: t }) : []); b.lump(t, l, 0.14, 0.1, 0, 2.3); } }); a.lid(ROOF, P, y - 0.04);
+  const blue = (o, X, Y, Z, R, W) => { const [p, q, r] = R, r3 = (v) => { let [x, y, z] = v; [x, y] = [x * Math.cos(p) - y * Math.sin(p), x * Math.sin(p) + y * Math.cos(p)]; [y, z] = [y * Math.cos(q) - z * Math.sin(q), y * Math.sin(q) + z * Math.cos(q)]; [x, z] = [x * Math.cos(r) + z * Math.sin(r), -x * Math.sin(r) + z * Math.cos(r)]; return [X + x, Y + y, Z + z]; };
+    const H = W.map((v) => v / 2), F = [[[-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]], [[1, -1, 1], [1, -1, -1], [1, 1, -1], [1, 1, 1]], [[1, -1, -1], [-1, -1, -1], [-1, 1, -1], [1, 1, -1]], [[-1, -1, -1], [-1, -1, 1], [-1, 1, 1], [-1, 1, -1]], [[-1, 1, 1], [1, 1, 1], [1, 1, -1], [-1, 1, -1]], [[-1, -1, -1], [1, -1, -1], [1, -1, 1], [-1, -1, 1]]];
+    F.forEach((f, i) => { const V4 = f.map((v) => v.map((e, k) => e * H[k])); a.face(b2, ...V4.map(r3)); if (i > 4 || lite) return; // (its panes: small lozenges)
+      const M = (u, v, e) => { const m = [0, 1, 2].map((k) => (V4[0][k] * (1 - u) + V4[1][k] * u) * (1 - v) + (V4[3][k] * (1 - u) + V4[2][k] * u) * v), n = [0, 1, 2].map((k) => (V4[0][k] + V4[2][k]) / 2), l = Math.hypot(...n) || 1; return r3(m.map((x, k) => x + n[k] / l * e)); };
+      for (const [u, v] of [[0.26, 0.7], [0.62, 0.8], [0.45, 0.42], [0.8, 0.45], [0.22, 0.24], [0.66, 0.16]]) { const d = 0.055, k = Math.hypot(...[0, 1, 2].map((q) => V4[1][q] - V4[0][q])) / Math.hypot(...[0, 1, 2].map((q) => V4[3][q] - V4[0][q])); a.face('lit', M(u, v - d * 1.4, 0.012), M(u + d / k, v, 0.012), M(u, v + d * 1.4, 0.012), M(u - d / k, v, 0.012)); } }); };
+  blue(0, -7.9, 1.82, 0.9, [0.62, 0.5, 0.35], [2.4, 2.4, 2.4]); blue(0, 1.2, 2.75, -1.5, [0.05, 0.16, 0.04], [9.6, 1.5, 1.9]);
+}
+
+/** A bazaar of old Chinatown, rebuilt after 1906 for the visitors: brick with green tiled eaves turned up at the corners, a pagoda over the street corner. */
+const eave = (a, c, R, y, out, h) => { const G = grow(R, out), n = R.length; for (let i = 0; i < n; i++) { const j = (i + 1) % n, p = R[i], q = R[j], P = G[i], Q = G[j], m = [(P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2], k = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], up = h * 0.42; a.face(c, [P[0], y + up, P[1]], [m[0], y, m[1]], [k[0], y + h, k[1]], [p[0], y + h, p[1]]).face(c, [m[0], y, m[1]], [Q[0], y + up, Q[1]], [q[0], y + h, q[1]], [k[0], y + h, k[1]]).face(0x8a3a2c, [m[0], y - 0.01, m[1]], [P[0], y + up - 0.01, P[1]], [p[0], y + h * 0.5, p[1]], [k[0], y + h * 0.4, k[1]]).face(0x8a3a2c, [Q[0], y + up - 0.01, Q[1]], [m[0], y - 0.01, m[1]], [k[0], y + h * 0.4, k[1]], [q[0], y + h * 0.5, q[1]]); } };
+function singFat(a) {
+  const c = 0xb08a64, g = 0x3f7a5c, r = smooth(0x9a2c22), lite = a.lite, R = rect(6.4, 11.8, 0.2, 0), y = 3.1;
+  a.block(R, [shop({ h: 0.78, w: 0.8, pitch: 1.0, c: 0x7a3a2c }), { ...band(0.1, 0.08), c: g }, { k: 'rect', h: 0.72, f: 2, w: 0.44, oh: 0.62, oy: 0.2, glass: 'glassD', frame: g, sill: true, pitch: 0.86 }, { ...band(0.07, 0.06), c: g }, { k: 'arch', h: 0.71, w: 0.5, oh: 0.8, oy: 0.08, glass: 'glassD', frame: g, hood: 0.05, hoodc: g, pitch: 0.86 }], { c, para: 0 }); a.lid(ROOF, R, y); eave(a, g, R, y - 0.08, 0.34, 0.3); eave(a, g, grow(R, 0.02), 0.84, 0.2, 0.14);
+  a.sides(R, (b, l, i) => { if (i === 1 || i === 2) { const n = i === 1 ? 3 : 2; for (let k = 0; k < n; k++) { const u = ((k + 0.5) / n - 0.5) * (l - 1.6); b.box(r, 1.5, 0.05, 0.34, u, 2.32, 0.17); if (!lite) b.balustrade(g, 1.5, 0.2, u, 2.37, 0.3); } } });
+  a.at(2.35, 0, -4.85, 0, (t) => { // the pagoda on the corner of Grant and California
+    let Y = y; for (const [w, h] of [[2.0, 0.85], [1.5, 0.62], [1.05, 0.5]]) { const q = rect(w, w); t.block(q, [{ k: 'grid', h, pier: 0.3, sp: 0.3, c: r, glass: 'glassD', mull: smooth(0xc9a03c), pitch: 0.5, deep: 0.06 }], { c: r, y: Y, roof: null }); eave(t, g, q, Y + h - 0.12, 0.3, 0.3); if (!lite) t.sides(grow(q, 0.05), (b, l) => b.balustrade(smooth(0xc9a03c), l, 0.15, 0, Y + 0.02, 0)); Y += h + 0.1; } t.hip(g, 1.1, 1.1, 0.55, 0, Y - 0.02, 0, 0.1); t.lathe('gold', [[0.05, 0], [0.09, 0.1], [0.03, 0.2], [0.06, 0.3], [0, 0.5]], 6, 0, Y + 0.45, 0);
+  });
+  a.run([3.4, 5.9], [3.4, -5.9], (b) => { b.lump(r, 2.6, 0.3, 0.07, 0.6, 1.0).text(smooth(0xe0b848), 'SING FAT', 0.2, 0.6, 1.05, 0.08); });
+}
+
+/** The Malloch Building at the head of the Filbert Steps, 1937: white, round at the corner where the glass bricks are, ship's rails along the decks, silvery
+ *  panels scratched into its stucco (their figures are Meshy's to make: here are the bridge and the rays behind them). */
+function malloch(a) {
+  const c = smooth(0xe4e2da), c2 = smooth(0xc3c6c4), p = smooth(0xb4bcbf), gb = smooth(0xa8c0c4), lite = a.lite, H = 2.9, r = 0.7, X0 = -4.75, Z0 = -2.15, n = lite ? 3 : 6, W = { glass: 'glassD', frame: c2, mv: 3 };
+  const corner = Array.from({ length: n + 1 }, (_, i) => { const t = i / n * V; return [X0 + r - Math.sin(t) * r, Z0 + r - Math.cos(t) * r]; }), R = [[X0, 2.2], [0.45, 2.2], [0.45, 1.1], [1.9, 1.1], [3.5, 0.6], [4.85, 0.1], [4.85, Z0], ...corner];
+  const F = { k: 'rect', h: 0.7, w: 0.62, oh: 0.52, oy: 0.3, pitch: 1.15, ...W }; a.block(R, [{ k: 'plain', h: 0.1 }, { ...F, f: 4 }], { c, para: 0, sideOf: (i, l) => (l < 0.6 ? [{ k: 'plain', h: 2.2 }, { k: 'grid', h: 0.48, pier: 0, sp: 0.1, glass: gb, mull: c2, bar: c2, mv: 3, pitch: 0.3, deep: 0.01 }, { k: 'plain', h: 0.22 }] : undefined) });
+  a.sides(R, (b, l) => { b.wall(c, l, H, 0.12).lump(c2, l, 0.04, 0.05, 0, H + 0.08); if (!lite) { for (const y of [0.13, 0.21]) b.box('steel', l, 0.016, 0.016, 0, H + y, -0.04); for (const y of [0.76, 1.46, 2.16]) b.lump(c2, l, 0.025, 0.015, 0, y + 0.02); } }); a.lid(ROOF, R, H); a.box(c, 0.8, 0.7, 0.8, 0.6, H, 0.2).box(c, 1.6, 0.5, 1.2, -1.2, H, 0.7);
+  const panel = (b, u, k) => { b.pane(p, 0.62, 1.55, u, 0.75, 0.014); if (lite) return; for (let i = 0; i < 5; i++) b.face(c2, [u - 0.3 + i * 0.12, 0.76, 0.022], [u - 0.26 + i * 0.12, 0.76, 0.022], [u + (i - 2) * 0.05 + 0.01, 1.35, 0.022], [u + (i - 2) * 0.05, 1.35, 0.022]); b.pane(c, 0.05, 0.62, u - 0.12, 1.5, 0.022).pane(c, 0.05, 0.62, u + 0.02, 1.5, 0.022).pane(c, 0.19, 0.03, u - 0.05, 1.7, 0.024).pane(c, 0.19, 0.03, u - 0.05, 1.92, 0.024).pane(c, 0.58, 0.03, u, 1.52, 0.024); };
+  a.run([X0, Z0 + r], [X0, 2.2], (b) => { panel(b, -1.32); b.box(smooth(0x2c2e30), 1.1, 2.5, 0.04, 1.0, 0.1, 0.0).pane('glass', 0.5, 2.5, 1.0, 0.12, 0.04); for (let i = 1; i < 4; i++) b.box(c, 1.1, 0.05, 0.12, 1.0, 0.1 + i * 0.62, 0.05); b.box(c, 1.5, 0.08, 0.5, 1.0, 2.62, 0.2); });
+  a.run([4.85, Z0], [X0 + r, Z0], (b, l) => { panel(b, l / 2 - 0.4); });
+  a.at(4.0, 0, Z0 + 1.0, 0, (b) => { for (const [i, w] of [[1, 1.5], [2, 1.2], [3, 0.8]]) { const G = rect(w, 2.1, 0.85 + w / 2 - 0.05, 0); b.prism(c, G, 0.66 + (i - 1) * 0.7, 0.1, { under: c2 }); if (!lite) b.sides(G, (q, l, s) => { if (s !== 3) for (const y of [0.18, 0.28]) q.box('steel', l, 0.016, 0.016, 0, 0.66 + (i - 1) * 0.7 + y, -0.02); }); } });
+}
+
 const at = (draw, stone, o = {}) => ({ draw, stone, ...o });
 export const FAMOUS = {
   grace_cathedral: at(grace, 0xb3ada2), sts_peter_and_paul: at(peterPaul, 0xd7d2c6), westin_st_francis: at(stFrancis, 0x7a7468), phelan_building: at(phelan, 0xcdc7b8), hobart_building: at(hobart, 0xb0a692), sf_main_library: at(library, 0xbdbcb6), davies_symphony_hall: at(davies, 0xcfccc3),
+  vaillancourt_fountain: at(vaillancourt, 0xa39d92), cupids_span: at(cupid, 0xd08a2c, { size: [0.9, 5.6], h: 3.8 }), contemporary_jewish_museum: at(jewish, 0x84503f),
+  sing_fat_building: at(singFat, 0xb08a64, { rotY: 0.163, site: { name: 'Sing Fat Building', x: -29, z: 21.2, rot: 0.163, w: 6.6, d: 11.8, h: 3.2, gone: ['b1680'] } }),
+  malloch_building: at(malloch, 0xe4e2da, { rotY: 0.16, site: { name: 'Malloch Building', x: 5.14, z: -196.2, rot: 0.16, w: 9.6, d: 4.4, h: 2.9, gone: ['b735'] } }),
 };

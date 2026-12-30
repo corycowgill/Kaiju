@@ -125,7 +125,7 @@ export async function loadSfLayout() {
   if (mine.length) {
     const gone = new Set(mine.flatMap(([, o]) => o.site.gone || []));
     raw.buildings = raw.buildings.filter((o) => !gone.has(o.id));
-    raw.landmarks = [...raw.landmarks.filter((o) => !gone.has(o.id)), ...mine.map(([id, { site: q }]) => ({ id, name: q.name, x: q.x, z: q.z, rot: q.rot || 0, w: q.w, d: q.d, height: q.h, heightMetres: q.h * 5, kind: 'building' }))];
+    raw.landmarks = [...raw.landmarks.filter((o) => !gone.has(o.id)).map((o) => (OWN[o.id]?.size ? { ...o, w: OWN[o.id].size[0], d: OWN[o.id].size[1] } : o)), ...mine.map(([id, { site: q }]) => ({ id, name: q.name, x: q.x, z: q.z, rot: q.rot || 0, w: q.w, d: q.d, height: q.h, heightMetres: q.h * 5, kind: 'building' }))];
   }
   // (least: the map's sheds, flues and slivers of lots. A block of flats squeezed onto one stood there as a doll's house)
   _layout = LK.normalizeLayout(raw, { ...STREET_MIN, least: { side: 1.6, h: 1.1 } });
