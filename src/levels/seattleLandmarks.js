@@ -12,8 +12,10 @@ import { CENTER, CENTER_GROUND } from './seattleCenter.js';
 import { DOWNTOWN } from './seattleDowntown.js';
 import { CORE, MOVED } from './seattleCore.js';
 import { HALLS, HALLS_GROUND, POOL } from './seattleHalls.js';
+import { SHORE, SHORE_GROUND, SHORE_MOVED, DROP } from './seattleShore.js';
 
-const AREAS = [[CENTER, CENTER_GROUND], [HALLS, HALLS_GROUND], [DOWNTOWN], [CORE]];
+const AREAS = [[CENTER, CENTER_GROUND], [HALLS, HALLS_GROUND], [DOWNTOWN], [CORE], [SHORE, SHORE_GROUND]];
+const PUT = { ...MOVED, ...SHORE_MOVED };
 const ALL = AREAS.flatMap((a) => a[0]);
 /** The landmarks built here (the level's own loop leaves them out). */
 export const OWN = new Set(ALL.map((o) => o.id));
@@ -36,7 +38,8 @@ export function settleLandmarks(raw, heroes) {
     if (long.length === 2 && long.every((b) => b[0][1] < -279)) raw.monorail = { ...raw.monorail, beams: long.map((b, i) => [...join[i].slice().reverse(), ...b]), stations: [] };
   }
   raw.water = raw.water.map((w) => (POOL[w.id] ? { ...w, polygon: POOL[w.id] } : w));
-  raw.landmarks = [...raw.landmarks.filter((l) => !OWN.has(l.id) && !GONE_LM.has(l.id)).map((l) => (MOVED[l.id] ? { ...l, ...MOVED[l.id] } : l)),
+  raw.parks = raw.parks.filter((p) => !DROP.has(p.id));
+  raw.landmarks = [...raw.landmarks.filter((l) => !OWN.has(l.id) && !GONE_LM.has(l.id)).map((l) => (PUT[l.id] ? { ...l, ...PUT[l.id] } : l)),
     ...ALL.filter((o) => o.map !== false).map((o) => ({ id: o.id, name: o.name || was.get(o.id)?.name || o.id, x: o.x, z: o.z, rot: o.rot || 0, w: o.w, d: o.d, height: o.h, heightMetres: o.h / 0.2, kind: 'building' }))];
   // (a one-off that is not built any more leaves its lots to what is built here)
   const gone = new Set([...GONE_LOT, ...heroes.filter((h) => stoodIn(h.id)).flatMap((h) => h.replaces)]);
