@@ -10,7 +10,9 @@ export const LINCOLN = frame(-6.7, -240.2);
 /** Rockefeller Center's, by the middle of its Channel Gardens. */
 export const ROCK = frame(80.5, 68.2);
 /** The United Nations', from the middle of the Secretariat; Grand Central's; Madison Square Garden's. */
-export const UN = frame(251.6, 279.2), GCT = frame(97.3, 194.9), MSG = frame(-174.2, 245.3);
+export const UN = frame(251.6, 279.2), GCT = frame(97.3, 194.9), MSG = frame(-174.2, 245.3), JAVITS = frame(-328, 81.9);
+/** Chelsea Piers' head house: its lengths. */
+export const PIERS = [['chelsea_piers', 22.9], ['chelsea_piers_n', 22.9], ['chelsea_piers_s', 22.9], ['chelsea_piers_62', 9.8]];
 
 const list = [];
 const own = (id, name, [x, z], w, d, h, o = {}) => list.push({ id, name, x, z, rot: o.rot ?? R, w, d, height: h, heightMetres: h / 0.2, kind: o.kind || 'building' });
@@ -39,6 +41,19 @@ own('un_conference_building', 'UN Conference Building', UN(8.1, -11.8), 10, 27.6
 own('penn_station_entrance', 'Penn Station', MSG(27, -15.6), 2.9, 3.9, 3.6, { kind: 'prop' });
 own('penn_1_shops', 'Shops at Penn 1', frame(-139.2, 237.7)(0, 0), 7.8, 12, 1.9);
 own('penn_2_portico', 'Penn Station', MSG(28.15, 0.9), 2.3, 9.6, 2.95, { kind: 'prop' });
+own('chelsea_piers', 'Chelsea Piers', [-436, 332.6], 13, 22.9, 3.8, { rot: -0.138 });
+own('chelsea_piers_n', 'Chelsea Piers', [-432.8, 309.6], 13, 22.9, 3.8, { rot: -0.138 });
+own('chelsea_piers_s', 'Chelsea Piers', [-439.2, 355.5], 13, 22.9, 3.8, { rot: -0.138 });
+own('chelsea_piers_62', 'Chelsea Piers', [-430.5, 292.9], 13, 9.8, 3.8, { rot: -0.138 });
+own('apple_cube', 'Apple Fifth Avenue cube', frame(177.3, -48.9)(-7.55, 1.06), 2.1, 2.1, 2.1, { kind: 'prop' }); // (on the plaza before the General Motors Building, not inside it)
+own('breuer_building', 'The Breuer Building', frame(323.9, -264.5)(1.45, 0), 6.9, 4.9, 6.1);
+own('morgan_library_museum', 'The Morgan Library & Museum', frame(29.1, 274.4)(-1.9, 0.35), 7.8, 7.8, 3.2);
+own('morgan_library', 'The Morgan Library & Museum', frame(29.1, 274.4)(4.85, 2.85), 5.4, 3.1, 2.5);
+own('marble_collegiate_church', 'Marble Collegiate Church', frame(-69.9, 351.4, -0.48)(0, -0.2), 8.6, 5, 12.6, { rot: -0.48 });
+own('smallpox_hospital', 'Smallpox Hospital', [395.8, 220.2], 6.8, 10.3, 2.6, { rot: -0.652 });
+own('bridgemarket', 'Bridgemarket', frame(366.5, 38.7, -0.528)(3.1, 4.35), 6.6, 1.1, 3.4, { rot: -0.528 });
+own('tudor_city_bridge', 'Tudor City Bridge', [211.6, 275.3], 2.6, 9.3, 1.85, { kind: 'bridge' });
+own('javits_entrance', 'Javits Center', JAVITS(19.6, -6), 8, 3.6, 4.8);
 
 /** As landmarks of the layout. */
 export const OWN = list;
@@ -51,7 +66,7 @@ export const MOVED = {
   un_general_assembly: at(UN(-6.93, -25.2).map((v) => v + 5.6), { rot: R, w: 11, d: 27 }), // (it lies square with the avenue; its model stands 28 m north-west of the place given)
 };
 /** One-off models and landmarks that give way to what is built here. */
-export const RETIRED = new Set(['david_h_koch_theater', 'irene_diamond_building', 'block_b1245', 'block_b1322', '1270_avenue_of_the_americas', 'british_empire_building', 'la_maison_fran_aise', 'park_425', 'block_b1404']);
+export const RETIRED = new Set(['david_h_koch_theater', 'irene_diamond_building', 'block_b1245', 'block_b1322', '1270_avenue_of_the_americas', 'british_empire_building', 'la_maison_fran_aise', 'park_425', 'block_b1404', 'holland_building']);
 /** Lots that are not built: what stood on open ground (plazas, parks, piers, ramps, the rail yard), and what gives way to the above. */
 export const LOTS_OUT = new Set([
   'b2724', // the UN's low library, its outline bent round the Secretariat's foot: as a box it ran right through the tower
@@ -66,6 +81,7 @@ export const LOTS_OUT = new Set([
   'b2853', // on the High Line
   'b1417', 'b1405', 'b320', 'b59', 'b39', 'b2839', 'b2867', // Rockefeller Center, built in code
   'b2655', 'b2745', 'b2781', 'b2771', // round Madison Square Garden
+  'b2248', 'b2695', 'b2452', // the Morgan, the Smallpox Hospital, Pier 62
   'b20', 'b1872', 'b2557', 'b1771', // 15 and 55 Hudson Yards, VIA 57 West, Sky
 ]);
 
@@ -73,7 +89,7 @@ export const LOTS_OUT = new Set([
 export const PARTS = {
   b2022: [], b2080: [[3.1, 7.3, 0, 6.1], [-2.9, 0.1, -6.1, 0]], b2100: [[-10.7, -1.5, -6.15, 0], [-10.7, 0, 0, 6.15], [0, 10.7, 0, 6.15]], b2017: [[1.7, 7.3]], b2135: [[-12.8, -3], [-3, 6.8]], b2159: [[-10.65, -3], [-3, 4.4]], b1693: [[-7.3, -4.9], [1.1, 7.3]],
   b1940: [[-11.4, -2.7, -6.05, 0], [-2.7, 5.9, -6.05, 0], [-11.4, -5.6, 0, 6.05], [-0.8, 5.3, 0, 6.05]], b2211: [[-8.4, -2.35], [3.95, 8.4]], b2219: [], b1837: [[-6.7, -1.6, -6, 0], [5.15, 6.7, -6, 0], [-6.7, 6.7, 0, 6]], b2283: [[-8.6, -5.35, -6.1, 0], [2.95, 8.6, -6.1, 0], [-8.6, 0, 0, 6.1], [0, 8.6, 0, 6.1]],
-  b1245: [], b1750: [[-10.65, -6.25, -6.15, -6.1]], b1574: [], b1739: [], b1322: [], b1404: [[-4.55, 3.35]],
+  b1245: [], b1750: [[-10.65, -6.25, -6.15, -6.1]], b1574: [], b1739: [], b1322: [], b1404: [[-4.55, 3.35]], b1712: [[1.35, 7.5]], b1012: [[-4.75, 4.75, -6, 0.2]],
 };
 const parts = (o) => {
   const P = PARTS[o.id]; if (!P) return [o];
