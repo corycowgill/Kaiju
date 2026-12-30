@@ -7,6 +7,7 @@ import { skin } from './seattleKit.js';
 import { Beds, Skin, METAL, GLOW, SHINY, groundOf, along, hash } from './seattleParkKit.js';
 import { inRing } from './sunken.js';
 import { lightAt } from './signals.js';
+import { EASTWARD, besideDeck } from './seattleSpans.js';
 import { TRAM, tramEnd, tramMid, LINK, linkCar, SOUND, sounderCar, LOCO, sounderLoco, TALGO, talgoCar, talgoLoco, FREIGHT, freightLoco, wellCar } from './seattleTrains.js';
 
 const RAIL = 0.07, BED = 0.036;
@@ -108,6 +109,12 @@ class Stock {
     q.state = 1; const nx = Math.cos(q.ry), nz = -Math.sin(q.ry); q.side = (q.x - x) * nx + (q.z - z) * nz >= 0 ? 1 : -1; // (over, away from the blow)
     if (!t.wreck) { t.wreck = true; t.v = 0; world.shake?.(0.35, 0.3); t.cars.forEach((p, i) => { if (p !== q && !p.state) p.dx = (i % 2 ? 1 : -1) * 0.08; }); }
     world.spawnExplosion?.(_v.set(q.x, q.y + 0.6, q.z).clone(), 0.55); world.onCarDestroyed?.(); t.moved = true;
+  }
+
+  /** A length of viaduct is down: what stood on it goes with it, and no train comes further than the gap. */
+  fell(x, z, r) {
+    for (const t of this.trains) for (const L of t.legs) if (L.deck) { const [d, off] = L.path.of(x, z); if (off < 1.5) L.cut = Math.min(L.cut ?? Infinity, d - r - 0.6); }
+    for (const t of this.trains) if (t.legs[t.leg].deck) for (const q of t.cars) if (q.state < 2 && !q.hid && q.y > 0.3 && Math.hypot(q.x - x, q.z - z) < r + q.len / 2) { q.high = q.y - 0.1; q.state = 0; this.hit(t, q, x + 0.3, z); }
   }
 
   near(x, z, r) {
@@ -243,6 +250,23 @@ export function layRails({ scene, world, lite, animators, net, data: R, dig, add
   // (the light rail: under the station plaza, out by its portal, along the busway past the stadiums)
   const deepL = (x, z) => dig.deep('link', x, z), link = R.paths.link.map((P, i) => leg(i ? P : [...P].reverse(), far, deepL)); for (const L of link) L.stops = [L.path.of(217.85, 225.5)[0], L.path.of(230.3, 386.7)[0]];
   for (const [l, head, wait] of [[0, 70, 0], [1, 40, 6]]) S.train({ ...heavy, line: 'link', cars: Array(lite ? 2 : 4).fill('link'), gap: 0.12, legs: link, leg: l, head, wait, speed: 7.5, pull: 1.4, brake: 1.6, dwell: 7, rest: 10 });
+  // (the line to the east: under the plaza on the same rails, over the line south, along the freeway and away under Interstate 5; the other line's
+  // trains and this one's wait for each other where they share a track)
+  {
+    const [E, W, B] = [EASTWARD.east, EASTWARD.west, EASTWARD.both], [N0, S0] = R.paths.link, deck = (P, off) => besideDeck(P, off).slice(1), y0 = (P, z) => P.filter((p) => p[1] < z).map((p) => [p[0], p[1], null]);
+    const out = [...y0(S0, 296), [216.75, 298, null], [217.65, 302.4, null], ...W, ...deck(B, 0.52)], back = [...y0(N0, 294), [218.4, 297.4, null], [220.2, 301.6, null], ...E, ...deck(B, -0.52)].reverse();
+    const legOf = (P, stop) => { const H = P.map((p) => p[2]), path = sampler(P.map((p) => [p[0], p[1]]), null), s = [0]; for (let i = 1; i < P.length; i++) s.push(s[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); let i = 1;
+      const at = path.at; path.at = (d, o = [0, 0, 0]) => { at(d, o); const v = Math.max(0, Math.min(path.total, d)); while (i < s.length - 1 && v > s[i]) i++; while (i > 1 && v < s[i - 1]) i--; const a = H[i - 1] ?? deepL(...P[i - 1]), b = H[i] ?? deepL(...P[i]); o[2] = a + (b - a) * (v - s[i - 1]) / (s[i] - s[i - 1] || 1); return o; };
+      const L = { path, go: true, ...far, deck: true }; L.stops = [path.of(217.85, 225.5)[0]]; return L; };
+    const legs = [legOf(back), legOf(out)], mergeE = legs[0].path.of(218.4, 297.4)[0], mergeN = link[0].path.of(218.0, 296)[0], splitE = legs[1].path.of(217.65, 302.4)[0], splitS = link[1].path.of(217.65, 302.4)[0];
+    const holds = (t, line, leg, a, b) => S.trains.some((o) => o !== t && o.line === line && o.leg === leg && o.head > a && o.head - o.span < b), brake = (t, d) => (d < 0 ? Infinity : Math.sqrt(2 * t.brake * Math.max(0, d - 0.4)) * 0.9);
+    // (leg 0 comes in from the south or the east, leg 1 goes out)
+    const free = (t) => { const L = t.legs[t.leg], mine = t.line === 'east'; let v = Infinity; if (L.cut != null) v = Math.max(0, brake(t, Math.max(0, L.cut - t.head)));
+      if (!t.leg) { const m = mine ? mergeE : mergeN; if (t.head < m && holds(t, mine ? 'link' : 'east', 0, mine ? mergeN : mergeE, Infinity)) v = Math.min(v, brake(t, m - t.head)); } else if (t.head < 1 && holds(t, mine ? 'link' : 'east', 1, 0.5, mine ? splitS : splitE)) v = 0;
+      return v; };
+    for (const t of S.trains) if (t.line === 'link') t.free = free;
+    S.train({ ...heavy, line: 'east', cars: Array(lite ? 2 : 3).fill('link'), gap: 0.12, legs, leg: 0, head: 22, wait: 0, speed: 6, pull: 1.2, brake: 1.6, dwell: 7, rest: 12, free });
+  }
   more?.(S);
   S.build(); world?.fellHooks?.push((x, z, r) => S.near(x, z, r));
 

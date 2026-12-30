@@ -49,10 +49,13 @@ import { SEATTLE_LOOK } from './seattleLook.js';
 import { SEATTLE_BASE, SEATTLE_LANDMARK_GLBS, SEATTLE_GENERIC_GLBS, SEATTLE_PROP_GLBS, SEATTLE_VEHICLE_GLBS, SEATTLE_KIT_GLBS } from './seattleManifest.js';
 import { SEATTLE_HEROES, SEATTLE_HEROES_FAR } from './seattle_heroes.js';
 import { HERO_BOXES } from './seattle_hero_boxes.js';
+import { MODELLED, loadHouses, houseTemplate } from './seattleHouses.js';
 import { BERTHS, LAID_UP } from './seattleShore.js';
 import { northShore } from './seattleNorth.js';
+import { underEast } from './seattleSpans.js';
 import { OWN, onOwn, stoodIn, settleLandmarks, raiseLandmarks } from './seattleLandmarks.js';
 import { loadParks, settleParks, inParks, parkZones, buildParks, crowded } from './seattleParks.js';
+import { WEDGES } from './seattleSquares.js';
 import { Waters, Beds, within } from './seattleParkKit.js';
 import { launchBoats } from './seattleBoats.js';
 
@@ -61,8 +64,9 @@ import { launchBoats } from './seattleBoats.js';
 const _HEROES = SEATTLE_HEROES.filter((h) => !(isMobile && h.desktopOnly) && !isNeedle(h) && !stoodIn(h.id));
 for (const g of SEATTLE_LANDMARK_GLBS) if (stoodIn(g.id)) g.ready = false; // (built in seattleLandmarks.js: not loaded)
 // (their models are in world axes; the box a body meets is turned with the street grid: seattle_hero_boxes.js)
+const _heroAt = new Map(_HEROES.map((h) => [h.id, h]));
 const _heroBox = (h) => { const [w, d, rot, dx, dz] = HERO_BOXES[h.id] || [h.w, h.d, 0, 0, 0]; return { x: h.x + dx, z: h.z + dz, w, d, rot }; };
-for (const h of _HEROES) SEATTLE_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: { x: h.x, z: h.z }, lod1: false, ready: true, far: h.far, stone: parseInt(h.stone || 'a9a397', 16) });
+for (const h of _HEROES) if (MODELLED.has(h.id)) SEATTLE_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: { x: h.x, z: h.z }, lod1: false, ready: true, far: h.far, stone: parseInt(h.stone || 'a9a397', 16) });
 
 // The cartographer's layout (the integrator's placeholder before it: seattle_layout_placeholder.json,
 // devtools/seattle/integrator/make_placeholder.mjs)
@@ -100,7 +104,8 @@ export async function loadSeattleLayout() {
   if (_HEROES.length) {
     const gone = new Set(_HEROES.flatMap((h) => h.replaces));
     raw.buildings = raw.buildings.filter((o) => !gone.has(o.id));
-    raw.landmarks = [...raw.landmarks, ..._HEROES.map((h) => ({ id: h.id, name: h.name, ..._heroBox(h), height: h.height, heightMetres: h.heightMetres, kind: 'building' }))];
+    const houses = await loadHouses(), high = (h) => (MODELLED.has(h.id) ? h.height : houses.get(h.id)?.h || h.height); // (the others are built on their plans: seattleHouses.js)
+    raw.houses = houses; raw.landmarks = [...raw.landmarks, ..._HEROES.map((h) => ({ id: h.id, name: h.name, ..._heroBox(h), height: high(h), heightMetres: high(h) / 0.2, kind: 'building' }))];
   }
   // (Western Avenue goes on under the Market's back on the map's lower level; here it ends at a kerb a car's length short of it, and
   //  not in the wall)
@@ -124,13 +129,14 @@ export async function loadSeattleLayout() {
   // (what stands in a landmark, or whole in another lot, is not built: lots.js)
   const oneOff = new Set(_HEROES.map((h) => h.id));
   _layout.buildings = settleLots(_layout, { made: (lm) => !oneOff.has(lm.id), keep: (o) => o.podiumOf });
+  _layout.houses = raw.houses || new Map();
   _layout.approaches = (raw.approaches || []).map((p) => (Array.isArray(p) ? [+p[0], +p[1]] : [+p.x, +p.z]));
   // Optional: the parks are scattered procedurally without it (meta.trees
   // false: no survey, no fetch and no 404)
   if (raw.meta?.trees !== false) {
     try {
       const tr = await fetch(TREES_URL, { cache: 'no-cache' });
-      if (tr.ok) _layout.trees = ((await tr.json()).trees || []).filter((t) => !inParks(t[0], t[1]) && !crowded(t[0], t[1])); // (the parks have their own)
+      if (tr.ok) _layout.trees = ((await tr.json()).trees || []).filter((t) => !inParks(t[0], t[1]) && !crowded(t[0], t[1]) && !(t[0] > 128.3 && t[0] < 131.5 && t[1] > 138 && t[1] < 145.6)); // (the last: four between First Avenue and the pergola, which one did not see for them) // (the parks have their own)
     } catch (e) { /* no tree survey */ }
   }
   // (meta.surround / meta.detail false: none shipped, nothing fetched; the placeholder carries them inline)
@@ -848,7 +854,7 @@ export function buildSeattle(scene, world, opts, K) {
     // (the freeways stand on their piers: below, freeway.js)
     streets = LK.layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, majorW: MAJOR_W, freeways: 'none', paved: (x, z) => onPikePlace(x, z, 0.4) || onBell(x, z) });
   }
-  for (const e of net.edges) { const a = net.nodes[e.a], b = net.nodes[e.b], w = e.laneOff * 2 + 0.1; if (SKIRTED.some((R) => R.some((p, i) => { const q = R[(i + 1) % R.length]; return [0, 0.25, 0.5, 0.75].some((t) => distToPolyline(p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, [[a.x, a.z], [b.x, b.z]]) < w); }))) e.most = 1; }
+  for (const e of net.edges) { const a = net.nodes[e.a], b = net.nodes[e.b], w = e.laneOff * 2 + 0.1; if ([...SKIRTED, ...WEDGES.map((q) => q.ring)].some((R) => R.some((p, i) => { const q = R[(i + 1) % R.length]; return [0, 0.25, 0.5, 0.75].some((t) => distToPolyline(p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, [[a.x, a.z], [b.x, b.z]]) < w); }))) e.most = 1; }
   for (const [k, y, mat] of [[0.42, 0.088, M.curb], [0.34, 0.1, swMat]]) addBatch(mergeGeometries(SKIRTED.map((R) => polygonGeom(grow(R, k), y, 1 / SW_TILE)), false), mat);
   K.setCarNet(net);
   stats.netEdges = net.edges.length; stats.netMajor = net.edges.filter((e) => e.laneOff * 4 >= MAJOR_W).length;
@@ -878,6 +884,7 @@ export function buildSeattle(scene, world, opts, K) {
   // The parks and squares as surveyed (seattleParks.js): ground, beds, trees, benches, lamps; and the water of the fountains
   const waters = new Waters();
   stats.parks = buildParks({ scene, world, lite, high: Q_HIGH, animators, tree: (x, z, s, kind, y = 0) => { if (trees >= TREE_CAP || !onMap(x, z) || dug?.has(x, z)) return; const o = makeParkTree(x, z, s * PS, kind); if (y) { o.position.y += y; o.updateMatrix(); } scene.add(o); trees++; }, dry: (x, z) => !inWater(x, z) && !dug?.has(x, z), clear: (x, z) => !inBuilding(x, z) && !onHero(x, z), free: (x, z) => !onRing(x, z) && !inRingBox(x, z) });
+  for (const w of WEDGES) for (const [x, z, s, kind] of w.trees) tree(x, z, s, kind); // (the small squares between the widened streets)
   // (the blocks go on 2 u past the map's edge, and so does the lake: benches and parasols stood on it)
   if (L.blocks) stats.blocks = layBlocks({ scene, world, lite, lean, data: L.blocks, tree, ok: (x, z) => !inWater(Math.max(B.minX + 0.5, Math.min(B.maxX - 0.5, x)), Math.max(B.minZ + 0.5, Math.min(B.maxZ - 0.5, z))) && !inRingBox(x, z, 0.6, 0.6) && !onLandmark(x, z) && !(L.rails?.buses && inYard(x, z)) });
   {
@@ -1097,6 +1104,13 @@ export function buildSeattle(scene, world, opts, K) {
     b.debrisTint = _stoneOf(_landmarkGLB(lm.id)?.file || lm.id);
     b.group.matrixAutoUpdate = false; b.group.updateMatrix();
     scene.add(b.group); buildings.push(b); grid.add(b);
+    const house = MODELLED.has(lm.id) ? null : L.houses.get(lm.id);
+    if (house) { // (one of the side streets' houses: everything on it where there is room for it; in the Title Match only near the ring)
+      const at = _heroAt.get(lm.id), t = houseTemplate(K, house, at, opts.mode === 'wrestling' && !(L.ring && Math.hypot(lm.x - L.ring.x, lm.z - L.ring.z) < 80) ? 0 : glb && !lite ? 2 : 1);
+      b.farLean = t.far; b.undressed = true; b.pendingGLB = lm.id + ' (procedural)'; b.debrisTint = t.tint; stats.houseTris = (stats.houseTris || 0) + t.tris;
+      K.queueGLB({ url: t.url, h: t.h, building: b, maxW: 0, maxD: 0, rotY: 0, landmark: true, atOrigin: { x: at.x, z: at.z }, y0: deckUnder(lm.x, lm.z, lm.w, lm.d, lm.rotY) });
+      continue;
+    }
     const def = _landmarkGLB(lm.id);
     if (def) {
       if (def.pull) b.uproot = def.pull; if (def.metal) b.destructionMaterial = 'metal'; // (a sculpture: it comes up whole, and can be thrown)
@@ -1728,7 +1742,7 @@ export function buildSeattle(scene, world, opts, K) {
     const lake = lite ? [] : outskirtBlocks([...L.surround.boxes, ...extra], { B: { minX: -100, maxX: 195, minZ: -793, maxZ: -455 }, reach: 150, A: [0, 1], C: [1, 0], BU: 15, BV: 24, ST, wet: farWet, clear: (x, z) => z > -470 || (x > 62 && x < 152 && z > -866) }).filter((b) => b[4] < 8);
     for (const [x, z, w, d, h, rot, cls] of [...L.surround.boxes, ...extra, ...lake]) {
       k++;
-      if (!onGround(x, z) || inPlay(x, z, 1) || freeway.crosses(x, z, w, d, rot || 0, h)) continue;
+      if (!onGround(x, z) || inPlay(x, z, 1) || freeway.crosses(x, z, w, d, rot || 0, h) || underEast(x, z, Math.hypot(w, d) / 2)) continue;
       const dEdge = Math.max(B.minX - x, x - B.maxX, B.minZ - z, z - B.maxZ, 0);
       if (lite && cls !== 1 && dEdge > 200 && rnd(k * 1.7) < 0.5) continue;
       const tint = cls === 1 ? pick(h > 30 ? GLASSY : rnd(k * 2.3) < 0.5 ? STONE : GLASSY, k) : cls === 2 ? pick(WOOD, k) : pick(rnd(k * 6.7) < 0.4 ? BRICK : rnd(k * 3.1) < 0.5 ? STONE : WOOD, k * 3);
@@ -1742,18 +1756,21 @@ export function buildSeattle(scene, world, opts, K) {
     geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
     geo.setIndex(idx);
     geo.computeBoundingSphere();
-    // Facade tile: three storeys of windows a repeat (v: 3.2u), a plain roof texel at (0.5, 0.03)
-    const TS = 128, cv = document.createElement('canvas'); cv.width = cv.height = TS;
-    const g2 = cv.getContext('2d');
-    g2.fillStyle = '#ece8e0'; g2.fillRect(0, 0, TS, TS);
-    for (let r = 0; r < 3; r++) for (let b = 0; b < 6; b++) {
-      const val = 90 + Math.random() * 50;
-      g2.fillStyle = `rgb(${val | 0},${(val + 8) | 0},${(val + 16) | 0})`;
-      g2.fillRect(b * TS / 6 + 4, r * TS / 3 + 9, TS / 6 - 8, TS / 3 - 18);
+    // Facade tile: five storeys of eight bays a repeat (6 x 3.2 u), sashes in frames with sills under them, a plain roof texel at (0.5, 0.03)
+    const TS = isMobile ? 256 : 512, cv = document.createElement('canvas'); cv.width = cv.height = TS;
+    const g2 = cv.getContext('2d'), q2 = TS / 512, r2 = (c, x, y, w, h) => { g2.fillStyle = c; g2.fillRect(x * q2, y * q2, w * q2, h * q2); };
+    r2('#ece8e0', 0, 0, 512, 512);
+    for (let y = 0; y < 512; y += 6) r2(`rgba(90,80,70,${0.03 + rnd(y) * 0.05})`, 0, y, 512, 2);
+    for (let r = 0; r < 5; r++) for (let b = 0; b < 8; b++) {
+      const x = b * 64, y = r * 102.4, k2 = r * 8 + b, two = b % 4 !== 1, w = two ? 44 : 26, X = x + 32 - w / 2;
+      r2('#c9c4ba', X - 4, y + 12, w + 8, 6); r2('#fbf9f4', X - 3, y + 17, w + 6, 58);
+      const v = 66 + rnd(k2 * 7.3) * 34, n = two ? 2 : 1, pw = (w - 2 - (n - 1) * 3) / n;
+      for (let i = 0; i < n; i++) { const px = X + 1 + i * (pw + 3); r2(`rgb(${v | 0},${(v + 10) | 0},${(v + 20) | 0})`, px, y + 20, pw, 52); r2(`rgba(196,214,228,.34)`, px, y + 20, pw, 14); if (rnd(k2 * 3.1 + i) < 0.4) r2('#d9d2c2', px, y + 20, pw, 10 + rnd(k2 + i * 5) * 26); r2('#efece4', px, y + 45, pw, 2.5); }
+      r2('#ffffff', X - 6, y + 75, w + 12, 4); r2('rgba(70,62,56,.35)', X - 6, y + 79, w + 12, 3);
     }
-    g2.fillStyle = '#ffffff'; g2.fillRect(48, TS - 8, 32, 8);
+    r2('#ffffff', 192, 493, 128, 19);
     const tex = new THREE.CanvasTexture(cv);
-    tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 4;
+    tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 8;
     const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, vertexColors: true, fog: true }));
     mesh.frustumCulled = false;
     mesh.userData.backdrop = true;

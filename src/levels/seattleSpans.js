@@ -47,6 +47,37 @@ const portal = (id, x, z, w, rot, h = 2.3) => row(id, 'SR 99 Tunnel', x, z, w, 1
   s.box(0x1f6a45, 3.0, 0.46, 0.05, 0, h - 0.54, 0.86).text('SR 99 TUNNEL', 0.3, 0, h - 0.45, 0.89, 0, 0xf2f4f0, { deep: 0.01, bold: 0.05 }); if (!s.lite) for (const u of [-W, W]) s.rail(STEEL, [[u, 0.8], [u, -0.8]], h + 0.12, 0.26, 0.3, 0.012);
 }, { rot, hp: 90, bridge: true });
 
+// ---- the light rail to the east (the 2 Line, 2026): out of the station's portal one track rises to each side of the line south, both go over it and
+// run side by side along the freeway's ramps to Interstate 5 and under it ([x, z, top of the deck]) ----
+export const EASTWARD = {
+  west: [[217.9, 304.8, 0.08], [218.4, 308.6, 0.22], [219.0, 312.4, 0.42], [219.6, 316.0, 0.62], [220.22, 318.2, 0.74], [221.26, 322.24, 0.96], [222.31, 326.27, 1.18], [223.35, 330.31, 1.4], [224.42, 334.34, 1.62], [225.62, 338.33, 1.84], [227.21, 342.17, 2.05], [229.38, 345.73, 2.24], [232.14, 348.83, 2.37], [235.64, 351.08, 2.4]],
+  east: [[221.3, 304.6, 0.08], [222.56, 307.86, 0.28], [223.57, 311.82, 0.56], [224.57, 315.78, 0.84], [225.58, 319.74, 1.11], [226.59, 323.7, 1.38], [227.6, 327.66, 1.65], [228.61, 331.62, 1.9], [229.61, 335.58, 2.1], [230.62, 339.54, 2.25], [231.71, 343.48, 2.35], [233.63, 347.07, 2.4], [236.23, 350.22, 2.4]],
+  both: [[235.93, 350.65, 2.4], [239.89, 352.76, 2.4], [244.24, 353.84, 2.4], [248.71, 353.69, 2.4], [253.05, 352.53, 2.4], [257.35, 351.2, 2.4], [261.61, 349.79, 2.4], [265.84, 348.27, 2.4], [270.05, 346.69, 2.4], [274.23, 345.05, 2.4], [278.37, 343.3, 2.4], [282.5, 341.53, 2.4], [286.57, 339.61, 2.4], [290.53, 337.49, 2.4], [294.45, 335.29, 2.4], [298.37, 333.08, 2.2], [302.28, 330.87, 1.9], [306.19, 328.66, 1.6], [310.1, 326.44, 1.36], [314.04, 324.28, 1.32], [317.98, 322.11, 1.32]],
+};
+/** Where the wall of a deck stands at its i'th corner: [out along x, out along z], one unit to the right. */
+const corner = (P, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; };
+/** The track that runs `off` to the right of a deck's middle: [x, z, y]. */
+export const besideDeck = (P, off) => P.map((p, i) => { const r = corner(P, i); return [p[0] + r[0] * off, p[1] + r[1] * off, p[2]]; });
+/** The spans of a deck: a box of concrete with its walls, the rails on plinths, a column under it (at[i]: where along it; null: none), masts for the wire. */
+const railDeck = (id, P, W, tracks, at) => P.slice(0, -1).map((p, i) => {
+  const q = P[i + 1], cx = (p[0] + q[0]) / 2, cz = (p[1] + q[1]) / 2, dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz), rot = Math.atan2(-dz, dx), top = Math.max(p[2], q[2]), c = Math.cos(rot), n = Math.sin(rot);
+  return row(`${id}_${i}`, 'Light rail viaduct', cx, cz, l, W * 2, top + 0.34, (s) => {
+    const R = [corner(P, i), corner(P, i + 1)], E = [p, q], pt = (e, off, y) => { const x = E[e][0] + R[e][0] * off - cx, z = E[e][1] + R[e][1] * off - cz; return [x * c - z * n, E[e][2] + y, x * n + z * c]; };
+    const face = (k, o0, y0, o1, y1) => s.quad(k, pt(0, o0, y0), pt(1, o0, y0), pt(1, o1, y1), pt(0, o1, y1)), low = Math.min(p[2], q[2]) < 0.74, d = low ? -0.8 : -0.34;
+    face(0x8f8c84, W, 0, -W, 0); if (!low) face(0x7f7b72, -W * 0.6, d, W * 0.6, d);
+    for (const g of [1, -1]) { const w = g * W; const k = (kk, a, y0, b, y1) => (g > 0 ? face(kk, a, y0, b, y1) : s.quad(kk, pt(1, a, y0), pt(0, a, y0), pt(0, b, y1), pt(1, b, y1))); k('conc', low ? w : w * 0.6, d, w, low ? 0 : -0.12); k(CONC, w, low ? 0 : -0.12, w, 0.24); k(0xd2cdc1, w, 0.24, w * 0.93, 0.24); (g > 0 ? s.quad(CONC, pt(1, w * 0.93, 0), pt(0, w * 0.93, 0), pt(0, w * 0.93, 0.24), pt(1, w * 0.93, 0.24)) : s.quad(CONC, pt(0, w * 0.93, 0), pt(1, w * 0.93, 0), pt(1, w * 0.93, 0.24), pt(0, w * 0.93, 0.24))); }
+    for (const t of tracks) for (const u of [-0.144, 0.144]) { face(0xa8a398, t + u + 0.07, 0.022, t + u - 0.07, 0.022); face(METAL + 0x8a8078, t + u + 0.018, 0.05, t + u - 0.018, 0.05); if (!s.lite) face(METAL + 0x6a5a50, t + u + 0.018, 0.02, t + u + 0.018, 0.05); }
+    for (const t of tracks) { const a = pt(0, t, 1.06), b = pt(1, t, 1.06); s.bar(0x26282a, a, b, 0.012); }
+    const a = at[i]; if (a > 0) { const x = (a - 0.5) * l, y = p[2] + (q[2] - p[2]) * a + d; s.limb('conc', [x, 0, 0], [x, y - 0.28, 0], W > 0.8 ? 0.24 : 0.19, W > 0.8 ? 0.24 : 0.19, 8).lathe(CONC, [[W > 0.8 ? 0.24 : 0.19, y - 0.3], [W * 0.62, y]], 8, x, 0, 0); }
+    if (i % 2 === 0) { const y = p[2] + (q[2] - p[2]) * 0.5, side = tracks.length > 1 ? 0 : (id === 'eastlink_w' ? -W + 0.05 : W - 0.05); s.box(STEEL, 0.05, 1.24, 0.05, 0, y, side); for (const t of tracks) s.bar(STEEL, [0, y + 1.18, side], [0, y + 1.1, t], 0.022); }
+  }, { rot, bridge: true, high: top > 1.2, hp: 60, run: (b) => { const was = b.collapse; b.collapse = function (world) { this.collapse = was; world.rails?.fell?.(cx, cz, l / 2 + 0.4); return this.collapse(world); }; } });
+});
+const ONE = Array(14).fill(0.1), TWO = [0.1, 0.1, 0.1, 0.55, 0.1, 0.1, 0.1, 0.1, 0.1, null, null, null, 0.45, ...Array(8).fill(0.1)];
+const EASTLINK = [...railDeck('eastlink_w', EASTWARD.west, 0.6, [0], ONE.map((v, i) => (i < 4 ? null : v))), ...railDeck('eastlink_e', EASTWARD.east, 0.6, [0], ONE.map((v, i) => (i < 3 ? null : v))), ...railDeck('eastlink', EASTWARD.both, 1.12, [-0.52, 0.52], TWO)];
+EASTLINK[0].lots = ['fill_b56', 'fill_b57', 'fill_b58', 'fill_b59', 'fill_b60', 'fill_b62'];
+/** Does the light rail's viaduct pass over a box here? (the plain city beyond the edge) */
+export const underEast = (x, z, r) => EASTWARD.both.some(([a, b]) => Math.hypot(a - x, b - z) < r + 2.6);
+
 const MAR = 'Marion Street Pedestrian Bridge', UNI = 'Union Street Pedestrian Bridge', TH = 'West Thomas Street Overpass', BELL = 'Bell Street Pedestrian Bridge', LEN = 'Lenora Street Bridge', WEL = 'Weller Street Pedestrian Bridge', BLUE = METAL + 0x4f7f8f;
 export const SPANS = [
   span('marion_bridge_1', MAR, [70.4, 2.2, 122.7], [78.6, 2.2, 117.5], 1.3, { legs: [[0.985, 1.25]], lamps: true, row: { hp: 60 } }), span('marion_bridge_2', MAR, [78.6, 2.2, 117.5], [84.4, 2.2, 113.95], 1.3, { legs: [[0.97, 1.25]], lamps: true }), span('marion_bridge_3', MAR, [84.4, 2.2, 113.95], [91.8, 2.2, 109.4], 1.3, { legs: [[0.985, 1.15]], lamps: true, row: { hp: 60 } }), span('marion_bridge_4', MAR, [91.8, 2.2, 109.4], [100.4, 2.2, 104.05], 1.3, { legs: [[0.96, 0.5]], lamps: true }),
@@ -56,6 +87,7 @@ export const SPANS = [
   span('thomas_ramp', TH, [-281.9, 0.1, -267.5], [-285.6, 1.62, -264.2], 1.1), span('thomas_bridge', TH, [-285.6, 1.62, -264.2], [-291.6, 1.62, -258.9], 1.2, { look: 'truss', legs: [[0.03, 0], [0.97, 0]], c: METAL + 0x8a4a3a }), span('thomas_ramp_2', TH, [-291.6, 1.62, -258.4], [-286.4, 0.86, -252.2], 1.1, { legs: [[0.5, 0]] }), span('thomas_ramp_3', TH, [-286.4, 0.86, -252.2], [-280.6, 0.08, -245.4], 1.1),
   span('weller_bridge_1', WEL, [199.0, 0.09, 242.7], [193.2, 0.09, 242.7], 1.5, { look: 'arch', c: BLUE }), span('weller_bridge_2', WEL, [193.2, 0.09, 242.7], [187.4, 0.09, 242.7], 1.5, { look: 'arch', c: BLUE }),
   portal('sr99_portal_north', -30.2, -305.9, 8.4, PI - 0.12), portal('sr99_portal_south', 103.9, 279.4, 4.8, 0.06, 2.0),
+  ...EASTLINK,
   // (the station plaza's gate and its clock, in the red and green of the quarter)
   row('id_station_gate', 'International District / Chinatown Station', 217.8, 239.0, 3.4, 1.2, 1.9, (s) => {
     const R = 0xb02a24, G = 0x2f6f56; for (const x of [-1.5, -0.5, 0.5, 1.5]) for (const z of [-0.4, 0.4]) s.cyl(R, 0.06, 0.07, 1.35, 8, x, 0, z).box(0xb9b4a8, 0.2, 0.14, 0.2, x, 0, z); for (const z of [-0.4, 0.4]) s.box(R, 3.3, 0.1, 0.09, 0, 1.3, z).box(G, 3.2, 0.06, 0.07, 0, 1.12, z);

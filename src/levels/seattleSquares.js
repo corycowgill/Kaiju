@@ -2,8 +2,10 @@
 // seattleParks.js from tools/seattle_parks_squares.py): Freeway Park's Canyon, the pergola and the carved poles of Pioneer Square, falling
 // water, Hing Hay Park, the works of art of downtown, the stadium's building site. Statues of people are left out: their plinths stand ready.
 // Units: .2 u a metre.
+import * as THREE from 'three';
 import { METAL, SHINY, GLOW, F, PLANT, blades, hash, ringOf, rect, shrub } from './seattleParkKit.js';
 import { art, thing, totem } from './seattleMonuments.js';
+import { grow } from './seattleKit.js';
 
 const PI = Math.PI, TAU = PI * 2, sin = Math.sin, cos = Math.cos, CORE = 0.5585;
 const BRONZE = METAL + 0x5f4d34, PATINA = METAL + 0x5f8a74, STEEL = METAL + 0xb4bbc0, IRON = METAL + 0x24322c, GRAN = 0x9a968d, WATER = SHINY + 0x35606c, REDST = 0xc23a24, SOIL = 0x4a3a2a;
@@ -85,11 +87,24 @@ const mcgraw = (a) => { a.box('gran', 0.86, 0.1, 0.86).box('gran', 0.66, 0.1, 0.
 // (Tilikum Place, where the grids meet: a round basin of granite, the rough pedestal in it with the bears' heads that spout; the figure on it is left out)
 const tilikum = (a) => { a.cyl('gran', 1.35, 1.38, 0.05, 20).cyl(0xa39e93, 0.8, 0.84, 0.17, 18, 0, 0.05, 0, true).rim(GRAN, ringOf(0.72, 18), 0.05, 0.19, 0.1).cap(WATER, ringOf(0.72, 18), 0.17); a.lathe(0x8f897c, [[0.42, 0.05], [0.4, 0.3], [0.3, 0.42], [0.27, 0.86], [0.31, 0.9], [0.24, 0.97], [0.001, 0.98]], 9); for (const q of [0, 1, 2, 3]) a.at(0, 0, 0, q * PI / 2 + 0.4, () => a.ball(BRONZE, 0.07, 0, 0.5, 0.33, 6, 1, 1, 1.2)); a.box(BRONZE, 0.24, 0.15, 0.02, 0, 0.62, 0.285); };
 const unionFalls = (a) => { const H = [0.9, 0.62, 0.36]; H.forEach((h, i) => a.box('gran', 2.6 - i * 0.2, h, 0.3, 0, 0, -0.32 + i * 0.3)); a.box('gran', 2.8, 0.14, 0.4, 0, 0, 0.6).quad(WATER, [-1.3, 0.148, 0.76], [1.3, 0.148, 0.76], [1.3, 0.148, 0.44], [-1.3, 0.148, 0.44]); };
+// ---- Hammering Man (Jonathan Borofsky, 1992): cut out of flat steel, his shape a line round a man; one arm goes down with the hammer and up
+// again, four times a minute. x to the right as one looks from First Avenue, y up; the arm about its shoulder ----
+const HM = 0.00397, SHOULDER = [451 - 400, 803 - 192].map((v) => v * HM), hm = (P, o = [0, 0]) => P.map(([x, y]) => new THREE.Vector2((x - 400) * HM - o[0], (803 - y) * HM - o[1]));
+const MAN = [[340, 65], [322, 74], [314, 96], [318, 116], [330, 130], [345, 141], [372, 158], [396, 154], [409, 166], [411, 184], [406, 215], [404, 262], [330, 262], [311, 249], [290, 257], [241, 252], [233, 261], [239, 275], [235, 289], [178, 285], [180, 298], [215, 296], [250, 306], [322, 301], [423, 300], [423, 330], [405, 390], [370, 470], [345, 530], [339, 580], [335, 650], [330, 700], [324, 735], [272, 750], [236, 775], [222, 790], [230, 802], [330, 803], [411, 797], [418, 770], [415, 735], [413, 690], [409, 620], [413, 560], [426, 520], [452, 473], [470, 530], [490, 600], [505, 660], [514, 716], [470, 735], [454, 756], [455, 785], [470, 792], [590, 781], [598, 760], [595, 738], [588, 708], [575, 650], [555, 590], [535, 540], [520, 480], [515, 410], [511, 352], [497, 300], [493, 250], [488, 210], [471, 176], [432, 150], [407, 130], [405, 110], [391, 76], [366, 65]];
+const ARM = [[420, 182], [452, 165], [488, 192], [493, 250], [486, 293], [376, 294], [331, 276], [304, 246], [270, 191], [238, 187], [240, 171], [286, 166], [293, 180], [316, 234], [342, 240], [414, 226], [432, 206]];
+const cutOut = (a, P, z, t) => a.geo(METAL + 0x1b1c1e, new THREE.ExtrudeGeometry(new THREE.Shape(P), { depth: t, bevelEnabled: false }), 0, 0, z);
+const hammeringMan = (a) => { a.box('gran', 1.75, 0.03, 0.5); cutOut(a, hm(MAN), -0.09, 0.08); a.limb(METAL + 0x3a3d40, [SHOULDER[0], SHOULDER[1], -0.02], [SHOULDER[0], SHOULDER[1], 0.12], 0.035, 0.035, 8); };
+const hammerArm = { at: [...SHOULDER, 0], make: (a) => cutOut(a, hm(ARM, SHOULDER), 0.03, 0.07), turn: (m, t) => { const q = t / 15 % 1; m.rotation.z = 0.33 * (q < 0.32 ? (1 - cos(q / 0.32 * PI)) / 2 : q < 0.4 ? 1 : q < 0.9 ? (1 + cos((q - 0.4) / 0.5 * PI)) / 2 : 0); } };
 const urbanGarden = (a) => { // (a red flower pot with a blue and a yellow flower and a watering can over it, all of them giants)
   a.lathe(SHINY + 0xc23a24, [[0.3, 0], [0.42, 0.6], [0.5, 0.62], [0.5, 0.76], [0.44, 0.76], [0.4, 0.7]], 14).cap(SOIL, ringOf(0.41, 12), 0.7); const flower = (x, y, z, c, m, k) => { a.pipe(0x4a8f3a, [[0, 0.7, 0], [x * 0.3, 0.7 + (y - 0.7) * 0.5, z * 0.3], [x, y, z]], 0.028, 5); for (let i = 0; i < 8; i++) { const p = i / 8 * TAU, e = PI / 8.5; a.both(c, [x + cos(p) * 0.06, y + 0.02 + sin(p) * 0.06, z + 0.03], [x + cos(p - e) * k * 0.7, y + sin(p - e) * k * 0.7, z + 0.08], [x + cos(p) * k, y + sin(p) * k, z + 0.04], [x + cos(p + e) * k * 0.7, y + sin(p + e) * k * 0.7, z + 0.08]); } a.ball(m, 0.09, x, y, z + 0.07, 7); }; flower(-0.32, 1.62, 0.1, SHINY + 0x3a5fc0, 0xe8c23a, 0.34); flower(0.34, 1.4, 0.05, SHINY + 0xe8c23a, 0x8a4a2a, 0.3); flower(0.02, 1.22, 0.22, SHINY + 0xd84a7a, 0xe8c23a, 0.22); for (let i = 0; i < 5; i++) { const q = i * 1.3; a.both(0x4a8f3a, [cos(q) * 0.1, 0.72, sin(q) * 0.1], [cos(q + 0.4) * 0.4, 0.95, sin(q + 0.4) * 0.4], [cos(q) * 0.62, 0.86, sin(q) * 0.62], [cos(q - 0.4) * 0.4, 0.9, sin(q - 0.4) * 0.4]); }
-  a.at(0.1, 1.66, -0.25, 0.4, () => { a.cyl(SHINY + 0x3fa08a, 0.16, 0.2, 0.3, 10).pipe(SHINY + 0x3fa08a, [[-0.18, 0.06, 0], [-0.4, 0.3, 0], [-0.46, 0.28, 0]], 0.03, 5).pipe(SHINY + 0x3fa08a, [[0.17, 0.26, 0], [0.34, 0.24, 0], [0.3, 0.02, 0], [0.19, 0.02, 0]], 0.02, 4); }); a.limb(0x4a8f3a, [0.05, 0.7, -0.15], [0.1, 1.68, -0.25], 0.03, 0.025, 5); };
+  a.limb(0x4a8f3a, [0.05, 0.7, -0.15], [0.1, 1.68, -0.25], 0.03, 0.025, 5); };
+/** The can tips over the flowers, and back. */
+const wateringCan = { at: [0.1, 1.66, -0.25], ry: 0.4, make: (a) => a.cyl(SHINY + 0x3fa08a, 0.16, 0.2, 0.3, 10).pipe(SHINY + 0x3fa08a, [[-0.18, 0.06, 0], [-0.4, 0.3, 0], [-0.46, 0.28, 0]], 0.03, 5).cyl(SHINY + 0x2f8a76, 0.07, 0.03, 0.05, 8, -0.47, 0.27, 0).pipe(SHINY + 0x3fa08a, [[0.17, 0.26, 0], [0.34, 0.24, 0], [0.3, 0.02, 0], [0.19, 0.02, 0]], 0.02, 4), turn: (m, t) => { m.rotation.z = 0.32 * (1 - cos(t * 0.7)) / 2 * (sin(t * 0.17) > -0.5 ? 1 : 0.2); } };
+const umbrellaFoot = (a) => a.cyl('conc', 0.3, 0.32, 0.1, 10).cyl(METAL + 0x8a9296, 0.07, 0.09, 0.06, 8, 0, 0.1, 0);
+/** It turns to the wind on its foot. */
+const umbrellaTop = { at: [0, 0, 0], make: (a) => umbrella(a), turn: (m, t) => { m.rotation.y = 0.9 * sin(t * 0.21) + 0.5 * sin(t * 0.083 + 1) + 0.1 * sin(t * 1.3); } };
 const umbrella = (a) => { // (thirty feet of it, leaning on the wind, blown half inside out)
-  a.cyl('conc', 0.3, 0.32, 0.1, 10); const top = [0.62, 1.62, 0.1]; a.limb(METAL + 0x9aa3a8, [0, 0.1, 0], top, 0.04, 0.03, 7).pipe(METAL + 0x4a3428, [[0, 0.1, 0], [-0.12, 0.05, 0], [-0.2, 0.14, 0]], 0.04, 5); const n = 8, T = (r, q, d) => { const X = cos(q) * r, Z = sin(q) * r; return [top[0] + X * 0.93 + d * 0.36, top[1] - X * 0.36 + d * 0.93, top[2] + Z]; };
+  const top = [0.62, 1.62, 0.1]; a.limb(METAL + 0x9aa3a8, [0, 0.1, 0], top, 0.04, 0.03, 7).pipe(METAL + 0x4a3428, [[0, 0.1, 0], [-0.12, 0.05, 0], [-0.2, 0.14, 0]], 0.04, 5); const n = 8, T = (r, q, d) => { const X = cos(q) * r, Z = sin(q) * r; return [top[0] + X * 0.93 + d * 0.36, top[1] - X * 0.36 + d * 0.93, top[2] + Z]; };
   for (let i = 0; i < n; i++) { const p = i / n * TAU, q = (i + 1) / n * TAU, e = (t) => 0.02 + 0.2 * (sin(t + 0.6) > 0.2 ? 1 : -1.1), c = i % 2 ? SHINY + 0xc8261c : SHINY + 0xb01e18; a.both(c, T(0.001, p, 0.16), T(0.001, q, 0.16), T(0.5, q, 0.08), T(0.5, p, 0.08)).both(c, T(0.5, p, 0.08), T(0.5, q, 0.08), T(0.92, q, e(q)), T(0.92, p, e(p))); a.limb(METAL + 0xc4cbcf, T(0, p, 0.12), T(0.94, p, e(p)), 0.01, 0.01, 3); } };
 const pig = (a) => { const c = METAL + 0x9a7a44; a.box('gran', 0.5, 0.05, 0.9); a.ball(c, 0.19, 0, 0.27, -0.03, 10, 0.92, 0.95, 1.6).ball(c, 0.13, 0, 0.33, 0.32, 9, 1, 1, 1.05).cyl(c, 0.05, 0.06, 0.03, 8, 0, 0, 0); a.limb(c, [0, 0.31, 0.38], [0, 0.31, 0.5], 0.065, 0.06, 8).disc(c, 0.06, 0, 0.31, 0.5, 0, 8); for (const s of [-1, 1]) { a.both(c, [s * 0.05, 0.42, 0.3], [s * 0.13, 0.4, 0.28], [s * 0.13, 0.47, 0.36], [s * 0.08, 0.46, 0.37]); for (const z of [-0.2, 0.16]) a.limb(c, [s * 0.1, 0.2, z], [s * 0.11, 0.05, z], 0.05, 0.035, 6); } a.pipe(c, [[0, 0.36, -0.32], [0.04, 0.42, -0.36], [0, 0.42, -0.39], [-0.03, 0.38, -0.37]], 0.012, 4); };
 /** Three Piece Sculpture: Vertebrae (Henry Moore, 1968): three smooth bones of bronze that lie into one another. */
@@ -107,8 +122,9 @@ export const DOWNTOWN_ART = [
   thing('westlake_kiosk', null, 80.95, -58.85, 1.0, 0.8, 0.8, kiosk, { rot: CORE }), thing('tilikum_basin', 'Tilikum Place', -73.35, -216.2, 2.7, 2.7, 1.0, tilikum, { rot: 0.2, soft: false, hp: 40, tint: 0x9a968d, run: falls([], [0, 1, 2, 3].map((q) => { const t = q * PI / 2 + 0.4; return [sin(t) * 0.4, 0.5, cos(t) * 0.4, sin(t) * 0.2, cos(t) * 0.2, 0.06, 0.03]; })) }),
   thing('mcgraw_plinth', 'McGraw Square', 76.95, -100.2, 0.86, 0.86, 0.9, mcgraw, { rot: 0.72 }),
   thing('union_square_falls', null, 149.55, -38.35, 2.8, 1.0, 0.9, unionFalls, { rot: CORE - PI / 2, run: falls([[-1.25, 1.25, -0.17, 0.9, 0.62, 0.05], [-1.15, 1.15, 0.13, 0.62, 0.36, 0.05], [-1.05, 1.05, 0.43, 0.36, 0.14, 0.08]]) }),
-  art('urban_garden', 'Urban Garden', 145.5, -47.8, 1.0, 1.0, 1.95, urbanGarden, { rot: CORE + PI, soft: true }),
-  art('angies_umbrella', "Angie's Umbrella", -36.5, -68.2, 0.7, 0.7, 1.9, umbrella, { soft: true, rot: 2.6 }), art('rachel_the_pig', 'Rachel the Piggy Bank', 28.9, -0.2, 0.5, 0.9, 0.52, pig, { rot: CORE + PI / 2 }),
+  art('urban_garden', 'Urban Garden', 145.5, -47.8, 1.0, 1.0, 1.95, urbanGarden, { rot: CORE + PI, hp: 40, moving: [wateringCan] }),
+  art('angies_umbrella', "Angie's Umbrella", -36.5, -68.2, 0.7, 0.7, 1.9, umbrellaFoot, { rot: 2.6, hp: 40, moving: [umbrellaTop] }),
+  { ...art('hammering_man', 'Hammering Man', 65.8, 32.7, 1.7, 0.4, 2.93, hammeringMan, { rot: -1.012, power: 1.4, hp: 70, tint: 0x202022, moving: [hammerArm] }), map: undefined }, art('rachel_the_pig', 'Rachel the Piggy Bank', 28.9, -0.2, 0.5, 0.9, 0.52, pig, { rot: CORE + PI / 2 }),
 ];
 
 // ---- Chinatown-International District ----
@@ -167,4 +183,28 @@ export const STADIUM_SITE = [
   ...[[-111.6, -314.0, 0.4], [-104.0, -312.6, 3.5], [-119.8, -309.5, 1.6]].map(([x, z, r], i) => thing('stadium_digger_' + i, null, x, z, 1.9, 0.7, 1.05, digger, { rot: r, metal: true, tint: 0xe0a020 })), ...[[-107.6, -315.6, 0.2], [-101.8, -315.6, 1.2]].map(([x, z, r], i) => thing('stadium_dumper_' + i, null, x, z, 1.4, 0.55, 0.72, dumper, { rot: r, metal: true, tint: 0x3f6fa0 })),
   thing('stadium_huts', null, -96.4, -308.0, 3.5, 0.8, 1.05, huts, { tint: 0xe6e2d8 }), thing('stadium_earth_1', null, -114.4, -318.2, 3.2, 3.2, 0.9, heapOf(0x6f553c, 1.7, 0.95)), thing('stadium_earth_2', null, -97.0, -313.0, 2.2, 2.2, 0.6, heapOf(0x7a6248, 1.15, 0.65)), thing('stadium_rubble', null, -106.4, -319.6, 2.4, 2.4, 0.5, heapOf(0xa39d90, 1.25, 0.52)),
 ];
-export const SQUARES = [...FREEWAY_PARK, ...PIONEER_SQUARE, ...MARKET_EDGE, ...DOWNTOWN_ART, ...CHINATOWN, ...BELLTOWN_ART, ...SHORE_BITS, ...STADIUM_SITE];
+// ---- three small squares between streets that are wider here than they are: what the lanes leave of them (seattle.js lays no more than one
+// lane a side past them), paved over the carriageway ----
+export const WEDGES = [
+  { name: 'Westlake Square', stuff: 'pave', ring: [[79.91, -113.73], [77.55, -115.8], [77.62, -111.14], [77.9, -111.16], [78.12, -111.37]], trees: [[78.05, -111.95, 0.62, 'street'], [77.95, -113.9, 0.66, 'street']] },
+  { name: 'Prefontaine Place', stuff: 'pave', ring: [[175.53, 148.82], [176.36, 148.65], [176.93, 148.18], [176.93, 147.62], [175.91, 146.1], [171.58, 148.79]], trees: [[173.1, 148.42, 0.66, 'street'], [176.62, 148.2, 0.6, 'street']] },
+  { name: 'Union Station Square', stuff: 'brick', ring: [[188.45, 205.03], [188.71, 204.89], [188.8, 204.66], [188.64, 203.84], [185.3, 198.47], [185.3, 205.03]], trees: [[185.78, 200.0, 0.7, 'plane'], [185.72, 202.7, 0.74, 'plane'], [188.25, 204.55, 0.66, 'plane']] },
+];
+export function wedgeGround(a) { for (const w of WEDGES) a.prism(0xa9a59b, grow(w.ring, 0.07), 0, 0.104, null).cap(0xb9b5aa, grow(w.ring, 0.07), 0.104).cap(w.stuff, w.ring, 0.108); }
+const prefontaine = (a) => { // (Carl Gould, 1925, the city's first public fountain: a shallow round basin of blue tiles, turtles of stone at its rim)
+  const n = a.lite ? 14 : 24, r = 0.84, c = 0xc9c2b2; a.prism(c, ringOf(r + 0.12, n), 0, 0.24, null).rim(c, ringOf(r + 0.12, n), 0.24, 0.04, 0.16).cap(0x2f6f9c, ringOf(r - 0.02, n), 0.1); a.surf(0x2f7fae, (s, t) => { const q = s * TAU; return [sin(q) * (r - 0.03), 0.1 + t * 0.16, cos(q) * (r - 0.03)]; }, n, 1, 4, 1, true).cap(SHINY + 0x3f8fae, ringOf(r - 0.03, n), 0.2);
+  a.cyl(c, 0.2, 0.26, 0.2, 10, 0, 0.1, 0).lathe(c, [[0.12, 0.3], [0.3, 0.38], [0.32, 0.42], [0.05, 0.4]], 12);
+  for (let i = 0; i < 8; i++) { const q = i / 8 * TAU; a.at(sin(q) * (r + 0.04), 0.28, cos(q) * (r + 0.04), q + PI, () => { a.ball(0x9d978a, 0.075, 0, 0.02, 0, 8, 0.9, 0.62, 1.15).ball(0x9d978a, 0.032, 0, 0.04, 0.1, 6); if (!a.lite) for (const [x, z] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) a.ball(0x8d887c, 0.024, x * 0.07, 0, z * 0.055, 5); }); }
+};
+const cubes = (a) => { // ("4", Bill Will: twenty-three cubes of granite, on the head of each a word or a picture from the railway's days)
+  for (let i = 0; i < 23; i++) { const row = i < 9 ? 0 : i < 17 ? 1 : 2, k = i - [0, 9, 17][row], x = (k - 4) * 0.36 + row * 0.12, z = (row - 1) * 0.52 + (hash(i, 3) - 0.5) * 0.16; a.at(x, 0.1, z, hash(i, 7) * 0.7, () => { a.box('gran', 0.23, 0.22, 0.23, 0, 0, 0, 0, 0xa8a49a); a.box(0x4a4844, 0.13, 0.004, i % 3 ? 0.02 : 0.12, 0, 0.22, 0); if (i % 3) a.box(0x4a4844, 0.1, 0.004, 0.02, 0, 0.22, 0.05); }); }
+};
+const swami = (a) => a.box('gran', 0.62, 0.08, 0.62, 0, 0.1, 0).box(0x6a625a, 0.42, 0.72, 0.42, 0, 0.18, 0).box('gran', 0.5, 0.06, 0.5, 0, 0.9, 0).box(BRONZE, 0.26, 0.2, 0.012, 0, 0.44, 0.216); // (his figure of bronze, 2026, is on the wants list)
+const wedgeBits = (L) => (a) => { for (const [k, x, z, ry, ...m] of L) a.at(x, 0.108, z, ry, () => F[k](a, ...m)); };
+const SMALL_SQUARES = [
+  thing('westlake_square', 'Westlake Square', 78.45, -112.75, 1.5, 1.5, 0.5, wedgeBits([['planter', 0.35, -0.35, 0.72, 0.9, 0.5], ['bench', -0.35, 0.5, 2.3], ['bin', 0.55, 0.2, 0]]), { soft: true }), thing('westlake_square_plinth', null, 77.98, -114.95, 0.62, 0.62, 0.98, swami, { rot: 1.4 }),
+  thing('prefontaine_fountain', 'Prefontaine Fountain', 175.35, 147.72, 1.95, 1.95, 0.5, prefontaine, { soft: false, hp: 40, tint: 0xc9c2b2, run: falls([], [0, 1, 2, 3, 4, 5].map((q) => { const s = sin(q / 6 * TAU), c = cos(q / 6 * TAU); return [s * 0.05, 0.42, c * 0.05, s * 0.5, c * 0.5, 0.22, 0.05]; })) }),
+  thing('prefontaine_seat', null, 174.6, 147.9, 1.5, 1.5, 0.36, wedgeBits([['bench', -1.0, 0.42, PI], ['bin', -0.45, 0.52, 0]]), { soft: true }),
+  thing('union_station_square', 'Union Station Square', 186.9, 203.0, 3.3, 1.4, 0.34, cubes, { rot: -1.014, soft: true, hp: 30, tint: 0x9a968d }), thing('union_square_bench', null, 186.35, 204.68, 1.7, 0.4, 0.4, wedgeBits([['bench', -0.45, 0, PI], ['bin', 0.5, 0, 0]]), { soft: true }),
+];
+export const SQUARES = [...SMALL_SQUARES, ...FREEWAY_PARK, ...PIONEER_SQUARE, ...MARKET_EDGE, ...DOWNTOWN_ART, ...CHINATOWN, ...BELLTOWN_ART, ...SHORE_BITS, ...STADIUM_SITE];

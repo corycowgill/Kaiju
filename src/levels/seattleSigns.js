@@ -21,7 +21,7 @@ const canopyShop = (word, c, board) => (a) => { a.box(board, 2.3, 0.95, 0.06, 0,
 // [x, z of the house or its door, what hangs there]
 const WALL = [
   [-219.2, -334.2, marquee('UPTOWN', ['SIFF CINEMA', 'NOW SHOWING'], 0x1f4a6a, 2.4, 0xff6a4a)], [45.5, -0.3, marquee('SHOWBOX', ['AT THE MARKET', 'LIVE TONIGHT'], 0x7a1c22, 2.4)], [-53.9, -133.6, letters('GLASSBLOWING STUDIO', 0xf0c84a, 1.25, 0.17, { board: 0x22262a })],
-  [-236, -385.4, letters('ON THE BOARDS', 0xf4f0e6, 1.5, 0.26, { board: 0x7a2420 })], [-208, -367.6, blade('MARQUEEN HOTEL', 0xf6e6b4, 0x5a1f1c, 1.2, 0.17)], [36.7, -110, blade('HOTEL ANDRA', 0xf4ead0, 0x2a2624, 1.4, 0.19)], [256.3, 213.4, blade('BUSH HOTEL', 0xffd27a, 0x7a1c18, 1.3, 0.2)],
+  [-208, -367.6, blade('MARQUEEN HOTEL', 0xf6e6b4, 0x5a1f1c, 1.2, 0.17)], [36.7, -110, blade('HOTEL ANDRA', 0xf4ead0, 0x2a2624, 1.4, 0.19)], [256.3, 213.4, blade('BUSH HOTEL', 0xffd27a, 0x7a1c18, 1.3, 0.2)],
   [248.0, 190.7, blade('PANAMA HOTEL', 0xf0dca0, 0x2f4a3a, 1.2, 0.17)], [257.8, 167.1, letters('NIPPON KAN THEATRE', 0xf0e6d0, 1.35, 0.15, { board: 0x3a2a22 })], [132.5, 351.2, letters('SILVER CLOUD HOTEL', 0xf4f6f8, 3.2, 0.3)], [116.2, 366.7, letters('HATBACK BAR & GRILLE', 0xf6d070, 1.25, 0.17, { board: 0x1f2f45 })],
   [65.0, -218.3, letters('WHOLE FOODS MARKET', 0x1f6a45, 1.7, 0.26)], [-121.8, -201.6, letters('KIRO', 0xf2f4f6, 3, 0.55, { bold: 0.09 })], [42.2, -140.4, blade('JAZZ ALLEY', 0x7ad0ff, 0x1c2430, 1.2, 0.19)], [72.4, -3.2, letters('THE TRIPLE DOOR', 0xff9a5a, 1.25, 0.18, { board: 0x241c1c, glow: true })],
   [-1.2, -33.5, canopyShop('STARBUCKS COFFEE TEA SPICES', 0xf4ead0, 0x4a2f20)],
