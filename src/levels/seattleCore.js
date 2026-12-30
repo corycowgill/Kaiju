@@ -214,7 +214,7 @@ function pacificTower(a) { a.mass('terra', rect(4.6, 6.9, -1.1, 0), 0, [shopFloo
 
 const D1 = 0.554, D2 = -0.716;
 export const CORE = [
-  { id: 'fifth_avenue_theatre', name: '5th Avenue Theatre', x: 129.37, z: -18.39, rot: D1, w: 7.5, d: 21.5, h: 7.2, make: skinner, rooms: 'offices', heroes: ['skinner_building'], tint: 0xc6ae88 },
+  { id: 'fifth_avenue_theatre', name: '5th Avenue Theatre', x: 129.37, z: -18.39, rot: D1, w: 7.5, d: 21.5, h: 7.2, make: skinner, heroes: ['skinner_building'], tint: 0xc6ae88 },
   { id: 'paramount_theatre', name: 'Paramount Theatre', x: 167.75, z: -105.57, rot: 0.556, w: 7.4, d: 17.3, h: 8.0, make: paramount, tint: 0x7a5546 },
   { id: 'moore_theatre', name: 'Moore Theatre', x: 21.68, z: -70.78, rot: -0.718, w: 13.1, d: 6.6, h: 5.9, make: moore, tint: 0xd8cbab },
   { id: 'josephinum', name: 'Josephinum', x: 29.91, z: -63.55, rot: -0.717, w: 8.9, d: 6.55, h: 10.6, make: josephinum, rooms: 'hotel', map: false, tint: 0xe2dccb },
@@ -223,7 +223,7 @@ export const CORE = [
   { id: 'fifth_avenue_shops_a', x: 102.2, z: -62.3, rot: D1, w: 7.3, d: 5.4, h: 3.4, make: plain(7.3, 5.4, 'cream', 4), minor: true, map: false, tint: 0xd8cbab }, { id: 'fifth_avenue_shops_b', x: 98.4, z: -68.7, rot: D1, w: 7.3, d: 6.9, h: 3.5, make: plain(7.3, 6.9, 'terra', 4, { bay: 1.8 }), minor: true, map: false, tint: 0xe2dccb },
   { id: 'amazon_spheres', name: 'The Spheres', x: 45.41, z: -159.54, rot: 0.759, w: 13.3, d: 8.1, h: 5.85, make: spheres, metal: true, tint: 0xbfd0ce },
   { id: 'seattle_art_museum', name: 'Seattle Art Museum', x: 69.42, z: 25.9, rot: 0.547, w: 14.4, d: 6.1, h: 5.5, make: sam, lots: ['b190'], tint: 0xd0c6b0 },
-  { id: 'seattle_art_museum_expansion', name: 'Seattle Art Museum', x: 60.8, z: 18.95, rot: 0.547, w: 7.1, d: 13.3, h: 14.1, make: samUp, rooms: 'offices', map: false, tint: 0xb0b8ba },
+  { id: 'seattle_art_museum_expansion', name: 'Seattle Art Museum', x: 60.8, z: 18.95, rot: 0.547, w: 7.1, d: 13.3, h: 14.1, make: samUp, map: false, tint: 0xb0b8ba },
   { id: 'benaroya_hall', name: 'Benaroya Hall', x: 82.49, z: 9.85, rot: 0.549, w: 14.3, d: 20.7, h: 5.0, make: benaroya, tint: 0xc6ae88 },
   { id: 'fairmont_olympic', name: 'Fairmont Olympic Hotel', x: 128.42, z: 8.96, rot: 0.55, w: 15.5, d: 14.1, h: 11.3, make: olympic, rooms: 'hotel', tint: 0xbd9d72 },
   { id: 'seattle_city_hall', name: 'Seattle City Hall', x: 187.13, z: 103.76, rot: 0.552, w: 15.1, d: 14.4, h: 7.9, make: cityHall, rooms: 'offices', heroes: ['block_b224'], tint: 0xb9c4c2 },
