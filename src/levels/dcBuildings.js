@@ -11,12 +11,17 @@ import { FEDERAL } from './dcFederal.js';
 import { DOWNTOWN } from './dcDowntown.js';
 import { SOUTHWEST } from './dcSouthwest.js';
 import { CHURCHES } from './dcChurches.js';
+import { BLOCKS } from './dcBlocks.js';
 
-export const BUILT = [...HILL, ...MALL, ...FEDERAL, ...DOWNTOWN, ...SOUTHWEST, ...CHURCHES];
+export const BUILT = [...HILL, ...MALL, ...FEDERAL, ...DOWNTOWN, ...SOUTHWEST, ...CHURCHES, ...BLOCKS];
 const _by = new Map(BUILT.map((e) => [e.id, e])), _made = new Map();
 /** The layout's blocks these take the place of. */
 export const TAKEN = new Set(BUILT.flatMap((e) => [...(e.of ? [e.of] : []), ...(e.takes || [])]));
 export const builtOf = (id) => _by.get(id);
+
+// The real heights, in metres, of the kit's houses that stay (the District's lidar), and what the map has where nothing stands.
+const TRUE = { b1521: 17, b1516: 20.5, b1684: 11.5, b1546: 14, b1557: 12.5, b1524: 21.5, b1554: 15, b1797: 15.5, b1547: 16.5, b1520: 20, b1555: 16, b1532: 11.5, b1534: 17, b1691: 15.5, b1491: 14, b1536: 15.5, b1552: 12.5, b1690: 4, b1548: 14, b1682: 15, b1685: 14, b1544: 14.5, b1507: 4, b1505: 4, b1509: 4, b1585: 11, b1549: 9, b1553: 9.5 };
+const NOWHERE = ['b537', 'fill_b117'];
 
 /** On the map as fetched: the blocks give way, the buildings stand among its landmarks. */
 export function siteBuilt(raw, lite) {
@@ -26,6 +31,9 @@ export function siteBuilt(raw, lite) {
     if (b && !e.ring) e.ring = turn(b.footprint.map(([x, z]) => { const dx = x - e.x, dz = z - e.z, c = Math.cos(e.rot), s = Math.sin(e.rot); return [dx * c - dz * s, dx * s + dz * c]; }));
     if (l) Object.assign(l, { x: e.x, z: e.z, rot: e.rot }); else raw.landmarks.push({ id: e.id, name: e.name || b.name || e.id, x: e.x, z: e.z, rot: e.rot, w: e.w || b.w, d: e.d || b.d, height: e.h || (b && b.height) || 4, heightMetres: (e.h || (b && b.height) || 4) * 5, kind: 'building' });
   }
+  for (const id of NOWHERE) gone.add(id);
+  const up = (id, hm) => { const b = at.get(id); if (b && !b.landmark) { b.height = hm / 5; b.heightMetres = hm; } }; for (const id in TRUE) up(id, TRUE[id]);
+  if (lite) for (const e of BUILT) if (!e.phone && e.hm && e.of) up(e.of, e.hm); // (a phone keeps the kit's block there, at its real height)
   raw.buildings = raw.buildings.filter((b) => !gone.has(b.id) || b.landmark);
 }
 function geometry(e, far) {
