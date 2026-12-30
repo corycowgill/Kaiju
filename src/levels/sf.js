@@ -51,7 +51,7 @@ import { PIER39 } from './sfShore.js';
 import { loadParks, clearForParks, buildSfParks } from './sfParks.js';
 import { sfTown } from './sfFronts.js';
 import { sfFleet } from './sfVehicles.js';
-import { alignWaterfront, joinNet, lookOfRoads, reserveRuns, reservePalms, roadFinder, keepClear, offReserve } from './sfStreets.js';
+import { alignWaterfront, joinNet, lookOfRoads, slantedLots, reserveRuns, reservePalms, roadFinder, keepClear, offReserve } from './sfStreets.js';
 import { layTransit, runTransit } from './sfTransit.js';
 import { dressQuarters } from './sfQuarters.js';
 import { sfLife } from './sfLife.js';
@@ -131,7 +131,7 @@ export async function loadSfLayout() {
   const raw = await r.json();
   let town = null;
   try { const s = await fetch(STREETS_URL, { cache: 'no-cache' }); if (s.ok) town = await s.json(); } catch (e) { /* bare streets */ }
-  if (town) { alignWaterfront(raw, town); if (town.track.rail?.length) clearYard(raw); }
+  if (town) { alignWaterfront(raw, town); if (town.track.rail?.length) clearYard(raw); slantedLots(raw, town); }
   // (the Broadway and Stockton tunnels, and the bus ramps under the Transit Center, are below the street: not drawn. Broadway's
   // ran on as an avenue through the blocks above it, into the front of a hospital; the streets up there are roads of their own)
   const under = new Set((raw.roads || []).filter((r) => r.tunnel).map((r) => r.id));

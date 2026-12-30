@@ -210,8 +210,30 @@ _g = json.load(open(os.path.join(sys.argv[1], 'sf_grounds.json'), encoding='utf8
 fur['parklet'] = [[round(sum(p[i] for p in f['poly']) / len(f['poly']), 1) for i in (0, 1)] for f in _g if f.get('leisure') == 'parklet' and 'poly' in f]
 # the ground inside the blocks that the map leaves bare: boxes [x0, z0, x1, z1] (the survey's list: sfQuarters.js yards)
 YARD = [e['box'] for e in json.load(open(os.path.join(sys.argv[1], 'empty_ground.json'), encoding='utf8'))]
-out = {'source': 'OpenStreetMap contributors, ODbL 1.0', 'ways': WAYS, 'route': ROUTE, 'track': TRACK, 'fstop': FSTOP, 'cstop': CSTOP, 'reserve': RESERVE, 'metro': [[R2(p) for p in simple(l, 0.05)] for l in (LRT_A, LRT_B)], 'mstop': MSTOP, 'wires': wires, 'fur': dict(fur), 'shops': dict(sorted(shops.items())), 'words': WORDS, 'yard': YARD}
+
+
+def forecourts():
+    """What lies bare between the pavements and the walls, narrower than nine metres, and the tips of the blocks at Columbus Avenue and at
+    Market Street: pavement as well. Flat rings x0, z0, x1, z1 .. (net.json: the streets as the game lays them, [ax, az, bx, bz, way, median, width];
+    drawn.json: the houses as it stands them up, [x, z, w, d, h, [hw, hd, c, s] where one is turned, else 0])"""
+    from shapely.geometry import LineString, Polygon, box
+    from shapely.ops import unary_union
+    P = lambda q: (lambda g: g if g.is_valid else g.buffer(0))(Polygon(q))
+    net = json.load(open(os.path.join(sys.argv[1], 'net.json'), encoding='utf8'))['net']; F = dict(join_style=2)
+    walk = unary_union([LineString([(a, b), (c, d)]).buffer(w / 2 + 1.15, quad_segs=3) for a, b, c, d, _, _, w in net if (a, b) != (c, d)])
+    rect = lambda x, z, w, d, c, s: Polygon([(x + (c * u * w + s * v * d) / 2, z + (c * v * d - s * u * w) / 2) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    walls = unary_union([rect(x, z, o[0] * 2, o[1] * 2, o[2], o[3]) if o else rect(x, z, w, d, 1, 0) for x, z, w, d, h, o in json.load(open(os.path.join(sys.argv[1], 'drawn.json'))) if h > .3]); land = unary_union([walk, walls])
+    wet = unary_union([P(w['polygon']) for w in L['water'] if len(w.get('polygon') or []) > 2]); used = unary_union([box(*y) for y in YARD] + [P(p['polygon']) for p in L['parks'] if len(p['polygon']) > 2] + [wet])
+    all_ = box(L['bounds']['minX'], -420, L['bounds']['maxX'], L['bounds']['maxZ']); gaps = land.buffer(.9, **F).buffer(-.9, **F).difference(land).intersection(walk.buffer(2.6, quad_segs=1))
+    tips = [g for g in all_.difference(unary_union([land, wet])).geoms if g.area < 70 and g.distance(walk) < .05]
+    g = unary_union([gaps, *tips]).difference(used).buffer(-.12, **F).buffer(.2, **F).simplify(.08).intersection(all_)
+    return [[round(v, 2) for p in list(q.exterior.coords)[:-1] for v in p] for q in g.geoms if q.area > .6 and not q.interiors]
+
+
+COURT = forecourts(); print(len(COURT), 'forecourts,', sum(map(len, COURT)) // 2, 'corners')
+out = {'source': 'OpenStreetMap contributors, ODbL 1.0', 'court': COURT, 'ways': WAYS, 'route': ROUTE, 'track': TRACK, 'fstop': FSTOP, 'cstop': CSTOP, 'reserve': RESERVE, 'metro': [[R2(p) for p in simple(l, 0.05)] for l in (LRT_A, LRT_B)], 'mstop': MSTOP, 'wires': wires, 'fur': dict(fur), 'shops': dict(sorted(shops.items())), 'words': WORDS, 'yard': YARD}
 p = os.path.join(ROOT, 'assets/levels/sf_streets.json')
+if os.path.exists(p): out['lots'] = json.load(open(p, encoding='utf8')).get('lots', []) # (tools/build_sf_lots.py)
 json.dump(out, open(p, 'w', encoding='utf8', newline='\n'), separators=(',', ':'), ensure_ascii=False)
 print(os.path.getsize(p), 'bytes;', len(WAYS), 'ways', collections.Counter(w[0] for w in WAYS.values()), 'pairs', sum('d' in w for w in WAYS.values()))
 print({k: len(v) for k, v in TRACK.items()}, 'wires', len(wires), {k: len(v) for k, v in fur.items()}, {k: len(v) for k, v in ROUTE.items()})

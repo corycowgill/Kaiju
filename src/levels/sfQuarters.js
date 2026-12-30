@@ -132,6 +132,8 @@ export function dressQuarters(c, kit) {
 /** What stands or hangs in one place only. */
 function known(c, kit, { clear, wall, tally, string, along, once }) {
   const { streets } = c;
+  // the pavement goes up to the walls, and over the tips of the blocks where streets meet at a slant (tools/build_sf_streets.py forecourts)
+  { const g = []; for (const f of c.J.court || []) { const p = []; for (let i = 0; i < f.length; i += 2) p.push([f[i], f[i + 1]]); if (p.every(([x, z]) => c.free(x, z))) g.push(LK.polygonGeom(p, 0.03, 1 / 1.5)); } if (g.length) c.addBatch(mergeGeometries(g, false), kit.S.walk); }
   // Market Street's pavements are brick from the bay to the hill
   { const g = LK.chainRoads(c.roads.filter((r) => /^Market St/.test(r.name || ''))).flatMap(({ pts, hw }) => [LK.ribbon(pts, hw + 0.14, hw + c.sw, 0.0475, 1 / 1.5), LK.ribbon(pts, -hw - c.sw, -hw - 0.14, 0.0475, 1 / 1.5)]); if (g.length) c.addBatch(mergeGeometries(g, false), kit.P.brick); }
   const { lite } = c, { hard, put } = kit, IRON = smooth(0x23282a), WHITE = smooth(0xf2efe6), STEEL = smooth(0xb9bfc2), GAY = [0xd8402c, 0xe8b02c, 0x2f8f8a, 0x3a63b0, 0xd8567c, 0x7a4aa0, 0x5a9a3a, 0xe87a2a].map(smooth);

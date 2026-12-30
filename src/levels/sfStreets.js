@@ -55,6 +55,11 @@ export function alignWaterfront(raw, J) {
 }
 
 /** What each road looks like and which way it is driven: road.look for streets.js, net (way, median) for the cars (city.js buildRoadNet). */
+/** The houses at the slanting streets whose boxes reached into the roadway and were left out: smaller ones within their outline (tools/build_sf_lots.py). */
+export function slantedLots(raw, J) {
+  (J.lots || []).forEach(([x, z, w, d, rot, height, zone, style], i) => { const c = Math.cos(rot), s = Math.sin(rot);
+    raw.buildings.push({ id: 'lot_' + i, footprint: [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [x + (c * u * w + s * v * d) / 2, z + (c * v * d - s * u * w) / 2]), cx: x, cz: z, rot, w, d, height, levels: Math.max(1, Math.round(height / 0.65)), landmark: null, name: '', frontage: 'street', zone, style: style || undefined }); });
+}
 export function lookOfRoads(L, J) {
   const line = J.reserve ? lineFinder(J.reserve) : null, at = new Map();
   for (const r of L.roads) {
