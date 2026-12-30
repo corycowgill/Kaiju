@@ -77,6 +77,19 @@ own('sherry_netherlands', 'Sherry-Netherland', frame(176.8, -62.6, -0.506)(0, 0)
 own('the_pierre', 'The Pierre', frame(191.4, -79.7, -0.507)(0, 0), 16.2, 5.9, 31.4, { rot: -0.507 });
 own('general_electric_building', 'General Electric Building', frame(178, 97.9, -0.509)(0, 0), 10.5, 6.5, 38, { rot: -0.509 });
 own('fred_f_french_building', 'Fred F. French Building', frame(69.7, 135.3, -0.506)(0, 0), 11.9, 5.8, 25.8, { rot: -0.506 });
+own('solow_building', 'Solow Building', frame(136.2, -51.9, -0.511)(-0.2, 0.1), 15.4, 10, 41, { rot: -0.511 });
+own('w_r_grace_building', 'W. R. Grace Building', frame(5.6, 151.2, -0.503)(0.1, 0.15), 14.3, 11.3, 38.4, { rot: -0.503 });
+own('hampshire_house', 'Hampshire House', frame(85.3, -101.3, -0.507)(0.15, 0.15), 6.4, 7.5, 27.2, { rot: -0.507 });
+own('mcgraw_hill_building', 'McGraw-Hill Building', frame(-144.5, 88.5, -0.503)(0.1, 0.1), 9.4, 11.9, 29.4, { rot: -0.503 });
+own('beekman_tower', 'Beekman Tower', frame(291.8, 184.3, -0.505)(-6.3, 0.15), 7.7, 4.9, 17.5);
+own('the_knickerbocker_hotel', 'The Knickerbocker Hotel', frame(-52.7, 139.3, -0.506)(0, 0), 12.7, 11.8, 12.6, { rot: -0.506 });
+own('bloomingdales', "Bloomingdale's", frame(267.2, -15.8, -0.503)(-0.1, -0.2), 24.8, 11, 10.8, { rot: -0.503 });
+own('park_avenue_armory', 'Park Avenue Armory', frame(295.4, -127.5, -0.505)(-0.35, -0.25), 24.6, 11.2, 7.7);
+own('church_of_saint_paul_the_apostle', 'Church of Saint Paul the Apostle', frame(-37.2, -184.7, -0.507)(0.1, -1.75), 18, 8.3, 7.2, { rot: -0.507 });
+own('new_york_city_center', 'New York City Center', frame(60.7, -55, -0.508)(0.1, 0.15), 9.2, 12.3, 9.6, { rot: -0.508 });
+own('ford_foundation_center_for_social_justic', 'Ford Foundation Center for Social Justice', frame(203, 259.9, -0.505)(-3.5, 0.7), 10.6, 10.3, 9.3);
+own('iac_building', 'IAC Building', frame(-416.9, 353.7, -0.135)(0.05, 0.15), 8.8, 10.5, 9.6, { rot: -0.135 });
+own('museum_of_arts_and_design', 'Museum of Arts and Design', frame(16.7, -130.9, -0.112)(0, -0.2), 5.4, 3.6, 8.8, { rot: -0.112 });
 
 /** As landmarks of the layout. */
 export const OWN = list;
@@ -89,7 +102,7 @@ export const MOVED = {
   un_general_assembly: at(UN(-6.93, -25.2).map((v) => v + 5.6), { rot: R, w: 11, d: 27 }), // (it lies square with the avenue; its model stands 28 m north-west of the place given)
 };
 /** One-off models and landmarks that give way to what is built here. */
-export const RETIRED = new Set(['saint_thomas_episcopal_church', 'temple_emanu_el', 'fifth_avenue_presbyterian_church', 'the_dakota', 'metropolitan_club', 'racquet_and_tennis_club', 'cartier', 'saks_fifth_avenue', 'lotte_new_york_palace', 'sherry_netherlands', 'the_pierre', 'general_electric_building', 'fred_f_french_building', 'david_h_koch_theater', 'irene_diamond_building', 'block_b1245', 'block_b1322', '1270_avenue_of_the_americas', 'british_empire_building', 'la_maison_fran_aise', 'park_425', 'block_b1404', 'holland_building', 'bryant_park_place', 'haier_building', '20_times_square', 'block_b1559', 'block_b214']);
+export const RETIRED = new Set(['solow_building', 'w_r_grace_building', 'hampshire_house', 'mcgraw_hill_building', 'beekman_tower', 'the_knickerbocker_hotel', 'bloomingdales', 'park_avenue_armory', 'church_of_saint_paul_the_apostle', 'new_york_city_center', 'ford_foundation_center_for_social_justic', 'iac_building', 'museum_of_arts_and_design', 'saint_thomas_episcopal_church', 'temple_emanu_el', 'fifth_avenue_presbyterian_church', 'the_dakota', 'metropolitan_club', 'racquet_and_tennis_club', 'cartier', 'saks_fifth_avenue', 'lotte_new_york_palace', 'sherry_netherlands', 'the_pierre', 'general_electric_building', 'fred_f_french_building', 'david_h_koch_theater', 'irene_diamond_building', 'block_b1245', 'block_b1322', '1270_avenue_of_the_americas', 'british_empire_building', 'la_maison_fran_aise', 'park_425', 'block_b1404', 'holland_building', 'bryant_park_place', 'haier_building', '20_times_square', 'block_b1559', 'block_b214']);
 /** Lots that are not built: what stood on open ground (plazas, parks, piers, ramps, the rail yard), and what gives way to the above. */
 export const LOTS_OUT = new Set([
   'b2724', // the UN's low library, its outline bent round the Secretariat's foot: as a box it ran right through the tower
@@ -105,6 +118,7 @@ export const LOTS_OUT = new Set([
   'b1417', 'b1405', 'b320', 'b59', 'b39', 'b2839', 'b2867', // Rockefeller Center, built in code
   'b2655', 'b2745', 'b2781', 'b2771', // round Madison Square Garden
   'b1096', 'b1586', 'b1545', 'b1583', 'b780', 'b147', 'b160', 'b173', 'b112', 'b300', // the Dakota, the clubs, Cartier, Saks, the Villard Houses, the Sherry-Netherland, the Pierre, General Electric, French
+  'b84', 'b101', 'b248', 'b206', 'b886', 'b1002', 'b1471', 'b1292', 'b1230', 'b1182', // the houses of nycBlocks.js
   'b214', 'b2263', 'b2732', 'b2719', // TSX Broadway, Theatre Row, the Mount Vernon Hotel, the Strecker laboratory
   'b1671', 'b2718', // the Greenwich Savings Bank, the Transfiguration
   'b2248', 'b2695', 'b2452', // the Morgan, the Smallpox Hospital, Pier 62
@@ -113,6 +127,7 @@ export const LOTS_OUT = new Set([
 
 /** Lots that give up a part to what is built here: what is left of them, each [u0, u1] or [u0, u1, v0, v1] from the lot's middle. */
 export const PARTS = {
+  b778: [[-2.2, 10.6]], b1391: [[-9.1, 9.1, 2.8, 6.1]], b1318: [[2.2, 9]],
   b1360: [[-7.8, 7.8, -6.05, -0.15]], b1105: [[-1.4, 9.15, -6.1, -2.65]], b1382: [[-9.9, -2.3]],
   b2022: [], b2080: [[3.1, 7.3, 0, 6.1], [-2.9, 0.1, -6.1, 0]], b2100: [[-10.7, -1.5, -6.15, 0], [-10.7, 0, 0, 6.15], [0, 10.7, 0, 6.15]], b2017: [[1.7, 7.3]], b2135: [[-12.8, -3], [-3, 6.8]], b2159: [[-10.65, -3], [-3, 4.4]], b1693: [[-7.3, -4.9], [1.1, 7.3]],
   b1940: [[-11.4, -2.7, -6.05, 0], [-2.7, 5.9, -6.05, 0], [-11.4, -5.6, 0, 6.05], [-0.8, 5.3, 0, 6.05]], b2211: [[-8.4, -2.35], [3.95, 8.4]], b2219: [], b1837: [[-6.7, -1.6, -6, 0], [5.15, 6.7, -6, 0], [-6.7, 6.7, 0, 6]], b2283: [[-8.6, -5.35, -6.1, 0], [2.95, 8.6, -6.1, 0], [-8.6, 0, 0, 6.1], [0, 8.6, 0, 6.1]],

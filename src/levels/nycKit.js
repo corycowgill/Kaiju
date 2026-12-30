@@ -32,6 +32,7 @@ const INKS = {
 const LOOKS = { // colours that are more than a colour: [colour, roughness, metal, light]
   glass: [0x4c6676, 0.16, 0.35, 0], dark: [0x22282c, 0.2, 0.3, 0], gold: [0xdba63a, 0.3, 0.55, 0], bronze: [0x5d4a35, 0.45, 0.35, 0], brass: [0xb08d4a, 0.35, 0.5, 0], verdigris: [0x5f8f7c, 0.7, 0.1, 0],
   steel: [0xb4bbc0, 0.35, 0.4, 0], chrome: [0xd5dade, 0.18, 0.7, 0], iron: [0x2b3134, 0.55, 0.3, 0], warm: [0xffe2b0, 0.5, 0, 0.9], white: [0xf2efe6, 0.6, 0, 0], cream: [0xfff3da, 0.5, 0, 0.75], screenblue: [0x1c46e0, 0.4, 0, 0.85], screenpink: [0xe0287c, 0.4, 0, 0.85], screenamber: [0xf08a1c, 0.4, 0, 0.85], neon: [0xff4128, 0.5, 0, 1], neonblue: [0x58b4ff, 0.5, 0, 1], bulb: [0xfff0cc, 0.4, 0, 1], water: [0x2c4a52, 0.08, 0.3, 0],
+  frit: [0xe3eaec, 0.24, 0.12, 0.05], fritmid: [0xb7c7ce, 0.2, 0.2, 0.02], glasslt: [0x86a2b0, 0.14, 0.3, 0],
 };
 let _skin = null, _at = null, _cells = null, _tiles = null, _k = 1, _tex = null;
 const css = (c, k = 1) => `rgb(${Math.min(255, Math.round((c >> 16 & 255) * k))},${Math.min(255, Math.round((c >> 8 & 255) * k))},${Math.min(255, Math.round((c & 255) * k))})`;
@@ -427,7 +428,7 @@ export class Quarter {
     b.pendingGLB = id + ' (procedural)'; b.debrisTint = o.tint || 0xc4beb0;
     if (o.soft) b.crushOnContact = true; if (o.rooms) b.furnished = o.rooms; if (o.onWater) b.onWater = true; if (o.uproot) b.uproot = o.uproot; if (o.bridge) b.isBridge = true;
     b.group.matrixAutoUpdate = false; b.group.updateMatrix(); scene.add(b.group); buildings.push(b); grid.add(b);
-    if (o.one || (o.one === undefined && (lite ? h < 14 : h < 2.5))) { this.one.add(b, paint.geometry(), x, z, r); return b; }
+    if (o.one || (o.one === undefined && (lite ? h < 21 : h < 2.5))) { this.one.add(b, paint.geometry(), x, z, r); return b; }
     const mesh = paint.build(); this.own++;
     mesh.position.set(x, 0, z); mesh.rotation.y = r; mesh.name = id; mesh.userData.procedural = true; mesh.matrixAutoUpdate = false; mesh.updateMatrix(); scene.add(mesh); b.customMesh = mesh;
     return b;
