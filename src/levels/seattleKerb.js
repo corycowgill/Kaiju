@@ -32,7 +32,7 @@ const wheel = (a, z, c) => { const n = 10; for (let i = 0; i < n; i++) { const p
 export const bicycle = (a) => { const c = 0xf4f4f0, k = 0x24282a, bar = (c, p, q, r) => a.limb(c, p, q, r, r, 3); wheel(a, 0.23, k); wheel(a, -0.23, k); bar(c, [0, 0.12, -0.02], [0, 0.4, -0.08], 0.009); bar(c, [0, 0.12, -0.02], [0, 0.36, 0.155], 0.01); bar(c, [0, 0.36, -0.072], [0, 0.39, 0.15], 0.009); bar(c, [0, 0.12, -0.02], [0, 0.15, -0.23], 0.008); bar(c, [0, 0.33, -0.066], [0, 0.15, -0.23], 0.007); bar(k, [0, 0.44, 0.145], [0, 0.15, 0.23], 0.009); a.box(k, 0.2, 0.014, 0.014, 0, 0.445, 0.15).box(k, 0.055, 0.022, 0.1, 0, 0.405, -0.08); };
 
 export function layCycle({ scene, world, lite, plan, inlaid, big, people }) {
-  const g = new Skin(lite), marks = [], post = lite ? null : many(scene, (a) => a.box(0xf0f0ea, 0.022, 0.3, 0.022, 0, 0, 0).box(0x3a3f42, 0.05, 0.015, 0.05, 0, 0, 0)); let len = 0, riders = 0;
+  const g = new Skin(lite), marks = [], post = lite ? null : many(scene, (a) => a.box(0xf0f0ea, 0.024, 0.3, 0.024, 0, 0, 0)); let len = 0, riders = 0;
   const strip = (c, A, B, o, w, y) => { const q = (P, k) => [P[0] - P[4] * k, y, P[1] + P[3] * k]; g.quad(c, q(A, o + w / 2), q(B, o + w / 2), q(B, o - w / 2), q(A, o - w / 2)); };
   for (const r of plan.runs) {
     let since = 9, since2 = 0;

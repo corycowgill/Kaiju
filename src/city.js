@@ -8574,8 +8574,8 @@ const CITY_KIT = {
   },
   buildRoadNet,
   /** A parked car (random level-appropriate template) at x, z facing yaw, tagged for instancing; null if none loaded. */
-  makeParkedCar: (x, z, yaw) => {
-    const all = _carTemplates.filter((t) => t.parked && _carFor(t)), kerb = all.filter((t) => t.kerb), parkable = kerb.length ? kerb : all;
+  makeParkedCar: (x, z, yaw, only = null) => { // (only: of this url, food trucks say)
+    const all = _carTemplates.filter((t) => (only ? only.test(t.url) : t.parked) && _carFor(t)), kerb = all.filter((t) => t.kerb), parkable = kerb.length ? kerb : all;
     if (!parkable.length) return null;
     let pick = Math.random() * parkable.reduce((s, t) => s + t.weight, 0), tpl = parkable[0];
     for (const t of parkable) { pick -= t.weight; if (pick < 0) { tpl = t; break; } }

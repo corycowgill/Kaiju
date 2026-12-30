@@ -37,9 +37,9 @@ function material() {
 }
 
 /** walls(x, z) of a level's buildings: none may be walked through while they stand (bridges and what is low and soft may). */
-export function wallsOf(buildings) {
+export function wallsOf(buildings, which = false) { // (which: the building itself)
   const C = new Map(), key = (i, k) => (i + 512) * 4096 + k + 512; for (const b of buildings) { if (b.isBridge || b.bridge || !(b.w > 0) || b.h < 0.4) continue; const r = Math.hypot(b.w, b.d) / 2; for (let i = Math.floor((b.x - r) / 8); i <= Math.floor((b.x + r) / 8); i++) for (let k = Math.floor((b.z - r) / 8); k <= Math.floor((b.z + r) / 8); k++) { const q = key(i, k); if (!C.has(q)) C.set(q, []); C.get(q).push(b); } }
-  return (x, z) => { const l = C.get(key(Math.floor(x / 8), Math.floor(z / 8))); if (l) for (const b of l) { if (b.destroyed) continue; const X = x - b.x, Z = z - b.z, o = b.obb; if (o ? Math.abs(X * o.c - Z * o.s) < o.hw + 0.12 && Math.abs(X * o.s + Z * o.c) < o.hd + 0.12 : Math.abs(X) < b.w / 2 + 0.12 && Math.abs(Z) < b.d / 2 + 0.12) return true; } return false; };
+  return (x, z) => { const l = C.get(key(Math.floor(x / 8), Math.floor(z / 8))); if (l) for (const b of l) { if (b.destroyed) continue; const X = x - b.x, Z = z - b.z, o = b.obb; if (o ? Math.abs(X * o.c - Z * o.s) < o.hw + 0.12 && Math.abs(X * o.s + Z * o.c) < o.hd + 0.12 : Math.abs(X) < b.w / 2 + 0.12 && Math.abs(Z) < b.d / 2 + 0.12) return which ? b : true; } return which ? null : false; };
 }
 
 const PAINT = [[0.05, 0.12, 0.2], [0.55, 0.06, 0.04], [0.04, 0.3, 0.35], [0.75, 0.73, 0.68], [0.7, 0.35, 0.03]];

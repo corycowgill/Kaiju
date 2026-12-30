@@ -40,6 +40,13 @@ const lift = (id, name, x, z, rot, h, c = METAL + 0x5b6a70) => row(id, name, x, 
   s.box(0xd8d4c8, 0.8, 0.9, 0.8, 0, h * 0.4, 0).box(c, 1.3, 0.09, 1.3, 0, h - 0.09, 0).box(0x2a5fa0, 0.3, 0.3, 0.03, 0, 1.15, 0.52);
 }, { rot, hp: 46, tint: 0x9fc0c8 });
 
+/** A mouth of the SR 99 tunnel, facing +z: two roadways into the dark under a wall with its name. */
+const portal = (id, x, z, w, rot, h = 2.3) => row(id, 'SR 99 Tunnel', x, z, w, 1.7, h, (s) => {
+  const W = w / 2, o = (w - 1.5) / 2; for (const u of [-W + 0.25, 0, W - 0.25]) s.box('conc', 0.5, h - 0.6, 1.7, u, 0, 0); s.box('conc', w, 0.6, 1.7, 0, h - 0.6, 0).box(CONC, w + 0.2, 0.12, 1.86, 0, h, 0);
+  for (const u of [-1, 1]) { const c = u * (o / 2 + 0.25); s.box(0x0c0e10, o, h - 0.6, 0.1, c, 0, -0.75).quad(0x1a1d20, [c - o / 2, 0.082, 0.85], [c + o / 2, 0.082, 0.85], [c + o / 2, 0.082, -0.7], [c - o / 2, 0.082, -0.7]); for (const q of [-0.3, 0.3]) s.box(0x15181a, 0.3, 0.3, 0.06, c + q * o * 0.8, h - 0.95, 0.8).box(GLOW + (u > 0 ? 0x5aff7a : 0xff4a3a), 0.16, 0.16, 0.02, c + q * o * 0.8, h - 0.88, 0.835); for (let i = 0; i < 4; i++) s.box(GLOW + 0xffe2a8, 0.05, 0.03, 0.2, c - o * 0.4, h - 0.68, -0.6 + i * 0.4); }
+  s.box(0x1f6a45, 3.0, 0.46, 0.05, 0, h - 0.54, 0.86).text('SR 99 TUNNEL', 0.3, 0, h - 0.45, 0.89, 0, 0xf2f4f0, { deep: 0.01, bold: 0.05 }); if (!s.lite) for (const u of [-W, W]) s.rail(STEEL, [[u, 0.8], [u, -0.8]], h + 0.12, 0.26, 0.3, 0.012);
+}, { rot, hp: 90, bridge: true });
+
 const MAR = 'Marion Street Pedestrian Bridge', UNI = 'Union Street Pedestrian Bridge', TH = 'West Thomas Street Overpass', BELL = 'Bell Street Pedestrian Bridge', LEN = 'Lenora Street Bridge', WEL = 'Weller Street Pedestrian Bridge', BLUE = METAL + 0x4f7f8f;
 export const SPANS = [
   span('marion_bridge_1', MAR, [70.4, 2.2, 122.7], [78.6, 2.2, 117.5], 1.3, { legs: [[0.985, 1.25]], lamps: true, row: { hp: 60 } }), span('marion_bridge_2', MAR, [78.6, 2.2, 117.5], [84.4, 2.2, 113.95], 1.3, { legs: [[0.97, 1.25]], lamps: true }), span('marion_bridge_3', MAR, [84.4, 2.2, 113.95], [91.8, 2.2, 109.4], 1.3, { legs: [[0.985, 1.15]], lamps: true, row: { hp: 60 } }), span('marion_bridge_4', MAR, [91.8, 2.2, 109.4], [100.4, 2.2, 104.05], 1.3, { legs: [[0.96, 0.5]], lamps: true }),
@@ -48,6 +55,7 @@ export const SPANS = [
   span('bell_bridge_1', BELL, [-97.0, 2.4, -64.7], [-93.4, 2.4, -68.8], 1.3, { look: 'arch', legs: [[0.1, 0]], c: METAL + 0xe4e6e2 }), span('bell_bridge_2', BELL, [-93.4, 2.4, -68.8], [-89.7, 2.4, -73.1], 1.3, { look: 'arch', legs: [[0.02, 0], [0.92, 0]], c: METAL + 0xe4e6e2 }), lift('bell_lift', BELL, -89.0, -73.9, 0.85, 3.5, METAL + 0xc4c8c6),
   span('thomas_ramp', TH, [-281.9, 0.1, -267.5], [-285.6, 1.62, -264.2], 1.1), span('thomas_bridge', TH, [-285.6, 1.62, -264.2], [-291.6, 1.62, -258.9], 1.2, { look: 'truss', legs: [[0.03, 0], [0.97, 0]], c: METAL + 0x8a4a3a }), span('thomas_ramp_2', TH, [-291.6, 1.62, -258.4], [-286.4, 0.86, -252.2], 1.1, { legs: [[0.5, 0]] }), span('thomas_ramp_3', TH, [-286.4, 0.86, -252.2], [-280.6, 0.08, -245.4], 1.1),
   span('weller_bridge_1', WEL, [199.0, 0.09, 242.7], [193.2, 0.09, 242.7], 1.5, { look: 'arch', c: BLUE }), span('weller_bridge_2', WEL, [193.2, 0.09, 242.7], [187.4, 0.09, 242.7], 1.5, { look: 'arch', c: BLUE }),
+  portal('sr99_portal_north', -30.2, -305.9, 8.4, PI - 0.12), portal('sr99_portal_south', 103.9, 279.4, 4.8, 0.06, 2.0),
   // (the station plaza's gate and its clock, in the red and green of the quarter)
   row('id_station_gate', 'International District / Chinatown Station', 217.8, 239.0, 3.4, 1.2, 1.9, (s) => {
     const R = 0xb02a24, G = 0x2f6f56; for (const x of [-1.5, -0.5, 0.5, 1.5]) for (const z of [-0.4, 0.4]) s.cyl(R, 0.06, 0.07, 1.35, 8, x, 0, z).box(0xb9b4a8, 0.2, 0.14, 0.2, x, 0, z); for (const z of [-0.4, 0.4]) s.box(R, 3.3, 0.1, 0.09, 0, 1.3, z).box(G, 3.2, 0.06, 0.07, 0, 1.12, z);

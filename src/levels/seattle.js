@@ -32,6 +32,7 @@ import { hangFronts } from './seattleFronts.js';
 import { TownPeople, loadTownPeople, wallsOf } from './townPeople.js';
 import { Skin } from './seattleKit.js';
 import { planCycle, layCycle, layBell, onBell, districtLamps, districtOf, alongKerbs, furnishKerbs, bicycle } from './seattleKerb.js';
+import { hangSigns } from './seattleSigns.js';
 import { layMarket, peopleTown, onPikePlace, marketStreet } from './seattleStreetLife.js';
 import { digRails, layRails, amongCars, inlaid } from './seattleRails.js';
 import { hangWires } from './seattleWires.js';
@@ -1737,6 +1738,8 @@ export function buildSeattle(scene, world, opts, K) {
   // The Market's street, and the people of the town (seattleStreetLife.js, townPeople.js)
   if (glb) {
     people.walls = wallsOf(buildings); const beds = new Beds(lite), clear = (x, z) => !isWater(x, z) && !onRing(x, z) && !inRingBox(x, z, 1, 1) && !dug?.has(x, z) && !i5?.has(x, z);
+    if (kerbAt) stats.signs = hangSigns({ scene, world, lite, animators, edgeAt: kerbAt, walls: people.walls, houseAt: wallsOf(buildings, true), ok: clear, free: (x, z) => clear(x, z) && !streets?.on(x, z) && !people.walls(x, z), people,
+      park: (x, z, ry, only) => { const c = K.makeParkedCar(x, z, ry, only); if (c) scene.add(c); return !!c; } });
     layMarket({ beds, addBatch, ribbon, lite, ok: clear }); beds.build(scene, world, 'market street');
     stats.people = peopleTown({ people, zones: parkZones(), roads, lite, edgeAt: kerbAt, free: (x, z) => clear(x, z) && !streets?.on(x, z, 0.1) && !people.walls(x, z) }); { const a = new Skin(lite); bicycle(a); people.bike = a.build().children[0]; } people.build(scene);
     animators.push(people); world.people = people; { const prev = world.crowdHit; world.crowdHit = (x, z, r2) => people.hit(x, z, r2) + (prev ? prev(x, z, r2) : 0); } // (the ring has its own audience)
