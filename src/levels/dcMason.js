@@ -239,7 +239,7 @@ export class Mason {
     }
     return this;
   }
-  cyl(m, r0, r1, h, n, x, y, z, cap = true) { this.lathe(m, [[r0, y], [r1, y + h]], n, x, z); if (cap) this.disc(m, r1, n, x, y + h, z); return this; }
+  cyl(m, r0, r1, h, n, x = 0, y = 0, z = 0, cap = true) { this.lathe(m, [[r0, y], [r1, y + h]], n, x, z); if (cap) this.disc(m, r1, n, x, y + h, z); return this; }
   disc(m, r, n, x, y, z, down = false) { const c = this._uv(m, 0, y), v = this.P.length / 3; this._v(x, y, z, 0, down ? -1 : 1, 0, c[0], c[1]); for (let i = 0; i <= n; i++) { const a = i / n * Math.PI * 2, p = this._uv(m, Math.cos(a) * r, y); this._v(x + Math.cos(a) * r, y, z - Math.sin(a) * r, 0, down ? -1 : 1, 0, p[0], p[1]); } for (let i = 1; i <= n; i++) if (down) this.I.push(v, v + i + 1, v + i); else this.I.push(v, v + i, v + i + 1); return this; }
   /** A flat of rings (the outline, then its holes) at height y (or y(x, z): one that swings), seen from above (or from below). */
   cap(m, rings, y, down = false) {

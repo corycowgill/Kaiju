@@ -1,7 +1,7 @@
 """Washington's parks, squares and gardens as surveyed: assets/levels/dc_parks.json.
 
   node tools/dump_dc_layout.mjs layout.json
-  python tools/build_dc_parks.py layout.json survey_folder [--plot out.png x0 z0 x1 z1 pixels]
+  python tools/build_dc_parks.py layout.json survey_folder [--plot out.png x0 z0 x1 z1 pixels]..
 
 layout.json: the city as the game lays it (its streets are wider than life: the ground is cut to them). survey_folder: OpenStreetMap
 extracts by kind (parks, plazas, paths, barriers, furniture, trees .json: { kind: [{ id, pts, tags.. }] }, in the layout's units) and the
@@ -35,6 +35,7 @@ U_ = lambda l: unary_union([x for x in l if x is not None and not x.is_empty])
 def grown(P, by):
     f = lambda a, b: (b[0] + (b[0] - a[0]) / (math.dist(a, b) or 1) * by, b[1] + (b[1] - a[1]) / (math.dist(a, b) or 1) * by)
     return [f(P[1], P[0]), *P[1:-1], f(P[-2], P[-1])]
+shape = lambda q: q if hasattr(q, 'geom_type') else Polygon(q)
 ground = lambda t: t.get('tunnel') not in ('yes', 'building_passage', 'covered') and t.get('covered') != 'yes' and not str(t.get('layer', '0')).startswith('-') and t.get('indoor') != 'yes'
 
 # ---- streets, water, buildings ----
@@ -49,9 +50,36 @@ def placed(l):
 stands = {l['id']: placed(l) for l in L['landmarks'] if l['id'] not in plan.OPEN}
 built = U_([*stands.values(), *[placed(b) for b in L['buildings']]])
 river = U_([clean(Polygon(w['polygon'], [h for h in w['holes'] if len(h) > 3])) for w in L['water'] if w['kind'] != 'pond'])
-pond = clean(U_([*[clean(Polygon(w['polygon'], [h for h in w['holes'] if len(h) > 3])) for w in L['water'] if w['kind'] == 'pond' and w.get('id') not in plan.DRY], *areas(PZ, 'fountain'), *[a for a in areas(PK, 'water', most=900)], *[Polygon(p) for p in plan.POOLS]]))
+pond = clean(U_([*[clean(Polygon(w['polygon'], [h for h in w['holes'] if len(h) > 3])) for w in L['water'] if w['kind'] == 'pond' and w.get('id') not in plan.DRY], *areas({'f': [e for e in PZ['fountain'] if e['id'] not in plan.DRY]}, 'f'), *[a for a in areas(PK, 'water', most=900)], *[Polygon(p) for p in plan.POOLS]]))
+pond = clean(pond.difference(U_([shape(r) for r in plan.NO_POOL])))
 land = clean(MAP.difference(river))
 free = clean(land.difference(roads))
+
+# ---- what the game's own monuments, kiosks and piers stand on; the Metro's ways down, each moved to the nearest place clear of the lanes and walls ----
+def plot_of(x, z, w, d, ry, by=0): return affinity.translate(affinity.rotate(box(-w / 2 - by, -d / 2 - by, w / 2 + by, d / 2 + by), -ry, origin=(0, 0), use_radians=True), x, z)
+lanes = U_([LineString(r['points']).buffer(r['width'] / 2 + 0.06, cap_style=2, join_style=2, mitre_limit=2) for r in L['roads'] if r['id'] not in plan.NO_CARS])
+sites = [(s[0], plot_of(*s[1:6])) for s in L.get('sites', [])]
+for n, p in sites:
+    for what, g in (('a street', lanes), ('a building', built), ('the river', river)):
+        a = p.intersection(g).area
+        if a > 0.04 and a > p.area * 0.04: print('!!', n, 'at', round(p.centroid.x, 1), round(p.centroid.y, 1), 'stands on', what, f'{a / p.area:.0%}')
+for i, (n, p) in enumerate(sites):
+    for m, q in sites[i + 1:]:
+        if m != n and p.intersection(q).area > 0.1 * min(p.area, q.area): print('!!', n, 'and', m, 'overlap at', round(q.centroid.x, 1), round(q.centroid.y, 1))
+sitesU = U_([p for _, p in sites]); metro, shutU = [], U_([lanes, built.buffer(0.12), river, sitesU])
+rd = [LineString(r['points']) for r in L['roads'] if r['kind'] != 'alley' and not r['expressway']]; rt = STRtree(rd)
+for x, z, t in load(U + 'dc_metro_entrances.json')['entrances']:
+    if 'ELEVATOR' in t['NAME'] or not MAP.contains(Point(x, z)): continue
+    l = rd[rt.nearest(Point(x, z))]; k = l.project(Point(x, z)); a, b = l.interpolate(max(0, k - 0.5)), l.interpolate(k + 0.5); r0 = math.atan2(-(b.y - a.y), b.x - a.x); best = None
+    for i in range(0, 20):
+        for j in range(24 if i else 1):
+            for r in (r0, r0 + math.pi / 2):
+                u, v = x + math.cos(j * math.pi / 12) * i * 0.4, z + math.sin(j * math.pi / 12) * i * 0.4
+                if best is None and not plot_of(u, v, 4.4, 1.3, r).intersects(shutU) and not any(math.hypot(u - m[0], v - m[1]) < 5 for m in metro): best = (round(u, 2), round(v, 2), t['NAME'].title().replace("'E", "'E").replace('Pl-', 'Place-').replace(' Sw', ' SW'), round(r, 2))
+        if best: break
+    if best: metro.append(best)
+    else: print('no room for the Metro at', x, z, t['NAME'])
+sitesU = U_([sitesU, *[plot_of(m[0], m[1], 4.6, 1.4, m[3]) for m in metro]])
 
 # ---- what is what ----
 S = collections.defaultdict(list)
@@ -78,14 +106,14 @@ for a in areas(PZ, 'pedestrian', 'square', 'area footway', 'footway', 'area yes'
 steps = areas(PZ, 'area steps')
 lots = [clean(Polygon(p['polygon'])) for p in L['parks'] if p.get('surface') == 'parking']
 parkland = U_([*areas(PK, 'park', 'recreation_ground', 'golf_course', 'dog_park'), *[clean(Polygon(p['polygon'])) for p in L['parks'] if p['kind'] in ('lawn', 'garden') and p.get('surface') != 'parking']])
-green = U_([parkland, *mown, *beds, *woods, *[Polygon(r) for r in plan.GREEN]])
-hard = U_([Polygon(r) for r in plan.PAVED])
+green = U_([parkland, *mown, *beds, *woods, *[shape(r) for r in plan.GREEN]])
+hard = U_([shape(r) for r in plan.PAVED])
 less = lambda g, *q: clean(g.difference(U_(q))) if not g.is_empty else g
 
 waterU = less(pond.intersection(free), U_([v for k, v in stands.items() if k not in plan.IN_WATER]))
 # (a walk is as wide as what the lawns on both its sides leave it, up to 12 m; over a lawn mapped whole it has its usual width)
 lawnsU = U_([*mown, *beds]); near = U_([l.buffer(1.25, cap_style=2, quad_segs=2) for l, *_ in walks])
-gap = less(near.intersection(parkland), lawnsU, built, waterU, hard)
+gap = less(near.intersection(parkland), lawnsU, built, waterU, hard, *[shape(r) for r in plan.NO_GAP])
 gap = clean(gap.buffer(-0.08).buffer(0.08))
 byk = collections.defaultdict(list)
 for l, k, w, h in walks: byk[k].append(l.buffer(w / 2, join_style=1, cap_style=2, quad_segs=3))
@@ -102,7 +130,7 @@ def take(kind, g, clip=True, open_=0.06):
     if g.is_empty: return
     took.append(g); order.append((kind, g))
 take('water', waterU, open_=0)
-for k, r in plan.FIRST: take(k, Polygon(r) if not hasattr(r, 'geom_type') else r)
+for k, r in plan.FIRST: take(k, shape(r))
 take('sand', U_(areas(PK, 'sand')))
 take('court', U_([a for s in ('tennis', 'pickleball', 'basketball') for a, _ in pitch[s]]))
 lot = U_(lots)
@@ -113,22 +141,30 @@ for k in ('brick', 'setts', 'gravel', 'asphalt', 'boards', 'path'): take(k, U_(b
 # what the lawns leave between them, and the slits between a walk and the pavement beside it
 allwalk = U_([g for k, g in order if k not in ('water', 'sand', 'court')])
 slit = less(U_([allwalk, street]).buffer(0.32, join_style=2).buffer(-0.32, join_style=2), street, allwalk)
-gapkind = lambda p: next((k for k, r in plan.GAPS if Polygon(r).contains(p)), 'path')
+gapkind = lambda p: next((k for k, r in plan.GAPS if shape(r).contains(p)), 'path')
 gaps = collections.defaultdict(list)
 for p in polys(clean(U_([gap, slit]))):
     if p.area > 0.02: gaps[gapkind(p.representative_point())].append(p)
 for k, l in gaps.items(): take(k, U_(l), open_=0.02)
-for k, r in plan.REST: take(k, Polygon(r))   # (what is still open in these outlines)
+for k, r in plan.REST: take(k, shape(r))   # (what is still open in these outlines)
 take('bed', U_(beds), open_=0.05)
-for k, r in plan.LAWN: take(k, Polygon(r))
-grass = less(green.intersection(free), lot, hard, U_([Polygon(r) for _, r in plan.REST]), pond.buffer(0.02))
+for k, r in plan.LAWN: take(k, shape(r))
+grass = less(green.intersection(free), lot, hard, U_([shape(r) for _, r in plan.REST]), pond.buffer(0.02))
 grass = clean(grass.buffer(-0.1, join_style=2).buffer(0.1, join_style=2))
 grass = less(grass, U_([g.buffer(-0.12, join_style=2) for k, g in order if k in ('plaza', 'granite', 'setts', 'brick', 'gravel') for g in polys(g) if g.area > 20]))
+
+# ---- a square's own stone, whatever the map calls its walks ----
+for ring, to in plan.TINT:
+    ring, put = shape(ring), []
+    for k, g in order:
+        if k not in to: put.append((k, g)); continue
+        put += [(kk, clean(q)) for kk, q in ((to[k], g.intersection(ring)), (k, g.difference(ring))) if not q.is_empty]
+    order[:] = put
 
 # ---- yards: the blocks of houses are gardens behind, paved in front ----
 yard = []
 for r in plan.YARDS:
-    y = less(clean(Polygon(r).intersection(free)), built.buffer(0.3, join_style=2), lot, green, street.buffer(0.5), *took)
+    y = less(clean(shape(r).intersection(free)), built.buffer(0.3, join_style=2), lot, green, street.buffer(0.5), *took)
     yard += [p for p in polys(clean(y.buffer(-0.35, join_style=2).buffer(0.35, join_style=2))) if p.area > 1.2]
 grass = U_([grass, *yard])
 
@@ -159,6 +195,7 @@ def num(v, d):
     try: return float(str(v).split()[0])
     except (ValueError, IndexError): return d
 hedges, walls, fences = [], [], []
+dropped = U_([shape(r) for r in plan.NO_WALL_IN])
 off = U_([roads, built.buffer(0.15), river])
 for e in [*BA.get('hedge', []), *plan.HEDGES]:
     if len(e['pts']) < 2: continue
@@ -174,7 +211,7 @@ for e in [*BA.get('hedge', []), *plan.HEDGES]:
 for k, dst, h0 in (('wall', walls, 0.9), ('retaining_wall', walls, 0.6), ('fence', fences, 1.2)):
     for e in [*BA.get(k, []), *plan.BARRIERS.get(k, [])]:
         if len(e['pts']) < 2 or e['id'] in plan.NO_WALL: continue
-        for q in lines(LineString(e['pts']).simplify(0.04).difference(off)):
+        for q in lines(LineString(e['pts']).simplify(0.04).difference(off if e['id'] != 'plan' else roads).difference(Polygon() if e['id'] == 'plan' else dropped)):
             if q.length > 0.6: dst.append([round(num(e.get('height'), h0) * 20), e.get('look', 0), delta(q.coords)])
 
 # ---- trees ----
@@ -218,7 +255,7 @@ st = load(U + 'dc_street_trees.json'); st = st['trees']
 spread([(t[0], t[1], kind_of(f'{t[2]} {t[3]}')) for t in st if MAP.contains(Point(t[0], t[1]))], 0.9, 2)
 spread([(x, z, k) for k, x, z in plan.trees()], 0.8, 3)
 carr = U_([LineString(r['points']).buffer(r['width'] / 2 + 0.28, cap_style=2, join_style=2, mitre_limit=2) for r in L['roads'] if r['id'] not in plan.NO_CARS])
-bad = U_([carr, river, built.buffer(0.35), waterU.buffer(0.15), G.get('court', Polygon()), G.get('sand', Polygon()), *[Polygon(r) for r in plan.NO_TREES]])
+bad = U_([carr, river, built.buffer(0.35), waterU.buffer(0.15), G.get('court', Polygon()), G.get('sand', Polygon()), sitesU.buffer(0.45), *[shape(r) for r in plan.NO_TREES]])
 tree = STRtree(polys(bad)); bl = polys(bad)
 def ok(x, z): p = Point(x, z); return not any(bl[i].contains(p) for i in tree.query(p))
 # (a street's tree that the game's wider lanes stand on moves back to its pavement)
@@ -228,16 +265,18 @@ def shift(x, z):
         for a in range(8):
             q = (x + math.cos(a * math.pi / 4) * r, z + math.sin(a * math.pi / 4) * r)
             if ok(*q): return q
+pave = polys(U_([g for k, g in order if k in ('path', 'gravel', 'plaza', 'granite', 'brick', 'setts', 'asphalt', 'green', 'bed')])); pt = STRtree(pave)
+def paved(x, z): p = Point(x, z); return any(pave[i].distance(p) < 0.25 for i in pt.query(p.buffer(0.3)))
 trees = collections.defaultdict(list); n0 = len(T)
 for x, z, k, f in T:
-    q = shift(x, z) if f != 3 else ((x, z) if ok(x, z) else None)
+    q = shift(x, z) if f != 3 else ((x, z) if ok(x, z) and not paved(x, z) else None)
     if q: trees[k].append((round(q[0], 1), round(q[1], 1)))
 
 # ---- benches, lamps, bollards, bins, flagpoles ----
 wl = [l for l, *_ in walks]; wt = STRtree(wl)
 hardU = U_([g for k, g in order if k in ('path', 'gravel', 'plaza', 'granite', 'brick', 'setts', 'asphalt')]); hp = polys(hardU); ht = STRtree(hp)
 pts = lambda *ks: [(e['pts'][0], e) for k in ks for e in FU.get(k, []) if len(e['pts']) == 1]
-clear = U_([carr, river, built.buffer(0.1), waterU]); cl = polys(clear); ct = STRtree(cl)
+clear = U_([carr, river, built.buffer(0.1), waterU, sitesU.buffer(0.12)]); cl = polys(clear); ct = STRtree(cl)
 def fits(x, z): p = Point(x, z); return MAP.contains(p) and not any(cl[i].contains(p) for i in ct.query(p))
 benches = []
 for (x, z), e in [*pts('bench'), *[((x, z), {'ry': r}) for x, z, r in plan.BENCHES]]:
@@ -267,6 +306,7 @@ J = {'meta': {'units': 'dc_layout units (0.2 u/m), +X east, -Z north. ground: { 
               'source': 'OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright); trees and lamps also DC Open Data (OCTO, DDOT), CC BY 4.0 (https://opendata.dc.gov)', 'by': 'tools/build_dc_parks.py'},
      'grass': out(grass, 0.06, 64, 0.2), 'ground': {k: out(g, 0.05 if k != 'bed' else 0.07) for k, g in G.items()},
      'hedges': hedges, 'walls': walls, 'fences': fences,
+     'metro': metro,
      'trees': {k: [v for t in sorted(l, key=lambda t: (t[0] // 60, t[1])) for v in (round(t[0] * 10), round(t[1] * 10))] for k, l in trees.items()},
      'benches': flat(benches), 'lamps': flat(lamps), 'bollards': flat(bollards), 'bins': flat(bins), 'poles': [[round(x * 100), round(z * 100), n, h] for x, z, n, h in poles]}
 o = ROOT + '/assets/levels/dc_parks.json'
@@ -274,9 +314,9 @@ open(o, 'w', encoding='utf8', newline='\n').write(json.dumps(J, separators=(',',
 print(os.path.getsize(o) // 1024, 'KB', {k: len(json.dumps(v, separators=(',', ':'))) // 1024 for k, v in J.items()})
 print({k: (round(g.area), len(J['ground'][k]), sum(len(r) // 2 for p in J['ground'][k] for r in p)) for k, g in G.items()}, 'grass', round(grass.area), sum(len(r) // 2 for p in J['grass'] for r in p))
 print('trees', {k: len(v) for k, v in trees.items()}, sum(map(len, trees.values())), 'of', n0, '; hedges', len(hedges), 'walls', len(walls), 'fences', len(fences), 'benches', len(benches), 'lamps', len(lamps), 'bollards', len(bollards), 'bins', len(bins), 'poles', len(poles))
-if '--plot' in A:
+for i in [i for i, a in enumerate(A) if a == '--plot']:
     from PIL import Image, ImageDraw
-    i = A.index('--plot'); f = A[i + 1]; x0, z0, x1, z1, s = map(float, A[i + 2:i + 7]) if len(A) > i + 6 else (B['minX'], B['minZ'], B['maxX'], B['maxZ'], 3)
+    f = A[i + 1]; x0, z0, x1, z1, s = map(float, A[i + 2:i + 7]) if len(A) > i + 6 else (B['minX'], B['minZ'], B['maxX'], B['maxZ'], 3)
     C = {'path': (214, 202, 172), 'gravel': (222, 205, 160), 'plaza': (225, 220, 210), 'granite': (190, 188, 190), 'setts': (165, 130, 125), 'brick': (170, 90, 75), 'asphalt': (95, 95, 100), 'boards': (150, 110, 70), 'bed': (140, 130, 55), 'water': (60, 110, 170), 'court': (50, 110, 170), 'sand': (240, 230, 180), 'rubber': (190, 90, 60), 'step': (250, 250, 250), 'lawn': (60, 130, 50), 'green': (110, 190, 90), 'fairway': (90, 160, 70), 'flower': (220, 90, 140), 'clay': (190, 120, 80)}
     k = 2; im = Image.new('RGB', (int((x1 - x0) * s * k), int((z1 - z0) * s * k)), (120, 118, 114)); d = ImageDraw.Draw(im); T_ = lambda p: ((p[0] - x0) * s * k, (p[1] - z0) * s * k)
     win = box(x0, z0, x1, z1)
@@ -302,6 +342,8 @@ if '--plot' in A:
         for kk, c in (('oak', (30, 90, 30)), ('elm', (60, 120, 30)), ('linden', (120, 170, 60)), ('cherry', (240, 170, 190)), ('small', (220, 150, 220)), ('pine', (10, 60, 60)), ('holly', (0, 40, 20))):
             for t in trees[kk]:
                 a, b = T_(t); r = 0.5 * s * k; d.ellipse((a - r, b - r, a + r, b + r), outline=c, width=2)
+    for _, p in sites: fill(p, (200, 40, 160))
+    for m in metro: fill(plot_of(m[0], m[1], 3.2, 1.3, m[3]), (30, 30, 200))
     for l, c, r in ((benches, (255, 140, 0), 0.25), (lamps, (255, 255, 0), 0.25), (bollards, (255, 0, 0), 0.12), (bins, (0, 0, 0), 0.15), (poles, (0, 255, 255), 0.3)):
         for t in l: a, b = T_(t); q = r * s * k; d.ellipse((a - q, b - q, a + q, b + q), fill=c)
     im.resize((im.size[0] // k, im.size[1] // k), Image.LANCZOS).save(f, quality=88)

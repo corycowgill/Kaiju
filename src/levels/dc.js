@@ -27,6 +27,9 @@ import { DC_HEROES, DC_HEROES_FAR } from './dc_heroes.js';
 import { settleLots } from './lots.js';
 import { siteBuilt, builtOf, builtModel, madeProp, TAKEN } from './dcBuildings.js';
 import { PARKS_URL, survey, layParks } from './dcParks.js';
+import { sites } from './dcSites.js';
+import { HERE, buildMonuments } from './dcMonuments.js';
+import { buildSquares } from './dcSquares.js';
 
 // Real buildings from tools/chicago_buildings (KAIJU_CITY=dc): one-off models at true size on their
 // own footprints, each replacing the layout's kit blocks it lists. Desktop only unless marked.
@@ -753,6 +756,7 @@ export function buildDc(scene, world, opts, K) {
   // (the small memorials and the bridges, one of a kind each, in one draw: oneMesh.js)
   const one = new LK.OneMesh(decks.material);
   for (const lm of L.landmarks) {
+    if (park && HERE.has(lm.id)) continue;
     const c = Math.abs(Math.cos(lm.rotY || 0)), s = Math.abs(Math.sin(lm.rotY || 0));
     const aw = lm.w * c + lm.d * s, ad = lm.w * s + lm.d * c;
     if (onMat(lm.x, lm.z, aw / 2, ad / 2) || (lm.kind === 'prop' && lm.h < 4 && inRingBox(lm.x, lm.z))) { console.info('[dc] landmark inside the ring venue, left out:', lm.id); continue; }
@@ -820,6 +824,12 @@ export function buildDc(scene, world, opts, K) {
   // ---- the bridges' walls, arches and piers, each length a structure of its own ----
   decks.raise({ K, scene, buildings, grid, one, bounds: B });
   one.build(scene);
+
+  // ---- the monuments, the squares' and gardens' things, the water that runs ----
+  if (park) {
+    const S = sites({ K, scene, buildings, grid, lite, L, J: L.survey, animators, prop: park.prop, trod: park.trod, isWater, shut: (x, z, r = 0) => inRingBox(x, z, r, r), tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)) });
+    buildMonuments(S); buildSquares(S); S.build();
+  }
 
   // ---- the Washington Monument's circle of 50 flags, and the marble benches inside it ----
   // (props like the lamps: a blow lays them down. Not where the Title Match venue reaches the circle)

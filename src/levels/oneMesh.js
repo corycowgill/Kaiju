@@ -69,14 +69,17 @@ export class OneMesh {
       b.customMesh = new THREE.Object3D(); // (nothing in the scene: hits go by its box, like an instanced building's)
       // (a tall one breaks up like a tower, in pieces drawn with a copy of this material: shown to the loading screen's warm-up)
       if (b.h >= 5 && !warm) { warm = new THREE.InstancedMesh(p.g, this.material, 1); warm.setMatrixAt(0, new THREE.Matrix4().makeTranslation(p.x, 0, p.z)); warm.castShadow = warm.receiveShadow = true; b._warmSlots = [{ im: warm, idx: 0 }]; }
+      // (it leaves the one mesh as it falls, or as a hand pulls it up whole: city.js _uproot)
+      b.leaveMesh = () => {
+        if (b.destroyed || !mesh.parent || b.customMesh.isMesh) return;
+        const index = mesh.geometry.index;
+        index.array.fill(0, p.start, p.start + p.count); index.needsUpdate = true;
+        const own = new THREE.Mesh(p.g, this.material);
+        own.position.set(p.x, 0, p.z); own.rotation.y = p.ry; own.castShadow = own.receiveShadow = true; own.updateMatrixWorld(true);
+        mesh.parent.add(own); b.customMesh = own;
+      };
       b.collapse = (world) => {
-        if (!b.destroyed && mesh.parent) {
-          const index = mesh.geometry.index;
-          index.array.fill(0, p.start, p.start + p.count); index.needsUpdate = true;
-          const own = new THREE.Mesh(p.g, this.material);
-          own.position.set(p.x, 0, p.z); own.rotation.y = p.ry; own.castShadow = own.receiveShadow = true; own.updateMatrixWorld(true);
-          mesh.parent.add(own); b.customMesh = own;
-        }
+        b.leaveMesh();
         b.collapse = collapse;
         return b.collapse(world);
       };

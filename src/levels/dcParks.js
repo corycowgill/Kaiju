@@ -102,7 +102,8 @@ export function layParks(c) {
   for (const [h, look, l] of J.fences) for (let i = 0; i + 1 < l.length; i++) {
     const [ax, az] = l[i], [bx, bz] = l[i + 1], n = Math.hypot(bx - ax, bz - az), k = Math.max(1, Math.round(n / 1.5)), ry = Math.atan2(-(bz - az), bx - ax), w = n / k; if (n < 0.1) continue;
     for (let j = 0; j < k; j++) { const x = ax + (bx - ax) * (j + 0.5) / k, z = az + (bz - az) * (j + 0.5) / k; if (shut(x, z)) continue; const c1 = look === 1 ? 0x8f9496 : IRON; trod.add(material(), cut((m) => m.at(x, z, ry, () => {
-      m.box(c1, 0.04, h, 0.04, -w / 2, 0, 0, 'b'); for (const y of [0.16, 0.9]) m.box(c1, w, 0.022, 0.018, 0, h * y, 0, 'ewb'); if (!lite) for (let q = 1; q < 7; q++) m.box(c1, 0.014, h * 0.94, 0.014, -w / 2 + w * q / 7, 0, 0, 'tb'); })), x, z, w / 2); }
+      if (look === 2) { m.box('granite', w, 0.09, 0.1, 0, 0, 0, 'b'); if (j % 3 === 0) m.box('granite', 0.17, h * 1.04, 0.17, -w / 2, 0, 0, 'b').box('granite', 0.22, 0.04, 0.22, -w / 2, h * 1.04, 0).lathe(IRON, [[0.05, h * 1.04 + 0.04], [0.03, h * 1.04 + 0.08], [0.001, h * 1.04 + 0.2]], 5, -w / 2, 0); }
+      if (look !== 2 || j % 3) m.box(c1, 0.04, h, 0.04, -w / 2, 0, 0, 'b'); for (const y of [0.16, 0.9]) m.box(c1, w, 0.022, 0.018, 0, h * y, 0, 'ewb'); if (!lite) for (let q = 1, k1 = look === 2 ? 11 : 7; q < k1; q++) m.box(c1, look === 2 ? 0.02 : 0.014, h * (look === 2 ? 1.02 : 0.94), 0.014, -w / 2 + w * q / k1, 0, 0, 'tb'); })), x, z, w / 2); }
   }
   const box = (r) => { const b = [Infinity, Infinity, -Infinity, -Infinity]; for (const [x, z] of r) { b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], z); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], z); } return b; };
   for (const [h, rings] of J.hedges) if (!shut(...rings[0][0])) { const b = box(rings[0]); trod.add(G.hedge, slab(rings, 0.02, h, polygonGeom), (b[0] + b[2]) / 2, (b[1] + b[3]) / 2, Math.hypot(b[2] - b[0], b[3] - b[1]) * 0.3); }

@@ -240,7 +240,6 @@ export const BLOCKS = [
   b('b485', 'casa_italiana', 'Casa Italiana', 'low', 8.5, { m: 'lime', pitched: 1, roof: 'tile' }),
   b('b599', 'block_b599', '600 F Street Northwest', 'old', 20, { m: 'brick' }),
   b('b563', 'block_b563', '', 'low', 8, { m: 'tanbrick', pitched: 1 }),
-  b('b564', 'block_b564', '', 'low', 9.4, { m: 'tanbrick' }),
   b('b562', 'block_b562', '', 'low', 7, { m: 'white', pitched: 1 }),
   b('b427', 'block_b427', '', 'old', 16, { m: 'brick' }),
   b('b477', 'block_b477', '37 L Street Southeast', 'flats', 35, { m: 'tanbrick' }),

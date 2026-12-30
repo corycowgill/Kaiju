@@ -23,7 +23,8 @@ export const builtOf = (id) => _by.get(id);
 
 // The real heights, in metres, of the kit's houses that stay (the District's lidar), and what the map has where nothing stands.
 const TRUE = { b1521: 17, b1516: 20.5, b1684: 11.5, b1546: 14, b1557: 12.5, b1524: 21.5, b1554: 15, b1797: 15.5, b1547: 16.5, b1520: 20, b1555: 16, b1532: 11.5, b1534: 17, b1691: 15.5, b1491: 14, b1536: 15.5, b1552: 12.5, b1690: 4, b1548: 14, b1682: 15, b1685: 14, b1544: 14.5, b1507: 4, b1505: 4, b1509: 4, b1585: 11, b1549: 9, b1553: 9.5 };
-const NOWHERE = ['b537', 'fill_b117'];
+const SQUARES = new Set(['road_1474', 'road_1481', 'road_1494', 'road_2043', 'road_1577', 'road_1680']);
+const NOWHERE = ['b537', 'fill_b117', 'b564', 'b1870']; // (b564, b1870: the tennis club's dome and the sculpture garden's cafe, dcSquares.js)
 
 /** On the map as fetched: the blocks give way, the buildings stand among its landmarks. */
 export function siteBuilt(raw, lite) {
@@ -35,6 +36,8 @@ export function siteBuilt(raw, lite) {
   }
   // the Monument's plaza: a circle of granite 74 m across where the map has lawn, and no walk round it on the paving
   raw.parks.push({ id: 'monument_plaza', name: '', kind: 'plaza', surface: 'paved', polygon: Array.from({ length: 40 }, (_, i) => [-90.9 + Math.cos(i * Math.PI / 20) * 7.4, -32.65 - Math.sin(i * Math.PI / 20) * 7.4]) }); raw.paths = raw.paths.filter((p) => p.id !== 'path_685');
+  // the streets that are squares now (no cars before the White House since 1995), the east plaza of the Capitol where cars stood, a stopgap lawn on the avenue: their ground is in dc_parks.json
+  raw.roads = raw.roads.filter((r) => !SQUARES.has(r.id)); raw.parks = raw.parks.filter((p) => p.id !== 'fill_p9' && p.id !== 'fill_g55');
   for (const id of NOWHERE) gone.add(id);
   const up = (id, hm) => { const b = at.get(id); if (b && !b.landmark) { b.height = hm / 5; b.heightMetres = hm; } }; for (const id in TRUE) up(id, TRUE[id]);
   if (lite) for (const e of BUILT) if (!e.phone && e.hm && e.of) up(e.of, e.hm); // (a phone keeps the kit's block there, at its real height)
