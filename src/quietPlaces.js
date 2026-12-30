@@ -5,7 +5,7 @@
 export const QUIET_PLACES = new Set([
   // Washington
   'holocaust_museum', 'vietnam_wall', 'korean_war_memorial', 'wwii_memorial', 'dc_war_memorial', 'navy_memorial',
-  'mlk_memorial', 'nmaahc', 'nmai', 'fords_theatre',
+  'mlk_memorial', 'nmaahc', 'nmai', 'fords_theatre', 'petersen_house',
   'national_law_enforcement_museum_west', 'national_law_enforcement_musuem_east', // (the id is spelled so in dc_heroes.js)
   'disabled_american_veterans', 'vfw_building',
   // San Francisco

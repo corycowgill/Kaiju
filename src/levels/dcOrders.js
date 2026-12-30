@@ -107,6 +107,25 @@ export function office(m, rings, o) {
   if (o.plant !== 0) { const b = box(rings[0]), w = (b[2] - b[0]) * 0.42, d = (b[3] - b[1]) * 0.36, ph = o.plant || 0.8, cx = (b[0] + b[2]) / 2 + (o.px || 0), cz = (b[1] + b[3]) / 2 + (o.pz || 0); if (inside(rings, cx, cz)) { m.at(cx, cz, 0, () => { m.box(o.pm ?? 0x9b9c98, w, ph, d, 0, 0, 0, 'b'); if (!m.far) { m.pic('vent', [-w * 0.4, d / 2 + 0.01], [-w * 0.1, d / 2 + 0.01], 0.15, ph - 0.12); m.pic('vent', [w * 0.1, d / 2 + 0.01], [w * 0.4, d / 2 + 0.01], 0.15, ph - 0.12); for (const s of [-1, 1]) m.cyl(0x8a8d8b, 0.22, 0.22, 0.2, 10, s * w * 0.25, ph, 0); } }, Y); } }
   return Y;
 }
+/** f(L) in the frame of a wall from a to b, x along it from its middle, +z out of it. */
+export const along = (m, a, b, f) => m.at((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.atan2(-(b[1] - a[1]), b[0] - a[0]), () => f(Math.hypot(b[0] - a[0], b[1] - a[1])));
+/** Points of an arc about (x, z), from angle a to b (degrees, +z a quarter turn from +x). */
+export const arc = (x, z, r, a, b, n) => Array.from({ length: n + 1 }, (_, i) => { const t = (a + (b - a) * i / n) * Math.PI / 180; return [x + Math.cos(t) * r, z + Math.sin(t) * r]; });
+/** A barrel roof along x: L long from x0, over z = zc -+ r, springing at y; its two ends closed by win (a picture under the arch) in stone. */
+export function barrel(m, x0, x1, zc, r, y, rise, o = {}) {
+  const n = m.far ? 6 : 14, st = o.m || 'granite', p = (k) => { const a = Math.PI * k / n; return [zc + Math.cos(a) * r, y + Math.sin(a) * rise]; };
+  for (let k = 0; k < n; k++) { const [z0, y0] = p(k), [z1, y1] = p(k + 1), mat = o.sky && o.sky.includes(k) && !m.far ? 'pale' : o.roof || 'lead'; m.quad(mat, [x0, y0, z0], [x1, y0, z0], [x1, y1, z1], [x0, y1, z1], true); if (!m.far && o.ribs) for (let i = 0; i <= o.ribs; i++) { const x = x0 + (x1 - x0) * i / o.ribs; m.quad(st, [x - 0.06, y0 + 0.03, z0], [x + 0.06, y0 + 0.03, z0], [x + 0.06, y1 + 0.03, z1], [x - 0.06, y1 + 0.03, z1]); } }
+  for (const s of [-1, 1]) for (let k = 0; k < n; k++) { const [z0, y0] = p(k), [z1, y1] = p(k + 1), X = s > 0 ? x1 : x0; if (s > 0) m.quad(st, [X, y, z0], [X, y, z1], [X, y1, z1], [X, y0, z0]); else m.quad(st, [X, y, z1], [X, y, z0], [X, y0, z0], [X, y1, z1]); }
+  if (o.win) for (const s of [-1, 1]) m.at(s > 0 ? x1 : x0, zc, s * Math.PI / 2, () => m.arch(o.win, r * 1.5, rise * 0.86, 0, y, 0.03, m.far ? 5 : 12));
+}
+
+/** A mansard on ring from y up: its slope, dormers every so far, a rail of iron on top. o: { m, inset, rise, flat, every, pic, trim, crest, least, over } -> its top */
+export function mansard(m, ring, y, o = {}) {
+  const inset = o.inset ?? 0.45, rise = o.rise ?? 1.1, tr = o.trim || 'lime'; m.skirt(o.m || 'slate', [ring], y, inset, rise, o.flat ?? 0x8a8f8e, o.over ?? 0); if (m.far) return y + rise;
+  const top = grow(ring, -inset); ring.forEach((a, i) => { const b = ring[(i + 1) % ring.length]; along(m, a, b, (L) => { if (L < (o.least ?? 1.2)) return; const n = Math.max(1, Math.round(L / (o.every || 1.1))), h = rise * (o.dh ?? 0.52), w = Math.min(0.46, L / n * 0.55), y0 = y + rise * 0.14; for (let k = 0; k < n; k++) { const x = -L / 2 + L * (k + 0.5) / n; m.box(tr, w, h, inset * 0.85, x, y0, -inset * 0.42, 'nb', o.m && typeof o.m === 'string' ? o.m : 'slate'); m.pic(o.pic || 'sash2', [x - w * 0.36, 0.012], [x + w * 0.36, 0.012], y0 + 0.03, y0 + h * 0.86); m.quad(tr, [x - w * 0.62, y0 + h, 0.04], [x + w * 0.62, y0 + h, 0.04], [x, y0 + h + w * 0.36, 0.04], null); } }); });
+  if (o.crest) top.forEach((a, i) => along(m, a, top[(i + 1) % top.length], (L) => { const n = Math.max(1, Math.round(L / 0.34)); m.box(0x2a2c2e, L, 0.03, 0.03, 0, y + rise + 0.18, 0, 'b'); for (let k = 0; k <= n; k++) m.box(0x2a2c2e, 0.03, k % 2 ? 0.2 : 0.3, 0.03, -L / 2 + L * k / n, y + rise, 0, 'b'); }));
+  return y + rise;
+}
 /** The box round a ring: [x0, z0, x1, z1]. */
 export const box = (r) => [Math.min(...r.map((p) => p[0])), Math.min(...r.map((p) => p[1])), Math.max(...r.map((p) => p[0])), Math.max(...r.map((p) => p[1]))];
 const _in = (r, x, z) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > z) !== (r[j][1] > z) && x < (r[j][0] - r[i][0]) * (z - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };

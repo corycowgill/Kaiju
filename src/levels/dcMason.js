@@ -23,7 +23,7 @@ const BAND = {
 };
 // (a third brighter in the material than in the picture: the look layer draws every albedo toward the middle, and white marble came out grey)
 export const GAIN = 1.42;
-const STONE = { marble: '#eeebe4', pink: '#dfcfc4', lime: '#cfc8ba', granite: '#c6c4be', concrete: '#aaa498', white: '#efeeea', cream: '#e3dabd', buff: '#c2a988', sand: '#765848', brick: '#8b4a3b', brown: '#5f4138', tanbrick: '#b0926f' };
+const STONE = { marble: '#eeebe4', pink: '#dfcfc4', lime: '#cfc8ba', granite: '#c6c4be', concrete: '#aaa498', white: '#efeeea', cream: '#e3dabd', buff: '#c2a988', sand: '#765848', brick: '#7f5144', brown: '#5f4138', tanbrick: '#b0926f' };
 /** Pictures of 64 x 128 (two rows of 32), by name. */
 const PICS = ['sash', 'sashDark', 'office', 'grid', 'tall', 'steel', 'shop', 'door', 'bronzeDoor', 'glassDoor', 'pane', 'flag', 'dcflag', 'louvre', 'stained', 'clock',
   'storefront', 'grille', 'garage', 'blind', 'aluDoor', 'sign', 'frieze0', 'frieze1', 'frieze2', 'frieze3', 'screenA', 'screenB', 'rose', 'fin', 'wreath', 'shade',

@@ -1,14 +1,10 @@
 // The Federal Triangle under its one cornice (Commerce, the Clinton buildings with the hemicycle and the Mellon Auditorium, Internal Revenue,
 // Justice, Trade), the District's own hall beside it; and the end of the Mall's other avenue: Union Station, the old City Post Office, the
 // Government Printing Office. As in dcHill.js: about the middle of each, +x east, +z south, .2 u a metre.
-import { portico, base, palace, fl, grow, rect, turn, tidy, flags } from './dcOrders.js';
+import { portico, base, palace, fl, grow, rect, turn, tidy, flags, along, arc, barrel } from './dcOrders.js';
 
 const PI = Math.PI, N = PI, E = PI / 2, W = -PI / 2;
 const court = (...q) => turn(rect(...q), true), yard = (r) => turn(r, true);
-const along = (m, a, b, f) => m.at((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.atan2(-(b[1] - a[1]), b[0] - a[0]), () => f(Math.hypot(b[0] - a[0], b[1] - a[1])));
-/** Points of an arc about (x, z), from angle a to b (degrees, +z a quarter turn from +x). */
-const arc = (x, z, r, a, b, n) => Array.from({ length: n + 1 }, (_, i) => { const t = (a + (b - a) * i / n) * PI / 180; return [x + Math.cos(t) * r, z + Math.sin(t) * r]; });
-
 /** The Triangle's common measure: two storeys of rusticated base, three between the columns, the cornice at 29 m, an attic to 34 and the dark red tiles. */
 const TB = 1.85, TH = 3.25, TE = 0.5, TT = TB + TH + TE;
 function triangle(m, rings, o = {}) {
@@ -86,14 +82,6 @@ function wilson(m) {
   for (const [x, z] of [[-6.8, -5.3], [6.9, -5.3], [-6.8, 5.3], [6.9, 5.3]]) m.box(st, 0.5, 0.55, 0.5, x, T + 1.47, z, 'b'); m.flag(0, T + 1.4, -5.6, 2.2); for (const x of [-2.4, 2.5]) m.flag(x, 0, -8, 2.6, 'dcflag');
 }
 
-/** A barrel roof along x: L long from x0, over z = zc -+ r, springing at y; its two ends closed by win (a picture under the arch) in stone. */
-function barrel(m, x0, x1, zc, r, y, rise, o = {}) {
-  const n = m.far ? 6 : 14, st = o.m || 'granite', p = (k) => { const a = PI * k / n; return [zc + Math.cos(a) * r, y + Math.sin(a) * rise]; };
-  for (let k = 0; k < n; k++) { const [z0, y0] = p(k), [z1, y1] = p(k + 1), mat = o.sky && o.sky.includes(k) && !m.far ? 'pale' : o.roof || 'lead'; m.quad(mat, [x0, y0, z0], [x1, y0, z0], [x1, y1, z1], [x0, y1, z1], true); if (!m.far && o.ribs) for (let i = 0; i <= o.ribs; i++) { const x = x0 + (x1 - x0) * i / o.ribs; m.quad(st, [x - 0.06, y0 + 0.03, z0], [x + 0.06, y0 + 0.03, z0], [x + 0.06, y1 + 0.03, z1], [x - 0.06, y1 + 0.03, z1]); } }
-  for (const s of [-1, 1]) for (let k = 0; k < n; k++) { const [z0, y0] = p(k), [z1, y1] = p(k + 1), X = s > 0 ? x1 : x0; if (s > 0) m.quad(st, [X, y, z0], [X, y, z1], [X, y1, z1], [X, y0, z0]); else m.quad(st, [X, y, z1], [X, y, z0], [X, y0, z0], [X, y1, z1]); }
-  if (o.win) for (const s of [-1, 1]) m.at(s > 0 ? x1 : x0, zc, s * E, () => m.arch(o.win, r * 1.5, rise * 0.86, 0, y, 0.03, m.far ? 5 : 12));
-}
-
 /** Union Station: Burnham's triumphal arches in pale granite, six great Ionic columns before them, arcades to the pavilions at either end; the vault of the Main Hall over it, the long concourse behind. */
 function unionStation(m) {
   const st = 'granite', cx = 0.6, F = 12.2, h = 3.15, B = 0.3, T = B + h; const ring = (...q) => [rect(...q)], flat = 0xc9c7bf;
@@ -132,5 +120,5 @@ function printing(m) {
 
 export const FEDERAL = [
   { id: 'commerce_hchb', of: 'b32', make: commerce, phone: 1 }, { id: 'epa_federal_triangle', of: 'b21', make: epa, phone: 1 }, { id: 'reagan_building', of: 'b12', make: reagan, phone: 1 }, { id: 'irs_building', of: 'b31', make: irs, phone: 1 }, { id: 'doj_rfk', of: 'b30', make: justice, phone: 1 }, { id: 'federal_trade_commission', of: 'b525', make: trade, phone: 1 },
-  { id: 'wilson_building', of: 'b620', make: wilson, phone: 1 }, { id: 'union_station', of: 'b22', rot: -0.272, make: unionStation, phone: 1 }, { id: 'postal_museum', of: 'b582', make: postal, phone: 1 }, { id: 'printing_office', of: 'b395', make: printing, phone: 1 },
+  { id: 'john_a_wilson_building', of: 'b620', make: wilson, phone: 1 }, { id: 'union_station', of: 'b22', rot: -0.272, make: unionStation, phone: 1 }, { id: 'national_postal_museum', of: 'b582', make: postal, phone: 1 }, { id: 'government_publishing_office', of: 'b395', make: printing, phone: 1 },
 ];

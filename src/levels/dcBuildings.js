@@ -8,8 +8,9 @@ import { Mason, material, turn } from './dcMason.js';
 import { HILL } from './dcHill.js';
 import { MALL } from './dcMall.js';
 import { FEDERAL } from './dcFederal.js';
+import { DOWNTOWN } from './dcDowntown.js';
 
-export const BUILT = [...HILL, ...MALL, ...FEDERAL];
+export const BUILT = [...HILL, ...MALL, ...FEDERAL, ...DOWNTOWN];
 const _by = new Map(BUILT.map((e) => [e.id, e])), _made = new Map();
 /** The layout's blocks these take the place of. */
 export const TAKEN = new Set(BUILT.flatMap((e) => [...(e.of ? [e.of] : []), ...(e.takes || [])]));

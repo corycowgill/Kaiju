@@ -1,13 +1,10 @@
 // The Mall and the President's end of town: the temples of Lincoln and Jefferson, the White House and its west wing, the Treasury, the
 // National Archives, the two halves of the National Gallery, Natural History, the Castle, Agriculture, the Holocaust Museum, the Bureau of
 // Engraving, the State Department and the Kennedy Center. As in dcHill.js: about the middle of each, +x east, +z south, .2 u a metre.
-import { portico, base, palace, dome, tower, fl, grow, rect, tidy, turn, flags } from './dcOrders.js';
+import { portico, base, palace, dome, tower, fl, grow, rect, tidy, turn, flags, along } from './dcOrders.js';
 
 const PI = Math.PI, N = PI, E = PI / 2, W = -PI / 2;
 const court = (...q) => turn(rect(...q), true);
-/** f(L) in the frame of a wall from a to b, x along it from its middle, +z out of it. */
-const along = (m, a, b, f) => m.at((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.atan2(-(b[1] - a[1]), b[0] - a[0]), () => f(Math.hypot(b[0] - a[0], b[1] - a[1])));
-
 /** The Lincoln Memorial. Thirty-six Doric columns round a cella, the attic with its festoons over them; the terrace it stands on. The seated figure is not made here: its pedestal waits in the chamber. */
 function lincoln(m) {
   const st = 'marble', T = 0.86, B = 1.46, h = 2.56, Y = B + h; // terrace, floor, columns
