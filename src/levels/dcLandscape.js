@@ -147,7 +147,8 @@ export function createDcTrees(K, lite = false, glb = true) {
   return (x = 0, z = 0, scale = 1, kind = 'elm') => {
     const set = _trees[kind] || _trees.oak, seed = hash(x, z), t = set[Math.floor(seed * set.length)], root = new THREE.Group(), m = new THREE.Mesh(glb ? t.near : t.far, _wood);
     m.receiveShadow = true; root.add(m);
-    root.position.set(x, 0, z); root.rotation.y = hash(z, x * 3) * 6.2832; root.scale.set(scale * (0.93 + seed * 0.14), scale * (0.9 + hash(z, x) * 0.2), scale);
+    root.position.set(x, 0, z); root.rotation.y = hash(z, x * 3) * 6.2832; const high = t.near.boundingBox?.max.y ?? (t.near.computeBoundingBox(), t.near.boundingBox.max.y); // (under 6 u: what is higher, and as broad as an elm, is taken for a house and does not fall: city.js)
+    root.scale.set(scale * (0.93 + seed * 0.14), Math.min(scale * (0.9 + hash(z, x) * 0.2), 5.9 / high), scale);
     root.userData.instance = true; root.userData.instanceTile = !glb ? 4000 : lite ? 480 : 160; root.userData.instanceLodDistance = lite ? 200 : Q_LOW ? 40 : 110;
     root.name = 'DC tree ' + kind; return root;
   };
