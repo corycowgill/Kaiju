@@ -106,9 +106,9 @@ function terrace(a, P, h, lite) {
   for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]), n = Math.max(1, Math.round(l / (lite ? 1.8 : 0.85))); for (let k = 0; k < n; k++) { const t = (k + 0.5) / n; a.ball('leaf', 0.42, p[0] + (q[0] - p[0]) * t, h + 0.28, p[1] + (q[1] - p[1]) * t, 6, 1, 0.8, 1); } }
 }
 function archSouth(a, { lite }) { // (its middle: 4.3 west of the outline's)
-  a.mass('conc', [[-20.1, -12.7], [20.1, -12.7], [20.1, -4], [16, 2.6], [11.8, 9], [0.3, 9], [-9.9, 9], [-9.9, 7.5], [-12.9, 7.5], [-12.9, -3.25], [-20.1, -3.25]], 0, [{ h: 1.3, pane: 'shop', pw: 0.8, ph: 0.66, foot: 0.04, line: CONC, lh: 0.14, lo: 0.14 }, { h: 1.4, pane: 'tall', pw: 0.72, ph: 0.72 }, { h: 1.5, pane: 'tall', pw: 0.72, ph: 0.5, line: CONC, lh: 0.14, lo: 0.1 }, { h: 1.5, pane: 'tall', pw: 0.72, ph: 0.6 }, { h: 1.5 }], HALL);
+  a.mass('conc', [[-9.3, -12.7], [20.1, -12.7], [20.1, -4], [16, 2.6], [11.8, 9], [0.3, 9], [-9.9, 9], [-9.9, 7.5], [-12.9, 7.5], [-12.9, -3.2], [-9.3, -3.2]], 0, [{ h: 1.3, pane: 'shop', pw: 0.8, ph: 0.66, foot: 0.04, line: CONC, lh: 0.14, lo: 0.14 }, { h: 1.4, pane: 'tall', pw: 0.72, ph: 0.72 }, { h: 1.5, pane: 'tall', pw: 0.72, ph: 0.5, line: CONC, lh: 0.14, lo: 0.1 }, { h: 1.5, pane: 'tall', pw: 0.72, ph: 0.6 }, { h: 1.5 }], HALL);
   terrace(a, [[0.3, 9], [11.8, 9], [13.9, 9.2], [10.3, 12], [4.3, 12.6], [0.3, 11]], 3.2, lite); terrace(a, [[16, 2.6], [20.1, -4], [20.1, -0.8], [17.7, 3.4], [13.9, 9.2], [11.8, 9]], 4.6, lite);
-  a.mass('cwG', rect(9, 7, -15.3, -8.6), 7.21, [{ h: 1.3 }], { min: 99, parapet: 0.15, roof: 'white' }); a.box('white', 22, 0.4, 13, 6.3, 7.21, -4.6); a.plant(-5.7, 7.21, 5.4, 4, 3, 0.7).plant(4.3, 7.21, 5.4, 3, 2.4, 0.6); glassBay(a, -20.13, -8, -Math.PI / 2);
+  a.box('white', 22, 0.4, 13, 6.3, 7.21, -4.6); a.plant(-5.7, 7.21, 5.4, 4, 3, 0.7).plant(4.3, 7.21, 5.4, 3, 2.4, 0.6);
 }
 const archTerraces = (a, { lite }) => { terrace(a, [[-3.4, -4.6], [1.2, -4.6], [1.2, 2.4], [-3.4, 4.6]], 5, lite); terrace(a, [[1.2, -4.6], [3.4, -4.6], [3.4, 1.4], [1.2, 2.4]], 3.4, lite); };
 /** The vault over the street: arches of white steel 5.5 u wide, 1.8 u apart, green glass between them. */
@@ -175,7 +175,7 @@ export const DOWNTOWN = [
   bridge('fourth_avenue_skybridge', 189.8, 125.5, R, 6.9, 0.8, 2.6, 0.8, 'cwD', 0xb9b4a6), bridge('fifth_avenue_skybridge', 205.6, 117.4, R, 9.4, 0.8, 2.6, 0.8, 'cwD', 0xb9b4a6),
   { id: 'convention_center_arch_north', name: 'Seattle Convention Center Arch', x: 149.14, z: -87.48, rot: R, w: 35.4, d: 13.7, h: 8.8, make: archNorth, rooms: 'halls', map: false, heroes: ['seattle_convention_center_arch'], tint: 0xb1aea5 },
   { id: 'convention_center_arch_wing', name: 'Seattle Convention Center Arch', x: 135.31, z: -91.22, rot: R, w: 15.8, d: 7.2, h: 8.3, make: archWing, rooms: 'offices', map: false, tint: 0xb1aea5 },
-  { id: 'convention_center_arch', name: 'Seattle Convention Center Arch', x: 164.64, z: -67.29, rot: R, w: 40.2, d: 25.4, h: 8.6, make: archSouth, rooms: 'halls', heroes: ['seattle_convention_center_arch'], tint: 0xb1aea5 },
+  { id: 'convention_center_arch', name: 'Seattle Convention Center Arch', x: 169.19, z: -70.1, rot: R, w: 29.5, d: 25.4, h: 8.6, make: (a, o) => a.at(-5.35, 0, 0, 0, () => archSouth(a, o)), site: [164.64, -67.29, 44, 40], rooms: 'halls', heroes: ['seattle_convention_center_arch'], tint: 0xb1aea5 },
   { id: 'convention_center_terraces', x: 180.38, z: -86.53, rot: R, w: 6.8, d: 9.2, h: 5.3, make: archTerraces, map: false, tint: 0xb1aea5 },
   { id: 'pike_street_vault', name: 'Pike Street arches', x: 146.0, z: -74.1, rot: R, w: 15.2, d: 5.7, h: 5.8, make: pikeVault, minor: true, soft: true, map: false, high: true, bridge: true, tint: 0x9fc0b8 },
   { id: 'convention_center_summit', name: 'Seattle Convention Center Summit', x: 167.22, z: -133.56, rot: R, w: 34.5, d: 22.4, h: 14.9, make: summit, rooms: 'halls', hp: 420, tint: 0x8b9296 },

@@ -131,14 +131,29 @@ function monorailStation(a, { lite }) {
   a.text('SEATTLE CENTER MONORAIL', 0.26, 0, 2.52, 2.74, 0, T, { deep: 0.05 });
 }
 
+const DRIVE = [-102.07, -257.45];
+/** The Howard S. Wright fountain in the middle of the drive. */
+function needleFountain(a, { lite }) {
+  a.lathe(0x7d7a74, [[1.12, 0], [1.12, 0.2], [0.94, 0.2], [0.92, 0.1]], 24, 0, 0.1, 0); a.cap(SHINY + 0x23404a, ringOf(0.94, 24, 0, 0), 0.24);
+  for (let i = 0; i < (lite ? 5 : 11); i++) { const t = i / (lite ? 5 : 11) * 6.283, r = i ? 0.6 : 0, h = i ? 0.42 : 0.8; a.limb(0xe4eef0, [Math.sin(t) * r, 0.24, Math.cos(t) * r], [Math.sin(t) * r * 0.8, 0.24 + h, Math.cos(t) * r * 0.8], 0.02, 0.045, 5); a.ball(0xf2f7f8, 0.07, Math.sin(t) * r * 0.8, 0.24 + h, Math.cos(t) * r * 0.8, 5); }
+}
+/** The glass roof round the head of the drive, before the doors, on a row of white posts. */
+function needleCanopy(a, { lite }) {
+  const n = lite ? 8 : 16, V = (r, t, y) => [Math.sin(t) * r, y, Math.cos(t) * r];
+  for (let i = 0; i < n; i++) { const [p, q] = [i, i + 1].map((k) => 1.75 + k / n * 2.8); a.both('cwG', V(2.95, p, 1.0), V(4.1, p, 0.86), V(4.1, q, 0.86), V(2.95, q, 1.0)); a.bar(METAL + 0xe4e6e4, V(4.1, p, 0.85), V(4.1, q, 0.85), 0.06).bar(METAL + 0xe4e6e4, V(2.95, p, 0.99), V(2.95, q, 0.99), 0.06); if (i % 2 === 0) a.limb(METAL + 0xe4e6e4, V(3.6, p, 0), V(3.6, p, 0.9), 0.035, 0.035, 5).bar(METAL + 0xe4e6e4, V(2.95, p, 0.97), V(4.1, p, 0.83), 0.05); }
+}
+
 export const CENTER = [
   { id: 'space_needle', name: 'Space Needle', fixed: true, x: -102.3, z: -267.05, w: 7.2, d: 7.2, h: 36.9, hp: 620, make: needle, tint: 0xd9d7cf },
   { id: 'space_needle_pavilion', name: 'Space Needle', fixed: true, x: -102.3, z: -267.05, w: 10.6, d: 11.2, h: 2.1, make: needleFoot, soft: true, map: false, tint: 0xc3ccca },
+  { id: 'needle_fountain', fixed: true, x: DRIVE[0], z: DRIVE[1], w: 2.2, d: 2.2, h: 0.9, hp: 12, make: needleFountain, minor: true, soft: true, map: false, tint: 0x8f867b },
+  { id: 'needle_canopy', fixed: true, x: DRIVE[0], z: DRIVE[1], w: 7.6, d: 6.0, h: 1.05, hp: 14, make: needleCanopy, minor: true, soft: true, map: false, tint: 0xa9c4c0, lots: ['b633'] },
   { id: 'mopop', name: 'Museum of Pop Culture', fixed: true, x: M0[0], z: M0[1], w: 14.2, d: 22, h: 4.7, hp: 300, make: mopop, tint: 0x9a7b86 },
   { id: 'monorail_seattle_center', name: 'Seattle Center Monorail Station', fixed: true, x: -107.0, z: -283.6, rot: 0.03, w: 10.9, d: 6.2, h: 2.8, make: monorailStation, minor: true, tint: 0xc3c0b6 },
 ];
 /** What is paved before them. */
 export function CENTER_GROUND(a) {
   const Y = 0.056, P = (R, c = 'pave', y = Y) => a.cap(c, R, y);
-  P(ringOf(6.4, 40, -102.3, -267.05)); P(ringOf(4.7, 32, -102.3, -257.6), 0x8b8983, Y + 0.012); // the drive goes round the fountain
+  P(ringOf(6.4, 40, -102.3, -267.05)); P([[-99.6, -254.2], [-97.0, -250.0], [-94.6, -252.6], [-98.2, -256.0]], 0x8b8983, Y + 0.012); // the drive goes round the fountain, in rings of brick
+  for (const [r, c, k] of [[4.15, 0xa39a8e, 2], [3.5, 0x8f867b, 3], [2.4, 0xa39a8e, 4], [1.7, 0x8f867b, 5]]) P(ringOf(r, 36, ...DRIVE), c, Y + 0.012 * k);
 }
