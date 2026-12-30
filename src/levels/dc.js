@@ -645,15 +645,15 @@ export function buildDc(scene, world, opts, K) {
   const treeOK = (x, z, poly) => (!poly || pointInPoly(x, z, poly)) && !isWater(x, z) && !onRoad(x, z, 1.2) && !onLandmark(x, z) && !inBuilding(x, z);
   let trees = 0;
   // (the surveyed trees: every elm and cherry, the rest thinned to the cap)
-  const TREE_CAP = L.trees ? (!glb ? 900 : lite ? 2200 : Q_HIGH ? 20000 : 6000) : lite ? 260 : 900;
+  const TREE_CAP = L.trees ? (!glb ? 2000 : lite ? 3000 : Q_HIGH ? 20000 : 6000) : lite ? 260 : 900;
   const tree = (x, z, s, kind) => { if (trees < TREE_CAP) { scene.add(makeParkTree(x, z, s * PS, kind)); trees++; } };
   const standing = L.survey ? survey(L.survey).trees : (L.trees || []).map(([x, z, kind]) => [x, z, kind === 'park' ? 'oak' : kind === 'street' ? 'linden' : kind]);
   {
-    // (all of them; a phone every few, the same ones each time)
-    const share = Math.min(1, TREE_CAP / Math.max(1, standing.length));
+    // (all of them; a phone every cherry and of the rest every few, the same ones each time)
+    const pink = standing.filter((t) => t[2] === 'cherry').length, share = Math.min(1, (TREE_CAP - pink) / Math.max(1, standing.length - pink));
     const small = (x, z) => { for (const [x0, z0, x1, z1, k] of L.survey?.small || []) if (x > x0 && x < x1 && z > z0 && z < z1) return k; return 1; }; // (the young and the clipped trees of the small gardens)
     for (const [x, z, kind] of standing) {
-      if (share < 1 && _spot(x, z) > share) continue;
+      if (share < 1 && kind !== 'cherry' && _spot(x, z) > share) continue;
       if (isWater(x, z) && !L.survey || !L.survey && onRoad(x, z, 0.3) || onLandmark(x, z) && !L.survey || inRingBox(x, z) || decks.at(x, z, null, 0.6)) continue;
       scene.add(makeParkTree(x, z, (0.84 + _spot(z, x) * 0.3) * small(x, z), kind)); trees++;
     }
