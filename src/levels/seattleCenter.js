@@ -1,7 +1,7 @@
 // Seattle Center and its edge: the Space Needle on its glass foot, the Museum of Pop Culture in its five skins of shingle with the
 // Monorail through it, the Monorail's station. From OpenStreetMap's outlines (OpenStreetMap contributors, ODbL 1.0), the aerial
 // photograph of 2025 and photographs. How the rows are read: seattleLandmarks.js.
-import { METAL, SHINY, ringOf, rect, grow } from './seattleKit.js';
+import { METAL, SHINY, GLOW, ringOf, rect, grow } from './seattleKit.js';
 
 const WHITE = 0xe9e7e0, CREAM = 0xd9d3c4, STEEL = METAL + 0xb9bfc4, DARK = 0x2a2e31, GOLD = METAL + 0xd09a34, CONC = 0xb5b2a9, LEAD = 0x55595c;
 
@@ -50,7 +50,19 @@ function needle(a, { lite }) {
   a.lathe(WHITE, [[2.5, 32.12], [3.1, 32.13], [3.13, 32.25], [2.75, 32.36], [2.2, 32.58], [1.7, 32.8], [1.32, 33.02]], N); for (let i = 0; i < 24; i++) { const t = i / 24 * 6.28318; a.bar(0xf4f3ee, V(3.08, t, 32.27), V(2.2, t, 32.6), 0.035, 0.03).bar(0xf4f3ee, V(2.2, t, 32.6), V(1.32, t, 33.04), 0.03, 0.03); }
   a.lathe(METAL + 0x3b4d5a, [[1.12, 33.0], [1.18, 33.2]], 24).lathe(WHITE, [[1.1, 33.18], [1.42, 33.22], [1.42, 33.32], [0.9, 33.42], [0.42, 33.6], [0.3, 33.8]], 24);
   for (let k = 0; k < 3; k++) { const t = k * 2.0944, p = (y) => V(0.26 * (1 - (y - 33.7) / 3.3) + 0.015, t, y), q = (y) => V(0.26 * (1 - (y - 33.7) / 3.3) + 0.015, t + 2.0944, y); a.limb(WHITE, p(33.7), p(36.7), 0.03, 0.018, 4); for (let y = 33.9; y < 36.2; y += 0.32) a.limb(WHITE, p(y), q(y + 0.32), 0.012, 0.012, 3); }
-  a.limb(WHITE, [0, 36.4, 0], [0, 36.95, 0], 0.03, 0.01, 4).ball(SHINY + 0xd8352a, 0.07, 0, 36.7, 0, 6);
+  a.limb(WHITE, [0, 36.4, 0], [0, 36.95, 0], 0.03, 0.01, 4).ball(SHINY + 0xd8352a, 0.07, 0, 36.7, 0, 6); if (!lite) needleRooms(a);
+}
+/** What is inside the top house, seen where its glass is broken (the lattice under it has no rooms of the game's own): the restaurant on its ring
+ *  of glass that goes round, the deck over it with its benches and telescopes, the lifts in the middle. */
+function needleRooms(a) {
+  const V = (r, t, y) => [Math.sin(t) * r, y, Math.cos(t) * r], SEAT = 0x2a5a78, ring = (c, r0, r1, y, n, up = 1) => { for (let i = 0; i < n; i++) { const p = i / n * 6.28318, q = (i + 1) / n * 6.28318, [u, v] = up > 0 ? [r1, r0] : [r0, r1]; a.quad(c, V(u, p, y), V(u, q, y), V(v, q, y), V(v, p, y)); } }, drum = (c, r, y0, y1, n, out = 1) => { for (let i = 0; i < n; i++) { const p = i / n * 6.28318, q = (i + 1) / n * 6.28318, [s, t] = out > 0 ? [p, q] : [q, p]; a.quad(c, V(r, s, y0), V(r, t, y0), V(r, t, y1), V(r, s, y1)); } };
+  // the restaurant
+  ring(0x6a4a34, 1.0, 1.95, 30.63, 24); ring(GLOW + 0x9fc4d4, 1.95, 2.92, 30.64, 32); ring(0xe6e4de, 1.0, 3.1, 31.15, 32, -1); drum(0xb98a5c, 1.02, 30.6, 31.16, 18); drum(0x8fb0c4, 2.94, 30.66, 31.14, 32, -1); drum(0xe8e6e0, 2.9, 30.64, 30.74, 32, -1);
+  for (let i = 0; i < 16; i++) { const t = (i + 0.5) / 16 * 6.28318; a.at(...V(2.45, t, 30.64), t, () => { a.box(0xf4f2ec, 0.24, 0.02, 0.3, 0, 0.14, 0).box(METAL + 0x8a9298, 0.03, 0.14, 0.03); for (const s of [-1, 1]) a.box(SEAT, 0.24, 0.1, 0.1, 0, 0, s * 0.26).box(SEAT, 0.24, 0.13, 0.03, 0, 0.1, s * 0.3); a.box(GLOW + 0xffd890, 0.03, 0.05, 0.03, 0, 0.16, 0); }); }
+  for (let i = 0; i < 12; i++) { const t = i / 12 * 6.28318, [x, , z] = V(1.7, t, 0); a.box(GLOW + 0xfff0c8, 0.09, 0.02, 0.09, x, 31.11, z); }
+  // the deck
+  ring(0xc9ccce, 0.9, 2.52, 31.46, 24); ring(0xeceae4, 0.9, 2.52, 32.1, 24, -1); drum(0xd8a84a, 0.95, 31.45, 32.11, 18); drum(0x9fb8c8, 2.53, 31.6, 32.08, 32, -1); drum(0xe8e6e0, 2.52, 31.46, 31.6, 32, -1);
+  for (let i = 0; i < 12; i++) { const t = (i + 0.5) / 12 * 6.28318; a.at(...V(i % 2 ? 2.2 : 1.7, t, 31.46), t, () => { if (i % 2) a.limb(METAL + 0x8a9298, [0, 0, 0], [0, 0.24, 0], 0.03, 0.012, 5).limb(METAL + 0x5f7f94, [0, 0.29, -0.09], [0, 0.25, 0.11], 0.024, 0.036, 6); else a.box(0xf0efe9, 0.46, 0.09, 0.12).box(GLOW + 0xfff0c8, 0.3, 0.02, 0.05, 0, 0.6, 0); }); }
 }
 /** Its foot: two storeys of glass in the round, the ramp winding up about them, the canopy over the doors to the south. */
 function needleFoot(a, { lite }) {

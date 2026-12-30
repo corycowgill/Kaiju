@@ -189,12 +189,16 @@ function colmanHall(a, { lite }) {
 }
 const DOCK = 0.554; // (the promenade's slant)
 /** The entrance hall, its own frame: +x to the street. Its south part stands on the ground, the north part (N) on posts: the cars leave the ships under it. */
-const colmanEntry = (N) => (a) => {
+const colmanEntry = (N) => (a, { lite }) => {
   const L = N ? 7.0 : 10.8, w = 3.2, y0 = 1.36, y1 = 2.62; if (!N) { a.box('cwD', w - 0.5, y0, L - 1.2, 0, 0, 0.4); a.at(w / 2 - 0.25, 0, 0.4, PI / 2, () => { for (let i = 0; i < 9; i++) a.pane(i % 4 === 2 ? 'door' : 'shop', 0.92, 1.0, (i - 4) * 1.02, 0.02, 0.02); for (const x of [-2.04, 2.04]) a.box(0xd9822b, 1.1, 0.1, 0.8, x, 1.08, 0.4); }); }
   a.slab(CONC, rect(w, L), y0 - 0.14, 0.18, 0x3a4a56); for (const z of N ? [-L / 2 + 0.5, 0] : [-L / 2 + 0.4]) for (const x of [-1.3, 1.3]) a.cyl(CONC, 0.14, 0.14, y0, 7, x, 0, z, true);
   for (const [x, z, r, l] of [[w / 2 - 0.12, 0, PI / 2, L], [-w / 2 + 0.12, 0, -PI / 2, L], [0, N ? -L / 2 + 0.1 : L / 2 - 0.1, N ? PI : 0, w - 0.3]]) a.at(x, 0, z, r, () => fins(a, l, y0 + 0.04, y1 - y0 - 0.06));
   a.at(0, y1, 0, 0, () => { const b = L / 2, e = 0.28, s = N ? -1 : 1, q = w / 2 + e, H = 0.24; for (const k of [-1, 1]) { const A = [k * q, 0, k * b], B = [k * q, 0, -k * b], C = [k * 0.7, H, -k * b], D = [k * 0.7, H, k * b]; if (k * s > 0) { A[2] = s * (b + e); D[2] = s * (b - 0.6); } else { B[2] = s * (b + e); C[2] = s * (b - 0.6); } a.quad('ribG', A, B, C, D); a.quad(0x3a4a56, [B[0], -0.02, B[2]], [A[0], -0.02, A[2]], [A[0] - k * e, -0.02, A[2]], [B[0] - k * e, -0.02, B[2]]); } // (a low hipped roof, flat along the middle)
     const z1 = s * (b + e), z2 = s * (b - 0.6); a.quad('ribG', [-s * q, 0, z1], [s * q, 0, z1], [s * 0.7, H, z2], [-s * 0.7, H, z2]); a.quad('ribG', [-0.7, H, Math.max(-s * b, z2)], [0.7, H, Math.max(-s * b, z2)], [0.7, H, Math.min(-s * b, z2)], [-0.7, H, Math.min(-s * b, z2)]); });
+  if (!lite) { // (what is in it, seen when its wall is down: benches back to back, a counter, the boats on a board, lamps)
+    a.cap(0xb9bcb6, rect(w - 0.4, L - 0.4), y0 + 0.06); for (let z = -L / 2 + 1.1; z < L / 2 - 0.8; z += 1.7) { for (const s of [-1, 1]) a.box(0x2f7a64, 0.85, 0.09, 0.1, -0.3, y0 + 0.06, z + s * 0.08).box(0x2f7a64, 0.85, 0.13, 0.025, -0.3, y0 + 0.14, z + s * 0.02); a.box(0xe6e8e6, 0.07, y1 - y0 - 0.06, 0.07, 0.75, y0 + 0.06, z + 0.6); a.box(GLOW + 0xfff0c8, 0.5, 0.02, 0.08, 0, y1 - 0.06, z); }
+    a.box(0xb08a5c, 0.22, 0.22, 1.5, -1.1, y0 + 0.06, -0.4).box(0x1f3a34, 0.05, 0.34, 1.5, -1.3, y0 + 0.62, -0.4); for (let i = 0; i < 4; i++) a.box(GLOW + 0xffc45a, 0.02, 0.03, 1.2, -1.26, y0 + 0.68 + i * 0.065, -0.4);
+  }
   for (const [z, l] of N ? [[-0.4, 1.8]] : [[-2.2, 1.1], [2.2, 1.9]]) a.box('cwD', 0.9, 0.3, l, 0.4, y1 + 0.16, z, 0, 0x9aa0a2);
   if (!N) a.at(w / 2 + 0.06, 1.98, 0, PI / 2, () => a.box(0x2f3b45, 7.2, 0.48, 0.04, 0, -0.08, 0).text('SEATTLE FERRY TERMINAL', 0.32, 0, 0, 0.02, 0, METAL + 0xf2f2ee, { deep: 0.06, bold: 0.1 }));
 }

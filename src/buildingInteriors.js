@@ -678,9 +678,10 @@ function galleries(p, whole, ix, iz, storey, lod, xa, xb, za, zb, y, yt, yc, lit
 function _placeHalls(p, list) {
   const { nx, ny, nz, W, D, sx, sz, hs, th, spc, full, inst } = p, L = nx * nz, out = [];
   for (const o of list) {
+    const oy = o.y && o.y.map((v) => (v < 0 ? ny * p.sy / U + v : v)); // (less than nothing: from the roof down)
     const [ax, az, bx, bz] = o.at, inX = (ix) => (ix + 0.5) / nx > ax && (ix + 0.5) / nx < bx, inZ = (iz) => (iz + 0.5) / nz > az && (iz + 0.5) / nz < bz;
     // (as high as there is room over a good part of it, fine cell by fine cell: over, how much; a dome's narrows)
-    const K = p.K, dy = p.sy / K; let s0 = o.y ? Math.round(o.y[0] * U / hs) : 0; const end = Math.min(ny * spc, o.y ? Math.max(s0 + 1, Math.round(o.y[1] * U / hs)) : ny * spc) * hs, l0 = Math.round(s0 * hs / dy), open = [];
+    const K = p.K, dy = p.sy / K; let s0 = oy ? Math[o.exact ? 'floor' : 'round'](oy[0] * U / hs) : 0; const end = Math.min(ny * spc, oy ? Math.max(s0 + 1, Math.round(oy[1] * U / hs)) : ny * spc) * hs, l0 = Math.round(s0 * hs / dy), open = [];
     for (let l = l0; (l + 0.5) * dy < end; l++) { let n = 0; for (let k = 0; k < 81; k++) if (roomAt(p, (ax + (bx - ax) * ((k % 9) + 0.5) / 9 - 0.5) * W, (l + 0.5) * dy, (az + (bz - az) * (((k / 9) | 0) + 0.5) / 9 - 0.5) * D)) n++; open.push(n); }
     const most = Math.max(...open) * (o.over ?? 0.5); let top = 0; open.forEach((n, k) => { if (n && n >= most) top = Math.min(end, (l0 + k + 1) * dy); });
     // (one that stands on open arches, or on piles, begins where its rooms do)
@@ -696,11 +697,11 @@ function _placeHalls(p, list) {
     };
     const x0 = ax <= 0 ? wall(true, false, nx, nz, sx, W / 2, 0) : ax * W - W / 2, x1 = bx >= 1 ? wall(true, true, nx, nz, sx, W / 2, 1) : bx * W - W / 2, z0 = az <= 0 ? wall(false, false, nz, nx, sz, D / 2, 2) : az * D - D / 2, z1 = bz >= 1 ? wall(false, true, nz, nx, sz, D / 2, 3) : bz * D - D / 2;
     if (!(x1 - x0 > 1 && z1 - z0 > 1)) continue;
-    const y = Math.max(foot, s0 * hs) + (s0 || foot ? 0 : 0.04) + th, turn = 'senw'.indexOf(o.face || (o.long && x1 - x0 > (z1 - z0) * 1.2 ? 'w' : 's')), a = (x1 - x0) / U, b = (z1 - z0) / U;
+    const y = o.exact ? oy[0] * U : Math.max(foot, s0 * hs) + (s0 || foot ? 0 : 0.04) + th, turn = 'senw'.indexOf(o.face || (o.long && x1 - x0 > (z1 - z0) * 1.2 ? 'w' : 's')), a = (x1 - x0) / U, b = (z1 - z0) / U;
     // (up: how far to either side of its middle there is still room high up in it, m: where a church's upper windows are)
     const free = []; for (let k = 1; k < 10; k++) for (const e of [1, -1]) { let u = 0; for (const l = turn % 2 ? (z1 - z0) / 2 : (x1 - x0) / 2; u < l; u += 0.1) { const v = e * u, g = k / 10; if (!(turn % 2 ? roomAt(p, x0 + (x1 - x0) * g, y + (top - y) * 0.7, (z0 + z1) / 2 + v) : roomAt(p, (x0 + x1) / 2 + v, y + (top - y) * 0.7, z0 + (z1 - z0) * g))) break; } free.push(u / U); }
     free.sort((a, b) => a - b); const up = free[9];
-    out.push({ o, up, x0, x1, z0, z1, s0, s1, y, turn, w: turn % 2 ? b : a, d: turn % 2 ? a : b, h: (top - y) / U - 0.05, top, parts: null });
+    out.push({ o, up, x0, x1, z0, z1, s0, s1, y, turn, w: turn % 2 ? b : a, d: turn % 2 ? a : b, h: o.exact > 1 ? o.exact : o.exact ? oy[1] - oy[0] : (top - y) / U - 0.05, top, parts: null }); // (exact: just there, whatever the storeys come to; more than 1: how high)
   }
   return out.length ? out : null;
 }
