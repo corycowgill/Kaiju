@@ -150,6 +150,10 @@ function macys(a) {
   a.block(R, S, { c, para: 0.3, sideOf: (i) => (i === 2 ? null : undefined) }); a.run([10.2, -8.3], [-10.2, -8.3], (b) => {
     b.at(-4.4, 0, 0, 0, (q) => { q.front(11.6, 0, S, { c }); q.entab(c, 11.6, 0, 7.2, 0.4, 0.3, a.lite ? 0 : 0.2); }); b.at(5.8, 0, 0.12, 0, (q) => { q.wall(0x33393c, 8.8, 0, 1.1, q.row(4, 8.8, { w: 1.9, h: 0.9, glass: 'glassWarm', frame: 'steel', mv: 3, mh: 1 })).grid(0xcdd1d0, 8.8, 1.1, 0.95, 7, 6, { pier: 0.05, sp: 0.08, glass: 'glass', mull: 0xb9c0c0, mv: 2, deep: 0.03 }).wall(0xcdd1d0, 8.8, 6.8, 0.8).jamb(0xcdd1d0, 4.4, -0.12, 0, 0, H, 1).jamb(0xcdd1d0, -4.4, -0.12, 0, 0, H, -1).text('white', 'MACYS', 1.0, 0, 5.2, 0.05, 0.08, 0.2); q.box(0x33393c, 8.8, 0.1, 0.7, 0, 1.06, 0.35); }); });
   a.box(c, 6, 0.9, 5, 2, H - 0.3, 1);
+  if (!a.lite) { // (what stands on a department store: air plant, stair heads, skylights)
+    for (const [x, z, w, d, h] of [[-7.2, -5, 2.2, 1.4, 0.5], [-7, 4.6, 2.6, 1.6, 0.42], [7.6, 5.4, 2.0, 2.4, 0.55], [7.4, -5.2, 1.4, 1.8, 0.7], [-3.4, 6.6, 1.2, 1.0, 0.6]]) { a.box(0xa9a7a0, w, h, d, x, H - 0.3, z); for (let i = 0; i < 2; i++) a.cyl(0x5a5e60, 0.26, 0.26, 0.05, 10, x + (i - 0.5) * w * 0.5, H - 0.3 + h, z); }
+    for (let i = 0; i < 4; i++) a.box('glassW', 0.9, 0.16, 1.6, -3.6 + i * 1.5 - (i > 1 ? 0 : 1.4), H - 0.3, -5.2); a.box(0x8f9290, 7, 0.14, 0.3, -5.5, H - 0.12, 0.4).box(0x8f9290, 0.3, 0.14, 5, -7, H - 0.12, 2.2);
+  }
 }
 /** Neiman Marcus at Geary and Stockton: walls of granite set in lozenges, the glass drum at the corner that holds the old dome of the City of Paris. */
 function neiman(a) {
