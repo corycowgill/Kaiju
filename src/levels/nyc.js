@@ -31,6 +31,7 @@ import { buildNycOwn } from './nycLandmarks.js';
 import { parksInLayout, layParkGround } from './nycParkGround.js';
 import { streetsInLayout, builtMap, walksOf } from './nycStreets.js';
 import { dressStreets } from './nycFurniture.js';
+import { buildTimesSquare } from './nycSquare.js';
 import { buildPeople } from './nycPeople.js';
 import { loadFestivalPeople } from './festivalPeople.js';
 
@@ -1105,7 +1106,7 @@ export function buildNyc(scene, world, opts, K) {
   // rect that look onto the square). One mesh per sign building, a child of
   // its group so the screens come down with it; one shared unlit atlas whose
   // offset steps every few seconds (the screens change together)
-  const signs = (L.detail?.timesSquare?.signs || []).filter((s) => s.id !== 'b1494'); // (20 Times Square has its own: nycHouses.js)
+  const signs = (L.detail?.timesSquare?.signs || []).filter((s) => !['b1494', 'b127', 'b78', 'b148', 'b2017', 'b2135'].includes(s.id)); // (20 Times Square has its own: nycHouses.js; and nycSquare.js hangs those that stand on frames)
   if (signs.length) {
     const TS = 512, cv = document.createElement('canvas'); cv.width = cv.height = TS;
     const g2 = cv.getContext('2d');
@@ -1194,7 +1195,7 @@ export function buildNyc(scene, world, opts, K) {
         const nl = ax ? [sg1, 0] : [0, sg1], tl = ax ? [0, 1] : [1, 0], half = (ax ? hd : hw) + 0.6; // (wraps 0.6u round the corners)
         const off = (ax ? hw : hd) + 0.14;
         const N = [nl[0] * c + nl[1] * s, -nl[0] * s + nl[1] * c], T = [tl[0] * c + tl[1] * s, -tl[0] * s + tl[1] * c];
-        const emit = (mid, y, cw, rh, out) => {
+        const emit = (mid, y, cw, rh, out, thick = 0.12) => {
           const px = o.cx + N[0] * (off + out) + T[0] * mid, pz = o.cz + N[1] * (off + out) + T[1] * mid;
           let best = owners[0], bd = Infinity;
           for (const b of owners) { const d = Math.hypot(b.x - px, b.z - pz); if (d < bd) { bd = d; best = b; } }
@@ -1207,6 +1208,12 @@ export function buildNyc(scene, world, opts, K) {
             pos.push(px + T[0] * tt - best.x, yy, pz + T[1] * tt - best.z); uv.push(u0 + uu / 4, v0 + vv / 4); col.push(k, k, k);
           }
           idx.push(i0, i0 + 1, i0 + 2, i0, i0 + 2, i0 + 3);
+          // (its case: four dark sides back to the wall)
+          for (let e = 0; e < 4; e++) {
+            const a = i0 + e, b = i0 + (e + 1) % 4, j = pos.length / 3;
+            for (const [q, back] of [[b, 0], [a, 0], [a, thick], [b, thick]]) { pos.push(pos[q * 3] - N[0] * back, pos[q * 3 + 1], pos[q * 3 + 2] - N[1] * back); uv.push(u0 + 0.125, v0 + 0.125); col.push(0.05, 0.05, 0.06); }
+            idx.push(j, j + 1, j + 2, j, j + 2, j + 3);
+          }
         };
         if (model) { // (packed onto the walls the model has: a little past the lot's ends too)
           const H = half + 2.5, fits = wallMap(model, hero, o, off, N, T, H, top);
@@ -1262,6 +1269,7 @@ export function buildNyc(scene, world, opts, K) {
         hang(sg, o, owners, hero, tpl);
       });
     }
+    buildTimesSquare(own, { led, built, gravel: D.gravel, decal: LK.decal });
     let shown = 0;
     animators.push({ update(dt, time) { const n = Math.floor(time / 3.5); if (n !== shown) { shown = n; tex.offset.set((n % 4) / 4, Math.floor(n / 4) % 4 / 4); for (const m of tsScreens) m.offset.copy(tex.offset); } } });
   }

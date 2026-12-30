@@ -26,8 +26,8 @@ export function buildPeople(c, { walks, places, built, count = 720 }) {
     if (p.poly) { x0 = z0 = Infinity; x1 = z1 = -Infinity; for (const [x, z] of p.poly) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); } }
     for (let k = 0, got = 0; k < p.n * 20 && got < p.n; k++) {
       const x = x0 + rnd() * (x1 - x0), z = z0 + rnd() * (z1 - z0);
-      if ((p.poly ? !c.pointInPoly(x, z, p.poly) : Math.hypot(x - p.x, z - p.z) > p.r) || built(x, z, 0.3) || p.not?.(x, z)) continue;
-      spots.push([x, z, p.face ? p.face(x, z) : null, p.dance ? rnd() < p.dance : false, p.y || 0]); got++;
+      if ((p.poly ? !c.pointInPoly(x, z, p.poly) : Math.hypot(x - p.x, z - p.z) > p.r) || (!p.open && built(x, z, 0.3)) || p.not?.(x, z)) continue;
+      spots.push([x, z, p.face ? p.face(x, z) : null, p.dance ? rnd() < p.dance : false, p.y || 0, p.on || null]); got++;
     }
   }
   const x = new Float32Array(n), z = new Float32Array(n), y = new Float32Array(n), yaw = new Float32Array(n), v = new Float32Array(n), fear = new Float32Array(n), dead = new Float32Array(n), size = new Float32Array(n);
@@ -36,16 +36,16 @@ export function buildPeople(c, { walks, places, built, count = 720 }) {
   const put = (i, run) => { q.setFromAxisAngle(up, yaw[i]); m.compose(at.set(x[i], 0.045 + y[i], z[i]), q, s.setScalar(size[i])); im.setMatrixAt(i, m); motion.setXYZ(i, motion.getX(i), run, 1); };
   for (let i = 0; i < n; i++) { size[i] = scale * (0.92 + rnd() * 0.15); v[i] = PERSON_H * (0.62 + rnd() * 0.3); motion.setXYZ(i, rnd() * 40, 0, 1); im.setMatrixAt(i, m.makeScale(0, 0, 0)); x[i] = 1e5; }
   const near = []; // (the walks round the player, by their length)
-  let nearAt = [1e9, 0], nearLen = 0;
+  let nearAt = [1e9, 0], nearLen = 0, thick = 0; // (thick 1: so many places to stand round here that two in three do)
   const gather = (kx, kz) => {
-    nearAt = [kx, kz]; near.length = 0; nearLen = 0;
+    nearAt = [kx, kz]; near.length = 0; nearLen = 0; let s = 0; for (const p of spots) if ((p[0] - kx) ** 2 + (p[1] - kz) ** 2 < 60 * 60) s++; thick = s > 200 ? 1 : 0;
     for (let a = -Math.ceil(NEAR / CELL); a <= NEAR / CELL; a++) for (let b = -Math.ceil(NEAR / CELL); b <= NEAR / CELL; b++) for (const k of cells.get(key(kx + a * CELL, kz + b * CELL)) || []) { near.push(k); nearLen += W[k].l; }
   };
   const seen = (cam, a, b) => { ball.center.set(a, 0.4, b); return cam && cam.intersectsSphere(ball); };
   /** Somewhere near and out of sight (or anywhere near, when the run starts). */
   const enter = (i, kx, kz, cam, first) => {
     for (let k = 0; k < 6; k++) {
-      if (spots.length && i % 3 === 0) {
+      if (spots.length && i % 3 <= thick) {
         const j = Math.floor(rnd() * spots.length), p = spots[j], d = Math.hypot(p[0] - kx, p[1] - kz);
         if (taken.has(j) || d > NEAR || (!first && d < 42 && seen(cam, p[0], p[1]))) continue;
         taken.add(j); spot[i] = j; walk[i] = -1; x[i] = p[0]; z[i] = p[1]; y[i] = p[4]; yaw[i] = p[2] ?? rnd() * 6.28; fear[i] = 0; put(i, p[3] ? 0 : -1); return true;
@@ -82,7 +82,7 @@ export function buildPeople(c, { walks, places, built, count = 720 }) {
           for (const t of [0, 0.7, -0.7, 1.5, -1.5]) { const a = a0 + (i % 2 ? t : -t), nx = x[i] + Math.sin(a) * go, nz = z[i] + Math.cos(a) * go; if (built(nx + Math.sin(a) * 0.4, nz + Math.cos(a) * 0.4) || c.isWater(nx, nz)) continue; x[i] = nx; z[i] = nz; yaw[i] += Math.atan2(Math.sin(a - yaw[i]), Math.cos(a - yaw[i])) * Math.min(1, step * 10); break; }
           y[i] = 0; if (spot[i] >= 0) { taken.delete(spot[i]); spot[i] = -1; } walk[i] = -1; put(i, 1); continue;
         }
-        if (spot[i] >= 0) continue; // (standing)
+        if (spot[i] >= 0) { if (spots[spot[i]][5]?.destroyed) fear[i] = 4; continue; } // (standing; what one stood on has gone)
         if (walk[i] < 0) { // (it is over: to the nearest pavement)
           let best = 1e9; for (const j of near) { const w = W[j], e = Math.hypot((w.x0 + w.x1) / 2 - x[i], (w.z0 + w.z1) / 2 - z[i]); if (e < best) { best = e; walk[i] = j; } }
           if (walk[i] < 0) continue; to[i] = i & 1; side[i] = 0;
