@@ -34,6 +34,7 @@ import { SF_LOOK } from './sfLook.js';
 import { SF_BASE, SF_LANDMARK_GLBS, SF_GENERIC_GLBS, SF_PROP_GLBS, SF_VEHICLE_GLBS, SF_KIT_GLBS } from './sfManifest.js';
 import { SF_HEROES, SF_HEROES_FAR } from './sf_heroes.js';
 import { sfModel } from './sfPaint.js';
+import { CENTER } from './sfCenter.js';
 import { BALLPARK } from './sfBallpark.js';
 import { ALCATRAZ } from './sfAlcatraz.js';
 import { WHARF } from './sfWharf.js';
@@ -49,7 +50,7 @@ import { CIVIC } from './sfCivic.js';
 const _HEROES = SF_HEROES.filter((h) => !(isMobile && h.desktopOnly) && !isNeedle(h));
 for (const h of _HEROES) SF_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: true, lod1: false, ready: true, far: h.far, stone: parseInt(h.stone || 'a9a397', 16) });
 // The landmarks that are drawn in code (id: { draw(paint), rotY, y0, stone }), and the models that are still needed beside them
-const OWN = { ...BALLPARK, ...ALCATRAZ, ...WHARF, ...BLOCKS, ...THEATERS, ...WATERFRONT, ...DOWNTOWN, ...CIVIC }, LM_GLBS = SF_LANDMARK_GLBS.filter((g) => !(g.ids || [g.id]).every((id) => OWN[id])), _ownModels = new Map();
+const OWN = { ...CENTER, ...BALLPARK, ...ALCATRAZ, ...WHARF, ...BLOCKS, ...THEATERS, ...WATERFRONT, ...DOWNTOWN, ...CIVIC }, LM_GLBS = SF_LANDMARK_GLBS.filter((g) => !(g.ids || [g.id]).every((id) => OWN[id])), _ownModels = new Map();
 
 // The cartographer's layout (the integrator's placeholder before it: sf_layout_placeholder.json,
 // devtools/sf/integrator/make_placeholder.mjs)

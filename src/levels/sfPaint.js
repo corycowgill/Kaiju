@@ -12,7 +12,7 @@ const CELLS = 32, _cells = new Map();
 let _mat = null, _tint = null, _gloss = null, _glow = null;
 // Surfaces that are more than a colour: [colour, roughness, metalness, glow]
 const SURF = {
-  glass: [0x4d7186, 0.18, 0.35], glassD: [0x26343e, 0.2, 0.3], glassG: [0x4f7f78, 0.2, 0.3], glassW: [0x7d97a5, 0.22, 0.3], glassWarm: [0x4a4034, 0.3, 0.1, 0x2c1a08], lit: [0xd9d2be, 0.7, 0, 0x4a3414],
+  glass: [0x4d7186, 0.18, 0.35], glassD: [0x26343e, 0.2, 0.3], glassG: [0x4f7f78, 0.2, 0.3], glassW: [0x7d97a5, 0.22, 0.3], glassWarm: [0x4a4034, 0.3, 0.1, 0x2c1a08], glassB: [0x3b362e, 0.16, 0.4], lit: [0xd9d2be, 0.7, 0, 0x4a3414],
   gold: [0xd8a838, 0.36, 0.55], steel: [0xb9c0c4, 0.35, 0.6], chrome: [0xd5dadd, 0.2, 0.8], bronze: [0x6b5236, 0.5, 0.45], white: [0xeeece4, 0.6, 0],
   neon: [0xe04030, 0.5, 0, 0xff3014], neonW: [0xfff0d0, 0.5, 0, 0xffd080], neonB: [0x4a90d8, 0.5, 0, 0x2070d0], neonG: [0x40b060, 0.5, 0, 0x18a040], neonY: [0xf0c040, 0.5, 0, 0xe09018], dial: [0xf3efe0, 0.6, 0, 0x4a4028],
 };
