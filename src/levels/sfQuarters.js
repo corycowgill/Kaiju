@@ -166,6 +166,9 @@ function known(c, kit, { clear, wall, tally, string, along, once }) {
 
 /** The ground inside the blocks: gardens behind the houses, a fence between each and the next, shrubs, a shed, washing on a line; south of
  *  Market the yards of the workshops: containers, timber, pipes, skips behind a wire fence. Cells of a garden's size, turned as the streets are. */
+// round a public building is no back garden: [x, z, how far]. Lawn and a clipped hedge there, no fence, no washing; `bare`: nothing at all (the plaza before Grace Cathedral, its labyrinth)
+const PUBLIC = [[-290, 309.5, 27], [-284, 340, 20], [-260, 304.7, 26], [-202.3, 282.3, 20], [-198.5, 308, 20], [-226, 331.7, 20], [-239.4, 245.4, 17], [-185, 311, 14], [-121.7, 17.2, 11], [-98, 12.4, 16], [-101, 34, 11], [-101.7, -190.6, 9], [-23.5, -208, 13], [-252, -202, 13], [-158, 25, 25, 'bare']];
+const publicAt = (x, z) => PUBLIC.find((p) => Math.hypot(p[0] - x, p[1] - z) < p[2]);
 function yards(c, kit, { clear, wall, tally }) {
   const { J, streets } = c, lite = c.lite || c.thin, { hard, bush, flat, tree } = kit, G = 2.3, // (thin: desktop LOW has the ground and the hedges, not what lies about on it)
     lawn = [], stone = [], taken = new Set(), parks = (c.grounds || []).map((R) => ({ R, b: R.reduce((b, [x, z]) => [Math.min(b[0], x), Math.min(b[1], z), Math.max(b[2], x), Math.max(b[3], z)], [1e9, 1e9, -1e9, -1e9]) }));
@@ -177,7 +180,7 @@ function yards(c, kit, { clear, wall, tally }) {
     const iu = (x, z) => x * ux + z * uz, iv = (x, z) => x * vx + z * vz, U = iu(mx, mz), V = iv(mx, mz), free = new Map();
     for (let i = Math.floor((U - R) / G); i <= (U + R) / G; i++) for (let k = Math.floor((V - R) / G); k <= (V + R) / G; k++) {
       const u = (i + 0.5) * G, v = (k + 0.5) * G, x = ux * u + vx * v, z = uz * u + vz * v; if (x < x0 - 1 || x > x1 + 1 || z < z0 - 1 || z > z1 + 1 || taken.has(`${south}${i}:${k}`)) continue;
-      if (!c.free(x, z) || inPark(x, z)) continue; const ok = []; for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) ok.push(clear(x + (ux * a + vx * b) * G * 0.5, z + (uz * a + vz * b) * G * 0.5, 1.05));
+      if (!c.free(x, z) || inPark(x, z) || publicAt(x, z)?.[3]) continue; const ok = []; for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) ok.push(clear(x + (ux * a + vx * b) * G * 0.5, z + (uz * a + vz * b) * G * 0.5, 1.05));
       if (ok.every(Boolean)) { taken.add(`${south}${i}:${k}`); free.set(i + ':' + k, [x, z, i, k]); continue; }
       // (a corner between two walls: ground, and no more)
       const kind = !homes || hash(i, k) < 0.35 ? stone : lawn; for (const [a, b] of [[0, 0], [0, 1], [1, 0], [1, 1]]) { if (!(ok[a * 3 + b] && ok[a * 3 + b + 1] && ok[a * 3 + b + 3] && ok[a * 3 + b + 4])) continue; taken.add(`${south}${i}:${k}`); const q = (da, db) => { const u = (a - 1 + da) * G / 2, v2 = (b - 1 + db) * G / 2; return [x + ux * u + vx * v2, z + uz * u + vz * v2]; }; kind.push(q(0, 0), q(0, 1), q(1, 1), q(1, 0)); if (!lite && kind === lawn && hash(i + a, k + b * 3) < 0.45) { const [X, Z] = q(0.5, 0.5); bush(X, Z, 0.2, 0.24, [1.6, 1.6, 1.15], { n: 5 }); } }
@@ -194,6 +197,7 @@ function yards(c, kit, { clear, wall, tally }) {
         for (const [a, b, turn2] of [[1, 0, ry + Math.PI / 2], [-1, 0, ry + Math.PI / 2], [0, 1, ry], [0, -1, ry]]) { if (free.has(`${i + a}:${k + b}`)) continue; const [X, Z] = at(a * H, b * H); let open = false; for (const d of [0.5, 1.1, 1.7]) { const q = at(a * (H + d), b * (H + d)); if (wall.at(q[0], q[1])) open = true; } if (open) continue; hard.piece(X, Z, H, turn2, (s) => { for (const e of [-0.5, 0, 0.5]) s.box(PIPE, 0.025, 0.46, 0.025, e * G); s.box(PIPE, G, 0.016, 0.016, 0, 0.45).box(PIPE, G, 0.012, 0.012, 0, 0.1); for (let q = 0; q < 12; q++) for (const w of [0, 1]) s.limb(PIPE, [-H + q * G / 12, w ? 0.45 : 0.1, 0], [-H + (q + 1) * G / 12, w ? 0.1 : 0.45, 0], 0.0035, 0.0035, 3); }); }
         continue;
       }
+      if (homes && publicAt(x, z)) { tally('grounds', x, z); quad(lawn, -H, -H, H, H); if (lite) continue; if (h2 < 0.3) for (let q = 0; q < 5; q++) bush(...at((q - 2) * 0.44, H - 0.3), 0.24, 0.3, [1.35, 1.45, 1], { n: 6 }); else if (h2 > 0.86 && tree) tree(...at(0, 0), 0.5 + h * 0.15, 'street'); continue; }
       if (!homes) { quad(stone, -H, -H, H, H); if (!lite && h < 0.3) { const [X, Z] = at(0, 0); hard.piece(X, Z, 0.4, ry, (a) => a.box(0x9b988e, 1.1, 0.2, 0.42, 0, 0.04).box(smooth(0x3f3a30), 1.02, 0.012, 0.34, 0, 0.235)); for (const u of [-0.3, 0.05, 0.36]) bush(...at(u, 0), 0.16, 0.42, [1.6, 1.6, 1.15], { n: 5 }); } continue; } // (behind the offices: a court with a planter)
       tally('gardens', x, z); if (h < 0.76) quad(lawn, -H + 0.05, -H + 0.05, H - 0.05, H - (h2 < 0.5 ? 0.75 : 0.05)); else quad(stone, -H + 0.05, -H + 0.05, H - 0.05, H - 0.05); if (lite) continue;
       const F = FENCE[Math.floor(hash(i, 5.1) * 4)]; for (const [a, b, turn2] of [[1, 0, ry + Math.PI / 2], [0, 1, ry]]) { const [X, Z] = at(a * H, b * H); if (wall.at(X, Z)) continue; hard.piece(X, Z, H * 0.9, turn2, (s) => { s.box(F, G, 0.31, 0.022, 0, 0.05); for (const e of [-0.5, 0, 0.499]) s.box(F, 0.035, 0.38, 0.04, e * G, 0.03); s.box(F, G, 0.025, 0.045, 0, 0.36); }); }
