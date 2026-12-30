@@ -8356,15 +8356,17 @@ export function spawnCars(scene, count, cityRadius = 380, blockSize = 36) {
   const cars = [];
   if (_carNet && _carNet.edges.length) {
     const net = _carNet;
+    // (none starts down in a cutting or high up on a bridge: they drive there)
+    const away = (e) => { const D = e.deck, A = net.nodes[e.a], B = net.nodes[e.b]; return !!D && (D.cut || Math.max(D.lift(A.x, A.z), D.lift((A.x + B.x) / 2, (A.z + B.z) / 2), D.lift(B.x, B.z)) > 4.5); };
     for (let i = 0; i < count; i++) {
       let ei = _busyEdge(net);
-      for (let k = 0; k < 12 && net.edges[ei].deck?.cut; k++) ei = _busyEdge(net); // (nor down in a cutting: they drive in)
-      if (net.edges[ei].deck?.broken || net.edges[ei].deck?.cut) ei = Math.max(0, net.edges.findIndex((q) => !q.deck)); // (not out over a broken bridge)
+      for (let k = 0; k < 12 && away(net.edges[ei]); k++) ei = _busyEdge(net);
+      if (net.edges[ei].deck?.broken || away(net.edges[ei])) ei = Math.max(0, net.edges.findIndex((q) => !q.deck)); // (not out over a broken bridge)
       let e = net.edges[ei];
       const c = new Car(0, 0, 'z', 1);
       if (!_mayUse(c, e)) {
         // A bus spawns on a major street
-        const wide = net.edges.map((x, k) => k).filter((k) => _mayUse(c, net.edges[k]));
+        const wide = net.edges.map((x, k) => k).filter((k) => _mayUse(c, net.edges[k]) && !away(net.edges[k]));
         if (wide.length) { ei = wide[Math.floor(Math.random() * wide.length)]; e = net.edges[ei]; }
       }
       let from = e.a, t = 0;

@@ -155,13 +155,13 @@ export class Decks {
     this._f = { h: 0, s: 0, path: null, off: 0 };
   }
 
-  /** The deck over (x, z), or null: { h, s (along its path), path, off (from its middle) }. not: a path to look past. (One object, used again.) */
-  at(x, z, not = null, pad = 0) {
+  /** The deck over (x, z), or null: { h, s (along its path), path, off (from its middle) }. not: a path to look past; of: the only ones that count. (One object, used again.) */
+  at(x, z, not = null, pad = 0, of = null) {
     const l = this.cells.get(_hash(Math.floor(x / 8), Math.floor(z / 8)));
     if (!l) return null;
     let best = Infinity; const f = this._f; f.path = null;
     for (let j = 0; j < l.length; j += 2) {
-      const p = l[j], i = l[j + 1]; if (p === not) continue;
+      const p = l[j], i = l[j + 1]; if (p === not || (of && !of.includes(p))) continue;
       const [ax, az] = p.pts[i], [bx, bz] = p.pts[i + 1], dx = bx - ax, dz = bz - az, l2 = dx * dx + dz * dz || 1e-9;
       let t = ((x - ax) * dx + (z - az) * dz) / l2;
       if ((t < 0 && (i === 0 ? t * Math.sqrt(l2) < -0.05 : false)) || (t > 1 && i === p.pts.length - 2 && (t - 1) * Math.sqrt(l2) > 0.05)) continue;
@@ -180,16 +180,24 @@ export class Decks {
     return null;
   }
   /** Tells the car graph which of its edges run over a deck (city.js Car). (Along it: the avenues that only pass beneath the
-   *  Queensboro's ramp were marked too, and their taxis popped up on it one inside the other.) */
+   *  Queensboro's ramp were marked too, and their taxis popped up on it one inside the other.) Each keeps to the paths it runs along:
+   *  where one deck passes over another, the nearest of all put the FDR Drive's cars up on the bridge for a car's length. */
   mark(net) {
     for (const e of net.edges) {
-      const A = net.nodes[e.a];
+      const A = net.nodes[e.a], own = [];
       for (let t = 0; t <= e.len; t += 2) {
         const f = this.at(A.x + e.dx * t, A.z + e.dz * t); if (!f || !(f.h > 0) || (f.path.only && !f.path.only.includes(e.ride))) continue;
-        const g = this._near(f.path, A.x + e.dx * (t + 0.5), A.z + e.dz * (t + 0.5)), b = this._near(f.path, A.x + e.dx * (t - 0.5), A.z + e.dz * (t - 0.5));
-        if (Math.abs(g.s - b.s) > 0.7) { e.deck = this; break; }
+        const p = f.path, s1 = this._near(p, A.x + e.dx * (t + 0.5), A.z + e.dz * (t + 0.5)).s, s0 = this._near(p, A.x + e.dx * (t - 0.5), A.z + e.dz * (t - 0.5)).s;
+        if (Math.abs(s1 - s0) > 0.7 && !own.includes(p)) own.push(p);
       }
+      if (own.length) e.deck = this._only(own);
     }
+  }
+  /** These decks as an edge sees them that runs along the paths of `own`: those first, wherever one of them is. */
+  _only(own) {
+    const D = this, k = own.map((p) => p.id).join(), all = this._own ||= new Map(); if (all.has(k)) return all.get(k);
+    const at = (x, z) => D.at(x, z, null, 0, own) || D.at(x, z), v = { lift: (x, z) => at(x, z)?.h || 0, gone: (x, z) => D._gone(at(x, z)), get broken() { return D.broken; } };
+    all.set(k, v); return v;
   }
   /** The paths that carry the street c, or null. */
   carries(c) {
@@ -198,7 +206,8 @@ export class Decks {
     return l;
   }
   /** The length of deck under (x, z) has come down. */
-  gone(x, z) { const f = this.at(x, z); if (!f) return false; const b = this._spanOf(f.path, f.s).building || f.path.building; return !!(b && b.destroyed); }
+  gone(x, z) { return this._gone(this.at(x, z)); }
+  _gone(f) { if (!f) return false; const b = this._spanOf(f.path, f.s).building || f.path.building; return !!(b && b.destroyed); }
   /** Any of it has. */
   get broken() { return this.spans.some((s) => { const b = s.building || s.path.building; return b && b.destroyed; }); }
   _spanOf(p, s) { return this.spans[p.first + Math.max(0, Math.min(Math.round(p.s[p.s.length - 1] / p.span) - 1, Math.floor(s / p.span)))]; }
