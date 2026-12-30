@@ -539,6 +539,9 @@ const MIX = { nyc: { yellow_cab: 26, sedan_black: 7, sedan_silver: 4, sedan_whit
   dc: { dc_cab: 12, metrobus: 9, coach_white: 3, coach_blue: 2, coach_silver: 1.5, sightseeing_bus: 3, black_suv: 8, patrol_mpd: 3, patrol_park: 1.5, patrol_uscp: 1.5, patrol_usss: 1.5, police_bike: 2, pedicab: 2, mail_truck: 3, food_halal: 0.7, food_empanada: 0.7, food_tea: 0.7, taco_truck: 0.7,
     sedan_silver: 8, sedan_black: 9, sedan_white: 8, sedan_blue: 5, suv_grey: 8, suv_white: 8, van_white: 5, parcel_van: 4, ambulance: 2, fire_engine: 1, school_bus: 2, semi_red: 0.2, semi_blue: 0.2, tanker: 0, flatbed_steel: 0.4, cement_mixer: 0.5 } };
 
+/** The sheet with the people's picture on it, once that is there (townPeople.js), else null. */
+export const peopleMaterial = () => (_people ? atlas() : null);
+
 /** The fleet as vehicle defs (city.js _levelCars): url is only a name, build(low) the model or its light one once ready; load fetches a GLB. */
 export function fleetVehicles(levels, phone, load, city = '') {
   _half = phone ? 0.5 : 1; if (city !== _city) { _city = city; if (_mat) { _letter(); for (const t of _tex) t.needsUpdate = true; } }

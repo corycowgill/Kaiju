@@ -43,6 +43,8 @@ import { buildSquares, onTheKerb } from './dcSquares.js';
 import { standVehicles } from './dcStanding.js';
 import { buildWaterfront } from './dcWaterfront.js';
 import { buildHonor } from './dcHonor.js';
+import { TownPeople, loadTownPeople, wallsOf } from './townPeople.js';
+import { peopleTown } from './dcPeople.js';
 
 // Real buildings from tools/chicago_buildings (KAIJU_CITY=dc): one-off models at true size on their
 // own footprints, each replacing the layout's kit blocks it lists. Desktop only unless marked.
@@ -117,12 +119,14 @@ export async function loadDcLayout() {
     const sg = await fetch(SIGNALS_URL, { cache: 'no-cache' });
     if (sg.ok) _layout.signals = (await sg.json()).signals;
   } catch (e) { /* no traffic lights */ }
+  const folk = loadTownPeople(); // (the people of the streets: dcPeople.js)
   for (const k in WAYS) try { // (the railway; the freeways as they stand on their piers: without the file they lie on the ground)
     const f = await fetch(WAYS[k], { cache: 'no-cache' });
     if (f.ok) _layout[k] = await f.json();
   } catch (e) { /* none */ }
   if (_layout.edge) edgeRoads(_layout);
   if (_layout.lanes) lanesInLayout(_layout, _layout.lanes);
+  await folk;
   return _layout;
 }
 
@@ -1175,6 +1179,15 @@ export function buildDc(scene, world, opts, K) {
   animators.push(K.makePigeonFlock(scene));
   instance();
   K.mergeStaticMeshes(scene);
+
+  // The people of the Mall, the squares and the pavements (dcPeople.js, townPeople.js)
+  if (park) {
+    const people = new TownPeople({ world, lite, walls: null }), houses = wallsOf(buildings); people.walls = (x, z) => houses(x, z) || isWater(x, z);
+    const flat = buildings.filter((b) => b.h < 0.4 && !b.isBridge && b.landmarkId), low = (x, z) => flat.some((b) => { const X = x - b.x, Z = z - b.z, o = b.obb; return o ? Math.abs(X * o.c - Z * o.s) < o.hw + 0.12 && Math.abs(X * o.s + Z * o.c) < o.hd + 0.12 : Math.abs(X) < b.w / 2 + 0.12 && Math.abs(Z) < b.d / 2 + 0.12; });
+    const free = (x, z) => x > B.minX + 1 && x < B.maxX - 1 && z > B.minZ + 1 && z < B.maxZ - 1 && !onRing(x, z) && !inRingBox(x, z, 1, 1) && !people.walls(x, z) && !streets.on(x, z, 0.1) && !decks.at(x, z, null, 0.5);
+    dstats.people = peopleTown({ people, J: park.J, roads, landmarks: L.landmarks, buildings, lite, lean: !Q_HIGH, free, low, inside: pointInPoly }); people.build(scene);
+    animators.push(people); if (world) { world.people = people; const prev = world.crowdHit; world.crowdHit = (x, z, r2) => people.hit(x, z, r2) + (prev ? prev(x, z, r2) : 0); }
+  }
 
   // Pedestrians: on land inside the bounds, spawned on sidewalks
   const sidewalkPoint = () => {
