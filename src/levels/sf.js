@@ -1594,7 +1594,7 @@ export function buildSf(scene, world, opts, K) {
       if (L.town?.ownLamps?.(x, z)) return; // (Grant Avenue's: sfQuarters.js)
       const name = gold ? 'sf_streetlamp' : lampName;
       const lamp = hasLamp ? K.cloneProp(name, propH(name, 2)) : LK.makeLamp();
-      if (!hasLamp) lamp.scale.setScalar(PS);
+      if (!hasLamp) lamp.scale.setScalar(propH('sf_streetlamp_cobra', 2) / 5.5); // (a phone's plain one, as high as the others and no thicker: it stood there 22 m high)
       lamp.position.set(x, 0, z);
       lamp.rotation.y = ry;
       lamp.matrixAutoUpdate = false; lamp.updateMatrix();
