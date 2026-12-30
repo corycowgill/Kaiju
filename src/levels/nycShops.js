@@ -32,6 +32,7 @@ for (const [k, l] of Object.entries(SETS)) { AT[k] = l.map((f) => CELLS.push(f) 
 for (const k of PLAIN) AT[k] = [CELLS.push(k) - 1];
 const AWN = Math.ceil(CELLS.length / COLS) * CH; // (under them: the awnings' cloth, the signs that stand out from the wall, the boards)
 const MORE = AWN + 512; // (and at the foot: iron, wood, sheds, painted walls)
+const FLAG_AT = [(CELLS.length % COLS) * CW, Math.floor(CELLS.length / COLS) * CH]; // (in the first place no front takes)
 const CLOTH = [0x1d2430, 0x24382e, 0x6a1f28, 0xe8e2d2, 0x1f6a3a, 0x1d3a6a, 0xc8202a, 0xe8a020, 0x7a1f28, 0x1f6a4a, 0x1f7a3a, 0xc83a2a, 0x2a6a44, 0x5a2a3a, 0x3a3a40, 0xb8a98c];
 const BLADES = [['갈비', 0xc8202a, 0xffffff], ['노래방', 0x5a2a8a, 0xffe9a8], ['호프', 0xf6c21c, 0x17171a], ['치킨', 0xe86a12, 0xffffff], ['냉면', 0x14408a, 0xffffff], ['찜질방', 0x1f7a44, 0xffffff], ['당구장', 0xf4f0e2, 0x17171a], ['BAR', 0x17110f, 0xff5a3a], ['EAT', 0xc83020, 0xfff2d6], ['HOTEL', 0x14408a, 0xffffff], ['PARK', 0xf6c21c, 0x17171a], ['PIZZA', 0xf4ead0, 0xc83020], ['GOLD', 0x17171a, 0xf6d21c], ['LOANS', 0x9a1f24, 0xffffff], ['DELI', 0x1f7a3a, 0xf6e06a], ['FABRIC', 0x1d3a8a, 0xffffff]];
 
@@ -110,6 +111,8 @@ function draw(k0) {
     [['HOLLIS & SON', 'FURS * CLOAKS', 'EST. 1911'], ['UNION SQUARE', 'TOBACCO', '5 CENTS']].forEach((t, i) => { X = 1792 + i * 256; box(X, Y, 256, 192, 0x8a5844); for (let j = 0; j < 24; j++) for (let k = 0; k < 16; k++) veil(X + k * 16 + (j % 2) * 8, Y + j * 8, 15, 7, R() < 0.5 ? 0 : 0xffc8a0, R() * 0.2); veil(X + 8, Y + 8, 240, 176, i ? 0x24406a : 0xe8dcc0, 0.6); t.forEach((w, k) => { g.globalAlpha = 0.72; g.fillStyle = i ? '#f0e4c0' : '#2a3a5a'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `bold ${[34, 50, 26][k]}px ${SERIF}`; g.fillText(w, X + 128, Y + [42, 96, 150][k], 226); g.globalAlpha = 1; }); for (let k = 0; k < 90; k++) veil(X + R() * 250, Y + R() * 188, 6 + R() * 18, 3 + R() * 5, 0x8a5844, 0.5); });
     X = 2304; [0x2b2a2a, 0x8d9290, 0xc8ccd0, 0xb0301c, 0xf2f0ea, 0x4a5a48, 0x6a645c, 0xe86a12].forEach((c, i) => box(X + (i % 4) * 64, Y + Math.floor(i / 4) * 96, 64, 96, c));
   }
+  // the flag as it hangs from a staff that leans out from the wall: its stripes run down, the stars at the staff's far end
+  { const [X, Y] = FLAG_AT; for (let i = 0; i < 13; i++) box(X + i * 6, Y, 6, 144, i % 2 ? 0xf2efe6 : 0xa8202c, 0.06); box(X + 36, Y, 42, 58, 0x24305e, 0.05); for (let i = 0; i < 9; i++) for (let j = 0; j < 6; j++) if ((i + j) % 2 === 0) disc(X + 39.5 + j * 7, Y + 5 + i * 6, 1.7, 0xf2efe6); for (let i = 0; i < 6; i++) veil(X + 8 + i * 12, Y, 5, 144, i % 2 ? 0 : 0xffffff, 0.12); }
   const tex = [cv, ev].map((c) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; });
   return tex;
 }
@@ -125,6 +128,7 @@ const E = 1.2, uvOf = (x, y, w, h) => [(x + E) / NW, 1 - (y + h - E) / NH, (x + 
 /** What is at the foot of the picture. */
 export const MISC = { escape: uvOf(0, MORE, 256, 192), rail: uvOf(256, MORE + 3, 256, 92), link: uvOf(256, MORE + 99, 256, 92), lattice: uvOf(512, MORE, 256, 192), shed: uvOf(768, MORE, 256, 96), planks: uvOf(768, MORE + 96, 256, 96), staves: uvOf(1024, MORE, 256, 96), shingles: uvOf(1024, MORE + 96, 256, 96), bill: [uvOf(1280, MORE, 256, 192), uvOf(1536, MORE, 256, 192)], painted: [uvOf(1792, MORE, 256, 192), uvOf(2048, MORE, 256, 192)],
   plain: (i) => uvOf(2304 + (i % 4) * 64 + 20, MORE + Math.floor(i / 4) * 96 + 20, 20, 20) }; // (plain: 0 iron, 1 grey, 2 aluminium, 3 red, 4 white, 5 green, 6 stone, 7 orange)
+export const FLAG = uvOf(FLAG_AT[0], FLAG_AT[1], 78, 144);
 export const frontUV = (i) => uvOf((i % COLS) * CW, Math.floor(i / COLS) * CH, CW, CH), clothUV = (c) => { const i = Math.max(0, CLOTH.indexOf(c)); return uvOf(i * 128, AWN, 128, 64); };
 export const bladeUV = (i) => uvOf(i * 128, AWN + 64, 128, 384), boardUV = (i) => uvOf(i * 256, AWN + 448, 256, 64), AT_CELLS = AT, frontOf = (i) => CELLS[i];
 
@@ -208,6 +212,12 @@ export function buildShops(c) {
           on.face(b, P(a0, y0, o), P(a1, y0, o), P(a1, y1, o), P(a0, y1, o), band); on.face(b, P(a0, y0, OUT), P(a0, y0, o), P(a0, y1, o), P(a0, y1, OUT), band); on.face(b, P(a1, y0, o), P(a1, y0, OUT), P(a1, y1, OUT), P(a1, y1, o), band);
           on.face(b, P(a0, y1, o), P(a1, y1, o), P(a1, y1, OUT), P(a0, y1, OUT), DARK); on.face(b, P(a0, y0, OUT), P(a1, y0, OUT), P(a1, y0, o), P(a0, y0, o), clothUV(0xe8e2d2));
           on.piece(b, px, y0, pz);
+        }
+        // flags out from the great shops of Fifth Avenue
+        if (!lite && name === '5th Avenue' && up > 44 && up < 60.5 && h > 5 && (i + seed) % 2 === 0) {
+          const us = u + w / 2, y = top + 0.5, o0 = OUT + 0.22, o1 = OUT + 0.76, at = (o) => y + (o - OUT) * 0.6, q = ((i + seed) >> 1) % 3 ? FLAG : clothUV([0x6a1f28, 0x1f6a3a, 0x1d2430][seed % 3]), d = 0.92;
+          on.face(b, P(us, at(o0) - d, o0), P(us, at(o1) - d, o1), P(us, at(o1), o1), P(us, at(o0), o0), q); on.face(b, P(us, at(o1) - d, o1), P(us, at(o0) - d, o0), P(us, at(o0), o0), P(us, at(o1), o1), [q[2], q[1], q[0], q[3]]);
+          for (const [a, t] of [[0.014, 0], [-0.014, 0], [0, 0.028]]) on.face(b, P(us + a, at(OUT), 0), P(us - a, at(OUT + 0.8) + t * 0, OUT + 0.8), P(us - a, at(OUT + 0.8) + 0.028, OUT + 0.8), P(us + a, at(OUT) + 0.028, 0), MISC.plain(2)); on.piece(b, px, y, pz);
         }
         // signs that stand out over the pavement, one above the other in Koreatown
         const kt = set === 'ktown', want = kt ? 0.8 : set === 'show' || set === 'diamond' ? 0.3 : set === 'eat' || set === 'garment' ? 0.14 : 0;

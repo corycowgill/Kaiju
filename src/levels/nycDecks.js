@@ -67,7 +67,7 @@ function mouth(w, name) {
   const q = new Skin(), K = 0xb9b2a2, D = 0x9a9284, n = w > 5 ? 2 : 1, gap = 0.34, o = (w - gap * (n - 1)) / n, y = 1.35, deep = 5.4;
   q.block('ashlar', gap + 0.1, 2.15, deep, -w / 2 - 0.22, 0, -deep / 2, 0, { top: K }).block('ashlar', gap + 0.1, 2.15, deep, w / 2 + 0.22, 0, -deep / 2, 0, { top: K });
   q.block('ashlar', w + 0.02, 0.8, deep, 0, y, -deep / 2, 0, { top: 0x5f7a45 }); q.box(0x121314, w, y, 0.05, 0, 0, -deep + 0.06); if (n > 1) q.box(K, gap, y, deep, 0, 0, -deep / 2);
-  for (let i = 0; i < n; i++) { const u = (i - (n - 1) / 2) * (o + gap); q.box(0x1d2022, o, 0.02, deep, u, y - 0.03, -deep / 2); q.box(0x77726a, 0.05, y, deep, u - o / 2 + 0.03, 0, -deep / 2).box(0x77726a, 0.05, y, deep, u + o / 2 - 0.03, 0, -deep / 2); for (const s of [-1, 1]) q.box('lit', 0.05, 0.03, deep - 0.4, u + s * (o / 2 - 0.12), y - 0.09, -deep / 2); } // (its two rows of lights)
+  for (let i = 0; i < n; i++) { const u = (i - (n - 1) / 2) * (o + gap); q.box(0x1d2022, o, 0.02, deep, u, y - 0.03, -deep / 2); q.box(0x77726a, 0.05, y, deep, u - o / 2 + 0.03, 0, -deep / 2).box(0x77726a, 0.05, y, deep, u + o / 2 - 0.03, 0, -deep / 2); for (const s of [-1, 1]) q.box('warm', 0.05, 0.03, deep - 0.4, u + s * (o / 2 - 0.12), y - 0.09, -deep / 2); } // (its two rows of lights)
   q.box(K, w + 1.0, 0.14, 0.24, 0, y + 0.76, 0.02).box(D, w + 0.9, 0.1, 0.12, 0, y - 0.02, 0.05).box(K, 0.62, 2.35, 0.3, -w / 2 - 0.3, 0, 0.02).box(K, 0.62, 2.35, 0.3, w / 2 + 0.3, 0, 0.02).rail(0x6f7376, [-w / 2 - 0.4, -0.1], [w / 2 + 0.4, -0.1], y + 0.9, 0.24, 0.4, { t: 0.022 });
   if (name) q.sign(name, 'stone', 0.36, 0, y + 0.24, 0.02, 0, { w: w - 0.2 }); return q;
 }
