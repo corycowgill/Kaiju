@@ -30,6 +30,7 @@ import { PARKS_URL, survey, layParks } from './dcParks.js';
 import { sites } from './dcSites.js';
 import { HERE, buildMonuments } from './dcMonuments.js';
 import { buildSquares } from './dcSquares.js';
+import { buildWaterfront } from './dcWaterfront.js';
 
 // Real buildings from tools/chicago_buildings (KAIJU_CITY=dc): one-off models at true size on their
 // own footprints, each replacing the layout's kit blocks it lists. Desktop only unless marked.
@@ -636,10 +637,11 @@ export function buildDc(scene, world, opts, K) {
   {
     // (all of them; a phone every few, the same ones each time)
     const share = Math.min(1, TREE_CAP / Math.max(1, standing.length));
+    const small = (x, z) => { for (const [x0, z0, x1, z1, k] of L.survey?.small || []) if (x > x0 && x < x1 && z > z0 && z < z1) return k; return 1; }; // (the young and the clipped trees of the small gardens)
     for (const [x, z, kind] of standing) {
       if (share < 1 && _spot(x, z) > share) continue;
       if (isWater(x, z) && !L.survey || !L.survey && onRoad(x, z, 0.3) || onLandmark(x, z) && !L.survey || inRingBox(x, z) || decks.at(x, z, null, 0.6)) continue;
-      scene.add(makeParkTree(x, z, 0.84 + _spot(z, x) * 0.3, kind)); trees++;
+      scene.add(makeParkTree(x, z, (0.84 + _spot(z, x) * 0.3) * small(x, z), kind)); trees++;
     }
   }
   const layers = LK.parkLayers(L.parks);
@@ -827,8 +829,8 @@ export function buildDc(scene, world, opts, K) {
 
   // ---- the monuments, the squares' and gardens' things, the water that runs ----
   if (park) {
-    const S = sites({ K, scene, buildings, grid, lite, L, J: L.survey, animators, prop: park.prop, trod: park.trod, isWater, shut: (x, z, r = 0) => inRingBox(x, z, r, r), tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)) });
-    buildMonuments(S); buildSquares(S); S.build();
+    const S = sites({ K, scene, world, splash: waterSplash, buildings, grid, lite, L, J: L.survey, animators, prop: park.prop, trod: park.trod, isWater, shut: (x, z, r = 0) => inRingBox(x, z, r, r), tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)) });
+    buildMonuments(S); buildSquares(S); buildWaterfront(S); S.build();
   }
 
   // ---- the Washington Monument's circle of 50 flags, and the marble benches inside it ----

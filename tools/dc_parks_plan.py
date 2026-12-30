@@ -19,6 +19,7 @@ NO_GAP = [rect(-134.8, -234.4, -92, -212)]   # (what lies open between the mappe
 NO_WALL_IN = [rect(-161, -242, -83, -234.7), rect(-138, -234.6, -85, -168), rect(-116.3, -258, -110, -252), rect(-95, -44, -87, -20), rect(-114, -134, -83, -130), rect(-146, -134, -82, -130)]  # (this year's sheds and barriers; the White House's own fence is below)
 OPEN = {'navy_memorial', 'korean_war_memorial', 'vietnam_wall', 'fdr_memorial', 'einstein_memorial', 'bartholdi_fountain', 'peace_monument', 'garfield_monument', 'japanese_pagoda', 'sylvan_theater'}  # one walks into them: the ground goes on under them
 IN_WATER = set()
+SMALL = [(106, -88, 137, -58, 0.72), (-60, -181, -36, -168, 0.72), (174, -101, 190, -90, 0.7), (54, -16, 88, 6, 0.74), (-309, -4, -290, 15, 0.72), (-368, -90, -350, -70, 0.74), (110, -29, 134, -17, 0.72), (-248, 86, -200, 128, 0.8), (142, -134, 152, -120, 0.7), (195, -168, 236, -153, 0.8), (108, -144, 138, -124, 0.75), (386, -198, 424, -178, 0.8), (245, -18, 256, -6, 0.8), (36, 140, 152, 262, 0.62)]   # (x0, z0, x1, z1, how big): the young or clipped trees of the small gardens
 NO_POOL = [rect(-233, 102, -205, 122)]
 DRY = {'water_32', 'w156333783', 'w1571482748', 'w624570204', 'w624570205', 'w624570215', 'w624580059'}  # basins the game's own monuments bring with them (dcMonuments.js)
 POOLS, GROUND, FIRST, GAPS, REST, LAWN = [], [], [], [], [], []
@@ -59,7 +60,7 @@ for x0, x1 in ((-28, 30), (38, 100), (110, 133), (146, 210), (222, 250)):
 grove('elm', panel(109.8, 134, -26.8, -16), 3.2, 0.5, 3)   # (behind the Hirshhorn's garden)
 
 # ---- Korea, the signers' island, Desert Storm, the rooms of Roosevelt among their evergreens and cherries ----
-NO_TREES += [oval(-299.35, 6, 4.9), [(-314, -4), (-302, 3.6), (-302, 7.6), (-314, 7.6)], oval(-223, -69, 3.1), oval(-359, -81.4, 5.2)]
+NO_TREES += [oval(94.2, -24.4, 4.4), oval(180.8, -96, 3), rect(111.4, -27.4, 132, -18.4), oval(-299.35, 6, 4.9), [(-314, -4), (-302, 3.6), (-302, 7.6), (-314, 7.6)], oval(-223, -69, 3.1), oval(-359, -81.4, 5.2)]
 TREES += [('linden', -299.35 + 5.9 * math.cos(a * math.pi / 8), 6 + 5.9 * math.sin(a * math.pi / 8)) for a in range(-6, 8)]
 TREES += [('small', -226.4, -70.6), ('small', -219.8, -70.4), ('small', -224.9, -71.6), ('small', -221.2, -71.7)]
 FIRST += [('granite', ring(-299.35, 6, 3.95, 1.9)), ('granite', Polygon([(-314, -3.6), (-303, 4.1), (-302, 5.3), (-303.3, 5.0), (-314, -2.4)])), ('granite', Polygon(rect(-313.4, 6.2, -302, 6.9)))]
@@ -67,6 +68,11 @@ grove(['oak', 'linden', 'oak'], Polygon(oval(-359.6, -80.6, 8.4)).difference(Pol
 _fdrN = Polygon([(-244, 87.6), (-236.6, 91.4), (-229, 96.4), (-216, 101.4), (-206.4, 109.4), (-200.6, 116.4), (-203, 118.4), (-212, 109), (-222, 104.6), (-232, 98), (-241, 91.4)])
 _fdrS = Polygon([(-247, 95), (-243, 97), (-232, 109), (-222, 115), (-207, 124.6), (-203, 127), (-209, 128), (-226, 117.6), (-236, 111), (-249, 98)])
 grove(['holly', 'pine', 'small', 'cherry', 'oak', 'cherry'], _fdrN, 2.0, 0.95, 11); grove(['holly', 'pine', 'oak', 'holly', 'small', 'linden'], _fdrS, 2.2, 0.95, 12)
+
+# ---- the Hirshhorn's garden as opened again in 2026: rooms of stone about a still pool, lawn to the east ----
+FIRST += [('plaza', Polygon(rect(112.1, -27, 126.2, -19.2)).difference(U([Polygon(rect(118.4, -25, 125.2, -20.8)), Polygon(rect(112.6, -26.6, 114.2, -19.6))]))), ('plaza', Polygon(rect(126.2, -20.4, 131.3, -19.2))), ('lawn', Polygon(rect(126.2, -27, 131.3, -20.4)))]
+POOLS += [rect(118.4, -25, 125.2, -20.8), oval(122.35, -73, 4.25)]
+TREES += [('linden', 113.4, -26), ('linden', 113.4, -23.2), ('linden', 113.4, -20.4), ('small', 130.4, -26), ('small', 127.4, -26.2)]
 
 # ---- Lafayette Square: brick walks under old trees ----
 TINT.append((rect(-139, -270, -87.5, -241.2), {'path': 'brick', 'plaza': 'brick'}))

@@ -306,7 +306,7 @@ J = {'meta': {'units': 'dc_layout units (0.2 u/m), +X east, -Z north. ground: { 
               'source': 'OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright); trees and lamps also DC Open Data (OCTO, DDOT), CC BY 4.0 (https://opendata.dc.gov)', 'by': 'tools/build_dc_parks.py'},
      'grass': out(grass, 0.06, 64, 0.2), 'ground': {k: out(g, 0.05 if k != 'bed' else 0.07) for k, g in G.items()},
      'hedges': hedges, 'walls': walls, 'fences': fences,
-     'metro': metro,
+     'metro': metro, 'small': [list(s) for s in plan.SMALL],
      'trees': {k: [v for t in sorted(l, key=lambda t: (t[0] // 60, t[1])) for v in (round(t[0] * 10), round(t[1] * 10))] for k, l in trees.items()},
      'benches': flat(benches), 'lamps': flat(lamps), 'bollards': flat(bollards), 'bins': flat(bins), 'poles': [[round(x * 100), round(z * 100), n, h] for x, z, n, h in poles]}
 o = ROOT + '/assets/levels/dc_parks.json'
@@ -314,6 +314,7 @@ open(o, 'w', encoding='utf8', newline='\n').write(json.dumps(J, separators=(',',
 print(os.path.getsize(o) // 1024, 'KB', {k: len(json.dumps(v, separators=(',', ':'))) // 1024 for k, v in J.items()})
 print({k: (round(g.area), len(J['ground'][k]), sum(len(r) // 2 for p in J['ground'][k] for r in p)) for k, g in G.items()}, 'grass', round(grass.area), sum(len(r) // 2 for p in J['grass'] for r in p))
 print('trees', {k: len(v) for k, v in trees.items()}, sum(map(len, trees.values())), 'of', n0, '; hedges', len(hedges), 'walls', len(walls), 'fences', len(fences), 'benches', len(benches), 'lamps', len(lamps), 'bollards', len(bollards), 'bins', len(bins), 'poles', len(poles))
+import dc_harbor; dc_harbor.main(A[0], A[1])
 for i in [i for i, a in enumerate(A) if a == '--plot']:
     from PIL import Image, ImageDraw
     f = A[i + 1]; x0, z0, x1, z1, s = map(float, A[i + 2:i + 7]) if len(A) > i + 6 else (B['minX'], B['minZ'], B['maxX'], B['maxZ'], 3)

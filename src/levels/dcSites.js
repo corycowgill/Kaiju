@@ -78,10 +78,10 @@ export class Jets {
   }
   /** A ring of sheets off a round lip of radius r. */
   spill(x, z, r, y1, y0, k = 0.06, n = 12) { for (let i = 0; i < n; i++) { const a = i / n * 6.28319, b = (i + 1) / n * 6.28319; this.fall([x + Math.cos(b) * r, z + Math.sin(b) * r], [x + Math.cos(a) * r, z + Math.sin(a) * r], y1, y0, -k); } return this; }
+  mesh() { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(this.u, 2)); g.setIndex(this.i); const mesh = new THREE.Mesh(g, spray()); mesh.matrixAutoUpdate = false; mesh.renderOrder = 3; mesh.name = 'dc water'; return mesh; }
   build(scene, animators) {
     if (!this.i.length) return;
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(this.u, 2)); g.setIndex(this.i);
-    const mesh = new THREE.Mesh(g, spray()), own = this.own; mesh.matrixAutoUpdate = false; mesh.renderOrder = 3; mesh.name = 'dc water'; scene.add(mesh); let t = 0;
+    const mesh = this.mesh(), g = mesh.geometry, own = this.own; scene.add(mesh); let t = 0;
     animators.push({ update(dt) { mesh.material.map.offset.y = (mesh.material.map.offset.y + dt * 0.9) % 1; if ((t += dt) < 0.25) return; t = 0; for (const o of own) if (!o.dry && o.b.destroyed) { o.dry = true; g.index.array.fill(0, o.start, o.start + o.count); g.index.needsUpdate = true; } } });
     this.p = this.u = this.i = null;
   }
@@ -90,18 +90,19 @@ export class Jets {
 /** The tools for one run. c: { K, scene, world, buildings, grid, lite, glb, names, shut(x, z), trod, animators, addBatch, polygonGeom }. */
 export function sites(c) {
   const { K, scene, buildings, grid, lite, shut } = c, tiles = new Map(), jets = new Jets(), prop = c.prop || propper(scene);
-  const tile = (x, z) => { const k = Math.floor((x + 480) / 160) + ',' + Math.floor((z + 280) / 140); let t = tiles.get(k); if (!t) tiles.set(k, t = new LK.OneMesh(material())); return t; };
-  const S = { c, jets, prop, lite, shut, trod: c.trod, thing, dry: c.dry };
-  /** A structure at (x, z), w x d on the ground and h high, made by make(mason) about its own middle. o: { ry, hp, lift: its name when pulled up, power, as: landmark id, tint, soft, phone } */
+  const tile = (x, z, own) => { const k = own || Math.floor((x + 480) / 160) + ',' + Math.floor((z + 280) / 140); let t = tiles.get(k); if (!t) tiles.set(k, t = new LK.OneMesh(material())); return t; };
+  const S = { c, jets, prop, lite, shut, trod: c.trod, thing, dry: c.dry, later: [] }; // (later: what waits until the one draw of each neighbourhood stands)
+  /** A structure at (x, z), w x d on the ground and h high, made by make(mason) about its own middle. o: { ry, hp, lift: its name when pulled up, power, as: landmark id, tint, soft, phone, tile: a draw of its own with the others that say so } */
   S.put = (id, name, x, z, [w, d, h], make, o = {}) => {
     if (c.dry) { c.dry.push([id, x, z, w, d, o.ry || 0, h, make, o]); return null; } // (tools/dump_dc_layout.mjs asks only where)
     if (shut(x, z, Math.max(w, d) / 2) || (lite && !o.phone)) return null;
     const m = new Mason(o.H || Math.max(0.8, h), lite); make(m); const g = m.geometry(), ry = o.ry || 0, k = Math.abs(Math.cos(ry)), s = Math.abs(Math.sin(ry));
     const b = new K.Building(x, z, w * k + d * s, w * s + d * k, h, { skipWindows: true });
     b._skipBodyIM = true; b.maxHp = b.hp = o.hp || Math.max(8, Math.round(6 + w * d * h * 14)); b.landmarkId = o.as || id; if (name) b.landmarkName = name; b.pendingGLB = id + ' (procedural)'; b.debrisTint = o.tint || 0xc9c4b6;
-    if (o.soft) b.crushOnContact = true; if (o.lift && !QUIET_PLACES.has(b.landmarkId)) b.uproot = { label: o.lift, power: o.power || 0.7 };
+    if (o.soft || (h > 2.4 && w * d < 1.8)) b.crushOnContact = true; // (a mast or a slender sculpture has no storeys to stand on: it goes over at once)
+    if (o.lift && !QUIET_PLACES.has(b.landmarkId)) b.uproot = { label: o.lift, power: o.power || 0.7 };
     b.group.matrixAutoUpdate = false; b.group.updateMatrix(); scene.add(b.group); buildings.push(b); grid.add(b);
-    tile(x, z).add(b, g, x, z, ry); return b;
+    tile(x, z, o.tile).add(b, g, x, z, ry); return b;
   };
   /** A long wall or rail from a to b ([x, z]), a length at a time, each its own; make(m, l): one length, along x about its middle. */
   S.run = (id, name, a, b, [d, h], make, o = {}, every = 3) => {
@@ -111,6 +112,6 @@ export function sites(c) {
   };
   /** The same round an arc: centre, radius, from angle a0 to a1 (0: +x, on toward +z). */
   S.arc = (id, name, cx, cz, r, a0, a1, n, size, make, o = {}) => { for (let i = 0; i < n; i++) { const p = a0 + (a1 - a0) * i / n, q = a0 + (a1 - a0) * (i + 1) / n; S.run(id, name, [cx + Math.cos(p) * r, cz + Math.sin(p) * r], [cx + Math.cos(q) * r, cz + Math.sin(q) * r], size, (m, l) => make(m, l, i, n), o, 1e9); } };
-  S.build = () => { for (const t of tiles.values()) { const m = t.build(scene); if (m) m.name = 'dc sites'; } jets.build(scene, c.animators); };
+  S.build = () => { for (const t of tiles.values()) { const m = t.build(scene); if (m) m.name = 'dc sites'; } for (const f of S.later) f(); S.later.length = 0; jets.build(scene, c.animators); };
   return S;
 }

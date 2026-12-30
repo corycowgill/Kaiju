@@ -13,7 +13,7 @@ const cannon = (m) => {
   for (const s of [-1, 1]) tube(m, IRON, [[-0.02, 0.11, s * 0.08], [-0.02, 0.11, s * 0.115]], 0.11, 10);
   return tube(m, IRON, [[-0.1, 0.12, 0], [-0.44, 0.02, 0]], [0.03, 0.025], 5);
 };
-export const flagpole = (S, id, name, x, z, h, pic = 'flag', o = {}) => S.put(id, name, x, z, [0.24, 0.24, h], (m) => { m.lathe('granite', [[0.17, 0], [0.17, 0.06], [0.09, 0.08], [0.05, 0.12]], 10); m.flag(0, 0.02, 0, h, pic, o.turn ?? 0.5); }, { hp: 6, lift: 'FLAGPOLE', power: 0.5, H: 2, ...o });
+export const flagpole = (S, id, name, x, z, h, pic = 'flag', o = {}) => S.put(id, name, x, z, [0.24, 0.24, h], (m) => { m.lathe('granite', [[0.17, 0], [0.17, 0.06], [0.09, 0.08], [0.05, 0.12]], 10); m.flag(0, 0.02, 0, h, pic, o.turn ?? 0.5); }, { hp: 6, soft: true, lift: 'FLAGPOLE', power: 0.5, H: 2, ...o });
 /** A bench of stone round an arc. */
 export const stoneArc = (S, id, name, cx, cz, r, a0, a1, n, mat = 'granite', o = {}) => S.arc(id, name, cx, cz, r, a0, a1, n, [0.16, 0.12], (m, l) => m.box(mat, l + 0.02, 0.05, 0.17, 0, 0.07, 0).box(mat, l * 0.84, 0.07, 0.11, 0, 0, 0, 'tb'), o);
 

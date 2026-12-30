@@ -1425,8 +1425,9 @@ export class Building {
     // as one sinking mass), and only then leaves the scene (_startFall / _updateFalls).
     // null: it goes at once, as every building used to.
     // (with a structure: what is left of it gives up, _stCollapse, and comes down as its pieces)
-    const st = world ? _structFor(world, this) : null;   // (a low one only if a blow has given it one: see damage)
-    const fall = world ? (st ? _stCollapse(world, this, st) : _startFall(world, this)) : null;
+    // (a boat, or a float: no pieces and no rubble, it goes under whole: levels/dcWaterfront.js)
+    const st = world && !this.sinks ? _structFor(world, this) : null;   // (a low one only if a blow has given it one: see damage)
+    const fall = world && !this.sinks ? (st ? _stCollapse(world, this, st) : _startFall(world, this)) : null;
     if (_chunkWorld && !st) _chunkWorld.removeStatic(this);
     if (this._dmg) _dropDamage(this, false);   // (its bands and blocks have its holes now)
     if (this._stPlan) _stPlanDrop(this);       // (it came down without a structure: there was no room for one)
@@ -1470,8 +1471,8 @@ export class Building {
     const useGLBDebris = !festival && _debrisTemplates.length > 0;
     // (the pile is as big as the lot: a pair of pieces for a kiosk, nine across a city block)
     // A low building lies crushed on its own lot (_startFall squash): a few smaller pieces at its feet
-    const ruin = !!(fall && fall.ruin), big = Math.max(this.w, this.d);
-    const rubbleCount = festival ? 2 : ruin ? THREE.MathUtils.clamp(2 + Math.round(this.w * this.d / 40), 3, 6)
+    const ruin = !!(fall && fall.ruin) || !!this.sinks, big = Math.max(this.w, this.d);
+    const rubbleCount = this.sinks ? 0 : festival ? 2 : ruin ? THREE.MathUtils.clamp(2 + Math.round(this.w * this.d / 40), 3, 6)
       : THREE.MathUtils.clamp(4 + Math.round(this.w * this.d / 42) + Math.floor(_rnd() * 2), 5, 16);
     // (no piece bigger than the building it came from: a 2 u shop used to leave 2.5 u slabs)
     const rubMin = Math.min(1.1, Math.max(0.4, big * 0.18));
