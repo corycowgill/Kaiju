@@ -31,7 +31,7 @@ const INKS = {
 };
 const LOOKS = { // colours that are more than a colour: [colour, roughness, metal, light]
   glass: [0x4c6676, 0.16, 0.35, 0], dark: [0x22282c, 0.2, 0.3, 0], gold: [0xdba63a, 0.3, 0.55, 0], bronze: [0x5d4a35, 0.45, 0.35, 0], brass: [0xb08d4a, 0.35, 0.5, 0], verdigris: [0x5f8f7c, 0.7, 0.1, 0],
-  steel: [0xb4bbc0, 0.35, 0.4, 0], chrome: [0xd5dade, 0.18, 0.7, 0], iron: [0x2b3134, 0.55, 0.3, 0], warm: [0xffe2b0, 0.5, 0, 0.9], white: [0xf2efe6, 0.6, 0, 0], cream: [0xfff3da, 0.5, 0, 0.75], neon: [0xff4128, 0.5, 0, 1], neonblue: [0x58b4ff, 0.5, 0, 1], bulb: [0xfff0cc, 0.4, 0, 1], water: [0x2c4a52, 0.08, 0.3, 0],
+  steel: [0xb4bbc0, 0.35, 0.4, 0], chrome: [0xd5dade, 0.18, 0.7, 0], iron: [0x2b3134, 0.55, 0.3, 0], warm: [0xffe2b0, 0.5, 0, 0.9], white: [0xf2efe6, 0.6, 0, 0], cream: [0xfff3da, 0.5, 0, 0.75], screenblue: [0x1c46e0, 0.4, 0, 0.85], neon: [0xff4128, 0.5, 0, 1], neonblue: [0x58b4ff, 0.5, 0, 1], bulb: [0xfff0cc, 0.4, 0, 1], water: [0x2c4a52, 0.08, 0.3, 0],
 };
 let _skin = null, _at = null, _cells = null, _tiles = null, _k = 1, _tex = null;
 const css = (c, k = 1) => `rgb(${Math.min(255, Math.round((c >> 16 & 255) * k))},${Math.min(255, Math.round((c >> 8 & 255) * k))},${Math.min(255, Math.round((c & 255) * k))})`;
@@ -140,7 +140,7 @@ const PATTERNS = [
   ['ipe', 3, 3, 0, 0, (p) => { p.all(0x8a6d50, { r: 0.8 }); for (let i = 0; i < 16; i++) { p.veil(0, i * 16, T, 13, p.rand() < 0.5 ? 0x3a2818 : 0xd8b890, 0.22 * p.rand()); p.box(0, i * 16 + 13, T, 3, 0x3f3022, { h: 60 }); } }],
   ['steps', 6, 6, 0, 0, (p) => { p.all(0xb4ab9b, { r: 0.85 }); for (let i = 0; i < 16; i++) p.box(0, i * 16, T, 10, 0xbdb4a4, { h: 160 }).box(0, i * 16 + 10, T, 6, 0x8a8274, { h: 90 }); p.grain(200, 0.06); }],
   ['asphalt', 9, 9, 0, 0, (p) => p.all(0x55565a, { r: 0.95 }).grain(1100, 0.12, 4)],
-  ['ruinwin', 9, 12, 1, 1, (p) => p.all(0x6f6d66, { r: 1 })],
+  ['blackwin', 11, 14.4, 4, 4, (p) => p.all(0x2a2522).courses(64, 16, 0x2d2825, 0x1a1715, 0.3, { gap: 0.8 }).windows(28, 38, { frame: 0x6a5a3a, head: 0x1f1b19, sill: 0x3a332c, glass: 0x53616a }).grain(140, 0.05)],
 ];
 
 const LUT = () => { // (which pattern stands where)

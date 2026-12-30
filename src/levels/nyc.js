@@ -1078,7 +1078,7 @@ export function buildNyc(scene, world, opts, K) {
   // rect that look onto the square). One mesh per sign building, a child of
   // its group so the screens come down with it; one shared unlit atlas whose
   // offset steps every few seconds (the screens change together)
-  const signs = L.detail?.timesSquare?.signs || [];
+  const signs = (L.detail?.timesSquare?.signs || []).filter((s) => s.id !== 'b1494'); // (20 Times Square has its own: nycHouses.js)
   if (signs.length) {
     const TS = 512, cv = document.createElement('canvas'); cv.width = cv.height = TS;
     const g2 = cv.getContext('2d');
