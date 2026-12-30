@@ -32,6 +32,7 @@ import { buildFreeways, tunnelMouths } from './dcFreeways.js';
 import { buildChinatown } from './dcChinatown.js';
 import { layStreetThings } from './dcStreets.js';
 import { layGreens } from './dcGreens.js';
+import { edgeRoads, buildEdge } from './dcEdge.js';
 import { hangFronts } from './dcFronts.js';
 import { PARKS_URL, survey, layParks, grounds } from './dcParks.js';
 import { sites } from './dcSites.js';
@@ -54,7 +55,7 @@ const LAYOUT_URL = './assets/levels/dc_layout.json';
 const TREES_URL = './assets/levels/dc_trees.json';
 // Where the traffic lights are, from the survey (tools/build_chicago_signals.py): { signals: [[x, z], ...] }
 const SIGNALS_URL = './assets/levels/dc_signals.json';
-const WAYS = { rail: './assets/levels/dc_rail.json', freeways: './assets/levels/dc_freeways.json', lanes: './assets/levels/dc_lanes.json', streets: './assets/levels/dc_streets.json', fronts: './assets/levels/dc_fronts.json', greens: './assets/levels/dc_greens.json' };
+const WAYS = { rail: './assets/levels/dc_rail.json', freeways: './assets/levels/dc_freeways.json', lanes: './assets/levels/dc_lanes.json', streets: './assets/levels/dc_streets.json', fronts: './assets/levels/dc_fronts.json', greens: './assets/levels/dc_greens.json', edge: './assets/levels/dc_edge.json' };
 // Dressing detail (the Monument's flag circle; the WWII Memorial is its GLB)
 const DETAIL_URL = './assets/levels/dc_mall_detail.json';
 /** The Title Match belt on DC (mat, banners, HUD). */
@@ -112,6 +113,7 @@ export async function loadDcLayout() {
     const f = await fetch(WAYS[k], { cache: 'no-cache' });
     if (f.ok) _layout[k] = await f.json();
   } catch (e) { /* none */ }
+  if (_layout.edge) edgeRoads(_layout);
   if (_layout.lanes) lanesInLayout(_layout, _layout.lanes);
   return _layout;
 }
@@ -886,6 +888,7 @@ export function buildDc(scene, world, opts, K) {
 
   if (park && L.streets) layStreetThings({ K, scene, world, lite, shut: (x, z) => inRingBox(x, z), trod: park.trod, prop: park.prop }, L.streets);
   if (park && L.greens) layGreens({ shut: (x, z) => inRingBox(x, z), trod: park.trod, prop: park.prop, tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)), lawn: (rings, y) => addBatch(polygonGeom(rings[0], y, 1, rings.slice(1)), grounds(M, D).green) }, L.greens, lite);
+  if (L.edge) buildEdge({ scene, lite, tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)) }, L.edge);
   park?.trod.build(scene, world);
   if (L.fronts) hangFronts({ scene, world, animators, buildings, lite, shut: (x, z) => inRingBox(x, z) }, L.fronts); // ---- the shops ----
 
@@ -971,6 +974,7 @@ export function buildDc(scene, world, opts, K) {
   // baked sun shading (no lit program, one draw) plus the ground (one draw).
   const G = GROUND / 2, RX0 = cxB - G, RX1 = cxB + G, RZ0 = czB - G, RZ1 = czB + G;
   const BLOCK = 24, STREET = 3.5; // a DC block (~105 m) with its streets, in u
+  const OUT = L.edge ? { n: Math.floor(B.minZ / BLOCK) * BLOCK - L.edge.north, e: L.edge.east - Math.ceil(B.maxX / BLOCK) * BLOCK, x0: -456, x1: 360, z0: Math.floor(B.minZ / BLOCK) * BLOCK, z1: 264 } : null;
   const wetFar = (x, z, pad = 0) => farWater.some(([x0, z0, x1, z1]) => x > x0 - pad && x < x1 + pad && z > z0 - pad && z < z1 + pad);
   {
     const sunL = new THREE.Vector3(0.55, 1.2, 0.65).normalize();
@@ -1022,7 +1026,8 @@ export function buildDc(scene, world, opts, K) {
     let k = 0;
     for (let gx = Math.floor(RX0 / BLOCK) * BLOCK; gx < RX1; gx += BLOCK) for (let gz = Math.floor(RZ0 / BLOCK) * BLOCK; gz < RZ1; gz += BLOCK) {
       k++;
-      const x = gx + BLOCK / 2, z = gz + BLOCK / 2;
+      // (behind the row that is built there, dcEdge.js, the blocks stand so much further out)
+      const x = gx + BLOCK / 2 + (OUT && gx >= B.maxX && gz + BLOCK > B.minZ && gz < OUT.z1 ? OUT.e : 0), z = gz + BLOCK / 2 - (OUT && gz + BLOCK < B.minZ && gx >= OUT.x0 && gx + BLOCK <= OUT.x1 ? OUT.n : 0);
       // outside the play rectangle (+ a street), off the far water
       if (x > B.minX - BLOCK / 2 - 2 && x < B.maxX + BLOCK / 2 + 2 && z > B.minZ - BLOCK / 2 - 2 && z < B.maxZ + BLOCK / 2 + 2) continue;
       if (wetFar(x, z, BLOCK / 2)) continue;
@@ -1129,12 +1134,12 @@ export function buildDc(scene, world, opts, K) {
     }
     const tex = new THREE.CanvasTexture(cv);
     tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 8;
-    const rects = [[RX0, B.minX, RZ0, RZ1], [B.maxX, RX1, RZ0, RZ1], [B.minX, B.maxX, RZ0, B.minZ], [B.minX, B.maxX, B.maxZ, RZ1]];
+    const rects = [[RX0, B.minX, RZ0, RZ1], ...(OUT ? [[B.maxX, RX1, RZ0, OUT.z0], [L.edge.east, RX1, OUT.z0, OUT.z1, OUT.e, 0], [B.maxX, RX1, OUT.z1, RZ1], [B.minX, OUT.x0, RZ0, B.minZ], [OUT.x0, OUT.x1, RZ0, L.edge.north, 0, -OUT.n], [OUT.x1, B.maxX, RZ0, B.minZ]] : [[B.maxX, RX1, RZ0, RZ1], [B.minX, B.maxX, RZ0, B.minZ]]), [B.minX, B.maxX, B.maxZ, RZ1]];
     const pos = [], uv = [], idx = [];
-    for (const [x0, x1, z0, z1] of rects) {
+    for (const [x0, x1, z0, z1, sx = 0, sz = 0] of rects) {
       if (x1 <= x0 || z1 <= z0) continue;
       const v = pos.length / 3;
-      for (const [x, z] of [[x0, z0], [x0, z1], [x1, z1], [x1, z0]]) { pos.push(x, 0.03, z); uv.push(x / T, -z / T); }
+      for (const [x, z] of [[x0, z0], [x0, z1], [x1, z1], [x1, z0]]) { pos.push(x, 0.03, z); uv.push((x - sx) / T, -(z - sz) / T); }
       idx.push(v, v + 1, v + 2, v, v + 2, v + 3);
     }
     const geo = new THREE.BufferGeometry();

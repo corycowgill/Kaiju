@@ -304,3 +304,5 @@ export const BLOCKS = [
   b('b1866', 'block_b1866', '', 'low', 4.4, { m: 'concrete', garage: 2 }),
   b('b1868', 'block_b1868', '', 'low', 4.4, { m: 'tanbrick' }),
 ];
+/** Its hands, for what is built beyond the edge of the map (dcEdge.js). */
+export const STYLES = { grid, ribbon, curtain, old, flats };

@@ -143,7 +143,7 @@ function house(m, x0, x1, D, o) {
   return top;
 }
 /** A terrace: its houses in runs of two to four alike. */
-const terrace = (m, r, e) => {
+export const terrace = (m, r, e) => {
   const { w, d } = e, R = rnd(e.seed), set = 0.32, k = Math.max(1, Math.round(w / 1.12)), step = w / k, Z = d / 2 - set, D = d - set; let left = 0, o = null; const tops = [];
   for (let i = 0; i < k; i++) {
     if (!left) { left = 1 + Math.floor(R() * 3.4); const paint = R() < 0.36; o = { st: paint ? PAINT[Math.floor(R() * PAINT.length)] : BRICK[Math.floor(R() * BRICK.length)], tr: [0xe4dfd0, 0xd8d0bc, 0x33403a, 0xc9b9a0, 0xe9e6dd][Math.floor(R() * 5)], kind: [0, 1, 1, 2, 3, 0, 1][Math.floor(R() * 7)], n: R() < 0.55 && e.hm > 9.6 ? 3 : 2, side: R() < 0.5 ? 1 : -1, cap: ['slate', 'slate', 'copper', 'tile'][Math.floor(R() * 4)], stone: R() < 0.3, run: Math.min(0.62, 0.3 + e.room), base: paint ? 'concrete' : 'brown' }; if (o.kind === 3) o.n = 3; } left--;
