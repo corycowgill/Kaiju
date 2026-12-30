@@ -56,13 +56,14 @@ const PHONE = { twin: 2, arm: 2, stop: 1, shelter: 1, bikes: 2, metro: 1 };
 /** c: { K, scene, world, lite, shut(x, z): the Title Match stands here, trod, prop }; J: dc_streets.json. */
 export function layStreetThings(c, J) {
   const { K, scene, lite, prop, trod } = c;
-  for (const [k, l] of Object.entries(J.at)) {
+  for (const [kind, l] of Object.entries(J.at)) {
+    const k = kind.replace('^', ''), y = k === kind ? 0 : 0.06; // (^: on the pavement before the houses, a kerb's height up)
     const every = lite ? PHONE[k] || (k === 'globe' ? 2 : 0) : 1; if (!every) continue;
     for (let i = 0; i < l.length; i += 3 * every) {
       const x = l[i] / 100, z = l[i + 1] / 100, ry = l[i + 2] / 100; if (c.shut(x, z)) continue;
-      if (k === 'globe') lampAt(c, prop, x, z, ry);
-      else if (k === 'metro' && K.hasProp('dc_metro_pylon')) { const p = K.cloneProp('dc_metro_pylon', 0.95); p.position.set(x, 0, z); p.rotation.y = ry; p.userData.instance = true; p.userData.instanceTile = Infinity; scene.add(p); }
-      else if (MAKE[k]) prop(thing(k === 'post' ? 'postbox' : 'st_' + k, MAKE[k]), x, z, ry);
+      if (k === 'globe') lampAt(c, prop, x, z, ry, y);
+      else if (k === 'metro' && K.hasProp('dc_metro_pylon')) { const p = K.cloneProp('dc_metro_pylon', 0.95); p.position.set(x, y, z); p.rotation.y = ry; p.userData.instance = true; p.userData.instanceTile = Infinity; scene.add(p); }
+      else if (MAKE[k]) prop(thing(k === 'post' ? 'postbox' : 'st_' + k, MAKE[k]), x, z, ry, 1, y);
     }
   }
   if (lite) return;

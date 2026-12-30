@@ -1,11 +1,12 @@
 # Washington's lanes: which way each of the layout's streets runs, and where bicycles and buses have a lane of their own.
-#   python tools/build_dc_lanes.py <layout.json (tools/dump_dc_layout.mjs)> <folder of the survey's roads.json, in game units> [out]
+#   python tools/build_dc_lanes.py <layout.json (tools/dump_dc_layout.mjs)> <folder of the survey's roads.json, in game units> <game.json: the walls as they stand in the running game> [out]
+# The streets here are wider than in life, so that many houses stand at the lanes or in them: there the kerb comes in, and a pavement is laid before the walls (kl, kr).
 # From OpenStreetMap's ways (oneway, cycleway:left / :right, share_busway); what the map leaves out is said below by name, from the
 # District's own lists (Pennsylvania Avenue's track down the middle, the two-way tracks of 15th and 9th Street, the red lanes of 7th, H and I Street).
 import json, math, sys
 sys.stdout.reconfigure(encoding='utf8')
 L = json.load(open(sys.argv[1], encoding='utf8')); R = json.load(open(sys.argv[2] + '/roads.json', encoding='utf8'))
-OUT = sys.argv[3] if len(sys.argv) > 3 else 'assets/levels/dc_lanes.json'
+OUT = sys.argv[4] if len(sys.argv) > 4 else 'assets/levels/dc_lanes.json'
 seg = lambda p: list(zip(p, p[1:]))
 def near(p, a, b):
     dx, dz = b[0] - a[0], b[1] - a[1]; l = dx * dx + dz * dz or 1e-9; t = max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / l)); return math.hypot(p[0] - a[0] - dx * t, p[1] - a[1] - dz * t), t
@@ -72,7 +73,46 @@ for r in L['roads']:
     if way and n and alone(r, way): both.append(n); way = 0
     if way: ways[r['id']] = way
     if o: lanes[r['id']] = o
-json.dump({'source': 'OpenStreetMap contributors, ODbL 1.0; bus lanes and cycle tracks by name from the District Department of Transportation\'s lists', 'note': 'Written by tools/build_dc_lanes.py. ways: 1 one way as the road\'s points run, -1 against them. lanes: bus; mid: a cycle track down the middle; l, r: lane, track or pair (a track both ways) on that side.', 'ways': ways, 'lanes': lanes}, open(OUT, 'w', encoding='utf8', newline='\n'), separators=(',', ':'))
+# ---- where the kerb has to come in: how far from the middle of the street the walls stand, a block at a time ----
+W = json.load(open(sys.argv[3], encoding='utf8'))['segs']; walls = {}
+for i in range(0, len(W) - 3, 4):
+    a, b = (W[i] / 100, W[i + 1] / 100), (W[i + 2] / 100, W[i + 3] / 100); n = int(math.dist(a, b) / 0.4) + 1
+    for k in range(n + 1): p = (a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n); walls.setdefault((int(p[0] // 2), int(p[1] // 2)), []).append(p)
+ends = {}
+for r in roads:
+    for p in r['points']: ends.setdefault((round(p[0], 1), round(p[1], 1)), []).append(r)
+block = {r['id']: r['id'] for r in roads}
+def top(i):
+    while block[i] != i: i = block[i]
+    return i
+for l in ends.values():
+    if len({(q['name'], q['width'], ways.get(q['id'], 0) != 0) for q in l}) == 1:
+        for q in l[1:]: block[top(q['id'])] = top(l[0]['id'])
+seen = {}
+for r in roads:
+    if r['width'] < 4: continue
+    h = r['width'] / 2; got = seen.setdefault(top(r['id']), {'l': [], 'r': [], 'n': 0})
+    head = r['points'][0], r['points'][-1]
+    for a, b in seg(r['points']):
+        l = math.dist(a, b) or 1e-9; dx, dz = (b[0] - a[0]) / l, (b[1] - a[1]) / l
+        for k in range(int(l) + 1):
+            t = min(l, k + 0.5); x, z = a[0] + dx * t, a[1] + dz * t; got['n'] += 1; d = {'l': 9, 'r': 9}
+            for i in range(int((x - 5) // 2), int((x + 5) // 2) + 1):
+                for j in range(int((z - 5) // 2), int((z + 5) // 2) + 1):
+                    for p in walls.get((i, j), ()):
+                        u, v = (p[0] - x) * dx + (p[1] - z) * dz, -(p[0] - x) * dz + (p[1] - z) * dx
+                        if abs(u) < 0.5 and 1 < abs(v) < h + 0.95: s = 'r' if v > 0 else 'l'; d[s] = min(d[s], abs(v))
+            # (sides by the first piece's way: a block's pieces do not all run alike)
+            for s in 'lr': got[s].append((r['id'], d[s]))
+where = {r['id']: r for r in roads}; bent = 0
+for g, got in seen.items():
+    r = where[g]; h = r['width'] / 2; near_ = sorted(d for s in 'lr' for _, d in got[s] if d < h + (0.65 if h > 3 else 0.3))
+    if len(near_) < (0.22 if h > 3 else 0.35) * got['n'] or not near_ or 'Union Station Drive' in (r['name'] or ''): continue
+    k = min(h - 0.74, near_[int(len(near_) * 0.12)] - 0.66); k = round(max(1.72 if r['width'] > 6 else 1.06, k), 1); bent += 1
+    for q in roads:
+        if top(q['id']) == g and '15th' not in (q['name'] or ''): lanes.setdefault(q['id'], {})['k'] = k
+print(bent, 'blocks where the kerb comes in')
+json.dump({'source': 'OpenStreetMap contributors, ODbL 1.0; bus lanes and cycle tracks by name from the District Department of Transportation\'s lists', 'note': 'Written by tools/build_dc_lanes.py. ways: 1 one way as the road\'s points run, -1 against them. lanes: bus; mid: a cycle track down the middle; l, r: lane, track or pair (a track both ways) on that side; k: how far the kerb is from the middle where it comes in before the houses.', 'ways': ways, 'lanes': lanes}, open(OUT, 'w', encoding='utf8', newline='\n'), separators=(',', ':'))
 import collections
 by = collections.Counter(); N = {r['id']: r for r in L['roads']}
 for k, v in ways.items(): by[N[k]['name'], 'one way'] += 1

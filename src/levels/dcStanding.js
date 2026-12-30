@@ -37,7 +37,7 @@ export function standVehicles({ K, scene, roads, extra = [], free }) {
     if (!best || best.d > 14) continue;
     const { r, s } = best, P = r.points, spot = (q) => { let k = 0; for (let i = 0; i + 1 < P.length; i++) { const [ax, az] = P[i], [bx, bz] = P[i + 1], l = Math.hypot(bx - ax, bz - az); if (l < 1e-6) continue; if (q <= k + l && q >= k) return [ax + (bx - ax) * (q - k) / l, az + (bz - az) * (q - k) / l, (bx - ax) / l, (bz - az) / l]; k += l; } return null; };
     const pick = spot(s); if (!pick) continue; const k = -pick[3] * sx + pick[2] * sz > 0 ? 1 : -1; // (k: right of the road's points, or left)
-    const way = r.way || k, go = turned && !r.way ? -way : way, w = r.width / 2;
+    const way = r.way || k, go = turned && !r.way ? -way : way, w = r.rule?.kerb || r.width / 2;
     let q = s - go * (what.length - 1) * pitch / 2 * -1; // (the first of a row stands foremost)
     for (const name of what) {
       const p = spot(q); q -= go * pitch; if (!p) continue;

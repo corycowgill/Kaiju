@@ -57,7 +57,7 @@ export function hangFronts(c, data) {
   for (const b of buildings) { const k = key(b.x, b.z); if (!near.has(k)) near.set(k, []); near.get(k).push(b); }
   const house = ([id, x, z]) => { let best = null, d = 1.2; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const b of near.get((Math.round(x / 4) + i) + ':' + (Math.round(z / 4) + j)) || []) { const e = Math.hypot(b.x - x, b.z - z); if ((b.landmarkId || b.layoutId || '') === id && e < d) { d = e; best = b; } } return best; };
   const own = data.houses.map(house);
-  const list = data.fronts.filter((f, i) => !lite || (f[10] && i % 2)).map(([x, z, ry, w, room, back, q, kind, h, out, name, zh]) => ({ x, z, ry, w, room, back, q: data.hoods[q], kind: data.kinds[kind], b: own[h], out, name, zh, k: hash(x, z) })).filter((f) => f.b && !c.shut(f.x, f.z));
+  const list = data.fronts.filter((f, i) => !lite || (f[10] && i % 2)).map(([x, z, ry, w, room, back, q, kind, h, out, name, zh]) => ({ x, z, ry, w, room, back, q: data.hoods[q], kind: data.kinds[kind], b: own[h], out: out & 1, up: out & 2 ? 0.06 : 0, name, zh, k: hash(x, z) })).filter((f) => f.b && !c.shut(f.x, f.z));
   const rows = new Map(), row = (n, board, font, up) => rows.set(n + board[0], [n, board, font, up]);
   for (const f of list) { const D = DRESS[f.q]; f.board = f.kind === 'theatre' ? ['#f6efd8', '#8a1a1c'] : pick(D.board, f.k * 7); if (f.name) row(f.name, f.board, pick(D.font, f.k * 13), f.k * 17 % 1 < 0.55 || f.kind === 'theatre'); if (f.zh) row(f.zh, f.board, SANS, false); }
   const { at, mat } = paint([...rows.values()]), cells = new Map(), parts = [];
@@ -66,7 +66,7 @@ export function hangFronts(c, data) {
     const m = new Mason(1.6, lite), P = [], N = [], U = [], I = [];
     for (const f of L) {
       const C = Math.cos(f.ry), S = Math.sin(f.ry), v0 = m.P.length / 3, s0 = P.length / 3, D = DRESS[f.q], w = f.w * 0.97, k = f.k, frame = pick(D.frame, k * 3), stuff = pick(D.wall, k * 5), can = f.room > 0.42, Z = 0.1, deep = Z + f.back + 0.03;
-      const sign = (uv, sw, sh, x, y, z, ry) => { const a = Math.cos(ry), b = Math.sin(ry), n = P.length / 3; for (const [u, t] of [[-0.5, 0], [0.5, 0], [0.5, 1], [-0.5, 1]]) { const X = x + u * sw * a, V = z - u * sw * b; P.push(f.x + X * C + V * S, y + t * sh, f.z - X * S + V * C); N.push(b * C + a * S, 0, a * C - b * S); U.push(u < 0 ? uv[0] : uv[2], t ? uv[3] : uv[1]); } I.push(n, n + 1, n + 2, n, n + 2, n + 3); };
+      const sign = (uv, sw, sh, x, y, z, ry) => { const a = Math.cos(ry), b = Math.sin(ry), n = P.length / 3; for (const [u, t] of [[-0.5, 0], [0.5, 0], [0.5, 1], [-0.5, 1]]) { const X = x + u * sw * a, V = z - u * sw * b; P.push(f.x + X * C + V * S, y + f.up + t * sh, f.z - X * S + V * C); N.push(b * C + a * S, 0, a * C - b * S); U.push(u < 0 ? uv[0] : uv[2], t ? uv[3] : uv[1]); } I.push(n, n + 1, n + 2, n, n + 2, n + 3); };
       const label = f.name ? at.get(f.name + f.board[0]) : null, zh = f.zh ? at.get(f.zh + f.board[0]) : null;
       m.at(f.x, f.z, f.ry, () => {
         const hx = f.kind === 'lobby' || f.kind === 'hotel' ? H + 0.16 : H, view = pick(f.zh && f.kind === 'food' ? ['ducks', 'food'] : VIEW[f.kind], k * 19);
@@ -106,13 +106,15 @@ export function hangFronts(c, data) {
             const bw = Math.min(0.56, f.room, 0.17 * label[4]), bh = bw / label[4], x = -side * (w / 2 - 0.06), y1 = hx + 0.02; m.box(0x2c3032, 0.02, 0.02, bw + 0.08, x, y1 + bh + 0.03, Z + bw / 2 + 0.02, 'b').box(frame, 0.03, bh + 0.03, bw + 0.03, x, y1 - 0.015, Z + bw / 2 + 0.04); for (const e of [-1, 1]) sign(label, bw, bh, x + e * 0.018, y1, Z + bw / 2 + 0.04, e * PI / 2);
           }
         }
+        // (and red lanterns with gold caps and tassels under the eaves of its kitchens)
+        if (zh && f.kind !== 'bank' && f.room > 0.3 && k * 31 % 1 < 0.75) for (const e of lite ? [1] : [-1, 1]) { const x = e * w * 0.4, z = Z + Math.min(0.34, f.room - 0.06), y1 = top + (aw != null ? -0.2 : 0.02), n = lite ? 5 : 8; if (!lite) tube(m, IRON, [[x, y1 + 0.17, Z], [x, y1 + 0.17, z], [x, y1 + 0.1, z]], 0.006, 3); m.lathe(0xd8a23a, [[0.03, y1 + 0.075], [0.03, y1 + 0.1], [0.001, y1 + 0.1]], n, x, z).lathe(0xc4201a, [[0.03, y1 - 0.075], [0.075, y1 - 0.045], [0.092, y1], [0.075, y1 + 0.045], [0.03, y1 + 0.078]], n, x, z).lathe(0xd8a23a, [[0.001, y1 - 0.1], [0.03, y1 - 0.095], [0.03, y1 - 0.072]], n, x, z); if (!lite) m.box(0xc4201a, 0.014, 0.075, 0.014, x, y1 - 0.17, z); }
         // lamps by the door, a menu in its case; tables out on the pavement where the map has them
         if (!lite && f.kind !== 'bank' && k * 41 % 1 < 0.5) for (const e of [-1, 1]) m.box(IRON, 0.03, 0.07, 0.05, dx + e * (dw / 2 + 0.035), top - 0.06, Z + 0.04).box(0xffe3a0, 0.034, 0.05, 0.034, dx + e * (dw / 2 + 0.035), top - 0.055, Z + 0.055, 'n');
         if ((f.out || (f.kind === 'cafe' && k < 0.35)) && f.room > 0.8) for (let i = 0, n = w > 1.5 ? 2 : 1; i < n; i++) {
           const x = -side * w * 0.12 + (i - (n - 1) / 2) * 0.8, z = Z + Math.min(0.62, f.room * 0.5), tint = pick([0x1f4a3a, 0x7a2420, 0x24344e, 0xd8d0bc], k * 43); m.lathe(IRON, [[0.07, 0], [0.012, 0.02], [0.012, 0.25]], 5, x, z).lathe(0xb8b2a4, [[0.13, 0.25], [0.13, 0.265], [0.001, 0.265]], 9, x, z);
           for (const t of [-1, 1]) m.box(IRON, 0.12, 0.012, 0.12, x + t * 0.21, 0.155, z).box(IRON, 0.012, 0.14, 0.12, x + t * 0.27, 0.165, z).box(IRON, 0.1, 0.155, 0.1, x + t * 0.21, 0, z, 'tbns'); if (f.room > 1.3) { tube(m, 0xc8c2b4, [[x, 0.25, z], [x, 0.76, z]], 0.01, 4); m.lathe(tint, [[0.36, 0.62], [0.35, 0.66], [0.001, 0.8]], 8, x, z).lathe(0x5a564c, [[0.001, 0.785], [0.35, 0.645]], 8, x, z); }
         }
-      });
+      }, f.up);
       parts.push({ b: f.b, x: f.x, z: f.z, s: S, c: C, down: false, runs: [[0, v0, m.P.length / 3], [1, s0, P.length / 3]], cell: null, L });
     }
     const a = new THREE.Mesh(m.geometry(), smooth()); a.castShadow = !lite;

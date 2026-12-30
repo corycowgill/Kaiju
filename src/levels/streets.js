@@ -110,7 +110,7 @@ function _grow(pts, by) {
  * decks (optional, bridges.js: what lies on a bridge is laid at its height and handed over to it; with the chains it was made from),
  * walk, bar, bend (how long a crossing, how far apart its bars, how far a corner is cut back), tint (the asphalt with vertex colours: coloured lanes), wear (patches, plates and manholes on the streets with a rule).
  * A road with a `rule` is marked by it: { lo, hi (where its traffic runs, right of the way it goes), n lanes, bus (of them, at the right),
- * tracks ([{ o (its middle, right of the road's points), w, two (both ways in it), way, posts, green (at its ends only) }]: cycle lanes anywhere across it), open (no line down the middle), loose (beside another carriageway it is marked as one street with it),
+ * kerb (how far from its middle the kerb comes in before the houses: a pavement is laid on what is left), tracks ([{ o (its middle, right of the road's points), w, two (both ways in it), way, posts, green (at its ends only) }]: cycle lanes anywhere across it), open (no line down the middle), loose (beside another carriageway it is marked as one street with it),
  * bike (how wide a cycle lane at the left kerb), median, two (both ways) }, with road.way 1 or -1 where it is one-way.
  * Returns { on(x, z, pad): on a carriageway; signal(net, node, w): where a mast stands }.
  */
@@ -334,7 +334,7 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
         });
       }
       if (t1 - t0 < 1.5) continue;
-      if (c.road.rule && !(q.twins && c.road.rule.loose)) { if (!q.twins) ruled(c, c.road.rule, cut(pts, t0, t1), t1 - t0, A, B); continue; }
+      if (c.road.rule && !(q.twins && c.road.rule.loose)) { if (!q.twins) { ruled(c, c.road.rule, cut(pts, t0, t1), t1 - t0, A, B); if (c.road.rule.kerb) apron(c, c.road.rule, pts, len, A, B); } continue; }
       if (q.half * 2 >= majorW) {
         // Double yellow down the middle (it opens where a side street crosses right through), white dashes between the lanes
         const body = cut(pts, t0, t1), gaps = [];
@@ -394,6 +394,34 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
     }
     if (r.open) { for (const o of [-1, 1]) line(yel, o * (r.lo - 0.02), LW * 0.6); return; }
     if (r.two) { const m = r.median; if (m && median && median(c.road, body)) for (const o of [-1, 1]) line(yel, o * (m + 0.06), LW * 0.6); else if (r.big) for (const o of [-LW * 0.8, LW * 0.8]) line(yel, o, LW * 0.7); else along(body, 0.6, len - 0.6, DASH + GAP, (x, z, dx, dz) => dab(yel, x, z, dx, dz, DASH, LW, Y_LINE)); }
+  }
+  /** Where the kerb comes in before the houses (r.kerb from the middle): a pavement on the carriageway's outer lane, its kerb, and the kerb's face.
+   *  At a crossing it runs on to the other street's kerb, over the ends of the crosswalk; the corner itself belongs to the one of the two that came first. */
+  function apron(c, r, pts, len, A, B) {
+    const y = Y_LINE + 0.03, shut = (x, z) => idx.near(x, z).some((q) => {
+      if (q.c === c || q.c.free) return false;
+      const rx = x - q.ax, rz = z - q.az, t = rx * q.dx + rz * q.dz, k = q.c.road.rule?.kerb;
+      return t > -0.05 && t < q.len + 0.05 && Math.abs(rz * q.dx - rx * q.dz) < (k && c.id < q.c.id ? k : q.c.hw);
+    });
+    const reach = (p, dx, dz, s) => { // (how far past the end p of the stretch, going (dx, dz), the pavement of side s goes: to the lanes of the street across, or to its middle where that one ends here)
+      const o = [r.kerb + 0.1, (r.kerb + c.hw) / 2, c.hw - 0.1]; let most = 0, t = -0.6;
+      for (const q of idx.near(p[0] + dx * 0.7, p[1] + dz * 0.7)) if (q.c !== c && !q.c.free) most = Math.max(most, q.c.hw + 0.02);
+      for (let e = t; e <= most; e += 0.06) { if (o.some((w) => shut(p[0] + dx * e - dz * w * s, p[1] + dz * e + dx * w * s))) break; t = e; }
+      return t;
+    };
+    for (const s of [-1, 1]) {
+      const n = pts.length - 1, u = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]) || 1, w = Math.hypot(pts[n][0] - pts[n - 1][0], pts[n][1] - pts[n - 1][1]) || 1, d0 = [(pts[0][0] - pts[1][0]) / u, (pts[0][1] - pts[1][1]) / u], d1 = [(pts[n][0] - pts[n - 1][0]) / w, (pts[n][1] - pts[n - 1][1]) / w];
+      const a0 = A ? reach(pts[0], ...d0, -s) : 0, a1 = B ? reach(pts[n], ...d1, s) : 0, Q = cut(pts, Math.max(0, -a0), len + Math.min(0, a1));
+      if (Q.length < 2) continue;
+      if (a0 > 0) Q[0] = [pts[0][0] + d0[0] * a0, pts[0][1] + d0[1] * a0]; if (a1 > 0) Q[Q.length - 1] = [pts[n][0] + d1[0] * a1, pts[n][1] + d1[1] * a1];
+      const P = _straighten(Q), o0 = s * (r.kerb + 0.09), o1 = s * (c.hw + 0.06), g = ribbon(P, Math.min(o0, o1), Math.max(o0, o1), y, uv); addBatch(g, swMat);
+      addBatch(ribbon(P, Math.min(s * r.kerb, o0), Math.max(s * r.kerb, o0), y + 0.004), M.curb);
+      const e = ribbon(P, s * r.kerb, s * r.kerb + 0.001, 0), a = e.attributes.position.array, out = [[], [], []]; e.dispose();
+      for (let i = 0; i + 1 < P.length; i++) { const k = i * 6, v = out[0].length / 3, p = [a[k], a[k + 2]], q = [a[k + 6], a[k + 8]]; out[0].push(p[0], Y_ROAD, p[1], q[0], Y_ROAD, q[1], q[0], y + 0.004, q[1], p[0], y + 0.004, p[1]); out[1].push(0, 0, 1, 0, 1, 1, 0, 1); if (s > 0) out[2].push(v, v + 1, v + 2, v, v + 2, v + 3); else out[2].push(v, v + 2, v + 1, v, v + 3, v + 2); }
+      // (its ends, down to the crossing)
+      for (const [u, w, f] of [[P[0], P[1], 1], [P.at(-1), P.at(-2), -1]]) { const l = Math.hypot(w[0] - u[0], w[1] - u[1]) || 1, dx = (w[0] - u[0]) / l * f, dz = (w[1] - u[1]) / l * f, v = out[0].length / 3, at = (o, h) => out[0].push(u[0] - dz * o, h, u[1] + dx * o); at(s * r.kerb, Y_ROAD); at(o1, Y_ROAD); at(o1, y + 0.004); at(s * r.kerb, y + 0.004); out[1].push(0, 0, 1, 0, 1, 1, 0, 1); if (s * f > 0) out[2].push(v, v + 2, v + 1, v, v + 3, v + 2); else out[2].push(v, v + 1, v + 2, v, v + 2, v + 3); }
+      addBatch(geom(...out), M.curb);
+    }
   }
   /** What is written on a lane, t along the body and o right of it, read by who drives the way s: 'bus' (BUS ONLY), 'bike', 'turnL'. */
   function symbol(body, t, o, s, what, w) {

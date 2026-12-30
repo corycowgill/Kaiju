@@ -88,7 +88,7 @@ export class Jets {
 }
 
 // what is not walls of laid stone: hulls, trucks, bronze and steel, rock, stones a man high in one piece
-const SMOOTH = /^(wharf_(?!dock)|playground|food_truck|tour_bus|mall_kiosk|sculpture_garden_work|mlk_|vietnam_wall|smithsonian_carousel|moongate|columbus_lion|spanish_cannon|japanese_lantern|navy_merchant|desert_storm|canal_park|east_potomac|flaming_sword|einstein|freedom_bell|lbj_|disabled_veterans|fourth_street|grant_lion|jefferson_pier|zero_mile)/;
+const SMOOTH = /^(friendship_archway|wharf_(?!dock)|playground|food_truck|tour_bus|mall_kiosk|sculpture_garden_work|mlk_|vietnam_wall|smithsonian_carousel|moongate|columbus_lion|spanish_cannon|japanese_lantern|navy_merchant|desert_storm|canal_park|east_potomac|flaming_sword|einstein|freedom_bell|lbj_|disabled_veterans|fourth_street|grant_lion|jefferson_pier|zero_mile)/;
 /** The tools for one run. c: { K, scene, world, buildings, grid, lite, glb, names, shut(x, z), trod, animators, addBatch, polygonGeom }. */
 export function sites(c) {
   const { K, scene, buildings, grid, lite, shut } = c, tiles = new Map(), jets = new Jets(), prop = c.prop || propper(scene);

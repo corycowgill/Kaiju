@@ -25,6 +25,9 @@ inside = lambda x, z, p=1.0: B['minX'] + p < x < B['maxX'] - p and B['minZ'] + p
 
 # ---- what is taken ----
 roads = [r for r in L['roads'] if not r['expressway'] and len(r['points']) > 1]
+# (where the kerb comes in before the houses, dc_lanes.json: the lanes are so much narrower, and the pavement begins there)
+KERB = {i: v['k'] for i, v in load(AS + '/dc_lanes.json')['lanes'].items() if v.get('k')}
+for r in roads: r['wide'] = r['width']; r['width'] = 2 * KERB.get(r['id'], r['width'] / 2)
 line = [LineString(r['points']) for r in roads]; rt = STRtree(line)
 lanes = unary_union([l.buffer(r['width'] / 2 + 0.04, cap_style=2, join_style=2, mitre_limit=2) for l, r in zip(line, roads)]); prepare(lanes)
 def placed(l):
@@ -53,7 +56,7 @@ def kerb(x, z, off, r, long=None, reach=5, wide=0, most=9, want=None):
     """The place at the kerb of the nearest street, on (x, z)'s side, off from the kerb's edge: (x, z, the way the street is seen from there, road), r round it clear (long: a row of that length)."""
     p = Point(x, z); near = sorted(((line[i].distance(p) - roads[i]['width'] / 2, i) for i in rt.query(p.buffer(12))), key=lambda t: t[0])
     for d, i in near[:4]:
-        if d > most or roads[i]['width'] < wide or (want and not re.search(want, roads[i]['name'] or '')): continue
+        if d > most or roads[i]['wide'] < wide or (want and not re.search(want, roads[i]['name'] or '')): continue
         l, w = line[i], roads[i]['width'] / 2 + off; k0 = l.project(p); a, b = l.interpolate(max(0, k0 - 0.3)), l.interpolate(min(l.length, k0 + 0.3)); s = 1 if (b.x - a.x) * (z - a.y) - (b.y - a.y) * (x - a.x) >= 0 else -1
         for n in range(int(reach / 0.35) * 2 + 1):
             k = k0 + (n + 1) // 2 * 0.35 * (1 if n % 2 else -1)
@@ -61,6 +64,7 @@ def kerb(x, z, off, r, long=None, reach=5, wide=0, most=9, want=None):
             a, b = l.interpolate(k - 0.3), l.interpolate(k + 0.3); q = math.hypot(b.x - a.x, b.y - a.y) or 1; ux, uz = (b.x - a.x) / q, (b.y - a.y) / q; m = l.interpolate(k); X, Z = m.x - uz * w * s, m.y + ux * w * s
             n1 = int(max(0, (long or 0) / 2 - r) / r + 0.99)
             spots = [(X + ux * t * ((long or 0) / 2 - r) / max(1, n1), Z + uz * t * ((long or 0) / 2 - r) / max(1, n1)) for t in range(-n1, n1 + 1)] if long else [(X, Z)]
+            if long and any(roads[j]['name'] != roads[i]['name'] and line[j].distance(Point(X, Z)) < roads[j]['wide'] / 2 + 1.3 + (long / 2 if abs(ux * (line[j].coords[-1][0] - line[j].coords[0][0]) + uz * (line[j].coords[-1][1] - line[j].coords[0][1])) < 0.7 * line[j].length else 0) for j in rt.query(Point(X, Z).buffer(7))): continue  # (nor on the crosswalk)
             if all(clear(u, v, r) for u, v in spots):
                 for u, v in spots: take(u, v, r)
                 return X, Z, math.atan2(uz * s, -ux * s), roads[i], (ux, uz, s)
@@ -68,7 +72,9 @@ def kerb(x, z, off, r, long=None, reach=5, wide=0, most=9, want=None):
 # (ry: a thing's own +z looks at the street: the street lies toward (uz s, -ux s) from the kerb, and +z turned by ry points to (sin ry, cos ry))
 
 out = collections.defaultdict(list); left = collections.Counter()
-def put(kind, q, *more): out[kind] += [round(q[0] * 100), round(q[1] * 100), round(q[2] * 100), *more]
+# (on the pavement laid before the houses, which is higher than the others: kind^)
+def raised(q): return len(q) > 3 and q[3]['id'] in KERB and line[roads.index(q[3])].distance(Point(q[0], q[1])) < q[3]['wide'] / 2
+def put(kind, q, *more): out[kind + ('^' if raised(q) else '')] += [round(q[0] * 100), round(q[1] * 100), round(q[2] * 100), *more]
 FU = load(U + 'furniture.json'); at = lambda e: (sum(p[0] for p in e['pts']) / len(e['pts']), sum(p[1] for p in e['pts']) / len(e['pts']))
 
 # ---- the Metro's brown pylons, where the way down is in a house or there was no room for it ----
@@ -84,7 +90,7 @@ for e in FU['bus_stop']:
     x, z = at(e)
     if not inside(x, z) or any(math.hypot(x - a, z - b) < 5 for a, b in seen): continue
     q = kerb(x, z, 0.62, 0.3, long=1.75, wide=4.9, reach=7)
-    if q: put('shelter', q); f = (q[0] + q[4][0] * 1.15, q[1] + q[4][1] * 1.15); put('stop', (*f, q[2])); take(*f, 0.08)
+    if q: put('shelter', q); f = (q[0] + q[4][0] * 1.15, q[1] + q[4][1] * 1.15); put('stop', (*f, q[2], q[3])); take(*f, 0.08)
     else:
         q = kerb(x, z, 0.2, 0.08, reach=7)
         if not q: left['stop'] += 1; continue
@@ -97,7 +103,7 @@ for e in FU['bicycle_rental']:
         q = kerb(x, z, 0.58, 0.32, long=1.55 * k, reach=9)
         if q: break
     if not q: left['bikes'] += 1; continue
-    for i in range(k): put('bikes', (q[0] + q[4][0] * 1.55 * (i - (k - 1) / 2), q[1] + q[4][1] * 1.55 * (i - (k - 1) / 2), q[2]))
+    for i in range(k): put('bikes', (q[0] + q[4][0] * 1.55 * (i - (k - 1) / 2), q[1] + q[4][1] * 1.55 * (i - (k - 1) / 2), q[2], q[3]))
 for e in FU['post_box']:
     if 'removed' in e.get('operator', '') or e.get('operator') in ('UPS', 'FedEx'): continue
     q = kerb(*at(e), 0.3, 0.12)
@@ -128,7 +134,7 @@ for i, (l, r) in enumerate(zip(line, roads)):
         if 8 + k * 16 < l.length and inside(m.x, m.y) and not any(math.hypot(m.x - a, m.y - b) < 14 for a, b in hy): hydrant(m.x + rnd(i, k, 1) - 0.5, m.y + rnd(i, k, 2) - 0.5)
 # ---- downtown's corners and stops: newspaper boxes, litter bins, the parking kiosks, planters ----
 town = lambda x, z: (-420 < x < 260 and z < -128) or (200 < x < 470 and z < -170) or (100 < x < 260 and 60 < z < 262) or (x > 395 and 55 < z < 140) or (x > 390 and z > 200) or (-40 < x < 150 and 130 < z < 240)
-stops = [(out['shelter'][i] / 100, out['shelter'][i + 1] / 100) for i in range(0, len(out['shelter']), 3)] + [(m[0], m[1]) for m in PK['metro']] + [(out['metro'][i] / 100, out['metro'][i + 1] / 100) for i in range(0, len(out['metro']), 3)]
+stops = [(out[k][i] / 100, out[k][i + 1] / 100) for k in ('shelter', 'shelter^', 'metro', 'metro^') for i in range(0, len(out[k]), 3)] + [(m[0], m[1]) for m in PK['metro']]
 for n, (x, z) in enumerate(stops):
     if town(x, z) and n % 3 != 1:
         q = kerb(x + 2.2, z + 2.2, 0.22, 0.13, long=0.72, reach=6)
@@ -179,5 +185,5 @@ for x, z, i, j in cross:
         row += [names.index(s), round(math.atan2(-dz, dx) * 100)]
     plates.append(row)
 out = {k: v for k, v in out.items()}
-json.dump({'meta': {'units': 'hundredths of a game unit (0.2 u a metre, +X east, -Z north); each thing x, z, ry (its +z to the street)', 'source': 'OpenStreetMap contributors, ODbL 1.0; DC Open Data (OCTO / DDOT), CC BY 4.0, https://opendata.dc.gov'}, 'at': out, 'names': names, 'plates': plates}, open(AS + '/dc_streets.json', 'w', encoding='utf8', newline='\n'), separators=(',', ':'), ensure_ascii=False)
+json.dump({'meta': {'units': 'hundredths of a game unit (0.2 u a metre, +X east, -Z north); each thing x, z, ry (its +z to the street); kind^: on the higher pavement before the houses', 'source': 'OpenStreetMap contributors, ODbL 1.0; DC Open Data (OCTO / DDOT), CC BY 4.0, https://opendata.dc.gov'}, 'at': out, 'names': names, 'plates': plates}, open(AS + '/dc_streets.json', 'w', encoding='utf8', newline='\n'), separators=(',', ':'), ensure_ascii=False)
 print({k: len(v) // 3 for k, v in out.items()}, 'plates', len(plates), 'names', len(names), 'left out', dict(left), os.path.getsize(AS + '/dc_streets.json') // 1024, 'KB')

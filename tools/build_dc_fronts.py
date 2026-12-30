@@ -50,6 +50,9 @@ NO = re.compile(r'white_house|capitol(?!_)|court|museum|memorial|monument|librar
 
 # ---- along both kerbs of every street: how far off the wall is ----
 roads = [r for r in L['roads'] if not r['expressway'] and r['kind'] != 'alley' and len(r['points']) > 1]
+# (where the kerb comes in before the houses, the pavement begins there: dc_lanes.json)
+KERB = {i: v['k'] for i, v in load(ROOT + '/assets/levels/dc_lanes.json')['lanes'].items() if v.get('k')}
+for r in roads: r['width'] = 2 * KERB.get(r['id'], r['width'] / 2)
 line = [LineString(r['points']) for r in roads]; rt = STRtree(line); STEP = 0.3; slots, runs = [], 0
 def free_of_lanes(x, z, me):
     p = Point(x, z); return all(j == me or line[j].distance(p) > roads[j]['width'] / 2 - 0.02 for j in rt.query(p.buffer(4)))
@@ -76,7 +79,7 @@ for i, (l, r) in enumerate(zip(line, roads)):
                     if near < 0.13: continue  # (it would stand in the lanes)
                     p0, p1 = part[0], part[-1]; wide = min(2.4, math.hypot(p1[2] - p0[2], p1[3] - p0[3])); nx, nz = c[4], c[5]; mx, mz = (p0[2] + p1[2]) / 2 + nx * near, (p0[3] + p1[3]) / 2 + nz * near
                     if wide < 0.95: continue
-                    slots.append(dict(x=mx, z=mz, nx=-nx, nz=-nz, w=wide, room=near, back=deep - near, h=c[1], street=r['name'] or '', run=runs, i=k, n=m))
+                    slots.append(dict(x=mx, z=mz, nx=-nx, nz=-nz, w=wide, room=near, back=deep - near, h=c[1], street=r['name'] or '', up=2 if r['id'] in KERB else 0, run=runs, i=k, n=m))
             a = b + 1
 print(len(S), 'walls;', runs, 'runs of wall;', len(slots), 'places')
 # (one wall seen from two streets' ends: the nearer stays)
@@ -142,8 +145,8 @@ for s in sorted(slots, key=lambda s: (hoods.index(hood(s['x'], s['z'])), s['x'])
     b = H[s['h']]; k = (b['id'], b['x'], b['z'])
     if k not in keys: keys[k] = len(who); who.append([b['id'], b['x'], b['z']])
     hd = hood(s['x'], s['z']); zh = next(z for r, z in ZH if re.search(r, s.get('q', ''))) if hd == 'chinatown' and s.get('name') else ''
-    out.append([round(s['x'], 2), round(s['z'], 2), round(math.atan2(s['nx'], s['nz']), 3), round(s['w'], 2), round(s['room'], 2), round(s['back'], 2), hoods.index(hd), kinds.index(s['kind']), keys[k], 1 if s.get('out') else 0, s.get('name', ''), *([zh] if zh else [])])
+    out.append([round(s['x'], 2), round(s['z'], 2), round(math.atan2(s['nx'], s['nz']), 3), round(s['w'], 2), round(s['room'], 2), round(s['back'], 2), hoods.index(hd), kinds.index(s['kind']), keys[k], (1 if s.get('out') else 0) + s['up'], s.get('name', ''), *([zh] if zh else [])])
 f = os.path.join(ROOT, 'assets', 'levels', 'dc_fronts.json')
-json.dump(dict(meta=dict(source='names: OpenStreetMap contributors, ODbL 1.0', by='tools/build_dc_fronts.py', row='x, z, turn, width, to the lanes, how far the wall steps back, quarter, kind, house, tables outside, name, in Chinese'), hoods=hoods, kinds=kinds, houses=who, fronts=out), open(f, 'w', encoding='utf8', newline='\n'), separators=(',', ':'), ensure_ascii=False)
+json.dump(dict(meta=dict(source='names: OpenStreetMap contributors, ODbL 1.0', by='tools/build_dc_fronts.py', row='x, z, turn, width, to the lanes, how far the wall steps back, quarter, kind, house, tables outside (+2: on the higher pavement before the houses), name, in Chinese'), hoods=hoods, kinds=kinds, houses=who, fronts=out), open(f, 'w', encoding='utf8', newline='\n'), separators=(',', ':'), ensure_ascii=False)
 print(len(shops), 'shops,', len(done), 'placed;', len(out), 'fronts', collections.Counter(kinds[o[7]] for o in out), collections.Counter(hoods[o[6]] for o in out), os.path.getsize(f) // 1024, 'KB')
 print('without a wall:', [s['name'] for k, s in enumerate(shops) if k not in done and s['kind'] in ('hotel', 'theatre')])

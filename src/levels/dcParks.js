@@ -132,9 +132,9 @@ export function layParks(c) {
   return { trod, walls, prop, flat, G, J };
 }
 /** One of the city's globe lamps. */
-export function lampAt({ K, scene }, prop, x, z, ry = 0) {
-  if (!K.hasProp('dc_globe_lamp')) { prop(thing('lamp', THINGS.lamp), x, z, ry); return; }
-  const l = K.cloneProp('dc_globe_lamp', 1.05); l.position.set(x, 0, z); l.rotation.y = ry; l.userData.instance = true; l.userData.instanceTile = 480; scene.add(l);
+export function lampAt({ K, scene }, prop, x, z, ry = 0, y = 0) {
+  if (!K.hasProp('dc_globe_lamp')) { prop(thing('lamp', THINGS.lamp), x, z, ry, 1, y); return; }
+  const l = K.cloneProp('dc_globe_lamp', 1.05); l.position.set(x, y, z); l.rotation.y = ry; l.userData.instance = true; l.userData.instanceTile = 480; scene.add(l);
 }
 
 /** A clump of leaves at x, z: n blades h high leaning out over r. Lit as the lawn is. */

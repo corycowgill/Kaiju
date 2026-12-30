@@ -29,6 +29,7 @@ import { settleLots } from './lots.js';
 import { siteBuilt, builtOf, builtModel, madeProp, TAKEN } from './dcBuildings.js';
 import { clearTheLine, buildRail, inYard } from './dcRail.js';
 import { buildFreeways, tunnelMouths } from './dcFreeways.js';
+import { buildChinatown } from './dcChinatown.js';
 import { layStreetThings } from './dcStreets.js';
 import { hangFronts } from './dcFronts.js';
 import { PARKS_URL, survey, layParks } from './dcParks.js';
@@ -867,7 +868,7 @@ export function buildDc(scene, world, opts, K) {
   if (park) {
     const S = sites({ K, scene, world, splash: waterSplash, buildings, grid, lite, L, J: L.survey, animators, prop: park.prop, trod: park.trod, isWater, shut: (x, z, r = 0) => inRingBox(x, z, r, r), tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)) });
     S.c.onStreet = (x, z, pad = 0) => streets.on(x, z, pad);
-    buildMonuments(S); buildSquares(S); buildWaterfront(S); buildHonor(S); if (L.rail) buildRail(S, L.rail); if (L.freeways) tunnelMouths(S); S.build();
+    buildMonuments(S); buildSquares(S); buildWaterfront(S); buildHonor(S); if (L.rail) buildRail(S, L.rail); if (L.freeways) tunnelMouths(S); if (L.streets) buildChinatown(S); S.build();
   }
 
   // ---- the Washington Monument's circle of 50 flags, and the marble benches inside it ----
