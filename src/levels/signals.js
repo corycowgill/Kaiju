@@ -12,6 +12,9 @@
 // (every junction within r of the point; the cars do not stop there either), `free` false where no mast may stand (water, a
 // plaza, a landmark's steps): the mast then goes to the next corner, or is left out. assets/levels/<city>_signals.json comes from
 // tools/build_chicago_signals.py and is not edited by hand.
+// How they look: `post` + `arm(way)` (a post at the kerb where arm says no), `paint` and `lit`, see plantSignals. Desktops have a mast
+// for each way in; phones two a junction, on streets from `wide` up; phones on LOW load no props, so they have no lights and
+// their cars know of none. In a browser: __qa.world.trafficSignals = { junctions, masts }.
 import * as THREE from 'three';
 
 export const CYCLE = 16; // seconds: one way goes for 6, amber for 2, and then the other

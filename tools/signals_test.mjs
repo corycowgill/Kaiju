@@ -76,6 +76,20 @@ test('the cars are told: stop lines before the crossing, on the edges driven up 
   assert.ok(bend >= 0 && edge, 'the street is two edges in the net');
   const l = edge.lights[bend]; assert.ok(l && l.across, 'the light is seen from the edge before'); assert.ok(l.line > edge.len, 'and its line is beyond that edge');
 });
+test('cars wait behind one another at a light, and nobody waits for a car that is not driven', () => {
+  const city = fs.readFileSync(new URL('../src/city.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n'), follow = city.match(/\n  _follow\(dt\) \{\n[\s\S]*?\n  \}\n/)[0], lanes = city.match(/const _lanes = .*\nconst _laneNo = .*\n/)[0];
+  const Car = new Function('lightAt', `${lanes} return class { constructor(net, o) { Object.assign(this, { net, edge: 0, from: 0, lane: 0.1, len: 1, speed: 5, cruise: 5, _occEdge: 0 }, o); } _occupy() {} ${follow} };`)(S.lightAt);
+  const street = () => ({ signals: { time: 9, queue: true }, edges: [{ a: 0, b: 1, len: 20, dx: 1, dz: 0, laneOff: 1.75, lights: { 1: { across: false, line: 15 } } }, { a: 1, b: 2, len: 20, dx: 1, dz: 0, laneOff: 1.75 }], _occ: new Map([[0, []], [1, []]]) });
+  const put = (net, o) => { const c = new Car(net, o); net._occ.get(c.edge).push(c); return c; };
+  const run = (net, cars, s) => { for (let t = 0; t < s; t += 0.05) for (const c of cars) { c._follow(0.05); c.t += c.speed * 0.05; } };
+  let net = street(), first = put(net, { t: 5, lane: 0.05 }), second = put(net, { t: 1, lane: 0.15 }); // (red at 9 s; one lane, not one number)
+  run(net, [first, second], 12); assert.ok(first.t + 0.5 < 15.3 && first.t > 14, 'at the line: ' + first.t); assert.ok(first.t - second.t > 1.2, 'behind it: ' + (first.t - second.t));
+  net.signals.time = 2; run(net, [first, second], 2); assert.ok(second.t > 15, 'they go on green');
+  net = street(); net.edges[0].lights = null; put(net, { t: 10 }); const c = put(net, { t: 1 }); // (the first was put there and never driven: what the shaders are warmed with)
+  run(net, [c], 3); assert.ok(c.t > 12, 'the street is not shut behind it');
+  net = street(); net.edges[0].lights = null; net.edges[0].on = { 0: 1 }; const far = put(net, { edge: 1, from: 1, t: 1, speed: 0, cruise: 0, _occEdge: 1 }), d = put(net, { t: 12 });
+  run(net, [far, d], 6); assert.ok(d.t < 20.2, 'it sees who waits over the end of its edge: ' + d.t);
+});
 test('a post: its lenses to +Z, its second head to -X, every face turned outwards', () => {
   const c = { pole: [0, 0], head: [1, 0], red: [2, 0], amber: [3, 0], green: [4, 0] };
   for (const two of [false, true]) {

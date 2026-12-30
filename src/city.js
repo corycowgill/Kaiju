@@ -7946,7 +7946,7 @@ export class Car {
     let list = this.net._occ && this.net._occ.get(this.edge);
     if (!list || this._occEdge !== this.edge) { this._occupy(this.edge); list = this.net._occ.get(this.edge); }
     // Cars that stopped updating (removed without dying, e.g. the menu's
-    // shader-prewarm traffic) drop out after half a second
+    // shader-prewarm traffic) drop out after half a second, those that never did at once: a street was shut behind them for good
     const now = this._seen = performance.now();
     // (queue: where the lights stand by the survey, levels/signals.js driveTo, those in one lane wait behind one another, and
     //  behind who waits over the end of this edge)
@@ -7954,7 +7954,7 @@ export class Car {
     let lead = null, gap = Infinity;
     for (let i = list.length - 1; i >= 0; i--) {
       const c = list[i];
-      if (c.dead || now - c._seen > 500) { list.splice(i, 1); if (c !== this && !c.dead) c._occEdge = undefined; continue; }
+      if (c.dead || !(now - c._seen <= 500)) { list.splice(i, 1); if (c !== this && !c.dead) c._occEdge = undefined; continue; }
       if (c === this || c.from !== this.from || (queue ? _laneNo(e, c.lane) !== mine : c.lane !== this.lane) || c.t <= this.t) continue;
       if (c.t - this.t < gap) { gap = c.t - this.t; lead = c; }
     }
