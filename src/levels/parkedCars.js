@@ -30,7 +30,7 @@ export { STALL, STALL_LONG };
  * roads is every street there is: a car stands at a kerb only where that is the kerb of them all (on an avenue of two
  * carriageways the inner one's was the middle of the other's lanes), and in a lot only off the streets that cut through it.
  */
-export function parkCars({ K, scene, rng, net, roads = [], lots = [], inside, lite, majorW, blocked, kerbCap = lite ? 110 : 2600, lotCap = lite ? 60 : 1500, busy = 0.5, tile = lite ? 0 : 480 }) {
+export function parkCars({ K, scene, rng, net, roads = [], lots = [], inside, lite, majorW, blocked, kerbCap = lite ? 110 : 2600, lotCap = lite ? 60 : 1500, busy = 0.5, tile = lite ? 0 : 480, reach = 0 }) {
   let kerb = 0, lot = 0;
   // (the caps are for the frame's sake: where a city has more kerb or more stalls than that, every street and lot is a
   //  little emptier, not the last of them bare)
@@ -53,7 +53,7 @@ export function parkCars({ K, scene, rng, net, roads = [], lots = [], inside, li
     const car = K.makeParkedCar(x, z, yaw);
     if (!car) return false;
     car.userData.instanceLight = true; // (at this size its light model is its model)
-    if (tile) car.userData.instanceTile = tile;
+    if (reach) car.userData.instanceReach = reach; else if (tile) car.userData.instanceTile = tile;
     scene.add(car);
     const k = cell(x, z); if (stood.has(k)) stood.get(k).push([x, z, yaw]); else stood.set(k, [[x, z, yaw]]);
     return true;

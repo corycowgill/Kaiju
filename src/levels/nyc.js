@@ -29,7 +29,10 @@ import { settleLots } from './lots.js';
 import { OWN, OWN_IDS, ADDED, MOVED, RETIRED, LOTS_OUT, HIGH_LINE_STRIPS, CLEAR, cutLots } from './nycOwn.js';
 import { buildNycOwn } from './nycLandmarks.js';
 import { parksInLayout, layParkGround } from './nycParkGround.js';
-import { streetsInLayout, builtMap } from './nycStreets.js';
+import { streetsInLayout, builtMap, walksOf } from './nycStreets.js';
+import { dressStreets } from './nycFurniture.js';
+import { buildPeople } from './nycPeople.js';
+import { loadFestivalPeople } from './festivalPeople.js';
 
 let _parkTones = null;
 /** A house of Central Park, w along x and d along z, h to its ridge: brick on a stone foot under a hipped slate roof. */
@@ -137,6 +140,7 @@ export async function loadNycLayout() {
     const st = await fetch(STREETS_URL, { cache: 'no-cache' });
     if (st.ok) streetsInLayout(_layout, await st.json());
   } catch (e) { console.warn('[nyc] the streets as they were:', e.message); }
+  if (!isMobile) await loadFestivalPeople().catch((e) => console.info('[nyc] the crowd did not load:', e.message)); // (who walks its pavements: nycPeople.js)
   return _layout;
 }
 
@@ -806,7 +810,8 @@ export function buildNyc(scene, world, opts, K) {
     // (streets.js: pavements, kerbs, carriageways and paint, the same for every city)
     const laid = roads.map((r) => (r.rule && r.kind === 'minor' ? { ...r, kind: 'major' } : r)); // (every crossing has its zebras, a side street's too)
     const tint = nycGround(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 'asphalt');
-    streets = LK.layStreets({ K, scene, roads: laid, addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, majorW: 6.9, freeways: 'dressed', decks, ...(L.streets ? { tint, minorW: 2, walk: 0.8, bar: 0.36, bend: 0.5, median: (r) => !!r.rule?.median } : null) });
+    if (L.streets) { asphalt.color.setRGB(1.5, 1.45, 1.36); tint.color.copy(asphalt.color); } // (the grey of tar that has been driven on for years, not of a road made yesterday)
+    streets = LK.layStreets({ K, scene, roads: laid, addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: L.streets ? 1.7 : SIDEWALK_W, majorW: 6.9, freeways: 'dressed', decks, ...(L.streets ? { tint, wear: !lite, minorW: 2, walk: 0.8, bar: 0.36, bend: 0.5, median: (r) => !!r.rule?.median } : null) });
   }
   K.setCarNet(net);
   // (dressing counts for the smoke test's summary: world.levelStats)
@@ -1091,8 +1096,9 @@ export function buildNyc(scene, world, opts, K) {
     one.build(scene);
   }
   // ---- the landmarks built in code ----
-  buildNycOwn({ K, scene, world, L, M, D, lite, glb, ring, buildings, grid, animators, addBatch, ribbon, polygonGeom, pointInPoly, distToPolyline, isWater, inRingBox, onRoad, splash: waterSplash,
-    names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])), tree: (x, z, s, kind, y = 0) => { const t = makeParkTree(x, z, s * PS, kind); if (y) t.position.y += y; scene.add(t); } });
+  const own = { K, scene, world, L, M, D, lite, glb, ring, buildings, grid, animators, addBatch, ribbon, polygonGeom, pointInPoly, distToPolyline, isWater, inRingBox, onRoad, splash: waterSplash,
+    names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])), tree: (x, z, s, kind, y = 0) => { const t = makeParkTree(x, z, s * PS, kind); if (y) t.position.y += y; scene.add(t); } };
+  buildNycOwn(own);
 
   // ---- Times Square: stacked LED screens and billboards on the faces round the bow-tie ----
   // (nyc_detail.json timesSquare.signs: a layout building and the faces of its
@@ -1295,33 +1301,15 @@ export function buildNyc(scene, world, opts, K) {
         lamp.position.set(x, 0, z);
         lamp.rotation.y = Math.atan2(e.dx, e.dz) + (s > 0 ? -Math.PI / 2 : Math.PI / 2);
         lamp.matrixAutoUpdate = false; lamp.updateMatrix();
-        lamp.userData.instance = true;
+        lamp.userData.instance = true; if (!lite) lamp.userData.instanceReach = 300;
         scene.add(lamp);
         dstats.lamps++;
       }
     }
     // Traffic lights (signals.js: what to say there to add one or refuse one): arms out over the avenues, posts at the side streets
-    cityLights({ K, scene, world, animators, buildings, lite, roads, points: L.signals, traffic: net, prop: 'nyc_traffic_signal', height: propH('nyc_traffic_signal', 1.6), tile: lite ? Infinity : 480,
+    cityLights({ K, scene, world, animators, buildings, lite, roads, points: L.signals, traffic: net, prop: 'nyc_traffic_signal', reach: lite ? 0 : 300, height: propH('nyc_traffic_signal', 1.6), tile: lite ? Infinity : 480,
       post: { c: { pole: [0, 15], head: [1, 15], red: [3, 15], amber: [4, 15], green: [5, 15] } }, arm: (w) => w.half > (L.streets ? 1.55 : 2.5),
       on: (x, z, pad) => streets.on(x, z, pad), free: (x, z) => !isWater(x, z) && !onDeck(x, z, 0.5) && !onRing(x, z) && !inRingBox(x, z) });
-    // Bus shelters on the avenues
-    const art = net.edges.filter((e) => e.laneOff * 4 >= MAJOR_W && e.len > 15);
-    dstats.avenueEdges = art.length;
-    const shelterName = K.hasProp('nyc_bus_shelter') ? 'nyc_bus_shelter' : 'chi_bus_shelter';
-    for (let i = 0; i < (lite ? 6 : 14) && art.length; i++) {
-      const e = art[Math.floor(Math.random() * art.length)];
-      const w = e.laneOff * 4, t = e.len * (0.2 + Math.random() * 0.6), s = Math.random() < 0.5 ? 1 : -1;
-      const off = s * (w / 2 + 0.3);
-      const x = net.nodes[e.a].x + e.dx * t - e.dz * off, z = net.nodes[e.a].z + e.dz * t + e.dx * off;
-      if (isWater(x, z) || onRing(x, z) || streets.on(x, z) || onDeck(x, z, 0.5)) continue;
-      const p = K.hasProp(shelterName) ? K.cloneProp(shelterName, propH(shelterName, 0.9)) : LK.makeShelter();
-      if (!K.hasProp(shelterName)) p.scale.setScalar(PS);
-      p.position.set(x, 0, z);
-      p.rotation.y = Math.atan2(e.dx, e.dz) + (s > 0 ? -Math.PI / 2 : Math.PI / 2);
-      p.matrixAutoUpdate = false; p.updateMatrix();
-      p.userData.instance = true;
-      scene.add(p);
-    }
     // One prop at true size, instanced (seeded so a run looks the same each time)
     const rng = _seeded('nyc-dressing');
     const put = (name, x, z, ry, inLane = false) => {
@@ -1330,36 +1318,19 @@ export function buildNyc(scene, world, opts, K) {
       p.position.set(x, 0, z); p.rotation.y = ry;
       p.matrixAutoUpdate = false; p.updateMatrix();
       p.userData.instance = true;
+      if (!lite && !/rock|lamp/.test(name)) p.userData.instanceReach = /hydrant|trash|mailbox/.test(name) ? 130 : 220;
       scene.add(p);
       return true;
     };
-    // Corners of the avenues: hydrants, trash cans, mailboxes, the odd subway entrance and newsstand; carts and steam stacks mid-block
-    const corners = net.nodes.map((nd, i) => [nd, i]).filter(([nd]) => nd.edges.length >= 3);
-    const caps = { nyc_hydrant: lite ? 0 : 220, nyc_trash_can: lite ? 0 : 220, nyc_mailbox: lite ? 0 : 60, nyc_subway_entrance: lite ? 14 : 40, nyc_newsstand: lite ? 8 : 30 };
-    const count = {};
-    for (const [nd, ni] of corners) {
-      const e = net.edges[nd.edges[0]], w = e.laneOff * 4, ux = e.a === ni ? e.dx : -e.dx, uz = e.a === ni ? e.dz : -e.dz;
-      for (const [name, chance, back, side] of [['nyc_hydrant', 0.5, 1.6, 0.4], ['nyc_trash_can', 0.5, 1.2, -0.4], ['nyc_mailbox', 0.15, 2.2, 0.5], ['nyc_subway_entrance', w >= MAJOR_W ? 0.18 : 0, 3.2, 0.9], ['nyc_newsstand', w >= MAJOR_W ? 0.12 : 0, 4.4, 0.8]]) {
-        if ((count[name] || 0) >= caps[name] || rng() > chance) continue;
-        const o = w / 2 + SIDEWALK_W * side + 0.6, x = nd.x + ux * (w / 2 + back) - uz * o, z = nd.z + uz * (w / 2 + back) + ux * o;
-        if (put(name, x, z, Math.atan2(ux, uz))) count[name] = (count[name] || 0) + 1;
-      }
-    }
-    for (let i = 0; i < (lite ? 10 : 36) && art.length; i++) {
-      const e = art[Math.floor(rng() * art.length)], w = e.laneOff * 4, t = e.len * (0.2 + rng() * 0.6), sd = rng() < 0.5 ? 1 : -1;
-      const x0 = net.nodes[e.a].x + e.dx * t, z0 = net.nodes[e.a].z + e.dz * t;
-      if (i % 3 === 2) put('nyc_steam_stack', x0 - e.dz * sd * w * 0.18, z0 + e.dx * sd * w * 0.18, Math.atan2(e.dx, e.dz), true); // (in the roadway, off the centre line)
-      else put('nyc_food_cart', x0 - e.dz * sd * (w / 2 + 0.5), z0 + e.dx * sd * (w / 2 + 0.5), Math.atan2(e.dx, e.dz) + (sd > 0 ? -Math.PI / 2 : Math.PI / 2));
-    }
-    // Sidewalk sheds (scaffolding) along a few avenue frontages
-    for (let i = 0; i < (lite ? 0 : 30) && art.length; i++) {
-      const e = art[Math.floor(rng() * art.length)], w = e.laneOff * 4, t = e.len * (0.25 + rng() * 0.5), sd = rng() < 0.5 ? 1 : -1;
-      const o = sd * (w / 2 + SIDEWALK_W * 0.6);
-      put('nyc_scaffold', net.nodes[e.a].x + e.dx * t - e.dz * o, net.nodes[e.a].z + e.dz * t + e.dx * o, Math.atan2(e.dz, -e.dx));
-    }
+    // What stands on the pavements, at its surveyed places (nycFurniture.js), and who walks there (nycPeople.js)
+    const count = {}, walks = walksOf(roads, (x, z) => !streets.on(x, z, 0.02) && !isWater(x, z) && !onRing(x, z) && !inRingBox(x, z) && !built(x, z));
+    const steam = net.edges.filter((e) => e.rule?.big && e.len > 14 && Math.hypot(net.nodes[e.a].x - 30, net.nodes[e.a].z - 40) < 330).filter((_, i) => i % 23 === 4).slice(0, lite ? 8 : 26).map((e) => { const t = e.len * 0.4, o = (e.rule.hi - 0.35) * 0.5; return [net.nodes[e.a].x + e.dx * t - e.dz * o, net.nodes[e.a].z + e.dz * t + e.dx * o]; });
+    const dressed = dressStreets(own, { put, walks, rng, steam });
+    if (world) world.nycStreets = dressed.n;
+    if (!lite && !ring) buildPeople(own, { walks: walks.map((w) => [w.x0, w.z0, w.x1, w.z1]), places: own.places || [], built: (x, z, pad) => built(x, z, pad) || dressed.taken(x, z, 0.2) });
     // Parked cars along the kerbs and in the surface lots (parkedCars.js): Manhattan parks bumper to bumper
     {
-      const { kerb, lot } = parkCars({ K, scene, rng, net, roads, lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, lite, majorW: MAJOR_W, busy: 0.62, ...(lite ? {} : { kerbCap: 1700 }),
+      const { kerb, lot } = parkCars({ K, scene, rng, net, roads, lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, lite, majorW: MAJOR_W, busy: 0.62, ...(lite ? {} : { kerbCap: 3000, reach: 240 }),
         blocked: (x, z) => isWater(x, z) || onDeck(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) });
       count.parkedKerb = kerb; count.parkedLots = lot;
     }

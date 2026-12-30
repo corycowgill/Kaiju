@@ -454,8 +454,9 @@ export class Quarter {
     const b = typeof id === 'string' ? this.c.buildings.find((q) => q.landmarkId === id && !q.destroyed) : id;
     if (!b) { console.info('[nyc] not there to be dressed:', id); return null; }
     const pieces = [], g = paint.geometry(pieces), ox = (o.x ?? b.x) - b.x, oz = (o.z ?? b.z) - b.z, c = Math.cos(r), s = Math.sin(r);
-    if (this.c.lite) { g.rotateY(r); g.translate(b.x + ox, 0, b.z + oz); this.hung.push([b, g]); return b; }
+    if (this.c.lite) { for (const p of pieces) (this.c.dressed ||= []).push([b, b.x + ox + p[2] * c + p[4] * s, p[3], b.z + oz - p[2] * s + p[4] * c]); g.rotateY(r); g.translate(b.x + ox, 0, b.z + oz); this.hung.push([b, g]); return b; }
     g.rotateY(r); g.translate(ox, 0, oz); for (const p of pieces) [p[2], p[4]] = [p[2] * c + p[4] * s + ox, -p[2] * s + p[4] * c + oz];
+    for (const p of pieces) (this.c.dressed ||= []).push([b, b.x + p[2], p[3], b.z + p[4]]);
     const m = new THREE.Mesh(g, skin()); m.name = 'on ' + (b.landmarkId || 'a house'); m.castShadow = !!o.cast; m.receiveShadow = true; m.matrixAutoUpdate = false; m.updateMatrix(); m.userData.tears = true; m.userData.pieces = pieces;
     b.group.add(m); this.own++;
     return b;

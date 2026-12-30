@@ -473,15 +473,15 @@ function _instanceStaticClones(scene, tile = BATCH_TILE, lodDist = LOD1_DIST, sm
   for (const c of clones) {
     // userData.instanceTile: a coarser tile for one kind (lot cars: many
     // small copies spread thin, where 120u tiles cost a draw each)
-    const t = c.userData.instanceTile || (wide && _wide(c, wide) ? tile * 4 : tile);
+    const reach = c.userData.instanceReach || 0, t = reach ? Infinity : c.userData.instanceTile || (wide && _wide(c, wide) ? tile * 4 : tile);
     const prop = { parts: [], box: new THREE.Box3() }; // (what of it to tip over: propFall.js)
     c.traverse((m) => {
       if (!m.isMesh) return;
       const e = m.matrixWorld.elements;
       // (t Infinity: one tile for the whole map; a finite one splits at the origin's axes at least)
-      const key = `${m.geometry.uuid}|${m.material.uuid}|${t}:${t === Infinity ? 'all' : Math.floor(e[12] / t) + ',' + Math.floor(e[14] / t)}`;
+      const key = `${m.geometry.uuid}|${m.material.uuid}|${t}:${reach || ''}${t === Infinity ? 'all' : Math.floor(e[12] / t) + ',' + Math.floor(e[14] / t)}`;
       let b = buckets.get(key);
-      if (!b) buckets.set(key, b = { geometry: m.geometry, material: m.material, recv: m.receiveShadow, lodDistance:c.userData.instanceLodDistance, light: c.userData.instanceLight, matrices: [] });
+      if (!b) buckets.set(key, b = { geometry: m.geometry, material: m.material, recv: m.receiveShadow, lodDistance:c.userData.instanceLodDistance, light: c.userData.instanceLight, reach, matrices: [] });
       b.matrices.push(m.matrixWorld.clone());
       (b.owners || (b.owners = [])).push(prop);
       if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
@@ -495,6 +495,7 @@ function _instanceStaticClones(scene, tile = BATCH_TILE, lodDist = LOD1_DIST, sm
     const cull2 = smallCull ? _smallCullDist2(b, smallCull) : 0;
     // (light: small enough for its light model to be its only one, parked cars: a draw and a buffer fewer a tile)
     const light = _lod1ByGeom.get(b.geometry);
+    if (b.reach) { const im = _reachBatch(scene, b, light); b.owners.forEach((p, i) => p.parts.push({ ims: [im], i })); continue; }
     const ims = (b.light && light ? [light] : [b.geometry, light]).filter(Boolean).map((geom) => {
       const im = new THREE.InstancedMesh(_ownVAO(geom), b.material, b.matrices.length);
       b.matrices.forEach((mat, i) => im.setMatrixAt(i, mat));
@@ -543,6 +544,32 @@ function _instanceStaticClones(scene, tile = BATCH_TILE, lodDist = LOD1_DIST, sm
   }
 }
 const _propBox = new THREE.Box3();
+
+/** Small things that a map is full of (userData.instanceReach: how far off they are still worth drawing, u): the batch that knows
+ *  them all is never drawn; one is that holds those round the camera, a near one with the full model and a far one with the
+ *  light one. A draw or two for the whole map, and only the triangles of the streets one is in. */
+function _reachBatch(scene, b, light) {
+  const all = new THREE.InstancedMesh(_ownVAO(b.light && light ? light : b.geometry), b.material, b.matrices.length); b.matrices.forEach((m, i) => all.setMatrixAt(i, m)); all.visible = false; all.matrixAutoUpdate = false; all.name = 'reach (all)'; scene.add(all);
+  const R = b.reach, near = !b.light && light ? Math.min(80, R * 0.4) : 0, views = (near ? [[b.geometry, 0, near], [light, near, R]] : [[all.geometry, 0, R]]).map(([g, r0, r1]) => {
+    const im = new THREE.InstancedMesh(_ownVAO(g), b.material, b.matrices.length); im.castShadow = false; im.receiveShadow = b.recv; im.frustumCulled = false; im.matrixAutoUpdate = false; im.userData.kcDerived = true; im.count = 0; scene.add(im); return { im, r0: r0 * r0, r1: r1 * r1 };
+  });
+  let S = scene.userData.reach; if (!S) { S = scene.userData.reach = { list: [], x: Infinity, z: 0 }; const at = new THREE.Vector3(); _onCamera(scene, (camera) => { camera.getWorldPosition(at); _reachRound(S, at.x, at.z); }); }
+  S.list.push({ all, views, v: -1 }); S.x = Infinity;
+  { let x = 0, z = 0; for (const m of b.matrices) { x += m.elements[12]; z += m.elements[14]; } _reachPack(S.list.at(-1), x / b.matrices.length, z / b.matrices.length); } // (until a camera has looked: those round the middle of them)
+  return all;
+}
+function _reachRound(S, x, z) {
+  const moved = (S.x - x) ** 2 + (S.z - z) ** 2 > 100; if (moved) { S.x = x; S.z = z; }
+  for (const q of S.list) if (moved || q.v !== q.all.instanceMatrix.version) _reachPack(q, S.x, S.z);
+}
+function _reachPack(q, x, z) {
+  const a = q.all.instanceMatrix.array; q.v = q.all.instanceMatrix.version; for (const w of q.views) w.im.count = 0;
+  for (let i = 0; i < a.length; i += 16) {
+    const d = (a[i + 12] - x) ** 2 + (a[i + 14] - z) ** 2;
+    for (const w of q.views) if (d >= w.r0 && d < w.r1 && a[i + 15] && Math.abs(a[i]) + Math.abs(a[i + 1]) + Math.abs(a[i + 2]) > 0.001) { const o = w.im.count++ * 16, t = w.im.instanceMatrix.array; for (let k = 0; k < 16; k++) t[o + k] = a[i + k]; }
+  }
+  for (const w of q.views) { const m = w.im.instanceMatrix; w.im.visible = w.im.count > 0; m.clearUpdateRanges(); m.addUpdateRange(0, w.im.count * 16); m.needsUpdate = true; }
+}
 
 // Past this distance to a tile's nearest edge its small props draw their
 // coarse twin: a 1.5 u car is under 4 px tall on a 1080p view there, and the
@@ -7752,7 +7779,7 @@ function _loadCarList(list, onProgress) {
       }
       // albedo: a per-model base-colour scale (a white body over a level's bloom threshold)
       if (def.albedo) s.traverse((o) => { if (o.isMesh && o.material.color) o.material.color.multiplyScalar(def.albedo); });
-      _carTemplates.push({ url: def.url, scene: s, box: new THREE.Box3().setFromObject(s), len: def.len, parked: def.parked !== false, kerb: !!def.kerb, paints: def.paints || null, weight: def.weight ?? 1, levels: def.levels, minRoadW: def.minRoadW, lightBar: !!def.lightBar, flash: _flashMats(s) });
+      _carTemplates.push({ url: def.url, scene: s, box: new THREE.Box3().setFromObject(s), len: def.len, parked: def.parked !== false, kerb: !!def.kerb, paints: def.paints || null, weight: def.weight ?? 1, mix: def.mix || null, levels: def.levels, minRoadW: def.minRoadW, lightBar: !!def.lightBar, flash: _flashMats(s) });
       if (onProgress) onProgress(idx + 1, list.length, def.url.split('/').pop().replace('.glb', ''));
       if (def.build) { if (!isMobile) { const g0 = [], g1 = [], low = await turn(() => def.build(true)); s.traverse((o) => { if (o.isMesh) g0.push(o.geometry); }); low.traverse((o) => { if (o.isMesh) g1.push(o.geometry); }); g0.forEach((g, i) => _lod1ByGeom.set(g, g1[i])); } return undefined; } // (its light model, for far off)
       return _attachLod1(def.url, s);
@@ -7798,7 +7825,7 @@ function _levelCars(level) {
   // (its three scanned saloons are out: what a private car looks like is San Francisco's three clean models in the paints
   // below, in every American city. A quarter of the triangles, and a street of cars is not three cars over and over)
   const american = ['chicago', ...Object.keys(MAP_LEVELS).filter((k) => k !== 'tokyo')];
-  const us = chicagoVehicleGLBs().filter((v) => !/sedan_(red|blue|silver)/.test(v.url)).map((v) => ({ ...v, levels: /cta_bus/.test(v.url) ? ['chicago'] : american }));
+  const us = chicagoVehicleGLBs().filter((v) => !/sedan_(red|blue|silver)/.test(v.url)).map((v) => ({ ...v, levels: /cta_bus/.test(v.url) ? ['chicago'] : /chicago_taxi/.test(v.url) ? american.filter((k) => k !== 'nyc') : american }));
   const private_ = sfVehicleGLBs().filter((v) => /sf_(hatch_ev|sedan|suv)\./.test(v.url)).map((v) => ({ ...v, levels: american }));
   const fleet = level === 'tokyo' ? [] : fleetVehicles(american, isMobile, _cachedGLB);
   const own = level === 'chicago' ? [...us, ...private_, ...fleet] : MAP_LEVELS[level] ? [...us.filter((v) => v.levels.includes(level)), ...(level === 'tokyo' ? [] : [...private_, ...fleet]), ...MAP_LEVELS[level].vehicles()] : [];
@@ -7847,7 +7874,7 @@ const markSharedGeom = (g) => { g.userData.shared = true; return g; };
 function _vehicleLabel(tpl) {
   const u = tpl.url || '', m = /^fleet:(.*)$/.exec(u);
   if (m) return [[/sedan/, 'CAR'], [/suv/, 'SUV'], [/pickup/, 'PICKUP'], [/sports|convertible/, 'SPORTS CAR'], [/jeep/, 'JEEP'], [/limo/, 'LIMO'], [/motorcycle/, 'MOTORCYCLE'], [/ambulance/, 'AMBULANCE'], [/fire|ladder/, 'FIRE TRUCK'], [/garbage/, 'GARBAGE TRUCK'], [/school/, 'SCHOOL BUS'], [/mixer/, 'CEMENT MIXER'], [/tanker/, 'TANKER'],
-    [/sightseeing/, 'BUS'], [/taco/, 'FOOD TRUCK'], [/ice_cream/, 'ICE CREAM VAN'], [/van/, 'VAN'], [/./, 'TRUCK']].find(([re]) => re.test(m[1]))[1];
+    [/sightseeing/, 'BUS'], [/cab$/, 'TAXI'], [/courier/, 'BICYCLE'], [/taco/, 'FOOD TRUCK'], [/ice_cream/, 'ICE CREAM VAN'], [/van/, 'VAN'], [/./, 'TRUCK']].find(([re]) => re.test(m[1]))[1];
   return /bus/.test(u) ? 'BUS' : /taxi/.test(u) ? 'TAXI' : /police/.test(u) ? 'POLICE CAR' : /truck/.test(u) ? 'TRUCK' : /van/.test(u) ? 'VAN' : 'CAR';
 }
 
@@ -7865,9 +7892,10 @@ export class Car {
     if (tpls.filter((t) => /^fleet:/.test(t.url)).length > 9) tpls = tpls.filter((t) => !t.kerb); // (the kerb's own models stand at the kerb)
     if (tpls.length > 0) {
       // GLB car: pick a template by traffic weight
-      let pick = Math.random() * tpls.reduce((s, t) => s + t.weight, 0);
+      const share = (t) => t.mix?.[_carLevel] ?? t.weight;
+      let pick = Math.random() * tpls.reduce((s, t) => s + share(t), 0);
       let tpl = tpls[tpls.length - 1];
-      for (const t of tpls) { pick -= t.weight; if (pick < 0) { tpl = t; break; } }
+      for (const t of tpls) { pick -= share(t); if (pick < 0) { tpl = t; break; } }
       if (model) tpl = model;
       const clone = _cloneCarScene(tpl);
       if (tpl.paints) _paintCar(clone, tpl.paints);

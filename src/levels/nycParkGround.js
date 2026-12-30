@@ -221,10 +221,10 @@ function cart(S, a, b) {
   S.box('steel', 0.62, 0.26, 0.34, 0, 0.12, 0); S.box(a, 0.6, 0.16, 0.012, 0, 0.17, 0.176); S.box('chrome', 0.66, 0.02, 0.38, 0, 0.38, 0); for (const s of [-1, 1]) S.add('iron', new THREE.CylinderGeometry(0.09, 0.09, 0.03, 10), s * 0.2, 0.09, 0.16, 0, Math.PI / 2); S.cyl('steel', 0.01, 0.01, 0.62, 4, 0, 0.4, 0, true);
   for (let i = 0; i < 8; i++) { const p = i / 8 * Math.PI * 2, q = (i + 1) / 8 * Math.PI * 2, f = [[Math.cos(q) * 0.46, 0.86, Math.sin(q) * 0.46], [Math.cos(p) * 0.46, 0.86, Math.sin(p) * 0.46], [0, 1.04, 0]]; S.add(i % 2 ? a : b, quads([f, [...f].reverse()])); }
 }
-const _kinds = new Map();
+const _kinds = new Map(), REACH = { chair: 130, table: 150, bin: 120, bags: 130, racks: 140, bollards: 130, umbrella: 240, parasol: 240, rowboat: 260, carriage: 220, carriage2: 220, lamp: 230, pierlamp: 260 }; // (how far off each is still drawn)
 /** Things of the parks that there are many of: each kind one instanced draw, each tips over by itself. prop(kind, x, z, turn, y). */
 export function props({ scene, lite }) {
-  const LITE = { chair: 0, table: 'umbrella', urn: 0, planter: 0, bin: 0, modelboat: 0, cart2: 'cart', carriage2: 'carriage', pierlamp: 'lamp' }; // (a phone draws fewer kinds)
+  const LITE = { chair: 0, table: 'umbrella', urn: 0, planter: 0, bin: 0, modelboat: 0, cart2: 'cart', carriage2: 'carriage', pierlamp: 'lamp', dock: 0, kiosk: 0, clock: 0, bags: 0, racks: 0, redset: 'umbrella', bollards: 0, block: 0, trough: 0, parasol: 0, globes: 0 }; // (a phone draws fewer kinds)
   const DRAW = {
     bench(S) { for (const e of [-1, 1]) S.add(0x2b2f2c, new THREE.BoxGeometry(0.035, 0.3, 0.16), e * 0.24, 0.13, -0.01, 0, -0.18); S.box(0x4d5a3d, 0.62, 0.02, 0.15, 0, 0.14, 0.01); for (const y of [0.2, 0.265]) S.box(0x4d5a3d, 0.62, 0.045, 0.016, 0, y, -0.085); },
     lamp(S) { S.cyl('iron', 0.028, 0.055, 0.16, 6, 0, 0, 0, true).cyl('iron', 0.016, 0.026, 0.86, 6, 0, 0.16, 0, true).cyl('iron', 0.05, 0.03, 0.05, 6, 0, 1.02, 0, true).cyl('cream', 0.075, 0.045, 0.17, 6, 0, 1.07, 0, true).cyl('iron', 0.012, 0.08, 0.07, 6, 0, 1.24, 0, true); },
@@ -245,12 +245,26 @@ export function props({ scene, lite }) {
     carriage2(S) { carriage(S, 0x5a1d26, 0x1d1b1a, 0x5a4230); },
     cart(S) { cart(S, 0x2f5f9a, 0xe8b23a); },
     cart2(S) { cart(S, 0xc0392b, 0xf0ece2); },
+    // ---- the pavements' own (nycFurniture.js) ----
+    dock(S) { // (a rack of blue bicycles, seven of its places taken, and the post that hires them out)
+      const B = 0x1f4f9c, G = 0x8d9396; S.box(G, 2.3, 0.02, 0.3, 0, 0, 0.12); const wheel = quads([0, 1].flatMap((s) => [0, 1, 2].map((k) => { const P = (j) => { const a = j * Math.PI / 4; return [s ? -0.008 : 0.008, Math.sin(a) * 0.115, Math.cos(a) * 0.115 * (s ? 1 : -1)]; }; return [P(0), P(k * 2 + 1), P(k * 2 + 2), P(k * 2 + 3)]; }))); for (let i = 0; i < 9; i++) { const u = -1.06 + i * 0.23; S.box(0x54595c, 0.05, 0.27, 0.06, u, 0.02, 0.2); if (i === 3 || i === 7) continue; for (const z of [0.08, -0.31]) S.add(0x202224, wheel.clone(), u, 0.12, z); S.box(B, 0.03, 0.05, 0.36, u, 0.14, -0.12).box(B, 0.045, 0.1, 0.17, u, 0.17, -0.33).box(0x17181a, 0.05, 0.02, 0.1, u, 0.33, -0.2).box(0x9aa0a3, 0.12, 0.08, 0.07, u, 0.29, 0.08); }
+      S.box(0x2a3036, 0.13, 0.75, 0.09, 1.25, 0, 0.12).box(B, 0.14, 0.12, 0.1, 1.25, 0.75, 0.12).wall('screen2', 0.1, 0.14, 1.25, 0.5, 0.17); },
+    globes(S) { for (const s of [-1, 1]) { S.box(0x274d3a, 0.05, 0.62, 0.05, s * 0.3, 0, 0).box(0x274d3a, 0.09, 0.06, 0.09, s * 0.3, 0, 0).ball(0x4fae6a, 0.075, s * 0.3, 0.69, 0, 1, 1, 1, 8).ball('white', 0.077, s * 0.3, 0.672, 0, 0.98, 0.72, 0.98, 8); } S.box(0x17181a, 0.6, 0.13, 0.025, 0, 0.47, 0).box(0xf2f0ea, 0.6, 0.012, 0.03, 0, 0.585, 0); for (const [u, k] of [[-0.18, 0xd8b020], [-0.08, 0xc8202a], [0.02, 0x1f7a3a]]) S.add(k, new THREE.CylinderGeometry(0.036, 0.036, 0.034, 8), u, 0.53, 0, 0, Math.PI / 2); },
+    kiosk(S) { S.box(0x2a2d30, 0.2, 1.05, 0.12, 0, 0, 0).box(0x8d9396, 0.22, 0.03, 0.14, 0, 1.05, 0); for (const a of [Math.PI / 2, -Math.PI / 2]) S.wall('screen1', 0.1, 0.55, Math.sin(a) * 0.102, 0.42, 0, a); S.wall('screen3', 0.17, 0.6, 0, 0.38, 0.062).wall('screen3', 0.17, 0.6, 0, 0.38, -0.062, Math.PI); },
+    clock(S) { const G = 0xb08d3a, K = 0x23302a; S.box(K, 0.26, 0.16, 0.26, 0, 0, 0).cyl(K, 0.06, 0.09, 0.2, 8, 0, 0.16, 0, true).cyl(K, 0.035, 0.05, 1.0, 8, 0, 0.36, 0, true).cyl(G, 0.07, 0.04, 0.08, 8, 0, 1.36, 0, true); S.add(K, new THREE.CylinderGeometry(0.24, 0.24, 0.12, 14), 0, 1.66, 0, 0, Math.PI / 2).add(G, new THREE.CylinderGeometry(0.215, 0.215, 0.13, 14), 0, 1.66, 0, 0, Math.PI / 2).add('white', new THREE.CylinderGeometry(0.19, 0.19, 0.14, 14), 0, 1.66, 0, 0, Math.PI / 2); for (const s of [-1, 1]) S.box(0x17181a, 0.014, 0.13, 0.006, 0, 1.66, s * 0.073).box(0x17181a, 0.1, 0.014, 0.006, 0.04, 1.655, s * 0.073); S.add(G, new THREE.ConeGeometry(0.1, 0.16, 6), 0, 1.98, 0); },
+    bags(S) { for (const [u, v, r] of [[-0.24, 0, 0.13], [-0.04, 0.05, 0.15], [0.18, -0.02, 0.13], [0.36, 0.05, 0.11], [0.07, 0.1, 0.12]]) S.ball(0x17181b, r, u, r * 0.68, v, 1, 0.8, 0.9, 5); S.ball(0x1d1e22, 0.12, 0.06, 0.24, 0.02, 1, 0.8, 1, 5).box(0xa8865a, 0.26, 0.05, 0.2, -0.45, 0, 0.02).box(0x9a784c, 0.22, 0.05, 0.18, -0.44, 0.05, 0.03); },
+    racks(S) { [0xc8202a, 0x1f5aa8, 0xe8b020, 0x2a7a4a].forEach((k, i) => { const u = -0.33 + i * 0.22; S.box(k, 0.17, 0.24, 0.15, u, 0.1, 0).box(0x2a2d30, 0.05, 0.1, 0.05, u, 0, 0).box(0xe8e4d8, 0.13, 0.1, 0.005, u, 0.2, 0.078); }); },
+    parasol(S) { const n = 8; S.cyl(0x8d9396, 0.014, 0.014, 0.86, 5, 0, 0, 0, true); for (let i = 0; i < n; i++) S.add(i % 2 ? 0xe8b020 : 0x1f5aa8, new THREE.CylinderGeometry(0.02, 0.5, 0.18, 1, 1, true, i / n * Math.PI * 2, Math.PI * 2 / n), 0, 0.94, 0); S.add(0x3a3428, new THREE.CircleGeometry(0.49, 8), 0, 0.852, 0, 0, Math.PI / 2); },
+    redset(S) { const R = 0xb5231f; S.cyl(R, 0.15, 0.15, 0.014, 10, 0, 0.27, 0).cyl(0x8d9396, 0.012, 0.012, 0.27, 4, 0, 0, 0, true).box(0x8d9396, 0.18, 0.012, 0.03, 0, 0, 0); for (const [a, d, t] of [[0.2, 0.33, 0.2], [2.4, 0.36, -0.3], [4.4, 0.34, 0.15]]) { const C = new Skin(); C.box(R, 0.16, 0.014, 0.16, 0, 0.17, 0).box(R, 0.16, 0.11, 0.012, 0, 0.23, -0.085); for (const s of [-1, 1]) C.limb(0x8d9396, [s * 0.07, 0, 0.08], [s * 0.07, 0.34, -0.09], 0.007, 0.007, 3).limb(0x8d9396, [s * 0.07, 0, -0.08], [s * 0.07, 0.17, 0.08], 0.007, 0.007, 3); S.take(C, a + Math.PI + t, Math.sin(a) * d, 0, Math.cos(a) * d); } },
+    bollards(S) { for (let i = 0; i < 4; i++) S.cyl('steel', 0.045, 0.045, 0.3, 8, -0.75 + i * 0.5, 0, 0); },
+    block(S) { S.box(0x77736c, 1.5, 0.17, 0.32, 0, 0, 0).box(0x8a867e, 1.5, 0.03, 0.32, 0, 0.17, 0).box(0x4c4a46, 1.44, 0.03, 0.27, 0, 0, 0); }, // (Times Square's benches: a length of granite)
+    trough(S) { S.box(0x8a857a, 0.95, 0.26, 0.4, 0, 0, 0).box(0x3f342a, 0.87, 0.012, 0.32, 0, 0.25, 0); S.add(0x4c7034, mounds([[-0.25, 0.24, 0, 0.2, 0.16], [0.05, 0.24, 0.03, 0.22, 0.2], [0.3, 0.24, 0, 0.17, 0.15]], 6)); S.add(0xc8405a, mounds([[-0.2, 0.36, 0.07, 0.05, 0.06], [0.1, 0.4, -0.05, 0.06, 0.06], [0.32, 0.35, 0.05, 0.05, 0.05]], 4)); },
     bin(S) { S.cyl(0x2c3a30, 0.075, 0.065, 0.22, 8, 0, 0, 0, true); S.cyl(0x1c2420, 0.075, 0.075, 0.01, 8, 0, 0.2, 0); },
   };
   return (kind, x, z, ry = 0, y = 0) => {
     if (lite && kind in LITE) { kind = LITE[kind]; if (!kind) return null; }
     let g = _kinds.get(kind); if (!g) { const S = new Skin(); DRAW[kind](S); g = S.geometry(); g.userData.noTwin = true; g.userData.shared = true; _kinds.set(kind, g); }
-    const q = new THREE.Group(), m = new THREE.Mesh(g, skin()); m.receiveShadow = true; q.add(m); q.position.set(x, y, z); q.rotation.y = ry; q.userData.instance = true; q.userData.instanceTile = Infinity; scene.add(q); return q;
+    const q = new THREE.Group(), m = new THREE.Mesh(g, skin()); m.receiveShadow = true; q.add(m); q.position.set(x, y, z); q.rotation.y = ry; q.userData.instance = true; if (lite) q.userData.instanceTile = Infinity; else q.userData.instanceReach = REACH[kind] || 190; scene.add(q); return q;
   };
 }
 export { ring as parkRing };

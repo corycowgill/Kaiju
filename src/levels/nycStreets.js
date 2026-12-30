@@ -40,6 +40,29 @@ export function streetsInLayout(L, S) {
   for (const e of L.netRoads) { const r = by.get(e.road); if (r) { e.width = r.width; e.rule = r.rule; if (r.way) e.way = r.way; } }
 }
 
+/** The pavements as walks, a stretch between two corners each: { x0, z0, x1, z1, nx, nz (to the roadway), big, name }, along the middle of the pavement. free(x, z): where one can walk. */
+export function walksOf(roads, free) {
+  const out = [];
+  for (const r of roads) {
+    const u = r.rule; if (!u) continue;
+    for (const s of [-1, 1]) {
+      const off = s * (u.w / 2 + (u.big ? 0.42 : 0.27)); let run = null;
+      const end = () => { if (run && Math.hypot(run.x1 - run.x0, run.z1 - run.z0) > 2) out.push(run); run = null; };
+      for (let i = 0; i + 1 < r.points.length; i++) {
+        const [ax, az] = r.points[i], [bx, bz] = r.points[i + 1], l = Math.hypot(bx - ax, bz - az); if (l < 0.01) continue;
+        const dx = (bx - ax) / l, dz = (bz - az) / l; if (run && dx * run.nz * -s + dz * run.nx * s < 0.97) end(); // (a bend: another walk)
+        for (let t = 0; t <= l; t += 0.5) {
+          const x = ax + dx * t - dz * off, z = az + dz * t + dx * off;
+          if (!free(x, z)) { end(); continue; }
+          if (!run) run = { x0: x, z0: z, x1: x, z1: z, nx: dz * s, nz: -dx * s, big: u.big, name: r.name }; else { run.x1 = x; run.z1 = z; if (Math.hypot(x - run.x0, z - run.z0) > 22) { end(); run = { x0: x, z0: z, x1: x, z1: z, nx: dz * s, nz: -dx * s, big: u.big, name: r.name }; } }
+        }
+      }
+      end();
+    }
+  }
+  return out;
+}
+
 /** Where buildings stand, from the survey's raster (half a unit fine): built(x, z, pad). */
 export function builtMap(L) {
   const S = L.streets?.solid, B = L.bounds; if (!S) return () => false;

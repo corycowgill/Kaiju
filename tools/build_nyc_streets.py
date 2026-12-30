@@ -179,7 +179,7 @@ for id_, segs in walls.items():
                 if g > 0.9 and qx * nx + qz * nz > 0 and c < 4 and (best is None or c < best[0]): best = (c, r)
             if not best: continue
             # (left to right as seen from the street)
-            e = (x0, z0, x1, z1) if sd < 0 else (x1, z1, x0, z0)
+            e = (x0, z0, x1, z1) if sd > 0 else (x1, z1, x0, z0)
             l_.append([r2(v) for v in e] + [best[1]['name']])
             break
     if l_: fronts[id_] = l_

@@ -106,12 +106,12 @@ function animatedMaterial(source, time, arena = null) {
     };
     clipUniform('danceA', 'All_Night_Dance'); clipUniform('danceB', 'You_Groove');
     clipUniform('walkClip', 'Walking'); clipUniform('runClip', 'Running');
-    clipUniform('sprintClip', 'RunFast'); clipUniform('deathClip', 'Dead');
+    clipUniform('sprintClip', 'RunFast'); clipUniform('deathClip', 'Dead'); clipUniform('standClip', 'Agree_Gesture');
     shader.vertexShader = `
       uniform float crowdTime;
       uniform highp sampler2D crowdBones;
       uniform vec2 crowdAtlasSize;
-      uniform vec3 danceA, danceB, walkClip, runClip, sprintClip, deathClip;
+      uniform vec3 danceA, danceB, walkClip, runClip, sprintClip, deathClip, standClip;
       attribute vec4 skinIndex, skinWeight;
       attribute vec3 crowdMotion;
       attribute float crowdDeath;
@@ -136,6 +136,7 @@ function animatedMaterial(source, time, arena = null) {
       mat4 personPose() {
         mat4 pose = mat4(0.0);
         if(crowdDeath >= 0.0) pose = clipPose(deathClip,max(0.0,crowdTime-crowdDeath),false);
+        else if(crowdMotion.y < -.5) pose = clipPose(standClip,(crowdTime+crowdMotion.x)*(.35+.4*fract(crowdMotion.x*.61)),true); // (standing about: nycPeople.js)
         else {
           float t = crowdTime + crowdMotion.x;
           float runBlend = smoothstep(.2,1.0,crowdMotion.y), blend = smoothstep(0.0,.2,crowdMotion.y);
@@ -221,7 +222,7 @@ function animatedMaterial(source, time, arena = null) {
         #endif
         #include <opaque_fragment>`);
   };
-  material.customProgramCacheKey = () => (arena ? 'festival-shared-skeleton-arena-v1' : 'festival-shared-skeleton-safe-normals-v3');
+  material.customProgramCacheKey = () => (arena ? 'festival-shared-skeleton-arena-v2' : 'festival-shared-skeleton-safe-normals-v4');
   return material;
 }
 
@@ -249,6 +250,7 @@ export function createFestivalPeople(count, time, opts = {}) {
   const lodState = new Uint8Array(count).fill(2);
   group.kill = i => { deaths[i] = time.value; };
   group.revive = () => { deaths.fill(-1); };
+  group.reviveOne = i => { deaths[i] = -1; };
   const capacity = Math.ceil(count / templates.length), buckets = [];
   for (const pair of templates) {
     buckets.push(pair.map(template => {

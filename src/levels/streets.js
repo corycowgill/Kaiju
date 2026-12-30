@@ -106,12 +106,12 @@ function _grow(pts, by) {
  * paved(x, z) (optional: closed to cars, laid with paving and left unmarked), freeways ('dressed' | 'plain' | 'none'),
  * median(road, points) (optional: true if a planted strip or a barrier will stand along these; only its edges are painted then),
  * decks (optional, bridges.js: what lies on a bridge is laid at its height and handed over to it; with the chains it was made from),
- * walk, bar, bend (how long a crossing, how far apart its bars, how far a corner is cut back), tint (the asphalt with vertex colours: coloured lanes).
+ * walk, bar, bend (how long a crossing, how far apart its bars, how far a corner is cut back), tint (the asphalt with vertex colours: coloured lanes), wear (patches, plates and manholes on the streets with a rule).
  * A road with a `rule` is marked by it: { lo, hi (where its traffic runs, right of the way it goes), n lanes, bus (of them, at the right),
  * bike (how wide a cycle lane at the left kerb), median, two (both ways) }, with road.way 1 or -1 where it is one-way.
  * Returns { on(x, z, pad): on a carriageway; signal(net, node, w): where a mast stands }.
  */
-export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile = 3, sw = 1.2, majorW = 6.9, minorW = 4, walk: WALK = 1.3, bar: BAR = 0.5, bend = 0.85, tint = null, paved = null, freeways = 'plain', chains = chainRoads(roads), decks = null, median = null }) {
+export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile = 3, sw = 1.2, majorW = 6.9, minorW = 4, walk: WALK = 1.3, bar: BAR = 0.5, bend = 0.85, tint = null, paved = null, freeways = 'plain', chains = chainRoads(roads), decks = null, median = null, wear = false }) {
   const { ribbon, quadAlong, geom } = LK;
   const idx = new Pieces(chains, 0.6, decks), wide = new Pieces(chains.filter((c) => c.ave || c.free), 7.6, decks), on = LK.roadIndex(roads, 0, 2);
   const uv = 1 / swTile, streets = chains.filter((c) => !c.free), free = chains.filter((c) => c.free);
@@ -354,6 +354,18 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
   function ruled(c, r, body, len, A, B) {
     const line = (to, o, w = LW * 0.7, a = 0, b = len) => { if (b - a > 0.6) strip(to, _straighten(cut(body, a, b)), o, w / 2); };
     const field = (tone, o0, o1) => { const g = ribbon(_straighten(body), Math.min(o0, o1), Math.max(o0, o1), Y_ROAD + 0.01, uv), v = col[0].length / 3; col[0].push(...g.attributes.position.array); col[1].push(...g.attributes.uv.array); for (const i of g.index.array) col[2].push(i + v); for (let i = 0; i < g.attributes.position.count; i++) col[3].push(...tone); g.dispose(); };
+    if (wear && tint) { // what the diggers have left: patches old and new, a steel plate, the lids of manholes
+      let q = Math.abs(Math.sin(body[0][0] * 12.9898 + body[0][1] * 78.233)) * 43758.5453; const rnd = () => ((q = q * 16.807 + 0.37), q - Math.floor(q)), W = (r.hi - r.lo) / r.n, free = r.n - (r.bus || 0);
+      const lie = (t, o, l, w, tone, n = 0) => along(body, t, t, 1, (x, z, dx, dz) => {
+        const X = x - dz * o, Z = z + dx * o, v = col[0].length / 3, y = Y_ROAD + 0.01;
+        if (!n) quadAlong(col[0], col[1], col[2], X, Z, dx, dz, l, w, y); else { for (let i = 0; i < n; i++) { const a = -i / n * 6.2832; col[0].push(X + Math.cos(a) * w, y, Z + Math.sin(a) * w); col[1].push(Math.cos(a) * 0.1, Math.sin(a) * 0.1); } for (let i = 1; i + 1 < n; i++) col[2].push(v, v + i, v + i + 1); }
+        while (col[3].length < col[0].length) col[3].push(tone, tone * 0.985, tone * 0.96);
+      });
+      for (let t = 2 + rnd() * 4; t < len - 2.4; t += 3.4 + rnd() * (r.big ? 5 : 8)) {
+        const s = r.two && rnd() < 0.5 ? -1 : 1, way = r.two ? s : c.road.way || 1, o = (r.lo + W * (Math.floor(rnd() * free) + 0.5)) * way, k = rnd(); if (free < 1) break;
+        if (k < 0.3) lie(t, o + (rnd() - 0.5) * 0.3, 0, 0.13, 0.42, 8); else if (k > 0.95) lie(t, o, 1.1, W * 0.72, 1.75); else lie(t, o + (rnd() - 0.5) * W * 0.25, 0.5 + rnd() * 2, W * (0.3 + rnd() * 0.32), k < 0.75 ? 0.62 + rnd() * 0.16 : 1.22 + rnd() * 0.2);
+      }
+    }
     for (const s of r.two ? [1, -1] : [c.road.way || 1]) {
       const at = (o) => o * s, W = (r.hi - r.lo) / r.n, stop = s > 0 ? B : A, near = (t) => (s > 0 ? len - t : t);
       if (r.bike) { const e = -c.hw + 0.07, i = e + r.bike; if (tint) field(LANE.green, at(e), at(i)); line(wht, at(i + 0.03)); if (r.buffer) line(wht, at(i + 0.13)); for (let t = 2.2; t < len - 2; t += 7) symbol(body, near(t), at((e + i) / 2), s, 'bike', r.bike); }

@@ -213,11 +213,11 @@ export const NYC_PROP_GLBS = [
 // Extra traffic: { url, len, weight, parked?, albedo?, minRoadW?, ready }
 export const NYC_VEHICLE_GLBS = [
   // nyc-design (devtools/nyc/design/tools/build_nyc_vehicles.py). Front +Z, wheels at y 0, metres
-  { url: NYC_BASE + 'nyc_taxi.glb', len: 4.9, weight: 30, ready: true }, // yellow cab (roof sign TAXI, no logos)
-  { url: NYC_BASE + 'nyc_bus.glb', len: 12.5, weight: 3, parked: false, minRoadW: 6.5, ready: true }, // MTA-style 40 ft bus, invented livery
-  { url: NYC_BASE + 'nyc_box_truck.glb', len: 7.6, weight: 3, ready: true }, // white box truck
+  { url: NYC_BASE + 'nyc_taxi.glb', len: 4.9, weight: 28, ready: true }, // yellow cab (roof sign TAXI, no logos)
+  { url: NYC_BASE + 'nyc_bus.glb', len: 12.5, weight: 7, parked: false, minRoadW: 3, ready: true }, // MTA-style 40 ft bus, invented livery
+  { url: NYC_BASE + 'nyc_box_truck.glb', len: 7.6, weight: 6, ready: true }, // white box truck
   { url: NYC_BASE + 'nyc_delivery_van.glb', len: 5.9, weight: 3, ready: true }, // delivery van
-  { url: NYC_BASE + 'nyc_suv_black.glb', len: 5.7, weight: 3, ready: true }, // black livery SUV
+  { url: NYC_BASE + 'nyc_suv_black.glb', len: 5.7, weight: 9, ready: true }, // black livery SUV
   { url: NYC_BASE + 'nyc_police.glb', len: 5.05, weight: 4, lightBar: true, parked: false, ready: true }, // blue-and-white POLICE car (3 primitives)
 ];
 
