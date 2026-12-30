@@ -150,7 +150,7 @@ function folger(m, r) {
 /** Belmont-Paul: a Federal house of 1800 in dark red brick, dormers in its slates. */
 function belmont(m) {
   const R = rect(-1.6, -1.4, 1.6, 1.35), st = 'brick'; palace(m, [R], { m: st, bay: 0.62, floors: [fl(0.3, 'small', { y: 0.4, t: 0.85 }), fl(0.72, 'sash', { frame: 0.02, trim: 'white' }), fl(0.62, 'sash')], }); m.band('white', [R], 1.6, 0.08, 0.06); m.hip('slate', 3.2, 2.75, 1.68, 0.72, 0, 0, 0.08); for (const s of [-1, 1]) { m.box(st, 0.24, 1.2, 0.4, s * 1.25, 1.5, 0, 'b'); }
-  m.at(0, 1.35, 0, () => { m.steps('sand', 0.7, 0.3, 0.6, 5, 0, 0.12); m.box('sand', 0.8, 0.3, 0.14, 0, 0, 0.07, 'n'); m.box('white', 0.62, 0.98, 0.08, 0, 0.3, 0.04, 'n'); m.arch('door', 0.4, 0.86, 0, 0.3, 0.09); if (!m.far) for (const x of [-0.85, 0, 0.85]) { m.box('white', 0.3, 0.36, 0.3, x, 1.78, -0.32); m.pic('sash', [x - 0.1, -0.165], [x + 0.1, -0.165], 1.83, 2.08); m.gable('slate', 0.36, 0.14, 0.34, x, 2.14, -0.32, 'white'); } });
+  m.at(0, 1.35, 0, () => { m.steps('sand', 0.7, 0.3, 0.4, 5, 0, 0.12); m.box('sand', 0.8, 0.3, 0.14, 0, 0, 0.07, 'n'); m.box('white', 0.62, 0.98, 0.08, 0, 0.3, 0.04, 'n'); m.arch('door', 0.4, 0.86, 0, 0.3, 0.09); if (!m.far) for (const x of [-0.85, 0, 0.85]) { m.box('white', 0.3, 0.36, 0.3, x, 1.78, -0.32); m.pic('sash', [x - 0.1, -0.165], [x + 0.1, -0.165], 1.83, 2.08); m.gable('slate', 0.36, 0.14, 0.34, x, 2.14, -0.32, 'white'); } });
 }
 export const HILL = [
   { id: 'us_capitol', of: 'b2', make: capitol, phone: 1, hp: 1 }, { id: 'supreme_court', of: 'b24', make: supremeCourt, phone: 1 }, { id: 'library_of_congress', of: 'b3', make: jeffersonLibrary, phone: 1 }, { id: 'loc_adams', of: 'b42', make: adams, phone: 1 }, { id: 'loc_madison', of: 'b18', make: madison, phone: 1 },

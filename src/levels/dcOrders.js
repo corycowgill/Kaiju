@@ -136,4 +136,24 @@ export const flags = (m, list, y, h, pic = 'flag') => list.forEach(([x, z, p], i
 export const bollards = (m, a, b, n, c = 0x4a4c4c) => { if (!m.far) for (let i = 0; i < n; i++) { const t = n > 1 ? i / (n - 1) : 0.5; m.cyl(c, 0.05, 0.05, 0.2, 6, a[0] + (b[0] - a[0]) * t, 0, a[1] + (b[1] - a[1]) * t); } };
 /** A glazed canopy or awning from the wall z = 0 out to d, w wide, at y. */
 export function canopy(m, o) { const { w, d, y, x = 0 } = o; m.box(o.m ?? 0x2f3335, w, o.t || 0.08, d, x, y, d / 2, 'n'); if (o.posts) for (const s of [-1, 1]) m.box(o.m ?? 0x2f3335, 0.06, y, 0.06, x + s * (w / 2 - 0.1), 0, d - 0.1, 'tb'); if (o.glass && !m.far) m.strip('pale', [x - w / 2, d + 0.005], [x + w / 2, d + 0.005], y - 0.1, y); }
+/** A beam from p to q ([x, y, z]), w x d thick: leaning columns, braces, fins. */
+export function beam(m, st, p, q, w = 0.1, d = w) {
+  const l = Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) || 1, D = [0, 1, 2].map((i) => (q[i] - p[i]) / l), h = Math.hypot(D[0], D[2]), u = h < 1e-3 ? [1, 0, 0] : [-D[2] / h, 0, D[0] / h], v = [u[1] * D[2] - u[2] * D[1], u[2] * D[0] - u[0] * D[2], u[0] * D[1] - u[1] * D[0]];
+  const P = (o, s, t) => [0, 1, 2].map((i) => o[i] + u[i] * s * w / 2 + v[i] * t * d / 2), f = (A, B) => m.quad(st, P(p, ...A), P(p, ...B), P(q, ...B), P(q, ...A)); f([-1, 1], [1, 1]); f([1, -1], [-1, -1]); f([1, 1], [1, -1]); f([-1, -1], [-1, 1]);
+  m.quad(st, P(q, -1, 1), P(q, 1, 1), P(q, 1, -1), P(q, -1, -1)); return m;
+}
+/** Walls that lean: from ring a at height ya up to ring b (as many points) at yb; heights may be f(x, z). */
+export function loft(m, st, a, ya, b, yb, only) {
+  const Y = (y, p) => (typeof y === 'function' ? y(p[0], p[1]) : y); let u = 0; a.forEach((p, i) => { const j = (i + 1) % a.length, q = a[j]; if (!only || only(i)) m.quad(st, [p[0], Y(ya, p), p[1]], [q[0], Y(ya, q), q[1]], [b[j][0], Y(yb, b[j]), b[j][1]], [b[i][0], Y(yb, b[i]), b[i][1]], false, u); u += Math.hypot(q[0] - p[0], q[1] - p[1]); });
+}
+/** Storeys of glass between slabs that run out past it: flats with balconies. o: { m, n, h, y0, glass, slab, out, rail, ground, only, roof } -> its top */
+export function decks(m, ring, o) {
+  const st = o.m || 'white', g = o.ground ?? 1.1, G = grow(ring, -(o.out ?? 0.32)); let y = o.y0 || 0; if (g) { m.faces([G], y, { m: o.gm || st, bay: 1.3, floors: [{ h: g, win: { w: 0.8, y: 0.03, t: 0.84, pic: 'storefront', deep: 0.12 } }] }); y += g; }
+  for (let i = 0; i < o.n; i++) {
+    m.walls(o.glass || 'blue', [G], y + 0.1, y + o.h); if (o.solid && !m.far) m.faces([G], y + 0.1, { m: st, bay: o.solid, floors: [{ h: o.h - 0.1, win: { w: 0.62, y: 0.02, t: 0.96, pic: 'pane', deep: 0.03 } }] });
+    if (m.far) m.walls(st, [ring], y, y + 0.2); else { const R = typeof o.wave === 'function' ? o.wave(ring, i) : ring; m.walls(st, [R], y - 0.05, y + 0.12); m.cap(st, [R], y - 0.05, true); m.cap(st, [R], y + 0.12); if (o.rail !== 0) { m.walls(o.rail || 'pale', [grow(R, -0.05)], y + 0.12, y + 0.32); m.walls(o.rail || 'pale', [[...grow(R, -0.06)].reverse()], y + 0.12, y + 0.32); } }
+    y += o.h;
+  }
+  m.walls(st, [ring], y - 0.05, y + 0.16); m.cap(st, [ring], y - 0.05, true); m.cap(o.flat ?? 0xa9aaa4, [ring], y + 0.16); return y + 0.16;
+}
 export { grow, rect, tidy, turn, area };

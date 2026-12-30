@@ -235,10 +235,10 @@ export class Mason {
   }
   cyl(m, r0, r1, h, n, x, y, z, cap = true) { this.lathe(m, [[r0, y], [r1, y + h]], n, x, z); if (cap) this.disc(m, r1, n, x, y + h, z); return this; }
   disc(m, r, n, x, y, z, down = false) { const c = this._uv(m, 0, y), v = this.P.length / 3; this._v(x, y, z, 0, down ? -1 : 1, 0, c[0], c[1]); for (let i = 0; i <= n; i++) { const a = i / n * Math.PI * 2, p = this._uv(m, Math.cos(a) * r, y); this._v(x + Math.cos(a) * r, y, z - Math.sin(a) * r, 0, down ? -1 : 1, 0, p[0], p[1]); } for (let i = 1; i <= n; i++) if (down) this.I.push(v, v + i + 1, v + i); else this.I.push(v, v + i, v + i + 1); return this; }
-  /** A flat of rings (the outline, then its holes) at height y, seen from above (or from below). */
+  /** A flat of rings (the outline, then its holes) at height y (or y(x, z): one that swings), seen from above (or from below). */
   cap(m, rings, y, down = false) {
     const V = rings.map((r) => r.map(([x, z]) => new THREE.Vector2(x, -z))), all = rings.flat(), v = this.P.length / 3;
-    for (const [x, z] of all) { const p = this._uv(m, x, y); this._v(x, y, z, 0, down ? -1 : 1, 0, p[0], p[1]); }
+    for (const [x, z] of all) { const Y = typeof y === 'function' ? y(x, z) : y, p = this._uv(m, x, Y); this._v(x, Y, z, 0, down ? -1 : 1, 0, p[0], p[1]); }
     const flat = V.flat(); for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(V[0], V.slice(1))) { const A = flat[a], B = flat[b], C = flat[c], up = (B.x - A.x) * (C.y - A.y) - (B.y - A.y) * (C.x - A.x) > 0; if (up !== down) this.I.push(v + a, v + b, v + c); else this.I.push(v + a, v + c, v + b); }
     return this;
   }
