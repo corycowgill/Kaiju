@@ -1,6 +1,7 @@
 // San Francisco's edge of the water by hand: the rail along the seawall, piles under the piers and steps up to their decks; Pier 7
 // with its lamps, Pier 14, the ferries' gates, the cruise ship at Pier 27, the Alcatraz landing, Pier 39's forecourt with its
 // round hall, Hyde Street Pier's gate and the beach of Aquatic Park. (sfHarbor.js: the boats.)
+import { Q_LOW } from '../quality.js';
 import * as THREE from 'three';
 import { smooth, rect, oval } from './sfPaint.js';
 import { hash } from './grantPark.js';
@@ -23,7 +24,7 @@ export function shore(k) {
 function edges(k, built) {
   const { L, isWater, pointInPoly, piers, hard, flat, lite } = k, pub = new Set(['876', '877', '880', '882', '890', '903', '908', '915', '923', '930', '931', '872', '883'].map((n) => 'park_' + n));
   const walk = (R, step, fn) => { for (let i = 0; i < R.length; i++) { const [ax, az] = R[i], [bx, bz] = R[(i + 1) % R.length], l = Math.hypot(bx - ax, bz - az); if (l < 0.3) continue; const n = Math.max(1, Math.round(l / step)), ux = (bx - ax) / l, uz = (bz - az) / l; for (let j = 0; j < n; j++) { const t = (j + 0.5) / n * l; fn(ax + ux * t, az + uz * t, ux, uz, l / n); } } };
-  const on = (x, z) => !!piers?.on(x, z), rail = (x, z, ux, uz, l, fine) => { const y = on(x, z) ? DECK : 0; hard.piece(x, z, l / 2, Math.atan2(-uz, ux), (a) => { const c = smooth(IRON); a.box(c, l, 0.024, 0.034, 0, 0.226).box(c, l, 0.014, 0.014, 0, 0.12).box(c, l, 0.014, 0.014, 0, 0.04).box(c, 0.032, 0.25, 0.032, -l / 2); if (fine && !lite) for (let i = 1, n = Math.round(l / 0.09); i < n; i++) a.box(c, 0.009, 0.17, 0.009, -l / 2 + l * i / n, 0.05); }, y); };
+  const on = (x, z) => !!piers?.on(x, z), rail = (x, z, ux, uz, l, fine) => { const y = on(x, z) ? DECK : 0; hard.piece(x, z, l / 2, Math.atan2(-uz, ux), (a) => { const c = smooth(IRON); a.box(c, l, 0.024, 0.034, 0, 0.226).box(c, l, 0.014, 0.014, 0, 0.12).box(c, l, 0.014, 0.014, 0, 0.04).box(c, 0.032, 0.25, 0.032, -l / 2); if (fine && !lite && !Q_LOW) for (let i = 1, n = Math.round(l / 0.09); i < n; i++) a.picket(c, 0.01, 0.17, -l / 2 + l * i / n, 0.05); }, y); };
   // the piers: piles where water is, a rail where the public walks, steps where the street is
   for (const p of L.parks) if (p.surface === 'pier' && p.polygon) {
     const R = p.polygon, open = pub.has(p.id); let a2 = 0; for (let i = 0, j = R.length - 1; i < R.length; j = i++) a2 += R[j][0] * R[i][1] - R[i][0] * R[j][1]; if (Math.abs(a2) < 14) continue; const s = a2 > 0 ? 1 : -1;

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { chicagoTreeSurface } from './chicagoMaterials.js';
+import { Q_LOW } from '../quality.js';
 
 // San Francisco trees. Same build as Seattle's / Chicago's / DC's / NYC's
 // park trees (one mesh per tree, its leaves and its bark side by side in one picture: half the draws; alpha-tested leaf cards,
@@ -422,7 +423,7 @@ export function createSfTrees(K, lite = false, glb = true) {
     const [, species, trueM] = mix.find(([p]) => pick <= p) || mix[mix.length - 1];
     const set = templates[species];
     const template = set[seed > .5 ? set.length - 1 : 0], root = new THREE.Group();
-    const mesh = new THREE.Mesh(glb ? template.near : template.far, template.material);
+    const mesh = new THREE.Mesh(glb && !Q_LOW ? template.near : template.far, template.material); // (LOW: 5,000 trees, all with the crowns the others have far off)
     mesh.receiveShadow = true;
     root.add(mesh);
     root.position.set(x, 0, z);

@@ -6,6 +6,7 @@
 // are pieces of a few meshes, trodden flat one by one (Trample); flowers and shrubs likewise, in leaf cards (Growth); benches, lamps
 // and flagpoles are props that tip over (propFall.js); a pavilion or a plinth is a building in a mesh shared by many (oneMesh.js);
 // what a kaiju can pull up and throw has a mesh of its own (place with own).
+import { Q_LOW } from '../quality.js';
 import * as THREE from 'three';
 import { Paint, sfStone, smooth, rect } from './sfPaint.js';
 import { hash, slab } from './grantPark.js';
@@ -270,7 +271,7 @@ export function buildSfParks(c) {
   const wall = (pts, h, t, col, cap = null) => along(pts, 1.6, (x, z, ry, l) => { if (!blocked(x, z)) hard.piece(x, z, l / 2, ry, (a) => { a.box(col, l + 0.01, h, t); if (cap !== null) a.box(cap, l + 0.02, 0.03, t + 0.05, 0, h); }, deckY(x, z)); });
   const railing = (pts, h, col, o = {}) => along(pts, o.bay || 0.9, (x, z, ry, l) => { if (blocked(x, z)) return; hard.piece(x, z, l / 2, ry, (a) => {
     const k = smooth(col); a.box(k, l, 0.022, 0.03, 0, h - 0.022).box(k, l, 0.012, 0.012, 0, h * 0.14).box(k, 0.03, h, 0.03, -l / 2);
-    if (o.bars !== 0 && !lite) { const n = Math.round(l / (o.bars || 0.1)); for (let i = 1; i < n; i++) a.box(k, 0.008, h * 0.84, 0.008, -l / 2 + l * i / n, h * 0.14); } else a.box(k, l, 0.012, 0.012, 0, h * 0.55); }, deckY(x, z)); });
+    if (o.bars !== 0 && !lite && !Q_LOW) { const n = Math.round(l / (o.bars || 0.1)); for (let i = 1; i < n; i++) a.picket(k, 0.009, h * 0.84, -l / 2 + l * i / n, h * 0.14); } else a.box(k, l, 0.012, 0.012, 0, h * 0.55); }, deckY(x, z)); });
   const steps = (w, pts, y = 0.05) => { // (the hill is not there: a flight lies on the ground, tread by tread)
     along(pts, 0.13, (x, z, ry, l) => flat.at(x, y + 0.004 + deckY(x, z), z, ry, (a) => a.face(smooth(0xb9b5aa), [-l * 0.5, 0, w / 2], [l * 0.24, 0, w / 2], [l * 0.24, 0, -w / 2], [-l * 0.5, 0, -w / 2]).face(smooth(0x77736a), [l * 0.24, 0, w / 2], [l * 0.5, 0, w / 2], [l * 0.5, 0, -w / 2], [l * 0.24, 0, -w / 2])));
   };

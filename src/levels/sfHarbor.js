@@ -5,6 +5,7 @@
 // The moored boats: one instanced draw a kind and a harbour. A kaiju that wades into one, or a blast, rolls it over and it goes down.
 // Units: .2 u a metre. A boat is drawn about its own middle, bow +x, y 0 its waterline; the water lies at .2.
 import * as THREE from 'three';
+import { Q_LOW } from '../quality.js';
 import { Paint, sfStone, smooth, rect } from './sfPaint.js';
 import { hash } from './grantPark.js';
 
@@ -150,7 +151,7 @@ export function harbor(k) {
   }
 
   // ---- the moored boats ----
-  const G = {}, geo = (kind) => (G[kind] ||= k.protoOf((a) => KINDS[kind](a, lite))), groups = new Map(), all = [];
+  const G = {}, geo = (kind) => (G[kind] ||= k.protoOf((a) => KINDS[kind](a, lite || Q_LOW))), groups = new Map(), all = [];
   const add = (x, z, ry, l, kind) => { const v = lite ? kind : kind === 'sloop' && hash(x, z) < 0.24 ? 'sloop2' : kind === 'fish' && hash(x, z) < 0.45 ? 'fish2' : kind, key = lite ? v : v + (x > 200 ? 'e' : x > -160 && x < -40 ? 'n' : 'w'); let g = groups.get(key); if (!g) groups.set(key, g = { kind: v, list: [] }); g.list.push({ x, z, ry, s: l / L0, r: l / 2, t: -1, up: true }); };
   H.boats.forEach(([x, z, ry, l, kind], i) => { if (!lite || i % 3 === 0) add(x, z, ry, l, kind); });
   // (at anchor in McCovey Cove and along the dock on Mission Creek)

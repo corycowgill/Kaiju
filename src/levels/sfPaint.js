@@ -83,6 +83,8 @@ export class Paint {
   pane(c, w, h, x, y, z) { return this.slab(smooth(c), w, h, x, y, z); }
   /** The same as a piece of wall, with its courses. */
   slab(c, w, h, x, y, z = 0.012) { return w > 0 && h > 0 ? this.face(c, [x - w / 2, y, z], [x + w / 2, y, z], [x + w / 2, y + h, z], [x - w / 2, y + h, z]) : this; }
+  /** A bar of a fence: its front and its back, no more (there are thousands). */
+  picket(c, w, h, x, y) { const z = w / 2; return this.slab(c, w, h, x, y, z).face(c, [x + w / 2, y, -z], [x - w / 2, y, -z], [x - w / 2, y + h, -z], [x + w / 2, y + h, -z]); }
   box(c, w, h, d, x = 0, y = 0, z = 0, ry = 0) {
     if (ry) return this.at(x, y, z, ry, (a) => a.box(c, w, h, d));
     const X0 = x - w / 2, X1 = x + w / 2, Y1 = y + h, Z0 = z - d / 2, Z1 = z + d / 2;
