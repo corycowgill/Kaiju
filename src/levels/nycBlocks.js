@@ -165,7 +165,7 @@ function sails() {
 /** The Museum of Arts and Design, 2 Columbus Circle (Edward Durell Stone, 1964; new skin by Brad Cloepfil, 2008): pale glazed tile bent round the circle, cut by one long ribbon of glass. */
 function arts() {
   const q = new Skin(), C = 0xd3d2cc, H = 8.8, P = [[-2.05, -1.7], [-1, -1.42], [0, -1.32], [1, -1.42], [2.65, -1.7], [2.65, 1.75], [-2.6, -0.1]]; // (-z: the circle, its front hollowed to it)
-  q.ring('panel', P, 1.25, H, { top: 'roof' }); q.ring('panes', P.map(([x, z]) => [x * 0.94, z * 0.94]), 0, 1.25, { m: 1, top: null }); q.flat(C, P, 1.25); q.ring('panes', P.map(([x, z]) => [x * 1.004, z * 1.004]), 7.35, 7.95, { top: null });
+  q.ring('panel', P, 1.25, H, { top: 0x8a867e }); q.ring('panes', P.map(([x, z]) => [x * 0.94, z * 0.94]), 0, 1.25, { m: 1, top: null }); q.flat(C, P, 1.25); q.ring('panes', P.map(([x, z]) => [x * 1.004, z * 1.004]), 7.35, 7.95, { top: null });
   P.forEach((p, i) => { // the old building's lollipop columns, and the ribbons cut in the tile
     const r = P[(i + 1) % P.length], l = Math.hypot(r[0] - p[0], r[1] - p[1]), ry = Math.atan2(-(r[1] - p[1]), r[0] - p[0]) + Math.PI, s = new Skin(), n = Math.max(1, Math.round(l / 0.8));
     for (let j = 0; j < n; j++) { const x = -l / 2 + (j + 0.5) * l / n; s.cyl(C, 0.07, 0.09, 0.8, 8, x, 0, -0.03); s.cyl(C, 0.3, 0.3, 0.12, 14, x, 0, 0); const g = s.list[s.list.length - 1]; g.rotateX(Math.PI / 2); g.translate(0, 0.98, -0.06); }

@@ -95,7 +95,7 @@ function twenty() {
   const q = new Skin(), X = 4.6, Z = 2.8, R = 1.5, N = 8; // (-x: Seventh Avenue, +z: 47th Street)
   const round = (o) => { const x = X + o, z = Z + o, P = [[-x, -z], [x, -z], [x, z]]; for (let i = 0; i <= N; i++) { const a = Math.PI / 2 + i * Math.PI / 2 / N; P.push([-X + R + Math.cos(a) * (R + o), Z - R + Math.sin(a) * (R + o)]); } return P; };
   q.ring('shops', round(-0.35), 0, 0.98, { m: 1, top: null, each: (i, l) => (l < 1 ? 'curtaindk' : 'shops') }); for (const [x, z] of [[-X + 0.2, -Z + 0.3], [-X + 0.2, 0.2], [0.2, Z - 0.2], [X - 0.3, Z - 0.2]]) q.box('steel', 0.2, 0.98, 0.2, x, 0, z);
-  q.ring('curtaindk', round(0), 1, 7.2, { m: 7, top: 'paving' }); q.flat('cream', round(-0.02), 0.99); q.list.push(under(q.list.pop()));
+  q.ring('curtaindk', round(0), 1, 7.2, { m: 7, top: 0x9a958b }); q.flat('cream', round(-0.02), 0.99); q.list.push(under(q.list.pop()));
   // the screen: from a red strip on the avenue round to a red strip on the street
   const o = 0.12, P = [[-X - o, -Z + 0.75]]; for (let i = N; i >= 0; i--) P.push(round(o)[3 + i]); P.push([X - 1.5, Z + o]); const y0 = 1.65, y1 = 6.9;
   for (let i = 0; i + 1 < P.length; i++) { const a = P[i], b = P[i + 1], s = (c, u0, u1, d) => { const dx = (b[1] - a[1]), dz = -(b[0] - a[0]), l = Math.hypot(dx, dz), n = [-dx / l * d, -dz / l * d]; q.add(c, quads([[[a[0] + n[0], u0, a[1] + n[1]], [b[0] + n[0], u0, b[1] + n[1]], [b[0] + n[0], u1, b[1] + n[1]], [a[0] + n[0], u1, a[1] + n[1]]]])); };
@@ -105,7 +105,7 @@ function twenty() {
   // the terrace with its trees, the jutting lounge, the tower
   for (let i = 0; i < 7; i++) { q.box(0x3d5a2c, 0.5, 0.22, 0.3, -2.4 + i * 1.05, 7.22, Z - 0.35); if (i % 2) q.ball(0x4c7034, 0.3, -2.4 + i * 1.05, 7.7, Z - 0.35, 1, 1, 1, 6); }
   q.bar('curtaindk', -2.6, 3.6, -2.6, 1.7, 7.2, 8.1, { m: 1, top: null }); q.bar('curtaindk', -3.4, 4.1, -2.7, 2.2, 8.1, 9, { m: 1, top: 'paving' }); q.box(0x2a2d30, 7.5, 0.06, 4.9, 0.35, 8.05, -0.25);
-  q.ring('curtain', [[-2.6, -2.6], [3.6, -2.6], [3.6, 1.7], [-1.7, 1.7], [-1.7, 0.9], [-2.6, 0.9]], 9, 30.7, { m: 32, top: 'roof' });
+  q.ring('curtain', [[-2.6, -2.6], [3.6, -2.6], [3.6, 1.7], [-1.7, 1.7], [-1.7, 0.9], [-2.6, 0.9]], 9, 30.7, { m: 32, top: 0x8a867e });
   for (let i = 0; i < 32; i++) { const y = 9.05 + i * 0.675; q.box(0x2e3235, 0.86, 0.06, 0.76, -2.15, y, 1.3); q.box('glass', 0.86, 0.22, 0.02, -2.15, y + 0.06, 1.67); q.box('glass', 0.02, 0.22, 0.76, -2.57, y + 0.06, 1.3); }
   for (const x of [-2.62, 3.62]) for (const z of [-2.6, x < 0 ? 0.9 : 1.7]) q.box(0xb9c4ca, 0.08, 21.7, 0.08, x, 9, z); q.bar('louver', -2.4, 3.4, -2.4, 1.4, 30.7, 31.4, {}); q.sign('20 TIMES SQUARE', 'lit', 0.44, 1, 30.8, 1.73, 0, { w: 4.6 }); q.sign('20 TIMES SQUARE', 'lit', 0.4, -2.63, 30.8, -0.9, W, { w: 3.2 });
   return q;
@@ -126,7 +126,7 @@ function pleats() {
 function tsx() {
   const q = new Skin(), X = 5.8, Z = 2.8, R = 1.4, N = 8, Y = 9.4, W = -Math.PI / 2; // (-x: Seventh Avenue, -z: 47th Street)
   const round = (o) => { const x = X + o, z = Z + o, P = []; for (let i = 0; i <= N; i++) { const a = Math.PI + i * Math.PI / 2 / N; P.push([-X + R + Math.cos(a) * (R + o), -Z + R + Math.sin(a) * (R + o)]); } P.push([x, -z], [x, z], [-x, z]); return P; };
-  q.ring('shops', round(-0.3), 0, 0.98, { m: 1, top: null, each: (i, l) => (l < 1 ? 'curtaindk' : 'shops') }); q.flat('cream', round(-0.02), 0.99); q.list.push(under(q.list.pop())); q.ring('curtaindk', round(0), 1, Y, { m: 9, top: 'paving' }); for (const [x, z] of [[-X + 0.2, Z - 0.3], [-X + 0.2, 0], [-1, -Z + 0.2], [X - 0.3, -Z + 0.2]]) q.box('steel', 0.2, 0.98, 0.2, x, 0, z);
+  q.ring('shops', round(-0.3), 0, 0.98, { m: 1, top: null, each: (i, l) => (l < 1 ? 'curtaindk' : 'shops') }); q.flat('cream', round(-0.02), 0.99); q.list.push(under(q.list.pop())); q.ring('curtaindk', round(0), 1, Y, { m: 9, top: 0x9a958b }); for (const [x, z] of [[-X + 0.2, Z - 0.3], [-X + 0.2, 0], [-1, -Z + 0.2], [X - 0.3, -Z + 0.2]]) q.box('steel', 0.2, 0.98, 0.2, x, 0, z);
   // the screen, from the south end of the avenue's front round the corner; the stage's black mouth in it
   const o = 0.12, P = [[-X - o, Z - 0.2]]; for (let i = 0; i <= N; i++) P.push(round(o)[i]); P.push([X - 3.4, -Z - o]); const y0 = 1.5, y1 = 9;
   for (let i = 0; i + 1 < P.length; i++) { const a = P[i], b = P[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), s = (c, u0, u1, d) => { const n = [(b[1] - a[1]) / l * d, -(b[0] - a[0]) / l * d]; q.add(c, quads([[[b[0] + n[0], u0, b[1] + n[1]], [a[0] + n[0], u0, a[1] + n[1]], [a[0] + n[0], u1, a[1] + n[1]], [b[0] + n[0], u1, b[1] + n[1]]]])); }; s(0x17191b, y0 - 0.1, y1 + 0.1, 0); s('screenpink', y0, 4.2, 0.02); s('screenamber', 4.2, 6.6, 0.02); s('screenblue', 6.6, y1, 0.02); s('cream', 4.12, 4.28, 0.03); s('cream', 6.52, 6.68, 0.03); }

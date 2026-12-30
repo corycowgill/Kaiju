@@ -9,9 +9,9 @@ import { clock } from './nycCorners.js';
 import { E, W, N, S, face, lancet, spike } from './nycAvenue.js';
 
 /** A rectangle with its corners cut off by c. */
-const cut = (w, d, c, ox = 0, oz = 0) => { const x = w / 2, z = d / 2; return [[-x + c, -z], [x - c, -z], [x, -z + c], [x, z - c], [x - c, z], [-x + c, z], [-x, z - c], [-x, -z + c]].map(([a, b]) => [a + ox, b + oz]); };
+export const cut = (w, d, c, ox = 0, oz = 0) => { const x = w / 2, z = d / 2; return [[-x + c, -z], [x - c, -z], [x, -z + c], [x, z - c], [x - c, z], [-x + c, z], [-x, z - c], [-x, -z + c]].map(([a, b]) => [a + ox, b + oz]); };
 /** Slopes from one ring of [x, z] at y0 to another of as many points at y1 (both as cut() gives them). */
-const slope = (q, t, A, B, y0, y1, n = 2, m = 2) => A.forEach((p, i) => { const k = (i + 1) % A.length; q.panel(t, [A[k][0], y0, A[k][1]], [p[0], y0, p[1]], [B[i][0], y1, B[i][1]], [B[k][0], y1, B[k][1]], n, m); });
+export const slope = (q, t, A, B, y0, y1, n = 2, m = 2) => A.forEach((p, i) => { const k = (i + 1) % A.length; q.panel(t, [A[k][0], y0, A[k][1]], [p[0], y0, p[1]], [B[i][0], y1, B[i][1]], [B[k][0], y1, B[k][1]], n, m); });
 /** Bands round a box: a stone course h high standing d out. */
 const belt = (q, c, w, d, y, h = 0.1, o = 0.1, x = 0, z = 0) => q.box(c, w + 2 * o, h, d + 2 * o, x, y, z);
 
@@ -61,7 +61,7 @@ function pierre() {
 function electric() {
   const q = new Skin(), X = 5.2, Z = 3.2, C = 0xb98a72, D = 0x8e5f4c, G = 0xd8b06a, tx = 1.75; // (+x: Lexington Avenue, -z: 51st Street)
   // the foot, its corner on the crossing cut away under the clock
-  const F = [[-X, -Z], [X - 0.8, -Z], [X, -Z + 0.8], [X, Z], [-X, Z]]; q.ring('brickwin', F, 0, 7.2, { m: 10, top: 'roof' }); q.ring('granite', F.map(([x, z]) => [x * 1.012, z * 1.018]), 0, 1.35, { top: C });
+  const F = [[-X, -Z], [X - 0.8, -Z], [X, -Z + 0.8], [X, Z], [-X, Z]]; q.ring('brickwin', F, 0, 7.2, { m: 10, top: 0x8a867e }); q.ring('granite', F.map(([x, z]) => [x * 1.012, z * 1.018]), 0, 1.35, { top: C });
   for (const [ry, hw, f, n, o] of [[E, Z, X, 5, 0.4], [N, X, Z, 8, 0.4], [S, X, Z, 8, 0]]) face(q, ry, (s) => { const l = 2 * hw - (o ? 0.8 : 0); for (let i = 0; i < n; i++) { const x = (ry === E ? -1 : 1) * o - l / 2 + (i + 0.5) * l / n; lancet(s, C, 0.6, 1.15, x, 0.06, f + 0.07, S, 'warm', { n: 2, frame: 0.1, d: 0.05 }); s.box(D, 0.1, 5.7, 0.1, x + l / n / 2, 1.4, f + 0.04); spike(s, G, x + l / n / 2, 7.1, f, 0.08, 0.6); } s.box(C, l, 0.12, 0.14, (ry === E ? -1 : 1) * o, 1.34, f + 0.08); });
   { const s = new Skin(); s.wall('doors', 0.9, 0.9, 0, 0.03, 0.09, 0, { n: 3 }); s.box('chrome', 1, 0.08, 0.4, 0, 0.98, 0.2); s.take(clock(0.24), 0, 0, 1.95, 0.3); s.box('chrome', 0.1, 0.5, 0.3, 0, 1.7, 0.14); for (const e of [-1, 1]) for (let i = 0; i < 3; i++) s.limb('chrome', [e * 0.05, 2.15, 0.2], [e * (0.2 + i * 0.14), 2.75 - i * 0.12, 0.2], 0.025, 0.01, 4); q.take(s, 3 * Math.PI / 4, X - 0.4, 0, -Z + 0.4); }
   q.bar('brickwin', -4.4, X - 0.1, -Z + 0.25, Z - 0.2, 7.2, 9.6, { m: 3, top: 'roof' }); q.bar('brickwin', -3.4, X - 0.2, -Z + 0.35, Z - 0.3, 9.6, 11.4, { m: 3, top: 'roof' }); for (const [x0, y] of [[-4.4, 9.6], [-3.4, 11.4]]) for (let i = 0; i < 7; i++) for (const e of [-1, 1]) spike(q, G, x0 + 0.1 + i * 0.7, y, e * (Z - 0.32), 0.08, 0.55);
