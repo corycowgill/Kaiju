@@ -6320,7 +6320,7 @@ export function forEachPieceNear(x, z, r, cb) {
 }
 /** The pieces still moving, for tests: [{ y, speed, mass, age, held }]. */
 export function getStructMoving(now = 0) {
-  return _stRecs.filter((r) => !r.dead && r.body && r.restT < 0 && r.fade < 0).map((r) => ({ y: +r.body.y.toFixed(1), speed: +Math.hypot(r.body.vx, r.body.vy, r.body.vz).toFixed(2), mass: +r.mass.toFixed(1), age: +(now - r.t0).toFixed(1), hits: r.hits, held: !!(_chunkWorld && _chunkWorld.held(r.body)) }));
+  return _stRecs.filter((r) => !r.dead && r.body && r.restT < 0 && r.fade < 0).map((r) => ({ x: +r.body.x.toFixed(1), y: +r.body.y.toFixed(1), z: +r.body.z.toFixed(1), speed: +Math.hypot(r.body.vx, r.body.vy, r.body.vz).toFixed(2), mass: +r.mass.toFixed(1), age: +(now - r.t0).toFixed(1), hits: r.hits, held: !!(_chunkWorld && _chunkWorld.held(r.body)) }));
 }
 /** b's structure, for tests: { nx, ny, nz, standing (0..1), levels (standing), chunks, down, failing } or null. */
 export function structOf(b) {
