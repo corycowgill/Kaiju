@@ -2,14 +2,15 @@
 // Plaza, the redwoods by the Transamerica, Walton Square, the plazas of the towers, Yerba Buena Gardens with its falls and its
 // carousel, the park on the Transit Center's roof, Hallidie Plaza, Willie Mays Plaza. (sfSquares.js: the squares and the Civic Center.)
 import * as THREE from 'three';
-import { smooth, rect, oval, grow, ccw } from './sfPaint.js';
+import { Paint, smooth, rect, oval, grow, ccw } from './sfPaint.js';
+import { CENTER } from './sfCenter.js';
 import { hash } from './grantPark.js';
 import { LEAFS, BLOOMS, pedestal } from './sfParks.js';
 
 const TAU = Math.PI * 2, R = 0.157, POOL = 'pool', GRAN = 0xb3ada0;
 
 export function gardens(k) {
-  telegraphHill(k); levis(k); towers(k); yerbaBuena(k); roofPark(k); hallidie(k); mays(k); southPark(k); small(k);
+  telegraphHill(k); levis(k); towers(k); yerbaBuena(k); roofPark(k); centerGreens(k); hallidie(k); mays(k); southPark(k); small(k);
 }
 
 /** A rise in a lawn: a dome of grass r wide and h high. */
@@ -148,6 +149,18 @@ function roofPark(k) {
   for (let u = -HU; u <= HU; u += 4) k.rides(T.w(u, 0), 'salesforce_transit_center');
 }
 roofPark.Y = 4.32;
+
+// ---- what grows on the terraces of the Embarcadero Center and in Maritime Plaza ----
+function centerGreens(k) {
+  for (const [id, o] of Object.entries(CENTER)) {
+    const on = k.buildings.find((b) => b.landmarkId === id); if (!on) continue;
+    const a = new Paint(k.lite), r = on.placedRotY || 0, c = Math.cos(r), s = Math.sin(r), seen = new Set(); a.leafs = []; o.draw(a); // (where the troughs are: sfCenter.js notes them as it draws)
+    for (const [x, y, z, R, h, tint] of a.leafs) {
+      const X = on.x + x * c + z * s, Z = on.z - x * s + z * c; k.green.bush(X, Z, R, h, tint, { y, roof: true, n: k.lite ? 4 : R > 0.4 ? 12 : 6, card: 0.7 });
+      const q = Math.round(X / 4) + ':' + Math.round(Z / 4); if (!seen.has(q)) { seen.add(q); k.rides([X, Z], id); } // (they come down with it)
+    }
+  }
+}
 
 // ---- Hallidie Plaza ----
 function hallidie(k) {

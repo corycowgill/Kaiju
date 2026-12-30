@@ -37,6 +37,8 @@ const NOT_HOUSES = new Set(['b1190', 'b1337']);
 // where no tree of the survey's may stand: before the works of art, round the carousel
 const OPEN = [[-294.4, -311.8, 3.3], [-291.4, -309.6, 2], [-171, 287.3, 1.8], [-168.5, 286.9, 1.8], [-166, 286.5, 1.8], [289.6, 267.6, 3.2], [41.8, 214.6, 3.4], [-63.9, -333.5, 1.7], [-100.6, -343.4, 2.4], [48.3, 238.55, 1.2], [9.2, 12.4, 2.4], [-23.5, -213.5, 3.2], [-29.5, -221.5, 3.4], [-25.5, -217.5, 3.0], [284.2, 67.9, 1.6]];
 const open = (x, z) => !OPEN.some((o) => Math.hypot(o[0] - x, o[1] - z) < o[2]);
+/** How far off the middle of the crooked block of Lombard Street a place is, along it: its beds have their own small trees (sfLombard.js); a redwood and three great crowns hid the bends. */
+const lombardSide = (x, z) => (Math.abs((x + 252) * 0.986 - (z + 202.15) * 0.167) < 14.6 ? Math.abs((x + 252) * 0.167 + (z + 202.15) * 0.986) : 99);
 /** The layout without what the survey takes the place of: its polygons, the stretches of its paths and the trees in the parks. */
 export function clearForParks(L, J) {
   const gone = new Set(J.gone), key = (t) => t[0] + ',' + t[1], mine = new Set([...J.trees, ...J.noTrees].map(key));
@@ -45,7 +47,7 @@ export function clearForParks(L, J) {
   const byHand = new Set([J.lombard?.road, SOUTH_PARK.road, 'road_447']); L.roads = L.roads.filter((r) => !byHand.has(r.id)); // (the crooked block, sfLombard.js, and the lane round South Park, sfGardens.js; Filbert Street is Levi's Plaza from Sansome to Battery)
   for (const k of ['blocks', 'buildings']) if (L[k]) L[k] = L[k].filter((b) => !NOT_HOUSES.has(b.id));
   L.paths = L.paths.flatMap((q, i) => (J.paths[i] ? J.paths[i].map((points) => ({ ...q, points })) : [q]));
-  if (L.trees) L.trees = L.trees.filter((t) => !mine.has(key(t)) && open(t[0], t[1])).map((t) => (t[2] === 'park' && t[0] > 172 && t[0] < 199 && t[1] > 240 && t[1] < 267 ? [t[0], t[1], 'plane', 0.8] : t)); // (South Park's are planes)
+  if (L.trees) L.trees = L.trees.filter((t) => !mine.has(key(t)) && open(t[0], t[1]) && lombardSide(t[0], t[1]) > 3.3).map((t) => (lombardSide(t[0], t[1]) < 7 && /park|evergreen|plane/.test(t[2]) ? [t[0], t[1], 'street', 0.8] : t[2] === 'park' && t[0] > 172 && t[0] < 199 && t[1] > 240 && t[1] < 267 ? [t[0], t[1], 'plane', 0.8] : t)); // (South Park's are planes)
 }
 
 function mats() {
@@ -117,7 +119,7 @@ class Growth {
       }
       t.I.push(v, v + 2, v + 1, v, v + 3, v + 2);
     }
-    t.list.push({ x, z, r, y: y0 > 2 ? 0 : y0, at, n: t.P.length / 3 - at }); // (from a roof it comes down to the street)
+    t.list.push({ x, z, r, y: y0 > 2 || o.roof ? 0 : y0, at, n: t.P.length / 3 - at }); // (from a roof it comes down to the street)
   }
   build(scene, world) {
     const M = shrubLeaves();
