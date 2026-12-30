@@ -2511,6 +2511,8 @@ function _damageHole(world, b, hit) {
     if (xs.length >= 2 && xs[xs.length - 1] - xs[0] > 1.5) { cy = ty; cl = tl; break; }
     xs = [];
   }
+  // (a crane's or a mast's lattice: wherever it has something to break)
+  if (xs.length < 2) for (let i = 0; i < 25 && xs.length < 2; i++) { cy = THREE.MathUtils.clamp(b.h * (0.2 + (i % 5) * 0.16), yLo, yHi); cl = ((i / 5 | 0) - 2) / 2 * room; lc = (onX ? z : x) + cl; xs = _crossings(_outlineAt(d.tris, cy), onX, lc); if (xs.length > 1 && !(xs[xs.length - 1] - xs[0] > 0.6)) xs = []; }
   if (xs.length < 2) return;
   const face = sign > 0 ? xs[xs.length - 1] : xs[0], depth = THREE.MathUtils.clamp((xs[xs.length - 1] - xs[0]) * 0.3, 1.5, 4.5);
   const a0 = sign > 0 ? face - depth : face - 3, a1 = sign > 0 ? face + 3 : face + depth;
