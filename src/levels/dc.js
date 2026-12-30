@@ -1177,7 +1177,19 @@ export function buildDc(scene, world, opts, K) {
     }
     return [L.spawn.x, L.spawn.z];
   };
-  K.setPedCfg({ blocked: (x, z) => isWater(x, z) || onRing(x, z), bounds: B, spawn: sidewalkPoint });
+  // (a third of them where the visitors go, a third in the parks, by a bench: this city's crowds are on the Mall, not in its office streets)
+  const SIGHTS = [[-331, -28, 9], [-196, -33, 14], [-91, -33, 16], [70, -56, 9], [176, -14, 9], [332, -40, 12], [-114, -237, 9], [149, -262, 5], [398, -186, 12], [104, 224, 9], [-247, 40, 6], [-114, 128, 9], [36, -30, 12], [123, -92, 7]];
+  const seats = L.survey?.benches || [], walled = (x, z) => buildings.some((b) => Math.abs(x - b.x) < b.w / 2 + 0.3 && Math.abs(z - b.z) < b.d / 2 + 0.3);
+  const strollPoint = () => {
+    const q = Math.random();
+    if (q < 0.67) for (let k = 0; k < 8; k++) {
+      let x, z, r = 1.4; if (q < 0.34 || !seats.length) [x, z, r] = SIGHTS[Math.floor(Math.random() * SIGHTS.length)]; else { const i = Math.floor(Math.random() * (seats.length / 3)) * 3; x = seats[i] / 100; z = seats[i + 1] / 100; }
+      const a = Math.random() * 6.283, d = r * Math.sqrt(Math.random()); x += Math.sin(a) * d; z += Math.cos(a) * d;
+      if (!isWater(x, z) && !onRing(x, z) && !walled(x, z) && x > B.minX && x < B.maxX && z > B.minZ && z < B.maxZ) return [x, z];
+    }
+    return sidewalkPoint();
+  };
+  K.setPedCfg({ blocked: (x, z) => isWater(x, z) || onRing(x, z), bounds: B, spawn: strollPoint });
 
   return {
     buildings, grid, bodiesIM, cityAnimators: animators,
