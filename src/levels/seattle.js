@@ -981,7 +981,7 @@ export function buildSeattle(scene, world, opts, K) {
   for (const o of L.buildings) if (!(lite && o.phoneSkip) && !(/^fill_/.test(o.id) && inRingBox(o.x, o.z, 12, 12))) placeBlock(o); // (what tools/infill_layout.mjs put on bare ground gives way to the Title Match's ring)
 
   // ---- landmarks ----
-  stats.landmarkTris = raiseLandmarks({ K, scene, buildings, grid, lite, high: glb && !lite, names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])), free: (x, z, hw, hd) => !onMat(x, z, hw, hd), cityW: world });
+  stats.landmarkTris = raiseLandmarks({ K, scene, buildings, grid, lite, roads, high: glb && !lite, names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])), free: (x, z, hw, hd) => !onMat(x, z, hw, hd), cityW: world });
   for (const lm of LMS) {
     if (OWN.has(lm.id)) continue;
     const c = Math.abs(Math.cos(lm.rotY || 0)), s = Math.abs(Math.sin(lm.rotY || 0));

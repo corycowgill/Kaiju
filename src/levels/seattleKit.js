@@ -177,7 +177,7 @@ const _v = new THREE.Vector3(), _n = new THREE.Vector3(), _nm = new THREE.Matrix
 const _bag = () => ({ pos: [], nor: [], uv: [], idx: [] });
 /** Everything a building is made of, in one mesh (and one more of clear glass, `clear`). A colour is a number, a stuff its name. */
 export class Skin {
-  constructor() { this.a = _bag(); this.c = null; this.t = [1, 0, 0, 0, 0]; this.box0 = [Infinity, 0, Infinity, -Infinity, 0, -Infinity]; }
+  constructor(lite = false) { this.lite = this.opaque = lite; this.a = _bag(); this.c = null; this.t = [1, 0, 0, 0, 0]; this.box0 = [Infinity, 0, Infinity, -Infinity, 0, -Infinity]; }
   /** What fn builds stands at x, y, z, turned by ry. */
   at(x, y, z, ry, fn) {
     const o = this.t, c = Math.cos(ry), s = Math.sin(ry);
@@ -369,13 +369,36 @@ export class Skin {
         const n = f.n || 1, pw = B * (f.pw ?? 0.6) / n, ph = f.h * (f.ph ?? 0.62), y0 = Y + f.h * (f.foot ?? 0.2), q = 0.022;
         if (f.pane) for (let i = 0; i < bays; i++) { if (f.skip && f.skip(i)) continue; for (let k = 0; k < n; k++) {
           const u = -w / 2 + B * (i + 0.5) + (k - (n - 1) / 2) * pw * 1.12;
-          if (f.arch) { this.arch(f.pane, pw, ph, u, y0, q, 0, 7, f.rise ?? 0.5); if (f.hood) this.hood(f.hood, pw, ph, u, y0, 0, 0, f.ht || 0.05, 0.05, 7, f.rise ?? 0.5, f.legs !== false); } else { this.pane(f.pane, pw, ph, u, y0, q); if (f.hood) this.box(f.hood, pw * 1.12, 0.07, 0.07, u, y0 + ph, 0.03); }
-          if (f.sill) this.box(f.sill, pw * 1.14, 0.045, 0.09, u, y0 - 0.045, 0.04);
+          if (f.arch) { this.arch(f.pane, pw, ph, u, y0, q, 0, 7, f.rise ?? 0.5); if (f.hood && !this.lite) this.hood(f.hood, pw, ph, u, y0, 0, 0, f.ht || 0.05, 0.05, 7, f.rise ?? 0.5, f.legs !== false); } else { this.pane(f.pane, pw, ph, u, y0, q); if (f.hood && !this.lite) this.box(f.hood, pw * 1.12, 0.07, 0.07, u, y0 + ph, 0.03); }
+          if (f.sill && !this.lite) this.box(f.sill, pw * 1.14, 0.045, 0.09, u, y0 - 0.045, 0.04);
         } }
         Y += f.h; if (f.line) this.box(f.line, w + 0.04, f.lh || 0.07, f.lo || 0.1, 0, Y - (f.lh || 0.07) / 2, 0.03);
       }
       if (pier) for (let i = 0; i <= bays; i += every) if (ends || (i && i < bays)) this.box(pier[0], pier[1], Y - (pier[3] || 0), pier[2] * 2, Math.max(-w / 2 + pier[1] / 2, Math.min(w / 2 - pier[1] / 2, -w / 2 + B * i)), pier[3] || 0, 0);
     });
+  }
+  /** The same round a whole plan: a bay about `bay` wide on every side longer than `min`. o.skip(i, l): a side left bare. */
+  facade(R, y, bay, floors, o = {}) {
+    const s = turnOf(R) > 0, n = R.length;
+    for (let i = 0; i < n; i++) {
+      const p = R[i], q = R[(i + 1) % n], dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz); if (l < (o.min ?? 0.9) || (o.skip && o.skip(i, l))) continue;
+      const nx = (s ? dz : -dz) / l, nz = (s ? -dx : dx) / l; this.front({ ...o, x: (p[0] + q[0]) / 2, y, z: (p[1] + q[1]) / 2, ry: Math.atan2(nx, nz), w: l, bays: Math.max(1, Math.round(l / bay)), floors });
+    }
+    return this;
+  }
+  /** A parapet on a plan: h high, t thick. */
+  rim(c, R, y, h, t = 0.14) {
+    const I = grow(R, -t), n = R.length, s = turnOf(R) > 0; this.prism(c, R, y, h, null);
+    for (let i = 0; i < n; i++) { const j = (i + 1) % n, [a, b, e, f] = s ? [R[j], R[i], I[i], I[j]] : [R[i], R[j], I[j], I[i]], k = typeof c === 'number' ? c : 0xb9b4a6; this.quad(k, [a[0], y + h, a[1]], [b[0], y + h, b[1]], [e[0], y + h, e[1]], [f[0], y + h, f[1]]); this.quad(k, [e[0], y, e[1]], [f[0], y, f[1]], [f[0], y + h, f[1]], [e[0], y + h, e[1]]); }
+    return this;
+  }
+  /** A block of storeys: walls of c on the plan R from y up, its floors' windows all round, a cornice, a parapet, a flat roof. Gives the height of its roof.
+   *  o: front()'s, and bay, roof, parapet, cornice: [colour, h, out], foot: [stuff, h] (another stone below) */
+  mass(c, R, y, floors, o = {}) {
+    const h = o.h ?? floors.reduce((t, f) => t + f.h, 0), top = y + h, fh = o.foot ? o.foot[1] : 0;
+    if (fh) this.prism(o.foot[0], R, y, fh, null); this.prism(c, R, y + fh, h - fh, null); this.facade(R, y, o.bay || 1.1, floors, o);
+    this.cap(o.roof || 'gravel', R, top + 0.001); if (o.parapet !== 0) this.rim(o.pc ?? c, R, top, o.parapet || 0.2); if (o.cornice) this.band(o.cornice[0], R, top - o.cornice[1] * 0.4, o.cornice[1], o.cornice[2]);
+    return top;
   }
   /** Into meshes: one, or two with its clear glass. */
   build() {

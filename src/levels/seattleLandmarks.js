@@ -4,13 +4,14 @@
 // +z, in a Skin (seattleKit.js). Units: .2 u a metre. +X east, -Z north.
 //   hp, tint (its rubble), rooms ('halls', 'hotel', 'offices': else it is hollow, unless greatRooms.js has a row for it)
 //   minor: small, one draw with its neighbours, falls whole; soft: a step on it is enough; wet: over the water on purpose
-//   pull: { label, power }: pulled up whole and thrown; metal: its pieces ring; desk: not on phones; map: false: no place on the map (a canopy, a bridge); high: it hangs over the ground, trees may stand under it
+//   pull: { label, power }: pulled up whole and thrown; metal: its pieces ring; desk: not on phones; fixed: it stands to the inch (a rail runs into it): not drawn in from the streets; map: false: no place on the map (a canopy, a bridge); high: it hangs over the ground, trees may stand under it
 import * as THREE from 'three';
 import { OneMesh } from './oneMesh.js';
 import { Skin, skin, clearGlass } from './seattleKit.js';
 import { CENTER, CENTER_GROUND } from './seattleCenter.js';
+import { DOWNTOWN } from './seattleDowntown.js';
 
-const AREAS = [[CENTER, CENTER_GROUND]];
+const AREAS = [[CENTER, CENTER_GROUND], [DOWNTOWN]];
 const ALL = AREAS.flatMap((a) => a[0]);
 /** The landmarks built here (the level's own loop leaves them out). */
 export const OWN = new Set(ALL.map((o) => o.id));
@@ -39,17 +40,30 @@ export function settleLandmarks(raw, heroes) {
   raw.buildings = raw.buildings.filter((o) => !gone.has(o.id));
 }
 
-/** Puts them up. c: { K, scene, buildings, grid, lite, high, winter, names, free(x, z, hw, hd): is the ground clear of the Title Match } */
+/** How far each side of a building ([-x, +x, -z, +z] in its own frame) has to draw in to leave a pavement along the streets, which are a little
+ *  wider here than on the ground. Half the way at most of `most`. */
+const PAVE = 0.45;
+export function drawIn(o, roads, most = 1.7) {
+  const c = Math.cos(o.rot || 0), s = Math.sin(o.rot || 0), reach = Math.hypot(o.w, o.d) / 2 + 6, near = [], cut = [0, 0, 0, 0];
+  for (const r of roads) { if (r.expressway || r.kind === 'alley' || r.kind === 'path') continue; for (let i = 0; i + 1 < r.points.length; i++) { const [ax, az] = r.points[i], [bx, bz] = r.points[i + 1], dx = bx - ax, dz = bz - az, t = Math.max(0, Math.min(1, ((o.x - ax) * dx + (o.z - az) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(ax + dx * t - o.x, az + dz * t - o.z) < reach) near.push([ax, az, dx, dz, r.width / 2 + PAVE]); } }
+  const hit = (u, v) => { const x = o.x + u * c + v * s, z = o.z - u * s + v * c; return near.some(([ax, az, dx, dz, w]) => { const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(ax + dx * t - x, az + dz * t - z) < w; }); };
+  for (let k = 0; k < 4; k++) { const g = k % 2 ? 1 : -1, along = k < 2 ? o.d : o.w, half = (k < 2 ? o.w : o.d) / 2; let q = 0; for (; q < most; q += 0.1) { let n = 0; for (let i = 0; i <= 12; i++) { const a = (i / 12 - 0.5) * along * 0.74; if (k < 2 ? hit(g * (half - q), a) : hit(a, g * (half - q))) n++; } if (n < 2) break; } cut[k] = q; }
+  return cut;
+}
+
+/** Puts them up. c: { K, scene, buildings, grid, lite, high, winter, names, roads, free(x, z, hw, hd): is the ground clear of the Title Match } */
 export function raiseLandmarks(c) {
-  const { K, scene, buildings, grid, lite, names, free } = c;
+  const { K, scene, buildings, grid, lite, names, free, roads } = c;
   let tris = 0; const warm = new Set();
   for (const [list, ground] of AREAS) {
     const one = new OneMesh(skin());
-    for (const o of list) {
-      if (lite && o.desk) continue;
-      const r = o.rot || 0, k = Math.abs(Math.cos(r)), s = Math.abs(Math.sin(r)), aw = o.w * k + o.d * s, ad = o.w * s + o.d * k;
+    for (const o0 of list) {
+      let o = o0; if (lite && o.desk) continue;
+      let fx = 1, fz = 1; const r = o.rot || 0;
+      if (!o.fixed && !o.bridge) { const [a, b, e, f] = drawIn(o, roads); if (a + b + e + f > 0) { const u = (a - b) / 2, v = (e - f) / 2; fx = 1 - (a + b) / o.w; fz = 1 - (e + f) / o.d; o = { ...o, x: o.x + u * Math.cos(r) + v * Math.sin(r), z: o.z - u * Math.sin(r) + v * Math.cos(r), w: o.w * fx, d: o.d * fz, cut: [a, b, e, f] }; } }
+      const k = Math.abs(Math.cos(r)), s = Math.abs(Math.sin(r)), aw = o.w * k + o.d * s, ad = o.w * s + o.d * k;
       if (!free(o.x, o.z, aw / 2, ad / 2)) continue;
-      const a = new Skin(); a.opaque = lite; o.make(a, c); tris += a.tris;
+      const a = new Skin(lite); o.make(a, c); tris += a.tris;
       const b = new K.Building(o.x, o.z, aw, ad, o.h, { skipWindows: true });
       if (s > 0.02 && k > 0.02) b.obb = { hw: o.w / 2, hd: o.d / 2, c: Math.cos(r), s: Math.sin(r) };
       b._skipBodyIM = true; b.maxHp = b.hp = o.hp || Math.max(o.minor ? 24 : 100, Math.round(o.h * 3 + o.w * o.d * 0.05)); b.landmarkId = o.is || o.id;
@@ -57,14 +71,15 @@ export function raiseLandmarks(c) {
       b.pendingGLB = o.id + ' (procedural)'; b.debrisTint = o.tint || 0xb8b2a4;
       if (o.soft) b.crushOnContact = true; if (o.rooms) b.furnished = o.rooms; if (o.wet) b.onWater = true; if (o.pull) b.uproot = o.pull; if (o.metal) b.destructionMaterial = 'metal'; if (o.bridge) b.isBridge = true;
       b.group.matrixAutoUpdate = false; b.group.updateMatrix(); scene.add(b.group); buildings.push(b); grid.add(b);
-      const m = a.build();
+      const m = a.build(); if (fx !== 1 || fz !== 1) for (const q of m.children) q.geometry.scale(fx, 1, fz);
+      b.drawnIn = o.cut;
       if (lite || (o.minor && m.children.length === 1)) { one.add(b, m.children[0].geometry, o.x, o.z, r); continue; }
       m.position.set(o.x, 0, o.z); m.rotation.y = r; m.name = o.id; m.userData.procedural = true; m.matrixAutoUpdate = false; m.updateMatrix(); scene.add(m); b.customMesh = m;
       // (the pieces such a building breaks into are drawn with copies of its materials: one of each shown to the loading screen's warm-up)
       if (o.h >= 5) for (const q of m.children) if (!warm.has(q.material)) { warm.add(q.material); const im = new THREE.InstancedMesh(q.geometry, q.material, 1); im.setMatrixAt(0, m.matrix); im.castShadow = im.receiveShadow = q.castShadow; (b._warmSlots ||= []).push({ im, idx: 0 }); }
     }
     one.build(scene);
-    if (ground) { const a = new Skin(); ground(a, c); const m = a.build(); if (m.children.length) { const q = m.children[0]; q.castShadow = false; q.receiveShadow = true; q.matrixAutoUpdate = false; q.updateMatrix(); q.name = 'forecourts'; scene.add(q); } }
+    if (ground) { const a = new Skin(lite); ground(a, c); const m = a.build(); if (m.children.length) { const q = m.children[0]; q.castShadow = false; q.receiveShadow = true; q.matrixAutoUpdate = false; q.updateMatrix(); q.name = 'forecourts'; scene.add(q); } }
   }
   return tris;
 }
