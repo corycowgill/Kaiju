@@ -262,7 +262,8 @@ spread([(x, z, species(x, z, k) or guess(x, z)) for x, z, k, *_ in base], 0.35, 
 spread([(t[0], t[1], kind_of(' '.join(map(str, t[2:4])), t[4]) if (t[2] or t[3] or t[4]) else guess(t[0], t[1])) for t in osm], 0.7, 1)
 st = load(U + 'dc_street_trees.json'); st = st['trees']
 spread([(t[0], t[1], kind_of(f'{t[2]} {t[3]}')) for t in st if MAP.contains(Point(t[0], t[1]))], 0.9, 2)
-spread([(x, z, k) for k, x, z in plan.trees()], 0.8, 3)
+for kinds, where_, deep, step, share, seed in plan.SHORES: plan.grove(kinds, clean(river.buffer(deep).intersection(shape(where_)).difference(river.buffer(0.35))), step, share, seed)
+spread([(x, z, k) for k, x, z in plan.trees()], 0.8, 3); spread([(x, z, k) for k, x, z in plan.BEDTREES], 0.8, 4)   # (4: in a bed too)
 carr = U_([LineString(r['points']).buffer(r['width'] / 2 + 0.28, cap_style=2, join_style=2, mitre_limit=2) for r in L['roads'] if r['id'] not in plan.NO_CARS])
 bad = U_([carr, river, built.buffer(0.35), waterU.buffer(0.15), G.get('court', Polygon()), G.get('sand', Polygon()), G.get('clay', Polygon()), sitesU.buffer(0.45), *[shape(r) for r in plan.NO_TREES]])
 tree = STRtree(polys(bad)); bl = polys(bad)
@@ -275,10 +276,11 @@ def shift(x, z):
             q = (x + math.cos(a * math.pi / 4) * r, z + math.sin(a * math.pi / 4) * r)
             if ok(*q): return q
 pave = polys(U_([g for k, g in order if k in ('path', 'gravel', 'plaza', 'granite', 'brick', 'setts', 'asphalt', 'green', 'bed')])); pt = STRtree(pave)
-def paved(x, z): p = Point(x, z); return any(pave[i].distance(p) < 0.25 for i in pt.query(p.buffer(0.3)))
+def paved(x, z, l=pave, t=pt): p = Point(x, z); return any(l[i].distance(p) < 0.25 for i in t.query(p.buffer(0.3)))
+walked = polys(U_([g for k, g in order if k in ('path', 'gravel', 'plaza', 'granite', 'brick', 'setts', 'asphalt', 'step')])); wkt = STRtree(walked)
 trees = collections.defaultdict(list); n0 = len(T)
 for x, z, k, f in T:
-    q = shift(x, z) if f != 3 else ((x, z) if ok(x, z) and not paved(x, z) else None)
+    q = shift(x, z) if f < 3 else ((x, z) if ok(x, z) and not (paved(x, z) if f == 3 else paved(x, z, walked, wkt)) else None)
     if q: trees[k].append((round(q[0], 1), round(q[1], 1)))
 
 # ---- benches, lamps, bollards, bins, flagpoles ----
@@ -289,7 +291,7 @@ clear = U_([carr, river, built.buffer(0.1), waterU, sitesU.buffer(0.12)]); cl = 
 def fits(x, z): p = Point(x, z); return MAP.contains(p) and not any(cl[i].contains(p) for i in ct.query(p))
 benches = []
 for (x, z), e in [*pts('bench'), *[((x, z), {'ry': r}) for x, z, r in plan.BENCHES]]:
-    if not fits(x, z) or any(math.hypot(x - b[0], z - b[1]) < 0.42 for b in benches[-60:]): continue
+    if not fits(x, z) or any(math.hypot(x - b[0], z - b[1]) < 0.42 for b in benches[-60:]) or any(shape(r).contains(Point(x, z)) for r in plan.NO_BENCH): continue
     if 'ry' in e: benches.append((round(x, 2), round(z, 2), round(e['ry'], 2))); continue
     if e.get('direction', '').replace('.', '').isdigit(): r = math.radians(180 - float(e['direction']))
     else:

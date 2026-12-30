@@ -30,6 +30,16 @@ function lodge(m) {
   m.box(st, 0.5, 0.74, 0.5, 0, 0, -0.05, 'nsb'); m.box('brick', 0.26, 0.62, 0.26, 0.5, 1.0, -0.16, 'b', 0x3a3230); m.at(1.35, 0.98, E, () => { m.arch('door', 0.36, 0.62, 0, 0.02, 0.03); m.box(t, 0.6, 0.05, 0.3, 0, 0, 0.15, 'nb'); });
 }
 
+/** The Park Police's stables on the Mall, 2023: a long low house of pale boards with the sun's panels on its roof, stall doors along it, three wings to the yard, a glazed way in between the two paddocks. */
+function stables(m) {
+  const st = 'white', y = 0.84, wd = 0x9a7a55, bar = [[-6.7, -2.2, 6.8, 1.0], [-6.6, 1.0, -4.0, 3.2], [-1.4, 1.0, 1.2, 3.4], [4.2, 1.0, 6.6, 2.9], [-0.8, -7.9, 1.2, -2.2]];
+  for (const q of bar) m.faces([rect(...q)], 0, { m: st, bay: 0.95, edge: 0.3, least: 0.6, plinth: 0.1, floors: [fl(y, 'small', { w: 0.42, y: 0.34, t: 0.82, pic: 'office' })] });
+  m.at(0.05, -0.6, E, () => m.gable('lead', 3.2, 0.66, 13.5, 0, y, 0, st, 0.16)); for (const [x0, z0, x1, z1] of bar.slice(1)) m.gable('lead', x1 - x0, 0.42, z1 - z0 + 0.3, (x0 + x1) / 2, y, (z0 + z1) / 2, st, 0.1);
+  const lie = (z) => y + 0.72 - Math.abs(z + 0.6) * 0.66 / 1.6; for (const s of [-1, 1]) for (let i = 0; i < 12; i++) { const a = -6.3 + i * 1.06, b = a + 1.0, p = -0.6 + s * 0.22, q = -0.6 + s * 1.5; if (s > 0) m.quad(0x1c2733, [a, lie(q), q], [b, lie(q), q], [b, lie(p), p], [a, lie(p), p]); else m.quad(0x1c2733, [b, lie(q), q], [a, lie(q), q], [a, lie(p), p], [b, lie(p), p]); }
+  m.at(0.2, -7.9, N, () => { m.box(wd, 2.2, 0.08, 0.7, 0, y - 0.06, 0.3); for (const s of [-1, 1]) m.box(wd, 0.08, y, 0.08, s * 0.95, 0, 0.58, 'b'); m.pic('glassDoor', [-0.5, 0.02], [0.5, 0.02], 0, 0.72); });
+  if (!m.far) m.at(0, -2.2, N, () => { for (const x of [-6, -5, -4, -3, 1.9, 2.9, 3.9, 4.9, 5.9]) { m.box(wd, 0.5, 0.66, 0.05, x, 0, 0.03, 'nb'); m.box(0x23282a, 0.44, 0.22, 0.02, x, 0.38, 0.055, 'nb'); } });
+}
+
 // ---------------------------------------------------------------- 15th Street and Pennsylvania Avenue
 /** A wall facing +z from x0 to x1 with a bay in it, xa to xb and ya to yb, d deep: n columns in the opening, windows on its back wall. */
 function antis(m, st, x0, x1, y0, y1, xa, xb, ya, yb, d, n, r, win, order = 'ionic') {
@@ -181,6 +191,7 @@ const ROWS = [
 export const TOWN = [
   { id: 'washington_monument', of: 'b0', make: monument, stone: 0xdcd6c8, top: 33.9, phone: 1 },
   { id: 'monument_screening', name: 'Washington Monument', x: -88.05, z: -32.75, w: 2.5, d: 2.6, h: 1, make: screening, phone: 1 },
+  { id: 'park_police_stables', name: 'U.S. Park Police Horse Stables', x: -261.7, z: 6.2, w: 13.5, d: 8, h: 1.5, make: stables, stone: 0xdad7cc },
   { id: 'survey_lodge', of: 'b1565', name: 'Survey Lodge', rot: 0.553, make: lodge, stone: 0xb9b6ae, h: 1.4, phone: 1 },
   { id: 'riggs_national_bank', of: 'b524', name: 'Riggs National Bank', make: riggs }, { id: 'american_security_and_trust_company_buil', of: 'b1726', name: 'American Security and Trust Company Building', make: security },
   { id: 'american_security_building', of: 'b450', name: 'American Security Building', make: securityOffice, hm: 28.5 }, { id: 'treasury_annex', of: 'b818', name: 'Treasury Annex', make: annex, hm: 23.5 },

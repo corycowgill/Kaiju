@@ -203,3 +203,60 @@ _rub = Polygon([(456.3, 137.86), (456.53, 137.87), (456.78, 138.05), (456.82, 14
 _chip = Polygon([(452.14, 140.92), (453.26, 142.0), (454.09, 142.46), (455.9, 143.16), (457.52, 143.51), (457.64, 147.02), (453.96, 147.58), (453.93, 148.89), (451.04, 148.96), (450.2, 149.16), (449.23, 148.38), (449.76, 147.09), (450.88, 143.84)])
 FIRST += [('rubber', _rub), ('sand', _chip), ('sand', Polygon(_gp((1206, 482), (1262, 482), (1258, 578), (1204, 576)))), ('gravel', Polygon(_gp((1029, 411), (1043, 411), (1042, 490), (1028, 490)))), ('gravel', Polygon(_gp((1053, 411), (1067, 411), (1068, 490), (1055, 490))))]
 NO_TREES += [_rub.buffer(0.9), Polygon(_gp((900, 340), (1005, 370), (1005, 470), (870, 470), (850, 440))).buffer(0.4), rect(466.6, 147.4, 477, 153.4)]
+
+# ---- the Monument's plaza, paved to its foot: pale granite, two darker rings in it and a dark edge (the marble seats on it are dc.js's) ----
+NO_BENCH = [oval(-90.9, -32.65, 8)]
+FIRST += [('slate', U([ring(-90.9, -32.65, 3.08, 2.86), ring(-90.9, -32.65, 4.6, 4.36), ring(-90.9, -32.65, 7.55, 7.28)])), ('plaza', Polygon(oval(-90.9, -32.65, 7.28, n=64)))]
+
+# ---- Folger Park and Providence Park: what of them lies on the map, off the air's picture (px: 44 a unit) ----
+_fp = lambda *l: [(451.8 + x / 44, 63.1 + y / 44) for x, y in l]
+_walk = lambda w, *l: LineString(_fp(*l)).buffer(w / 2, cap_style=2, join_style=1, quad_segs=3)
+FIRST += [('path', U([_walk(0.55, (800, 120), (800, 800)), _walk(0.55, (905, 120), (905, 800)), _walk(0.5, (470, 400), (1130, 400)), _walk(0.5, (470, 520), (1130, 520)), Polygon(_fp((750, 365), (945, 365), (945, 560), (750, 560))),
+                      smooth(LineString(_fp((800, 200), (640, 232), (540, 245), (482, 300), (465, 400), (465, 480), (490, 570), (560, 630), (700, 685), (850, 710), (1000, 690), (1130, 648)))).buffer(0.28), smooth(LineString(_fp((900, 190), (1000, 205), (1130, 250)))).buffer(0.26),
+                      _walk(0.7, (370, 150), (500, 262)), _walk(0.7, (390, 760), (520, 605))])),
+          ('path', U([_walk(0.62, (330, 900), (1130, 1580)), _walk(0.62, (340, 1790), (1130, 1093)), Polygon(_fp((818, 1308), (882, 1308), (882, 1372), (818, 1372))), _walk(0.6, (360, 880), (360, 1800)), _walk(0.6, (330, 906), (1130, 906)), _walk(0.6, (330, 1772), (1130, 1772))])),
+          ('bed', U([Polygon(_fp(*q)) for q in (((820, 220), (890, 220), (890, 360), (820, 360)), ((820, 568), (890, 568), (890, 690), (820, 690)), ((500, 420), (745, 420), (745, 500), (500, 500)), ((950, 420), (1108, 420), (1108, 500), (950, 500)))])),
+          ('lawn', Polygon(rect(460.4, 66.4, 477, 80.8))), ('lawn', Polygon(rect(460.4, 83.6, 477, 103.6)))]
+_fo, _pr = Polygon(rect(460.9, 67.2, 476.6, 80.2)), Polygon(rect(460.9, 84.6, 476.6, 102.8))
+NO_TREES.append(_fp((760, 375), (1110, 375), (1110, 545), (760, 545)))
+grove(['oak', 'holly', 'oak', 'pine', 'linden', 'small'], _fo, 2.7, 0.85, 41)
+grove(['oak', 'oak', 'linden'], U([Polygon(_fp((372, 985), (640, 1160), (560, 1450), (380, 1600))), Polygon(_fp((1000, 940), (1110, 940), (1110, 1300), (1010, 1300))), Polygon(_fp((880, 1500), (1010, 1500), (1010, 1650), (880, 1650)))]), 2.9, 0.95, 42)
+grove(['pine', 'oak', 'holly', 'small'], U([Polygon(_fp((520, 920), (890, 920), (870, 1060), (560, 1060))), Polygon(_fp((400, 1690), (1110, 1650), (1110, 1750), (420, 1750)))]), 2.6, 0.85, 43)
+for x, z, r in ((469.4, 72.4, math.pi / 2), (469.4, 74.8, math.pi / 2), (472.9, 72.4, -math.pi / 2), (472.9, 74.8, -math.pi / 2), (470.3, 93, 0.7), (471.9, 93, -0.7), (465, 89.4, 2.6), (466, 98.6, 0.6)): BENCHES.append((x, z, r))
+LAMPS += [(468.5, 71.2), (473.6, 71.2), (468.5, 76.2), (473.6, 76.2), (470.2, 94.8), (464.4, 87), (464.4, 100.6)]
+
+# ---- Ash Woods about the District's memorial; the Senate's park between Louisiana Avenue and Delaware; round the stables ----
+NO_TREES += [oval(-233.9, 8.9, 3.6), rect(-236.9, -8, -230.9, 20), rect(-270.6, -2.2, -254.4, 16), rect(-279.8, 5.6, -271, 14.8), rect(420.8, -66.8, 429.6, -49.2), rect(-309.4, -106, -305.7, -93.4)]
+grove(['oak', 'oak', 'elm', 'linden', 'oak', 'small'], U([Polygon([(-254, -4.6), (-237.6, -4.8), (-237.6, 17), (-254, 16.8)]), Polygon([(-230.4, -4.8), (-207, -5), (-203.6, 0), (-208, 6.6), (-218, 14), (-230.4, 16.6)])]), 3.3, 0.85, 44)
+grove(['oak', 'oak', 'linden', 'elm', 'small', 'oak', 'holly'], Polygon([(369.6, -156), (388.9, -174.4), (396.8, -171.6), (392, -154.6), (370, -154.6)]), 3.3, 0.85, 45)
+grove(['cherry', 'small', 'oak'], rect(-290, -1, -281, 15), 3.0, 0.85, 46)
+FIRST += [('sand', soft(-268, 0.5, -263.2, 3.6)), ('sand', soft(-259.8, 0.7, -255.6, 3.6)), ('sand', soft(-279.3, 6.4, -274.2, 14.2, 1.6)), ('path', Polygon(rect(-262.6, -4, -260.4, -1.7))), ('asphalt', Polygon([(-270.3, 9.2), (-256.6, 9.2), (-256.4, 11), (-259.4, 16.2), (-270.3, 15.6)]))]
+
+# ---- what the surveys leave out and the air's picture of 2025 shows: a list for trees that stand in beds, and bands along the water [kinds, where, how deep, step, share, seed] ----
+BEDTREES = []
+def planted(*a, **o):
+    n = len(TREES); grove(*a, **o); BEDTREES.extend(TREES[n:]); del TREES[n:]
+SHORES = [
+    ('cherry', [(-262, 40), (-240, 24), (-190, 24), (-190, 38), (-236, 40), (-250, 58), (-246, 76), (-232, 90), (-196, 112), (-184, 134), (-200, 134), (-214, 112), (-244, 98), (-262, 74)], 5.6, 1.9, 0.92, 51),   # (the ring of cherries round the Tidal Basin, where nobody has counted them)
+    ('cherry', rect(-82, 84, -56, 126), 5, 1.9, 0.9, 52), ('cherry', rect(-198, -8, -124, 24), 3, 2.0, 0.9, 53),
+    (['cherry', 'oak', 'linden', 'cherry', 'oak'], [(-160, 176), (-60, 276), (-90, 276), (-160, 206)], 4, 3.0, 0.9, 54), (['oak', 'cherry', 'linden', 'cherry'], rect(-20, 176, 90, 276), 3.6, 2.8, 0.9, 55)]
+# Constitution Gardens' trees along the avenue, the yews and hollies about Lincoln's hill, the pines and oaks west of Roosevelt's rooms, Grant's own, the Ellipse's corners
+grove(['oak', 'elm', 'linden', 'oak', 'small', 'oak'], Polygon([(-308, -85.4), (-292, -85.4), (-262, -84.8), (-262, -80.4), (-272, -82), (-284, -82), (-296, -78.4), (-310, -78.6)]), 3.2, 0.85, 61)
+grove(['oak', 'linden', 'oak', 'small', 'elm'], Polygon([(-258, -84.9), (-201, -84.8), (-201, -79.6), (-214, -80.4), (-226, -76.6), (-238, -77.6), (-250, -76), (-259, -79)]), 3.2, 0.9, 62)
+grove(['holly', 'holly', 'pine', 'oak', 'holly'], U([Polygon(oval(-350, -28.2, 14.6)).difference(U([Polygon(rect(-358.6, -39.4, -330, -17.2)), Polygon(rect(-352, -30.8, -330, -25.6))]))]), 2.7, 0.92, 63)
+grove(['oak', 'pine', 'oak', 'linden'], U([Polygon([(-284, 76.4), (-270, 63), (-264.6, 65), (-267, 73), (-278, 81)]), Polygon([(-271, 88), (-259, 87), (-249, 96), (-255, 104.4), (-265, 101)])]), 2.9, 0.9, 64)
+grove(['oak', 'linden', 'oak'], U([Polygon(rect(295.6, -57, 301.4, -48.2)), Polygon(rect(296, -32.6, 301.6, -26.4))]), 2.5, 0.9, 65)
+grove(['oak', 'elm', 'linden', 'oak', 'small', 'holly'], Polygon(rect(-160, -160.6, -68, -95.6)).difference(Polygon(oval(-112.2, -132, 38.4, 29.4))), 3.9, 0.6, 66)
+grove(['small', 'oak', 'holly', 'cherry'], Polygon([(-444, -248), (-436, -250), (-431.6, -244), (-433, -235), (-438, -235), (-444, -243)]), 2.8, 0.8, 67)
+# the Monument's cherries
+grove(['cherry'], Polygon(oval(-133.8, -74.6, 6.2, 4.6)), 2.0, 0.95, 68); grove(['cherry'], U([Polygon(oval(-138.9, -63, 2.4, 2)), Polygon(oval(-137.4, -14.6, 3.2, 2)), Polygon(oval(-90.6, -5.2, 5.4, 3.4)), Polygon([(-95, 1), (-83, -1), (-70, -11), (-67, -3), (-74, 3.4), (-92, 5.4)])]), 2.1, 0.9, 69)
+
+# ---- the National Garden beside the Conservatory: a winding walk among trees and shrubs, the patterned court; trees in the beds there, before the glass house and round Bartholdi's fountain (px: 15.38 a unit) ----
+_ng = lambda *l: [(255 + x / 15.38, -75 + y / 15.38) for x, y in l]
+_ngw = U([smooth(LineString(_ng((108, 1132), (190, 1112), (222, 1160), (290, 1192), (330, 1150), (392, 1172)))).buffer(0.36), smooth(LineString(_ng((222, 1160), (214, 1240)))).buffer(0.3), smooth(LineString(_ng((290, 1192), (300, 1246)))).buffer(0.3)])
+FIRST += [('bed', U([Polygon(oval(*_ng((x, y))[0], 0.95, 0.62, 12)) for x in (408, 454) for y in (1134, 1162, 1192, 1220)])), ('setts', ring(*_ng((431, 1177))[0], 0.8, 0.5)), ('path', _ngw), ('bed', Polygon(_ng((178, 1096), (300, 1062), (312, 1112), (384, 1122), (384, 1240), (190, 1240), (206, 1180))).difference(_ngw)), ('plaza', Polygon(_ng((386, 1116), (476, 1116), (476, 1238), (386, 1238))))]
+planted(['small', 'oak', 'holly', 'small', 'linden', 'pine'], Polygon(_ng((78, 1112), (300, 1052), (384, 1122), (384, 1240), (78, 1240))).difference(Polygon(oval(265.1, 1.1, 2.6))), 2.2, 0.75, 71)
+planted(['small', 'holly', 'oak', 'small'], U([Polygon(_ng((500, 960), (620, 900), (780, 890), (790, 1010), (720, 960), (560, 990)))]), 2.4, 0.7, 72)
+planted(['small', 'holly', 'small', 'linden'], Polygon(_ng((500, 1340), (806, 1340), (806, 1720))).difference(Polygon(oval(300.3, 18.8, 5.6))), 2.3, 0.6, 73)
+planted(['small', 'holly', 'cherry', 'small'], Polygon(_ng((178, 1096), (300, 1062), (384, 1122), (384, 1240), (190, 1240))), 1.9, 0.6, 74)
+grove(['oak', 'linden', 'oak', 'elm', 'small'], U([Polygon([(-344.6, -4.6), (-338, -6.4), (-324, 11.4), (-344.6, 11.4)]).difference(Polygon(rect(-339, -1, -331, 8)))]), 3.0, 0.8, 75)   # (between Lincoln's circle and French Drive, about the refreshment stand's lawn)
