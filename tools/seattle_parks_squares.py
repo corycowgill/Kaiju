@@ -259,4 +259,30 @@ def greenway(B):
     for i in range(0, n, 5): q = edge.interpolate((i + 1) * 1.9); z.put('bench', q.x, q.y, 0.75)
     z.lamps('mast', 6.5, edge); return z
 
-def squares(B): return [*(f(B) for f in (freeway, pioneer, market, retail, chinatown, belltown, union, hills)), *pier48(B), greenway(B)]
+def verges(B):
+    """The green nobody named: an empty lot gone to meadow on Western Avenue, Denny Playfield, the slopes under the ramps, the yards between houses."""
+    K = kit(B); lot, field = K('park_28'), K('park_42'); m = B.Zone('meadow_lot', poly=lot, base='meadow'); h = lambda a, b: (math.sin(a * 91.7 + b * 47.3) * 43758.5453) % 1
+    x0, y0, x1, y1 = lot.bounds; m.paint('gravel', strip(0.5, x0 + 1, y0 + 5, (x0 + x1) / 2, (y0 + y1) / 2, x1 - 1, y1 - 4)); m.paint('bed', lot.difference(lot.buffer(-0.7)).intersection(box((x0 + x1) / 2, y0, x1, y1)))
+    e = max(B.polys(m.poly.buffer(-0.12)), key=lambda q: q.area).exterior; m.line('fence', *[v for q in e.simplify(0.1).coords for v in q]); m.grove(lot.difference(lot.buffer(-2.2)).intersection(box((x0 + x1) / 2, (y0 + y1) / 2, x1, y1)), ['maple', 'cedar', 'maple'], 2.6, 2); m.put('boulder', (x0 + x1) / 2, y0 + 9, 0.4, 0.3)
+    f = B.Zone('denny_playfield', poly=field, base='lawn'); x0, y0, x1, y1 = field.bounds; f.paint('dirt', box(x1 - 3.0, (y0 + y1) / 2, x1 - 0.2, (y0 + y1) / 2 + 2.6)); f.trees += [[x0 + 1.2, y0 + 1.2, 'maple'], [x0 + 4.0, y0 + 1.4, 'elm'], [x1 - 3.6, y0 + 1.2, 'maple'], [x1 - 1.2, y0 + 1.4, 'elm'], [x0 + 1.4, y1 - 1.8, 'fir'], [x0 + 3.0, y1 - 1.4, 'cedar']]
+    f.line('fence', x1 - 0.2, (y0 + y1) / 2 - 1.5, x1 - 0.2, (y0 + y1) / 2 + 3.6, x1 - 3.4, (y0 + y1) / 2 + 3.6)
+    for y in (0.35, 0.6): f.put('bench', x0 + 0.5, y0 + (y1 - y0) * y, 1.57)
+    out = [m, f]; decks = B.U(*[LineString(r['points']).buffer(max(r['width'], 4) / 2 + 2.0) for r in B.L['roads'] if r.get('expressway') and len(r['points']) > 1]); ex = B.U(*[LineString(r['points']).buffer(r['width'] / 2 + 5) for r in B.L['roads'] if r.get('expressway') and len(r['points']) > 1]); own = B.U(*[z.poly for z in B.DONE]); wild, yard = [], []
+    for p in B.L['parks']:
+        if p['kind'] == 'plaza' or p.get('surface') == 'pier' or p.get('fill') or p['id'].startswith('fill_') or p.get('name'): continue
+        q = B.clean(Polygon(p['polygon'])).difference(own.buffer(0.02))
+        if q.area < 7 or p['id'] in ('park_28', 'park_42'): continue
+        (wild if q.intersection(ex).area > q.area * 0.25 or p.get('surface') == 'trees' else yard).append(q)
+    w = B.Zone('slopes', poly=B.U(*wild), base='meadow'); g = w.poly
+    for i, q in enumerate(B.polys(g)):
+        a, b, c, d = q.bounds; n = max(1, int(q.area / 14)); w.paint('wood', B.U(*[C(a + (c - a) * h(i, k), b + (d - b) * h(k, i + 3), 1.1 + 1.5 * h(k, i)) for k in range(n * 2)]).intersection(q)); w.grove(q.buffer(-0.55).difference(decks), ['fir', 'maple', 'cedar', 'maple', 'maple'], 3.3, i)
+    w.paint('gravel', B.U(*[LineString(r['points']).buffer(max(r['width'], 4) / 2 + 1.1) for r in B.L['roads'] if r.get('expressway') and len(r['points']) > 1]).intersection(g))
+    y = B.Zone('yards', poly=B.U(*yard), base='lawn')
+    for i, q in enumerate(B.polys(y.poly)):
+        a, b, c, d = q.bounds; long = c - a > d - b; y.paint('bed', q.difference(q.buffer(-0.6)).intersection(box(a, b, c, (b + d) / 2) if long else box(a, b, (a + c) / 2, d))); y.grove(q.buffer(-0.8).difference(decks), ['maple', 'cherry', 'elm', 'redmaple'], 3.4, i)
+        r = q.representative_point()
+        if q.area > 14: y.put('bench', r.x, r.y, 0 if long else 1.57)
+    return out + [w, y]
+
+def squares(B):
+    first = B.DONE; out = [*(f(B) for f in (freeway, pioneer, market, retail, chinatown, belltown, union, hills)), *pier48(B), greenway(B)]; B.DONE = first + out; return out + verges(B)

@@ -162,4 +162,4 @@ def lake(B):
     return [z]
 
 def zones(B):
-    return [center(B), *waterfront(B), *piers(B), *sculpture(B), *lake(B), *squares(B)]
+    B.DONE = [center(B), *waterfront(B), *piers(B), *sculpture(B), *lake(B)]; return [*B.DONE, *squares(B)]
