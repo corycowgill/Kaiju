@@ -352,7 +352,7 @@ export function buildDc(scene, world, opts, K) {
   const glb = opts.glb !== undefined ? !!opts.glb : !lite;
   K.setBuildingLite(lite);
   setLookLayerKey('dc', DC_LOOK.key, DC_LOOK.az); // (dc-design's light: dcLook.js)
-  const smallCull = glb && lite ? { px: 3, maxH: 2, keep: /tree|lamp/i } : null;
+  const smallCull = glb && lite ? { px: 3, maxH: 2, keep: /tree|lamp|flagpole/i } : null;
   const instance = () => K.instanceStaticClones(scene, !glb ? Infinity : lite ? 240 : 120, lite ? 185 : 150, smallCull);
   K.setBuildingTile(!glb || lite ? Infinity : 400, 0, !glb || lite ? 0 : Infinity); // (the street kit's light pieces: one draw each for the whole map)
   const B = L.bounds;
@@ -815,7 +815,7 @@ export function buildDc(scene, world, opts, K) {
 
   // ---- the Washington Monument's circle of 50 flags, and the marble benches inside it ----
   // (props like the lamps: a blow lays them down. Not where the Title Match venue reaches the circle)
-  const mon = glb && L.landmarks.find((lm) => lm.id === 'washington_monument');
+  const mon = L.landmarks.find((lm) => lm.id === 'washington_monument');
   if (mon) {
     K.onTemplatesReady(() => {
       const round = (r, list, turn) => list.map((a) => ({ x: mon.x + Math.cos(a) * r, z: mon.z - Math.sin(a) * r, ry: turn ? a + Math.PI / 2 : 0 })).filter((q) => !inRingBox(q.x, q.z)), one = () => new THREE.Vector3(1, 1, 1);

@@ -55,4 +55,4 @@ const PROPS = {
   flagpole: (m) => m.box(0x9a9a94, 0.14, 0.05, 0.14, 0, 0, 0, 'b').flag(0, 0, 0, 1.6, 'flag', 0.45, 0.62),
   bench: (m) => m.box('marble', 1.24, 0.045, 0.24, 0, 0.055, 0).box('marble', 1.1, 0.055, 0.16, 0, 0, 0, 'tb'),
 };
-export function madeProp(kind, lite) { const k = 'prop|' + kind + (lite ? '|far' : ''); if (!_made.has(k)) { const m = new Mason(2, !!lite); PROPS[kind](m); const g = m.geometry(); g.userData.shared = true; _made.set(k, g); } const s = new THREE.Group(), im = new THREE.Mesh(_made.get(k), material()); im.name = 'dc_' + kind; im.castShadow = im.receiveShadow = true; s.add(im); return s; }
+export function madeProp(kind, lite) { const k = 'prop|' + kind + (lite ? '|far' : ''); if (!_made.has(k)) { const m = new Mason(2, !!lite); PROPS[kind](m); const g = m.geometry(); g.name = 'dc_' + kind; g.userData.shared = true; _made.set(k, g); } const s = new THREE.Group(), im = new THREE.Mesh(_made.get(k), material()); im.name = 'dc_' + kind; im.castShadow = im.receiveShadow = true; s.add(im); return s; }

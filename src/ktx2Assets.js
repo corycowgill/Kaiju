@@ -1283,8 +1283,6 @@ export const KTX2_VARIANTS = new Set([
   "buildings/dc/heroes/multiculture_student_service_center.glb",
   "buildings/dc/heroes/munson_hall.glb",
   "buildings/dc/heroes/nab.glb",
-  "buildings/dc/heroes/national_museum_of_african_art.glb",
-  "buildings/dc/heroes/national_museum_of_asian_art.glb",
   "buildings/dc/heroes/national_saving_and_trust_company.glb",
   "buildings/dc/heroes/nbc_newschannel_c_span.glb",
   "buildings/dc/heroes/newman_catholic_student_center.glb",
