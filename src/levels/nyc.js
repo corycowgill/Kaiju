@@ -641,13 +641,11 @@ export function buildNyc(scene, world, opts, K) {
   // ---- ground ----
   const GROUND = Math.max(B.maxX - B.minX, B.maxZ - B.minZ) + 1000;
   {
-    const rep = GROUND / 6;
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(GROUND, GROUND, 1, 1), new THREE.MeshStandardMaterial({
-      map: K.loadTileTex('sidewalk_color.jpg', rep, rep), normalMap: K.loadDataTex('sidewalk_normal.jpg', rep, rep),
-      normalScale: new THREE.Vector2(0.8, 0.8), roughnessMap: K.loadDataTex('sidewalk_roughness.jpg', rep, rep),
-      roughness: 0.95, color: 0x9c9a94,
-    }));
-    ground.rotation.x = -Math.PI / 2;
+    // (what lies open between the houses, and round a tower's foot: New York's flagstones, laid with the grid, a shade under the pavements'.
+    //  The city kit's herringbone was here, at six units to the picture: each brick of it seven metres long)
+    const flags = nycGround(new THREE.MeshStandardMaterial({ roughness: 1 }), 'pavement'), plane = new THREE.PlaneGeometry(GROUND, GROUND, 1, 1);
+    flags.color.setHex(0xc9c6be); plane.rotateX(-Math.PI / 2); // (lying flat in its own frame: the ground's shader reads the normal there)
+    const ground = new THREE.Mesh(plane, flags);
     ground.position.set(cxB, 0, czB);
     ground.receiveShadow = true;
     ground.renderOrder = 1;
@@ -840,6 +838,10 @@ export function buildNyc(scene, world, opts, K) {
   const onFoot = LK.offFreeways(roads);
   for (const q of L.paths) if (!q.laid) for (const way of onFoot(q.points)) for (const pts of clipVenue(way, 0)) addBatch(ribbon(pts, -Math.max(0.3, q.width / 2), Math.max(0.3, q.width / 2), 0.04), D.gravel);
   const inBuilding = LK.lotIndex(L.buildings, 0.25); // (the survey's trees and the map's outlines do not agree everywhere: crowns came up through the roofs)
+  // (the parks' own trees, benches and lamps: not in a house or on the rink's ice either, and none where the ground is kept open. The Library's terrace and the
+  //  old hospital's shell have trees standing in them)
+  const inLandmark = LK.lotIndex(L.landmarks.filter((lm) => Math.abs(Math.sin(2 * (lm.rotY || 0))) > 0.05 && !/^(nypl|smallpox_hospital)$/.test(lm.id)), 0.15);
+  const taken = (x, z) => inBuilding(x, z) || inLandmark(x, z) || CLEAR.some((poly) => pointInPoly(x, z, poly));
   const treeOK = (x, z, poly) => (!poly || pointInPoly(x, z, poly)) && !isWater(x, z) && !onRoad(x, z, 1.2) && !onLandmark(x, z) && !inBuilding(x, z);
   let trees = 0;
   // The surveyed trees, in order until the cap: every elm (the Mall), Central
@@ -1104,7 +1106,7 @@ export function buildNyc(scene, world, opts, K) {
     one.build(scene);
   }
   // ---- the landmarks built in code ----
-  const own = { K, scene, world, L, M, D, lite, glb, ring, buildings, grid, animators, addBatch, ribbon, polygonGeom, pointInPoly, distToPolyline, isWater, inRingBox, onRoad, splash: waterSplash,
+  const own = { K, scene, world, L, M, D, lite, glb, ring, buildings, grid, animators, addBatch, lawnMat, ribbon, polygonGeom, pointInPoly, distToPolyline, isWater, inRingBox, onRoad, taken, splash: waterSplash,
     names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])), tree: (x, z, s, kind, y = 0) => { if (y < 0.5 && onDeck(x, z, 0.4)) return; const t = makeParkTree(x, z, s * PS, kind); if (y) t.position.y += y; scene.add(t); } };
   buildNycOwn(own);
 

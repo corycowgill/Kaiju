@@ -22,9 +22,12 @@ function texture(file, color = false) {
 const NYC_MAPS = { asphalt: 'asphalt', pavement: 'sidewalk', lawn: 'lawn', grass: 'lawn', plaza: 'plaza', gravel: 'park_path', rock: 'rock' };
 const TINT = { lawn: 0xffffff, grass: 0xe4ecd6, gravel: 0xffffff, pavement: 0xffffff, plaza: 0xffffff, rock: 0xffffff, asphalt: 0xffffff };
 
+const GRID = new THREE.Vector2(0.8755, -0.4833);
 /** Ground surface: kind 'grass' | 'lawn' | 'pavement' | 'plaza' | 'asphalt' | 'gravel' (park paths) | 'rock'. */
 export function nycGround(material, kind, wear = 0) {
   const k = kind === 'lawn' ? 'grass' : kind === 'gravel' || kind === 'marble' || kind === 'plaza' || kind === 'rock' ? 'pavement' : kind;
+  // (Manhattan's streets are turned 28.9 degrees against the map, and its pavements are laid along them)
+  if (k === 'pavement') material.userData.chicagoTurn = GRID;
   chicagoGround(material, k, wear);
   const own = NYC_MAPS[kind];
   if (own) {

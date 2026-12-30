@@ -115,6 +115,7 @@ const at = ([x, z], o = {}) => ({ x, z, ...o });
 export const MOVED = {
   un_general_assembly: at(UN(-6.93, -25.2).map((v) => v + 5.6), { rot: R, w: 11, d: 27 }), // (it lies square with the avenue; its model stands 28 m north-west of the place given)
   pulitzer_fountain: at([158.4, -56.2]), sherman_monument: at([167.7, -73.2]), pepsi_cola_sign: at([420.7, 308]),
+  bethesda_terrace: at([204.2, -282.6]), // (its fountain on the fountain of the map, its back against the drive; the map's own pool is left dry: nyc_parks.json)
 };
 /** Landmarks the layout has not, whose models are there. */
 export const ADDED = [
@@ -167,7 +168,7 @@ export const HIGH_LINE = [[-405.3,377.6,1.08],[-404.6,373.7,1.03],[-403.1,370.0,
 /** ..and its spur over Tenth Avenue. */
 export const SPUR = [[-319.6, 199.7, 1.2], [-315.4, 202.2, 1.15], [-311.2, 204.6, 1.15], [-307, 207, 1.3], [-302.6, 209.6, 1.45]];
 /** The ground under both, as rings: no tree stands there. */
-export const CLEAR = [[[-19.4, -59], [-17.4, -59], [-17.4, 7.6], [-19.4, 7.6]].map((p) => UN(...p)), [[-20, 6.2], [-5.8, 6.2], [-5.8, 12], [-20, 12]].map((p) => UN(...p)), [[2.4, -26.4], [14, -26.4], [14, 2.8], [2.4, 2.8]].map((p) => UN(...p)), [[-13, -40], [0, -40], [0, -11], [-13, -11]].map((p) => UN(...p)), [[25, -18], [29.6, -18], [29.6, 9], [25, 9]].map((p) => MSG(...p))];
+export const CLEAR = [[[-19.4, -59], [-17.4, -59], [-17.4, 7.6], [-19.4, 7.6]].map((p) => UN(...p)), [[-20, 6.2], [-5.8, 6.2], [-5.8, 12], [-20, 12]].map((p) => UN(...p)), [[2.4, -26.4], [14, -26.4], [14, 2.8], [2.4, 2.8]].map((p) => UN(...p)), [[-13, -40], [0, -40], [0, -11], [-13, -11]].map((p) => UN(...p)), [[25, -18], [29.6, -18], [29.6, 9], [25, 9]].map((p) => MSG(...p)), [[-437.4, 281.6], [-433.2, 281.6], [-433.2, 285.8], [-437.4, 285.8]], [[-12.7, -6.6], [10.2, -6.6], [10.2, 1.4], [-12.7, 1.4]].map((p) => ROCK(...p))]; // (nor under Pier 62's carousel; and none in the Channel Gardens and round the rink: from Fifth Avenue one sees the tower)
 export const HIGH_LINE_STRIPS = [HIGH_LINE, SPUR].map((l) => { const side = (s) => l.map((p, i) => { const a = l[Math.max(0, i - 1)], b = l[Math.min(l.length - 1, i + 1)], k = s * (p[2] + 1.1) / Math.hypot(b[0] - a[0], b[1] - a[1]); return [p[0] - (b[1] - a[1]) * k, p[1] + (b[0] - a[0]) * k]; }); return [...side(1), ...side(-1).reverse()]; });
 /** Lots cut back from the High Line's strip: it runs down town as the grid does, so it takes a slice out of a lot; what is left
  *  on either side of it stands, if a house fits there. */

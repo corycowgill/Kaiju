@@ -184,7 +184,7 @@ function imagine() {
 
 export function buildCentralPark(c) {
   const { L, lite, animators, inRingBox } = c, J = L.park; if (!J) return {};
-  const Q = parkQuarter(c), prop = props(c), jets = parkJets(c), out = dressParks({ ...c, inRingBox: (x, z, a, b) => inRingBox(x, z, a, b) || !!c.L.keepClear?.(x, z) }, Q), small = (S, x, z, r = 0, reach = 0.4) => { if (!inRingBox(x, z, reach, reach)) Q.small(S, x, z, r, reach); };
+  const Q = parkQuarter(c), prop = props(c), jets = parkJets(c), out = dressParks({ ...c, inRingBox: (x, z, a, b) => inRingBox(x, z, a, b) || !!c.L.keepClear?.(x, z) || onPlinth(x, z) || c.taken(x, z) }, Q), small = (S, x, z, r = 0, reach = 0.4) => { if (!inRingBox(x, z, reach, reach)) Q.small(S, x, z, r, reach); };
   const put = (id, name, x, z, r, box, S, o = {}) => Q.put(id, x, z, r, box, S, { one: true, name, ...o }), stand = (kind, x, z, r = 0, y = 0) => { if (!inRingBox(x, z)) prop(kind, x, z, r, y); };
 
   // ---- the Lake ----
@@ -236,6 +236,11 @@ export function buildCentralPark(c) {
 
   // ---- Tavern on the Green (Jacob Wrey Mould, 1870, for the sheep of the meadow) ----
   houseOf(Q, 'tavern_on_the_green', 'Tavern on the Green', J.houses.tavern[0], 'brick', { h: 0.9, top: 0x7f7c76, hp: 60, more: (S, p, H, x, z) => {
+    { // (its round-headed windows and doors, all the way round: it was a barn)
+      let a = 0; p.forEach((q, i) => { const r = p[(i + 1) % p.length]; a += q[0] * r[1] - r[0] * q[1]; }); const P = a > 0 ? [...p].reverse() : p;
+      P.forEach((q, i) => { const r = P[(i + 1) % P.length], dx = r[0] - q[0], dz = r[1] - q[1], l = Math.hypot(dx, dz), n = Math.floor(l / 0.78); if (l > 0.7) S.box(0xb79d78, l, 0.06, 0.05, (q[0] + r[0]) / 2, H - 0.06, (q[1] + r[1]) / 2, Math.atan2(-dz, dx));
+        for (let k = 0; k < n; k++) { const t = (k + 0.5) / n; S.arch(0xb79d78, 0.36, k % 4 === 1 ? 0.7 : 0.58, q[0] + dx * t, k % 4 === 1 ? 0.02 : 0.14, q[1] + dz * t, Math.atan2(-dz, dx), k % 4 === 1 ? 'doors' : 'panes', { d: 0.04, n: lite ? 4 : 6 }); } });
+    }
     for (const [u, v, w, d, r, h] of [[94.6, -240.4, 7.4, 1.5, -0.28, 0.85], [88.0, -238.1, 5.6, 2.6, 1.29, 1.0], [91.7, -233.2, 4.4, 1.3, 0.62, 0.8], [91.2, -237.2, 2.6, 2.4, 1.29, 0.9]]) gableRoof(S, 'slate', w, d, h, u - x, H, v - z, r, 0x8a4c3c, 0.1);
     S.block('panes', 3.4, 0.82, 1.9, 93.7 - x, 0, -238 - z, -0.28, { n: 4, m: 1, top: 0xc9d2d0 }); for (let i = 0; i < 5; i++) for (const s of [-1, 1]) { const [a, b] = frame(93.7 - x, -238 - z, -0.28)(-1.7 + i * 0.85, s * 0.97); S.box('white', 0.05, 0.86, 0.05, a, 0, b, -0.28); }
     for (const [u, v] of [[90.6, -241.9], [97.5, -239.6], [88.2, -235.3]]) { S.box(0x8a4c3c, 0.24, 1.0, 0.24, u - x, H, v - z); S.box(0xb79d78, 0.3, 0.08, 0.3, u - x, H + 1.0, v - z); } } });
@@ -302,6 +307,8 @@ export function buildCentralPark(c) {
   jets.build(c.scene, animators); Q.done();
   return out;
 }
+/** Where a statue stands no tree grows, and no bench is set. */
+const onPlinth = (x, z) => STATUES.some((s) => Math.hypot(s[2] - x, s[3] - z) < Math.max(s[5], s[6]) / 2 + 0.55);
 const rock = (S, l) => S.add(0x74716a, mounds(l, 7));
 const STATUES = [
   ['balto', 'Balto', 202.5, -187.9, 2.3, 1.2, 0.8, 0.5, 0x74716a, '', (S, y) => { rock(S, [[0, y - 0.1, 0, 0.6, 0.3], [0.3, y - 0.1, 0.1, 0.4, 0.2]]); beast(S, 0x5f4a33, 'dog', 0.95, 0, y + 0.12, 0); }, 0.8],

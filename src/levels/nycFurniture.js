@@ -11,7 +11,7 @@ export function dressStreets(c, { put, walks, rng, steam = [] }) {
   const clear = (x, z, r) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const q of stood.get(key(x + i * 2, z + j * 2)) || []) if (Math.hypot(q[0] - x, q[1] - z) < r + q[2]) return false; return true; };
   const take = (x, z, r) => { const k = key(x, z); if (stood.has(k)) stood.get(k).push([x, z, r]); else stood.set(k, [[x, z, r]]); };
   const own = (kind, x, z, ry, r) => { if (inRingBox(x, z, 0.6, 0.6) || isWater(x, z) || !clear(x, z, r)) return false; prop(kind, x, z, ry); take(x, z, r); n[kind] = (n[kind] || 0) + 1; return true; };
-  const kit = (name, x, z, ry, r) => { if (!clear(x, z, r) || !put(name, x, z, ry)) return false; take(x, z, r); n[name] = (n[name] || 0) + 1; return true; };
+  const kit = (name, x, z, ry, r) => { if (!clear(x, z, r) || c.taken?.(x, z) || !put(name, x, z, ry)) return false; take(x, z, r); n[name] = (n[name] || 0) + 1; return true; };
   const some = (list, every) => (lite ? list.filter((_, i) => i % every === 0) : list), fx = (ry) => [Math.sin(ry), Math.cos(ry)];
   for (const [x, z, ry] of some(S.subway, 14)) { // (the stair runs along the kerb, its globes at the head of it)
     if (!kit('nyc_subway_entrance', x, z, ry + Math.PI / 2, 0.75)) continue;
