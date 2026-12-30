@@ -28,7 +28,7 @@ function telegraphHill(k) {
   const { J } = k, side = (pts, d) => pts.map((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [p[0] - (b[1] - a[1]) / l * d, p[1] + (b[0] - a[0]) / l * d]; });
   // the rock of the hill where it shows, quarried and planted: crags on the garden slope above Sansome, and at the edges of the woods under the tower
   const crag = (x, z, r, h, ry) => {
-    if (k.blocked(x, z) || k.paved(x, z, r * 0.8)) return;
+    if (k.blocked(x, z) || k.paved(x, z, r * 0.8) || [0, 1, 2, 3, 4, 5, 6, 7].some((i) => k.blocked(x + Math.cos(i * TAU / 8) * r * 1.15, z + Math.sin(i * TAU / 8) * r * 1.15))) return; // (nor against a house)
     k.hard.piece(x, z, r, ry, (a) => { // (rings of points thrown about, flat faces between them: the steep ones rock, in three browns, what lies level grown over)
       const n = 9, H = (i, j) => hash(i * 7.3 + x, j * 5.1 + z), P = [[1, 0], [0.86, 0.5], [0.62, 0.62], [0.34, 1]].map(([s, y], j) => Array.from({ length: n }, (_, i) => { const t = -(i + (H(i, j) - 0.5) * 0.7) / n * TAU, e = r * s * (0.76 + 0.4 * H(i, j + 9)); return [Math.cos(t) * e * 1.35 + r * 0.12 * j, y && h * y * (0.72 + 0.5 * H(i, j + 20)), Math.sin(t) * e]; }));
       const T = (p, q, s) => { const u = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], v = [s[0] - p[0], s[1] - p[1], s[2] - p[2]], ny = u[2] * v[0] - u[0] * v[2], l = Math.hypot(u[1] * v[2] - u[2] * v[1], ny, u[0] * v[1] - u[1] * v[0]) || 1; a.face(smooth(ny / l > 0.82 ? 0x5f7040 : [0x6f6557, 0x5b5247, 0x7a6f60][Math.floor(H(p[0], q[2]) * 3)]), p, q, s); };

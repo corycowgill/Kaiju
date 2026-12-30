@@ -159,7 +159,7 @@ export function medians(lines, { open, off = 1.84, half = 0.2, y = 0.09, tile = 
  *  an avenue. { pos, uv, idx } of flat quads. */
 const LETTERS = { S: [[0, 0, 3, 1], [0, 1, 1, 1], [0, 2, 3, 1], [2, 3, 1, 1], [0, 4, 3, 1]], T: [[0, 0, 3, 1], [1, 1, 1, 4]], O: [[0, 0, 1, 5], [2, 0, 1, 5], [1, 0, 1, 1], [1, 4, 1, 1]], P: [[0, 0, 1, 5], [1, 0, 2, 1], [2, 1, 1, 1], [1, 2, 2, 1]] };
 export function stopMarks(net, { ave = () => false, lit = () => false, words = true, y = 0.07 } = {}) {
-  const pos = [], uv = [], idx = [], at = [], N = net.nodes, C = 8, near = new Map(), key = (x, z) => Math.floor(x / C) * 8192 + Math.floor(z / C); let corners = 0;
+  const pos = [], uv = [], idx = [], at = [], posts = [], N = net.nodes, C = 8, near = new Map(), key = (x, z) => Math.floor(x / C) * 8192 + Math.floor(z / C); let corners = 0;
   const meets = (n) => n.edges.length > 2; for (const n of N) if (meets(n)) { const k = key(n.x, n.z), l = near.get(k); if (l) l.push(n); else near.set(k, [n]); }
   const alone = (n) => { for (let i = -1; i < 2; i++) for (let k = -1; k < 2; k++) for (const o of near.get(key(n.x + i * C, n.z + k * C)) || []) if (o !== n && Math.hypot(o.x - n.x, o.z - n.z) < 7.5) return false; return true; };
   for (const n of N) {
@@ -175,10 +175,26 @@ export function stopMarks(net, { ave = () => false, lit = () => false, words = t
       for (const t of [0.35, 1.25]) quad(from + t, 0, 0.09, a.half * 2 - 0.2);
       at.push([n.x + a.x * (from + 0.8), n.z + a.z * (from + 0.8), a.x, a.z, a.half, 0]);
       if (a.one > 0) continue; quad(from + 1.7, a.one ? 0 : a.half / 2, 0.15, (a.one ? 2 : 1) * a.half - 0.3);
+      if (!lit(n.x, n.z)) posts.push([n.x + a.x * (from + 1.5), n.z + a.z * (from + 1.5), a.x, a.z, a.half]);
       if (words && a.len > 9 && !lit(n.x, n.z)) [...'STOP'].forEach((c, i) => { for (const [u, r, w, h] of LETTERS[c]) quad(from + 2.1 + (r + h / 2) * 0.18, a.half / 2 + (i - 1.5) * 0.42 + (u + w / 2 - 1.5) * 0.1, h * 0.18, w * 0.1); });
     }
   }
-  return { pos, uv, idx, corners, at };
+  return { pos, uv, idx, corners, at, posts };
+}
+
+/** The posts with the red sign, at the kerb to the right of who drives up to the bar. posts: stopMarks'; free(x, z): room for one there. */
+export function stopSigns(posts, hard, smooth, free) {
+  let n = 0;
+  for (const [x, z, ax, az, half] of posts) for (const o of [0.3, 0.55, 0.12]) {
+    const X = x + az * (half + o), Z = z - ax * (half + o); if (!free(X, Z)) continue; n++;
+    hard.piece(X, Z, 0.12, Math.atan2(ax, az), (a) => {
+      const R = 0.1, ring = (r, d) => Array.from({ length: 8 }, (_, i) => { const t = Math.PI * (i + 0.5) / 4; return [Math.cos(t) * r, 0.52 + Math.sin(t) * r, d]; });
+      a.box(0x8b9092, 0.022, 0.62, 0.022, 0, 0, -0.016).face(smooth(0xe9e9e4), ...ring(R, 0.004)).face(smooth(0xb3201f), ...ring(R * 0.9, 0.007)).face(smooth(0x9aa0a2), ...ring(R, -0.004).reverse());
+      if (!hard.lite) a.text(0xf2f2ee, 'STOP', 0.062, 0, 0.489, 0.01, 0, 0.2);
+    }, 0.05);
+    break;
+  }
+  return n;
 }
 
 /** The street that runs at (x, z) as (dx, dz) does, the nearest: { half, off (its middle, to the right of the point), way (1: driven that way, -1: the

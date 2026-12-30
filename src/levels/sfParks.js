@@ -96,7 +96,7 @@ function lay(scene, geometry, mat, name, cast = false) {
 const quarter = (x, z) => (x < 0 ? 0 : 1) + (z < 0 ? 0 : 2); // (the map in four, so that what is behind the player is not drawn)
 
 /** Fixed things drawn with sfPaint, each trodden down for itself. */
-class Trample {
+export class Trample {
   constructor(lite) { this.lite = lite; this.q = new Map(); }
   piece(x, z, r, ry, draw, y = 0) {
     const k = quarter(x, z); let t = this.q.get(k); if (!t) this.q.set(k, t = { a: new Paint(this.lite), list: [] });

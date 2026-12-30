@@ -33,7 +33,7 @@ import { setLookLayerKey } from '../look.js';
 import { SF_LOOK } from './sfLook.js';
 import { SF_BASE, SF_LANDMARK_GLBS, SF_GENERIC_GLBS, SF_PROP_GLBS, SF_VEHICLE_GLBS, SF_KIT_GLBS } from './sfManifest.js';
 import { SF_HEROES, SF_HEROES_FAR } from './sf_heroes.js';
-import { sfModel } from './sfPaint.js';
+import { sfModel, smooth } from './sfPaint.js';
 import { FAMOUS } from './sfFamous.js';
 import { MARKET } from './sfMarket.js';
 import { TOWERS } from './sfTowers.js';
@@ -51,11 +51,11 @@ import { CIVIC } from './sfCivic.js';
 import { PIER39 } from './sfShore.js';
 import { TownPeople, loadTownPeople, wallsOf } from './townPeople.js';
 import { peopleTown } from './sfPeople.js';
-import { loadParks, clearForParks, buildSfParks } from './sfParks.js';
+import { loadParks, clearForParks, buildSfParks, Trample } from './sfParks.js';
 import { SOUTH_PARK } from './sfGardens.js';
 import { sfTown } from './sfFronts.js';
 import { sfFleet } from './sfVehicles.js';
-import { alignWaterfront, joinNet, stopMarks, medians, mendWays, openWays, lookOfRoads, slantedLots, reserveRuns, reservePalms, roadFinder, keepClear, offReserve, builtOut, crossings } from './sfStreets.js';
+import { alignWaterfront, joinNet, stopMarks, medians, mendWays, openWays, lookOfRoads, slantedLots, reserveRuns, reservePalms, roadFinder, keepClear, offReserve, builtOut, crossings, stopSigns } from './sfStreets.js';
 import { layTransit, runTransit } from './sfTransit.js';
 import { dressQuarters } from './sfQuarters.js';
 import { sfLife } from './sfLife.js';
@@ -854,7 +854,7 @@ export function buildSf(scene, world, opts, K) {
   const mainWay = /^(The Embarcadero|King Street)$/, runs = L.town ? reserveRuns(L.town, LK.roadIndex(roads.filter((r) => !L.town.waterfront.has(r.id) && !mainWay.test(r.name || '')), 0, 2), (x, z) => inRingBox(x, z, 3, 3) || !inB([x, z])) : [];
   // (a ramp without a name is joined at its ends only: it may pass over; and none cuts across the tracks where their bed is whole)
   const net = K.buildRoadNet(L.town ? mendWays(joinNet(offReserve(netRoads, L.town, runs), (a, b) => !a.net?.name || !b.net?.name)) : netRoads, 0.3); if (L.town) stats.shutWays = openWays(net, (x, z) => x < B.minX + 4 || x > B.maxX - 4 || z > B.maxZ - 4);
-  let roadMat = null, streets = null;
+  let roadMat = null, streets = null, stopPosts = [];
   {
     const asphalt = roadMat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 });
     sfGround(asphalt, 'asphalt');
@@ -958,6 +958,8 @@ export function buildSf(scene, world, opts, K) {
     let l = 0; while (l < 60 && !farWater.some((w) => pointInPoly(B.maxX + l + 1, z, w.polygon) && !w.holes.some((h) => pointInPoly(B.maxX + l + 1, z, h)))) l++;
     return l > 1 && l < 60 ? [{ surface: 'pier', polygon: [[B.maxX - 0.1, a[1]], [B.maxX - 0.1, b[1]], [B.maxX + l + 1.5, b[1]], [B.maxX + l + 1.5, a[1]]] }] : [];
   }));
+  // (and the Municipal Pier, of which the map holds the round head only: the rest of it, back to the foot of Van Ness Avenue. OpenStreetMap contributors, ODbL)
+  beyond.push({ surface: 'pier', polygon: [[-352.2, -394.1], [-355.8, -395.1], [-359.6, -395.3], [-363.7, -394.9], [-367.0, -394.1], [-371.0, -392.6], [-374.5, -390.8], [-377.6, -388.8], [-381.1, -385.8], [-384.3, -382.2], [-386.4, -379.3], [-388.5, -375.6], [-390.9, -370.4], [-392.3, -366.2], [-393.3, -361.3], [-393.7, -358.7], [-393.9, -353.0], [-393.6, -348.5], [-391.8, -336.4], [-388.0, -336.8], [-390.1, -349.8], [-390.2, -354.7], [-389.9, -359.3], [-389.1, -363.5], [-387.5, -369.0], [-385.0, -374.3], [-382.2, -378.9], [-378.5, -383.2], [-375.0, -386.1], [-370.4, -388.9], [-364.7, -390.9], [-360.3, -391.6], [-357.0, -391.4], [-356.2, -390.5], [-355.8, -388.5], [-355.1, -387.4], [-353.7, -386.5], [-352.2, -386.3]] });
   const piers = pierDecks({ parks: [...L.parks, ...beyond], roads: roads.filter((r) => !r.expressway), sw: SIDEWALK_W, tile: 1 / SW_TILE });
   let deckMat = null;
   if (piers) {
@@ -1654,7 +1656,7 @@ export function buildSf(scene, world, opts, K) {
     if (bulbs.idx.length) addBatch(LK.geom(bulbs.pos, bulbs.uv, bulbs.idx), swMat);
     stats.bulbs = bulbs.idx.length / 36;
     if (L.town) { const lights = world?.trafficSignals?.junctions || [], side = K.buildRoadNet(joinNet(roads.filter((r) => r.kind === 'minor' && !r.expressway).map((r) => ({ width: r.width, points: r.points, net: { way: r.look?.way || 0 } }))), 0.3); // (the side streets are not in the cars' net)
-      const s = stopMarks(side, { ave: LK.roadIndex(roads.filter((r) => r.kind !== 'minor' && r.kind !== 'alley'), 0, 0), words: !lite && Q_HIGH, lit: (x, z) => lights.some((j) => Math.hypot(j.x - x, j.z - z) < 5) }); stats.stopMarks = s.corners; if (s.idx.length) addBatch(LK.geom(s.pos, s.uv, s.idx), M.whiteLine, false);
+      const s = stopMarks(side, { ave: LK.roadIndex(roads.filter((r) => r.kind !== 'minor' && r.kind !== 'alley'), 0, 0), words: !lite && Q_HIGH, lit: (x, z) => lights.some((j) => Math.hypot(j.x - x, j.z - z) < 5) }); stats.stopMarks = s.corners; stopPosts = s.posts; if (s.idx.length) addBatch(LK.geom(s.pos, s.uv, s.idx), M.whiteLine, false);
       const x = crossings(LK.chainRoads(roads), [...streets.zebras, ...s.at], { side: !lite, skip: (x, z) => isWater(x, z) || x < B.minX + 2 || x > B.maxX - 2 || z > B.maxZ - 2 }); stats.crossings = x.added.length; if (x.idx.length) addBatch(LK.geom(x.pos, x.uv, x.idx), M.whiteLine, false);
       const { top, side: edge } = builtOut(L.town, (r) => THREE.ShapeUtils.triangulateShape(Array.from({ length: r.length / 2 }, (_, i) => new THREE.Vector2(r[i * 2], r[i * 2 + 1])), []), SW_TILE); if (top[2].length) { addBatch(LK.geom(...top), swMat); addBatch(LK.geom(...edge), M.curb); } }
     if (transit) stats.transit = runTransit({ K, world, J: L.town, lite, ...transit, net, animators }).trains;
@@ -1927,6 +1929,7 @@ export function buildSf(scene, world, opts, K) {
     const people = new TownPeople({ world, lite, walls: null }), houses = wallsOf(buildings), pier = (x, z) => piers?.on(x, z); people.walls = (x, z) => houses(x, z) || (isWater(x, z) && !pier(x, z)); people.ground = (x, z) => 0.045 + (pier(x, z) ? PIER_Y : 0);
     const free = (x, z) => x > B.minX + 1 && x < B.maxX - 1 && z < B.maxZ - 1 && !onRing(x, z) && !inRingBox(x, z, 1, 1) && !people.walls(x, z) && (!streets.on(x, z, 0.1) || !!L.town.onKerb?.(x, z)) && !(transit?.near?.(x, z, 0.5));
     stats.people = peopleTown({ people, J: L.survey, roads: L.roads, parks: L.parks, lite, lean: !Q_HIGH, free, deck: (x, z) => (pier(x, z) ? PIER_Y : 0), buildings, inside: pointInPoly }); people.build(scene);
+    if (!lite) { const hard = new Trample(false); stats.stopSigns = stopSigns(stopPosts, hard, smooth, free); hard.build(scene, world); }
     animators.push(people); if (world) { world.people = people; const prev = world.crowdHit; world.crowdHit = (x, z, r2) => people.hit(x, z, r2) + (prev ? prev(x, z, r2) : 0); }
   }
 
