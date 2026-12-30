@@ -29,6 +29,8 @@ import { sinkFreeway } from './seattleFreeway.js';
 import { layBlocks, flat as flatOf } from './seattleBlocks.js';
 import { hood } from './seattleHoods.js';
 import { hangFronts } from './seattleFronts.js';
+import { TownPeople, loadTownPeople, wallsOf } from './townPeople.js';
+import { layMarket, peopleTown, onPikePlace, marketStreet } from './seattleStreetLife.js';
 import { digRails, layRails, amongCars, inlaid } from './seattleRails.js';
 import { hangWires } from './seattleWires.js';
 import { busVehicles, runBuses, dressBuses, inYard } from './seattleBuses.js';
@@ -44,7 +46,7 @@ import { SEATTLE_HEROES, SEATTLE_HEROES_FAR } from './seattle_heroes.js';
 import { HERO_BOXES } from './seattle_hero_boxes.js';
 import { BERTHS } from './seattleShore.js';
 import { OWN, onOwn, stoodIn, settleLandmarks, raiseLandmarks } from './seattleLandmarks.js';
-import { loadParks, settleParks, inParks, buildParks, crowded } from './seattleParks.js';
+import { loadParks, settleParks, inParks, parkZones, buildParks, crowded } from './seattleParks.js';
 import { Waters, Beds } from './seattleParkKit.js';
 import { launchBoats } from './seattleBoats.js';
 
@@ -87,6 +89,7 @@ export async function loadSeattleLayout() {
   const rails = await fetch(RAILS_URL, { cache: 'no-cache' }).then((q) => (q.ok ? q.json() : null)).catch(() => null);
   if (rails) rails.buses = await fetch(BUSES_URL, { cache: 'no-cache' }).then((q) => (q.ok ? q.json() : null)).catch(() => null);
   if (rails) { const off = new Set([...rails.drop, ...(rails.buses?.drop || [])]); raw.buildings = raw.buildings.filter((o) => !off.has(o.id)); raw.parks = raw.parks.filter((o) => !off.has(o.id)); } // (what filled the railway's yard and the bus bases)
+  await loadTownPeople();
   settleParks(raw, await loadParks()); // (the parks and squares as surveyed take the place of the map's: seattleParks.js)
   if (_HEROES.length) {
     const gone = new Set(_HEROES.flatMap((h) => h.replaces));
@@ -782,6 +785,7 @@ export function buildSeattle(scene, world, opts, K) {
     const r = { width: r0.width, points };
     let run = [];
     for (const p of r.points) {
+      if (run.length && marketStreet(run[run.length - 1], p)) { if (run.length >= 2) netRoads.push({ width: r.width, points: run }); run = []; } // (Pike Place is for those on foot)
       if (inB(p)) run.push(p);
       else { if (run.length >= 2) netRoads.push({ width: r.width, points: run }); run = []; }
     }
@@ -798,7 +802,7 @@ export function buildSeattle(scene, world, opts, K) {
     seattleGround(asphalt, 'asphalt');
     // (streets.js: pavements, kerbs, carriageways and paint, the same for every city)
     // (the freeways stand on their piers: below, freeway.js)
-    streets = LK.layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, majorW: MAJOR_W, freeways: 'none' });
+    streets = LK.layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, majorW: MAJOR_W, freeways: 'none', paved: (x, z) => onPikePlace(x, z, 0.4) });
   }
   K.setCarNet(net);
   stats.netEdges = net.edges.length; stats.netMajor = net.edges.filter((e) => e.laneOff * 4 >= MAJOR_W).length;
@@ -1577,7 +1581,7 @@ export function buildSeattle(scene, world, opts, K) {
     // Parked cars along the kerbs and in the surface lots (parkedCars.js)
     {
       const { kerb, lot } = parkCars({ K, scene, rng, net: { ...net, edges: net.edges.filter((e) => !e.busOnly) }, roads, lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, lite, majorW: MAJOR_W,
-        blocked: (x, z) => isWater(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) });
+        blocked: (x, z) => isWater(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) || onPikePlace(x, z, 3) });
       stats.parkedKerb = kerb; stats.parkedLots = lot;
       Object.assign(stats, count);
     }
@@ -1712,6 +1716,14 @@ export function buildSeattle(scene, world, opts, K) {
   instance();
   i5?.cuts.open(scene);
   K.mergeStaticMeshes(scene);
+
+  // The Market's street, and the people of the town (seattleStreetLife.js, townPeople.js)
+  if (glb) {
+    const beds = new Beds(lite), people = new TownPeople({ world, lite, walls: wallsOf(buildings) }), clear = (x, z) => !isWater(x, z) && !onRing(x, z) && !inRingBox(x, z, 1, 1) && !dug?.has(x, z) && !i5?.has(x, z);
+    layMarket({ beds, addBatch, ribbon, lite, ok: clear }); beds.build(scene, world, 'market street');
+    stats.people = peopleTown({ people, zones: parkZones(), roads, lite, free: (x, z) => clear(x, z) && !streets?.on(x, z, 0.1) && !people.walls(x, z) }); people.build(scene);
+    animators.push(people); world.people = people; { const prev = world.crowdHit; world.crowdHit = (x, z, r2) => people.hit(x, z, r2) + (prev ? prev(x, z, r2) : 0); } // (the ring has its own audience)
+  }
 
   // Pedestrians: on land inside the bounds, spawned on sidewalks
   const sidewalkPoint = () => {

@@ -16,6 +16,8 @@ let _J = null;
 export async function loadParks() { if (_J) return _J; const r = await fetch(assetURL('./assets/levels/seattle_parks.json'), { cache: 'no-cache' }); if (!r.ok) throw new Error(`seattle parks: HTTP ${r.status}`); _J = await r.json(); for (const z of _J.zones) z.box = z.rings.flat().reduce((b, p) => [Math.min(b[0], p[0]), Math.min(b[1], p[1]), Math.max(b[2], p[0]), Math.max(b[3], p[1])], [Infinity, Infinity, -Infinity, -Infinity]); return _J; }
 const inZone = (z, x, k) => x >= z.box[0] && x <= z.box[2] && k >= z.box[1] && k <= z.box[3] && z.rings.some((r) => inside(x, k, r));
 /** Is this place in one of them? */
+/** The districts as surveyed (grounds, things). */
+export const parkZones = () => _J?.zones || [];
 export const inParks = (x, z) => !!_J && _J.zones.some((q) => inZone(q, x, z));
 /** What the map had there makes room: its parks, its paths, the lots that stand on a lawn. */
 export function settleParks(raw, J) {
