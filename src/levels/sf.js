@@ -619,7 +619,7 @@ export function buildSf(scene, world, opts, K) {
         // A model's own pool surface (material 'water'): the layout's water stands there
         // (hidden on the material, which the placed instances share with the template)
         if (/^water$/i.test(o.material?.name || '')) { o.material.visible = false; return; }
-        for (const m of [].concat(o.material)) sfFacade(m, g.file);
+        for (const m of [].concat(o.material)) sfFacade(m, g.file, !lite);
       });
     }
   });
