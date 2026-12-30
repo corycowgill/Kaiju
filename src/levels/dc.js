@@ -928,7 +928,7 @@ export function buildDc(scene, world, opts, K) {
   if (park && L.greens) layGreens({ shut: (x, z) => inRingBox(x, z) || inLane(x, z), tar: (x, z) => streets.bare(x, z, 0.05), trod: park.trod, prop: park.prop, tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)), lawn: (rings, y) => addBatch(polygonGeom(rings[0], y, 1, rings.slice(1)), grounds(M, D).green) }, L.greens, lite);
   if (park && L.streets) { const lane = LK.roadIndex(roads, 0, 1); markLots({ lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, onRoad: lane, shut: (x, z) => inRingBox(x, z) || isWater(x, z), lite, paint: (g) => addBatch(g, LK.decal(M.whiteLine, 1)), prop: park.prop, trod: park.trod, near: (x, z) => { let d = 99; for (const r of roads) d = Math.min(d, distToPolyline(x, z, r.points) - r.width / 2); return d; } }); }
   if (L.streets) sky({ scene, world, animators, lite });
-  if (L.edge) buildEdge({ scene, lite, K: LK, Building: K.Building, grid, bounds: B, tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)), lawn: (ring, y) => addBatch(polygonGeom(ring, y, 1), grounds(M, D).green) }, L.edge);
+  if (L.edge) buildEdge({ scene, lite, K: LK, Building: K.Building, grid, tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)), lawn: (ring, y) => addBatch(polygonGeom(ring, y, 1), grounds(M, D).green) }, L.edge);
   park?.trod.build(scene, world);
   if (L.fronts) hangFronts({ scene, world, animators, buildings, lite, shut: (x, z) => inRingBox(x, z) }, L.fronts); // ---- the shops ----
   if (L.plain && L.grounds) layGrounds({ scene, world, animators, buildings, shut: (x, z) => inRingBox(x, z) }, L.plain, L.grounds.walls);

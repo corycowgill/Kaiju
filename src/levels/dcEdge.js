@@ -1,7 +1,7 @@
 // The first row beyond the map's north, east and south edges (assets/levels/dc_edge.json, made by tools/build_dc_edge.py): the streets run on
 // to I Street, to Third Street and to P Street, and the other halves of the blocks stand there as houses, offices downtown, terraces on the
 // Hill and, in the south, what is there: the walk-ups of Southwest, the ballpark, the Navy Yard's flats; by the hands that built those inside. No one can walk
-// there, but a kaiju at the edge reaches the nearest of them with its arms and its fire: those are houses like any other, that are hurt and fall. The rest is to look at. +X east, -Z north.
+// there, but a kaiju at the edge reaches them with its arms and its fire: they are houses like any other, that are hurt and fall. +X east, -Z north.
 import { Q_LOW } from '../quality.js';
 import { Mason, material, turn, rect, grow } from './dcMason.js';
 import { STYLES } from './dcBlocks.js';
@@ -36,14 +36,14 @@ function ballpark(m, ring, field) {
   for (const a of [2.85, 3.5, 4.15, 4.85, 5.5, 6.15]) { const o = at[Math.round(a / (Math.PI * 2) * N)], r = o.r0 + (o.r1 - o.r0) * 0.8; m.at(o.c * r, o.s * r, Math.atan2(-o.c, -o.s), () => { m.box(0xc9ccce, 0.22, 2.4, 0.22, 0, o.h, 0, 'b'); m.box(0xeef0ec, 2.6, 1.0, 0.16, 0, o.h + 2.2, 0.1); }); }
 }
 
-/** c: { scene, tree(x, z, scale, kind), lawn(ring, y), lite, K: LEVEL_KIT, Building, grid, bounds }; J: dc_edge.json. */
-export function buildEdge({ scene, tree, lawn, lite, K, Building, grid, bounds }, J) {
-  // (one draw for each part of the edge; REACH: how far out from the map's edge a house still counts as one)
-  const cells = new Map(), REACH = 20, put = (x, z, g, own) => { const k = Math.floor((x + 480) / 190) * 16 + Math.floor((z + 310) / 190); let l = cells.get(k); if (!l) cells.set(k, l = new K.OneMesh(material())); l.add(own, g, x, z, own?.obb ? Math.atan2(own.obb.s, own.obb.c) : 0); };
+/** c: { scene, tree(x, z, scale, kind), lawn(ring, y), lite, K: LEVEL_KIT, Building, grid }; J: dc_edge.json. */
+export function buildEdge({ scene, tree, lawn, lite, K, Building, grid }, J) {
+  // (one draw for each part of the edge; each house a building of its own, for its arms and its fire reach far)
+  const cells = new Map(), put = (x, z, g, own) => { const k = Math.floor((x + 480) / 190) * 16 + Math.floor((z + 310) / 190); let l = cells.get(k); if (!l) cells.set(k, l = new K.OneMesh(material())); l.add(own, g, x, z, own?.obb ? Math.atan2(own.obb.s, own.obb.c) : 0); };
   let n = 0;
   const make = (x, z, ry, H, far, f, stone = 0xb9ab8f) => {
     const m = new Mason(H, far); m.at(0, 0, 0, () => f(m)); const g = m.geometry(), b = g.boundingBox || (g.computeBoundingBox(), g.boundingBox), hw = Math.max(-b.min.x, b.max.x), hd = Math.max(-b.min.z, b.max.z), c = Math.cos(ry), s = Math.sin(ry), aw = 2 * (hw * Math.abs(c) + hd * Math.abs(s)), ad = 2 * (hw * Math.abs(s) + hd * Math.abs(c));
-    let own = null; if (grid && Math.max(Math.abs(x) - aw / 2 - bounds.maxX, Math.abs(z) - ad / 2 - bounds.maxZ) < REACH && aw < 30) {
+    let own = null; if (grid) {
       own = new Building(x, z, aw, ad, Math.min(H, b.max.y), { skipWindows: true }); own._skipBodyIM = true; own.landmarkId = 'block_edge_' + n++; own.pendingGLB = own.landmarkId + ' (procedural)'; own.debrisTint = stone; own.obb = { hw, hd, c, s };
       own.group.matrixAutoUpdate = false; own.group.updateMatrix(); grid.add(own); // (in the grid, where blows find it; not in the city's list, which is of what stands inside the bounds: it is nobody's target)
     }

@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { Mason, smooth, words, turn } from './dcMason.js';
 import { STYLES } from './dcBlocks.js';
+import { along } from './dcOrders.js';
 import { thing } from './dcParks.js';
 import { tube, STEEL } from './dcSites.js';
 import { lotStalls, STALL, STALL_LONG } from './parkedCars.js';
@@ -53,7 +54,17 @@ function bridgeSpot(S) {
   // the painted piers by 2nd Street
   for (const [i, [x, z]] of [[460, 153.2], [460.2, 155.4], [460.7, 157.5]].entries()) S.put('bridge_spot', 'Bridge Spot', x, z, [0.62, 0.62, 1.5], (m) => { m.box('concrete', 0.6, 1.5, 0.6, 0, 0, 0, 'b'); for (let k = 0; k < 4; k++) m.at(0, 0, k * PI / 2, () => { const c = (n) => hue[(i * 2 + k + n) % 6]; m.wall(c(0), [-0.29, 0.306], [0.29, 0.306], 0.1, 1.36); m.quad(c(1), [-0.29, 0.1, 0.318], [0.29, 0.1, 0.318], [0.29, 0.52, 0.318], [-0.29, 0.86, 0.318]); m.quad(c(3), [-0.29, 1.0, 0.33], [0.05, 0.72, 0.33], [0.29, 1.1, 0.33], [-0.05, 1.3, 0.33]); }); }, { ry: 0.12 * i, hp: 8, tint: 0xa9a59b, phone: true, soft: true });
 }
+/** The Summerhouse on the Senate's lawn, Olmsted's of 1881: six low walls of red brick about a well under the open sky, a rim of tile on them, an
+ *  arched door with an iron gate in every other wall and a grilled oval in the rest. */
+function summerhouse(m) {
+  const hex = (r) => turn(Array.from({ length: 6 }, (_, i) => [Math.cos(i * PI / 3 + PI / 6) * r, Math.sin(i * PI / 3 + PI / 6) * r])), O = hex(0.92), I = hex(0.72), st = 'brick';
+  m.cap(0xb9a58c, [hex(1.12)], 0.05); m.walls(0xa89880, [hex(1.12)], 0, 0.05); m.walls(st, [O], 0.05, 0.62); m.walls(st, [[...I].reverse()], 0.05, 0.62); m.band(0xa5553f, [O], 0.56, 0.07, 0.03);
+  O.forEach((a, i) => { const b = O[(i + 1) % 6], c = I[i], d = I[(i + 1) % 6], u = (p, y) => [p[0], y, p[1]], h = hex(1.0), e = h[i], f = h[(i + 1) % 6], k = hex(0.82); m.quad('tile', u(e, 0.62), u(f, 0.62), u(k[(i + 1) % 6], 0.76), u(k[i], 0.76)).quad('tile', u(d, 0.64), u(c, 0.64), u(k[i], 0.76), u(k[(i + 1) % 6], 0.76));
+    along(m, a, b, () => { if (i % 2) { m.arch('grille', 0.3, 0.3, 0, 0.24, 0.012); m.box(0xa5553f, 0.4, 0.03, 0.05, 0, 0.2, 0.02); } else { m.arch(0x8f4634, 0.56, 0.53, 0, 0.05, 0.01); m.arch('grille', 0.44, 0.46, 0, 0.05, 0.018); m.box(0xb9a58c, 0.6, 0.03, 0.2, 0, 0, 0.12, 'b'); } }); });
+  m.lathe(0xc9b79c, [[0.2, 0.05], [0.2, 0.17], [0.1, 0.17], [0.07, 0.3], [0.001, 0.3]], m.far ? 6 : 14);
+}
 export function buildYards(S) {
+  S.put('summerhouse', 'Summerhouse', 345, -62, [1.9, 1.9, 0.76], summerhouse, { hp: 12, tint: 0x8b4a3b, phone: true });
   bridgeSpot(S);
   for (const [id, name, ring, ry, style, H, o] of [['block_ivy_west', '430 South Capitol Street', WEST, 0.5177, 'ribbon', 2.55, { m: 'buff', doors: 1 }], ['block_ivy_link', '430 South Capitol Street', LINK, 0.5177, 'curtain', 1.5, { doors: 0 }], ['block_ivy_east', '', EAST, 0, 'ribbon', 2.9, { m: 'concrete' }]]) {
     const q = on(ring, ry), b = S.put(id, name, q.x, q.z, [q.w, q.d, H], (m) => STYLES[style](m, q.ring, H, o), { ry, hp: 9, H: Math.max(2.1, H), tint: 0xb9ab8f, phone: true }); if (b && ry) b.obb = { hw: q.w / 2, hd: q.d / 2, c: Math.cos(ry), s: Math.sin(ry) };
