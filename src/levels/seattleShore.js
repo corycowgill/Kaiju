@@ -250,7 +250,15 @@ function mainArcade(a, { lite }) {
       for (let k = 0; k < 3; k++) { const e = k % 2 ? -1 : 1, x0 = -e * (l / 2 - 0.4), x1 = e * (l / 2 - 0.4), y = k * 0.66; for (let i = 0; i < (lite ? 4 : 9); i++) { const m = lite ? 4 : 9, t = (i + 0.5) / m; a.box(0xa9a598, Math.abs(x1 - x0) / m + 0.02, 0.09, 0.34, lerp(x0, x1, t), y + t * 0.66 - 0.05, 0.26); } a.limb(STEEL, [x0, y + 0.24, 0.42], [x1, y + 0.9, 0.42], 0.014, 0.014, 3).limb(STEEL, [x0, y + 0.13, 0.42], [x1, y + 0.79, 0.42], 0.01, 0.01, 3); } return; }
     a.box('conc', l, 0.16, 0.5, 0, 2.0, 0.18); for (let i = 0; i <= n; i++) a.box(0xc3bda9, 0.2, 2.0, 0.42, (i / n - 0.5) * l * 0.97, 0, 0.16); for (let i = 0; i < n; i++) { const x = ((i + 0.5) / n - 0.5) * l; a.box(0x4a4238, l / n - 0.22, 2.0, 0.02, x, 0, 0.01); a.pane('mosaic', l / n - 0.3, 1.5, x, 0.44, 0.03); a.box('leaf', l / n - 0.4, 0.2, 0.16, x, 0, 0.12); } }); }
   a.at(14.35, 0, -10.0, Math.atan2(-(W[4][1] - W[5][1]), W[4][0] - W[5][0]), () => a.text('PIKE PLACE MARKET', 0.4, 3.1, 2.68, 0.03, 0, 0x3f8f86, { deep: 0.05, bold: 0.1 }));
-  for (const [x, z, w, d] of [[17.2, -9.0, 0.9, 1.3], [20.4, -5.4, 1.1, 0.8], [22.6, -2.2, 0.8, 1.2]]) a.plant(x, y3 + 0.08, z, w, d, 0.3, 0.8); if (!lite) for (const [x, z] of [[18.8, -7.2], [23.8, -0.9], [15.6, -11.0]]) a.cyl(METAL + 0xa9afb1, 0.09, 0.09, 0.6, 7, x, y3, z);
+  marketSign(a); for (const [x, z, w, d] of [[17.2, -9.0, 0.9, 1.3], [20.4, -5.4, 1.1, 0.8], [22.6, -2.2, 0.8, 1.2]]) a.plant(x, y3 + 0.08, z, w, d, 0.3, 0.8); if (!lite) for (const [x, z] of [[18.8, -7.2], [15.6, -11.0]]) a.cyl(METAL + 0xa9afb1, 0.09, 0.09, 0.6, 7, x, y3, z);
+}
+/** The sign over its corner, seen down Pike Street: red neon on a frame of black steel, the clock at its head. */
+function marketSign(a) {
+  const RED = GLOW + 0xe8202a, B = METAL + 0x1d1f21; a.at(25.35, 3.5, -1.05, 2.214, () => {
+    for (let i = 0; i <= 6; i++) { const x = -2.2 + i * 0.73; a.bar(B, [x, 0, 0], [x, 1.12, 0], 0.05); a.bar(B, [x, 0, -0.55], [x, 0.9, -0.02], 0.04); } for (const y of [0.14, 0.52, 0.58, 1.12]) a.bar(B, [-2.2, y, 0], [2.2, y, 0], 0.04);
+    a.text('PUBLIC MARKET', 0.42, 0.28, 0.64, 0.03, 0, RED, { deep: 0.07, bold: 0.12, wide: 0.54, gap: 0.22, back: true }).text('CENTER', 0.3, 0.28, 0.18, 0.03, 0, RED, { deep: 0.07, bold: 0.12, back: true });
+    a.at(-2.28, 0.86, 0.04, 0, () => { for (const [q, c] of [[0, 0], [PI, 1]]) a.at(0, 0, c ? -0.02 : 0.02, q, () => { a.disc(RED, 0.44, 0, 0, 0, 0, 24).disc(0xf3efe2, 0.37, 0, 0, 0.012, 0, 24); for (let i = 0; i < 12; i++) { const t = i * PI / 6; a.bar(DARK, [Math.sin(t) * 0.29, Math.cos(t) * 0.29, 0.03], [Math.sin(t) * 0.345, Math.cos(t) * 0.345, 0.03], 0.012, 0.025); } a.quad(DARK, [-0.012, -0.05, 0.03], [0.012, -0.05, 0.03], [0.012, 0.3, 0.03], [-0.012, 0.3, 0.03]).quad(DARK, [-0.04, 0.012, 0.032], [0.02, -0.03, 0.032], [0.2, 0.12, 0.032], [0.19, 0.135, 0.032]); }); });
+  });
 }
 /** The North Arcade's day stalls: a long open shed with a green roof on posts. */
 function northArcade(a, { lite }) {
@@ -310,7 +318,7 @@ export const SHORE = [
   here('pier_50', null, [61.7, 155.4, 71.1, 157.8], 1.5, pier50, { ...dry, wet: true }),
   { id: 'water_taxi', name: null, x: 52.4, z: 158.9, rot: 0.55, w: 5.2, d: 1.1, h: 1.6, fixed: true, map: false, make: waterTaxi, ...sea, hp: 45 },
   // the Market
-  there('pike_place_market', 'Pike Place Market (Main Arcade)', [19.15, -6.95, 0.745, 5.7, 22.1], 3.6, mainArcade, { tint: 0xd8c89c, hp: 170, lots: ['b663', 'b1079'] }),
+  there('pike_place_market', 'Pike Place Market (Main Arcade)', [19.15, -6.95, 0.745, 5.7, 22.1], 4.6, mainArcade, { instead: ['pike_place_sign'], tint: 0xd8c89c, hp: 170, lots: ['b663', 'b1079'] }),
   { id: 'market_north_arcade', name: null, x: 6.27, z: -20.22, rot: 0.846, w: 1.7, d: 15, h: 1.7, fixed: true, map: false, make: northArcade, tint: 0xd8c89c, ...dry, hp: 40 },
   there('market_front', 'MarketFront', [-6.85, -20.8, 0.868, 9.7, 20.6], 3.5, marketFront, { tint: 0xa9a69c, hp: 150 }),
   there('market_garage', null, [4.5, -8.2, 0.557, 10.9, 14.8], 2.8, marketGarage, { tint: 0xa9a69c, hp: 130 }),
