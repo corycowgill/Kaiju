@@ -562,6 +562,8 @@ const BALLPARK = [[129.4, 362.6], [186, 362.6], [186, 401.2], [129.4, 401.2]];
 // I-5 past the map's edge, as it runs on: round the foot of Yesler Terrace, by Dearborn Street, along Beacon Hill. (Each of its carriageways
 // ended there on a sawn-off deck, and two scraps of a ramp by Airport Way, each going straight on both ways, made a freeway that is not)
 const I5_SOUTH = [[293, 180], [303, 193], [314, 209], [324, 228], [332, 250], [336, 274], [337, 300], [335, 335], [331, 380], [329, 430], [328, 500], [329, 600], [331, 700]];
+// Pieces of the map's lots that stood inside another house (one lot drawn over another, or over a house with its own plan): id@x,z
+const TWICE = new Set('b340@94,413 b887@217,-43 b889@228,-35 b889@231,-29 b889@234,-39 b889@237,-33 b890@232,-38 b890@236,-32 b890@237,-41 b890@241,-35 b1268@-10,-390 b1478@231,-377 b1731@-285,-321 b1732@229,-377 b1890@86,-281 b2055@-2,-143'.split(' '));
 const STUBS = new Set(['road_832', 'road_1336']);
 // The houses that the streets, wider here than they are, reach under (their outlines on the ground): a pavement goes round them, and past
 // them there is one lane a side: the Times Square Building between its two streets, the Smith Tower, the Pioneer Building, One Convention
@@ -1016,6 +1018,7 @@ export function buildSeattle(scene, world, opts, K) {
   const offRoad = cellOffRoad(L);
   const inLandmark = cellTaken(L, (lm) => !_HEROES.some((h) => h.id === lm.id));
   const placeBlock = (o) => {
+    if (TWICE.has(`${o.id}@${Math.round(o.x)},${Math.round(o.z)}`)) return;
     const color = LK.facadeColor();
     const c = Math.abs(Math.cos(o.rotY || 0)), s = Math.abs(Math.sin(o.rotY || 0));
     const aw = o.w * c + o.d * s, ad = o.w * s + o.d * c;
