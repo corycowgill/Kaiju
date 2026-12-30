@@ -123,14 +123,14 @@ function grow(kind, variant, far) {
     g.card(p, out, K.r * (far ? 0.62 : kind === 'pine' ? 0.36 : 0.36) * (0.8 + hash(i, S + 4) * 0.45) * (kind === 'elm' || kind === 'oak' ? 0.92 : 1.08), hash(i, S + 5) * 6.28, cellOf(kind, i % 2), tone(p, 0.86 + hash(i, S + 6) * 0.3), N);
   }
   // the wood
-  const [r0, r1, th] = K.trunk, top = V((hash(S, 1) - 0.5) * 0.1, th, (hash(S, 2) - 0.5) * 0.1), sides = far ? 4 : 7;
+  const [r0, r1, th] = K.trunk, top = V((hash(S, 1) - 0.5) * 0.1, far ? Math.max(th, base + tall * 0.22) : th, (hash(S, 2) - 0.5) * 0.1), sides = far ? 4 : 7;
   if (K.stems) for (let i = 0; i < (far ? 2 : K.stems); i++) { const a = i * 6.2832 / K.stems + S; g.limb(V(Math.cos(a) * 0.05, -0.03, Math.sin(a) * 0.05), V(Math.cos(a) * K.r * 0.34, th + 0.25, Math.sin(a) * K.r * 0.34), r0, r1, far ? 3 : 5, bark, 0.9); }
   else {
     if (!far) g.limb(V(0, -0.04, 0), V(0, 0.16, 0), r0 * 1.45, r0, sides, bark, 0.86);
     g.limb(V(0, far ? -0.04 : 0.16, 0), top, r0, r1, sides, bark, 0.95);
-    for (let i = 0; i < (far ? Math.min(3, K.limbs) : K.limbs); i++) {
-      const a = i * 6.2832 / (far ? Math.min(3, K.limbs) : K.limbs) + S + hash(i, S) * 0.5, tip = skin(V(Math.cos(a) * 0.93, -0.36 + hash(i, S + 7) * 0.4, Math.sin(a) * 0.93), 0.62), mid = top.clone().lerp(tip, 0.5).add(V(0, K.h * (kind === 'elm' ? 0.05 : 0.02), 0));
-      if (far) g.limb(top, tip, r1 * 0.62, 0.03, 3, bark, 0.9); else { g.limb(top, mid, r1 * 0.66, r1 * 0.42, 5, bark, 0.92); g.limb(mid, tip, r1 * 0.42, 0.03, 4, bark, 0.88); }
+    if (!far) for (let i = 0; i < K.limbs; i++) { // (far off its trunk goes on up into the crown, and no limbs are drawn)
+      const a = i * 6.2832 / K.limbs + S + hash(i, S) * 0.5, tip = skin(V(Math.cos(a) * 0.93, -0.36 + hash(i, S + 7) * 0.4, Math.sin(a) * 0.93), 0.62), mid = top.clone().lerp(tip, 0.5).add(V(0, K.h * (kind === 'elm' ? 0.05 : 0.02), 0));
+      g.limb(top, mid, r1 * 0.66, r1 * 0.42, 5, bark, 0.92); g.limb(mid, tip, r1 * 0.42, 0.03, 4, bark, 0.88);
     }
   }
   return g.build();

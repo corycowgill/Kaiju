@@ -216,8 +216,6 @@ export const BLOCKS = [
   b('b859', 'superior_court_of_the_district_of_columb_b859', 'Superior Court of the District of Columbia - Building B', 'fed', 20.4, { attic: 0 }),
   b('b857', 'superior_court_of_the_district_of_columb', 'Superior Court of the District of Columbia - Building A', 'fed', 20.4, { attic: 0 }),
   b('b339', '99m', '99M', 'curtain', 41),
-  b('b547', 'block_b547', '', 'old', 32, { m: 'cream' }),
-  b('b618', 'block_b618', '490 M Street Southwest', 'flats', 28, { m: 'tanbrick' }),
   b('b604', 'block_b604', '', 'grid', 34, { m: 'brick', w: 0.7, pic: 'grid' }),
   b('b662', 'pepco_substation_117', 'PEPCO Substation 117', 'old', 16, { m: 'brick' }),
   b('b406', 'block_b406', '', 'fed', 13, { m: 'cream', attic: 0, roof: 'tile' }),
@@ -304,5 +302,5 @@ export const BLOCKS = [
   b('b1866', 'block_b1866', '', 'low', 4.4, { m: 'concrete', garage: 2 }),
   b('b1868', 'block_b1868', '', 'low', 4.4, { m: 'tanbrick' }),
 ];
-/** Its hands, for what is built beyond the edge of the map (dcEdge.js). */
-export const STYLES = { grid, ribbon, curtain, old, flats };
+/** Its hands, for what is built beyond the edge of the map (dcEdge.js), and on the small lots (dcLots.js). */
+export const STYLES = { grid, ribbon, curtain, old, flats, low, garage };

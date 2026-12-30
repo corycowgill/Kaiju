@@ -36,6 +36,8 @@ import { edgeRoads, buildEdge } from './dcEdge.js';
 import { sky } from './dcSky.js';
 import { GONE, buildYards, markLots } from './dcYards.js';
 import { hangFronts } from './dcFronts.js';
+import { layGrounds } from './dcGrounds.js';
+import { houseOn } from './dcLots.js';
 import { PARKS_URL, survey, layParks, grounds } from './dcParks.js';
 import { sites } from './dcSites.js';
 import { HERE, OPEN, buildMonuments } from './dcMonuments.js';
@@ -66,7 +68,7 @@ const CIRCLE = [[[387.4, -200.9], [393, -200.9]], [[423.6, -190.9], [430.6, -191
 const IN_THE_WAY = [{ x: -21.7, z: 9.7 }, { x: 21.4, z: 9.55 }, { x: 36.18, z: -150.92 }];
 // (five signals that found no kerb within reach stood out in the junction, or on a ramp: they look for another corner)
 const NO_POST = [[288.1, 94], [360.8, 189.1], [-302.6, -174.9], [345, -87]];
-const WAYS = { rail: './assets/levels/dc_rail.json', freeways: './assets/levels/dc_freeways.json', lanes: './assets/levels/dc_lanes.json', streets: './assets/levels/dc_streets.json', fronts: './assets/levels/dc_fronts.json', greens: './assets/levels/dc_greens.json', edge: './assets/levels/dc_edge.json' };
+const WAYS = { rail: './assets/levels/dc_rail.json', freeways: './assets/levels/dc_freeways.json', lanes: './assets/levels/dc_lanes.json', streets: './assets/levels/dc_streets.json', fronts: './assets/levels/dc_fronts.json', grounds: './assets/levels/dc_grounds.json', greens: './assets/levels/dc_greens.json', edge: './assets/levels/dc_edge.json' };
 // Dressing detail (the Monument's flag circle; the WWII Memorial is its GLB)
 const DETAIL_URL = './assets/levels/dc_mall_detail.json';
 /** The Title Match belt on DC (mat, banners, HUD). */
@@ -100,6 +102,7 @@ export async function loadDcLayout() {
     if (raw.roadGraph) { raw.roadGraph.nodes = raw.roadGraph.nodes.map(out); for (const e of raw.roadGraph.edges) if (e.points.some((p) => Math.hypot(p[0] - x, p[1] - z) < 4)) { e.points = e.points.map(out); if (e.road === id) e.width = 3.2; } }
   }
   _layout = LK.normalizeLayout(raw, { freeway: 5, least: { side: 1.3, h: 1.1 } });
+  if (!isMobile) _layout.plain = _HEROES.map((h) => ({ id: h.id, name: h.name, hm: h.heightMetres, stone: parseInt(h.stone || 'd8d2c2', 16), x: h.x, z: h.z, file: h.file })); // (the blocks whose ground floors dcGrounds.js lays)
   clearTheLine(_layout); _layout.buildings = _layout.buildings.filter((b) => !GONE.has(b.id)); // (the railway's bed: dcRail.js; the filling station: dcYards.js)
   // (what stands in a landmark, or whole in another lot, is not built, and a lot a house wide gets a house: lots.js)
   const oneOff = new Set(_HEROES.map((h) => h.id));
@@ -128,7 +131,7 @@ export async function loadDcLayout() {
     if (sg.ok) _layout.signals = (await sg.json()).signals;
   } catch (e) { /* no traffic lights */ }
   const folk = Promise.all([loadTownPeople(), loadStatues()]); // (the people of the streets: dcPeople.js; the figures of the monuments)
-  for (const k in WAYS) try { // (the railway; the freeways as they stand on their piers: without the file they lie on the ground)
+  for (const k in WAYS) if (!(isMobile && k === 'grounds')) try { // (the railway; the freeways as they stand on their piers: without the file they lie on the ground)
     const f = await fetch(WAYS[k], { cache: 'no-cache' });
     if (f.ok) _layout[k] = await f.json();
   } catch (e) { /* none */ }
@@ -669,7 +672,7 @@ export function buildDc(scene, world, opts, K) {
     // (streets.js: pavements, kerbs, carriageways and paint, the same for every city)
     const tint = L.lanes ? dcGround(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 'asphalt') : null;
     if (tint) tint.color.copy(asphalt.color);
-    streets = LK.layStreets({ K, scene, roads, ...(L.lanes ? { tint, wear: !lite, minorW: 2, walk: 1.1, bar: 0.42, rails: 0.09, walks: grounds(M, D), guides: 4 } : null), addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, bend: 0.55 /* (cut back further, a signal at the corner stood in the gutter) */, majorW: MAJOR_W, freeways: 'dressed', chains, decks });
+    streets = LK.layStreets({ K, scene, roads, ...(L.lanes ? { tint, wear: !lite, minorW: 2, walk: 1.1, bar: 0.42, rails: 0.09, walks: grounds(M, D), guides: 6 } : null), addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, bend: 0.55 /* (cut back further, a signal at the corner stood in the gutter) */, majorW: MAJOR_W, freeways: 'dressed', chains, decks });
     freewayMats = { concrete: M.concrete, asphalt, white: M.whiteLine, yellow: M.yellow, under: asphalt };
   }
   K.setCarNet(net);
@@ -758,6 +761,7 @@ export function buildDc(scene, world, opts, K) {
     const nearZ = (list, x) => { let best = null; for (const p of list) if (!best || Math.abs(p[0] - x) < Math.abs(best[0] - x)) best = p; return best[1]; };
     return (x, z) => x > x15 + 2 && x < x6 - 2 && z < nearZ(cons, x) - 2 && z > nearZ(penn, x) + 2;
   })();
+  const way = (x, z) => { let best = Infinity; for (const r of roads) if (r.kind !== 'alley' && !r.expressway) for (let i = 1; i < r.points.length; i++) { const [a, b] = r.points[i - 1], [c, d] = r.points[i]; if (Math.abs(a - x) > 60 && Math.abs(c - x) > 60) continue; const ux = c - a, uz = d - b, t = Math.max(0, Math.min(1, ((x - a) * ux + (z - b) * uz) / (ux * ux + uz * uz || 1))); best = Math.min(best, Math.hypot(a + ux * t - x, b + uz * t - z) - r.width / 2); } return best; };
   const placeBlock = (o) => {
     const color = LK.facadeColor();
     const c = Math.abs(Math.cos(o.rotY || 0)), s = Math.abs(Math.sin(o.rotY || 0));
@@ -772,6 +776,14 @@ export function buildDc(scene, world, opts, K) {
       scene.add(b.group); buildings.push(b); grid.add(b);
       b.debrisTint = _stoneOf(own.file);
       K.queueGLB({ url: DC_BASE + own.file, h: o.h, building: b, maxW: aw, maxD: ad, rotY: o.rotY || 0, stretch: 1.6 });
+      return;
+    }
+    if (!lite) { // (a house of its own in the city's masonry: dcLots.js)
+      const e = houseOn(o, way), b = new K.Building(o.x, o.z, aw, ad, o.h, { skipWindows: true, color }), { url, make, far } = builtModel(e, false);
+      b.layoutId = o.id; b._skipBodyIM = true; b.debrisTint = e.stone; b.farModel = far;
+      b.group.matrixAutoUpdate = false; b.group.updateMatrix();
+      scene.add(b.group); buildings.push(b); grid.add(b);
+      K.queueGLB({ url, make, building: b, h: o.h, maxW: 0, maxD: 0, rotY: e.rot, landmark: true, atOrigin: true });
       return;
     }
     const rnd = _seeded(o.id + ':' + Math.round(o.x) + ':' + Math.round(o.z)), tri = fedTriAt(o.x, o.z);
@@ -916,9 +928,10 @@ export function buildDc(scene, world, opts, K) {
   if (park && L.greens) layGreens({ shut: (x, z) => inRingBox(x, z) || inLane(x, z), tar: (x, z) => streets.bare(x, z, 0.05), trod: park.trod, prop: park.prop, tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)), lawn: (rings, y) => addBatch(polygonGeom(rings[0], y, 1, rings.slice(1)), grounds(M, D).green) }, L.greens, lite);
   if (park && L.streets) { const lane = LK.roadIndex(roads, 0, 1); markLots({ lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, onRoad: lane, shut: (x, z) => inRingBox(x, z) || isWater(x, z), lite, paint: (g) => addBatch(g, LK.decal(M.whiteLine, 1)), prop: park.prop, trod: park.trod, near: (x, z) => { let d = 99; for (const r of roads) d = Math.min(d, distToPolyline(x, z, r.points) - r.width / 2); return d; } }); }
   if (L.streets) sky({ scene, world, animators, lite });
-  if (L.edge) buildEdge({ scene, lite, tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)), lawn: (ring, y) => addBatch(polygonGeom(ring, y, 1), grounds(M, D).green) }, L.edge);
+  if (L.edge) buildEdge({ scene, lite, K: LK, Building: K.Building, grid, bounds: B, tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)), lawn: (ring, y) => addBatch(polygonGeom(ring, y, 1), grounds(M, D).green) }, L.edge);
   park?.trod.build(scene, world);
   if (L.fronts) hangFronts({ scene, world, animators, buildings, lite, shut: (x, z) => inRingBox(x, z) }, L.fronts); // ---- the shops ----
+  if (L.plain && L.grounds) layGrounds({ scene, world, animators, buildings, shut: (x, z) => inRingBox(x, z) }, L.plain, L.grounds.walls);
 
   // ---- the Title Match venue (wrestling mode only) ----
   if (ring) buildArena(scene, world, { lite, glb, animators, grid, inside: null });

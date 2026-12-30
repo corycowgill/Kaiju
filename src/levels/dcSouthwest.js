@@ -1,9 +1,10 @@
 // The south-west and the water: the Energy Department on its stilts, the Spy Museum, the Museum of the Bible, Arena Stage, the Anthem and
 // the Wharf's blocks, the fish market on its barges, the Capitol's power plant; and the small places the map had as office boxes: the
 // REACH beside the Kennedy Center, Taft's tower, the police museum's two pavilions (dcMason.js: the stones; dcOrders.js: the larger pieces).
-import { arc, along, bollards, box, canopy, decks, flags, fl, grow, office, palace, rect, tidy, tower, barrel, base, beam, loft } from './dcOrders.js';
+import { arc, along, bollards, box, canopy, decks, flags, fl, grow, office, palace, rect, tidy, tower, barrel, base, beam, loft, roofTone } from './dcOrders.js';
 
 const PI = Math.PI, N = PI, E = PI / 2, W = -PI / 2, BLACK = 0x25282b, STEEL = 0x6f757a;
+const many = (n, f) => Array.from({ length: n }, (_, i) => f(i));
 const court = (x0, z0, x1, z1) => rect(x0, z0, x1, z1).reverse();
 /** A rectangle's near corners a -> b round an outline, as walls want them. */
 const ends = (r, f) => r.forEach((p, i) => f(p, r[(i + 1) % r.length], i));
@@ -153,8 +154,20 @@ function rubell(m) {
   m.at(0, 1.95, 0, () => { m.box(st, 1.7, 2.4, 0.3, 0, 0, 0.15, 'nb'); m.at(0, 0.3, 0, () => { m.steps('lime', 1.1, 0.42, 0.42, 4, 0, 0.14, 0.14); m.box('lime', 1.0, 1.3, 0.14, 0, 0.42, 0.07, 'nb'); m.arch('door', 0.6, 1.0, 0, 0.42, 0.15); m.pic('sash', [-0.4, 0.03], [0.4, 0.03], 1.75, 2.3); }); m.pediment('lime', 1.9, 0.5, 1, 0, 2.7, 0.34, 'slate', st); m.text('rubell', 0.2, 0, 2.44, 0.31, 1.6); });
 }
 
+/** The towers of the new Southwest, 1959 to 1967: slabs of flats on a glazed ground floor behind concrete columns, tan brick between the lines of the
+ *  floors, every other bay a balcony let in behind a screen of pierced tile. o: { n: floors, st, bay } */
+const newTown = (o) => (m, r) => {
+  const R = tidy(r, 0.75), n = o.n, g = 0.78, h = o.h || 0.58, H = g + n * h, st = o.st || 'tanbrick', B = o.bay || 1.5; m.faces([grow(R, -0.42)], 0, { m: BLACK, bay: 1.2, floors: [{ h: g, win: { w: 0.9, y: 0.03, t: 0.92, pic: 'storefront', deep: 0.03 } }] }); m.cap(0xb9b5aa, [R], g, true);
+  m.faces([R], g, { m: st, bay: B / 2, least: 0.6, floors: many(n, () => ({ h, win: { w: 0.56, y: 0.26, t: 0.86, pic: 'sash2', deep: 0.06 }, line: m.far ? 0 : 0.05, lm: 0xd6d1c4, lk: 0.03 })) });
+  R.forEach((a, i) => along(m, a, R[(i + 1) % R.length], (L) => { const k = Math.floor(L / B); if (k < 1 || L < 2) return; for (let q = 0; q < k; q++) { const x = -L / 2 + (q + 0.5) * L / k; m.box('concrete', 0.18, g, 0.18, x, 0, -0.14, 'tb'); if (q % 2 && k > 2) continue; if (m.far) { m.wall(0x4a4d4c, [x - 0.4, 0.012], [x + 0.4, 0.012], g, H); continue; }
+    m.wall(0x3c4041, [x - 0.42, 0.014], [x + 0.42, 0.014], g, H); for (let f = 0; f < n; f++) { const y = g + f * h; m.box(0xd6d1c4, 0.94, 0.06, 0.34, x, y, 0.17, 'n'); if (o.screen && (f + q / 2) % 2 < 1) m.pic('louvre', [x + 0.02, 0.33], [x + 0.42, 0.33], y + 0.06, y + h); m.box(o.rail || 0x5b6468, 0.9, 0.2, 0.025, x, y + 0.06, 0.32, 'b'); } } }));
+  m.band(0xd6d1c4, [R], H - 0.04, 0.18, 0.05); m.cap(roofTone(R), [R], H + 0.1); const b = box(R); m.box(st, Math.max(1.3, (b[2] - b[0]) * 0.24), 0.7, Math.max(1.3, (b[3] - b[1]) * 0.2), (b[0] + b[2]) / 2, H + 0.1, (b[1] + b[3]) / 2, 'b');
+};
+
 const R0 = -0.78;
 export const SOUTHWEST = [
+  { id: 'tiber_island', of: 'b475', name: 'Tiber Island', make: newTown({ n: 8, st: 'tanbrick', bay: 1.35 }), hm: 28 }, { id: 'tiber_island_west', of: 'b618', name: 'Tiber Island', make: newTown({ n: 8, st: 'tanbrick', bay: 1.35 }), hm: 28 },
+  { id: 'capitol_park', of: 'b323', name: 'Capitol Park', make: newTown({ n: 9, st: 'sand', screen: 1 }), hm: 30 }, { id: 'town_square_towers', of: 'b301', name: 'Town Square Towers', make: newTown({ n: 9, st: 'tanbrick', screen: 1 }), hm: 30 },
   { id: 'james_forrestal_energy_department_buildi', of: 'b370', name: 'James Forrestal Building', make: forrestal, phone: 1 }, { id: 'u_s_department_of_energy', of: 'b508', name: 'U.S. Department of Energy', make: canteen, phone: 1 }, { id: 'international_spy_museum', of: 'b185', make: spy, phone: 1 }, { id: 'museum_of_the_bible', of: 'b379', make: bible, phone: 1, stone: 0x8b4a3b },
   { id: 'arena_stage_mead_center_for_american_the', of: 'b305', name: 'Arena Stage', make: arenaStage, phone: 1 }, { id: 'the_anthem_and_channel_apartments', of: 'b593', name: 'The Anthem', make: anthem, phone: 1, rot: -0.772, stone: 0x6b5548 }, { id: 'intercontinental_washington_d_c_the_whar', of: 'b182', name: 'InterContinental', make: intercontinental, rot: R0 }, { id: 'hyatt_house_and_canopy_by_hilton', of: 'b138', name: 'Hyatt House and Canopy', make: hyatt, rot: R0 },
   { id: 'vio_condominium_and_incanto_apartments', of: 'b92', name: 'VIO', make: waves(10, 0.8, 'blue', 0.3, 0.9), rot: R0 }, { id: 'amaris', of: 'b94', name: 'Amaris', make: waves(10, 0.82, 'dark', 0.16, 0.4), rot: -0.803 }, { id: 'the_tides', of: 'b186', name: 'The Tides', make: wharfOffice('tanbrick', 8, 0.8, 'grid'), rot: R0 }, { id: '1000_maine', of: 'b275', name: '1000 Maine', make: wharfOffice('white', 7, 0.84, 'grid'), rot: -0.419 },

@@ -190,7 +190,22 @@ function dar(m) {
 }
 
 const mk = (s) => (m) => market(m, s);
+/** The Museum of Women in the Arts, the Masons' temple of 1908: a wedge of limestone laid in deep courses, its narrow round-cornered front to the west
+ *  with an arched door and two giant columns before a recess, roundels in the frieze, the top storey set back under a rim of red tile. */
+function womenInTheArts(m) {
+  const st = 'lime', n = m.far ? 2 : 5, bend = (p, a, b, r) => { const u = [a[0] - p[0], a[1] - p[1]], v = [b[0] - p[0], b[1] - p[1]], lu = Math.hypot(...u), lv = Math.hypot(...v), A = [p[0] + u[0] / lu * r, p[1] + u[1] / lu * r], C = [p[0] + v[0] / lv * r, p[1] + v[1] / lv * r]; return Array.from({ length: n + 1 }, (_, i) => { const t = i / n, q = 1 - t; return [q * q * A[0] + 2 * q * t * p[0] + t * t * C[0], q * q * A[1] + 2 * q * t * p[1] + t * t * C[1]]; }); };
+  const P = [[3.0, -3.3], [-4.15, 0.02], [-4.2, 2.9], [4.4, 3.0], [4.3, -0.4]], R = turn([P[0], ...bend(P[1], P[0], P[2], 0.5), ...bend(P[2], P[1], P[3], 0.5), P[3], P[4]]), g = 1.36, T = 3.42;
+  m.faces([R], 0, (i, a, b, L) => ({ m: st, bay: 0.92, least: 0.7, floors: L < 0.7 ? [{ h: T }] : [fl(0.66, 'small', { w: 0.34 }), fl(g - 0.66, 'arch', { w: 0.4, y: 0.08, t: 0.88, pic: 'sashDark', deep: 0.12 }), ...[0, 1, 2].map((k) => fl((T - g) / 3, 'sash', { w: 0.34, y: 0.14, t: 0.84, frame: k === 1 ? 0.04 : 0, trim: 'pale', hood: k === 1 ? 1 : 0, sill: 1 }))] }));
+  if (!m.far) for (let y = 0.17; y < T - 0.05; y += y < g ? 0.17 : 0.12) if (Math.abs(y - g) > 0.1) m.walls(0xa79f8c, [grow(R, 0.004)], y, y + 0.014); // (the joints of the courses)
+  m.band(st, [R], 0, 0.14, 0.07); m.band(st, [R], g - 0.05, 0.12, 0.09); m.entablature(st, [R], T, 0.42, 0.34); if (!m.far) R.forEach((a, i) => along(m, a, R[(i + 1) % R.length], (L) => { const k = Math.floor(L / 0.46); for (let q = 0; q < k; q++) m.pic('oval', [-L / 2 + (q + 0.5) * L / k - 0.08, 0.012], [-L / 2 + (q + 0.5) * L / k + 0.08, 0.012], T + 0.14, T + 0.26); }));
+  const A = grow(R, -0.2); m.cap(st, [R], T + 0.415); m.faces([A], T + 0.42, { m: st, bay: 0.92, least: 0.7, floors: [fl(0.6, 'small', { w: 0.42 })] }); m.band(st, [A], T + 0.96, 0.08, 0.1); m.skirt('tile', [A], T + 1.03, 0.5, 0.34, 0xe6e5e0, 0.1); m.box(0xb4b6b3, 1.5, 0.4, 1.3, 2.6, T + 1.36, 1.0, 'b');
+  // the west front
+  along(m, [-4.16, 0.52], [-4.19, 2.4], () => { m.box(st, 1.0, 1.3, 0.1, 0, 0, 0.05, 'nb'); m.arch('bronzeDoor', 0.52, 1.02, 0, 0.04, 0.106); m.box('pale', 0.16, 0.22, 0.08, 0, 1.06, 0.12, 'n'); m.wall(0x8f8878, [-0.62, 0.008], [0.62, 0.008], g + 0.08, T - 0.02); for (const [y, h] of [[g + 0.2, 0.42], [g + 0.86, 0.46]]) { m.box('pale', 0.42, h + 0.1, 0.05, 0, y - 0.05, 0.03, 'nb'); m.pic('sash', [-0.15, 0.06], [0.15, 0.06], y, y + h); } m.pic('grille', [-0.34, 0.02], [0.34, 0.02], T - 0.42, T - 0.16); for (const s of [-1, 1]) { m.column(st, s * 0.5, g + 0.07, 0.12, T - g - 0.08, 0.12, 'doric'); m.box(0x3a332a, 0.05, 0.42, 0.05, s * 0.72, 0, 0.18, 'b').box(0xf0e6c8, 0.09, 0.12, 0.09, s * 0.72, 0.42, 0.18); } m.box('pale', 0.5, 0.12, 0.12, 0, g + 0.08, 0.08, 'n'); });
+  m.cyl(0xd8d6cd, 0.03, 0.015, 1.5, 6, -3.2, T + 1.36, 1.45);
+}
+
 export const DOWNTOWN = [
+  { id: 'national_museum_of_women_in_the_arts', of: 'b547', make: womenInTheArts, name: 'National Museum of Women in the Arts', hm: 24.3 },
   { id: 'willard_hotel', of: 'b56', make: willard, name: 'Willard Hotel', phone: 1 }, { id: 'hotel_washington', of: 'b150', make: hotelWashington, name: 'Hotel Washington', phone: 1 }, { id: 'national_theatre', of: 'b196', make: nationalTheatre, name: 'National Theatre' }, { id: 'warner_theatre', of: 'b105', make: warner, name: 'Warner Theatre' },
   { id: 'smithsonian_institute_donald_w_reynolds', of: 'b811', make: patentOffice, name: 'National Portrait Gallery', phone: 1 }, { id: 'national_building_museum', of: 'b622', make: pension, phone: 1, stone: 0x8b4a3b }, { id: 'capital_one_arena', of: 'b195', make: arena, phone: 1 }, { id: 'fbi_hoover', of: 'b4', make: hoover, phone: 1, stone: 0xa7977d },
   { id: 'naval_heritage_center', of: 'b258', make: mk(1), name: 'Market Square', phone: 1 }, { id: 'market_square', of: 'b259', make: mk(-1), name: 'Market Square', phone: 1 }, { id: 'embassy_of_canada', of: 'b556', make: canada, name: 'Embassy of Canada', phone: 1 }, { id: 'martin_luther_king_jr_memorial_library', of: 'b595', make: library, phone: 1, stone: 0x33363a }, { id: 'central_national_bank', of: 'b307', make: apex, stone: 0x8f7462 },

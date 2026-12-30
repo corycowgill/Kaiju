@@ -1,9 +1,8 @@
 // The first row beyond the map's north, east and south edges (assets/levels/dc_edge.json, made by tools/build_dc_edge.py): the streets run on
 // to I Street, to Third Street and to P Street, and the other halves of the blocks stand there as houses, offices downtown, terraces on the
-// Hill and, in the south, what is there: the walk-ups of Southwest, the ballpark, the Navy Yard's flats; by the hands that built those inside. To look at: nobody comes there, and nothing here counts. +X east, -Z north.
+// Hill and, in the south, what is there: the walk-ups of Southwest, the ballpark, the Navy Yard's flats; by the hands that built those inside. No one can walk
+// there, but a kaiju at the edge reaches the nearest of them with its arms and its fire: those are houses like any other, that are hurt and fall. The rest is to look at. +X east, -Z north.
 import { Q_LOW } from '../quality.js';
-import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Mason, material, turn, rect, grow } from './dcMason.js';
 import { STYLES } from './dcBlocks.js';
 import { terrace } from './dcTown.js';
@@ -37,16 +36,26 @@ function ballpark(m, ring, field) {
   for (const a of [2.85, 3.5, 4.15, 4.85, 5.5, 6.15]) { const o = at[Math.round(a / (Math.PI * 2) * N)], r = o.r0 + (o.r1 - o.r0) * 0.8; m.at(o.c * r, o.s * r, Math.atan2(-o.c, -o.s), () => { m.box(0xc9ccce, 0.22, 2.4, 0.22, 0, o.h, 0, 'b'); m.box(0xeef0ec, 2.6, 1.0, 0.16, 0, o.h + 2.2, 0.1); }); }
 }
 
-/** c: { scene, tree(x, z, scale, kind), lawn(ring, y), lite }; J: dc_edge.json. */
-export function buildEdge({ scene, tree, lawn, lite }, J) {
-  const cells = new Map(), put = (x, z, g) => { const k = Math.floor((x + 480) / 190) * 16 + Math.floor((z + 310) / 190); let l = cells.get(k); if (!l) cells.set(k, l = []); l.push(g); };
-  const make = (x, z, ry, H, far, f) => { const m = new Mason(H, far); m.at(x, z, ry, () => f(m)); put(x, z, m.geometry()); };
+/** c: { scene, tree(x, z, scale, kind), lawn(ring, y), lite, K: LEVEL_KIT, Building, grid, bounds }; J: dc_edge.json. */
+export function buildEdge({ scene, tree, lawn, lite, K, Building, grid, bounds }, J) {
+  // (one draw for each part of the edge; REACH: how far out from the map's edge a house still counts as one)
+  const cells = new Map(), REACH = 20, put = (x, z, g, own) => { const k = Math.floor((x + 480) / 190) * 16 + Math.floor((z + 310) / 190); let l = cells.get(k); if (!l) cells.set(k, l = new K.OneMesh(material())); l.add(own, g, x, z, own?.obb ? Math.atan2(own.obb.s, own.obb.c) : 0); };
+  let n = 0;
+  const make = (x, z, ry, H, far, f, stone = 0xb9ab8f) => {
+    const m = new Mason(H, far); m.at(0, 0, 0, () => f(m)); const g = m.geometry(), b = g.boundingBox || (g.computeBoundingBox(), g.boundingBox), hw = Math.max(-b.min.x, b.max.x), hd = Math.max(-b.min.z, b.max.z), c = Math.cos(ry), s = Math.sin(ry), aw = 2 * (hw * Math.abs(c) + hd * Math.abs(s)), ad = 2 * (hw * Math.abs(s) + hd * Math.abs(c));
+    let own = null; if (grid && Math.max(Math.abs(x) - aw / 2 - bounds.maxX, Math.abs(z) - ad / 2 - bounds.maxZ) < REACH && aw < 30) {
+      own = new Building(x, z, aw, ad, Math.min(H, b.max.y), { skipWindows: true }); own._skipBodyIM = true; own.landmarkId = 'block_edge_' + n++; own.pendingGLB = own.landmarkId + ' (procedural)'; own.debrisTint = stone; own.obb = { hw, hd, c, s };
+      own.group.matrixAutoUpdate = false; own.group.updateMatrix(); grid.add(own); // (in the grid, where blows find it; not in the city's list, which is of what stands inside the bounds: it is nobody's target)
+    }
+    if (!own && ry) { const p = g.attributes.position.array, q = g.attributes.normal.array; for (const a of [p, q]) for (let i = 0; i < a.length; i += 3) { const u = a[i], v = a[i + 2]; a[i] = u * c + v * s; a[i + 2] = -u * s + v * c; } }
+    put(x, z, g, own);
+  };
   // (their windows cut deep only in the walls of brick and stone that one comes close to)
   for (const [X, Z, ring, top, k] of J.houses) { const x = X / 100, z = Z / 100, H = top / 100, [style, o] = LOOKS[k], r = turn(ring.map(([a, b]) => [a / 100, b / 100])); make(x, z, 0, H, lite || Q_LOW || (k !== 0 && k !== 3) || H > 8.8, (m) => STYLES[style](m, r, H, { doors: 0, ...o })); }
-  J.rows.forEach(([X, Z, ry, W, D, hm], i) => { const w = W / 100, d = D / 100; make(X / 100, Z / 100, ry / 1, 2.1, true, (m) => terrace(m, rect(-w / 2, -d / 2, w / 2, d / 2), { w, d, hm, room: 0, seed: 4001 + i * 977 })); });
+  J.rows.forEach(([X, Z, ry, W, D, hm], i) => { const w = W / 100, d = D / 100; make(X / 100, Z / 100, ry / 1, 2.1, true, (m) => terrace(m, rect(-w / 2, -d / 2, w / 2, d / 2), { w, d, hm, room: 0, seed: 4001 + i * 977 }), 0x8b4a3b); });
   for (const [X, Z, ring, top, k] of J.southHouses || []) { const x = X / 100, z = Z / 100, H = top / 100, [style, o] = LOOKS[k], r = turn(ring.map(([a, b]) => [a / 100, b / 100])); make(x, z, 0, H, true, (m) => STYLES[style](m, r, H, { doors: 0, ...o })); }
   if (J.park?.ring) { const [cx, cz] = [393, 331], f = (R) => turn(R.map(([a, b]) => [a / 100 - cx, b / 100 - cz])); make(cx, cz, 0, 5.4, true, (m) => ballpark(m, f(J.park.ring), f(J.park.field))); }
   for (const r of J.southLawns || []) lawn(r.map(([a, b]) => [a / 100, b / 100]), 0.03);
-  for (const l of cells.values()) { const o = new THREE.Mesh(mergeGeometries(l), material()); o.name = 'dc edge'; o.receiveShadow = true; o.matrixAutoUpdate = false; o.updateMatrix(); scene.add(o); }
+  for (const l of cells.values()) { const o = l.build(scene); if (o) { o.name = 'dc edge'; o.castShadow = false; } }
   [...J.trees, ...(J.southTrees || [])].forEach(([x, z, k], i) => { if (!(lite || Q_LOW) || i % 3 === 0) tree(x / 100, z / 100, 0.72 + (i % 7) * 0.035, k ? 'linden' : 'oak'); });
 }

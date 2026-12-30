@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { Mason, smooth, words, turn } from './dcMason.js';
 import { STYLES } from './dcBlocks.js';
 import { thing } from './dcParks.js';
-import { tube } from './dcSites.js';
+import { tube, STEEL } from './dcSites.js';
 import { lotStalls, STALL, STALL_LONG } from './parkedCars.js';
 
 const SANS = '600 %px "Helvetica Neue", Arial, sans-serif', POST = 0x8d9294, DARK = 0x33383a;
@@ -36,7 +36,25 @@ const WEST = [[366.9, 88.5], [367.7, 86.4], [375.3, 82.1], [376.1, 83.6], [369.4
 const on = (ring, ry) => { const c = Math.cos(ry), s0 = Math.sin(ry), T = ring.map(([a, b]) => [a * c - b * s0, a * s0 + b * c]), xs = T.map((p) => p[0]), zs = T.map((p) => p[1]), x = (Math.min(...xs) + Math.max(...xs)) / 2, z = (Math.min(...zs) + Math.max(...zs)) / 2, r = T.map(([a, b]) => [a - x, b - z]); return { x: x * c + z * s0, z: -x * s0 + z * c, w: Math.max(...xs) - Math.min(...xs), d: Math.max(...zs) - Math.min(...zs), ring: turn(r) }; };
 
 /** The houses of the yards; S: dcSites.js's. */
+const PI = Math.PI;
+/** Bridge Spot, the skate park under the Southeast Freeway by Garfield Park: a painted slab between Virginia Avenue and the park, quarter pipes at its
+ *  ends, a box and a rail between them; the painted piers along 2nd Street. */
+function bridgeSpot(S) {
+  const X = 451.3, Z = 152.0, ry = -0.36, C = Math.cos(ry), N = Math.sin(ry), at = (x, z) => [X + x * C + z * N, Z - x * N + z * C], hue = [0xd8562f, 0x2f7f8f, 0xe0b23c, 0x7a4a8f, 0xe9e4d6, 0x3f8f5a], put = (x, z, size, make, o) => { const [a, b] = at(x, z); S.put('bridge_spot', 'Bridge Spot', a, b, size, make, { ry, hp: 5, tint: 0xa9a59b, phone: true, whole: true, ...o }); };
+  S.still('gasyard', X, Z, ry, 1, (m) => { m.cap(0xa3a19a, [[[-4.6, 1.8], [4.6, 1.8], [4.6, -1.8], [-4.6, -1.8]]], 0.054); for (let i = 0; i < 9; i++) { const x = -3.4 + i * 0.85, w = 0.32 + (i * 7 % 5) * 0.12, z = ((i * 5) % 7 - 3) * 0.36, k = 0.4 + (i % 3) * 0.18, y = 0.066; m.quad(hue[i % 6], [x - w, y, z + k], [x + w * 0.7, y, z + k * 0.6], [x + w, y, z - k], [x - w * 0.5, y, z - k * 0.8]); } });
+  for (const s of [-1, 1]) put(s * 3.95, 0, [1.1, 2.6, 0.5], (m) => {
+    const n = m.far ? 3 : 7, h = 0.46, P = Array.from({ length: n + 1 }, (_, i) => { const a = i / n * PI / 2; return [s * (-0.5 + Math.sin(a) * 0.62), 0.03 + h * (1 - Math.cos(a))]; });
+    for (let i = 0; i < n; i++) { const [a, b] = [P[i], P[i + 1]], q = [[a[0], a[1], s * 1.3], [a[0], a[1], -s * 1.3], [b[0], b[1], -s * 1.3], [b[0], b[1], s * 1.3]]; m.quad(i % 2 ? 0xb9b5aa : 0xaeaaa0, ...q); for (const e of [-1, 1]) { const u = [a[0], 0, e * 1.3], v = [b[0], 0, e * 1.3], w = [b[0], b[1], e * 1.3], t = [a[0], a[1], e * 1.3]; if (e * s > 0) m.quad(hue[(i >> 1) % 6], u, v, w, t); else m.quad(hue[(i >> 1) % 6], v, u, t, w); } }
+    const x0 = s * 0.12, x1 = s * 0.55; m.box(0xb9b5aa, 0.43, 0.49, 2.6, (x0 + x1) / 2, 0, 0, 'b'); m.at(x1 + s * 0.004, 0, s * PI / 2, () => { for (let i = 0; i < 5; i++) m.quad(hue[(i * 2 + 1) % 6], [-1.2 + i * 0.5, 0.06, 0], [-0.8 + i * 0.5, 0.06, 0], [-0.95 + i * 0.5, 0.44, 0], [-1.25 + i * 0.5, 0.4, 0]); }); tube(m, STEEL, [[x0, 0.5, -1.3], [x0, 0.5, 1.3]], 0.022, 5);
+  });
+  put(0, -0.4, [2.4, 0.9, 0.2], (m) => { m.box(0xaeaaa0, 1.1, 0.19, 0.9, 0, 0, 0, 'b'); for (const s of [-1, 1]) { const a = [s * 1.2, 0.05, 0.45], b = [s * 1.2, 0.05, -0.45], c = [s * 0.55, 0.19, -0.45], d = [s * 0.55, 0.19, 0.45]; if (s > 0) m.quad(0xb9b5aa, a, b, c, d); else m.quad(0xb9b5aa, b, a, d, c); for (const e of [-1, 1]) { const p = [s * 0.55, 0, e * 0.45], q = [s * 1.2, 0, e * 0.45], t = [s * 0.55, 0.19, e * 0.45]; if (s * e > 0) m.quad(hue[2], p, q, t, null); else m.quad(hue[2], q, p, t, null); } } });
+  put(0.3, 1.1, [1.5, 0.12, 0.24], (m) => { tube(m, STEEL, [[-0.75, 0.23, 0], [0.75, 0.23, 0]], 0.02, 6); for (const x of [-0.6, 0.6]) tube(m, STEEL, [[x, 0.03, 0], [x, 0.22, 0]], 0.016, 5); }, { hp: 2 });
+  put(-2.0, 1.45, [1.3, 0.3, 0.17], (m) => { m.box(hue[1], 1.3, 0.16, 0.3, 0, 0, 0, 'b', 0xb9b5aa); m.box(STEEL, 1.31, 0.02, 0.02, 0, 0.15, 0.15, 'b'); }, { hp: 3 });
+  // the painted piers by 2nd Street
+  for (const [i, [x, z]] of [[460, 153.2], [460.2, 155.4], [460.7, 157.5]].entries()) S.put('bridge_spot', 'Bridge Spot', x, z, [0.62, 0.62, 1.5], (m) => { m.box('concrete', 0.6, 1.5, 0.6, 0, 0, 0, 'b'); for (let k = 0; k < 4; k++) m.at(0, 0, k * PI / 2, () => { const c = (n) => hue[(i * 2 + k + n) % 6]; m.wall(c(0), [-0.29, 0.306], [0.29, 0.306], 0.1, 1.36); m.quad(c(1), [-0.29, 0.1, 0.318], [0.29, 0.1, 0.318], [0.29, 0.52, 0.318], [-0.29, 0.86, 0.318]); m.quad(c(3), [-0.29, 1.0, 0.33], [0.05, 0.72, 0.33], [0.29, 1.1, 0.33], [-0.05, 1.3, 0.33]); }); }, { ry: 0.12 * i, hp: 8, tint: 0xa9a59b, phone: true, soft: true });
+}
 export function buildYards(S) {
+  bridgeSpot(S);
   for (const [id, name, ring, ry, style, H, o] of [['block_ivy_west', '430 South Capitol Street', WEST, 0.5177, 'ribbon', 2.55, { m: 'buff', doors: 1 }], ['block_ivy_link', '430 South Capitol Street', LINK, 0.5177, 'curtain', 1.5, { doors: 0 }], ['block_ivy_east', '', EAST, 0, 'ribbon', 2.9, { m: 'concrete' }]]) {
     const q = on(ring, ry), b = S.put(id, name, q.x, q.z, [q.w, q.d, H], (m) => STYLES[style](m, q.ring, H, o), { ry, hp: 9, H: Math.max(2.1, H), tint: 0xb9ab8f, phone: true }); if (b && ry) b.obb = { hw: q.w / 2, hd: q.d / 2, c: Math.cos(ry), s: Math.sin(ry) };
   }
