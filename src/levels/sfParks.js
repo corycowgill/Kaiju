@@ -97,10 +97,10 @@ class Trample {
 }
 /** Shrubs and flowers: cards of leaves set round a dome, lit as the dome is. */
 class Growth {
-  constructor() { this.q = new Map(); }
+  constructor(lite) { this.lite = lite; this.q = new Map(); }
   /** r, h: its radius and height; tint: what the picture of the leaves is multiplied by; flower: blossom, not leaves; n cards. */
   bush(x, z, r, h, tint, o = {}) {
-    const key = (o.flower ? 4 : 0) + quarter(x, z), y0 = o.y || 0, n = o.n || 8, s0 = hash(x, z), s1 = hash(z, x);
+    const key = (o.flower ? 4 : 0) + (this.lite ? 0 : quarter(x, z)), y0 = o.y || 0, n = o.n || 8, s0 = hash(x, z), s1 = hash(z, x);
     let t = this.q.get(key); if (!t) this.q.set(key, t = { P: [], N: [], U: [], C: [], I: [], list: [], flower: !!o.flower });
     const at = t.P.length / 3, lift = o.flower ? 0.12 : 0;
     for (let i = 0; i < n; i++) {
@@ -162,10 +162,11 @@ class Flow {
     if (!this.I.length) return;
     const g = new THREE.BufferGeometry(); for (const [k, a, n] of [['position', this.P, 3], ['normal', this.N, 3], ['uv', this.U, 2]]) g.setAttribute(k, new THREE.Float32BufferAttribute(a, n));
     g.setIndex(this.I); const M = flowMat(), q = new THREE.Mesh(g, M); q.name = 'park water'; q.matrixAutoUpdate = false; q.receiveShadow = false; scene.add(q);
-    const list = this.list, pos = g.attributes.position; let t = 0, i = 0;
+    const by = new Map(), pos = g.attributes.position; for (const e of this.list) { if (!by.has(e.o)) by.set(e.o, []); by.get(e.o).push(e); }
+    const list = [...by]; let t = 0, i = 0;
     animators.push({ update(dt) { M.map.offset.y = (M.map.offset.y + dt * 1.1) % 1; t += dt; if (t < 0.05 || !list.length) return; t = 0; // (one of them a look: nobody counts the frames)
-      i = (i + 1) % list.length; const e = list[i]; if (!e.o.destroyed) return;
-      pos.array.fill(-50, e.at * 3, (e.at + e.n) * 3); pos.addUpdateRange(e.at * 3, e.n * 3); pos.needsUpdate = true; list.splice(i, 1); } });
+      i = (i + 1) % list.length; const [o, runs] = list[i]; if (!o.destroyed) return;
+      for (const e of runs) { pos.array.fill(-50, e.at * 3, (e.at + e.n) * 3); pos.addUpdateRange(e.at * 3, e.n * 3); } pos.needsUpdate = true; list.splice(i, 1); } });
   }
 }
 let _flow = null;
@@ -177,7 +178,7 @@ function flowMat() {
     D.set([196 + 55 * a, 218 + 34 * a, 226 + 27 * a, 255 * Math.min(1, a)], i);
   }
   const t = new THREE.DataTexture(D, N, N); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; t.userData.shared = true;
-  _flow = new THREE.MeshStandardMaterial({ name: 'running water', map: t, transparent: true, depthWrite: false, side: THREE.DoubleSide, roughness: 0.35, metalness: 0, emissive: 0x3c464c }); _flow.userData.shared = true;
+  _flow = new THREE.MeshStandardMaterial({ name: 'running water', map: t, transparent: true, depthWrite: false, side: THREE.DoubleSide, roughness: 0.35, metalness: 0, emissive: 0x56646c }); _flow.userData.shared = true;
   return _flow;
 }
 // what a bed is planted with: leaves' tints, flowers' tints (the blossom's picture is a pale pink)
@@ -210,13 +211,13 @@ function protos() {
 /** Everything. c: sf.js's own helpers and what it is building. */
 export function buildSfParks(c) {
   const { K, scene, world, J, L, M, D, S, lite, glb, buildings, grid, animators, addBatch, polygonGeom, pointInPoly, tree, piers, blocked, water, onBoat } = c;
-  const P = mats(), Y = 0.045, hard = new Trample(lite), green = new Growth(), one = new Map(), flat = new Paint(lite), PR = protos(), flow = new Flow();
+  const P = mats(), Y = 0.045, hard = new Trample(lite), green = new Growth(lite), one = new Map(), flat = new Paint(lite), PR = protos(), flow = new Flow();
   const deckY = (x, z) => (piers?.on(x, z) ? PIER_Y : 0);
   const names = new Map(L.landmarks.map((l) => [l.id, l.name]));
 
   // ---- making things ----
   /** Something that stands and falls: draw(paint) about its own middle, its front +z before the turn ry. o: hp, name, y0 (its floor; a pier's by itself),
-   *  own (a mesh of its own: what moves with it, or can be pulled up: uproot { label, power }), soft (goes under a foot), tint (its rubble's). */
+   *  own (a mesh of its own: what moves with it), uproot ({ label, power }: it can be pulled up), soft (goes under a foot), tint (its rubble's). */
   const place = (id, x, z, ry, [w, d, h], draw, o = {}) => {
     if (!o.wet && blocked(x, z)) return null; // (wet: it stands in the water)
     const y0 = o.y0 ?? deckY(x, z), cr = Math.abs(Math.cos(ry)), sr = Math.abs(Math.sin(ry)), b = new K.Building(x, z, w * cr + d * sr, w * sr + d * cr, h + y0, { skipWindows: true });
@@ -226,8 +227,8 @@ export function buildSfParks(c) {
     if (o.soft ?? h < 1.3) b.crushOnContact = true;
     b.group.matrixAutoUpdate = false; b.group.updateMatrix(); scene.add(b.group); buildings.push(b); grid.add(b);
     const a = new Paint(lite); a.at(0, y0, 0, 0, draw); const g = a.geometry(); g.userData.template = false;
-    if (o.uproot || o.own) {
-      if (o.uproot) b.uproot = o.uproot;
+    if (o.uproot) b.uproot = o.uproot;
+    if (o.own) {
       const q = new THREE.Mesh(g, sfStone()); q.castShadow = q.receiveShadow = true; q.position.set(x, 0, z); q.rotation.y = ry; q.name = id; q.matrixAutoUpdate = false; q.updateMatrix(); q.userData.procedural = true;
       if (typeof o.own === 'function') { q.matrixAutoUpdate = true; o.own(q, b); }
       scene.add(q); b.customMesh = q;
@@ -395,7 +396,7 @@ function court(k, sp, x, z, ry, l, w, y0) {
 /** A baseball field in a box: home in the corner away from the field's middle; its skin, bases, lines and backstop. */
 function diamond(k, x, z, ry, l, w, y0, corner = null) {
   const { flat, hard } = k, y = y0 + 0.05, B = Math.min(l, w) * 0.42, W = smooth(0xece9e0), q = corner ?? [[-1, 1], [1, 1], [1, -1], [-1, -1]][Math.floor(hash(x, z) * 4)];
-  const [sx, sz] = q, hx = sx * (l / 2 - 0.5), hz = sz * (w / 2 - 0.5), P = (u, v) => [hx - sx * u, y + 0.006, hz - sz * v], quad = (a, c, ...p) => (sx * sz > 0 ? a.face(c, ...p) : a.face(c, ...p.slice().reverse()));
+  const [sx, sz] = q, hx = sx * (l / 2 - 0.5), hz = sz * (w / 2 - 0.5), P = (u, v) => [hx - sx * u, y + 0.006, hz - sz * v], quad = (a, c, ...p) => (sx * sz < 0 ? a.face(c, ...p) : a.face(c, ...p.slice().reverse()));
   flat.at(x, 0, z, ry, (a) => {
     const n = 10, R = B * 1.32, arc = Array.from({ length: n + 1 }, (_, i) => { const t = i / n * Math.PI / 2; return [Math.cos(t) * R, Math.sin(t) * R]; });
     for (let i = 0; i < n; i++) quad(a, smooth(0xa87a52), P(-0.25, -0.25), P(...arc[i]), P(...arc[i + 1]));

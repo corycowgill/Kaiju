@@ -67,6 +67,8 @@ export class OneMesh {
       if (!p.b) { p.g.dispose(); continue; }
       const b = p.b, collapse = b.collapse;
       b.customMesh = new THREE.Object3D(); // (nothing in the scene: hits go by its box, like an instanced building's)
+      // (what can be pulled up whole keeps its own mesh by, out of the scene: city.js _uproot takes that and wipes the part here)
+      if (b.uproot) { const own = b.customMesh = new THREE.Mesh(p.g, this.material); own.position.set(p.x, 0, p.z); own.rotation.y = p.ry; b._farProxy = { index: mesh.geometry.index, start: p.start, count: p.count }; }
       // (a tall one breaks up like a tower, in pieces drawn with a copy of this material: shown to the loading screen's warm-up)
       if (b.h >= 5 && !warm) { warm = new THREE.InstancedMesh(p.g, this.material, 1); warm.setMatrixAt(0, new THREE.Matrix4().makeTranslation(p.x, 0, p.z)); warm.castShadow = warm.receiveShadow = true; b._warmSlots = [{ im: warm, idx: 0 }]; }
       b.collapse = (world) => {

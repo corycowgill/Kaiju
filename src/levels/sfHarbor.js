@@ -124,7 +124,7 @@ export function harbor(k) {
 
   // ---- the moored boats ----
   const G = {}, geo = (kind) => (G[kind] ||= k.protoOf((a) => KINDS[kind](a, lite))), groups = new Map(), all = [];
-  const add = (x, z, ry, l, kind) => { const v = kind === 'sloop' && hash(x, z) < 0.24 ? 'sloop2' : kind === 'fish' && hash(x, z) < 0.45 ? 'fish2' : kind, key = v + (x > 200 ? 'e' : x > -160 && x < -40 ? 'n' : 'w'); let g = groups.get(key); if (!g) groups.set(key, g = { kind: v, list: [] }); g.list.push({ x, z, ry, s: l / L0, r: l / 2, t: -1, up: true }); };
+  const add = (x, z, ry, l, kind) => { const v = lite ? kind : kind === 'sloop' && hash(x, z) < 0.24 ? 'sloop2' : kind === 'fish' && hash(x, z) < 0.45 ? 'fish2' : kind, key = lite ? v : v + (x > 200 ? 'e' : x > -160 && x < -40 ? 'n' : 'w'); let g = groups.get(key); if (!g) groups.set(key, g = { kind: v, list: [] }); g.list.push({ x, z, ry, s: l / L0, r: l / 2, t: -1, up: true }); };
   H.boats.forEach(([x, z, ry, l, kind], i) => { if (!lite || i % 3 === 0) add(x, z, ry, l, kind); });
   // (at anchor in McCovey Cove and along the dock on Mission Creek)
   for (const [x, z, ry, l, kind] of [[318, 344, 0.4, 2.2, 'sloop'], [309, 339, 0.6, 1.6, 'runabout'], [326, 336, 0.5, 2.4, 'yacht'], [298, 348, 0.3, 1.5, 'runabout'], [334, 350, 0.45, 2.3, 'sloop'], [211.9, 401.5, 2.35, 2.2, 'sloop'], [209.6, 403.9, 2.35, 2.0, 'sloop'], [207.2, 406.2, 2.35, 1.9, 'yacht'], [212.2, 408.0, -0.78, 1.7, 'runabout']]) if (k.isWater(x, z)) add(x, z, ry, l, kind);

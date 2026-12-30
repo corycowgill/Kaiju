@@ -181,6 +181,16 @@ function small(k) {
     for (let i = 0; i < n; i++) { a.limb(D, P(0.72, 0.1, i), P(0.72, 0.72, i), 0.045, 0.045, 6).limb(D, P(0.72, 0.68, i), P(0.72, 0.68, i + 1), 0.03, 0.03, 4).limb(D, P(0.36, 0.95, i), P(0.36, 1.14, i), 0.03, 0.03, 4); }
     for (const [r, r1, y, h] of [[1.08, 0.36, 0.7, 0.3], [0.6, 0.03, 1.1, 0.34]]) { for (let i = 0; i < n; i++) { const m = (p, q, t) => p.map((v, j) => v + (q[j] - v) * t), A = P(r, y + 0.07, i), B = P(r, y + 0.07, i + 1), M = m(A, B, 0.5); M[1] = y; const C = P(r1, y + h, i + 1), E = P(r1, y + h, i), Q = m(C, E, 0.5); a.face(T, A, M, Q, E).face(T, M, B, C, Q).face(smooth(0x6a3a2c), Q, M, A, E).face(smooth(0x6a3a2c), C, B, M, Q).limb(smooth(0xc9a03c), A, E, 0.022, 0.018, 4); } } a.ball('gold', 0.06, 0, 1.48, 0, 1, 1.4, 1, 7);
   }, { name: 'Woh Hei Yuen', hp: 45, soft: false, tint: 0x3f7a5a });
+  // 101 California's corner: granite boxes in steps up to the glass, flowers in every one
+  { const T = k.frame(108.3, -4.5, R), G = 0xb09c90, C = [BLOOMS.red, BLOOMS.white, BLOOMS.yellow, BLOOMS.pink]; [[0, 0.2, [-1.9, -0.75, 0.4, 1.55]], [0.75, 0.38, [0.1, 1.25]], [1.5, 0.56, [1.45]]].forEach(([v, h, us], i) => us.forEach((u, j) => {
+    T.hard(u, v, 0.6, 0, (a) => a.box(G, 0.82, h - 0.05, 0.52).box(G, 0.9, 0.05, 0.6, 0, h - 0.05).box(smooth(0x4a3b2c), 0.78, 0.012, 0.48, 0, h));
+    for (let q = 0; q < 6; q++) { const p = u + (q - 2.5) * 0.12, r = v + (q % 2 ? 0.1 : -0.1); T.bush(p, r, 0.14, 0.16, LEAFS.light, { y: h - 0.02, n: 4 }).bush(p, r, 0.14, 0.18, C[(i + j) % 4], { y: h, flower: 1, n: 4, card: 0.55 }); } })); }
+  // Fay Park: its two white summerhouses in the loops of the walk, roses below the terrace
+  for (const [i, x, z] of [[0, -236.4, -218.4], [1, -234.15, -218.65]]) k.place('fay_gazebo_' + i, x, z, R, [0.8, 0.8, 0.95], (a) => {
+    const W = smooth(0xeceae2), n = 8, P = (r, y, j) => [Math.sin((j + 0.5) / n * TAU) * r, y, Math.cos((j + 0.5) / n * TAU) * r]; a.cyl(W, 0.4, 0.42, 0.07, 8).lathe(smooth(0xc9cbc6), [[0.46, 0.64], [0.3, 0.78], [0, 0.88]], 8, 0, 0, 0, { flat: 1 }).lathe(W, [[0, 0.62], [0.46, 0.64]], 8).ball(W, 0.03, 0, 0.9, 0, 1, 1.3, 1, 5);
+    for (let j = 0; j < n; j++) { a.limb(W, P(0.38, 0.07, j), P(0.38, 0.64, j), 0.016, 0.016, 4).limb(W, P(0.38, 0.57, j), P(0.38, 0.57, j + 1), 0.018, 0.018, 4); if (j % 4 === 1) continue; a.limb(W, P(0.38, 0.24, j), P(0.38, 0.24, j + 1), 0.012, 0.012, 4).limb(W, P(0.38, 0.08, j), P(0.38, 0.24, j + 1), 0.007, 0.007, 3).limb(W, P(0.38, 0.24, j), P(0.38, 0.08, j + 1), 0.007, 0.007, 3); }
+  }, { name: 'Fay Park', hp: 24, soft: true, tint: 0xeceae2 });
+  { const T = k.frame(-235.6, -221.9, R); for (let i = 0; i < 24; i++) { const u = -2.2 + (i % 12) * 0.4, v = i < 12 ? 0 : 0.95; k.paved(...T.w(u, v), 0.15) || T.bloom(u, v, 0.15, 0.24, LEAFS.dark, [BLOOMS.pink, BLOOMS.red, BLOOMS.white, BLOOMS.yellow][i % 4], 5); } }
   // the ball field of Victoria Manalo Draves Park, home by its south corner
   k.diamond(k, -18.1, 363.9, 0.785, 6, 6, 0, [-1, 1]);
 }
