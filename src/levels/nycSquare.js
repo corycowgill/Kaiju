@@ -169,11 +169,23 @@ export function buildTimesSquare(c, { led, built, gravel }) {
   boards(lot('b2135'), P(4.15, -93.7), P(4.15, -102.1), [[0, 0.42, 1.3, 4.2, 7], [0.42, 1, 1.3, 4.2, 12], [0, 0.6, 4.3, 8.6, 3], [0.6, 1, 4.3, 8.6, 10]]);
   boards(lot('b2135'), P(4.2, -102.4), P(9.4, -102.4), [[0, 1, 1.4, 4.2, 6], [0, 1, 4.3, 8.6, 0]]);
   boards(lot('b2017'), P(-13.1, -69.35), P(-10.6, -69.35), [[0, 1, 1.4, 5.6, 1], [0, 1, 5.7, 9.4, 8]]); boards(lot('b2017'), P(-10.6, -61.95), P(-13.1, -61.95), [[0, 1, 1.4, 5.6, 11], [0, 1, 5.7, 9.4, 4]]);
+  // (up town of 47th Street. Two Times Square, the slim tower the whole square looks up at: its south end is a stack of screens to the roof and over it)
+  const two = lot('block_b653'), S2 = -56.05; boards(two, P(-8.45, S2), P(-2.65, S2), [[0, 1, 1.35, 3.3, 5], [0.02, 0.49, 3.5, 5.5, 9], [0.51, 0.98, 3.5, 5.5, 14], [0.06, 0.94, 5.75, 10.3, 2], [0.06, 0.94, 10.5, 15, 4], [0.14, 0.86, 15.5, 17.6, 12]], 2.6);
+  boards(two, P(-8.5, -48.2), P(-8.5, -43.9), [[0, 1, 1.35, 3.3, 8]], 0.3); boards(two, P(-2.6, -51), P(-2.6, -55.7), [[0, 1, 1.35, 3.3, 0], [0.1, 0.9, 3.5, 5.5, 6]], 0.6);
+  // (Morgan Stanley's rows of screens, news over and under them; the hotel's between 48th and 49th Street; the corner at 1600 Broadway; Barclays; the low houses' roofs)
+  const ms = lot('morgan_stanley_building'); boards(ms, P(-11.7, -55.9), P(-11.7, -43.6), [0, 1, 2, 3, 4].map((i) => [i / 5, (i + 1) / 5, 2.15, 4.4, [1, 15, 11, 3, 7][i]]), 0.7); boards(ms, P(-17.4, -56), P(-11.7, -56), [[0, 0.5, 2.15, 4.4, 10], [0.5, 1, 2.15, 4.4, 6]], 0.7);
+  const cp = lot('hyatt_regency_times_square'); boards(cp, P(-15.2, -39.8), P(-15.2, -28), [[0, 0.22, 1.4, 4, 13], [0.3, 0.7, 1.4, 4, 0], [0.78, 1, 1.4, 4, 8], [0, 0.12, 4.2, 9.4, 9]], 0.6); boards(cp, P(-19.6, -40.35), P(-15.2, -40.35), [[0, 1, 1.4, 4, 12]], 0.6);
+  const c16 = lot('1600_broadway_on_the_square'); boards(c16, P(-10.3, -39.9), P(-2.6, -39.9), [[0, 0.32, 1.35, 4.2, 3], [0.34, 0.66, 1.35, 5.6, 2], [0.68, 1, 1.35, 4.2, 15], [0.1, 0.5, 5.9, 8.8, 7], [0.52, 0.9, 5.9, 8.8, 11]], 0.8); boards(c16, P(-2.5, -33.3), P(-2.5, -39.9), [[0, 0.5, 1.35, 3.6, 10], [0.5, 1, 1.35, 3.6, 5]], 0.5);
+  boards(lot('block_b360'), P(-11.5, -24.2), P(-2.6, -24.2), [[0.04, 0.34, 1.35, 3.9, 14], [0.36, 0.64, 1.35, 3.9, 6], [0.66, 0.96, 1.35, 3.9, 1]], 0.4);
+  const bc = lot('barclays'); boards(bc, P(3.4, -12), P(3.4, -23.8), [0, 1, 2, 3].map((i) => [i / 4 + 0.01, (i + 1) / 4 - 0.01, 2, 4.1, [4, 13, 9, 0][i]]), 0.4); boards(bc, P(3.4, -23.95), P(9.4, -23.95), [[0, 0.5, 2, 4.1, 8], [0.5, 1, 2, 4.1, 2]], 0.4);
+  boards(lot('block_b735'), P(3.1, -28), P(3.1, -33.8), [[0.05, 0.95, 5.4, 9.8, 5]], 0.7); boards(lot('b1849'), P(3.6, -34.2), P(3.6, -39.7), [[0, 0.5, 5.3, 8.2, 12], [0.52, 1, 5.3, 8.2, 14]], 0.3);
+  boards(lot('b2514'), P(3.4, -43.8), P(3.4, -46.7), [[0, 1, 1.35, 3, 9], [0, 1, 3.3, 6.2, 1]], 0.4);
   H.done();
   const tape = newsTape(led), Z = new Hung(c, tape, { name: 'Times Square, the news', tint: true });
   const runs = (b, pts, y0, y1) => { if (!b) return; let s = 0; for (let i = 0; i + 1 < pts.length; i++) { const [ax, az] = pts[i], [bx, bz] = pts[i + 1], l = Math.hypot(bx - ax, bz - az), k = 1 / ((y1 - y0) * 58); Z.face(b, [ax, y0, az], [bx, y0, bz], [bx, y1, bz], [ax, y1, az], [s * k, 0, (s + l) * k, 1]); Z.piece(b, (ax + bx) / 2, y0, (az + bz) / 2); s += l; } };
   const ots = lot('one_times_square');
   if (ots) { const f = (u, v) => [-59 + u * 0.8698 - v * 0.4934, 117.2 + u * 0.4934 + v * 0.8698], n = 1.38, w = 2.14, d = 3.14; runs(ots, [f(w, d), f(n, -d), f(-n, -d), f(-w, d), f(w, d)], 2.9, 3.35); }
+  for (const [y0, y1] of [[1.5, 2], [4.55, 5.05]]) runs(ms, [P(-17.4, -56.05), P(-11.65, -56.05), P(-11.65, -43.6)], y0, y1); for (const [y0, y1] of [[1.4, 1.85], [4.25, 4.7]]) runs(bc, [P(3.35, -12), P(3.35, -24), P(9.4, -24)], y0, y1);
   Z.done();
   if (!lite) c.animators.push({ update(dt) { tape.map.offset.x = (tape.map.offset.x + dt * 0.012) % 1; } });
   Q.done();

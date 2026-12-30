@@ -114,20 +114,34 @@ function grandCentral(c, Q) {
     p.add(0x3f4f47, quads([[[w / 2, Y - 0.02, L / 2], [-w / 2, Y - 0.02, L / 2], [-w / 2, Y - 0.02, -L / 2], [w / 2, Y - 0.02, -L / 2]]])); for (const x of [-0.06, 0.06]) p.box(0xd8a83a, 0.035, 0.012, L, x, Y, 0);
     return p;
   };
-  const ramp = (L, y0, y1, cafe) => { // y1 at its up-town end; walls of stone, the café's glass in the vaults
+  const ramp = (L, y0, y1, cafe, over) => { // y1 at its up-town end; walls of stone, the café's glass in the vaults. over: on steel girders above 41st Street
     const w = 3.2, p = deck(L, y0, y1, w), n = Math.max(2, Math.round(L / 1.9)), b = L / n, H = (z) => y0 + (y1 - y0) * (0.5 - z / L); for (const x of [-0.06, 0.06]) p.add(0xd8a83a, quads([[[x - 0.018, y0 + 0.012, L / 2], [x + 0.018, y0 + 0.012, L / 2], [x + 0.018, y1 + 0.012, -L / 2], [x - 0.018, y1 + 0.012, -L / 2]]]));
     for (const s of [-1, 1]) for (let i = 0; i < n; i++) {
       const z0 = -L / 2 + i * b, z1 = z0 + b, zm = (z0 + z1) / 2, hm = H(zm), x = s * w / 2, up = Math.min(H(z0), H(z1)), top = 0.2;
       p.add(STONE, quads([[[x + s * 0.05, H(z1) - 0.02, z1], [x + s * 0.05, H(z0) - 0.02, z0], [x + s * 0.05, H(z0) + top, z0], [x + s * 0.05, H(z1) + top, z1]], [[x - s * 0.08, H(z1) + top, z1], [x + s * 0.05, H(z1) + top, z1], [x + s * 0.05, H(z0) + top, z0], [x - s * 0.08, H(z0) + top, z0]], [[x - s * 0.08, H(z0) - 0.02, z0], [x - s * 0.08, H(z1) - 0.02, z1], [x - s * 0.08, H(z1) + top, z1], [x - s * 0.08, H(z0) + top, z0]]].map((k, j) => (s > 0 ? k : (j === 1 ? [k[1], k[0], k[3], k[2]] : [k[1], k[0], k[3], k[2]])))));
-      if (hm > 0.75) { p.box(0xb8ac94, 0.3, up, 0.4, x - s * 0.1, 0, z0 + 0.2); p.box(0xb8ac94, 0.3, up, 0.4, x - s * 0.1, 0, z1 - 0.2); span(p, 0xb8ac94, b - 0.4, up - 0.01, Math.max(0.2, up - 0.72), 0.45, 0.24, x - s * 0.1, 0, zm, Math.PI / 2, 8); if (cafe) { p.wall('panes', b - 0.4, up - 0.2, x - s * 0.24, 0.02, zm, s * Math.PI / 2, { n: 2, m: 1 }); p.box(0x2f5a44, 0.5, 0.05, b - 0.5, x + s * 0.2, 0.78, zm); } }
+      if (over) { p.add(0x44584e, quads([[[x + 0.06, H(z1) - 0.22, z1], [x + 0.06, H(z0) - 0.22, z0], [x + 0.06, H(z0), z0], [x + 0.06, H(z1), z1]], [[x - 0.06, H(z0) - 0.22, z0], [x - 0.06, H(z1) - 0.22, z1], [x - 0.06, H(z1), z1], [x - 0.06, H(z0), z0]]])); p.box(0x44584e, 0.05, 0.2, 0.05, x + s * 0.07, H(zm) - 0.21, zm); }
+      else if (hm > 0.75) { p.box(0xb8ac94, 0.3, up, 0.4, x - s * 0.1, 0, z0 + 0.2); p.box(0xb8ac94, 0.3, up, 0.4, x - s * 0.1, 0, z1 - 0.2); span(p, 0xb8ac94, b - 0.4, up - 0.01, Math.max(0.2, up - 0.72), 0.45, 0.24, x - s * 0.1, 0, zm, Math.PI / 2, 8); if (cafe) { p.wall('panes', b - 0.4, up - 0.2, x - s * 0.24, 0.02, zm, s * Math.PI / 2, { n: 2, m: 1 }); p.box(0x2f5a44, 0.5, 0.05, b - 0.5, x + s * 0.2, 0.78, zm); } }
       else p.add(0xb8ac94, quads([s > 0 ? [[x + 0.04, 0, z1], [x + 0.04, 0, z0], [x + 0.04, H(z0), z0], [x + 0.04, H(z1), z1]] : [[x - 0.04, 0, z0], [x - 0.04, 0, z1], [x - 0.04, H(z1), z1], [x - 0.04, H(z0), z0]]]));
     }
     if (cafe) for (const s of [-1, 1]) p.sign('PERSHING SQUARE', 'gold', 0.18, s * (w / 2 + 0.1), y1 - 0.22, 0, s * Math.PI / 2, { board: 0.04, back: 0x2f5a44, w: 3 });
+    if (cafe) p.box(0xb8ac94, w, y0 - 0.05, 0.3, 0, 0, L / 2 - 0.16); else if (!over && y1 > 0.9) p.box(0xb8ac94, w, y1 - 0.09, 0.3, 0, 0, -L / 2 + 0.16); // (the abutments by 41st Street)
     p.add(0x6a665c, quads([[[w / 2, y0 - 0.03, L / 2], [-w / 2, y0 - 0.03, L / 2], [-w / 2, y1 - 0.03, -L / 2], [w / 2, y1 - 0.03, -L / 2]]]));
     return p;
   };
   const at = (v, len, paint, h, name = 'Park Avenue Viaduct') => { const [x, z] = GCT(0.3, v), b = Q.put('park_avenue_viaduct', x, z, GRID, [3.6, len, h], paint, { hp: 90, name, tint: 0xb8ac94, one: false }); if (b) b.overhead = true; };
-  at(15.75, 9.2, arch(), 1.9); at(24.1, 7.5, ramp(7.5, 1.38, 1.5, true), 1.7); at(32, 8.3, ramp(8.3, 0.04, 1.38, false), 1.3);
+  at(15.75, 9.2, arch(), 1.9); at(24.85, 9, ramp(9, 1.4, 1.5, true), 1.7); at(32, 5.3, ramp(5.3, 1.16, 1.4, false, true), 1.6); at(39.75, 10.2, ramp(10.2, 0.04, 1.16), 1.35);
+  if (!c.lite) vanderbilt(Q);
+}
+
+/** Vanderbilt Avenue's square between the terminal and One Vanderbilt: grasses and small trees in granite boxes with a seat round each, chairs and tables. */
+function vanderbilt(Q) {
+  for (let i = 0; i < 4; i++) {
+    const [x, z] = GCT(-13.35 + (i % 2) * 0.5, 9.4 - i * 3.1), p = new Skin(); p.block('granite', 2.1, 0.17, 0.92, 0, 0, 0, 0, { top: 0x4a3a2c }); p.box(0x9a7048, 2.3, 0.05, 0.2, 0, 0.13, 0.52).box(0x9a7048, 2.3, 0.05, 0.2, 0, 0.13, -0.52);
+    for (let k = 0; k < 11; k++) { const u = -0.9 + k * 0.18, v = ((k * 7) % 5 - 2) * 0.13; p.ball([0x4c7034, 0x6a8a44, 0x8a9a56][k % 3], 0.13 + (k % 4) * 0.02, u, 0.2, v, 1, 1.25, 1, 5); if (k % 3 === 0) p.ball([0xd8c06a, 0xb87a9a][i % 2], 0.05, u + 0.04, 0.37, v + 0.05, 1, 1, 1, 4); }
+    p.limb(0x5c4838, [0.1, 0.16, 0], [0.16, 1.05, 0.04], 0.045, 0.03, 5); for (const [a, b, d, r] of [[0.16, 1.3, 0.04, 0.42], [-0.12, 1.12, 0.12, 0.3], [0.44, 1.16, -0.1, 0.32], [0.2, 1.6, 0, 0.28]]) p.ball([0x5f8240, 0x6f9448][a > 0.3 ? 1 : 0], r, a, b, d, 1, 0.8, 1, 6);
+    Q.put('vanderbilt_planter', x, z, GRID + Math.PI / 2, [2.3, 1.1, 1.9], p, { hp: 10, soft: true, one: true, name: 'Vanderbilt Avenue Plaza', tint: 0x94897f });
+  }
+  for (let i = 0; i < 5; i++) { const [x, z] = GCT(-11.6 + (i % 2) * 0.5, 9 - i * 2.4), p = new Skin(); p.cyl(0x8a2f2a, 0.02, 0.12, 0.29, 6, 0, 0, 0).cyl(0x8a2f2a, 0.16, 0.16, 0.02, 10, 0, 0.29, 0); for (const s of [-1, 1]) { p.box(0x8a2f2a, 0.17, 0.015, 0.17, s * 0.3, 0.16, 0).box(0x8a2f2a, 0.015, 0.18, 0.17, s * 0.385, 0.17, 0); for (const [a, b] of [[-1, -1], [1, 1]]) p.box(0x8a2f2a, 0.015, 0.16, 0.015, s * 0.3 + a * 0.07, 0, b * 0.07); } Q.put('vanderbilt_table', x, z, GRID + i * 0.7, [0.8, 0.4, 0.36], p, { hp: 4, soft: true, one: true, name: 'Vanderbilt Avenue Plaza', tint: 0x8a2f2a }); }
 }
 
 // ---- the Library ----

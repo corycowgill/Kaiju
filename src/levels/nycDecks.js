@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { quads } from './museumCampus.js';
 import { Skin, parkQuarter, skin, rnd } from './nycKit.js';
 import { TRENCHES, cutsInLayout, onGrid } from './nycCuts.js';
+import { GCT } from './nycOwn.js';
 
 const WIDE = [0, 1.9, 2.9, 3.7, 4.9, 5.6];
 const ease = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
@@ -40,6 +41,16 @@ export function raiseRoads(L, S) {
   L.roads = L.roads.filter((r) => !drop.has(r.id)); L.netRoads = L.netRoads.filter((r) => !drop.has(r.road));
   const road = (id, name, points, lanes, w = WIDE[lanes]) => L.roads.push({ id, name, kind: 'major', expressway: true, width: w, points, lanes, way: 1 });
   const drive = (on, points, n, o) => L.netRoads.push({ road: on, ride: on, width: WIDE[n], points, way: 1, rule: { ...LANES(n), ...o } });
+  // ---- Park Avenue at Grand Central: its roadway goes over 42nd Street and round the terminal on the viaduct (nycCivic.js), not along the ground under it: at the
+  // ground a lane each side of the ramp from 40th Street to 41st, and Vanderbilt Avenue is a square for walking from 42nd Street to 43rd
+  const off = new Set([264, 284, 310, 343, 355, 695, 882, 1037, 1156, 1582, 1598].map((n) => 'road_' + n)), T = (u, v) => GCT(u, v), to = [[[83.7, 223.9], T(2.85, 31.96)], [[79.9, 221.8], T(-2.45, 31.96)]];
+  L.roads = L.roads.filter((r) => !off.has(r.id)); L.netRoads = L.netRoads.filter((r) => !off.has(r.road));
+  for (const l of [L.roads, L.netRoads]) for (const r of l) {
+    const id = r.road || r.id, by = id === 'road_2075' ? [T(2.85, 45.4), T(2.85, 34)] : id === 'road_2077' ? [T(-2.45, 34), T(-2.45, 45.4)] : null; if (!by && id !== 'road_1843') continue;
+    r.points = r.points.map((p) => to.find(([a]) => Math.hypot(a[0] - p[0], a[1] - p[1]) < 0.4)?.[1] || p); if (by) { r.points = [r.points[0], ...by, r.points[r.points.length - 1]]; r.way = 1; if (r.id) { r.name = 'Park Avenue Service Road'; r.width = 1.7; } }
+    else { const [a, b] = [r.points[0], r.points[r.points.length - 1]]; r.points = [a, to[1][1], to[0][1], b]; }
+  }
+  const pale = S.plazas?.pale, sq = pale?.findIndex((p) => Math.hypot(p[0][0][0] - 76.77, p[0][0][1] - 197.68) < 0.1); if (sq >= 0) pale[sq] = [[T(-15.5, 11.9), T(-9.6, 11.9), T(-9.6, -1.6), T(-15.3, -1.6)]];
   const paths = [], deck = (id, l, h, o) => paths.push({ pts: l.pts, h: l.at.map((s) => h(s, l.all)), open: l.at.map((s) => h(s, l.all) > (o.from || 1.05)), hw: 1.87, roads: [id], only: [id], style: 'legs', ...o });
   // ---- the West Side Highway ----
   const wn = line(WEST, () => 1.86), ws = line(WEST, () => -1.86), wh = (s) => H.west * ease((s - 1) / 34); ws.pts.reverse(); ws.at = ws.at.map((s) => ws.all - s).reverse();
@@ -72,6 +83,9 @@ export function raiseRoads(L, S) {
   lay('lawn', 'grass', [-131.9, 220.4], [-125, 220.4], [-125, 229.6], [-131.9, 229.6]); tree([-130, 222], [-127, 224], [-129.6, 226.4], [-126.8, 228.4]); lay('lawn', 'grass', [-120, 205.6], [-117.6, 205.6], [-117.6, 215.6], [-120, 215.6]); tree([-118.8, 207], [-118.8, 210.4], [-118.8, 213.8]);
   lay('lawn', 'grass', [-124, 189.2], [-121.6, 189.2], [-120.4, 199.6], [-122, 199.6]); tree([-122.4, 191], [-121.8, 194.6], [-121.2, 198.2]); lay('plaza', 'parking', [-150, 205.4], [-138.4, 205.4], [-136.6, 209], [-136.6, 215.4], [-150, 215.4]);
   lay('coach', 'parking', [-184.8, 173.4], [-162, 173.4], [-162, 178.6], [-184.8, 178.6]); lay('lawn', 'grass', [-192.4, 183.6], [-162, 183.2], [-162, 184.3], [-192.4, 184.4]);
+  // the river's edge between the sightseeing piers, and the forecourt of the Javits Center: beds with trees where the paving lay bare (what stands about on it: nycPiers.js)
+  for (const [u, v0, v1] of [[-281.9, 132.4, 151.6], [-281.9, 162.4, 171.6], [-226, 198.2, 217.4]]) { lay('lawn', 'grass', [u - 0.75, v0], [u + 0.75, v0], [u + 0.75, v1], [u - 0.75, v1]); for (let v = v0 + 1.4; v < v1; v += 3.3) tree([u, v]); }
+  lay('coach', 'parking', [-284, 113.4], [-274.6, 113.4], [-276.4, 121.6], [-284, 121.6]); lay('lawn', 'grass', [-284, 122.4], [-279.4, 122.4], [-280, 124.2], [-284, 124.2]); tree([-283, 123.3], [-280.8, 123.3]); lay('lawn', 'grass', [-229.8, 251.4], [-227.2, 251.4], [-227.2, 257.6], [-229.8, 257.6]); tree([-228.6, 252.6], [-228.4, 256.2]);
   if (L.trees) L.trees = L.trees.filter(([x, z]) => !MOUTHS.some(([mx, mz, to, w]) => { const dx = x - mx, dz = z - mz, f = dx * Math.cos(to) + dz * Math.sin(to), o = dz * Math.cos(to) - dx * Math.sin(to); return f > -5.6 && f < 7 && Math.abs(o) < w / 2 + 1.2; })); // (none before a tunnel's mouth, or on it)
   L.raised = paths; L.mouths = MOUTHS; L.busWays = [[U(-214.6, 182.9), U(-203, 182.5), U(-196, 182.1), ...a.pts].reverse(), [[-239.6, 94], [-234.9, 85.6], [-232.6, 83.9], [-229.6, 83.8], ...b.pts]];
   cutsInLayout(L);
@@ -94,7 +108,7 @@ function gantry(w, l1, l2) {
   return q;
 }
 /** A coach, along x with its nose at +x: at the scale of the traffic, twelve metres and a quarter. */
-function coach() {
+export function coach() {
   const q = new Skin(), L = 2.2, w = 0.45, y0 = 0.14, y1 = 1.16, B = 0xdfe2e2, PANE = 0x1d262d;
   for (const s of [-1, 1]) {
     const f = (u0, u1, a, b, e = 0) => { const p = [[u0, a, s * (w + e)], [u1, a, s * (w + e)], [u1, b, s * (w + e)], [u0, b, s * (w + e)]]; return s > 0 ? p : p.reverse(); };

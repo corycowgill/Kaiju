@@ -10,7 +10,7 @@ const ONE = {
   '1st Avenue': { w: 4.5, bus: 1, bike: 1, park: 'l' }, '2nd Avenue': { w: 4.5, bus: 1, bike: 1, park: 'l' }, '3rd Avenue': { w: 4.4, bus: 1, park: 'l' },
   'Lexington Avenue': { w: 3.3, bus: 1, park: 'l' }, 'Madison Avenue': { w: 3.4, bus: 1 }, '5th Avenue': { w: 4, bus: 2 }, '6th Avenue': { w: 4.5, bus: 1, bike: 1, park: 'l' },
   '7th Avenue': { w: 4.4, park: 'lr' }, Broadway: { w: 3.5, bike: 1, park: 'l' }, '8th Avenue': { w: 4.6, bus: 1, bike: 1, park: 'l' }, '9th Avenue': { w: 4.5, bike: 1, park: 'lr' },
-  'Columbus Avenue': { w: 4.5, bike: 1, park: 'lr' }, 'Amsterdam Avenue': { w: 4.5, bike: 1, park: 'lr' }, '10th Avenue': { w: 4.4, park: 'lr' }, '11th Avenue': { w: 4.4, park: 'lr' }, 'Columbus Circle': { w: 2.45 }, // (two lanes round it, and nobody parks there)
+  'Columbus Avenue': { w: 4.5, bike: 1, park: 'lr' }, 'Amsterdam Avenue': { w: 4.5, bike: 1, park: 'lr' }, '10th Avenue': { w: 4.4, park: 'lr' }, '11th Avenue': { w: 4.4, park: 'lr' }, 'Columbus Circle': { w: 2.45 }, 'Park Avenue Service Road': { w: 1.7 }, // (two lanes round it, and nobody parks there)
 };
 const TWO = {
   'Park Avenue': { w: 7, median: 0.62, park: 'r' }, '12th Avenue': { w: 7, median: 0.5 }, 'West 34th Street': { w: 4.4, bus: 1 }, 'East 34th Street': { w: 4.4, bus: 1 }, 'West 42nd Street': { w: 4.4, bus: 1 }, 'East 42nd Street': { w: 4.4, bus: 1 },

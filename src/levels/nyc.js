@@ -1089,7 +1089,7 @@ export function buildNyc(scene, world, opts, K) {
         b.farSlot = { u: (def.far[0] + 0.5) / NYC_HEROES_FAR.cols, v0: def.far[1] / NYC_HEROES_FAR.bands, vs: 1 / NYC_HEROES_FAR.bands };
         K.setFarAtlas(NYC_BASE + NYC_HEROES_FAR.file);
       }
-      if (FITTED[lm.id]) K.queueGLB({ url: 'proc:nyc/fit/' + lm.id, make: (get) => drawnIn(get(url), lm.w, lm.d, lm.rotY, S, K.floatGeom), h: 1, building: b, maxW: 0, maxD: 0, rotY: 0, landmark: true, atOrigin: true, y0: 0 });
+      if (FITTED[lm.id]) K.queueGLB({ url: url + '#' + lm.id, make: (get) => drawnIn(get(url), lm.w, lm.d, lm.rotY, S, K.floatGeom), h: 1, building: b, maxW: 0, maxD: 0, rotY: 0, landmark: true, atOrigin: true, y0: 0 });
       else if (def.exact) K.queueGLB({ url, h: def.trueHeightM * S, building: b, maxW: 0, maxD: 0, rotY, landmark: true, atOrigin: !!def.atOrigin, y0 });
       else if (def.fit === 'footprint') K.queueGLB({ url, h: lm.h * (def.maxH || 1.6), building: b, maxW: aw, maxD: ad, rotY, landmark: true, stretch: def.stretch || 1.3, lot: lotOf(lm.w, lm.d, lm.rotY) });
       else K.queueGLB({ url, h, building: b, maxW: 0, maxD: 0, rotY, landmark: true, y0 });
@@ -1127,7 +1127,7 @@ export function buildNyc(scene, world, opts, K) {
   // rect that look onto the square). One mesh per sign building, a child of
   // its group so the screens come down with it; one shared unlit atlas whose
   // offset steps every few seconds (the screens change together)
-  const signs = (L.detail?.timesSquare?.signs || []).filter((s) => !['b1494', 'b127', 'b78', 'b148', 'b2017', 'b2135'].includes(s.id)); // (20 Times Square has its own: nycHouses.js; and nycSquare.js hangs those that stand on frames)
+  const signs = (L.detail?.timesSquare?.signs || []).filter((s) => !['b1494', 'b127', 'b78', 'b148', 'b2017', 'b2135', 'b653', 'b91', 'b2514'].includes(s.id)); // (20 Times Square has its own: nycHouses.js; and nycSquare.js hangs those that stand on frames)
   if (signs.length) {
     const TS = 512, cv = document.createElement('canvas'); cv.width = cv.height = TS;
     const g2 = cv.getContext('2d');
