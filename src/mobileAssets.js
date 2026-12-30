@@ -181,7 +181,6 @@ export const MOBILE_VARIANTS = new Set([
   "buildings/dc/debris_dc_wall_window.glb",
   "buildings/dc/grant_memorial.glb",
   "buildings/dc/mlk_memorial.glb",
-  "buildings/dc/washington_monument.glb",
   "buildings/dc/wwii_memorial.glb",
   "buildings/nyc/apple_cube.glb",
   "buildings/nyc/bank_of_america_tower.glb",

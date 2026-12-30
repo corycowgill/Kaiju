@@ -13,8 +13,9 @@ import { SOUTHWEST } from './dcSouthwest.js';
 import { CHURCHES } from './dcChurches.js';
 import { BLOCKS } from './dcBlocks.js';
 import { MUSEUMS } from './dcMuseums.js';
+import { TOWN } from './dcTown.js';
 
-export const BUILT = [...HILL, ...MALL, ...FEDERAL, ...DOWNTOWN, ...SOUTHWEST, ...CHURCHES, ...BLOCKS, ...MUSEUMS];
+export const BUILT = [...HILL, ...MALL, ...FEDERAL, ...DOWNTOWN, ...SOUTHWEST, ...CHURCHES, ...BLOCKS, ...MUSEUMS, ...TOWN];
 const _by = new Map(BUILT.map((e) => [e.id, e])), _made = new Map();
 /** The layout's blocks these take the place of. */
 export const TAKEN = new Set(BUILT.flatMap((e) => [...(e.of ? [e.of] : []), ...(e.takes || [])]));
@@ -32,6 +33,8 @@ export function siteBuilt(raw, lite) {
     if (b && !e.ring) e.ring = turn(b.footprint.map(([x, z]) => { const dx = x - e.x, dz = z - e.z, c = Math.cos(e.rot), s = Math.sin(e.rot); return [dx * c - dz * s, dx * s + dz * c]; }));
     if (l) Object.assign(l, { x: e.x, z: e.z, rot: e.rot }); else raw.landmarks.push({ id: e.id, name: e.name || b.name || e.id, x: e.x, z: e.z, rot: e.rot, w: e.w || b.w, d: e.d || b.d, height: e.h || (b && b.height) || 4, heightMetres: (e.h || (b && b.height) || 4) * 5, kind: 'building' });
   }
+  // the Monument's plaza: a circle of granite 74 m across where the map has lawn, and no walk round it on the paving
+  raw.parks.push({ id: 'monument_plaza', name: '', kind: 'plaza', surface: 'paved', polygon: Array.from({ length: 40 }, (_, i) => [-90.9 + Math.cos(i * Math.PI / 20) * 7.4, -32.65 - Math.sin(i * Math.PI / 20) * 7.4]) }); raw.paths = raw.paths.filter((p) => p.id !== 'path_685');
   for (const id of NOWHERE) gone.add(id);
   const up = (id, hm) => { const b = at.get(id); if (b && !b.landmark) { b.height = hm / 5; b.heightMetres = hm; } }; for (const id in TRUE) up(id, TRUE[id]);
   if (lite) for (const e of BUILT) if (!e.phone && e.hm && e.of) up(e.of, e.hm); // (a phone keeps the kit's block there, at its real height)
@@ -47,3 +50,9 @@ function geometry(e, far) {
 export function builtModel(e, lite) {
   return { url: 'made:dc/' + e.id, make: () => { const s = new THREE.Group(), im = new THREE.Mesh(geometry(e, lite), material()); im.name = e.id; s.add(im); return s; }, far: lite ? null : () => geometry(e, true) };
 }
+/** Small things of the same stone and picture, to be placed many times over: a flag on its pole, a length of marble bench. */
+const PROPS = {
+  flagpole: (m) => m.box(0x9a9a94, 0.14, 0.05, 0.14, 0, 0, 0, 'b').flag(0, 0, 0, 1.6, 'flag', 0.45, 0.62),
+  bench: (m) => m.box('marble', 1.24, 0.045, 0.24, 0, 0.055, 0).box('marble', 1.1, 0.055, 0.16, 0, 0, 0, 'tb'),
+};
+export function madeProp(kind, lite) { const k = 'prop|' + kind + (lite ? '|far' : ''); if (!_made.has(k)) { const m = new Mason(2, !!lite); PROPS[kind](m); const g = m.geometry(); g.userData.shared = true; _made.set(k, g); } const s = new THREE.Group(), im = new THREE.Mesh(_made.get(k), material()); im.name = 'dc_' + kind; im.castShadow = im.receiveShadow = true; s.add(im); return s; }

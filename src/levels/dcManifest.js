@@ -14,7 +14,6 @@ export const DC_BASE = './assets/buildings/dc/';
 export const DC_LANDMARK_GLBS = [
   // dc-design, procedural Blender builds at true size (devtools/dc/design/tools/build_*.py).
   // All: metres, Y up, base y=0 (street grade), centred X/Z, front +Z, LOD1 twin, metal 0.
-  { id: 'washington_monument', file: 'washington_monument.glb', trueHeightM: 169.3, face: 'east', ready: true }, // obelisk 16.8 m base on a 22.8 m granite plinth; door east
   { id: 'wwii_memorial', file: 'wwii_memorial.glb', trueHeightM: 16.8, face: 'east', ready: true }, // 93 x 148 m; +Z the 17th St entrance; pool material "water" for the game to replace
   { id: 'grant_memorial', file: 'grant_memorial.glb', trueHeightM: 13.0, face: 'west', ready: true }, // tier B
   { id: 'mlk_memorial', file: 'mlk_memorial.glb', trueHeightM: 9.1, face: 'south-east', ready: true }, // tier B
@@ -99,9 +98,6 @@ export const DC_KIT_GLBS = {
   // White House West Wing (b1570) and West Colonnade (b1869): painted white 2-storey, 42 x 30 x 11 m,
   // +Z front; fit it to those two footprints instead of a generic kit piece
   dc_wh_wing: { file: 'dc_wh_wing.glb', trueM: [42, 11, 30], layoutIds: ['b1570', 'b1869'], ready: true }, // layoutIds: dc.js fits it to those footprints
-  // The 50 flags round the Washington Monument: one mesh, ring radius 33 m centred on the origin
-  // (place at the Monument's centre, true size), 9.1 m poles, flags flying toward +X
-  dc_flag_ring: { file: 'dc_flag_ring.glb', radiusM: 33, heightM: 9.1, ready: true },
   // Security bollards: 6 m row along X (5 steel bollards, granite end blocks), for the White House,
   // Capitol and federal building kerbs
   dc_bollard_row: { file: 'dc_bollard_row.glb', len: 7.8, ready: true },

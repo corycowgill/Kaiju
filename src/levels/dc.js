@@ -25,7 +25,7 @@ import { DC_BASE, DC_LANDMARK_GLBS, DC_GENERIC_GLBS, DC_TOWN_GLBS, DC_PROP_GLBS,
 import { DC_MEMORIALS } from './dcMemorials.js';
 import { DC_HEROES, DC_HEROES_FAR } from './dc_heroes.js';
 import { settleLots } from './lots.js';
-import { siteBuilt, builtOf, builtModel, TAKEN } from './dcBuildings.js';
+import { siteBuilt, builtOf, builtModel, madeProp, TAKEN } from './dcBuildings.js';
 
 // Real buildings from tools/chicago_buildings (KAIJU_CITY=dc): one-off models at true size on their
 // own footprints, each replacing the layout's kit blocks it lists. Desktop only unless marked.
@@ -813,29 +813,16 @@ export function buildDc(scene, world, opts, K) {
   decks.raise({ K, scene, buildings, grid, one, bounds: B });
   one.build(scene);
 
-  // ---- the Washington Monument's circle of 50 flags (GLB tiers) ----
-  // dc-design's flag-ring model when it is ready (one mesh, true size, centred on the obelisk), else 50 instanced poles
-  // (not when the Title Match venue reaches the circle: the separate poles inside it are left out)
-  const mon = L.landmarks.find((lm) => lm.id === 'washington_monument');
-  const ringKit = glb && mon && !inRingBox(mon.x, mon.z, 6.6, 6.6) && _kit('dc_flag_ring');
-  if (ringKit) {
-    K.onTemplatesReady((sc, get) => {
-      const tpl = get(ringKit);
-      if (tpl) { LK.placeStatic(scene, tpl, false, [{ x: mon.x, z: mon.z, ry: 0 }], () => new THREE.Vector3(S, S, S)); instance(); }
+  // ---- the Washington Monument's circle of 50 flags, and the marble benches inside it ----
+  // (props like the lamps: a blow lays them down. Not where the Title Match venue reaches the circle)
+  const mon = glb && L.landmarks.find((lm) => lm.id === 'washington_monument');
+  if (mon) {
+    K.onTemplatesReady(() => {
+      const round = (r, list, turn) => list.map((a) => ({ x: mon.x + Math.cos(a) * r, z: mon.z - Math.sin(a) * r, ry: turn ? a + Math.PI / 2 : 0 })).filter((q) => !inRingBox(q.x, q.z)), one = () => new THREE.Vector3(1, 1, 1);
+      LK.placeStatic(scene, madeProp('flagpole', lite), false, round(7.1, Array.from({ length: 50 }, (_, i) => (i + 0.5) / 25 * Math.PI)), one);
+      const seat = []; for (const [c, n] of [[90, 4], [270, 4], [0, 2], [180, 2], [32, 2], [148, 2], [212, 2], [328, 2]]) for (let i = 0; i < n; i++) seat.push((c + (i - (n - 1) / 2) * 11.6) * Math.PI / 180);
+      LK.placeStatic(scene, madeProp('bench', lite), false, round(6.15, seat, true), one); instance();
     });
-  }
-  const poles = !ringKit && L.detail?.monumentFlags?.poles;
-  if (glb && poles?.length) {
-    const ph = (L.detail.monumentFlags.poleHeightMetres || 7.6) * S;
-    const pole = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.035, 0.05, ph, 5).translate(0, ph / 2, 0), M.steel, poles.length);
-    const flag = new THREE.InstancedMesh(new THREE.BoxGeometry(0.02, 0.32, 0.5).translate(0, 0, 0.27), D.flag, poles.length);
-    const dm = new THREE.Object3D();
-    poles.forEach(([x, z], i) => {
-      if (onRing(x, z)) { dm.scale.setScalar(0); } else dm.scale.setScalar(1);
-      dm.position.set(x, 0, z); dm.rotation.set(0, 0.6, 0); dm.updateMatrix(); pole.setMatrixAt(i, dm.matrix);
-      dm.position.set(x, ph - 0.2, z); dm.updateMatrix(); flag.setMatrixAt(i, dm.matrix);
-    });
-    for (const im of [pole, flag]) { im.castShadow = true; im.receiveShadow = true; im.computeBoundingSphere(); scene.add(im); }
   }
 
   // ---- the Title Match venue (wrestling mode only) ----
