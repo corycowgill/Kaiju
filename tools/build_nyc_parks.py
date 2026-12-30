@@ -135,6 +135,7 @@ def lay(kind, g, within=inside, pad=0):
     return g
 taken[0] = clean(pond)
 lay('drive', drive)
+plaza['stone'].append(Polygon([[157.07, -57.02], [157.21, -57.27], [156.56, -57.63], [157.8, -59.87], [158.22, -59.65], [158.66, -59.69], [159.1, -59.67], [159.58, -59.53], [160.02, -59.33], [160.43, -59.05], [160.8, -58.74], [161.09, -58.25], [159.76, -55.86]]))  # (round the basin of the Pulitzer Fountain: no lawn there)
 lay('brick', U(plaza['brick'])); lay('sett', U(plaza['sett'])); lay('stone', U(plaza['stone'])); 
 PL = lay('hex', U(plaza['hex']))
 ZOOCOURT = Polygon([(181.5, -135.1), (188.5, -131.4), (196.9, -146.5), (189.9, -150.2)]).buffer(1.1, join_style=2)

@@ -83,10 +83,19 @@ export function layParkGround(c) {
   by.forEach((l, i) => { if (l.length) { addBatch(mergeGeometries(l, false), M[i]); l.forEach((q) => q.dispose()); } });
 }
 
-/** An outcrop of Manhattan schist: its skin of triangles in five greys. */
-function outcrop(S, V, I, cx, cz, seed) {
-  const T = [0x74716a, 0x827e76, 0x625f5a, 0x8d8981, 0x6c6a64], tri = T.map(() => []);
-  for (let i = 0; i < I.length; i += 3) { const l = tri[Math.floor(rnd(seed + i * 2.3) * T.length)]; for (let k = 0; k < 3; k++) { const j = I[i + k] * 3; l.push(V[j] / 100 - cx, V[j + 2] / 100, V[j + 1] / 100 - cz); } }
+/** An outcrop of Manhattan schist: its skin of triangles in five greys. fine: each face broken up smaller, ridged along the rock's grain
+ *  and streaked in its greys (a point is moved by where it is, so that neighbours keep together; the foot stays on the ground). */
+function outcrop(S, V, I, cx, cz, seed, fine = 0) {
+  const T = fine ? [0x6b6862, 0x716e68, 0x77746d, 0x7d7a73, 0x848078] : [0x74716a, 0x827e76, 0x625f5a, 0x8d8981, 0x6c6a64], tri = T.map(() => []);
+  const wave = (x, z) => { const u = x * 0.8 + z * 0.6, v = z * 0.8 - x * 0.6; return Math.sin(u * 7.1 + Math.sin(v * 1.3 + seed) * 1.6) * 0.5 + Math.sin(u * 17.3 + v * 2.1) * 0.25 + (rnd(Math.round(x * 50) * 0.37 + Math.round(z * 50) * 1.91) - 0.5) * 0.7; };
+  const lift = (p, l) => [p[0], p[1] < 0.06 ? p[1] : p[1] + wave(p[0], p[2]) * Math.min(0.17, l * 0.2), p[2]];
+  const cut = (a, b, c, n, i) => {
+    const l = Math.max(Math.hypot(a[0] - b[0], a[2] - b[2]), Math.hypot(b[0] - c[0], b[2] - c[2]), Math.hypot(a[0] - c[0], a[2] - c[2]));
+    if (!n) { const x = (a[0] + b[0] + c[0]) / 3, z = (a[2] + b[2] + c[2]) / 3, k = fine ? 0.5 + wave(x, z) * 0.34 + (rnd(seed + i * 2.3) - 0.5) * 0.3 : rnd(seed + i * 2.3); tri[Math.max(0, Math.min(T.length - 1, Math.floor(k * T.length)))].push(...a, ...b, ...c); return; }
+    const m = (p, q) => lift([(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2], Math.hypot(p[0] - q[0], p[2] - q[2])), ab = m(a, b), bc = m(b, c), ca = m(c, a);
+    cut(a, ab, ca, n - 1, i); cut(ab, b, bc, n - 1, i + 0.31); cut(ca, bc, c, n - 1, i + 0.57); cut(ab, bc, ca, n - 1, i + 0.83);
+  };
+  for (let i = 0; i < I.length; i += 3) cut(...[0, 1, 2].map((k) => { const j = I[i + k] * 3; return [V[j] / 100 - cx, V[j + 2] / 100, V[j + 1] / 100 - cz]; }), fine, i);
   tri.forEach((P, t) => {
     if (!P.length) return;
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex([...Array(P.length / 3).keys()]); g.computeVertexNormals(); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(P.length / 3 * 2), 2));
@@ -169,7 +178,7 @@ export function dressParks(c, Q) {
     for (let k = 0; k < V.length; k += 3) { x0 = Math.min(x0, V[k] / 100); x1 = Math.max(x1, V[k] / 100); z0 = Math.min(z0, V[k + 1] / 100); z1 = Math.max(z1, V[k + 1] / 100); h = Math.max(h, V[k + 2] / 100); }
     const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, w = x1 - x0, d = z1 - z0;
     if (inRingBox(cx, cz, w / 2, d / 2)) return;
-    const S = outcrop(new Skin(), V, I, cx, cz, i * 37 + 5);
+    const S = outcrop(new Skin(), V, I, cx, cz, i * 37 + 5, Q_HIGH ? (area > 9 ? 2 : 1) : 0);
     if (area > 9 && h > 0.35) Q.put('schist_' + i, cx, cz, 0, [w * 0.7, d * 0.7, h], S, { one: true, land: null, hp: 60 + area, tint: 0x6d6a64 });
     else Q.small(S, cx, cz, 0, Math.min(1.5, Math.hypot(w, d) / 3));
   });
