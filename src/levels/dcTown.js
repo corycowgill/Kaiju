@@ -100,6 +100,24 @@ function acacia(m) {
   along(m, R[2], R[3], (L) => { m.box(st, 3.3, Y + 0.45, 0.24, 0, 0, 0.12, 'nb'); m.box(st, 3.2, Y + 0.42, 3.0, 0, 0, -1.5, 'sb', 0xbdb6a6); m.box(st, 2.2, 0.5, 2.0, 0, Y + 0.42, -1.5, 'b', 0xa9a396); m.at(0, 0.24, 0, () => { m.box(st, 1.7, 1.7, 0.12, 0, 0, 0.06, 'nb'); for (const x of [-0.42, 0, 0.42]) m.pic('bronzeDoor', [x - 0.17, 0.13], [x + 0.17, 0.13], 0.14, 1.05); m.pic('grille', [-0.6, 0.13], [0.6, 0.13], 1.12, 1.56); for (const x of [-1.2, 0, 1.2]) for (let k = 0; k < 4; k++) m.pic('sashDark', [x - 0.2, 0.012], [x + 0.2, 0.012], 1.86 + k * 0.72, 2.42 + k * 0.72); m.steps(st, 2.4, 0.14, 0.5, 3, 0, 0.12); for (const s of [-1, 1]) m.box(st, 0.5, 0.42, 0.9, s * 1.55, 0, 0.5, 'nb'); }); m.flag(0, Y + 0.9, -0.6, 1.8); });
 }
 
+// ---------------------------------------------------------------- the garden behind the Castle, and the house by St John's
+/** The doors down to the Sackler and the African Art museums, 1987: two houses of granite in the garden, all else is under the ground. One goes by triangles
+ *  (grey, six pyramids for a roof), its twin by circles (pink, six domes). */
+function garden(m, round) {
+  const st = round ? 'pink' : 'granite', tr = round ? 0x9c6a5c : 0x8d9190, cu = round ? 'lead' : 'copper', X = 2.75, Z = 1.9, Y = 1.32, R = rect(-X, -Z, X, Z);
+  R.forEach((a, i) => along(m, a, R[(i + 1) % 4], (L) => {
+    const n = i % 2 ? 2 : 3, s = L / n, door = i === 0; m.storey(st, -L / 2, L / 2, 0, Y, many(n, (k) => ({ x: -L / 2 + s * (k + 0.5), w: s * 0.5, y: door && k === 1 ? 0.03 : 0.2, t: 1.06, pic: door && k === 1 ? 'glassDoor' : 'grid', arch: !!round, deep: 0.14, frame: 0.05, trim: tr })));
+    if (!m.far) { for (let k = 1; k < n; k++) m.box(st, 0.2, Y, 0.1, -L / 2 + s * k, 0, 0.05, 'nb'); if (!round) for (let k = 0; k < n; k++) { const x = -L / 2 + s * (k + 0.5); m.quad(0x39434a, [x - 0.12, 1.19, 0.02], [x, 1.09, 0.02], [x + 0.12, 1.19, 0.02], [x, 1.29, 0.02]); } } }));
+  m.band(tr, [R], 0, 0.1, 0.05); m.band(st, [R], Y - 0.02, 0.12, 0.1); m.cap(0xb9b7b0, [R], Y + 0.08);
+  for (let i = 0; i < 3; i++) for (const k of [-1, 1]) { const x = (i - 1) * 1.72, z = k * 0.9; if (round) m.lathe(cu, [[0.74, Y + 0.08], [0.74, Y + 0.2], ...many(5, (q) => { const g = (q + 1) / 5 * PI / 2; return [Math.max(0.001, Math.cos(g) * 0.72), Y + 0.2 + Math.sin(g) * 0.42]; })], m.far ? 8 : 16, x, z); else { m.box(st, 1.5, 0.12, 1.5, x, Y + 0.08, z, 'tb'); m.at(x, z, 0, () => m.hip(cu, 1.56, 1.56, Y + 0.2, 0.56)); m.box(0xdfe4e2, 0.12, 0.05, 0.12, x, Y + 0.72, z, 'b'); } }
+}
+/** The parish house of St John's (Ashburton House, 1836, the front of 1854): four storeys in buff stucco, heavy hoods, a stone porch, a mansard of slate. */
+function ashburton(m) {
+  const st = 'buff', t = 0xd9c9a8, R = rect(-2.5, -1.4, 2.35, 1.35), Y = palace(m, [R], { m: st, bay: 0.92, plinth: 0.16, floors: [fl(0.72, 'sash', { w: 0.32, y: 0.24, t: 0.88, frame: 0.05, trim: t, hood: 1, sill: 1 }), fl(0.72, 'sash', { w: 0.32, y: 0.14, t: 0.84, frame: 0.05, trim: t, hood: 'ped', sill: 1 }), fl(0.58, 'sash', { w: 0.32, frame: 0.04, trim: t, hood: 1, sill: 1 })], lines: [0.68], ent: 0.24, ek: 0.24, flat: 0x8f8c86 });
+  mansard(m, grow(R, -0.05), Y, { inset: 0.3, rise: 0.5, every: 0.92, trim: 'cream', flat: 0x8a8884 }); for (const x of [-2.0, 1.9]) m.box('brick', 0.2, 0.42, 0.5, x, Y + 0.45, 0, 'b', 0x3a3230);
+  m.at(0, 1.35, 0, () => { m.box(t, 1.0, 0.1, 0.42, 0, 0, 0.21, 'nb'); for (const x of [-0.4, 0.4]) m.column('cream', x, 0.1, 0.33, 0.6, 0.05, 'doric'); m.box(t, 1.0, 0.1, 0.44, 0, 0.7, 0.22, 'n'); m.pic('door', [-0.16, 0.02], [0.16, 0.02], 0.1, 0.68); });
+}
+
 // ---------------------------------------------------------------- the terraces
 const PAINT = [0xe6dfcb, 0x8fa3ad, 0xc9b28a, 0x9fae96, 0xb0604c, 0xe9e7e0, 0x6d7b86, 0xd9c7a0, 0xa9b9bd], BRICK = ['brick', 'brick', 'brick', 'brown', 'tanbrick', 'sand', 'brick'], IRON = 0x2b2d2f;
 const rnd = (seed) => { let t = seed; return () => { t = (t + 0x6d2b79f5) | 0; let r = Math.imul(t ^ (t >>> 15), 1 | t); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; };
@@ -167,6 +185,8 @@ export const TOWN = [
   { id: 'riggs_national_bank', of: 'b524', name: 'Riggs National Bank', make: riggs }, { id: 'american_security_and_trust_company_buil', of: 'b1726', name: 'American Security and Trust Company Building', make: security },
   { id: 'american_security_building', of: 'b450', name: 'American Security Building', make: securityOffice, hm: 28.5 }, { id: 'treasury_annex', of: 'b818', name: 'Treasury Annex', make: annex, hm: 23.5 },
   { id: 'wah_luck_house', of: 'b421', name: 'Wah Luck House', make: wahLuck, hm: 29 }, { id: 'two_citycenter', of: 'b161', name: 'Two CityCenter', make: cityOffice, hm: 43.5 }, { id: 'the_residences_at_citycenter', of: 'b199', name: 'The Residences at CityCenter', make: cityFlats, hm: 40, takes: [] },
+  { id: 'asian_art_museum', of: 'b1859', make: (m) => garden(m, false), phone: 1 }, { id: 'african_art_museum', of: 'b1858', make: (m) => garden(m, true), stone: 0xc9a89a, phone: 1 },
+  { id: 'st_johns_church_parish_house', of: 'b823', name: "St. John's Church Parish House", make: ashburton, stone: 0xc2a988, h: 2.8 },
   { id: 'acacia_building', of: 'b528', name: 'Acacia Building', make: acacia, hm: 27 },
   ...ROWS.map(([of, x, z, rot, w, d, room, hm], i) => ({ id: 'block_' + of, of, x, z, rot, w, d, room, hm, h: 2.2, seed: 977 * (i + 3), row: 1, ring: rect(-w / 2, -d / 2, w / 2, d / 2), make: terrace, stone: 0x8b4a3b })),
 ];

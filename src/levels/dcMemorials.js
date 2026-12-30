@@ -235,19 +235,4 @@ export const DC_MEMORIALS = {
     wing(-w * 0.52, w * 0.12, -d * 0.3, d * 0.5, eave + 0.05, h * 0.22, 0.25); wing(-w * 0.08, w * 0.52, -d * 0.48, d * 0.2, eave + 0.1, h * 0.26, -0.1);
     return m.build();
   },
-  african_art_museum(h, w, d, M, D) { return _pavilion(h, w, d, D, true); },
-  asian_art_museum(h, w, d, M, D) { return _pavilion(h, w, d, D, false); },
 };
-/** The garden pavilions over the Smithsonian's two museums under ground: six round domes on the one, six pyramids on the other. */
-function _pavilion(h, w, d, D, round) {
-  const m = new LK.Massing(), S = _mat(round ? 0xa98d80 : 0x9d9c97, 0.75), C = _mat(0x6f9484, 0.6, 0.2), b = h * 0.68;
-  m.box(S, w, b, d); m.box(D.granite, w * 1.03, 0.1, d * 1.03, 0, b); m.box(D.granite, w * 1.02, 0.12, d * 1.02);
-  for (let i = 0; i < 3; i++) for (const e of [-1, 1]) {
-    const x = (i - 1) * w * 0.31, z = e * d * 0.23, r = w * 0.14;
-    if (round) m.add(C, new THREE.SphereGeometry(r, 14, 6, 0, Math.PI * 2, 0, Math.PI / 2), x, b + 0.1, z, 0, 0, 0, 1, (h - b - 0.1) / r, 1);
-    else m.add(C, new THREE.ConeGeometry(r * 1.42, h - b - 0.1, 4).rotateY(Math.PI / 4), x, b + 0.1 + (h - b - 0.1) / 2, z);
-    m.box(D.bronzeDark, w * 0.13, b * 0.62, d * 1.01, x, 0.12, 0);
-  }
-  m.box(D.bronzeDark, w * 1.01, b * 0.62, d * 0.2, 0, 0.12, d * 0.24); m.box(D.bronzeDark, w * 1.01, b * 0.62, d * 0.2, 0, 0.12, -d * 0.24);
-  return m.build();
-}
