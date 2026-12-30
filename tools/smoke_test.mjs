@@ -1191,7 +1191,8 @@ const litPrograms = (() => {
 // (Chicago 18 since the merge of main's surface materials with the title-match branch's: each side fitted its
 // own budget, 17 and 16; the union is 18. SMOKE_BREAKDOWN=lit lists them.)
 // (DC: Chicago's materials and surfaces, so Chicago's budget)
-const LIT_PROGRAM_BUDGET = DATA?18:16;
+// (20 in a city on a desktop, from 18, for the same reason as the draws' budget below: a waterfront, a conservatory, a train of its own)
+const LIT_PROGRAM_BUDGET = DATA?(Q.isMobile?18:20):16;
 if (litPrograms > LIT_PROGRAM_BUDGET) fail(`${litPrograms} lit shader programs in the scene, budget ${LIT_PROGRAM_BUDGET} (a new material variant? see assetCache.canonMaterialMaps)`);
 if (process.env.SMOKE_BREAKDOWN) {
   // Top triangle contributors (debug aid): by geometry name / material
@@ -1330,7 +1331,12 @@ if (lateFetches.length) fail(`${lateFetches.length} files fetched after the run 
 // heroes (tools/chicago_buildings): one draw each, under 600 tris. Phones and the other cities unchanged.
 // Tokyo desktop HIGH: 900 meshes and 6.1M tris (from 815 and 5.8M, on the owner's say-so) for what stands on its
 // roofs and hangs on its walls (src/roofKit.js): 800 and 5.6M without it. Tokyo LOW, phones and the other cities unchanged.
-const BUDGET = Q.isMobile ? { draws: 450, tris: 4.5e6 } : level === 'tokyo' && Q.Q_HIGH ? { draws: 900, tris: 6.1e6 } : { draws: level === 'chicago' || level === 'sf' || level === 'nyc' || level === 'seattle' ? 1150 : 815, tris: 5.8e6 };
+// The five American cities, desktop HIGH: 1400 meshes and 7.0M tris (from 1150, DC 815, and 5.8M, on the owner's say-so:
+// "push this to the limits, with reason") for Washington, New York, Seattle and San Francisco in Chicago's detail. The reason
+// has to show: what is added is seen by the player, and the frame rate holds (tools/perf_bench.mjs). Desktop LOW (weaker
+// machines) and phones stay where they were; DC LOW as the others.
+const US_CITY = ['chicago', 'sf', 'nyc', 'seattle', 'dc'].includes(level);
+const BUDGET = Q.isMobile ? { draws: 450, tris: 4.5e6 } : level === 'tokyo' && Q.Q_HIGH ? { draws: 900, tris: 6.1e6 } : US_CITY && Q.Q_HIGH ? { draws: 1400, tris: 7e6 } : { draws: US_CITY ? 1150 : 815, tris: 5.8e6 };
 if (DATA && res && res.bounds) {
   const B = res.bounds;
   // Footprint centres (edge blocks may overhang the play limit a little)
