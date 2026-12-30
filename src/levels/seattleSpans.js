@@ -73,8 +73,10 @@ const railDeck = (id, P, W, tracks, at) => P.slice(0, -1).map((p, i) => {
   }, { rot, bridge: true, high: top > 1.2, hp: 60, run: (b) => { const was = b.collapse; b.collapse = function (world) { this.collapse = was; world.rails?.fell?.(cx, cz, l / 2 + 0.4); return this.collapse(world); }; } });
 });
 const ONE = Array(14).fill(0.1), TWO = [0.1, 0.1, 0.1, 0.55, 0.1, 0.1, 0.1, 0.1, 0.1, null, null, null, 0.45, ...Array(8).fill(0.1)];
-const EASTLINK = [...railDeck('eastlink_w', EASTWARD.west, 0.6, [0], ONE.map((v, i) => (i < 4 ? null : v))), ...railDeck('eastlink_e', EASTWARD.east, 0.6, [0], ONE.map((v, i) => (i < 3 ? null : v))), ...railDeck('eastlink', EASTWARD.both, 1.12, [-0.52, 0.52], TWO)];
+const WHOLE = [...railDeck('eastlink_w', EASTWARD.west, 0.6, [0], ONE.map((v, i) => (i < 4 ? null : v))), ...railDeck('eastlink_e', EASTWARD.east, 0.6, [0], ONE.map((v, i) => (i < 3 ? null : v))), ...railDeck('eastlink', EASTWARD.both, 1.12, [-0.52, 0.52], TWO)];
+const EASTLINK = WHOLE.filter((o) => o.x < 293); // (the city's edge: what is past it is only looked at, and is no building)
 EASTLINK[0].lots = ['fill_b56', 'fill_b57', 'fill_b58', 'fill_b59', 'fill_b60', 'fill_b62'];
+export const SPANS_BEYOND = (a) => { for (const o of WHOLE) if (o.x >= 293) a.at(o.x, 0, o.z, o.rot, () => o.make(a)); };
 /** Does the light rail's viaduct pass over a box here? (the plain city beyond the edge) */
 export const underEast = (x, z, r) => EASTWARD.both.some(([a, b]) => Math.hypot(a - x, b - z) < r + 2.6);
 

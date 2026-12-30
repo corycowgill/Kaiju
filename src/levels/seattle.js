@@ -136,7 +136,7 @@ export async function loadSeattleLayout() {
   if (raw.meta?.trees !== false) {
     try {
       const tr = await fetch(TREES_URL, { cache: 'no-cache' });
-      if (tr.ok) _layout.trees = ((await tr.json()).trees || []).filter((t) => !inParks(t[0], t[1]) && !crowded(t[0], t[1]) && !(t[0] > 128.3 && t[0] < 131.5 && t[1] > 138 && t[1] < 145.6)); // (the last: four between First Avenue and the pergola, which one did not see for them) // (the parks have their own)
+      if (tr.ok) _layout.trees = ((await tr.json()).trees || []).filter((t) => !inParks(t[0], t[1]) && !crowded(t[0], t[1]) && !(t[0] > 124.9 && t[0] < 131.5 && t[1] > 136 && t[1] < 148.2)); // (the last: those between First Avenue and the pergola, and of the avenue's middle, which move to its side here: one did not see it for them) // (the parks have their own)
     } catch (e) { /* no tree survey */ }
   }
   // (meta.surround / meta.detail false: none shipped, nothing fetched; the placeholder carries them inline)
@@ -1083,7 +1083,7 @@ export function buildSeattle(scene, world, opts, K) {
   for (const o of L.buildings) if (!(lite && o.phoneSkip) && !(/^fill_/.test(o.id) && inRingBox(o.x, o.z, 12, 12))) placeBlock(o); // (what tools/infill_layout.mjs put on bare ground gives way to the Title Match's ring)
 
   // ---- landmarks ----
-  stats.landmarkTris = raiseLandmarks({ waters, animators, world, K, scene, buildings, grid, lite, roads, high: glb && !lite, names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])), free: (x, z, hw, hd) => !onMat(x, z, hw, hd), cityW: world });
+  stats.landmarkTris = raiseLandmarks({ waters, animators, world, K, scene, buildings, grid, lite, roads, high: glb && !lite, plain: ring && ((x, z) => Math.hypot(x - ring.x, z - ring.z) > 130), names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])), free: (x, z, hw, hd) => !onMat(x, z, hw, hd), cityW: world });
   waters.build(scene, world, animators, lite);
   stats.boats = launchBoats({ scene, world, animators, lite, splash: waterSplash, wet: (x, z) => isWater(x, z) && !pierPolys.some((p) => pointInPoly(x, z, p)) }).boats;
   for (const lm of LMS) {
@@ -1368,7 +1368,7 @@ export function buildSeattle(scene, world, opts, K) {
   // ---- the freeways on their piers: I-5 down the east side, SR 99 and its ramps, Aurora Avenue ----
   let freeway = null;
   {
-    freeway = raiseFreeways({ K, scene, world, buildings, grid, animators, ways: roads.filter((r) => r.expressway && !STUBS.has(r.id)).map((r) => ({ points: onward(r.points), width: r.width, layer: r.layer })), streets: roads.filter((r) => !r.expressway), H: 13 * S, ...(i5 && { lines: i5.lines, skip: i5.skip, bed: i5.bed }), isWater, splash: waterSplash, bounds: B, lite,
+    freeway = raiseFreeways({ K, scene, world, buildings, grid, animators, ways: roads.filter((r) => r.expressway && !STUBS.has(r.id)).map((r) => ({ points: onward(r.points), width: r.width, layer: r.layer })), streets: roads.filter((r) => !r.expressway), H: 13 * S, ...(i5 && { lines: i5.lines, skip: i5.skip, bed: i5.bed }), isWater, splash: waterSplash, bounds: B, lite, taper: true,
       wetFar: (x, z) => isWater(x, z) || farWater.some((p) => pointInPoly(x, z, p.polygon)), mats: { concrete: M.concrete, asphalt: roadMat, white: M.whiteLine, yellow: M.yellow } });
     // (the ground under them is asphalt: yards and car parks)
     for (const D of freeway.decks) {
@@ -1838,7 +1838,9 @@ export function buildSeattle(scene, world, opts, K) {
     }
     return [L.spawn.x, L.spawn.z];
   };
-  K.setPedCfg({ blocked: (x, z) => isWater(x, z) || onRing(x, z), bounds: B, spawn: sidewalkPoint });
+  const track = new Set(); // (nobody strolls along the railway by the shore: across it where a street or a path is, no more)
+  for (const P of [...(L.rails?.paths.north || []), ...(L.rails?.paths.main1 || [])]) for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) * 1.4)); for (let k = 0; k < n; k++) { const x = a[0] + (b[0] - a[0]) * k / n, z = a[1] + (b[1] - a[1]) * k / n; if (!onRoad(x, z, 1.2)) track.add(Math.round(x) * 4096 + Math.round(z)); } }
+  K.setPedCfg({ blocked: (x, z) => isWater(x, z) || onRing(x, z) || track.has(Math.round(x) * 4096 + Math.round(z)), bounds: B, spawn: sidewalkPoint });
   if (world.people?.group) world.pedShare = 0.45; // (the town has people of its own; each of the walkers is a draw)
 
   return {

@@ -141,6 +141,8 @@ function leschi(a, { lite }) {
   monitor(a, 0.9, y, 0.25, 0.5); monitor(a, 0.9, y, -0.25, -0.5); monitor(a, 2.2, 0.33, 0, 0); monitor(a, -2.3, 0.3, 0.3, 2.6); a.limb(WHITE, [0.2, y, 0], [0.2, y + 0.9, 0], 0.03, 0.02, 5); for (const q of [0.4, 0.62]) a.bar(WHITE, [0.2, y + q, -0.22], [0.2, y + q, 0.22], 0.025); a.box(WHITE, 0.1, 0.06, 0.42, 0.3, y + 0.8, 0); a.cyl(SHINY + 0xb0261f, 0.14, 0.14, 0.32, 9, -1.0, y - 0.42, 0);
   if (!lite) a.rail(WHITE, [[-3.2, 0.72], [-1.4, 0.74]], 0.28, 0.2, 0.4).rail(WHITE, [[-3.2, -0.72], [-1.4, -0.74]], 0.28, 0.2, 0.4).rail(WHITE, [[1.6, 0.62], [3.0, 0.1], [1.6, -0.62]], 0.36, 0.2, 0.4);
 }
+/** Water from a boat's monitors: [x, y, z from the middle of it, how far it carries, how high, r]. Half a minute of it, half a minute none, while she is afloat. */
+const spray = (J) => (b, c) => c.waters.add({ x: b.x, z: b.z, on: () => !b.destroyed, play: (t, i) => { const q = (t * 0.018 + 0.1) % 1; return q < 0.55 ? Math.min(1, q * 16, (0.55 - q) * 16) * (0.94 + 0.08 * Math.sin(t * 2.3 + i * 2)) : 0; }, jets: J.map(([x, y, z, dx, dz, h, r]) => ({ x: b.x + x, y, z: b.z + z, dx, dz, h, r, drop: 0.05 - y })) });
 const smallFireboat = (a) => { boat(a, 3.0, 0.9, SHINY + 0xb0261f, 0x24262a, [[-0.6, 0.7, 0.72, 0.42, 'office']], { free: 0.2, deck: 0x8a8d8e }); monitor(a, 0.95, 0.2, 0, 0); a.limb(WHITE, [-0.2, 0.6, 0], [-0.2, 1.0, 0], 0.02, 0.012, 4); };
 const tourBoat = (L, n) => (a, { lite }) => { const y = boat(a, L, L * 0.24, WHITE, 0x1f3560, [[-L * 0.4, L * 0.2, 0.92, 0.42, 'office'], [-L * 0.36, L * 0.1, 0.84, 0.36, n > 1 ? 'office' : null]].slice(0, n), { free: 0.28 }); a.box(0x1f3560, L * 0.62, 0.05, L * 0.226, -L * 0.1, 0.31, 0); a.box(WHITE, 0.6, 0.34, L * 0.13, L * 0.04, y, 0); a.pane('office', L * 0.1, 0.18, L * 0.04 + 0.312, y + 0.1, 0, PI / 2); a.cyl(0x1f3560, 0.1, 0.11, 0.3, 8, -L * 0.18, y, 0); if (!lite) a.rail(WHITE, [[-L * 0.38, L * 0.1], [L * 0.0, L * 0.1]], y, 0.2, 0.4).rail(WHITE, [[-L * 0.38, -L * 0.1], [L * 0.0, -L * 0.1]], y, 0.2, 0.4); a.flag(-L * 0.46, 0.28, 0, 0.7, 'us', PI); };
 
@@ -300,8 +302,8 @@ export const SHORE = [
   there('ocean_pavilion', 'Seattle Aquarium Ocean Pavilion', [-5.1, 8.6, 0.5585, 6.9, 13.9], 4.2, oceanPavilion, { tint: 0xa98a68, hp: 170 }),
   here('fire_station_5', 'Fire Station 5', [53.8, 105.5, 58.9, 110.5], 3.2, fireStation5, { tint: 0xa9a69c, heroes: ['seattle_fire_station_5'], lots: ['b1994'], hp: 90 }),
   here('fire_dock_tent', null, [53, 102.7, 56.2, 104.7], 1.1, waterTent, { ...dry, lots: ['b2159'] }),
-  { id: 'fireboat_leschi', name: null, x: 46.3, z: 109.35, rot: PI, w: 6.6, d: 1.6, h: 1.6, fixed: true, map: false, make: leschi, metal: true, ...sea, hp: 60 },
-  { id: 'fireboat_small', name: null, x: 44.9, z: 106.5, rot: PI, w: 3.0, d: 0.9, h: 1, fixed: true, map: false, make: smallFireboat, metal: true, ...sea },
+  { id: 'fireboat_leschi', name: null, x: 46.3, z: 109.35, rot: PI, w: 6.6, d: 1.6, h: 1.6, fixed: true, map: false, make: leschi, metal: true, ...sea, hp: 60, run: spray([[-0.9, 1.02, 0.3, -3.6, 1.3, 1.9, 0.11], [-0.9, 1.02, -0.3, -3.9, -1.0, 2.1, 0.11], [-2.2, 0.62, 0, -3.4, 0.2, 1.5, 0.09]]) },
+  { id: 'fireboat_small', name: null, x: 44.9, z: 106.5, rot: PI, w: 3.0, d: 0.9, h: 1, fixed: true, map: false, make: smallFireboat, metal: true, ...sea, run: spray([[-0.95, 0.42, 0, -2.4, -0.7, 1.1, 0.07]]) },
   here('fire_float', null, [43.3, 107.15, 51.9, 108.35], 0.7, float(43.3, 107.15, 49.8, 108.35, [[49.6, 0.1, 107.7], [52.8, 0.02, 107.7]]), sea),
   { id: 'tour_boat_a', name: null, x: 25.9, z: 77.3, rot: PI, w: 7.2, d: 1.75, h: 1.7, fixed: true, map: false, make: tourBoat(7.2, 2), ...sea, hp: 60 },
   { id: 'tour_boat_b', name: null, x: 25.6, z: 82.6, rot: PI, w: 5.4, d: 1.3, h: 1.4, fixed: true, map: false, make: tourBoat(5.4, 1), ...sea, hp: 45 },

@@ -43,7 +43,7 @@ function _chains(ways, atStreet) {
  * A way that leaves the map goes on straight for `tail` past its edge (wetFar: the water out there).
  * Returns { decks, stats, crosses(x, z, w, d, rot, h): does a box h high there stand in a deck }.
  */
-export function raiseFreeways({ K, scene, world, buildings, grid, animators, ways, streets, H = 3, pins = [], lines = [], mats, isWater, splash = null, bounds: B, lite = false, skip = null, wetFar = isWater, tail = 240, bed = null }) {
+export function raiseFreeways({ K, scene, world, buildings, grid, animators, ways, streets, H = 3, pins = [], lines = [], mats, isWater, splash = null, bounds: B, lite = false, skip = null, wetFar = isWater, tail = 240, bed = null, taper = false }) {
   const corners = new Map(); // (where a freeway comes down into a street: they share a point there)
   for (const r of streets) for (const p of r.points) corners.set(_key(p), p);
   const atStreet = (x, z) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const p = corners.get((Math.round(x * 2) + i) + ':' + (Math.round(z * 2) + j)); if (p && Math.hypot(p[0] - x, p[1] - z) < 0.6) return true; } return false; };
@@ -158,6 +158,8 @@ export function raiseFreeways({ K, scene, world, buildings, grid, animators, way
     // which sides have a parapet: not where another deck lies alongside at this height
     const side = [-1, 1].map((e) => P.map((p, i) => { const q = at(i, e * (hw + 0.05), 0), y = h[i]; return !over(q[0], q[2], D, (v) => Math.abs(v - y) < 0.7, -0.1); }));
     const lanes = Math.max(2, Math.round((hw * 2 - 0.5) / LANE)), T = 0.12;
+    // (taper: a parapet grows with the ramp it stands on, and from where it begins: no step in it, no blade of wall at its end)
+    const tall = taper && side.map((v) => { const n = v.length, a = new Float32Array(n); for (let i = 0; i < n; i++) if (v[i]) a[i] = Math.min(RAIL, Math.max(0, (h[i] - g[i]) * 0.8)); for (let i = 1; i < n; i++) a[i] = Math.min(a[i], a[i - 1] + (s[i] - s[i - 1]) * 0.05 + (i === 1 ? RAIL : 0)); for (let i = n - 2; i >= 0; i--) a[i] = Math.min(a[i], a[i + 1] + (s[i + 1] - s[i]) * 0.05 + (i === n - 2 ? RAIL : 0)); return a; });
     const pierAt = new Map();
     for (let t = Math.min(4, total / 2), wide = 6.4; t < total - 1; t += wide) { // a pier every 32 m (45 under a high deck), moved along it if a street is in the way
       for (const o of [0, 1.5, -1.5, 2.6, -2.6]) {
@@ -179,7 +181,7 @@ export function raiseFreeways({ K, scene, world, buildings, grid, animators, way
         const b0 = lo(i), b1 = lo(j);
         if (!flat) for (const e of [-1, 1]) {
           const f = (a, b, c, d) => (e > 0 ? quad(G.concrete, a, b, c, d) : quad(G.concrete, d, c, b, a)), O = hw + T;
-          const rail = side[e < 0 ? 0 : 1][i] && side[e < 0 ? 0 : 1][j], t0 = y0 + (rail ? RAIL : -0.12), t1 = y1 + (rail ? RAIL : -0.12);
+          const q = tall && tall[e < 0 ? 0 : 1], rail = q ? q[i] + q[j] > 0.01 : side[e < 0 ? 0 : 1][i] && side[e < 0 ? 0 : 1][j], t0 = y0 + (q ? q[i] || -0.02 : rail ? RAIL : -0.12), t1 = y1 + (q ? q[j] || -0.02 : rail ? RAIL : -0.12);
           f(at(i, e * O, b0), at(j, e * O, b1), at(j, e * O, t1), at(i, e * O, t0));
           if (!rail) continue;
           f(at(i, e * O, t0), at(j, e * O, t1), at(j, e * (hw - 0.04), t1), at(i, e * (hw - 0.04), t0));

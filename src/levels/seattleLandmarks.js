@@ -23,11 +23,11 @@ import { HIGH, HIGH_GROUND } from './seattleHigh.js';
 import { CENTER_ART, SCULPTURE_ART } from './seattleMonuments.js';
 import { WATERFRONT_WORKS, SCULPTURE_WORKS, FREIGHT, LAKE_WORKS } from './seattleParkWorks.js';
 import { TERMINAL } from './seattleTerminal.js';
-import { SPANS } from './seattleSpans.js';
+import { SPANS, SPANS_BEYOND } from './seattleSpans.js';
 import { SHIPS } from './seattleBoats.js';
 import { SQUARES, wedgeGround } from './seattleSquares.js';
 
-const AREAS = [[CENTER, CENTER_GROUND], [HALLS, HALLS_GROUND], [DOWNTOWN], [CORE], [SHORE, SHORE_GROUND], [SOUTH, SOUTH_GROUND], [NORTH, NORTH_GROUND], [TOWN], [OLD], [NAMED], [HIGH, HIGH_GROUND], [CENTER_ART], [WATERFRONT_WORKS], [SCULPTURE_WORKS], [SCULPTURE_ART], [FREIGHT], [TERMINAL], [SPANS], [LAKE_WORKS], [SHIPS], [SQUARES, wedgeGround]];
+const AREAS = [[CENTER, CENTER_GROUND], [HALLS, HALLS_GROUND], [DOWNTOWN], [CORE], [SHORE, SHORE_GROUND], [SOUTH, SOUTH_GROUND], [NORTH, NORTH_GROUND], [TOWN], [OLD], [NAMED], [HIGH, HIGH_GROUND], [CENTER_ART], [WATERFRONT_WORKS], [SCULPTURE_WORKS], [SCULPTURE_ART], [FREIGHT], [TERMINAL], [SPANS, SPANS_BEYOND], [LAKE_WORKS], [SHIPS], [SQUARES, wedgeGround]];
 const PUT = { ...MOVED, ...SHORE_MOVED, calder_eagle: { x: -202.3, z: -174.9 } }; // (the Eagle on its lawn: Elliott Avenue is wider here)
 const ALL = AREAS.flatMap((a) => a[0]);
 /** The landmarks built here (the level's own loop leaves them out). */
@@ -80,7 +80,7 @@ function moves(p, m, b, c) {
 /** Puts them up. c: { K, scene, buildings, grid, lite, high, winter, names, roads, free(x, z, hw, hd): is the ground clear of the Title Match } */
 export function raiseLandmarks(c) {
   const { K, scene, buildings, grid, lite, names, free, roads } = c;
-  let tris = 0; const warm = new Set();
+  let tris = 0; const warm = new Set(), c1 = { ...c, lite: true }; // (plain(x, z): so far from the Title Match, which nobody leaves, that what phones have will do)
   for (const [list, ground] of AREAS) {
     const one = new OneMesh(skin());
     for (const o0 of list) {
@@ -89,7 +89,7 @@ export function raiseLandmarks(c) {
       if (!o.fixed && !o.bridge) { const [a, b, e, f] = drawIn(o, roads); if (a + b + e + f > 0) { const u = (a - b) / 2, v = (e - f) / 2; fx = 1 - (a + b) / o.w; fz = 1 - (e + f) / o.d; o = { ...o, x: o.x + u * Math.cos(r) + v * Math.sin(r), z: o.z - u * Math.sin(r) + v * Math.cos(r), w: o.w * fx, d: o.d * fz, cut: [a, b, e, f] }; } }
       const k = Math.abs(Math.cos(r)), s = Math.abs(Math.sin(r)), aw = o.w * k + o.d * s, ad = o.w * s + o.d * k;
       if (!free(o.x, o.z, aw / 2, ad / 2)) continue;
-      const a = new Skin(lite); o.make(a, c); if (lite && o.moving) for (const p of o.moving) a.at(...p.at, p.ry || 0, p.make); tris += a.tris; // (what moves stands still on phones)
+      const far = !lite && !!c.plain && c.plain(o.x, o.z), a = new Skin(lite || far); o.make(a, far ? c1 : c); if (lite && o.moving) for (const p of o.moving) a.at(...p.at, p.ry || 0, p.make); tris += a.tris; // (what moves stands still on phones)
       const b = new K.Building(o.x, o.z, aw, ad, o.h, { skipWindows: true });
       if (s > 0.02 && k > 0.02) b.obb = { hw: o.w / 2, hd: o.d / 2, c: Math.cos(r), s: Math.sin(r) };
       b._skipBodyIM = true; b.maxHp = b.hp = o.hp || Math.max(o.minor ? 24 : 100, Math.round(o.h * 3 + o.w * o.d * 0.05)); b.landmarkId = o.is || o.id;
