@@ -517,6 +517,7 @@ export function buildDc(scene, world, opts, K) {
       }
     }
   }
+  if (L.edge?.south) farWater.push([426, L.edge.south[3] + 0.6, B.maxX + 300, L.edge.south[3] + 76]); // (the Anacostia, behind the ballpark)
   if (L.water.length) {
     const shore = [[], [], []], waterMeshes = [];
     for (const [x0, z0, x1, z1] of farWater) {
@@ -892,7 +893,7 @@ export function buildDc(scene, world, opts, K) {
   if (park && L.greens) layGreens({ shut: (x, z) => inRingBox(x, z), trod: park.trod, prop: park.prop, tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)), lawn: (rings, y) => addBatch(polygonGeom(rings[0], y, 1, rings.slice(1)), grounds(M, D).green) }, L.greens, lite);
   if (park && L.streets) { const lane = LK.roadIndex(roads, 0, 1); markLots({ lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, onRoad: lane, shut: (x, z) => inRingBox(x, z) || isWater(x, z), lite, paint: (g) => addBatch(g, LK.decal(M.whiteLine, 1)), prop: park.prop, trod: park.trod, near: (x, z) => { let d = 99; for (const r of roads) d = Math.min(d, distToPolyline(x, z, r.points) - r.width / 2); return d; } }); }
   if (L.streets) sky({ scene, world, animators, lite });
-  if (L.edge) buildEdge({ scene, lite, tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)) }, L.edge);
+  if (L.edge) buildEdge({ scene, lite, tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)), lawn: (ring, y) => addBatch(polygonGeom(ring, y, 1), grounds(M, D).green) }, L.edge);
   park?.trod.build(scene, world);
   if (L.fronts) hangFronts({ scene, world, animators, buildings, lite, shut: (x, z) => inRingBox(x, z) }, L.fronts); // ---- the shops ----
 
@@ -978,7 +979,7 @@ export function buildDc(scene, world, opts, K) {
   // baked sun shading (no lit program, one draw) plus the ground (one draw).
   const G = GROUND / 2, RX0 = cxB - G, RX1 = cxB + G, RZ0 = czB - G, RZ1 = czB + G;
   const BLOCK = 24, STREET = 3.5; // a DC block (~105 m) with its streets, in u
-  const OUT = L.edge ? { n: Math.floor(B.minZ / BLOCK) * BLOCK - L.edge.north, e: L.edge.east - Math.ceil(B.maxX / BLOCK) * BLOCK, x0: -456, x1: 360, z0: Math.floor(B.minZ / BLOCK) * BLOCK, z1: 264 } : null;
+  const OUT = L.edge ? { n: Math.floor(B.minZ / BLOCK) * BLOCK - L.edge.north, e: L.edge.east - Math.ceil(B.maxX / BLOCK) * BLOCK, x0: -456, x1: 360, z0: Math.floor(B.minZ / BLOCK) * BLOCK, z1: 264, s: L.edge.south ? L.edge.south[3] - 288 : 0 } : null;
   const wetFar = (x, z, pad = 0) => farWater.some(([x0, z0, x1, z1]) => x > x0 - pad && x < x1 + pad && z > z0 - pad && z < z1 + pad);
   {
     const sunL = new THREE.Vector3(0.55, 1.2, 0.65).normalize();
@@ -1003,7 +1004,7 @@ export function buildDc(scene, world, opts, K) {
     const RISES = [[-260, 40, 200, 150, 10], [-300, 170, 170, 130, 8], [-230, -80, 150, 110, 6]].filter(([ox, oz]) => !wetFar(B.minX + ox, czB + oz));
     const riseAt = (x, z) => Math.max(0, ...RISES.map(([ox, oz, rx, rz, h]) => { const t = Math.hypot((x - B.minX - ox) / rx, (z - czB - oz) / rz); return t < 1 ? h * Math.cos(t * Math.PI / 2) : 0; }));
     // Hains Point: between the river and the Washington Channel the map's south edge runs on into a golf course, not into streets
-    const south = farWater.filter(([, z0, , z1]) => z0 > B.maxZ - 2 && z1 > B.maxZ + 100).sort((a, b) => a[0] - b[0]), HP = south.length >= 2 ? { x0: south[south.length - 2][2], x1: south[south.length - 1][0], z0: B.maxZ, z1: B.maxZ + 620 } : null;
+    const south = farWater.filter(([, z0, , z1]) => z0 > B.maxZ - 2 && z0 < B.maxZ + 2 && z1 > B.maxZ + 100).sort((a, b) => a[0] - b[0]), HP = south.length >= 2 ? { x0: south[south.length - 2][2], x1: south[south.length - 1][0], z0: B.maxZ, z1: B.maxZ + 620 } : null;
     const inHains = (x, z) => !!HP && x > HP.x0 - 2 && x < HP.x1 + 2 && z > HP.z0 && z < HP.z1;
     // A low wooded rise (the Arlington ridge): rings of quads on the roof texel, shaded by slope
     const addMound = (x, z, rx, rz, h, tint) => {
@@ -1031,7 +1032,7 @@ export function buildDc(scene, world, opts, K) {
     for (let gx = Math.floor(RX0 / BLOCK) * BLOCK; gx < RX1; gx += BLOCK) for (let gz = Math.floor(RZ0 / BLOCK) * BLOCK; gz < RZ1; gz += BLOCK) {
       k++;
       // (behind the row that is built there, dcEdge.js, the blocks stand so much further out)
-      const x = gx + BLOCK / 2 + (OUT && gx >= B.maxX && gz + BLOCK > B.minZ && gz < OUT.z1 ? OUT.e : 0), z = gz + BLOCK / 2 - (OUT && gz + BLOCK < B.minZ && gx >= OUT.x0 && gx + BLOCK <= OUT.x1 ? OUT.n : 0);
+      const x = gx + BLOCK / 2 + (OUT && gx >= B.maxX && gz + BLOCK > B.minZ && gz < OUT.z1 ? OUT.e : 0), z = gz + BLOCK / 2 - (OUT && gz + BLOCK < B.minZ && gx >= OUT.x0 && gx + BLOCK <= OUT.x1 ? OUT.n : 0) + (OUT && gz > B.maxZ && gx + BLOCK > L.edge.south?.[0] && gx < B.maxX ? OUT.s : 0);
       // outside the play rectangle (+ a street), off the far water
       if (x > B.minX - BLOCK / 2 - 2 && x < B.maxX + BLOCK / 2 + 2 && z > B.minZ - BLOCK / 2 - 2 && z < B.maxZ + BLOCK / 2 + 2) continue;
       if (wetFar(x, z, BLOCK / 2)) continue;
@@ -1138,7 +1139,7 @@ export function buildDc(scene, world, opts, K) {
     }
     const tex = new THREE.CanvasTexture(cv);
     tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 8;
-    const rects = [[RX0, B.minX, RZ0, RZ1], ...(OUT ? [[B.maxX, RX1, RZ0, OUT.z0], [L.edge.east, RX1, OUT.z0, OUT.z1, OUT.e, 0], [B.maxX, RX1, OUT.z1, RZ1], [B.minX, OUT.x0, RZ0, B.minZ], [OUT.x0, OUT.x1, RZ0, L.edge.north, 0, -OUT.n], [OUT.x1, B.maxX, RZ0, B.minZ]] : [[B.maxX, RX1, RZ0, RZ1], [B.minX, B.maxX, RZ0, B.minZ]]), [B.minX, B.maxX, B.maxZ, RZ1]];
+    const rects = [[RX0, B.minX, RZ0, RZ1], ...(OUT ? [[B.maxX, RX1, RZ0, OUT.z0], [L.edge.east, RX1, OUT.z0, OUT.z1, OUT.e, 0], [B.maxX, RX1, OUT.z1, RZ1], [B.minX, OUT.x0, RZ0, B.minZ], [OUT.x0, OUT.x1, RZ0, L.edge.north, 0, -OUT.n], [OUT.x1, B.maxX, RZ0, B.minZ]] : [[B.maxX, RX1, RZ0, RZ1], [B.minX, B.maxX, RZ0, B.minZ]]), ...(L.edge?.south ? [[B.minX, L.edge.south[0], B.maxZ, RZ1], [L.edge.south[0], B.maxX, L.edge.south[3], RZ1, 0, OUT.s]] : [[B.minX, B.maxX, B.maxZ, RZ1]])];
     const pos = [], uv = [], idx = [];
     for (const [x0, x1, z0, z1, sx = 0, sz = 0] of rects) {
       if (x1 <= x0 || z1 <= z0) continue;
