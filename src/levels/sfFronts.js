@@ -39,15 +39,15 @@ const FASCIA = {
   hardware: [['HARDWARE', '#c4401c', W, FAT]], gallery: [['GALLERY', '#e6e2d8', K, SER]], antiques: [['ANTIQUES', '#2f2a24', '#d0a858', SER]], records: [['RECORDS', '#3a1a4a', Y, FAT]], tattoo: [['TATTOO', K, R, FAT, 1]], auto: [['AUTO REPAIR', W, B, FAT]], bikes: [['BICYCLES', '#2a7a5a', W, SAN]], print: [['COPY & PRINT', '#2a4a8a', W, SAN]],
   smoke: [['SMOKE SHOP', '#1f3a24', '#7fe07a', SAN, 1]], phones: [['PHONES', '#d86a1c', W, SAN]], pharmacy: [['PHARMACY', W, '#1f7a4a', SAN]], furniture: [['FURNITURE', '#4a3a2c', C, SAN]], pawn: [['LOANS', Y, K, FAT]], candy: [['CANDY', '#d8567c', W, HAND]], toys: [['TOYS', '#2a7ac0', Y, FAT]], shoes: [['SHOE REPAIR', '#5a3420', C, SAN]], tailor: [['TAILOR', '#26324a', C, SER]], pets: [['PETS', '#3a8a8a', W, FAT]],
   bank: [['BANK', '#2f3c4c', W, SER]], hotel: [['HOTEL', '#2a1a1c', Y, SER, 1]], theatre: [['THEATRE', '#5a1418', Y, FAT, 1]], club: [['NIGHT CLUB', '#160f24', '#58c8ff', FAT, 1]], icecream: [['Ice Cream', '#f0b8c4', '#7a2a3a', HAND]], shop: [['STUDIO', '#8a8478', W, SAN], ['SHOP', '#33506a', W, SAN]],
-  // (Chinatown's: what is over the door, and the word for it. By their numbers: the system draws them, the game's own font files need not hold them)
-  c_food: [['\u9152\u5bb6 RESTAURANT', R, Y, SER, 1], ['\u9ede\u5fc3 DIM SUM', Y, R, SAN], ['\u71d2\u81d8 BARBECUE', '#1f6a46', Y, SAN]], c_noodle: [['\u9eb5\u5bb6 NOODLES', '#d8402a', W, SAN]], c_market: [['\u83dc\u5e02 PRODUCE', '#2a7a3a', W, SAN], ['\u96dc\u8ca8 GROCERY', R, W, SAN], ['\u6d77\u9bae FISH', B, W, SAN]], c_bakery: [['\u9905\u5bb6 BAKERY', '#f0c84a', '#8a1c1c', SAN]], c_tea: [['\u8336\u838a TEA', '#1f4a34', Y, SER]], c_jewel: [['\u73e0\u5bf6 JADE', '#0f3a2c', '#e0b84a', SER, 1]],
-  c_gifts: [['\u79ae\u54c1 GIFTS', '#c4281f', W, SAN], ['\u53e4\u73a9 ARTS', '#5a2414', Y, SER], ['\u7d72\u7da2 SILK', '#8a1f4a', Y, SER]], c_herbs: [['\u85e5\u6750 HERBS', '#6a3a18', Y, SER]], c_bank: [['\u9280\u884c BANK', '#14506a', W, SAN]], c_shop: [['\u66f8\u5c40 BOOKS', '#26508a', W, SAN], ['\u82b1\u5e97 FLOWERS', '#b83a6a', W, SAN], ['\u7406\u9aee BARBER', '#2a5a8a', W, SAN]],
+  // (Chinatown's: what is over the door, and the word for it. {..}: Chinese, from the data file (sf_streets.json words), which the game's own fonts need not hold: the system draws them)
+  c_food: [['{wine} RESTAURANT', R, Y, SER, 1], ['{dimsum} DIM SUM', Y, R, SAN], ['{roast} BARBECUE', '#1f6a46', Y, SAN]], c_noodle: [['{noodle} NOODLES', '#d8402a', W, SAN]], c_market: [['{greens} PRODUCE', '#2a7a3a', W, SAN], ['{grocer} GROCERY', R, W, SAN], ['{sea} FISH', B, W, SAN]], c_bakery: [['{cakes} BAKERY', '#f0c84a', '#8a1c1c', SAN]], c_tea: [['{tea} TEA', '#1f4a34', Y, SER]], c_jewel: [['{jewels} JADE', '#0f3a2c', '#e0b84a', SER, 1]],
+  c_gifts: [['{gifts} GIFTS', '#c4281f', W, SAN], ['{curios} ARTS', '#5a2414', Y, SER], ['{silk} SILK', '#8a1f4a', Y, SER]], c_herbs: [['{herbs} HERBS', '#6a3a18', Y, SER]], c_bank: [['{bank} BANK', '#14506a', W, SAN]], c_shop: [['{books} BOOKS', '#26508a', W, SAN], ['{flowers} FLOWERS', '#b83a6a', W, SAN], ['{barber} BARBER', '#2a5a8a', W, SAN]],
 };
 const BLADE = { // upright signs: [letters one under another, ground, ink, glow]
   hotel: [['HOTEL', '#1f2c3a', W, 1], ['HOTEL', '#7a1c1c', Y, 1], ['HOTEL', '#20402f', C, 0], ['ROOMS', '#e3dac4', '#7a1c1c', 0]], bar: [['BAR', '#26120f', N, 1], ['COCKTAILS', '#101a30', '#58d0ff', 1], ['SALOON', '#3a2214', Y, 0]], liquor: [['LIQUOR', '#8a1420', Y, 1]], cafe: [['CAFE', G, C, 0], ['ESPRESSO', '#3a2418', C, 0]], pizza: [['PIZZA', R, W, 1]], food: [['GRILL', K, Y, 1], ['DINER', '#1f5a68', W, 1]],
   market: [['MARKET', '#1f5a3a', W, 0]], garage: [['GARAGE', B, W, 0], ['PARKING', '#d8b02c', K, 0]], sea: [['SEAFOOD', B, W, 1], ['CRAB', R, W, 1]], theatre: [['THEATRE', '#5a1418', Y, 1]], club: [['JAZZ', '#1b1330', '#ff62b0', 1], ['DANCE', '#14182c', '#ffd23a', 1]], laundry: [['LAUNDRY', '#2f6fae', W, 0]], books: [['BOOKS', '#5a2418', C, 0]], viet: [['PHO', '#1f6a46', Y, 1]], lofts: [['LOFTS', '#2b2e33', W, 0]],
   // (wine house, tea, jewels, seafood, dim sum, herbs, gifts, barbecue, cakes)
-  china: [['\u9152\u5bb6', R, Y, 1], ['\u8336\u838a', '#1f4a34', Y, 0], ['\u73e0\u5bf6', '#0f3a2c', '#e8c25a', 1], ['\u6d77\u9bae', B, W, 0], ['\u9ede\u5fc3', '#e8b92e', R, 0], ['\u85e5\u6750', '#5a2f14', Y, 0], ['\u79ae\u54c1', '#c4281f', W, 0], ['\u71d2\u81d8', '#1f6a46', W, 1], ['\u9905\u5bb6', '#f0d9a0', R, 0], ['TEA', '#7a1c1c', Y, 0], ['SILK', '#6a1f4a', Y, 0], ['JADE', '#14523c', W, 1], ['BAKERY', '#c4401c', W, 0]],
+  china: [['{wine}', R, Y, 1], ['{tea}', '#1f4a34', Y, 0], ['{jewels}', '#0f3a2c', '#e8c25a', 1], ['{sea}', B, W, 0], ['{dimsum}', '#e8b92e', R, 0], ['{herbs}', '#5a2f14', Y, 0], ['{gifts}', '#c4281f', W, 0], ['{roast}', '#1f6a46', W, 1], ['{cakes}', '#f0d9a0', R, 0], ['TEA', '#7a1c1c', Y, 0], ['SILK', '#6a1f4a', Y, 0], ['JADE', '#14523c', W, 1], ['BAKERY', '#c4401c', W, 0]],
 };
 const PAL = ['#a81f1d', '#c8322a', '#1d5a3c', '#2f8a5c', '#1d3f7a', '#3f78b4', '#e8b92e', '#c98a24', '#f2ecdd', '#d8cfba', '#1b1c1e', '#33383a', '#5a5f60', '#8d9290', '#6a4a30', '#8d6a49', '#2f8f8a', '#59b8a8', '#d8567c', '#6a2a6a', '#e07a2a', '#7a1c22', '#9fb3a0', '#b9a98a', '#c7b08a', '#4a3a2c', '#3f5a34', '#e6d44a', '#ffcf80', '#ff4a30', '#b8bcc0', '#22302c'];
 const pal = Object.fromEntries(PAL.map((c, i) => [c, 'pal' + i]));
@@ -62,6 +62,8 @@ const regions = {}, FAS = {}, BLA = {};
   ['ghost0', 'ghost1', 'ghost2', 'jazz'].forEach((n, k) => { regions[n] = [1024 + k * 256, 384, 256, 128]; });
 }
 
+let _words = {};
+const say = (s) => s.replace(/\{(\w+)\}/g, (m, k) => _words[k] || '');
 function paint(g, e) {
   let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const on = (n, fn, q = g) => { const [x, y, w, h] = regions[n]; q.save(); q.beginPath(); q.rect(x, y, w, h); q.clip(); q.translate(x, y); fn(q, w, h); q.restore(); };
@@ -69,11 +71,11 @@ function paint(g, e) {
   const CJK = '"Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Microsoft YaHei", "Noto Sans CJK TC", sans-serif';
   const word = (q, s, w, h, face, px) => { q.font = `bold ${px}px ${face}, ${CJK}`; q.textAlign = 'center'; q.textBaseline = 'middle'; const l = q.measureText(s).width; q.save(); q.translate(w / 2, h / 2 + 2); if (l > w * 0.9) q.scale(w * 0.9 / l, 1); q.fillText(s, 0, 0); q.restore(); };
   for (const k in FAS) for (const { n, d: [s, bg, ink, face, glow] } of FAS[k]) {
-    const draw = (q, a, b, frame) => on(n, (c, w, h) => { fill(c, a, 0, 0, w, h); c.fillStyle = b; word(c, s, w, h, face, face === HAND ? 48 : 42); if (frame) { c.strokeStyle = b; c.lineWidth = 3; c.strokeRect(4, 4, w - 8, h - 8); } }, q);
+    const draw = (q, a, b, frame) => on(n, (c, w, h) => { fill(c, a, 0, 0, w, h); c.fillStyle = b; word(c, say(s), w, h, face, face === HAND ? 48 : 42); if (frame) { c.strokeStyle = b; c.lineWidth = 3; c.strokeRect(4, 4, w - 8, h - 8); } }, q);
     draw(g, bg, ink, face === SER || glow); on(n, (c, w, h) => wear(c, w, h, 10, 0.08)); draw(e, glow ? '#0c0503' : '#1c1814', glow ? ink : '#6a6050', glow);
   }
-  for (const k in BLA) for (const { n, d: [s, bg, ink, glow] } of BLA[k]) {
-    const cjk = s.charCodeAt(0) > 255, L = [...s], draw = (q, a, b) => on(n, (c, w, h) => { fill(c, a, 0, 0, w, h); c.strokeStyle = b; c.lineWidth = 3; c.strokeRect(4, 4, w - 8, h - 8); c.fillStyle = b; const st = (h - 26) / L.length; c.font = `bold ${Math.min(cjk ? 50 : 46, st * 1.05)}px ${cjk ? CJK : FAT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; L.forEach((l, i) => c.fillText(l, w / 2, 13 + st * (i + 0.53))); }, q);
+  for (const k in BLA) for (const { n, d: [s0, bg, ink, glow] } of BLA[k]) {
+    const s = say(s0), cjk = s.charCodeAt(0) > 255, L = [...s], draw = (q, a, b) => on(n, (c, w, h) => { fill(c, a, 0, 0, w, h); c.strokeStyle = b; c.lineWidth = 3; c.strokeRect(4, 4, w - 8, h - 8); c.fillStyle = b; const st = (h - 26) / L.length; c.font = `bold ${Math.min(cjk ? 50 : 46, st * 1.05)}px ${cjk ? CJK : FAT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; L.forEach((l, i) => c.fillText(l, w / 2, 13 + st * (i + 0.53))); }, q);
     draw(g, bg, ink); draw(e, glow ? '#0c0503' : '#14110d', glow ? ink : '#4a4338');
   }
   PAL.forEach((c, k) => { on('pal' + k, (q, w, h) => fill(q, c, 0, 0, w, h)); if (k === 28 || k === 29) on('pal' + k, (q, w, h) => fill(q, c, 0, 0, w, h), e); });
@@ -199,6 +201,7 @@ const ESCAPES = { tenderloin: 0.8, saigon: 0.6, nob: 0.5, union: 0.34, northbeac
 
 /** The city's fronts for one run. J: sf_streets.json; walk(x, z): on a pavement or in a street. */
 export function sfTown(J, walk) {
+  _words = J.words || {};
   const CELL = 8, key = (i, k) => i * 4096 + k; let cells = new Map(), claimed = new Set(), tally = {};
   const begin = () => {
     cells = new Map(); claimed = new Set(); tally = { shops: 0, escapes: 0, tanks: 0, signs: 0 };

@@ -151,7 +151,9 @@ for f in load('sf_shops.json')['features']:
     k = k or AMEN.get(f.get('amenity')) or ('hotel' if f.get('tourism') in ('hotel', 'hostel', 'motel') else SHOP.get(f.get('shop'), 'shop'))
     if not any(dist(p, f['at']) < 0.45 for p in shops[k]): shops[k].append(R1(f['at']))
 
-out = {'source': 'OpenStreetMap contributors, ODbL 1.0', 'ways': WAYS, 'route': ROUTE, 'track': TRACK, 'fstop': FSTOP, 'cstop': CSTOP, 'wires': wires, 'fur': dict(fur), 'shops': dict(sorted(shops.items()))}
+# (what is written over Chinatown's doors, sfFronts.js)
+WORDS = {'wine': '酒家', 'dimsum': '點心', 'roast': '燒臘', 'noodle': '麵家', 'greens': '菜市', 'grocer': '雜貨', 'sea': '海鮮', 'cakes': '餅家', 'tea': '茶莊', 'jewels': '珠寶', 'gifts': '禮品', 'curios': '古玩', 'silk': '絲綢', 'herbs': '藥材', 'bank': '銀行', 'books': '書局', 'flowers': '花店', 'barber': '理髮'}
+out = {'source': 'OpenStreetMap contributors, ODbL 1.0', 'ways': WAYS, 'route': ROUTE, 'track': TRACK, 'fstop': FSTOP, 'cstop': CSTOP, 'wires': wires, 'fur': dict(fur), 'shops': dict(sorted(shops.items())), 'words': WORDS}
 p = os.path.join(ROOT, 'assets/levels/sf_streets.json')
 json.dump(out, open(p, 'w', encoding='utf8', newline='\n'), separators=(',', ':'), ensure_ascii=False)
 print(os.path.getsize(p), 'bytes;', len(WAYS), 'ways', collections.Counter(w[0] for w in WAYS.values()), 'pairs', sum('d' in w for w in WAYS.values()))
