@@ -453,7 +453,7 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
     };
     for (const c of free) {
       cur = c;
-      lay(_grow(c.pts, 0.1), c.hw, freeways === 'plain' ? Y_ROAD : Y_FREEWAY, asphalt);
+      lay(_grow(c.pts, 0.1), c.hw, freeways === 'plain' || c.road.over ? Y_ROAD : Y_FREEWAY, asphalt);
       if (freeways === 'plain') continue;
       // (where a ramp comes out into a street its mouth lies as high as the street, over that street's pavement)
       for (const end of [0, 1]) {
@@ -485,7 +485,7 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
         for (const q of stretches(c, 0.9)) {
           const len = length(q.pts); if (len < 2) continue;
           if (q.two) runs(q.pts, 0, (x, z) => !onStreet(x, z, 0) && !beside(x, z, c, q.twins), (p) => barrier(p, decks && decks.carries(c) && onDeck(p) ? 4 : 18)); // (a shorter piece between two forks lay in the lanes like something dropped there)
-          const lanes = Math.max(2, Math.round(q.half * 2 / 1.75));
+          const lanes = c.road.lanes ? c.road.lanes * (q.two ? 2 : 1) : Math.max(2, Math.round(q.half * 2 / 1.75));
           for (let k = 1; k < lanes; k++) {
             const o = -q.half + q.half * 2 * k / lanes;
             if (q.two && Math.abs(o) < 0.6) continue;

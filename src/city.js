@@ -8237,7 +8237,7 @@ export function buildRoadNet(roads, snap = 1.5) {
       const A = nodes[a], B = nodes[b];
       const len = Math.hypot(B.x - A.x, B.z - A.z);
       const ei = edges.length;
-      edges.push({ a, b, len, dx: (B.x - A.x) / len, dz: (B.z - A.z) / len, laneOff: (r.width || 8) / 4, ...(r.way ? { way: r.way } : null), ...(r.rule ? { rule: r.rule } : null) });
+      edges.push({ a, b, len, dx: (B.x - A.x) / len, dz: (B.z - A.z) / len, laneOff: (r.width || 8) / 4, ...(r.way ? { way: r.way } : null), ...(r.rule ? { rule: r.rule } : null), ...(r.ride ? { ride: r.ride } : null) });
       A.edges.push(ei); B.edges.push(ei);
     }
   }

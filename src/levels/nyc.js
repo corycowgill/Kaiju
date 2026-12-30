@@ -34,6 +34,7 @@ import { dressStreets } from './nycFurniture.js';
 import { buildTimesSquare } from './nycSquare.js';
 import { buildMalls, buildGreenway } from './nycMalls.js';
 import { buildYard, YARD_LOT } from './nycYard.js';
+import { buildTunnels } from './nycDecks.js';
 import { buildPeople } from './nycPeople.js';
 import { loadFestivalPeople } from './festivalPeople.js';
 
@@ -789,7 +790,7 @@ export function buildNyc(scene, world, opts, K) {
   // ---- the Queensboro Bridge's road: up its approach from Second Avenue and over the river on the model's lower deck ----
   // (it lay on the river bed, and at the Manhattan end three lanes ran into the anchor pier's bare wall, eight units under the deck)
   const qb = LMS.find((lm) => lm.id === 'queensboro_bridge'), qbRoad = roads.find((r) => r.id === 'road_qb');
-  let decks = null;
+  let decks = null; const spans = (L.raised || []).map((p) => (p.pts.some(([x, z]) => inRingBox(x, z, 2, 2)) ? null : p)).filter(Boolean); // (and the city's other raised roads: nycDecks.js)
   if (qb && qbRoad && _landmarkGLB(qb.id)) {
     const c = Math.cos(qb.rotY), s = -Math.sin(qb.rotY), at = (m) => [qb.x + c * m * S, qb.z + s * m * S];
     // the model's lower roadway: metres along it from its middle, metres up
@@ -801,7 +802,10 @@ export function buildNyc(scene, world, opts, K) {
       const rise = t < 0.18 ? t * t / 0.36 : t > 0.86 ? 0.84 - (1 - t) ** 2 / 0.28 : t - 0.09; // (an eased foot and head, one slope between)
       up.pts.push([x, z]); up.h.push(h * rise / 0.84); up.open.push(up.h[i] > 2 && crossing(x, z, 0)); // (First Avenue goes under it)
     }
-    decks = new LK.Decks([up, { pts: DECK.map(([m]) => at(m)), h: DECK.map(([, y]) => y * S), open: DECK.map(() => true), hw: 3.6, drawn: true, road: qbRoad }], nycGround(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 'asphalt'),
+    spans.push(up, { pts: DECK.map(([m]) => at(m)), h: DECK.map(([, y]) => y * S), open: DECK.map(() => true), hw: 3.6, drawn: true, road: qbRoad });
+  }
+  if (spans.length) {
+    decks = new LK.Decks(spans, nycGround(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 'asphalt'),
       { walk: [0.334, 0.329, 0.309], kerb: [0.19, 0.165, 0.13], stone: [0.2, 0.18, 0.137] });
     decks.mark(net);
   }
@@ -841,7 +845,7 @@ export function buildNyc(scene, world, opts, K) {
   // Park's woodland, the plane trees, then the street trees thinned evenly.
   // Instanced (draws by template, not by tree); phone LOW keeps the park.
   const TREE_CAP = L.trees ? (!glb ? 1400 : lite ? 2800 : 7500) - (L.treesGone || 0) : lite ? 260 : 900; // (the parks' own come with their ground: nycParkGround.js)
-  const tree = (x, z, s, kind) => { if (trees < TREE_CAP) { scene.add(makeParkTree(x, z, s * PS, kind)); trees++; } };
+  const tree = (x, z, s, kind) => { if (trees < TREE_CAP && !onDeck(x, z, 0.4)) { scene.add(makeParkTree(x, z, s * PS, kind)); trees++; } };
   if (L.trees) {
     // (open lawns stay open: Sheep Meadow, the Great Lawn, the ring box)
     const meadows = L.parks.filter((p) => /meadow|great lawn/i.test(p.name)).map((p) => p.polygon);
@@ -1094,13 +1098,13 @@ export function buildNyc(scene, world, opts, K) {
   }
 
   if (decks) {
-    decks.paths[1].building = buildings.find((b) => b.landmarkId === 'queensboro_bridge');
-    decks.raise({ K, scene, buildings, grid, one, hp: 60, tint: 0x9a948c });
+    const main = decks.paths.find((p) => p.drawn); if (main) main.building = buildings.find((b) => b.landmarkId === 'queensboro_bridge');
+    decks.raise({ K, scene, buildings, grid, one, hp: 60, tint: 0x9a948c, bounds: B });
     one.build(scene);
   }
   // ---- the landmarks built in code ----
   const own = { K, scene, world, L, M, D, lite, glb, ring, buildings, grid, animators, addBatch, ribbon, polygonGeom, pointInPoly, distToPolyline, isWater, inRingBox, onRoad, splash: waterSplash,
-    names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])), tree: (x, z, s, kind, y = 0) => { const t = makeParkTree(x, z, s * PS, kind); if (y) t.position.y += y; scene.add(t); } };
+    names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])), tree: (x, z, s, kind, y = 0) => { if (y < 0.5 && onDeck(x, z, 0.4)) return; const t = makeParkTree(x, z, s * PS, kind); if (y) t.position.y += y; scene.add(t); } };
   buildNycOwn(own);
 
   // ---- Times Square: stacked LED screens and billboards on the faces round the bow-tie ----
@@ -1278,7 +1282,7 @@ export function buildNyc(scene, world, opts, K) {
 
   if (L.streets) { // the avenues' malls and the greenway by the Hudson
     const path = nycGround(new THREE.MeshStandardMaterial({ roughness: 1 }), 'asphalt'); path.color.setRGB(1.05, 1.12, 1.02);
-    dstats.yard = buildYard(own);
+    dstats.yard = buildYard(own); dstats.tunnels = buildTunnels(own, decks);
     dstats.malls = buildMalls(own, malls, { onDeck }); dstats.greenway = buildGreenway(own, L.streets.greenway, { mat: path, yellow: M.yellow, streets, built, onDeck });
   }
 

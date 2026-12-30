@@ -184,7 +184,7 @@ function imagine() {
 
 export function buildCentralPark(c) {
   const { L, lite, animators, inRingBox } = c, J = L.park; if (!J) return {};
-  const Q = parkQuarter(c), prop = props(c), jets = parkJets(c), out = dressParks(c, Q), small = (S, x, z, r = 0, reach = 0.4) => { if (!inRingBox(x, z, reach, reach)) Q.small(S, x, z, r, reach); };
+  const Q = parkQuarter(c), prop = props(c), jets = parkJets(c), out = dressParks({ ...c, inRingBox: (x, z, a, b) => inRingBox(x, z, a, b) || !!c.L.keepClear?.(x, z) }, Q), small = (S, x, z, r = 0, reach = 0.4) => { if (!inRingBox(x, z, reach, reach)) Q.small(S, x, z, r, reach); };
   const put = (id, name, x, z, r, box, S, o = {}) => Q.put(id, x, z, r, box, S, { one: true, name, ...o }), stand = (kind, x, z, r = 0, y = 0) => { if (!inRingBox(x, z)) prop(kind, x, z, r, y); };
 
   // ---- the Lake ----

@@ -2,6 +2,7 @@
 // marked on it (the red lanes for buses, the green ones for bicycles). The ways come from the survey (assets/levels/nyc_streets.json,
 // tools/build_nyc_streets.py); the widths are the city's own, at .2 u a metre, with lanes as wide as the game's cars need.
 import { inYard } from './nycYard.js';
+import { raiseRoads } from './nycDecks.js';
 const PARK = 0.74, BIKE = 0.46;
 // w: the roadway. bus: lanes at the right kerb, bike: a cycle lane at the left one, park: which kerbs cars stand at.
 const ONE = {
@@ -31,7 +32,7 @@ function rule(r) {
 
 /** The layout's streets as they are, once the lots are cut to them. */
 export function streetsInLayout(L, S) {
-  L.streets = S;
+  L.streets = S; raiseRoads(L, S);
   L.parks = L.parks.filter((p) => !(p.polygon.length < 6 && p.polygon.every((q) => inYard(...q)))); // (a lawn and a car park drawn over the rail yard)
   if (L.trees) L.trees = L.trees.filter((t) => !inYard(t[0], t[1], 5));
   const by = new Map();
