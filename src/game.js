@@ -47,7 +47,7 @@ import { matterShape, matterShapes } from './powerMatter.js';
 import { initAssetCache, getCacheStats, disposeInstance, markShared, reportLoadError, warnOnce, onGLBParsed, canonMaterialMaps, unpackTexture, prefetch } from './assetCache.js';
 import { QUALITY, Q_HIGH, Q_MED, Q_LOW, isMobile, QUALITY_PROFILE, GLB_CONTENT, LEGACY_VFX, setQualityAndReload } from './quality.js';
 import { batchCars, batchMovers, resetMoverBatches } from './carBatch.js';
-import { cutLightCost, installFastDraw } from './renderPerf.js';
+import { cutLightCost, installFastDraw, quickStill } from './renderPerf.js';
 import { createResolutionState, resolutionForFrame, stepOnlineFrame, frameSeconds } from './framePerformance.js';
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
 import { addGroundCracks } from './groundMarks.js';
@@ -867,6 +867,7 @@ if (RP.shadows) {
   // it is put back when the render ends.
   const updateMatrices = sun.shadow.updateMatrices;
   sun.shadow.updateMatrices = function (light) {
+    scene.rest?.sift(false);
     for (const t of scene.userData.shadowTwins || []) {
       if (!t.near.visible || t.far.visible || !t.near.castShadow) continue;
       t.near.visible = false; t.far.visible = true; t.on = true;
@@ -875,6 +876,7 @@ if (RP.shadows) {
   };
   const afterRender = scene.onAfterRender;
   scene.onAfterRender = function (...args) {
+    scene.rest?.sift(false);
     for (const t of scene.userData.shadowTwins || []) if (t.on) { t.near.visible = true; t.far.visible = false; t.on = false; }
     afterRender.apply(this, args);
   };
@@ -11585,6 +11587,7 @@ function _frame(now) {
       _shadowFrame = 0;
       renderer.shadowMap.needsUpdate = true;
     }
+    scene.userData.replay = kcam.driving;
     if (kcam.driving) { _batchSets[0][0] = _kcMovers.carList(); _batchSets[1][0] = _kcMovers.debrisList(); _batchSets[2][0] = _kcMovers.civList(); }
     else { _batchSets[0][0] = state.cars; _batchSets[1][0] = world.debris; _batchSets[2][0] = state.civilians; }
     batchMovers(_batchSets, scene, camera);
@@ -11623,13 +11626,13 @@ function _tickBends(dt) {
 const IDLE_RENDER_MS = 66;
 // Traffic, flying debris and civilians (the phone-LOW box crowd; skinned
 // pedestrians stay individual), drawn batched (carBatch.js); items set per frame
-const _batchSets = [[null, (c) => c.root, 12, RP.carFar || 0], [null, (d) => d, 8], [null, (c) => c.root, 8, RP.civFar || 0]];
+const _batchSets = [[null, (c) => c.root, 12, RP.carFar || 0, true], [null, (d) => d, 8], [null, (c) => c.root, 8, RP.civFar || 0]];
 const _viewFrustum = new THREE.Frustum(), _viewPM = new THREE.Matrix4();
 // The scene itself never moves. With matrixAutoUpdate on, three recomposes its matrix every frame
 // and takes that for a move: it then multiplies the world matrix of every object under it, all
 // 5,000-8,000, static tiles and the off-screen crowd (matrixWorldAutoUpdate off: carBatch.js)
 // included. Off, what did not move is left alone.
-scene.matrixAutoUpdate = false;
+scene.matrixAutoUpdate = false; quickStill(scene);
 const _loadingScreenEl = document.getElementById('loading-screen');
 let _lastIdleRender = -Infinity;
 requestAnimationFrame(tick);

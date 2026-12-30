@@ -20,6 +20,24 @@ export const local = (x, z, r, X, Z) => { const dx = X - x, dz = Z - z, c = Math
 /** A repeatable random from a number. */
 export const rnd = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 
+/** A few of a kind, spread over the map and drawn as one (boats, buses, cabins, cranes): drawn while one of them is in the picture and near
+ *  enough to be made out, and not otherwise. r: how far one of them reaches, far: how far off it is seen from the ground (from higher up, farther). */
+export function fewSeen(c, im, r, far) {
+  let G = c.scene.userData.few;
+  if (!G) {
+    G = c.scene.userData.few = []; const P = new THREE.Matrix4(), F = new THREE.Frustum(), B = new THREE.Sphere();
+    c.K.onCamera(c.scene, (camera) => {
+      const e = camera.matrixWorld.elements, x = e[12], z = e[14], up = Math.max(0, e[13] - 12) * 5; F.setFromProjectionMatrix(P.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+      for (const g of G) {
+        const m = g.im.instanceMatrix.array, d2 = (g.far + up) ** 2; let on = false; B.radius = g.r;
+        for (let i = 0; i < g.im.count && !on; i++) { const o = i * 16; if ((m[o + 12] - x) ** 2 + (m[o + 14] - z) ** 2 < d2 && m[o + 5]) { B.center.set(m[o + 12], m[o + 13], m[o + 14]); on = F.intersectsSphere(B); } }
+        g.im.visible = on;
+      }
+    });
+  }
+  G.push({ im, r, far });
+}
+
 // ---- the picture ----
 const N = 2048, T = 256, TOP = 512, GLY = 40, ROW = 64;
 const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,'&-:!?$/*+()|";

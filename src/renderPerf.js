@@ -72,6 +72,47 @@ const VALUES = { opacity: K.OPACITY, roughness: K.ROUGH, metalness: K.METAL, env
 const PER_PASS = new Set(['ambientLightColor', 'directionalLights', 'directionalLightShadows', 'directionalShadowMatrix', 'hemisphereLights', 'pointLights']);
 const SAMPLER_2D = 0x8b5e, PMREM = 306, TRIANGLES = 4;
 
+/** Every frame three goes through everything in the scene, first to ask whether it has moved and then whether it is to be drawn: thousands of
+ *  batches, tiles and houses that never move, half of them the near or the far likeness of something whose other likeness is the one
+ *  shown. Only to look at each costs a fetch from memory, and a tenth of a frame went on it. So two lists are kept here: of what is to
+ *  be asked (not what had matrixWorldAutoUpdate off when it came into the scene), and of what may be seen (not what scene.rest.hide took
+ *  off: city.js, for what it makes invisible by distance). scene.children is the second of them from the end of scene.onBeforeRender, where
+ *  the distances are looked at, until the shadow pass or the end of the picture, and at all other times everything, as ever. */
+export function quickStill(scene) {
+  const O3 = THREE.Object3D.prototype, ask = [], live = [], away = new Set(); // (O3's own asked for at each call: Kaiju Cam puts its hooks there, tape.js)
+  let full = scene.children, sifted = false, length = -1, last = null, replay = false; // (as the lists were left: put in or taken out by another way than these two, they are made anew)
+  const same = () => full.length === length && full[length - 1] === last, left = () => { length = full.length; last = full[length - 1]; };
+  const drop = (list, o) => { const i = list.lastIndexOf(o); if (i >= 0) list.splice(i, 1); };
+  Object.defineProperty(scene, 'children', { configurable: true, enumerable: true, get: () => (sifted ? live : full), set: (v) => { full = v; length = -1; } });
+  scene.add = function (...o) {
+    if (o.length !== 1) return O3.add.apply(this, o); // (three hands them on one by one)
+    sifted = false; const ok = same(), c = o[0]; O3.add.call(this, c);
+    if (ok) { if (c && c.parent === this) { live.push(c); if (c.matrixWorldAutoUpdate === true) ask.push(c); } left(); }
+    return this;
+  };
+  scene.remove = function (...o) {
+    if (o.length !== 1) return O3.remove.apply(this, o);
+    sifted = false; const ok = same(), c = o[0]; O3.remove.call(this, c);
+    if (ok && c && c.parent !== this) { drop(ask, c); if (!away.delete(c)) drop(live, c); left(); }
+    return this;
+  };
+  scene.updateMatrixWorld = function (force) {
+    sifted = false; const again = replay; replay = !!this.userData.replay; // (a replay puts things in and out of the list itself: anew each time, and once after)
+    if (!same() || replay || again) {
+      for (const o of away) if (o.parent !== this) away.delete(o);
+      ask.length = live.length = 0; for (const c of full) { if (c.matrixWorldAutoUpdate === true) ask.push(c); if (!away.has(c)) live.push(c); } left();
+    }
+    if (force || this.matrixAutoUpdate || this.matrixWorldNeedsUpdate) { O3.updateMatrixWorld.call(this, force); return; }
+    for (let i = 0; i < ask.length; i++) { const c = ask[i]; if (c.matrixWorldAutoUpdate === true) c.updateMatrixWorld(false); }
+  };
+  scene.rest = {
+    hide(o) { if (o.parent === scene && !away.has(o)) { away.add(o); drop(live, o); } },
+    show(o) { if (away.delete(o) && o.parent === scene) live.push(o); },
+    sift(on) { sifted = on && same(); },
+    counts: () => [full.length, live.length, ask.length],
+  };
+}
+
 /** @param renderer the game's  @param block a Float32Array uniform every material shares (look.js lookData)
  *  Returns { on } (set false: three draws everything), or null where it does not apply.
  *  on: whether it is used where the page does not say (game.js: on desktop); ?fastdraw=0 / 1 overrides.

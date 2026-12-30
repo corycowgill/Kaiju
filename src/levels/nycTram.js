@@ -4,7 +4,7 @@
 // walks into them where they hang low. Line and pylons: OpenStreetMap contributors, ODbL 1.0; the rest from photographs.
 import * as THREE from 'three';
 import { quads } from './museumCampus.js';
-import { Skin, parkQuarter, skin } from './nycKit.js';
+import { Skin, parkQuarter, skin, fewSeen } from './nycKit.js';
 
 // The supports: [x, z, how high the cables lie on them]. The line runs a metre or two south of 60th Street's lanes.
 const A = [318.24, 8.29], B = [405.84, 54.04], L0 = Math.hypot(B[0] - A[0], B[1] - A[1]), DX = (B[0] - A[0]) / L0, DZ = (B[1] - A[1]) / L0, RY = Math.atan2(-DZ, DX);
@@ -77,7 +77,7 @@ export function buildTram(c) {
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(idx); g.computeBoundingSphere();
   const cables = new THREE.Mesh(g, skin()); cables.name = 'tramway cables'; cables.matrixAutoUpdate = false; scene.add(cables);
   // ---- the cabins ----
-  const im = new THREE.InstancedMesh(cabin().geometry(), skin(), 2), d = new THREE.Object3D(); im.name = 'tramway cabins'; im.castShadow = !lite; im.receiveShadow = true; im.frustumCulled = false; scene.add(im);
+  const im = new THREE.InstancedMesh(cabin().geometry(), skin(), 2), d = new THREE.Object3D(); im.name = 'tramway cabins'; im.castShadow = !lite; im.receiveShadow = true; im.frustumCulled = false; scene.add(im); fewSeen(c, im, 3, 330);
   const S0 = 1.15, S1 = STOPS[4][0] - 1.2, TRIP = 78, LIE = 14, cab = [-1, 1].map((side) => ({ side, s: 0, y: 0, vy: 0, down: false, roll: 0 }));
   const drop = (j) => { if (j < 0 || j >= spans || broken[j]) return; broken[j] = 1; W?.shake?.(0.2, 0.3); for (const q of cab) if (!q.down && q.s >= STOPS[j][0] && q.s <= STOPS[j + 1][0]) q.down = true; };
   const span = (s) => { let j = 0; while (j < spans - 1 && s > STOPS[j + 1][0]) j++; return j; };

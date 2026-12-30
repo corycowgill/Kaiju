@@ -505,7 +505,7 @@ function _instanceStaticClones(scene, tile = BATCH_TILE, lodDist = LOD1_DIST, sm
       im.castShadow = false;
       im.receiveShadow = b.recv;
       im.computeBoundingSphere();
-      im.matrixAutoUpdate = false;
+      im.matrixAutoUpdate = im.matrixWorldAutoUpdate = false; // (it never moves: not asked every frame whether it has)
       scene.add(im); _watchBatch(im);
       return im;
     });
@@ -523,7 +523,7 @@ function _instanceStaticClones(scene, tile = BATCH_TILE, lodDist = LOD1_DIST, sm
         far2.instanceMatrix.copy(ims[0].instanceMatrix);
         far2.boundingSphere = ims[0].boundingSphere;
         far2.castShadow = false; far2.receiveShadow = b.recv;
-        far2.matrixAutoUpdate = false; far2.visible = false;
+        far2.matrixAutoUpdate = far2.matrixWorldAutoUpdate = false; far2.visible = false;
         scene.add(far2); _watchBatch(far2);
       }
     }
@@ -543,7 +543,7 @@ function _instanceStaticClones(scene, tile = BATCH_TILE, lodDist = LOD1_DIST, sm
     if (h > 0.12 && (h < 6 || (h < 10 && long <= h * 1.25)) && p.box.min.y < 0.5) addFallingProp(own ? fx : (p.box.min.x + p.box.max.x) / 2, own ? fz : (p.box.min.z + p.box.max.z) / 2, h, long, p.parts, c.userData.parkedCar);
   }
 }
-const _propBox = new THREE.Box3();
+const _propBox = new THREE.Box3(), _propAt = new THREE.Vector3();
 
 /** Small things that a map is full of (userData.instanceReach: how far off they are still worth drawing, u): the batch that knows
  *  them all is never drawn; one is that holds those round the camera, a near one with the full model and a far one with the
@@ -551,7 +551,8 @@ const _propBox = new THREE.Box3();
 function _reachBatch(scene, b, light) {
   const all = new THREE.InstancedMesh(_ownVAO(b.light && light ? light : b.geometry), b.material, b.matrices.length); b.matrices.forEach((m, i) => all.setMatrixAt(i, m)); all.visible = false; all.matrixAutoUpdate = false; all.name = 'reach (all)'; scene.add(all);
   const R = b.reach, near = !b.light && light ? Math.min(80, R * 0.4) : 0, views = (near ? [[b.geometry, 0, near], [light, near, R]] : [[all.geometry, 0, R]]).map(([g, r0, r1]) => {
-    const im = new THREE.InstancedMesh(_ownVAO(g), b.material, b.matrices.length); im.castShadow = false; im.receiveShadow = b.recv; im.frustumCulled = false; im.matrixAutoUpdate = false; im.userData.kcDerived = true; im.count = 0; scene.add(im); return { im, r0: r0 * r0, r1: r1 * r1 };
+    const im = new THREE.InstancedMesh(_ownVAO(g), b.material, b.matrices.length); im.castShadow = false; im.receiveShadow = b.recv; im.matrixAutoUpdate = im.matrixWorldAutoUpdate = false; im.userData.kcDerived = true; im.count = 0; scene.add(im);
+    if (!g.boundingSphere) g.computeBoundingSphere(); im.boundingSphere = new THREE.Sphere(); return { im, r0: r0 * r0, r1: r1 * r1, size: g.boundingSphere.center.length() + g.boundingSphere.radius, box: new THREE.Box3() };
   });
   let S = scene.userData.reach; if (!S) { S = scene.userData.reach = { list: [], x: Infinity, z: 0 }; const at = new THREE.Vector3(); _onCamera(scene, (camera) => { camera.getWorldPosition(at); _reachRound(S, at.x, at.z); }); }
   S.list.push({ all, views, v: -1 }); S.x = Infinity;
@@ -563,12 +564,13 @@ function _reachRound(S, x, z) {
   for (const q of S.list) if (moved || q.v !== q.all.instanceMatrix.version) _reachPack(q, S.x, S.z);
 }
 function _reachPack(q, x, z) {
-  const a = q.all.instanceMatrix.array; q.v = q.all.instanceMatrix.version; for (const w of q.views) w.im.count = 0;
+  const a = q.all.instanceMatrix.array; q.v = q.all.instanceMatrix.version; for (const w of q.views) { w.im.count = 0; w.box.makeEmpty(); w.big = 0; }
   for (let i = 0; i < a.length; i += 16) {
     const d = (a[i + 12] - x) ** 2 + (a[i + 14] - z) ** 2;
-    for (const w of q.views) if (d >= w.r0 && d < w.r1 && a[i + 15] && Math.abs(a[i]) + Math.abs(a[i + 1]) + Math.abs(a[i + 2]) > 0.001) { const o = w.im.count++ * 16, t = w.im.instanceMatrix.array; for (let k = 0; k < 16; k++) t[o + k] = a[i + k]; }
+    for (const w of q.views) if (d >= w.r0 && d < w.r1 && a[i + 15] && Math.abs(a[i]) + Math.abs(a[i + 1]) + Math.abs(a[i + 2]) > 0.001) { const o = w.im.count++ * 16, t = w.im.instanceMatrix.array; for (let k = 0; k < 16; k++) t[o + k] = a[i + k]; w.box.expandByPoint(_propAt.set(a[i + 12], a[i + 13], a[i + 14])); w.big = Math.max(w.big, Math.hypot(a[i], a[i + 1], a[i + 2]), Math.hypot(a[i + 4], a[i + 5], a[i + 6]), Math.hypot(a[i + 8], a[i + 9], a[i + 10])); }
   }
-  for (const w of q.views) { const m = w.im.instanceMatrix; w.im.visible = w.im.count > 0; m.clearUpdateRanges(); m.addUpdateRange(0, w.im.count * 16); m.needsUpdate = true; }
+  // (the ball round those it holds: two benches behind one's back are not drawn)
+  for (const w of q.views) { const m = w.im.instanceMatrix; w.im.visible = w.im.count > 0; if (w.im.count) { w.box.getBoundingSphere(w.im.boundingSphere); w.im.boundingSphere.radius += w.size * w.big; } m.clearUpdateRanges(); m.addUpdateRange(0, w.im.count * 16); m.needsUpdate = true; }
 }
 
 // Past this distance to a tile's nearest edge its small props draw their
@@ -716,6 +718,7 @@ function _onCamera(scene, fn) {
     scene.onBeforeRender = (renderer, s, camera, target) => {
       prev.call(scene, renderer, s, camera, target);
       for (const h of hooks) h(camera);
+      scene.rest?.sift(true); // (what is out of sight by its distance is not gone through: renderPerf.js)
     };
   }
   scene.userData.camHooks.push(fn);
@@ -744,22 +747,19 @@ export const batchStats = () => [_batches.length, _batches.filter((b) => !b.im.l
  *  (before the frame's draw calls). far: null for a tile without a LOD1
  *  twin; cull2: squared center distance past which the tile is hidden. */
 function _makeLodController(scene, pairs, dist = LOD1_DIST) {
-  const camPos = new THREE.Vector3();
-  const d2 = dist * dist;
+  const camPos = new THREE.Vector3(), rest = scene.rest;
+  // (which of the three is shown is written only where it has changed, and in full every sixteenth time, and each time a replay is on,
+  //  which puts back what was shown then: thousands of batches need not be looked at to leave them as they are)
+  const n = pairs.length, at = new Float32Array(n * 3), to = new Float64Array(n * 3), was = new Int8Array(n).fill(-1); let beat = 0;
+  pairs.forEach((p, i) => { p.center.toArray(at, i * 3); to[i * 3] = p.cull2 || Infinity; to[i * 3 + 1] = p.far2 ? p.far2d2 : Infinity; to[i * 3 + 2] = p.far ? p.dist2 || dist * dist : Infinity; });
   _onCamera(scene, (camera) => {
     camera.getWorldPosition(camPos);
-    for (const p of pairs) {
-      const c2 = p.center.distanceToSquared(camPos);
-      const f2 = !!p.far2 && c2 > p.far2d2;
-      if (p.far2) p.far2.visible = f2 && !(p.cull2 && c2 > p.cull2);
-      if (f2 || (p.cull2 && c2 > p.cull2)) {
-        p.near.visible = false;
-        if (p.far) p.far.visible = false;
-        continue;
-      }
-      const far = !!p.far && c2 > (p.dist2||d2);
-      p.near.visible = !far;
-      if (p.far) p.far.visible = far;
+    const { x, y, z } = camPos, all = !(++beat % 16) || !!scene.userData.replay;
+    for (let i = 0, k = 0; i < n; i++, k += 3) {
+      const dx = at[k] - x, dy = at[k + 1] - y, dz = at[k + 2] - z, c2 = dx * dx + dy * dy + dz * dz, s = c2 > to[k] ? 3 : c2 > to[k + 1] ? 2 : c2 > to[k + 2] ? 1 : 0;
+      if (s === was[i] && !all) continue;
+      const p = pairs[i], flip = s !== was[i]; was[i] = s;
+      for (let j = 0; j < 3; j++) { const im = j === 0 ? p.near : j === 1 ? p.far : p.far2; if (!im) continue; im.visible = j === s; if (flip && rest) if (j === s) rest.show(im); else rest.hide(im); }
     }
   });
 }
@@ -7442,7 +7442,7 @@ function _buildGLBBuildingInstances(scene) {
       im.castShadow = b.cast;
       im.receiveShadow = b.recv;
       im.computeBoundingSphere();
-      im.matrixAutoUpdate = false;
+      im.matrixAutoUpdate = im.matrixWorldAutoUpdate = false;
       scene.add(im); _watchBatch(im);
       return im;
     });
@@ -7519,16 +7519,17 @@ function _buildFarHeroProxies(scene, heroes) {
     sets.push({ mesh, nears: g.map((h) => h.im), center: merged.boundingSphere.center, r: merged.boundingSphere.radius });
   }
   if (!sets.length) return;
-  const camPos = new THREE.Vector3();
+  const camPos = new THREE.Vector3(), rest = scene.rest; let first = true;
   _onCamera(scene, (camera) => {
     camera.getWorldPosition(camPos);
     for (const s of sets) {
       // (by the tile's nearest edge, so a building never swaps closer than FAR_HERO_DIST)
       const far = s.center.distanceTo(camPos) - s.r > FAR_HERO_DIST;
-      if (s.mesh.visible === far) continue;
-      s.mesh.visible = far;
-      for (const im of s.nears) im.visible = !far;
+      if (s.mesh.visible === far && !first) continue;
+      s.mesh.visible = far; if (rest) if (far) rest.show(s.mesh); else rest.hide(s.mesh);
+      for (const im of s.nears) { im.visible = !far; if (rest) if (far) rest.hide(im); else rest.show(im); }
     }
+    first = false;
   });
 }
 
@@ -7893,6 +7894,7 @@ function _vehicleLabel(tpl) {
   return /bus/.test(u) ? 'BUS' : /taxi/.test(u) ? 'TAXI' : /police/.test(u) ? 'POLICE CAR' : /truck/.test(u) ? 'TRUCK' : /van/.test(u) ? 'VAN' : 'CAR';
 }
 
+let _carNo = 0;
 export class Car {
   constructor(x, z, axis /* 'x' or 'z' */, dir /* +1/-1 */, model = null /* a _carTemplates entry: this one, not a weighted pick */) {
     this.dead = false;
@@ -8135,7 +8137,8 @@ export class Car {
 
   _updateNet(dt) {
     const net = this.net;
-    this._follow(dt);
+    // (how fast it may go, it looks to every other frame: that is most of what a car costs)
+    this._looked = (this._looked || 0) + dt; if (this._look = !this._look || this._flees || this._wait > 0) { this._follow(this._looked); this._looked = 0; }
     let e = net.edges[this.edge];
     // (a length of its bridge has come down: back the way it came)
     if (e.deck && e.deck.broken) {
@@ -8177,11 +8180,10 @@ export class Car {
   update(dt, world, kaijuPos, cityRadius, blockSize) {
     if (this.dead) return;
     if (this.net) {
-      // (a car far down the map moves every fourth frame, the four together: there it is a few pixels long)
-      const far = (this.root.position.x - kaijuPos.x) ** 2 + (this.root.position.z - kaijuPos.z) ** 2 > 210 * 210;
-      this._late = (this._late || 0) + dt;
-      if (far && (this._beat = (this._beat || 0) + 1) % 4) return;
-      dt = this._late; this._late = 0;
+      // (a car far down the map moves every fourth frame, the four together: there it is a few pixels long. Half as far off, every other one)
+      if (this._wait > 0) { this._wait--; this._late += dt; return; }
+      const d2 = (this.root.position.x - kaijuPos.x) ** 2 + (this.root.position.z - kaijuPos.z) ** 2, far = d2 > 210 * 210 ? 3 : d2 > 120 * 120 ? 1 : 0;
+      dt += this._late || 0; this._wait = this._late === undefined ? _carNo++ % (far + 1) : far; this._late = 0; // (not all of them in the same frame)
       this._flees = (this.root.position.x - kaijuPos.x) ** 2 + (this.root.position.z - kaijuPos.z) ** 2 < 28 * 28;
       this._updateNet(dt);
       this._afterMove(world, kaijuPos);

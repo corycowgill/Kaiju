@@ -4,7 +4,7 @@
 // Lots: OpenStreetMap contributors, ODbL 1.0. Each as [x, z, w along its street, d along its avenue] in the street grid's turn.
 import * as THREE from 'three';
 import { quads } from './museumCampus.js';
-import { Skin, parkQuarter, skin, rnd, world, GRID } from './nycKit.js';
+import { Skin, parkQuarter, skin, rnd, world, GRID, fewSeen } from './nycKit.js';
 
 const ESTATES = [[[-106.9, -252.6], [-93.1, -277.3], [-79.8, -269.9], [-78.4, -267.1], [-75.2, -265.5], [-72.8, -269.6], [-65.7, -265.8], [-59.6, -276.9], [-42.9, -267.5], [-64.2, -228.9], [-74.9, -234.8], [-71.9, -240.2], [-94.6, -252.7], [-97.6, -247.3]], // the Amsterdam Houses
   [[463.6, -58.6], [434.9, -5.6], [420.6, 20.8], [428.6, 25], [438.8, 16.3], [446.3, 11.4], [452.1, 8.1], [457, 3.1], [463.6, -4]]]; // Rockefeller University
@@ -111,7 +111,7 @@ export function buildLots(c) {
   Object.assign(n, Q.done());
   // ---- the cranes swing, wait, and swing back ----
   n.cranes = cranes.length; if (!cranes.length) return n;
-  const im = new THREE.InstancedMesh(jib().geometry(), skin(), cranes.length), o = new THREE.Object3D(); im.name = 'crane jibs'; im.castShadow = !lite; im.receiveShadow = true; im.frustumCulled = false; o.rotation.order = 'YXZ'; scene.add(im);
+  const im = new THREE.InstancedMesh(jib().geometry(), skin(), cranes.length), o = new THREE.Object3D(); im.name = 'crane jibs'; im.castShadow = !lite; im.receiveShadow = true; im.frustumCulled = false; o.rotation.order = 'YXZ'; scene.add(im); fewSeen(c, im, 14, 700);
   const pose = (q, i) => { o.position.set(q.x, q.y ?? q.h + 0.1, q.z); o.rotation.set(0, q.ry, q.rz); o.scale.setScalar(q.k); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.instanceMatrix.needsUpdate = true; };
   cranes.forEach(pose);
   animators.push({ update(dt) {

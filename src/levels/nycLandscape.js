@@ -194,6 +194,7 @@ const KINDS = {
   street: [[.5, 'oak', 11], [1, 'plane', 12]],
 };
 
+const TILE = 240; // (what is drawn together: in one of these each kind of tree has one of its two shapes, turned and scaled, for half the draws)
 function makeTemplate(kind, variant, far) {
   const sp = SPECIES[kind];
   const leaves = [], wood = [];
@@ -310,7 +311,7 @@ export function createNycTrees(K, lite = false, glb = true) {
     const mix = KINDS[kind] || KINDS.park;
     const [, species, trueM] = mix.find(([p]) => pick <= p) || mix[mix.length - 1];
     const set = templates[species];
-    const template = set[seed > .5 ? set.length - 1 : 0], root = new THREE.Group();
+    const template = set[hash(Math.floor(x / TILE) + .5, Math.floor(z / TILE) + species.length) > .5 ? set.length - 1 : 0], root = new THREE.Group();
     for (let i = 0; i < 2; i++) {
       const mesh = new THREE.Mesh((near ? template.near : template.far)[i], template.materials[i]);
       mesh.receiveShadow = true;
@@ -322,7 +323,7 @@ export function createNycTrees(K, lite = false, glb = true) {
     const k = scale * trueM * UPM / (template.h * REF_SCALE);
     root.scale.set(k * (.94 + seed * .14), k * (.91 + hash(z, x) * .16), k);
     root.userData.instance = true;
-    root.userData.instanceTile = !glb ? 4000 : lite ? 480 : 240;
+    root.userData.instanceTile = !glb ? 4000 : lite ? 480 : TILE;
     root.userData.instanceLodDistance = lite ? 360 : 240;
     root.name = 'NYC ' + species;
     return root;

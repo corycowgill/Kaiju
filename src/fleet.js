@@ -306,7 +306,7 @@ const BUILD = {
   ebike(k, c, bag) { // (a courier: a bicycle with a motor, and the box behind)
     const n = k.low ? 8 : 18, bar = (x, y, z, l, rx) => k.add(c, 'paint', new THREE.CylinderGeometry(0.028, 0.028, l, 5), x, y, z, rx); for (const z of [0.56, -0.56]) { k.add(0x1b1c1d, 'rubber', new THREE.TorusGeometry(0.31, 0.03, k.low ? 3 : 6, n), 0, 0.34, z, 0, Math.PI / 2); k.add(0x9aa0a3, 'steel', new THREE.CylinderGeometry(0.05, 0.05, 0.05, 8), 0, 0.34, z, 0, 0, Math.PI / 2); if (!k.low) for (let i = 0; i < 5; i++) k.box(0xb9bdc0, 0.006, 0.58, 0.008, 0, 0.05, 0, 0, 'steel', 0), k.list.at(-1).translate(0, -0.34, 0).rotateX(i * Math.PI / 5).translate(0, 0.34, z); }
     bar(0, 0.6, 0.12, 0.7, 0.95); bar(0, 0.62, -0.24, 0.6, -0.35); bar(0, 0.84, 0.08, 0.62, 1.5); bar(0, 0.68, 0.46, 0.75, -0.28); k.rod(0x17181a, 0.018, 0.56, 0, 1.02, 0.37, 'x', 'rubber'); k.box(0x15161a, 0.17, 0.07, 0.28, 0, 0.9, -0.32, 0.03, 'cargo'); k.box(0x2c2e31, 0.12, 0.16, 0.34, 0, 0.44, 0.06, 0.02, 'plastic');
-    k.box(0x2c2e31, 0.34, 0.03, 0.42, 0, 0.74, -0.72, 0, 'steel'); k.box(bag, 0.44, 0.42, 0.44, 0, 0.77, -0.76, 0.04, 'cargo'); k.box(0xd8d8d4, 0.45, 0.03, 0.45, 0, 1.0, -0.76, 0, 'plastic'); k.add(0xf6f1e0, 'lamp', new THREE.SphereGeometry(0.05, 8, 6), 0, 0.86, 0.56); k.box(0xb0201a, 0.08, 0.05, 0.02, 0, 0.7, -0.98, 0, 'tail');
+    k.box(0x2c2e31, 0.34, 0.03, 0.42, 0, 0.74, -0.72, 0, 'steel'); if (bag) { k.box(bag, 0.44, 0.42, 0.44, 0, 0.77, -0.76, 0.04, 'cargo'); k.box(0xd8d8d4, 0.45, 0.03, 0.45, 0, 1.0, -0.76, 0, 'plastic'); } k.add(0xf6f1e0, 'lamp', new THREE.SphereGeometry(0.05, 8, 6), 0, 0.86, 0.56); k.box(0xb0201a, 0.08, 0.05, 0.02, 0, 0.7, -0.98, 0, 'tail');
     k.person('rider', 0, 0.92, -0.26);
   },
   pickup(k, c, load) {
@@ -453,6 +453,9 @@ const KINDS = [
 // A city's own traffic, where it is not the common one: each name its weight there (what is not named has a fifth of its usual one).
 // New York: a cab for every third car, black cars for hire, vans and lorries bringing things, couriers; hardly anything that is only for show.
 const MIX = { nyc: { yellow_cab: 26, sedan_black: 7, sedan_silver: 4, sedan_white: 4, suv_grey: 5, suv_white: 4, van_white: 4, parcel_van: 5, bread_van: 3, white_garbage_truck: 2.5, garbage_truck: 0, ambulance: 2, courier: 4, courier_green: 3, sightseeing_bus: 2, tanker: 0, school_bus: 0.6, limo: 1 } };
+
+/** Somebody on a bicycle, for whoever moves them (levels/nycRiders.js): one mesh in metres, its nose to +z. Null until the people are here. */
+export function cyclist() { if (!_people?.rider) return null; const k = new Kit(false); BUILD.ebike(k, 0x2456a0, 0); return k.scene().children[0]; }
 
 /** The fleet as vehicle defs (city.js _levelCars): url is only a name, build(low) the model or its light one once ready; load fetches a GLB. */
 export function fleetVehicles(levels, phone, load) {

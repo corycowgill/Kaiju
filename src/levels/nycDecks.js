@@ -6,7 +6,7 @@
 // sets what stands about. Lines: OpenStreetMap contributors, ODbL 1.0; moved a few metres apart where the game's lanes need it.
 import * as THREE from 'three';
 import { quads } from './museumCampus.js';
-import { Skin, parkQuarter, skin, rnd } from './nycKit.js';
+import { Skin, parkQuarter, skin, rnd, fewSeen } from './nycKit.js';
 import { TRENCHES, cutsInLayout, onGrid } from './nycCuts.js';
 import { GCT } from './nycOwn.js';
 
@@ -140,14 +140,15 @@ export function buildTunnels(c, decks) {
   if (lite) return n; // (a phone's ramps stand empty)
   const PER = 5, ways = (L.busWays || []).map((p) => ({ p, s: measure(p) })), list = []; if (!ways.length) return n;
   ways.forEach((w, k) => { for (let i = 0; i < PER; i++) list.push({ w, off: (i + rnd(i * 3 + k) * 0.35) / PER, state: 0, x: 0, y: 0, z: 0, ry: 0, rx: 0, vy: 0, roll: 0 }); });
-  const im = new THREE.InstancedMesh(coach().geometry(), skin(), list.length), d = new THREE.Object3D(); im.name = 'terminal buses'; im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; d.rotation.order = 'YXZ'; scene.add(im); n.buses = list.length;
+  const im = new THREE.InstancedMesh(coach().geometry(), skin(), list.length), d = new THREE.Object3D(); im.name = 'terminal buses'; im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; d.rotation.order = 'YXZ'; scene.add(im); fewSeen(c, im, 2, 190); n.buses = list.length;
   const at = (w, s, o) => { let i = 1; while (i < w.s.length - 1 && s > w.s[i]) i++; const t = Math.max(0, Math.min(1, (s - w.s[i - 1]) / (w.s[i] - w.s[i - 1]))), a = w.p[i - 1], b = w.p[i]; o.x = a[0] + (b[0] - a[0]) * t; o.z = a[1] + (b[1] - a[1]) * t; };
   const A = { x: 0, z: 0 }, B = { x: 0, z: 0 }, C = { x: 0, z: 0 }, blast = (o, s) => W?.spawnExplosion?.(new THREE.Vector3(o.x, o.y + 0.5, o.z), s), boxed = (x, z) => c.buildings.some((b) => b.destroyed && b.landmarkId === 'port_authority_bus_terminal' && Math.hypot(b.x - x, b.z - z) < 30);
   const hit = (o) => { if (o.state) return; o.state = 1; o.vy = 1.2; blast(o, 0.8); W?.onCarDestroyed?.(); };
   W?.fellHooks?.push((x, z, R) => { for (const o of list) if (!o.state && Math.hypot(o.x - x, o.z - z) < R + 1.1 && (R > 1.6 || o.y < 1)) hit(o); });
   const cut = L.trenches?.find((t) => t.id === 'lt_w'), deep = (o) => { const q = cut?.has(o.x, o.z, 0.4); return q ? cut.deepAt(q.s) : 0; };
-  let halted = false, tread = 0; const SPEED = 5.2;
+  let halted = false, tread = 0, unseen = 0; const SPEED = 5.2;
   animators.push({ update(dt, t) {
+    if (!im.visible && ++unseen % 6) return; // (where they are is told by the clock: out of the picture, every sixth frame does)
     dt = Math.min(dt, 0.05); tread -= dt;
     if (tread <= 0) { tread = 0.3; if (!halted && decks && (ways.some((w) => w.p.some((p, i) => i > 3 && i % 3 === 0 && decks.gone(p[0], p[1]))) || boxed(-169, 88))) { halted = true; for (const o of list) o.stop = t; } }
     const k = W?.kaijuPos;

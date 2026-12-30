@@ -3,7 +3,7 @@
 // Piers 66 and 86. A kaiju that wades into a boat, or a blow that lands on it, rolls it over and it sinks. The big ships go down
 // length by length, as buildings do. Boats at about 1.25 times their size, ships at theirs. Units: .2 u a metre; the rivers at y .2.
 import * as THREE from 'three';
-import { Skin, parkQuarter, skin, GRID, rnd, world } from './nycKit.js';
+import { Skin, parkQuarter, skin, GRID, rnd, world, fewSeen } from './nycKit.js';
 import { quads } from './museumCampus.js';
 import { TAU, frame } from './nycParkKit.js';
 
@@ -95,9 +95,9 @@ class Fleet {
     const { scene, world: W, splash, animators, lite } = this.c, by = {}, d = new THREE.Object3D(), tilt = new THREE.Matrix4(), off = new THREE.Matrix4().makeScale(0, 0, 0);
     for (const b of this.boats) (by[b.k] ||= []).push(b);
     for (const [k, list] of Object.entries(by)) {
-      const S = new Skin(); BOATS[k].draw(S); const im = new THREE.InstancedMesh(S.geometry(), skin(), list.length); im.name = 'boats ' + k; im.castShadow = !lite; im.receiveShadow = true; im.frustumCulled = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(im); list.forEach((b, i) => { b.im = im; b.i = i; b.K = BOATS[k]; });
+      const S = new Skin(); BOATS[k].draw(S); const im = new THREE.InstancedMesh(S.geometry(), skin(), list.length); im.name = 'boats ' + k; im.castShadow = !lite; im.receiveShadow = true; im.frustumCulled = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(im); fewSeen(this.c, im, Math.max(BOATS[k].L, BOATS[k].H), 150 + 22 * BOATS[k].L); list.forEach((b, i) => { b.im = im; b.i = i; b.K = BOATS[k]; });
     }
-    const moving = this.boats.filter((b) => b.line), wake = lite || !moving.length ? null : wakes(scene, moving.length); moving.forEach((b, i) => { b.w = i; });
+    const moving = this.boats.filter((b) => b.line), wake = lite || !moving.length ? null : wakes(scene, moving.length); moving.forEach((b, i) => { b.w = i; }); if (wake) fewSeen(this.c, wake, 16, 260);
     const pose = (b, t) => {
       if (b.sink > 5) { b.im.setMatrixAt(b.i, off); return; }
       const r = clamp(b.sink / 1.3, 0, 1), down = clamp((b.sink - 1.3) / 3.4, 0, 1) ** 1.5 * (b.K.H + 0.8); d.position.set(b.x, SEA + (b.sink < 0 ? Math.sin(t * 1.1 + b.ph) * 0.035 : -down), b.z); d.rotation.set(0, b.ry, 0); d.updateMatrix(); tilt.makeRotationX(b.sink < 0 ? Math.sin(t * 0.8 + b.ph * 1.3) * 0.02 : (1 - (1 - r) ** 2) * (b.i % 2 ? 1.3 : -1.3)); d.matrix.multiply(tilt); b.im.setMatrixAt(b.i, d.matrix);
@@ -108,8 +108,9 @@ class Fleet {
     W.fellHooks?.push((x, z, r) => { for (const b of this.boats) if (b.sink < 0 && hit(b, x, z, r)) smash(b); });
     for (const b of this.boats) if (b.line) { const [x, z, dx, dz] = b.line.at(b.s + b.ahead * b.dir); b.ry = Math.atan2(-dz * b.dir, dx * b.dir); b.x = x - dz * b.off * b.dir; b.z = z + dx * b.off * b.dir; }
     for (const b of this.boats) pose(b, 0);
-    let beat = 0;
+    let beat = 0, late = 0, unseen = 0; const ims = [...new Set(this.boats.map((b) => b.im))];
     animators.push({ update: (dt, t) => {
+      late += dt; if (++unseen % 4 && !ims.some((im) => im.visible)) return; dt = Math.min(late, 0.1); late = 0; // (none in the picture: every fourth frame, the four together)
       const kp = W.kaijuPos, tr = W.tread ?? 1, R = tr < 1 ? 0.5 + tr : 2.6; beat = (beat + 1) % 3; const touched = new Set();
       for (const b of this.boats) {
         if (b.sink > 5) continue;

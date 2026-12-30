@@ -38,6 +38,7 @@ import { buildTunnels } from './nycDecks.js';
 import { buildCuts, openCuts, sinkCars } from './nycCuts.js';
 import { buildLots } from './nycLots.js';
 import { buildPeople } from './nycPeople.js';
+import { buildRiders, drivesOf } from './nycRiders.js';
 import { loadFestivalPeople } from './festivalPeople.js';
 
 let _parkTones = null;
@@ -1362,7 +1363,8 @@ export function buildNyc(scene, world, opts, K) {
     const steam = net.edges.filter((e) => e.rule?.big && e.len > 14 && Math.hypot(net.nodes[e.a].x - 30, net.nodes[e.a].z - 40) < 330).filter((_, i) => i % 23 === 4).slice(0, lite ? 8 : 26).map((e) => { const t = e.len * 0.4, o = (e.rule.hi - 0.35) * 0.5; return [net.nodes[e.a].x + e.dx * t - e.dz * o, net.nodes[e.a].z + e.dz * t + e.dx * o]; });
     const dressed = dressStreets(own, { put, walks, rng, steam });
     if (world) world.nycStreets = dressed.n;
-    if (!lite && !ring) buildPeople(own, { walks: walks.map((w) => [w.x0, w.z0, w.x1, w.z1]), places: own.places || [], built: (x, z, pad) => sunk(x, z) || built(x, z, pad) || dressed.taken(x, z, 0.2) });
+    if (!ring) buildRiders(own);
+    if (!lite && !ring) buildPeople(own, { walks: walks.map((w) => [w.x0, w.z0, w.x1, w.z1]), runs: drivesOf(L), places: own.places || [], built: (x, z, pad) => sunk(x, z) || built(x, z, pad) || dressed.taken(x, z, 0.2) });
     // Parked cars along the kerbs and in the surface lots (parkedCars.js): Manhattan parks bumper to bumper
     {
       const { kerb, lot } = parkCars({ K, scene, rng, net, roads, lots: [...L.parks.filter((p) => p.surface === 'parking' && !p.coaches).map((p) => p.polygon), YARD_LOT], inside: pointInPoly, lite, majorW: MAJOR_W, busy: 0.62, ...(lite ? {} : { kerbCap: 3000, reach: 240 }),
