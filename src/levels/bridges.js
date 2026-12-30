@@ -128,11 +128,11 @@ export class Decks {
   /** material: the decks' own, with vertex colours, its map nyc_asphalt; look: the albedos of the city's asphalt (road), pavement
    *  (walk), kerb and of the bridges' stone.
    *  paths: [{ pts, h (height at each point), open (over water at each point: piers, else a wall down to the ground), hw (half its
-   *  width, parapets and all), style, drawn (a model stands there: only the traffic is lifted) }] */
+   *  width, parapets and all), style, drawn (a model stands there: only the traffic is lifted), stone (its own, in place of the city's), balusters (an open parapet) }] */
   constructor(paths, material = null, look = {}) {
     // (its map is the asphalt's, which has no joints in it; every tone on it is an albedo over that map's own)
     const M0 = [0.0796, 0.0776, 0.0737], tone = (v) => new THREE.Color().setRGB(v[0] / M0[0], v[1] / M0[1], v[2] / M0[2]);
-    this.material = material;
+    this.material = material; this._tone = tone;
     this.tone = { road: tone(look.road || M0), walk: tone(look.walk || [0.2, 0.17, 0.13]), kerb: tone(look.kerb || [0.18, 0.155, 0.12]), yellow: tone([0.62, 0.38, 0.055]), white: tone([0.5, 0.49, 0.44]), stone: tone(look.stone || [0.27, 0.235, 0.18]), dark: tone([0.045, 0.043, 0.038]) };
     this.paths = paths; this.cells = new Map(); this.spans = [];
     paths.forEach((p, id) => {
@@ -228,9 +228,10 @@ export class Decks {
 
   /** Parapets, girders or arches, piers; then every length as a building, in the one mesh `one` (the caller builds it). */
   raise({ K, scene, buildings, grid, one, bounds = null, hp = 14, tint = 0xb9b2a4 }) {
-    const S = this.tone.stone, S2 = S.clone().multiplyScalar(0.86), DK = this.tone.dark;
+    const DK = this.tone.dark;
     for (const p of this.paths) {
       if (p.drawn) continue;
+      const S = p.stone ? this._tone(p.stone) : this.tone.stone, S2 = S.clone().multiplyScalar(0.86);
       const [Q, s] = _walk(p.pts, STEP), n = Q.length, H = Q.map(([x, z]) => this._h(p, x, z)), O = Q.map((q, i) => p.open[Math.min(p.open.length - 1, Math.round(i * (p.open.length - 1) / (n - 1)))]);
       const right = Q.map((q, i) => { const a = Q[Math.max(0, i - 1)], b = Q[Math.min(n - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; });
       const at = (i, o, y) => [Q[i][0] + right[i][0] * o, y, Q[i][1] + right[i][1] * o];
@@ -249,9 +250,20 @@ export class Decks {
           const o = e * p.hw, m = at(i, o * 1.0 + e * 0.12, 0), m2 = at(i + 1, o + e * 0.12, 0), other = this.at((m[0] + m2[0]) / 2, (m[2] + m2[2]) / 2, p);
           if (other) continue; // (another deck lies alongside: one bridge, no wall between its lanes)
           const T = 0.16, quad = (a, b, c2, d, c) => put(i, e < 0 ? [a, b, c2, d] : [d, c2, b, a], c);
-          quad(at(i, o, y0), at(i, o, H[i] + RAIL), at(i + 1, o, H[i + 1] + RAIL), at(i + 1, o, y1), S);
+          const foot = p.balusters ? 0.05 : RAIL;
+          quad(at(i, o, y0), at(i, o, H[i] + foot), at(i + 1, o, H[i + 1] + foot), at(i + 1, o, y1), S);
           quad(at(i, o, H[i] + RAIL), at(i, o - e * T, H[i] + RAIL), at(i + 1, o - e * T, H[i + 1] + RAIL), at(i + 1, o, H[i + 1] + RAIL), S);
-          quad(at(i, o - e * T, H[i] + RAIL), at(i, o - e * T, H[i]), at(i + 1, o - e * T, H[i + 1]), at(i + 1, o - e * T, H[i + 1] + RAIL), S2);
+          quad(at(i, o - e * T, H[i] + foot), at(i, o - e * T, H[i]), at(i + 1, o - e * T, H[i + 1]), at(i + 1, o - e * T, H[i + 1] + foot), S2);
+          if (p.balusters) { // (a rail on balusters, a solid post to every step)
+            const l = s[i + 1] - s[i], N = Math.max(2, Math.round(l / 0.17)), on = (t, q, y) => { const a = at(i, q, H[i] + y), b = at(i + 1, q, H[i + 1] + y); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; };
+            for (const [q, g] of [[o, S], [o - e * T, S2]]) { const f = (a, b, c2, d) => (q === o ? quad(a, b, c2, d, g) : quad(d, c2, b, a, g)); f(on(0, q, RAIL - 0.05), on(0, q, RAIL), on(1, q, RAIL), on(1, q, RAIL - 0.05)); }
+            quad(on(0, o, 0.05), on(0, o - e * T, 0.05), on(1, o - e * T, 0.05), on(1, o, 0.05), S2);
+            for (let k = 0; k < N; k++) {
+              const w = (k ? 0.035 : 0.09) / l, t = (k + 0.5) / N, a = t - w, b = t + w, u = o - e * (k ? 0.04 : 0.01), v = o - e * (T - (k ? 0.04 : 0.01));
+              quad(on(a, u, 0.05), on(a, u, RAIL - 0.05), on(b, u, RAIL - 0.05), on(b, u, 0.05), S); quad(on(b, v, 0.05), on(b, v, RAIL - 0.05), on(a, v, RAIL - 0.05), on(a, v, 0.05), S2);
+              quad(on(b, u, 0.05), on(b, u, RAIL - 0.05), on(b, v, RAIL - 0.05), on(b, v, 0.05), S2); quad(on(a, v, 0.05), on(a, v, RAIL - 0.05), on(a, u, RAIL - 0.05), on(a, u, 0.05), S2);
+            }
+          }
           // (the cornice under the parapet: a line of shade along the whole bridge)
           const C = 0.1, b0 = H[i] - 0.02, b1 = H[i + 1] - 0.02;
           quad(at(i, o + e * C, b0 - 0.12), at(i, o + e * C, b0), at(i + 1, o + e * C, b1), at(i + 1, o + e * C, b1 - 0.12), S);

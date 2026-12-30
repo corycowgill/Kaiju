@@ -3,7 +3,7 @@
 // from assets/levels/dc_parks.json (tools/dc_harbor.py: DC Open Data's docks, OpenStreetMap). What is hit goes down, and stays down.
 import * as THREE from 'three';
 import { tube, ball, WATER, Jets } from './dcSites.js';
-import { material } from './dcMason.js';
+import { smooth } from './dcMason.js';
 import { THINGS, cut } from './dcParks.js';
 
 const PI = Math.PI, SEA = 0.2, WHITE = 0xd9dad6, SHADE = 0xb9bcba, NIGHT = 0x1b252c, TEAK = 0x9a6f48, IRON = 0x23282a, NAVY = 0x23344f;
@@ -180,6 +180,11 @@ export function buildWaterfront(S) {
   for (const [x, z, w, ry] of [[105.4, 221.9, 4.4, 0.62], [109.6, 223.8, 5.2, -0.8]]) upon('recreation_pier', 'Recreation Pier', x, z, [w, 1.7, 1.25], (m) => { for (const s of [-1, 1]) for (let i = 0; i < 4; i++) m.box(WHITE, 0.07, 1.05, 0.07, -w / 2 + 0.2 + i * (w - 0.4) / 3, 0, s * 0.7, 'tb'); m.box(WHITE, w, 0.09, 1.7, 0, 1.05, 0); if (!m.far) for (let i = 0; i < w / 0.5; i++) m.box(SHADE, 0.04, 0.05, 1.74, -w / 2 + 0.25 + i * 0.5, 1.13, 0, 'b'); }, { ry, hp: 20, phone: 1, tint: WHITE });
   for (const [x, z, ry] of [[102.2, 223.8, 0.75], [99.4, 226.3, 0.75], [96.6, 229.1, 0.85], [94.2, 232.2, 0.95]]) upon('pier_swing', '', x, z, [1, 0.5, 0.75], (m) => { for (const s of [-1, 1]) { for (const t of [-1, 1]) tube(m, 0x5a5f62, [[s * 0.46, 0, t * 0.2], [s * 0.46, 0.72, 0]], 0.02, 4); tube(m, IRON, [[s * 0.3, 0.72, 0], [s * 0.3, 0.2, 0]], 0.008, 3); } tube(m, 0x5a5f62, [[-0.48, 0.72, 0], [0.48, 0.72, 0]], 0.022, 4); m.box(TEAK, 0.66, 0.025, 0.2, 0, 0.18, 0).box(TEAK, 0.66, 0.16, 0.02, 0, 0.22, -0.1); }, { ry, hp: 4, soft: true });
   upon('recreation_pier_beacon', 'Recreation Pier', 91.0, 236.8, [1.4, 1.4, 1.9], (m) => { m.lathe(0x6d5138, [[0.7, 0], [0.7, 0.16], [0.46, 0.16], [0.46, 0.05]], m.far ? 8 : 16, 0, 0).lathe(WHITE, [[0.2, 0], [0.13, 1.3], [0.24, 1.36], [0.24, 1.42]], m.far ? 6 : 10, 0, 0).lathe(0xf6ecd0, [[0.12, 1.42], [0.12, 1.66]], 8, 0, 0).lathe(0xa8261f, [[0.2, 1.66], [0.001, 1.86]], 8, 0, 0); }, { hp: 10, phone: 1 });
+  // the floating gardens beside it: four mats of reed and pickerel weed that ride with the tide
+  for (const [x, z, a, b, ry] of [[103.9, 227.7, 1.95, 1.25, 1.2], [105.85, 229.05, 1.9, 1.3, -0.95], [104.15, 229.95, 1.15, 0.65, 1.15], [103, 230.8, 2.05, 1.1, 0]]) down(put('wharf_garden', '', x, z, [a, b, 0.5], (m) => {
+    const ring = Array.from({ length: 14 }, (_, i) => [Math.cos(i * Math.PI / 7) * a / 2, -Math.sin(i * Math.PI / 7) * b / 2]); m.walls(0x4a4030, [ring], 0.12, 0.27).cap(0x57602f, [ring], 0.27);
+    for (let i = 0; i < (m.far ? 14 : 150); i++) { const g = i * 2.39996, r = Math.sqrt((i + 0.5) / (m.far ? 14 : 150)) * 0.46, u = Math.cos(g) * r * a, v = Math.sin(g) * r * b, h = 0.38 + ((i * 37) % 11) * 0.026, w = m.far ? 0.12 : 0.02, t = i * 1.3, dx = Math.cos(t) * w, dz = Math.sin(t) * w, c = [0x6d7d3a, 0x55702f, 0x8a7d48, 0x4d6a3a][i % 4]; for (const e of [1, -1]) m.quad(c, [u - dx * e, 0.26, v - dz * e], [u + dx * e, 0.26, v + dz * e], [u + dz * 2, h, v - dx * 2], null); }
+  }, { ry, hp: 6, soft: true, afloat: 1, tile: 'piers' }));
   down(put('kayak_float', '', 97.4, 233.2, [2.2, 1.7, 0.6], (m) => { m.box(0xc9cac2, 2.2, 0.2, 1.7, 0, 0.12, 0); for (let i = 0; i < 9; i++) { const y = 0.38 + (i % 3) * 0.13, z = -0.55 + Math.floor(i / 3) * 0.5; tube(m, [0xc62f26, 0xe0b32c, 0xd8642a][i % 3], [[-0.42, y + 0.02, z], [-0.2, y, z], [0.2, y, z], [0.42, y + 0.02, z]], [0.012, 0.055, 0.055, 0.012], 5); } }, { ry: 0.95, hp: 8, soft: true, afloat: 1, tile: 'piers' }));
   // the pedal boats' round house on the Tidal Basin
   upon('tidal_basin_boathouse', '', -82.35, 74.7, [2.6, 2.6, 1.5], (m) => { m.lathe(0x3f4a45, [[0.85, 0], [0.85, 0.72]], 8, 0, 0).lathe(NIGHT, [[0.862, 0.3], [0.862, 0.6]], 8, 0, 0).lathe(0xc08a45, [[1.42, 0.7], [1.42, 0.76], [0.3, 1.3], [0.3, 1.38], [0.001, 1.5]], 8, 0, 0); }, { ry: 0.5, hp: 18, phone: 1, tint: 0xc08a45 });
@@ -195,7 +200,7 @@ export function buildWaterfront(S) {
   // ---- under way: a taxi and a launch on the Channel, others on the Potomac, each on a round of its own; not in the Title Match's few minutes of water ----
   const CHANNEL = [[30, 192], [48, 213], [66, 232], [84, 254], [90, 270], [85, 271], [76, 254], [57, 233], [38, 213], [25, 197]], RIVER = [[-428, 32], [-395, 64], [-350, 112], [-300, 167], [-264, 216], [-276, 231], [-322, 190], [-374, 138], [-422, 92], [-455, 58]], NORTH = [[-428, -28], [-442, -58], [-463, -80], [-469, -50], [-464, -12], [-442, -8]];
   const under = [['taxi', 4.4, CHANNEL, 0, 1.5], ['police', 2.6, CHANNEL, 0.5, 2.1], ['tour', 4.6, RIVER, 0, 1.3], ['yacht', 3.6, RIVER, 0.55, 1.8], ['taxi', 4.4, NORTH, 0.2, 1.4]].slice(0, lite ? 3 : 5).map(([kind, L, path, t, v], i) => {
-    const line = new THREE.CatmullRomCurve3(path.map(([x, z]) => new THREE.Vector3(x, 0, z)), true), N = 240, P = line.getSpacedPoints(N), mesh = new THREE.Mesh(cut((m) => m.at(0, 0, 0, () => BOATS[kind](m, L, i + 60), SEA), lite, 1), material()); mesh.castShadow = false; mesh.receiveShadow = true; mesh.name = 'dc boat'; c.scene.add(mesh);
+    const line = new THREE.CatmullRomCurve3(path.map(([x, z]) => new THREE.Vector3(x, 0, z)), true), N = 240, P = line.getSpacedPoints(N), mesh = new THREE.Mesh(cut((m) => m.at(0, 0, 0, () => BOATS[kind](m, L, i + 60), SEA), lite, 1), smooth()); mesh.castShadow = false; mesh.receiveShadow = true; mesh.name = 'dc boat'; c.scene.add(mesh);
     if (!lite) { const j = new Jets(), B = L * WIDE[kind]; for (const s of [-1, 1]) j._strip([[L * 0.36, SEA + 0.03, s * B * 0.2], [-L * 0.2, SEA + 0.03, s * B * 0.62], [-L * 1.5, SEA + 0.025, s * B * 1.5]], [B * 0.1, B * 0.3, B * 0.55]); j._strip([[-L * 0.48, SEA + 0.028, 0], [-L * 1.9, SEA + 0.022, 0]], [B * 0.7, B * 1.1]); const w = j.mesh(); mesh.add(w); }
     return { kind, mesh, P, N, len: line.getLength(), t, v, L, x: 0, z: 0, gone: false };
   });

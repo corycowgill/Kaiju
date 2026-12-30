@@ -39,6 +39,8 @@ export function siteBuilt(raw, lite) {
   // the streets that are squares now (no cars before the White House since 1995), the east plaza of the Capitol where cars stood, a stopgap lawn on the avenue: their ground is in dc_parks.json
   raw.roads = raw.roads.filter((r) => !SQUARES.has(r.id)); raw.parks = raw.parks.filter((p) => p.id !== 'fill_p9' && p.id !== 'fill_g55');
   for (const id of NOWHERE) gone.add(id);
+  // (islets a boat's length across are the Wharf's floating gardens, not land: dcWaterfront.js)
+  for (const w of raw.water) if (w.holes) w.holes = w.holes.filter((h) => { let s = 0; for (let i = 0; i < h.length; i++) { const p = h[i], q = h[(i + 1) % h.length]; s += p[0] * q[1] - q[0] * p[1]; } return Math.abs(s) > 8; });
   const up = (id, hm) => { const b = at.get(id); if (b && !b.landmark) { b.height = hm / 5; b.heightMetres = hm; } }; for (const id in TRUE) up(id, TRUE[id]);
   if (lite) for (const e of BUILT) if (!e.phone && e.hm && e.of) up(e.of, e.hm); // (a phone keeps the kit's block there, at its real height)
   raw.buildings = raw.buildings.filter((b) => !gone.has(b.id) || b.landmark);

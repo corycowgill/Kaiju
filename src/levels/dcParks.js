@@ -32,7 +32,7 @@ export function grounds(M, D) {
   _G = {
     path: q('pavement', 0.80, 0.71, 0.55, 'walk', 1), gravel: q('gravel', 1.02, 0.93, 0.72, 'gravel', 1), plaza: q('pavement', 0.86, 0.83, 0.77, 'plaza'), granite: q('pavement', 0.60, 0.59, 0.58, 'granite'),
     setts: q('pavement', 0.60, 0.47, 0.44, 'setts'), brick: q('pavement', 1, 1, 1, 'brick', 1), asphalt: q('asphalt', 0.42, 0.42, 0.42, 'drive'), step: q('pavement', 1.0, 0.97, 0.9, 'steps'), slate: q('pavement', 0.40, 0.46, 0.43, 'slate'),
-    bed: q('grass', 0.50, 0.44, 0.32, 'bed'), lawn: q('grass', 0.62, 0.74, 0.44, 'cut lawn'), green: q('grass', 0.86, 1.05, 0.52, 'green'), fairway: q('grass', 0.76, 0.90, 0.50, 'fairway'), sand: q('pavement', 1.25, 1.12, 0.84, 'sand', 1), clay: q('asphalt', 2.3, 1.3, 0.66, 'clay'),
+    bed: q('grass', 0.50, 0.44, 0.32, 'bed'), lawn: q('grass', 0.62, 0.74, 0.44, 'cut lawn'), green: q('grass', 0.86, 1.05, 0.52, 'green'), fairway: q('grass', 0.76, 0.90, 0.50, 'fairway'), sand: q('asphalt', 4.7, 3.95, 2.75, 'sand'), clay: q('asphalt', 2.3, 1.3, 0.66, 'clay'),
     court: std(0x2c5f93), rubber: std(0x9c5a44, 0.95), boards: std(0x8a745a, 0.9), water: std(0x1c3134, 0.07, 0.35),
     hedge: q('grass', 0.30, 0.40, 0.23, 'hedge'), leaf: std(0x4b6a30, 1), leaf2: std(0x6d7f3e, 1), white: std(0xdcd8ca, 1), rose: std(0xb6476c, 1), yellow: std(0xd9b23c, 1), blue: std(0x5a55a0, 1),
   };
@@ -48,7 +48,7 @@ let _of = null, _J = null;
 export function survey(J) {
   if (_of === J) return _J;
   _of = J; const area = (list) => list.map((p) => p.map(unpack));
-  _J = { grass: area(J.grass), ground: Object.fromEntries(Object.entries(J.ground).map(([k, l]) => [k, area(l)])), hedges: J.hedges.map(([h, r]) => [h / 100, r.map(unpack)]), walls: J.walls.map(([h, look, l]) => [h / 100, look, unpack(l)]), fences: J.fences.map(([h, look, l]) => [h / 100, look, unpack(l)]),
+  _J = { drifts: J.drifts, grass: area(J.grass), ground: Object.fromEntries(Object.entries(J.ground).map(([k, l]) => [k, area(l)])), hedges: J.hedges.map(([h, r]) => [h / 100, r.map(unpack)]), walls: J.walls.map(([h, look, l]) => [h / 100, look, unpack(l)]), fences: J.fences.map(([h, look, l]) => [h / 100, look, unpack(l)]),
     trees: Object.entries(J.trees).flatMap(([k, l]) => pairs(l, 10).map(([x, z]) => [x, z, k])), benches: pairs(J.benches, 100, 3), lamps: pairs(J.lamps, 100), bollards: pairs(J.bollards, 100), bins: pairs(J.bins, 100), poles: J.poles };
   return _J;
 }
@@ -107,6 +107,11 @@ export function layParks(c) {
   }
   const box = (r) => { const b = [Infinity, Infinity, -Infinity, -Infinity]; for (const [x, z] of r) { b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], z); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], z); } return b; };
   for (const [h, rings] of J.hedges) if (!shut(...rings[0][0])) { const b = box(rings[0]); trod.add(G.hedge, slab(rings, 0.02, h, polygonGeom), (b[0] + b[2]) / 2, (b[1] + b[3]) / 2, Math.hypot(b[2] - b[0], b[3] - b[1]) * 0.3); }
+  // ---- the daffodils of the Virginia shore, in the grass ----
+  if (glb && !lite) for (const [x, z, a, b, t] of J.drifts || []) for (let i = 0, n = Math.round(a * b * 7); i < n; i++) {
+    const g = i * 2.39996, r = Math.sqrt((i + 0.5) / n), p = Math.cos(g) * r * a, q = Math.sin(g) * r * b, k = t * Math.PI / 180, u = x + p * Math.cos(k) - q * Math.sin(k), v = z + p * Math.sin(k) + q * Math.cos(k); if (shut(u, v)) continue;
+    trod.add(G.leaf, clump(u, v, 0.2, 0.11, 4), u, v, 0.2); trod.add(G.yellow, bloomed(u, v, 0.3, 0.12, 11, 0.026), u, v, 0.2);
+  }
   // ---- the beds: leaves and flowers in drifts ----
   if (glb) {
     const step = lite ? 1.5 : 0.72, inside = (p, x, z) => c.pointInPoly(x, z, p[0]) && !p.slice(1).some((h) => c.pointInPoly(x, z, h));
@@ -141,8 +146,8 @@ export function clump(x, z, r, h, n) {
   }
   return geo(P, N, U, I);
 }
-export function bloomed(x, z, r, h, n) {
+export function bloomed(x, z, r, h, n, q = 0.035 + r * 0.12) {
   const P = [], N = [], U = [], I = [];
-  for (let i = 0; i < n; i++) { const t = i * 2.4 + hash(x, z + i) * 2, d = r * (0.2 + 0.75 * hash(z + i, x)), u = x + Math.cos(t) * d, w = z + Math.sin(t) * d, y = h * (0.85 + hash(x + i, z + i) * 0.4) + 0.02, q = 0.035 + r * 0.12, v = P.length / 3; P.push(u - q, y, w, u, y + q * 0.5, w + q, u + q, y, w, u, y + q * 0.5, w - q); for (let j = 0; j < 4; j++) { N.push(0, 1, 0); U.push(0.5, 0.5); } I.push(v, v + 1, v + 2, v, v + 2, v + 3); }
+  for (let i = 0; i < n; i++) { const t = i * 2.4 + hash(x, z + i) * 2, d = r * (0.2 + 0.75 * hash(z + i, x)), u = x + Math.cos(t) * d, w = z + Math.sin(t) * d, y = h * (0.85 + hash(x + i, z + i) * 0.4) + 0.02, v = P.length / 3; P.push(u - q, y, w, u, y + q * 0.5, w + q, u + q, y, w, u, y + q * 0.5, w - q); for (let j = 0; j < 4; j++) { N.push(0, 1, 0); U.push(0.5, 0.5); } I.push(v, v + 1, v + 2, v, v + 2, v + 3); }
   return geo(P, N, U, I);
 }

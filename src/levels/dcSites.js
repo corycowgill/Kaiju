@@ -88,11 +88,11 @@ export class Jets {
 }
 
 // what is not walls of laid stone: hulls, trucks, bronze and steel, rock, stones a man high in one piece
-const SMOOTH = /^(wharf_(?!dock)|food_truck|tour_bus|mall_kiosk|sculpture_garden_work|mlk_|vietnam_wall|smithsonian_carousel|moongate|columbus_lion|spanish_cannon|japanese_lantern|navy_merchant|desert_storm|canal_park|east_potomac|flaming_sword|einstein|freedom_bell|lbj_|disabled_veterans|fourth_street|grant_lion|jefferson_pier|zero_mile)/;
+const SMOOTH = /^(wharf_(?!dock)|playground|food_truck|tour_bus|mall_kiosk|sculpture_garden_work|mlk_|vietnam_wall|smithsonian_carousel|moongate|columbus_lion|spanish_cannon|japanese_lantern|navy_merchant|desert_storm|canal_park|east_potomac|flaming_sword|einstein|freedom_bell|lbj_|disabled_veterans|fourth_street|grant_lion|jefferson_pier|zero_mile)/;
 /** The tools for one run. c: { K, scene, world, buildings, grid, lite, glb, names, shut(x, z), trod, animators, addBatch, polygonGeom }. */
 export function sites(c) {
   const { K, scene, buildings, grid, lite, shut } = c, tiles = new Map(), jets = new Jets(), prop = c.prop || propper(scene);
-  const tile = (x, z, own, id) => { const s = SMOOTH.test(id), k = own || (s ? 'smooth' : Math.floor((x + 480) / 160) + ',' + Math.floor((z + 280) / 140)); let t = tiles.get(k); if (!t) tiles.set(k, t = new LK.OneMesh(s ? smooth() : material())); return t; };
+  const tile = (x, z, own, id) => { const s = !!own || SMOOTH.test(id), k = own || (s ? 'smooth' : Math.floor((x + 480) / 160) + ',' + Math.floor((z + 280) / 140)); let t = tiles.get(k); if (!t) tiles.set(k, t = new LK.OneMesh(s ? smooth() : material())); return t; };
   const S = { c, jets, prop, lite, shut, trod: c.trod, thing: c.dry ? () => [] : thing, dry: c.dry, later: [] }; // (later: what waits until the one draw of each neighbourhood stands)
   /** A structure at (x, z), w x d on the ground and h high, made by make(mason) about its own middle. o: { ry, hp, lift: its name when pulled up, power, as: landmark id, tint, soft, phone, tile: a draw of its own with the others that say so } */
   S.put = (id, name, x, z, [w, d, h], make, o = {}) => {

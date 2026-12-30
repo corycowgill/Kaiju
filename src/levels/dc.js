@@ -508,6 +508,7 @@ export function buildDc(scene, world, opts, K) {
       scene.add(fm);
       waterMeshes.push(fm);
     }
+    const inStreet = LK.roadIndex(L.roads, SIDEWALK_W, 0);
     const onEdge = (p) => p[0] >= B.maxX - 0.5 || p[0] <= B.minX + 0.5 || p[1] <= B.minZ + 0.5 || p[1] >= B.maxZ - 0.5;
     for (const w of L.water) {
       if (L.survey && w.kind === 'pond') continue; // (still water, with the parks' ground: dcParks.js)
@@ -524,7 +525,12 @@ export function buildDc(scene, world, opts, K) {
           if (onEdge(a) && onEdge(b)) continue;
           const dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz);
           if (l < 0.05) continue;
-          quadAlong(shore[0], shore[1], shore[2], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, dx / l, dz / l, l + 0.3, w.kind === 'pond' ? 0.4 : 0.6, w.kind === 'pond' ? 0.16 : 0.35);
+          // (not across the mouth of a bridge: the wall stood in the carriageway there)
+          const n = Math.ceil(l / 0.8), dry = Array.from({ length: n }, (_, k) => !inStreet(a[0] + dx * (k + 0.5) / n, a[1] + dz * (k + 0.5) / n, 0));
+          for (let k = 0; k < n; k++) if (dry[k]) {
+            let e = k; while (e + 1 < n && dry[e + 1]) e++;
+            const t = (k + e + 1) / 2 / n; quadAlong(shore[0], shore[1], shore[2], a[0] + dx * t, a[1] + dz * t, dx / l, dz / l, l * (e + 1 - k) / n + (e + 1 - k === n ? 0.3 : 0), w.kind === 'pond' ? 0.4 : 0.6, w.kind === 'pond' ? 0.16 : 0.35); k = e;
+          }
         }
       }
     }
@@ -599,9 +605,16 @@ export function buildDc(scene, world, opts, K) {
     roads[i] = { ...roads[i], points: end ? [...P, on] : [on, ...P] };
   }
   const chains = LK.chainRoads(roads);
-  const decks = new LK.Decks(LK.waterCrossings(chains, { wet: (x, z) => inWater(x, z) || farWet(x, z), sw: SIDEWALK_W,
+  const crossings = LK.waterCrossings(chains, { wet: (x, z) => inWater(x, z) || farWet(x, z), sw: SIDEWALK_W,
     shore: (x, z) => Math.min(...banks.map((b) => distToPolyline(x, z, b)), ...farWater.map(([x0, z0, x1, z1]) => (x < x0 || x > x1 || z < z0 || z > z1 ? Infinity : x < B.minX ? x - x0 : z > B.maxZ ? Math.min(x - x0, x1 - x) : Infinity))),
-    style: (c) => (/Arlington Memorial/.test(c.road.name) ? 'arch' : 'beam') }), nycGround(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 'asphalt'),
+    style: (c) => (/Arlington Memorial/.test(c.road.name) ? 'arch' : 'beam') });
+  for (const p of crossings) if (p.style === 'arch') { p.stone = [0.42, 0.405, 0.37]; p.balusters = !lite; } // (the Memorial Bridge: pale granite, a balustrade)
+  // (and none under the river's own level at its ends: a strip of water lay across the carriageway)
+  for (const p of crossings) p.h = p.h.map((h, i) => {
+    const [ax, az] = p.pts[Math.max(0, i - 1)], [bx, bz] = p.pts[Math.min(p.pts.length - 1, i + 1)], l = Math.hypot(bx - ax, bz - az) || 1, [x, z] = p.pts[i], wet = (f, o) => { const u = x + (bx - ax) / l * f - (bz - az) / l * o * p.hw, v = z + (bz - az) / l * f + (bx - ax) / l * o * p.hw; return inWater(u, v); };
+    return h < 0.26 && [-1, 0, 1].some((o) => wet(-0.8, o) || wet(0, o) || wet(0.8, o)) ? 0.26 : h;
+  });
+  const decks = new LK.Decks(crossings, nycGround(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 'asphalt'),
     { road: [0.039, 0.0376, 0.035], walk: [0.195, 0.168, 0.128], kerb: [0.18, 0.155, 0.118], stone: [0.28, 0.245, 0.19] });
   decks.mark(net);
   let roadMat = null, streets = null;

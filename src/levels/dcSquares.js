@@ -2,8 +2,8 @@
 // Columbus Circle, the Capitol's east plaza, the Metro's ways down, the plans laid in the paving; and the smaller waters that run.
 // Units: .2 u a metre. +X east, -Z north. (The memorials: dcMonuments.js; the ground under all of it: dcParks.js.)
 import * as THREE from 'three';
-import { Mason, material } from './dcMason.js';
-import { Y, THINGS } from './dcParks.js';
+import { Mason, material, smooth } from './dcMason.js';
+import { Y, THINGS, cut } from './dcParks.js';
 import { BRONZE, VERD, GOLD, STEEL, IRON, WATER, tube, ball, plinth, basin, dish, lion } from './dcSites.js';
 import { flagpole, stoneArc } from './dcMonuments.js';
 
@@ -176,6 +176,42 @@ function metro(S) {
   }
 }
 
+// ---- the coaches at the kerb where the visitors get down, and the geese of the ponds ----
+const COACH = [[0xe9e9e4, 0x8c2430], [0x1f3f66, 0xc9ccd0], [0xf0efe9, 0x2f6d5a], [0xb9c0c4, 0x22303c], [0xe8e4d8, 0xc8742a]];
+/** A touring coach, 12.5 m long, its front to +x; open: the double-decker of the sightseeing rounds, its top without a roof. */
+function coach(m, [body, line], open) {
+  const L = 2.5, W = 0.51, y = 0.08, H = open ? 0.6 : 0.64; m.box(body, L, 0.2, W, 0, y, 0, 'tb').box(0x1a2024, L * 0.985, 0.2, W * 0.985, 0, y + 0.2, 0, 'tb').box(body, L, H - 0.4, W, 0, y + 0.4, 0, 'b'); m.box(line, L * 0.8, 0.05, W + 0.008, -0.12, y + 0.11, 0, 'ewtb');
+  for (let i = 0; i < 6; i++) m.box(body, 0.03, 0.2, W + 0.004, -L / 2 + 0.05 + i * L / 5.4, y + 0.2, 0, 'tb'); m.box(0x20282d, 0.012, 0.3, W * 0.88, L / 2 + 0.002, y + 0.14, 0, 'tbw');
+  for (const s of [-1, 1]) { for (const x of [0.78, -0.66, -0.88]) m.at(x, s * (W / 2 - 0.05), 0, () => { const n = m.far ? 6 : 12, r = 0.1; for (let i = 0; i < n; i++) { const a = i / n * 2 * PI, b = (i + 1) / n * 2 * PI, k = s * 0.055, A = [cos(a) * r, 0.1 + sin(a) * r, k], B = [cos(b) * r, 0.1 + sin(b) * r, k], O = [0, 0.1, k]; if (s > 0) m.quad(0x17191b, O, A, B, null); else m.quad(0x17191b, O, B, A, null); } }); m.box(0xf2ecd8, 0.012, 0.05, 0.09, L / 2 + 0.006, y + 0.05, s * 0.17, 'tb').box(0x20262a, 0.05, 0.1, 0.03, L / 2 - 0.04, y + 0.36, s * (W / 2 + 0.05)); }
+  if (open) { for (const s of [-1, 1]) m.box(body, L * 0.96, 0.14, 0.025, 0, y + H, s * (W / 2 - 0.02), 'b'); m.box(body, 0.025, 0.14, W, -L / 2 + 0.05, y + H, 0, 'b').box(0x3a474e, 0.02, 0.2, W * 0.94, L / 2 - 0.06, y + H, 0, 'b'); if (!m.far) for (let i = 0; i < 9; i++) for (const s of [-1, 1]) m.box(0x2c5a86, 0.05, 0.13, 0.17, -L / 2 + 0.26 + i * 0.23, y + H, s * 0.12, 'b'); }
+  else m.box(0xd8dad8, 0.5, 0.05, W * 0.6, -0.5, y + H, 0, 'b').box(0xd8dad8, 0.3, 0.04, W * 0.5, 0.55, y + H, 0, 'b');
+}
+function visitors(S) {
+  const at = [[-327.24, -3.1, 2.216], [-320.85, -79.44, -2.125], [-59.07, -72.21, 1.699], [-61.42, -55.64, -1.012], [-27.86, -11.28, 0.015], [5.13, -11.77, 0.015], [79.86, -58.3, -3.124], [44.6, 5.54, 3.142], [74.6, 5.54, 3.142], [-68.89, 145.38, 1.161], [-82.27, 162.45, -1.935], [-354.85, -11.02, 2.82], [-362, -40.54, 0.785]];
+  at.forEach(([x, z, ry], i) => { const o = i % 4 === 2; S.put('tour_bus_' + i, o ? 'Sightseeing bus' : 'Tour coach', x, z, [2.5, 0.55, o ? 0.86 : 0.76], (m) => coach(m, o ? [0xb3202a, 0xe8c24a] : COACH[i % 5], o), { ry, hp: 12, soft: true, lift: 'TOUR BUS', power: 0.9, tint: o ? 0xb3202a : COACH[i % 5][0] }); });
+  if (S.dry || S.lite) return;
+  // (Canada geese on the grass by the water, a dozen here and there, heads down or up; they lie flat with the lawn when it is trodden on)
+  const goose = (m, up) => { m.lathe(0x6d6151, [[0.001, 0.03], [0.045, 0.05], [0.058, 0.085], [0.04, 0.12], [0.001, 0.135]], 7, 0, 0).quad(0x8d8069, [-0.05, 0.1, 0.025], [-0.05, 0.1, -0.025], [-0.13, 0.11, 0], null).quad(0xd9d2c2, [-0.05, 0.06, -0.025], [-0.05, 0.06, 0.025], [-0.12, 0.1, 0], null); tube(m, 0x191714, up ? [[0.035, 0.1, 0], [0.055, 0.17, 0], [0.06, 0.21, 0]] : [[0.035, 0.1, 0], [0.09, 0.09, 0], [0.115, 0.035, 0]], [0.018, 0.012, 0.011], 5); ball(m, 0x191714, 0.016, up ? 0.072 : 0.122, up ? 0.216 : 0.026, 0, 6); };
+  let k = 7; const R = () => (k = (k * 16807) % 2147483647) / 2147483647;
+  for (const [x, z, n, w] of [[-236, -48.6, 14, 2.2], [-196, -57, 9, 1.8], [-262, -20.2, 12, 2.6], [-282, 28, 11, 2.4], [-226, 74, 8, 1.6], [-132, 122.5, 9, 1.2], [-150, 170, 10, 2.4], [-352, 226, 9, 2], [277, -14.4, 7, 1.2]])
+    for (let i = 0; i < n; i++) { const a = R() * 2 * PI, r = Math.sqrt(R()) * w, u = x + cos(a) * r * 1.5, v = z + sin(a) * r, t = R() * 6.3, s = 0.92 + R() * 0.2, up = R() < 0.4; if (S.shut(u, v, 0.2) || S.c.isWater?.(u, v)) continue; const g = cut((m) => m.at(u, v, t, () => goose(m, up)), false); S.trod.add(smooth(), g, u, v, 0.1 * s); }
+}
+
+// ---- the playground of Garfield Park: swings, a tower with its slides, a climbing dome, springers; the volleyball net on its sand ----
+function playground(S) {
+  const nm = 'Garfield Playground', o = (more) => ({ hp: 5, soft: true, tint: 0x4a7ab0, ...more }), POST = 0x2f5f8f, SEAT = 0x1d2022;
+  const swings = (n, red) => (m) => { const L = n * 0.32, H = 0.5; tube(m, red ? 0xb8402c : POST, [[-L / 2, H, 0], [L / 2, H, 0]], 0.014, 6); for (const x of [-L / 2, L / 2]) for (const s of [-1, 1]) tube(m, red ? 0xb8402c : POST, [[x, H, 0], [x, 0, s * 0.2]], 0.014, 6);
+    for (let i = 0; i < n; i++) { const x = -L / 2 + (i + 0.5) * 0.32, t = [0.06, -0.12, 0, 0.1][i % 4]; for (const s of [-0.045, 0.045]) if (!m.far) tube(m, 0x9a9da0, [[x + s, H, 0], [x + s, 0.12 + Math.abs(t) * 0.12, t]], 0.004, 3); m.box(SEAT, 0.1, 0.012, 0.05, x, 0.11 + Math.abs(t) * 0.12, t); } };
+  const slide = (m, c, x, z, ry, h, l) => m.at(x, z, ry, () => { const P = [[0, h], [0.05, h * 0.97], [l * 0.75, 0.09], [l, 0.06]]; for (let i = 0; i < 3; i++) { const [a, p] = P[i], [b, q] = P[i + 1]; m.quad(c, [a, p, 0.05], [b, q, 0.05], [b, q, -0.05], [a, p, -0.05]).quad(c, [a, p - 0.02, -0.05], [b, q - 0.02, -0.05], [b, q - 0.02, 0.05], [a, p - 0.02, 0.05]); for (const s of [1, -1]) { const u = s * 0.055; m.quad(c, [a, p - 0.02, u], [b, q - 0.02, u], [b, q + 0.05, u], [a, p + 0.05, u]).quad(c, [b, q - 0.02, u], [a, p - 0.02, u], [a, p + 0.05, u], [b, q + 0.05, u]); } } });
+  const deck = (m, x, z, h, roof) => { m.box(0x6a6f73, 0.3, 0.02, 0.3, x, h, z); for (const u of [-1, 1]) for (const v of [-1, 1]) m.box(POST, 0.02, roof ? h + 0.42 : h + 0.2, 0.02, x + u * 0.14, 0, z + v * 0.14, 'b'); for (const y of [0.09, 0.17]) for (const v of [-1, 1]) m.box(0xe0b030, 0.28, 0.012, 0.012, x, h + y, z + v * 0.14, 'ew'); if (roof) for (let k = 0; k < 4; k++) m.at(x, z, k * PI / 2, () => m.quad(roof, [-0.2, h + 0.4, 0.2], [0.2, h + 0.4, 0.2], [0, h + 0.56, 0], null).quad(roof, [0.2, h + 0.4, 0.2], [-0.2, h + 0.4, 0.2], [0, h + 0.56, 0], null)); };
+  S.put('playground_swings', nm, 453.6, 143.55, [1.4, 0.45, 0.52], swings(4), o({ ry: -0.3 })); S.put('playground_swings', nm, 454.05, 140.3, [1.1, 0.45, 0.52], swings(3, true), o({ ry: 0.6 }));
+  S.put('playground_tower', nm, 455.7, 145.4, [1.7, 1.2, 1], (m) => { deck(m, -0.25, 0, 0.32, 0x2f7a4a); deck(m, 0.35, 0.05, 0.24, 0xc8482c); m.box(0x7a5a3a, 0.34, 0.018, 0.2, 0.05, 0.27, 0.02); slide(m, 0xe0b030, -0.25, 0.14, -PI / 2, 0.32, 0.55); slide(m, 0x2f7a4a, 0.5, 0.05, 0, 0.24, 0.4); for (let i = 0; i < 5; i++) m.box(0x9a9da0, 0.02, 0.012, 0.22, -0.42 - i * 0.02, 0.28 - i * 0.06, 0); for (const s of [-1, 1]) tube(m, 0x9a9da0, [[-0.4, 0.36, s * 0.11], [-0.52, 0, s * 0.11]], 0.008, 4); }, o({ hp: 8 }));
+  S.put('playground_climber', nm, 455.4, 139.1, [0.9, 0.9, 0.44], (m) => { const n = 7, P = (i, k) => { const a = (i + k * 0.5) / n * 2 * PI, t = k * PI / 6; return [cos(a) * cos(t) * 0.42, sin(t) * 0.42, sin(a) * cos(t) * 0.42]; }; for (let k = 0; k < 3; k++) for (let i = 0; i < n; i++) { const p = P(i, k); for (const q of k ? [P(i + 1, k), ...(k < 2 ? [P(i, k + 1), P(i - 1, k + 1)] : [[0, 0.43, 0]])] : [P(i, 1), P(i - 1, 1)]) tube(m, 0x2f8a5a, [p, q], 0.009, m.far ? 3 : 5); } }, o());
+  for (const [x, z, c, t] of [[453.4, 146.4, 0xd8a028, 0.4], [451.7, 146.6, 0x3a6ab0, 2.1], [456, 141.6, 0xc8482c, 1.2]]) S.put('playground_springer', nm, x, z, [0.26, 0.12, 0.22], (m) => { m.lathe(0x54585a, [[0.03, 0], [0.022, 0.03], [0.03, 0.06], [0.022, 0.09]], 6); ball(m, c, 0.05, 0, 0.13, 0, 8); tube(m, c, [[-0.1, 0.15, 0], [0, 0.12, 0], [0.09, 0.15, 0], [0.12, 0.2, 0]], [0.02, 0.045, 0.04, 0.02], 6); }, o({ ry: t, hp: 3 }));
+  S.put('volleyball_net', 'Garfield Park', 468.1, 150.1, [2.3, 0.1, 0.5], (m) => { for (const s of [-1, 1]) m.box(0x5a5e60, 0.025, 0.5, 0.025, s * 1.12, 0, 0, 'b'); for (const y of [0.29, 0.475]) m.box(0xe8e6dc, 2.22, 0.014, 0.006, 0, y, 0, 'ew'); if (!m.far) for (let i = 1; i < 28; i++) m.box(0x34383a, 0.005, 0.18, 0.005, -1.12 + i * 0.08, 0.3, 0, 'tb'); }, o({ hp: 3 }));
+}
+
 export function buildSquares(S) {
+  visitors(S); playground(S);
   paving(S); onTheMall(S); gardens(S); capitolHill(S); southWest(S); metro(S); void stoneArc; void plinth;
 }

@@ -167,6 +167,8 @@ for r in plan.YARDS:
     y = less(clean(shape(r).intersection(free)), built.buffer(0.3, join_style=2), lot, green, street.buffer(0.5), *took)
     yard += [p for p in polys(clean(y.buffer(-0.35, join_style=2).buffer(0.35, join_style=2))) if p.area > 1.2]
 grass = U_([grass, *yard])
+for n, p in enumerate(yard):
+    if not (q := p.buffer(-0.45)).is_empty: plan.grove(['oak', 'linden', 'small', 'linden', 'holly', 'small', 'elm'], q, 2.7, 0.55, 50 + n % 7)   # (their trees; no survey counts them)
 
 def out(g, tol=0.045, tile=48, least=0.1):
     """[[ring, hole..]..]: in tiles, each ring [x, z, dx, dz, dx, dz..] in hundredths of a unit."""
@@ -226,11 +228,13 @@ def kind_of(name, leaf=''):
     if re.search(r'tilia|linden|ginkgo|gleditsia|locust|carpinus|hornbeam|pear|liriodendron|tulip|liquidambar|sweet ?gum|nyssa|tupelo|birch|betula|celtis|hackberry', n): return 'linden'
     return 'oak'
 T = []
+ours = [shape(r) for r in plan.OURS]
 def spread(rows, r, f):
     """Those of rows that stand clear by r of what is there already."""
     grid = collections.defaultdict(list)
     for t in T: grid[(int(t[0] // 2), int(t[1] // 2))].append(t)
     for x, z, k in rows:
+        if f < 3 and any(o.contains(Point(x, z)) for o in ours): continue
         c = (int(x // 2), int(z // 2)); d = r * (1.5 if k in ('elm', 'oak') else 1)
         if any(math.hypot(t[0] - x, t[1] - z) < d for i in (-1, 0, 1) for j in (-1, 0, 1) for t in grid[(c[0] + i, c[1] + j)]): continue
         t = (x, z, k, f); T.append(t); grid[c].append(t)
@@ -304,6 +308,7 @@ poles = [(round(x, 2), round(z, 2), e.get('flag:name') or e.get('flag:type') or 
 flat = lambda l, k=100: [round(v * k) for r in l for v in r]
 J = {'meta': {'units': 'dc_layout units (0.2 u/m), +X east, -Z north. ground: { kind: [[ring, hole..]..] }, a ring [x, z, dx, dz, ..] in hundredths of a unit; hedges [height, rings], walls and fences [height, look, line]; trees { kind: [x, z..] in tenths }; benches [x, z, turn..], lamps, bollards, bins [x, z..] in hundredths',
               'source': 'OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright); trees and lamps also DC Open Data (OCTO, DDOT), CC BY 4.0 (https://opendata.dc.gov)', 'by': 'tools/build_dc_parks.py'},
+     'drifts': plan.DRIFTS,
      'grass': out(grass, 0.06, 64, 0.2), 'ground': {k: out(g, 0.05 if k != 'bed' else 0.07) for k, g in G.items()},
      'hedges': hedges, 'walls': walls, 'fences': fences,
      'metro': metro, 'small': [list(s) for s in plan.SMALL],
