@@ -878,7 +878,8 @@ export function buildSeattle(scene, world, opts, K) {
   // The parks and squares as surveyed (seattleParks.js): ground, beds, trees, benches, lamps; and the water of the fountains
   const waters = new Waters();
   stats.parks = buildParks({ scene, world, lite, high: Q_HIGH, animators, tree: (x, z, s, kind, y = 0) => { if (trees >= TREE_CAP || !onMap(x, z) || dug?.has(x, z)) return; const o = makeParkTree(x, z, s * PS, kind); if (y) { o.position.y += y; o.updateMatrix(); } scene.add(o); trees++; }, dry: (x, z) => !inWater(x, z) && !dug?.has(x, z), clear: (x, z) => !inBuilding(x, z) && !onHero(x, z), free: (x, z) => !onRing(x, z) && !inRingBox(x, z) });
-  if (L.blocks) stats.blocks = layBlocks({ scene, world, lite, lean, data: L.blocks, tree, ok: (x, z) => !inRingBox(x, z, 0.6, 0.6) && !onLandmark(x, z) && !(L.rails?.buses && inYard(x, z)) });
+  // (the blocks go on 2 u past the map's edge, and so does the lake: benches and parasols stood on it)
+  if (L.blocks) stats.blocks = layBlocks({ scene, world, lite, lean, data: L.blocks, tree, ok: (x, z) => !inWater(Math.max(B.minX + 0.5, Math.min(B.maxX - 0.5, x)), Math.max(B.minZ + 0.5, Math.min(B.maxZ - 0.5, z))) && !inRingBox(x, z, 0.6, 0.6) && !onLandmark(x, z) && !(L.rails?.buses && inYard(x, z)) });
   {
     const beds = new Beds(lite);
     layTerminal({ beds, ok: (x, z) => !inRingBox(x, z), addFlat: (T, y, c) => { const g = flatOf(T, y); const m = new THREE.Mesh(g, LK.decal(new THREE.MeshStandardMaterial({ color: c, roughness: 0.9 }), 2)); m.receiveShadow = true; m.matrixAutoUpdate = false; m.name = 'terminal paint'; scene.add(m); } });
