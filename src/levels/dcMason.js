@@ -89,7 +89,7 @@ function draw(g) {
   }
   // ---- roofs
   const roof = (name, c, step, f) => { const [y0, h] = BAND[name]; g.fillStyle = under(c); g.fillRect(0, y0, PW, h); for (let i = 0; i < 300; i++) { g.globalAlpha = 0.07 * R(); g.fillStyle = R() < 0.5 ? '#000' : '#fff'; const x = R() * PW, w = 10 + R() * 90; wrap(x, w, (q) => g.fillRect(q, y0 + R() * h, w, 3 + R() * 14)); } g.globalAlpha = 1; for (let x = 0; x < PW; x += step) f(x, y0, h); };
-  roof('tile', '#8a4438', 8, (x, y0, h) => { g.fillStyle = 'rgba(40,10,6,.34)'; g.fillRect(x, y0, 2, h); g.fillStyle = 'rgba(255,190,160,.16)'; g.fillRect(x + 4, y0, 2, h); for (let y = 0; y < h; y += 8) { g.fillStyle = 'rgba(40,10,6,.16)'; g.fillRect(x, y0 + y, 8, 1); } });
+  roof('tile', '#6a4038', 8, (x, y0, h) => { g.fillStyle = 'rgba(40,10,6,.34)'; g.fillRect(x, y0, 2, h); g.fillStyle = 'rgba(255,190,160,.16)'; g.fillRect(x + 4, y0, 2, h); for (let y = 0; y < h; y += 8) { g.fillStyle = 'rgba(40,10,6,.16)'; g.fillRect(x, y0 + y, 8, 1); } });
   roof('copper', '#9db5a5', 32, (x, y0, h) => { g.fillStyle = 'rgba(40,70,60,.4)'; g.fillRect(x, y0, 2, h); g.fillStyle = 'rgba(255,255,255,.2)'; g.fillRect(x + 2, y0, 1, h); });
   roof('slate', '#59616a', 12, (x, y0, h) => { for (let y = 0; y < h; y += 8) { g.fillStyle = R() < 0.5 ? 'rgba(0,0,0,.18)' : 'rgba(255,255,255,.07)'; g.fillRect(x + (y / 8 % 2) * 6, y0 + y, 11, 7); } });
   roof('lead', '#8f9696', 40, (x, y0, h) => { g.fillStyle = 'rgba(20,26,30,.3)'; g.fillRect(x, y0, 2, h); });

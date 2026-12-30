@@ -40,7 +40,7 @@ export function palace(m, rings, o) {
   for (const l of o.lines || []) m.band(st, rings, y0 + l, 0.09, 0.07);
   if (o.ent) { m.entablature(st, rings, y, o.ent, o.ek ?? o.ent * 0.5); y += o.ent; }
   let top = rings;
-  if (o.attic) { top = rings.map((r) => grow(r, -(o.attic.in ?? 0.12))); m.faces(top, y, { m: st, bay: o.bay || 1, edge: o.edge || 0, floors: [fl(o.attic.h, o.attic.win === undefined ? 'small' : o.attic.win)] }); m.cap(st, [grow(rings[0], 0.02), rings[0].length ? top[0] : []].slice(0, 1).concat([]), y - 0.004); y += o.attic.h; m.band(st, top, y - 0.1, 0.1, 0.09); }
+  if (o.attic) { top = rings.map((r) => grow(r, -(o.attic.in ?? 0.12))); m.faces(top, y, { m: st, bay: o.bay || 1, edge: o.edge || 0, floors: [fl(o.attic.h, o.attic.win === undefined ? 'small' : o.attic.win)] }); m.cap(st, rings, y - 0.004); y += o.attic.h; m.band(st, top, y - 0.1, 0.1, 0.09); }
   if (o.rail) for (const r of top.slice(0, 1)) m.railRing(st, grow(r, -0.06), y, o.rail, o.railEvery || 1.1);
   if (o.roof) { m.skirt(o.roof.m, top, y, o.roof.inset, o.roof.rise, o.roof.flat ?? 0x9a9c98, o.roof.over ?? 0); y += o.roof.rise; } else m.cap(o.flat ?? 0x9a9c98, top, y - (o.parapet ? 0.12 : 0));
   return y;
