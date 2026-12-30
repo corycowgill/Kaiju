@@ -2,10 +2,11 @@
 // substation, three small churches, the foundation's two bent houses round their pool, a fire station and the newspaper's globe.
 // Measured on the aerial photograph of 2025 and OpenStreetMap's outlines (OpenStreetMap contributors, ODbL 1.0). How the rows are
 // read: seattleLandmarks.js; here() and there(), a building written in the map's own units: seattleShore.js.
+import { Color } from 'three';
 import { METAL, SHINY, GLOW, ringOf, rect, grow } from './seattleKit.js';
 import { here, there } from './seattleShore.js';
 
-const PI = Math.PI, WHITE = 0xe9e7e0, IRON = METAL + 0x33383b, CONC = 0xb5b2a9, DARK = 0x23282b, NAVY = 0x22335c, GOLD = SHINY + 0xd9b04a, LAMP = GLOW + 0xffe9b0;
+const PI = Math.PI, TAU = PI * 2, WHITE = 0xe9e7e0, IRON = METAL + 0x33383b, CONC = 0xb5b2a9, DARK = 0x23282b, NAVY = 0x22335c, GOLD = SHINY + 0xd9b04a, LAMP = GLOW + 0xffe9b0;
 const lerp = (a, b, t) => a + (b - a) * t;
 const crux = (a, x, y, z, h, ry = 0) => a.at(x, y, z, ry, () => a.box(GOLD, h * 0.09, h, h * 0.09, 0, 0, 0).box(GOLD, h * 0.5, h * 0.09, h * 0.09, 0, h * 0.62, 0));
 
@@ -169,4 +170,17 @@ export function NORTH_GROUND(a, { lite }) {
   // the foundation's court: pale stone, the dark pool; the substation's gravel; the museum's terrace
   a.cap('pave', [[-64.4, -340.8], [-52.0, -333.8], [-46.4, -338.4], [-41.6, -338.2], [-40.8, -326.8], [-58.4, -326.8], [-58.4, -334.4], [-64.2, -334.4]], 0.03); a.quad(SHINY + 0x1d3a44, [-57.6, 0.05, -327.4], [-52.4, 0.05, -327.4], [-52.4, 0.05, -330.0], [-57.6, 0.05, -330.0]).quad(SHINY + 0x1d3a44, [-51.0, 0.05, -328.8], [-41.2, 0.05, -328.8], [-41.2, 0.05, -330.0], [-51.0, 0.05, -330.0]);
   a.cap('gravel', [[155.0, -243.4], [170.2, -244.9], [171.0, -227.8], [149.6, -227.2]], 0.03); a.quad('pave', [81.8, 0.03, -418.3], [84.0, 0.03, -418.3], [84.0, 0.03, -430.6], [81.8, 0.03, -430.6]); void lite;
+}
+
+/** What one knows across Lake Union, 1,8 km off, in the surround's one unlit mesh: Gas Works Park, the rusty towers of the gas plant on its
+ *  point with Kite Hill beside them, and the Aurora Bridge over the way out of the lake. addBox(x, z, w, h, d, rot, tint, roof, y0). */
+export function northShore({ addBox, lite, into: { pos, uv, col, idx } }) {
+  const C = (h) => new Color(h), RUST = C(0x7a4a36), DARK = C(0x5a4038), GREEN = C(0x6f8f56), STEEL = C(0x7f9288), CONC = C(0xa8a69c), ROAD = C(0x6a6c6e);
+  const drum = (x, z, r, h, c, y0 = 0, r1 = r) => { const n = 10, i0 = pos.length / 3; for (let i = 0; i <= n; i++) { const a = i / n * TAU, l = 0.72 + 0.34 * Math.max(0, Math.sin(a) * 0.75 - Math.cos(a) * 0.66); for (const [q, y] of [[r, y0], [r1, y0 + h]]) { pos.push(x + Math.cos(a) * q, y, z + Math.sin(a) * q); uv.push(0.5, 0.03); col.push(c.r * l, c.g * l, c.b * l); } } for (let i = 0; i < n; i++) { const k = i0 + i * 2; idx.push(k, k + 1, k + 2, k + 2, k + 1, k + 3); } const t = pos.length / 3; pos.push(x, y0 + h, z); uv.push(0.5, 0.03); col.push(c.r, c.g, c.b); for (let i = 0; i < n; i++) idx.push(t, i0 + i * 2 + 3, i0 + i * 2 + 1); };
+  drum(92, -818, 15, 2.6, GREEN, 0, 4); // Kite Hill
+  for (const [x, z, r, h] of [[112, -820, 1.5, 4.9], [115.4, -821, 1.5, 4.6], [118.6, -819, 1.2, 4.1], [121.4, -820.5, 1.2, 3.6], [113.6, -825, 0.9, 3.3], [117, -825.4, 0.9, 3.8], [124, -823, 1.7, 1.9]]) { drum(x, z, r, h, h > 4.4 ? DARK : RUST); drum(x, z, r * 0.55, 0.7, RUST, h, r * 0.3); }
+  addBox(118, -833, 14, 1.5, 5, 0, C(0x9a5a48), DARK); if (!lite) for (const [x, w, y] of [[113.7, 3, 3.6], [117, 3, 3.0], [120, 2.6, 2.6]]) addBox(x, -820, w, 0.35, 0.35, 0, RUST, RUST, y);
+  // the bridge of 1932: its deck 50 m up, the steel deeper toward its two great piers, thin legs under both ends
+  const X = -73.7, y = 9.6; addBox(X, -849, 4.2, 0.7, 136, 0, STEEL, ROAD, y); for (const z of [-832, -886]) { addBox(X, z, 4.4, 2.4, 3.4, 0, CONC, CONC); for (const [o, h] of [[0, 7.2], [5, 4.4], [10, 2.6], [16, 1.4]]) for (const q of o ? [-1, 1] : [0]) addBox(X, z + q * o, 3.8, h, o ? 5.4 : 3, 0, STEEL, STEEL, y - h); }
+  for (const z of [-784, -793, -802, -811, -905, -913]) addBox(X, z, 3.6, y, 0.8, 0, CONC, CONC);
 }

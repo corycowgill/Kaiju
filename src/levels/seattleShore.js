@@ -333,8 +333,10 @@ export const SHORE = [
 
 /** The ferries' places in the slips, nose out: [x, z, heading]. */
 export const BERTHS = [[25.4, 124.2, -PI / 2], [25.4, 145.6, -PI / 2 + 0.1]];
-/** Landmark models of the map, put right: the third ferry in the middle slip; the Overlook Walk clear of the Market's garage. */
-export const SHORE_MOVED = { wsf_ferry: { x: 25.2, z: 132.9, rot: 0 }, overlook_walk: { x: -7.0, z: -7.3, rot: 0.5585, w: 7.6, d: 24 } };
+/** And of the one that is laid up. */
+export const LAID_UP = [25.4, 132.8, -PI / 2];
+/** Landmark models of the map, put right: the Overlook Walk clear of the Market's garage. */
+export const SHORE_MOVED = { overlook_walk: { x: -7.0, z: -7.3, rot: 0.5585, w: 7.6, d: 24 } };
 /** Pier decks of the map that stood a man's height over the ground they belong to, or are built here. */
 export const DROP = new Set(['park_262', 'park_440', 'park_445', 'park_446', 'park_396', 'park_397', 'fill_p53']);
 export function SHORE_GROUND(a, { lite }) {

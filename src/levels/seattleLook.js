@@ -28,7 +28,7 @@ export const SEATTLE_LOOK = {
     win: 0xffe0b0, winI: 0.08, winFrac: 0.03, glass: 0.74,
     sat: 1.0, val: 0.82, ao: 0.62, shadow: 0.9,
     unlit: [0.84, 0.86, 0.88],
-    cloud: 0xf8f6f2, cloudShade: 0xa4b0c4, cover: 0.18, stars: 0,
+    cloud: 0xf8f6f2, cloudShade: 0xa4b0c4, cover: 0.3, stars: 0,
     rimSun: [0xffe6c4, 1.35], rimSky: [0xbcd2f0, 0.62], rimI: 0.95, hero: 0.18, flood: 0.25,
     exposure: 0.98, bloomT: 1.1, bloomS: 0.26,
     gradeMix: 0.3, gradeShadow: [0.97, 0.99, 1.02], gradeHigh: [1.04, 1.01, 0.96],

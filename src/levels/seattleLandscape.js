@@ -401,7 +401,9 @@ const HILLS = [
   ['Beacon Hill', 500, 700, 170, 400, 0.15, 22],
   ['Magnolia', -870, -800, 260, 170, -0.3, 22],
   ['West Seattle', -760, 820, 230, 520, 0.1, 30],
-  ['Yesler Terrace', 330, 230, 110, 110, 0.0, 13],
+  ['Yesler Terrace', 396, 160, 74, 120, 0.0, 13], // (east of I-5, which runs round its foot)
+  ['Wallingford', 110, -1075, 270, 205, 0.0, 15],
+  ['Phinney Ridge', -150, -1110, 170, 170, 0.0, 19],
 ];
 const FADE = 70;
 /** Hill height (u) at (x, z) for a play box B ({ minX, maxX, minZ, maxZ }): 0 inside the box, rising past it. */
@@ -439,7 +441,7 @@ function hillTexture() {
   // canopy: dark green with soft lighter / darker lumps (tiling value noise)
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
     const n = vnoise(x, y, 16, 3, N) * 0.6 + vnoise(x, y, 8, 7, N) * 0.4, f = 0.78 + 0.42 * n + (hash(x, y) - 0.5) * 0.12;
-    put(x, y, 50 * f, 74 * f, 50 * f);
+    put(x, y, 78 * f, 104 * f, 68 * f);
   }
   const SX = [0, 128], SY = [0, 85, 170];                              // street lines (3 px ~ 3 m)
   const ROOF = [[150, 148, 142], [176, 172, 164], [196, 192, 184], [118, 104, 92], [92, 92, 96], [138, 120, 104], [164, 150, 132], [72, 74, 80]];
@@ -470,7 +472,7 @@ function hillTexture() {
     const g = 0.8 + hash(i, 9) * 0.45;
     for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y <= r * r) {
       const l = 1 - 0.25 * (x + y) / (2 * r);                        // lit on the upper-left (sun side)
-      put(cx + x, cy + y, 54 * g * l, 82 * g * l, 50 * g * l);
+      put(cx + x, cy + y, 80 * g * l, 112 * g * l, 66 * g * l);
     }
   }
   const t = new THREE.DataTexture(px, N, N);

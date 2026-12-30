@@ -48,7 +48,8 @@ import { SEATTLE_LOOK } from './seattleLook.js';
 import { SEATTLE_BASE, SEATTLE_LANDMARK_GLBS, SEATTLE_GENERIC_GLBS, SEATTLE_PROP_GLBS, SEATTLE_VEHICLE_GLBS, SEATTLE_KIT_GLBS } from './seattleManifest.js';
 import { SEATTLE_HEROES, SEATTLE_HEROES_FAR } from './seattle_heroes.js';
 import { HERO_BOXES } from './seattle_hero_boxes.js';
-import { BERTHS } from './seattleShore.js';
+import { BERTHS, LAID_UP } from './seattleShore.js';
+import { northShore } from './seattleNorth.js';
 import { OWN, onOwn, stoodIn, settleLandmarks, raiseLandmarks } from './seattleLandmarks.js';
 import { loadParks, settleParks, inParks, parkZones, buildParks, crowded } from './seattleParks.js';
 import { Waters, Beds, within } from './seattleParkKit.js';
@@ -548,6 +549,21 @@ function _builderFor(id, h = 0) {
 
 // --------------- the builder ---------------
 // Park lawns kept open of the tree scatter (and of the survey's trees)
+// The ballpark's plate: the tree survey has some where its grass is
+const BALLPARK = [[129.4, 362.6], [186, 362.6], [186, 401.2], [129.4, 401.2]];
+// I-5 past the map's edge, as it runs on: round the foot of Yesler Terrace, by Dearborn Street, along Beacon Hill. (Each of its carriageways
+// ended there on a sawn-off deck, and two scraps of a ramp by Airport Way, each going straight on both ways, made a freeway that is not)
+const I5_SOUTH = [[293, 180], [303, 193], [314, 209], [324, 228], [332, 250], [336, 274], [337, 300], [335, 335], [331, 380], [329, 430], [328, 500], [329, 600], [331, 700]];
+const STUBS = new Set(['road_832', 'road_1336']);
+const onward = (P) => {
+  for (const e of [0, 1]) {
+    const p = P[e ? P.length - 1 : 0]; if (p[0] < 291 || p[1] < 168 || p[1] > 192) continue;
+    const on = I5_SOUTH.map((c, i) => { const a = I5_SOUTH[Math.max(0, i - 1)], b = I5_SOUTH[Math.min(I5_SOUTH.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [c, [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]]; });
+    const [[c, n]] = on, off = (p[0] - c[0]) * n[0] + (p[1] - c[1]) * n[1], more = on.slice(1).map(([q, m]) => [q[0] + m[0] * off, q[1] + m[1] * off]).filter((q) => q[1] > p[1] + 3);
+    P = e ? [...P, ...more] : [...more.reverse(), ...P];
+  }
+  return P;
+};
 const OPEN_LAWN = /fountain|lawn|meadow|mural|field|ballfield/i;
 export function buildSeattle(scene, world, opts, K) {
   const L = _layout;
@@ -815,7 +831,7 @@ export function buildSeattle(scene, world, opts, K) {
 
   // ---- parks: Seattle Center, the Olympic Sculpture Park, Occidental and Victor Steinbrueck, the plazas ----
   const onRoad = LK.roadIndex(roads, SIDEWALK_W, 2);
-  const noTree = ringPoly ? [ringPoly] : [];
+  const noTree = [...(ringPoly ? [ringPoly] : []), BALLPARK];
   const onRing = (x, z) => !!ringPoly && pointInPoly(x, z, ringPoly);
   // (each as it stands, turned with its street: the upright box round a turned tower took the trees of its pavements)
   const heroBoxes = LMS.filter((lm) => !OWN.has(lm.id)).map((lm) => [lm.x, lm.z, lm.w / 2 + 0.3, lm.d / 2 + 0.3, Math.cos(lm.rotY || 0), Math.sin(lm.rotY || 0)]);
@@ -831,10 +847,11 @@ export function buildSeattle(scene, world, opts, K) {
   // Instanced (draws by template, not by tree); phone LOW keeps the park.
   // (phones with GLB trees: 2000, the survey's park and evergreen trees first; the VS walk view sat over the 2M budget)
   const TREE_CAP = L.trees ? (!glb ? 1400 : lite ? 2000 : lean ? 3800 : 7500) : lite ? 260 : 900;
-  const tree = (x, z, s, kind) => { if (trees < TREE_CAP && !inWater(x, z) && !onQuay(x, z)) { scene.add(makeParkTree(x, z, s * PS, kind)); trees++; } };
+  const onMap = (x, z) => x > B.minX && x < B.maxX && z > B.minZ && z < B.maxZ; // (past the edge there is no telling land from water: a row of them stood in Lake Union)
+  const tree = (x, z, s, kind) => { if (trees < TREE_CAP && onMap(x, z) && !inWater(x, z) && !onQuay(x, z)) { scene.add(makeParkTree(x, z, s * PS, kind)); trees++; } };
   // The parks and squares as surveyed (seattleParks.js): ground, beds, trees, benches, lamps; and the water of the fountains
   const waters = new Waters();
-  stats.parks = buildParks({ scene, world, lite, high: Q_HIGH, animators, tree: (x, z, s, kind, y = 0) => { if (trees >= TREE_CAP || dug?.has(x, z)) return; const o = makeParkTree(x, z, s * PS, kind); if (y) { o.position.y += y; o.updateMatrix(); } scene.add(o); trees++; }, dry: (x, z) => !inWater(x, z) && !dug?.has(x, z), clear: (x, z) => !inBuilding(x, z) && !onHero(x, z), free: (x, z) => !onRing(x, z) && !inRingBox(x, z) });
+  stats.parks = buildParks({ scene, world, lite, high: Q_HIGH, animators, tree: (x, z, s, kind, y = 0) => { if (trees >= TREE_CAP || !onMap(x, z) || dug?.has(x, z)) return; const o = makeParkTree(x, z, s * PS, kind); if (y) { o.position.y += y; o.updateMatrix(); } scene.add(o); trees++; }, dry: (x, z) => !inWater(x, z) && !dug?.has(x, z), clear: (x, z) => !inBuilding(x, z) && !onHero(x, z), free: (x, z) => !onRing(x, z) && !inRingBox(x, z) });
   if (L.blocks) stats.blocks = layBlocks({ scene, world, lite, lean, data: L.blocks, tree, ok: (x, z) => !inRingBox(x, z, 0.6, 0.6) && !onLandmark(x, z) && !(L.rails?.buses && inYard(x, z)) });
   {
     const beds = new Beds(lite);
@@ -890,7 +907,7 @@ export function buildSeattle(scene, world, opts, K) {
       }
       return null;
     };
-    const settled = L.trees.filter((t) => !inTerminal(t[0], t[1]) && !(L.rails?.buses && inYard(t[0], t[1]))).map(settle).filter(Boolean); // (L itself is kept from run to run)
+    const settled = L.trees.filter((t) => onMap(t[0], t[1]) && !inTerminal(t[0], t[1]) && !(L.rails?.buses && inYard(t[0], t[1]))).map(settle).filter(Boolean); // (L itself is kept from run to run)
     stats.treesSurvey = L.trees.length; stats.treesDropped = L.trees.length - settled.length;
     const list = [];
     for (const kinds of [['park', 'evergreen'], ['plane'], ['street', null]]) {
@@ -1308,7 +1325,7 @@ export function buildSeattle(scene, world, opts, K) {
   // ---- the freeways on their piers: I-5 down the east side, SR 99 and its ramps, Aurora Avenue ----
   let freeway = null;
   {
-    freeway = raiseFreeways({ K, scene, world, buildings, grid, animators, ways: roads.filter((r) => r.expressway).map((r) => ({ points: r.points, width: r.width, layer: r.layer })), streets: roads.filter((r) => !r.expressway), H: 13 * S, ...(i5 && { lines: i5.lines, skip: i5.skip, bed: i5.bed }), isWater, splash: waterSplash, bounds: B, lite,
+    freeway = raiseFreeways({ K, scene, world, buildings, grid, animators, ways: roads.filter((r) => r.expressway && !STUBS.has(r.id)).map((r) => ({ points: onward(r.points), width: r.width, layer: r.layer })), streets: roads.filter((r) => !r.expressway), H: 13 * S, ...(i5 && { lines: i5.lines, skip: i5.skip, bed: i5.bed }), isWater, splash: waterSplash, bounds: B, lite,
       wetFar: (x, z) => isWater(x, z) || farWater.some((p) => pointInPoly(x, z, p.polygon)), mats: { concrete: M.concrete, asphalt: roadMat, white: M.whiteLine, yellow: M.yellow } });
     // (the ground under them is asphalt: yards and car parks)
     for (const D of freeway.decks) {
@@ -1375,6 +1392,8 @@ export function buildSeattle(scene, world, opts, K) {
       for (let i = 1; i < fe.pts.length; i++) fe.cum.push(fe.cum[i - 1] + Math.hypot(fe.pts[i][0] - fe.pts[i - 1][0], fe.pts[i][1] - fe.pts[i - 1][1]));
       fe.s = 0; fe.ry = ry;
     }
+    // (and a third laid up in the middle slip: with both of them out the dock was empty for minutes on end)
+    if (!lite) { const [bx, bz, ry] = LAID_UP, g = new THREE.Group(); g.add(procFerry()); scene.add(g); ferries.push({ g, pts: [[bx, bz], [bx + Math.sin(ry), bz + Math.cos(ry)]], cum: [0, 1], s: 0, dir: 1, wait: Infinity, sink: -1, ry }); }
     if (kitFerry) K.onTemplatesReady((sc0, get) => {
       const t = get(kitFerry);
       if (!t) return;
@@ -1577,7 +1596,7 @@ export function buildSeattle(scene, world, opts, K) {
     // One prop at true size, instanced (seeded so a run looks the same each time)
     const rng = _seeded('seattle-dressing');
     const put = (name, x, z, ry) => {
-      if (!K.hasProp(name) || inWater(x, z) || onQuay(x, z) || onRing(x, z) || inRingBox(x, z) || streets.on(x, z)) return false; // (nor out in some other street's lanes)
+      if (!K.hasProp(name) || inWater(x, z) || onQuay(x, z) || onRing(x, z) || inRingBox(x, z) || streets.on(x, z) || inBuilding(x, z)) return false; // (nor out in some other street's lanes)
       const p = K.cloneProp(name, propH(name, 1));
       p.position.set(x, 0, z); p.rotation.y = ry;
       p.matrixAutoUpdate = false; p.updateMatrix();
@@ -1605,7 +1624,7 @@ export function buildSeattle(scene, world, opts, K) {
     // Parked cars along the kerbs and in the surface lots (parkedCars.js)
     {
       const { kerb, lot } = parkCars({ K, scene, rng, net: { ...net, edges: net.edges.filter((e) => !e.busOnly) }, roads, lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, lite, majorW: MAJOR_W, ...(lean && { kerbCap: 1400, lotCap: 620 }),
-        blocked: (x, z) => isWater(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) || onPikePlace(x, z, 3) || onBell(x, z) || !!cycle?.on(x, z) });
+        blocked: (x, z) => isWater(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) || inBuilding(x, z) || onPikePlace(x, z, 3) || onBell(x, z) || !!cycle?.on(x, z) });
       stats.parkedKerb = kerb; stats.parkedLots = lot;
       Object.assign(stats, count);
     }
@@ -1676,7 +1695,9 @@ export function buildSeattle(scene, world, opts, K) {
     // (and plain buildings on the blocks by the edge that the data leaves empty: outskirts.js)
     const farWet = (x, z) => isWater(x, z) || farWater.some((p) => pointInPoly(x, z, p.polygon) && !p.holes.some((h) => pointInPoly(x, z, h)));
     const extra = outskirtBlocks(L.surround.boxes, { B, reach: lite ? 90 : 190, A: AX, C: CX, BU, BV, ST, wet: farWet });
-    for (const [x, z, w, d, h, rot, cls] of [...L.surround.boxes, ...extra]) {
+    // (and the shores of Lake Union on past the data: Eastlake, the back of Queen Anne, Wallingford over the water. The lake ran out to an empty horizon)
+    const lake = lite ? [] : outskirtBlocks([...L.surround.boxes, ...extra], { B: { minX: -100, maxX: 195, minZ: -793, maxZ: -455 }, reach: 150, A: [0, 1], C: [1, 0], BU: 15, BV: 24, ST, wet: farWet, clear: (x, z) => z > -470 || (x > 62 && x < 152 && z > -866) }).filter((b) => b[4] < 8);
+    for (const [x, z, w, d, h, rot, cls] of [...L.surround.boxes, ...extra, ...lake]) {
       k++;
       if (!onGround(x, z) || inPlay(x, z, 1) || freeway.crosses(x, z, w, d, rot || 0, h)) continue;
       const dEdge = Math.max(B.minX - x, x - B.maxX, B.minZ - z, z - B.maxZ, 0);
@@ -1684,7 +1705,8 @@ export function buildSeattle(scene, world, opts, K) {
       const tint = cls === 1 ? pick(h > 30 ? GLASSY : rnd(k * 2.3) < 0.5 ? STONE : GLASSY, k) : cls === 2 ? pick(WOOD, k) : pick(rnd(k * 6.7) < 0.4 ? BRICK : rnd(k * 3.1) < 0.5 ? STONE : WOOD, k * 3);
       addBox(x, z, w, h, d, rot || 0, tint, ROOFS[k % 3], seattleHillHeight(x, z, B)); // (on seattle-design's hills)
     }
-    outskirtTrees([...L.surround.boxes, ...extra], { B, reach: lite ? 45 : 80, A: AX, C: CX, BU, BV, ST, wet: (x, z) => freeway.crosses(x, z, 1.5, 1.5, 0, 9) || isWater(x, z) || farWater.some((p) => pointInPoly(x, z, p.polygon)), y0: (x, z) => seattleHillHeight(x, z, B), green: [0x5b7a48, 0x34552f, 0x202c1f].map((h) => new THREE.Color(h)), into: { pos, uv, col, idx } });
+    northShore({ addBox, lite, into: { pos, uv, col, idx } });
+    outskirtTrees([...L.surround.boxes, ...extra], { B, reach: lite ? 45 : 80, A: AX, C: CX, BU, BV, ST, wet: (x, z) => freeway.crosses(x, z, 1.5, 1.5, 0, 9) || isWater(x, z) || farWater.some((p) => pointInPoly(x, z, p.polygon)), y0: (x, z) => seattleHillHeight(x, z, B), green: [0x6f8f58, 0x48693d, 0x2f4029].map((h) => new THREE.Color(h)), into: { pos, uv, col, idx } });
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
