@@ -2,7 +2,8 @@
 // round arches, columns, cornices, domes, balustrades, letters. A building is ONE mesh of ONE material, its colours and its glass
 // cells of a small palette, so it costs a draw and no picture is downloaded or stretched; the look layer (look.js) gives its walls
 // their courses of stone or brick, its panes the sky and, at night, the lit rooms: warm walls (red more than 1.35 times blue) come
-// out in brick, others in ashlar, bluish and very dark ones as glass.
+// out in brick, others in ashlar, bluish and very dark ones as glass. What is no wall (doors, frames, signs, awnings, metal) says so in
+// the alpha of its gloss cell, and gets no courses.
 //
 // Units are the game's (.2 u a metre). A part is written straight into the arrays, through a frame that can be moved and turned
 // (at): most are drawn on a wall, x along it, y up, z out of it.
@@ -16,6 +17,7 @@ const SURF = {
   gold: [0xd8a838, 0.36, 0.55], steel: [0xb9c0c4, 0.35, 0.6], chrome: [0xd5dadd, 0.2, 0.8], bronze: [0x6b5236, 0.5, 0.45], white: [0xeeece4, 0.6, 0],
   neon: [0xe04030, 0.5, 0, 0xff3014], neonW: [0xfff0d0, 0.5, 0, 0xffd080], neonB: [0x4a90d8, 0.5, 0, 0x2070d0], neonG: [0x40b060, 0.5, 0, 0x18a040], neonY: [0xf0c040, 0.5, 0, 0xe09018], dial: [0xf3efe0, 0.6, 0, 0x4a4028],
 };
+const SMOOTH = 0x1000000, smooth = (c) => (typeof c === 'number' ? c | SMOOTH : c);
 /** The one material of all of it. */
 export function sfStone() {
   if (_mat) return _mat;
@@ -29,8 +31,8 @@ function cell(c) {
   let i = _cells.get(c);
   if (i === undefined) {
     sfStone(); _cells.set(c, i = _cells.size); if (i >= CELLS * CELLS) throw new Error('sfPaint: palette full');
-    const [h, r, m, g] = typeof c === 'string' ? SURF[c] : [c, 0.84, 0.02, 0], rgb = (v) => [v >> 16 & 255, v >> 8 & 255, v & 255, 255];
-    _tint.image.data.set(rgb(h), i * 4); _gloss.image.data.set([0, Math.round(r * 255), Math.round(m * 255), 255], i * 4); _glow.image.data.set(rgb(g || 0), i * 4);
+    const [h, r, m, g] = typeof c === 'string' ? SURF[c] : [c, 0.84, 0.02, 0], rgb = (v) => [v >> 16 & 255, v >> 8 & 255, v & 255, 255], wall = typeof c === 'number' && c < SMOOTH;
+    _tint.image.data.set(rgb(h), i * 4); _gloss.image.data.set([0, Math.round(r * 255), Math.round(m * 255), wall ? 255 : 0], i * 4); _glow.image.data.set(rgb(g || 0), i * 4);
     _tint.needsUpdate = _gloss.needsUpdate = _glow.needsUpdate = true;
   }
   return i;
@@ -76,7 +78,9 @@ export class Paint {
     return this;
   }
   /** An upright rectangle facing out of the wall: its middle at x, its foot at y. */
-  pane(c, w, h, x, y, z = 0.012) { return w > 0 && h > 0 ? this.face(c, [x - w / 2, y, z], [x + w / 2, y, z], [x + w / 2, y + h, z], [x - w / 2, y + h, z]) : this; }
+  pane(c, w, h, x, y, z) { return this.slab(smooth(c), w, h, x, y, z); }
+  /** The same as a piece of wall, with its courses. */
+  slab(c, w, h, x, y, z = 0.012) { return w > 0 && h > 0 ? this.face(c, [x - w / 2, y, z], [x + w / 2, y, z], [x + w / 2, y + h, z], [x - w / 2, y + h, z]) : this; }
   box(c, w, h, d, x = 0, y = 0, z = 0, ry = 0) {
     if (ry) return this.at(x, y, z, ry, (a) => a.box(c, w, h, d));
     const X0 = x - w / 2, X1 = x + w / 2, Y1 = y + h, Z0 = z - d / 2, Z1 = z + d / 2;
@@ -199,18 +203,18 @@ export class Paint {
   wall(c, w, y, h, ops = [], o = {}) {
     const deep = o.deep ?? 0.07, x0 = -w / 2 + (o.x || 0), x1 = w / 2 + (o.x || 0), lite = this.lite, Z = o.z || 0;
     if (Z || o.ry) return this.at(0, 0, Z, 0, (a) => a.wall(c, w, y, h, ops, { ...o, z: 0 }));
-    const solid = (a, b) => { if (b - a < 1e-4) return; this.pane(c, b - a, h, (a + b) / 2, y, 0); if (!lite && o.rust) for (let q = o.rust[0]; q < h - 0.02; q += o.rust[0]) this.pane(o.rust[1], b - a, 0.02, (a + b) / 2, y + q - 0.01, 0.011); };
+    const solid = (a, b) => { if (b - a < 1e-4) return; this.slab(c, b - a, h, (a + b) / 2, y, 0); if (!lite && o.rust) for (let q = o.rust[0]; q < h - 0.02; q += o.rust[0]) this.slab(o.rust[1], b - a, 0.02, (a + b) / 2, y + q - 0.01, 0.011); };
     let from = x0;
-    if (lite) { this.pane(c, w, h, o.x || 0, y, 0); from = null; }
+    if (lite) { this.slab(c, w, h, o.x || 0, y, 0); from = null; }
     for (const q of [...ops].sort((p, r) => p.u - r.u)) {
-      const l = q.u - q.w / 2, r = q.u + q.w / 2, b = y + (q.y || 0), H = q.h, R = q.w / 2, gothic = q.arch === 'gothic', spring = q.arch ? H - R * (gothic ? 1.732 : q.arch === true ? 1 : q.arch) : H, n = lite ? 5 : q.w > 0.9 ? 12 : 8, g = q.glass || 'glassD', D = q.deep ?? deep;
+      const l = q.u - q.w / 2, r = q.u + q.w / 2, b = y + (q.y || 0), H = q.h, R = q.w / 2, gothic = q.arch === 'gothic', spring = q.arch ? H - R * (gothic ? 1.732 : q.arch === true ? 1 : q.arch) : H, n = lite ? 5 : q.w > 0.9 ? 12 : 8, g = smooth(q.glass || 'glassD'), D = q.deep ?? deep;
       const arc = (i, k = 1) => { const t = Math.PI * (1 - i / n); return [q.u + Math.cos(t) * R * k, b + spring + (gothic ? Math.sqrt(Math.max(0, 4 - (Math.abs(Math.cos(t)) + 1) ** 2)) * R : Math.sin(t) * (H - spring)) * k]; };
       const pts = q.arch ? Array.from({ length: n + 1 }, (_, i) => arc(i)) : null;
       if (lite) { if (pts) this.face(g, [l, b, 0.014], [r, b, 0.014], ...pts.slice().reverse().map((p) => [p[0], p[1], 0.014])); else this.pane(g, q.w, H, q.u, b, 0.014); } else {
         solid(from, l); from = r;
-        if (b > y + 1e-4) this.pane(c, q.w, b - y, q.u, y, 0);
+        if (b > y + 1e-4) this.slab(c, q.w, b - y, q.u, y, 0);
         // over it, and its reveals
-        if (pts) for (let i = 0; i < n; i++) { const [ax, ay] = pts[i], [bx, by] = pts[i + 1]; this.face(c, [ax, ay, 0], [bx, by, 0], [bx, y + h, 0], [ax, y + h, 0]); this.face(q.trim || c, [bx, by, 0], [ax, ay, 0], [ax, ay, -D], [bx, by, -D]); } else { if (y + h - b - H > 1e-4) this.pane(c, q.w, y + h - b - H, q.u, b + H, 0); this.face(q.trim || c, [r, b + H, 0], [l, b + H, 0], [l, b + H, -D], [r, b + H, -D]); }
+        if (pts) for (let i = 0; i < n; i++) { const [ax, ay] = pts[i], [bx, by] = pts[i + 1]; this.face(c, [ax, ay, 0], [bx, by, 0], [bx, y + h, 0], [ax, y + h, 0]); this.face(q.trim || c, [bx, by, 0], [ax, ay, 0], [ax, ay, -D], [bx, by, -D]); } else { if (y + h - b - H > 1e-4) this.slab(c, q.w, y + h - b - H, q.u, b + H, 0); this.face(q.trim || c, [r, b + H, 0], [l, b + H, 0], [l, b + H, -D], [r, b + H, -D]); }
         this.face(q.trim || c, [l, b, 0], [l, b, -D], [l, b + spring, -D], [l, b + spring, 0]).face(q.trim || c, [r, b, -D], [r, b, 0], [r, b + spring, 0], [r, b + spring, -D]);
         if (b > 0.03) this.face(q.trim || c, [l, b, -D], [l, b, 0], [r, b, 0], [r, b, -D]); // (its sill: seen from above)
         if (pts) this.face(g, [l, b, -D], [r, b, -D], ...pts.slice().reverse().map((p) => [p[0], p[1], -D])); else this.pane(g, q.w, H, q.u, b, -D);
@@ -237,7 +241,7 @@ export class Paint {
       a.pane(g, w, H, 0, 0, -D);
       for (let j = 0; j <= f; j++) { // (the wall over each window and under the next one)
         const y0 = j ? (j - 1) * h + h - q * h * 0.45 : 0, y1 = j < f ? j * h + q * h * 0.55 : H; if (y1 - y0 < 1e-3) continue;
-        a.pane(sc, w, y1 - y0, 0, y0, -sz); if (lite) continue;
+        a.slab(sc, w, y1 - y0, 0, y0, -sz); if (lite) continue;
         if (j < f) a.face(o.sill || sc, [-w / 2, y1, -sz], [w / 2, y1, -sz], [w / 2, y1, -D], [-w / 2, y1, -D]); if (j) a.face(sc, [-w / 2, y0, -D], [w / 2, y0, -D], [w / 2, y0, -sz], [-w / 2, y0, -sz]);
       }
       const P = p * b, out = o.out || 0;
@@ -324,7 +328,7 @@ export class Paint {
     this.limb('steel', [x, y, z], [x, y + h, z], 0.022 * k, 0.012 * k, 5); if (!this.lite) this.ball('gold', 0.035 * k, x, y + h, z, 1, 1, 1, 6);
     const W = 0.62 * k, H = 0.4 * k, n = this.lite ? 1 : 4, wave = (u) => Math.sin(u * 5) * 0.05 * k * u;
     return this.at(x, y + h - H - 0.03 * k, z, ry, (a) => {
-      const part = (c, u0, u1, v0, v1, o = 0) => { const m = Math.max(1, Math.round(n * (u1 - u0))); for (let i = 0; i < m; i++) { const p = u0 + (u1 - u0) * i / m, q = u0 + (u1 - u0) * (i + 1) / m; for (const s of [1, -1]) { const A = [p * W, v0 * H, wave(p) + s * (0.004 + o)], B = [q * W, v0 * H, wave(q) + s * (0.004 + o)], C = [q * W, v1 * H, wave(q) + s * (0.004 + o)], D = [p * W, v1 * H, wave(p) + s * (0.004 + o)]; if (s > 0) a.face(c, A, B, C, D); else a.face(c, B, A, D, C); } } };
+      const part = (k, u0, u1, v0, v1, o = 0) => { const c = smooth(k), m = Math.max(1, Math.round(n * (u1 - u0))); for (let i = 0; i < m; i++) { const p = u0 + (u1 - u0) * i / m, q = u0 + (u1 - u0) * (i + 1) / m; for (const s of [1, -1]) { const A = [p * W, v0 * H, wave(p) + s * (0.004 + o)], B = [q * W, v0 * H, wave(q) + s * (0.004 + o)], C = [q * W, v1 * H, wave(q) + s * (0.004 + o)], D = [p * W, v1 * H, wave(p) + s * (0.004 + o)]; if (s > 0) a.face(c, A, B, C, D); else a.face(c, B, A, D, C); } } };
       if (kind === 'us') { for (let i = 0; i < 7; i++) part(i % 2 ? 0xe8e4da : 0xa8323a, 0, 1, i / 7, (i + 1) / 7); part(0x2f3c6e, 0, 0.42, 0.43, 1, 0.012); } else if (kind === 'ca') { part(0xe8e4da, 0, 1, 0.16, 1); part(0xa8323a, 0, 1, 0, 0.16); part(0x7a5a3c, 0.34, 0.68, 0.36, 0.64, 0.012); part(0xa8323a, 0.08, 0.18, 0.74, 0.9, 0.012); } else if (kind === 'sf') { part(0xe8e4da, 0, 1, 0, 1); part(0xc9a03c, 0, 1, 0, 0.1, 0.012); part(0xc9a03c, 0, 1, 0.9, 1, 0.012); part(0xb07a28, 0.36, 0.64, 0.3, 0.72, 0.012); } else part(kind, 0, 1, 0, 1);
     });
   }
@@ -332,7 +336,7 @@ export class Paint {
   run(p, q, fn) { return this.at((p[0] + q[0]) / 2, 0, (p[1] + q[1]) / 2, Math.atan2(p[1] - q[1], q[0] - p[0]), (a) => fn(a, Math.hypot(q[0] - p[0], q[1] - p[1]))); }
   /** A sign that stands out from a wall at x, y its foot, h high: its letters one under another on both sides, a rounded head. w: how far it stands out. */
   blade(word, c, ink, h, w, x, y, z = 0.08, o = {}) {
-    const n = word.length, t = 0.16, k = h * 0.94 / n;
+    const n = word.length, t = 0.16, k = h * 0.94 / n; c = smooth(c);
     this.box(c, t, h, w, x, y, z + w / 2); if (o.edge !== undefined) for (const s of [0, 1]) this.box(o.edge, t * 1.5, 0.05, w * 1.06, x, y + s * h - 0.02, z + w / 2);
     if (o.cap !== undefined) this.ball(o.cap, w * 0.42, x, y + h, z + w / 2, 0.5, 0.8, 1, 8);
     for (const s of [-1, 1]) this.at(x, y, z + w / 2, s * Math.PI / 2, (a) => { for (let i = 0; i < n; i++) if (word[i] !== ' ') a.text(ink, word[i], k * 0.74, 0, h * 0.97 - (i + 1) * k + k * 0.13, t / 2 + 0.012, 0, 0.2); });
@@ -340,6 +344,7 @@ export class Paint {
   }
   /** A theatre's canopy: w wide, d deep, h high, its foot at y, lit underneath, a white board for the bill, bulbs along its edge. */
   marquee(c, w, d, h, x, y, o = {}) {
+    c = smooth(c); if (o.trim !== undefined) o = { ...o, trim: smooth(o.trim) };
     this.box(c, w, h, d, x, y, d / 2); this.face('lit', [x - w / 2 + 0.05, y - 0.012, 0.02], [x + w / 2 - 0.05, y - 0.012, 0.02], [x + w / 2 - 0.05, y - 0.012, d - 0.05], [x - w / 2 + 0.05, y - 0.012, d - 0.05]);
     const E = (a, l) => { if (o.board !== undefined) a.pane(o.board, l - 0.14, h * 0.62, 0, y + h * 0.17); a.lump(o.trim ?? c, l, 0.05, 0.04, 0, y).lump(o.trim ?? c, l, 0.05, 0.04, 0, y + h - 0.05); if (o.word) a.text(o.ink ?? 0x202020, o.word, h * 0.42, 0, y + h * 0.28, 0.03, 0, 0.18); };
     this.at(x, 0, d, 0, (a) => E(a, w)); for (const s of [-1, 1]) this.at(x + s * w / 2, 0, d / 2, s * Math.PI / 2, (a) => { if (o.board !== undefined) a.pane(o.board, d - 0.14, h * 0.62, 0, y + h * 0.17); a.lump(o.trim ?? c, d, 0.05, 0.04, 0, y).lump(o.trim ?? c, d, 0.05, 0.04, 0, y + h - 0.05); });
@@ -348,7 +353,7 @@ export class Paint {
   /** Letters h high from y up, their middle at x, on the wall (z out); t: their thickness (0: painted on). back: open letters, seen from behind as well (the wrong way round, as they are). */
   text(c, s, h, x, y, z = 0.02, t = 0, bold = 0.17, back = false) {
     const k = h / 6, W = [...s].map((ch) => (ch === ' ' ? 2.6 : ch === 'I' || ch === '1' || ch === "'" || ch === '.' ? 2.4 : ch === 'M' || ch === 'W' ? 5.4 : 5.4)), all = W.reduce((a, b) => a + b, 0) - 1.4, b = h * bold / 2;
-    let u = -all / 2;
+    let u = -all / 2; c = smooth(c);
     [...s].forEach((ch, i) => {
       const o = ch === 'I' || ch === '1' || ch === "'" || ch === '.' ? -1.5 : 0;
       for (const l of strokes(ch)) for (let j = 0; j + 1 < l.length; j++) {
@@ -379,6 +384,7 @@ export class Paint {
   }
   /** A canvas awning on a wall, w wide, h high, standing out by d; stripes of a second colour. */
   awning(c, w, h, d, x, y, c2 = null) {
+    c = smooth(c); if (c2 !== null) c2 = smooth(c2);
     const n = c2 !== null && !this.lite ? Math.max(3, Math.round(w / 0.16)) : 1;
     for (let i = 0; i < n; i++) { const a = x - w / 2 + w * i / n, b = a + w / n, q = i % 2 ? c2 : c; this.face(q, [a, y, d], [b, y, d], [b, y + h, 0.01], [a, y + h, 0.01]).face(q, [a, y - 0.07, d], [b, y - 0.07, d], [b, y, d], [a, y, d]).face(q, [b, y - 0.002, d], [a, y - 0.002, d], [a, y + h - 0.002, 0.01], [b, y + h - 0.002, 0.01]); }
     return this.face(c, [x - w / 2, y, 0.01], [x - w / 2, y, d], [x - w / 2, y + h, 0.01]).face(c, [x + w / 2, y, d], [x + w / 2, y, 0.01], [x + w / 2, y + h, 0.01]);
