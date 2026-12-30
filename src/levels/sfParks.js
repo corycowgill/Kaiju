@@ -35,7 +35,8 @@ export async function loadParks(url) {
 // (footprints that are no houses: the old market's arch in Walton Square, the pavilion of Woh Hei Yuen)
 const NOT_HOUSES = new Set(['b1190', 'b1337']);
 // where no tree of the survey's may stand: before the works of art, round the carousel
-const OPEN = [[289.6, 267.6, 3.2], [41.8, 214.6, 3.4], [-63.9, -333.5, 1.7], [-100.6, -343.4, 2.4], [48.3, 238.55, 1.2], [9.2, 12.4, 2.4], [-23.5, -213.5, 3.2], [-29.5, -221.5, 3.4], [-25.5, -217.5, 3.0], [284.2, 67.9, 1.6]];
+const OPEN = [[-171, 287.3, 1.8], [-168.5, 286.9, 1.8], [-166, 286.5, 1.8], [289.6, 267.6, 3.2], [41.8, 214.6, 3.4], [-63.9, -333.5, 1.7], [-100.6, -343.4, 2.4], [48.3, 238.55, 1.2], [9.2, 12.4, 2.4], [-23.5, -213.5, 3.2], [-29.5, -221.5, 3.4], [-25.5, -217.5, 3.0], [284.2, 67.9, 1.6]];
+const open = (x, z) => !OPEN.some((o) => Math.hypot(o[0] - x, o[1] - z) < o[2]);
 /** The layout without what the survey takes the place of: its polygons, the stretches of its paths and the trees in the parks. */
 export function clearForParks(L, J) {
   const gone = new Set(J.gone), key = (t) => t[0] + ',' + t[1], mine = new Set([...J.trees, ...J.noTrees].map(key));
@@ -44,7 +45,7 @@ export function clearForParks(L, J) {
   const byHand = new Set([J.lombard?.road, SOUTH_PARK.road, 'road_447']); L.roads = L.roads.filter((r) => !byHand.has(r.id)); // (the crooked block, sfLombard.js, and the lane round South Park, sfGardens.js; Filbert Street is Levi's Plaza from Sansome to Battery)
   for (const k of ['blocks', 'buildings']) if (L[k]) L[k] = L[k].filter((b) => !NOT_HOUSES.has(b.id));
   L.paths = L.paths.flatMap((q, i) => (J.paths[i] ? J.paths[i].map((points) => ({ ...q, points })) : [q]));
-  if (L.trees) L.trees = L.trees.filter((t) => !mine.has(key(t))).map((t) => (t[2] === 'park' && t[0] > 172 && t[0] < 199 && t[1] > 240 && t[1] < 267 ? [t[0], t[1], 'plane', 0.8] : t)); // (South Park's are planes)
+  if (L.trees) L.trees = L.trees.filter((t) => !mine.has(key(t)) && open(t[0], t[1])).map((t) => (t[2] === 'park' && t[0] > 172 && t[0] < 199 && t[1] > 240 && t[1] < 267 ? [t[0], t[1], 'plane', 0.8] : t)); // (South Park's are planes)
 }
 
 function mats() {
@@ -319,7 +320,7 @@ export function buildSfParks(c) {
   const paved = kit.paved = (x, z, r = 0) => (HARD.get(hk(x, z)) || []).some((p) => (r ? [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]] : [[0, 0]]).some(([a, b]) => inside(p, x + a, z + b)));
 
   // ---- what grows ----
-  for (const [x, z, kind, s] of J.trees) if (!blocked(x, z) && !OPEN.some((o) => Math.hypot(o[0] - x, o[1] - z) < o[2])) tree(x, z, s, kind);
+  for (const [x, z, kind, s] of J.trees) if (!blocked(x, z) && open(x, z)) tree(x, z, s, kind);
   const beds = [...J.ground.bed?.g || [], ...J.ground.bed?.d || []], rough = J.base.rough?.g || [], BL = Object.values(BLOOMS), LF = [LEAFS.mid, LEAFS.dark, LEAFS.light, LEAFS.mid, LEAFS.grey];
   // (each bed keeps to a few kinds: which, by where it lies)
   scatter(beds, lite ? 1.2 : 0.62, (x, z, q) => {
