@@ -1072,6 +1072,7 @@ export function buildSeattle(scene, world, opts, K) {
     scene.add(b.group); buildings.push(b); grid.add(b);
     const def = _landmarkGLB(lm.id);
     if (def) {
+      if (def.pull) b.uproot = def.pull; if (def.metal) b.destructionMaterial = 'metal'; // (a sculpture: it comes up whole, and can be thrown)
       // seattle-design's models are built at true size: uniform 0.2 u/m (a spire
       // makes the layout's roof height a poor scale reference)
       const h = def.trueHeightM * S;
