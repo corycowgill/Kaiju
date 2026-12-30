@@ -49,6 +49,7 @@ import { DOWNTOWN } from './sfDowntown.js';
 import { CIVIC } from './sfCivic.js';
 import { PIER39 } from './sfShore.js';
 import { loadParks, clearForParks, buildSfParks } from './sfParks.js';
+import { SOUTH_PARK } from './sfGardens.js';
 import { sfTown } from './sfFronts.js';
 import { sfFleet } from './sfVehicles.js';
 import { alignWaterfront, joinNet, stopMarks, medians, mendWays, openWays, lookOfRoads, slantedLots, reserveRuns, reservePalms, roadFinder, keepClear, offReserve } from './sfStreets.js';
@@ -135,7 +136,7 @@ export async function loadSfLayout() {
   // (the Broadway and Stockton tunnels, and the bus ramps under the Transit Center, are below the street: not drawn. Broadway's
   // ran on as an avenue through the blocks above it, into the front of a hospital; the streets up there are roads of their own)
   const under = new Set((raw.roads || []).filter((r) => r.tunnel).map((r) => r.id));
-  raw.roads = (raw.roads || []).filter((r) => !under.has(r.id));
+  raw.roads = (raw.roads || []).filter((r) => !under.has(r.id) && r.id !== SOUTH_PARK.road); // (South Park's lane is drawn by hand, sfGardens.js, narrower than a street: the houses round it are not cut back from one)
   // (nor do cars drive up to a tunnel's mouth, to turn round in front of it)
   if (raw.roadGraph) raw.roadGraph.edges = raw.roadGraph.edges.filter((e) => !under.has(e.road) && !TUNNEL_ENDS.has(e.road));
   raw.roads = raw.roads.flatMap((r) => (BROADWAY[r.id] ? BROADWAY[r.id].map(([, points], i) => ({ ...r, id: i ? r.id + ':' + i : r.id, points })) : [r]));
@@ -176,7 +177,8 @@ export async function loadSfLayout() {
   }
   // (what stands in a landmark, or whole in another lot, is not built: lots.js)
   const oneOff = new Set(_HEROES.map((h) => h.id));
-  _layout.buildings = settleLots(_layout, { made: (lm) => !oneOff.has(lm.id), keep: (o) => o.podiumOf });
+  // (a one-off's own box lies square to the map, twice its size where the streets run aslant: south of Market Street its empty corners took the neighbours away)
+  _layout.buildings = settleLots({ ..._layout, landmarks: _layout.landmarks.map((lm) => (lm.lot ? { ...lm, ...lm.lot } : lm)) }, { made: (lm) => !oneOff.has(lm.id), keep: (o) => o.podiumOf });
   _layout.approaches = (raw.approaches || []).map((p) => (Array.isArray(p) ? [+p[0], +p[1]] : [+p.x, +p.z]));
   // Optional: the parks are scattered procedurally without it (meta.trees
   // false: no survey, no fetch and no 404)

@@ -2,12 +2,13 @@
 and are dropped whole, and the block lay bare. Boxes of their own inside what is left of their outline, written into
 assets/levels/sf_streets.json as lots: [[x, z, w, d, rot, h, zone, style] ..] (sfStreets.js slantedLots).
 
-    python tools/build_sf_lots.py <folder with net.json and drawn_bare.json>
+    python tools/build_sf_lots.py <folder with streets.json and drawn.json>
 
 after build_sf_streets.py (which leaves the lots there are as they are, and wants to be run once more after it, with a drawn.json of
-the level as it then stands, for the pavements between). The files come out of the running level, drawn_bare.json without the lots:
-net.json { net: [[ax, az, bx, bz, way, median, width] ..] } its streets (world.levelStats.net); drawn_bare.json [[x, z, w, d, h, [hw, hd, c, s] | 0] ..]
-its buildings (world.buildings, obb where turned)."""
+the level as it then stands, for the pavements between). The files come out of the level: streets.json [[width, [[x, z] ..]] ..] every
+street as it is drawn, alleys too (loadSfLayout().roads; a lot in an alley is dropped again when the level starts), drawn.json
+[[x, z, w, d, h, [hw, hd, c, s] | 0] ..] the buildings that stand (world.buildings, obb where turned), lots among them. The lots that
+stand stay as they are, by number (what they look like goes by it); the others give up their places to new ones."""
 import collections, glob, json, math, os, re, sys
 import numpy as np, shapely
 from shapely.geometry import Polygon, LineString, box, Point
@@ -16,9 +17,9 @@ from shapely.strtree import STRtree
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..') + '/'; IN = sys.argv[1]
 L=json.load(open(R+'assets/levels/sf_layout.json',encoding='utf8')); S=json.load(open(R+'assets/levels/sf_streets.json',encoding='utf8'))
 fix=lambda q:(lambda g:g if g.is_valid else g.buffer(0))(Polygon(q))
-net=json.load(open(IN+'/net.json'))['net']; walk=unary_union([LineString([(a,b),(c,d)]).buffer(w/2+1.2,quad_segs=3) for a,b,c,d,_,_,w in net if (a,b)!=(c,d)])
+walk=unary_union([LineString(q).buffer(w/2+.66,quad_segs=3) for w,q in json.load(open(IN+'/streets.json')) if len(q)>1])
 def rect(x,z,w,d,c,s): return Polygon([(x+c*u*w/2+s*v*d/2, z-s*u*w/2+c*v*d/2) for u,v in ((-1,-1),(1,-1),(1,1),(-1,1))])
-D=[rect(x,z,o[0]*2,o[1]*2,o[2],o[3]) if o else box(x-w/2,z-d/2,x+w/2,z+d/2) for x,z,w,d,h,o in json.load(open(IN+'/drawn_bare.json')) if h>.5]; TD=STRtree(D)
+D=[rect(x,z,o[0]*2,o[1]*2,o[2],o[3]) if o else box(x-w/2,z-d/2,x+w/2,z+d/2) for x,z,w,d,h,o in json.load(open(IN+'/drawn.json')) if h>.5]; TD=STRtree(D)
 other=[fix(p['polygon']) for p in L['parks'] if len(p['polygon'])>2]+[fix(w['polygon']) for w in L['water'] if len(w.get('polygon') or [])>2]+[box(*y) for y in S['yard']]+[Polygon([(-58.3,-109.6),(-58.8,-118.8),(-45.4,-110.4)]).buffer(.4), Point(-49.9,-111.7).buffer(2.4)]
 other+=[rect(l['x'],l['z'],l['w'],l['d'],math.cos(l.get('rot') or 0),math.sin(l.get('rot') or 0)) for l in L['landmarks'] if l.get('kind') not in('district','line','bridge')]; TO=STRtree(other)
 taken={'fill_b%d'%i for i in (0,1,2,3,16)} # (on the railway's yard and Willie Mays Plaza: sfStation.js clearYard)
@@ -59,5 +60,9 @@ for b in L['buildings']:
         made.append(r); rem=rem.difference(rect(*r[:4],math.cos(r[4]),math.sin(r[4])).buffer(.1,join_style=2))
     if made: n+=1
     for x,z,w,d,a in made: out.append([round(float(v),k) for v,k in ((x,2),(z,2),(w,2),(d,2),(a,3))]+[b['height'],b['zone'],b.get('style') or ''])
-print(n,'houses,',len(out),'boxes, area',round(sum(o[2]*o[3] for o in out))); print(collections.Counter(o[6] for o in out))
+was=S.get('lots') or []; box_=lambda o:rect(*o[:4],math.cos(o[4]),math.sin(o[4]))
+stands=[bool(sum(D[i].intersection(box_(o)).area for i in TD.query(box_(o)))>.45*o[2]*o[3]) for o in was]; new=sorted(out,key=lambda o:-o[2]*o[3]); out=[]
+for o,s in zip(was,stands): out.append(o if s or not new else new.pop(0)) # (one that is dropped keeps its number while there is no other for it)
+out+=new
+print(n,'houses anew,',sum(stands),'lots kept of',len(was),', now',len(out),', area',round(sum(o[2]*o[3] for o in out))); print(collections.Counter(o[6] for o in out))
 S['lots']=out; json.dump(S,open(R+'assets/levels/sf_streets.json','w',encoding='utf8',newline='\n'),separators=(',',':'),ensure_ascii=False)
