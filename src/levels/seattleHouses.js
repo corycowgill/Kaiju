@@ -56,7 +56,7 @@ function boxOf(R) {
 /** One house. near: with everything on it; else what one sees of it from further off, and far: from across the city. at: its place on the map */
 function make(o, near, at, far = false) {
   const a = new Skin(false), sd0 = hash(at.x * 3.17 + at.z), rnd = (i) => hash(sd0 * 977 + i * 13.7), K = o.k, H = o.h, sh = H / o.lv;
-  const old = K === 'W' || K === 'O' || K === 'C', wall = WALL[K][o.a] || 'nGrey', blank = PLAIN[o.a] || 'conc', main = TONE[o.a] ?? 0xb3afa5, second = TONE[o.b] ?? 0xe4e2da, stone = old ? (o.a === 'cream' ? 0xe9e3d2 : 0xd6ccb6) : 0xcfcbc0, iron = METAL + 0x2a2c2e;
+  const old = K === 'W' || K === 'O' || K === 'C', wall = o.id === 'kiro_tv' ? 'white' : WALL[K][o.a] || 'nGrey', blank = PLAIN[o.a] || 'conc', main = TONE[o.a] ?? 0xb3afa5, second = TONE[o.b] ?? 0xe4e2da, stone = old ? (o.a === 'cream' ? 0xe9e3d2 : 0xd6ccb6) : 0xcfcbc0, iron = METAL + 0x2a2c2e;
 
   // ---- the parts they are made of; x along a side, z out of it ----
   /** n storeys of a strip on a side from y0 to y1, from t0 to t1 of its length, k out of it. */
@@ -294,9 +294,33 @@ function make(o, near, at, far = false) {
     if (K === 'O' && near && n > 4 && rnd(22) < 0.4) { const t = spots(p.R, 1, 0.7, 500)[0]; if (t) { const [x, z] = t, y = p.hi; for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) a.limb(iron, [x + u * 0.3, y, z + v * 0.3], [x + u * 0.26, y + 0.55, z + v * 0.26], 0.025, 0.025, 4); a.cyl('cedar', 0.42, 0.44, 0.85, 12, x, y + 0.55, z).lathe(0x4a4640, [[0.48, 0], [0.02, 0.3]], 12, x, y + 1.4, z); } }
     if (K === 'N' && near) for (const [x, z] of spots(p.R, 3, 0.6, 700)) a.box('sedum', 1.1, 0.08, 0.8, x, p.hi, z, B.ry, 'sedum');
   });
+  if (!far && EXTRA[o.id]) EXTRA[o.id](a, S0, near);
   return a;
 }
 
+/** What a few of them have that no other has. a.at's frame is the plan's; S0: its sides; near: with everything on it. */
+const flip = (g) => { const I = g.index.array, n = g.attributes.normal.array; for (let i = 0; i < I.length; i += 3) { const k = I[i]; I[i] = I[i + 1]; I[i + 1] = k; } for (let i = 0; i < n.length; i++) n[i] = -n[i]; return g; };
+/** A television station's dish, r across its mouth, looking up to the south. */
+const dish = (a, r, x, y, z, ry = 0.5) => { const g = () => new THREE.SphereGeometry(r * 1.25, 10, 3, 0, 6.2832, 0, 0.93), up = 2.3; a.limb(METAL + 0x9ba0a2, [x, y, z], [x, y + r * 0.9, z], 0.05, 0.04, 5); a.geo(0xd5d8d8, g(), x, y + r * 1.9, z, ry, up).geo(0xf2f3f1, flip(g()), x, y + r * 1.9, z, ry, up); const n = [Math.sin(ry) * Math.sin(up), Math.cos(up), Math.cos(ry) * Math.sin(up)], m = (k) => [x - n[0] * k, y + r * 1.9 - n[1] * k, z - n[2] * k]; a.limb(0x55595c, m(-r * 1.1), m(r * 0.2), 0.02, 0.03, 4); };
+const EXTRA = {
+  komo_plaza_west(a, S0, near) {
+    const s = S0.reduce((b, e) => (e.nz - e.nx * 1.1 > b.nz - b.nx * 1.1 && e.nx < -0.3 && e.nz > 0.3 ? e : b), { nx: 0, nz: 0, l: 1, x: -2.2, z: 5.1, ry: -0.8 });
+    a.at(s.x, 0, s.z, s.ry, () => { // (the news, on the corner of Fourth and Denny)
+      a.box(0x1c1f22, 2.1, 1.34, 0.14, 0, 1.12, 0.09).box(GLOW + 0x2a5fa8, 1.96, 1.2, 0.02, 0, 1.19, 0.165).box(GLOW + 0x7fb8e8, 1.96, 0.42, 0.012, 0, 1.6, 0.172).box(GLOW + 0xc8202c, 1.96, 0.2, 0.012, 0, 1.24, 0.172);
+      if (!near) return; a.text('NEWS', 0.3, -0.5, 1.62, 0.18, 0, GLOW + 0xffffff, { deep: 0.006, bold: 0.12 }).text('RAIN LATER', 0.12, 0, 1.275, 0.18, 0, GLOW + 0xffffff, { deep: 0.006 }); for (const [x, h] of [[0.2, 0.2], [0.34, 0.34], [0.46, 0.26], [0.6, 0.4], [0.74, 0.22], [0.86, 0.3]]) a.box(GLOW + 0x1c3f70, 0.1, h, 0.01, x, 1.46, 0.176);
+    });
+    const y = 3.12; a.cyl(0x8a8f92, 1.5, 1.5, 0.14, near ? 24 : 12, 0.6, y, 3.7).lathe(0xf4f2ea, [[1.18, 0.146], [1.06, 0.147]], near ? 24 : 12, 0.6, y, 3.7); for (const e of [-0.26, 0.26]) a.box(0xf4f2ea, 0.1, 0.012, 0.9, 0.6 + e, y + 0.14, 3.7); a.box(0xf4f2ea, 0.44, 0.012, 0.1, 0.6, y + 0.14, 3.7);
+    for (const [x, z, r] of near ? [[-1.6, -4.6, 0.52], [-0.3, -5.2, 0.42], [0.8, -4.2, 0.6], [-1.7, -2.6, 0.36]] : [[0.4, -4.4, 0.6]]) dish(a, r, x, y, z);
+  },
+  kiro_tv(a, S0, near) {
+    for (const s of S0) { // (white slabs, each window with round corners in a frame that stands out)
+      if (s.l < 1.3 || s.f < 1) continue; const n = Math.max(1, Math.floor(s.l / 0.98)), W = s.l / n, w = Math.min(0.66, W - 0.24);
+      a.at(s.x, 0, s.z, s.ry, () => { for (let i = 0; i < n; i++) for (const y of [0.3, 1.22, 2.14]) { const x = -s.l / 2 + W * (i + 0.5), h = 0.62, c = 0.15, l = x - w / 2, r = x + w / 2, k = 0.03, P = (e, g) => [[l - e + g, y - e], [r + e - g, y - e], [r + e, y - e + g], [r + e, y + h + e - g], [r + e - g, y + h + e], [l - e + g, y + h + e], [l - e, y + h + e - g], [l - e, y - e + g]].map(([u, v]) => [u, v]), G = P(0, c), F = P(0.09, c + 0.04), v = (q, z) => [q[0], q[1], z], glass = SHINY + 0x2a343a;
+        a.quad(glass, v(G[7], k), v(G[2], k), v(G[3], k), v(G[6], k)).quad(glass, v(G[0], k), v(G[1], k), v(G[2], k), v(G[7], k)).quad(glass, v(G[6], k), v(G[3], k), v(G[4], k), v(G[5], k)); for (let j = 0; j < 8; j++) { const e = (j + 1) % 8; a.quad(0xf4f2ea, v(F[j], 0.075), v(F[e], 0.075), v(G[e], 0.075), v(G[j], 0.075)); if (near) a.quad(0xd2d0c8, v(F[j], 0), v(F[e], 0), v(F[e], 0.075), v(F[j], 0.075)); } } });
+    }
+    if (near) for (const [x, z, r] of [[1.6, -5.6, 0.5], [0.4, -4.6, 0.38]]) dish(a, r, x, 3.12, z);
+  },
+};
 const _made = new Map();
 /** The house as a model of the game's: { url, h: how high its box is, far: what stands for it far off, tris, tint: its rubble }. detail: 2 with everything on it, 1 plainer, 0 as from across the city. */
 export function houseTemplate(K, o, at, detail) {
