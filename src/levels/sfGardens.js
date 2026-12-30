@@ -9,7 +9,7 @@ import { LEAFS, BLOOMS, pedestal } from './sfParks.js';
 const TAU = Math.PI * 2, R = 0.157, POOL = 'pool', IRON = 0x1f2624, GRAN = 0xb3ada0;
 
 export function gardens(k) {
-  telegraphHill(k); levis(k); towers(k); yerbaBuena(k); roofPark(k); hallidie(k); mays(k); southPark(k);
+  telegraphHill(k); levis(k); towers(k); yerbaBuena(k); roofPark(k); hallidie(k); mays(k); southPark(k); small(k);
 }
 
 /** A rise in a lawn: a dome of grass r wide and h high. */
@@ -30,8 +30,10 @@ function telegraphHill(k) {
     for (const s of [-1, 1]) { const q = side(pts, s * (w / 2 + 0.05)); if (wood) k.along(q, 0.7, (px, pz, ry, n) => { if (!k.blocked(px, pz)) k.hard.piece(px, pz, n / 2, ry, (a) => a.box(smooth(0x8a7256), n, 0.035, 0.05, 0, 0.19).box(smooth(0x7a644a), n, 0.025, 0.03, 0, 0.1).box(smooth(0x7a644a), 0.05, 0.24, 0.05, -n / 2)); }); else if (l > 0.6) k.railing(q, 0.2, 0x3a4442, { bars: 0, bay: 0.8 });
       if (l > 2) k.along(side(pts, s * (w / 2 + 0.42)), 0.62, (px, pz) => { const e = hash(px, pz); if (k.paved(px, pz, 0.15)) return; if (e < 0.35) k.bloom(px, pz, 0.26, 0.34 + e * 0.5, LEAFS.mid, [BLOOMS.magenta, BLOOMS.violet, BLOOMS.white, BLOOMS.orange][Math.floor(e * 11.4)]); else k.bush(px, pz, 0.24 + e * 0.14, 0.3 + e * 0.4, e > 0.7 ? LEAFS.light : LEAFS.dark); }); }
   }
-  // Coit Tower's forecourt: a parapet round the bluff, the viewers on it, a round bed where Columbus stood
-  const C = [-26.8, -219.6]; k.wall(Array.from({ length: 19 }, (_, i) => { const t = Math.PI * (0.92 + i / 18 * 1.16); return [C[0] + Math.cos(t) * 5.5, C[1] + Math.sin(t) * 5.5]; }), 0.19, 0.12, 0xc4bdab, 0xcfc8b6);
+  // Coit Tower's forecourt: the round of parked cars about its island, broad steps to the door, a parapet round the bluff, the viewers on it, a round bed where Columbus stood
+  const C = [-26.8, -219.6], round = (r) => Array.from({ length: 30 }, (_, i) => [C[0] + Math.cos(i / 30 * TAU) * r, C[1] + Math.sin(i / 30 * TAU) * r]); k.paint(smooth(0x4c4e50), [round(4.3), round(1.7).reverse()], 0.056); k.line(smooth(0xc4bdab), [...round(1.72), round(1.72)[0]], 0.1, 0.064); k.line(smooth(0xc4bdab), [...round(4.35), round(4.35)[0]], 0.12, 0.064); for (let i = 0; i < 12; i++) { const t = (0.62 + i * 0.075) * Math.PI; k.line(smooth(0xe6e2d8), [[C[0] + Math.cos(t) * 3.3, C[1] + Math.sin(t) * 3.3], [C[0] + Math.cos(t) * 4.2, C[1] + Math.sin(t) * 4.2]], 0.04, 0.064); }
+  k.paint(smooth(0xb7b0a0), [[[-27.0, -215.4], [-23.6, -216.0], [-22.4, -210.2], [-25.6, -209.8]]], 0.055); k.steps(2.6, [[-25.2, -215.3], [-24.7, -213.4]], 0.062); k.steps(2.6, [[-24.6, -212.6], [-24.2, -210.9]], 0.062); for (const [x, z, r] of [[-27.0, -213.4, 1.7], [-22.4, -214.0, -1.4]]) k.bench(x, z, r); k.put(k.PR.flagCA, -27.3, -211.6, 0); k.put(k.PR.flagUS, -21.7, -212.6, 0); k.lamp(-26.9, -215.0); k.lamp(-23.0, -215.7);
+  k.wall(Array.from({ length: 19 }, (_, i) => { const t = Math.PI * (0.92 + i / 18 * 1.16); return [C[0] + Math.cos(t) * 5.5, C[1] + Math.sin(t) * 5.5]; }), 0.19, 0.12, 0xc4bdab, 0xcfc8b6);
   for (let i = 0; i < 7; i++) { const t = Math.PI * (1.05 + i / 6 * 0.9), x = C[0] + Math.cos(t) * 5.1, z = C[1] + Math.sin(t) * 5.1; if (!k.blocked(x, z)) k.hard.piece(x, z, 0.12, Math.PI / 2 - t, (a) => a.lathe(smooth(0x3f5a52), [[0.06, 0], [0.025, 0.04], [0.02, 0.22]], 6).add(smooth(0x4d6e64), new THREE.CylinderGeometry(0.05, 0.05, 0.15, 8).rotateX(Math.PI / 2), 0, 0.27, 0)); }
   for (let i = 0; i < 14; i++) { const t = i / 14 * TAU; k.bloom(C[0] + Math.cos(t) * 0.55, C[1] + Math.sin(t) * 0.55, 0.22, 0.22, LEAFS.mid, i % 2 ? BLOOMS.red : BLOOMS.yellow); } k.place('columbus_plinth', ...C, 0.3, [0.7, 0.7, 0.45], (a) => a.box(0xb8b0a0, 0.8, 0.06, 0.8).box(0xb8b0a0, 0.58, 0.4, 0.58, 0, 0.06), { hp: 30, soft: true });
 }
@@ -167,6 +169,18 @@ function southPark(k) {
   const path = (u) => Math.sin(u * 0.42) * 0.85; k.line(smooth(0xcfc9ba), Array.from({ length: 41 }, (_, i) => S.w(-14.5 + i * 0.725, path(-14.5 + i * 0.725))), 0.62, 0.07);
   for (let u = -13; u < 13; u += 0.8) for (const s of [-1, 1]) { const h = 0.05 + 0.09 * Math.max(0, Math.sin(u * 0.42 * 2 + s)), q = Math.atan2(path(u + 0.4) - path(u - 0.4), 0.8); if (h > 0.07) S.hard(u, path(u) + s * 0.4, 0.4, -q, (a) => a.box(0xc4beb0, 0.82, h, 0.1)); }
   S.hard(6.6, 0.9, 1.3, 0.2, (a) => { const T = smooth(0xe8e4d8), r = smooth(0x3a6a8a); for (let i = 0; i < 5; i++) { const x = -1.1 + i * 0.55, n = 8; for (let j = 0; j < n; j++) { const P = (t) => [x, Math.sin(t / n * Math.PI) * (0.55 + 0.12 * Math.sin(i * 1.7)), -0.55 + 1.1 * t / n]; a.limb(T, P(j), P(j + 1), 0.022, 0.022, 5); } } for (let j = 1; j < 8; j++) { const y = Math.sin(j / 8 * Math.PI) * 0.56, z = -0.55 + 1.1 * j / 8; a.limb(r, [-1.1, y, z], [1.1, y, z], 0.009, 0.009, 3); } });
-  for (const [u, v] of [[-9, 1.0], [-3.4, -1.1], [1.5, 1.2]]) S.put(k.PR.table, u, v, 0.3); for (const [u, v] of [[-11.8, -0.7], [-7.4, 1.3], [-5.6, -1.3], [-1.2, 1.4], [2.8, -1.2], [9.6, -0.9], [12, 0.8]]) S.tree(u, v, 0.55 + hash(u, v) * 0.1, 'plane'); for (const u of [-10, -4.4, 0.6, 5, 10.8]) S.lamp(u, -path(u) * 0.4 + 1.5);
+  for (const [u, v] of [[-9, 1.0], [-3.4, -1.1], [1.5, 1.2]]) S.put(k.PR.table, u, v, 0.3); for (const u of [-10, -4.4, 0.6, 5, 10.8]) S.lamp(u, -path(u) * 0.4 + 1.5);
   void hard;
+}
+
+// ---- small parks: what the survey's areas do not say ----
+function small(k) {
+  // Woh Hei Yuen's pavilion: red posts under two roofs of green tile, their corners turned up
+  k.place('woh_hei_yuen_pavilion', -100.2, -61.0, R, [1.7, 1.7, 1.55], (a) => {
+    const D = smooth(0xa8322a), T = smooth(0x3f7a5a), n = 6, P = (r, y, i) => [Math.sin(i / n * TAU) * r, y, Math.cos(i / n * TAU) * r]; a.prism(0xa9a398, oval(0.95, 0.95, 6), 0, 0.1, { top: 0xb4aea2 });
+    for (let i = 0; i < n; i++) { a.limb(D, P(0.72, 0.1, i), P(0.72, 0.72, i), 0.045, 0.045, 6).limb(D, P(0.72, 0.68, i), P(0.72, 0.68, i + 1), 0.03, 0.03, 4).limb(D, P(0.36, 0.95, i), P(0.36, 1.14, i), 0.03, 0.03, 4); }
+    for (const [r, r1, y, h] of [[1.08, 0.36, 0.7, 0.3], [0.6, 0.03, 1.1, 0.34]]) { for (let i = 0; i < n; i++) { const m = (p, q, t) => p.map((v, j) => v + (q[j] - v) * t), A = P(r, y + 0.07, i), B = P(r, y + 0.07, i + 1), M = m(A, B, 0.5); M[1] = y; const C = P(r1, y + h, i + 1), E = P(r1, y + h, i), Q = m(C, E, 0.5); a.face(T, A, M, Q, E).face(T, M, B, C, Q).face(smooth(0x6a3a2c), Q, M, A, E).face(smooth(0x6a3a2c), C, B, M, Q).limb(smooth(0xc9a03c), A, E, 0.022, 0.018, 4); } } a.ball('gold', 0.06, 0, 1.48, 0, 1, 1.4, 1, 7);
+  }, { name: 'Woh Hei Yuen', hp: 45, soft: false, tint: 0x3f7a5a });
+  // the ball field of Victoria Manalo Draves Park, home by its south corner
+  k.diamond(k, -18.1, 363.9, 0.785, 6, 6, 0, [-1, 1]);
 }

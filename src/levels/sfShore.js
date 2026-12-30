@@ -21,16 +21,16 @@ export function shore(k) {
 
 // ---- along every edge ----
 function edges(k, built) {
-  const { L, isWater, pointInPoly, piers, hard, flat, lite } = k, pub = new Set(['876', '877', '880', '882', '890', '903', '908', '915', '923', '930', '931', '872', '883'].map((n) => 'park_' + n)), floats = new Set((k.J.harbor?.decks || []).map((d) => d[0]));
+  const { L, isWater, pointInPoly, piers, hard, flat, lite } = k, pub = new Set(['876', '877', '880', '882', '890', '903', '908', '915', '923', '930', '931', '872', '883'].map((n) => 'park_' + n));
   const walk = (R, step, fn) => { for (let i = 0; i < R.length; i++) { const [ax, az] = R[i], [bx, bz] = R[(i + 1) % R.length], l = Math.hypot(bx - ax, bz - az); if (l < 0.3) continue; const n = Math.max(1, Math.round(l / step)), ux = (bx - ax) / l, uz = (bz - az) / l; for (let j = 0; j < n; j++) { const t = (j + 0.5) / n * l; fn(ax + ux * t, az + uz * t, ux, uz, l / n); } } };
   const on = (x, z) => !!piers?.on(x, z), rail = (x, z, ux, uz, l, fine) => { const y = on(x, z) ? DECK : 0; hard.piece(x, z, l / 2, Math.atan2(-uz, ux), (a) => { const c = smooth(IRON); a.box(c, l, 0.024, 0.034, 0, 0.226).box(c, l, 0.014, 0.014, 0, 0.12).box(c, l, 0.014, 0.014, 0, 0.04).box(c, 0.032, 0.25, 0.032, -l / 2); if (fine && !lite) for (let i = 1, n = Math.round(l / 0.09); i < n; i++) a.box(c, 0.009, 0.17, 0.009, -l / 2 + l * i / n, 0.05); }, y); };
   // the piers: piles where water is, a rail where the public walks, steps where the street is
-  for (const p of L.parks) if (p.surface === 'pier' && p.polygon && !floats.has(p.id)) {
+  for (const p of L.parks) if (p.surface === 'pier' && p.polygon) {
     const R = p.polygon, open = pub.has(p.id); let a2 = 0; for (let i = 0, j = R.length - 1; i < R.length; j = i++) a2 += R[j][0] * R[i][1] - R[i][0] * R[j][1]; if (Math.abs(a2) < 14) continue; const s = a2 > 0 ? 1 : -1;
     walk(R, lite ? 2.2 : 1.1, (x, z, ux, uz, l) => {
       const nx = uz * s, nz = -ux * s, qx = x + nx * 0.3, qz = z + nz * 0.3; if (!on(x - nx * 0.15, z - nz * 0.15)) return;
-      if (isWater(qx, qz) && !on(qx, qz)) { flat.at(x + nx * 0.04, 0, z + nz * 0.04, 0, (a) => a.lathe(TIMBER, [[0.085, -0.15], [0.075, DECK - 0.05]], 5)); if (open && !built(x, z, 0.1)) rail(x - nx * 0.12, z - nz * 0.12, ux, uz, l, p.id === 'park_890'); }
-      else if (!on(qx, qz) && !built(x + nx * 0.35, z + nz * 0.35, 0.12) && !built(x - nx * 0.3, z - nz * 0.3)) hard.piece(x + nx * 0.42, z + nz * 0.42, l / 2, Math.atan2(-uz, ux), (a) => { const q = nx * uz - nz * ux > 0 ? 1 : -1; void q; const d = Math.sign(-Math.sin(Math.atan2(-uz, ux)) * -nx + Math.cos(Math.atan2(-uz, ux)) * nz) || 1; for (let i = 0; i < 4; i++) a.box(0xaaa496, l + 0.01, DECK * (4 - i) / 5, 0.21, 0, 0, d * (-0.3 + i * 0.2)); }, 0);
+      if ((isWater(qx, qz) || isWater(x + nx * 0.9, z + nz * 0.9)) && !on(qx, qz)) { flat.at(x + nx * 0.04, 0, z + nz * 0.04, 0, (a) => a.lathe(TIMBER, [[0.085, -0.15], [0.075, DECK - 0.05]], 5)); if (open && !built(x, z, 0.1)) rail(x - nx * 0.12, z - nz * 0.12, ux, uz, l, p.id === 'park_890'); }
+      else if (!on(qx, qz) && !isWater(x + nx * 0.9, z + nz * 0.9) && !isWater(qx, qz) && !built(x + nx * 0.35, z + nz * 0.35, 0.12) && !built(x - nx * 0.3, z - nz * 0.3)) hard.piece(x + nx * 0.42, z + nz * 0.42, l / 2, Math.atan2(-uz, ux), (a) => { const d = Math.sign(-Math.sin(Math.atan2(-uz, ux)) * -nx + Math.cos(Math.atan2(-uz, ux)) * nz) || 1; for (let i = 0; i < 4; i++) a.box(0xaaa496, l + 0.01, DECK * (4 - i) / 5, 0.21, 0, 0, d * (-0.3 + i * 0.2)); }, 0);
     });
   }
   // the seawall from Pier 39 round to South Beach, and along McCovey Cove
@@ -115,9 +115,9 @@ export const PIER39 = {
   building_q: { draw: pierShops, rotY: -0.13, size: [6.0, 12.6], stone: 0x8f979c, onWater: true },
 };
 function pier39(k) {
-  const F = k.frame(-97.5, -342.6, -0.13), { bloom } = k; // (u along the street, v to the water is minus)
+  const F = k.frame(-97.5, -342.6, -0.13); // (u along the street, v to the water is minus)
   F.ring(smooth(0x9a5a48), -2.9, -1.2, 1.9, 0.22, 0.054).ring(smooth(0xc4baa6), -2.9, -1.2, 1.55, 0.14, 0.062).ring(smooth(0x9a5a48), -2.9, -1.2, 1.2, 0.16, 0.07); // (the paving about the crab)
-  for (const [u, v, r] of [[-7.4, 0.4, 1.25], [2.2, 0.9, 1.4], [6.4, 0.2, 1.1], [-0.2, 1.5, 0.7]]) { F.hard(u, v, r, 0, (a) => a.lathe(0xb0a898, [[r, 0], [r, 0.17], [r - 0.1, 0.17], [r - 0.1, 0.1]], 22).lid(smooth(0x4a3a2a), oval(r - 0.1, r - 0.1, 22), 0.12)); for (let i = 0, n = Math.round(r * r * 11); i < n; i++) { const t = i * 2.39996, q = Math.sqrt((i + 0.5) / n) * (r - 0.18), [x, z] = F.w(u + Math.cos(t) * q, v + Math.sin(t) * q); bloom(x, z, 0.16, 0.2, LEAFS.mid, [BLOOMS.red, BLOOMS.yellow, BLOOMS.violet, BLOOMS.white][Math.floor(q / r * 3.99)], 4); } }
+  for (const [u, v, r] of [[-7.4, 0.4, 1.25], [2.2, 0.9, 1.4], [6.4, 0.2, 1.1], [-0.2, 1.5, 0.7]]) { F.hard(u, v, r, 0, (a) => a.lathe(0xb0a898, [[r, 0], [r, 0.17], [r - 0.1, 0.17], [r - 0.1, 0.1]], 22).lid(smooth(0x4a3a2a), oval(r - 0.1, r - 0.1, 22), 0.12)); for (let i = 0, n = Math.round(r * r * 15); i < n; i++) { const t = i * 2.39996, q = Math.sqrt((i + 0.5) / n) * (r - 0.2), c = [BLOOMS.red, BLOOMS.yellow, BLOOMS.violet, BLOOMS.white][Math.floor(q / r * 3.99)]; F.bush(u + Math.cos(t) * q, v + Math.sin(t) * q, 0.2, 0.2, LEAFS.light, { y: 0.1, n: 5 }).bush(u + Math.cos(t) * q, v + Math.sin(t) * q, 0.2, 0.22, c, { y: 0.13, flower: 1, n: 5, card: 0.5 }); } }
   const pennant = (k.PR.pennant39 ||= k.protoOf((a) => { a.cyl(smooth(0xb4b0a4), 0.07, 0.09, 0.06, 8); [[0x1f4f9c, 3.1], [0xe8e6de, 2.62], [0x1f4f9c, 2.14]].forEach(([c, h]) => a.flag(c, h, 0, 0, 0, 0.5, 1.15)); })); for (let i = 0; i < 6; i++) F.put(pennant, 3.0 + i * 1.05, -1.7, 0);
   for (const [u, v] of [[-9.6, -0.8], [-5.4, 1.5], [0.2, -2.0], [4.4, 1.7], [9.2, -0.6]]) F.put(lantern(k), u, v); for (const [u, v, r] of [[-5.2, -0.5, 0], [0.1, 0.2, 0], [4.2, -0.6, 0], [-8.8, 1.8, 0]]) F.bench(u, v, r);
   // the way between the shops: carts under striped awnings, lamps, bunting overhead; the carousel, two storeys, near the bay

@@ -23,6 +23,16 @@ function beam(a, c, p, q, w) {
 /** Rounded stone or bronze: a ball pulled about, its poles flattened. */
 const lump = (a, c, x, y, z, rx, ry, rz, turn = 0, tilt = 0, n = 14) => a.add(c, new THREE.SphereGeometry(1, n, n >> 1).scale(rx, ry, rz), x, y, z, turn, 0, tilt);
 
+/** A guardian lion on its haunches: curls all over its head, a wide mouth, a paw on a ball or a cub (s). */
+function stoneLion(a, s) {
+  const c = smooth(0xb0ada0), d = smooth(0x94917f); a.box(0x9a978a, 0.42, 0.14, 0.52).box(0xa9a698, 0.36, 0.05, 0.46, 0, 0.14); a.at(0, 0.19, 0, 0, (b) => {
+    lump(b, c, 0, 0.12, -0.1, 0.13, 0.12, 0.13, 0, 0, 10); lump(b, c, 0, 0.17, 0.0, 0.115, 0.15, 0.11, 0, 0, 10); lump(b, c, 0, 0.32, 0.07, 0.1, 0.09, 0.1, 0, 0, 10); lump(b, c, 0, 0.29, 0.15, 0.065, 0.045, 0.05, 0, 0, 8); lump(b, d, 0, 0.262, 0.165, 0.05, 0.016, 0.035, 0, 0, 8);
+    for (let i = 0; i < 16; i++) { const t = i * 2.39996, h = 1 - i / 15 * 1.3, r = Math.sqrt(Math.max(0, 1 - h * h)), z = 0.05 + Math.sin(t) * r * 0.1; if (z < 0.1 || h > 0.5) b.ball(d, 0.032, Math.cos(t) * r * 0.105, 0.33 + h * 0.085, z, 1, 1, 1, 6); }
+    for (const e of [-1, 1]) { b.limb(c, [e * 0.075, 0.2, 0.06], [e * 0.08, e === s ? 0.09 : 0.02, 0.17], 0.042, 0.032, 6).ball(c, 0.042, e * 0.08, e === s ? 0.1 : 0.03, 0.19, 1, 0.7, 1.2, 6).ball(c, 0.06, e * 0.11, 0.05, -0.02, 0.8, 0.8, 1.5, 6).ball(d, 0.012, e * 0.035, 0.345, 0.16, 1, 1, 1, 4).ball(c, 0.022, e * 0.09, 0.39, 0.06, 1, 1.3, 0.6, 5); }
+    b.ball(d, 0.055, s * 0.08, 0.05, 0.19, 1, s > 0 ? 0.8 : 1, s > 0 ? 1.4 : 1, 8).limb(c, [0, 0.12, -0.2], [0, 0.3, -0.21], 0.035, 0.05, 6);
+  });
+}
+
 export function sculpture(k) {
   const { place, placeWet, flow, buildings, lite } = k, N = lite ? 3 : 5, big = (id, x, z, ry, size, draw, label, power, name, o = {}) => place(id, x, z, ry, size, draw, { uproot: { label, power }, name, hp: 70, ...o });
 
@@ -86,5 +96,6 @@ export function sculpture(k) {
     });
   }, 'CRAB', 0.8, 'Pier 39 Crab', { hp: 50, tint: 0xa8582e });
   big('pier39_sea_lion', -110.4, -348.1, 0.5, [0.7, 0.6, 0.85], (a) => { const C = smooth(0x5a4632); a.lathe(0x9a958a, [[0.42, 0], [0.38, 0.18], [0, 0.18]], 14); a.at(0, 0.18, 0, 0, (b) => { b.limb(C, [-0.32, 0.06, 0], [-0.05, 0.13, 0], 0.05, 0.15, 9).limb(C, [-0.05, 0.13, 0], [0.14, 0.36, 0], 0.15, 0.11, 9).limb(C, [0.14, 0.36, 0], [0.18, 0.54, 0], 0.11, 0.075, 8).limb(C, [0.17, 0.55, 0], [0.33, 0.6, 0], 0.075, 0.03, 7); for (const s of [-1, 1]) b.limb(C, [0.08, 0.22, s * 0.1], [0.16, 0.02, s * 0.26], 0.05, 0.02, 5).limb(C, [-0.32, 0.05, s * 0.02], [-0.46, 0.03, s * 0.12], 0.03, 0.012, 4); }); }, 'SEA LION', 0.6, 'Pier 39 Sea Lion', { hp: 40, tint: 0x5a4632 });
-  void N; void oval; void pedestal; void tinted; void placeWet;
+  // the stone lions at the Dragon Gate: she with her cub to the east of Grant Avenue, he with his ball to the west (his is the west's: north is behind them)
+  for (const [id, x, z, s] of [['dragon_gate_lion_e', -17.02, 50.55, 1], ['dragon_gate_lion_w', -21.8, 51.3, -1]]) big(id, x, z, 0.157, [0.42, 0.5, 0.62], (a) => stoneLion(a, s), 'STONE LION', 0.5, 'Dragon Gate Lion', { hp: 30, soft: true, tint: 0xa9a79a });
 }
