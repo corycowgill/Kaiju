@@ -15,7 +15,7 @@ import { LEVEL_KIT as LK } from './chicago.js';
 import { sfGround, sfFacade, tickSfMaterials, createSfTrees, sfWater } from './sfMaterials.js';
 import { createSfHills, sfHillHeight } from './sfLandscape.js';
 import { configureChicagoWear } from './chicagoMaterials.js';
-import { isMobile } from '../quality.js';
+import { isMobile, Q_HIGH } from '../quality.js';
 import { furnitureUPM, CAR_UPM } from '../scale.js';
 import { parkCars } from './parkedCars.js';
 import { cityLights } from './signals.js';
@@ -1536,7 +1536,7 @@ export function buildSf(scene, world, opts, K) {
     const shut = (x, z) => onRing(x, z) || inRingBox(x, z, 1, 1);
     transit = layTransit({ K, scene, world, J: L.town, roads, streets, addBatch, D, M, lite, animators, runs, inB: ([x, z]) => x > B.minX && x < B.maxX && z > B.minZ && z < B.maxZ, shut, roadAt: roadFinder(roads) }, kit);
     for (const [x, z, kind, i] of L.palms || []) if (runs.some(([a, b]) => i >= a && i < b) && !transit.near(x, z, 2.7) && !shut(x, z)) tree(x, z, 0.92 + ((x * 7.3 + z * 3.1) % 1 + 1) % 1 * 0.2, kind);
-    stats.quarters = dressQuarters({ roads, streets, net, sw: SIDEWALK_W, buildings, J: L.town, lite, shut, addBatch, geom: LK.geom, pointInPoly, grounds: L.parks.map((p) => p.polygon), free: (x, z) => !isWater(x, z) && !inWater(x, z) && !onQuay(x, z) && !onLandmark(x, z) && !inYard(x, z, 1), inB: ([x, z]) => x > B.minX && x < B.maxX && z > B.minZ && z < B.maxZ }, kit);
+    stats.quarters = dressQuarters({ roads, streets, net, sw: SIDEWALK_W, buildings, J: L.town, lite, thin: !lite && !Q_HIGH, shut, addBatch, geom: LK.geom, pointInPoly, grounds: L.parks.map((p) => p.polygon), free: (x, z) => !isWater(x, z) && !inWater(x, z) && !onQuay(x, z) && !onLandmark(x, z) && !inYard(x, z, 1), inB: ([x, z]) => x > B.minX && x < B.maxX && z > B.minZ && z < B.maxZ }, kit);
   };
   if (L.survey) buildSfParks({ K, scene, world, J: L.survey, L, M, D, S: { lawn: lawnMat, grass: grassMat, walk: swMat, plaza: plazaMat, asphalt: roadMat, deck: deckMat }, lite, glb, buildings, grid, animators, addBatch, polygonGeom, pointInPoly, tree, piers, isWater, splash: waterSplash, placeKit, kit: _kit, B,
     blocked: (x, z) => onRing(x, z) || inRingBox(x, z) || (inWater(x, z) && !piers?.on(x, z)), more: [inStreets].filter(Boolean) });
@@ -1644,7 +1644,7 @@ export function buildSf(scene, world, opts, K) {
     };
     // Corners: hydrants, trash cans, newspaper boxes; coffee carts mid-block (sf-design's props, as shipped)
     const corners = net.nodes.map((nd, i) => [nd, i]).filter(([nd]) => nd.edges.length >= 3);
-    const caps = { sf_hydrant: lite ? 0 : 420, sf_trash_can: lite ? 0 : 380, sf_newspaper_box: lite ? 0 : 60 };
+    const caps = { sf_hydrant: lite ? 0 : Q_HIGH ? 420 : 220, sf_trash_can: lite ? 0 : Q_HIGH ? 380 : 220, sf_newspaper_box: lite ? 0 : 60 };
     const count = {};
     for (const [nd, ni] of corners) {
       const e = net.edges[nd.edges[0]], w = e.laneOff * 4, ux = e.a === ni ? e.dx : -e.dx, uz = e.a === ni ? e.dz : -e.dz;

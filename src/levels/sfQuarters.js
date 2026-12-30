@@ -119,7 +119,7 @@ export function dressQuarters(c, kit) {
     c.J.decked = (x, z) => decks.some((p) => Math.hypot(p[0] - x, p[1] - z) < 1.15); // (no post of a traffic light through one: sf.js)
     if (decks.length) { const was = c.J.noPark; c.J.noPark = (x, z) => !!was?.(x, z) || decks.some((p) => Math.hypot(p[0] - x, p[1] - z) < 1.7); }
     // a meter to each parking place of the shopping streets
-    let meters = 0; along(/^(Columbus Avenue|Polk Street|Union Street|Chestnut Street|Hayes Street|Valencia Street|Geary Street|Post Street|Sutter Street|Larkin Street|Kearny Street|Battery Street|Sansome Street|Green Street|Vallejo Street|Clement Street|Fillmore Street|Folsom Street|Bryant Street|2nd Street|3rd Street)$/, 1.9, (x, z, dx, dz, H, n) => { if (meters >= 1000) return; for (const s of [-1, 1]) { if (hash(n, s * 3.3) < 0.5) continue; const X = x - dz * s * (H + 0.17), Z = z + dx * s * (H + 0.17); if (!clear(X, Z, 0.08) || c.J.noPark?.(x - dz * s * (H - 0.4), z + dx * s * (H - 0.4)) || !room(X, Z, 0.1)) continue; if (put('sf_parking_meter', X, Z, Math.atan2(dz * s, -dx * s), 0.47)) { meters++; tally('parking meters', X, Z); } } });
+    let meters = 0; along(/^(Columbus Avenue|Polk Street|Union Street|Chestnut Street|Hayes Street|Valencia Street|Geary Street|Post Street|Sutter Street|Larkin Street|Kearny Street|Battery Street|Sansome Street|Green Street|Vallejo Street|Clement Street|Fillmore Street|Folsom Street|Bryant Street|2nd Street|3rd Street)$/, 1.9, (x, z, dx, dz, H, n) => { if (meters >= (c.thin ? 400 : 1000)) return; for (const s of [-1, 1]) { if (hash(n, s * 3.3) < 0.5) continue; const X = x - dz * s * (H + 0.17), Z = z + dx * s * (H + 0.17); if (!clear(X, Z, 0.08) || c.J.noPark?.(x - dz * s * (H - 0.4), z + dx * s * (H - 0.4)) || !room(X, Z, 0.1)) continue; if (put('sf_parking_meter', X, Z, Math.atan2(dz * s, -dx * s), 0.47)) { meters++; tally('parking meters', X, Z); } } });
     at(E.wc, 'kiosks', 0.5, 0.3, once('wc', kiosk(0.27, 0.72))); at(E.ad, 'kiosks', 0.4, 0.22, once('ad', kiosk(0.17, 0.86))); at(E.dock, 'bicycle docks', 0.42, 0.7, once('dock', dock(7)));
     at(E.post, 'letter boxes', 0.24, 0.12, once('post', letterBox)); at(E.phone, 'telephones', 0.26, 0.1, once('phone', phone)); at(E.cabinet, 'cabinets', 0.28, 0.22, once('cabinet', cabinet));
     at((E.rack || []).filter((_, i) => i % 3), 'bicycle racks', 0.2, 0.12, once('rack', rack)); at((E.rack || []).filter((_, i) => i % 3 === 0), 'bicycle racks', 0.24, 0.2, once('rack with one', (a) => { rack(a); bicycle(a, smooth(0x8a3a34), 0.03, 0.055, 0.12); }));
@@ -167,7 +167,8 @@ function known(c, kit, { clear, wall, tally, string, along, once }) {
 /** The ground inside the blocks: gardens behind the houses, a fence between each and the next, shrubs, a shed, washing on a line; south of
  *  Market the yards of the workshops: containers, timber, pipes, skips behind a wire fence. Cells of a garden's size, turned as the streets are. */
 function yards(c, kit, { clear, wall, tally }) {
-  const { J, lite, streets } = c, { hard, bush, flat, tree } = kit, G = 2.3, lawn = [], stone = [], taken = new Set(), parks = (c.grounds || []).map((R) => ({ R, b: R.reduce((b, [x, z]) => [Math.min(b[0], x), Math.min(b[1], z), Math.max(b[2], x), Math.max(b[3], z)], [1e9, 1e9, -1e9, -1e9]) }));
+  const { J, streets } = c, lite = c.lite || c.thin, { hard, bush, flat, tree } = kit, G = 2.3, // (thin: desktop LOW has the ground and the hedges, not what lies about on it)
+    lawn = [], stone = [], taken = new Set(), parks = (c.grounds || []).map((R) => ({ R, b: R.reduce((b, [x, z]) => [Math.min(b[0], x), Math.min(b[1], z), Math.max(b[2], x), Math.max(b[3], z)], [1e9, 1e9, -1e9, -1e9]) }));
   const inPark = (x, z) => parks.some(({ R, b }) => x > b[0] && x < b[2] && z > b[1] && z < b[3] && c.pointInPoly(x, z, R));
   const FENCE = [0x8a6f55, 0x9a8468, 0x77604a, 0xb9b2a2].map(smooth), RUST = [0x8a3f2c, 0x2f5f7a, 0x6a7a3c, 0xb06a2a, 0x7a7f82].map(smooth), SHIRT = [0xe8e4da, 0xc4504a, 0x4a7ab0, 0xe0c05a, 0x6a9a6a].map(smooth), WOOD = smooth(0xb08a5a), PIPE = smooth(0x8f979a), PAD = smooth(0x8d8a83);
   for (const [x0, z0, x1, z1] of J.yard || []) {
@@ -204,5 +205,5 @@ function yards(c, kit, { clear, wall, tally }) {
     }
   }
   const sheet = (list) => { const pos = [], uv = [], idx = []; list.forEach(([x, z], i) => { pos.push(x, 0.047, z); uv.push(x / 3, z / 3); if (i % 4 === 3) { const v = i - 3; idx.push(v, v + 1, v + 2, v, v + 2, v + 3); } }); return c.geom(pos, uv, idx); };
-  if (lawn.length) c.addBatch(sheet(lawn), kit.S.lawn); if (stone.length && !lite) c.addBatch(sheet(stone), kit.P.gravel);
+  if (lawn.length) c.addBatch(sheet(lawn), kit.S.lawn); if (stone.length && !c.lite) c.addBatch(sheet(stone), kit.P.gravel);
 }
