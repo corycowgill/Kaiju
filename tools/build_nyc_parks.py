@@ -168,7 +168,8 @@ def free(x, z, d):
     return all(math.hypot(a - x, b - z) >= d for p in (-1, 0, 1) for q in (-1, 0, 1) for a, b in placed.get((i + p, j + q), []))
 # (what stands in the open, and is to be seen: no tree in its way)
 OPEN = [(131, -187.5, 4.6), (156.8, -168.5, 3.4), (141.3, -169.2, 3.6), (173.8, -293, 4.2), (200.1, -146.7, 2.4), (119.8, -195.8, 3.2), (131, -316, 1.6), (202.5, -187.9, 2.2), (198.5, -190.4, 2.2), (177.05, -244.5, 1.8), (267, -340.5, 1.6), (321.85, -355.2, 1.8), (169.7, -359, 2.2), (189.6, -316.7, 4.2), (277.8, -276.8, 3.2), (145.2, -256.2, 3.8), (188.9, -140.9, 3.4), (210.5, -156, 2.6), (150, -294.4, 1.8), (278.1, -300.7, 2.6), (258, -288.3, 2.0), (166.3, -197.2, 1.4), (227, -173.9, 2.2), (95, -236.4, 2.8), (88, -234, 3), (94.6, -240.4, 3),
-    (-18.4, 166.9, 1.9), (-15, 179, 1.8), (3.6, 179.2, 2.2), (2.7, 184.6, 1.6), (4.2, 182, 1.6), (1.2, 187.2, 1.6), (6.4, 174, 1.8), (7.4, 172, 1.8), (-15.9, 154.1, 1), (-18.1, 155.2, 1), (-29.6, 175.4, 1), (-6.6, 188.1, 1), (5.4, 166.2, 1), (33.9, -149.7, 4)]
+    (-18.4, 166.9, 1.9), (-15, 179, 1.8), (3.6, 179.2, 2.2), (2.7, 184.6, 1.6), (4.2, 182, 1.6), (1.2, 187.2, 1.6), (6.4, 174, 1.8), (7.4, 172, 1.8), (-15.9, 154.1, 1), (-18.1, 155.2, 1), (-29.6, 175.4, 1), (-6.6, 188.1, 1), (5.4, 166.2, 1), (33.9, -149.7, 4),
+    (414.6, 347.2, 3.4), (414.6, 362.4, 3.4), (423.6, 50.7, 2.6), (272, 245, 2.2), (261, 236, 1.2), (260, 240, 1.2), (271, 220, 1.4), (386.8, 97.4, 1.5), (241.5, 272.2, 4.5), (257.8, 268.2, 1.6), (427.2, 311.5, 3.5)]
 def openly(x, z): return all(math.hypot(x - a, z - b) > r for a, b, r in OPEN) and not solidhouse.contains(Point(x, z))
 solidhouse = prep(houses.buffer(1.0))
 def tree(x, z, kind, s=1.0):
@@ -314,11 +315,11 @@ def court(sport, g, high, lines=True):
     return [q.intersection(g) for q in o] if lines else []
 WALKS = []
 CLR = [] # what no tree and no bench may stand on: paved ground and houses, region by region
-def region(name, ids, base='lawn', *, extra=None, high=False, path=None, floor='hex', less=None, dry=(), grow=None, own=(), fence=None, lamps=3.1, seats=0.68, keep=True, points_as=None, seatline=None, unlaid=(), row=None):
+def region(name, ids, base='lawn', *, extra=None, high=False, path=None, floor='hex', less=None, dry=(), grow=None, own=(), fence=None, lamps=3.1, seats=0.68, keep=True, points_as=None, seatline=None, unlaid=(), row=None, floors=()):
     """One park: its outline is that of `ids`. base: what lies between the walks; path: the walks' surface (None: as surveyed);
     floor: a paved square's; grow: (step, kind) trees scattered on its unpaved ground; less: what is cut out of it."""
     global here, noseat
-    R = U([by(i) for i in ids] + ([extra] if extra is not None else []))
+    R = U([by(i) for i in ids] + ([extra] if extra is not None else []) + [g for _, g in floors])
     R = clean(R.intersection(BOX).difference(KERB if not high else Polygon()))
     R = clean(R.difference(U([q for q in REGIONS.values()]).buffer(0.01)))
     if not high: R = clean(R.difference(wat_n))
@@ -367,6 +368,7 @@ def region(name, ids, base='lawn', *, extra=None, high=False, path=None, floor='
     bypath = {}
     for ww, g, k in ls: bypath.setdefault(k, []).append(g.buffer(ww / 2, cap_style=1, join_style=1, quad_segs=3))
     for k, l in bypath.items(): paved_.append(lay(k, round_(U(l))))
+    for k, g in floors: lay(k, g)
     rest = lay(base, R)
     if BD.area > 0: OUT['beds'].append((BD, high))
     GREEN = clean(U([BD, LW] + ([rest] if base in ('lawn', 'wood', 'bed', 'meadow') else [])))
@@ -445,7 +447,7 @@ print('regions')
 # ---- squares ----
 bry = by('w22727025'); lawn_b = LP['park_54']
 G['lawn'].append(clean(lawn_b)) # (Bryant Park's one great lawn, in its walk of gravel)
-region('bryant', ['w22727025'], 'gravel', extra=U([by(i) for i in ('w702073785', 'w702073782', 'w702073787', 'w702073788', 'w702073789') if i in BYID]), less=lawn_b.union(clean(Polygon([(0.6, 176.2), (8.6, 160.6), (31.5, 172.4), (22.8, 188.6)]))), seats=0, lamps=0, points_as='plane')
+region('bryant', ['w22727025'], 'gravel', extra=U([by(i) for i in ('w702073785', 'w702073782', 'w702073787', 'w702073788', 'w702073789') if i in BYID]), floors=[('hex', Polygon([on(-9.6, 171.5, -GRID, u, v) for u, v in ((10, -11.6), (17.4, -11.6), (17.4, 1), (10, 1))]))], less=lawn_b.union(Polygon([on(-9.6, 171.5, -GRID, u, v) for u, v in ((17.3, -12.4), (40, -12.4), (40, 13), (17.3, 13))])), seats=0, lamps=0, points_as='plane')
 region('grand_army', ['r16711715', 'r16711716', 'r16711717'], 'hex', less=Point(158.4, -56.2).buffer(0.1), lamps=0, seats=0, points_as='plane')
 region('herald', ['w1121582607', 'r15001528', 'w1121932360'], 'hex', lamps=0, seats=0, path='hex')
 region('greeley', ['w1121932385', 'r15004229', 'w1122124508'], 'hex', lamps=0, seats=0, path='hex')

@@ -84,7 +84,7 @@ export function plinth(S, c, w, d, h, name = '', o = {}) {
 }
 /** Beasts of bronze, facing +x, l long: { body, legs, neck, head, tail } in parts of l. kind: horse, dog, bear, cat, goat. */
 export function beast(S, c, kind, l, x, y, z, ry = 0, o = {}) {
-  const P = new Skin(), K = { horse: [0.62, 0.17, 0.42, 0.36, 0.3], dog: [0.6, 0.16, 0.26, 0.2, 0.2], bear: [0.7, 0.26, 0.2, 0.14, 0.24], cat: [0.72, 0.15, 0.2, 0.1, 0.17], goat: [0.58, 0.18, 0.3, 0.22, 0.17], lion: [0.62, 0.2, 0.28, 0.16, 0.24] }[kind], [bl, br, leg, neck, hr] = K.map((v) => v * l), up = leg + br * (o.low ? 0.5 : 1), st = o.stride ?? 0.12;
+  const P = new Skin(), K = { horse: [0.62, 0.17, 0.42, 0.36, 0.3], dog: [0.6, 0.16, 0.26, 0.2, 0.2], bear: [0.7, 0.26, 0.2, 0.14, 0.24], cat: [0.72, 0.15, 0.2, 0.1, 0.17], goat: [0.58, 0.18, 0.3, 0.22, 0.17], lion: [0.62, 0.2, 0.28, 0.16, 0.24], boar: [0.7, 0.23, 0.22, 0.05, 0.28] }[kind], [bl, br, leg, neck, hr] = K.map((v) => v * l), up = leg + br * (o.low ? 0.5 : 1), st = o.stride ?? 0.12;
   P.ball(c, 1, 0, up, 0, bl * 0.58, br, br * 0.82, 8); P.ball(c, 1, bl * 0.34, up + br * 0.1, 0, br * 1.02, br * 1.06, br * 0.86, 6); P.ball(c, 1, -bl * 0.36, up + br * 0.06, 0, br * 1.0, br * 1.04, br * 0.88, 6);
   const nx = bl * 0.5 + neck * (kind === 'horse' ? 0.5 : 0.75), ny = up + neck * (kind === 'horse' ? 1 : 0.55) + br * 0.4;
   P.limb(c, [bl * 0.36, up + br * 0.3, 0], [nx, ny, 0], br * 0.78, br * 0.42, 6);

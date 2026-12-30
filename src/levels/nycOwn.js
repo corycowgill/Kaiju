@@ -126,6 +126,7 @@ export const LOTS_OUT = new Set([
   'fill_b11', 'fill_b16', 'fill_b17', 'b2707', 'b2265', 'b1640', 'b1757', 'b1735', 'b1506', // Lincoln Center's plazas and houses
   'fill_b8', 'fill_b9', 'fill_b10', 'fill_b12', 'fill_b24', 'fill_b27', 'fill_b32', // Riverside Park South, Clinton Cove, Pier 61, Sutton Place Park, Manhattan West
   'b1921', 'b2843', 'b2845', 'b2855', 'b2856', 'b2868', 'b2880', 'b2881', 'b2862', // Bryant Park's Grill and kiosks, Greeley Square's kiosk
+  'b2725', // the frame that carries the East River Roundabout
   'fill_b18', 'fill_b30', // the bus terminal's ramps
   'fill_b0', 'fill_b1', 'fill_b2', 'fill_b3', 'fill_b4', 'fill_b5', 'fill_b22', 'fill_b23', 'fill_b31', // the West Side Yard
   'b2268', 'b2221', // the UN's library
