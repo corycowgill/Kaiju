@@ -34,7 +34,8 @@ import { hangFronts } from './dcFronts.js';
 import { PARKS_URL, survey, layParks } from './dcParks.js';
 import { sites } from './dcSites.js';
 import { HERE, buildMonuments } from './dcMonuments.js';
-import { buildSquares } from './dcSquares.js';
+import { buildSquares, onTheKerb } from './dcSquares.js';
+import { standVehicles } from './dcStanding.js';
 import { buildWaterfront } from './dcWaterfront.js';
 import { buildHonor } from './dcHonor.js';
 
@@ -932,8 +933,10 @@ export function buildDc(scene, world, opts, K) {
       on: (x, z, pad) => streets.on(x, z, pad), free: (x, z) => !isWater(x, z) && !onRing(x, z) && !inRingBox(x, z) && !decks.at(x, z, null, 0.5) });
     // Parked cars along the kerbs and in the surface lots (parkedCars.js)
     {
+      const wet = (x, z) => isWater(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5), rows = lite || !L.lanes ? null : standVehicles({ K, scene, roads, extra: onTheKerb(), free: (x, z) => !wet(x, z) && !decks.at(x, z) });
+      if (rows) dstats.standing = rows.count;
       const { kerb, lot } = parkCars({ K, scene, rng: Math.random, net, roads, lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, lite, majorW: MAJOR_W,
-        blocked: (x, z) => isWater(x, z) || !!decks.at(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) });
+        blocked: (x, z) => rows?.stood(x, z, 0.5) || isWater(x, z) || !!decks.at(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) });
       dstats.parkedKerb = kerb; dstats.parkedLots = lot;
     }
     // Bus shelters on the avenues

@@ -82,11 +82,8 @@ export const DC_PROP_GLBS = [
 ];
 
 // Extra traffic: { url, len, weight, parked?, albedo?, minRoadW?, ready }
-export const DC_VEHICLE_GLBS = [
-  // dc-design procedural (simple boxes: placeholder quality next to Chicago's cars). Front +Z, wheels at y 0
-  { url: DC_BASE + 'dc_tour_bus.glb', len: 12.2, weight: 6, parked: false, minRoadW: 6.5, ready: true },  // white motorcoach, blue sweep
-  { url: DC_BASE + 'dc_food_truck.glb', len: 7.2, weight: 3, ready: true },                            // yellow step-van food truck (parks along the Mall)
-];
+// (Washington's buses, coaches, cabs, police and food trucks are made in fleet.js, as detailed as the traffic round them; the two box models of the first draft are out)
+export const DC_VEHICLE_GLBS = [];
 
 // Kit pieces placed many times: { id: { file, ready, ... } }
 export const DC_KIT_GLBS = {

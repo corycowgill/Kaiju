@@ -79,12 +79,23 @@ const wagon = (c, k) => (m) => {
   for (const x of [-0.42, 0.5]) for (const s of [-1, 1]) tube(m, 0x1c1e20, [[x, 0.09, s * 0.17], [x, 0.09, s * 0.23]], 0.09, 10);
 };
 
+// (where the food trucks and the coaches stand on the paving by the Mall: on a desktop they are fleet.js's own, dcStanding.js)
+const FOOD_AT = [[32.2, -52.1, 0], [33.9, -52.1, 0], [35.6, -52.1, 0], [-0.5, -51.5, 0], [103, -52.9, 0], [119.6, -53.2, 0], [121.6, -53.2, 0], [123.6, -53.2, 0], [32.4, -17.7, PI], [34.2, -17.7, PI], [135, -46, PI / 2], [135, -39, PI / 2], [135, -36.6, PI / 2], [211.6, -35.4, -PI / 2], [-29.6, -45, -PI / 2], [-29.6, -42.8, -PI / 2]];
+const COACH_AT = [[-327.24, -3.1, 2.216], [-320.85, -79.44, -2.125], [-59.07, -72.21, 1.699], [-61.42, -55.64, -1.012], [-27.86, -11.28, 0.015], [5.13, -11.77, 0.015], [79.86, -58.3, -3.124], [44.6, 5.54, 3.142], [74.6, 5.54, 3.142], [-68.89, 145.38, 1.161], [-82.27, 162.45, -1.935], [-354.85, -11.02, 2.82], [-362, -40.54, 0.785]];
+const TRUCKS = ['food_halal', 'taco_truck', 'food_tea', 'food_empanada', 'ice_cream_van'], BUSES = ['coach_white', 'coach_blue', 'sightseeing_bus', 'coach_silver'];
+/** The same as [vehicle, x, z, heading]: a row spread to the length a truck has beside the traffic. */
+export const onTheKerb = () => {
+  const out = COACH_AT.filter(([x]) => ![-27.86, 5.13, 79.86].includes(x)).map(([x, z, r], i) => [BUSES[i % 4], x, z, r + PI / 2]);
+  let was = null; FOOD_AT.forEach(([x, z, r], i) => { const u = [Math.cos(r), -Math.sin(r)], near = was && was.r === r && Math.hypot(was.x0 - x, was.z0 - z) < 2.6 && Math.abs((x - was.x0) * u[0] + (z - was.z0) * u[1]) > 1; const d = near ? Math.sign((x - was.x0) * u[0] + (z - was.z0) * u[1]) * 2.75 : 0, X = near ? was.x + u[0] * d : x, Z = near ? was.z + u[1] * d : z; was = { x: X, z: Z, x0: x, z0: z, r }; out.push([TRUCKS[i % 5], X, Z, r - PI / 2]); });
+  return out;
+};
+
 function onTheMall(S) {
   const { put } = S;
   carousel(S);
   for (const [i, [x, z, r]] of [[-5.4, -47.6, 0], [27.4, -23.6, 0], [103.6, -47.6, PI / 2], [152.4, -21.4, 0], [180.6, -23, PI / 2], [121.6, -50.4, 0]].entries()) { put('mall_kiosk_' + i, 'Refreshment kiosk', x, z, [1.5, 0.9, 1.0], (m) => kiosk(m), { ry: r, hp: 12, soft: true, lift: 'KIOSK', power: 0.9 }); if (!S.lite) for (let k = 0; k < 4; k++) S.prop(S.thing('table', THINGS.table), x + (r ? 1.6 : -1.4 + k * 0.95), z + (r ? -1.4 + k * 0.95 : 1.4), r + PI / 2); }
   const C = [0xd8482c, 0xf0f0ea, 0x2f7a5a, 0xe8b030, 0x3a6ea8, 0xb0407a, 0x6ab0a8, 0x3a3a40];
-  for (const [i, [x, z, r]] of [[32.2, -52.1, 0], [33.9, -52.1, 0], [35.6, -52.1, 0], [-0.5, -51.5, 0], [103, -52.9, 0], [119.6, -53.2, 0], [121.6, -53.2, 0], [123.6, -53.2, 0], [32.4, -17.7, PI], [34.2, -17.7, PI], [135, -46, PI / 2], [135, -39, PI / 2], [135, -36.6, PI / 2], [211.6, -35.4, -PI / 2], [-29.6, -45, -PI / 2], [-29.6, -42.8, -PI / 2]].entries()) put('food_truck_' + i, 'Food truck', x, z, [1.4, 0.6, 0.6], wagon(C[(i * 3) % 8], i), { ry: r, hp: 7, soft: true, lift: 'FOOD TRUCK', power: 0.8, tint: C[(i * 3) % 8] });
+  if (S.dry || S.lite) for (const [i, [x, z, r]] of FOOD_AT.entries()) put('food_truck_' + i, 'Food truck', x, z, [1.4, 0.6, 0.6], wagon(C[(i * 3) % 8], i), { ry: r, hp: 7, soft: true, lift: 'FOOD TRUCK', power: 0.8, tint: C[(i * 3) % 8] });
   // the nation's Christmas tree on the Ellipse, a blue spruce in its round of fence and paving
   if (S.c.tree) S.c.tree(-110, -152.4, 0.62, 'pine');
 }
@@ -187,8 +198,7 @@ function coach(m, [body, line], open) {
   else m.box(0xd8dad8, 0.5, 0.05, W * 0.6, -0.5, y + H, 0, 'b').box(0xd8dad8, 0.3, 0.04, W * 0.5, 0.55, y + H, 0, 'b');
 }
 function visitors(S) {
-  const at = [[-327.24, -3.1, 2.216], [-320.85, -79.44, -2.125], [-59.07, -72.21, 1.699], [-61.42, -55.64, -1.012], [-27.86, -11.28, 0.015], [5.13, -11.77, 0.015], [79.86, -58.3, -3.124], [44.6, 5.54, 3.142], [74.6, 5.54, 3.142], [-68.89, 145.38, 1.161], [-82.27, 162.45, -1.935], [-354.85, -11.02, 2.82], [-362, -40.54, 0.785]];
-  at.forEach(([x, z, ry], i) => { const o = i % 4 === 2; S.put('tour_bus_' + i, o ? 'Sightseeing bus' : 'Tour coach', x, z, [2.5, 0.55, o ? 0.86 : 0.76], (m) => coach(m, o ? [0xb3202a, 0xe8c24a] : COACH[i % 5], o), { ry, hp: 12, soft: true, lift: 'TOUR BUS', power: 0.9, tint: o ? 0xb3202a : COACH[i % 5][0] }); });
+  if (S.dry || S.lite) COACH_AT.forEach(([x, z, ry], i) => { const o = i % 4 === 2; S.put('tour_bus_' + i, o ? 'Sightseeing bus' : 'Tour coach', x, z, [2.5, 0.55, o ? 0.86 : 0.76], (m) => coach(m, o ? [0xb3202a, 0xe8c24a] : COACH[i % 5], o), { ry, hp: 12, soft: true, lift: 'TOUR BUS', power: 0.9, tint: o ? 0xb3202a : COACH[i % 5][0] }); });
   if (S.dry || S.lite) return;
   // (Canada geese on the grass by the water, a dozen here and there, heads down or up; they lie flat with the lawn when it is trodden on)
   const goose = (m, up) => { m.lathe(0x6d6151, [[0.001, 0.03], [0.045, 0.05], [0.058, 0.085], [0.04, 0.12], [0.001, 0.135]], 7, 0, 0).quad(0x8d8069, [-0.05, 0.1, 0.025], [-0.05, 0.1, -0.025], [-0.13, 0.11, 0], null).quad(0xd9d2c2, [-0.05, 0.06, -0.025], [-0.05, 0.06, 0.025], [-0.12, 0.1, 0], null); tube(m, 0x191714, up ? [[0.035, 0.1, 0], [0.055, 0.17, 0], [0.06, 0.21, 0]] : [[0.035, 0.1, 0], [0.09, 0.09, 0], [0.115, 0.035, 0]], [0.018, 0.012, 0.011], 5); ball(m, 0x191714, 0.016, up ? 0.072 : 0.122, up ? 0.216 : 0.026, 0, 6); };

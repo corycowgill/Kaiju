@@ -7742,7 +7742,7 @@ function laneOffset(e, lane) {
 const _lanes = (e) => (e.rule ? e.rule.n : e.laneOff < 1 ? 1 : Math.min(4, Math.max(1, Math.floor((e.laneOff * 2 - 0.75 - (e.median || 0)) / 0.78))));
 const _laneNo = (e, lane) => { const n = _lanes(e); return Math.min(n - 1, Math.floor(lane * n)); };
 /** May this vehicle go down that street? (Long ones keep to wide streets, lorries off Lake Shore Drive: levels mark it noTrucks.) */
-const _LORRY = /^fleet:(garbage|cement|dump|tow|flatbed|semi|tanker|taco|parcel|bread)/;
+const _LORRY = /^fleet:(garbage|cement|dump|tow|flatbed|semi|tanker|taco|parcel|bread|mail|food)/;
 const _mayUse = (c, e) => !(c.minRoadW && (e.rule ? !e.rule.big : e.laneOff * 4 < c.minRoadW)) && !(e.noTrucks && c.lorry);
 /** Down a one-way street only its own way (e.way: 1 from a to b, -1 from b to a): the node one enters it by, or either. */
 const _enter = (e) => (e.way ? (e.way > 0 ? e.a : e.b) : Math.random() < 0.5 ? e.a : e.b);
@@ -7830,7 +7830,7 @@ function _levelCars(level) {
   // (its three scanned saloons are out: what a private car looks like is San Francisco's three clean models in the paints
   // below, in every American city. A quarter of the triangles, and a street of cars is not three cars over and over)
   const american = ['chicago', ...Object.keys(MAP_LEVELS).filter((k) => k !== 'tokyo')];
-  const us = chicagoVehicleGLBs().filter((v) => !/sedan_(red|blue|silver)/.test(v.url)).map((v) => ({ ...v, levels: /cta_bus/.test(v.url) ? ['chicago'] : /chicago_taxi/.test(v.url) ? american.filter((k) => k !== 'nyc') : american }));
+  const us = chicagoVehicleGLBs().filter((v) => !/sedan_(red|blue|silver)/.test(v.url)).map((v) => ({ ...v, levels: /cta_bus/.test(v.url) ? ['chicago'] : /chicago_taxi/.test(v.url) ? american.filter((k) => k !== 'nyc' && k !== 'dc') : /police_suv/.test(v.url) ? american.filter((k) => k !== 'dc') : american })); // (Washington's cabs and police are its own: fleet.js)
   const private_ = sfVehicleGLBs().filter((v) => /sf_(hatch_ev|sedan|suv)\./.test(v.url)).map((v) => ({ ...v, levels: american }));
   const fleet = level === 'tokyo' ? [] : fleetVehicles(american, isMobile, _cachedGLB);
   const own = level === 'chicago' ? [...us, ...private_, ...fleet] : MAP_LEVELS[level] ? [...us.filter((v) => v.levels.includes(level)), ...(level === 'tokyo' ? [] : [...private_, ...fleet]), ...MAP_LEVELS[level].vehicles()] : [];
@@ -7878,7 +7878,7 @@ const markSharedGeom = (g) => { g.userData.shared = true; return g; };
 /** What the GRAB prompt calls a vehicle. */
 function _vehicleLabel(tpl) {
   const u = tpl.url || '', m = /^fleet:(.*)$/.exec(u);
-  if (m) return [[/sedan/, 'CAR'], [/suv/, 'SUV'], [/pickup/, 'PICKUP'], [/sports|convertible/, 'SPORTS CAR'], [/jeep/, 'JEEP'], [/limo/, 'LIMO'], [/motorcycle/, 'MOTORCYCLE'], [/ambulance/, 'AMBULANCE'], [/fire|ladder/, 'FIRE TRUCK'], [/garbage/, 'GARBAGE TRUCK'], [/school/, 'SCHOOL BUS'], [/mixer/, 'CEMENT MIXER'], [/tanker/, 'TANKER'],
+  if (m) return [[/patrol/, 'POLICE CAR'], [/police_bike/, 'MOTORCYCLE'], [/pedicab/, 'PEDICAB'], [/metrobus|coach/, 'BUS'], [/^food/, 'FOOD TRUCK'], [/mail/, 'MAIL TRUCK'], [/sedan/, 'CAR'], [/suv/, 'SUV'], [/pickup/, 'PICKUP'], [/sports|convertible/, 'SPORTS CAR'], [/jeep/, 'JEEP'], [/limo/, 'LIMO'], [/motorcycle/, 'MOTORCYCLE'], [/ambulance/, 'AMBULANCE'], [/fire|ladder/, 'FIRE TRUCK'], [/garbage/, 'GARBAGE TRUCK'], [/school/, 'SCHOOL BUS'], [/mixer/, 'CEMENT MIXER'], [/tanker/, 'TANKER'],
     [/sightseeing/, 'BUS'], [/cab$/, 'TAXI'], [/courier/, 'BICYCLE'], [/taco/, 'FOOD TRUCK'], [/ice_cream/, 'ICE CREAM VAN'], [/van/, 'VAN'], [/./, 'TRUCK']].find(([re]) => re.test(m[1]))[1];
   return /bus/.test(u) ? 'BUS' : /taxi/.test(u) ? 'TAXI' : /police/.test(u) ? 'POLICE CAR' : /truck/.test(u) ? 'TRUCK' : /van/.test(u) ? 'VAN' : 'CAR';
 }
@@ -8647,10 +8647,11 @@ const CITY_KIT = {
   },
   buildRoadNet,
   /** A parked car (random level-appropriate template) at x, z facing yaw, tagged for instancing; null if none loaded. */
-  makeParkedCar: (x, z, yaw) => {
-    const all = _carTemplates.filter((t) => t.parked && _carFor(t)), kerb = all.filter((t) => t.kerb), parkable = kerb.length ? kerb : all;
+  /** A car standing there (url: this model of them, not one of the kerb's own by weight; null where it is not loaded). */
+  makeParkedCar: (x, z, yaw, url = null) => {
+    const all = _carTemplates.filter((t) => (url ? t.url === url : t.parked) && _carFor(t)), kerb = all.filter((t) => t.kerb), parkable = kerb.length ? kerb : all;
     if (!parkable.length) return null;
-    let pick = Math.random() * parkable.reduce((s, t) => s + t.weight, 0), tpl = parkable[0];
+    let pick = Math.random() * parkable.reduce((s, t) => s + t.weight, 0), tpl = parkable[0]; if (url) pick = -1;
     for (const t of parkable) { pick -= t.weight; if (pick < 0) { tpl = t; break; } }
     const clone = _cloneCarScene(tpl);
     if (tpl.paints) _paintCar(clone, tpl.paints);
