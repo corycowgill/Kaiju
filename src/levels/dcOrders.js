@@ -32,6 +32,8 @@ export const WIN = {
 /** One storey: h units high, with an opening of that kind (its shares changed by o). */
 export const fl = (h, win, o = {}, s = {}) => ({ h, win: win ? { ...(typeof win === 'string' ? WIN[win] : win), ...o } : null, ...s });
 
+/** What a flat roof is laid with, where nobody says: gravel grey, tan ballast, a white sheet, old tar; the same for a house every time. */
+export const roofTone = (ring) => { let q = 0; for (const [x, z] of ring) q = (q * 31 + Math.round(x * 50) * 7 + Math.round(z * 50) * 13) >>> 0; return [0x9a9c98, 0xb8a47e, 0xd2d0c8, 0x7f8385, 0xa99572, 0xc4c2ba][((q ^ (q >>> 7)) >>> 0) % 6]; };
 /** Walls, cornice, attic and roof over rings (the outline, then its courts). o: { m, bay, edge, floors, pier, only(i, a, b, L, ring) -> changes or null, ent, ek, attic: { h, win }, rail, roof: { m, inset, rise, flat, over }, flat, plinth, y0 } -> the height reached */
 export function palace(m, rings, o) {
   const st = o.m || 'lime', y0 = o.y0 || 0, H = o.floors.reduce((s, f) => s + f.h, 0); let y = y0 + H;
@@ -42,7 +44,7 @@ export function palace(m, rings, o) {
   let top = rings;
   if (o.attic) { top = rings.map((r) => grow(r, -(o.attic.in ?? 0.12))); m.faces(top, y, { m: st, bay: o.bay || 1, edge: o.edge || 0, floors: [fl(o.attic.h, o.attic.win === undefined ? 'small' : o.attic.win)] }); m.cap(st, rings, y - 0.004); y += o.attic.h; m.band(st, top, y - 0.1, 0.1, 0.09); }
   if (o.rail) for (const r of top.slice(0, 1)) m.railRing(st, grow(r, -0.06), y, o.rail, o.railEvery || 1.1);
-  if (o.roof) { m.skirt(o.roof.m, top, y, o.roof.inset, o.roof.rise, o.roof.flat ?? 0x9a9c98, o.roof.over ?? 0); y += o.roof.rise; } else m.cap(o.flat ?? 0x9a9c98, top, y - (o.parapet ? 0.12 : 0));
+  if (o.roof) { m.skirt(o.roof.m, top, y, o.roof.inset, o.roof.rise, o.roof.flat ?? 0x9a9c98, o.roof.over ?? 0); y += o.roof.rise; } else m.cap(o.flat ?? roofTone(top[0]), top, y - (o.parapet ? 0.12 : 0));
   return y;
 }
 
@@ -102,7 +104,7 @@ export function church(m, o) {
 export function office(m, rings, o) {
   const st = o.m || 'lime', g = o.ground || 1.1, F = [o.lobby || { h: g, glass: null, win: { w: 0.8, y: 0.04, t: 0.86, pic: o.shop || 'storefront', deep: 0.16 } }]; for (let i = 0; i < o.n; i++) F.push(o.glass ? { h: o.h, glass: o.glass } : fl(o.h, o.win || 'office', o.over || {}, { line: o.line, m: o.m2 && i % 2 ? o.m2 : undefined }));
   const H = F.reduce((s, f) => s + f.h, 0); m.faces(rings, 0, (i, a, b, L, k) => ({ m: st, bay: o.bay || 1.1, edge: o.edge || 0, floors: F, pier: o.pier ? { y: g, t: H, ...o.pier } : null, ...(o.only ? o.only(i, a, b, L, k) : {}) }));
-  if (o.pier || o.cor) m.band(o.trim || st, rings, H - 0.02, o.cor || 0.16, o.ck ?? 0.1); const Y = H + (o.pier || o.cor ? (o.cor || 0.16) - 0.02 : 0); m.cap(o.flat ?? 0xa4a49e, rings, Y);
+  if (o.pier || o.cor) m.band(o.trim || st, rings, H - 0.02, o.cor || 0.16, o.ck ?? 0.1); const Y = H + (o.pier || o.cor ? (o.cor || 0.16) - 0.02 : 0); m.cap(o.flat ?? roofTone(rings[0]), rings, Y);
   if (o.par !== 0) { const p = o.par || 0.16; m.walls(o.trim || st, rings, Y, Y + p); const inr = rings.map((r) => [...grow(r, -0.07)].reverse()); m.walls(o.trim || st, inr, Y, Y + p); for (let k = 0; k < rings.length; k++) { const r = rings[k], q = grow(r, -0.07); r.forEach((a, i) => { const j = (i + 1) % r.length; m.quad(o.trim || st, [a[0], Y + p, a[1]], [r[j][0], Y + p, r[j][1]], [q[j][0], Y + p, q[j][1]], [q[i][0], Y + p, q[i][1]]); }); } }
   if (o.plant !== 0) { const b = box(rings[0]), w = (b[2] - b[0]) * 0.42, d = (b[3] - b[1]) * 0.36, ph = o.plant || 0.8, cx = (b[0] + b[2]) / 2 + (o.px || 0), cz = (b[1] + b[3]) / 2 + (o.pz || 0); if (inside(rings, cx, cz)) { m.at(cx, cz, 0, () => { m.box(o.pm ?? 0x9b9c98, w, ph, d, 0, 0, 0, 'b'); if (!m.far) { m.pic('vent', [-w * 0.4, d / 2 + 0.01], [-w * 0.1, d / 2 + 0.01], 0.15, ph - 0.12); m.pic('vent', [w * 0.1, d / 2 + 0.01], [w * 0.4, d / 2 + 0.01], 0.15, ph - 0.12); for (const s of [-1, 1]) m.cyl(0x8a8d8b, 0.22, 0.22, 0.2, 10, s * w * 0.25, ph, 0); } }, Y); } }
   return Y;
@@ -154,6 +156,6 @@ export function decks(m, ring, o) {
     if (m.far) m.walls(st, [ring], y, y + 0.2); else { const R = typeof o.wave === 'function' ? o.wave(ring, i) : ring; m.walls(st, [R], y - 0.05, y + 0.12); m.cap(st, [R], y - 0.05, true); m.cap(st, [R], y + 0.12); if (o.rail !== 0) { m.walls(o.rail || 'pale', [grow(R, -0.05)], y + 0.12, y + 0.32); m.walls(o.rail || 'pale', [[...grow(R, -0.06)].reverse()], y + 0.12, y + 0.32); } }
     y += o.h;
   }
-  m.walls(st, [ring], y - 0.05, y + 0.16); m.cap(st, [ring], y - 0.05, true); m.cap(o.flat ?? 0xa9aaa4, [ring], y + 0.16); return y + 0.16;
+  m.walls(st, [ring], y - 0.05, y + 0.16); m.cap(st, [ring], y - 0.05, true); m.cap(o.flat ?? roofTone(ring), [ring], y + 0.16); return y + 0.16;
 }
 export { grow, rect, tidy, turn, area };

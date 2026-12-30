@@ -1,6 +1,6 @@
 // The big blocks between Washington's monuments: departments, courts, banks, hotels and flats, each on the survey's outline at the height
 // the District's lidar gives it. A few have a design of their own; the rest are one of the kinds below, told what they are made of.
-import { area, arc, along, barrel, base, beam, box, canopy, flags, fl, grow, inside, mansard, office, palace, portico, rect, tidy, tower, turn } from './dcOrders.js';
+import { area, arc, along, barrel, base, beam, box, canopy, flags, fl, grow, inside, mansard, office, palace, portico, rect, tidy, tower, turn, roofTone } from './dcOrders.js';
 
 const PI = Math.PI, N = PI, E = PI / 2, W = -PI / 2, BLACK = 0x26292c;
 const court = (x0, z0, x1, z1) => rect(x0, z0, x1, z1).reverse();
@@ -26,7 +26,7 @@ const grid = (m, r, H, o = {}) => { const R = tidy(r, o.t ?? 0.8), g = o.g ?? 1.
 function ribbon(m, r, H, o = {}) {
   const R = tidy(r, o.t ?? 0.8), st = o.m || 'concrete', g = o.g ?? 1.05, [n, h] = split(g, H, o.h || 0.72), rings = [R, ...(o.courts || []).map((c) => court(...c))], k = o.k ?? 0.5; m.faces(rings, 0, () => ({ m: st, bay: 1.35, floors: [{ h: g, win: { w: 0.8, y: 0.03, t: 0.86, pic: 'storefront', deep: 0.14 } }] }));
   const I = rings.map((q) => grow(q, m.far ? 0 : -0.09)); for (let i = 0; i < n; i++) { const y = g + i * h; m.walls(st, rings, y, y + h * (1 - k)); m.walls(o.glass || 'dark', I, y + h * (1 - k), y + h); if (!m.far) { m.cap(st, rings.length > 1 ? rings : [R], y + h * (1 - k)); m.cap(st, rings, y + h, true); if (o.fins) for (const [q] of [[R]]) q.forEach((a, j) => along(m, a, q[(j + 1) % q.length], (L) => { const c = Math.max(1, Math.round(L / o.fins)); for (let x = 0; x <= c; x++) m.box(st, 0.1, h * k, 0.1, -L / 2 + L * x / c, y + h * (1 - k), -0.04, 'tbn'); })); } }
-  m.walls(st, rings, H, H + 0.3); m.cap(0xa9a9a3, rings, H + 0.28); const b = box(R), w = (b[2] - b[0]) * 0.4, d = (b[3] - b[1]) * 0.34, x = (b[0] + b[2]) / 2 + (o.px || 0), z = (b[1] + b[3]) / 2 + (o.pz || 0); if (inside(rings, x, z)) { m.box(0x9b9c98, w, 0.75, d, x, H + 0.28, z, 'b'); if (!m.far) for (const s of [-1, 1]) m.cyl(0x8a8d8b, 0.24, 0.24, 0.22, 10, x + s * w * 0.25, H + 1.03, z); }
+  m.walls(st, rings, H, H + 0.3); m.cap(roofTone(R), rings, H + 0.28); const b = box(R), w = (b[2] - b[0]) * 0.4, d = (b[3] - b[1]) * 0.34, x = (b[0] + b[2]) / 2 + (o.px || 0), z = (b[1] + b[3]) / 2 + (o.pz || 0); if (inside(rings, x, z)) { m.box(0x9b9c98, w, 0.75, d, x, H + 0.28, z, 'b'); if (!m.far) for (const s of [-1, 1]) m.cyl(0x8a8d8b, 0.24, 0.24, 0.22, 10, x + s * w * 0.25, H + 1.03, z); }
   if (!m.far) fronts(m, R, 1, (L) => canopy(m, { w: Math.min(3.2, L * 0.4), d: 0.5, y: g * 0.9, m: o.m || 'concrete' })); return H + 0.3;
 }
 /** A skin of glass. */
@@ -45,7 +45,7 @@ function flats(m, r, H, o = {}) {
 function low(m, r, H, o = {}) {
   const R = tidy(r, o.t ?? 0.5), st = o.m || 'brick', n = H > 1.55 ? 2 : 1, h = H / n; m.faces([R], 0, { m: st, bay: 1.25, least: 0.8, floors: many(n, () => fl(h, 'office', { w: 0.46, y: 0.3, t: 0.76 })) }); m.band(o.trim || 'lime', [R], H - 0.02, 0.1, 0.05);
   if (o.pitched && Math.abs(area(R)) < 0.84 * (box(R)[2] - box(R)[0]) * (box(R)[3] - box(R)[1])) m.skirt(o.roof || 'slate', [R], H + 0.08, 0.7, 0.5, 0x6b7074, 0.1); else if (o.pitched) { const b = box(R); m.cap(o.roof || 'slate', [R], H); m.hip(o.roof || 'slate', b[2] - b[0], b[3] - b[1], H + 0.08, Math.min(1.1, (b[3] - b[1]) * 0.22), (b[0] + b[2]) / 2, (b[1] + b[3]) / 2, 0.1); }
-  else { m.cap(0xb3b3ac, [R], H); m.walls(st, [R], H, H + 0.12); m.walls(st, [[...R].reverse()], H, H + 0.12); const b = box(R); if (!m.far) for (let i = 0; i < 3; i++) { const x = b[0] + (b[2] - b[0]) * (0.25 + i * 0.25), z = (b[1] + b[3]) / 2; if (inside([R], x, z) && inside([R], x + 0.5, z + 0.5)) m.box(0xa9adab, 0.7, 0.32, 0.6, x, H, z, 'b'); } }
+  else { m.cap(roofTone(R), [R], H); m.walls(st, [R], H, H + 0.12); m.walls(st, [[...R].reverse()], H, H + 0.12); const b = box(R); if (!m.far) for (let i = 0; i < 3; i++) { const x = b[0] + (b[2] - b[0]) * (0.25 + i * 0.25), z = (b[1] + b[3]) / 2; if (inside([R], x, z) && inside([R], x + 0.5, z + 0.5)) m.box(0xa9adab, 0.7, 0.32, 0.6, x, H, z, 'b'); } }
   fronts(m, R, 1, (L) => { const g = o.garage || 0; if (g) { const w = Math.min(1.05, L / g * 0.8), q = Math.min(1.0, H * 0.8); for (let i = 0; i < g; i++) { const x = (i - (g - 1) / 2) * L / g; m.box(o.trim || 'lime', w + 0.14, q + 0.07, 0.08, x, 0, 0.04, 'nb'); if (o.door) m.wall(o.door, [x - w / 2, 0.09], [x + w / 2, 0.09], 0, q); else m.pic('garage', [x - w / 2, 0.09], [x + w / 2, 0.09], 0, q); } } else { m.pic('aluDoor', [-0.5, 0.03], [0, 0.03], 0, 0.62); m.pic('aluDoor', [0, 0.03], [0.5, 0.03], 0, 0.62); m.box(0x3b4043, 1.6, 0.06, 0.5, 0, 0.68, 0.25); } }); return H;
 }
 /** A public school of the city's: brick, wide windows, a stone porch, a cupola. */
