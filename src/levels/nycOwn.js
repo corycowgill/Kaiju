@@ -112,14 +112,20 @@ export const ownAt = (id) => list.find((o) => o.id === id);
 const at = ([x, z], o = {}) => ({ x, z, ...o });
 export const MOVED = {
   un_general_assembly: at(UN(-6.93, -25.2).map((v) => v + 5.6), { rot: R, w: 11, d: 27 }), // (it lies square with the avenue; its model stands 28 m north-west of the place given)
+  pulitzer_fountain: at([158.4, -56.2]), sherman_monument: at([167.7, -73.2]), pepsi_cola_sign: at([420.7, 308]), new_york_life_clock_paramount: at([-77.5, 246.7]),
 };
+/** Landmarks the layout has not, whose models are there. */
+export const ADDED = [
+  { id: 'maine_monument', name: 'USS Maine National Monument', x: 33.9, z: -149.7, rot: 0.275, w: 4.6, d: 5, height: 3.9, heightMetres: 19.2, kind: 'monument' },
+];
 /** One-off models and landmarks that give way to what is built here. */
-export const RETIRED = new Set(['block_b1004', 'tiffany_and_company', 'the_crown_building', 'henry_clay_frick_house', 'st_vartan_cathedral', 'starrett_lehigh_building', 'the_dorilton', 'gilsey_house', 'alwyn_court', 'west_59th_street_generating_station', 'the_carlyle', 'fuller_building', 'bush_tower', 'solow_building', 'w_r_grace_building', 'hampshire_house', 'mcgraw_hill_building', 'beekman_tower', 'the_knickerbocker_hotel', 'bloomingdales', 'park_avenue_armory', 'church_of_saint_paul_the_apostle', 'new_york_city_center', 'ford_foundation_center_for_social_justic', 'iac_building', 'museum_of_arts_and_design', 'saint_thomas_episcopal_church', 'temple_emanu_el', 'fifth_avenue_presbyterian_church', 'the_dakota', 'metropolitan_club', 'racquet_and_tennis_club', 'cartier', 'saks_fifth_avenue', 'lotte_new_york_palace', 'sherry_netherlands', 'the_pierre', 'general_electric_building', 'fred_f_french_building', 'david_h_koch_theater', 'irene_diamond_building', 'block_b1245', 'block_b1322', '1270_avenue_of_the_americas', 'british_empire_building', 'la_maison_fran_aise', 'park_425', 'block_b1404', 'holland_building', 'bryant_park_place', 'haier_building', '20_times_square', 'block_b1559', 'block_b214']);
+export const RETIRED = new Set(['central_park_zoo', 'tavern_on_the_green', 'block_b1004', 'tiffany_and_company', 'the_crown_building', 'henry_clay_frick_house', 'st_vartan_cathedral', 'starrett_lehigh_building', 'the_dorilton', 'gilsey_house', 'alwyn_court', 'west_59th_street_generating_station', 'the_carlyle', 'fuller_building', 'bush_tower', 'solow_building', 'w_r_grace_building', 'hampshire_house', 'mcgraw_hill_building', 'beekman_tower', 'the_knickerbocker_hotel', 'bloomingdales', 'park_avenue_armory', 'church_of_saint_paul_the_apostle', 'new_york_city_center', 'ford_foundation_center_for_social_justic', 'iac_building', 'museum_of_arts_and_design', 'saint_thomas_episcopal_church', 'temple_emanu_el', 'fifth_avenue_presbyterian_church', 'the_dakota', 'metropolitan_club', 'racquet_and_tennis_club', 'cartier', 'saks_fifth_avenue', 'lotte_new_york_palace', 'sherry_netherlands', 'the_pierre', 'general_electric_building', 'fred_f_french_building', 'david_h_koch_theater', 'irene_diamond_building', 'block_b1245', 'block_b1322', '1270_avenue_of_the_americas', 'british_empire_building', 'la_maison_fran_aise', 'park_425', 'block_b1404', 'holland_building', 'bryant_park_place', 'haier_building', '20_times_square', 'block_b1559', 'block_b214']);
 /** Lots that are not built: what stood on open ground (plazas, parks, piers, ramps, the rail yard), and what gives way to the above. */
 export const LOTS_OUT = new Set([
   'b2724', // the UN's low library, its outline bent round the Secretariat's foot: as a box it ran right through the tower
   'fill_b11', 'fill_b16', 'fill_b17', 'b2707', 'b2265', 'b1640', 'b1757', 'b1735', 'b1506', // Lincoln Center's plazas and houses
   'fill_b8', 'fill_b9', 'fill_b10', 'fill_b12', 'fill_b24', 'fill_b27', 'fill_b32', // Riverside Park South, Clinton Cove, Pier 61, Sutton Place Park, Manhattan West
+  'b1921', 'b2843', 'b2845', 'b2855', 'b2856', 'b2868', 'b2880', 'b2881', 'b2862', // Bryant Park's Grill and kiosks, Greeley Square's kiosk
   'fill_b18', 'fill_b30', // the bus terminal's ramps
   'fill_b0', 'fill_b1', 'fill_b2', 'fill_b3', 'fill_b4', 'fill_b5', 'fill_b22', 'fill_b23', 'fill_b31', // the West Side Yard
   'b2268', 'b2221', // the UN's library
@@ -136,6 +142,7 @@ export const LOTS_OUT = new Set([
   'b1671', 'b2718', // the Greenwich Savings Bank, the Transfiguration
   'b2248', 'b2695', 'b2452', // the Morgan, the Smallpox Hospital, Pier 62
   'b20', 'b1872', 'b2557', 'b1771', // 15 and 55 Hudson Yards, VIA 57 West, Sky
+  'b62', 'b2748', 'b2773', 'b2774', 'b2786', 'b2787', 'b2796', 'b2806', 'b2807', 'b2835', 'b2836', 'b2864', 'b2865', 'b2878', 'b2884', // Central Park's houses (nycCentralPark.js)
 ]);
 
 /** Lots that give up a part to what is built here: what is left of them, each [u0, u1] or [u0, u1, v0, v1] from the lot's middle. */

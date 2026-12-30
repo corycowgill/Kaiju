@@ -174,19 +174,27 @@ export function skin() {
   }
   const set = (t, srgb) => { t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = isMobile ? 2 : 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.userData.shared = true; t.needsUpdate = true; return t; };
   _tex = { map: set(new THREE.CanvasTexture(cv[0]), true), normal: set(new THREE.DataTexture(out, n, n)), rough: set(new THREE.CanvasTexture(cv[2])), light: set(new THREE.CanvasTexture(cv[3]), true) };
-  _at = ctx; _cells = new Map();
+  _at = ctx; _cells = new Map(); _given = 0;
   _skin = new THREE.MeshStandardMaterial({ name: 'nyc skin', color: 0xffffff, roughness: 1, metalness: 1, emissive: 0xffffff, map: _tex.map, normalMap: _tex.normal, roughnessMap: _tex.rough, metalnessMap: _tex.rough, emissiveMap: _tex.light });
   _skin.normalScale.set(0.7, 0.7);
   _skin.userData.shared = true;
   return _skin;
 }
-/** A plain colour's place in the picture: 128 x 8 cells of 16 px along the top. */
+/** A plain colour's place in the picture: 128 x 4 cells of 16 px along the top. A colour hardly unlike one that has its place shares it (the
+ *  fuller the palette, the less it takes), and once all 512 are given away the nearest one serves: never a stranger's. */
+let _given = 0;
+function like(c) {
+  let best = 256, at = -1;
+  for (const [k, i] of _cells) { if (typeof k !== 'number') continue; const d = Math.max(Math.abs((k >> 16) - (c >> 16)), Math.abs((k >> 8 & 255) - (c >> 8 & 255)), Math.abs((k & 255) - (c & 255))); if (d < best) { best = d; at = i; } }
+  return best <= (_given < 300 ? 3 : _given < 420 ? 6 : _given < 500 ? 11 : 256) ? at : -1;
+}
+export const coloursGiven = () => _given;
 function cell(c) {
   skin();
   let i = _cells.get(c);
   if (i === undefined) {
-    i = _cells.size; if (i >= 512) i = 511;
-    _cells.set(c, i);
+    if (typeof c === 'number' && (i = like(c)) >= 0) { _cells.set(c, i); return [((i % 128) * 16 + 8) / N, (Math.floor(i / 128) * 16 + 8) / N]; }
+    i = Math.min(511, _given++); _cells.set(c, i);
     const [col, r, m, e] = LOOKS[c] || [c, 0.84, 0, 0], x = (i % 128) * 16, y = Math.floor(i / 128) * 16, [C, , R, E] = _at;
     C.fillStyle = css(col); C.fillRect(x, y, 16, 16); R.fillStyle = `rgb(0,${Math.round(r * 255)},${Math.round(m * 255)})`; R.fillRect(x, y, 16, 16); E.fillStyle = css(col, e); E.fillRect(x, y, 16, 16);
     _tex.map.needsUpdate = _tex.rough.needsUpdate = _tex.light.needsUpdate = true;

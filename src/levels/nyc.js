@@ -26,7 +26,7 @@ import { NYC_LOOK } from './nycLook.js';
 import { NYC_BASE, NYC_LANDMARK_GLBS, NYC_GENERIC_GLBS, NYC_PROP_GLBS, NYC_VEHICLE_GLBS, NYC_KIT_GLBS, NYC_PIER_GLBS, NYC_PIER_LOTS } from './nycManifest.js';
 import { NYC_HEROES, NYC_HEROES_FAR } from './nyc_heroes.js';
 import { settleLots } from './lots.js';
-import { OWN, OWN_IDS, MOVED, RETIRED, LOTS_OUT, HIGH_LINE_STRIPS, CLEAR, cutLots } from './nycOwn.js';
+import { OWN, OWN_IDS, ADDED, MOVED, RETIRED, LOTS_OUT, HIGH_LINE_STRIPS, CLEAR, cutLots } from './nycOwn.js';
 import { buildNycOwn } from './nycLandmarks.js';
 import { parksInLayout, layParkGround } from './nycParkGround.js';
 
@@ -91,7 +91,7 @@ export async function loadNycLayout() {
   // (what is built in code stands as a landmark; nycOwn.js says too which lots of the map lie on open ground)
   raw.lots = raw.lots || raw.buildings;
   raw.buildings = cutLots(raw.buildings.filter((o) => !LOTS_OUT.has(o.id)));
-  raw.landmarks = [...raw.landmarks.filter((lm) => !RETIRED.has(lm.id) && !OWN_IDS.has(lm.id)).map((lm) => (MOVED[lm.id] ? { ...lm, ...MOVED[lm.id] } : lm)), ...OWN];
+  raw.landmarks = [...raw.landmarks.filter((lm) => !RETIRED.has(lm.id) && !OWN_IDS.has(lm.id)).map((lm) => (MOVED[lm.id] ? { ...lm, ...MOVED[lm.id] } : lm)), ...ADDED, ...OWN];
   _layout = LK.normalizeLayout(raw, { freeway: 5, least: { side: 1.5, h: 1 } });
   // (what stands in a landmark, or whole in another lot, is not built, and a lot a house wide gets a house: lots.js)
   const oneOff = new Set(_HEROES.map((h) => h.id));
@@ -100,7 +100,7 @@ export async function loadNycLayout() {
   // Layout extras (DC's): the ring site, VS spawns, the Lone Soldier start, wave entry points
   // (ring east / west: runway and west screens pulled in, u; gate: false drops the entrance gateway)
   _layout.ring = raw.ring ? { ...pt(raw.ring), east: +raw.ring.east || 0, west: +raw.ring.west || 0, gate: raw.ring.gate } : null;
-  _layout.duel = raw.duel ? { a: pt(raw.duel.a), b: pt(raw.duel.b) } : null;
+  _layout.duel = raw.duel ? { a: pt({ ...raw.duel.a, x: -5.3, z: 174.1 }), /* (the open middle of Bryant Park's lawn, nine units from its fountain and its carousel) */ b: pt(raw.duel.b) } : null;
   _layout.soldier = pt(raw.soldier);
   _layout.gridRotationDeg = raw.meta?.gridRotationDeg ?? 29;
   _layout.onPier = new Set((raw.buildings || []).filter((o) => o.onPier).map((o) => o.id));
@@ -844,7 +844,7 @@ export function buildNyc(scene, world, opts, K) {
   const pierPolys = L.parks.filter((p) => p.surface === 'pier').map((p) => p.polygon);
   for (const p of L.parks) {
     if (p.surface !== 'pier') continue;
-    pierDecks.push(polygonGeom(p.polygon, PIER_Y, 1 / SW_TILE));
+    if (!p.laid) pierDecks.push(polygonGeom(p.polygon, PIER_Y, 1 / SW_TILE));
     const [pos, , idx] = pierEdge;
     for (let i = 0; i < p.polygon.length; i++) {
       const a = p.polygon[i], b = p.polygon[(i + 1) % p.polygon.length], i0 = pos.length / 3;
@@ -1081,7 +1081,7 @@ export function buildNyc(scene, world, opts, K) {
   }
   // ---- the landmarks built in code ----
   buildNycOwn({ K, scene, world, L, M, D, lite, glb, ring, buildings, grid, animators, addBatch, ribbon, polygonGeom, pointInPoly, distToPolyline, isWater, inRingBox, onRoad, splash: waterSplash,
-    names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])), tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s * PS, kind)) });
+    names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])), tree: (x, z, s, kind, y = 0) => { const t = makeParkTree(x, z, s * PS, kind); if (y) t.position.y += y; scene.add(t); } });
 
   // ---- Times Square: stacked LED screens and billboards on the faces round the bow-tie ----
   // (nyc_detail.json timesSquare.signs: a layout building and the faces of its

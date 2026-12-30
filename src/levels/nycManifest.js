@@ -95,6 +95,7 @@ export const NYC_LANDMARK_GLBS = [
   { id: 'tavern_on_the_green', file: 'tavern_on_the_green.glb', trueHeightM: 14.2, face: 'west', stone: 0x8a4a3a, ready: true }, // 57 x 55 m; +Z Central Park West
   { id: 'central_park_zoo', file: 'central_park_zoo.glb', trueHeightM: 18.9, face: 'west', stone: 0x8a5a48, ready: true }, // 118 x 117 m incl. the sea-lion pool court
   { id: 'pepsi_cola_sign', file: 'pepsi_cola_sign.glb', trueHeightM: 17.2, face: 'west', offsetM: [33, 17.5], stone: 0x8a2420, ready: true }, // 38 m steel-frame sign on the LIC shore reading QUEENS COLA (invented); +Z faces Manhattan
+  { id: 'maine_monument', file: 'maine_monument.glb', trueHeightM: 22.3, face: 'west', stone: 0xb0aca4, ready: true }, // 26 x 21 m, +Z the fountain side, facing the circle
   { id: 'apple_cube', file: 'apple_cube.glb', trueHeightM: 10.3, face: 'west', stone: 0xc0ccd4, ready: true }, // 14 m glass cube entrance (no logo), Fifth Ave GM plaza
   { id: 'roosevelt_island_tramway', file: 'roosevelt_island_tramway.glb', trueHeightM: 76.1, face: 'east', stone: 0x808890, ready: true }, // tower + red cabin, 76 m
   { id: 'new_york_life_clock_paramount', file: 'new_york_life_clock_paramount.glb', trueHeightM: 8.5, face: 'north', stone: 0xb8b4a8, ready: true }, // small bell-ringer clock monument
@@ -228,9 +229,6 @@ export const NYC_KIT_GLBS = {
   nyc_water_tank: { file: 'nyc_water_tank.glb', heightM: 7.6, ready: true },
   // Rooftop cooling tower / mechanical box cluster (8 x 4.3 x 4.5 m) for flat roofs of procedural masses and glass slabs
   nyc_rooftop_mech: { file: 'nyc_rooftop_mech.glb', heightM: 4.3, ready: true },
-  // USS Maine Monument at Merchants' Gate (the park corner of Columbus Circle, north-east of the circle): 26 x 21 m,
-  // pylon to 22.3 m, +Z the fountain side facing the circle (true size, place exact)
-  maine_monument: { file: 'maine_monument.glb', heightM: 22.3, ready: true },
 };
 
 // What stands on the river piers. The layout has their buildings as plain outlines (and the T- and L-shaped ones as one box

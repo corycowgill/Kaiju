@@ -175,8 +175,8 @@ function leafCard(center, width, height, yaw, pitch, tile) {
 // split at the trunk top into arching limbs (elm, plane, ornamental); 'leader'
 // species (oak) carry a central stem with tiers of limbs.
 const SPECIES = {
-  elm: { form: 'fork', trunkH: 3.6, trunkR: .5, limbs: 5, tipH: [9.6, 12.4], spread: [3.8, 4.9], arch: .55, cards: 22, card: 1.35, h: 12.6, trueM: 23, leaf: [0xcfdcb8, 0xdde8bc], wood: [0xd0cdc1, 0xc8bba6] },
-  plane: { form: 'fork', trunkH: 3.0, trunkR: .62, limbs: 6, tipH: [7.4, 10.6], spread: [4.4, 5.6], arch: .15, cards: 22, card: 2.0, h: 11.6, trueM: 21, crownFill: 18, leaf: [0xc4d2a8, 0xccd8ae], wood: [0xe0dccc, 0xd8d2be] },
+  elm: { form: 'fork', trunkH: 3.6, trunkR: .35, limbs: 5, tipH: [9.6, 12.4], spread: [3.8, 4.9], arch: .55, cards: 22, card: 1.35, h: 12.6, trueM: 23, leaf: [0xcfdcb8, 0xdde8bc], wood: [0xd0cdc1, 0xc8bba6] },
+  plane: { form: 'fork', trunkH: 3.4, trunkR: .4, limbs: 6, tipH: [7.4, 10.6], spread: [4.4, 5.6], arch: .15, cards: 22, card: 2.0, h: 11.6, trueM: 21, crownFill: 18, leaf: [0xc4d2a8, 0xccd8ae], wood: [0xe0dccc, 0xd8d2be] },
   oak: { form: 'leader', trunkH: 11.5, trunkR: .45, limbs: 14, spread: [1.4, 4.2], cards: 16, card: 1.5, h: 12.2, trueM: 18, leaf: [0xb8c8a0, 0xc2d0a6], wood: [0xd4d2cc, 0xccc8c0] },
   // what fills the woods and the groves: a round crown of outward cards on a short stem, a third of the triangles of the others
   wood: { form: 'dome', trunkH: 4.6, trunkR: .34, cards: 50, card: 3.7, h: 12, trueM: 18, leaf: [0xd2e0b4, 0xdce8bc], wood: [0xc8c4bc, 0xc0baae] },
