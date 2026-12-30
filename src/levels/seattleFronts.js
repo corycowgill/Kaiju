@@ -42,7 +42,7 @@ export function hangFronts({ scene, world, animators, buildings, lite, data }) {
   for (const f of list) if (f.name) { const D = DRESS[f.q]; f.board = pick(D[2], f.k * 7 % 1); f.font = pick(D[3], f.k * 13 % 1); }
   const { at, mat } = paint([...new Map(list.filter((f) => f.name).map((f) => [f.name + f.board[0], [f.name, f.board, f.font, f.k * 17 % 1 < 0.6]])).values()]);
   const cells = new Map(); for (const f of list) { const k = Math.floor((f.x + 300) / 200) * 16 + Math.floor((f.z + 450) / 180); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(f); }
-  const parts = []; // (every front: its house, and its run of vertices in the two meshes of its cell)
+  const seats = [], parts = []; // (every front: its house, and its run of vertices in the two meshes of its cell)
   for (const L of cells.values()) {
     const a = new Skin(lite), P = [], N = [], U = [], I = [];
     for (const f of L) {
@@ -67,7 +67,7 @@ export function hangFronts({ scene, world, animators, buildings, lite, data }) {
             if (f.kind === 'bar' || f.q === 'id') a.box(GLOW + pick([0xff5a4a, 0x5ad0ff, 0xffc04a, 0x7aff9a], k * 31 % 1), 0.036, 0.016, bw + 0.03, x, y - 0.035, Z + bw / 2 + 0.06);
           }
         }
-        if (f.kind === 'cafe' || (f.kind === 'food' && k < 0.4)) for (const e of k < 0.2 ? [-1, 1] : [-side]) { const X = e * w * 0.27; a.cyl(0xb8b2a4, 0.13, 0.13, 0.02, 7, X, 0.27, 0.5).limb(METAL + 0x3a4045, [X, 0, 0.5], [X, 0.27, 0.5], 0.014, 0.014, 3); for (const t of [-1, 1]) a.box(aw || frame, 0.13, 0.15, 0.13, X + t * 0.23, 0, 0.5).box(aw || frame, 0.025, 0.17, 0.13, X + t * 0.29, 0.15, 0.5); }
+        if (f.kind === 'cafe' || (f.kind === 'food' && k < 0.4)) for (const e of k < 0.2 ? [-1, 1] : [-side]) { const X = e * w * 0.27; a.cyl(0xb8b2a4, 0.13, 0.13, 0.02, 7, X, 0.27, 0.5).limb(METAL + 0x3a4045, [X, 0, 0.5], [X, 0.27, 0.5], 0.014, 0.014, 3); for (const t of [-1, 1]) { if (k * 53 % 1 < 0.62 + t * 0.2) seats.push([f.x + (X + t * 0.21) * c + 0.5 * s, f.z - (X + t * 0.21) * s + 0.5 * c, f.ry - t * Math.PI / 2]); a.box(aw || frame, 0.13, 0.15, 0.13, X + t * 0.23, 0, 0.5).box(aw || frame, 0.025, 0.17, 0.13, X + t * 0.29, 0.15, 0.5); } }
       });
       parts.push({ b: f.b, x: f.x, z: f.z, s, c, down: false, runs: [[0, v0, a.a.pos.length / 3], [1, s0, P.length / 3]], cell: null, L });
     }
@@ -85,5 +85,5 @@ export function hangFronts({ scene, world, animators, buildings, lite, data }) {
   let turn = 0;
   animators.push({ update() { for (let i = 0; i < 24 && parts.length; i++) { const p = parts[turn = (turn + 1) % parts.length]; if (!p.down && p.b.destroyed) fell(p); } } });
   world.fellHooks?.push((x, z, r) => { const R = (r + 0.7) ** 2; for (const p of parts) if (!p.down && (p.x - x) ** 2 + (p.z - z) ** 2 < R) fell(p); });
-  return { fronts: list.length, named: list.filter((f) => f.name).length };
+  return { seats, fronts: list.length, named: list.filter((f) => f.name).length };
 }

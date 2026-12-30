@@ -1747,7 +1747,7 @@ export function buildSeattle(scene, world, opts, K) {
     if (kerbAt) stats.signs = hangSigns({ scene, world, lite, animators, edgeAt: kerbAt, walls: people.walls, houseAt: wallsOf(buildings, true), ok: clear, free: (x, z) => clear(x, z) && !streets?.on(x, z) && !people.walls(x, z), people,
       park: (x, z, ry, only) => { const c = K.makeParkedCar(x, z, ry, only); if (c) scene.add(c); return !!c; } });
     layMarket({ beds, addBatch, ribbon, lite, ok: clear }); beds.build(scene, world, 'market street');
-    stats.people = peopleTown({ people, zones: parkZones(), roads, lite, edgeAt: kerbAt, buildings, free: (x, z) => clear(x, z) && !streets?.on(x, z, 0.1) && !people.walls(x, z) }); { const a = new Skin(lite); bicycle(a); people.bike = a.build().children[0]; } people.build(scene);
+    stats.people = peopleTown({ people, zones: parkZones(), roads, lite, edgeAt: kerbAt, buildings, seats: stats.fronts?.seats, free: (x, z) => clear(x, z) && !streets?.on(x, z, 0.1) && !people.walls(x, z) }); { const a = new Skin(lite); bicycle(a); people.bike = a.build().children[0]; } if (stats.fronts) delete stats.fronts.seats; people.build(scene);
     // Gulls on the lamps and timbers of the piers, dogs in their parks, steam from the mains (seattleAir.js)
     if (!lite) {
       const spots = parkZones().filter((z) => /waterfront|pier|greenway|sculpture|lake_union/.test(z.name)).flatMap((z) => [...(z.things['lamp:mast'] || []).map(([x, q]) => [x, (z.y || 0) + 2.33, q]), ...(z.things.timber || []).map(([x, q]) => [x, (z.y || 0) + 0.19, q])]).filter(([x, , q]) => clear(x, q));
