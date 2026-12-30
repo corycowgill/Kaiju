@@ -20,7 +20,7 @@ export function clearTerminal(raw) {
 const BOX = ['boxR', 'boxO', 'boxB', 'boxG', 'rib', 'ribG', 'boxR', 'boxB'], TOP = { boxR: 0x8f3026, boxO: 0xad5b28, boxB: 0x264f7f, boxG: 0x28624b, rib: 0xc9c9c4, ribG: 0x8d9395 };
 const L = 3.4, W = 0.68, H = 0.7;
 /** One container along z, its foot at y. */
-export const container = (a, k, x, y, z, ry = 0) => a.at(x, y, z, ry, () => {
+export const container = (a, k, x, y, z, ry = 0, L = 3.4, W = 0.68, H = 0.7) => a.at(x, y, z, ry, () => {
   const c = BOX[Math.floor(k * BOX.length) % BOX.length], t = TOP[c]; a.wall(c, L, H, W / 2, 0, 0, Math.PI / 2).wall(c, L, H, -W / 2, 0, 0, -Math.PI / 2).wall(c, W, H, 0, 0, L / 2).wall(c, W, H, 0, 0, -L / 2, Math.PI).quad(t, [-W / 2, H, L / 2], [W / 2, H, L / 2], [W / 2, H, -L / 2], [-W / 2, H, -L / 2]);
   if (a.lite) return; for (const e of [-1, 1]) { a.box(t, 0.05, H, 0.04, e * (W / 2 - 0.02), 0, L / 2 + 0.004); a.box(METAL + 0xb9bcbc, 0.02, H * 0.9, 0.015, e * 0.09, 0.03, L / 2 + 0.01); }
 });

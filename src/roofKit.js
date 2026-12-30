@@ -229,7 +229,7 @@ const STYLES = {
   // (fewer kinds: every kind is a draw a tile, and Tokyo has the most in view as it is)
   tokyo: { any: { ac3: 5, ac1: 4, frptank: 4, vents: 3, dishes: 3 }, big: { ahu: 4, cooltower: 3, ac3: 5, frptank: 3, vents: 2 }, tall: { cooltower: 4, ahu: 3, mast: 2.4, bulkheadC: 3, ac3: 3 }, head: 'bulkheadC', words: 'jp', blades: 1, glow: 1.15, wallac: 0.9, awn: 0.55 },
   sf: { any: { vents: 5, skylight: 4, solar: 3.4, ac1: 2, deck: 2.4, dishes: 2, pipes: 1.4, ac3: 1.4 }, big: { ahu: 4, solar: 4, skylight: 3, ac3: 3, vents: 3 }, tall: { cooltower: 3, ahu: 3, mast: 1.4, bulkheadC: 3, vents: 3 }, head: 'bulkheadC', words: 'en', glow: 0.25, wallac: 0.05, awn: 0.7 },
-  seattle: { any: { vents: 5, ac3: 3, skylight: 3, solar: 2, ac1: 2, deck: 2, dishes: 2, pipes: 2 }, big: { ahu: 5, solar: 2.5, ac3: 3, skylight: 2.5, cooltower: 2, vents: 3 }, tall: { cooltower: 3, ahu: 3, mast: 1.6, bulkheadC: 3, vents: 3 }, head: 'bulkheadC', words: 'en', glow: 0.3, wallac: 0.08, awn: 0.6 },
+  seattle: { any: { vents: 3, ac3: 3, skylight: 3, solar: 2, ac1: 2, deck: 2, dishes: 2, pipes: 2 }, big: { ahu: 5, solar: 2.5, ac3: 3, skylight: 2.5, cooltower: 2, vents: 3 }, tall: { cooltower: 3, ahu: 3, mast: 1.6, bulkheadC: 3, vents: 3 }, head: 'bulkheadC', words: 'en', glow: 0.3, wallac: 0.08, awn: 0.6 },
   dc: { any: { ac3: 4, vents: 5, skylight: 2, ac1: 3, pipes: 2, deck: 1.2 }, big: { ahu: 5, cooltower: 2.4, ac3: 4, vents: 3, skylight: 1.6, pipes: 2 }, tall: { cooltower: 3, ahu: 3, vents: 3 }, head: 'bulkheadC', words: 'en', glow: 0.25, wallac: 0.1, awn: 0.5 },
 };
 

@@ -29,6 +29,8 @@ import { sinkFreeway } from './seattleFreeway.js';
 import { layBlocks, flat as flatOf } from './seattleBlocks.js';
 import { hood } from './seattleHoods.js';
 import { hangFronts } from './seattleFronts.js';
+import { digRails, layRails } from './seattleRails.js';
+import { hangWires } from './seattleWires.js';
 import { clearTerminal, layTerminal, inTerminal, CRANES } from './seattleTerminal.js';
 import { assetURL } from '../assetCache.js';
 import { splashPool } from './chicago_harbor.js';
@@ -56,7 +58,7 @@ for (const h of _HEROES) SEATTLE_LANDMARK_GLBS.push({ id: h.id, file: h.file, tr
 // The cartographer's layout (the integrator's placeholder before it: seattle_layout_placeholder.json,
 // devtools/seattle/integrator/make_placeholder.mjs)
 const LAYOUT_URL = './assets/levels/seattle_layout.json';
-const I5_URL = './assets/levels/seattle_i5.json', BLOCKS_URL = './assets/levels/seattle_blocks.json', FRONTS_URL = './assets/levels/seattle_fronts.json';
+const I5_URL = './assets/levels/seattle_i5.json', BLOCKS_URL = './assets/levels/seattle_blocks.json', FRONTS_URL = './assets/levels/seattle_fronts.json', RAILS_URL = './assets/levels/seattle_rails.json';
 // The cartographer's tree survey ([x, z, kind, osm]; layout meta.trees: false when there is none)
 const TREES_URL = './assets/levels/seattle_trees.json';
 // Where the traffic lights are, from the survey (tools/build_chicago_signals.py): { signals: [[x, z], ...] }
@@ -81,6 +83,8 @@ export async function loadSeattleLayout() {
   const raw = await r.json();
   settleLandmarks(raw, SEATTLE_HEROES);
   clearTerminal(raw);
+  const rails = await fetch(RAILS_URL, { cache: 'no-cache' }).then((q) => (q.ok ? q.json() : null)).catch(() => null);
+  if (rails) { const off = new Set(rails.drop); raw.buildings = raw.buildings.filter((o) => !off.has(o.id)); raw.parks = raw.parks.filter((o) => !off.has(o.id)); } // (what filled the railway's yard)
   settleParks(raw, await loadParks()); // (the parks and squares as surveyed take the place of the map's: seattleParks.js)
   if (_HEROES.length) {
     const gone = new Set(_HEROES.flatMap((h) => h.replaces));
@@ -127,6 +131,7 @@ export async function loadSeattleLayout() {
     } catch (e) { /* optional */ }
   }
   // (the freeway's cut: seattleFreeway.js; the ground of the blocks: seattleBlocks.js; the shops: seattleFronts.js)
+  _layout.rails = rails;
   for (const [k, u] of [['i5', I5_URL], ['blocks', BLOCKS_URL], ['fronts', FRONTS_URL]]) { const q = await fetch(u, { cache: 'no-cache' }); if (q.ok) _layout[k] = await q.json(); }
   try {
     const sg = await fetch(SIGNALS_URL, { cache: 'no-cache' });
@@ -629,7 +634,7 @@ export function buildSeattle(scene, world, opts, K) {
     return m;
   };
 
-  const i5 = L.i5 ? sinkFreeway(L.i5, lite) : null;
+  const i5 = L.i5 ? sinkFreeway(L.i5, lite) : null, dug = i5 && L.rails ? digRails(L.rails, i5.cuts) : null;
   // ---- ground ----
   const GROUND = Math.max(B.maxX - B.minX, B.maxZ - B.minZ) + 1000;
   {
@@ -800,7 +805,7 @@ export function buildSeattle(scene, world, opts, K) {
   const heroBoxes = LMS.filter((lm) => !OWN.has(lm.id)).map((lm) => [lm.x, lm.z, lm.w / 2 + 0.3, lm.d / 2 + 0.3, Math.cos(lm.rotY || 0), Math.sin(lm.rotY || 0)]);
   const onHero = (x, z) => heroBoxes.some(([X, Z, w, d, c, s]) => { const p = x - X, q = z - Z; return Math.abs(p) < 60 && Math.abs(q) < 60 && Math.abs(p * c - q * s) < w && Math.abs(p * s + q * c) < d; });
   const onLandmark = (x, z) => onOwn(x, z) || onHero(x, z)
-    || noTree.some((poly) => pointInPoly(x, z, poly)) || !!i5?.has(x, z);
+    || noTree.some((poly) => pointInPoly(x, z, poly)) || !!i5?.has(x, z) || !!dug?.has(x, z);
   for (const q of L.paths) for (const pts of clipVenue(q.points, 0)) addBatch(ribbon(pts, -Math.max(0.3, q.width / 2), Math.max(0.3, q.width / 2), 0.04), D.gravel);
   const inBuilding = LK.lotIndex(L.buildings, 0.25); // (the survey's trees and the map's outlines do not agree everywhere: crowns came up through the roofs)
   const treeOK = (x, z, poly) => (!poly || pointInPoly(x, z, poly)) && !isWater(x, z) && !onRoad(x, z, 1.2) && !onLandmark(x, z) && !inBuilding(x, z);
@@ -813,7 +818,7 @@ export function buildSeattle(scene, world, opts, K) {
   const tree = (x, z, s, kind) => { if (trees < TREE_CAP && !inWater(x, z) && !onQuay(x, z)) { scene.add(makeParkTree(x, z, s * PS, kind)); trees++; } };
   // The parks and squares as surveyed (seattleParks.js): ground, beds, trees, benches, lamps; and the water of the fountains
   const waters = new Waters();
-  stats.parks = buildParks({ scene, world, lite, high: Q_HIGH, animators, tree: (x, z, s, kind, y = 0) => { if (trees >= TREE_CAP) return; const o = makeParkTree(x, z, s * PS, kind); if (y) { o.position.y += y; o.updateMatrix(); } scene.add(o); trees++; }, dry: (x, z) => !inWater(x, z), clear: (x, z) => !inBuilding(x, z) && !onHero(x, z), free: (x, z) => !onRing(x, z) && !inRingBox(x, z) });
+  stats.parks = buildParks({ scene, world, lite, high: Q_HIGH, animators, tree: (x, z, s, kind, y = 0) => { if (trees >= TREE_CAP || dug?.has(x, z)) return; const o = makeParkTree(x, z, s * PS, kind); if (y) { o.position.y += y; o.updateMatrix(); } scene.add(o); trees++; }, dry: (x, z) => !inWater(x, z) && !dug?.has(x, z), clear: (x, z) => !inBuilding(x, z) && !onHero(x, z), free: (x, z) => !onRing(x, z) && !inRingBox(x, z) });
   if (L.blocks) stats.blocks = layBlocks({ scene, world, lite, data: L.blocks, tree, ok: (x, z) => !inRingBox(x, z, 0.6, 0.6) && !onLandmark(x, z) });
   {
     const beds = new Beds(lite);
@@ -1298,6 +1303,12 @@ export function buildSeattle(scene, world, opts, K) {
     }
     stats.freeways = freeway.stats;
     if (i5) stats.i5 = i5.build({ scene, world, addBatch, polygonGeom, tree: (x, z, s, kind) => { scene.add(makeParkTree(x, z, s * PS, kind)); trees++; }, clear: (x, z) => !inBuilding(x, z) && !onRoad(x, z, 0.4) });
+    if (dug) {
+      const deep = world.cutDepth, beds = new Beds(lite); world.cutDepth = (x, z) => (dug.pit(x, z) ? Math.max(0, -dug.y(x, z)) : deep(x, z));
+      const { stock, ...n } = layRails({ scene, world, lite, animators, net, data: L.rails, dig: dug, addBatch, polygonGeom, onRoad, decal: LK.decal, beds });
+      stats.rails = { ...n, wires: hangWires({ beds, lite, streets: roads.filter((q) => !q.expressway), tracks: [...L.rails.paths.slu, ...L.rails.paths.fh].map((P) => P.filter((p) => p[0] < 292 && p[1] > -441)), onRoad, ok: (x, z) => !inBuilding(x, z) }) };
+      beds.build(scene, world, 'stops and wires'); world.rails = stock;
+    }
   }
 
   // ---- Elliott Bay: the Washington State ferries out of Colman Dock, a container ship, Harbor Island's cranes ----

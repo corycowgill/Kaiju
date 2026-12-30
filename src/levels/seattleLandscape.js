@@ -226,8 +226,8 @@ const SPECIES = {
   fir: { form: 'conifer', h: 14, trunkR: .42, base: .26, R: 1.9, whorls: 17, per: 6, droop: .14, upturn: 0, cards: 5, card: 1.3, pitch: .5, leaf: [0xccd8c6, 0xc4d2c0], wood: [0xd2c4b8, 0xc8bcb0] },
   cedar: { form: 'conifer', h: 12, trunkR: .5, base: .05, R: 2.6, whorls: 13, per: 6, droop: .45, upturn: .5, cards: 4, card: 1.3, pitch: 1.15, buttress: 1.5, leaf: [0xd8e0c0, 0xd2dcba], wood: [0xd8c8bc, 0xd0c0b2] },
   maple: { form: 'fork', trunkH: 3.2, trunkR: .62, limbs: 6, tipH: [8.4, 11.2], spread: [4.6, 5.8], arch: .3, cards: 20, card: 2.1, h: 11.6, crownFill: 16, leaf: [0xd8e4b4, 0xd4e0ae], wood: [0xd8d4c8, 0xd0ccbe] },
-  redmaple: { form: 'fork', trunkH: 2.6, trunkR: .36, limbs: 6, tipH: [8.0, 10.4], spread: [2.4, 3.2], arch: .05, cards: 18, card: 1.4, h: 10.6, crownFill: 14, leaf: [0xc8d8b0, 0xd0dcb4], wood: [0xd8d6d0, 0xd0cec8] },
-  plane: { form: 'fork', trunkH: 3.0, trunkR: .62, limbs: 6, tipH: [7.4, 10.6], spread: [4.4, 5.6], arch: .15, cards: 22, card: 2.0, h: 11.6, crownFill: 18, leaf: [0xc4d2a8, 0xccd8ae], wood: [0xe0dccc, 0xd8d2be] },
+  redmaple: { form: 'fork', trunkH: 2.6, trunkR: .36, limbs: 6, tipH: [8.0, 10.4], spread: [2.4, 3.2], arch: .05, cards: 14, card: 1.58, h: 10.6, crownFill: 11, leaf: [0xc8d8b0, 0xd0dcb4], wood: [0xd8d6d0, 0xd0cec8] },
+  plane: { form: 'fork', trunkH: 3.0, trunkR: .62, limbs: 6, tipH: [7.4, 10.6], spread: [4.4, 5.6], arch: .15, cards: 17, card: 2.24, h: 11.6, crownFill: 14, leaf: [0xc4d2a8, 0xccd8ae], wood: [0xe0dccc, 0xd8d2be] },
   cherry: { form: 'fork', trunkH: 1.4, trunkR: .3, limbs: 6, tipH: [3.6, 5.2], spread: [3.0, 4.0], arch: .15, cards: 9, card: 1.5, h: 5.6, leaf: [0xf8f0f2, 0xf4ecee], wood: [0xd0c6b8, 0xc8bcac] },
 };
 // layout kinds -> [cumulative pick, species, true height (m)] picked by the tree's position hash
@@ -310,7 +310,7 @@ function makeTemplate(kind, variant, far) {
       const tip = new THREE.Vector3(dir.x * spread, tipH, dir.z * spread);
       if (far) wood.push(branch(top, tip, sp.trunkR * .42, .04, 4));
       else {
-        wood.push(branch(top, mid, sp.trunkR * .5, sp.trunkR * .3, 5));
+        wood.push(branch(top, mid, sp.trunkR * .5, sp.trunkR * .3, 4));
         wood.push(branch(mid, tip, sp.trunkR * .3, .05, 3));
         const twig = tip.clone().add(dir.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), 1.0).multiplyScalar(spread * .3));
         twig.y -= sp.h * .06;
