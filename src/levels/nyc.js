@@ -35,6 +35,7 @@ import { buildTimesSquare } from './nycSquare.js';
 import { buildMalls, buildGreenway } from './nycMalls.js';
 import { buildYard, YARD_LOT } from './nycYard.js';
 import { buildTunnels } from './nycDecks.js';
+import { buildCuts, openCuts, sinkCars } from './nycCuts.js';
 import { buildLots } from './nycLots.js';
 import { buildPeople } from './nycPeople.js';
 import { loadFestivalPeople } from './festivalPeople.js';
@@ -648,7 +649,7 @@ export function buildNyc(scene, world, opts, K) {
     const ground = new THREE.Mesh(plane, flags);
     ground.position.set(cxB, 0, czB);
     ground.receiveShadow = true;
-    ground.renderOrder = 1;
+    ground.renderOrder = 1; ground.userData.ground = true;
     ground.matrixAutoUpdate = false; ground.updateMatrix();
     scene.add(ground);
   }
@@ -808,6 +809,7 @@ export function buildNyc(scene, world, opts, K) {
       { walk: [0.334, 0.329, 0.309], kerb: [0.19, 0.165, 0.13], stone: [0.2, 0.18, 0.137] });
     decks.mark(net);
   }
+  if (L.trenches) sinkCars(L, net, { lt_n: 'lt_n', lt_s: 'lt_s', lt_x: 'lt_x', transverse: 'transverse' });
   const onDeck = (x, z, pad = 0) => !!decks && !!decks.at(x, z, null, pad);
   let roadMat = null, streets = null; const malls = []; // (the stretches down whose middle something is planted: nycMalls.js)
   {
@@ -1285,7 +1287,7 @@ export function buildNyc(scene, world, opts, K) {
 
   if (L.streets) { // the avenues' malls and the greenway by the Hudson
     const path = nycGround(new THREE.MeshStandardMaterial({ roughness: 1 }), 'asphalt'); path.color.setRGB(1.05, 1.12, 1.02);
-    dstats.yard = buildYard(own); dstats.tunnels = buildTunnels(own, decks); dstats.lots = buildLots(own); own.lateQ?.finish();
+    dstats.yard = buildYard(own); dstats.tunnels = buildTunnels(own, decks); dstats.cuts = buildCuts(own); dstats.lots = buildLots(own); own.lateQ?.finish();
     dstats.malls = buildMalls(own, malls, { onDeck }); dstats.greenway = buildGreenway(own, L.streets.greenway, { mat: path, yellow: M.yellow, streets, built, onDeck });
   }
 
@@ -1346,15 +1348,15 @@ export function buildNyc(scene, world, opts, K) {
       return true;
     };
     // What stands on the pavements, at its surveyed places (nycFurniture.js), and who walks there (nycPeople.js)
-    const count = {}, walks = walksOf(roads, (x, z) => !streets.on(x, z, 0.02) && !isWater(x, z) && !onRing(x, z) && !inRingBox(x, z) && !built(x, z));
+    const count = {}, sunk = (x, z) => !!L.sunk?.near(x, z, 0.3), walks = walksOf(roads, (x, z) => !sunk(x, z) && !streets.on(x, z, 0.02) && !isWater(x, z) && !onRing(x, z) && !inRingBox(x, z) && !built(x, z));
     const steam = net.edges.filter((e) => e.rule?.big && e.len > 14 && Math.hypot(net.nodes[e.a].x - 30, net.nodes[e.a].z - 40) < 330).filter((_, i) => i % 23 === 4).slice(0, lite ? 8 : 26).map((e) => { const t = e.len * 0.4, o = (e.rule.hi - 0.35) * 0.5; return [net.nodes[e.a].x + e.dx * t - e.dz * o, net.nodes[e.a].z + e.dz * t + e.dx * o]; });
     const dressed = dressStreets(own, { put, walks, rng, steam });
     if (world) world.nycStreets = dressed.n;
-    if (!lite && !ring) buildPeople(own, { walks: walks.map((w) => [w.x0, w.z0, w.x1, w.z1]), places: own.places || [], built: (x, z, pad) => built(x, z, pad) || dressed.taken(x, z, 0.2) });
+    if (!lite && !ring) buildPeople(own, { walks: walks.map((w) => [w.x0, w.z0, w.x1, w.z1]), places: own.places || [], built: (x, z, pad) => sunk(x, z) || built(x, z, pad) || dressed.taken(x, z, 0.2) });
     // Parked cars along the kerbs and in the surface lots (parkedCars.js): Manhattan parks bumper to bumper
     {
-      const { kerb, lot } = parkCars({ K, scene, rng, net, roads, lots: [...L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), YARD_LOT], inside: pointInPoly, lite, majorW: MAJOR_W, busy: 0.62, ...(lite ? {} : { kerbCap: 3000, reach: 240 }),
-        blocked: (x, z) => isWater(x, z) || onDeck(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) });
+      const { kerb, lot } = parkCars({ K, scene, rng, net, roads, lots: [...L.parks.filter((p) => p.surface === 'parking' && !p.coaches).map((p) => p.polygon), YARD_LOT], inside: pointInPoly, lite, majorW: MAJOR_W, busy: 0.62, ...(lite ? {} : { kerbCap: 3000, reach: 240 }),
+        blocked: (x, z) => isWater(x, z) || sunk(x, z) || onDeck(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) });
       count.parkedKerb = kerb; count.parkedLots = lot;
     }
     // Central Park: bishop-crook lamps and benches along the walks, schist outcrops on the wooded lawns
@@ -1615,6 +1617,7 @@ export function buildNyc(scene, world, opts, K) {
 
   animators.push(K.makePigeonFlock(scene));
   instance();
+  dstats.opened = openCuts(L, scene, world); // (the ground opens over the cuttings: nycCuts.js)
   K.mergeStaticMeshes(scene);
 
   // Pedestrians: on land inside the bounds, spawned on sidewalks

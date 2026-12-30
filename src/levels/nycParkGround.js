@@ -23,6 +23,8 @@ const KINDS = {
 };
 const UV = [1 / 14, 1 / 2, 1 / 3];
 let _mats = null;
+/** The park's own turf on a geometry of one's own (a bank): f(material, its map's scale, its colour). */
+export const turf = () => { const [m, r, g, b] = KINDS.lawn; return { mat: mats()[m], uv: UV[m], tint: [r, g, b] }; };
 function mats() {
   return _mats ||= ['lawn', 'asphalt', 'pavement'].map((k) => {
     const m = nycGround(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), k);

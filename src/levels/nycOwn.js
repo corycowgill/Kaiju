@@ -127,6 +127,7 @@ export const RETIRED = new Set(['central_park_zoo', 'tavern_on_the_green', 'bloc
 export const LOTS_OUT = new Set([
   'b2724', // the UN's low library, its outline bent round the Secretariat's foot: as a box it ran right through the tower
   'fill_b11', 'fill_b16', 'fill_b17', 'b2707', 'b2265', 'b1640', 'b1757', 'b1735', 'b1506', // Lincoln Center's plazas and houses
+  'b2803', // the Port Authority's house between the tunnel's mouths (nycDecks.js)
   'fill_b8', 'fill_b9', 'fill_b10', 'fill_b12', 'fill_b24', 'fill_b27', 'fill_b32', // Riverside Park South, Clinton Cove, Pier 61, Sutton Place Park, Manhattan West
   'b1921', 'b2843', 'b2845', 'b2855', 'b2856', 'b2868', 'b2880', 'b2881', 'b2862', // Bryant Park's Grill and kiosks, Greeley Square's kiosk
   'b2725', // the frame that carries the East River Roundabout

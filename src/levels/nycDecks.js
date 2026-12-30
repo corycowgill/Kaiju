@@ -1,11 +1,13 @@
 // New York's roads off the ground: the West Side Highway on its viaduct above Riverside Park, from 58th Street up; the FDR Drive
 // in two storeys along the East River below Sutton Place, south over north; the ramps on steel legs that take the buses from the
-// Lincoln Tunnel over Dyer and Ninth Avenues into the terminal's upper floors, and the buses; the mouths of the tunnels.
+// Lincoln Tunnel over Dyer and Ninth Avenues into the terminal's upper floors, and the buses; the mouths of the Queens tunnel.
+// What lies below the streets, the Lincoln Tunnel's approaches above all, is nycCuts.js's.
 // raiseRoads works on the layout before it is built (nycStreets.js), bridges.js's Decks carries what it returns, and buildTunnels
 // sets what stands about. Lines: OpenStreetMap contributors, ODbL 1.0; moved a few metres apart where the game's lanes need it.
 import * as THREE from 'three';
 import { quads } from './museumCampus.js';
 import { Skin, parkQuarter, skin, rnd } from './nycKit.js';
+import { TRENCHES, cutsInLayout, onGrid } from './nycCuts.js';
 
 const WIDE = [0, 1.9, 2.9, 3.7, 4.9, 5.6];
 const ease = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
@@ -23,17 +25,18 @@ const WEST = [[-184.8, -236.8], [-173.8, -256.4], [-155.9, -290.6], [-150, -301.
 // down town
 const FDR_S = [[437, 24.2], [434.2, 26.6], [431, 29.9], [427.9, 33.4], [423.8, 39], [421.2, 43.6], [418.8, 47.9], [414.3, 55.8], [402.9, 76.8], [391.5, 95.2], [387.4, 101.4], [380.4, 111.1], [372.7, 121.7], [367.4, 128.5], [360.2, 136.5], [355, 142], [350, 147], [343, 159]];
 const FDR_N = [[362.2, 137.5], [369.8, 129.1], [373.8, 124.2], [377.7, 119.1], [381.5, 113.6], [385.1, 107.9], [389, 101.6], [403.8, 77.1], [415.7, 55.3], [420.5, 46.6], [422.2, 44.3]];
-// from the tunnel's north tube to the terminal, and from the middle one
-const RAMP_A = [[-266, 60.6], [-258, 63.6], [-249, 68.3], [-242.1, 72.6], [-236.2, 76.2], [-224.1, 81.8], [-219.3, 83], [-214.1, 83], [-207, 81.9], [-204.1, 81.1], [-199, 79.4], [-196, 78.3], [-193.4, 77.6], [-190.6, 77.2], [-187.7, 77.9], [-175, 84.9], [-173, 86], [-169.4, 88.4]];
-const RAMP_B = [[-223.5, 88.3], [-218.7, 87], [-213.4, 85.9], [-207, 84.6], [-203.3, 83.7], [-198, 81.9], [-195, 80.8], [-192.7, 80.3], [-190.7, 80], [-189, 80.4], [-176.4, 87.3], [-174.5, 88.3], [-171, 90.6]];
+// from the tunnel's north tube to the terminal, and from Tenth Avenue
+const RAMP_A = [[-257.6, 64.9], [-251, 67.6], [-242.1, 72.6], [-236.2, 76.2], [-224.1, 81.8], [-219.3, 83], [-214.1, 83], [-207, 81.9], [-204.1, 81.1], [-199, 79.4], [-196, 78.3], [-193.4, 77.6], [-190.6, 77.2], [-187.7, 77.9], [-175, 84.9], [-173, 86], [-169.4, 88.4]];
+const RAMP_B = [[-226, 85], [-219, 85.7], [-213.4, 85.8], [-207, 84.6], [-203.3, 83.7], [-198, 81.9], [-195, 80.8], [-192.7, 80.3], [-190.7, 80], [-189, 80.4], [-176.4, 87.3], [-174.5, 88.3], [-171, 90.6]];
 const H = { west: 2.5, fdr: 2.35, ramp: 2.4 };
 // the tunnels' mouths: [x, z, which way one comes out of it, how wide, its name]
-export const MOUTHS = [[-273.6, 58.4, Math.atan2(5.6, 13.6), 3.3, 'LINCOLN TUNNEL'], [-232.4, 87.4, Math.atan2(4.5, 7), 3.3, 'LINCOLN TUNNEL'], [-237.8, 96.9, 0.1, 3.3, 'LINCOLN TUNNEL'], [302, 220, Math.atan2(-24, 17), 8.4, ''], [252.2, 298.7, Math.atan2(24, -15.5), 11.2, '']];
+export const MOUTHS = [[302, 220, Math.atan2(-24, 17), 8.4, ''], [252.2, 298.7, Math.atan2(24, -15.5), 11.2, '']];
 const LANES = (n) => ({ n, lo: -n * 0.58, hi: n * 0.58, w: WIDE[n], big: true, park: '', bus: 0 });
 
 export function raiseRoads(L, S) {
   for (const r of L.roads) { const n = r.expressway && S.lanes?.[r.id]; if (n) { r.lanes = Math.min(5, n); r.width = WIDE[r.lanes]; } }
-  const drop = new Set(['road_3', 'road_7', 'road_221', 'road_263', 'road_301', 'road_715', 'road_1179', 'road_870', 'road_162', 'road_1606', 'road_1248', 'road_326', 'road_253', 'road_429', 'road_1071']);
+  const drop = new Set(['road_3', 'road_7', 'road_221', 'road_263', 'road_301', 'road_715', 'road_1179', 'road_870', 'road_162', 'road_1606', 'road_1248', 'road_326', 'road_253', 'road_429', 'road_1071',
+    ...[139, 145, 205, 279, 289, 303, 304, 316, 323, 368, 413, 456, 655, 681, 704, 765, 834, 875, 933, 954, 1012, 1074, 1092, 1144, 1168, 1196, 1212, 1219, 1374, 1400, 1466, 1537, 1619].map((n) => 'road_' + n)]); // (the tunnel's: laid anew, in their cutting)
   L.roads = L.roads.filter((r) => !drop.has(r.id)); L.netRoads = L.netRoads.filter((r) => !drop.has(r.road));
   const road = (id, name, points, lanes, w = WIDE[lanes]) => L.roads.push({ id, name, kind: 'major', expressway: true, width: w, points, lanes, way: 1 });
   const drive = (on, points, n, o) => L.netRoads.push({ road: on, ride: on, width: WIDE[n], points, way: 1, rule: { ...LANES(n), ...o } });
@@ -55,11 +58,23 @@ export function raiseRoads(L, S) {
   // ---- the tunnel's approaches, and the ramps ----
   const a = line(RAMP_A), b = line(RAMP_B); road('ramp_in', '', a.pts, 2, 2.4); road('ramp_out', '', b.pts, 2, 2.4);
   const steel = { stone: [0.105, 0.12, 0.115], hw: 1.32, from: 0.9 }; deck('ramp_in', a, (s) => H.ramp * ease(s / 36), steel); deck('ramp_out', b, (s) => H.ramp * ease(s / 21), steel);
-  drive('lt_out', [[-242.8, 95.9], [-237.8, 97], [-234, 97], [-228, 99], [-219, 103], [-216, 104], [-213, 104], [-211, 103], [-209, 102], [-207, 98], [-205, 95], [-204, 92], [-200, 85]], 1);
-  const way = (id) => L.roads.find((r) => r.id === id)?.points || [], back = (p) => p.slice().reverse();
-  drive('lt_in', [...way('road_1365'), ...way('road_888').slice(1), ...way('road_1340').slice(1), ...way('road_681').slice(1), ...way('road_875').slice(1), ...way('road_834').slice(1), ...way('road_1219').slice(1), ...way('road_655').slice(1), ...back(way('road_279')), [-235.8, 83.6]], 1);
+  const way = (id) => L.roads.find((r) => r.id === id)?.points || [], pts = (id) => TRENCHES.find((t) => t.id === id).pts, back = (p) => p.slice().reverse(), U = onGrid;
+  const DYER = [-199.5, 85.2], S36 = [-230.5, 139.5], turn = [...way('road_1340'), [-216.6, 143.4], [-218.8, 141.6]];
+  L.roads.push({ id: 'road_dyer_40', name: 'Dyer Avenue', kind: 'major', width: 3, points: [U(-133.35, 173.5), DYER], way: 1 }, { id: 'road_dyer_36', name: 'Dyer Avenue', kind: 'major', width: 3, points: [U(-133.9, 231.2), S36], way: 1 });
+  road('lt_turn', '', [...way('road_1340').slice(-1), ...turn.slice(-2), U(-122.9, 229.6)], 1); road('lt_in', '', [[-226.2, 141.8], [-222.4, 141.6], U(-122.9, 229.6)], 1); road('lt_40', '', [U(-193.4, 179.4), U(-190.8, 178.6), U(-188.8, 176.2), U(-187.7, 173.4), [-246.2, 58.9]], 1);
+  drive('lt_n', [...pts('lt_n'), DYER], 2); drive('lt_s', [...pts('lt_s'), S36], 2); // (out of the middle tube to 42nd Street, out of the south one down town)
+  drive('lt_x', [...way('road_1365'), ...way('road_888').slice(1), ...turn.slice(1), ...back(pts('lt_x'))], 1); // (in from the south, for the north tube)
+  // the islands between them: where the buses stand, grass and trees
+  const lay = (kind, surface, ...p) => L.parks.push({ id: 'lt_' + L.parks.length, name: '', kind: kind === 'coach' ? 'plaza' : kind, surface, polygon: p.map(([u, v]) => U(u, v)), paths: [], coaches: kind === 'coach' }), tree = (...p) => p.forEach(([u, v]) => L.trees?.push([...U(u, v), 'park', 0]));
+  lay('coach', 'parking', [-157, 192], [-131.4, 192], [-130.6, 199.8], [-134.6, 199.8], [-139.6, 197], [-157, 196.6]); lay('lawn', 'grass', [-131.8, 205.4], [-125.2, 205.4], [-124.7, 215.7], [-131.8, 215.7]); tree([-130, 207], [-127, 208.5], [-130.4, 210.5], [-127.2, 212.4], [-129.8, 214.2]);
+  lay('coach', 'parking', [-158.6, 173.6], [-136, 173.6], [-136, 179.4], [-143, 183.8], [-158.6, 178.6]); lay('lawn', 'grass', [-143.5, 184], [-135.6, 179.6], [-135.6, 184]); tree([-138.4, 182.6], [-140.6, 183.5], [-136.8, 180.8]);
+  lay('lawn', 'grass', [-212.6, 173.4], [-190.6, 173.4], [-191.4, 177], [-195.6, 177.9], [-212.6, 178.6]); for (let u = -211; u < -192; u += 3.1) tree([u, 174.6]); tree([-208, 176.8], [-202.4, 176.9], [-197, 176.4]);
+  lay('lawn', 'grass', [-131.9, 220.4], [-125, 220.4], [-125, 229.6], [-131.9, 229.6]); tree([-130, 222], [-127, 224], [-129.6, 226.4], [-126.8, 228.4]); lay('lawn', 'grass', [-120, 205.6], [-117.6, 205.6], [-117.6, 215.6], [-120, 215.6]); tree([-118.8, 207], [-118.8, 210.4], [-118.8, 213.8]);
+  lay('lawn', 'grass', [-124, 189.2], [-121.6, 189.2], [-120.4, 199.6], [-122, 199.6]); tree([-122.4, 191], [-121.8, 194.6], [-121.2, 198.2]); lay('plaza', 'parking', [-150, 205.4], [-138.4, 205.4], [-136.6, 209], [-136.6, 215.4], [-150, 215.4]);
+  lay('coach', 'parking', [-184.8, 173.4], [-162, 173.4], [-162, 178.6], [-184.8, 178.6]); lay('lawn', 'grass', [-192.4, 183.6], [-162, 183.2], [-162, 184.3], [-192.4, 184.4]);
   if (L.trees) L.trees = L.trees.filter(([x, z]) => !MOUTHS.some(([mx, mz, to, w]) => { const dx = x - mx, dz = z - mz, f = dx * Math.cos(to) + dz * Math.sin(to), o = dz * Math.cos(to) - dx * Math.sin(to); return f > -5.6 && f < 7 && Math.abs(o) < w / 2 + 1.2; })); // (none before a tunnel's mouth, or on it)
-  L.raised = paths; L.mouths = MOUTHS; L.busWays = [[[-277.6, 55.6], ...a.pts].reverse(), [[-236, 83.4], [-232.4, 87.2], [-228, 88.9], ...b.pts]];
+  L.raised = paths; L.mouths = MOUTHS; L.busWays = [[U(-214.6, 182.9), U(-203, 182.5), U(-196, 182.1), ...a.pts].reverse(), [[-239.6, 94], [-234.9, 85.6], [-232.6, 83.9], [-229.6, 83.8], ...b.pts]];
+  cutsInLayout(L);
 }
 
 /** A tunnel's mouth: a stone front with its opening(s), the ground carried on over it. x: along the front, z: out of it. */
@@ -100,7 +115,12 @@ export function buildTunnels(c, decks) {
     const r = Math.PI / 2 - to; // (its front looks that way)
     if (Q.put('tunnel_mouth_' + n.mouths, x, z, r, [w + 1.2, 5.6, 2.4], mouth(w, name), { box: [0, -2.7], one: true, hp: 40, land: name ? 'lincoln_tunnel_portal' : null, name: name ? 'Lincoln Tunnel' : '', tint: 0xb9b2a2 })) n.mouths++;
   }
-  for (const [x, z, to, w, l1, l2] of [[-224.4, 92.2, Math.atan2(4.5, 7), 5.6, 'NEW JERSEY', 'ALL LANES'], [-228.4, 98.7, 0.45, 3.4, '42 ST UPTOWN', 'DYER AVE'], [-261, 62.3, 0.4, 3.6, 'BUSES ONLY', 'NEW JERSEY']]) { const q = gantry(w, l1, l2); Q.small(q, x, z, Math.PI / 2 - to, w * 0.4); }
+  // (over the lanes: to whoever comes out, and to whoever goes in)
+  for (const [u, v, to, w, l1, l2] of [[-151, 189.95, Math.PI, 3.9, '42 ST UPTOWN', 'DYER AVE'], [-150.4, 198.9, Math.PI, 3.8, '34 ST DOWNTOWN', 'DYER AVE'], [-122.4, 213.4, Math.PI / 2, 4.2, 'NEW JERSEY', 'ALL LANES'], [-204.4, 181.3, 0, 6, 'BUSES ONLY', 'NEW JERSEY']]) { const q = gantry(w, l1, l2); const [x, z] = onGrid(u, v); Q.small(q, x, z, Math.PI / 2 - to - 0.505, w * 0.4); }
+  // on the island between the two tubes: the Port Authority's brick house, and coaches laid over
+  const bus = lite ? [] : [[-150.6, 192.9, 0], [-150.4, 194.1, 0], [-150.6, 195.3, 0], [-145.7, 192.9, 0], [-145.6, 194.1, 0], [-137.4, 192.9, 0], [-137.3, 194.1, 0], [-154, 174.6, 0.02], [-154, 175.8, 0], [-154.1, 177, 0], [-149, 174.6, 0], [-181.9, 174.6, 0], [-182, 175.8, 0], [-181.9, 177, 0], [-176.9, 174.6, 0], [-177, 175.8, 0.03]].map(([u, v, r]) => [...onGrid(u, v), r]);
+  bus.forEach(([x, z, r], i) => Q.put('coach_' + i, x, z, r - 0.505, [4.4, 0.95, 1.1], coach(), { one: true, soft: true, hp: 16, land: null, tint: 0xdfe2e2 }));
+  { const q = new Skin(), [x, z] = onGrid(-158.6, 194.4); q.block('brick', 3.2, 0.95, 3.6, 0, 0, 0, 0, { n: 5, nd: 5, m: 1, rim: 0.1 }).box(0xb9b2a2, 3.3, 0.08, 3.7, 0, 0.62, 0); for (const u of [-1, 0, 1]) q.box('dark', 0.42, 0.3, 0.03, u, 0.28, 1.81); q.sign('PORT AUTHORITY', 'stone', 0.18, 0, 0.72, 1.86, 0, { w: 2.4 }); Q.put('tunnel_house', x, z, -0.505, [3.2, 3.6, 1.1], q, { one: true, hp: 22, land: null, tint: 0x8a4a34 }); }
   Q.done();
   // ---- the buses ----
   if (lite) return n; // (a phone's ramps stand empty)
@@ -111,6 +131,7 @@ export function buildTunnels(c, decks) {
   const A = { x: 0, z: 0 }, B = { x: 0, z: 0 }, C = { x: 0, z: 0 }, blast = (o, s) => W?.spawnExplosion?.(new THREE.Vector3(o.x, o.y + 0.5, o.z), s), boxed = (x, z) => c.buildings.some((b) => b.destroyed && b.landmarkId === 'port_authority_bus_terminal' && Math.hypot(b.x - x, b.z - z) < 30);
   const hit = (o) => { if (o.state) return; o.state = 1; o.vy = 1.2; blast(o, 0.8); W?.onCarDestroyed?.(); };
   W?.fellHooks?.push((x, z, R) => { for (const o of list) if (!o.state && Math.hypot(o.x - x, o.z - z) < R + 1.1 && (R > 1.6 || o.y < 1)) hit(o); });
+  const cut = L.trenches?.find((t) => t.id === 'lt_w'), deep = (o) => { const q = cut?.has(o.x, o.z, 0.4); return q ? cut.deepAt(q.s) : 0; };
   let halted = false, tread = 0; const SPEED = 5.2;
   animators.push({ update(dt, t) {
     dt = Math.min(dt, 0.05); tread -= dt;
@@ -121,7 +142,7 @@ export function buildTunnels(c, decks) {
       if (o.state === 2) continue;
       if (!o.state) {
         const s = (((o.stop ?? t) * SPEED / all + o.off) % 1) * all; at(o.w, s, C); at(o.w, Math.min(all, s + 1.35), A); at(o.w, Math.max(0, s - 1.25), B);
-        const ya = decks?.lift(A.x, A.z) || 0, yb = decks?.lift(B.x, B.z) || 0; o.x = C.x; o.z = C.z; o.y = (ya + yb) / 2; o.ry = Math.atan2(-(A.z - B.z), A.x - B.x); o.rx = Math.atan2(ya - yb, 2.6);
+        const ya = (decks?.lift(A.x, A.z) || 0) - deep(A), yb = (decks?.lift(B.x, B.z) || 0) - deep(B); o.x = C.x; o.z = C.z; o.y = (ya + yb) / 2; o.ry = Math.atan2(-(A.z - B.z), A.x - B.x); o.rx = Math.atan2(ya - yb, 2.6);
         if (halted && decks?.gone(o.x, o.z)) hit(o); else if (k && (k.y || 0) < o.y + 1.6 && Math.abs(k.x - o.x) < 1.9 && Math.abs(k.z - o.z) < 1.9) hit(o);
       } else { o.vy -= 9 * dt; o.y += o.vy * dt; o.roll = Math.min(1.45, o.roll + dt * 2.2); if (o.y <= 0) { o.y = 0; o.state = 2; blast(o, 0.7); } }
       d.position.set(o.x, o.y + 0.05 + (o.roll ? Math.sin(o.roll) * 0.42 : 0), o.z); d.rotation.set(o.roll, o.ry, o.rx); d.updateMatrix(); im.setMatrixAt(i, d.matrix);

@@ -5586,9 +5586,9 @@ function _stHit(world, h, now) {
   // (a hard knock: whatever it hung by, or was pinned to, lets go)
   if (spec > 18 && rec.body && _chunkWorld.held(rec.body) && world.time - rec.t0 > 0.35) _chunkWorld.release(rec.body);
   const target = h.tag && h.tag.b ? h.tag : null;
-  if (h.tag === 'ground' && world.isWater && world.isWater(h.x, h.z)) {
-    // In the river, the lake, the bay: a splash, and it goes down
-    world.onChunkSplash?.(h.x, h.z, rec.r);
+  if (h.tag === 'ground' && (world.isWater?.(h.x, h.z) || world.cut?.(h.x, h.z))) {
+    // In the river, the lake, the bay: a splash, and it goes down (down a cutting too, but for the splash)
+    if (world.isWater?.(h.x, h.z)) world.onChunkSplash?.(h.x, h.z, rec.r);
     if (st.down && rec.mass >= 0.12 * st.S.solidCount) st.landedBig = true;
     rec.fade = now;
     if (rec.body && _chunkWorld) { _chunkWorld.removeBody(rec.body); rec.body = null; }
@@ -8164,7 +8164,7 @@ export class Car {
 
   /** Into the map again at the start of a street that begins at its edge. */
   _comeIn() {
-    const net = this.net, w = net._ways ||= net.edges.map((e, i) => i).filter((i) => { const e = net.edges[i], from = e.way > 0 ? e.a : e.b; return e.way && !e.deck && !net.nodes[from].edges.some((k) => k !== i && (!net.edges[k].way || !_open(net.edges[k], from))); });
+    const net = this.net, w = net._ways ||= net.edges.map((e, i) => i).filter((i) => { const e = net.edges[i], from = e.way > 0 ? e.a : e.b; return e.way && (!e.deck || e.deck.cut) && !net.nodes[from].edges.some((k) => k !== i && (!net.edges[k].way || !_open(net.edges[k], from))); });
     for (let k = 0; k < 20 && w.length; k++) {
       const ei = w[Math.floor(Math.random() * w.length)], e = net.edges[ei];
       if (!_mayUse(this, e) || (k < 15 && !_clearAt(net, this, ei, _enter(e), 0))) continue;
@@ -8302,7 +8302,7 @@ export function buildRoadNet(roads, snap = 1.5) {
 
 /** An edge of the net at random: by its length, and an avenue of many lanes before a side street. */
 function _busyEdge(net) {
-  if (!net._busy) { let t = 0; net._busy = net.edges.map((e) => (t += e.deck?.broken ? 0 : e.len * (e.rule ? e.rule.n * (e.rule.two ? 2 : 1) * (e.rule.big ? 1.2 : 0.7) : Math.min(5, Math.max(1, (e.laneOff * 4 / 5) ** 1.3))))); }
+  if (!net._busy) { let t = 0; net._busy = net.edges.map((e) => (t += e.deck?.broken ? 0 : e.len * (e.deck?.cut && e.way ? 2.5 : 1) * /* (a tunnel's approach is busy) */ (e.rule ? e.rule.n * (e.rule.two ? 2 : 1) * (e.rule.big ? 1.2 : 0.7) : Math.min(5, Math.max(1, (e.laneOff * 4 / 5) ** 1.3))))); }
   const w = net._busy, r = Math.random() * w[w.length - 1];
   let a = 0, b = w.length - 1;
   while (a < b) { const m = (a + b) >> 1; if (w[m] < r) a = m + 1; else b = m; }
@@ -8326,7 +8326,7 @@ export function keepTrafficNear(cars, pos, camera, dt, fill = false /* a run is 
   const move = (c) => {
     for (let q = 0; q < 24; q++) {
       const ei = _busyEdge(net), e = net.edges[ei];
-      if (e.deck || !_mayUse(c, e)) continue;
+      if ((e.deck && !e.deck.cut) || !_mayUse(c, e)) continue;
       const from = _enter(e), t = Math.random() * e.len, A = net.nodes[from], s = from === e.a ? 1 : -1, x = A.x + e.dx * s * t, z = A.z + e.dz * s * t, r2 = (x - pos.x) ** 2 + (z - pos.z) ** 2;
       if (r2 < 30 ** 2 || r2 > TRAFFIC.near ** 2 || (r2 < 150 ** 2 && seen(x, z)) || !_clearAt(net, c, ei, from, t)) continue;
       c._posedEdge = null; c._cut = 0; c._still = 0; c._push = 0; c._placeOnNet(net, ei, from, t);
