@@ -362,6 +362,13 @@ export class Paint {
     });
     return this;
   }
+  /** Letters round a circle on a wall, their feet r from its middle (x, y): over it, or (low) under it. */
+  ring(c, s, h, r, x, y, z = 0.02, low = false, bold = 0.17) {
+    const w = h * 0.92, q = Object.create(this), n = s.length; let C = 1, S = 0, X = 0, Y = 0;
+    q.face = (k, ...P) => { this.face(k, ...P.map(([a, b, e]) => [X + a * C - b * S, Y + a * S + b * C, e])); return q; };
+    for (let i = 0; i < n; i++) { const t = (i - (n - 1) / 2) * w / (r + (low ? -h / 2 : h / 2)), g = low ? t : -t, R = low ? -r : r; C = Math.cos(g); S = Math.sin(g); X = x - S * R; Y = y + C * R; if (s[i] !== ' ') q.text(c, s[i], h, 0, 0, z, 0, bold); }
+    return this;
+  }
   /** A clock's face, r across from its middle, on a wall. */
   clock(r, x, y, z = 0.03, rim = 0xc9c3b4, hand = 0x1d2022, face = 'dial', hour = 10.2) {
     const n = this.lite ? 10 : 20, R = (k, o, i0 = n) => Array.from({ length: i0 }, (_, i) => { const t = TAU * i / i0; return [x + Math.sin(-t) * r * k, y + Math.cos(t) * r * k, z + o]; });

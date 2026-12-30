@@ -34,6 +34,7 @@ import { SF_LOOK } from './sfLook.js';
 import { SF_BASE, SF_LANDMARK_GLBS, SF_GENERIC_GLBS, SF_PROP_GLBS, SF_VEHICLE_GLBS, SF_KIT_GLBS } from './sfManifest.js';
 import { SF_HEROES, SF_HEROES_FAR } from './sf_heroes.js';
 import { sfModel } from './sfPaint.js';
+import { WHARF } from './sfWharf.js';
 import { BLOCKS } from './sfBlocks.js';
 import { THEATERS } from './sfTheaters.js';
 import { WATERFRONT } from './sfWaterfront.js';
@@ -46,7 +47,7 @@ import { CIVIC } from './sfCivic.js';
 const _HEROES = SF_HEROES.filter((h) => !(isMobile && h.desktopOnly) && !isNeedle(h));
 for (const h of _HEROES) SF_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: true, lod1: false, ready: true, far: h.far, stone: parseInt(h.stone || 'a9a397', 16) });
 // The landmarks that are drawn in code (id: { draw(paint), rotY, y0, stone }), and the models that are still needed beside them
-const OWN = { ...BLOCKS, ...THEATERS, ...WATERFRONT, ...DOWNTOWN, ...CIVIC }, LM_GLBS = SF_LANDMARK_GLBS.filter((g) => !(g.ids || [g.id]).every((id) => OWN[id])), _ownModels = new Map();
+const OWN = { ...WHARF, ...BLOCKS, ...THEATERS, ...WATERFRONT, ...DOWNTOWN, ...CIVIC }, LM_GLBS = SF_LANDMARK_GLBS.filter((g) => !(g.ids || [g.id]).every((id) => OWN[id])), _ownModels = new Map();
 
 // The cartographer's layout (the integrator's placeholder before it: sf_layout_placeholder.json,
 // devtools/sf/integrator/make_placeholder.mjs)
@@ -1062,7 +1063,7 @@ export function buildSf(scene, world, opts, K) {
     b.landmarkName = lm.name; // "THROUGH THE SPACE NEEDLE!" (wrestling callouts)
     if (lm.kind === 'bridge' || lm.onPier || lm.onWater || /^pier_|ferry_building|aquarium|balclutha|exploratorium|cruise_terminal|third_street_bridge/.test(lm.id)) b.onWater = true; // (on a pier or over the bay on purpose)
     // (a model whose own footprint holds layout water, e.g. the Pacific Science Center's pools: manifest onWater)
-    if (_landmarkGLB(lm.id)?.onWater) b.onWater = true;
+    if (_landmarkGLB(lm.id)?.onWater || OWN[lm.id]?.onWater) b.onWater = true;
     b.debrisTint = _stoneOf(_landmarkGLB(lm.id)?.file || lm.id);
     b.group.matrixAutoUpdate = false; b.group.updateMatrix();
     scene.add(b.group); buildings.push(b); grid.add(b);
@@ -1079,6 +1080,7 @@ export function buildSf(scene, world, opts, K) {
       }
       b.pendingGLB = lm.id + ' (drawn)'; b.debrisTint = own.stone || 0xd6d2c8; b.placedRotY = own.rotY ?? lm.rotY ?? 0;
       K.queueGLB({ url, h, building: b, maxW: 0, maxD: 0, rotY: b.placedRotY, landmark: true, atOrigin: true, y0: own.y0 ?? deckUnder(lm.x, lm.z, lm.w, lm.d, lm.rotY) ?? 0 });
+      own.more?.({ K, scene, world, animators, lite, rotY: b.placedRotY }, b); // (what moves on it)
       continue;
     }
     const def = _landmarkGLB(lm.id);
