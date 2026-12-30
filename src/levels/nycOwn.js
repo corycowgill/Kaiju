@@ -24,7 +24,7 @@ export const ownAt = (id) => list.find((o) => o.id === id);
 /** Landmarks of the layout that stood off their place: where they are. */
 export const MOVED = {};
 /** One-off models and landmarks that give way to what is built here. */
-export const RETIRED = new Set(['david_h_koch_theater', 'irene_diamond_building']);
+export const RETIRED = new Set(['david_h_koch_theater', 'irene_diamond_building', 'block_b1245', 'block_b1322']);
 /** Lots that are not built: what stood on open ground (plazas, parks, piers, ramps, the rail yard), and what gives way to the above. */
 export const LOTS_OUT = new Set([
   'b2724', // the UN's low library, its outline bent round the Secretariat's foot: as a box it ran right through the tower
@@ -38,3 +38,34 @@ export const LOTS_OUT = new Set([
   'b2859', // on Grand Central's viaduct
   'b2853', // on the High Line
 ]);
+
+/** Lots that give up a part to what is built here: what is left of them, each [u0, u1] or [u0, u1, v0, v1] from the lot's middle. */
+export const PARTS = {
+  b2022: [], b2080: [[3.1, 7.3, 0, 6.1], [-2.9, 0.1, -6.1, 0]], b2100: [[-10.7, -1.5, -6.15, 0], [-10.7, 0, 0, 6.15], [0, 10.7, 0, 6.15]], b2017: [[1.7, 7.3]], b2135: [[-12.8, -3], [-3, 6.8]], b2159: [[-10.65, -3], [-3, 4.4]], b1693: [[-7.3, -4.9], [1.1, 7.3]],
+  b1940: [[-11.4, -2.7, -6.05, 0], [-2.7, 5.9, -6.05, 0], [-11.4, -5.6, 0, 6.05], [-0.8, 5.3, 0, 6.05]], b2211: [[-8.4, -2.35], [3.95, 8.4]], b2219: [], b1837: [[-6.7, -1.6, -6, 0], [5.15, 6.7, -6, 0], [-6.7, 6.7, 0, 6]], b2283: [[-8.6, -5.35, -6.1, 0], [2.95, 8.6, -6.1, 0], [-8.6, 0, 0, 6.1], [0, 8.6, 0, 6.1]],
+  b1245: [], b1750: [[-10.65, -6.25, -6.15, -6.1]], b1574: [], b1739: [], b1322: [],
+};
+const parts = (o) => {
+  const P = PARTS[o.id]; if (!P) return [o];
+  const x = o.cx ?? o.x, z = o.cz ?? o.z, r = o.rot || 0, c = Math.cos(r), s = Math.sin(r);
+  return P.flatMap(([u0, u1, v0 = -o.d / 2, v1 = o.d / 2], i) => { const w = u1 - u0, d = v1 - v0, u = (u0 + u1) / 2, v = (v0 + v1) / 2, X = x + u * c + v * s, Z = z - u * s + v * c; return w < 2.2 || d < 2.2 ? [] : [{ ...o, id: i ? o.id + '_' + i : o.id, w, d, cx: X, cz: Z, x: X, z: Z, footprint: undefined }]; });
+};
+/** The High Line from 17th Street round the rail yard to 34th, a point every twenty metres: [x, z, half its width]. */
+export const HIGH_LINE = [[-405.3,377.6,1.08],[-404.6,373.7,1.03],[-403.1,370.0,0.93],[-401.3,366.4,0.91],[-399.4,362.9,0.92],[-397.6,359.4,0.98],[-396.0,355.7,0.92],[-394.3,352.1,0.91],[-392.5,348.6,0.9],[-390.5,345.1,0.9],[-388.6,341.6,0.91],[-386.7,338.1,0.91],[-384.8,334.6,0.91],[-382.8,331.1,0.91],[-380.9,327.6,0.91],[-379.0,324.1,0.92],[-377.1,320.6,0.92],[-375.4,317.0,1.25],[-373.5,313.5,1.28],[-372.5,311.6,1.3],[-370.6,308.0,1.34],[-368.7,304.5,1.37],[-366.7,301.1,1.41],[-364.5,297.7,0.91],[-362.5,294.3,0.92],[-360.5,290.8,0.94],[-358.6,287.3,0.95],[-356.7,283.9,0.96],[-354.7,280.4,0.97],[-352.8,276.9,0.98],[-351.0,273.4,1.09],[-349.1,269.8,1.22],[-347.2,266.3,1.24],[-345.2,262.8,1.25],[-343.3,259.3,1.26],[-341.6,255.8,0.96],[-339.7,252.2,0.94],[-337.8,248.7,0.91],[-335.9,245.2,0.89],[-334.0,241.7,0.87],[-332.1,238.2,0.86],[-330.1,234.7,0.86],[-328.2,231.2,0.85],[-326.3,227.7,0.85],[-324.4,224.2,0.85],[-322.6,220.7,0.92],[-321.1,217.0,1.02],[-320.2,213.1,0.94],[-320.0,209.1,0.94],[-320.6,205.2,0.99],[-321.9,201.4,0.95],[-323.5,197.8,1.16],[-325.4,194.3,1.9],[-328.5,191.8,1.44],[-331.8,189.7,1.44],[-335.2,187.5,0.86],[-338.7,185.6,0.86],[-342.2,183.6,0.95],[-345.7,181.7,0.85],[-349.2,179.8,0.96],[-352.6,177.8,0.85],[-356.1,175.9,0.95],[-359.6,174.0,0.85],[-363.1,172.0,0.88],[-366.6,170.0,0.87],[-370.0,168.1,0.91],[-373.5,166.2,0.95],[-377.0,164.2,1.0],[-380.3,162.0,1.25],[-382.9,159.0,1.0],[-384.9,155.5,1.02],[-386.3,151.8,1.04],[-386.8,147.9,1.01],[-386.5,143.9,0.99],[-385.5,140.1,0.99],[-383.9,136.4,0.97],[-382.0,132.9,0.94],[-380.0,129.4,0.93],[-378.1,125.9,0.92],[-376.2,122.4,0.91],[-374.0,119.1,0.85],[-371.2,116.3,0.8],[-367.8,114.3,0.8],[-364.0,113.0,0.8],[-360.0,112.5,0.8],[-356.1,112.8,0.8],[-352.2,113.8,1.1],[-348.4,115.0,1.1]];
+/** ..and its spur over Tenth Avenue. */
+export const SPUR = [[-319.6, 199.7, 1.2], [-315.4, 202.2, 1.15], [-311.2, 204.6, 1.15], [-307, 207, 1.3], [-302.6, 209.6, 1.45]];
+/** The ground under both, as rings: no tree stands there. */
+export const HIGH_LINE_STRIPS = [HIGH_LINE, SPUR].map((l) => { const side = (s) => l.map((p, i) => { const a = l[Math.max(0, i - 1)], b = l[Math.min(l.length - 1, i + 1)], k = s * (p[2] + 1.1) / Math.hypot(b[0] - a[0], b[1] - a[1]); return [p[0] - (b[1] - a[1]) * k, p[1] + (b[0] - a[0]) * k]; }); return [...side(1), ...side(-1).reverse()]; });
+/** Lots cut back from the High Line's strip: it runs down town as the grid does, so it takes a slice out of a lot; what is left
+ *  on either side of it stands, if a house fits there. */
+export function cutLots(lots) {
+  const P = []; for (const line of [HIGH_LINE, SPUR]) for (let i = 0; i + 1 < line.length; i++) for (let k = 0; k < 4; k++) P.push([line[i][0] + (line[i + 1][0] - line[i][0]) * k / 4, line[i][1] + (line[i + 1][1] - line[i][1]) * k / 4, Math.max(line[i][2], line[i + 1][2]) + 0.35]);
+  return lots.flatMap(parts).flatMap((o) => {
+    const x = o.cx ?? o.x, z = o.cz ?? o.z, r = o.rot || 0, c = Math.cos(r), s = Math.sin(r), R0 = Math.hypot(o.w, o.d) / 2 + 2;
+    let a = Infinity, b = -Infinity;
+    for (const [px, pz, hw] of P) { const dx = px - x, dz = pz - z; if (Math.abs(dx) > R0 || Math.abs(dz) > R0) continue; const u = dx * c - dz * s, v = dx * s + dz * c; if (Math.abs(v) < o.d / 2 + 0.3 && Math.abs(u) < o.w / 2 + hw) { a = Math.min(a, u - hw); b = Math.max(b, u + hw); } }
+    if (a > b) return [o];
+    const part = (u0, u1, id) => { const w = u1 - u0, m = (u0 + u1) / 2; return w < 2.2 ? [] : [{ ...o, id, w, cx: x + m * c, cz: z - m * s, x: x + m * c, z: z - m * s, footprint: undefined }]; };
+    return [...part(-o.w / 2, a, o.id), ...part(b, o.w / 2, o.id + '_e')];
+  });
+}

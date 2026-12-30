@@ -31,7 +31,7 @@ const INKS = {
 };
 const LOOKS = { // colours that are more than a colour: [colour, roughness, metal, light]
   glass: [0x4c6676, 0.16, 0.35, 0], dark: [0x22282c, 0.2, 0.3, 0], gold: [0xdba63a, 0.3, 0.55, 0], bronze: [0x5d4a35, 0.45, 0.35, 0], brass: [0xb08d4a, 0.35, 0.5, 0], verdigris: [0x5f8f7c, 0.7, 0.1, 0],
-  steel: [0xb4bbc0, 0.35, 0.4, 0], chrome: [0xd5dade, 0.18, 0.7, 0], iron: [0x2b3134, 0.55, 0.3, 0], warm: [0xffe2b0, 0.5, 0, 0.9], white: [0xf2efe6, 0.6, 0, 0], neon: [0xff4128, 0.5, 0, 1], neonblue: [0x58b4ff, 0.5, 0, 1], bulb: [0xfff0cc, 0.4, 0, 1], water: [0x2c4a52, 0.08, 0.3, 0],
+  steel: [0xb4bbc0, 0.35, 0.4, 0], chrome: [0xd5dade, 0.18, 0.7, 0], iron: [0x2b3134, 0.55, 0.3, 0], warm: [0xffe2b0, 0.5, 0, 0.9], white: [0xf2efe6, 0.6, 0, 0], cream: [0xfff3da, 0.5, 0, 0.75], neon: [0xff4128, 0.5, 0, 1], neonblue: [0x58b4ff, 0.5, 0, 1], bulb: [0xfff0cc, 0.4, 0, 1], water: [0x2c4a52, 0.08, 0.3, 0],
 };
 let _skin = null, _at = null, _cells = null, _tiles = null, _k = 1, _tex = null;
 const css = (c, k = 1) => `rgb(${Math.min(255, Math.round((c >> 16 & 255) * k))},${Math.min(255, Math.round((c >> 8 & 255) * k))},${Math.min(255, Math.round((c & 255) * k))})`;
@@ -98,7 +98,7 @@ const PATTERNS = [
   ['travertine', 12, 12, 0, 0, (p) => { p.all(0xe3dccb).courses(4, 3, 0xe4ddcd, 0xc3baa6, 0.07, { gap: 1.5, rough: 3 }); for (let i = 0; i < 260; i++) p.veil(p.rand() * 236, p.rand() * 254, 8 + p.rand() * 20, 1, p.rand() < 0.6 ? 0xa89a7e : 0xffffff, 0.16); }],
   ['granite', 9, 9, 0, 0, (p) => p.all(0x94897f, { r: 0.6 }).courses(6, 3, 0x978c82, 0x6d645c, 0.12).grain(500, 0.09, 3)],
   ['greystone', 12, 12, 0, 0, (p) => p.all(0x77777a, { r: 0.6 }).courses(6, 3, 0x7a7a7d, 0x55565a, 0.1).grain(500, 0.1, 3)],
-  ['brick', 4, 4, 0, 0, (p) => p.all(0x8b4d3d, { r: 0.95 }).courses(32, 10, 0x8c4e3e, 0x83706a, 0.34, { gap: 1.2 }).grain(200, 0.08, 14)],
+  ['brick', 4, 4, 0, 0, (p) => p.all(0x80503f, { r: 0.95 }).courses(32, 10, 0x815242, 0x857872, 0.34, { gap: 1.2 }).grain(200, 0.08, 14)],
   ['buff', 4, 4, 0, 0, (p) => p.all(0xb79d78, { r: 0.95 }).courses(32, 10, 0xb99f7a, 0x9a8a70, 0.24, { gap: 1.2 }).grain(200, 0.07, 14)],
   ['limewin', 12, 15, 4, 4, (p) => p.all(0xcfc4ae).courses(16, 4, 0xd0c5af, 0xb3a994, 0.08, { gap: 1.2, rough: 3 }).windows(27, 40, { frame: 0x57534a, sill: 0xdcd2be }).grain(160, 0.05)],
   ['brickwin', 12, 14, 4, 4, (p) => p.all(0x8a4c3c).courses(64, 16, 0x8c4e3e, 0x7a5a50, 0.25, { gap: 0.8 }).windows(26, 38, { frame: 0xb5ada0, head: 0xc6baa4, sill: 0xc6baa4 }).grain(120, 0.06)],
@@ -244,7 +244,7 @@ export class Skin extends Paint {
     const c = Math.cos(ry), s = Math.sin(ry), at = (u, v) => [x + u * c + v * s, z - u * s + v * c], skip = o.skip || '';
     for (const [k, u, v, a, len, n] of [['s', 0, d / 2, 0, w, o.n], ['n', 0, -d / 2, Math.PI, w, o.n], ['e', w / 2, 0, Math.PI / 2, d, o.nd], ['w', -w / 2, 0, -Math.PI / 2, d, o.nd]]) {
       if (skip.includes(k)) continue;
-      const [px, pz] = at(u, v); this.wall(o[k] || t, len, h, px, y, pz, ry + a, { n, m: o.m });
+      const [px, pz] = at(u, v); this.wall(typeof o[k] === 'string' ? o[k] : t, len, h, px, y, pz, ry + a, { n, m: o.m });
     }
     if (o.top !== null) this.lid(o.top || 'roof', w, d, x, y + h, z, ry);
     if (o.rim) { const r = o.rim, e = o.wide || 0.14, col = o.rimc || 0xc4baa6; for (const [u, v, a, b] of [[0, d / 2 - e / 2, w, e], [0, -d / 2 + e / 2, w, e], [w / 2 - e / 2, 0, e, d - e * 2], [-w / 2 + e / 2, 0, e, d - e * 2]]) { const [px, pz] = at(u, v); this.box(col, a, r, b, px, y + h, pz, ry); } }

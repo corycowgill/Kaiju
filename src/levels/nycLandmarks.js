@@ -2,10 +2,12 @@
 // tools they are built with: nycKit.js). nyc.js calls this once the streets, the parks and the modelled buildings stand.
 import { skin } from './nycKit.js';
 import { buildLincoln } from './nycLincoln.js';
+import { buildHighLine } from './nycHighLine.js';
+import { buildTheatres } from './nycTheatres.js';
 
 export function buildNycOwn(c) {
   skin();
   const t = {};
-  for (const [name, f] of [['lincoln', buildLincoln]]) t[name] = f(c);
+  for (const [name, f] of [['lincoln', buildLincoln], ['highLine', buildHighLine], ['theatres', buildTheatres]]) t[name] = f(c);
   if (c.world) c.world.nycOwn = t;
 }

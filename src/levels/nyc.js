@@ -26,7 +26,7 @@ import { NYC_LOOK } from './nycLook.js';
 import { NYC_BASE, NYC_LANDMARK_GLBS, NYC_GENERIC_GLBS, NYC_PROP_GLBS, NYC_VEHICLE_GLBS, NYC_KIT_GLBS, NYC_PIER_GLBS, NYC_PIER_LOTS } from './nycManifest.js';
 import { NYC_HEROES, NYC_HEROES_FAR } from './nyc_heroes.js';
 import { settleLots } from './lots.js';
-import { OWN, OWN_IDS, MOVED, RETIRED, LOTS_OUT } from './nycOwn.js';
+import { OWN, OWN_IDS, MOVED, RETIRED, LOTS_OUT, HIGH_LINE_STRIPS, cutLots } from './nycOwn.js';
 import { buildNycOwn } from './nycLandmarks.js';
 
 let _parkTones = null;
@@ -87,7 +87,7 @@ export async function loadNycLayout() {
   }
   // (what is built in code stands as a landmark; nycOwn.js says too which lots of the map lie on open ground)
   raw.lots = raw.lots || raw.buildings;
-  raw.buildings = raw.buildings.filter((o) => !LOTS_OUT.has(o.id));
+  raw.buildings = cutLots(raw.buildings.filter((o) => !LOTS_OUT.has(o.id)));
   raw.landmarks = [...raw.landmarks.filter((lm) => !RETIRED.has(lm.id) && !OWN_IDS.has(lm.id)).map((lm) => (MOVED[lm.id] ? { ...lm, ...MOVED[lm.id] } : lm)), ...OWN];
   _layout = LK.normalizeLayout(raw, { freeway: 5, least: { side: 1.5, h: 1 } });
   // (what stands in a landmark, or whole in another lot, is not built, and a lot a house wide gets a house: lots.js)
@@ -281,7 +281,7 @@ function nycMats(M) {
   _D = {
     limestone: std(0xd2c6ae, 0.85), limeShade: std(0xb8ab94, 0.88), brick: std(0x9a6a52, 0.9), granite: std(0x8f8a82, 0.8),
     glass: std(0x3e5366, 0.3, 0.1), glassLight: std(0x8ea4b6, 0.32, 0.1), steel: std(0xb6bcc2, 0.35, 0.1),
-    steelDark: std(0x37403c, 0.6, 0.2), // (the High Line's painted girders and columns)
+    steelDark: std(0x37403c, 0.6, 0.2),
     copper: std(0x6c9c86, 0.7), roofDark: std(0x4a4c50, 0.85), slate: std(0x5c6066, 0.8),
     gravel: nycGround(new THREE.MeshStandardMaterial(), 'gravel'),
   };
@@ -800,7 +800,7 @@ export function buildNyc(scene, world, opts, K) {
     const c = Math.abs(Math.cos(lm.rotY || 0)), s = Math.abs(Math.sin(lm.rotY || 0));
     return [lm.x, lm.z, (lm.w * c + lm.d * s) / 2 + 2, (lm.w * s + lm.d * c) / 2 + 2];
   });
-  const noTree = ringPoly ? [ringPoly] : [];
+  const noTree = [...(ringPoly ? [ringPoly] : []), ...HIGH_LINE_STRIPS];
   const onRing = (x, z) => !!ringPoly && pointInPoly(x, z, ringPoly);
   const onLandmark = (x, z) => lmBoxes.some(([lx, lz, hw, hd]) => Math.abs(x - lx) < hw && Math.abs(z - lz) < hd)
     || noTree.some((poly) => pointInPoly(x, z, poly));
@@ -1237,50 +1237,6 @@ export function buildNyc(scene, world, opts, K) {
     }
     let shown = 0;
     animators.push({ update(dt, time) { const n = Math.floor(time / 3.5); if (n !== shown) { shown = n; tex.offset.set((n % 4) / 4, Math.floor(n / 4) % 4 / 4); for (const m of tsScreens) m.offset.copy(tex.offset); } } });
-  }
-
-  // ---- the High Line: the planted deck on its girders and riveted columns, 9 m over the West Side ----
-  const hl = L.detail?.highLine;
-  if (hl?.polylines?.length) {
-    const yD = (hl.deckHeightMetres || 9) * S, hwD = (hl.widthMetres || 11) * S / 2, fascia = 0.45;
-    const deck = [], steel = [];
-    for (const pts0 of hl.polylines) {
-      const pts = pts0.filter((p) => !inRingBox(p[0], p[1]));
-      if (pts.length < 2) continue;
-      deck.push(ribbon(pts, -hwD, hwD, yD, 1 / 6));
-      // the girder fascia both sides, and a pair of columns every ~7u
-      const pos = [], idx = [];
-      for (let i = 0; i + 1 < pts.length; i++) {
-        const [ax, az] = pts[i], [bx, bz] = pts[i + 1], l = Math.hypot(bx - ax, bz - az);
-        if (l < 0.05) continue;
-        const dx = (bx - ax) / l, dz = (bz - az) / l, rx = -dz, rz = dx;
-        for (const sd of [-1, 1]) {
-          const i0 = pos.length / 3, ox = rx * hwD * sd, oz = rz * hwD * sd;
-          pos.push(ax + ox, yD - fascia, az + oz, bx + ox, yD - fascia, bz + oz, bx + ox, yD + 0.02, bz + oz, ax + ox, yD + 0.02, az + oz);
-          if (sd > 0) idx.push(i0, i0 + 1, i0 + 2, i0, i0 + 2, i0 + 3); else idx.push(i0, i0 + 2, i0 + 1, i0, i0 + 3, i0 + 2); // (facing out)
-        }
-        for (let t = 0; t < l; t += 7) for (const sd of [-0.8, 0.8]) {
-          const cx = ax + dx * t + rx * hwD * sd, cz = az + dz * t + rz * hwD * sd;
-          if (isWater(cx, cz)) continue;
-          steel.push(new THREE.BoxGeometry(0.28, yD - fascia, 0.28).translate(cx, (yD - fascia) / 2, cz).toNonIndexed());
-        }
-      }
-      const fg = new THREE.BufferGeometry();
-      fg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-      fg.setIndex(idx);
-      steel.push(fg.toNonIndexed());
-    }
-    if (deck.length) {
-      const dm = addBatch(mergeGeometries(deck, false), D.gravel);
-      dm.castShadow = true;
-    }
-    if (steel.length) {
-      for (const g of steel) { g.deleteAttribute('uv'); g.deleteAttribute('normal'); }
-      const sg = mergeGeometries(steel, false);
-      sg.computeVertexNormals();
-      const sm = addBatch(sg, D.steelDark);
-      sm.castShadow = true;
-    }
   }
 
   // ---- the Title Match venue (wrestling mode only) ----
