@@ -239,6 +239,8 @@ export class Skin extends Paint {
     for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) l.push([[P(i / n, j / m), P((i + 1) / n, j / m), P((i + 1) / n, (j + 1) / m), P(i / n, (j + 1) / m)], uv]);
     this.list.push(sheet(l)); return this;
   }
+  /** Everything of another paint: turned, and set down at (x, y, z). */
+  take(o, ry = 0, x = 0, y = 0, z = 0) { for (const g of o.list) { if (ry) g.rotateY(ry); if (x || y || z) g.translate(x, y, z); this.list.push(g); } return this; }
   /** Four walls and a roof. o: n, m bays and storeys on the long and on the short (nd) sides; top: the roof's colour or pattern, null for none; rim: a parapet so high; skip: walls left out ('n', 's', 'e', 'w'). */
   block(t, w, h, d, x = 0, y = 0, z = 0, ry = 0, o = {}) {
     const c = Math.cos(ry), s = Math.sin(ry), at = (u, v) => [x + u * c + v * s, z - u * s + v * c], skip = o.skip || '';
@@ -386,7 +388,13 @@ export class Skin extends Paint {
     for (let i = o.skip ? 1 : 0; i <= n - (o.skip ? 1 : 0); i++) this.box(c, o.post || t, h, o.post || t, a[0] + (b[0] - a[0]) * i / n, y, a[1] + (b[1] - a[1]) * i / n, ry);
     return this;
   }
-  geometry() { const g = mergeGeometries(unbury(this.list), false); for (const o of this.list) o.dispose(); return g; }
+  /** pieces: takes [first index, how many, its middle] of every part drawn. */
+  geometry(pieces = null) {
+    const l = unbury(this.list), g = mergeGeometries(l, false);
+    if (pieces) { let i = 0; for (const o of l) { o.computeBoundingBox(); const m = o.boundingBox.getCenter(_p), n = o.index.count; pieces.push([i, n, m.x, m.y, m.z]); i += n; } }
+    for (const o of this.list) o.dispose();
+    return g;
+  }
   build() {
     const g = new THREE.Group();
     if (!this.list.length) return g;
@@ -405,7 +413,7 @@ export const FLAGS = [
 /** One neighbourhood's worth: what stands (put: each falls by itself), and what is trodden flat (trod). The low and small things of
  *  it, and on a phone all of it, are one draw. */
 export class Quarter {
-  constructor(c) { this.c = c; this.one = new OneMesh(skin()); this.trod = new Trodden(); this.own = 0; }
+  constructor(c) { this.c = c; this.one = new OneMesh(skin()); this.trod = new Trodden(); this.own = 0; this.hung = []; }
   /** A building: its model drawn about (x, z) and turned by r; [w, d, h] its box, o.box: where that box's middle is from there. */
   put(id, x, z, r, [w, d, h], paint, o = {}) {
     const { K, scene, buildings, grid, names, lite, inRingBox } = this.c, [bx, bz] = o.box ? world(x, z, r, ...o.box) : [x, z], c = Math.abs(Math.cos(r)), s = Math.abs(Math.sin(r)), aw = w * c + d * s, ad = w * s + d * c;
@@ -425,7 +433,28 @@ export class Quarter {
   }
   /** Something small that a foot treads flat: at (x, z) on the map, r its reach. */
   small(paint, x, z, ry = 0, r = 0.3) { const g = paint.isBufferGeometry ? paint : paint.geometry(); g.rotateY(ry); g.translate(x, 0, z); this.trod.add(skin(), g, x, z, r); }
+  /** Something fixed to a building that is modelled elsewhere (letters on a roof, a crown, a canopy): drawn about (x, z), turned by r;
+   *  each part of it goes with the bit of building that carries it. On a phone all of these are one draw. */
+  hang(id, paint, r, o = {}) {
+    const b = typeof id === 'string' ? this.c.buildings.find((q) => q.landmarkId === id && !q.destroyed) : id;
+    if (!b) { console.info('[nyc] not there to be dressed:', id); return null; }
+    const pieces = [], g = paint.geometry(pieces), ox = (o.x ?? b.x) - b.x, oz = (o.z ?? b.z) - b.z, c = Math.cos(r), s = Math.sin(r);
+    if (this.c.lite) { g.rotateY(r); g.translate(b.x + ox, 0, b.z + oz); this.hung.push([b, g]); return b; }
+    g.rotateY(r); g.translate(ox, 0, oz); for (const p of pieces) [p[2], p[4]] = [p[2] * c + p[4] * s + ox, -p[2] * s + p[4] * c + oz];
+    const m = new THREE.Mesh(g, skin()); m.name = 'on ' + (b.landmarkId || 'a house'); m.castShadow = !!o.cast; m.receiveShadow = true; m.matrixAutoUpdate = false; m.updateMatrix(); m.userData.tears = true; m.userData.pieces = pieces;
+    b.group.add(m); this.own++;
+    return b;
+  }
   /** Ground that lies there (paving, a pool): drawn with the rest, and nothing falls. */
   ground(paint, x = 0, z = 0, r = 0) { this.one.add(null, paint.geometry(), x, z, r); }
-  done() { this.one.build(this.c.scene); this.trod.build(this.c.scene, this.c.world); return { own: this.own }; }
+  done() {
+    if (this.hung.length) {
+      const m = new THREE.Mesh(mergeGeometries(this.hung.map((h) => h[1]), false), skin()); m.receiveShadow = true; m.matrixAutoUpdate = false; m.updateMatrix(); this.c.scene.add(m);
+      let i = 0;
+      for (const [b, g] of this.hung) {
+        const at = i, n = g.index.count, collapse = b.collapse; i += n; g.dispose();
+        b.collapse = (world) => { if (!b.destroyed) { m.geometry.index.array.fill(0, at, at + n); m.geometry.index.needsUpdate = true; } b.collapse = collapse; return b.collapse(world); };
+      }
+    }
+    this.one.build(this.c.scene); this.trod.build(this.c.scene, this.c.world); return { own: this.own }; }
 }

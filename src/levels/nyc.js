@@ -26,7 +26,7 @@ import { NYC_LOOK } from './nycLook.js';
 import { NYC_BASE, NYC_LANDMARK_GLBS, NYC_GENERIC_GLBS, NYC_PROP_GLBS, NYC_VEHICLE_GLBS, NYC_KIT_GLBS, NYC_PIER_GLBS, NYC_PIER_LOTS } from './nycManifest.js';
 import { NYC_HEROES, NYC_HEROES_FAR } from './nyc_heroes.js';
 import { settleLots } from './lots.js';
-import { OWN, OWN_IDS, MOVED, RETIRED, LOTS_OUT, HIGH_LINE_STRIPS, cutLots } from './nycOwn.js';
+import { OWN, OWN_IDS, MOVED, RETIRED, LOTS_OUT, HIGH_LINE_STRIPS, CLEAR, cutLots } from './nycOwn.js';
 import { buildNycOwn } from './nycLandmarks.js';
 
 let _parkTones = null;
@@ -800,7 +800,7 @@ export function buildNyc(scene, world, opts, K) {
     const c = Math.abs(Math.cos(lm.rotY || 0)), s = Math.abs(Math.sin(lm.rotY || 0));
     return [lm.x, lm.z, (lm.w * c + lm.d * s) / 2 + 2, (lm.w * s + lm.d * c) / 2 + 2];
   });
-  const noTree = [...(ringPoly ? [ringPoly] : []), ...HIGH_LINE_STRIPS];
+  const noTree = [...(ringPoly ? [ringPoly] : []), ...HIGH_LINE_STRIPS, ...CLEAR];
   const onRing = (x, z) => !!ringPoly && pointInPoly(x, z, ringPoly);
   const onLandmark = (x, z) => lmBoxes.some(([lx, lz, hw, hd]) => Math.abs(x - lx) < hw && Math.abs(z - lz) < hd)
     || noTree.some((poly) => pointInPoly(x, z, poly));

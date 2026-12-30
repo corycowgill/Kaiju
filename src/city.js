@@ -4576,24 +4576,36 @@ function _stTearSigns(world, st) {
   for (const m of st.b.group.children) {
     if (!m.userData.tears || !m.geometry.index) continue;
     const pos = m.geometry.attributes.position, ix = m.geometry.index, ox = st.b.group.position.x, oz = st.b.group.position.z;
-    let cut = false;
-    for (let q = 0; q * 6 < ix.count; q++) {
-      const v = ix.getX(q * 6);
-      if (ix.getX(q * 6 + 1) === v) continue;   // (gone already)
+    // (pieces: things of any shape fixed to the building, each [first index, how many, its middle])
+    const P = m.userData.pieces;
+    let cut = 0;
+    for (let q = 0, n = P ? P.length : ix.count / 6; q < n; q++) {
+      const at0 = P ? P[q][0] : q * 6, many = P ? P[q][1] : 6, v = ix.getX(at0);
+      if (ix.getX(at0 + 1) === v) continue;   // (gone already)
       let x = 0, y = 0, z = 0;
-      for (let e = 0; e < 4; e++) { x += pos.getX(v + e) / 4; y += pos.getY(v + e) / 4; z += pos.getZ(v + e) / 4; }
+      if (P) [, , x, y, z] = P[q];
+      else for (let e = 0; e < 4; e++) { x += pos.getX(v + e) / 4; y += pos.getY(v + e) / 4; z += pos.getZ(v + e) / 4; }
       // (the wall behind its middle: a step in toward the building)
       const l = _stLocal(st, x + ox, y, z + oz, [0, 0, 0]), dx = st.W / 2 - l[0], dz = st.D / 2 - l[2];
       const along = Math.abs(dx) / st.W > Math.abs(dz) / st.D, fx = THREE.MathUtils.clamp(Math.floor((l[0] + (along ? Math.sign(dx) * 0.7 : 0)) / F.sx), 0, F.nx - 1);
       const fz = THREE.MathUtils.clamp(Math.floor((l[2] + (along ? 0 : Math.sign(dz) * 0.7)) / F.sz), 0, F.nz - 1), fy = THREE.MathUtils.clamp(Math.floor(l[1] / F.sy), 0, F.ny - 1);
-      if (st.sid[fx + F.nx * (fz + F.nz * fy)] === 1) continue;
-      for (let e = 0; e < 6; e++) ix.setX(q * 6 + e, v);
-      cut = true;
+      if (st.sid[P ? P[q][5] ?? (P[q][5] = _stBears(st, fx, fy, fz)) : fx + F.nx * (fz + F.nz * fy)] === 1) continue;
+      for (let e = 0; e < many; e++) ix.setX(at0 + e, v);
+      if (cut++ > 9) continue;
       const at = new THREE.Vector3(x + ox, y, z + oz);
       world.spawnSparks?.(at, 7); world.spawnGlass?.(at, 8);
     }
     if (cut) ix.needsUpdate = true;
   }
+}
+/** The bit of the building that carries what is fixed at (x, y, z) of its fine grid: there, or below, or further in. */
+function _stBears(st, x, y, z) {
+  const F = st.F, cx = (F.nx - 1) / 2, cz = (F.nz - 1) / 2;
+  for (let k = 0; k < 24; k++) {
+    for (let j = y; j >= 0; j--) { const i = Math.round(x) + F.nx * (Math.round(z) + F.nz * j); if (F.solid ? F.solid[i] : st.S.solid[_stCoarse(st, i)]) return i; }
+    x += Math.sign(cx - x) * Math.min(1, Math.abs(cx - x)); z += Math.sign(cz - z) * Math.min(1, Math.abs(cz - z));
+  }
+  return Math.round(x) + F.nx * Math.round(z);
 }
 /** What still stands of st, for the pieces to land on. */
 function _stStatic(st) {

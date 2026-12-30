@@ -9,6 +9,8 @@ export const LINCOLN = frame(-6.7, -240.2);
 
 /** Rockefeller Center's, by the middle of its Channel Gardens. */
 export const ROCK = frame(80.5, 68.2);
+/** The United Nations', from the middle of the Secretariat; Grand Central's; Madison Square Garden's. */
+export const UN = frame(251.6, 279.2), GCT = frame(97.3, 194.9), MSG = frame(-174.2, 245.3);
 
 const list = [];
 const own = (id, name, [x, z], w, d, h, o = {}) => list.push({ id, name, x, z, rot: o.rot ?? R, w, d, height: h, heightMetres: h / 0.2, kind: o.kind || 'building' });
@@ -32,6 +34,11 @@ own('hudson_yards_55', '55 Hudson Yards', frame(-316.8, 139.6)(0.25, -0.2), 11.8
 own('via_57_west', 'VIA 57 West', frame(-169.1, -221.5)(0.4, -0.35), 29.2, 10.8, 28.4);
 own('sky_42', 'Sky', frame(-268.9, -1.4)(-0.3, 0), 26.2, 11.3, 41.2);
 own('sutton_tower', 'Sutton Tower', frame(366.8, 71.5)(0, 0.3), 4.8, 4.8, 51.6);
+own('dag_hammarskjold_library', 'Dag Hammarskjöld Library', UN(-12.7, 9.05), 13, 4.9, 4.4);
+own('un_conference_building', 'UN Conference Building', UN(8.1, -11.8), 10, 27.6, 4.8);
+own('penn_station_entrance', 'Penn Station', MSG(27, -15.6), 2.9, 3.9, 3.6, { kind: 'prop' });
+own('penn_1_shops', 'Shops at Penn 1', frame(-139.2, 237.7)(0, 0), 7.8, 12, 1.9);
+own('penn_2_portico', 'Penn Station', MSG(28.15, 0.9), 2.3, 9.6, 2.95, { kind: 'prop' });
 
 /** As landmarks of the layout. */
 export const OWN = list;
@@ -39,7 +46,10 @@ export const OWN_IDS = new Set(list.map((o) => o.id));
 export const ownAt = (id) => list.find((o) => o.id === id);
 
 /** Landmarks of the layout that stood off their place: where they are. */
-export const MOVED = {};
+const at = ([x, z], o = {}) => ({ x, z, ...o });
+export const MOVED = {
+  un_general_assembly: at(UN(-6.93, -25.2).map((v) => v + 5.6), { rot: R, w: 11, d: 27 }), // (it lies square with the avenue; its model stands 28 m north-west of the place given)
+};
 /** One-off models and landmarks that give way to what is built here. */
 export const RETIRED = new Set(['david_h_koch_theater', 'irene_diamond_building', 'block_b1245', 'block_b1322', '1270_avenue_of_the_americas', 'british_empire_building', 'la_maison_fran_aise', 'park_425', 'block_b1404']);
 /** Lots that are not built: what stood on open ground (plazas, parks, piers, ramps, the rail yard), and what gives way to the above. */
@@ -55,6 +65,7 @@ export const LOTS_OUT = new Set([
   'b2859', // on Grand Central's viaduct
   'b2853', // on the High Line
   'b1417', 'b1405', 'b320', 'b59', 'b39', 'b2839', 'b2867', // Rockefeller Center, built in code
+  'b2655', 'b2745', 'b2781', 'b2771', // round Madison Square Garden
   'b20', 'b1872', 'b2557', 'b1771', // 15 and 55 Hudson Yards, VIA 57 West, Sky
 ]);
 
@@ -74,6 +85,7 @@ export const HIGH_LINE = [[-405.3,377.6,1.08],[-404.6,373.7,1.03],[-403.1,370.0,
 /** ..and its spur over Tenth Avenue. */
 export const SPUR = [[-319.6, 199.7, 1.2], [-315.4, 202.2, 1.15], [-311.2, 204.6, 1.15], [-307, 207, 1.3], [-302.6, 209.6, 1.45]];
 /** The ground under both, as rings: no tree stands there. */
+export const CLEAR = [[[-19.4, -59], [-17.4, -59], [-17.4, 7.6], [-19.4, 7.6]].map((p) => UN(...p)), [[-20, 6.2], [-5.8, 6.2], [-5.8, 12], [-20, 12]].map((p) => UN(...p)), [[2.4, -26.4], [14, -26.4], [14, 2.8], [2.4, 2.8]].map((p) => UN(...p)), [[-13, -40], [0, -40], [0, -11], [-13, -11]].map((p) => UN(...p)), [[25, -18], [29.6, -18], [29.6, 9], [25, 9]].map((p) => MSG(...p))];
 export const HIGH_LINE_STRIPS = [HIGH_LINE, SPUR].map((l) => { const side = (s) => l.map((p, i) => { const a = l[Math.max(0, i - 1)], b = l[Math.min(l.length - 1, i + 1)], k = s * (p[2] + 1.1) / Math.hypot(b[0] - a[0], b[1] - a[1]); return [p[0] - (b[1] - a[1]) * k, p[1] + (b[0] - a[0]) * k]; }); return [...side(1), ...side(-1).reverse()]; });
 /** Lots cut back from the High Line's strip: it runs down town as the grid does, so it takes a slice out of a lot; what is left
  *  on either side of it stands, if a house fits there. */
