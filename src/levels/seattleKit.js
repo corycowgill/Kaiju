@@ -4,6 +4,7 @@
 // building is one draw (two with clear glass in it), however many stuffs it has. Units: .2 u a metre. +X east, -Z north.
 import * as THREE from 'three';
 import { isMobile } from '../quality.js';
+import { storeyStuffs } from './seattleStoreys.js';
 
 // ---- the sheet: a stuff is a strip that goes on for ever sideways; a wall is cut into as many strips as it is high ----
 const W = 1024, FLAT = 32, PANE = 128; // (px: a strip's length, the head with the plain colours, a window's picture)
@@ -118,6 +119,7 @@ const STUFF = {
   bulb: [32, 0.24, 6, bulbs, 0, 1],
   fruit: [32, 0.3, 4, goods([[0xc8352a, 0xe25a3a], [0xe08a24, 0xf0a840], [0x5f9a3a, 0x86b850], [0x6a2f5a, 0x8a4470], [0xe8cf4a, 0xf4e07a]]), 0, 1], fish: [32, 0.3, 4, goods([[0xd8dde0, 0xf4f6f7, 0xb0bcc4], [0xe8866a, 0xf0a088, 0xc8604a], [0xe8eef0, 0xa8b4bc]]), 0, 1], flower: [32, 0.4, 4, goods([[0xd83a6a, 0xf07aa0], [0xf0c030, 0xf8e070], [0x8a4ac0, 0xb080e0], [0xf4f0e8, 0xf0b0c0], [0xe85a28, 0xf89050]]), 0, 1],
 };
+if (!isMobile) Object.assign(STUFF, storeyStuffs({ css, mix, paneOf, poured, clap, W })); // (whole storeys for the side streets' houses, which phones have not)
 const WNAMES = Object.keys(WINDOWS), WROWS = Math.ceil(WNAMES.length / 8);
 let _H = FLAT, _skin = null, _clear = null, _map = null, _orm = null;
 const ROW = {}, CELL = {};

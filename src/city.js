@@ -7422,7 +7422,7 @@ function _buildGLBBuildingInstances(scene) {
       if (b.cast && !Array.isArray(b.material) && b.material.side === THREE.FrontSide && tris(geoms[1]) * 2 <= tris(geoms[0])) shadowTwins.push({ near: ims[0], far: ims[1], on: false });
     }
     const one = b.items.length === 1 && ims.length === 1 ? b.items[0] : null;
-    if (one && one.building.farSlot && !one.building.destroyed && _farAtlasURL) farHeroes.push({ im: ims[0], geometry: b.geometry, matrix: one.matrix, building: one.building, material: b.material });
+    if (one && !one.building.destroyed && (one.building.farLean || (one.building.farSlot && _farAtlasURL))) farHeroes.push({ im: ims[0], geometry: b.geometry, matrix: one.matrix, building: one.building, material: b.material });
   }
   if (lodPairs.length) _makeLodController(scene, lodPairs);
   if (farHeroes.length) _buildFarHeroProxies(scene, farHeroes);
@@ -7434,28 +7434,30 @@ function _buildGLBBuildingInstances(scene) {
 // a FAR_HERO_TILE tile of them is drawn as one merged mesh instead, textured from the atlas
 // column (the building's colours up its height, averaged across the facade): at that range a
 // tower is a few dozen pixels tall. A destroyed building's triangles are cut from the mesh
-// (Building.destroy -> _farProxy).
+// (Building.destroy -> _farProxy). building.farLean instead of a farSlot: a light geometry of its own that wears the model's
+// own material (Seattle's houses: seattleHouses.js).
 const FAR_HERO_TILE = 120, FAR_HERO_DIST = 240, FAR_HERO_MIN = 2;
 let _farAtlasURL = null, _farAtlasTex = null;
 function _buildFarHeroProxies(scene, heroes) {
   const groups = new Map();
   for (const h of heroes) {
-    const e = h.matrix.elements, k = `${Math.floor(e[12] / FAR_HERO_TILE)},${Math.floor(e[14] / FAR_HERO_TILE)}`;
+    const e = h.matrix.elements, k = `${Math.floor(e[12] / FAR_HERO_TILE)},${Math.floor(e[14] / FAR_HERO_TILE)}${h.building.farLean ? ',' + h.material.uuid : ''}`;
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k).push(h);
   }
-  if (!_farAtlasTex || _farAtlasTex.userData.url !== _farAtlasURL) {
+  const inked = heroes.find((h) => !h.building.farLean);
+  if (inked && (!_farAtlasTex || _farAtlasTex.userData.url !== _farAtlasURL)) {
     _farAtlasTex = _texLoader.load(assetURL(_farAtlasURL));
     _farAtlasTex.userData.url = _farAtlasURL;
     _farAtlasTex.flipY = false; // rows as in the heroes' own (glTF) maps
     _farAtlasTex.colorSpace = THREE.SRGBColorSpace;
   }
-  const src = heroes[0].material;
-  const mat = new THREE.MeshStandardMaterial({ map: _farAtlasTex, roughness: src.roughness, metalness: src.metalness, side: src.side });
+  const src = inked?.material, mat = src && new THREE.MeshStandardMaterial({ map: _farAtlasTex, roughness: src.roughness, metalness: src.metalness, side: src.side });
   const sets = [];
   for (const g of groups.values()) {
     if (g.length < FAR_HERO_MIN) continue;
     const parts = g.map((h) => {
+      if (h.building.farLean) return h.building.farLean.clone().applyMatrix4(h.matrix);
       const f = _floatGeom(h.geometry), slot = h.building.farSlot;
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', f.attributes.position);
@@ -7473,7 +7475,7 @@ function _buildFarHeroProxies(scene, heroes) {
     const merged = mergeGeometries(parts, false);
     let at = 0;
     g.forEach((h, i) => { const n = parts[i].index.count; h.building._farProxy = { index: merged.index, start: at, count: n }; at += n; });
-    const mesh = new THREE.Mesh(merged, mat);
+    const mesh = new THREE.Mesh(merged, g[0].building.farLean ? g[0].material : mat);
     mesh.matrixAutoUpdate = false;
     mesh.castShadow = false; mesh.receiveShadow = false; // (far past the shadow frustum)
     mesh.visible = false;
