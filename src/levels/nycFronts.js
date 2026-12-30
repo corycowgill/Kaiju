@@ -3,7 +3,7 @@
 // Alwyn Court, the power house at the end of 59th Street, the Carlyle, the Fuller Building, Bush Tower. Outlines and heights:
 // OpenStreetMap contributors, ODbL 1.0; the rest from photographs.
 import { quads } from './museumCampus.js';
-import { Skin, Quarter } from './nycKit.js';
+import { Skin, parkQuarter } from './nycKit.js';
 import { ownAt } from './nycOwn.js';
 import { win, cornice, balus } from './nycTheatres.js';
 import { clock } from './nycCorners.js';
@@ -175,7 +175,7 @@ function bush() {
 }
 
 export function buildFronts(c) {
-  const Q = new Quarter(c), put = (id, paint, hp, tint) => { const p = ownAt(id); return Q.put(id, p.x, p.z, p.rot, [p.w, p.d, p.height], paint, { name: p.name, hp, tint, one: c.lite || undefined }); }; // (on a phone all of these are one draw)
+  const Q = parkQuarter(c, 'cityQ'), put = (id, paint, hp, tint) => { const p = ownAt(id); return Q.put(id, p.x, p.z, p.rot, [p.w, p.d, p.height], paint, { name: p.name, hp, tint, one: c.lite || undefined }); }; // (on a phone all of these are one draw)
   put('tiffany_and_company', tiffany(), 110, 0xd8d1c0);
   put('the_crown_building', crown(), 200, 0xe2dbcb);
   put('henry_clay_frick_house', frick(), 170, 0xd9d2c1);

@@ -2,7 +2,7 @@
 // Avenue Presbyterian Church, the Dakota, the Metropolitan Club, the Racquet and Tennis Club, Cartier's mansion, Saks, and the
 // Villard Houses before the Palace. Outlines and heights: OpenStreetMap contributors, ODbL 1.0; the rest from photographs.
 import { quads } from './museumCampus.js';
-import { Skin, Quarter } from './nycKit.js';
+import { Skin, parkQuarter } from './nycKit.js';
 import { ownAt } from './nycOwn.js';
 import { win, cornice, pilaster, balus } from './nycTheatres.js';
 import { lamp } from './nycCivic.js';
@@ -268,7 +268,7 @@ function palace() {
 }
 
 export function buildAvenue(c) {
-  const Q = new Quarter(c), put = (id, paint, hp, tint) => { const p = ownAt(id); return Q.put(id, p.x, p.z, p.rot, [p.w, p.d, p.height], paint, { name: p.name, hp, tint }); };
+  const Q = parkQuarter(c, 'cityQ'), put = (id, paint, hp, tint) => { const p = ownAt(id); return Q.put(id, p.x, p.z, p.rot, [p.w, p.d, p.height], paint, { name: p.name, hp, tint }); };
   put('saint_thomas_episcopal_church', thomas(), 210, 0xc9bfac);
   put('temple_emanu_el', emanuel(), 230, 0xcfc3aa);
   put('fifth_avenue_presbyterian_church', presbyterian(), 180, 0x73503f);

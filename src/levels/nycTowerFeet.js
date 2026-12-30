@@ -2,7 +2,7 @@
 // doors under canopies with the house's own name or number, awnings and flags are hung in those panes (where they are: nycFeet.js,
 // measured from the models by tools/nyc_feet.mjs). Each part goes with the wall that bears it (Quarter.hang).
 import { quads } from './museumCampus.js';
-import { Skin, Quarter } from './nycKit.js';
+import { Skin, parkQuarter } from './nycKit.js';
 import { FEET } from './nycFeet.js';
 import { marquee } from './nycTheatres.js';
 import { NYC_LANDMARK_GLBS } from './nycManifest.js';
@@ -59,7 +59,7 @@ function news(q, x, y, z) {
 }
 
 export function buildFeet(c) {
-  const Q = new Quarter(c);
+  const Q = parkQuarter(c, 'cityQ');
   if (c.lite) return Q.done(); // (a phone's copies of the models have other feet)
   for (const [id, o] of Object.entries(HOUSES)) {
     const b = c.buildings.find((h) => h.landmarkId === id && !h.destroyed), at = FEET[id], lm = c.L.landmarks.find((l) => l.id === id), def = NYC_LANDMARK_GLBS.find((g) => g.id === id); if (!b || !at || !lm || !def) continue;

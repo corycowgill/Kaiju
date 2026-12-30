@@ -28,7 +28,7 @@ export function buildNycOwn(c) {
   for (const [name, f] of [['lincoln', buildLincoln], ['highLine', buildHighLine], ['theatres', buildTheatres], ['rockefeller', buildRockefeller], ['towers', buildTowers], ['civic', buildCivic], ['corners', buildCorners], ['houses', buildHouses], ['avenue', buildAvenue], ['spires', buildSpires], ['blocks', buildBlocks], ['fronts', buildFronts], ['feet', buildFeet], ['centralPark', buildCentralPark], ['squares', buildSquares], ['piers', buildPiers], ['boats', buildBoats], ['eastSide', buildEastSide]]) t[name] = f(c);
   t.tram = buildTram(c);
   t.shops = buildShops(c);
-  c.parkQ?.finish(); c.parkJ?.finish();
+  c.parkQ?.finish(); c.cityQ?.finish(); c.parkJ?.finish();
   t.colours = coloursGiven(); // (of 512: nycKit.js)
   if (c.world) c.world.nycOwn = t;
 }

@@ -3,7 +3,7 @@
 // Armory, Saint Paul the Apostle, City Center, the Ford Foundation's garden, the glass sails of the IAC Building, the museum on Columbus
 // Circle. Outlines and heights: OpenStreetMap contributors, ODbL 1.0; the rest from photographs.
 import { quads } from './museumCampus.js';
-import { Skin, Quarter } from './nycKit.js';
+import { Skin, parkQuarter } from './nycKit.js';
 import { ownAt } from './nycOwn.js';
 import { win, cornice, balus } from './nycTheatres.js';
 import { E, W, N, S, face, spike } from './nycAvenue.js';
@@ -177,7 +177,7 @@ function arts() {
 }
 
 export function buildBlocks(c) {
-  const Q = new Quarter(c), put = (id, paint, hp, tint) => { const p = ownAt(id); return Q.put(id, p.x, p.z, p.rot, [p.w, p.d, p.height], paint, { name: p.name, hp, tint }); };
+  const Q = parkQuarter(c, 'cityQ'), put = (id, paint, hp, tint) => { const p = ownAt(id); return Q.put(id, p.x, p.z, p.rot, [p.w, p.d, p.height], paint, { name: p.name, hp, tint }); };
   put('solow_building', solow(), 260, 0x3a424a);
   put('w_r_grace_building', grace(), 250, 0xe4dfd2);
   put('hampshire_house', hampshire(), 180, 0xd8d4c8);

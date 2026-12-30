@@ -4,7 +4,7 @@
 // ODbL 1.0; the rest from photographs. Laid out in the yard's own frame: s along the tracks (east), o across them (south).
 import * as THREE from 'three';
 import { quads } from './museumCampus.js';
-import { Skin, Quarter, skin, rnd } from './nycKit.js';
+import { Skin, parkQuarter, skin, rnd } from './nycKit.js';
 import { nycGround } from './nycMaterials.js';
 import { chicagoWeather } from './chicagoMaterials.js';
 
@@ -50,7 +50,7 @@ function car() {
 }
 
 export function buildYard(c) {
-  const { scene, world: W, lite, animators } = c, K = new Quarter(c), g0 = new THREE.BufferGeometry(), P = [], U = [], I = [], prop = (q, s, o, r = 0.4, ry = 0) => { const [x, z] = at(s, o); K.small(q, x, z, ry - FI, r); };
+  const { scene, world: W, lite, animators } = c, K = parkQuarter(c, 'lateQ'), g0 = new THREE.BufferGeometry(), P = [], U = [], I = [], prop = (q, s, o, r = 0.4, ry = 0) => { const [x, z] = at(s, o); K.small(q, x, z, ry - FI, r); };
   // ---- the ground, the ties, the rails ----
   const quad = (s0, s1, o0, o1, y, u, v) => { const n = P.length / 3; for (const [s, o, a, b] of [[s0, o0, u[0], 0], [s0, o1, u[1], 0], [s1, o1, u[1], v], [s1, o0, u[0], v]]) { const [x, z] = at(s, o); P.push(x, y, z); U.push(a, b); } I.push(n, n + 1, n + 2, n, n + 2, n + 3); };
 { const l = [282.85, ...TRACKS.slice(1).map(([o], k) => (o + TRACKS[k][0]) / 2), SOUTH]; for (let o = SOUTH + 1; o < 322.1; o++) l.push(o); // (the stone between, a strip at a time)

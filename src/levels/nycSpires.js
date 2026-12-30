@@ -2,7 +2,7 @@
 // mansard, the General Electric Building's crown of lightning, the Fred F. French Building's panels of glazed tile. Outlines and
 // heights: OpenStreetMap contributors, ODbL 1.0; the rest from photographs.
 import { quads } from './museumCampus.js';
-import { Skin, Quarter } from './nycKit.js';
+import { Skin, parkQuarter } from './nycKit.js';
 import { ownAt } from './nycOwn.js';
 import { win, cornice } from './nycTheatres.js';
 import { clock } from './nycCorners.js';
@@ -101,7 +101,7 @@ function french() {
 }
 
 export function buildSpires(c) {
-  const Q = new Quarter(c), put = (id, paint, hp, tint) => { const p = ownAt(id); return Q.put(id, p.x, p.z, p.rot, [p.w, p.d, p.height], paint, { name: p.name, hp, tint }); };
+  const Q = parkQuarter(c, 'cityQ'), put = (id, paint, hp, tint) => { const p = ownAt(id); return Q.put(id, p.x, p.z, p.rot, [p.w, p.d, p.height], paint, { name: p.name, hp, tint }); };
   put('sherry_netherlands', sherry(), 190, 0x9a8262);
   put('the_pierre', pierre(), 240, 0xe0d8c6);
   put('general_electric_building', electric(), 230, 0xa06a54);

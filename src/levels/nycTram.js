@@ -4,7 +4,7 @@
 // walks into them where they hang low. Line and pylons: OpenStreetMap contributors, ODbL 1.0; the rest from photographs.
 import * as THREE from 'three';
 import { quads } from './museumCampus.js';
-import { Skin, Quarter, skin } from './nycKit.js';
+import { Skin, parkQuarter, skin } from './nycKit.js';
 
 // The supports: [x, z, how high the cables lie on them]. The line runs a metre or two south of 60th Street's lanes.
 const A = [318.24, 8.29], B = [405.84, 54.04], L0 = Math.hypot(B[0] - A[0], B[1] - A[1]), DX = (B[0] - A[0]) / L0, DZ = (B[1] - A[1]) / L0, RY = Math.atan2(-DZ, DX);
@@ -54,7 +54,7 @@ function cabin() {
 }
 
 export function buildTram(c) {
-  const { scene, world: W, animators, lite } = c, Q = new Quarter(c), T = [null];
+  const { scene, world: W, animators, lite } = c, Q = parkQuarter(c), T = [null];
   T[0] = Q.put('roosevelt_island_tramway', TRAM.x, TRAM.z, RY, [4.8, 4.3, 4.3], station(), { hp: 60, one: false, tint: 0xb0aca2 });
   for (const i of [1, 2, 3]) {
     const [s, h] = STOPS[i], [x, z] = at(s), p = tower(h);

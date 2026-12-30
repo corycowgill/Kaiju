@@ -5,7 +5,7 @@
 // sets what stands about. Lines: OpenStreetMap contributors, ODbL 1.0; moved a few metres apart where the game's lanes need it.
 import * as THREE from 'three';
 import { quads } from './museumCampus.js';
-import { Skin, Quarter, skin, rnd } from './nycKit.js';
+import { Skin, parkQuarter, skin, rnd } from './nycKit.js';
 
 const WIDE = [0, 1.9, 2.9, 3.7, 4.9, 5.6];
 const ease = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
@@ -95,7 +95,7 @@ function coach() {
 
 /** decks: bridges.js's (what carries the ramps); L.mouths, L.busWays from raiseRoads. */
 export function buildTunnels(c, decks) {
-  const { scene, world: W, L, lite, animators } = c, Q = new Quarter(c), n = { mouths: 0, buses: 0 };
+  const { scene, world: W, L, lite, animators } = c, Q = parkQuarter(c, 'lateQ'), n = { mouths: 0, buses: 0 };
   for (const [x, z, to, w, name] of L.mouths || []) {
     const r = Math.PI / 2 - to; // (its front looks that way)
     if (Q.put('tunnel_mouth_' + n.mouths, x, z, r, [w + 1.2, 5.6, 2.4], mouth(w, name), { box: [0, -2.7], one: true, hp: 40, land: name ? 'lincoln_tunnel_portal' : null, name: name ? 'Lincoln Tunnel' : '', tint: 0xb9b2a2 })) n.mouths++;
@@ -103,9 +103,10 @@ export function buildTunnels(c, decks) {
   for (const [x, z, to, w, l1, l2] of [[-224.4, 92.2, Math.atan2(4.5, 7), 5.6, 'NEW JERSEY', 'ALL LANES'], [-228.4, 98.7, 0.45, 3.4, '42 ST UPTOWN', 'DYER AVE'], [-261, 62.3, 0.4, 3.6, 'BUSES ONLY', 'NEW JERSEY']]) { const q = gantry(w, l1, l2); Q.small(q, x, z, Math.PI / 2 - to, w * 0.4); }
   Q.done();
   // ---- the buses ----
-  const PER = lite ? 2 : 5, ways = (L.busWays || []).map((p) => ({ p, s: measure(p) })), list = []; if (!ways.length) return n;
+  if (lite) return n; // (a phone's ramps stand empty)
+  const PER = 5, ways = (L.busWays || []).map((p) => ({ p, s: measure(p) })), list = []; if (!ways.length) return n;
   ways.forEach((w, k) => { for (let i = 0; i < PER; i++) list.push({ w, off: (i + rnd(i * 3 + k) * 0.35) / PER, state: 0, x: 0, y: 0, z: 0, ry: 0, rx: 0, vy: 0, roll: 0 }); });
-  const im = new THREE.InstancedMesh(coach().geometry(), skin(), list.length), d = new THREE.Object3D(); im.name = 'terminal buses'; im.castShadow = !lite; im.receiveShadow = true; im.frustumCulled = false; d.rotation.order = 'YXZ'; scene.add(im); n.buses = list.length;
+  const im = new THREE.InstancedMesh(coach().geometry(), skin(), list.length), d = new THREE.Object3D(); im.name = 'terminal buses'; im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; d.rotation.order = 'YXZ'; scene.add(im); n.buses = list.length;
   const at = (w, s, o) => { let i = 1; while (i < w.s.length - 1 && s > w.s[i]) i++; const t = Math.max(0, Math.min(1, (s - w.s[i - 1]) / (w.s[i] - w.s[i - 1]))), a = w.p[i - 1], b = w.p[i]; o.x = a[0] + (b[0] - a[0]) * t; o.z = a[1] + (b[1] - a[1]) * t; };
   const A = { x: 0, z: 0 }, B = { x: 0, z: 0 }, C = { x: 0, z: 0 }, blast = (o, s) => W?.spawnExplosion?.(new THREE.Vector3(o.x, o.y + 0.5, o.z), s), boxed = (x, z) => c.buildings.some((b) => b.destroyed && b.landmarkId === 'port_authority_bus_terminal' && Math.hypot(b.x - x, b.z - z) < 30);
   const hit = (o) => { if (o.state) return; o.state = 1; o.vy = 1.2; blast(o, 0.8); W?.onCarDestroyed?.(); };

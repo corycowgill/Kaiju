@@ -3,7 +3,7 @@
 // entrance hall; and the letters on the roofs, canopies, doors and steps that the modelled houses lacked (Quarter.hang).
 // Outlines: OpenStreetMap contributors, ODbL 1.0; the rest from photographs.
 import { quads, gable } from './museumCampus.js';
-import { Skin, Quarter, GRID, rnd } from './nycKit.js';
+import { Skin, GRID, rnd, parkQuarter } from './nycKit.js';
 import { ownAt, JAVITS, PIERS } from './nycOwn.js';
 import { span, lamp, lion } from './nycCivic.js';
 
@@ -175,7 +175,7 @@ function market(c, Q) {
 }
 
 export function buildCorners(c) {
-  const Q = new Quarter(c);
+  const Q = parkQuarter(c, 'cityQ');
   for (const f of [letters, tudorBridge, cube, doorsAndSteps, javits, chelsea, breuer, morgan, marble, smallpox, market]) f(c, Q);
   return Q.done();
 }

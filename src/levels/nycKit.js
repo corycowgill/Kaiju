@@ -422,9 +422,9 @@ export const FLAGS = [
 ];
 
 /** The parks', squares', piers' and boats' quarter: on a phone one for them all (finish: once the last of them is built). */
-export function parkQuarter(c) {
-  if (!c.lite) return new Quarter(c); if (c.parkQ) return c.parkQ;
-  const q = c.parkQ = new Quarter(c), done = q.done.bind(q); q.finish = done; q.done = () => ({ own: 0 }); return q;
+export function parkQuarter(c, k = 'parkQ') { // (k: cityQ, the houses' that are strewn over the whole map; lateQ, what is built after them: nyc.js)
+  if (!c.lite) return new Quarter(c); if (c[k]) return c[k];
+  const q = c[k] = new Quarter(c), done = q.done.bind(q); q.finish = done; q.done = () => ({ own: 0 }); return q;
 }
 /** One neighbourhood's worth: what stands (put: each falls by itself), and what is trodden flat (trod). The low and small things of
  *  it, and on a phone all of it, are one draw. */

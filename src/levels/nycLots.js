@@ -4,7 +4,7 @@
 // Lots: OpenStreetMap contributors, ODbL 1.0. Each as [x, z, w along its street, d along its avenue] in the street grid's turn.
 import * as THREE from 'three';
 import { quads } from './museumCampus.js';
-import { Skin, Quarter, skin, rnd, world, GRID } from './nycKit.js';
+import { Skin, parkQuarter, skin, rnd, world, GRID } from './nycKit.js';
 
 const ESTATES = [[[-106.9, -252.6], [-93.1, -277.3], [-79.8, -269.9], [-78.4, -267.1], [-75.2, -265.5], [-72.8, -269.6], [-65.7, -265.8], [-59.6, -276.9], [-42.9, -267.5], [-64.2, -228.9], [-74.9, -234.8], [-71.9, -240.2], [-94.6, -252.7], [-97.6, -247.3]], // the Amsterdam Houses
   [[463.6, -58.6], [434.9, -5.6], [420.6, 20.8], [428.6, 25], [438.8, 16.3], [446.3, 11.4], [452.1, 8.1], [457, 3.1], [463.6, -4]]]; // Rockefeller University
@@ -79,7 +79,7 @@ const MAKE = { heap: (i) => heap(0.95, 0.75, EARTH, i), bars, loo, digger: (i) =
 
 /** c: the level's hands (nycLandmarks.js). */
 export function buildLots(c) {
-  const { scene, world: W, lite, animators, L, onRoad } = c, Q = new Quarter(c), cranes = [], n = { sites: 0, cranes: 0 };
+  const { scene, world: W, lite, animators, L, onRoad } = c, Q = parkQuarter(c, 'lateQ'), cranes = [], n = { sites: 0, cranes: 0 };
   const plot = ([x, z, w, d], floor, y = 0.047) => { const q = new Skin(); q.lid(floor, w + 0.5, d + 0.5, 0, y, 0); return [q, (u, v) => world(x, z, GRID, u, v)]; };
   const run = (x, z, w, d, draw, step, gate = null) => { // (round the lot, a length at a time; gate: [side, from, to] left open)
     for (const [k, len, u, v, a] of [[0, w, 0, d / 2, 0], [1, w, 0, -d / 2, Math.PI], [2, d, w / 2, 0, Math.PI / 2], [3, d, -w / 2, 0, -Math.PI / 2]]) { const m = Math.max(1, Math.round(len / step)); for (let i = 0; i < m; i++) { const t = ((i + 0.5) / m - 0.5) * len; if (gate && gate[0] === k && Math.abs(t - gate[1]) < gate[2]) continue; const [X, Z] = world(x, z, GRID, u + t * Math.cos(a), v - t * Math.sin(a)); const q = new Skin(); draw(q, len / m, i + k * 7); Q.small(q, X, Z, GRID + a, len / m * 0.45); } }
@@ -93,7 +93,8 @@ export function buildLots(c) {
     run(x, z, w + 0.4, d + 0.4, s.weeds ? link : plywood, s.weeds ? 1.6 : 1.7, s.weeds ? null : [0, w * 0.2, 0.9]);
     if (s.weeds) for (let k = 0; k < (lite ? 3 : 9); k++) { const [X, Z] = on((rnd(k * 5.1 + i) - 0.5) * (w - 1), (rnd(k * 6.3 + i) - 0.5) * (d - 1)), q = new Skin(), h = 0.25 + rnd(k) * 0.5; for (let j = 0; j < 5; j++) { const a = j * 1.26 + k; q.limb(j % 2 ? 0x5f7038 : 0x7f8a4a, [0, 0.03, 0], [Math.cos(a) * h * 0.45, h * (0.7 + 0.3 * rnd(j + k)), Math.sin(a) * h * 0.45], 0.05, 0.01, 4); } Q.small(q, X, Z, 0, 0.3); }
     if (s.frame) { const [fw, fd, fl, o, u, v] = s.frame, [X, Z] = on(u, v), h = o.h || 0.84; Q.put(s.id, X, Z, GRID, [fw, fd, (fl + 1.2) * h], frame(fw, fd, fl, o), { one: true, land: null, hp: 20 + fl * 4, tint: o.steel ? 0x8a6a5c : CONC }); }
-    if (s.crane) { const [u, v, h, l] = s.crane, [X, Z] = on(u, v), b = Q.put(s.id + '_crane', X, Z, GRID, [0.7, 0.7, h], mast(h), { one: true, bridge: true, land: null, hp: 14, tint: 0xd8d4c8 }); if (b) cranes.push({ b, x: X, z: Z, h, k: l / 8, ry: rnd(i) * 6, from: rnd(i) * 6, to: rnd(i + 3) * 6, t: rnd(i) * 9, state: 0, vy: 0, rz: 0 }); }
+    if (s.crane) { const [u, v, h, l] = s.crane, [X, Z] = on(u, v), m = mast(h); if (lite) for (const g of jib().list) m.put(g.scale(l / 8, l / 8, l / 8), 0, h + 0.1, 0, rnd(i) * 6 - GRID); // (a phone's stand still, a draw less)
+      const b = Q.put(s.id + '_crane', X, Z, GRID, [0.7, 0.7, h], m, { one: true, bridge: true, land: null, hp: 14, tint: 0xd8d4c8 }); if (b && !lite) cranes.push({ b, x: X, z: Z, h, k: l / 8, ry: rnd(i) * 6, from: rnd(i) * 6, to: rnd(i + 3) * 6, t: rnd(i) * 9, state: 0, vy: 0, rz: 0 }); }
     s.things.forEach(([what, u, v, r], k) => { if (lite && k % 2) return; const [X, Z] = on(u, v); Q.small(MAKE[what](k + i), X, Z, GRID + r, REACH[what]); });
   }
   // ---- a taxi garage (46th Street between Eleventh and Twelfth), and the school's yard on 52nd ----
