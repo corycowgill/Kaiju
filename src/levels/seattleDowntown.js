@@ -7,7 +7,7 @@ const R = 0.553, WHITE = 0xe9e7e0, CREAM = 0xddd5c0, STONE = 0xcfc5ae, STEEL = M
 /** Awnings and flat canopies on a wall: at x, z, facing ry. */
 const canopy = (a, c, w, d, x, y, z, ry, t = 0.12) => a.at(x, y, z, ry, () => { a.box(c, w, t, d, 0, 0, d / 2); a.box(0xf3e6c4, w - 0.1, 0.01, d - 0.1, 0, -0.012, d / 2); for (const s of [-1, 1]) a.bar(IRON, [s * (w / 2 - 0.15), t, d - 0.1], [s * (w / 2 - 0.15), t + d * 0.6, 0], 0.03); });
 /** A bridge between two buildings over a street: w long, its floor at y. */
-const bridge = (id, x, z, rot, w, d, y, h, glass = 'cwG', wall = STEEL) => ({ id, x, z, rot, w, d, h: y + h + 0.15, minor: true, soft: true, map: false, high: true, bridge: true, tint: 0xa9b4b6,
+export const bridge = (id, x, z, rot, w, d, y, h, glass = 'cwG', wall = STEEL) => ({ id, x, z, rot, w, d, h: y + h + 0.15, minor: true, soft: true, map: false, high: true, bridge: true, tint: 0xa9b4b6,
   make: (a) => { a.slab(wall, rect(w, d), y - 0.16, 0.16); a.prism(glass, rect(w, d - 0.08), y, h, null, (i) => i % 2 === 1); a.slab(wall, rect(w, d + 0.08), y + h, 0.14); for (const s of [-1, 1]) a.bar(wall, [-w / 2, y - 0.2, s * d / 2], [w / 2, y - 0.2, s * d / 2], 0.08, 0.16); } });
 
 // ---- the shops: Frederick & Nelson's store (1918), the Medical Dental Building on its corner (1925), Pacific Place (1998), the Bon Marché (1929) ----
@@ -48,7 +48,7 @@ function bonMarche(a) {
   a.mass('lime', rect(5.2, 14, 0.6, 1.5), 7.59, [{ h: 0.75, pane: 'office', pw: 0.5 }], { bay: 1.8, parapet: 0.1 }); a.plant(-4.4, 7.6, 1, 1.8, 6, 0.6).plant(-4.6, 7.6, -5.4, 2, 2.4, 0.5); a.flag(0, 8.34, 8, 1.6, 'us', 0.4);
 }
 /** A garage: floors one over another with their rims, a round ramp at an end: [x, z, r]. */
-function decks(a, P, n, h, c, ramp, lite) {
+export function decks(a, P, n, h, c, ramp, lite) {
   a.prism(0x33363a, grow(P, -0.7), 0, n * h, null);
   for (let i = 0; i <= n; i++) { const y = i * h; if (i) a.slab(c, P, y - 0.1, 0.1); a.rim(c, P, y, 0.26, 0.08); }
   a.cap(0x7c7b76, grow(P, -0.08), n * h + 0.002); if (!ramp) return;
@@ -56,7 +56,7 @@ function decks(a, P, n, h, c, ramp, lite) {
   for (let i = 0; i < m; i++) { const [t0, t1, y0, y1] = [i, i + 1].map((k) => k / m * n * 6.283).concat([i, i + 1].map((k) => k / m * n * h + 0.05)); a.quad(0x86857f, V(r, t0, y0), V(r, t1, y1), V(r * 0.34, t1, y1), V(r * 0.34, t0, y0)).both(c, V(r, t0, y0 - 0.12), V(r, t1, y1 - 0.12), V(r, t1, y1 + 0.22), V(r, t0, y0 + 0.22)); }
 }
 /** Parked cars: [x, z, ry, colour]. */
-const cars = (a, L, y) => { for (const [x, z, ry, c] of L) a.at(x, y, z, ry, () => { a.box(SHINY + c, 0.36, 0.17, 0.9, 0, 0.06, 0); a.box(METAL + 0x2c3438, 0.31, 0.13, 0.46, 0, 0.23, -0.04); }); };
+export const cars = (a, L, y) => { for (const [x, z, ry, c] of L) a.at(x, y, z, ry, () => { a.box(SHINY + c, 0.36, 0.17, 0.9, 0, 0.06, 0); a.box(METAL + 0x2c3438, 0.31, 0.13, 0.46, 0, 0.23, -0.04); }); };
 function thirdStewart(a, { lite }) {
   decks(a, [[-3.3, -5.4], [3.35, -5.4], [3.35, 8.7], [-3.3, 8.7]], 9, 0.56, 0xbdb9ad, [0.05, -5.45, 3.2], lite); cars(a, [[-2, 1, 0, 0x9c2f2a], [-1.3, 1, 0, 0xc9ccd0], [0.6, 1, 0, 0x2f4a6a], [1.9, 5, 0, 0x3a3d40], [-1.4, 5.4, 0, 0xd8d4c8], [2.4, -1.6, 0, 0x5d6d5a]], 5.05);
   a.mass('cream', rect(6.6, 1.2, 0, 8.08), 0, [{ h: 1, pane: 'shop', pw: 0.8, ph: 0.66, foot: 0.05 }], { bay: 1.6, parapet: 0 }); a.text('PARKING', 0.34, 0, 4.1, 8.74, 0, SHINY + 0xc23a2c, { deep: 0.06 }); a.box('brown', 1.2, 5.9, 1.2, -2.6, 0, 7.4);

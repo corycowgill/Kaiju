@@ -1,5 +1,5 @@
 // Seattle's landmark buildings that are built here and not loaded: which they are, which lots and models of the map they stand in
-// for, and their raising. Each is a row of one of the lists below (seattleCenter.js, seattleDowntown.js, seattleCore.js,
+// for, and their raising. Each is a row of one of the lists below (seattleCenter.js, seattleHalls.js, seattleDowntown.js, seattleCore.js,
 // seattleShore.js, seattleSouth.js): { id, name, x, z, rot, w, d, h, make(a, o) }, where make puts it together about its own middle, its front to
 // +z, in a Skin (seattleKit.js). Units: .2 u a metre. +X east, -Z north.
 //   hp, tint (its rubble), rooms ('halls', 'hotel', 'offices': else it is hollow, unless greatRooms.js has a row for it)
@@ -11,8 +11,9 @@ import { Skin, skin, clearGlass } from './seattleKit.js';
 import { CENTER, CENTER_GROUND } from './seattleCenter.js';
 import { DOWNTOWN } from './seattleDowntown.js';
 import { CORE, MOVED } from './seattleCore.js';
+import { HALLS, HALLS_GROUND, POOL } from './seattleHalls.js';
 
-const AREAS = [[CENTER, CENTER_GROUND], [DOWNTOWN], [CORE]];
+const AREAS = [[CENTER, CENTER_GROUND], [HALLS, HALLS_GROUND], [DOWNTOWN], [CORE]];
 const ALL = AREAS.flatMap((a) => a[0]);
 /** The landmarks built here (the level's own loop leaves them out). */
 export const OWN = new Set(ALL.map((o) => o.id));
@@ -34,6 +35,7 @@ export function settleLandmarks(raw, heroes) {
     const long = raw.monorail.beams.filter((b) => b.length > 5), join = [[[-83.18, -280.43], [-84.31, -281.4], [-85.53, -282.26], [-86.82, -283], [-88.17, -283.61], [-89.58, -284.1], [-91.02, -284.45], [-92.5, -284.67], [-103.85, -284.45], [-111.51, -284.25]], [[-83.73, -279.86], [-84.8, -280.77], [-85.95, -281.59], [-87.18, -282.29], [-88.46, -282.88], [-89.8, -283.34], [-91.17, -283.67], [-92.44, -283.9], [-96.19, -283.84], [-103.79, -283.03], [-111.37, -282.28]]];
     if (long.length === 2 && long.every((b) => b[0][1] < -279)) raw.monorail = { ...raw.monorail, beams: long.map((b, i) => [...join[i].slice().reverse(), ...b]), stations: [] };
   }
+  raw.water = raw.water.map((w) => (POOL[w.id] ? { ...w, polygon: POOL[w.id] } : w));
   raw.landmarks = [...raw.landmarks.filter((l) => !OWN.has(l.id) && !GONE_LM.has(l.id)).map((l) => (MOVED[l.id] ? { ...l, ...MOVED[l.id] } : l)),
     ...ALL.filter((o) => o.map !== false).map((o) => ({ id: o.id, name: o.name || was.get(o.id)?.name || o.id, x: o.x, z: o.z, rot: o.rot || 0, w: o.w, d: o.d, height: o.h, heightMetres: o.h / 0.2, kind: 'building' }))];
   // (a one-off that is not built any more leaves its lots to what is built here)
