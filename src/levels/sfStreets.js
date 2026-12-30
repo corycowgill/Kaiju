@@ -126,6 +126,60 @@ export function joinNet(list, apart = () => false, reach = 0.45) {
   joinNet.joined = joined; return out;
 }
 
+/** The planted islands between the buses' lanes in the middle of Van Ness Avenue and the cars' lanes beside them (2022): a strip on either side
+ *  of every run of the lines (each a list of points) that `open`(x, z) leaves clear, `off` from the middle. kerb and bed: { pos, uv, idx };
+ *  spots: [x, z, how far along, its number], one a unit, for what grows there. */
+export function medians(lines, { open, off = 1.84, half = 0.2, y = 0.09, tile = 1.5 }) {
+  const kerb = { pos: [], uv: [], idx: [] }, bed = { pos: [], uv: [], idx: [] }, spots = [], took = new Map(), cell = (x, z) => Math.round(x / 2) * 8192 + Math.round(z / 2); let runs = 0;
+  const quad = (to, P, k = tile) => { const v = to.pos.length / 3; for (const [x, h, z] of P) { to.pos.push(x, h, z); to.uv.push(x / k, (z + h) / k); } to.idx.push(v, v + 1, v + 2, v, v + 2, v + 3); };
+  lines.forEach((pts, li) => {
+    const P = []; let left = 0; // (every half unit: x, z, and the way to the right)
+    for (let i = 0; i + 1 < pts.length; i++) { const [ax, az] = pts[i], dx = pts[i + 1][0] - ax, dz = pts[i + 1][1] - az, l = Math.hypot(dx, dz); if (l < 1e-6) continue; for (; left <= l; left += 0.5) P.push([ax + dx * left / l, az + dz * left / l, -dz / l, dx / l]); left -= l; }
+    for (const s of [-1, 1]) {
+      let run = [];
+      const lay = () => {
+        if (run.length > 6) {
+          const at = (i, o, h) => { const [x, z, rx, rz] = run[i]; return [x + rx * o, h, z + rz * o]; }, n = run.length - 1, a = off * s - half, b = off * s + half; runs++;
+          for (let i = 0; i < n; i++) { quad(kerb, [at(i, a, y), at(i, b, y), at(i + 1, b, y), at(i + 1, a, y)]); quad(kerb, [at(i, a, 0.03), at(i, a, y), at(i + 1, a, y), at(i + 1, a, 0.03)]); quad(kerb, [at(i + 1, b, 0.03), at(i + 1, b, y), at(i, b, y), at(i, b, 0.03)]); }
+          quad(kerb, [at(0, b, 0.03), at(0, b, y), at(0, a, y), at(0, a, 0.03)]); quad(kerb, [at(n, a, 0.03), at(n, a, y), at(n, b, y), at(n, b, 0.03)]);
+          for (let i = 1; i < n - 1; i++) quad(bed, [at(i, a + 0.07, y + 0.016), at(i, b - 0.07, y + 0.016), at(i + 1, b - 0.07, y + 0.016), at(i + 1, a + 0.07, y + 0.016)], 3);
+          for (let i = 2; i < n - 1; i += 2) { const p = at(i, off * s, 0); spots.push([p[0], p[2], i / 2, spots.length]); }
+        }
+        run = [];
+      };
+      for (const p of P) { const x = p[0] + p[2] * off * s, z = p[1] + p[3] * off * s, k = cell(x, z), was = took.get(k); if (!open(x, z) || (was !== undefined && was !== li * 2 + (s > 0 ? 1 : 0))) { lay(); continue; } took.set(k, li * 2 + (s > 0 ? 1 : 0)); run.push(p); }
+      lay();
+    }
+  });
+  return { kerb, bed, spots, runs };
+}
+
+/** Where two side streets cross no avenue's paint reaches (streets.js marks what comes out into an avenue): two lines to walk between on every
+ *  side, the bar to stop at, and STOP on the roadway where there are no lights (lit(x, z)). net: of the side streets alone; ave(x, z, pad): on
+ *  an avenue. { pos, uv, idx } of flat quads. */
+const LETTERS = { S: [[0, 0, 3, 1], [0, 1, 1, 1], [0, 2, 3, 1], [2, 3, 1, 1], [0, 4, 3, 1]], T: [[0, 0, 3, 1], [1, 1, 1, 4]], O: [[0, 0, 1, 5], [2, 0, 1, 5], [1, 0, 1, 1], [1, 4, 1, 1]], P: [[0, 0, 1, 5], [1, 0, 2, 1], [2, 1, 1, 1], [1, 2, 2, 1]] };
+export function stopMarks(net, { ave = () => false, lit = () => false, words = true, y = 0.07 } = {}) {
+  const pos = [], uv = [], idx = [], N = net.nodes, C = 8, near = new Map(), key = (x, z) => Math.floor(x / C) * 8192 + Math.floor(z / C); let corners = 0;
+  const meets = (n) => n.edges.length > 2; for (const n of N) if (meets(n)) { const k = key(n.x, n.z), l = near.get(k); if (l) l.push(n); else near.set(k, [n]); }
+  const alone = (n) => { for (let i = -1; i < 2; i++) for (let k = -1; k < 2; k++) for (const o of near.get(key(n.x + i * C, n.z + k * C)) || []) if (o !== n && Math.hypot(o.x - n.x, o.z - n.z) < 7.5) return false; return true; };
+  for (const n of N) {
+    if (!meets(n) || !alone(n) || ave(n.x, n.z, 2.5)) continue;
+    const arms = n.edges.map((i) => { const e = net.edges[i], s = N[e.a] === n ? 1 : -1; return { x: e.dx * s, z: e.dz * s, half: e.laneOff * 2, len: e.len, one: e.way ? (s > 0 ? 1 : -1) : 0 }; }); // (one 1: driven away from here only, -1: up to here only)
+    if (arms.filter((a) => a.len > 5.5).length < 3) continue;
+    corners++;
+    for (const a of arms) {
+      if (a.len < 5.5) continue;
+      let from = 0; for (const b of arms) { const sin = Math.abs(a.x * b.z - a.z * b.x); if (sin > 0.5) from = Math.max(from, (b.half + a.half * Math.abs(a.x * b.x + a.z * b.z)) / sin); } if (!from || from > 5 || ave(n.x + a.x * (from + 2.4), n.z + a.z * (from + 2.4), 0.6)) continue;
+      // t: on from the corner; o: to the right of who drives up to it; l along the street, w across
+      const quad = (t, o, l, w) => { const v = pos.length / 3; for (const [p, q] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const T = t + p * l / 2, O = o + q * w / 2; pos.push(n.x + a.x * T + a.z * O, y, n.z + a.z * T - a.x * O); uv.push(p, q); } idx.push(v, v + 1, v + 2, v, v + 2, v + 3); };
+      for (const t of [0.35, 1.25]) quad(from + t, 0, 0.09, a.half * 2 - 0.2);
+      if (a.one > 0) continue; quad(from + 1.7, a.one ? 0 : a.half / 2, 0.15, (a.one ? 2 : 1) * a.half - 0.3);
+      if (words && a.len > 9 && !lit(n.x, n.z)) [...'STOP'].forEach((c, i) => { for (const [u, r, w, h] of LETTERS[c]) quad(from + 2.1 + (r + h / 2) * 0.18, a.half / 2 + (i - 1.5) * 0.42 + (u + w / 2 - 1.5) * 0.1, h * 0.18, w * 0.1); });
+    }
+  }
+  return { pos, uv, idx, corners };
+}
+
 /** The street that runs at (x, z) as (dx, dz) does, the nearest: { half, off (its middle, to the right of the point), way (1: driven that way, -1: the
  *  other way only, 0: both), name } or null. */
 export function roadFinder(roads, C = 12) {
@@ -140,6 +194,48 @@ export function roadFinder(roads, C = 12) {
     }
     return best;
   };
+}
+
+/** The streets that stop in nothing, joined to where they go on. (The two carriageways of a street are laid on one line, and a stretch of one of
+ *  them ends up to a few metres short of the next, or past it: all who came that way turned back against the traffic, and stood in one another
+ *  on the Embarcadero, sixty to a heap.) A link is one way, from such an end to the nearest street that sets out ahead in the same direction. */
+export function mendWays(list, reach = 6.5) {
+  const key = (p) => Math.round(p[0] / 0.3) + ':' + Math.round(p[1] / 0.3), out = new Map(), links = [], unit = (a, b) => { const x = b[0] - a[0], z = b[1] - a[1], l = Math.hypot(x, z) || 1; return [x / l, z / l]; }, dot = (a, b) => a[0] * b[0] + a[1] * b[1];
+  const add = (p, q, r) => { if (key(p) === key(q)) return; const k = key(p); if (!out.has(k)) out.set(k, []); out.get(k).push({ p, d: unit(p, q), r }); };
+  for (const r of list) for (let i = 0; i + 1 < r.points.length; i++) { add(r.points[i], r.points[i + 1], r); if (!r.net?.way) add(r.points[i + 1], r.points[i], r); }
+  for (const r of list) for (const back of r.net?.way ? [false] : [false, true]) {
+    const P = back ? r.points.slice().reverse() : r.points, p = P[P.length - 1], h = unit(P[P.length - 2], p), on = (out.get(key(p)) || []).filter((o) => dot(o.d, h) > -0.9), name = r.net?.name;
+    if (on.length && (!name || on.some((o) => dot(o.d, h) > 0.5))) continue; // (one can turn off here: joined only to more of the same street)
+    let best = null, least = reach;
+    for (const l of out.values()) for (const o of l) {
+      if (o.r === r || (on.length && o.r.net?.name !== name)) continue;
+      const x = o.p[0] - p[0], z = o.p[1] - p[1], along = x * h[0] + z * h[1], d = Math.hypot(x, z);
+      if (along > 0 && d > 0.3 && d < least && Math.abs(x * h[1] - z * h[0]) < 1.3 && dot(o.d, h) > 0.75) { least = d; best = o; }
+    }
+    if (best) links.push({ ...r, points: [p, best.p], net: { ...r.net, way: 1 } });
+  }
+  return [...list, ...links];
+}
+
+/** What can be driven into and not out of again is closed to the cars from its far end back: e.shut, 1: not from its a, 2: not from its b. A
+ *  street of two ways is one to turn round in; who comes to the end of a one-way street at the edge of the map (rim) leaves the town there,
+ *  and comes in by another: node.leaves, net.gates. */
+export function openWays(net, rim) {
+  const { nodes: N, edges: E } = net, S = E.length * 2, shut = new Uint8Array(S), ends = (s) => { const e = E[s >> 1]; return s & 1 ? [e.b, e.a] : [e.a, e.b]; };
+  for (let s = 0; s < S; s++) if (s & 1 && E[s >> 1].way) shut[s] = 2;
+  net.gates = []; for (let s = 0; s < S; s++) { const [from] = ends(s), q = N[from]; if (!shut[s] && rim(q.x, q.z) && q.edges.every((k) => E[k].way && E[k].a === from)) net.gates.push([s >> 1, from]); }
+  const gates = net.gates.map(([k, from]) => k * 2 + (from === E[k].a ? 0 : 1));
+  if (gates.length) for (let n = 0; n < N.length; n++) if (N[n].edges.length && rim(N[n].x, N[n].z) && N[n].edges.every((k) => E[k].way && E[k].b === n)) N[n].leaves = true;
+  const next = (s) => { const [, to] = ends(s), k = s >> 1, l = []; if (N[to].leaves) return gates; for (const q of N[to].edges) { if (q === k) continue; for (const t of [q * 2, q * 2 + 1]) if (!shut[t] && ends(t)[0] === to) l.push(t); } if (!l.length && !E[k].way && !shut[s ^ 1]) l.push(s ^ 1); return l; };
+  for (let pass = 0; pass < 12; pass++) {
+    const to = Array.from({ length: S }, (_, s) => (shut[s] ? [] : next(s))), back = Array.from({ length: S }, () => []); to.forEach((l, s) => l.forEach((t) => back[t].push(s)));
+    const flood = (g, s0) => { const seen = new Uint8Array(S), q = [s0]; seen[s0] = 1; for (let i = 0; i < q.length; i++) for (const t of g[q[i]]) if (!seen[t]) { seen[t] = 1; q.push(t); } return seen; };
+    let home = null, most = 0; for (let i = 0; i < 9; i++) { let s = Math.floor(S * (i + 0.5) / 9); while (s < S && shut[s]) s++; if (s >= S) continue; const f = flood(to, s), b = flood(back, s); let n = 0; for (let k = 0; k < S; k++) n += f[k] & b[k]; if (n > most) { most = n; home = b; } }
+    let more = 0; for (let s = 0; s < S; s++) if (!shut[s] && home && !home[s]) { shut[s] = 1; more++; }
+    if (!more) break;
+  }
+  let n = 0; for (let s = 0; s < S; s++) if (shut[s] === 1) { E[s >> 1].shut = (E[s >> 1].shut || 0) | (s & 1 ? 2 : 1); n++; }
+  return n;
 }
 
 /** Cars keep off the tracks in the streets that have them (e.keep, city.js laneOffset), off Market Street's red lanes and its islands; and

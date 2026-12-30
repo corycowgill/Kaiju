@@ -24,7 +24,7 @@ import { horizonMesh, outerGround } from './horizon.js';
 import { settleLots, cellTaken, cellOffRoad, isNeedle } from './lots.js';
 import { pierDecks, PIER_Y } from './piers.js';
 import { raiseFreeways } from './freeway.js';
-import { raiseLongBridge } from './longBridge.js';
+import { raiseLongBridge, cutAlongX } from './longBridge.js';
 import { assetURL } from '../assetCache.js';
 import { splashPool } from './chicago_harbor.js';
 import { bakeShoreField, makeWaterMaterial, waterUniforms, waterFX } from './chicago_water.js';
@@ -51,7 +51,7 @@ import { PIER39 } from './sfShore.js';
 import { loadParks, clearForParks, buildSfParks } from './sfParks.js';
 import { sfTown } from './sfFronts.js';
 import { sfFleet } from './sfVehicles.js';
-import { alignWaterfront, joinNet, lookOfRoads, slantedLots, reserveRuns, reservePalms, roadFinder, keepClear, offReserve } from './sfStreets.js';
+import { alignWaterfront, joinNet, stopMarks, medians, mendWays, openWays, lookOfRoads, slantedLots, reserveRuns, reservePalms, roadFinder, keepClear, offReserve } from './sfStreets.js';
 import { layTransit, runTransit } from './sfTransit.js';
 import { dressQuarters } from './sfQuarters.js';
 import { sfLife } from './sfLife.js';
@@ -252,7 +252,7 @@ function _sizedDefs(h, style) {
   const off = (g) => (g.trueM ? Math.abs(Math.log(h / (g.trueM[1] * 0.2))) : 0);
   const near = all.filter((g) => off(g) < 0.3);
   const best = Math.min(...all.map(off));
-  return _styled(near.length ? near : all.filter((g) => off(g) <= best + 0.15), style);
+  return _styled(near._alonggth ? near : all.filter((g) => off(g) <= best + 0.15), style);
 }
 function _pickGeneric(h, avoid, rnd = Math.random, style = null) {
   const all = _sizedDefs(h, style);
@@ -844,7 +844,7 @@ export function buildSf(scene, world, opts, K) {
   }
   const mainWay = /^(The Embarcadero|King Street)$/, runs = L.town ? reserveRuns(L.town, LK.roadIndex(roads.filter((r) => !L.town.waterfront.has(r.id) && !mainWay.test(r.name || '')), 0, 2), (x, z) => inRingBox(x, z, 3, 3) || !inB([x, z])) : [];
   // (a ramp without a name is joined at its ends only: it may pass over; and none cuts across the tracks where their bed is whole)
-  const net = K.buildRoadNet(L.town ? joinNet(offReserve(netRoads, L.town, runs), (a, b) => !a.net?.name || !b.net?.name) : netRoads, 0.3);
+  const net = K.buildRoadNet(L.town ? mendWays(joinNet(offReserve(netRoads, L.town, runs), (a, b) => !a.net?.name || !b.net?.name)) : netRoads, 0.3); if (L.town) stats.shutWays = openWays(net, (x, z) => x < B.minX + 4 || x > B.maxX - 4 || z > B.maxZ - 4);
   let roadMat = null, streets = null;
   {
     const asphalt = roadMat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 });
@@ -1381,9 +1381,16 @@ export function buildSf(scene, world, opts, K) {
       // towers and the centre anchorage, in order along the bridge
       const towers = (bb.towers || []).filter((t) => onPlane([t.x, t.z])).map((t) => ({ ...t, len: lenOf(t.x, t.z), top: (t.heightMetres || 158) * S }));
       const anch = bb.centreAnchorage && onPlane([bb.centreAnchorage.x, bb.centreAnchorage.z]) ? { ...bb.centreAnchorage, len: lenOf(bb.centreAnchorage.x, bb.centreAnchorage.z), top: (bb.centreAnchorage.heightMetres || 85) * S, low: true } : null;
-      const proc = new LK.Massing();
+      const proc = new LK.Massing(), slung = new LK.Massing(); let near = null; // (slung: the cables of the tower within reach)
       for (const t of towers) {
         const ry = atLen(t.len).ry;
+        if (kTower && inPlayBox(t.x, t.z)) { // (the first of them stands within reach: a structure, and what hangs from it goes with it)
+          const w = HALF * 2 + 3, d = 17.6 * S, c = Math.abs(Math.cos(ry)), s = Math.abs(Math.sin(ry)), b = near = new K.Building(t.x, t.z, w * c + d * s, w * s + d * c, t.top, { skipWindows: true });
+          orient(b, w, d, ry); b._skipBodyIM = true; b.isBridge = true; b.onWater = true; b.comesDownWhole = true; b.maxHp = b.hp = 330; b.debrisTint = 0x9aa3a8; b.landmarkId = 'bay_bridge'; b.landmarkName = 'Bay Bridge';
+          b.group.matrixAutoUpdate = false; b.group.updateMatrix(); scene.add(b.group); buildings.push(b); grid.add(b); near._along = t.len;
+          K.queueGLB({ url: 'proc:sf/bay_bridge_tower', h: 1, building: b, maxW: 0, maxD: 0, rotY: ry, landmark: true, atOrigin: true, y0: 0.2, make: (get) => { const src = get(kTower); return src ? cutAlongX(src, -1000, 1000, S) : null; } });
+          continue;
+        }
         if (kTower) { placeKit(kTower, t.x, t.z, ry, 0.2); continue; }
         const c = Math.cos(ry), s = Math.sin(ry);
         for (const sd of [-1, 1]) proc.box(M.bridgeGrey, 0.9, t.top, 1.1, t.x + c * sd * (HALF + 0.3), 0.2, t.z - s * sd * (HALF + 0.3), ry);
@@ -1400,6 +1407,7 @@ export function buildSf(scene, world, opts, K) {
       for (let i = 0; i + 1 < sup.length && towers.length; i++) {
         const a = sup[i], b = sup[i + 1], span = b.len - a.len;
         if (span < 4) continue;
+        const into = near && (Math.abs(a.len - near._along) < 0.1 || Math.abs(b.len - near._along) < 0.1) ? slung : proc;
         const N = Math.max(6, Math.round(span / 8)), sag = a.low || b.low ? 0.12 : Math.min(a.y, b.y) - DECK_TOP - 0.8;
         const yAt = (f) => a.y + (b.y - a.y) * f - sag * 4 * f * (1 - f) * (a.low || b.low ? Math.abs(b.y - a.y) : 1);
         for (let k = 0; k < N; k++) {
@@ -1407,18 +1415,19 @@ export function buildSf(scene, world, opts, K) {
           const dx = p1.x - p0.x, dz = p1.z - p0.z, dy = y1 - y0, l = Math.hypot(dx, dy, dz), ry = Math.atan2(dx, dz), c = Math.cos(ry), s = Math.sin(ry);
           for (const sd of [-1, 1]) {
             const ox = c * sd * (HALF + 0.3), oz = -s * sd * (HALF + 0.3);
-            proc.add(M.bridgeGrey, new THREE.BoxGeometry(0.14, 0.14, l), (p0.x + p1.x) / 2 + ox, (y0 + y1) / 2, (p0.z + p1.z) / 2 + oz, ry, -Math.atan2(dy, Math.hypot(dx, dz)));
+            into.add(M.bridgeGrey, new THREE.BoxGeometry(0.14, 0.14, l), (p0.x + p1.x) / 2 + ox, (y0 + y1) / 2, (p0.z + p1.z) / 2 + oz, ry, -Math.atan2(dy, Math.hypot(dx, dz)));
             // suspenders down to the upper deck (every other panel; none on phones)
-            if (!lite && k % 2 === 0 && y0 > DECK_TOP + 1) proc.box(M.bridgeGrey, 0.04, y0 - DECK_TOP, 0.04, p0.x + ox, DECK_TOP, p0.z + oz);
+            if (!lite && k % 2 === 0 && y0 > DECK_TOP + 1) into.box(M.bridgeGrey, 0.04, y0 - DECK_TOP, 0.04, p0.x + ox, DECK_TOP, p0.z + oz);
           }
         }
       }
       const pg = proc.build(true);
       pg.traverse((o) => { if (o.isMesh) { o.matrixAutoUpdate = false; o.updateMatrix(); o.frustumCulled = false; } });
       scene.add(pg);
+      let ropes = null; if (near) { ropes = slung.build(true); ropes.traverse((o) => { if (o.isMesh) { o.matrixAutoUpdate = false; o.updateMatrix(); o.frustumCulled = false; } }); scene.add(ropes); }
       stats.bridgeSegs = segs.length; stats.bridgeTowers = towers.length;
       // segments inside reach come down when the kaiju wades into them
-      const RT = 1.2;
+      const RT = 1.2, falls = [];
       let acc = 0;
       animators.push({
         update(dt) {
@@ -1434,6 +1443,11 @@ export function buildSf(scene, world, opts, K) {
               }
             });
           }
+          if (ropes && near.destroyed) { // (the deck between its neighbours follows it down, the nearest first)
+            ropes.visible = false; ropes = null; const reach = Math.max(...towers.map((q) => q.len).filter((l) => l > near._along).slice(0, 1), near._along + SEG);
+            segs.forEach((s, i) => { const l = d0 + (i + 0.5) * SEG; if (s.t < 0 && l < reach) falls.push([Math.abs(l - near._along) / SEG * 0.12, s]); });
+          }
+          for (let i = falls.length - 1; i >= 0; i--) if ((falls[i][0] -= dt) <= 0) { const s = falls.splice(i, 1)[0][1]; if (s.t < 0) { s.t = 0; waterSplash?.burst(s.x, s.z, lite ? 6 : 16, 1.4); } }
           let dirty = false;
           segs.forEach((s, i) => { if (s.t >= 0 && s.t < RT) { s.t = Math.min(RT, s.t + dt); const k = s.t / RT; deckPose(s, i, k * k); dirty = true; } });
           if (dirty) deckIM.instanceMatrix.needsUpdate = true;
@@ -1536,6 +1550,13 @@ export function buildSf(scene, world, opts, K) {
     const shut = (x, z) => onRing(x, z) || inRingBox(x, z, 1, 1);
     transit = layTransit({ K, scene, world, J: L.town, roads, streets, addBatch, D, M, lite, animators, runs, inB: ([x, z]) => x > B.minX && x < B.maxX && z > B.minZ && z < B.maxZ, shut, roadAt: roadFinder(roads) }, kit);
     for (const [x, z, kind, i] of L.palms || []) if (runs.some(([a, b]) => i >= a && i < b) && !transit.near(x, z, 2.7) && !shut(x, z)) tree(x, z, 0.92 + ((x * 7.3 + z * 3.1) % 1 + 1) % 1 * 0.2, kind);
+    { // Van Ness Avenue's planted islands, between the red lanes in the middle and the cars'
+      const north = ({ points: p }) => Math.abs(p[p.length - 1][0] - p[0][0]) < 0.4 * Math.abs(p[p.length - 1][1] - p[0][1]); // (joined stretches have no name; Market Street, the other with such lanes, runs at 45 degrees)
+      const mine = roads.filter((r) => r.look?.bus === 'c' && (/Van Ness/.test(r.name || '') || (north(r) && r.points[0][0] < -240))), lane = /^(Elm|Fern|Larch|Myrtle|Olive|Redwood|Willow|Cedar|Hemlock|Austin) Street$|Place$/, others = LK.roadIndex(roads.filter((r) => !mine.includes(r) && !r.expressway && !lane.test(r.name || '')), 0, 0); // (the islands run on past the alleys)
+      const { kerb, bed, spots, runs: n } = medians(LK.chainRoads(mine).map((c) => c.pts), { tile: SW_TILE, open: (x, z) => !others(x, z, 1.75) && !shut(x, z) && !transit.near(x, z, 0.6) && x > B.minX && z < B.maxZ });
+      if (kerb.idx.length) { addBatch(LK.geom(kerb.pos, kerb.uv, kerb.idx), swMat); addBatch(LK.geom(bed.pos, bed.uv, bed.idx), lawnMat); stats.medians = n; }
+      for (const [x, z, i, k] of spots) { if (i % (lite ? 8 : 4) === 2) tree(x, z, 0.52 + (k * 7 % 5) * 0.03, 'street'); else if (!lite) kit.bush(x, z, 0.15, 0.17 + (k * 3 % 4) * 0.03, [1.3, 1.4, 1], { y: 0.1, n: Q_HIGH ? 5 : 3 }); }
+    }
     stats.quarters = dressQuarters({ roads, streets, net, sw: SIDEWALK_W, buildings, J: L.town, lite, thin: !lite && !Q_HIGH, shut, addBatch, geom: LK.geom, pointInPoly, grounds: L.parks.map((p) => p.polygon), free: (x, z) => !isWater(x, z) && !inWater(x, z) && !onQuay(x, z) && !onLandmark(x, z) && !inYard(x, z, 1), inB: ([x, z]) => x > B.minX && x < B.maxX && z > B.minZ && z < B.maxZ }, kit);
   };
   if (L.survey) buildSfParks({ K, scene, world, J: L.survey, L, M, D, S: { lawn: lawnMat, grass: grassMat, walk: swMat, plaza: plazaMat, asphalt: roadMat, deck: deckMat }, lite, glb, buildings, grid, animators, addBatch, polygonGeom, pointInPoly, tree, piers, isWater, splash: waterSplash, placeKit, kit: _kit, B,
@@ -1611,6 +1632,20 @@ export function buildSf(scene, world, opts, K) {
       post: { c: { pole: [4, 0], base: [5, 0], head: [8, 0], red: [9, 0], amber: [10, 0], green: [11, 0] }, two: true }, paint: { '7,0': [8, 0] }, lit: true,
       arm: (w) => /^(van ness|the embarcadero|king st|3rd st|bryant st|harrison st|lombard st)/i.test(w.name),
       on: (x, z, pad) => streets.on(x, z, pad), free: (x, z) => !isWater(x, z) && !inWater(x, z) && !onRing(x, z) && !inRingBox(x, z) && !(!lite && L.town?.decked?.(x, z)) });
+    // (where the walls come up to the street the post is in the parking lane: the corner is built out round it, as the city does it)
+    const bulbs = { pos: [], uv: [], idx: [] };
+    for (const m of world?.trafficSignals?.masts || []) {
+      const lone = !(m.inset > 0.1); if (lone && !streets.on(m.x, m.z, -0.1)) continue; // (lone: on the roadway of a third street that comes in there: a small island)
+      const { pos, uv, idx } = bulbs, fx = m.dx, fz = m.dz, rx = -fz, rz = fx, at = (f, s) => [m.x + fx * f + rx * s, m.z + fz * f + rz * s], a = -0.3, b = lone ? 0.3 : m.inset + 0.12, c = lone ? 0.34 : m.inset + 0.75, Y = 0.075;
+      const face = (...q) => { const v = pos.length / 3; for (const [x, y, z, u, w] of q) { pos.push(x, y, z); uv.push(u, w); } idx.push(v, v + 1, v + 2, v, v + 2, v + 3); };
+      const P = [at(a, a + 0.14), at(a + 0.14, a), at(c, a), at(c, b), at(a, b)], T = P.map(([x, z]) => [x, Y, z, x / SW_TILE, z / SW_TILE]);
+      face(T[3], T[2], T[1], T[0]); face(T[4], T[3], T[0], T[0]);
+      for (const [p, q] of [[P[0], P[1]], [P[1], P[2]], [P[2], P[3]], [P[4], P[0]]]) face([p[0], 0.01, p[1], p[0] / 3, p[1] / 3], [p[0], Y, p[1], p[0] / 3, p[1] / 3 + 0.02], [q[0], Y, q[1], q[0] / 3, q[1] / 3 + 0.02], [q[0], 0.01, q[1], q[0] / 3, q[1] / 3]);
+    }
+    if (bulbs.idx.length) addBatch(LK.geom(bulbs.pos, bulbs.uv, bulbs.idx), swMat);
+    stats.bulbs = bulbs.idx.length / 36;
+    if (L.town) { const lights = world?.trafficSignals?.junctions || [], side = K.buildRoadNet(joinNet(roads.filter((r) => r.kind === 'minor' && !r.expressway).map((r) => ({ width: r.width, points: r.points, net: { way: r.look?.way || 0 } }))), 0.3); // (the side streets are not in the cars' net)
+      const s = stopMarks(side, { ave: LK.roadIndex(roads.filter((r) => r.kind !== 'minor' && r.kind !== 'alley'), 0, 0), words: !lite && Q_HIGH, lit: (x, z) => lights.some((j) => Math.hypot(j.x - x, j.z - z) < 5) }); stats.stopMarks = s.corners; if (s.idx.length) addBatch(LK.geom(s.pos, s.uv, s.idx), M.whiteLine, false); }
     if (transit) stats.transit = runTransit({ K, world, J: L.town, lite, ...transit, net, animators }).trains;
     // Bus shelters on the avenues
     const art = net.edges.filter((e) => e.laneOff * 4 >= MAJOR_W && e.len > 15);
@@ -1664,7 +1699,8 @@ export function buildSf(scene, world, opts, K) {
     // Parked cars along the kerbs and in the surface lots (parkedCars.js)
     {
       const oneLane = LK.roadIndex(roads.filter((r) => r.width < 3), 0, 0); // (a car at the kerb there shuts the street)
-      const { kerb, lot } = parkCars({ K, scene, rng, net, roads, lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, lite, majorW: MAJOR_W,
+      const { kerb, lot } = parkCars({ K, scene, rng, net, roads, chain: !lite, busy: !lite && Q_HIGH ? 0.85 : 0.5, kerbCap: lite ? 110 : Q_HIGH ? 3600 : 1300, // (a kerb here is full by day and by night)
+        lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, lite, majorW: MAJOR_W,
         blocked: (x, z) => isWater(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) || oneLane(x, z, 0) || !!L.town?.noPark?.(x, z) });
       stats.parkedKerb = kerb; stats.parkedLots = lot;
       Object.assign(stats, count);
@@ -1739,14 +1775,28 @@ export function buildSf(scene, world, opts, K) {
     let k = 0;
     // (and plain buildings on the blocks by the edge that the data leaves empty: outskirts.js)
     const farWet = (x, z) => isWater(x, z) || farWater.some((p) => pointInPoly(x, z, p.polygon) && !p.holes.some((h) => pointInPoly(x, z, h)));
-    const extra = outskirtBlocks(L.surround.boxes, { B, reach: lite ? 90 : 190, A: AX, C: CX, BU, BV, ST, wet: farWet, clear: (x, z) => z < B.minZ || onBridge({ x, z }) || nearGGRoad(x, z, 5) }); // (the headland across the Golden Gate is bare hill)
+    // Fort Mason, over the cove from Aquatic Park: the Army's low white houses with red roofs under the trees of Black Point, the Great
+    // Meadow behind them (its blocks were filled like any other, with a brown tower of ten storeys on the beach)
+    const fort = (x, z) => x < B.minX - 1 && x > -500 && z < -262, tall = (x, z) => Math.abs(x + 358.6) < 1 && Math.abs(z + 275.1) < 1; // (the west one of the Fontana towers is there indeed)
+    const extra = outskirtBlocks(L.surround.boxes, { B, reach: lite ? 90 : 190, A: AX, C: CX, BU, BV, ST, wet: farWet, clear: (x, z) => z < B.minZ || onBridge({ x, z }) || nearGGRoad(x, z, 5) || fort(x, z) }); // (the headland across the Golden Gate is bare hill)
     for (const [x, z, w, d, h, rot, cls] of [...L.surround.boxes, ...extra]) {
       k++;
       if (!onGround(x, z) || inPlay(x, z, 1) || onBridge({ x, z }) || (freeway && freeway.crosses(x, z, w, d, rot || 0, h))) continue;
       const dEdge = Math.max(B.minX - x, x - B.maxX, B.minZ - z, z - B.maxZ, 0);
       if (lite && cls !== 1 && dEdge > 200 && rnd(k * 1.7) < 0.5) continue;
       const tint = cls === 1 ? pick(h > 30 ? GLASSY : rnd(k * 2.3) < 0.5 ? STONE : GLASSY, k) : cls === 2 ? pick(WOOD, k) : pick(rnd(k * 6.7) < 0.4 ? BRICK : rnd(k * 3.1) < 0.5 ? STONE : WOOD, k * 3);
-      addBox(x, z, w, h, d, rot || 0, tint, ROOFS[k % 3], sfHillHeight(x, z, B)); // (on sf-design's hills)
+      if (fort(x, z) && !tall(x, z)) addBox(x, z, w, Math.min(h, 2), d, rot || 0, new THREE.Color(0xe2dccb), new THREE.Color(0x96523c), sfHillHeight(x, z, B));
+      else addBox(x, z, w, h, d, rot || 0, tint, ROOFS[k % 3], sfHillHeight(x, z, B)); // (on sf-design's hills)
+    }
+    { // its grass, on the streets' ground, and its trees: a wood on the point, a few round the meadow
+      const G4 = 4, g0 = new THREE.Color(0x66803f), rnd4 = _seeded('fort-mason'), green = [0x6f7f4e, 0x4a5c38, 0x2b331f].map((h) => new THREE.Color(h)), dry = (x, z) => !farWet(x, z) && !(freeway && freeway.crosses(x, z, 2, 2, 0, 9));
+      for (let x = -500; x < B.minX - G4 - 1; x += G4) for (let z = -350; z < -262; z += G4) {
+        if (![[0, 0], [G4, 0], [0, G4], [G4, G4]].every(([a, b]) => dry(x + a, z + b))) continue;
+        const i0 = pos.length / 3; for (const [a, b] of [[0, 0], [0, G4], [G4, G4], [G4, 0]]) { const s = 0.88 + 0.12 * Math.sin((x + a) * 0.21) * Math.cos((z + b) * 0.17); pos.push(x + a, Math.max(0, sfHillHeight(x + a, z + b, B)) + 0.16, z + b); uv.push(0.5, 0.03); col.push(g0.r * s, g0.g * s, g0.b * s); }
+        idx.push(i0, i0 + 1, i0 + 2, i0, i0 + 2, i0 + 3);
+        const tx = x + rnd4() * G4, tz = z + rnd4() * G4, wood = x > -432 ? 0.6 : 0.14;
+        if (rnd4() < (lite ? wood * 0.4 : wood) && !nearGGRoad(tx, tz, 3) && ![...L.surround.boxes].some(([bx, bz, w, d]) => Math.abs(bx - tx) < w / 2 + 1 && Math.abs(bz - tz) < d / 2 + 1)) treeClump({ pos, uv, col, idx }, tx, Math.max(0, sfHillHeight(tx, tz, B) - 0.2), tz, green, rnd4);
+      }
     }
     outskirtTrees([...L.surround.boxes, ...extra], { B, reach: lite ? 45 : 80, A: AX, C: CX, BU, BV, ST, wet: (x, z) => z < B.minZ || (x > B.maxX && z < B.maxZ - 30) || nearGGRoad(x, z, 4.5) || (freeway && freeway.crosses(x, z, 1.5, 1.5, 0, 9)) || isWater(x, z) || farWater.some((p) => pointInPoly(x, z, p.polygon)), y0: (x, z) => sfHillHeight(x, z, B), green: [0x6f7f4e, 0x4a5c38, 0x2b331f].map((h) => new THREE.Color(h)), into: { pos, uv, col, idx } });
     // Yerba Buena, where the Bay Bridge goes ashore: the landscape's hill (sfHillHeight) under woods, on scrub down to the

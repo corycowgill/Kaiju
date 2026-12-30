@@ -71,7 +71,7 @@ export function mastFor(net, j, w, on, ok = () => true, far = 0) {
   // (a third of a unit in from the kerb; where the walls come up to it, right at it)
   const spots = [[0.35, 0.35], [0.1, 0.1], [0.35, 0.1], [0.1, 0.35], [0.9, 0.12], [0.12, 0.9], [1.6, 0.35], [2.4, 0.35], [0.35, 1.6]];
   for (const [b, s] of spots) { const m = at(past + cross + b, out + w.half + s, 'far right'); if (m) return m; }
-  for (const k of [0.02, -0.06, -0.14, -0.25, -0.36, -0.48, ...(far ? [-0.56, -0.66, -0.76, -0.88] : [])]) { const m = at(past + cross + k, out + w.half + k, 'far right', true); if (m) return m; } // (walls right up to the street: on the kerbstone, or in the parking lane, where no car drives)
+  for (const k of [0.02, -0.06, -0.14, -0.25, -0.36, -0.48, ...(far ? [-0.56, -0.66, -0.76, -0.88] : [])]) { const m = at(past + cross + k, out + w.half + k, 'far right', true); if (m) return { ...m, inset: -k }; } // (walls right up to the street: on the kerbstone, or in the parking lane, where no car drives; inset: how far in, for a city that builds the corner out to it)
   for (let b = 0.6; b < far; b += 0.4) for (const s of [0.35, 0.1]) { const m = at(past + cross + b, out + w.half + s, 'far right'); if (m) return m; }
   for (const [b, s] of spots) { const m = at(past + cross + b, -w.half - s, 'far left'); if (m) return m; }
   for (let b = 0.6; b < far; b += 0.4) for (const s of [0.35, 0.1]) { const m = at(past + cross + b, -w.half - s, 'far left'); if (m) return m; }
