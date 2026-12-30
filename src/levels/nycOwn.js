@@ -23,6 +23,7 @@ own('vivian_beaumont_theater', 'Vivian Beaumont Theater', LINCOLN(-28.55, -12.4)
 own('juilliard_school', 'The Juilliard School', LINCOLN(-13.4, -31.9), 26.6, 7.8, 7.2);
 own('guggenheim_bandshell', 'Guggenheim Bandshell', LINCOLN(-34.4, 14.9), 4.4, 6.6, 3.7);
 
+own('roosevelt_island_tramway', 'Roosevelt Island Tramway (Manhattan station)', [316.82, 7.55], 4.8, 4.3, 4.3, { rot: -0.481 });
 own('tkts_red_steps', 'TKTS red steps (Duffy Square)', [-33.64, 52.67], 4.4, 4.6, 1.9, { kind: 'prop' });
 own('british_empire_building', 'British Empire Building', ROCK(4.25, -5.02), 10.7, 2.75, 7.1);
 own('la_maison_fran_aise', 'La Maison Française', ROCK(4.25, -0.18), 10.7, 2.75, 7.1);
