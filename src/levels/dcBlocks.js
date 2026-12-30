@@ -169,7 +169,6 @@ export const BLOCKS = [
   b('b580', 'ford_house_office_building', 'Ford House Office Building', 'fed', 25, { m: 'tanbrick' }),
   b('b526', 'oneill_house_office_building', 'O\'Neill House Office Building', 'grid', 28, { m: 'lime', w: 0.56, pier: 1 }),
   b('b265', 'block_b265', '425 2nd Street Northwest', 'grid', 14, { m: 'tanbrick', w: 0.6 }),
-  b('b224', 'block_b224', '', 'grid', 21, { m: 'concrete', w: 0.6 }),
   b('b469', 'block_b469', '', 'low', 6, { m: 'brick', pitched: 1 }),
   b('b464', 'block_b464', '', 'low', 6, { m: 'brick', pitched: 1 }),
   b('b467', 'block_b467', '', 'low', 7.4, { m: 'brick', pitched: 1 }),

@@ -27,7 +27,7 @@ const STONE = { marble: '#eeebe4', pink: '#dfcfc4', lime: '#cfc8ba', granite: '#
 /** Pictures of 64 x 128 (two rows of 32), by name. */
 const PICS = ['sash', 'sashDark', 'office', 'grid', 'tall', 'steel', 'shop', 'door', 'bronzeDoor', 'glassDoor', 'pane', 'flag', 'dcflag', 'louvre', 'stained', 'clock',
   'storefront', 'grille', 'garage', 'blind', 'aluDoor', 'sign', 'frieze0', 'frieze1', 'frieze2', 'frieze3', 'screenA', 'screenB', 'rose', 'fin', 'wreath', 'shade',
-  'seal', 'brickw', 'warm', 'sash2', 'flagRed', 'flagGreen', 'awnRed', 'awnGreen', 'awnBlue', 'marquee', 'pennant', 'art0', 'art1', 'art2', 'neon', 'menu', 'oval', 'fan', 'vent', 'hatch'];
+  'seal', 'brickw', 'warm', 'sash2', 'flagRed', 'flagGreen', 'awnRed', 'awnGreen', 'awnBlue', 'marquee', 'pennant', 'art0', 'art1', 'art2', 'neon', 'menu', 'oval', 'fan', 'vent', 'hatch', 'corona'];
 /** Lettering: name -> [text, colour, ground]. Plain letters of the building's own name. */
 const TEXT = {
   state: ['U.S. DEPARTMENT OF STATE', '#4d4a44', '#c6c4be'],
@@ -36,10 +36,12 @@ const TEXT = {
   bible: ['MUSEUM OF THE BIBLE', '#e8dcc4', '#6d3a30'], folger: ['FOLGER SHAKESPEARE LIBRARY', '#8d877b', '#e6e3da'], justice: ['EQUAL JUSTICE UNDER LAW', '#9c978b', '#e9e6de'], canada: ['CANADA', '#5c5a56', '#dcd9d2'],
   fbi: ['J. EDGAR HOOVER F.B.I. BUILDING', '#d9c9a0', '#6f675b'], opo: ['OLD POST OFFICE', '#ddd6c4', '#4c4a46'], mlk: ['MARTIN LUTHER KING JR. MEMORIAL LIBRARY', '#e9e9e6', '#17181a'], renwick: ['DEDICATED TO ART', '#d8c9a8', '#6b4438'],
   corcoran: ['DEDICATED TO ART', '#8d877b', '#e6e3da'], capone: ['CAPITAL ONE ARENA', '#f4f4f2', '#22303e'], archives: ['ARCHIVES OF THE UNITED STATES OF AMERICA', '#9c978b', '#d2ccbf'], postal: ['WASHINGTON CITY POST OFFICE', '#8b887f', '#cbc9c2'],
-  union: ['UNION STATION', '#8b887f', '#cbc9c2'], building: ['NATIONAL BUILDING MUSEUM', '#e6d8c0', '#5a332a'], portrait: ['NATIONAL PORTRAIT GALLERY', '#f2efe6', '#7c2f2c'], american: ['SMITHSONIAN AMERICAN ART MUSEUM', '#f2efe6', '#27465e'],
+  union: ['UNION STATION', '#8b887f', '#cbc9c2'], building: ['NATIONAL BUILDING MUSEUM', '#e6d8c0', '#5a332a'], portrait: ['NATIONAL PORTRAIT GALLERY', '#f2efe6', '#7c2f2c'],
   chinatown: ['GALLERY PLACE', '#ffe9a0', '#7c1c1c'], kennedy: ['THE KENNEDY CENTER', '#4a4842', '#e6e3da'], reach: ['REACH', '#4a4a48', '#e8e7e2'], energy: ['DEPARTMENT OF ENERGY', '#4d4a44', '#c3bdb1'], library: ['LIBRARY', '#e9e9e6', '#31404a'],
-  wharf: ['THE WHARF', '#f3efe4', '#27506a'], fish: ['FISH MARKET', '#f3efe4', '#a02c26'], harman: ['SIDNEY HARMAN HALL', '#f2f2f0', '#33404a'], jw: ['MARRIOTT MARQUIS', '#e8dcc0', '#3a2a26'], rubell: ['RUBELL MUSEUM', '#f4f2ec', '#5a2f28'],
-  hay: ['THE HAY-ADAMS', '#e8dcc0', '#3a3a34'], press: ['NATIONAL PRESS CLUB', '#d9c48a', '#2a2a28'], station: ['WOODWARD & LOTHROP', '#d9c48a', '#3a352c'], monaco: ['TARIFF COMMISSION', '#8b887f', '#dfdcd3'],
+  fish: ['FISH MARKET', '#f3efe4', '#a02c26'], harman: ['SIDNEY HARMAN HALL', '#f2f2f0', '#33404a'], rubell: ['RUBELL MUSEUM', '#f4f2ec', '#5a2f28'],
+ 
+  nmah: ['NATIONAL MUSEUM OF AMERICAN HISTORY', '#7d776b', '#cfc9bc'], nasm: ['NATIONAL AIR AND SPACE MUSEUM', '#3a3f43', '#dfe0dc'], arts: ['NATIONAL MUSEUM', '#d8c9a8', '#6b3f34'], labor: ['DEPARTMENT OF LABOR', '#4f4a42', '#cfc6b6'],
+  oas: ['PAN AMERICAN UNION', '#8d877b', '#e6e3da'], usip: ['UNITED STATES INSTITUTE OF PEACE', '#6a5f4a', '#d2bf98'], tax: ['UNITED STATES TAX COURT', '#3a3d3f', '#b9bab7'],
 };
 const _text = new Map();
 let _mat = null;
@@ -91,7 +93,7 @@ function draw(g) {
   const roof = (name, c, step, f) => { const [y0, h] = BAND[name]; g.fillStyle = under(c); g.fillRect(0, y0, PW, h); for (let i = 0; i < 300; i++) { g.globalAlpha = 0.07 * R(); g.fillStyle = R() < 0.5 ? '#000' : '#fff'; const x = R() * PW, w = 10 + R() * 90; wrap(x, w, (q) => g.fillRect(q, y0 + R() * h, w, 3 + R() * 14)); } g.globalAlpha = 1; for (let x = 0; x < PW; x += step) f(x, y0, h); };
   roof('tile', '#6a4038', 8, (x, y0, h) => { g.fillStyle = 'rgba(40,10,6,.34)'; g.fillRect(x, y0, 2, h); g.fillStyle = 'rgba(255,190,160,.16)'; g.fillRect(x + 4, y0, 2, h); for (let y = 0; y < h; y += 8) { g.fillStyle = 'rgba(40,10,6,.16)'; g.fillRect(x, y0 + y, 8, 1); } });
   roof('copper', '#9db5a5', 32, (x, y0, h) => { g.fillStyle = 'rgba(40,70,60,.4)'; g.fillRect(x, y0, 2, h); g.fillStyle = 'rgba(255,255,255,.2)'; g.fillRect(x + 2, y0, 1, h); });
-  roof('slate', '#59616a', 12, (x, y0, h) => { for (let y = 0; y < h; y += 8) { g.fillStyle = R() < 0.5 ? 'rgba(0,0,0,.18)' : 'rgba(255,255,255,.07)'; g.fillRect(x + (y / 8 % 2) * 6, y0 + y, 11, 7); } });
+  roof('slate', '#62605c', 12, (x, y0, h) => { for (let y = 0; y < h; y += 8) { g.fillStyle = R() < 0.5 ? 'rgba(0,0,0,.12)' : 'rgba(255,250,240,.05)'; g.fillRect(x + (y / 8 % 2) * 6, y0 + y, 11, 7); } });
   roof('lead', '#8f9696', 40, (x, y0, h) => { g.fillStyle = 'rgba(20,26,30,.3)'; g.fillRect(x, y0, 2, h); });
   // ---- pictures
   const at = (name, f) => { const i = PICS.indexOf(name), x = (i % 32) * 64, y = BAND.pics[0] + Math.floor(i / 32) * 128; g.save(); g.beginPath(); g.rect(x, y, 64, 128); g.clip(); g.translate(x, y); f(g); g.restore(); };
@@ -122,6 +124,7 @@ function draw(g) {
   for (let k = 0; k < 3; k++) at('art' + k, () => { fill(['#e8e2d4', '#2a3c58', '#c8452c'][k]); for (let i = 0; i < 9; i++) fill(['#d8a030', '#a03030', '#e8e2d4', '#30506a', '#202020'][Math.floor(R() * 5)], R() * 50, R() * 110, 6 + R() * 24, 6 + R() * 36); });
   at('menu', () => { fill('#26282a'); fill('#d8d2c0', 8, 10, 48, 108); for (let y = 0; y < 9; y++) fill('#6a6458', 14, 20 + y * 10, 36, 3); }); at('oval', () => { fill('#59616a'); g.fillStyle = under('#e4ded0'); g.beginPath(); g.ellipse(32, 64, 30, 60, 0, 0, 7); g.fill(); g.fillStyle = under('#222a30'); g.beginPath(); g.ellipse(32, 64, 21, 46, 0, 0, 7); g.fill(); fill('#d8d2c4', 30, 18, 3, 92); fill('#d8d2c4', 11, 62, 42, 4); });
   at('fan', () => { fill('#3a3e40'); g.strokeStyle = under('#8a8f90'); g.lineWidth = 4; g.beginPath(); g.ellipse(32, 64, 28, 56, 0, 0, 7); g.stroke(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; g.beginPath(); g.moveTo(32, 64); g.lineTo(32 + Math.cos(a) * 26, 64 + Math.sin(a) * 52); g.stroke(); } }); at('vent', () => { fill('#8a8d8c'); for (let y = 6; y < 128; y += 12) fill('#54585a', 4, y, 56, 6); }); at('hatch', () => { fill('#9aa09e'); bars('#6a706e', 2, 4, 2, 3); });
+  at('corona', () => { fill('#30241a'); g.strokeStyle = under('#6a4f37'); for (let y = 0; y < 3; y++) for (let x = 0; x < 4; x++) { const X = x * 16 + 8, Y = y * 42.6 + 21.3; g.lineWidth = 2.6; g.beginPath(); g.ellipse(X, Y, 5.4, 14.5, 0, 0, 7); g.stroke(); g.lineWidth = 2; g.beginPath(); for (let k = 0; k < 4; k++) { const a = k * Math.PI / 4; g.moveTo(X - Math.cos(a) * 8, Y - Math.sin(a) * 21); g.lineTo(X + Math.cos(a) * 8, Y + Math.sin(a) * 21); } g.stroke(); } bars('#76593e', 1, 1, 2, 2); });
   // ---- fluting, and the teeth under a cornice: strips that run on along a wall
   for (const [q, s] of [['M', 'marble'], ['P', 'pink'], ['L', 'lime'], ['G', 'granite']]) {
     const c = STONE[s], [f0, fh] = BAND['flute' + q], [d0, dh] = BAND['dent' + q];
@@ -208,6 +211,8 @@ export class Mason {
     const x0 = flip ? r[0] + r[2] : r[0], x1 = flip ? r[0] : r[0] + r[2];
     return this.q([a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]], [[x0, r[1] + r[3]], [x1, r[1] + r[3]], [x1, r[1]], [x0, r[1]]]);
   }
+  /** A picture on any four corners, anticlockwise from its lower left. */
+  panel(name, a, b, c, d) { const i = PICS.indexOf(name), x = (i % 32) * 64 + 1, y = BAND.pics[0] + Math.floor(i / 32) * 128 + 1; return this.q(a, b, c, d, [[x, y + 126], [x + 62, y + 126], [x + 62, y], [x, y]]); }
   strip(m, a, b, y0, y1, u0 = 0) { return this.quad(m, [a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]], true, u0); }
   /** A box w x h x d on (x, y, z); skip: faces left out, of n e s w t b (its bottom is, near the ground). */
   box(m, w, h, d, x = 0, y = 0, z = 0, skip = '', top = m) {

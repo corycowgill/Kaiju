@@ -12,8 +12,9 @@ import { DOWNTOWN } from './dcDowntown.js';
 import { SOUTHWEST } from './dcSouthwest.js';
 import { CHURCHES } from './dcChurches.js';
 import { BLOCKS } from './dcBlocks.js';
+import { MUSEUMS } from './dcMuseums.js';
 
-export const BUILT = [...HILL, ...MALL, ...FEDERAL, ...DOWNTOWN, ...SOUTHWEST, ...CHURCHES, ...BLOCKS];
+export const BUILT = [...HILL, ...MALL, ...FEDERAL, ...DOWNTOWN, ...SOUTHWEST, ...CHURCHES, ...BLOCKS, ...MUSEUMS];
 const _by = new Map(BUILT.map((e) => [e.id, e])), _made = new Map();
 /** The layout's blocks these take the place of. */
 export const TAKEN = new Set(BUILT.flatMap((e) => [...(e.of ? [e.of] : []), ...(e.takes || [])]));
