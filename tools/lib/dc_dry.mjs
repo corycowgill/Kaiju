@@ -7,5 +7,6 @@ export async function drySites(L) {
   const fs = await import('node:fs'), rail = new URL('../../assets/levels/dc_rail.json', import.meta.url); if (fs.existsSync(rail)) (await import('../../src/levels/dcRail.js')).buildRail(S, JSON.parse(fs.readFileSync(rail, 'utf8')));
   (await import('../../src/levels/dcFreeways.js')).tunnelMouths(S);
   (await import('../../src/levels/dcChinatown.js')).buildChinatown(S);
+  (await import('../../src/levels/dcYards.js')).buildYards(S);
   return dry;
 }

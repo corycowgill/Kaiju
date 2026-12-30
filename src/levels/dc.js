@@ -34,6 +34,7 @@ import { layStreetThings } from './dcStreets.js';
 import { layGreens } from './dcGreens.js';
 import { edgeRoads, buildEdge } from './dcEdge.js';
 import { sky } from './dcSky.js';
+import { GONE, buildYards, markLots } from './dcYards.js';
 import { hangFronts } from './dcFronts.js';
 import { PARKS_URL, survey, layParks, grounds } from './dcParks.js';
 import { sites } from './dcSites.js';
@@ -83,7 +84,7 @@ export async function loadDcLayout() {
   const yard = new Set(['b1864', 'b1865', 'b1878', 'b1880']);
   raw.buildings = raw.buildings.filter((o) => !yard.has(o.id));
   _layout = LK.normalizeLayout(raw, { freeway: 5, least: { side: 1.3, h: 1.1 } });
-  clearTheLine(_layout); // (the railway's bed: dcRail.js)
+  clearTheLine(_layout); _layout.buildings = _layout.buildings.filter((b) => !GONE.has(b.id)); // (the railway's bed: dcRail.js; the filling station: dcYards.js)
   // (what stands in a landmark, or whole in another lot, is not built, and a lot a house wide gets a house: lots.js)
   const oneOff = new Set(_HEROES.map((h) => h.id));
   _layout.buildings = settleLots(_layout, { made: (lm) => !oneOff.has(lm.id) && !(builtOf(lm.id) && lm.kind === 'building' && builtOf(lm.id).name), keep: (o) => o.podiumOf });
@@ -872,7 +873,7 @@ export function buildDc(scene, world, opts, K) {
   if (park) {
     const S = sites({ K, scene, world, splash: waterSplash, buildings, grid, lite, L, J: L.survey, animators, prop: park.prop, trod: park.trod, isWater, shut: (x, z, r = 0) => inRingBox(x, z, r, r), tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)) });
     S.c.onStreet = (x, z, pad = 0) => streets.on(x, z, pad);
-    buildMonuments(S); buildSquares(S); buildWaterfront(S); buildHonor(S); if (L.rail) buildRail(S, L.rail); if (L.freeways) tunnelMouths(S); if (L.streets) buildChinatown(S); S.build();
+    buildMonuments(S); buildSquares(S); buildWaterfront(S); buildHonor(S); if (L.rail) buildRail(S, L.rail); if (L.freeways) tunnelMouths(S); if (L.streets) { buildChinatown(S); buildYards(S); } S.build();
   }
 
   // ---- the Washington Monument's circle of 50 flags, and the marble benches inside it ----
@@ -889,6 +890,7 @@ export function buildDc(scene, world, opts, K) {
 
   if (park && L.streets) layStreetThings({ K, scene, world, lite, shut: (x, z) => inRingBox(x, z), trod: park.trod, prop: park.prop }, L.streets);
   if (park && L.greens) layGreens({ shut: (x, z) => inRingBox(x, z), trod: park.trod, prop: park.prop, tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)), lawn: (rings, y) => addBatch(polygonGeom(rings[0], y, 1, rings.slice(1)), grounds(M, D).green) }, L.greens, lite);
+  if (park && L.streets) { const lane = LK.roadIndex(roads, 0, 1); markLots({ lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, onRoad: lane, shut: (x, z) => inRingBox(x, z) || isWater(x, z), lite, paint: (g) => addBatch(g, LK.decal(M.whiteLine, 1)), prop: park.prop, trod: park.trod, near: (x, z) => { let d = 99; for (const r of roads) d = Math.min(d, distToPolyline(x, z, r.points) - r.width / 2); return d; } }); }
   if (L.streets) sky({ scene, world, animators, lite });
   if (L.edge) buildEdge({ scene, lite, tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)) }, L.edge);
   park?.trod.build(scene, world);
