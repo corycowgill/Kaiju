@@ -7,9 +7,9 @@ import { decks, cars } from './seattleDowntown.js';
 
 const WHITE = 0xe9e7e0, CREAM = 0xe6d9ae, STEEL = METAL + 0xb9bfc4, DARK = 0x2a2e31, IRON = METAL + 0x33383b, CONC = 0xb5b2a9, LAMP = GLOW + 0xffe9b0, PI = Math.PI;
 /** A row whose maker works in the map's own places: its box is x0, z0, x1, z1. */
-const here = (id, name, [x0, z0, x1, z1], h, make, o = {}) => { const x = (x0 + x1) / 2, z = (z0 + z1) / 2; return { id, name, x, z, w: x1 - x0, d: z1 - z0, h, fixed: true, map: !!name && !o.minor, make: (a, c) => a.at(-x, 0, -z, 0, () => make(a, c)), ...o }; };
+export const here = (id, name, [x0, z0, x1, z1], h, make, o = {}) => { const x = (x0 + x1) / 2, z = (z0 + z1) / 2; return { id, name, x, z, w: x1 - x0, d: z1 - z0, h, fixed: true, map: !!name && !o.minor, make: (a, c) => a.at(-x, 0, -z, 0, () => make(a, c)), ...o }; };
 /** ...its box turned: middle x, z, rot, w by d. */
-const there = (id, name, [x, z, rot, w, d], h, make, o = {}) => ({ id, name, x, z, rot, w, d, h, fixed: true, map: !!name && !o.minor, make: (a, c) => a.at(0, 0, 0, -rot, () => a.at(-x, 0, -z, 0, () => make(a, c))), ...o });
+export const there = (id, name, [x, z, rot, w, d], h, make, o = {}) => ({ id, name, x, z, rot, w, d, h, fixed: true, map: !!name && !o.minor, make: (a, c) => a.at(0, 0, 0, -rot, () => a.at(-x, 0, -z, 0, () => make(a, c))), ...o });
 const lerp = (a, b, t) => a + (b - a) * t;
 
 // ---- the pier sheds (1900-1905): long timber halls whose ends run with the shore road, a low gable, a monitor with a row of lights along it ----

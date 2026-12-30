@@ -3408,7 +3408,7 @@ const _ST_MAT = {
   masonry: { lose: 1.9, parts: 2, flung: 9, hang: 0, dust: 1.5, glass: 0.25 },
 };
 // (masts, bridges, wheels of steel and the like: no floors in them, whatever their slices say)
-const _ST_OPEN = new Set(['tokyo_skytree', 'tokyo_tower', 'rainbow_bridge', 'golden_gate_bridge', 'washington_monument', 'space_needle', 'seattle_convention_center_arch', 't_mobile_park', 'roosevelt_island_tramway']);
+const _ST_OPEN = new Set(['tokyo_skytree', 'tokyo_tower', 'rainbow_bridge', 'golden_gate_bridge', 'washington_monument', 'space_needle', 'seattle_convention_center_arch', 'roosevelt_island_tramway']);
 const _ST_RUIN = 2.0;                            // s a ruin that must make room takes to sink away
 const _structs = [];
 const _stRecs = [];        // every loose piece: { st, id, cells, n, body, meshes, cores, inv0, M, ... }

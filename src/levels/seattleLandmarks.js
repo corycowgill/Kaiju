@@ -4,7 +4,7 @@
 // +z, in a Skin (seattleKit.js). Units: .2 u a metre. +X east, -Z north.
 //   hp, tint (its rubble), rooms ('halls', 'hotel', 'offices': else it is hollow, unless greatRooms.js has a row for it)
 //   minor: small, one draw with its neighbours, falls whole; soft: a step on it is enough; wet: over the water on purpose
-//   pull: { label, power }: pulled up whole and thrown; metal: its pieces ring; desk: not on phones; fixed: it stands to the inch (a rail runs into it): not drawn in from the streets; map: false: no place on the map (a canopy, a bridge); high: it hangs over the ground, trees may stand under it
+//   pull: { label, power }: pulled up whole and thrown; metal: its pieces ring; desk: not on phones; fixed: it stands to the inch (a rail runs into it): not drawn in from the streets; map: false: no place on the map (a canopy, a bridge); high: it hangs over the ground, trees may stand under it; is: a part of that landmark; site: [x, z, w, d]: the whole of one that is built in parts, for the map
 import * as THREE from 'three';
 import { OneMesh } from './oneMesh.js';
 import { Skin, skin, clearGlass } from './seattleKit.js';
@@ -13,8 +13,9 @@ import { DOWNTOWN } from './seattleDowntown.js';
 import { CORE, MOVED } from './seattleCore.js';
 import { HALLS, HALLS_GROUND, POOL } from './seattleHalls.js';
 import { SHORE, SHORE_GROUND, SHORE_MOVED, DROP } from './seattleShore.js';
+import { SOUTH, SOUTH_GROUND, SOUTH_DROP } from './seattleSouth.js';
 
-const AREAS = [[CENTER, CENTER_GROUND], [HALLS, HALLS_GROUND], [DOWNTOWN], [CORE], [SHORE, SHORE_GROUND]];
+const AREAS = [[CENTER, CENTER_GROUND], [HALLS, HALLS_GROUND], [DOWNTOWN], [CORE], [SHORE, SHORE_GROUND], [SOUTH, SOUTH_GROUND]];
 const PUT = { ...MOVED, ...SHORE_MOVED };
 const ALL = AREAS.flatMap((a) => a[0]);
 /** The landmarks built here (the level's own loop leaves them out). */
@@ -38,9 +39,9 @@ export function settleLandmarks(raw, heroes) {
     if (long.length === 2 && long.every((b) => b[0][1] < -279)) raw.monorail = { ...raw.monorail, beams: long.map((b, i) => [...join[i].slice().reverse(), ...b]), stations: [] };
   }
   raw.water = raw.water.map((w) => (POOL[w.id] ? { ...w, polygon: POOL[w.id] } : w));
-  raw.parks = raw.parks.filter((p) => !DROP.has(p.id));
+  raw.parks = raw.parks.filter((p) => !DROP.has(p.id) && !SOUTH_DROP.includes(p.id));
   raw.landmarks = [...raw.landmarks.filter((l) => !OWN.has(l.id) && !GONE_LM.has(l.id)).map((l) => (PUT[l.id] ? { ...l, ...PUT[l.id] } : l)),
-    ...ALL.filter((o) => o.map !== false).map((o) => ({ id: o.id, name: o.name || was.get(o.id)?.name || o.id, x: o.x, z: o.z, rot: o.rot || 0, w: o.w, d: o.d, height: o.h, heightMetres: o.h / 0.2, kind: 'building' }))];
+    ...ALL.filter((o) => o.map !== false).map((o) => ({ id: o.id, name: o.name || was.get(o.id)?.name || o.id, ...(o.site ? { x: o.site[0], z: o.site[1], rot: 0, w: o.site[2], d: o.site[3] } : { x: o.x, z: o.z, rot: o.rot || 0, w: o.w, d: o.d }), height: o.h, heightMetres: o.h / 0.2, kind: 'building' }))];
   // (a one-off that is not built any more leaves its lots to what is built here)
   const gone = new Set([...GONE_LOT, ...heroes.filter((h) => stoodIn(h.id)).flatMap((h) => h.replaces)]);
   raw.buildings = raw.buildings.filter((o) => !gone.has(o.id));
