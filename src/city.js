@@ -2137,7 +2137,7 @@ function _startFall(world, b) {
     // (a ruin keeps ~1.5 u of itself above its foot, at most 70 % of it: the lot under it may be
     // raised, a curb or a pier deck 0.8 u up, and a 2.8 u shed crushed to a quarter went under the deck)
     // (on the ground a very low one goes further down: a cottage of 1.2 u kept its walls, windows and roof)
-    f.flat = f.ruin ? Math.max(rand(0.2, 0.32), Math.min(0.7, 1.5 / b.h, b.onWater ? 1 : 0.15 + 0.2 * b.h)) : THREE.MathUtils.clamp(3.2 / b.h, 0.03, 0.16);
+    f.flat = f.ruin ? b.ruinFlat ?? Math.max(rand(0.2, 0.32), Math.min(0.7, 1.5 / b.h, b.onWater ? 1 : 0.15 + 0.2 * b.h)) : THREE.MathUtils.clamp(3.2 / b.h, 0.03, 0.16);
     f.splay = f.ruin ? rand(1.05, 1.14) : 1.03;
     f.lean = rand(0.08, 0.26) * (_rnd() < 0.8 ? 1 : -1);
     f.roll = rand(0.04, 0.14) * (_rnd() < 0.5 ? 1 : -1);   // (and a little about the other axis: crumpled, not tipped as a block)

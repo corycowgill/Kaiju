@@ -440,6 +440,7 @@ export class Quarter {
     b._skipBodyIM = true; b.maxHp = b.hp = o.hp || Math.max(14, Math.round(h * 3 + w * d * 0.05));
     if (o.land !== null) { b.landmarkId = o.land || id; const name = names.get(b.landmarkId) || o.name; if (name) b.landmarkName = name; }
     b.pendingGLB = id + ' (procedural)'; b.debrisTint = o.tint || 0xc4beb0;
+    if (lite && h < 5 && w * d > 16) b.ruinFlat = w * d > 70 ? 0.1 : 0.16; // (a phone: a great low hall lies flat; left a third as high it looked whole, only lower)
     if (o.soft) b.crushOnContact = true; if (o.rooms) b.furnished = o.rooms; if (o.onWater) b.onWater = true; if (o.uproot) b.uproot = o.uproot; if (o.bridge) b.isBridge = true;
     b.group.matrixAutoUpdate = false; b.group.updateMatrix(); scene.add(b.group); buildings.push(b); grid.add(b);
     if (o.one || (o.one === undefined && (lite ? h < 21 : h < 2.5))) { this.one.add(b, paint.geometry(), x, z, r); return b; }
