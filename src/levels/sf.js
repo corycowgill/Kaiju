@@ -694,13 +694,10 @@ export function buildSf(scene, world, opts, K) {
   // ---- ground ----
   const GROUND = Math.max(B.maxX - B.minX, B.maxZ - B.minZ) + 1000;
   {
-    const rep = GROUND / 6;
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(GROUND, GROUND, 1, 1), new THREE.MeshStandardMaterial({
-      map: K.loadTileTex('sidewalk_color.jpg', rep, rep), normalMap: K.loadDataTex('sidewalk_normal.jpg', rep, rep),
-      normalScale: new THREE.Vector2(0.8, 0.8), roughnessMap: K.loadDataTex('sidewalk_roughness.jpg', rep, rep),
-      roughness: 0.95, color: 0x9c9a94,
-    }));
-    ground.rotation.x = -Math.PI / 2;
+    // (the lots behind and between the houses: old asphalt and concrete, a little paler than the streets; the pavers that lay here were three metres long)
+    // (made lying down: the shader reads from the normal which way its picture goes)
+    const g = new THREE.PlaneGeometry(GROUND, GROUND, 1, 1).rotateX(-Math.PI / 2), lots = sfGround(new THREE.MeshStandardMaterial({ roughness: 1 }), 'asphalt');
+    lots.color.setRGB(1.3, 1.26, 1.18); lots.name = 'SF lots'; const ground = new THREE.Mesh(g, lots);
     ground.position.set(cxB, 0, czB);
     ground.receiveShadow = true;
     ground.renderOrder = 1;
@@ -1538,7 +1535,7 @@ export function buildSf(scene, world, opts, K) {
     const shut = (x, z) => onRing(x, z) || inRingBox(x, z, 1, 1);
     transit = layTransit({ K, scene, world, J: L.town, roads, streets, addBatch, D, M, lite, animators, runs, inB: ([x, z]) => x > B.minX && x < B.maxX && z > B.minZ && z < B.maxZ, shut, roadAt: roadFinder(roads) }, kit);
     for (const [x, z, kind, i] of L.palms || []) if (runs.some(([a, b]) => i >= a && i < b) && !transit.near(x, z, 2.7) && !shut(x, z)) tree(x, z, 0.92 + ((x * 7.3 + z * 3.1) % 1 + 1) % 1 * 0.2, kind);
-    stats.quarters = dressQuarters({ roads, streets, buildings, J: L.town, lite, shut, inB: ([x, z]) => x > B.minX && x < B.maxX && z > B.minZ && z < B.maxZ }, kit);
+    stats.quarters = dressQuarters({ roads, streets, buildings, J: L.town, lite, shut, addBatch, geom: LK.geom, pointInPoly, grounds: L.parks.map((p) => p.polygon), free: (x, z) => !isWater(x, z) && !inWater(x, z) && !onQuay(x, z) && !onLandmark(x, z) && !inYard(x, z, 1), inB: ([x, z]) => x > B.minX && x < B.maxX && z > B.minZ && z < B.maxZ }, kit);
   };
   if (L.survey) buildSfParks({ K, scene, world, J: L.survey, L, M, D, S: { lawn: lawnMat, grass: grassMat, walk: swMat, plaza: plazaMat, asphalt: roadMat, deck: deckMat }, lite, glb, buildings, grid, animators, addBatch, polygonGeom, pointInPoly, tree, piers, isWater, splash: waterSplash, placeKit, kit: _kit, B,
     blocked: (x, z) => onRing(x, z) || inRingBox(x, z) || (inWater(x, z) && !piers?.on(x, z)), more: [inStreets].filter(Boolean) });

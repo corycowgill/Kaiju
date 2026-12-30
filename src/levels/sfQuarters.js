@@ -107,5 +107,49 @@ export function dressQuarters(c, kit) {
     at(E.post, 'letter boxes', 0.24, 0.12, once('post', letterBox)); at(E.phone, 'telephones', 0.26, 0.1, once('phone', phone)); at(E.cabinet, 'cabinets', 0.28, 0.22, once('cabinet', cabinet));
     at((E.rack || []).filter((_, i) => i % 3), 'bicycle racks', 0.2, 0.12, once('rack', rack)); at((E.rack || []).filter((_, i) => i % 3 === 0), 'bicycle racks', 0.24, 0.2, once('rack with one', (a) => { rack(a); bicycle(a, smooth(0x8a3a34), 0.03, 0.055, 0.12); }));
   }
+  const t0 = performance.now(); yards(c, kit, { clear, wall, tally }); count.ms = Math.round(performance.now() - t0);
   count.at = spots; return count;
+}
+
+/** The ground inside the blocks: gardens behind the houses, a fence between each and the next, shrubs, a shed, washing on a line; south of
+ *  Market the yards of the workshops: containers, timber, pipes, skips behind a wire fence. Cells of a garden's size, turned as the streets are. */
+function yards(c, kit, { clear, wall, tally }) {
+  const { J, lite, streets } = c, { hard, bush, flat, tree } = kit, G = 2.3, lawn = [], stone = [], taken = new Set(), parks = (c.grounds || []).map((R) => ({ R, b: R.reduce((b, [x, z]) => [Math.min(b[0], x), Math.min(b[1], z), Math.max(b[2], x), Math.max(b[3], z)], [1e9, 1e9, -1e9, -1e9]) }));
+  const inPark = (x, z) => parks.some(({ R, b }) => x > b[0] && x < b[2] && z > b[1] && z < b[3] && c.pointInPoly(x, z, R));
+  const FENCE = [0x8a6f55, 0x9a8468, 0x77604a, 0xb9b2a2].map(smooth), RUST = [0x8a3f2c, 0x2f5f7a, 0x6a7a3c, 0xb06a2a, 0x7a7f82].map(smooth), SHIRT = [0xe8e4da, 0xc4504a, 0x4a7ab0, 0xe0c05a, 0x6a9a6a].map(smooth), WOOD = smooth(0xb08a5a), PIPE = smooth(0x8f979a), PAD = smooth(0x8d8a83);
+  for (const [x0, z0, x1, z1] of J.yard || []) {
+    const mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, south = mz > 139 - mx, t = south ? Math.PI / 4 : 0.1545, ux = Math.cos(t), uz = south ? Math.sin(t) : -Math.sin(t), vx = -uz, vz = ux, R = Math.hypot(x1 - x0, z1 - z0) / 2, works = south, ry = Math.atan2(-uz, ux); const wharf = mz + 0.155 * mx < -298, homes = !wharf && (mx < -48 || (mx < 10 && mz < -115)); if (wharf || (south ? mx > 258 : !homes && mz < -40 && mx > 100)) continue; // (gardens behind houses only; the wharf, the piers' forecourts and South Beach are left alone)
+    // (the cells lie on one grid for the whole city, so that two boxes that touch do not fill a place twice)
+    const iu = (x, z) => x * ux + z * uz, iv = (x, z) => x * vx + z * vz, U = iu(mx, mz), V = iv(mx, mz), free = new Map();
+    for (let i = Math.floor((U - R) / G); i <= (U + R) / G; i++) for (let k = Math.floor((V - R) / G); k <= (V + R) / G; k++) {
+      const u = (i + 0.5) * G, v = (k + 0.5) * G, x = ux * u + vx * v, z = uz * u + vz * v; if (x < x0 - 1 || x > x1 + 1 || z < z0 - 1 || z > z1 + 1 || taken.has(`${south}${i}:${k}`)) continue;
+      if (!c.free(x, z) || inPark(x, z)) continue; const ok = []; for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) ok.push(clear(x + (ux * a + vx * b) * G * 0.5, z + (uz * a + vz * b) * G * 0.5, 1.05));
+      if (ok.every(Boolean)) { taken.add(`${south}${i}:${k}`); free.set(i + ':' + k, [x, z, i, k]); continue; }
+      // (a corner between two walls: ground, and no more)
+      const kind = !homes || hash(i, k) < 0.35 ? stone : lawn; for (const [a, b] of [[0, 0], [0, 1], [1, 0], [1, 1]]) { if (!(ok[a * 3 + b] && ok[a * 3 + b + 1] && ok[a * 3 + b + 3] && ok[a * 3 + b + 4])) continue; taken.add(`${south}${i}:${k}`); const q = (da, db) => { const u = (a - 1 + da) * G / 2, v2 = (b - 1 + db) * G / 2; return [x + ux * u + vx * v2, z + uz * u + vz * v2]; }; kind.push(q(0, 0), q(0, 1), q(1, 1), q(1, 0)); if (!lite && kind === lawn && hash(i + a, k + b * 3) < 0.45) { const [X, Z] = q(0.5, 0.5); bush(X, Z, 0.2, 0.24, [1.6, 1.6, 1.15], { n: 5 }); } }
+    }
+    for (const [x, z, i, k] of free.values()) {
+      const at = (u, v) => [x + ux * u + vx * v, z + uz * u + vz * v], h = hash(i * 1.37 + 0.2, k * 2.11), h2 = hash(k * 3.3, i * 0.71), H = G / 2, quad = (list, u0, v0, u1, v1) => { const a = at(u0, v0), b = at(u0, v1), d = at(u1, v1), e = at(u1, v0); list.push(a, b, d, e); };
+      if (works) {
+        tally('work yards', x, z); quad(stone, -H, -H, H, H); if (lite) continue; const col = RUST[Math.floor(h2 * 5)], [px, pz] = at((h2 - 0.5) * 0.5, (h - 0.5) * 0.4), turn = ry + (h2 < 0.3 ? Math.PI / 2 : 0);
+        if (h < 0.24) hard.piece(px, pz, 0.7, turn, (a) => { const box = (y, cc, sx) => { a.box(cc, 1.6, 0.52, 0.56, sx, y); for (let q = 0; q < 9; q++) for (const s of [-1, 1]) a.box(cc, 0.05, 0.44, 0.02, sx - 0.68 + q * 0.17, y + 0.04, s * 0.285); a.box(DARK, 0.012, 0.44, 0.012, sx + 0.805, y + 0.04); }; box(0.05, col, 0); if (h2 > 0.55) box(0.58, RUST[Math.floor(h2 * 23) % 5], 0.08); });
+        else if (h < 0.42) hard.piece(px, pz, 0.6, turn, (a) => { for (let q = 0; q < 3; q++) for (let w = 0; w < 5; w++) a.box(WOOD, 1.3, 0.045, 0.13, (hash(q, w) - 0.5) * 0.08, 0.09 + q * 0.055, -0.32 + w * 0.16); for (const s of [-0.4, 0.4]) a.box(smooth(0x6a5038), 0.07, 0.05, 0.85, s, 0.04); });
+        else if (h < 0.56) hard.piece(px, pz, 0.6, turn, (a) => { for (const [q, n] of [[0, 4], [1, 3], [2, 2]]) for (let w = 0; w < n; w++) a.at(0, 0.115 + q * 0.115, (w - (n - 1) / 2) * 0.135, 0, (b) => b.limb(PIPE, [-0.65, 0, 0], [0.65, 0, 0], 0.065, 0.065, 8)); });
+        else if (h < 0.7) hard.piece(px, pz, 0.5, turn, (a) => { const g = smooth(0x3f6a4a); a.box(g, 1.0, 0.36, 0.5, 0, 0.06).box(DARK, 0.96, 0.02, 0.46, 0, 0.42).box(g, 1.06, 0.03, 0.03, 0, 0.36, 0.265).box(g, 1.06, 0.03, 0.03, 0, 0.36, -0.265); for (const s of [-0.35, 0, 0.35]) a.box(g, 0.05, 0.34, 0.03, s, 0.06, 0.26); });
+        else if (h < 0.82) hard.piece(px, pz, 0.5, turn, (a) => { for (let q = 0; q < 3; q++) for (let w = 0; w < 4 - q; w++) a.box(WOOD, 0.34, 0.035, 0.34, -0.4 + q * 0.4, 0.045 + w * 0.05).box(smooth(0x7a5f45), 0.34, 0.015, 0.05, -0.4 + q * 0.4, 0.08 + w * 0.05, 0.14); });
+        for (const [a, b, turn2] of [[1, 0, ry + Math.PI / 2], [-1, 0, ry + Math.PI / 2], [0, 1, ry], [0, -1, ry]]) { if (free.has(`${i + a}:${k + b}`)) continue; const [X, Z] = at(a * H, b * H); let open = false; for (const d of [0.5, 1.1, 1.7]) { const q = at(a * (H + d), b * (H + d)); if (wall.at(q[0], q[1])) open = true; } if (open) continue; hard.piece(X, Z, H, turn2, (s) => { for (const e of [-0.5, 0, 0.5]) s.box(PIPE, 0.025, 0.46, 0.025, e * G); s.box(PIPE, G, 0.016, 0.016, 0, 0.45).box(PIPE, G, 0.012, 0.012, 0, 0.1); for (let q = 0; q < 12; q++) for (const w of [0, 1]) s.limb(PIPE, [-H + q * G / 12, w ? 0.45 : 0.1, 0], [-H + (q + 1) * G / 12, w ? 0.1 : 0.45, 0], 0.0035, 0.0035, 3); }); }
+        continue;
+      }
+      if (!homes) { quad(stone, -H, -H, H, H); if (!lite && h < 0.3) { const [X, Z] = at(0, 0); hard.piece(X, Z, 0.4, ry, (a) => a.box(0x9b988e, 1.1, 0.2, 0.42, 0, 0.04).box(smooth(0x3f3a30), 1.02, 0.012, 0.34, 0, 0.235)); for (const u of [-0.3, 0.05, 0.36]) bush(...at(u, 0), 0.16, 0.42, [1.6, 1.6, 1.15], { n: 5 }); } continue; } // (behind the offices: a court with a planter)
+      tally('gardens', x, z); if (h < 0.76) quad(lawn, -H + 0.05, -H + 0.05, H - 0.05, H - (h2 < 0.5 ? 0.75 : 0.05)); else quad(stone, -H + 0.05, -H + 0.05, H - 0.05, H - 0.05); if (lite) continue;
+      const F = FENCE[Math.floor(hash(i, 5.1) * 4)]; for (const [a, b, turn2] of [[1, 0, ry + Math.PI / 2], [0, 1, ry]]) { const [X, Z] = at(a * H, b * H); if (wall.at(X, Z)) continue; hard.piece(X, Z, H * 0.9, turn2, (s) => { s.box(F, G, 0.31, 0.022, 0, 0.05); for (const e of [-0.5, 0, 0.499]) s.box(F, 0.035, 0.38, 0.04, e * G, 0.03); s.box(F, G, 0.025, 0.045, 0, 0.36); }); }
+      for (let q = 0; q < 2; q++) { const [X, Z] = at((hash(h, q) - 0.5) * 1.5, -H + 0.3 + hash(q, h2) * 0.25); bush(X, Z, 0.17 + hash(q + 3, h) * 0.12, 0.2 + hash(q, h) * 0.16, [[1.6, 1.6, 1.15], [2, 1.6, 1], [1.15, 1.2, 1]][q + (h2 > 0.6 ? 1 : 0)], { n: 5 }); }
+      if (h2 < 0.13) { const [X, Z] = at(0.45, 0.4); hard.piece(X, Z, 0.4, ry, (a) => a.box(smooth(0x8f7a60), 0.62, 0.42, 0.5, 0, 0.04).gable(smooth(0x4d5357), 0.7, 0.17, 0.58, 0, 0.46, 0).slab(smooth(0x5f4c3a), 0.2, 0.33, 0, 0.05, 0.256)); }
+      else if (h2 < 0.24) { const [X, Z] = at(0, 0.35); hard.piece(X, Z, 0.7, ry, (a) => { for (const s of [-0.75, 0.75]) a.box(smooth(0x8a8f90), 0.03, 0.56, 0.03, s, 0.04).box(smooth(0x8a8f90), 0.03, 0.025, 0.36, s, 0.58); for (const z2 of [-0.13, 0.13]) { a.box(DARK, 1.5, 0.006, 0.006, 0, 0.59, z2); for (let q = 0; q < 4; q++) { const w = 0.15 + hash(q, h) * 0.08, X2 = -0.52 + q * 0.33, y = 0.59; a.pane(SHIRT[Math.floor(hash(q + z2, h2) * 5)], w, 0.2, X2, y - 0.2, z2).at(0, 0, 0, Math.PI, (b) => b.pane(SHIRT[Math.floor(hash(q + z2, h2) * 5)], w, 0.2, -X2, y - 0.2, -z2)); } } }); }
+      else if (h2 < 0.42) { const [X, Z] = at(0.2, 0.2); kit.put(kit.PR.cafe, X, Z, h * 6, 1, 420); }
+      else if (h2 > 0.8 && tree) { const [X, Z] = at(0.3, -0.1); tree(X, Z, 0.5 + h * 0.18, 'street'); }
+    }
+  }
+  const sheet = (list) => { const pos = [], uv = [], idx = []; list.forEach(([x, z], i) => { pos.push(x, 0.047, z); uv.push(x / 3, z / 3); if (i % 4 === 3) { const v = i - 3; idx.push(v, v + 1, v + 2, v, v + 2, v + 3); } }); return c.geom(pos, uv, idx); };
+  if (lawn.length) c.addBatch(sheet(lawn), kit.S.lawn); if (stone.length && !lite) c.addBatch(sheet(stone), kit.P.gravel);
 }

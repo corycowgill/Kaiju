@@ -14,7 +14,7 @@ const GREEN = smooth(0x5d8a78), CONC = 0xa9a59b, YELLOW = smooth(0xdca62a), ROOF
 export const inYard = (x, z, pad = 0) => { const [d, o] = to(x, z); return d > 1.5 - pad && d < END && o > LEFT(d) - pad && o < RIGHT(d) + pad; };
 /** What the map did not have and a filler stood in for (houses, a lawn) taken off the tracks, before anything is made of the layout. */
 export function clearYard(raw) {
-  raw.buildings = raw.buildings.filter((b) => !/^fill_b[0-3]$/.test(b.id || ''));
+  raw.buildings = raw.buildings.filter((b) => !/^fill_b([0-3]|16)$/.test(b.id || '')); // (16: on Willie Mays Plaza)
   const mid = (p) => p.reduce((a, q) => [a[0] + q[0] / p.length, a[1] + q[1] / p.length], [0, 0]);
   raw.parks = (raw.parks || []).filter((p) => { const R = p.polygon || p.points || []; if (R.length < 3) return true; const m = mid(R); return !(inYard(m[0], m[1], -0.3) && R.every((q) => inYard(q[0], q[1], 6))); });
 }
