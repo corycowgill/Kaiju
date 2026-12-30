@@ -1345,7 +1345,7 @@ export function buildNyc(scene, world, opts, K) {
     // Traffic lights (signals.js: what to say there to add one or refuse one): arms out over the avenues, posts at the side streets
     cityLights({ K, scene, world, animators, buildings, lite, roads, points: L.signals, traffic: net, prop: 'nyc_traffic_signal', reach: lite ? 0 : 300, height: propH('nyc_traffic_signal', 1.6), tile: lite ? Infinity : 480,
       post: { c: { pole: [0, 15], head: [1, 15], red: [3, 15], amber: [4, 15], green: [5, 15] } }, arm: (w) => w.half > (L.streets ? 1.55 : 2.5),
-      on: (x, z, pad) => streets.on(x, z, pad), free: (x, z) => !isWater(x, z) && !onDeck(x, z, 0.5) && !onRing(x, z) && !inRingBox(x, z) });
+      on: (x, z, pad) => streets.on(x, z, pad), free: (x, z) => !isWater(x, z) && !onDeck(x, z, 0.5) && !onRing(x, z) && !inRingBox(x, z) && !(L.mouths || []).some(([mx, mz, to, w]) => { const dx = x - mx, dz = z - mz, c = Math.cos(to), s = Math.sin(to), f = dx * c + dz * s; return f > -2 && f < 7 && Math.abs(dz * c - dx * s) < w / 2 + 0.8; }) }); // (nor in a tunnel's portal)
     // One prop at true size, instanced (seeded so a run looks the same each time)
     const rng = _seeded('nyc-dressing');
     const put = (name, x, z, ry, inLane = false) => {

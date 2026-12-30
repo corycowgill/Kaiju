@@ -171,7 +171,7 @@ export function dressParks(c, Q) {
   // trees (a phone: one in three; a desktop on LOW: a good half)
   for (let i = 0; i < J.trees.length; i += 4) {
     const x = J.trees[i] / 10, z = J.trees[i + 1] / 10, k = J.trees[i + 2], kind = J.kinds[k % 100];
-    if (hash(x * 1.3, z) > (lite ? 0.32 : Q_HIGH ? 1 : 0.55) || inRingBox(x, z)) continue;
+    if (hash(x * 1.3, z) > (lite ? 0.32 : Q_HIGH ? 1 : 0.55) || inRingBox(x, z) || (kind === 'ornamental' && Math.hypot(x - 232.2, z - 115.1) < 3)) continue; // (the second: before Greenacre Park's waterfall)
     tree(x, z, J.trees[i + 3] / 100, kind, k > 99 ? DECK_Y : 0); out.trees++;
   }
   // rocks

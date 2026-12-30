@@ -8357,7 +8357,8 @@ export function spawnCars(scene, count, cityRadius = 380, blockSize = 36) {
     const net = _carNet;
     for (let i = 0; i < count; i++) {
       let ei = _busyEdge(net);
-      if (net.edges[ei].deck?.broken) ei = Math.max(0, net.edges.findIndex((q) => !q.deck)); // (not out over a broken bridge)
+      for (let k = 0; k < 12 && net.edges[ei].deck?.cut; k++) ei = _busyEdge(net); // (nor down in a cutting: they drive in)
+      if (net.edges[ei].deck?.broken || net.edges[ei].deck?.cut) ei = Math.max(0, net.edges.findIndex((q) => !q.deck)); // (not out over a broken bridge)
       let e = net.edges[ei];
       const c = new Car(0, 0, 'z', 1);
       if (!_mayUse(c, e)) {

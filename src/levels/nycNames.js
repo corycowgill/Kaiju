@@ -86,6 +86,21 @@ function bowery() {
     for (let i = 0; i < 14; i++) s.arch(D, 0.26, 0.3, -X + 0.22 + i * (2 * X - 0.44) / 13, 5.5, f + 0.03, 0, C, { frame: 0.05, d: 0.1, n: 5 }); s.box(C, 2 * X + 0.1, 0.14, 0.3, 0, 5.88, f + 0.08); for (let i = 0; i < 9; i++) s.arch(D, 0.34, 0.75, -2.35 + i * 0.5875, 12.3, f - 0.35, 0, 'dark', { frame: 0.08, d: 0.08, n: 6 }); s.box(D, 2 * X, 0.12, 0.2, 0, 13.1, f - 0.28); });
   return q;
 }
+/** Hunter College's North Building (Shreve, Lamb & Harmon with Harrison & Fouilhoux, 1940): pale stone and glass in long bands, a slab of sixteen storeys between
+ *  two lower wings, a forecourt with steps on Park Avenue. (-x: Park Avenue, +z: 68th Street) */
+function northHall() {
+  const q = new Skin(), X = 9.5, Z = 6.1, C = 0xd2ccbe, D = 0x9d988c, xw = -X + 1.7, H = 14.1, L = 7;
+  q.bar('whitewin', xw, X, -Z, Z, 0, L, { top: 'roof', rim: 0.16, rimc: C }); q.bar('whitewin', xw - 0.7, 6.2, -3.5, 3.5, L, H, { top: 'roof', rim: 0.2, rimc: C }); q.bar('panel', -2.4, 1.8, -2, 2, H, 15.1, { top: 'roof', rim: 0.1 }); q.bar('panel', xw - 0.7, xw, -3.5, 3.5, 0, L, { top: null });
+  const bands = (s, hw, f, y0, y1, k, ox = 0) => { for (let i = 0; i <= k; i++) s.box(i % 2 ? C : 0xc6c0b2, 2 * hw + 0.06, 0.16, 0.08, ox, y0 + (y1 - y0) * i / k, f + 0.03); };
+  for (const [ry, e] of [[N, 1], [S, -1]]) face(q, ry, (s) => { const m = (X - xw) / 2, ox = -e * (xw + X) / 2; bands(s, m, Z, 1.7, L - 0.1, 7, ox); s.bar('ashlar', ox - m, ox + m, Z, Z + 0.05, 0, 1.3, { top: C }); for (let i = 0; i < 9; i++) { const x = ox - m + (i + 0.5) * 2 * m / 9; if (i === 4) { s.wall('doors', 1.3, 0.86, x, 0.03, Z + 0.07, 0, { n: 4 }); s.box(D, 1.7, 0.1, 0.6, x, 1.02, Z + 0.3); } else s.wall('lobby', 1.3, 0.72, x, 0.3, Z + 0.07, 0, { n: 2 }); } bands(s, (6.2 - xw + 0.7) / 2, 3.5, L + 0.5, H - 0.1, 7, -e * (6.2 + xw - 0.7) / 2); });
+  face(q, E, (s) => { bands(s, Z, X, 1.7, L - 0.1, 7); s.bar('ashlar', -Z, Z, X, X + 0.05, 0, 1.3, { top: C }); for (let i = 0; i < 6; i++) s.wall('lobby', 1.3, 0.72, -5 + i * 2, 0.3, X + 0.07, 0, { n: 2 }); });
+  // Park Avenue: the end of the slab, a tall window of five bays over the doors; the forecourt with its steps, walls and flags
+  face(q, W, (s) => { const f = -xw + 0.7; s.box('glass', 4.2, 3.4, 0.04, 0, 1.5, f + 0.02); for (let i = 0; i <= 5; i++) s.box(C, 0.16, 3.6, 0.2, -2.1 + i * 0.84, 1.4, f + 0.09); for (let k = 0; k < 4; k++) s.box(0x6c706e, 4.2, 0.04, 0.06, 0, 2.1 + k * 0.7, f + 0.05); s.box(C, 4.9, 0.3, 0.3, 0, 5, f + 0.1); s.sign('HUNTER COLLEGE', 'dark', 0.24, 0, 5.03, f + 0.27, 0, { w: 3 });
+    s.wall('doors', 3.8, 0.9, 0, 0.3, f + 0.05, 0, { n: 9 }); s.box(D, 4.5, 0.12, 0.8, 0, 1.3, f + 0.4); bands(s, 3.5, f, 5.6, H - 0.1, 12); for (const e of [-1, 1]) { s.bar('ashlar', e * 4.8 - 1.3, e * 4.8 + 1.3, f - 0.68, f - 0.62, 0, 1.3, { top: C }); bands(s, 1.3, f - 0.7, 1.7, L - 0.1, 7, e * 4.8); s.box(D, 0.24, 0.55, 1.0, e * 2.75, 0, f + 0.5); s.box(D, 2.5, 0.42, 0.9, e * 4.6, 0, f - 0.05); s.box(0x4c7034, 2.3, 0.2, 0.7, e * 4.6, 0.42, f - 0.05); }
+    s.box(D, 5.2, 0.1, 1.05, 0, 0, f + 0.5).box(0xaaa598, 5.2, 0.1, 0.8, 0, 0.1, f + 0.4).box(D, 5.2, 0.1, 0.55, 0, 0.2, f + 0.28); });
+  for (const z of [-2.9, 2.9]) q.flag(z < 0 ? US : [0x4b2e83, 0xf4f0ea], xw - 1.5, 0.5, z, 2.2, 0.5, { l: 0.9 });
+  roofs(q, 4.4, 1.2, H); roofs(q, 7.6, 3.2, L, 1.1); return q;
+}
 /** The Pershing Square Building (York & Sawyer, 1923) beside it: tan brick over arches of two stones, coloured tile high up. (-z: 42nd Street, -x: Park Avenue) */
 function pershing() {
   const q = new Skin(), X = 3.8, Z = 5.9, C = 0xc9b28a, D = 0x94714f;
@@ -292,7 +307,7 @@ const bent = (y) => { const q = new Skin(), R = 0x6d4634; for (const a of [-1, 1
 const HOUSES = { // [the drawing, the colour of its rubble]
   lincoln_vent_building: [fans, 0xb79d78], walter_kerr_theatre: [kerr, 0xb79d78], broadway_theatre: [broadway, 0x8a7a70], gershwin_theatre: [gershwin, 0xa29c90], paley_center: [paley, 0xbdb9ae], bowery_savings_bank: [bowery, 0xc6b38e], pershing_square_building: [pershing, 0xb79d78],
   de_lamar_mansion: [delamar, 0xaaa79f], bryant_park_studios: [studios, 0x9a5c4a], the_peninsula: [peninsula, 0xc9c0ac], university_club: [university, 0xb8a294], bergdorf_goodman: [bergdorf, MARBLE], graybar_building: [graybar, 0xb79d78], intercontinental_new_york_barclay: [barclay, 0x80503f],
-  river_house: [river, 0xa08c70], film_center_building: [film, 0xb59b76], asia_society: [asia, 0x6b4238], thomas_hunter_hall: [hunter, 0x8a4c3c], grand_hyatt_new_york: [hyatt, 0x4a6373], hudson_yards_station: [leaf, 0xa9c2cb],
+  river_house: [river, 0xa08c70], film_center_building: [film, 0xb59b76], asia_society: [asia, 0x6b4238], thomas_hunter_hall: [hunter, 0x8a4c3c], hunter_north_building: [northHall, 0xc8c2b4], grand_hyatt_new_york: [hyatt, 0x4a6373], hudson_yards_station: [leaf, 0xa9c2cb],
 };
 export function buildNames(c) {
   const Q = parkQuarter(c, 'cityQ');

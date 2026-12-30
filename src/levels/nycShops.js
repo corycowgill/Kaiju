@@ -247,7 +247,7 @@ export function buildShops(c) {
           const R2 = [U[0], U[1], U[0] + 0.012, U[1] + (U[3] - U[1]) * 0.42]; on.face(b, P(u0, y, 0.02), P(u0, y, O), P(u0, y + F * 0.4, O), P(u0, y + F * 0.4, 0.02), R2); on.face(b, P(u0 + w0, y, O), P(u0 + w0, y, 0.02), P(u0 + w0, y + F * 0.4, 0.02), P(u0 + w0, y + F * 0.4, O), R2);
           on.piece(b, P(u0 + w0 / 2, 0, 0)[0], y + 0.2, P(u0 + w0 / 2, 0, 0)[2]);
         }
-      } else if (l > 4 && h > 5 && dice > 0.935 && !/Central Park|Park Avenue$/.test(name)) { // a sidewalk shed: the city has nine thousand of them
+      } else if (l > 4 && h > 5 && dice > 0.935 && id !== 'moma' && !/Central Park|Park Avenue$/.test(name)) { // a sidewalk shed: the city has nine thousand of them
         const o = avenue ? 0.74 : 0.42, y0 = 0.98, y1 = 1.3, U = MISC.shed, bays = Math.round(l / 2.2);
         for (let i = 0; i < bays; i++) {
           const a0 = l * i / bays, a1 = l * (i + 1) / bays, q = MISC.planks, pole = MISC.plain(1);
