@@ -103,12 +103,12 @@ function carousel() {
   return S;
 }
 /** What goes round in a carousel of radius R: a floor, a drum with its mirrors, horses in rows, their poles, and lights. */
-export function roundabout(R, rows, per, h = 0.95) {
+export function roundabout(R, rows, per, h = 0.95, kinds = ['horse']) {
   const S = new Skin(), C = [0xd9c7a4, 0x5a4230, 0x2f2b29, 0xa7683c, 0xe8e4da, 0x8a8f94], T = [0xc0392b, 0x2f6f9e, 0xd8a02c, 0x3f7a52];
   S.cyl(0x8a5a3c, R, R, 0.05, 20, 0, 0.05, 0); S.cyl(0xe0d2b0, R * 0.3, R * 0.3, h - 0.05, 12, 0, 0.1, 0, true); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; S.box('gold', 0.16, 0.42, 0.03, Math.cos(a) * R * 0.31, 0.3, Math.sin(a) * R * 0.31, -a + Math.PI / 2); }
   for (let k = 0; k < rows; k++) {
     const r = R * (0.92 - k * 0.24), n = Math.max(5, per - k * 2);
-    for (let i = 0; i < n; i++) { const a = (i + k * 0.5) / n * TAU, x = Math.cos(a) * r, z = Math.sin(a) * r, y = 0.17 + 0.08 * ((i + k) % 2), l = 0.36, ry = -a - Math.PI / 2; beast(S, C[(i * 5 + k * 3) % 6], 'horse', l, x, y, z, ry, { stride: 0.3 }); S.box(T[(i + k) % 4], 0.1, 0.05, 0.13, x, y + l * 0.55, z, ry); S.cyl('gold', 0.011, 0.011, h - 0.05, 5, x, 0.1, z, true); }
+    for (let i = 0; i < n; i++) { const a = (i + k * 0.5) / n * TAU, x = Math.cos(a) * r, z = Math.sin(a) * r, y = 0.17 + 0.08 * ((i + k) % 2), l = 0.36, ry = -a - Math.PI / 2; beast(S, C[(i * 5 + k * 3) % 6], kinds[(i + k * 2) % kinds.length], l, x, y, z, ry, { stride: 0.3 }); S.box(T[(i + k) % 4], 0.1, 0.05, 0.13, x, y + l * 0.55, z, ry); S.cyl('gold', 0.011, 0.011, h - 0.05, 5, x, 0.1, z, true); }
   }
   for (let i = 0; i < 24; i++) { const a = i / 24 * TAU; S.box('bulb', 0.04, 0.04, 0.04, Math.cos(a) * R * 0.97, h, Math.sin(a) * R * 0.97); }
   return S;

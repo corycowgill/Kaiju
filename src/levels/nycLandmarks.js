@@ -15,6 +15,7 @@ import { buildBlocks } from './nycBlocks.js';
 import { buildFronts } from './nycFronts.js';
 import { buildFeet } from './nycTowerFeet.js';
 import { buildCentralPark } from './nycCentralPark.js';
+import { buildPiers } from './nycPiers.js';
 import { buildBoats } from './nycBoats.js';
 import { buildEastSide } from './nycEastSide.js';
 import { buildSquares } from './nycSquares.js';
@@ -22,7 +23,7 @@ import { buildSquares } from './nycSquares.js';
 export function buildNycOwn(c) {
   skin();
   const t = {};
-  for (const [name, f] of [['lincoln', buildLincoln], ['highLine', buildHighLine], ['theatres', buildTheatres], ['rockefeller', buildRockefeller], ['towers', buildTowers], ['civic', buildCivic], ['corners', buildCorners], ['houses', buildHouses], ['avenue', buildAvenue], ['spires', buildSpires], ['blocks', buildBlocks], ['fronts', buildFronts], ['feet', buildFeet], ['centralPark', buildCentralPark], ['squares', buildSquares], ['boats', buildBoats], ['eastSide', buildEastSide]]) t[name] = f(c);
+  for (const [name, f] of [['lincoln', buildLincoln], ['highLine', buildHighLine], ['theatres', buildTheatres], ['rockefeller', buildRockefeller], ['towers', buildTowers], ['civic', buildCivic], ['corners', buildCorners], ['houses', buildHouses], ['avenue', buildAvenue], ['spires', buildSpires], ['blocks', buildBlocks], ['fronts', buildFronts], ['feet', buildFeet], ['centralPark', buildCentralPark], ['squares', buildSquares], ['piers', buildPiers], ['boats', buildBoats], ['eastSide', buildEastSide]]) t[name] = f(c);
   t.colours = coloursGiven(); // (of 512: nycKit.js)
   if (c.world) c.world.nycOwn = t;
 }
