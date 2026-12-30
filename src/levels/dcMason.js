@@ -23,20 +23,21 @@ const BAND = {
 };
 // (a third brighter in the material than in the picture: the look layer draws every albedo toward the middle, and white marble came out grey)
 export const GAIN = 1.42;
-const STONE = { marble: '#eeebe4', pink: '#dfcfc4', lime: '#cfc8ba', granite: '#c6c4be', concrete: '#aaa498', white: '#efeeea', cream: '#e3dabd', buff: '#c2a988', sand: '#7d5145', brick: '#8b4a3b', brown: '#5f4138', tanbrick: '#b0926f' };
+const STONE = { marble: '#eeebe4', pink: '#dfcfc4', lime: '#cfc8ba', granite: '#c6c4be', concrete: '#aaa498', white: '#efeeea', cream: '#e3dabd', buff: '#c2a988', sand: '#765848', brick: '#8b4a3b', brown: '#5f4138', tanbrick: '#b0926f' };
 /** Pictures of 64 x 128 (two rows of 32), by name. */
 const PICS = ['sash', 'sashDark', 'office', 'grid', 'tall', 'steel', 'shop', 'door', 'bronzeDoor', 'glassDoor', 'pane', 'flag', 'dcflag', 'louvre', 'stained', 'clock',
   'storefront', 'grille', 'garage', 'blind', 'aluDoor', 'sign', 'frieze0', 'frieze1', 'frieze2', 'frieze3', 'screenA', 'screenB', 'rose', 'fin', 'wreath', 'shade',
   'seal', 'brickw', 'warm', 'sash2', 'flagRed', 'flagGreen', 'awnRed', 'awnGreen', 'awnBlue', 'marquee', 'pennant', 'art0', 'art1', 'art2', 'neon', 'menu', 'oval', 'fan', 'vent', 'hatch'];
 /** Lettering: name -> [text, colour, ground]. Plain letters of the building's own name. */
 const TEXT = {
+  state: ['U.S. DEPARTMENT OF STATE', '#4d4a44', '#c6c4be'],
   willard: ['THE WILLARD', '#d9b878', '#2c2622'], washington: ['HOTEL WASHINGTON', '#e8dcc0', '#3a2620'], ford: ["FORD'S THEATRE", '#5a5248', '#e8e4da'], national: ['THE NATIONAL THEATRE', '#f6e7b0', '#3a1512'],
   warner: ['WARNER', '#ffe9a0', '#8c1c1c'], anthem: ['THE ANTHEM', '#f4f0e6', '#24282c'], arena: ['ARENA STAGE', '#33383c', '#e4e2dc'], spy: ['INTERNATIONAL SPY MUSEUM', '#f2f2f0', '#1b1c20'],
   bible: ['MUSEUM OF THE BIBLE', '#e8dcc4', '#6d3a30'], folger: ['FOLGER SHAKESPEARE LIBRARY', '#8d877b', '#e6e3da'], justice: ['EQUAL JUSTICE UNDER LAW', '#9c978b', '#e9e6de'], canada: ['CANADA', '#5c5a56', '#dcd9d2'],
   fbi: ['J. EDGAR HOOVER F.B.I. BUILDING', '#d9c9a0', '#6f675b'], opo: ['OLD POST OFFICE', '#ddd6c4', '#4c4a46'], mlk: ['MARTIN LUTHER KING JR. MEMORIAL LIBRARY', '#e9e9e6', '#17181a'], renwick: ['DEDICATED TO ART', '#d8c9a8', '#6b4438'],
   corcoran: ['DEDICATED TO ART', '#8d877b', '#e6e3da'], capone: ['CAPITAL ONE ARENA', '#f4f4f2', '#22303e'], archives: ['ARCHIVES OF THE UNITED STATES OF AMERICA', '#9c978b', '#d2ccbf'], postal: ['WASHINGTON CITY POST OFFICE', '#8b887f', '#cbc9c2'],
   union: ['UNION STATION', '#8b887f', '#cbc9c2'], building: ['NATIONAL BUILDING MUSEUM', '#e6d8c0', '#5a332a'], portrait: ['NATIONAL PORTRAIT GALLERY', '#f2efe6', '#7c2f2c'], american: ['SMITHSONIAN AMERICAN ART MUSEUM', '#f2efe6', '#27465e'],
-  chinatown: ['GALLERY PLACE', '#ffe9a0', '#7c1c1c'], kennedy: ['THE KENNEDY CENTER', '#6a675f', '#e6e3da'], reach: ['REACH', '#4a4a48', '#e8e7e2'], energy: ['DEPARTMENT OF ENERGY', '#4d4a44', '#c3bdb1'], library: ['LIBRARY', '#e9e9e6', '#31404a'],
+  chinatown: ['GALLERY PLACE', '#ffe9a0', '#7c1c1c'], kennedy: ['THE KENNEDY CENTER', '#4a4842', '#e6e3da'], reach: ['REACH', '#4a4a48', '#e8e7e2'], energy: ['DEPARTMENT OF ENERGY', '#4d4a44', '#c3bdb1'], library: ['LIBRARY', '#e9e9e6', '#31404a'],
   wharf: ['THE WHARF', '#f3efe4', '#27506a'], fish: ['FISH MARKET', '#f3efe4', '#a02c26'], harman: ['SIDNEY HARMAN HALL', '#f2f2f0', '#33404a'], jw: ['MARRIOTT MARQUIS', '#e8dcc0', '#3a2a26'], rubell: ['RUBELL MUSEUM', '#f4f2ec', '#5a2f28'],
   hay: ['THE HAY-ADAMS', '#e8dcc0', '#3a3a34'], press: ['NATIONAL PRESS CLUB', '#d9c48a', '#2a2a28'], station: ['WOODWARD & LOTHROP', '#d9c48a', '#3a352c'], monaco: ['TARIFF COMMISSION', '#8b887f', '#dfdcd3'],
 };
@@ -45,8 +46,8 @@ let _mat = null;
 
 function rng(seed) { let t = seed; return () => { t = (t + 0x6d2b79f5) | 0; let r = Math.imul(t ^ (t >>> 15), 1 | t); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
 const rgb = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
-/** A colour of the picture for the colour it is to have (GAIN undone, in linear light). */
-const under = (h) => { const lin = (v) => { v /= 255; return v < 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }, out = (v) => Math.round(255 * (v < 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055)); return '#' + rgb(h).map((v) => out(Math.min(1, lin(v) / GAIN)).toString(16).padStart(2, '0')).join(''); };
+/** A colour of the picture for the colour it is to have (GAIN undone, in linear light; the lightest stones a third lighter still, for what the look layer takes off them). */
+const under = (h) => { const lin = (v) => { v /= 255; return v < 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }, out = (v) => Math.round(255 * (v < 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055)); const L = rgb(h).reduce((s, v, i) => s + lin(v) * [0.21, 0.72, 0.07][i], 0), lift = 1 + 0.38 * Math.max(0, Math.min(1, (L - 0.35) / 0.4)); return '#' + rgb(h).map((v) => out(Math.min(1, lin(v) * lift / GAIN)).toString(16).padStart(2, '0')).join(''); };
 const mixc = (a, b, t) => { const p = rgb(a), q = rgb(b); return '#' + p.map((v, i) => Math.round(v + (q[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
 
 const _cells = new Map();
