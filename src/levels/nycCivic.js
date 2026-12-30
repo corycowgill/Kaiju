@@ -99,6 +99,8 @@ function grandCentral(c, Q) {
   // the name in the attic, the cornice's blocks, garlands by the clock
   q.sign('GRAND CENTRAL', 'stone', 0.34, -3.3, 32.7 * M, 37.95 * M, 0, { w: 3.6, back: STONE }); q.sign('TERMINAL', 'stone', 0.34, 3.3, 32.7 * M, 37.95 * M, 0, { w: 3.6, back: STONE }); q.box(0xd8cfba, 13.2, 0.1, 0.36, 0, 31.2 * M, 38.6 * M); for (let i = 0; i < 56; i++) q.box(0xbdb29a, 0.11, 0.1, 0.24, -6.5 + i * 13 / 55, 30.7 * M, 38.55 * M);
   for (const s of [-1, 1]) { for (let k = 0; k < 7; k++) { const a = 0.35 + k * 0.32; q.ball([0xc6ba9f, 0xd8cfba][k % 2], 0.11, s * Math.sin(a) * 0.62, 34 * M + 0.62 * -Math.cos(a) + 0.02, 38.1 * M, 1, 1, 0.7, 6); } q.limb(0xc6ba9f, [s * 0.75, 32.9 * M, 38.05 * M], [s * 1.55, 32.2 * M, 38.05 * M], 0.14, 0.05, 6); }
+  // Commodore Vanderbilt's plinth on the terrace, before the middle window (the figure waits for its model)
+  { const z = 8.55, g = 0x9d8f88; q.box(g, 0.74, 0.07, 0.66, 0, y, z).box(g, 0.6, 0.06, 0.52, 0, y + 0.07, z).box(g, 0.5, 0.36, 0.42, 0, y + 0.13, z).box(g, 0.6, 0.05, 0.52, 0, y + 0.49, z); q.sign('VANDERBILT', 'stone', 0.085, 0, y + 0.32, z + 0.215, 0, { w: 0.44 }); }
   Q.hang('grand_central_terminal', q, -0.51, {});
 
   // Park Avenue's way over 42nd Street (1919): a flat steel arch, then stone vaults, then its ramp

@@ -5956,6 +5956,7 @@ export function nearestStatue(world, x, z, reach) {
 }
 function _uproot(b) {
   if (b.destroyed || b._st) return null; // (broken meanwhile)
+  b.comeOut?.(); // (one of many in one mesh: levels/oneMesh.js)
   const g = new THREE.Group(), y = b.h / 2, back = new THREE.Matrix4().makeTranslation(-b.x, -y, -b.z), own = b.customMesh !== _GLB_MARKER ? b.customMesh : null;
   const add = (geometry, material, at) => { const m = new THREE.Mesh(geometry, material); m.matrixAutoUpdate = false; m.matrix.multiplyMatrices(back, at); m.castShadow = m.receiveShadow = true; g.add(m); };
   g.position.set(b.x, y, b.z);
