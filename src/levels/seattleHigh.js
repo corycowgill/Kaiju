@@ -26,7 +26,8 @@ function library(a, { lite }) {
   // the roof: plant sunk in it, the shed over the atrium's glass
   const R = [[T.u[0], T.v[0]], [T.u[1], T.v[0]], [T.u[1], T.v[1]], [T.u[0], T.v[1]]]; a.cap('white', R, yT); a.rim(WHITE, R, yT, 0.12, 0.14); a.box(DARK, 2.4, 0.02, 2.4, 0.4, yT, -1.8).plant(0.4, yT + 0.02, -1.8, 2.0, 2.0, 0.25); a.box('cwD', 2.7, 0.24, 2.6, -0.6, yT, 2.1, 0, 0x2f383c); a.box('ribG', 0.7, 0.6, 2.7, 1.2, yT, 2.0);
   // the foot: the doors on Fourth and on Fifth, posts behind the glass
-  for (const [x, z, ry, t] of [[B.u[0], 1.2, -PI / 2, 'CENTRAL LIBRARY'], [B.u[1], -0.6, PI / 2, 'SEATTLE PUBLIC LIBRARY']]) a.at(x, 0, z, ry, () => { a.box(STEEL, 3.6, 0.08, 1.1, 0, 0.92, 0.5); for (const s of [-1, 1]) a.pane('door', 0.7, 0.74, s * 0.4, 0.05, 0.05); a.text(t, 0.17, 0, 1.0, 1.06, 0, 0x3a4246, { deep: 0.03, bold: 0.1 }); if (!lite) for (const s of [-1.7, 1.7]) a.limb(STEEL, [s, 0, 0.95], [s, 0.92, 0.95], 0.03, 0.03, 5); });
+  for (const [x, z, ry, t, o] of [[B.u[0], 1.2, -PI / 2, 'CENTRAL LIBRARY', 1.05], [B.u[1], -0.6, PI / 2, 'SEATTLE PUBLIC LIBRARY', 0.5]]) a.at(x, 0, z, ry, () => { a.box(STEEL, 3.6, 0.08, o + 0.05, 0, 0.92, o / 2 - 0.025); // (o: how far the roof over the doors comes out; Fifth Avenue is near)
+    for (const s of [-1, 1]) a.pane('door', 0.7, 0.74, s * 0.4, 0.05, 0.05); a.text(t, 0.17, 0, 1.0, o + 0.01, 0, 0x3a4246, { deep: 0.03, bold: 0.1 }); if (!lite) for (const s of [-1.7, 1.7]) a.limb(STEEL, [s, 0, o - 0.1], [s, 0.92, o - 0.1], 0.03, 0.03, 5); });
   if (!lite) for (let i = 0; i < 6; i++) { a.limb(0x8f9698, [-4.6 + i * 2.2, 0, 6.6], [-6.4 + i * 2.2, 4.9, 3.6], 0.09, 0.09, 6); a.box(0xd8c23a, 0.9, 0.5, 0.05, -4 + i * 2, 0.3, 6.9); }
 }
 

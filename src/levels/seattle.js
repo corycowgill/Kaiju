@@ -29,8 +29,9 @@ import { sinkFreeway } from './seattleFreeway.js';
 import { layBlocks, flat as flatOf } from './seattleBlocks.js';
 import { hood } from './seattleHoods.js';
 import { hangFronts } from './seattleFronts.js';
+import { cutPodium } from './seattleStone.js';
 import { TownPeople, loadTownPeople, wallsOf } from './townPeople.js';
-import { Skin } from './seattleKit.js';
+import { Skin, grow } from './seattleKit.js';
 import { planCycle, layCycle, layBell, onBell, districtLamps, districtOf, alongKerbs, furnishKerbs, bicycle } from './seattleKerb.js';
 import { hangSigns } from './seattleSigns.js';
 import { gulls, dogs, steam } from './seattleAir.js';
@@ -108,6 +109,7 @@ export async function loadSeattleLayout() {
   if (raw.roadGraph) raw.roadGraph.edges = raw.roadGraph.edges.filter((e) => e.road !== 'road_822').map((e) => (e.road === 'road_185' ? { ...e, points: stop(e.points) } : e));
   // (least: the map's sheds, flues and slivers of lots. A block of flats squeezed onto one stood there as a doll's house)
   _layout = LK.normalizeLayout(raw, { ...STREET_MIN, least: { side: 1.6, h: 1.1 } });
+  bend(_layout);
   { const layer = new Map(raw.roads.map((r) => [r.id, +r.layer || 1])); for (const r of _layout.roads) if (r.expressway) r.layer = layer.get(r.id); }
   const pt = (p) => (p ? { x: +p.x, z: +p.z, rot: p.rot !== undefined ? +p.rot : undefined } : null);
   // Layout extras (DC's): the ring site, VS spawns, the Lone Soldier start, wave entry points
@@ -555,6 +557,28 @@ const BALLPARK = [[129.4, 362.6], [186, 362.6], [186, 401.2], [129.4, 401.2]];
 // ended there on a sawn-off deck, and two scraps of a ramp by Airport Way, each going straight on both ways, made a freeway that is not)
 const I5_SOUTH = [[293, 180], [303, 193], [314, 209], [324, 228], [332, 250], [336, 274], [337, 300], [335, 335], [331, 380], [329, 430], [328, 500], [329, 600], [331, 700]];
 const STUBS = new Set(['road_832', 'road_1336']);
+// The houses that the streets, wider here than they are, reach under (their outlines on the ground): a pavement goes round them, and past
+// them there is one lane a side: the Times Square Building between its two streets, the Smith Tower, the Pioneer Building, One Convention
+// Place, Two Union Square, the library, the Westin (its podium's corner: seattleStone.js cutPodium)
+const SKIRTED = [
+  [[60.35, -85.83], [60.55, -86.5], [63.88, -90.1], [68.82, -95.61], [69.03, -95.6], [72.06, -92.37], [72.04, -92.16], [65.73, -88.13], [61.54, -85.32], [60.85, -85.24]],
+  [[155.02, 141.86], [161.9, 137.66], [165.38, 143.34], [158.5, 147.54], [157, 145.37]],
+  [[130.5, 138.9], [136.4, 135.04], [140.44, 141.48], [138.1, 143.42], [134.38, 145.27], [133.9, 145]],
+  [[141.81, -65.66], [143.53, -67.45], [149.31, -70.39], [151.68, -71.12], [154.43, -64.6], [145.77, -59.29], [143.81, -61.19], [142.65, -63.06]],
+  [[152.04, -42.46], [152.52, -44.38], [153.77, -45.82], [156.17, -47.25], [158.03, -47.67], [159.95, -47.19], [163.24, -41.67], [162.76, -39.75], [157.25, -36.46], [155.32, -36.95]],
+  [[140.92, 38.86], [151.4, 32.42], [157.74, 42.73], [147.26, 49.17]],
+  [[53.96, -118.38], [62.87, -127.64], [73.75, -117.15], [73.75, -107.15], [69.86, -103.09]],
+];
+// ...and streets that were drawn straight, or in the middle of two, through such a house's corner go round it, as they do: what is between their ends
+const BENT = { road_352: [[66.9, -96.9], [59, -87.7]], road_779: [[60.9, -82.9], [65.6, -85.7]], road_658: [[76, -116.5]], road_953: [[141.1, -62.8], [141.9, -61.1], [143, -59.7]], road_138: [[77.6, -91.8], [84.3, -81.9], [88.6, -74.2], [88.8, -72.8]] };
+const BENT_NODE = [[75, -110.9], [76.1, -110.9]];
+function bend(L) {
+  const same = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.05, was = Object.entries(BENT).map(([id, mid]) => [L.roads.find((r) => r.id === id), mid]).filter(([r]) => r).map(([r, mid]) => [r.points[0], r.points[r.points.length - 1], mid]);
+  for (const r of new Set([...L.roads, ...L.netRoads])) {
+    const P = r.points, w = r.expressway ? null : was.find(([a, b]) => same(P[0], a) && same(P[P.length - 1], b)); if (w) r.points = [P[0], ...w[2], P[P.length - 1]];
+    r.points = r.points.map((p) => (!r.expressway && same(p, BENT_NODE[0]) ? BENT_NODE[1] : p));
+  }
+}
 const onward = (P) => {
   for (const e of [0, 1]) {
     const p = P[e ? P.length - 1 : 0]; if (p[0] < 291 || p[1] < 168 || p[1] > 192) continue;
@@ -824,6 +848,8 @@ export function buildSeattle(scene, world, opts, K) {
     // (the freeways stand on their piers: below, freeway.js)
     streets = LK.layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, majorW: MAJOR_W, freeways: 'none', paved: (x, z) => onPikePlace(x, z, 0.4) || onBell(x, z) });
   }
+  for (const e of net.edges) { const a = net.nodes[e.a], b = net.nodes[e.b], w = e.laneOff * 2 + 0.1; if (SKIRTED.some((R) => R.some((p, i) => { const q = R[(i + 1) % R.length]; return [0, 0.25, 0.5, 0.75].some((t) => distToPolyline(p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, [[a.x, a.z], [b.x, b.z]]) < w); }))) e.most = 1; }
+  for (const [k, y, mat] of [[0.42, 0.088, M.curb], [0.34, 0.1, swMat]]) addBatch(mergeGeometries(SKIRTED.map((R) => polygonGeom(grow(R, k), y, 1 / SW_TILE)), false), mat);
   K.setCarNet(net);
   stats.netEdges = net.edges.length; stats.netMajor = net.edges.filter((e) => e.laneOff * 4 >= MAJOR_W).length;
 
@@ -1138,6 +1164,7 @@ export function buildSeattle(scene, world, opts, K) {
     K.registerTemplate(url, mesh);
     K.queueGLB({ url, h: hTrue, building: b, maxW: 0, maxD: 0, rotY: lm.rotY || 0, landmark: true });
   }
+  { const w = buildings.find((b) => b.landmarkId === 'westin_seattle'); let on = !!w && glb; if (on) animators.push({ update() { if (on && (w.destroyed || cutPodium(w, 73.75, 2))) on = false; } }); }
   // (the shops, on the named houses' walls too)
   if (L.fronts && glb) stats.fronts = hangFronts({ scene, world, animators, buildings, lite, data: L.fronts });
 

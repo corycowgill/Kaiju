@@ -7697,7 +7697,8 @@ function laneOffset(e, lane) {
   const mid = e.median || 0, room = half - 0.75 - mid, n = _lanes(e); // (median: half of what stands down the middle)
   return mid + (Math.min(n - 1, Math.floor(lane * n)) + 0.5) * room / n;
 }
-const _lanes = (e) => (e.laneOff < 1 ? 1 : Math.min(4, Math.max(1, Math.floor((e.laneOff * 2 - 0.75 - (e.median || 0)) / 0.78))));
+// (e.most: no more than so many: a house stands at the kerb there)
+const _lanes = (e) => (e.laneOff < 1 ? 1 : Math.min(e.most || 4, Math.max(1, Math.floor((e.laneOff * 2 - 0.75 - (e.median || 0)) / 0.78))));
 const _laneNo = (e, lane) => { const n = _lanes(e); return Math.min(n - 1, Math.floor(lane * n)); };
 /** May this vehicle go down that street? (Long ones keep to wide streets, lorries off Lake Shore Drive: levels mark it noTrucks; a street for buses alone: busOnly, and the net too.) */
 const _LORRY = /^fleet:(garbage|cement|dump|tow|flatbed|semi|tanker|taco|parcel|bread)/;

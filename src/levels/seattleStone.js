@@ -1,6 +1,7 @@
 // Seattle's old stone and brick, and what stood between: the Pioneer Building and its row on First Avenue, the Eagles Auditorium and the
 // tower over it, the Times Square Building in its wedge, the Frye on First Hill, the ballpark's garage. Outlines: OpenStreetMap
 // contributors, ODbL 1.0; heights and roofs off the aerial photograph of 2025. How the rows are read: seattleLandmarks.js.
+import * as THREE from 'three';
 import { METAL, GLOW, SHINY, rect, grow, ringOf } from './seattleKit.js';
 import { here, there } from './seattleShore.js';
 import { decks, cars, bridge } from './seattleDowntown.js';
@@ -151,6 +152,35 @@ function mutual(a, { lite }) {
   // the way in on the avenue, under a round arch and a bay of stone
   on(a, face(P[2], P[3], 1), () => { a.box('sand', 1.5, 1.95, 0.2, 0, 0, 0.0).arch(DARK, 0.8, 1.0, 0, 0.08, 0.105, 0, 10).pane('wood', 0.56, 0.62, 0, 0.08, 0.11).hood(S, 0.8, 1.0, 0, 0.08, 0.08, 0, 0.17, 0.1, 10); for (const u of [-0.36, 0, 0.36]) a.pane('sash', 0.28, 0.42, u, 1.4, 0.105); a.box(T, 1.6, 0.08, 0.28, 0, 1.95, 0.02); if (!lite) a.text('MUTUAL LIFE BUILDING', 0.1, 0, 1.24, 0.105, 0, 0x5a4c38, { deep: 0.012, thin: true }); });
   if (!lite) a.plant(118.2, 5.4, 145, 1.4, 0.9, 0.45).plant(120.6, 5.4, 146.8, 0.8, 0.8, 0.3);
+}
+
+// ---- The Westin's podium has its corner off where Westlake Avenue and its streetcar go by: the model's is square, and the rails ran in at
+// one wall and out at the other. East of x its low faces (up to the roof, h) are cut away and the cut is closed with a wall of its bays. ----
+export function cutPodium(b, x, h) {
+  const slots = (b._glbSlots || []).filter((s) => s.im.geometry?.attributes?.position && s.im.geometry.index); if (!slots.length) return false;
+  const M = new THREE.Matrix4(), v = new THREE.Vector3(), K = [.156, .969], GLASS = [.219, .969];
+  for (const s of slots) {
+    const g = s.im.geometry; if (g.userData.cut) continue; g.userData.cut = true;
+    s.im.getMatrixAt(s.idx, M); if (s.im.matrixWorld) M.premultiply(s.im.matrixWorld); if (Math.abs(M.determinant()) < 1e-9) { g.userData.cut = false; return false; }
+    const back = M.clone().invert(), turn = new THREE.Matrix3().getNormalMatrix(back), { position: P, normal: N, uv: U } = g.attributes, pos = [], nor = [], uv = [], ends = [], n = new THREE.Vector3();
+    const put = (q) => { v.set(q[0], q[1], q[2]).applyMatrix4(back); pos.push(v.x, v.y, v.z); nor.push(q[3], q[4], q[5]); uv.push(q[6], q[7]); };
+    for (let t = 0; t < g.index.count; t += 3) {
+      let T = [0, 1, 2].map((e) => { const i = g.index.getX(t + e); v.fromBufferAttribute(P, i).applyMatrix4(M); return [v.x, v.y, v.z, N.getX(i), N.getY(i), N.getZ(i), U.getX(i), U.getY(i)]; });
+      if (T.every((q) => q[1] < h + .1) && T.some((q) => q[0] > x)) {
+        const R = []; for (let e = 0; e < 3; e++) { const p = T[e], q = T[(e + 1) % 3]; if (p[0] <= x) R.push(p); if ((p[0] <= x) !== (q[0] <= x)) { const m = (x - p[0]) / (q[0] - p[0]), c = p.map((w, j) => w + (q[j] - w) * m); R.push(c); ends.push(c[2]); } }
+        T = R;
+      }
+      for (let e = 1; e + 1 < T.length; e++) { put(T[0]); put(T[e]); put(T[e + 1]); }
+    }
+    if (ends.length) {
+      n.set(1, 0, 0).applyMatrix3(turn).normalize(); const z0 = Math.min(...ends), z1 = Math.max(...ends), c = Math.round((z1 - z0) / 1.05), w = (z1 - z0) / c;
+      const quad = (X, a, d, y0, y1, u) => { const q = (z, y) => [X, y, z, n.x, n.y, n.z, ...u]; for (const p of [q(d, y0), q(a, y0), q(a, y1), q(d, y0), q(a, y1), q(d, y1)]) put(p); };
+      quad(x, z0, z1, 0, h, K); for (let i = 0; i < c; i++) for (const [y0, y1] of [[.12, 1.2], [1.48, 1.86]]) quad(x + .02, z0 + (i + .14) * w, z0 + (i + .86) * w, y0, y1, GLASS);
+    }
+    for (const [name, a, l] of [['position', pos, 3], ['normal', nor, 3], ['uv', uv, 2]]) g.setAttribute(name, new THREE.Float32BufferAttribute(a, l));
+    g.setIndex(Array.from({ length: pos.length / 3 }, (_, i) => i)); g.computeBoundingBox(); g.computeBoundingSphere();
+  }
+  return true;
 }
 
 export const OLD = [
