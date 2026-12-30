@@ -36,7 +36,7 @@ export function raiseRoads(L, S) {
   const drop = new Set(['road_3', 'road_7', 'road_221', 'road_263', 'road_301', 'road_715', 'road_1179', 'road_870', 'road_162', 'road_1606', 'road_1248', 'road_326', 'road_253', 'road_429', 'road_1071']);
   L.roads = L.roads.filter((r) => !drop.has(r.id)); L.netRoads = L.netRoads.filter((r) => !drop.has(r.road));
   const road = (id, name, points, lanes, w = WIDE[lanes]) => L.roads.push({ id, name, kind: 'major', expressway: true, width: w, points, lanes, way: 1 });
-  const drive = (on, points, n) => L.netRoads.push({ road: on, ride: on, width: WIDE[n], points, way: 1, rule: LANES(n) });
+  const drive = (on, points, n, o) => L.netRoads.push({ road: on, ride: on, width: WIDE[n], points, way: 1, rule: { ...LANES(n), ...o } });
   const paths = [], deck = (id, l, h, o) => paths.push({ pts: l.pts, h: l.at.map((s) => h(s, l.all)), open: l.at.map((s) => h(s, l.all) > (o.from || 1.05)), hw: 1.87, roads: [id], only: [id], style: 'legs', ...o });
   // ---- the West Side Highway ----
   const wn = line(WEST, () => 1.86), ws = line(WEST, () => -1.86), wh = (s) => H.west * ease((s - 1) / 34); ws.pts.reverse(); ws.at = ws.at.map((s) => ws.all - s).reverse();
@@ -49,9 +49,9 @@ export function raiseRoads(L, S) {
   road('fdr_down', 'FDR Drive', fs.pts, 3, 3.5); road('fdr_up', 'FDR Drive', fn.pts, 3, 3.5);
   L.roads[L.roads.length - 1].over = true; // (drawn above the park's paving, which the survey carries right up to the quay)
   L.keepClear = (x, z) => { for (let i = 0; i + 1 < fn.pts.length; i += 2) { const p = fn.pts[i]; if (Math.hypot(p[0] - x, p[1] - z) < 2.35) return true; } return false; };
-  deck('fdr_down', fs, (s, all) => H.fdr * Math.min(ease(s / 27), ease((all - s) / 36)), { stone: [0.23, 0.215, 0.18] });
+  deck('fdr_down', fs, (s, all) => H.fdr * Math.min(ease(s / 27), ease((all - s) / 36)), { legs: 0.86, stone: [0.23, 0.215, 0.18] });
   drive('fdr_down', [[457, 6], [453.6, 9.3], [442, 20], ...fs.pts, [331, 177], [325, 184], [316, 196], [300, 219], [297.6, 222.4]], 3); drive('fdr_down', [[247.2, 305.8], [249.2, 301], [247.3, 304], [236, 322], [233.4, 325.8], [217.6, 345.6], [211.8, 353.5], [204.9, 364.1], [197.6, 377.6]], 3);
-  drive('fdr_up', [[200.1, 377.6], [207.7, 364], [213.6, 354.8], [220.4, 345.4], [225.3, 339.7], [235.3, 327.4], [239.5, 321.4], [255.3, 296.4], [257.5, 293]], 3); drive('fdr_up', [[301.6, 224.6], [304, 221], [323, 193], [329, 185], [332, 180], [338, 170], [354, 147], [356, 144], ...fn.pts, [425.8, 40], [429, 36], [450, 17], [453, 14], [459, 7]], 3);
+  drive('fdr_up', [[200.1, 377.6], [207.7, 364], [213.6, 354.8], [220.4, 345.4], [225.3, 339.7], [235.3, 327.4], [239.5, 321.4], [255.3, 296.4], [257.5, 293]], 3); drive('fdr_up', [[301.6, 224.6], [304, 221], [323, 193], [329, 185], [332, 180], [338, 170], [354, 147], [356, 144], ...fn.pts, [425.8, 40], [429, 36], [450, 17], [453, 14], [459, 7]], 3, { lo: -0.55, hi: 1.45 }); // (clear of the deck's columns)
   // ---- the tunnel's approaches, and the ramps ----
   const a = line(RAMP_A), b = line(RAMP_B); road('ramp_in', '', a.pts, 2, 2.4); road('ramp_out', '', b.pts, 2, 2.4);
   const steel = { stone: [0.105, 0.12, 0.115], hw: 1.32, from: 0.9 }; deck('ramp_in', a, (s) => H.ramp * ease(s / 36), steel); deck('ramp_out', b, (s) => H.ramp * ease(s / 21), steel);

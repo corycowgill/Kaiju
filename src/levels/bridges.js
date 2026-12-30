@@ -280,7 +280,7 @@ export class Decks {
         const o = this._spanOf(p, Math.min(len - 0.01, t + 0.01));
         if (p.style === 'legs') { // (a beam across, on two columns)
           const bar = (u0, u1, v0, y0, y1, top) => { const q = [[u0, -v0], [u1, -v0], [u1, v0], [u0, v0]].map(([u, v]) => [cx + rx * u + fx * v, cz + rz * u + fz * v]); for (let j = 0; j < 4; j++) { const a = q[j], b = q[(j + 1) % 4]; this._put(o, [[b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]], [a[0], y0, a[1]]], j % 2 ? S : S2); } if (top) this._put(o, q.map(([x, z]) => [x, y0, z]).reverse(), DK); };
-          bar(-p.hw - 0.05, p.hw + 0.05, 0.2, y - 0.3, y, true); for (const e of [-1, 1]) { const u = e * p.hw * 0.7; if (p.free && !p.free(cx + rx * u, cz + rz * u)) continue; bar(u - 0.15, u + 0.15, 0.15, 0, y - 0.3); bar(u - 0.24, u + 0.24, 0.24, 0, 0.14, false); }
+          bar(-p.hw - 0.05, p.hw + 0.05, 0.2, y - 0.3, y, true); for (const e of [-1, 1]) { const u = e * p.hw * (p.legs || 0.7); if (p.free && !p.free(cx + rx * u, cz + rz * u)) continue; bar(u - 0.15, u + 0.15, 0.15, 0, y - 0.3); bar(u - 0.24, u + 0.24, 0.24, 0, 0.14, false); }
           continue;
         }
         for (let q = 0; q < 4; q++) { const a = c[q], b = c[(q + 1) % 4]; this._put(o, [[b[0], 0, b[1]], [b[0], y, b[1]], [a[0], y, a[1]], [a[0], 0, a[1]]], q % 2 ? S : S2); }

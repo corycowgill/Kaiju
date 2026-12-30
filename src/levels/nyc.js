@@ -35,6 +35,7 @@ import { buildTimesSquare } from './nycSquare.js';
 import { buildMalls, buildGreenway } from './nycMalls.js';
 import { buildYard, YARD_LOT } from './nycYard.js';
 import { buildTunnels } from './nycDecks.js';
+import { buildLots } from './nycLots.js';
 import { buildPeople } from './nycPeople.js';
 import { loadFestivalPeople } from './festivalPeople.js';
 
@@ -1282,7 +1283,7 @@ export function buildNyc(scene, world, opts, K) {
 
   if (L.streets) { // the avenues' malls and the greenway by the Hudson
     const path = nycGround(new THREE.MeshStandardMaterial({ roughness: 1 }), 'asphalt'); path.color.setRGB(1.05, 1.12, 1.02);
-    dstats.yard = buildYard(own); dstats.tunnels = buildTunnels(own, decks);
+    dstats.yard = buildYard(own); dstats.tunnels = buildTunnels(own, decks); dstats.lots = buildLots(own);
     dstats.malls = buildMalls(own, malls, { onDeck }); dstats.greenway = buildGreenway(own, L.streets.greenway, { mat: path, yellow: M.yellow, streets, built, onDeck });
   }
 
