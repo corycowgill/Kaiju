@@ -4,7 +4,7 @@
 // Wharf and the Navy Yard. A front falls on its face into the street when its house goes, or when it is kicked in.
 // Units: .2 u a metre along the ground; a front is as high as the people who use it. +X east, -Z north.
 import * as THREE from 'three';
-import { isMobile } from '../quality.js';
+import { isMobile, Q_LOW } from '../quality.js';
 import { Mason, smooth, words, GAIN } from './dcMason.js';
 import { tube, IRON, STEEL } from './dcSites.js';
 import { hash } from './grantPark.js';
@@ -63,7 +63,7 @@ export function hangFronts(c, data) {
   const { at, mat } = paint([...rows.values()]), cells = new Map(), parts = [];
   for (const f of list) { const k = Math.floor((f.x + 480) / 240) * 16 + Math.floor((f.z + 280) / 190); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(f); }
   for (const L of cells.values()) {
-    const m = new Mason(1.6, lite), P = [], N = [], U = [], I = [];
+    const m = new Mason(1.6, lite || Q_LOW), P = [], N = [], U = [], I = [];
     for (const f of L) {
       const C = Math.cos(f.ry), S = Math.sin(f.ry), v0 = m.P.length / 3, s0 = P.length / 3, D = DRESS[f.q], w = f.w * 0.97, k = f.k, frame = pick(D.frame, k * 3), stuff = pick(D.wall, k * 5), can = f.room > 0.42, Z = 0.1, deep = Z + f.back + 0.03;
       const sign = (uv, sw, sh, x, y, z, ry) => { const a = Math.cos(ry), b = Math.sin(ry), n = P.length / 3; for (const [u, t] of [[-0.5, 0], [0.5, 0], [0.5, 1], [-0.5, 1]]) { const X = x + u * sw * a, V = z - u * sw * b; P.push(f.x + X * C + V * S, y + f.up + t * sh, f.z - X * S + V * C); N.push(b * C + a * S, 0, a * C - b * S); U.push(u < 0 ? uv[0] : uv[2], t ? uv[3] : uv[1]); } I.push(n, n + 1, n + 2, n, n + 2, n + 3); };
