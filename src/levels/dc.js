@@ -28,6 +28,8 @@ import { settleLots } from './lots.js';
 import { siteBuilt, builtOf, builtModel, madeProp, TAKEN } from './dcBuildings.js';
 import { clearTheLine, buildRail, inYard } from './dcRail.js';
 import { buildFreeways, tunnelMouths } from './dcFreeways.js';
+import { layStreetThings } from './dcStreets.js';
+import { hangFronts } from './dcFronts.js';
 import { PARKS_URL, survey, layParks } from './dcParks.js';
 import { sites } from './dcSites.js';
 import { HERE, buildMonuments } from './dcMonuments.js';
@@ -48,7 +50,7 @@ const LAYOUT_URL = './assets/levels/dc_layout.json';
 const TREES_URL = './assets/levels/dc_trees.json';
 // Where the traffic lights are, from the survey (tools/build_chicago_signals.py): { signals: [[x, z], ...] }
 const SIGNALS_URL = './assets/levels/dc_signals.json';
-const WAYS = { rail: './assets/levels/dc_rail.json', freeways: './assets/levels/dc_freeways.json' };
+const WAYS = { rail: './assets/levels/dc_rail.json', freeways: './assets/levels/dc_freeways.json', streets: './assets/levels/dc_streets.json', fronts: './assets/levels/dc_fronts.json' };
 // Dressing detail (the Monument's flag circle; the WWII Memorial is its GLB)
 const DETAIL_URL = './assets/levels/dc_mall_detail.json';
 /** The Title Match belt on DC (mat, banners, HUD). */
@@ -875,7 +877,9 @@ export function buildDc(scene, world, opts, K) {
     });
   }
 
+  if (park && L.streets) layStreetThings({ K, scene, world, lite, shut: (x, z) => inRingBox(x, z), trod: park.trod, prop: park.prop }, L.streets);
   park?.trod.build(scene, world);
+  if (L.fronts) hangFronts({ scene, world, animators, buildings, lite, shut: (x, z) => inRingBox(x, z) }, L.fronts); // ---- the shops ----
 
   // ---- the Title Match venue (wrestling mode only) ----
   if (ring) buildArena(scene, world, { lite, glb, animators, grid, inside: null });
@@ -894,7 +898,7 @@ export function buildDc(scene, world, opts, K) {
     const hasLamp = K.hasProp(lampName);
     const lampEvery = lite ? 40 : 18;
     let n = 0;
-    for (const e of net.edges) {
+    for (const e of L.streets ? [] : net.edges) { // (the District's own list knows better: dcStreets.js)
       const w = e.laneOff * 4;
       if (w < MAJOR_W) continue;
       for (let t = Math.min(6, e.len / 2); t < e.len - 3; t += lampEvery) {
@@ -932,7 +936,7 @@ export function buildDc(scene, world, opts, K) {
     const art = net.edges.filter((e) => e.laneOff * 4 >= MAJOR_W && e.len > 15);
     dstats.avenueEdges = art.length;
     const shelterName = K.hasProp('dc_bus_shelter') ? 'dc_bus_shelter' : 'chi_bus_shelter';
-    for (let i = 0; i < (lite ? 6 : 14) && art.length; i++) {
+    for (let i = 0; i < (L.streets ? 0 : lite ? 6 : 14) && art.length; i++) {
       const e = art[Math.floor(Math.random() * art.length)];
       const w = e.laneOff * 4, t = e.len * (0.2 + Math.random() * 0.6), s = Math.random() < 0.5 ? 1 : -1;
       const off = s * (w / 2 + 0.3);
