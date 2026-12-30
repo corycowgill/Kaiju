@@ -54,6 +54,7 @@ import { sfFleet } from './sfVehicles.js';
 import { alignWaterfront, joinNet, lookOfRoads, reserveRuns, reservePalms, roadFinder, keepClear, offReserve } from './sfStreets.js';
 import { layTransit, runTransit } from './sfTransit.js';
 import { dressQuarters } from './sfQuarters.js';
+import { sfLife } from './sfLife.js';
 import { clearYard, inYard } from './sfStation.js';
 import { setTown } from '../roofKit.js';
 
@@ -1535,7 +1536,7 @@ export function buildSf(scene, world, opts, K) {
     const shut = (x, z) => onRing(x, z) || inRingBox(x, z, 1, 1);
     transit = layTransit({ K, scene, world, J: L.town, roads, streets, addBatch, D, M, lite, animators, runs, inB: ([x, z]) => x > B.minX && x < B.maxX && z > B.minZ && z < B.maxZ, shut, roadAt: roadFinder(roads) }, kit);
     for (const [x, z, kind, i] of L.palms || []) if (runs.some(([a, b]) => i >= a && i < b) && !transit.near(x, z, 2.7) && !shut(x, z)) tree(x, z, 0.92 + ((x * 7.3 + z * 3.1) % 1 + 1) % 1 * 0.2, kind);
-    stats.quarters = dressQuarters({ roads, streets, net, buildings, J: L.town, lite, shut, addBatch, geom: LK.geom, pointInPoly, grounds: L.parks.map((p) => p.polygon), free: (x, z) => !isWater(x, z) && !inWater(x, z) && !onQuay(x, z) && !onLandmark(x, z) && !inYard(x, z, 1), inB: ([x, z]) => x > B.minX && x < B.maxX && z > B.minZ && z < B.maxZ }, kit);
+    stats.quarters = dressQuarters({ roads, streets, net, sw: SIDEWALK_W, buildings, J: L.town, lite, shut, addBatch, geom: LK.geom, pointInPoly, grounds: L.parks.map((p) => p.polygon), free: (x, z) => !isWater(x, z) && !inWater(x, z) && !onQuay(x, z) && !onLandmark(x, z) && !inYard(x, z, 1), inB: ([x, z]) => x > B.minX && x < B.maxX && z > B.minZ && z < B.maxZ }, kit);
   };
   if (L.survey) buildSfParks({ K, scene, world, J: L.survey, L, M, D, S: { lawn: lawnMat, grass: grassMat, walk: swMat, plaza: plazaMat, asphalt: roadMat, deck: deckMat }, lite, glb, buildings, grid, animators, addBatch, polygonGeom, pointInPoly, tree, piers, isWater, splash: waterSplash, placeKit, kit: _kit, B,
     blocked: (x, z) => onRing(x, z) || inRingBox(x, z) || (inWater(x, z) && !piers?.on(x, z)), more: [inStreets].filter(Boolean) });
@@ -1564,10 +1565,11 @@ export function buildSf(scene, world, opts, K) {
     // the side streets; phones: the avenues only, sparser. Chicago's / Tokyo's stand-ins sparser still
     const own = /^sf_/.test(lampName);
     const lampEvery = own ? (lite ? 20 : 8) : lite ? 40 : 24;
-    const putLamp = (x, z, ry) => {
+    const putLamp = (x, z, ry, gold = false) => {
+      if (!gold && market.length && onMarket(x, z)) return; // (Market Street has its own, below)
       if (inWater(x, z) || onRing(x, z) || inRingBox(x, z) || streets.on(x, z)) return; // (a lamp of one street stood in the lanes of the next)
       if (L.town?.ownLamps?.(x, z)) return; // (Grant Avenue's: sfQuarters.js)
-      const name = market.length && onMarket(x, z) ? 'sf_streetlamp' : lampName;
+      const name = gold ? 'sf_streetlamp' : lampName;
       const lamp = hasLamp ? K.cloneProp(name, propH(name, 2)) : LK.makeLamp();
       if (!hasLamp) lamp.scale.setScalar(PS);
       lamp.position.set(x, 0, z);
@@ -1577,6 +1579,9 @@ export function buildSf(scene, world, opts, K) {
       scene.add(lamp);
       stats.lamps = (stats.lamps || 0) + 1;
     };
+    // the Path of Gold: three globes on a cast post, one against another along both kerbs from the Ferry Building to Castro. (Along the whole
+    // street, not piece by piece: the map has it in sixty pieces, most of them too short for a lamp)
+    for (const { pts, hw } of LK.chainRoads(market)) { let left = 3; const step = lite ? 13 : 6.4; for (let i = 1; i < pts.length; i++) { const [ax, az] = pts[i - 1], [bx, bz] = pts[i], l = Math.hypot(bx - ax, bz - az), dx = (bx - ax) / l, dz = (bz - az) / l; for (; left < l; left += step) for (const s of [-1, 1]) putLamp(ax + dx * left - dz * s * (hw + 0.28), az + dz * left + dx * s * (hw + 0.28), Math.atan2(dx, dz) + Math.PI / 2, true); left -= l; } }
     for (const e of net.edges) {
       const w = e.laneOff * 4;
       if (w < MAJOR_W) continue;
@@ -1854,6 +1859,7 @@ export function buildSf(scene, world, opts, K) {
   animators.push(K.makePigeonFlock(scene));
   instance();
   K.mergeStaticMeshes(scene);
+  if (!lite) { let eye = null; K.onCamera(scene, (q) => { eye = q.position; }); stats.life = sfLife({ scene, world, animators, lite, camera: () => eye, steam: stats.quarters?.vents || [], gate: LMS.some((lm) => lm.id === 'golden_gate_bridge') ? { x: -340, z0: -395, z1: -850 } : null }); }
 
   // Pedestrians: on land inside the bounds, spawned on sidewalks
   const sidewalkPoint = () => {

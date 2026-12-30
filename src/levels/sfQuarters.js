@@ -3,6 +3,8 @@
 // (assets/levels/sf_streets.json "fur", (c) OpenStreetMap contributors, ODbL 1.0), the stairs down to the subway, letter boxes,
 // bicycle racks and docks, telephones, cabinets, the green kiosks. Drawn into the parks' meshes (sfParks.js): a foot treads each
 // piece down for itself. Units: .2 u a metre along the ground, things people use about .33; +X east, -Z north.
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { LEVEL_KIT as LK } from './chicago.js';
 import { Paint, smooth } from './sfPaint.js';
 
 const TAU = Math.PI * 2, drawn = {}, once = (k, draw) => (drawn[k] ||= (() => { const a = new Paint(false); draw(a); const g = a.geometry(); g.userData.noTwin = true; return g; })());
@@ -112,11 +114,14 @@ export function dressQuarters(c, kit) {
   }
   known(c, kit, { clear, wall, tally, string, along, once });
   const t0 = performance.now(); yards(c, kit, { clear, wall, tally }); count.ms = Math.round(performance.now() - t0);
-  count.at = spots; return count;
+  count.at = spots; count.vents = c.steam; return count;
 }
 
 /** What stands or hangs in one place only. */
 function known(c, kit, { clear, wall, tally, string, along, once }) {
+  const { streets } = c;
+  // Market Street's pavements are brick from the bay to the hill
+  { const g = LK.chainRoads(c.roads.filter((r) => /^Market St/.test(r.name || ''))).flatMap(({ pts, hw }) => [LK.ribbon(pts, hw + 0.14, hw + c.sw, 0.0475, 1 / 1.5), LK.ribbon(pts, -hw - c.sw, -hw - 0.14, 0.0475, 1 / 1.5)]); if (g.length) c.addBatch(mergeGeometries(g, false), kit.P.brick); }
   const { lite } = c, { hard, put } = kit, IRON = smooth(0x23282a), WHITE = smooth(0xf2efe6), STEEL = smooth(0xb9bfc2), GAY = [0xd8402c, 0xe8b02c, 0x2f8f8a, 0x3a63b0, 0xd8567c, 0x7a4aa0, 0x5a9a3a, 0xe87a2a].map(smooth);
   // Umbrella Alley, off Beach Street: open umbrellas on wires from wall to wall
   for (let i = 0; i < (lite ? 5 : 11); i++) { const t = i * (lite ? 2.4 : 1.1), z = -299.4 + t, x = -293.6 + t * 0.155; if (string(x, z, 0.153, 0.988, 0.2, 1.24 + (i % 2) * 0.16, 0.52, (a, u, y, k) => {
@@ -138,7 +143,9 @@ function known(c, kit, { clear, wall, tally, string, along, once }) {
     a.box(WHITE, 1.1, 0.3, 0.36, 0, 0.04).box(BLUE, 1.12, 0.05, 0.37, 0, 0.16).box(STEEL, 1.16, 0.02, 0.42, 0, 0.34).box(smooth(0xdfe9ee), 0.6, 0.03, 0.28, -0.22, 0.36); for (let i = 0; i < 12; i++) { const x = -0.47 + (i % 6) * 0.1, z = -0.06 + (i > 5 ? 0.12 : 0); a.ball(RED2, 0.036, x, 0.405, z, 1.2, 0.7, 1, 6); for (const s of [-1, 1]) a.limb(RED2, [x + s * 0.02, 0.4, z], [x + s * 0.055, 0.42, z + 0.035], 0.009, 0.006, 4); }
     for (const x of [0.22, 0.42]) a.cyl(STEEL, 0.085, 0.085, 0.16, 12, x, 0.36).cyl(smooth(0x8e9698), 0.09, 0.09, 0.015, 12, x, 0.52); for (const x of [-0.55, 0.55]) for (const z of [-0.16, 0.2]) a.box(STEEL, 0.022, 0.6, 0.022, x, 0.35, z);
     for (let i = 0; i < 8; i++) { const C = i % 2 ? WHITE : RED2, x0 = -0.6 + i * 0.15, x1 = x0 + 0.15; a.face(C, [x0, 0.9, 0.36], [x1, 0.9, 0.36], [x1, 1.06, -0.2], [x0, 1.06, -0.2]).face(C, [x1, 0.89, 0.36], [x0, 0.89, 0.36], [x0, 1.05, -0.2], [x1, 1.05, -0.2]).face(C, [x0, 0.82, 0.36], [x1, 0.82, 0.36], [x1, 0.9, 0.36], [x0, 0.9, 0.36]).face(C, [x1, 0.82, 0.355], [x0, 0.82, 0.355], [x0, 0.9, 0.355], [x1, 0.9, 0.355]); } });
-  c.steam = []; for (let i = 0; i < 5; i++) { const X = -196.6 + (i % 2) * 0.03, Z = -346.6 + i * 1.32; if (clear(X, Z, 0.26) && put(stand, X, Z, -Math.PI / 2, 1, lite ? Infinity : 500)) { tally('crab stands', X, Z); c.steam.push([X, 0.58, Z + 0.32]); } }
+  // the covers of the old steam mains downtown
+  c.steam = []; if (!lite) along(/^(Kearny|Montgomery|Sansome|Battery|Powell|Geary|Post|Sutter|Bush|Pine|Mission|Ellis|Eddy|Turk) Street$/, 19, (x, z, dx, dz, H, n) => { const X = x - dz * H * 0.32, Z = z + dx * H * 0.32; if (c.steam.length < 18 && hash(n, 7.7) < 0.42 && streets.on(X, Z, -0.4) && !c.steam.some((p) => Math.hypot(p[0] - X, p[2] - Z) < 26)) { c.steam.push([X, 0.07, Z, 1.25]); tally('steam covers', X, Z); } }, [-165, -60, 130, 215]);
+  for (let i = 0; i < 5; i++) { const X = -196.6 + (i % 2) * 0.03, Z = -346.6 + i * 1.32; if (clear(X, Z, 0.26) && put(stand, X, Z, -Math.PI / 2, 1, lite ? Infinity : 500)) { tally('crab stands', X, Z); c.steam.push([X, 0.58, Z + 0.32]); } }
 }
 
 /** The ground inside the blocks: gardens behind the houses, a fence between each and the next, shrubs, a shed, washing on a line; south of

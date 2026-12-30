@@ -264,7 +264,7 @@ export function sfTown(J, walk) {
       claimed.add(s); let l = has.get(best.r); if (!l) has.set(best.r, l = []); l.push({ k: s.k, u: best.u });
     }
     const grant = near(GRANT, b.x, b.z) < 7.5, stock = near(STOCKTON, b.x, b.z) < 7.5, alley = near(WAVERLY, b.x, b.z) < 5, col = near(COLUMBUS, b.x, b.z) < 8;
-    const busy = q.named && !lodging && Q !== 'union' && Q !== 'fidi' && Q !== 'tenderloin' ? false : grant || stock || col || rnd() < ({ china: 0.55, saigon: 0.7, union: 0.8, tenderloin: 0.6, polk: 0.6, wharf: 0.5, fidi: 0.6, soma: 0.26, jackson: 0.5, nob: 0.2, northbeach: 0.24, civic: 0.12 }[Q] || 0), China = Q === 'china' && (grant || stock || alley || rnd() < 0.55);
+    const busy = q.named && !lodging && Q !== 'union' && Q !== 'fidi' && Q !== 'tenderloin' ? false : grant || stock || col || rnd() < ({ china: 0.55, saigon: 0.7, union: 0.8, tenderloin: 0.8, polk: 0.6, wharf: 0.5, fidi: 0.6, soma: 0.26, jackson: 0.5, nob: 0.2, northbeach: 0.24, civic: 0.12 }[Q] || 0), China = Q === 'china' && (grant || stock || alley || rnd() < 0.55);
     const main = front.reduce((a, r) => (!a || (has.get(r)?.length || 0) * 3 + r.len > (has.get(a)?.length || 0) * 3 + a.len ? r : a), null); // (its best front: where a hotel has its door)
     if (spec) {
       const mine = (spec.keep ? front : runs).filter((r) => { const o = at(r, 0, 0.1), e = at(r, 0, 0.1, 0.7); return q.open(e.x, e.z) && Math.hypot(o.x - spec.at[0], o.z - spec.at[1]) < spec.r; }), lean = spec.wall && slant(...spec.wall), first = lean || mine.reduce((a, r) => (!a || r.len > a.len ? r : a), null); if (lean) mine.push(lean);
@@ -314,7 +314,7 @@ export function sfTown(J, walk) {
       } else if (b.h > 2.5 && b.h < 11 && old && r.len > 1.5 && rnd() < (q.named && !lodging ? 0 : (ESCAPES[Q] || 0) + (lodging ? 0.2 : 0))) {
         // the fire escape: where the wall runs flat for as high as it goes
         const most = Math.min(6, Math.floor((b.h - 1.0) / 0.66));
-        const N = Math.max(1, Math.round(r.len / 5.5)), L = r.len / N;
+        const N = Math.max(1, Math.round(r.len / (Q === 'tenderloin' || Q === 'nob' ? 3.9 : 5.5))), L = r.len / N;
         for (let i = 0; i < N; i++) for (const e of [0, 0.25, -0.25, 0.36, -0.36]) {
           const u = r.len * ((i + 0.5) / N - 0.5) + e * L; if (Math.abs(u) + 0.36 > r.len / 2) continue;
           const o = r.out(u, 1.36); if (o === null || Math.abs(o) > 0.3) continue;
