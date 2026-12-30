@@ -181,4 +181,138 @@ function ferryBuilding(a) {
   for (const [z, k] of [[-11.5, 'sf'], [-7.5, 0x2c5a8c], [-4.6, 'ca'], [4.6, 'us'], [7.5, 'sf'], [11.5, 0x2f7a58]]) a.flag(k, 1.5, -X + 0.2, H + 0.05, z, 0.6, 1.1);
 }
 
-export const CIVIC = { sf_city_hall: { draw: cityHall }, ferry_building: { draw: ferryBuilding, stone: 0xdcdcd6 } };
+
+// ---- the War Memorial pair of 1932 on Van Ness: seven arches and pairs of Doric columns over a rusticated arcade, mansards of lead.
+// The Opera House has its stage behind, with the tall loft over it
+const GR = 0xd6d5cf, GR2 = 0xc4c3bc, GRD = 0xa9a8a2, WIN = { glass: 'glass', frame: 0x3f4648, bar: 0.02 };
+function warMemorial(a, o) {
+  const lite = a.lite, { fx, back, core, wing, opera } = o, V = Math.PI / 2, Y1 = 1.9, Y2 = 4.0, Y3 = 4.6, Y4 = 5.05, p = 1.44, FW = 7 * p + 0.7, wx = fx - 1.25, bx = wx - 3.0;
+  const ground = (b, w, n, x = 0, k = 0.78) => b.at(x, 0, 0, 0, (c) => c.wall(GR, w, 0, Y1, c.row(n, w, { w: k, h: 1.42, arch: true, ...WIN, glass: 'glassD', mv: 3, mh: 4, hood: 0.07, key: true }), { deep: 0.2, rust: [0.21, GRD] }).lump(GR, w, 0.12, 0.12, 0, Y1 - 0.08));
+  a.at(fx, 0, 0, V, (b) => {
+    ground(b, FW, 7);
+    b.box(GR, FW, 0.08, 1.0, 0, Y1 - 0.02, -0.5).box(GR, FW, Y3 - Y2, 1.0, 0, Y2, -0.5); b.at(0, 0, -0.86, 0, (c) => c.wall(GR, FW, Y1, Y2 - Y1, c.row(7, 7 * p, { w: 0.86, h: 1.78, arch: true, ...WIN, mv: 3, mh: 5, hood: 0.08, key: true }), { deep: 0.2 }));
+    for (let i = 0; i <= 7; i++) for (const e of [-0.17, 0.17]) b.column(GR, 0.125, Y2 - Y1, (i - 3.5) * p + e, Y1, -0.16, 'doric', { n: 12 });
+    for (let i = 0; i < 7; i++) { b.lump(GR, 0.98, 0.09, 0.26, (i - 3) * p, Y1 - 0.02).balustrade(GR, 0.92, 0.26, (i - 3) * p, Y1 + 0.06, 0.18, 0, 1); if (!lite) for (const e of [-0.3, 0.3]) b.lump(GR, 0.12, 0.26, 0.16, (i - 3) * p + e, Y1 - 0.3); }
+    if (!lite) for (let i = 0; i <= 7; i++) b.at((i - 3.5) * p, 0.95, 0.12, 0, (c) => c.limb(0x2f4a42, [0, -0.3, -0.1], [0, 0, 0], 0.02, 0.02, 4).cyl(0x2f4a42, 0.05, 0.02, 0.05, 6).cyl('neonW', 0.06, 0.05, 0.13, 6, 0, 0.05).cyl(0x2f4a42, 0.01, 0.07, 0.06, 6, 0, 0.18)); // (the iron lanterns between the doors)
+    b.entab(GR, FW, 0, Y3 - 0.3, 0.32, 0.2, lite ? 0 : 0.16); for (const s of [-1, 1]) b.jamb(GR, s * FW / 2, -1.25, 0, 0, Y3, s);
+    b.at(0, 0, -0.3, 0, (c) => c.wall(GR, FW, Y3, Y4 - Y3, c.row(7, 7 * p, { w: 0.42, h: 0.15, y: 0.16, glass: 'glassD' }), { deep: 0.06 }).lump(GR, FW, 0.08, 0.08, 0, Y4 - 0.08));
+    b.flag('us', 2.2, 0, Y4 - 0.05, -0.5, 1.2, 1.2);
+    // the wings on either side, set back, with one tall arch looking up and down the avenue
+    for (const s of [-1, 1]) b.at(s * (wing + FW / 2) / 2, 0, -1.25, 0, (c) => { const w = wing - FW / 2; c.wall(GR, w, 0, Y1, [], { rust: [0.21, GRD] }).lump(GR, w, 0.12, 0.1, 0, Y1 - 0.08).wall(GR, w, Y1, 1.0, [{ u: 0, w: 0.24, h: 0.34, y: 0.4, ...WIN }]).wall(GR, w, Y1 + 1.0, Y4 - Y1 - 1.0, [{ u: 0, w: 0.24, h: 0.34, y: 0.3, ...WIN }]).entab(GR, w, 0, Y3 - 0.3, 0.32, 0.2, lite ? 0 : 0.16); });
+  });
+  for (const s of [-1, 1]) {
+    const out = s > 0 ? 0 : Math.PI;
+    a.at((wx + bx) / 2, 0, s * wing, out, (b) => { const w = wx - bx; ground(b, w, 1, 0, 0.9); for (const e of [-1, 1]) b.jamb(GR, e * w / 2, -(wing - core), 0, 0, Y4, e);
+      b.wall(GR, w, Y1, Y4 - Y1, [{ u: 0, w: 1.0, h: 2.05, y: 0.3, arch: true, ...WIN, mv: 3, mh: 6, hood: 0.1, key: true, jamb: 0.1 }], { deep: 0.22 }).lump(GR, 1.4, 0.1, 0.26, 0, Y1 + 0.1).balustrade(GR, 1.3, 0.26, 0, Y1 + 0.2, 0.18, 0, 1.3).entab(GR, w, 0, Y3 - 0.3, 0.32, 0.2, lite ? 0 : 0.16); });
+    a.at((bx + back) / 2, 0, s * core, out, (b) => { const w = bx - back, n = Math.round(w / 1.25); ground(b, w, n, 0, 0.56); b.wall(GR, w, Y1, Y3 - Y1, b.row(n, w, { w: 0.62, h: 1.62, y: 0.35, arch: true, ...WIN, mv: 2, mh: 5, hood: 0.07, sill: true }), { deep: 0.14 }).entab(GR, w, 0, Y3 - 0.3, 0.32, 0.18, lite ? 0 : 0.18).wall(GR, w, Y3, Y4 - Y3, b.row(n, w, { w: 0.4, h: 0.15, y: 0.16, glass: 'glassD' }), { deep: 0.06 }); });
+  }
+  const pl = [[back, core], [bx, core], [bx, wing], [wx, wing], [wx, FW / 2], [fx - 0.3, FW / 2], [fx - 0.3, -FW / 2], [wx, -FW / 2], [wx, -wing], [bx, -wing], [bx, -core], [back, -core]];
+  a.lid(0x9b9992, pl, Y4 - 0.02);
+  // the lead mansards, with their standing seams, and glass along the middle of the long one
+  const mansard = (w, d, h, x, z, y = Y4 - 0.02, glass) => { a.hip(LEAD, w, d, h / 0.6, x, y, z, Math.abs(w - d) * 0.6, 0.6, glass ? 'glassG' : 0x9da0a0); if (!lite) for (const q of [-1, 1]) { const n = Math.round(Math.max(w, d) / 0.7); for (let i = 1; i < n; i++) { const t = -0.5 + i / n, inset = 0.6 * Math.min(w, d) / 2; if (w > d) a.limb(LEAD, [x + t * w * 0.86, y + 0.02, z + q * (d / 2 + 0.01)], [x + t * w * 0.78, y + h, z + q * (d / 2 - inset + 0.02)], 0.025, 0.02, 3); else a.limb(LEAD, [x + q * (w / 2 + 0.01), y + 0.02, z + t * d * 0.86], [x + q * (w / 2 - inset + 0.02), y + h, z + t * d * 0.78], 0.025, 0.02, 3); } } };
+  mansard(3.4, FW - 0.8, 0.9, fx - 2.4, 0); for (const s of [-1, 1]) mansard(2.4, 1.7, 0.7, (wx + bx) / 2, s * (wing - 1.05));
+  mansard(bx - back - 0.6, core * 2 - 1.4, opera ? 0.7 : 0.8, (bx + back) / 2 - 0.3, 0, Y4 - 0.02, !opera);
+  if (opera) { // the stage house, and its loft
+    a.block([[back - 3.4, 4.7], [back, 4.7], [back, -4.7], [back - 3.4, -4.7]], [{ k: 'rect', h: 1.9, n: 0, pitch: 1.5, w: 0.2, oh: 0.3, oy: 0.4, rust: [0.21, GRD], glass: 'glassD' }, { k: 'band', h: 0.1, out: 0.08 }, { k: 'rect', h: 1.3, f: 2, pitch: 1.5, w: 0.2, oh: 0.4, oy: 0.3, glass: 'glassD' }], { c: GR, para: 0.12 });
+    a.block(rect(6.2, 9.2, back + 1.2, 0), [{ k: 'plain', h: 3.3 }, { k: 'band', h: 0.16, out: 0.12 }], { c: GR, y: Y4, para: 0 }); mansard(6.0, 9.0, 0.75, back + 1.2, 0, Y4 + 3.46);
+  } else a.at(back, 0, 0, -V, (b) => b.front(core * 2, 0, [{ k: 'arch', h: Y1, pitch: 1.3, w: 0.42, oh: 0.7, oy: 0.1, rust: [0.21, GRD], glass: 'glassD' }, { k: 'band', h: 0.1, out: 0.08 }, { k: 'arch', h: 2.3, pitch: 1.3, w: 0.45, oh: 0.72, oy: 0.14, frame: 0x3f4648, mh: 5, hood: 0.06 }, { k: 'band', h: 0.3, out: 0.18, cor: 0.2 }, { k: 'plain', h: 0.45 }], { c: GR }));
+}
+
+// ---- the Asian Art Museum, the Main Library of 1917: rows of tall arches with bronze lattices, pairs of small windows in the attic,
+// a crest of shells round its tiled roof; seven bays between Ionic columns over the doors on Larkin Street (west)
+function asianArt(a) {
+  const lite = a.lite, V = Math.PI / 2, LAT = { glass: 'glassD', frame: 0x8b8f86, bar: 0.022, mv: 4, mh: 7 }, R = [[-10.6, -5.3], [-10.6, 5.5], [8.0, 5.5], [8.0, 2.9], [10.6, 2.9], [10.6, -2.3], [2.6, -2.3], [2.6, -5.3]];
+  const G = 1.5, A = 1.95, T = 0.8, Y0 = 0.3, y3 = Y0 + G + 0.12 + A + 0.1;
+  a.box(GR2, 21.6, Y0, 11.3, -0.05, 0, 0.1);
+  a.sides(R, (b, l, i) => {
+    const west = i === 0, n = Math.max(1, Math.round(l / 1.32)), mid = 7 * 1.02, e = (l - mid) / 2;
+    const bays = (w, m, x) => b.at(x, 0, 0, 0, (c) => {
+      c.wall(GR, w, Y0, G, c.row(m, w, { w: 0.34, h: 0.66, y: 0.42, glass: 'glassD', frame: 0x3f4648, mh: 2 }), { deep: 0.12, rust: [0.25, GRD] }).lump(GR, w, 0.12, 0.1, 0, Y0 + G);
+      c.wall(GR, w, Y0 + G + 0.12, A, c.row(m, w, { w: 0.74, h: 1.62, y: 0.16, arch: true, ...LAT, hood: 0.09, key: true, sill: true }), { deep: 0.2 }).lump(GR, w, 0.1, 0.1, 0, Y0 + G + 0.12 + A);
+      c.wall(GR, w, y3, T, Array.from({ length: m * 2 }, (_, k) => ({ u: -w / 2 + w / m * (Math.floor(k / 2) + 0.5) + (k % 2 ? 0.17 : -0.17), w: 0.18, h: 0.32, y: 0.24, glass: 'glassD' })), { deep: 0.08 });
+      if (!lite) for (let k = 0; k <= m; k++) c.lump(GR2, 0.16, A - 0.1, 0.035, -w / 2 + w * k / m, Y0 + G + 0.12);
+    });
+    if (l < 1.5) b.wall(GR, l, 0, y3 + T); else if (!west) bays(l, n, 0); else {
+      bays(e, 1, -(l - e) / 2); bays(e, 1, (l - e) / 2);
+      b.wall(GR, mid, Y0, G, [-1.02, 0, 1.02].map((u) => ({ u, w: 0.6, h: 1.12, y: 0, arch: false, glass: 'glassWarm', frame: 'bronze', mv: 2, mh: 3, hood: 'ped' })).concat([-3, -2, 2, 3].map((u) => ({ u: u * 1.02, w: 0.36, h: 0.66, y: 0.42, glass: 'glassD', frame: 0x3f4648 }))), { deep: 0.2, rust: [0.25, GRD] }).lump(GR, mid + 0.2, 0.14, 0.3, 0, Y0 + G - 0.02);
+      b.at(0, 0, -0.12, 0, (c) => c.wall(GR, mid, Y0 + G + 0.12, A, c.row(7, mid, { w: 0.68, h: 1.66, y: 0.12, arch: true, ...LAT, hood: 0.07 }), { deep: 0.16 }));
+      for (let k = 0; k <= 7; k++) b.column(GR, 0.115, A, -mid / 2 + k * 1.02, Y0 + G + 0.12, 0.06, 'ionic', { n: 12 });
+      b.box(GR, mid + 0.2, 0.24, 0.42, 0, y3 - 0.1, 0.02).wall(GR, mid, y3, T, []); b.text(GRD, 'ASIAN ART MUSEUM', 0.2, 0, y3 + 0.32, 0.012, 0.02);
+      b.steps(GR2, mid, Y0, 0.8, 4, 0, 0.1, 0.5);
+    }
+    b.entab(GR, l, 0, y3 + T - 0.06, 0.3, 0.26, lite ? 0 : 0.2);
+    if (!lite) { const m = Math.round(l / 0.3); for (let k = 0; k < m; k++) b.lump(GR2, 0.13, 0.13, 0.06, -l / 2 + (k + 0.5) * l / m, y3 + T + 0.24, 0.2); } // (the crest of shells along the gutter)
+  });
+  const y = y3 + T + 0.2, TILE = 0x8f7a68; a.lid(ROOF, R, y);
+  a.hip(TILE, 5.4, 11.0, 0.62, -7.9, y, 0.1, 5.6, 0.85, 0x9b9a92).hip(TILE, 13.2, 4.6, 0.55, 1.4, y, 3.1, 8.6, 0.85, 0x9b9a92).hip('glassG', 9, 2.4, 0.4, 3.2, y, -0.6, 6);
+}
+
+// ---- Bill Graham Civic Auditorium, 1915: three great arches between pairs of piers, a tower at either end, low wings; staffs on the
+// roof, two over each cartouche; the long flat marquee; the hall's eight-sided roof behind. Front to the plaza (north)
+function billGraham(a) {
+  const lite = a.lite, c = 0xd3d0c8, c2 = 0xbfbcb3, cd = 0xa29f96, B = 1.4, X = [-3.43, 0, 3.43], WG = { glass: 'glass', frame: 0x6a4a3a, bar: 0.026 };
+  const small = (b, w, n, x, top) => b.at(x, 0, 0, 0, (d) => { // (the wings, and the walls round the sides)
+    d.wall(c, w, 0, B, d.row(n, w, { w: 0.42, h: 0.82, arch: true, ...WG, glass: 'glassD', key: true }), { deep: 0.16, rust: [0.2, cd] }).lump(c, w, 0.1, 0.09, 0, B).wall(c, w, B + 0.1, 1.5, d.row(n, w, { w: 0.4, h: 0.72, y: 0.36, ...WG, mh: 3, hood: 'seg', sill: true }), { deep: 0.1 }).wall(c, w, B + 1.6, top - B - 1.6, d.row(n, w, { w: 0.3, h: 0.36, y: 0.24, ...WG, sill: true }), { deep: 0.08 }).entab(c, w, 0, top - 0.32, 0.32, 0.22, lite ? 0 : 0.2);
+  });
+  a.at(0, 0, -7.3, Math.PI, (b) => {
+    for (const s of [-1, 1]) {
+      small(b, 3.8, 3, s * 10.5, 4.3); b.at(s * 10.5, 0, 0, 0, (d) => d.wall(c, 3.8, 4.3, 0.3, []));
+      b.at(s * 7.45, 0, 0.6, 0, (d) => { const w = 2.3; // the towers
+        for (const e of [-1, 1]) d.jamb(c, e * w / 2, -0.9, 0, 0, 5.5, e);
+        d.wall(c, w, 0, B, [{ u: 0, w: 0.56, h: 0.95, ...WG, glass: 'glassD' }], { deep: 0.14, rust: [0.2, cd] }).lump(c, w, 0.12, 0.12, 0, B).wall(c, w, B + 0.12, 1.4, [{ u: 0, w: 0.42, h: 0.78, y: 0.36, ...WG, mh: 3, hood: 'seg', sill: true }], { deep: 0.12 }).wall(c, w, B + 1.52, 1.38, [{ u: 0, w: 0.3, h: 0.42, y: 0.4, ...WG, sill: true }], { deep: 0.1 });
+        for (const u of [-0.94, -0.6, 0.6, 0.94]) d.lump(c, 0.26, 0.36, 0.2, u, B + 0.12).column(c, 0.1, 2.36, u, B + 0.48, 0.08, 'leaf', { half: true, n: 12 });
+        d.entab(c, w, 0, 4.1, 0.38, 0.28, lite ? 0 : 0.2).wall(c, w, 4.48, 1.0, []).entab(c, w, 0, 5.3, 0.2, 0.1);
+        d.cyl(c, 0.34, 0.36, 0.01, 14, 0, 0, 0, { open: 1 }); d.at(0, 4.98, 0.02, 0, (e) => { e.ball(c2, 0.3, 0, 0, 0, 1, 1.15, 0.45, lite ? 6 : 12); if (!lite) { for (const q of [-1, 1]) { e.ball(c, 0.13, q * 0.42, -0.1, 0.02, 1.4, 1, 0.5, 8); e.limb(c, [q * 0.3, 0.32, 0.02], [q * 0.62, -0.16, 0.02], 0.05, 0.03, 5); } e.ball(c, 0.12, 0, 0.42, 0.02, 1.2, 1, 0.6, 8); } });
+      });
+    }
+    b.at(0, 0, 0.35, 0, (d) => { const w = 12.6;
+      d.wall(c, w, 0, B, X.map((u) => ({ u, w: 1.7, h: 0.86, glass: 'glassWarm', frame: 'bronze', mv: 6, mh: 2 })).concat([-5.6, -1.72, 1.72, 5.6].map((u) => ({ u, w: 0.3, h: 0.5, y: 0.4, ...WG, glass: 'glassD' }))), { deep: 0.16, rust: [0.2, cd] });
+      d.wall(c, w, B, 2.75, X.map((u) => ({ u, w: 1.66, h: 2.08, arch: true, ...WG, mv: 5, mh: 7, trim: c2, deep: 0.36 })), { deep: 0.3 });
+      for (const u of X) d.archivolt(c, 0.83, 0.34, u, B + 1.25, 0.04).archivolt(c2, 1.17, 0.06, u, B + 1.25, 0.07).lump(c, 0.26, 0.4, 0.16, u, B + 2.06);
+      for (const u of [-5.3, -1.72, 1.72, 5.3]) { // the pairs of piers, a cartouche and two staffs over each
+        d.lump(c, 1.16, 0.5, 0.16, u, B); for (const e of [-0.36, 0.36]) d.lump(c, 0.3, 2.0, 0.13, u + e, B + 0.5).lump(c, 0.38, 0.14, 0.2, u + e, B + 2.36).lump(c, 0.36, 0.1, 0.18, u + e, B + 0.5);
+        d.lump(c, 1.2, 0.72, 0.16, u, 4.5); d.at(u, 4.86, 0.16, 0, (e) => { e.ball(c2, 0.23, 0, 0, 0, 1, 1, 0.5, lite ? 6 : 12); if (!lite) for (const q of [-1, 1]) e.ball(c, 0.12, q * 0.34, -0.06, 0, 1.3, 1.2, 0.5, 7); });
+        for (const e of [-0.42, 0.42]) { d.limb(0x6f9184, [u + e, 5.05, 0], [u + e, 8.6, 0], 0.035, 0.014, 6).ball('gold', 0.045, u + e, 8.6, 0, 1, 1, 1, 6); if (!lite) d.cyl(0x6f9184, 0.05, 0.08, 0.26, 6, u + e, 5.05, 0); }
+      }
+      d.entab(c, w, 0, 4.12, 0.38, 0.28, lite ? 0 : 0.2).wall(c, w, 4.5, 0.86, []).entab(c, w, 0, 5.2, 0.18, 0.12); d.text(cd, 'EXPOSITION AUDITORIUM', 0.2, 0, 4.74, 0.012, 0.015);
+      // the marquee: bronze and glass, lit from under
+      d.box(0x7f8266, 12.8, 0.14, 1.15, 0, 1.2, 0.58).box('gold', 12.8, 0.03, 1.17, 0, 1.33, 0.58); d.face('neonW', [-6.2, 1.196, 1.05], [-6.2, 1.196, 0.15], [6.2, 1.196, 0.15], [6.2, 1.196, 1.05]); for (let i = 0; i < (lite ? 5 : 10); i++) d.limb(0x7f8266, [-6 + i * 12 / (lite ? 4 : 9), 1.34, 1.05], [-6 + i * 12 / (lite ? 4 : 9), 2.0, 0.02], 0.014, 0.014, 4);
+    });
+  });
+  for (const s of [-1, 1]) a.at(s * 12.4, 0, 0.1, s * Math.PI / 2, (b) => { small(b, 14.8, 10, 0, 4.3); b.wall(c, 14.8, 4.3, 0.3, []); b.at(0, 0, 0.3, 0, (d) => { d.wall(c, 5.2, 0, 4.6, [{ u: 0, w: 1.7, h: 2.6, y: 0.9, arch: true, ...WG, mv: 5, mh: 6, hood: 0.2, key: true }], { deep: 0.3 }).entab(c, 5.2, 0, 4.28, 0.34, 0.2, lite ? 0 : 0.2); for (const e of [-1, 1]) d.jamb(c, e * 2.6, -0.3, 0, 0, 4.6, e); }); });
+  a.at(0, 0, 7.5, 0, (b) => b.front(24.8, 0, [{ k: 'rect', h: 1.5, pitch: 1.5, w: 0.3, oh: 0.6, oy: 0.1, glass: 'glassD' }, { k: 'rect', h: 1.4, f: 2, pitch: 1.5, w: 0.32, oh: 0.5, oy: 0.25 }, { k: 'plain', h: 0.3 }], { c: c2 }));
+  a.lid(ROOF, rect(24.8, 14.8, 0, 0.1), 4.5); a.box(c2, 12.4, 0.95, 1.4, 0, 4.4, -6.7);
+  const oct = oval(6.5, 6.5, 8, 0.2, 0.9, Math.PI / 8, Math.PI / 8 + Math.PI * 2 - 1e-9).slice(0, 8);
+  a.block(oct, [{ k: 'rect', h: 1.5, pitch: 1.1, w: 0.6, oh: 0.45, oy: 0.35, glass: 'glass' }, { k: 'band', h: 0.12, out: 0.12 }], { c: c2, y: 4.4, roof: null }); a.lathe(0x8f9a94, [[6.6, 0], [2.2, 1.25], [2.2, 1.45], [0, 1.95]], 8, 0.2, 6.0, 0.9, { flat: true, a0: Math.PI / 8, a1: Math.PI / 8 + Math.PI * 2 });
+}
+
+// ---- the Old Mint, 1874: grey sandstone on a granite basement, six Doric columns and a pediment up a broad flight of steps, two
+// chimneys. Front to 5th Street, which is its north side here
+function oldMint(a) {
+  const lite = a.lite, c = 0xc3beb0, c2 = 0xb0aca0, g = 0x9c9a95, Y0 = 0.72, H = 2.0, YC = Y0 + H, W = { glass: 'glass', frame: 0x4a4a46, mv: 2, mh: 2, sill: true };
+  const R = [[-6.7, -5.4], [-6.7, -2.8], [-6.2, -2.8], [-6.2, 2.3], [-6.7, 2.3], [-6.7, 4.8], [6.7, 4.8], [6.7, 2.9], [6.0, 2.9], [6.0, -2.6], [6.7, -2.6], [6.7, -5.0], [4.2, -5.0], [4.2, -4.3], [2.6, -4.3], [-1.8, -4.3], [-4.0, -4.3], [-4.0, -5.4]];
+  a.sides(R, (b, l) => {
+    if (l < 1) { b.wall(g, l, 0, Y0).wall(c, l, Y0, H + 0.5); return; }
+    const n = Math.max(1, Math.round(l / 1.0)), mid = Math.abs(l - 4.4) < 0.01;
+    b.wall(g, l, 0, Y0, mid ? [] : b.row(n, l, { w: 0.28, h: 0.26, y: 0.26, glass: 'glassD' }), { deep: 0.1, rust: [0.24, 0x7f7d79] }).lump(g, l, 0.07, 0.05, 0, Y0 - 0.07);
+    if (mid) b.wall(c, l, Y0, 1.1, [{ u: 0, w: 0.56, h: 0.95, glass: 'glassWarm', frame: 'bronze', mh: 3, hood: 1 }].concat([-1.6, -0.85, 0.85, 1.6].map((u) => ({ u, w: 0.34, h: 0.7, y: 0.2, ...W }))), { deep: 0.12 }).wall(c, l, Y0 + 1.1, H - 1.1, b.row(5, 4.0, { w: 0.32, h: 0.52, y: 0.14, ...W }), { deep: 0.1 }); else b.wall(c, l, Y0, 1.1, b.row(n, l, { w: 0.36, h: 0.72, y: 0.2, ...W, hood: 1 }), { deep: 0.1 }).wall(c, l, Y0 + 1.1, H - 1.1, b.row(n, l, { w: 0.34, h: 0.52, y: 0.14, ...W }), { deep: 0.1 });
+    for (const e of [-1, 1]) if (!mid) b.lump(c2, 0.2, H, 0.05, e * (l / 2 - 0.1), Y0);
+    b.entab(c, l, 0, YC, 0.34, 0.22, lite ? 0 : 0.2).wall(c, l, YC + 0.34, 0.16, []);
+  });
+  a.lid(0x8f8d88, R, YC + 0.4); a.court(rect(3.4, 3.0, -0.2, 0.8), (b, l) => b.wall(c2, l, YC + 0.4, 0.3, [])); a.box('glassG', 3.4, 0.24, 3.0, -0.2, YC + 0.4, 0.8);
+  a.at(0.4, 0, -4.3, Math.PI, (b) => { // the portico
+    const w = 4.3, D = 1.15; b.box(g, w + 0.3, Y0, D + 0.1, 0, 0, D / 2);
+    for (let i = 0; i < 6; i++) b.column(c, 0.165, H, -1.85 + i * 0.74, Y0, D - 0.12, 'doric', { n: 16 }); for (const s of [-1, 1]) b.column(c, 0.15, H, s * 1.85, Y0, 0.14, 'doric', { half: true, n: 12 });
+    b.box(c, w, 0.3, D + 0.16, 0, YC, D / 2).box(c, w + 0.24, 0.1, D + 0.4, 0, YC + 0.3, D / 2); if (!lite) for (let i = 0; i < 16; i++) b.lump(c2, 0.12, 0.16, 0.03, -2 + i * 4 / 15, YC + 0.08, D + 0.08);
+    b.pediment(c, w + 0.2, 0.74, D + 0.3, 0, YC + 0.42, D + 0.12, c2, 0.11); b.gable(0x8f8d88, w + 0.3, 0.76, 2.6, 0, YC + 0.42, -0.5, 0, c);
+    b.steps(g, 2.9, Y0, 1.35, 9, 0, D, 0.42); for (const s of [-1, 1]) b.at(s * 1.66, Y0, D + 0.25, 0, (d) => { d.cyl(0x26302c, 0.03, 0.06, 0.55, 6); for (const e of [-0.09, 0.09]) d.ball('neonW', 0.055, e, 0.56, 0, 1, 1, 1, 6); d.ball('neonW', 0.055, 0, 0.66, 0, 1, 1, 1, 6); });
+  });
+  for (const x of [-1.9, 1.3]) { a.box(c, 0.7, 1.15, 0.7, x, YC + 0.3, 2.4); a.box(c2, 0.84, 0.1, 0.84, x, YC + 1.45, 2.4).box(c, 0.6, 0.22, 0.6, x, YC + 1.55, 2.4).box(c2, 0.8, 0.09, 0.8, x, YC + 1.77, 2.4); } // the stacks
+  a.flag('us', 1.6, 0.4, YC + 0.9, -3.0, 0.9);
+}
+
+export const CIVIC = {
+  sf_city_hall: { draw: cityHall }, ferry_building: { draw: ferryBuilding, stone: 0xdcdcd6 },
+  war_memorial_opera_house: { draw: (a) => warMemorial(a, { fx: 10.0, back: -7.0, core: 5.5, wing: 7.2, opera: true }), stone: GR }, war_memorial_veterans_building: { draw: (a) => warMemorial(a, { fx: 8.0, back: -8.2, core: 5.0, wing: 6.6 }), stone: GR },
+  asian_art_museum: { draw: asianArt, stone: GR }, bill_graham_civic_auditorium: { draw: billGraham, stone: GR }, old_mint: { draw: oldMint, stone: 0xb8b3a5 },
+};

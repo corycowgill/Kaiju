@@ -168,6 +168,14 @@ export class Paint {
     R.forEach((p, i) => { const q = R[(i + 1) % R.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l > 1e-3) this.at((p[0] + q[0]) / 2, 0, (p[1] + q[1]) / 2, Math.atan2(-(q[1] - p[1]), q[0] - p[0]), (a) => fn(a, l, i)); });
     return this;
   }
+  /** A cornice on a wall, w wide with its foot at y: h high, standing out by `out`, dentils every `dent`. */
+  entab(c, w, x, y, h, out, dent = 0, z = 0) {
+    this.lump(c, w, h * 0.4, out * 0.3, x, y, z).lump(c, w + out * 0.8, h * 0.35, out * 0.8, x, y + h * 0.4, z).lump(c, w + out * 1.4, h * 0.25, out * 1.15, x, y + h * 0.75, z);
+    if (dent && !this.lite) { const n = Math.max(1, Math.round(w / dent)); for (let i = 0; i < n; i++) this.lump(c, dent * 0.45, h * 0.22, out * 0.62, x - w / 2 + (i + 0.5) * w / n, y + h * 0.18, z); }
+    return this;
+  }
+  /** The walls of a court in the middle of a block, looking in: fn(a, length, which). */
+  court(R, fn) { return this.sides(R, (a, l, i) => a.at(0, 0, 0, Math.PI, (b) => fn(b, l, i))); }
   /** A roof with four slopes on w x d, h high, its ridge r long (0: a point); flat on top if it is cut at k of its height. */
   hip(c, w, d, h, x, y, z, r = 0, k = 1, top = c) {
     const long = w >= d, tx = (w / 2) * (1 - k) + (long ? r / 2 : 0) * k, tz = (d / 2) * (1 - k) + (long ? 0 : r / 2) * k;
@@ -219,6 +227,46 @@ export class Paint {
       if (q.jamb && !lite) for (const s of [-1, 1]) this.lump(q.hoodc || c, q.jamb, spring, 0.035, q.u + s * (q.w / 2 + q.jamb / 2), b);
     }
     if (!lite) solid(from, x1);
+    return this;
+  }
+  /** Many storeys alike, light in triangles: panes set back behind whole piers and the bands under the sills. n bays, f floors of h each,
+   *  from y up. pier, sp: how much of a bay and of a floor is wall. mull, bar: a colour for the bars of its windows. */
+  grid(c, w, y, h, n, f, o = {}) {
+    const p = o.pier ?? 0.4, q = o.sp ?? 0.38, D = o.deep ?? 0.07, H = h * f, b = w / n, g = o.glass || 'glass', X = o.x || 0, sc = o.spc ?? c, sz = o.spz || 0, lite = this.lite;
+    return this.at(X, y, o.z || 0, 0, (a) => {
+      a.pane(g, w, H, 0, 0, -D);
+      for (let j = 0; j <= f; j++) { // (the wall over each window and under the next one)
+        const y0 = j ? (j - 1) * h + h - q * h * 0.45 : 0, y1 = j < f ? j * h + q * h * 0.55 : H; if (y1 - y0 < 1e-3) continue;
+        a.pane(sc, w, y1 - y0, 0, y0, -sz); if (lite) continue;
+        if (j < f) a.face(o.sill || sc, [-w / 2, y1, -sz], [w / 2, y1, -sz], [w / 2, y1, -D], [-w / 2, y1, -D]); if (j) a.face(sc, [-w / 2, y0, -D], [w / 2, y0, -D], [w / 2, y0, -sz], [-w / 2, y0, -sz]);
+      }
+      const P = p * b, out = o.out || 0;
+      for (let i = 0; i <= n; i++) {
+        const e = i === 0 || i === n, u = -w / 2 + i * b, l = i ? P / 2 : 0, r = i < n ? P / 2 : 0, pc = o.pc ?? c;
+        a.face(pc, [u - l, 0, out], [u + r, 0, out], [u + r, H, out], [u - l, H, out]); if (lite) continue;
+        if (r) a.face(pc, [u + r, 0, out], [u + r, 0, -D], [u + r, H, -D], [u + r, H, out]); if (l) a.face(pc, [u - l, 0, -D], [u - l, 0, out], [u - l, H, out], [u - l, H, -D]);
+        if (out && e) { if (!r) a.jamb(pc, u, -D, out, 0, H, 1); else a.jamb(pc, u, -D, out, 0, H, -1); }
+      }
+      if (o.mull !== undefined && !lite) for (let i = 0; i < n; i++) for (let k = 1; k < (o.mv ?? 2); k++) a.pane(o.mull, 0.02, H, -w / 2 + (i + 0.5) * b + (k / (o.mv ?? 2) - 0.5) * (b - P), 0, -D + 0.012);
+      if (o.bar !== undefined && !lite) for (let j = 0; j < f; j++) a.pane(o.bar, w, 0.02, 0, (j + 0.56 + q * 0.05) * h, -D + 0.013);
+    });
+  }
+  /** A front of storeys, from y up, in groups [{ h, f, n, k: 'grid' | 'arch' | 'rect' | 'plain' | 'band', .. }]: grid as above, the others openings cut in a wall
+   *  (w, oh: how much of the bay and of the storey they take, oy: how high they begin). pil: [w, d] flat piers on the bay lines, col: { r, kind } half columns. pitch: a bay's width. */
+  front(w, y, groups, o = {}) {
+    for (const G of groups) {
+      const c = G.c ?? o.c, f = G.f || 1, H = G.h * f, n = G.n || Math.max(1, Math.round(w / (G.pitch || o.pitch || 0.8))), b = w / n;
+      if (G.k === 'band') { this.lump(G.c ?? o.trim ?? c, w + (G.out ?? 0.08) * (o.ends ?? 1.99), G.h, G.out ?? 0.08, 0, y); if (G.cor && !this.lite) { const m = Math.round(w / G.cor); for (let i = 0; i < m; i++) this.lump(G.c ?? o.trim ?? c, G.cor * 0.45, G.h * 0.5, G.out * 0.6, (i + 0.5) * w / m - w / 2, y - G.h * 0.5); } } else if (G.k === 'plain') this.wall(c, w, y, H, [], G); else if (G.k === 'arch' || G.k === 'rect') { for (let j = 0; j < f; j++) this.wall(c, w, y + j * G.h, G.h, this.row(n, w, { glass: o.glass, frame: o.frame, ...G, w: b * (G.w ?? 0.5), h: G.h * (G.oh ?? 0.62), y: G.h * (G.oy ?? 0.2), arch: G.k === 'arch' ? G.rise || true : false }), G); } else this.grid(c, w, y, G.h, n, f, { glass: o.glass, ...G });
+      if (G.pil || G.col) for (let i = 0; i <= n; i += G.every || 1) { const u = Math.max(-w / 2 + (G.pil ? G.pil[0] / 2 : G.col.r * 1.3), Math.min(w / 2 - (G.pil ? G.pil[0] / 2 : G.col.r * 1.3), -w / 2 + i * b)); if (G.pil) { this.lump(G.pc ?? c, G.pil[0], H, G.pil[1], u, y); if (!this.lite && H > 0.5) this.lump(G.pc ?? c, G.pil[0] * 1.25, G.pil[0] * 0.6, G.pil[1] * 1.5, u, y + H - G.pil[0] * 0.6); } else this.column(G.pc ?? c, G.col.r, H, u, y, G.col.z ?? 0.02, G.col.kind || 'ionic', { half: true, n: 10 }); }
+      y += H;
+    }
+    return y;
+  }
+  /** A whole building on a plan: the same storeys on every side (sideOf(i, l): other groups for one of them, null: none), a roof. */
+  block(R, groups, o = {}) {
+    let y = o.y || 0; for (const G of groups) y += G.h * (G.f || 1);
+    this.sides(R, (a, l, i) => { const g = o.sideOf ? o.sideOf(i, l) : undefined; if (g !== null) a.front(l, o.y || 0, g || groups, o); });
+    if (o.roof !== null) { const p = o.para ?? 0.18; this.lid(o.roof ?? 0x9a968c, R, y - p); if (p) this.sides(grow(R, -0.09), (a, l) => a.face(o.c, [l / 2, y - p, 0], [-l / 2, y - p, 0], [-l / 2, y, 0], [l / 2, y, 0]).face(o.c, [-l / 2, y, 0.09], [l / 2, y, 0.09], [l / 2, y, 0], [-l / 2, y, 0])); }
     return this;
   }
   /** n openings alike along a wall w wide. */
