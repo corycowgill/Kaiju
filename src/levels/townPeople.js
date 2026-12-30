@@ -89,11 +89,12 @@ export class TownPeople {
   hit(x, z, r2) { let n = 0; for (const q of this.all) { if (q.gone) continue; const d = (q.x - x) ** 2 + (q.z - z) ** 2; if (q.left && (q.left[0] - x) ** 2 + (q.left[1] - z) ** 2 < r2) q.left = null; if (d < r2) { q.gone = true; n++; } else if (d < r2 + 700 && !q.fear) q.fear = 9; } return n; }
 
   _flee(q, k, dt) {
+    if (q.on) { const n = (q.x - k.x) ** 2 + (q.z - k.z) ** 2 < 1900; q.fear = n ? 9 : q.fear - dt; const r = q.fear > 0; q.fear = Math.max(0, q.fear); q.pose = r ? 'run' : 'walk'; q.v = r ? 2.6 + q.ph : 0.7; this._on(q, dt); return; } // (on a bridge there is one way to run)
     const dx = q.x - k.x, dz = q.z - k.z, d = Math.hypot(dx, dz) || 1; q.fear = d < FEAR + 14 ? 9 : q.fear - dt;
     if (q.fear <= 0) { q.fear = 0; q.pose = 'stand'; q.way = null; return; } // (out of breath, wherever that is)
-    if (q.late > 0) { q.late -= dt; if (d > 9) return; q.late = 0; } if (q.pose !== 'run') { if (q.pose === 'ride') q.left = [q.x, q.z, q.ry]; q.pose = 'run'; q.way = null; q.y = q.y > 0.7 && q.y < 5 ? q.y : 0.045; q.ry = Math.atan2(dx, dz); q.v = 2.7 + q.ph * 1.2; }
+    if (q.late > 0) { q.late -= dt; if (d > 9) return; q.late = 0; } if (q.pose !== 'run') { if (q.pose === 'ride') q.left = [q.x, q.z, q.ry]; q.pose = 'run'; q.way = null; q.y = this.ground ? this.ground(q.x, q.z) : 0.045; q.ry = Math.atan2(dx, dz); q.v = 2.7 + q.ph * 1.2; }
     const want = Math.atan2(dx, dz) + Math.sin(uTime.value * 0.7 + q.ph * 40) * 0.5; let a = want - q.ry; a = Math.atan2(Math.sin(a), Math.cos(a)); q.ry += Math.max(-4 * dt, Math.min(4 * dt, a));
-    const go = q.v * dt, W = this.walls; if (W(q.x, q.z)) { q.x += Math.sin(q.ry) * go; q.z += Math.cos(q.ry) * go; return; }
+    if (this.ground) q.y = this.ground(q.x, q.z); const go = q.v * dt, W = this.walls; if (W(q.x, q.z)) { q.x += Math.sin(q.ry) * go; q.z += Math.cos(q.ry) * go; return; }
     for (const t of q.ph < 0.5 ? [0, 0.7, -0.7, 1.4, -1.4, 2.2] : [0, -0.7, 0.7, -1.4, 1.4, -2.2]) { const r = q.ry + t, X = q.x + Math.sin(r) * 0.55, Z = q.z + Math.cos(r) * 0.55; if (W(X, Z)) continue; q.x += Math.sin(r) * go; q.z += Math.cos(r) * go; if (t) q.ry = r; return; }
   }
 
@@ -108,7 +109,7 @@ export class TownPeople {
     const w = this.world, v = w.crowdViewPosition || w.kaijuPos, k = w.kaijuPos, far = this.far > 0.5 ? this.far : 0, F = w.viewFrustum instanceof THREE.Frustum ? w.viewFrustum : null, reach = (this.lite ? 60 : REACH) ** 2, S = this.sets, c = this.sphere.center; if (far) this.far = 0; if (!v) return;
     for (const s of S) for (const m of s) if (m) m.count = 0; const B = this.bikes; if (B) B.count = 0;
     for (let i = 0; i < this.all.length; i++) {
-      const q = this.all[i]; if (q.gone) continue; const d2 = (q.x - v.x) ** 2 + (q.z - v.z) ** 2;
+      const q = this.all[i]; if (q.on?.destroyed) q.gone = true; if (q.gone) continue; const d2 = (q.x - v.x) ** 2 + (q.z - v.z) ** 2;
       if (k && !q.fear && (q.x - k.x) ** 2 + (q.z - k.z) ** 2 < FEAR * FEAR) q.fear = 9;
       if (q.fear && k) this._flee(q, k, dt); else if (q.way) { if (d2 < reach) this._on(q, dt); else if (far) this._on(q, far); }
       if (q.left && B && B.count < B.instanceMatrix.count && (q.left[0] - v.x) ** 2 + (q.left[1] - v.z) ** 2 < reach) this._bike(B, q, q.left[0], 0.08, q.left[1], q.left[2], true);

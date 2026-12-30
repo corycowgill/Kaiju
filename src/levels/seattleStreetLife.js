@@ -44,8 +44,10 @@ const PAVED = { pale: 1, brick: 1, stone: 1, weave: 1, setts: 1, conc: 1, deck: 
 // Pavements with people going up and down them: [names of streets, box, one in how many units]
 const WALKS = [[/^(Pike|Pine|Stewart|1st|2nd|3rd|4th|5th|6th|7th|Union|University|Seneca|Olive|Westlake)/, [-30, -125, 165, 90], 5], [/^(1st Avenue|2nd|Bell|Blanchard|Battery|Wall|Western|Vine)/, [-140, -215, 0, -60], 9], [/^(South|1st Avenue South|Occidental|Yesler|2nd|Cherry|James)/, [100, 135, 200, 262], 7], [/^(South (King|Jackson|Weller|Main)|Maynard|6th|7th|8th)/, [200, 195, 292, 262], 8], [/^(Westlake|Terry|Boren|Harrison|Thomas|Republican|Mercer|Fairview|9th)/, [40, -400, 160, -210], 12], [/^(Queen Anne|1st Avenue N|Mercer|Roy|Thomas|Denny)/, [-240, -400, -160, -225], 11], [/^Alaskan Way/, [-120, -90, 95, 205], 8], [/^(1st Avenue South|Occidental|South (Royal|Edgar)|Edgar|4th Avenue South)/, [100, 262, 210, 445], 8], [/^(Broadway|Pike|Pine|Melrose|Bellevue|Summit|Boylston)/, [205, -200, 293, -90], 10]];
 
+// Those who cross on foot above: [the bridge's id, from, to, how high, how many]
+const OVER = [['marion_bridge_1', [70.4, 122.7], [78.6, 117.5], 2.2, 5], ['marion_bridge_2', [78.6, 117.5], [84.4, 113.95], 2.2, 4], ['marion_bridge_3', [84.4, 113.95], [91.8, 109.4], 2.2, 4], ['marion_bridge_4', [91.8, 109.4], [100.4, 104.05], 2.2, 4], ['union_bridge', [33, 27.2], [26.5, 31.1], 2, 3], ['lenora_bridge', [-50.9, -40.8], [-45.6, -46.7], 2.2, 2], ['bell_bridge_1', [-97, -64.7], [-93.4, -68.8], 2.4, 2], ['weller_bridge_1', [199, 242.7], [193.2, 242.7], 0.09, 4], ['weller_bridge_2', [193.2, 242.7], [187.4, 242.7], 0.09, 4]];
 /** Everyone. people: TownPeople; zones: the parks' (seattle_parks.json); free(x, z): no house, no lane, no water there. */
-export function peopleTown({ people, zones, roads, lite, free, edgeAt }) {
+export function peopleTown({ people, zones, roads, lite, free, edgeAt, buildings }) {
   const k = lite ? 0.24 : 1, H = people;
   for (const z of zones) {
     const share = CROWD[z.name]; if (!share) continue; const y = 0.045 + (z.y || 0);
@@ -62,6 +64,7 @@ export function peopleTown({ people, zones, roads, lite, free, edgeAt }) {
   // (the water's side of Alaskan Way, however wide the game has made that)
   const shore = (P, n, w) => { let run = []; const cut = () => { if (run.length > 1) H.stroll(run, Math.max(1, Math.round(n * run.length)), w); run = []; }; along(P, 3, (p, q, x, z) => { for (let i = 0; i < 4; i++) { const e = edgeAt?.(x, z, w + 0.5); if (!e) break; const s = -e[2] + e[3] > 0 ? 1 : -1, o = e[6] + w + 0.55; x = e[0] + e[2] * s * o; z = e[1] + e[3] * s * o; } if (edgeAt?.(x, z, 0.1) || !free(x, z)) cut(); else run.push([x, z]); }); cut(); };
   shore([[-48, -26], [-20, -3], [2, 17], [19, 41], [38, 72], [56, 104], [66, 122]], 0.95 * k, 0.6); shore([[-124, -98], [-106, -84], [-76, -58], [-50, -35]], 0.55 * k, 0.35); H.stroll([[-205, -170], [-235, -190], [-262, -205]], Math.round(12 * k), 0.5);
+  for (const [id, a, b, y, n] of lite ? [] : OVER) { const on = buildings.find((q) => q.landmarkId === id || q.id === id); if (!on) continue; const from = H.all.length; H.stroll([a, b], n, 0.4, y); for (const q of H.all.slice(from)) q.on = on; }
   // the pavements
   for (const r of roads) {
     if (r.expressway || !r.name) continue; const W = WALKS.find(([re, box]) => re.test(r.name) && r.points.some((p) => p[0] > box[0] && p[0] < box[2] && p[1] > box[1] && p[1] < box[3])); if (!W) continue;

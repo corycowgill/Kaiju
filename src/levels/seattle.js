@@ -33,6 +33,7 @@ import { TownPeople, loadTownPeople, wallsOf } from './townPeople.js';
 import { Skin } from './seattleKit.js';
 import { planCycle, layCycle, layBell, onBell, districtLamps, districtOf, alongKerbs, furnishKerbs, bicycle } from './seattleKerb.js';
 import { hangSigns } from './seattleSigns.js';
+import { gulls, dogs, steam } from './seattleAir.js';
 import { layMarket, peopleTown, onPikePlace, marketStreet } from './seattleStreetLife.js';
 import { digRails, layRails, amongCars, inlaid } from './seattleRails.js';
 import { hangWires } from './seattleWires.js';
@@ -50,7 +51,7 @@ import { HERO_BOXES } from './seattle_hero_boxes.js';
 import { BERTHS } from './seattleShore.js';
 import { OWN, onOwn, stoodIn, settleLandmarks, raiseLandmarks } from './seattleLandmarks.js';
 import { loadParks, settleParks, inParks, parkZones, buildParks, crowded } from './seattleParks.js';
-import { Waters, Beds } from './seattleParkKit.js';
+import { Waters, Beds, within } from './seattleParkKit.js';
 import { launchBoats } from './seattleBoats.js';
 
 // Real buildings from tools/chicago_buildings (KAIJU_CITY=seattle): one-off models at true size on their
@@ -578,7 +579,7 @@ export function buildSeattle(scene, world, opts, K) {
   // The outside of the play rectangle as four convex regions (half-plane lists [nx, nz, c]: nx*x + nz*z <= c)
   const OUTSIDE = [[[1, 0, B.minX]], [[-1, 0, -B.maxX]], [[-1, 0, -B.minX], [1, 0, B.maxX], [0, 1, B.minZ]], [[-1, 0, -B.minX], [1, 0, B.maxX], [0, -1, -B.maxZ]]];
   const animators = [];
-  const makeParkTree = createSeattleTrees(K, lite, glb);
+  const forest = [], growTree = createSeattleTrees(K, lite, glb), makeParkTree = (...a) => { const o = growTree(...a); forest.push(o); return o; };
   K.onTemplatesReady((sc, get) => {
     for (const g of [..._kitDefs(), ...SEATTLE_LANDMARK_GLBS.filter((d) => d.ready).map((d) => ({ ...d, url: SEATTLE_BASE + d.file }))]) {
       get(g.url)?.traverse((o) => {
@@ -1317,6 +1318,11 @@ export function buildSeattle(scene, world, opts, K) {
       lay();
     }
     stats.freeways = freeway.stats;
+    { // (no tree up through a ramp)
+      const over = (x, z) => { let t = 0; for (const D of freeway.decks) for (let i = 1; i < D.P.length; i++) { const a = D.P[i - 1], b = D.P[i], X = b[0] - a[0], Z = b[1] - a[1], u = Math.max(0, Math.min(1, ((x - a[0]) * X + (z - a[1]) * Z) / (X * X + Z * Z || 1))), h = D.h[i - 1] + (D.h[i] - D.h[i - 1]) * u; if (h > 0.2 && h < 3.4 && Math.hypot(x - a[0] - X * u, z - a[1] - Z * u) < D.hw + 0.35) t = h; } return t; };
+      const near = freeway.decks.map((D) => D.P.reduce((b, p) => [Math.min(b[0], p[0]), Math.min(b[1], p[1]), Math.max(b[2], p[0]), Math.max(b[3], p[1])], [1e9, 1e9, -1e9, -1e9])); let cut = 0;
+      for (const o of forest) { const { x, z } = o.position; if (o.parent && near.some((b) => x > b[0] - 4 && x < b[2] + 4 && z > b[1] - 4 && z < b[3] + 4) && over(x, z)) { scene.remove(o); cut++; } } forest.length = 0; stats.treesUnderRamps = cut;
+    }
     if (i5) stats.i5 = i5.build({ scene, world, addBatch, polygonGeom, tree: (x, z, s, kind) => { scene.add(makeParkTree(x, z, s * PS, kind)); trees++; }, clear: (x, z) => !inBuilding(x, z) && !onRoad(x, z, 0.4) });
     if (dug) {
       const deep = world.cutDepth, beds = new Beds(lite); world.cutDepth = (x, z) => (dug.pit(x, z) ? Math.max(0, -dug.y(x, z)) : deep(x, z));
@@ -1737,11 +1743,17 @@ export function buildSeattle(scene, world, opts, K) {
 
   // The Market's street, and the people of the town (seattleStreetLife.js, townPeople.js)
   if (glb) {
-    people.walls = wallsOf(buildings); const beds = new Beds(lite), clear = (x, z) => !isWater(x, z) && !onRing(x, z) && !inRingBox(x, z, 1, 1) && !dug?.has(x, z) && !i5?.has(x, z);
+    const houses = wallsOf(buildings), piers = parkZones().filter((z) => z.y > 0.3).flatMap((z) => Object.values(z.ground).flat().map((P) => [z.y + 0.045, P])); people.walls = (x, z) => houses(x, z) || isWater(x, z); people.ground = (x, z) => piers.find(([, P]) => within(x, z, P))?.[0] ?? 0.045; const beds = new Beds(lite), clear = (x, z) => !isWater(x, z) && !onRing(x, z) && !inRingBox(x, z, 1, 1) && !dug?.has(x, z) && !i5?.has(x, z);
     if (kerbAt) stats.signs = hangSigns({ scene, world, lite, animators, edgeAt: kerbAt, walls: people.walls, houseAt: wallsOf(buildings, true), ok: clear, free: (x, z) => clear(x, z) && !streets?.on(x, z) && !people.walls(x, z), people,
       park: (x, z, ry, only) => { const c = K.makeParkedCar(x, z, ry, only); if (c) scene.add(c); return !!c; } });
     layMarket({ beds, addBatch, ribbon, lite, ok: clear }); beds.build(scene, world, 'market street');
-    stats.people = peopleTown({ people, zones: parkZones(), roads, lite, edgeAt: kerbAt, free: (x, z) => clear(x, z) && !streets?.on(x, z, 0.1) && !people.walls(x, z) }); { const a = new Skin(lite); bicycle(a); people.bike = a.build().children[0]; } people.build(scene);
+    stats.people = peopleTown({ people, zones: parkZones(), roads, lite, edgeAt: kerbAt, buildings, free: (x, z) => clear(x, z) && !streets?.on(x, z, 0.1) && !people.walls(x, z) }); { const a = new Skin(lite); bicycle(a); people.bike = a.build().children[0]; } people.build(scene);
+    // Gulls on the lamps and timbers of the piers, dogs in their parks, steam from the mains (seattleAir.js)
+    if (!lite) {
+      const spots = parkZones().filter((z) => /waterfront|pier|greenway|sculpture|lake_union/.test(z.name)).flatMap((z) => [...(z.things['lamp:mast'] || []).map(([x, q]) => [x, (z.y || 0) + 2.33, q]), ...(z.things.timber || []).map(([x, q]) => [x, (z.y || 0) + 0.19, q])]).filter(([x, , q]) => clear(x, q));
+      stats.air = { gulls: gulls({ scene, world, animators, lite, spots }), dogs: dogs({ scene, world, animators, lite, parks: [[-33.9, -129.6, 2.6, 5], [21.2, -242.6, 4, 6], [39.4, -160.8, 2.6, 5], [202.6, -130.5, 2.4, 4], [147.9, -236, 3, 4], [-110, -300, 6, 4]], walk: (x, z) => clear(x, z) && !streets?.on(x, z, 0.2) && !houses(x, z) }),
+        steam: steam({ scene, world, animators, lids: net.nodes.filter((n) => n.edges.length > 2 && n.x > 40 && n.x < 172 && n.z > -60 && n.z < 150 && clear(n.x, n.z)).filter((n, i, l) => i % Math.ceil(l.length / 14) === 0).map((n) => [n.x + 1.3, n.z + 0.9]) }) };
+    }
     animators.push(people); world.people = people; { const prev = world.crowdHit; world.crowdHit = (x, z, r2) => people.hit(x, z, r2) + (prev ? prev(x, z, r2) : 0); } // (the ring has its own audience)
   }
 
