@@ -49,6 +49,8 @@ export function nycFacade(material, file) {
   material.roughness = glass ? 0.35 : Math.max(material.roughness, /roof/i.test(material.name) ? 0.8 : 0.7);
   material.metalness = 0;
   material.emissiveIntensity = Math.min(material.emissiveIntensity, 0.25);
+  // (steelwork: the close-up look (look.js) lays courses of brick over any warm wall unless its AO strength is 0; the bus terminal's trusses are dark)
+  if (/^(port_authority_bus|queensboro_bridge|the_shed)/.test(file.split('/').pop())) { material.aoMapIntensity = 0; if (/^port_auth.*palette/.test(material.name)) material.color.setHex(0xa39a92); }
 }
 /** Per frame (world time). */
 export function tickNycMaterials(time) { tickChicagoMaterials(time); }

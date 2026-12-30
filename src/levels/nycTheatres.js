@@ -215,6 +215,13 @@ export function buildTheatres(c) {
     const w = 12.2, d = 9.8, h = 4.2, f = d / 2, q = house({ w, d, h, doors: 5.4, seed: 33, lite, stage: 1.3 });
     q.box(0x17181b, 11.4, 3.3, 0.24, 0, 1.55, f + 0.1); q.wall('screen1', 3.6, 3.1, -3.8, 1.65, f + 0.235, 0, { n: 1, m: 1 }); q.box(0x15305e, 7.3, 3.1, 0.02, 1.75, 1.65, f + 0.225); q.sign('THE LONG', 'blue', 0.95, 1.75, 3.3, f + 0.25, 0, { w: 6.6 }); q.sign('INTERMISSION', 'blue', 0.95, 1.75, 2.1, f + 0.25, 0, { w: 6.8 });
     marquee(q, f, { w: 8.4, title: 'WINTER GARDEN - THE LONG INTERMISSION', name: 'WINTER GARDEN', d: 1.05 }); vane(q, f, 5.6, 6.6, 'WINTER GARDEN', 'red', 0.36);
+    { // its back, a whole block front of Seventh Avenue: boards, cases of bills, the scene dock and the stage door, a fire stair (a bare brick wall till then)
+      const b = -f, R = Math.PI; q.box(TERRA, w, 0.1, 0.08, 0, 1.12, b - 0.03); q.wall('ashlar', w, 1.12, 0, 0, b - 0.03, R);
+      for (const [x, k, bw] of [[4.1, 'screen2', 3.2], [0.4, 'screen3', 3.2]]) { q.box(0x17181b, bw + 0.2, 2.5, 0.16, x, 1.4, b - 0.07); q.wall(k, bw, 2.3, x, 1.5, b - 0.165, R, { n: 1, m: 1 }); for (const s of [-1, 0, 1]) { q.box('iron', 0.03, 0.03, 0.4, x + s * bw * 0.36, 3.95, b - 0.3); q.box('bulb', 0.12, 0.05, 0.08, x + s * bw * 0.36, 3.92, b - 0.5); } }
+      for (let i = 0; i < 5; i++) { const x = 5.3 - i * 1.15; q.box('bronze', 0.8, 0.86, 0.06, x, 0.16, b - 0.06); q.wall(['screen1', 'screen4', 'screen2'][i % 3], 0.7, 0.76, x, 0.21, b - 0.095, R, { n: 1, m: 1 }); }
+      q.box(0x4a4d50, 1.3, 1.5, 0.05, -1.9, 0.02, b - 0.06); q.wall('doors', 0.7, 0.74, -3.2, 0.03, b - 0.06, R, { n: 1 }); q.box(0xa3161c, 0.95, 0.05, 0.5, -3.2, 0.86, b - 0.28); q.sign('STAGE DOOR', 'gold', 0.12, -3.2, 0.95, b - 0.1, R, { w: 0.95 });
+      for (let j = 0; j < 3; j++) { const y = 1.45 + j * 0.92; q.box(0x25292b, 1.9, 0.04, 0.36, -4.6, y, b - 0.2); q.rail(0x25292b, [-5.55, b - 0.37], [-3.65, b - 0.37], y + 0.04, 0.24, 0.12); for (const x of [-5.1, -4.1]) q.wall('buffwin', 0.4, 0.62, x, y + 0.08, b - 0.02, R, { n: 1, m: 1 }); if (j < 2) q.limb(0x25292b, [-5.3 + (j % 2) * 1.4, y + 0.04, b - 0.2], [-3.9 - (j % 2) * 1.4, y + 0.92, b - 0.2], 0.04, 0.04, 4); }
+    }
     put('winter_garden_theatre', 'Winter Garden Theatre', 'w', [-7.5, -1.9], G, w, d, h, q, { hp: 170 });
   }
   { // the Ed Sullivan Theater: a thirteen-storey office block of brown brick, Gothic along its top, over a long blue marquee (to the east)

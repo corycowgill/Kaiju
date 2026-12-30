@@ -26,7 +26,7 @@ function letters(c, Q) {
 /** Tudor City's bridge over 42nd Street: a stone deck on two piers and a flat arch, a stair down to the street at each end of it. */
 function tudorBridge(c, Q) {
   const T = ownAt('tudor_city_bridge'), q = new Skin(), Y = 1.55, L = 9.3, w = 2.6, S1 = 0xa89a86;
-  span(q, S1, 7.4, 0.62, 0, 0.42, w, 0, Y - 0.62, 0, Math.PI / 2, 12); q.lid(0x8d8a82, w, L, 0, Y + 0.01, 0); q.add(0x6f685c, quads([[[w / 2, Y - 0.24, L / 2], [-w / 2, Y - 0.24, L / 2], [-w / 2, Y - 0.24, -L / 2], [w / 2, Y - 0.24, -L / 2]]]));
+  span(q, S1, 7.4, 0.62, 0, 0.42, w, 0, Y - 0.62, 0, Math.PI / 2, 12); q.lid(0x8d8a82, w, L, 0, Y + 0.01, 0); q.lid('asphalt', 1.66, L, 0, Y + 0.03, 0); for (let i = 0; i < 8; i++) q.box(0xd9b23a, 0.045, 0.012, 0.62, 0, Y + 0.036, -L / 2 + 0.6 + i * (L - 1.2) / 7); for (const s of [-1, 1]) q.box(0xb3ada0, 0.06, 0.05, L, s * 0.86, Y + 0.01, 0); /* (the roadway of Tudor City Place, between its kerbs) */ q.add(0x6f685c, quads([[[w / 2, Y - 0.24, L / 2], [-w / 2, Y - 0.24, L / 2], [-w / 2, Y - 0.24, -L / 2], [w / 2, Y - 0.24, -L / 2]]]));
   for (const s of [-1, 1]) { q.block('ashlar', w, Y - 0.02, 0.9, 0, 0, s * (L / 2 - 0.45)); q.rail(S1, [s * (w / 2 - 0.06), -L / 2], [s * (w / 2 - 0.06), L / 2], Y, 0.22, 0.16, { cap: 0xb7a994, top: 0.05, wide: 0.12, post: 0.06 }); q.sign('TUDOR CITY', 'gold', 0.24, s * (w / 2 + 0.03), Y - 0.24, 0, s * Math.PI / 2, { w: 2.4, back: 0x5a5144, board: 0.02, thick: 0.03 }); for (const v of [-1, 1]) lamp(q, s * (w / 2 - 0.1), v * 3.9, 0.6, { y: Y + 0.24, n: 1, c: 'iron' }); }
   const b = Q.put('tudor_city_bridge', T.x, T.z, T.rot, [w, L, 1.85], q, { hp: 90, tint: S1, one: false }); if (b) b.overhead = true;
 }
@@ -61,6 +61,9 @@ function doorsAndSteps(c, Q) {
   for (let i = 0; i < 9; i++) { const x = -12 + i * 3; b.wall([1, 4, 7].includes(i) ? 'doors' : 'shops', 2.7, 0.88, x, 0.03, 119.62 * M, 0); b.box(0x55595d, 0.2, 1, 0.12, x + 1.5, 0, 119.6 * M); }
   b.box(0xd8dcde, 27.6, 0.16, 0.42, 0, 0.98, 119.5 * M + 0.2); b.box('cream', 27, 0.02, 0.3, 0, 0.97, 119.5 * M + 0.2); for (const x of [-9, 0, 9]) b.sign('PORT AUTHORITY BUS TERMINAL', 'blue', 0.17, x, 0.98, 119.5 * M + 0.43, 0, { w: 4 });
   for (let i = 0; i < 6; i++) { const x = -13 + i * 2.05, y = 1.16; b.box('dark', 1.7, 0.84, 0.05, x, y, 119.35 * M); b.box(0xe9ecee, 0.62, 0.6, 0.12, x, y + 0.06, 119.5 * M); b.box('glass', 0.54, 0.26, 0.02, x, y + 0.3, 119.5 * M + 0.065); b.box([0x24509a, 0xa3161c, 0x1f7a4c][i % 3], 0.62, 0.07, 0.02, x, y + 0.14, 119.5 * M + 0.065); b.box('bulb', 0.4, 0.05, 0.02, x, y + 0.58, 119.5 * M + 0.065); for (const s of [-1, 1]) b.box('cream', 0.08, 0.05, 0.02, x + s * 0.23, y + 0.08, 119.5 * M + 0.07); b.box(0xf0c23a, 0.05, 0.84, 0.08, x + 1.02, y, 119.45 * M); }
+  // (and along 42nd and 41st Streets shops and ways in under the trusses, where there was a bare wall)
+  for (const [s, x0, z0, n] of [[1, 13.8, 3, 7], [-1, 14.1, -14.6, 13]]) for (let i = 0; i < n; i++) { const z = z0 + i * 3, x = s * (x0 + 0.07); if (z > 22.4) continue;
+    b.box(0x2f3336, 0.08, 1.02, 3, s * (x0 + 0.02), 0, z); b.wall(i % 4 === 2 ? 'doors' : 'shops', 2.7, 0.86, x, 0.03, z, s * Math.PI / 2); b.box(0x55595d, 0.1, 1.02, 0.2, x, 0, z + 1.5); b.box(0xd8dcde, 0.34, 0.1, 3, s * (x0 + 0.2), 1, z); if (i % 4 === 2) b.sign(['BUSES', 'SUBWAY'][(i >> 2) % 2], 'blue', 0.15, s * (x0 + 0.38), 0.98, z, s * Math.PI / 2, { w: 1.4 }); }
   Q.hang('port_authority_bus_terminal', b, -0.503 + Math.PI / 2, {});
 }
 
