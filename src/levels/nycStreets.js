@@ -10,7 +10,7 @@ const ONE = {
   '1st Avenue': { w: 4.5, bus: 1, bike: 1, park: 'l' }, '2nd Avenue': { w: 4.5, bus: 1, bike: 1, park: 'l' }, '3rd Avenue': { w: 4.4, bus: 1, park: 'l' },
   'Lexington Avenue': { w: 3.3, bus: 1, park: 'l' }, 'Madison Avenue': { w: 3.4, bus: 1 }, '5th Avenue': { w: 4, bus: 2 }, '6th Avenue': { w: 4.5, bus: 1, bike: 1, park: 'l' },
   '7th Avenue': { w: 4.4, park: 'lr' }, Broadway: { w: 3.5, bike: 1, park: 'l' }, '8th Avenue': { w: 4.6, bus: 1, bike: 1, park: 'l' }, '9th Avenue': { w: 4.5, bike: 1, park: 'lr' },
-  'Columbus Avenue': { w: 4.5, bike: 1, park: 'lr' }, 'Amsterdam Avenue': { w: 4.5, bike: 1, park: 'lr' }, '10th Avenue': { w: 4.4, park: 'lr' }, '11th Avenue': { w: 4.4, park: 'lr' },
+  'Columbus Avenue': { w: 4.5, bike: 1, park: 'lr' }, 'Amsterdam Avenue': { w: 4.5, bike: 1, park: 'lr' }, '10th Avenue': { w: 4.4, park: 'lr' }, '11th Avenue': { w: 4.4, park: 'lr' }, 'Columbus Circle': { w: 2.45 }, // (two lanes round it, and nobody parks there)
 };
 const TWO = {
   'Park Avenue': { w: 7, median: 0.62, park: 'r' }, '12th Avenue': { w: 7, median: 0.5 }, 'West 34th Street': { w: 4.4, bus: 1 }, 'East 34th Street': { w: 4.4, bus: 1 }, 'West 42nd Street': { w: 4.4, bus: 1 }, 'East 42nd Street': { w: 4.4, bus: 1 },
@@ -43,6 +43,30 @@ export function streetsInLayout(L, S) {
     r.rule = u; r.width = u.w; by.set(r.id, r);
   }
   for (const e of L.netRoads) { const r = by.get(e.road); if (r) { e.width = r.width; e.rule = r.rule; if (r.way) e.way = r.way; } }
+  joinEnds(L.netRoads);
+}
+
+/** For the cars only: the links over an avenue's middle, and a few side streets, end on a street that has no point there, or just short of it. They
+ *  drove in, turned round and stood in a heap at its mouth. Such an end becomes a point of the street it meets (not a tunnel's or a raised road's). */
+function joinEnds(roads) {
+  const key = (p) => Math.round(p[0] / 0.3) + ':' + Math.round(p[1] / 0.3), count = new Map(); // (the net's own way of telling one point from another)
+  for (const r of roads) r.points.forEach((p, i) => { const k = key(p); count.set(k, (count.get(k) || 0) + (i && i < r.points.length - 1 ? 2 : 1)); });
+  for (const r of roads) for (const last of [false, true]) {
+    if (r.ride || r.points.length < 2) continue;
+    const i = last ? r.points.length - 1 : 0, p = r.points[i]; if (count.get(key(p)) !== 1) continue;
+    let best = r.way ? 0.7 : 2.6, at = null;
+    for (const o of roads) if (o !== r && !o.ride) for (let k = 0; k + 1 < o.points.length; k++) {
+      const [ax, az] = o.points[k], [bx, bz] = o.points[k + 1], dx = bx - ax, dz = bz - az, l = dx * dx + dz * dz; if (l < 1e-6) continue;
+      const t = Math.max(0, Math.min(1, ((p[0] - ax) * dx + (p[1] - az) * dz) / l)), x = ax + dx * t, z = az + dz * t, d = Math.hypot(p[0] - x, p[1] - z);
+      if (d < best) { best = d; at = { o, k, t, x, z, l: Math.sqrt(l) }; }
+    }
+    if (!at) continue;
+    // (at the street's own point where that is near, else at a new one)
+    const { o, k, t, l } = at, q = t * l < 0.4 ? o.points[k] : (1 - t) * l < 0.4 ? o.points[k + 1] : [at.x, at.z];
+    if (q[0] === at.x && q[1] === at.z && t > 0 && t < 1) o.points = [...o.points.slice(0, k + 1), q, ...o.points.slice(k + 1)];
+    if (best < 0.6) r.points = r.points.map((v, j) => (j === i ? [...q] : v)); else r.points = last ? [...r.points, [...q]] : [[...q], ...r.points];
+    count.set(key(q), 3);
+  }
 }
 
 /** The pavements as walks, a stretch between two corners each: { x0, z0, x1, z1, nx, nz (to the roadway), big, name }, along the middle of the pavement. free(x, z): where one can walk. */

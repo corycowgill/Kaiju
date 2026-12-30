@@ -7726,6 +7726,21 @@ const CAR_GLBS_FALLBACK = [
 ];
 // How far over the street a car's own origin stands
 const ROAD_Y = 0.27;
+/** The ways into short ends one can only turn round in (edge * 2, + 1 when it is driven from b to a): no exit but back, or none but into another such. */
+function _traps(net) {
+  if (net._trap) return net._trap;
+  const dead = new Map(); let more = true;
+  for (let k = 0; more && k < 12; k++) {
+    more = false;
+    net.edges.forEach((e, ei) => { for (const d of [0, 1]) {
+      const key = ei * 2 + d; if (dead.has(key) || (e.way && (e.way > 0) !== (d === 0))) continue;
+      const to = d ? e.a : e.b, on = net.nodes[to].edges.filter((q) => q !== ei && _open(net.edges[q], to)); if (e.way && !on.length) continue;
+      const deep = on.map((q) => dead.get(q * 2 + (net.edges[q].a === to ? 0 : 1))); if (deep.includes(undefined)) continue;
+      const len = e.len + Math.max(0, ...deep); if (len < 20) { dead.set(key, len); more = true; }
+    } });
+  }
+  return (net._trap = dead);
+}
 /** Where a lane runs from the middle of its street: each side has as many as fit it, the kerb's own (parked cars) left out. */
 function laneOffset(e, lane) {
   const half = e.laneOff * 2, u = e.rule;
@@ -8008,9 +8023,16 @@ export class Car {
       if (c === this || c.from !== this.from || (queue ? _laneNo(e, c.lane) !== mine : c.lane !== this.lane) || c.t <= this.t) continue;
       if (c.t - this.t < gap) { gap = c.t - this.t; lead = c; }
     }
-    if (queue && !lead) for (let q = e, from = this.from, run = e.len - this.t; run < this.len * 1.5 + 3 && q.on?.[from] !== undefined;) {
-      const k = q.on[from]; from = from === q.a ? q.b : q.a; q = this.net.edges[k];
-      for (const c of this.net._occ.get(k) || []) if (!c.dead && c !== this && c.from === from && now - c._seen < 500 && _laneNo(q, c.lane) === mine && run + c.t < gap) { gap = run + c.t; lead = c; }
+    // (streets full all round a block, each queue's head waiting for the tail of the next: after some seconds one takes another way, or squeezes in)
+    if (queue) {
+      if (this.speed < 0.15 && !this._red) { const w = this._still || 0; this._still = w + dt; if (Math.floor(this._still / 2.5) > Math.floor(w / 2.5)) this._aheadOf = -1; if (this._still > 9 + (this._rides || 0) * 8) { this._still = 0; this._push = 1.5; } } else if (this.speed > 0.6) this._still = 0;
+      if (this._push > 0) this._push -= dt;
+    }
+    if (queue && !lead && !(this._push > 0)) for (let q = e, from = this.from, run = e.len - this.t; run < this.len * 1.5 + 3;) {
+      // (on over the end of it, and at a junction into the street it means to take)
+      const k = q.on?.[from] ?? (q === e ? this._ahead() : -1); if (k < 0) break;
+      from = from === q.a ? q.b : q.a; q = this.net.edges[k]; const its = _laneNo(q, q.rule ? _laneIn(this, q) : this.lane);
+      for (const c of this.net._occ.get(k) || []) if (!c.dead && c !== this && c.from === from && now - c._seen < 500 && _laneNo(q, c.lane) === its && run + c.t < gap) { gap = run + c.t; lead = c; }
       if (lead) break;
       run += q.len;
     }
@@ -8020,11 +8042,12 @@ export class Car {
       if (bump < near) v = Math.min(v, lead.speed) * Math.max(0, Math.min(1, (bump - stop) / (near - stop)));
     }
     // A red light (levels/signals.js): stop at its line, unless already over it, or running from the kaiju
+    this._red = false;
     let light = !this._flees && e.lights && e.lights[this.from === e.a ? e.b : e.a];
     while (light && light.next && light.line - this.t - this.len / 2 <= -0.25) light = light.next; // (several junctions on one edge: the next of them)
     if (light) {
       const room = light.line - this.t - this.len / 2, c = lightAt(this.net.signals.time, light.across);
-      if (room > -0.25 && (c === 'red' || (c === 'yellow' && room > this.speed * 0.5))) { const s = Math.max(0, room - 0.12) * 2.2; if (s < v) { v = s; if (this.speed > s) this.speed = s; } }
+      if (room > -0.25 && (c === 'red' || (c === 'yellow' && room > this.speed * 0.5) || (queue && room < 1.5 && !(this._push > 0) && light.line < e.len && this._shut()))) { this._red = c !== 'green'; const s = Math.max(0, room - 0.12) * 2.2; if (s < v) { v = s; if (this.speed > s) this.speed = s; } }
     }
     // A train on the line across the street (levels/metraLine.js): wait for it, unless already over the rails
     if (e.rail && !this._flees) for (const r of e.rail) {
@@ -8032,6 +8055,49 @@ export class Car {
       if (room > -0.6 && room < 12 && r.busy()) { const s = Math.max(0, room - 0.12) * 2.2; if (s < v) { v = s; if (this.speed > s) this.speed = s; } }
     }
     this.speed += (v - this.speed) * Math.min(1, dt * 4);
+  }
+
+  /** The edge it takes at the end of this one: chosen once, before it is there. -1: off the map, -2: back the way it came. */
+  _ahead() {
+    if (this._aheadOf === this.edge && this._aheadFrom === this.from) return this._next;
+    const net = this.net, e = net.edges[this.edge], node = this.from === e.a ? e.b : e.a;
+    this._aheadOf = this.edge; this._aheadFrom = this.from;
+    let out = net.oneWay ? net.nodes[node].edges.filter((ei) => _open(net.edges[ei], node)) : net.nodes[node].edges;
+    // (not into a stub of a street it could only turn round in, if there is another way)
+    if (net.signals?.queue && out.length > 1) { const trap = _traps(net), on = out.filter((ei) => ei === this.edge || !trap.has(ei * 2 + (net.edges[ei].a === node ? 0 : 1))); if (on.some((ei) => ei !== this.edge)) out = on; }
+    // Any edge but the one we came along (U-turn only at dead ends)
+    let next = this.edge;
+    if (net.oneWay && !out.some((ei) => ei !== this.edge)) return (this._next = e.way ? -1 : -2);
+    // (mostly straight on, as the traffic of an avenue goes)
+    const on = net.oneWay && Math.random() < 0.72 ? out.find((ei) => { const q = net.edges[ei], s = (q.a === node ? 1 : -1) * (this.from === e.a ? 1 : -1); return ei !== this.edge && (q.dx * e.dx + q.dz * e.dz) * s > 0.8 && _mayUse(this, q); }) : undefined;
+    if (on !== undefined) next = on;
+    else if (out.length > 1 || out[0] !== this.edge) {
+      const wide = this.minRoadW || this.lorry ? out.filter((ei) => ei !== this.edge && _mayUse(this, net.edges[ei])) : [];
+      // (queue: rather into a street with room in it than into the tail of those who wait at its lights)
+      const room = net.signals?.queue && out.length > 2 ? (wide.length ? wide : out).filter((ei) => ei !== this.edge && _clearAt(net, this, ei, node, 0)) : [];
+      if (room.length) next = room[Math.floor(Math.random() * room.length)];
+      else if (wide.length) next = wide[Math.floor(Math.random() * wide.length)];
+      else do { next = out[Math.floor(Math.random() * out.length)]; } while (next === this.edge);
+    }
+    return (this._next = next);
+  }
+
+  /** Is there room for it on edge ei, entered from node, t units along: nobody of its lane there, nor just over the end of a short one? */
+  _roomOn(ei, node, t) {
+    const net = this.net, now = performance.now();
+    for (let q = net.edges[ei], k = ei, from = node, run = 0; ;) {
+      const its = _laneNo(q, q.rule ? _laneIn(this, q) : this.lane);
+      for (const c of net._occ.get(k) || []) if (c !== this && !c.dead && c.from === from && now - c._seen < 500 && _laneNo(q, c.lane) === its && Math.abs(run + c.t - t) < (c.len + this.len) * 0.5 + 0.12) return false;
+      run += q.len; if (run > t + this.len + 1.2 || (k = q.on?.[from] ?? -1) < 0) return true;
+      from = from === q.a ? q.b : q.a; q = net.edges[k];
+    }
+  }
+
+  /** At its line with the light green: does the queue in the street it takes stand back to the junction? Then it waits, and keeps the crossing clear. */
+  _shut() {
+    const k = this._ahead(); if (k < 0) return false;
+    const e = this.net.edges[this.edge], node = this.from === e.a ? e.b : e.a, q = this.net.edges[k], its = _laneNo(q, q.rule ? _laneIn(this, q) : this.lane), now = performance.now();
+    return (this.net._occ.get(k) || []).some((c) => c !== this && !c.dead && c.from === node && c.speed < 0.8 && now - c._seen < 500 && _laneNo(q, c.lane) === its && c.t - c.len / 2 < this.len + 3);
   }
 
   _netPose(moved = 0) {
@@ -8079,26 +8145,14 @@ export class Car {
     this.t += this.speed * dt;
     let guard = 0;
     while (this.t > e.len && guard++ < 4) {
+      const node = this.from === e.a ? e.b : e.a, next = this._ahead();
+      // (the queue stands back to here: it waits its turn at the mouth of the street. They drove on into one another, a heap of them at every busy
+      //  corner. Not for ever: _push, in _follow)
+      if (next >= 0 && net.signals?.queue && !this._flees && !(this._push > 0) && !this._roomOn(next, node, this.t - e.len)) { this.t = e.len; this.speed = 0; break; }
+      this._aheadOf = -1;
       this.t -= e.len;
-      const node = this.from === e.a ? e.b : e.a;
-      const out = net.oneWay ? net.nodes[node].edges.filter((ei) => _open(net.edges[ei], node)) : net.nodes[node].edges;
-      // Any edge but the one we came along (U-turn only at dead ends)
-      let next = this.edge;
-      if (net.oneWay && !out.some((ei) => ei !== this.edge)) {
-        if (!e.way) { this.from = node; continue; }
-        this._comeIn(); e = net.edges[this.edge]; break; // (off the end of the map: in again somewhere else)
-      }
-      // (mostly straight on, as the traffic of an avenue goes)
-      const on = net.oneWay && Math.random() < 0.72 ? out.find((ei) => { const q = net.edges[ei], s = (q.a === node ? 1 : -1) * (this.from === e.a ? 1 : -1); return ei !== this.edge && (q.dx * e.dx + q.dz * e.dz) * s > 0.8 && _mayUse(this, q); }) : undefined;
-      if (on !== undefined) next = on;
-      else if (out.length > 1 || out[0] !== this.edge) {
-        const wide = this.minRoadW || this.lorry ? out.filter((ei) => ei !== this.edge && _mayUse(this, net.edges[ei])) : [];
-        // (queue: rather into a street with room in it than into the tail of those who wait at its lights)
-        const room = net.signals?.queue && out.length > 2 ? (wide.length ? wide : out).filter((ei) => ei !== this.edge && _clearAt(net, this, ei, node, 0)) : [];
-        if (room.length) next = room[Math.floor(Math.random() * room.length)];
-        else if (wide.length) next = wide[Math.floor(Math.random() * wide.length)];
-        else do { next = out[Math.floor(Math.random() * out.length)]; } while (next === this.edge);
-      }
+      if (next === -2) { this.from = node; continue; }
+      if (next === -1) { this._comeIn(); e = net.edges[this.edge]; break; } // (off the end of the map: in again somewhere else)
       this.edge = next;
       this.from = node;
       e = net.edges[next];
@@ -8257,7 +8311,7 @@ function _busyEdge(net) {
 const _clearAt = (net, c, ei, from, t) => !(net._occ?.get(ei) || []).some((o) => o !== c && !o.dead && o.from === from && Math.abs(o.t - t) < (o.len + c.len) * 0.6);
 
 const _tfF = new THREE.Frustum(), _tfM = new THREE.Matrix4(), _tfS = new THREE.Sphere(new THREE.Vector3(), 4);
-let _tfAt = 0, _tfNear = 0, _tfClock = 0;
+let _tfAt = 0, _tfNear = 0, _tfClock = 0, _tfJam = 0;
 const GATHER = { near: 165, share: 0.5, far: 185 };
 /** The streets round the kaiju stay busy: a car a long way off and out of sight goes round to a street nearer, also out of
  *  sight (or well off down the road), until most of the traffic there is, is where it is seen. A couple of cars a frame. */
@@ -8266,21 +8320,32 @@ export function keepTrafficNear(cars, pos, camera, dt, fill = false /* a run is 
   if (!net || !net.edges.length || cars.length < 20) return;
   const d2 = (p) => (p.x - pos.x) ** 2 + (p.z - pos.z) ** 2;
   if ((_tfClock -= dt) <= 0 || fill) { _tfClock = 0.5; _tfNear = 0; for (const c of cars) if (!c.dead && d2(c.root.position) < TRAFFIC.near ** 2) _tfNear++; }
-  if (_tfNear >= cars.length * TRAFFIC.share) return;
+  const full = _tfNear >= cars.length * TRAFFIC.share; if (full && !net.signals?.queue) return;
   _tfF.setFromProjectionMatrix(_tfM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
   const seen = (x, z) => { if (fill) return false; _tfS.center.set(x, 1, z); return _tfF.intersectsSphere(_tfS); };
-  for (let k = 0; k < (fill ? cars.length : 6); k++) {
-    const c = cars[_tfAt = (_tfAt + 1) % cars.length], p = c.root.position;
-    if (c.dead || c._held || c.net !== net || d2(p) < TRAFFIC.far ** 2 || (d2(p) < 340 ** 2 && seen(p.x, p.z))) continue;
+  const move = (c) => {
     for (let q = 0; q < 24; q++) {
       const ei = _busyEdge(net), e = net.edges[ei];
       if (e.deck || !_mayUse(c, e)) continue;
       const from = _enter(e), t = Math.random() * e.len, A = net.nodes[from], s = from === e.a ? 1 : -1, x = A.x + e.dx * s * t, z = A.z + e.dz * s * t, r2 = (x - pos.x) ** 2 + (z - pos.z) ** 2;
       if (r2 < 30 ** 2 || r2 > TRAFFIC.near ** 2 || (r2 < 150 ** 2 && seen(x, z)) || !_clearAt(net, c, ei, from, t)) continue;
-      c._posedEdge = null; c._cut = 0; c._placeOnNet(net, ei, from, t); _tfNear++;
-      if (!fill || _tfNear >= cars.length * TRAFFIC.share) return;
-      break;
+      c._posedEdge = null; c._cut = 0; c._still = 0; c._push = 0; c._placeOnNet(net, ei, from, t);
+      return true;
     }
+    return false;
+  };
+  // (who stands wedged in a knot of full streets behind the camera is taken out of it, before the player comes round the corner)
+  if (net.signals?.queue && !fill) for (let k = 0; k < 12; k++) {
+    const c = cars[_tfJam = (_tfJam + 1) % cars.length], p = c.root.position;
+    if (c._still > 5 && !c.dead && !c._held && c.net === net && !seen(p.x, p.z)) { move(c); break; }
+  }
+  if (full) return;
+  for (let k = 0; k < (fill ? cars.length : 6); k++) {
+    const c = cars[_tfAt = (_tfAt + 1) % cars.length], p = c.root.position;
+    if (c.dead || c._held || c.net !== net || d2(p) < TRAFFIC.far ** 2 || (d2(p) < 340 ** 2 && seen(p.x, p.z))) continue;
+    if (!move(c)) continue;
+    _tfNear++;
+    if (!fill || _tfNear >= cars.length * TRAFFIC.share) return;
   }
 }
 
