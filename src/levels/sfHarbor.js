@@ -119,8 +119,35 @@ export function harbor(k) {
   const mid = (R) => R.reduce((s, p) => [s[0] + p[0] / R.length, s[1] + p[1] / R.length], [0, 0]);
   for (const [m, h, R] of H.floats) { const [x, z] = mid(R), q = R.map((p) => [p[0] - x, p[1] - z]); hard.piece(x, z, 1.6, 0, (a) => a.prism(smooth(m ? 0x57493a : 0x6b675c), q, 0.12, h - 0.12, { top: smooth(m ? 0x8a765c : 0xaaa599) })); }
   if (!lite) for (const [x, z] of H.piles) hard.piece(x, z, 0.1, 0, (a) => a.cyl(smooth(0x4d4237), 0.075, 0.08, 1.0, 6).cyl(WHITE, 0.01, 0.09, 0.1, 6, 0, 1.0)); // (their feet in the water)
-  { const lions = H.floats.filter((f) => f[0] === 1), C = [0x6a5240, 0x57432f, 0x80654a, 0x4a3a2e].map(smooth); // (K-Dock: they lie as they please)
-    for (const [, h, R] of lions) { const [x, z] = mid(R), xs = R.map((p) => p[0]), zs = R.map((p) => p[1]), w = Math.max(...xs) - Math.min(...xs), d = Math.max(...zs) - Math.min(...zs); for (let i = 0, n = Math.round(w * d * (lite ? 1.6 : 4.2)); i < n; i++) { const px = Math.min(...xs) + hash(x + i, z) * w, pz = Math.min(...zs) + hash(z, x + i) * d; if (k.pointInPoly(px, pz, R)) hard.piece(px, pz, 0.25, hash(px, pz) * 6.28, (a) => seaLion(a, 0, 0, 0, 0, C[Math.floor(hash(pz, px) * 4)], hash(i, x) < 0.35), h); } } }
+  // K-Dock: they lie as they please; let something big come near and they slide off, dive, and look back from the water
+  const herd = [], C = [0x6a5240, 0x80654a, 0x4a3a2e].map(smooth), KIN = [[0, true], [1, false], [2, false]];
+  for (const [, h, R] of H.floats.filter((f) => f[0] === 1)) {
+    const [x, z] = mid(R), xs = R.map((p) => p[0]), zs = R.map((p) => p[1]), w = Math.max(...xs) - Math.min(...xs), d = Math.max(...zs) - Math.min(...zs);
+    for (let i = 0, n = Math.round(w * d * (lite ? 1.6 : 4.2)); i < n; i++) {
+      const px = Math.min(...xs) + hash(x + i, z) * w, pz = Math.min(...zs) + hash(z, x + i) * d, c = Math.floor(hash(pz, px) * 3), [q, up] = KIN[c]; if (!k.pointInPoly(px, pz, R)) continue;
+      if (lite) { hard.piece(px, pz, 0.25, hash(px, pz) * 6.28, (a) => seaLion(a, 0, 0, 0, 0, C[q], up), h); continue; }
+      const t = Math.atan2((pz - z) / d, (px - x) / w) + hash(i, px) - 0.5, far = w + d + 1; let r = 0; while (r < far && k.pointInPoly(px + Math.cos(t) * r, pz + Math.sin(t) * r, R)) r += 0.15; // (the nearest way off, more or less)
+      herd.push({ x: px, z: pz, y: h, ry: hash(px, pz) * 6.28, kin: c, off: r + 0.35, t });
+    }
+  }
+  if (herd.length) {
+    const M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), awake = []; let look = 0;
+    const ims = KIN.map(([c, up], n) => { const l = herd.filter((s) => s.kin === n), im = new THREE.InstancedMesh(k.protoOf((a) => seaLion(a, 0, 0, 0, 0, C[c], up)), sfStone(), Math.max(1, l.length)); im.name = 'sea lions'; im.receiveShadow = true; l.forEach((s, i) => { s.i = i; s.im = im; }); im.count = l.length; scene.add(im); return im; });
+    const set = (s, x, y, z, ry, pitch) => s.im.setMatrixAt(s.i, M.compose(p.set(x, y, z), q.setFromEuler(e.set(0, ry, pitch, 'YZX')), one));
+    for (const s of herd) set(s, s.x, s.y, s.z, s.ry, 0); for (const im of ims) { im.computeBoundingSphere(); im.boundingSphere.radius += 4; }
+    const at = ims[0].boundingSphere.center, R = ims[0].boundingSphere.radius, wake = (x, z, r) => { if (Math.hypot(x - at.x, z - at.z) < R + r) for (const s of herd) if (!s.up && Math.hypot(s.x - x, s.z - z) < r) { s.go = -hash(s.i, s.kin) * 0.8; s.up = true; awake.push(s); } }; // (go: the seconds since it woke, the first of them negative: not all at once)
+    world?.fellHooks?.push((x, z, r) => wake(x, z, r + 5));
+    animators.push({ update(dt) {
+      if ((look += dt) > 0.25) { look = 0; const kp = world?.kaijuPos; if (kp && awake.length < herd.length) wake(kp.x, kp.z, 9); }
+      for (let i = awake.length - 1; i >= 0; i--) {
+        const s = awake[i], t = s.go += dt; if (t < 0) continue;
+        const u = Math.min(1, t / 0.9), out = s.off * u + Math.max(0, Math.min(1.6, t - 0.9)) * 1.5, dive = Math.max(0, t - 0.6), y = t < 2.6 ? Math.max(-0.3, s.y + Math.sin(Math.min(1, u * 1.2) * Math.PI) * 0.08 - dive * 1.1) : SEA - 0.08, ry = s.ry + Math.atan2(Math.sin(-s.t - s.ry), Math.cos(-s.t - s.ry)) * Math.min(1, t * 2.4);
+        set(s, s.x + Math.cos(s.t) * out, y, s.z + Math.sin(s.t) * out, t < 2.6 ? ry : ry + Math.PI, t < 2.6 ? -Math.min(0.7, dive * 1.4) : 0.75); s.im.instanceMatrix.needsUpdate = true;
+        if (!s.wet && dive > 0.25) { s.wet = true; if (i % 3 === 0) splash?.burst(s.x + Math.cos(s.t) * out, s.z + Math.sin(s.t) * out, 5, 0.4); }
+        if (t > 2.7) awake.splice(i, 1); // (its head out, looking back)
+      }
+    } });
+  }
 
   // ---- the moored boats ----
   const G = {}, geo = (kind) => (G[kind] ||= k.protoOf((a) => KINDS[kind](a, lite))), groups = new Map(), all = [];

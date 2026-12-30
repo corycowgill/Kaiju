@@ -24,6 +24,20 @@ const rocks = (k, pts, c = 0x8d877a) => pts.forEach(([x, z, r], i) => { if (!k.b
 // ---- Telegraph Hill ----
 function telegraphHill(k) {
   const { J } = k, side = (pts, d) => pts.map((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [p[0] - (b[1] - a[1]) / l * d, p[1] + (b[0] - a[0]) / l * d]; });
+  // the rock of the hill where it shows, quarried and planted: crags on the garden slope above Sansome, and at the edges of the woods under the tower
+  const crag = (x, z, r, h, ry) => {
+    if (k.blocked(x, z) || k.paved(x, z, r * 0.8)) return;
+    k.hard.piece(x, z, r, ry, (a) => { // (rings of points thrown about, flat faces between them: the steep ones rock, in three browns, what lies level grown over)
+      const n = 9, H = (i, j) => hash(i * 7.3 + x, j * 5.1 + z), P = [[1, 0], [0.86, 0.5], [0.62, 0.62], [0.34, 1]].map(([s, y], j) => Array.from({ length: n }, (_, i) => { const t = -(i + (H(i, j) - 0.5) * 0.7) / n * TAU, e = r * s * (0.76 + 0.4 * H(i, j + 9)); return [Math.cos(t) * e * 1.35 + r * 0.12 * j, y && h * y * (0.72 + 0.5 * H(i, j + 20)), Math.sin(t) * e]; }));
+      const T = (p, q, s) => { const u = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], v = [s[0] - p[0], s[1] - p[1], s[2] - p[2]], ny = u[2] * v[0] - u[0] * v[2], l = Math.hypot(u[1] * v[2] - u[2] * v[1], ny, u[0] * v[1] - u[1] * v[0]) || 1; a.face(smooth(ny / l > 0.82 ? 0x5f7040 : [0x6f6557, 0x5b5247, 0x7a6f60][Math.floor(H(p[0], q[2]) * 3)]), p, q, s); };
+      for (let j = 0; j < 3; j++) for (let i = 0; i < n; i++) { const e = (i + 1) % n; T(P[j][i], P[j][e], P[j + 1][e]); T(P[j][i], P[j + 1][e], P[j + 1][i]); }
+      const c = [r * 0.36, h * 0.95, 0]; for (let i = 0; i < n; i++) T(P[3][i], P[3][(i + 1) % n], c);
+    });
+    for (let i = 0; i < 7; i++) { const t = i * 2.4 + x, q = r * (i < 3 ? 0.25 : 0.92); k.bush(x + Math.cos(t) * q * 1.2, z + Math.sin(t) * q, 0.24 + hash(i, x) * 0.14, 0.24 + hash(i, z) * 0.2, i % 3 === 2 ? LEAFS.olive : i % 3 ? LEAFS.mid : LEAFS.dark, { y: i < 3 ? h * 0.7 : 0.05 }); }
+  };
+  for (const [u, v, r, h] of [[-5.2, -0.9, 1.0, 1.15], [-3.4, -1.6, 0.8, 0.8], [-1.0, -0.7, 1.0, 0.75], [0.8, 0.8, 0.8, 0.6], [1.4, -1.4, 0.75, 0.55], [3.2, 0.1, 0.8, 0.45], [4.6, -1.1, 0.6, 0.35]]) { const [x, z] = k.frame(14.6, -196.1, R).w(u, v); crag(x, z, r, h, hash(u, v) * 0.8 - 0.4); }
+  const wood = k.J.sites.find((s) => s[0] === 'Pioneer Park')?.[1] || [];
+  for (let i = 0; i < 40; i++) { const t = i / 40 * TAU, q = 9 + hash(i, 5) * 5, x = -25 + Math.cos(t) * q, z = -213.5 + Math.sin(t) * q * 1.25, r = 0.6 + hash(i, 6) * 0.45; if (wood.some((p) => [[r, 0], [-r, 0], [0, r], [0, -r]].every(([a, b]) => k.inside(p, x + a * 1.3, z + b * 1.3)))) crag(x, z, r, 0.5 + hash(i, 7) * 0.7, t); }
   // the flights of the Filbert and Greenwich Steps between their rails: timber below Montgomery, iron above; the gardens close on both sides
   for (const [w, pts] of J.steps) {
     const [x, z] = pts[0]; if (!(x > -42 && x < 22 && z > -225 && z < -190)) continue; const wood = x > 1.5, l = pts.reduce((s, p, i) => s + (i ? Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0), 0);
