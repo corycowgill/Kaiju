@@ -33,6 +33,7 @@ import { streetsInLayout, builtMap, walksOf } from './nycStreets.js';
 import { dressStreets } from './nycFurniture.js';
 import { buildTimesSquare } from './nycSquare.js';
 import { buildMalls, buildGreenway } from './nycMalls.js';
+import { buildYard, YARD_LOT } from './nycYard.js';
 import { buildPeople } from './nycPeople.js';
 import { loadFestivalPeople } from './festivalPeople.js';
 
@@ -1277,6 +1278,7 @@ export function buildNyc(scene, world, opts, K) {
 
   if (L.streets) { // the avenues' malls and the greenway by the Hudson
     const path = nycGround(new THREE.MeshStandardMaterial({ roughness: 1 }), 'asphalt'); path.color.setRGB(1.05, 1.12, 1.02);
+    dstats.yard = buildYard(own);
     dstats.malls = buildMalls(own, malls, { onDeck }); dstats.greenway = buildGreenway(own, L.streets.greenway, { mat: path, yellow: M.yellow, streets, built, onDeck });
   }
 
@@ -1344,7 +1346,7 @@ export function buildNyc(scene, world, opts, K) {
     if (!lite && !ring) buildPeople(own, { walks: walks.map((w) => [w.x0, w.z0, w.x1, w.z1]), places: own.places || [], built: (x, z, pad) => built(x, z, pad) || dressed.taken(x, z, 0.2) });
     // Parked cars along the kerbs and in the surface lots (parkedCars.js): Manhattan parks bumper to bumper
     {
-      const { kerb, lot } = parkCars({ K, scene, rng, net, roads, lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, lite, majorW: MAJOR_W, busy: 0.62, ...(lite ? {} : { kerbCap: 3000, reach: 240 }),
+      const { kerb, lot } = parkCars({ K, scene, rng, net, roads, lots: [...L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), YARD_LOT], inside: pointInPoly, lite, majorW: MAJOR_W, busy: 0.62, ...(lite ? {} : { kerbCap: 3000, reach: 240 }),
         blocked: (x, z) => isWater(x, z) || onDeck(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) });
       count.parkedKerb = kerb; count.parkedLots = lot;
     }
