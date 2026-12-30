@@ -146,7 +146,7 @@ function library(c, Q) {
   Q.hang('nypl', q, r, {});
   for (const [s, id, name] of [[1, 'nypl_lion_fortitude', 'Fortitude'], [-1, 'nypl_lion_patience', 'Patience']]) {
     const p = new Skin(), [x, z] = on(s * 18.6 * M, 50.6 * M); p.box(PALE, 0.62, 0.72, 1.24, 0, 0, 0); p.box(0xd2a8a0, 0.66, 0.05, 1.28, 0, 0.7, 0); p.box(PALE, 0.5, 0.1, 1.06, 0, 0.75, 0); lion(p, 0xe2d5c8, 0, 0.85, 0.02, 0, 1.2);
-    Q.put(id, x, z, r, [0.66, 1.28, 1.45], p, { hp: 20, name, tint: 0xe2d5c8, uproot: 1.1 });
+    Q.put(id, x, z, r, [0.66, 1.28, 1.45], p, { hp: 20, name, tint: 0xe2d5c8, uproot: { label: 'STONE', power: 1.1 } });
   }
 }
 
@@ -164,7 +164,7 @@ function penn(c, Q) {
   p.box(0xe6e8e8, w, 0.34, d, 0, 2.6, 0); p.lid(0xf4f1e6, w - 0.4, d - 0.4, 0, 2.592, 0, 0); for (let i = 0; i < 8; i++) p.box('warm', 0.06, 0.02, d - 0.6, -w / 2 + 0.8 + i * (w - 1.6) / 7, 2.58, 0); for (const u of [-3, 3]) for (const s of [-1, 1]) p.limb(0xeef0f0, [u, 0, 0.7], [u + s * 0.45, 2.62, 0.7], 0.14, 0.14, 8);
   p.sign('PENN STATION', 'lit', 0.3, 0, 2.63, d / 2 + 0.03, 0, { w: 5, board: 0.0 }); p.wall('screen1', 2.2, 1.3, -3.6, 1.1, -d / 2 + 0.13, 0); p.wall('screen2', 2.2, 1.3, 3.6, 1.1, -d / 2 + 0.13, 0); p.box('dark', w, 2.6, 0.1, 0, 0, -d / 2 + 0.06); p.wall('doors', 4, 0.9, 0, 0.03, -d / 2 + 0.12);
   Q.put('penn_2_portico', P.x, P.z, EAST, [w, d, 2.95], p, { hp: 60, tint: 0xe6e8e8 });
-  for (const v of [-5.2, 7]) { const s = new Skin(), [x, z] = MSG(28.7, v); s.box(0x8f8a82, 0.8, 0.5, 0.8, 0, 0, 0); s.box(0xa29c92, 0.7, 0.08, 0.7, 0, 0.5, 0); eagle(s, 0xb9b3a8, 0, 0.63, 0, 0, 0.95); Q.put('penn_eagle', x, z, EAST, [0.8, 0.8, 1.6], s, { hp: 14, name: 'Eagle of the old Pennsylvania Station', uproot: 0.7, tint: 0xb9b3a8 }); }
+  for (const v of [-5.2, 7]) { const s = new Skin(), [x, z] = MSG(28.7, v); s.box(0x8f8a82, 0.8, 0.5, 0.8, 0, 0, 0); s.box(0xa29c92, 0.7, 0.08, 0.7, 0, 0.5, 0); eagle(s, 0xb9b3a8, 0, 0.63, 0, 0, 0.95); Q.put('penn_eagle', x, z, EAST, [0.8, 0.8, 1.6], s, { hp: 14, name: 'Eagle of the old Pennsylvania Station', uproot: { label: 'STONE', power: 0.7 }, tint: 0xb9b3a8 }); }
 
   const S1 = ownAt('penn_1_shops'), t = new Skin(); t.bar('curtaindk', -3.9, 3.9, -6, 6, 0, 1.9, { m: 2, rim: 0.16, rimc: 0x3a3e42 }); for (const [len, x, y, r] of [[11.6, 3.912, 0, Math.PI / 2], [11.6, -3.912, 0, -Math.PI / 2], [7.4, 0, 6.012, 0], [7.4, 0, -6.012, Math.PI]]) t.wall('shops', len, 0.92, x, 0.03, y, r); t.box('steel', 8, 0.1, 12.2, 0, 0.98, 0); t.bar('louver', -2, 1.5, -3, 1, 1.9, 2.5, {});
   Q.put('penn_1_shops', S1.x, S1.z, GRID, [7.8, 12, 1.9], t, { hp: 60, tint: 0x3a3e42, land: null });
