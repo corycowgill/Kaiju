@@ -4,7 +4,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import * as THREE from 'three';
-import { planRooms, fillRooms, roomSpace, roomSpaceSteps } from '../src/buildingInteriors.js';
+import { planRooms, fillRooms, hallsReady, hallCells, hallClear, roomSpace, roomSpaceSteps, LAYOUTS } from '../src/buildingInteriors.js';
+import { museumOf } from '../src/museumRooms.js';
+import { GREAT } from '../src/greatRooms.js';
 import { createStructure, strike, settle, fail, boxesOf, massOf, integrity, standingLevels, groupsOf, splitChunk, freeChunk, crushOf, shownId, STRUCT_TUNE, insideOf } from '../src/structure.js';
 
 const tower = (o = {}) => createStructure({ nx: 6, ny: 20, nz: 6, sx: 3, sy: 3, sz: 3, type: 'frame', cellHp: 2, ...o });
@@ -397,4 +399,27 @@ test('the speed test runs the engine the page asks for, and knows things by flag
   const city = read('src/city.js'), edits = [...bench.match(/const edits = \[([\s\S]*?)\n {6}\];/)[1].matchAll(/^ +\['([^']+)'/gm)].map((m) => m[1]);
   assert.equal(edits.length, 5);
   for (const e of edits) assert.ok(city.includes(e), `city.js no longer has "${e}"`);
+});
+
+test("the great buildings' rooms: every row's plans and halls are there, and its halls are made, whole and inside the building", () => {
+  assert.equal(museumOf('field_museum').wall, 'mwStone'); assert.equal(museumOf('field_museum', 'nyc'), null); assert.ok(museumOf('grand_central_terminal', 'nyc').halls); assert.ok(!museumOf('grand_central_terminal', 'chicago'));
+  const nx = 6, ny = 3, nz = 6, K = 3, N = nx * ny * nz, W = 18, D = 18, H = 9, all = Array.from({ length: N }, (_, i) => i);
+  let halls = 0;
+  try {
+    for (const [city, rows] of Object.entries(GREAT)) for (const [id, m] of rows) {
+      const name = `${city} ${id}`; assert.ok(m.ground || m.use || m.halls, name);
+      for (const k of [...(m.ground || []), ...(m.up || [])]) assert.ok(LAYOUTS[k], `${name}: plan ${k}`);
+      GREAT.test = [[/^it$/, m]];
+      const p = planRooms({ S: { nx, ny, nz, N, type: 'frame', solid: new Uint8Array(N).fill(1) }, core: new Uint8Array(N), rooms: new Uint8Array(N).fill(15), clip: new Uint8Array(N * K ** 3).fill(255), inset: new Float32Array(N * 4).fill(0.32), K, W, D, sx: 3, sy: 3, sz: 3, seq: 5, color: new THREE.Color(0.7, 0.7, 0.7), land: 'it', city: 'test', use: '' });
+      assert.equal(!!m.halls, !!(p && p.halls), `${name}: no room for its halls`); if (!m.halls) continue;
+      let n = 0; while (!hallsReady(p, 0.5)) n++; assert.ok(n < 500); halls += p.halls.length;
+      for (const h of p.halls) for (const g of h.parts.values()) for (const a of g) assert.ok(a.every(Number.isFinite), `${name}: ${h.o.hall}`);
+      assert.ok(hallCells(p, [...h0(p)]).length > 1, name); assert.ok(hallClear(p).some((v) => v === 64), name);
+      const inn = { g: new THREE.BufferGeometry(), ranges: new Int32Array(N * 2).fill(-1), n: 0 }; fillRooms(p, inn, all); assert.ok(inn.n / 2 < 140000, `${name}: ${inn.n / 2} triangles`);
+      // (what stands out of the walls the mask cuts off, but not far)
+      const P = inn.g.attributes.position.array, k = p.size / 32767; for (let i = 0; i < inn.n * 4; i += 4) if (!(Math.abs(P[i] * k) < W / 2 + 4 && Math.abs(P[i + 2] * k) < D / 2 + 4 && P[i + 1] * k > -0.6 && P[i + 1] * k < H + 0.6)) assert.fail(`${name}: ${P[i] * k}, ${P[i + 1] * k}, ${P[i + 2] * k}`);
+    }
+  } finally { delete GREAT.test; }
+  assert.ok(halls > 100, `${halls} halls`);
+  function* h0(p) { for (const i of p.halls[0].parts.keys()) { yield i; return; } }
 });

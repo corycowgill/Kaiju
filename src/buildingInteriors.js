@@ -19,6 +19,8 @@
 import * as THREE from 'three';
 import { K_PLAIN, K_SLAB, K_TEAR, K_GLOW, K_WITHIN } from './roomKinds.js';
 import { MUSEUM_ROWS, museumSprites, museumFurniture, museumLayouts, museumOf, museumUse } from './museumRooms.js';
+import { GREAT_ROWS, greatSprites } from './greatExhibits.js';
+import { greatHalls } from './greatRooms.js';
 
 export const ROOM_STOREY = 0.75;      // u: about a storey (3.75 m)
 // How much there is to a floor, by how much there is already (ROOM_LODS: quads of furniture, places a tear may show
@@ -29,7 +31,7 @@ const M = 18;                         // a plan is 18 x 18 m
 const U = 0.2;                        // u to the metre
 
 // ---- the picture: where everything is on it (tools/build_interiors.py paints to this table)
-export const ATLAS_W = 2048, ATLAS_H = 1536 + MUSEUM_ROWS;
+export const ATLAS_W = 2048, ATLAS_H = 1536 + MUSEUM_ROWS + GREAT_ROWS;
 export const SPRITES = {};            // name -> [x, y, w, h] in pixels, from the top left
 for (let i = 0; i < 16; i++) SPRITES['floor' + i] = [(i % 8) * 256, (i >> 3) * 256, 256, 256];
 for (let i = 0; i < 16; i++) SPRITES['wall' + i] = [(i % 4) * 512, 512 + (i >> 2) * 96, 512, 96];
@@ -42,7 +44,7 @@ for (const [y, h, row] of [
   [1312, 96, [['benchSide', 256], ['chairs', 256], ['counterFront', 256], ['receptionFront', 256], ['meetTop', 256], ['roundTop', 96], ['roundSide', 128], ['tread', 128], ['weights', 128], ['boxes', 96], ['litter', 96], ['litter2', 96]]],
   [1408, 64, [['counterTop', 256], ['sofaFront', 128], ['sofaTop', 128], ['rail', 192], ['duct', 128], ['panel', 128], ['rug', 128], ['deskTop', 128], ['cables', 64], ['column', 64], ['concrete', 128], ['mat', 128], ['steps', 128], ['doorSteel', 64], ['screen', 96], ['white', 32]]],
 ]) { let x = y === 1088 ? 1024 : 0; for (const [name, w] of row) { SPRITES[name] = [x, y, w, h]; x += w; } }
-museumSprites(SPRITES);
+museumSprites(SPRITES); greatSprites(SPRITES);
 const _uv = {};                        // name -> [u0, v0 (its top), u1, v1 (its foot)], half a texel or so in from its edge
 for (const k in SPRITES) { const [x, y, w, h] = SPRITES[k], e = k === 'white' ? 12 : 1; _uv[k] = [(x + e) / ATLAS_W, (y + e) / ATLAS_H, (x + w - e) / ATLAS_W, (y + h - e) / ATLAS_H]; }
 
@@ -137,7 +139,9 @@ const FURNITURE = {
   gate(o) { for (const x of [-1.5, -0.5, 0.5, 1.5]) upX(o, -0.6, 0.6, 0, 1, x, _uv.white, [0.5, 0.52, 0.55]); },
 };
 
-Object.assign(FURNITURE, museumFurniture({ quad, upZ, upX, flat, box, part, _uv }));
+const _tools = { quad, upZ, upX, flat, box, part, _uv };
+Object.assign(FURNITURE, museumFurniture(_tools));
+const { halls: HALLS, things: _great } = greatHalls(_tools, FURNITURE); Object.assign(FURNITURE, _great);   // (the great rooms' own)
 
 // ---- the plans: 18 x 18 m. floor: its picture is floor<index>; walls: [x0, z0, x1, z1, wall] (wall: a wall picture, or 'g':
 // glazed); items: [what, x, z, quarter turns], what matters most first (a big building has fewer of them to a floor)
@@ -185,7 +189,7 @@ const _plans = new Map();
 const _furn = new Map();
 function furniture(name) {
   let q = _furn.get(name);
-  if (!q) { q = []; FURNITURE[name](q); _furn.set(name, q); }
+  if (!q) { q = []; const [f, a] = name.split(':'); FURNITURE[f](q, a); _furn.set(name, q); }   // ('settee:7a1a20': a settee, in that colour)
   return q;
 }
 /** { walls: quads, items: quads (what matters most first), ends: where each piece of furniture's quads end } */
@@ -194,11 +198,11 @@ function planOf(layout, t) {
   let P = _plans.get(key);
   if (P) return P;
   const L = LAYOUTS[layout], walls = [], items = [], ends = [], H = (ROOM_STOREY - 0.14) / U;
-  for (const [x0, z0, x1, z1, w] of L.walls) {
+  for (const [x0, z0, x1, z1, w, tint] of L.walls) {
     const len = Math.hypot(x1 - x0, z1 - z0), glass = w === 'g', n = glass ? Math.max(1, Math.round(len / 6)) : 1, u0 = glass ? 0 : ((x0 * 0.37 + z0 * 0.61) % 1) * (1 - len / M);
     for (let k = 0; k < n; k++) {
       const a = k / n, b = (k + 1) / n, ax = x0 + (x1 - x0) * a, az = z0 + (z1 - z0) * a, bx = x0 + (x1 - x0) * b, bz = z0 + (z1 - z0) * b;
-      quad(walls, [ax, 0, az], [bx, 0, bz], [bx, H, bz], [ax, H, az], glass ? _uv.glaze : part(wallPic(w), u0, u0 + len / M));
+      quad(walls, [ax, 0, az], [bx, 0, bz], [bx, H, bz], [ax, H, az], glass ? _uv.glaze : part(wallPic(w), u0, u0 + len / M), tint);
     }
   }
   for (const [name, x, z, r = 0] of L.items) {
@@ -468,7 +472,7 @@ function _roomJob({ tris, x, z, c, s, W, D, nx, ny, nz, sx, sy, sz, K }) {
 }
 /** What the rooms of a building are, from its recipe rc { S: { nx, ny, nz, N, type }, core, rooms, inset, clip (roomSpace; none of
  *  the last: all of every cell), K, W, D, sx, sy, sz, seq, color }: how many storeys a cell, where its stairs are. null: it has none. */
-export function planRooms(rc) {
+export function planRooms(rc, halls) {
   const { nx, ny, nz, N, type } = rc.S, { W, D, sx, sy, sz, seq } = rc, full = new Uint8Array(N), L = nx * nz;
   let cells = 0;
   for (let i = 0; i < N; i++) if (rc.rooms[i]) { full[i] = 1; cells++; }
@@ -476,7 +480,7 @@ export function planRooms(rc) {
   const top = new Int16Array(L).fill(-1), foot = new Int16Array(L).fill(ny), whole = new Int16Array(L);
   for (let i = 0; i < N; i++) if (full[i]) { const c = i % L, y = (i / L) | 0; top[c] = Math.max(top[c], y); foot[c] = Math.min(foot[c], y); if (rc.rooms[i] === 15) whole[c]++; }
   // (a cell much larger than a plan is two or more of them)
-  const tx = Math.max(1, Math.round(sx / 4.2)), tz = Math.max(1, Math.round(sz / 4.2)), mus = museumOf(rc.land), spc = THREE.MathUtils.clamp(Math.round(sy / (mus ? mus.storey : ROOM_STOREY)), 1, 6), rooms = cells * spc;
+  const tx = Math.max(1, Math.round(sx / 4.2)), tz = Math.max(1, Math.round(sz / 4.2)), row = museumOf(rc.land, rc.city), mus = row && row.ground ? row : null, spc = THREE.MathUtils.clamp(Math.round(sy / (mus ? mus.storey : ROOM_STOREY)), 1, 6), rooms = cells * spc;
   // The core: where the structure is strongest; a building with none gets one stair; and any of some width has
   // another at its edge, as real ones do, where a torn wall is more likely to show it. (turn: which way its landing faces)
   const core = new Int8Array(L).fill(-1);
@@ -487,12 +491,12 @@ export function planRooms(rc) {
   };
   // (never more than about a third of the floor: where few of a building's cells have rooms at all, they are not all
   // stairs; and not in a corner the wall cuts off, if there is a place that is whole)
-  const cols = top.reduce((s, t) => s + (t >= 0 ? 1 : 0), 0), mostCore = cols < 2 || mus ? 0 : Math.max(1, Math.floor(cols * 0.34)), fits = (c) => whole[c] >= (top[c] - foot[c] + 1) * 0.7;
+  const cols = top.reduce((s, t) => s + (t >= 0 ? 1 : 0), 0), mostCore = cols < 2 || mus ? 0 : Math.max(1, Math.floor(cols * 0.34)), fits = (c) => whole[c] >= (top[c] - foot[c] + 1) * 0.7 && !(row && row.halls && row.halls.some(({ at }) => (at[0] > 0 || at[1] > 0) && (c % nx + 0.5) / nx > at[0] && (c % nx + 0.5) / nx < at[2] && (((c / nx) | 0) + 0.5) / nz > at[1] && (((c / nx) | 0) + 0.5) / nz < at[3]));   // (nor in a hall)
   let any = 0, best = -1, bestS = -1;
   for (let c = 0; c < L; c++) {
     if (top[c] < 0) continue;
     for (let y = 0; y < ny && core[c] < 0 && any < mostCore && fits(c); y++) if (full[c + L * y] && rc.core[c + L * y] === 1) { core[c] = face(c); any++; }
-    const s = whole[c] * 6 + (top[c] - foot[c]) * 4 + _h(seq, c, 5, 9); if (s > bestS) { bestS = s; best = c; }
+    const s = whole[c] * 6 + (top[c] - foot[c]) * 4 + _h(seq, c, 5, 9) - (row && row.halls && !fits(c) ? 1000 : 0); if (s > bestS) { bestS = s; best = c; }
   }
   if (!any && best >= 0 && mostCore) core[best] = face(best);
   if (cols >= 8 && !mus) {
@@ -500,9 +504,11 @@ export function planRooms(rc) {
     for (let c = 0; c < L; c++) { const x = c % nx, z = (c / nx) | 0; if (core[c] >= 0 || !fits(c) || top[c] < top[best] || !(x === 0 || z === 0 || x === nx - 1 || z === nz - 1)) continue; const s = _h(seq, c, 17, 3); if (s > es) { es = s; e = c; } }
     if (e >= 0) core[e] = face(e);
   }
-  const hs = sy / spc, size = Math.max(W / 2, D / 2, ny * sy) * 1.01 + 1;
-  return { rc, mus, nx, ny, nz, N, W, D, sx, sy, sz, seq, tx, tz, spc, hs, th: Math.min(0.14, hs * 0.2), rooms, full, core, top, foot, size, flats: type === 'masonry', use: USES[rc.use] ? rc.use : '', K: rc.K || 1, clip: rc.clip || null, inst: rc.inset || null,
-    side: new THREE.Color(0.62, 0.6, 0.57).lerp(rc.color, 0.18) };
+  const hs = sy / spc, size = Math.max(W / 2, D / 2, ny * sy) * 1.01 + 1, use = rc.use || (row && row.use);
+  const p = { rc, mus, nx, ny, nz, N, W, D, sx, sy, sz, seq, tx, tz, spc, hs, th: Math.min(0.14, hs * 0.2), rooms, full, core, top, foot, size, flats: type === 'masonry', use: USES[use] ? use : '', K: rc.K || 1, clip: rc.clip || null, inst: rc.inset || null,
+    side: new THREE.Color(0.62, 0.6, 0.57).lerp(rc.color, 0.18), halls: null };
+  if (row && row.halls) p.halls = halls || _placeHalls(p, row.halls);
+  return p;
 }
 /** Is there room for rooms at x, y, z (in the building's own axes, its foot in the middle)? */
 function roomAt(p, x, y, z) {
@@ -612,7 +618,7 @@ function makeCell(p, i, lod) {
   // its columns, floor to roof of the cell: one at the corner it shares, the others where the plan ends
   const y0 = iy * sy + (iy ? 0 : 0.04), y1 = iy * sy + sy, cw = p.flats ? 0.05 : 0.07, cuv = _uv.column, colC = [0.8, 0.79, 0.76];
   for (const [x, z, on] of [[xa, za, true], [xb, za, e1], [xa, zb, f1], [xb, zb, e1 && f1]]) {
-    if (!on || (isCore && !edge)) continue;
+    if (!on || (isCore && !edge) || (p.halls && _hallAt(p, x, z, iy * spc, iy * spc + spc))) continue;
     const x0 = x - (x === xa && !e0 ? cw : x === xb ? 2 * cw : 0), z0 = z - (z === za && !f0 ? cw : z === zb ? 2 * cw : 0), x1 = x0 + 2 * cw, z1 = z0 + 2 * cw;
     put([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], cuv, colC, 0.6); put([x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0], cuv, colC, 0.6);
     put([x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], cuv, colC, 0.6); put([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], cuv, colC, 0.6);
@@ -622,13 +628,14 @@ function makeCell(p, i, lod) {
     if (!anyRoom(p, ix, iz, iy * sy + k * hs, iy * sy + (k + 1) * hs)) continue;
     const who = TENANTS[Math.floor(_h(seq, storey / 3 | 0, 11, 4) * TENANTS.length)];
     const lit = _lightOf(p, ix, iz, storey);
+    if (p.halls && !isCore && _besideHall(p, i, storey, lod, whole, [xa, xb, za, zb], [e0, e1, f0, f1], y, yt, yc, roof, sideC, who)) continue;
     // (its edge where the plan ends)
     if (e0) put([xa, y, za], [xa, y, zb], [xa, yt, zb], [xa, yt, za], _uv.concrete, sideC, 0);
     if (e1) put([xb, y, zb], [xb, y, za], [xb, yt, za], [xb, yt, zb], _uv.concrete, sideC, 0);
     if (f0) put([xb, y, za], [xa, y, za], [xa, yt, za], [xb, yt, za], _uv.concrete, sideC, 0);
     if (f1) put([xa, y, zb], [xb, y, zb], [xb, yt, zb], [xa, yt, zb], _uv.concrete, sideC, 0);
     // (the outer walls from within: windows and blinds, curtains in a flat)
-    const wp = p.mus ? p.mus.wall : 'wall' + (p.flats ? 17 : 16), win = part(wp, 0, Math.min(1, (xb - xa) / 3.6)), winZ = part(wp, 0, Math.min(1, (zb - za) / 3.6)), t0 = p.mus ? WHITE : who[0];
+    const wp = p.mus ? p.mus.wall : 'wall' + (p.flats ? 17 : 16), win = part(wp, 0, Math.min(1, (xb - xa) / 3.6)), winZ = part(wp, 0, Math.min(1, (zb - za) / 3.6)), t0 = p.mus ? p.mus.tint || WHITE : who[0];
     if (e0) put([xa, yt, zb], [xa, yt, za], [xa, yc, za], [xa, yc, zb], winZ, t0, lit, K_WITHIN);
     if (e1) put([xb, yt, za], [xb, yt, zb], [xb, yc, zb], [xb, yc, za], winZ, t0, lit, K_WITHIN);
     if (f0) put([xa, yt, za], [xb, yt, za], [xb, yc, za], [xa, yc, za], win, t0, lit, K_WITHIN);
@@ -650,6 +657,7 @@ function makeCell(p, i, lod) {
     if (roof) { slabUnder(xa, xb, za, zb, yc - 0.03, p.mus ? _uv.mcGlass : _uv.ceil2, WHITE, lit); slabTop(xa, xb, za, zb, yc - 0.012, _uv.concrete, 0, [0.7, 0.7, 0.7], 0); }
     tears(p, i, storey, xa, xb, za, zb, y, yt, yc, ROOM_LODS[lod][1]);
   }
+  if (p.halls && !isCore) for (const H of p.halls) _layHall(p, H, i, lod);
 }
 const _ceil = (L) => _uv[typeof L.ceil === 'string' ? L.ceil : 'ceil' + L.ceil];
 /** A museum's floor: its plans keep their size (18 m, or near it), whatever its cells are; a cell has what of them is in it. */
@@ -664,6 +672,156 @@ function galleries(p, whole, ix, iz, storey, lod, xa, xb, za, zb, y, yt, yc, lit
     let n = 0; for (const e of P.ends) { if (e > most) break; n = e; }
     lay(p, whole, P.items, 0, n, x0, z0, w, d, yt, 1, yc - 0.03, WHITE, lit, of);
   }
+}
+// ---- halls: rooms of any size, storeys high (greatRooms.js says which building has one where, and builds it in metres)
+/** Where the halls of a building are: { o (its line of the table), x0, x1, z0, z1 (u), s0, s1 (from storey, up to storey), y (its floor), w, d, h (its size, metres, its front to +z), turn }. */
+function _placeHalls(p, list) {
+  const { nx, ny, nz, W, D, sx, sz, hs, th, spc, full, inst } = p, L = nx * nz, out = [];
+  for (const o of list) {
+    const [ax, az, bx, bz] = o.at, inX = (ix) => (ix + 0.5) / nx > ax && (ix + 0.5) / nx < bx, inZ = (iz) => (iz + 0.5) / nz > az && (iz + 0.5) / nz < bz;
+    // (as high as there is room over a good part of it, fine cell by fine cell: over, how much; a dome's narrows)
+    const K = p.K, dy = p.sy / K; let s0 = o.y ? Math.round(o.y[0] * U / hs) : 0; const end = Math.min(ny * spc, o.y ? Math.max(s0 + 1, Math.round(o.y[1] * U / hs)) : ny * spc) * hs, l0 = Math.round(s0 * hs / dy), open = [];
+    for (let l = l0; (l + 0.5) * dy < end; l++) { let n = 0; for (let k = 0; k < 81; k++) if (roomAt(p, (ax + (bx - ax) * ((k % 9) + 0.5) / 9 - 0.5) * W, (l + 0.5) * dy, (az + (bz - az) * (((k / 9) | 0) + 0.5) / 9 - 0.5) * D)) n++; open.push(n); }
+    const most = Math.max(...open) * (o.over ?? 0.5); let top = 0; open.forEach((n, k) => { if (n && n >= most) top = Math.min(end, (l0 + k + 1) * dy); });
+    // (one that stands on open arches, or on piles, begins where its rooms do)
+    const foot = s0 ? 0 : Math.max(0, open.findIndex((n) => n && n >= most)) * dy; s0 = Math.max(s0, Math.floor(foot / hs + 0.05));
+    const s1 = Math.ceil(top / hs - 0.05);
+    if (s1 <= s0) continue;
+    // (a side of it that is the building's own is where most of that wall is)
+    const wall = (across, far, n, m, step, half, k) => {
+      const v = [];
+      for (let y = Math.floor(s0 / spc); y <= Math.floor((s1 - 1) / spc); y++) for (let a = 0; a < m; a++) if ((across ? inZ : inX)(a)) for (let q = 0; q < n; q++) { const b = far ? n - 1 - q : q, i = (across ? b + nx * a : a + nx * b) + L * y; if (full[i]) { const r = inst ? inst[i * 4 + k] : 0.32; v.push(far ? (b + 1) * step - half - r : b * step - half + r); break; } }
+      v.sort((a, b) => a - b);
+      return v[v.length >> 1];
+    };
+    const x0 = ax <= 0 ? wall(true, false, nx, nz, sx, W / 2, 0) : ax * W - W / 2, x1 = bx >= 1 ? wall(true, true, nx, nz, sx, W / 2, 1) : bx * W - W / 2, z0 = az <= 0 ? wall(false, false, nz, nx, sz, D / 2, 2) : az * D - D / 2, z1 = bz >= 1 ? wall(false, true, nz, nx, sz, D / 2, 3) : bz * D - D / 2;
+    if (!(x1 - x0 > 1 && z1 - z0 > 1)) continue;
+    const y = Math.max(foot, s0 * hs) + (s0 || foot ? 0 : 0.04) + th, turn = 'senw'.indexOf(o.face || (o.long && x1 - x0 > (z1 - z0) * 1.2 ? 'w' : 's')), a = (x1 - x0) / U, b = (z1 - z0) / U;
+    // (up: how far to either side of its middle there is still room high up in it, m: where a church's upper windows are)
+    const free = []; for (let k = 1; k < 10; k++) for (const e of [1, -1]) { let u = 0; for (const l = turn % 2 ? (z1 - z0) / 2 : (x1 - x0) / 2; u < l; u += 0.1) { const v = e * u, g = k / 10; if (!(turn % 2 ? roomAt(p, x0 + (x1 - x0) * g, y + (top - y) * 0.7, (z0 + z1) / 2 + v) : roomAt(p, (x0 + x1) / 2 + v, y + (top - y) * 0.7, z0 + (z1 - z0) * g))) break; } free.push(u / U); }
+    free.sort((a, b) => a - b); const up = free[9];
+    out.push({ o, up, x0, x1, z0, z1, s0, s1, y, turn, w: turn % 2 ? b : a, d: turn % 2 ? a : b, h: (top - y) / U - 0.05, top, parts: null });
+  }
+  return out.length ? out : null;
+}
+/** Does a hall stand (or end) at x, z, on any of the storeys a to b? */
+const _hallAt = (p, x, z, a, b) => p.halls.some((H) => H.s0 < b && H.s1 > a && x > H.x0 - 0.15 && x < H.x1 + 0.15 && z > H.z0 - 0.15 && z < H.z1 + 0.15);
+/** A hall's quads, each with the cell its middle is in: cell -> [the large ones, the small]. None where the building has no room for it.
+ *  ms: how long to work on it now; false: there is more to do, ask again. */
+function _hallParts(p, H, ms = Infinity) {
+  if (H.parts) return H.parts;
+  const { nx, ny, nz, W, D, sx, sy, sz, full, K } = p, c = [1, 0, -1, 0][H.turn], s = [0, 1, 0, -1][H.turn], mx = (H.x0 + H.x1) / 2, mz = (H.z0 + H.z1) / 2, t0 = performance.now();
+  if (!H.work) { const Q = []; HALLS[H.o.hall](Q, H.w, H.d, H.h, { ...H.o, up: H.up }); H.work = { Q, at: 0, got: new Map() }; }
+  const { Q, got } = H.work;
+  // (its walls are the building's: whether there is room behind a corner is asked a fine cell in from them)
+  const ex = sx / K * 0.95, ez = sz / K * 0.95, ey = sy / K * 0.95, top = H.top - ey / 2, lim = (v, a, b) => (a > b ? (a + b) / 2 : v < a ? a : v > b ? b : v);
+  const cell = (x, y, z) => {
+    x = lim(x, H.x0 + ex, H.x1 - ex); y = lim(y, H.y + 0.05, top); z = lim(z, H.z0 + ez, H.z1 - ez);
+    const i = Math.min(nx - 1, Math.max(0, Math.floor((x + W / 2) / sx))) + nx * (Math.min(nz - 1, Math.max(0, Math.floor((z + D / 2) / sz))) + nz * Math.min(ny - 1, Math.floor(y / sy)));
+    return full[i] && roomAt(p, x, y, z) ? i : -1;
+  };
+  const len = (e, a, b) => Math.hypot(e[a] - e[b], e[a + 1] - e[b + 1], e[a + 2] - e[b + 2]);
+  const add = (e, deep) => {
+    const l = Math.max(len(e, 0, 3), len(e, 9, 6)), v = Math.max(len(e, 0, 9), len(e, 3, 6)), i = cell((e[0] + e[3] + e[6] + e[9]) / 4, (e[1] + e[4] + e[7] + e[10]) / 4, (e[2] + e[5] + e[8] + e[11]) / 4);
+    let n = 0; for (let k = 0; k < 12; k += 3) if (cell(e[k], e[k + 1], e[k + 2]) >= 0) n++;
+    if (!n && i < 0) return;
+    // (one longer than a cell is broken up, or it would go with a piece it is hardly in; so is one the building's wall cuts)
+    if (deep && (l > 3.4 || v > 3.4 || ((n < 4 || i < 0) && Math.max(l, v) > 0.7))) {
+      for (const t of [0, 1]) {
+        const f = e.slice(), mid = (a, b, to) => { for (let k = 0; k < 3; k++) f[to + k] = (e[a + k] + e[b + k]) / 2; }, uv = (a, b, to) => { for (let k = 0; k < 2; k++) f[15 + to * 2 + k] = (e[15 + a * 2 + k] + e[15 + b * 2 + k]) / 2; };
+        if (l >= v) { if (t) { mid(0, 3, 0); mid(9, 6, 9); uv(0, 1, 0); uv(3, 2, 3); } else { mid(0, 3, 3); mid(9, 6, 6); uv(0, 1, 1); uv(3, 2, 2); } } else if (t) { mid(0, 9, 0); mid(3, 6, 3); uv(0, 3, 0); uv(1, 2, 1); } else { mid(0, 9, 9); mid(3, 6, 6); uv(0, 3, 3); uv(1, 2, 2); }
+        add(f, deep - 1);
+      }
+      return;
+    }
+    if (i < 0) return;
+    let g = got.get(i); if (!g) got.set(i, g = [[], []]);
+    const to = g[l * v > 0.05 ? 0 : 1]; for (let k = 0; k < Q_N; k++) to.push(e[k]);
+  };
+  for (let o = H.work.at, n = 0; o < Q.length; o += Q_N) {
+    if (++n % 64 === 0 && performance.now() - t0 > ms) { H.work.at = o; return false; }
+    const e = Q.slice(o, o + Q_N);
+    for (let k = 0; k < 15; k += 3) { const x = e[k], z = e[k + 2], pos = k < 12; e[k] = (c * x + s * z) * (pos ? U : 1) + (pos ? mx : 0); e[k + 2] = (c * z - s * x) * (pos ? U : 1) + (pos ? mz : 0); if (pos) e[k + 1] = Math.min(H.top - 0.02, H.y + e[k + 1] * U); }
+    add(e, 7);
+  }
+  H.work = null;
+  return (H.parts = new Map(Array.from(got, ([i, g]) => [i, g.map((a) => Float32Array.from(a))])));
+}
+/** The halls of p (planRooms' other argument, for the same building) worked out ahead, ms of it at a time: true, they are ready. */
+export function hallsReady(p, ms) { const till = performance.now() + ms; return !p.halls || p.halls.every((H) => _hallParts(p, H, till - performance.now())); }
+/** The part of a hall that is in cell i, onto B. (A hall is lit.) */
+function _layHall(p, H, i, lod) {
+  const iy = (i / (p.nx * p.nz)) | 0;
+  if (H.s0 >= (iy + 1) * p.spc || H.s1 <= iy * p.spc) return;
+  const g = _hallParts(p, H).get(i);
+  if (!g) return;
+  for (const Q of lod > 1 ? [g[0]] : g) {
+    while (B.n + Q.length / Q_N * 4 > B.cap) _grow();
+    for (let o = 0; o < Q.length; o += Q_N) {
+      const r = _b8(Q[o + 23] * 0.85), a = _b8(Q[o + 24] * 0.85), b = _b8(Q[o + 25] * 0.85);
+      for (let k = 0; k < 4; k++) vert(Q[o + k * 3], Q[o + k * 3 + 1], Q[o + k * 3 + 2], Q[o + 12], Q[o + 13], Q[o + 14], Q[o + 15 + k * 2], Q[o + 16 + k * 2], r, a, b, 128, Q[o + 27], 0, 0, 0);
+    }
+  }
+}
+/** Of these cells, and of the halls any of them is in, all the cells: who sees into a hall sees across it. */
+export function hallCells(p, cells) {
+  if (!p.halls) return cells;
+  const out = new Set(cells), { nx, ny, nz, sx, sz, W, D, spc, full } = p;
+  for (const H of p.halls) {
+    const x0 = Math.max(0, Math.floor((H.x0 + 0.1 + W / 2) / sx)), x1 = Math.min(nx - 1, Math.floor((H.x1 - 0.1 + W / 2) / sx)), z0 = Math.max(0, Math.floor((H.z0 + 0.1 + D / 2) / sz)), z1 = Math.min(nz - 1, Math.floor((H.z1 - 0.1 + D / 2) / sz)), y0 = Math.floor(H.s0 / spc), y1 = Math.min(ny - 1, Math.floor((H.s1 - 1) / spc));
+    if (cells.some((i) => { const x = i % nx, z = ((i / nx) | 0) % nz, y = (i / (nx * nz)) | 0; return x >= x0 && x <= x1 && z >= z0 && z <= z1 && y >= y0 && y <= y1; })) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) { const i = x + nx * (z + nz * y); if (full[i]) out.add(i); }
+  }
+  return [...out];
+}
+/** The fine cells p's halls fill, 64 each: there a model shows nothing of its own (carve.js), whose solids run into one another
+ *  and would stand in the hall as blank walls and ceilings. None that has some of the outer wall in it. */
+export function hallClear(p) {
+  if (!p.halls || !p.clip) return null;
+  const { nx, ny, nz, K, W, D, sx, sy, sz, clip, inst, full } = p, X = nx * K, Y = ny * K, Z = nz * K, out = new Uint8Array(X * Y * Z), dx = sx / K, dy = sy / K, dz = sz / K, e = 0.3;
+  for (const H of p.halls) for (let y = Math.max(0, Math.floor((H.y - e) / dy)); y < Y && y * dy < H.top + e; y++) for (let z = 0; z < Z; z++) for (let x = 0; x < X; x++) {
+    const x0 = x * dx - W / 2, z0 = z * dz - D / 2, f = x + X * (z + Z * y);
+    if (!clip[f] || x0 > H.x1 + e || x0 + dx < H.x0 - e || z0 > H.z1 + e || z0 + dz < H.z0 - e) continue;
+    // (under a dome, nor beside its wall: what is let into that are its windows)
+    if (/dome|rotunda/.test(H.o.hall) && !(x && clip[f - 1] && x < X - 1 && clip[f + 1] && z && clip[f - X] && z < Z - 1 && clip[f + X] && y < Y - 1 && (clip[f + X * Z] || (y + 1) * dy > H.top))) continue;
+    const cx = (x / K) | 0, cz = (z / K) | 0, i = cx + nx * (cz + nz * ((y / K) | 0)), a = x % K, b = z % K, edge = (none, far, side) => none && far < (inst ? inst[i * 4 + side] : 0.32) - 1e-3;
+    if (!(edge(cx === 0 || !full[i - 1], a * dx, 0) || edge(cx === nx - 1 || !full[i + 1], (K - 1 - a) * dx, 1) || edge(cz === 0 || !full[i - nx], b * dz, 2) || edge(cz === nz - 1 || !full[i + nx], (K - 1 - b) * dz, 3))) out[f] = 64;
+  }
+  return out;
+}
+/** A storey of a cell that halls stand in, or beside: what they leave of its floor [x0, x1, z0, z1] is laid as it always is. False: there is none here. */
+function _besideHall(p, i, storey, lod, whole, [xa, xb, za, zb], sides, y, yt, yc, roof, sideC, who) {
+  const e = 0.03, on = p.halls.filter((H) => H.s0 <= storey && H.s1 > storey && H.x0 < xb + e && H.x1 > xa - e && H.z0 < zb + e && H.z1 > za - e);
+  if (!on.length) return false;
+  const { nx, nz, seq, hs } = p, ix = i % nx, iz = ((i / nx) | 0) % nz, under = (r, u) => slabUnder(r[0], r[1], r[2], r[3], y, u, WHITE, 0.5);
+  let free = [[xa, xb, za, zb]];
+  const taken = [];
+  for (const H of on) free = free.flatMap((r) => {
+    const x0 = Math.max(r[0], H.x0), x1 = Math.min(r[1], H.x1), z0 = Math.max(r[2], H.z0), z1 = Math.min(r[3], H.z1);
+    if (x1 - x0 < e || z1 - z0 < e) return [r];
+    taken.push([x0, x1, z0, z1, H]);
+    return [[r[0], x0, r[2], r[3]], [x1, r[1], r[2], r[3]], [x0, x1, r[2], z0], [x0, x1, z1, r[3]]].filter((q) => q[1] - q[0] > e && q[3] - q[2] > e);
+  });
+  // (its edge, and the walls: the building's own from within, and those between these rooms and the hall, seen from here)
+  const wp = p.mus ? p.mus.wall : 'wall16', t0 = p.mus ? p.mus.tint || WHITE : who[0], wall = (k, r, a, b, v0, v1, uv, col, l, kind) => (k === 0 ? put([r[0], v0, b], [r[0], v0, a], [r[0], v1, a], [r[0], v1, b], uv, col, l, kind) : k === 1 ? put([r[1], v0, a], [r[1], v0, b], [r[1], v1, b], [r[1], v1, a], uv, col, l, kind) : k === 2 ? put([a, v0, r[2]], [b, v0, r[2]], [b, v1, r[2]], [a, v1, r[2]], uv, col, l, kind) : put([b, v0, r[3]], [a, v0, r[3]], [a, v1, r[3]], [b, v1, r[3]], uv, col, l, kind));
+  const at = [xa, xb, za, zb], rim = (k, r) => sides[k] && Math.abs(r[k] - at[k]) < e, rimOf = (r) => { for (let k = 0; k < 4; k++) if (rim(k, r)) { const [a, b] = k < 2 ? [r[2], r[3]] : [r[0], r[1]]; const f = k === 0 ? [[xa, y, a], [xa, y, b], [xa, yt, b], [xa, yt, a]] : k === 1 ? [[xb, y, b], [xb, y, a], [xb, yt, a], [xb, yt, b]] : k === 2 ? [[b, y, za], [a, y, za], [a, yt, za], [b, yt, za]] : [[a, y, zb], [b, y, zb], [b, yt, zb], [a, yt, zb]]; put(...f, _uv.concrete, sideC, 0); } };
+  for (const r of free) {
+    rimOf(r);
+    for (let k = 0; k < 4; k++) {
+      const [a, b] = k < 2 ? [r[2], r[3]] : [r[0], r[1]], uv = (q) => part(wp, 0, Math.min(1, q / 3.6));
+      if (rim(k, r)) { wall(k, r, a, b, yt, yc, uv(b - a), t0, 0.5, K_WITHIN); continue; }
+      for (const H of on) if (Math.abs(r[k] - [H.x1, H.x0, H.z1, H.z0][k]) < e) { const a1 = Math.max(a, k < 2 ? H.z0 : H.x0), b1 = Math.min(b, k < 2 ? H.z1 : H.x1); if (b1 - a1 > e) wall(k, r, a1, b1, yt, yc, uv(b1 - a1), t0, 0.5, K_WITHIN); }
+    }
+    if (p.mus) galleries(p, whole, ix, iz, storey, lod, r[0], r[1], r[2], r[3], y, yt, yc, 0.5);
+    else {
+      const kind = useOf(p, ix * 3, iz * 3, storey, roof), P = planOf(kind, 0), n = P.ends.filter((q) => q <= ROOM_LODS[lod][0]).pop() || 0, w = Math.max(r[1] - r[0], 2.4), d = Math.max(r[3] - r[2], 2.4);
+      slabTop(r[0], r[1], r[2], r[3], yt, _uv['floor' + kind], 0, WHITE, 0.5); if (storey) under(r, _uv.ceil1);
+      lay(p, whole, P.items, 0, n, r[0], r[2], w, d, yt, Math.min(1.35, hs / ROOM_STOREY), yc - 0.03, WHITE, 0.5, r);
+    }
+  }
+  for (const r of taken) if (r[4].s0 === storey) { rimOf(r); if (storey) under(r, _uv.ceil1); }
+  if (roof) { for (const r of free) slabUnder(r[0], r[1], r[2], r[3], yc - 0.03, p.mus ? _uv.mcGlass : _uv.ceil2, WHITE, 0.5); slabTop(xa, xb, za, zb, yc - 0.012, _uv.concrete, 0, [0.7, 0.7, 0.7], 0); }
+  if (!taken.length) tears(p, i, storey, xa, xb, za, zb, y, yt, yc, ROOM_LODS[lod][1]); else if (taken.every((r) => r[4].s0 === storey)) tears(p, i, storey, xa, xb, za, zb, y, yt, yc, ROOM_LODS[lod][1], true);
+  return true;
 }
 /** The lights of a floor: most on, some dim, some out; one in eight flickers (over 0.5: the shader makes it). */
 function _lightOf(p, ix, iz, storey) {
@@ -743,7 +901,7 @@ function coreFloor(p, c, storey, roof, xa, xb, za, zb, y, yt, yc, lit, who) {
 /** What a break shows of a floor, and nothing else does: bars out of the slab, cables and ceiling panels hanging, an end
  *  of duct, paper and plaster on the floor. Each is held at a point a little inside a fine cell, and drawn only if that
  *  point is there and beside a break (the tear shader's rooms part): so it goes with the piece it is held by. */
-function tears(p, i, storey, xa, xb, za, zb, y, yt, yc, sites) {
+function tears(p, i, storey, xa, xb, za, zb, y, yt, yc, sites, high = false) {
   // (so many places to a floor, whatever the grid is: a fine cell each, scattered over it)
   const K = p.K, n = Math.min(sites, K * K), dx = (xb - xa) / K, dz = (zb - za) / K, seq = p.seq, share = 0.8, step = K * K / Math.max(1, n), off = _h(seq, i, storey, 77) * step;
   for (let q2 = 0; q2 < n; q2++) {
@@ -761,7 +919,7 @@ function tears(p, i, storey, xa, xb, za, zb, y, yt, yc, sites) {
       const tx = e.tx - e.oz * sk, tz = e.tz + e.ox * sk, at = [e.ax, ym, e.az];
       put([e.ax - px, ym - w, e.az - pz], [tx - px, ym + dy - w, tz - pz], [tx + px, ym + dy + w, tz + pz], [e.ax + px, ym + w, e.az + pz], _uv.white, RUST, 0.05, K_TEAR, at);
     }
-    if (rnd() > share) continue;
+    if (high || rnd() > share) continue;   // (high: the ceiling is nowhere near)
     // from the ceiling: a panel swung down on one edge, a bundle of cables, an end of duct
     const r = rnd(), e = edge(0.05, 0.25 + rnd() * 0.2), hang = yc - 0.004;
     if (storey >= 0 && r < 0.42) {

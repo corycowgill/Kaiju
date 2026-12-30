@@ -36,7 +36,7 @@ import { fleetVehicles } from './fleet.js';
 import { resetFallingProps, addFallingProp, fellProps, tickFallingProps } from './propFall.js';
 import { emitGrit, tickGrit, resetGrit, stageGrit } from './grit.js';
 import { museumOf } from './museumRooms.js';
-import { roomSpaceSteps, ROOM_LODS, planRooms, fillRooms, trimRooms, roomsTick, roomMaterial, roomStub, loadRoomAtlas, dropRoomMaterial, ROOM_ATLAS } from './buildingInteriors.js';
+import { roomSpaceSteps, ROOM_LODS, planRooms, hallsReady, hallCells, hallClear, fillRooms, trimRooms, roomsTick, roomMaterial, roomStub, loadRoomAtlas, dropRoomMaterial, ROOM_ATLAS } from './buildingInteriors.js';
 import { addGroundDust, addGroundCracks, addGroundStain, stageGroundMarks, setGroundWater } from './groundMarks.js';
 import { trimClips, hideBones } from './enemies.js';
 import { createStructure, strike, settle, fail, allocId, stressOf, crushCells, crushOf, freeChunk, splitChunk, groupsOf, shardsOf, boxesOf, bodyBoxesOf, massOf, integrity, standingLevels, shownId, columnStands, crushEnergy, insideOf } from './structure.js';
@@ -3592,11 +3592,13 @@ function _stHide(sl, back = false) {
   if (sl.real) { sl.im.visible = back; return; }
   sl.im.setMatrixAt(sl.idx, back ? sl.m0 : _zeroMatrix); sl.im.instanceMatrix.needsUpdate = true;
 }
+/** How high a building must be to have a structure, u: a museum less, there is something to see in it. */
+const _stLeast = (b) => { const m = museumOf(b.landmarkId, _carLevel); return !m ? _ST_MIN_H : m.min || (m.ground ? 2 : _ST_MIN_H); };
 /** The meshes b's structure would be made of, or null: it can have none. (Its near model may be hidden for the moment, a
  *  tower hit from across the river: the structure draws copies of it all the same.) */
 function _stMay(world, b, low) {
   if (world.noStructure || world.noCrownSnap === true || !world.scene || typeof world.time !== 'number') return null;
-  if (b.fest || b.isFence || b.comesDownWhole || b._wound || b._crownCut || !(b.h >= (low ? (museumOf(b.landmarkId) ? 2 : _ST_MIN_H) : _SQUASH_H))) return null;
+  if (b.fest || b.isFence || b.comesDownWhole || b._wound || b._crownCut || !(b.h >= (low ? _stLeast(b) : _SQUASH_H))) return null;
   const own = b._glbSlots && b._glbSlots.length ? null : _stOwnSlots(b);
   if (!own && !(b._glbSlots && b._glbSlots.length)) return null;
   const near0 = own || b._glbSlots.filter((s) => !s.im.userData.lodFar);
@@ -3682,7 +3684,7 @@ function* _stPlanSteps(P, b, own) {
   // (nor in a landmark that is a bridge: flats with wallpaper and floors stood in the Queensboro's granite pier when it was down)
   // (but in a museum, however low, there is what it shows: museumRooms.js)
   // (and in one that says what its rooms are: furnished, 'hotel' or 'halls', buildingInteriors.js)
-  let hollow = !!b.isBridge || (!museumOf(b.landmarkId) && !b.furnished && (!!own || (b.h < _SQUASH_H && !!b.landmarkId))) || /(^|_)bridge(_|$)/.test(b.landmarkId || '');
+  let hollow = !!b.isBridge || (!museumOf(b.landmarkId, _carLevel) && !b.furnished && (!!own || (b.h < _SQUASH_H && !!b.landmarkId))) || /(^|_)bridge(_|$)/.test(b.landmarkId || '');
   if (tris) {
     let low = 0;
     for (let iy = 0; iy < ny; iy++) {
@@ -3739,7 +3741,14 @@ function* _stPlanSteps(P, b, own) {
   const space = seek && seek.result, rooms = space && space.rooms;
   // (what goes with no cell of the structure has none: it would hang there when all is down)
   if (rooms) for (let i = 0; i < N; i++) if (!S.solid[i] && !(S.owner[i] >= 0)) rooms[i] = 0;
-  Object.assign(P, { S, N, K, W, D, H, x: cx, z: cz, c, s, nx, ny, nz, sx, sy, sz, fill, hollow, space, rooms });
+  // (the halls of a great building, a theatre, a nave, are the most work of all that is in it: greatRooms.js)
+  let halls = null;
+  if (rooms && museumOf(b.landmarkId, _carLevel)?.halls) {
+    const plan = planRooms({ S, core: new Uint8Array(N), rooms, inset: space.inset, clip: space.clip, K, W, D, sx, sy, sz, seq: 0, color: _coreWhite, land: b.landmarkId, city: _carLevel, use: '' });
+    while (plan && !hallsReady(plan, P.till - performance.now())) yield;
+    halls = plan && plan.halls;
+  }
+  Object.assign(P, { S, N, K, W, D, H, x: cx, z: cz, c, s, nx, ny, nz, sx, sy, sz, fill, hollow, space, rooms, halls });
 }
 /** b's plan: the one there is, if it is still so, or a new one, not begun. */
 function _stPlanOf(b, own) {
@@ -3812,7 +3821,8 @@ function _structMake(world, b, own, P) {
   st.touch = (px, pz, radius, top) => _stTouch(st, px, pz, radius, top);
   st.drop = () => _stDrop(st, true);
   st.slab = new THREE.Color(0.62, 0.6, 0.56).lerp(st.color, 0.25);
-  st.inner = isMobile || !rooms ? null : _stInnerGeometry(st);
+  st.inner = isMobile || !rooms ? null : _stInnerGeometry(st, P.halls);
+  st.clear = st.inner && hallClear(st.inner.plan);
   st.kit = near.findIndex((s) => s.im.isKit); st.kitUp = true; // (which of its meshes is what stood on its roof, or -1)
   _readyNear(near);
   for (const sl of near) {
@@ -3857,7 +3867,7 @@ function _stMat(st, k) {
   else if (k >= 0) { const defines = m.mat.defines, own = m.mat.userData; m.mat.copy(src); m.mat.defines = defines; m.mat.userData = own; }
   m.mat.side = THREE.DoubleSide;
   const U = m.U;
-  U.uCarveMode.value = 4; U.uCarveGlow.value = k < 0 ? 0.6 : 0.8; U.uCarveMask.value = st.tex;
+  U.uCarveMode.value = k >= 0 && st.clear ? 4.5 : 4; U.uCarveGlow.value = k < 0 ? 0.6 : 0.8; U.uCarveMask.value = st.tex;
   U.uCarveG0.value.set(st.x, 0, st.z, 1); U.uCarveG1.value.set(st.c, st.s, st.F.nx, st.F.nz); U.uCarveG2.value.set(1 / st.F.sx, 1 / st.F.sy, 1 / st.F.sz, st.F.ny);
   st.mats.set(k, m);
   return m;
@@ -4013,14 +4023,14 @@ function _stInnerSubset(st, coarse) {
 const _stInnerSpare = [];
 const _stSteel = new THREE.Color(0x2b2724);
 /** The insides of st: a geometry with nothing in it yet, and the recipe it is made from. */
-function _stInnerGeometry(st) {
+function _stInnerGeometry(st, halls) {
   // (the recipe is kept: Kaiju Cam holds on to every building of the run, and megabytes of rooms each filled the
   // memory of the machine. Let go, they are made again when a replay shows them: stInnerView)
   const S = st.S, core = new Uint8Array(S.N);
   for (let i = 0; i < S.N; i++) core[i] = S.str[i] > 1.5 ? 1 : 0;
-  const rc = { S: { nx: S.nx, ny: S.ny, nz: S.nz, N: S.N, type: S.type, solid: S.solid.slice() }, core, rooms: st.rooms, inset: st.space.inset, clip: st.space.clip, K: st.K, W: st.W, D: st.D, sx: st.sx, sy: st.sy, sz: st.sz, seq: st.seq, color: st.color.clone(), land: st.b.landmarkId || '', use: st.b.furnished || '',
+  const rc = { S: { nx: S.nx, ny: S.ny, nz: S.nz, N: S.N, type: S.type, solid: S.solid.slice() }, core, rooms: st.rooms, inset: st.space.inset, clip: st.space.clip, K: st.K, W: st.W, D: st.D, sx: st.sx, sy: st.sy, sz: st.sz, seq: st.seq, color: st.color.clone(), land: st.b.landmarkId || '', city: _carLevel, use: st.b.furnished || '',
     order: [], lods: [] };   // (the cells made, as they came, and how much there is to each: made again so, every corner has the number it had)
-  const plan = planRooms(rc);
+  const plan = planRooms(rc, halls);
   if (!plan) return null;
   // (its corners are whole numbers of 1 / 32767 of its size: `at`, which places it, puts them back)
   const g = new THREE.BufferGeometry(), q = 1 / plan.size;
@@ -4087,7 +4097,7 @@ function _stLateRooms(st) {
 /** Rooms a break will let be seen, nearest first: a few of them now, the rest over the next frames, behind the dust of
  *  the blow (all at once, a wide tower's were 20 ms of the frame it was hit in). */
 function _stSoonRooms(st, cells) {
-  const inn = st.inner, due = new Set(cells);
+  const inn = st.inner, due = new Set(hallCells(inn.plan, [...cells]));   // (into a hall one sees all of it)
   for (const i of inn.due) due.add(i);
   inn.due = [...due].filter((i) => inn.plan.full[i] && inn.ranges[i * 2] < 0);
   if (inn.due.length && _stSpent(st.world) < _ST_BUSY_MS) { const now = inn.due.splice(0, 3); _stMakeRooms(inn, now, inn.due.length); }
@@ -4459,7 +4469,7 @@ function _stRefresh(world, st) {
   st.dirtyT = undefined;
   st.refT = world.time;
   st.rev = S.rev + F.rev;
-  const { nx, ny, nz } = F, N = F.N, L = nx * nz, sid = st.sid, brk = st.brk, px = st.tex.image.data, stand = st.stand, clip = st.space && st.space.clip;
+  const { nx, ny, nz } = F, N = F.N, L = nx * nz, sid = st.sid, brk = st.brk, px = st.tex.image.data, stand = st.stand, clip = st.space && st.space.clip, clear = st.clear;
   // (does each cell of the structure stand: its own, or the one that owns it)
   for (let i = 0; i < S.N; i++) { const o = S.solid[i] ? i : S.owner[i]; stand[i] = o < 0 || S.id[o] === 1 ? 1 : 0; }
   // (only what has changed since the last time is worked out again, and what is beside it: a blow changes some hundreds of
@@ -4474,7 +4484,7 @@ function _stRefresh(world, st) {
       for (let fx = 0; fx < nx; fx++, f++) {
         let v = F.id[f];
         if (v === 1) { if (stand[row + ((fx / K) | 0)]) up = true; else v = 0; }
-        if (first) { sid[f] = 1; px[f * 4] = 1; px[f * 4 + 3] = clip ? clip[f] : 255; if (v !== 1) { sid[f] = v; chg.push(f); } } else if (sid[f] !== v) { sid[f] = v; chg.push(f); }
+        if (first) { sid[f] = 1; px[f * 4] = 1; px[f * 4 + 3] = clip ? clip[f] : 255; if (clear) px[f * 4 + 2] = clear[f]; if (v !== 1) { sid[f] = v; chg.push(f); } } else if (sid[f] !== v) { sid[f] = v; chg.push(f); }
       }
     }
   }
@@ -4498,7 +4508,7 @@ function _stRefresh(world, st) {
       const bits = (ix > 0 && sid[i - 1] !== v ? 1 : 0) | (ix < nx - 1 && sid[i + 1] !== v ? 2 : 0) | (iy > 0 && sid[i - L] !== v ? 4 : 0) | (iy < ny - 1 && sid[i + L] !== v ? 8 : 0)
         | (iz > 0 && sid[i - nx] !== v ? 16 : 0) | (iz < nz - 1 && sid[i + nx] !== v ? 32 : 0);
       brk[i] = bits ? 255 : 0;
-      px[i * 4] = v; px[i * 4 + 2] = bits;
+      px[i * 4] = v; px[i * 4 + 2] = clear ? bits | clear[i] : bits;
     }
     for (const i of near(edge)) {
       let g = brk[i];

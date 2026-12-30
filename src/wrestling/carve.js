@@ -173,6 +173,13 @@ const FRAG_MAIN = `
 			+ ( vec3( carveH( cw.yz * 1.7 + 11.0 ), carveH( cw.xz * 1.9 + 5.0 ), carveH( cw.xy * 1.7 + 2.0 ) ) - 0.5 ) * vec3( 0.7, 0.5, 0.7 )
 			+ 0.75 * vec3( sin( cw.y * 1.31 + cw.z * 0.83 ), 0.7 * sin( cw.x * 0.97 + cw.z * 1.19 ), sin( cw.y * 1.13 + cw.x * 0.71 + 2.0 ) ) );
 		vec3 cdim = vec3( uCarveG1.z, uCarveG2.w, uCarveG1.w );
+		#ifndef KAIJU_CARVE_ROOMS
+		// (in a great hall, 64 in b, the model has nothing of its own, but the roof close over it: buildingInteriors.js hallClear)
+		if ( uCarveMode > 4.2 ) {
+			vec3 ch = clamp( floor( ( cl - vec3( 200.0, 199.9, 200.0 ) ) * uCarveG2.xyz + vec3( cdim.x * 0.5, 0.0, cdim.z * 0.5 ) ), vec3( 0.0 ), cdim - 1.0 );
+			if ( texture2D( uCarveMask, ( vec2( ch.x + ch.z * cdim.x, ch.y ) + 0.5 ) / vec2( cdim.x * cdim.z, cdim.y ) ).b > 0.24 ) discard;
+		}
+		#endif
 		vec3 cg = cq * uCarveG2.xyz + vec3( cdim.x * 0.5, 0.0, cdim.z * 0.5 );
 		vec3 cc = clamp( floor( cg ), vec3( 0.0 ), cdim - 1.0 );
 		vec4 cm = texture2D( uCarveMask, ( vec2( cc.x + cc.z * cdim.x, cc.y ) + 0.5 ) / vec2( cdim.x * cdim.z, cdim.y ) );

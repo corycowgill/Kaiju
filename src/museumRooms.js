@@ -3,6 +3,8 @@
 // planets and rockets, the Shedd's tanks. The pictures are rows 1536 and down of the rooms' own (tools/build_museum_rooms.py);
 // bones, elephants, planets and whales are quads all round, so that they are whole from every side. Metres, front to +z.
 import { K_GLOW } from './roomKinds.js';
+import { C } from './greatExhibits.js';
+import { GREAT, GREAT_LAYOUTS } from './greatRooms.js';
 
 export const MUSEUM_ROWS = 1184;   // px: what they add to the picture's height
 // The paintings (all of them the museum's own, and public domain): width on the picture, and in the room, metres
@@ -24,7 +26,8 @@ export function museumSprites(S) {
 
 const BONE = [1.17, 1.12, 1.02], WHITE = [1, 1, 1], PLINTH = [0.78, 0.76, 0.71], DARK = [0.1, 0.1, 0.12], BRASS = [0.72, 0.56, 0.26];
 /** The exhibits, given the rooms' own tools (quad, box, .. and where each picture is). */
-export function museumFurniture({ quad, upZ, upX, flat, box, part, _uv }) {
+export function museumFurniture(tools) {
+  const { quad, upZ, upX, flat, box, part, _uv } = tools;
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a) => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
   /** A round thing along points [x, y, z, radius(, radius across)], n sides, each length of it with the whole picture (or, wrap: its part of it). */
   function tube(o, P, n, uv, col = WHITE, kind = 0, wrap = false) {
@@ -39,6 +42,7 @@ export function museumFurniture({ quad, upZ, upX, flat, box, part, _uv }) {
   }
   /** A globe: the map of it round, from the north down. */
   const globe = (o, x, y, z, r, uv, n = 12, m = 6, kind = 0, col = WHITE, to = 1) => tube(o, Array.from({ length: m + 1 }, (_, i) => { const a = i / m * Math.PI * to; return [x, y + Math.cos(a) * r, z, Math.max(0.004, Math.sin(a) * r)]; }), n, uv, col, kind, true);
+  Object.assign(tools, { tube, globe });   // (greatExhibits.js has them too)
   const stand = (o, w, d, h = 0.35) => box(o, w, h, d, null, null, PLINTH);
   /** A skeleton. back: [x, y, r] from the tail's tip to the skull; ribs: [from, to, depth, half width]; legs: [[hip x, hip y, z], knee, ankle, toe..] */
   function bones(o, { back, ribs, legs, spine = 0.4, extra }) {
@@ -207,7 +211,13 @@ const MUSEUM_LAYOUTS = [
   { name: 'whales', floor: 'mfTile', ceil: 'mcGlass', wall: 'mwSea', walls: [], items: [['pool', 9, 8], ['bench2', 5, 15], ['bench2', 9, 15], ['bench2', 13, 15]] },
 ];
 /** They follow the other plans: the first is number `at`. */
-export function museumLayouts(at) { MUSEUM_LAYOUTS.forEach((l) => { l.museum = true; }); museumLayouts.at = at; return MUSEUM_LAYOUTS; }
+export function museumLayouts(at) {
+  const all = [...MUSEUM_LAYOUTS, ...GREAT_LAYOUTS], no = new Map(all.map((l, i) => [l.name, i]));
+  all.forEach((l) => { l.museum = true; }); museumLayouts.at = at;
+  // (the other cities' rows have their plans by name, their colours as they are written)
+  for (const rows of Object.values(GREAT)) for (const [, m] of rows) if (m.ground && typeof m.ground[0] === 'string') { m.ground = m.ground.map((n) => no.get(n)); m.up = m.up.map((n) => no.get(n)); if (m.tint) m.tint = C(m.tint); m.min = 1.3; }
+  return all;
+}
 
 const [GALLERY, RED, COURT, SUE, HALL, ELEPHANTS, ANIMALS, HORNED, PLANETS, ROCKETS, DOME, TANKS, ROUND, WHALES] = MUSEUM_LAYOUTS.map((_, i) => i);
 // (which building it is: how high its storeys are, u; what is on the ground floor, what over it)
@@ -219,6 +229,7 @@ const MUSEUMS = [
   [/^shedd_oceanarium/, { storey: 2.4, wall: 'mwSea', ground: [WHALES, WHALES, TANKS], up: [TANKS] }],
   [/^shedd/, { storey: 1.4, wall: 'mwSea', ground: [ROUND, TANKS], up: [TANKS, ROUND, TANKS] }],
 ];
-export const museumOf = (land) => (land ? MUSEUMS.find(([re]) => re.test(land))?.[1] || null : null);
+/** What the building with this landmark's name has inside that others do not (null: nothing). city: 'dc', 'nyc', 'seattle' or 'sf' have rows of their own (greatRooms.js). */
+export const museumOf = (land, city) => (land ? (GREAT[city] || MUSEUMS).find(([re]) => re.test(land))?.[1] || null : null);
 /** Which plan: a and b say where on the floor it is, storey how high. */
 export function museumUse(m, a, b, storey) { const l = storey ? m.up : m.ground; return museumLayouts.at + l[(a + b * 2 + storey) % l.length]; }
