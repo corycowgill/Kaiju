@@ -24,7 +24,7 @@ export const NYC_LOOK = {
     zen: 0x2a62bc, mid: 0x76a4da, glow: 0xffeccc, disc: 6,
     env: [0.92, 0.9, 0.86], fillW: 0xfff0dc, fillWI: 0.3,
     win: 0xffe0b0, winI: 0.08, winFrac: 0.03, glass: 0.7,
-    sat: 0.97, val: 0.82, ao: 0.62, shadow: 0.9,
+    sat: 0.97, val: 0.82, ao: 0.62, shadow: 0.9, masonry: 1,
     unlit: [0.84, 0.85, 0.86],
     cloud: 0xf6f6f2, cloudShade: 0xa6b0c2, cover: 0.24, stars: 0,
     rimSun: [0xfff0dc, 1.3], rimSky: [0xc4d6f0, 0.6], rimI: 0.95, hero: 0.18, flood: 0.25,

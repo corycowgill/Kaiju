@@ -67,7 +67,7 @@ const IDX = {
   GLOWA: 24,  // player kaiju: rgb glow colour, w: amount (fight effects: setKaijuGlow)
   GLOWB: 25,  // rival kaiju
   ARENA: 26,  // floodlit ring: x, z, radius, strength (kaiju inside it take a cool top key)
-  FLOOD: 27,  // rgb floodlight colour
+  FLOOD: 27,  // rgb floodlight colour, w: masonry at its true size (1: bricks and blocks half as big, and limestone is no brick; 0: as they were)
 };
 // Material classes (setLookClass)
 const CLS = { NONE: 0, FACADE: 1, GLASS: 2, LAMP: 3, KAIJU_A: 4, KAIJU_B: 5 };
@@ -345,14 +345,14 @@ const ALBEDO = `
             #else
               vec3 av = diffuse;
             #endif
-            bool brick = av.r > av.b * 1.35 + 0.01;
-            vec2 cs = brick ? vec2( 0.15, 0.05 ) : vec2( 0.62, 0.33 );
+            float fine = uLook[27].w; bool brick = av.r > av.b * ( 1.35 + 0.25 * fine ) + 0.01;
+            vec2 cs = ( brick ? vec2( 0.15, 0.05 ) : vec2( 0.62, 0.33 ) ) * ( 1.0 - 0.5 * fine );
             // (not over the windows painted on it: they are not the wall's colour)
             float on = brick ? smoothstep( 1.12, 1.4, ( diffuseColor.r + 0.004 ) / ( diffuseColor.b + 0.004 ) ) : 1.0;
             #ifdef USE_AOMAP
               on *= step( 0.5, aoMapIntensity - 10.0 * lkCls ); // (OWN_MASONRY)
             #endif
-            float jw = brick ? 0.007 : 0.008, vis = on * ( 1.0 - smoothstep( cs.y * 0.16, cs.y * 0.42, lkPx ) );
+            float jw = ( brick ? 0.007 : 0.008 ) * ( 1.0 - 0.4 * fine ), vis = on * ( 1.0 - smoothstep( cs.y * 0.16, cs.y * 0.42, lkPx ) );
             if ( vis > 0.0 ) {
               vec2 g = q / cs; float row = floor( g.y ); g.x += 0.5 * mod( row, 2.0 );
               vec2 f = fract( g ), e = min( f, 1.0 - f ) * cs;
@@ -636,7 +636,7 @@ const KEYS = [
     zen: lin(0x3460ae), mid: lin(0x7c9ed6), glow: lin(0xffa050), disc: 9,
     env: [0.75, 0.71, 0.68], fillW: lin(0xffa868), fillWI: 0.3,
     win: lin(0xffc37a), winI: 0.40, winFrac: 0.07, glass: 0.45,
-    sat: 0.86, val: 0.8, ao: 0.62, shadow: 0.9, groundVar: 0.34,
+    sat: 0.86, val: 0.8, ao: 0.62, shadow: 0.9, groundVar: 0.34, masonry: 0,
     unlit: [0.64, 0.56, 0.50],
     cloud: lin(0xffd6a4), cloudShade: lin(0x9a8ca6), cover: 0.50, stars: 0,
     rimSun: lin(0xffc088, 1.5), rimSky: lin(0x9dc4ff, 0.75), rimI: 1.0, hero: 0.22, flood: 0.35,
@@ -653,7 +653,7 @@ const KEYS = [
     zen: lin(0x2f4f96), mid: lin(0x7489c8), glow: lin(0xff8c4a), disc: 8,
     env: [0.64, 0.64, 0.70], fillW: lin(0xff9860), fillWI: 0.30,
     win: lin(0xffbf74), winI: 0.80, winFrac: 0.20, glass: 0.5,
-    sat: 0.86, val: 0.8, ao: 0.64, shadow: 0.88, groundVar: 0.34,
+    sat: 0.86, val: 0.8, ao: 0.64, shadow: 0.88, groundVar: 0.34, masonry: 0,
     unlit: [0.50, 0.42, 0.44],
     cloud: lin(0xffb087), cloudShade: lin(0x6f6590), cover: 0.52, stars: 0,
     rimSun: lin(0xffa870, 1.6), rimSky: lin(0x94b4ff, 0.8), rimI: 1.05, hero: 0.26, flood: 0.42,
@@ -670,7 +670,7 @@ const KEYS = [
     zen: lin(0x10173f), mid: lin(0x3d4690), glow: lin(0xff6a3c), disc: 0,
     env: [0.42, 0.44, 0.60], fillW: lin(0xff7c50), fillWI: 0.26,
     win: lin(0xffb866), winI: 1.35, winFrac: 0.38, glass: 0.5,
-    sat: 0.84, val: 0.8, ao: 0.66, shadow: 0.8, groundVar: 0.34,
+    sat: 0.84, val: 0.8, ao: 0.66, shadow: 0.8, groundVar: 0.34, masonry: 0,
     unlit: [0.30, 0.27, 0.36],
     cloud: lin(0xd97a66), cloudShade: lin(0x34325c), cover: 0.54, stars: 0.7,
     rimSun: lin(0xff9060, 1.5), rimSky: lin(0x8aa6ff, 0.95), rimI: 1.15, hero: 0.34, flood: 0.5,
@@ -810,7 +810,7 @@ function _applyTime(t) {
   set4(IDX.RIMC, c.rimSky[0], c.rimSky[1], c.rimSky[2], c.rimI);
   // Floodlights come up as the daylight goes (the arena scales its lamps the same way: 0.55 -> 1)
   set4(IDX.ARENA, _arena[0], _arena[1], _arena[2], _arena[2] > 0 ? c.flood * (0.55 + 0.45 * t) : 0);
-  set4(IDX.FLOOD, 0.80, 0.90, 1.0, 0);
+  set4(IDX.FLOOD, 0.80, 0.90, 1.0, c.masonry);
   L.lightDir.set(AZ[0] * Math.cos(le), Math.sin(le), AZ[1] * Math.cos(le));
   if (!R) return;
   R.sun.color.setRGB(c.sun[0], c.sun[1], c.sun[2]); R.sun.intensity = c.sunI;

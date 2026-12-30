@@ -26,7 +26,7 @@ import { NYC_LOOK } from './nycLook.js';
 import { NYC_BASE, NYC_LANDMARK_GLBS, NYC_GENERIC_GLBS, NYC_PROP_GLBS, NYC_VEHICLE_GLBS, NYC_KIT_GLBS, NYC_PIER_GLBS, NYC_PIER_LOTS } from './nycManifest.js';
 import { NYC_HEROES, NYC_HEROES_FAR } from './nyc_heroes.js';
 import { settleLots } from './lots.js';
-import { OWN, OWN_IDS, ADDED, MOVED, RETIRED, LOTS_OUT, HIGH_LINE_STRIPS, CLEAR, cutLots } from './nycOwn.js';
+import { OWN, OWN_IDS, ADDED, MOVED, RETIRED, LOTS_OUT, HIGH_LINE_STRIPS, CLEAR, FITTED, fitted, leftOf, cutLots } from './nycOwn.js';
 import { buildNycOwn } from './nycLandmarks.js';
 import { parksInLayout, layParkGround } from './nycParkGround.js';
 import { streetsInLayout, builtMap, walksOf } from './nycStreets.js';
@@ -63,6 +63,15 @@ function parkHouse(w, d, h, kind) {
   return m.build();
 }
 
+/** A one-off model drawn in to a plot w by d, in the frame of the streets (r): in units, about its middle. */
+function drawnIn(tpl, w, d, r, S, plain) {
+  if (!tpl) return null; const out = new THREE.Group(), l = [], box = new THREE.Box3(), M = new THREE.Matrix4(); tpl.updateMatrixWorld(true);
+  tpl.traverse((m) => { if (!m.isMesh) return; const g = plain(m.geometry).clone(); g.applyMatrix4(M.makeRotationY(-r).multiply(new THREE.Matrix4().makeScale(S, S, S)).multiply(m.matrixWorld)); g.computeBoundingBox(); box.union(g.boundingBox); l.push([g, m.material]); });
+  const s = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+  for (const [g, mat] of l) { g.translate(-c.x, 0, -c.z); g.applyMatrix4(M.makeRotationY(r).scale(new THREE.Vector3(w / s.x, 1, d / s.z))); const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; out.add(m); }
+  return out;
+}
+
 // Real buildings from tools/chicago_buildings (KAIJU_CITY=nyc): one-off models at true size on their
 // own footprints, each replacing the layout's kit blocks it lists. Desktop only unless marked.
 const _HEROES = NYC_HEROES.filter((h) => !(isMobile && h.desktopOnly) && !RETIRED.has(h.id)); // (RETIRED: nycOwn.js, built in code)
@@ -97,8 +106,8 @@ export async function loadNycLayout() {
   if (_HEROES.length) {
     const gone = new Set(_HEROES.flatMap((h) => h.replaces));
     raw.lots = raw.buildings; // (all of them: what the detail file says of a lot still holds where a model of its own stands on it)
-    raw.buildings = raw.buildings.filter((o) => !gone.has(o.id));
-    raw.landmarks = [...raw.landmarks, ..._HEROES.map((h) => ({ id: h.id, name: h.name, x: h.x, z: h.z, rot: 0, w: h.w, d: h.d, height: h.height, heightMetres: h.heightMetres, kind: 'building' }))];
+    raw.buildings = [...raw.buildings.filter((o) => !gone.has(o.id)), ...leftOf(raw.lots)];
+    raw.landmarks = [...raw.landmarks, ..._HEROES.map((h) => ({ id: h.id, name: h.name, x: h.x, z: h.z, rot: 0, w: h.w, d: h.d, height: h.height, heightMetres: h.heightMetres, kind: 'building', ...fitted(h) }))];
   }
   // (what is built in code stands as a landmark; nycOwn.js says too which lots of the map lie on open ground)
   raw.lots = raw.lots || raw.buildings;
@@ -1080,7 +1089,8 @@ export function buildNyc(scene, world, opts, K) {
         b.farSlot = { u: (def.far[0] + 0.5) / NYC_HEROES_FAR.cols, v0: def.far[1] / NYC_HEROES_FAR.bands, vs: 1 / NYC_HEROES_FAR.bands };
         K.setFarAtlas(NYC_BASE + NYC_HEROES_FAR.file);
       }
-      if (def.exact) K.queueGLB({ url, h: def.trueHeightM * S, building: b, maxW: 0, maxD: 0, rotY, landmark: true, atOrigin: !!def.atOrigin, y0 });
+      if (FITTED[lm.id]) K.queueGLB({ url: 'proc:nyc/fit/' + lm.id, make: (get) => drawnIn(get(url), lm.w, lm.d, lm.rotY, S, K.floatGeom), h: 1, building: b, maxW: 0, maxD: 0, rotY: 0, landmark: true, atOrigin: true, y0: 0 });
+      else if (def.exact) K.queueGLB({ url, h: def.trueHeightM * S, building: b, maxW: 0, maxD: 0, rotY, landmark: true, atOrigin: !!def.atOrigin, y0 });
       else if (def.fit === 'footprint') K.queueGLB({ url, h: lm.h * (def.maxH || 1.6), building: b, maxW: aw, maxD: ad, rotY, landmark: true, stretch: def.stretch || 1.3, lot: lotOf(lm.w, lm.d, lm.rotY) });
       else K.queueGLB({ url, h, building: b, maxW: 0, maxD: 0, rotY, landmark: true, y0 });
       continue;

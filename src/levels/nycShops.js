@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import { rnd } from './nycKit.js';
 import { Hung } from './nycHang.js';
 import { NYC_HEROES } from './nyc_heroes.js';
-import { OWN_IDS } from './nycOwn.js';
+import { OWN_IDS, FITTED } from './nycOwn.js';
 
 const NW = 2560, NH = 2048, CW = 256, CH = 168, COLS = 10; // (a front: 256 by 168 of it, for 1.8 by 1.2 units: a door is as high as its people)
 const css = (c) => '#' + c.toString(16).padStart(6, '0');
@@ -260,8 +260,8 @@ export function buildShops(c) {
     });
   };
   // (the houses built in code have ground floors of their own: the walls the survey measured are the old models', shops on them hung free in the street or hid the doors)
-  for (const [id, walls] of Object.entries(S.fronts)) if (!OWN_IDS.has(id) || KEPT.has(id)) dress(by.get(id), id, walls, on);
-  if (!lite) for (const [id, [x, z, y, r]] of Object.entries(S.roofs || {})) if (!OWN_IDS.has(id)) roofTop(on, by.get(id), id, x, z, y, r);
+  for (const [id, walls] of Object.entries(S.fronts)) if (!OWN_IDS.has(id) || KEPT.has(id)) dress(by.get(id), id, FITTED[id] ? drawnIn(walls, FITTED[id]) : walls, on);
+  if (!lite) for (const [id, [x, z, y, r]] of Object.entries(S.roofs || {})) if (!OWN_IDS.has(id) && !FITTED[id]) roofTop(on, by.get(id), id, x, z, y, r);
   if (!lite) for (const [id, l] of Object.entries(S.painted || {})) { const b = by.get(id); if (b && !b.destroyed) for (const [x0, z0, x1, z1, y, t, k] of l) { on.face(b, [x0, y, z0], [x1, y, z1], [x1, y + t, z1], [x0, y + t, z0], MISC.painted[k]); on.piece(b, (x0 + x1) / 2, y + t / 2, (z0 + z1) / 2); } } // (what a painter wrote on a side wall, long ago)
   // the kit's houses turn their fronts to the side streets: at a corner the avenue had a bare brick wall. Shops there too, once the models stand
   if (Q_HIGH && !lite) c.K.onTemplatesReady(() => {
@@ -272,6 +272,15 @@ export function buildShops(c) {
   const draws = on.done(); console.info('[nyc] shop fronts:', n, 'on', on.n, 'pieces,', draws, 'draws');
 }
 
+/** The measured walls of a house that was drawn in to its plot (nycOwn FITTED: u0, u1, v0, v1 of the street grid), moved to where they stand now. */
+function drawnIn(walls, F) {
+  const C = Math.cos(-0.505), N = Math.sin(-0.505), k = (q, a, b) => Math.min(b, Math.max(a, q));
+  return walls.map(([x0, z0, x1, z1, st]) => {
+    let u0 = x0 * C - z0 * N, v0 = x0 * N + z0 * C, u1 = x1 * C - z1 * N, v1 = x1 * N + z1 * C;
+    if (Math.abs(u1 - u0) > Math.abs(v1 - v0)) { v0 = v1 = u1 > u0 ? F[3] : F[2]; u0 = k(u0, F[0], F[1]); u1 = k(u1, F[0], F[1]); } else { u0 = u1 = v1 > v0 ? F[0] : F[1]; v0 = k(v0, F[2], F[3]); v1 = k(v1, F[2], F[3]); }
+    return [u0 * C + v0 * N, -u0 * N + v0 * C, u1 * C + v1 * N, -u1 * N + v1 * C, st];
+  });
+}
 /** On the roof of a one-off house: a water tank on legs over what was built before the war, a billboard here and there where it is seen from the avenues. */
 function roofTop(on, b, id, x, z, y, r) {
   if (!b || b.destroyed || y > 62 || y < 2.4 || r < 0.85) return;

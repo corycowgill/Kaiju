@@ -21,11 +21,12 @@ import { buildEastSide } from './nycEastSide.js';
 import { buildSquares } from './nycSquares.js';
 import { buildShops } from './nycShops.js';
 import { buildTram } from './nycTram.js';
+import { buildNames } from './nycNames.js';
 
 export function buildNycOwn(c) {
   skin();
   const t = {};
-  for (const [name, f] of [['lincoln', buildLincoln], ['highLine', buildHighLine], ['theatres', buildTheatres], ['rockefeller', buildRockefeller], ['towers', buildTowers], ['civic', buildCivic], ['corners', buildCorners], ['houses', buildHouses], ['avenue', buildAvenue], ['spires', buildSpires], ['blocks', buildBlocks], ['fronts', buildFronts], ['feet', buildFeet], ['centralPark', buildCentralPark], ['squares', buildSquares], ['piers', buildPiers], ['boats', buildBoats], ['eastSide', buildEastSide]]) t[name] = f(c);
+  for (const [name, f] of [['lincoln', buildLincoln], ['highLine', buildHighLine], ['theatres', buildTheatres], ['rockefeller', buildRockefeller], ['towers', buildTowers], ['civic', buildCivic], ['corners', buildCorners], ['houses', buildHouses], ['avenue', buildAvenue], ['spires', buildSpires], ['blocks', buildBlocks], ['fronts', buildFronts], ['names', buildNames], ['feet', buildFeet], ['centralPark', buildCentralPark], ['squares', buildSquares], ['piers', buildPiers], ['boats', buildBoats], ['eastSide', buildEastSide]]) t[name] = f(c);
   t.tram = buildTram(c);
   t.shops = buildShops(c);
   c.parkQ?.finish(); c.cityQ?.finish(); c.parkJ?.finish();
