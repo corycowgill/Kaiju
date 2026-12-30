@@ -203,8 +203,8 @@ export class Paint {
     let from = x0;
     if (lite) { this.pane(c, w, h, o.x || 0, y, 0); from = null; }
     for (const q of [...ops].sort((p, r) => p.u - r.u)) {
-      const l = q.u - q.w / 2, r = q.u + q.w / 2, b = y + (q.y || 0), H = q.h, R = q.w / 2, spring = q.arch ? H - R * (q.arch === true ? 1 : q.arch) : H, n = lite ? 5 : q.w > 0.9 ? 12 : 8, g = q.glass || 'glassD', D = q.deep ?? deep;
-      const arc = (i, k = 1) => { const t = Math.PI * (1 - i / n); return [q.u + Math.cos(t) * R * k, b + spring + Math.sin(t) * (H - spring) * k]; };
+      const l = q.u - q.w / 2, r = q.u + q.w / 2, b = y + (q.y || 0), H = q.h, R = q.w / 2, gothic = q.arch === 'gothic', spring = q.arch ? H - R * (gothic ? 1.732 : q.arch === true ? 1 : q.arch) : H, n = lite ? 5 : q.w > 0.9 ? 12 : 8, g = q.glass || 'glassD', D = q.deep ?? deep;
+      const arc = (i, k = 1) => { const t = Math.PI * (1 - i / n); return [q.u + Math.cos(t) * R * k, b + spring + (gothic ? Math.sqrt(Math.max(0, 4 - (Math.abs(Math.cos(t)) + 1) ** 2)) * R : Math.sin(t) * (H - spring)) * k]; };
       const pts = q.arch ? Array.from({ length: n + 1 }, (_, i) => arc(i)) : null;
       if (lite) { if (pts) this.face(g, [l, b, 0.014], [r, b, 0.014], ...pts.slice().reverse().map((p) => [p[0], p[1], 0.014])); else this.pane(g, q.w, H, q.u, b, 0.014); } else {
         solid(from, l); from = r;
@@ -222,7 +222,7 @@ export class Paint {
         }
       }
       if (q.sill && !lite) this.lump(q.sill === true ? c : q.sill, q.w + 0.1, 0.035, 0.06, q.u, b - 0.035);
-      if (q.hood) { const k = q.hoodc || c; if (pts) this.archivolt(k, R, q.hood, q.u, b + spring, 0.03, (H - spring) / R); else if (!lite) { this.lump(k, q.w + 0.16, 0.05, 0.09, q.u, b + H + 0.03); if (q.hood === 'ped') this.face(k, [q.u - q.w / 2 - 0.08, b + H + 0.08, 0.07], [q.u + q.w / 2 + 0.08, b + H + 0.08, 0.07], [q.u, b + H + 0.2, 0.07]); if (q.hood === 'seg') this.archivolt(k, q.w / 2 + 0.03, 0.05, q.u, b + H + 0.08, 0.06, 0.35); } }
+      if (q.hood) { const k = q.hoodc || c; if (gothic) { if (!lite) for (let i = 0; i < n; i++) { const [ax, ay] = pts[i], [bx, by] = pts[i + 1], g = 1 + q.hood / R, G = (x, y) => [q.u + (x - q.u) * g, b + spring + (y - b - spring) * g, 0.03]; this.face(k, [ax, ay, 0.03], [bx, by, 0.03], G(bx, by), G(ax, ay)); } } else if (pts) this.archivolt(k, R, q.hood, q.u, b + spring, 0.03, (H - spring) / R); else if (!lite) { this.lump(k, q.w + 0.16, 0.05, 0.09, q.u, b + H + 0.03); if (q.hood === 'ped') this.face(k, [q.u - q.w / 2 - 0.08, b + H + 0.08, 0.07], [q.u + q.w / 2 + 0.08, b + H + 0.08, 0.07], [q.u, b + H + 0.2, 0.07]); if (q.hood === 'seg') this.archivolt(k, q.w / 2 + 0.03, 0.05, q.u, b + H + 0.08, 0.06, 0.35); } }
       if (q.key && !lite) this.lump(q.key === true ? c : q.key, Math.max(0.05, q.w * 0.12), Math.max(0.1, q.w * 0.2), 0.06, q.u, b + H - 0.02);
       if (q.jamb && !lite) for (const s of [-1, 1]) this.lump(q.hoodc || c, q.jamb, spring, 0.035, q.u + s * (q.w / 2 + q.jamb / 2), b);
     }
@@ -328,6 +328,23 @@ export class Paint {
       if (kind === 'us') { for (let i = 0; i < 7; i++) part(i % 2 ? 0xe8e4da : 0xa8323a, 0, 1, i / 7, (i + 1) / 7); part(0x2f3c6e, 0, 0.42, 0.43, 1, 0.012); } else if (kind === 'ca') { part(0xe8e4da, 0, 1, 0.16, 1); part(0xa8323a, 0, 1, 0, 0.16); part(0x7a5a3c, 0.34, 0.68, 0.36, 0.64, 0.012); part(0xa8323a, 0.08, 0.18, 0.74, 0.9, 0.012); } else if (kind === 'sf') { part(0xe8e4da, 0, 1, 0, 1); part(0xc9a03c, 0, 1, 0, 0.1, 0.012); part(0xc9a03c, 0, 1, 0.9, 1, 0.012); part(0xb07a28, 0.36, 0.64, 0.3, 0.72, 0.012); } else part(kind, 0, 1, 0, 1);
     });
   }
+  /** Whatever stands on the wall that runs from p to q, left to right as it is looked at: fn(a, length). */
+  run(p, q, fn) { return this.at((p[0] + q[0]) / 2, 0, (p[1] + q[1]) / 2, Math.atan2(p[1] - q[1], q[0] - p[0]), (a) => fn(a, Math.hypot(q[0] - p[0], q[1] - p[1]))); }
+  /** A sign that stands out from a wall at x, y its foot, h high: its letters one under another on both sides, a rounded head. w: how far it stands out. */
+  blade(word, c, ink, h, w, x, y, z = 0.08, o = {}) {
+    const n = word.length, t = 0.16, k = h * 0.94 / n;
+    this.box(c, t, h, w, x, y, z + w / 2); if (o.edge !== undefined) for (const s of [0, 1]) this.box(o.edge, t * 1.5, 0.05, w * 1.06, x, y + s * h - 0.02, z + w / 2);
+    if (o.cap !== undefined) this.ball(o.cap, w * 0.42, x, y + h, z + w / 2, 0.5, 0.8, 1, 8);
+    for (const s of [-1, 1]) this.at(x, y, z + w / 2, s * Math.PI / 2, (a) => { for (let i = 0; i < n; i++) if (word[i] !== ' ') a.text(ink, word[i], k * 0.74, 0, h * 0.97 - (i + 1) * k + k * 0.13, t / 2 + 0.012, 0, 0.2); });
+    return this;
+  }
+  /** A theatre's canopy: w wide, d deep, h high, its foot at y, lit underneath, a white board for the bill, bulbs along its edge. */
+  marquee(c, w, d, h, x, y, o = {}) {
+    this.box(c, w, h, d, x, y, d / 2); this.face('lit', [x - w / 2 + 0.05, y - 0.012, 0.02], [x + w / 2 - 0.05, y - 0.012, 0.02], [x + w / 2 - 0.05, y - 0.012, d - 0.05], [x - w / 2 + 0.05, y - 0.012, d - 0.05]);
+    const E = (a, l) => { if (o.board !== undefined) a.pane(o.board, l - 0.14, h * 0.62, 0, y + h * 0.17); a.lump(o.trim ?? c, l, 0.05, 0.04, 0, y).lump(o.trim ?? c, l, 0.05, 0.04, 0, y + h - 0.05); if (o.word) a.text(o.ink ?? 0x202020, o.word, h * 0.42, 0, y + h * 0.28, 0.03, 0, 0.18); };
+    this.at(x, 0, d, 0, (a) => E(a, w)); for (const s of [-1, 1]) this.at(x + s * w / 2, 0, d / 2, s * Math.PI / 2, (a) => { if (o.board !== undefined) a.pane(o.board, d - 0.14, h * 0.62, 0, y + h * 0.17); a.lump(o.trim ?? c, d, 0.05, 0.04, 0, y).lump(o.trim ?? c, d, 0.05, 0.04, 0, y + h - 0.05); });
+    return this;
+  }
   /** Letters h high from y up, their middle at x, on the wall (z out); t: their thickness (0: painted on). back: open letters, seen from behind as well (the wrong way round, as they are). */
   text(c, s, h, x, y, z = 0.02, t = 0, bold = 0.17, back = false) {
     const k = h / 6, W = [...s].map((ch) => (ch === ' ' ? 2.6 : ch === 'I' || ch === '1' || ch === "'" || ch === '.' ? 2.4 : ch === 'M' || ch === 'W' ? 5.4 : 5.4)), all = W.reduce((a, b) => a + b, 0) - 1.4, b = h * bold / 2;
@@ -383,3 +400,6 @@ export function sfModel(draw, lite) {
   m.castShadow = m.receiveShadow = true; g.add(m); g.userData.procedural = true;
   return { group: g, geometry: m.geometry, lod: lite ? null : make(true) };
 }
+
+/** Where a point (x, z) of a lot turned by r about (X, Z) lies on the map. */
+export const spot = (X, Z, r, x, z) => ({ x: X + x * Math.cos(r) + z * Math.sin(r), z: Z - x * Math.sin(r) + z * Math.cos(r) });

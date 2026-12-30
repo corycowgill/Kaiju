@@ -34,6 +34,7 @@ import { SF_LOOK } from './sfLook.js';
 import { SF_BASE, SF_LANDMARK_GLBS, SF_GENERIC_GLBS, SF_PROP_GLBS, SF_VEHICLE_GLBS, SF_KIT_GLBS } from './sfManifest.js';
 import { SF_HEROES, SF_HEROES_FAR } from './sf_heroes.js';
 import { sfModel } from './sfPaint.js';
+import { THEATERS } from './sfTheaters.js';
 import { WATERFRONT } from './sfWaterfront.js';
 import { DOWNTOWN } from './sfDowntown.js';
 import { CIVIC } from './sfCivic.js';
@@ -44,7 +45,7 @@ import { CIVIC } from './sfCivic.js';
 const _HEROES = SF_HEROES.filter((h) => !(isMobile && h.desktopOnly) && !isNeedle(h));
 for (const h of _HEROES) SF_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: true, lod1: false, ready: true, far: h.far, stone: parseInt(h.stone || 'a9a397', 16) });
 // The landmarks that are drawn in code (id: { draw(paint), rotY, y0, stone }), and the models that are still needed beside them
-const OWN = { ...WATERFRONT, ...DOWNTOWN, ...CIVIC }, LM_GLBS = SF_LANDMARK_GLBS.filter((g) => !(g.ids || [g.id]).every((id) => OWN[id])), _ownModels = new Map();
+const OWN = { ...THEATERS, ...WATERFRONT, ...DOWNTOWN, ...CIVIC }, LM_GLBS = SF_LANDMARK_GLBS.filter((g) => !(g.ids || [g.id]).every((id) => OWN[id])), _ownModels = new Map();
 
 // The cartographer's layout (the integrator's placeholder before it: sf_layout_placeholder.json,
 // devtools/sf/integrator/make_placeholder.mjs)
@@ -105,10 +106,17 @@ export async function loadSfLayout() {
   // (nor do cars drive up to a tunnel's mouth, to turn round in front of it)
   if (raw.roadGraph) raw.roadGraph.edges = raw.roadGraph.edges.filter((e) => !under.has(e.road) && !TUNNEL_ENDS.has(e.road));
   raw.roads = raw.roads.flatMap((r) => (BROADWAY[r.id] ? BROADWAY[r.id].map(([, points], i) => ({ ...r, id: i ? r.id + ':' + i : r.id, points })) : [r]));
+  // (and those of them that the map has no landmark for: site: { name, x, z, rot, w, d, h, gone: the blocks and landmarks they take the place of })
+  const mine = Object.entries(OWN).filter(([, o]) => o.site && !(isMobile && o.site.desk));
   if (_HEROES.length) {
     const gone = new Set(_HEROES.flatMap((h) => h.replaces));
     raw.buildings = raw.buildings.filter((o) => !gone.has(o.id));
     raw.landmarks = [...raw.landmarks, ..._HEROES.map((h) => ({ id: h.id, name: h.name, x: h.x, z: h.z, rot: 0, w: h.w, d: h.d, height: h.height, heightMetres: h.heightMetres, kind: 'building' }))];
+  }
+  if (mine.length) {
+    const gone = new Set(mine.flatMap(([, o]) => o.site.gone || []));
+    raw.buildings = raw.buildings.filter((o) => !gone.has(o.id));
+    raw.landmarks = [...raw.landmarks.filter((o) => !gone.has(o.id)), ...mine.map(([id, { site: q }]) => ({ id, name: q.name, x: q.x, z: q.z, rot: q.rot || 0, w: q.w, d: q.d, height: q.h, heightMetres: q.h * 5, kind: 'building' }))];
   }
   // (least: the map's sheds, flues and slivers of lots. A block of flats squeezed onto one stood there as a doll's house)
   _layout = LK.normalizeLayout(raw, { ...STREET_MIN, least: { side: 1.6, h: 1.1 } });
