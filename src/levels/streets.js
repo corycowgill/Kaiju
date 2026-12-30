@@ -425,7 +425,7 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
   }
   /** What a pavement is laid with (r.walk: 'edge' a strip of brick along the kerb, 'all' brick with planted strips under the trees), on the pavement or on what is laid before the houses. */
   function paving(c, r, pts, len, A, B) {
-    const y = (r.kerb ? Y_LINE + 0.03 : Y_WALK) + 0.012, k = r.kerb || c.hw, wide = r.kerb ? c.hw - r.kerb : sw - 0.04, lay = (mat, o0, o1, a, b) => { if (b - a < 0.25) return; const P = _straighten(cut(pts, a, b)); if (P.length > 1) for (const s of [-1, 1]) addBatch(ribbon(P, Math.min(s * (k + o0), s * (k + o1)), Math.max(s * (k + o0), s * (k + o1)), y, 1), mat, false); };
+    const y = (r.kerb ? Y_LINE + 0.03 : Y_WALK) + 0.012, k = r.kerb || c.hw, wide = r.kerb ? c.hw - r.kerb : sw - 0.04, lay = (mat, o0, o1, a, b) => { if (b - a < 0.25) return; const P = _straighten(cut(pts, a, b)); if (P.length > 1) for (const s of [-1, 1]) addBatch(ribbon(P, Math.min(s * (k + o0), s * (k + o1)), Math.max(s * (k + o0), s * (k + o1)), y, mat === walks.brick ? 1.6 : 1), mat, false); };
     if (r.walk === 'edge') { lay(walks.brick, 0.13, 0.43, 0, len); return; }
     const e = 0.38, a = A ? 1.7 : 0, b = len - (B ? 1.7 : 0); lay(walks.brick, e, wide, 0, len); lay(walks.brick, 0.13, e, 0, Math.max(a, 0)); let t = a;
     for (; t + 2.2 < b; t += 2.5) { lay(walks.green, 0.13, e, t, t + 1.8); lay(walks.brick, 0.13, e, t + 1.8, t + 2.5); }

@@ -33,6 +33,7 @@ import { buildChinatown } from './dcChinatown.js';
 import { layStreetThings } from './dcStreets.js';
 import { layGreens } from './dcGreens.js';
 import { edgeRoads, buildEdge } from './dcEdge.js';
+import { sky } from './dcSky.js';
 import { hangFronts } from './dcFronts.js';
 import { PARKS_URL, survey, layParks, grounds } from './dcParks.js';
 import { sites } from './dcSites.js';
@@ -888,6 +889,7 @@ export function buildDc(scene, world, opts, K) {
 
   if (park && L.streets) layStreetThings({ K, scene, world, lite, shut: (x, z) => inRingBox(x, z), trod: park.trod, prop: park.prop }, L.streets);
   if (park && L.greens) layGreens({ shut: (x, z) => inRingBox(x, z), trod: park.trod, prop: park.prop, tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)), lawn: (rings, y) => addBatch(polygonGeom(rings[0], y, 1, rings.slice(1)), grounds(M, D).green) }, L.greens, lite);
+  if (L.streets) sky({ scene, world, animators, lite });
   if (L.edge) buildEdge({ scene, lite, tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)) }, L.edge);
   park?.trod.build(scene, world);
   if (L.fronts) hangFronts({ scene, world, animators, buildings, lite, shut: (x, z) => inRingBox(x, z) }, L.fronts); // ---- the shops ----

@@ -148,6 +148,82 @@ for i, (l, r) in enumerate(zip(line, roads)):
         kind = ('can', 'kiosk', 'planter', 'can', 'box', 'planter')[int(rnd(i, k, 7) * 6)]
         q = kerb(x + rnd(i, k, 3) - 0.5, z + rnd(i, k, 4) - 0.5, 0.2 if kind != 'planter' else 0.34, 0.11 if kind != 'planter' else 0.2, reach=4)
         if q: put(kind, q)
+# ---- what guards the state's houses: bollards as mapped, at the kerb where they came to stand in the lanes; steel wedges, booms and booths at their drives ----
+BA = load(U + 'barriers.json'); DR = [LineString(r['pts']) for r in load(U + 'roads.json')['service'] if len(r['pts']) > 1]; dt = STRtree(DR)
+got = collections.defaultdict(list)
+def new(x, z, r):
+    c = (int(x // 2), int(z // 2))
+    if any(math.hypot(x - a, z - b) < r for i in (-1, 0, 1) for j in (-1, 0, 1) for a, b in got[(c[0] + i, c[1] + j)]): return False
+    got[c].append((x, z)); return True
+for i in range(0, len(PK['bollards']), 2): new(PK['bollards'][i] / 100, PK['bollards'][i + 1] / 100, 0)
+for e in BA['bollard']:
+    P = e['pts']
+    if len(P) > 1: l = LineString(P); P = [l.interpolate(k * 0.36).coords[0] for k in range(int(l.length / 0.36) + 1)]
+    for x, z in P:
+        if not inside(x, z): continue
+        if clear(x, z, 0.05):
+            if new(x, z, 0.24): put('bollard', (x, z, 0)); take(x, z, 0.05)
+            continue
+        q = kerb(x, z, 0.15, 0.05, reach=0.7, most=1.6)
+        if q and new(q[0], q[1], 0.24): put('bollard', q)
+def drive(x, z):
+    p = Point(x, z); i = dt.nearest(p); l = DR[i]; k = l.project(p); a, b = l.interpolate(max(0, k - 0.4)), l.interpolate(min(l.length, k + 0.4)); return math.atan2(b.x - a.x, b.y - a.y)
+for kind, l in (('wedge', BA['wedge']), ('boom', BA['lift_gate'])):
+    for e in l:
+        x, z = at(e); ry = drive(x, z); c, s = math.cos(ry), math.sin(ry)
+        if not clear(x, z, 0.34) or not new(x, z, 1.2): left[kind] += 1; continue
+        take(x, z, 0.45); put(kind, (x, z, ry))
+        for t in (0.85, -0.85, 1.05, -1.05):
+            if clear(x + c * t, z - s * t, 0.27): take(x + c * t, z - s * t, 0.3); put('booth', (x + c * t, z - s * t, ry)); break
+# ---- the brown maps for visitors ----
+for e in FU['information']:
+    if e.get('information') in ('office', 'visitor_centre'): continue
+    x, z = at(e); q = (x, z, 0) if clear(x, z, 0.2) else kerb(x, z, 0.4, 0.16, reach=3, most=3)
+    if q and new(q[0], q[1], 2.5): put('info', q); len(q) < 4 and take(x, z, 0.2)
+# ---- on the lamps: the quarters' banners, and the flags of the country and the District down Pennsylvania Avenue ----
+def quarter(x, z):
+    if 100 < x < 200 and z < -222: return 0  # Chinatown
+    if 55 < x < 200 and -222 < z < -150: return 1  # Penn Quarter
+    if x < -270 and z < -120: return 2  # Foggy Bottom
+    if x > 400 and 40 < z < 160: return 3  # Capitol Hill
+    if -40 < x < 210 and z > 170: return 4  # the Wharf
+    if x > 330 and z > 170: return 5  # the Capitol Riverfront
+AV = [line[i] for i, r in enumerate(roads) if re.match('Pennsylvania Avenue Northwest', r['name'] or '')]; n = 0
+# (the avenue's own twin lamps, from the Capitol to 15th Street, where the parks' plan has only a globe or nothing)
+for l in AV:
+    for k in range(int(l.length / 5) + 1):
+        for s in (1, -1):
+            t = min(l.length, 1 + k * 5); a, b, m = l.interpolate(max(0, t - 0.3)), l.interpolate(min(l.length, t + 0.3)), l.interpolate(t); d = math.hypot(b.x - a.x, b.y - a.y) or 1; x, z = m.x - (b.y - a.y) / d * 4 * s, m.y + (b.x - a.x) / d * 4 * s
+            if not -60 < x < 300: continue
+            q = kerb(x, z, 0.18, 0.07, reach=1.8, most=3, want='Pennsylvania')
+            if q and all(math.hypot(q[0] - a, q[1] - b) > 3.6 for a, b in near['twin']): near['twin'].append(q[:2]); put('twin', q)
+TWINS = [(out[k][i] / 100, out[k][i + 1] / 100) for k in ('twin', 'twin^') for i in range(0, len(out[k]), 3)]
+for k in ('globe', 'globe^'):  # (a globe right beside a twin lamp is one too many)
+    l = out[k]; out[k] = [v for i in range(0, len(l), 3) if all(math.hypot(l[i] / 100 - a, l[i + 1] / 100 - b) > 1.9 for a, b in TWINS) for v in l[i:i + 3]]
+for k in ('twin', 'twin^', 'globe', 'globe^'):
+    l = out[k]
+    for i in range(0, len(l), 3):
+        x, z, ry = l[i] / 100, l[i + 1] / 100, l[i + 2] / 100; up = '^' if k.endswith('^') else ''
+        if k.startswith('twin') and -60 < x < 300 and min(a.distance(Point(x, z)) for a in AV) < 5: out['flags' + up] += l[i:i + 3]; continue
+        h = quarter(x, z); n += 1
+        if h is not None and n % (2 if k.startswith('twin') else 3) == 0: out[f'banner{h}{up}'] += l[i:i + 3]
+# ---- white posts between the cycle tracks and the lanes; shared scooters left at the corners ----
+LN = load(AS + '/dc_lanes.json')['lanes']; TW = dict(pair=0.92, track=0.56)
+for l, r in zip(line, roads):
+    m = LN.get(r['id'], {}); w = r['width'] / 2
+    for side, s in (('l', -1), ('r', 1)):
+        if m.get(side) not in TW or w <= (2 if r['wide'] > 6 else 1.6): continue
+        o = s * (w - 0.06 - TW[m[side]] - 0.13); k = 3.2
+        while k < l.length - 3.2:
+            a, b = l.interpolate(k - 0.2), l.interpolate(k + 0.2); q = math.hypot(b.x - a.x, b.y - a.y) or 1; ux, uz = (b.x - a.x) / q, (b.y - a.y) / q; p = l.interpolate(k); x, z = p.x - uz * o, p.y + ux * o
+            if inside(x, z) and not any(j_ != r['id'] and line[j].distance(Point(x, z)) < roads[j]['wide'] / 2 + 1.4 for j in rt.query(Point(x, z).buffer(5)) for j_ in (roads[j]['id'],) if roads[j]['name'] != r['name']): out['flex'] += [round(x * 100), round(z * 100), 0]
+            k += 0.95
+for i, (l, r) in enumerate(zip(line, roads)):
+    for k in range(int(l.length // 22) + 1):
+        m = l.interpolate(min(l.length, 3 + k * 22 + rnd(i, k, 11) * 12))
+        if inside(m.x, m.y) and town(m.x, m.y) and rnd(i, k, 13) < 0.34:
+            q = kerb(m.x + rnd(i, k, 14) - 0.5, m.y + rnd(i, k, 15) - 0.5, 0.5, 0.16, long=0.62, reach=5)
+            if q: put('scooter', q)
 # ---- the names of the streets, at the crossings ----
 SHORT = [('Northwest', 'NW'), ('Northeast', 'NE'), ('Southwest', 'SW'), ('Southeast', 'SE'), ('Street', 'ST'), ('Avenue', 'AVE'), ('Drive', 'DR'), ('Place', 'PL'), ('Road', 'RD'), ('Circle', 'CIR'), ('Square', 'SQ'), ('Boulevard', 'BLVD'), ('Parkway', 'PKWY'), ('Promenade', 'PROM'), ('Court', 'CT'), ('Terrace', 'TER')]
 def short(n):
