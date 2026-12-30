@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { Paint, smooth, rect, oval, grow, ccw } from './sfPaint.js';
 import { CENTER } from './sfCenter.js';
+import { gondola } from './sfPlaces.js';
 import { hash } from './grantPark.js';
 import { LEAFS, BLOOMS, pedestal } from './sfParks.js';
 
@@ -141,12 +142,14 @@ function roofPark(k) {
   for (let i = 0, n = lite ? 34 : 84; i < n; i++) { const u = -HU + 1 + (i + hash(i, 6) * 0.6) * (HU * 2 - 2) / n, s = hash(i, 7) < 0.5 ? -1 : 1, v = s * (1.9 + hash(i, 8) * 1.9), h = 0.7 + hash(i, 9) * 0.7; lay(u, v, 0.3, (a) => a.limb(smooth(0x6a5a48), [0, 0, 0], [0.03, h, 0], 0.035, 0.022, 5)); bush(u, v, 0.55 + h * 0.18, 0.8, hash(i, 5) < 0.3 ? LEAFS.olive : hash(i, 5) < 0.6 ? LEAFS.light : LEAFS.mid, { up: h * 0.75, n: lite ? 6 : 12, card: 0.7 }); }
   // the bus fountain: jets along the north walk that rise with the buses below; the cafe, the glass of the gondola, the amphitheatre, the great skylight
   for (let i = 0; i < (lite ? 12 : 26); i++) { const [x, z] = T.w(4 + i * 0.9, -2.75); k.flow.jet(on, x, Y + 0.03, z, 0.35 + 0.22 * Math.sin(i * 0.7), 0.02); }
-  lay(-6, 0, 1.6, (a) => { a.lathe('glassW', [[1.35, 0.05], [1.2, 0.3], [0.7, 0.5], [0, 0.56]], 16); for (let i = 0; i < 8; i++) { const t = i / 8 * TAU; a.limb(smooth(0xd8d8d2), [Math.cos(t) * 1.36, 0.05, Math.sin(t) * 1.36], [Math.cos(t) * 0.7, 0.52, Math.sin(t) * 0.7], 0.022, 0.018, 4); } a.lathe(smooth(0xb4b2a8), [[1.55, 0], [1.55, 0.1], [1.35, 0.1]], 18); });
+  lay(12.6, 0, 1.6, (a) => { a.lathe('glassW', [[1.35, 0.05], [1.2, 0.3], [0.7, 0.5], [0, 0.56]], 16); for (let i = 0; i < 8; i++) { const t = i / 8 * TAU; a.limb(smooth(0xd8d8d2), [Math.cos(t) * 1.36, 0.05, Math.sin(t) * 1.36], [Math.cos(t) * 0.7, 0.52, Math.sin(t) * 0.7], 0.022, 0.018, 4); } a.lathe(smooth(0xb4b2a8), [[1.55, 0], [1.55, 0.1], [1.35, 0.1]], 18); });
   lay(24, 0.4, 2.2, (a) => { for (let i = 0; i < 4; i++) a.lathe(smooth(0xb4aea0), [[2.1 - i * 0.38, 0], [2.1 - i * 0.38, 0.28 - i * 0.07], [1.76 - i * 0.38, 0.28 - i * 0.07]], 14, 0, 0.03, 0, { a0: -Math.PI / 2, a1: Math.PI / 2 }); a.box(smooth(0x7a5f45), 1.5, 0.08, 0.6, 0, 0.03, -0.8); });
   lay(-27, 0.2, 2, (a) => { a.box(smooth(0xd8d6cc), 2.8, 0.62, 1.2, 0, 0.03).box('glassWarm', 2.84, 0.34, 1.1, 0, 0.14).box(smooth(0x9a7a54), 3.4, 0.05, 1.9, 0, 0.66); for (const x of [-1.5, 1.5]) a.box(smooth(0x9a7a54), 0.05, 0.63, 0.05, x, 0.03, 0.85); });
-  { const C = [[0xd8442f, 0.4], [0x3f8a5a, 0.3], [0xe0a030, 0.34]]; lay(12, 0.6, 1.4, (a) => { a.cyl(smooth(0x9a5a3e), 1.3, 1.3, 0.055, 20, 0, 0.01); C.forEach(([c, h], i) => a.limb(smooth(c), [Math.cos(i * 2.1) * 0.8, 0.05, Math.sin(i * 2.1) * 0.8], [Math.cos(i * 2.1 + 1) * 0.5, h + 0.2, Math.sin(i * 2.1 + 1) * 0.5], 0.04, 0.03, 5)); a.hip(smooth(0x2f6fae), 0.7, 0.7, 0.24, 0, 0.6, 0); for (const s of [-1, 1]) for (const t of [-1, 1]) a.box(smooth(0x5b6266), 0.03, 0.6, 0.03, s * 0.28, 0, t * 0.28); }); }
+  { const C = [[0xd8442f, 0.4], [0x3f8a5a, 0.3], [0xe0a030, 0.34]]; lay(-1.6, 0.6, 1.4, (a) => { a.cyl(smooth(0x9a5a3e), 1.3, 1.3, 0.055, 20, 0, 0.01); C.forEach(([c, h], i) => a.limb(smooth(c), [Math.cos(i * 2.1) * 0.8, 0.05, Math.sin(i * 2.1) * 0.8], [Math.cos(i * 2.1 + 1) * 0.5, h + 0.2, Math.sin(i * 2.1 + 1) * 0.5], 0.04, 0.03, 5)); a.hip(smooth(0x2f6fae), 0.7, 0.7, 0.24, 0, 0.6, 0); for (const s of [-1, 1]) for (const t of [-1, 1]) a.box(smooth(0x5b6266), 0.03, 0.6, 0.03, s * 0.28, 0, t * 0.28); }); }
   if (!lite) for (let i = 0; i < 40; i++) { const u = -HU + 2 + i * 2.03, s = i % 2 ? 1 : -1; lay(u, s * (HV - 1.25), 0.3, (a) => a.box(smooth(0x8a6a46), 0.55, 0.05, 0.16, 0, 0.11).box(smooth(0x5a5f60), 0.05, 0.11, 0.14, -0.2).box(smooth(0x5a5f60), 0.05, 0.11, 0.14, 0.2)); }
   for (let u = -HU; u <= HU; u += 4) k.rides(T.w(u, 0), 'salesforce_transit_center');
+  // and the gondola to it from Mission Square
+  k.place('transit_center_gondola', ...T.w(17.75, -10.1), T.r, [1.75, 8.6, 5.9], (a) => gondola(a, 8.6), { name: 'Salesforce Park Gondola', hp: 60, soft: true, tint: 0xd9dbd9 });
 }
 roofPark.Y = 4.32;
 

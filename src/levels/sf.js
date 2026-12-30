@@ -39,6 +39,7 @@ import { MARKET } from './sfMarket.js';
 import { TOWERS } from './sfTowers.js';
 import { OLDER } from './sfOlder.js';
 import { CENTER } from './sfCenter.js';
+import { PLACES } from './sfPlaces.js';
 import { BALLPARK } from './sfBallpark.js';
 import { ALCATRAZ } from './sfAlcatraz.js';
 import { WHARF } from './sfWharf.js';
@@ -65,7 +66,7 @@ import { setTown } from '../roofKit.js';
 const _HEROES = SF_HEROES.filter((h) => !(isMobile && h.desktopOnly) && !isNeedle(h));
 for (const h of _HEROES) SF_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: true, lod1: false, ready: true, far: h.far, stone: parseInt(h.stone || 'a9a397', 16) });
 // The landmarks that are drawn in code (id: { draw(paint), rotY, y0, stone }), and the models that are still needed beside them
-const OWN = { ...FAMOUS, ...MARKET, ...TOWERS, ...OLDER, ...CENTER, ...BALLPARK, ...ALCATRAZ, ...WHARF, ...BLOCKS, ...THEATERS, ...WATERFRONT, ...DOWNTOWN, ...CIVIC, ...PIER39 }, LM_GLBS = SF_LANDMARK_GLBS.filter((g) => !(g.ids || [g.id]).every((id) => OWN[id])), _ownModels = new Map();
+const OWN = { ...FAMOUS, ...MARKET, ...TOWERS, ...OLDER, ...CENTER, ...BALLPARK, ...ALCATRAZ, ...WHARF, ...BLOCKS, ...THEATERS, ...WATERFRONT, ...DOWNTOWN, ...CIVIC, ...PIER39, ...PLACES }, LM_GLBS = SF_LANDMARK_GLBS.filter((g) => !(g.ids || [g.id]).every((id) => OWN[id])), _ownModels = new Map();
 
 // The cartographer's layout (the integrator's placeholder before it: sf_layout_placeholder.json,
 // devtools/sf/integrator/make_placeholder.mjs)
@@ -133,6 +134,8 @@ export async function loadSfLayout() {
   let town = null;
   try { const s = await fetch(STREETS_URL, { cache: 'no-cache' }); if (s.ok) town = await s.json(); } catch (e) { /* bare streets */ }
   if (town) { alignWaterfront(raw, town); if (town.track.rail?.length) clearYard(raw); slantedLots(raw, town); }
+  // (First and Fremont Streets run through under the Transit Center at the level of the street: the map calls that a tunnel)
+  for (const r of raw.roads || []) if (r.tunnel && /^(1st|Fremont) Street$/.test(r.name || '')) r.tunnel = false;
   // (the Broadway and Stockton tunnels, and the bus ramps under the Transit Center, are below the street: not drawn. Broadway's
   // ran on as an avenue through the blocks above it, into the front of a hospital; the streets up there are roads of their own)
   const under = new Set((raw.roads || []).filter((r) => r.tunnel).map((r) => r.id));

@@ -47,6 +47,11 @@ export function clearForParks(L, J) {
   const byHand = new Set([J.lombard?.road, SOUTH_PARK.road, 'road_447']); L.roads = L.roads.filter((r) => !byHand.has(r.id)); // (the crooked block, sfLombard.js, and the lane round South Park, sfGardens.js; Filbert Street is Levi's Plaza from Sansome to Battery)
   for (const k of ['blocks', 'buildings']) if (L[k]) L[k] = L[k].filter((b) => !NOT_HOUSES.has(b.id));
   L.paths = L.paths.flatMap((q, i) => (J.paths[i] ? J.paths[i].map((points) => ({ ...q, points })) : [q]));
+  // (Salesforce Park is on the roof of the Transit Center: its lawns, its walks and its stairs lay on the ground under the building. There, paving)
+  const hub = ([x, z]) => { const u = (x - 134.3) * 0.7102 - (z - 86.4) * 0.704, v = (x - 134.3) * 0.704 + (z - 86.4) * 0.7102; return Math.abs(u) < 44 && Math.abs(v) < 5.6; };
+  L.parks = [...L.parks.filter((p) => !p.polygon.every(hub)), { id: 'transit_center_floor', name: 'Salesforce Transit Center', kind: 'plaza', surface: 'paved', paths: [], polygon: [[-43.5, -5.9], [43.5, -5.9], [43.5, 5.3], [-43.5, 5.3]].map(([u, v]) => [134.3 + u * 0.7102 + v * 0.704, 86.4 - u * 0.704 + v * 0.7102]) }];
+  L.paths = L.paths.filter((p) => !p.points.every(hub));
+  L.water = L.water.filter((w) => w.id !== 'water_21' && w.id !== 'water_19'); // (nor their basins: the one is up there, the other on the garage's deck at Maritime Plaza)
   if (L.trees) L.trees = L.trees.filter((t) => !mine.has(key(t)) && open(t[0], t[1]) && lombardSide(t[0], t[1]) > 3.3).map((t) => (lombardSide(t[0], t[1]) < 7 && /park|evergreen|plane/.test(t[2]) ? [t[0], t[1], 'street', 0.8] : t[2] === 'park' && t[0] > 172 && t[0] < 199 && t[1] > 240 && t[1] < 267 ? [t[0], t[1], 'plane', 0.8] : t)); // (South Park's are planes)
 }
 
