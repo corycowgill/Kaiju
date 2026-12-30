@@ -25,10 +25,13 @@ import { DC_BASE, DC_LANDMARK_GLBS, DC_GENERIC_GLBS, DC_TOWN_GLBS, DC_PROP_GLBS,
 import { DC_MEMORIALS } from './dcMemorials.js';
 import { DC_HEROES, DC_HEROES_FAR } from './dc_heroes.js';
 import { settleLots } from './lots.js';
+import { siteBuilt, builtOf, builtModel, TAKEN } from './dcBuildings.js';
 
 // Real buildings from tools/chicago_buildings (KAIJU_CITY=dc): one-off models at true size on their
 // own footprints, each replacing the layout's kit blocks it lists. Desktop only unless marked.
-const _HEROES = DC_HEROES.filter((h) => !(isMobile && h.desktopOnly));
+// (what dcBuildings.js makes in code has no model to fetch)
+const _HEROES = DC_HEROES.filter((h) => !(isMobile && h.desktopOnly) && !h.replaces.some((id) => TAKEN.has(id)));
+for (let i = DC_LANDMARK_GLBS.length - 1; i >= 0; i--) if (builtOf(DC_LANDMARK_GLBS[i].id)) DC_LANDMARK_GLBS.splice(i, 1);
 for (const h of _HEROES) DC_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: true, lod1: false, ready: true, far: h.far, stone: parseInt(h.stone || 'd8d2c2', 16) });
 
 // The cartographer's layout once delivered; the integrator's placeholder until then
@@ -49,6 +52,7 @@ export async function loadDcLayout() {
   const r = await fetch(LAYOUT_URL, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`dc layout: HTTP ${r.status}`);
   const raw = await r.json();
+  siteBuilt(raw, isMobile);
   if (_HEROES.length) {
     const gone = new Set(_HEROES.flatMap((h) => h.replaces));
     raw.buildings = raw.buildings.filter((o) => !gone.has(o.id));
@@ -64,7 +68,7 @@ export async function loadDcLayout() {
   _layout = LK.normalizeLayout(raw, { freeway: 5, least: { side: 1.3, h: 1.1 } });
   // (what stands in a landmark, or whole in another lot, is not built, and a lot a house wide gets a house: lots.js)
   const oneOff = new Set(_HEROES.map((h) => h.id));
-  _layout.buildings = settleLots(_layout, { made: (lm) => !oneOff.has(lm.id), keep: (o) => o.podiumOf });
+  _layout.buildings = settleLots(_layout, { made: (lm) => !oneOff.has(lm.id) && !(builtOf(lm.id) && lm.kind === 'building' && builtOf(lm.id).name), keep: (o) => o.podiumOf });
   const pt = (p) => (p ? { x: +p.x, z: +p.z, rot: p.rot !== undefined ? +p.rot : undefined } : null);
   // DC extras: the ring site, VS spawns, the Lone Soldier start, wave entry points
   _layout.ring = pt(raw.ring);
@@ -750,9 +754,16 @@ export function buildDc(scene, world, opts, K) {
     b.maxHp = hp; b.hp = hp;
     b.landmarkId = lm.id;
     b.landmarkName = lm.name; // "THROUGH THE LINCOLN MEMORIAL!" (wrestling callouts)
-    b.debrisTint = _stoneOf(_landmarkGLB(lm.id)?.file || lm.id);
+    const own = builtOf(lm.id);
+    b.debrisTint = own?.stone || (own ? 0xd8d4c8 : _stoneOf(_landmarkGLB(lm.id)?.file || lm.id));
     b.group.matrixAutoUpdate = false; b.group.updateMatrix();
     scene.add(b.group); buildings.push(b); grid.add(b);
+    if (own) {
+      const { url, make, far } = builtModel(own, lite);
+      b.farModel = far; // (merged with its neighbours' at a distance: city.js _buildFarHeroProxies)
+      K.queueGLB({ url, make, building: b, h: lm.h, maxW: 0, maxD: 0, rotY: lm.rotY || 0, landmark: true, atOrigin: true });
+      continue;
+    }
     const def = _landmarkGLB(lm.id);
     if (def) {
       // dc-design's models are built at true size: uniform 0.2 u/m (a dome or a

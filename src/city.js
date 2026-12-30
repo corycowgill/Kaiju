@@ -7419,7 +7419,7 @@ function _buildGLBBuildingInstances(scene) {
       if (b.cast && !Array.isArray(b.material) && b.material.side === THREE.FrontSide && tris(geoms[1]) * 2 <= tris(geoms[0])) shadowTwins.push({ near: ims[0], far: ims[1], on: false });
     }
     const one = b.items.length === 1 && ims.length === 1 ? b.items[0] : null;
-    if (one && one.building.farSlot && !one.building.destroyed && _farAtlasURL) farHeroes.push({ im: ims[0], geometry: b.geometry, matrix: one.matrix, building: one.building, material: b.material });
+    if (one && !one.building.destroyed && (one.building.farModel || (one.building.farSlot && _farAtlasURL))) farHeroes.push({ im: ims[0], geometry: b.geometry, matrix: one.matrix, building: one.building, material: b.material, own: one.building.farModel || null });
   }
   if (lodPairs.length) _makeLodController(scene, lodPairs);
   if (farHeroes.length) _buildFarHeroProxies(scene, farHeroes);
@@ -7431,28 +7431,31 @@ function _buildGLBBuildingInstances(scene) {
 // a FAR_HERO_TILE tile of them is drawn as one merged mesh instead, textured from the atlas
 // column (the building's colours up its height, averaged across the facade): at that range a
 // tower is a few dozen pixels tall. A destroyed building's triangles are cut from the mesh
-// (Building.destroy -> _farProxy).
-const FAR_HERO_TILE = 120, FAR_HERO_DIST = 240, FAR_HERO_MIN = 2;
+// (Building.destroy -> _farProxy). A building made in code brings a plainer model of itself instead
+// (building.farModel, () => geometry, in the material it has near by): merged the same way, and nearer.
+const FAR_HERO_TILE = 120, FAR_HERO_DIST = 240, FAR_HERO_MIN = 2, FAR_OWN_DIST = 130;
 let _farAtlasURL = null, _farAtlasTex = null;
 function _buildFarHeroProxies(scene, heroes) {
   const groups = new Map();
   for (const h of heroes) {
-    const e = h.matrix.elements, k = `${Math.floor(e[12] / FAR_HERO_TILE)},${Math.floor(e[14] / FAR_HERO_TILE)}`;
+    const e = h.matrix.elements, k = `${h.own ? h.material.uuid : ''}${Math.floor(e[12] / FAR_HERO_TILE)},${Math.floor(e[14] / FAR_HERO_TILE)}`;
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k).push(h);
   }
-  if (!_farAtlasTex || _farAtlasTex.userData.url !== _farAtlasURL) {
+  const slots = heroes.some((h) => !h.own);
+  if (slots && (!_farAtlasTex || _farAtlasTex.userData.url !== _farAtlasURL)) {
     _farAtlasTex = _texLoader.load(assetURL(_farAtlasURL));
     _farAtlasTex.userData.url = _farAtlasURL;
     _farAtlasTex.flipY = false; // rows as in the heroes' own (glTF) maps
     _farAtlasTex.colorSpace = THREE.SRGBColorSpace;
   }
-  const src = heroes[0].material;
-  const mat = new THREE.MeshStandardMaterial({ map: _farAtlasTex, roughness: src.roughness, metalness: src.metalness, side: src.side });
+  const src = (heroes.find((h) => !h.own) || heroes[0]).material;
+  const mat = slots && new THREE.MeshStandardMaterial({ map: _farAtlasTex, roughness: src.roughness, metalness: src.metalness, side: src.side });
   const sets = [];
   for (const g of groups.values()) {
-    if (g.length < FAR_HERO_MIN) continue;
+    if (g.length < FAR_HERO_MIN && !g[0].own) continue;
     const parts = g.map((h) => {
+      if (h.own) return h.own().clone().applyMatrix4(h.matrix);
       const f = _floatGeom(h.geometry), slot = h.building.farSlot;
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', f.attributes.position);
@@ -7470,22 +7473,22 @@ function _buildFarHeroProxies(scene, heroes) {
     const merged = mergeGeometries(parts, false);
     let at = 0;
     g.forEach((h, i) => { const n = parts[i].index.count; h.building._farProxy = { index: merged.index, start: at, count: n }; at += n; });
-    const mesh = new THREE.Mesh(merged, mat);
+    const mesh = new THREE.Mesh(merged, g[0].own ? g[0].material : mat);
     mesh.matrixAutoUpdate = false;
     mesh.castShadow = false; mesh.receiveShadow = false; // (far past the shadow frustum)
     mesh.visible = false;
     mesh.userData.lodFar = true;
     merged.computeBoundingSphere();
     scene.add(mesh);
-    sets.push({ mesh, nears: g.map((h) => h.im), center: merged.boundingSphere.center, r: merged.boundingSphere.radius });
+    sets.push({ mesh, nears: g.map((h) => h.im), center: merged.boundingSphere.center, r: merged.boundingSphere.radius, dist: g[0].own ? FAR_OWN_DIST : FAR_HERO_DIST });
   }
   if (!sets.length) return;
   const camPos = new THREE.Vector3();
   _onCamera(scene, (camera) => {
     camera.getWorldPosition(camPos);
     for (const s of sets) {
-      // (by the tile's nearest edge, so a building never swaps closer than FAR_HERO_DIST)
-      const far = s.center.distanceTo(camPos) - s.r > FAR_HERO_DIST;
+      // (by the tile's nearest edge, so a building never swaps closer than that)
+      const far = s.center.distanceTo(camPos) - s.r > s.dist;
       if (s.mesh.visible === far) continue;
       s.mesh.visible = far;
       for (const im of s.nears) im.visible = !far;
