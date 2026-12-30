@@ -1,6 +1,6 @@
 // Seattle's landmark buildings that are built here and not loaded: which they are, which lots and models of the map they stand in
 // for, and their raising. Each is a row of one of the lists below (seattleCenter.js, seattleHalls.js, seattleDowntown.js, seattleCore.js,
-// seattleShore.js, seattleSouth.js): { id, name, x, z, rot, w, d, h, make(a, o) }, where make puts it together about its own middle, its front to
+// seattleShore.js, seattleSouth.js, seattleNorth.js): { id, name, x, z, rot, w, d, h, make(a, o) }, where make puts it together about its own middle, its front to
 // +z, in a Skin (seattleKit.js). Units: .2 u a metre. +X east, -Z north.
 //   hp, tint (its rubble), rooms ('halls', 'hotel', 'offices': else it is hollow, unless greatRooms.js has a row for it)
 //   minor: small, one draw with its neighbours, falls whole; soft: a step on it is enough; wet: over the water on purpose
@@ -14,8 +14,9 @@ import { CORE, MOVED } from './seattleCore.js';
 import { HALLS, HALLS_GROUND, POOL } from './seattleHalls.js';
 import { SHORE, SHORE_GROUND, SHORE_MOVED, DROP } from './seattleShore.js';
 import { SOUTH, SOUTH_GROUND, SOUTH_DROP } from './seattleSouth.js';
+import { NORTH, NORTH_GROUND } from './seattleNorth.js';
 
-const AREAS = [[CENTER, CENTER_GROUND], [HALLS, HALLS_GROUND], [DOWNTOWN], [CORE], [SHORE, SHORE_GROUND], [SOUTH, SOUTH_GROUND]];
+const AREAS = [[CENTER, CENTER_GROUND], [HALLS, HALLS_GROUND], [DOWNTOWN], [CORE], [SHORE, SHORE_GROUND], [SOUTH, SOUTH_GROUND], [NORTH, NORTH_GROUND]];
 const PUT = { ...MOVED, ...SHORE_MOVED };
 const ALL = AREAS.flatMap((a) => a[0]);
 /** The landmarks built here (the level's own loop leaves them out). */
