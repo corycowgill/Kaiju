@@ -26,6 +26,7 @@ import { settleLots, cellTaken, cellOffRoad, isNeedle } from './lots.js';
 import { pierDecks, PIER_Y } from './piers.js';
 import { raiseFreeways } from './freeway.js';
 import { sinkFreeway } from './seattleFreeway.js';
+import { layBlocks } from './seattleBlocks.js';
 import { assetURL } from '../assetCache.js';
 import { splashPool } from './chicago_harbor.js';
 import { bakeShoreField, makeWaterMaterial, waterUniforms, waterFX } from './chicago_water.js';
@@ -52,7 +53,7 @@ for (const h of _HEROES) SEATTLE_LANDMARK_GLBS.push({ id: h.id, file: h.file, tr
 // The cartographer's layout (the integrator's placeholder before it: seattle_layout_placeholder.json,
 // devtools/seattle/integrator/make_placeholder.mjs)
 const LAYOUT_URL = './assets/levels/seattle_layout.json';
-const I5_URL = './assets/levels/seattle_i5.json';
+const I5_URL = './assets/levels/seattle_i5.json', BLOCKS_URL = './assets/levels/seattle_blocks.json';
 // The cartographer's tree survey ([x, z, kind, osm]; layout meta.trees: false when there is none)
 const TREES_URL = './assets/levels/seattle_trees.json';
 // Where the traffic lights are, from the survey (tools/build_chicago_signals.py): { signals: [[x, z], ...] }
@@ -121,7 +122,8 @@ export async function loadSeattleLayout() {
       if (r.ok) _layout[key] = await r.json();
     } catch (e) { /* optional */ }
   }
-  { const q = await fetch(I5_URL, { cache: 'no-cache' }); if (q.ok) _layout.i5 = await q.json(); } // (the freeway's cut: seattleFreeway.js)
+  // (the freeway's cut: seattleFreeway.js; the ground of the blocks: seattleBlocks.js)
+  for (const [k, u] of [['i5', I5_URL], ['blocks', BLOCKS_URL]]) { const q = await fetch(u, { cache: 'no-cache' }); if (q.ok) _layout[k] = await q.json(); }
   try {
     const sg = await fetch(SIGNALS_URL, { cache: 'no-cache' });
     if (sg.ok) _layout.signals = (await sg.json()).signals;
@@ -621,12 +623,9 @@ export function buildSeattle(scene, world, opts, K) {
   // ---- ground ----
   const GROUND = Math.max(B.maxX - B.minX, B.maxZ - B.minZ) + 1000;
   {
-    const rep = GROUND / 6;
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(GROUND, GROUND, 1, 1), new THREE.MeshStandardMaterial({
-      map: K.loadTileTex('sidewalk_color.jpg', rep, rep), normalMap: K.loadDataTex('sidewalk_normal.jpg', rep, rep),
-      normalScale: new THREE.Vector2(0.8, 0.8), roughnessMap: K.loadDataTex('sidewalk_roughness.jpg', rep, rep),
-      roughness: 0.95, color: 0x9c9a94,
-    }));
+    // (light concrete everywhere; what else a block is laid with lies on it: seattleBlocks.js)
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(GROUND, GROUND, 1, 1), seattleGround(new THREE.MeshStandardMaterial({ roughness: 1 }), 'pavement'));
+    ground.material.color.setRGB(0.9, 0.88, 0.84);
     ground.rotation.x = -Math.PI / 2;
     ground.position.set(cxB, 0, czB);
     ground.receiveShadow = true;
@@ -805,6 +804,7 @@ export function buildSeattle(scene, world, opts, K) {
   // The parks and squares as surveyed (seattleParks.js): ground, beds, trees, benches, lamps; and the water of the fountains
   const waters = new Waters();
   stats.parks = buildParks({ scene, world, lite, high: Q_HIGH, animators, tree: (x, z, s, kind, y = 0) => { if (trees >= TREE_CAP) return; const o = makeParkTree(x, z, s * PS, kind); if (y) { o.position.y += y; o.updateMatrix(); } scene.add(o); trees++; }, dry: (x, z) => !inWater(x, z), clear: (x, z) => !inBuilding(x, z) && !onHero(x, z), free: (x, z) => !onRing(x, z) && !inRingBox(x, z) });
+  if (L.blocks) stats.blocks = layBlocks({ scene, world, lite, data: L.blocks, tree, ok: (x, z) => !inRingBox(x, z, 0.6, 0.6) && !onLandmark(x, z) });
   if (L.trees) {
     // (open lawns stay open: the International Fountain lawn, the Mural Amphitheatre, the ring box)
     const meadows = L.parks.filter((p) => OPEN_LAWN.test(p.name)).map((p) => p.polygon);
