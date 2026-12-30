@@ -33,10 +33,12 @@ import { setLookLayerKey } from '../look.js';
 import { SEATTLE_LOOK } from './seattleLook.js';
 import { SEATTLE_BASE, SEATTLE_LANDMARK_GLBS, SEATTLE_GENERIC_GLBS, SEATTLE_PROP_GLBS, SEATTLE_VEHICLE_GLBS, SEATTLE_KIT_GLBS } from './seattleManifest.js';
 import { SEATTLE_HEROES, SEATTLE_HEROES_FAR } from './seattle_heroes.js';
+import { OWN, onOwn, stoodIn, settleLandmarks, raiseLandmarks } from './seattleLandmarks.js';
 
 // Real buildings from tools/chicago_buildings (KAIJU_CITY=seattle): one-off models at true size on their
 // own footprints, each replacing the layout's kit blocks it lists. Desktop only unless marked.
-const _HEROES = SEATTLE_HEROES.filter((h) => !(isMobile && h.desktopOnly) && !isNeedle(h));
+const _HEROES = SEATTLE_HEROES.filter((h) => !(isMobile && h.desktopOnly) && !isNeedle(h) && !stoodIn(h.id));
+for (const g of SEATTLE_LANDMARK_GLBS) if (stoodIn(g.id)) g.ready = false; // (built in seattleLandmarks.js: not loaded)
 for (const h of _HEROES) SEATTLE_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: true, lod1: false, ready: true, far: h.far, stone: parseInt(h.stone || 'a9a397', 16) });
 
 // The cartographer's layout (the integrator's placeholder before it: seattle_layout_placeholder.json,
@@ -64,6 +66,7 @@ export async function loadSeattleLayout() {
   const r = await fetch(LAYOUT_URL, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`seattle layout: HTTP ${r.status}`);
   const raw = await r.json();
+  settleLandmarks(raw, SEATTLE_HEROES);
   if (_HEROES.length) {
     const gone = new Set(_HEROES.flatMap((h) => h.replaces));
     raw.buildings = raw.buildings.filter((o) => !gone.has(o.id));
@@ -770,13 +773,13 @@ export function buildSeattle(scene, world, opts, K) {
 
   // ---- parks: Seattle Center, the Olympic Sculpture Park, Occidental and Victor Steinbrueck, the plazas ----
   const onRoad = LK.roadIndex(roads, SIDEWALK_W, 2);
-  const lmBoxes = LMS.map((lm) => {
+  const lmBoxes = LMS.filter((lm) => !OWN.has(lm.id)).map((lm) => {
     const c = Math.abs(Math.cos(lm.rotY || 0)), s = Math.abs(Math.sin(lm.rotY || 0));
     return [lm.x, lm.z, (lm.w * c + lm.d * s) / 2 + 2, (lm.w * s + lm.d * c) / 2 + 2];
   });
   const noTree = ringPoly ? [ringPoly] : [];
   const onRing = (x, z) => !!ringPoly && pointInPoly(x, z, ringPoly);
-  const onLandmark = (x, z) => lmBoxes.some(([lx, lz, hw, hd]) => Math.abs(x - lx) < hw && Math.abs(z - lz) < hd)
+  const onLandmark = (x, z) => onOwn(x, z) || lmBoxes.some(([lx, lz, hw, hd]) => Math.abs(x - lx) < hw && Math.abs(z - lz) < hd)
     || noTree.some((poly) => pointInPoly(x, z, poly));
   for (const q of L.paths) for (const pts of clipVenue(q.points, 0)) addBatch(ribbon(pts, -Math.max(0.3, q.width / 2), Math.max(0.3, q.width / 2), 0.04), D.gravel);
   const inBuilding = LK.lotIndex(L.buildings, 0.25); // (the survey's trees and the map's outlines do not agree everywhere: crowns came up through the roofs)
@@ -978,7 +981,9 @@ export function buildSeattle(scene, world, opts, K) {
   for (const o of L.buildings) if (!(lite && o.phoneSkip) && !(/^fill_/.test(o.id) && inRingBox(o.x, o.z, 12, 12))) placeBlock(o); // (what tools/infill_layout.mjs put on bare ground gives way to the Title Match's ring)
 
   // ---- landmarks ----
+  stats.landmarkTris = raiseLandmarks({ K, scene, buildings, grid, lite, high: glb && !lite, names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])), free: (x, z, hw, hd) => !onMat(x, z, hw, hd), cityW: world });
   for (const lm of LMS) {
+    if (OWN.has(lm.id)) continue;
     const c = Math.abs(Math.cos(lm.rotY || 0)), s = Math.abs(Math.sin(lm.rotY || 0));
     const aw = lm.w * c + lm.d * s, ad = lm.w * s + lm.d * c;
     if (onMat(lm.x, lm.z, aw / 2, ad / 2) || (lm.kind === 'prop' && lm.h < 4 && inRingBox(lm.x, lm.z))) { console.info('[seattle] landmark inside the ring venue, left out:', lm.id); continue; }
@@ -1174,7 +1179,7 @@ export function buildSeattle(scene, world, opts, K) {
       // (one per beam: the main beam and its twin, starting at opposite ends)
       const line = i && B2 ? B2 : A, cum = [0];
       for (let k = 1; k < line.length; k++) cum.push(cum[k - 1] + Math.hypot(line[k][0] - line[k - 1][0], line[k][1] - line[k - 1][1]));
-      return { g, line, cum, total: cum[cum.length - 1], s: i ? 0.999 : 0, dir: i ? -1 : 1, wait: i * 4, fall: -1, base: new THREE.Vector3(), ry: 0, side: i ? 1 : -1 };
+      return { g, line, cum, total: cum[cum.length - 1], s: i ? 0.999 : 0, end: 4 / cum[cum.length - 1], dir: i ? -1 : 1, wait: i * 4, fall: -1, base: new THREE.Vector3(), ry: 0, side: i ? 1 : -1 };
     });
     if (kitTrain) K.onTemplatesReady((sc0, get) => {
       trains.forEach((tr, i) => {
@@ -1228,8 +1233,8 @@ export function buildSeattle(scene, world, opts, K) {
           if (tr.wait > 0) tr.wait -= dt;
           else {
             const d = tr.s * tr.total + tr.dir * SPEED * dt;
-            tr.s = Math.max(0, Math.min(1, d / tr.total));
-            if (tr.s === 0 || tr.s === 1) { tr.dir = -tr.dir; tr.wait = DWELL; }
+            tr.s = Math.max(tr.end, Math.min(1 - tr.end, d / tr.total)); // (its middle: half a train short of the beam's end)
+            if (tr.s === tr.end || tr.s === 1 - tr.end) { tr.dir = -tr.dir; tr.wait = DWELL; }
           }
           tr.ry = at(tr, tr.s * tr.total, tr.base);
           tr.g.position.copy(tr.base);
