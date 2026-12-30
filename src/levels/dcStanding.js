@@ -46,7 +46,7 @@ export function standVehicles({ K, scene, roads, extra = [], free }) {
       put(name, X, Z, Math.atan2(p[2] * go, p[3] * go));
     }
   }
-  return { stood, count: at.length };
+  return { stood, at, count: at.length };
 }
 /** Is (x, z) in another street's lanes? */
 function near(r, x, z) {

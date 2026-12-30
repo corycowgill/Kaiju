@@ -40,7 +40,7 @@ export function grounds(M, D) {
     path: q('pavement', 0.80, 0.71, 0.55, 'walk', 1), gravel: q('gravel', 1.02, 0.93, 0.72, 'gravel', 1), plaza: q('pavement', 0.86, 0.83, 0.77, 'plaza'), granite: q('pavement', 0.60, 0.59, 0.58, 'granite'),
     setts: q('pavement', 0.60, 0.47, 0.44, 'setts'), brick: q('pavement', 0.60, 0.60, 0.62, 'brick', 1), asphalt: q('asphalt', 0.42, 0.42, 0.42, 'drive'), step: q('pavement', 1.0, 0.97, 0.9, 'steps'), slate: q('pavement', 0.40, 0.46, 0.43, 'slate'),
     bed: q('grass', 0.85, 0.85, 0.85, 'bed'), lawn: q('grass', 0.62, 0.74, 0.44, 'cut lawn'), green: q('grass', 0.86, 1.05, 0.52, 'green'), fairway: q('grass', 0.76, 0.90, 0.50, 'fairway'), sand: q('asphalt', 4.7, 3.95, 2.75, 'sand'), clay: q('asphalt', 2.3, 1.3, 0.66, 'clay'),
-    court: std(0x2c5f93), rubber: std(0x9c5a44, 0.95), boards: std(0x8a745a, 0.9), water: std(0x1c3134, 0.07, 0.35),
+    court: std(0x3f6a78), paint: std(0xe4e6e0), rubber: std(0x9c5a44, 0.95), boards: std(0x8a745a, 0.9), water: std(0x1c3134, 0.07, 0.35),
     hedge: q('grass', 0.30, 0.40, 0.23, 'hedge'), leaf: std(0x4b6a30, 1), leaf2: std(0x6d7f3e, 1), white: std(0xdcd8ca, 1), rose: std(0xb6476c, 1), yellow: std(0xd9b23c, 1), blue: std(0x5a55a0, 1),
   };
   _G.brick.map = picture(256, bond([150, 84, 66], '#6a4a3e', 8, 16)); _G.brick.userData.chicagoSurface.tile = 0.6; _G.bed.map = picture(512, planted); _G.bed.userData.chicagoSurface.tile = 5.5; _G.setts.map = picture(256, bond([176, 158, 152], '#6d605c', 8, 12, 0.24));
@@ -95,6 +95,15 @@ export function layParks(c) {
   const flat = (list, y, mat) => { for (const p of list) addBatch(polygonGeom(p[0], y, 1, p.slice(1)), mat); };
   flat(J.grass, 0.031, M.grass);
   for (const [k, l] of Object.entries(J.ground)) flat(l, k === 'water' ? Y + 0.012 : Y, G[k] || G.path);
+  // (the lines of the courts: round about, across the middle where the net hangs, and the two of the service)
+  G.paint.polygonOffsetUnits = -7;
+  for (const [r] of lite ? [] : J.ground.court || []) {
+    let l = 0, u = null; r.forEach((p, i) => { const q = r[(i + 1) % r.length], d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d > l) { l = d; u = [(q[0] - p[0]) / d, (q[1] - p[1]) / d]; } });
+    const A = r.map((p) => p[0] * u[0] + p[1] * u[1]), B = r.map((p) => p[1] * u[0] - p[0] * u[1]), [a0, a1, b0, b1] = [Math.min(...A) + 0.14, Math.max(...A) - 0.14, Math.min(...B) + 0.14, Math.max(...B) - 0.14], am = (a0 + a1) / 2, bm = (b0 + b1) / 2, s = (a1 - a0) * 0.27, w = 0.022;
+    if (a1 - a0 < 1.8 || b1 - b0 < 1 || r.length > 6) continue;
+    const bar = (a, b, c2, d) => addBatch(polygonGeom([[a, b], [c2, b], [c2, d], [a, d]].map(([p, q]) => [p * u[0] - q * u[1], p * u[1] + q * u[0]]), Y + 0.004, 1, []), G.paint);
+    for (const b of [b0, b1]) bar(a0, b - w, a1, b + w); for (const a of [a0, a1, am, am - s, am + s]) bar(a - w, b0, a + w, b1); bar(am - s, bm - w, am + s, bm + w);
+  }
   // ---- the pools' rims, a stone at a time ----
   const seam = (a, b) => Math.abs(a - b) < 0.02 && Math.abs(a - Math.round(a / 48) * 48) < 0.02; // (where the tool cut a pool along its tiles: water on both sides, no rim)
   const walls = (line, w, h, mat, closed, cope = 0) => {

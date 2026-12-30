@@ -13,7 +13,7 @@ import { configureChicagoWear } from './chicagoMaterials.js';
 import { isMobile, Q_HIGH, Q_LOW } from '../quality.js';
 import { furnitureUPM } from '../scale.js';
 import { parkCars } from './parkedCars.js';
-import { lanesInLayout } from './dcLanes.js';
+import { apart, driven, keepClear, lanesInLayout, lookAhead } from './dcLanes.js';
 import { cityLights } from './signals.js';
 import { crown } from './outskirts.js';
 import { nycGround } from './nycMaterials.js';
@@ -57,6 +57,8 @@ const LAYOUT_URL = './assets/levels/dc_layout.json';
 const TREES_URL = './assets/levels/dc_trees.json';
 // Where the traffic lights are, from the survey (tools/build_chicago_signals.py): { signals: [[x, z], ...] }
 const SIGNALS_URL = './assets/levels/dc_signals.json';
+// (the feet of the Agriculture's two bridges over Independence Avenue, two traffic lights on a corner)
+const IN_THE_WAY = [{ x: -21.7, z: 9.7 }, { x: 21.4, z: 9.55 }, { x: 306.3, z: -108.56 }, { x: 260.17, z: -87.5 }];
 const WAYS = { rail: './assets/levels/dc_rail.json', freeways: './assets/levels/dc_freeways.json', lanes: './assets/levels/dc_lanes.json', streets: './assets/levels/dc_streets.json', fronts: './assets/levels/dc_fronts.json', greens: './assets/levels/dc_greens.json', edge: './assets/levels/dc_edge.json' };
 // Dressing detail (the Monument's flag circle; the WWII Memorial is its GLB)
 const DETAIL_URL = './assets/levels/dc_mall_detail.json';
@@ -608,6 +610,8 @@ export function buildDc(scene, world, opts, K) {
     if (run.length >= 2) netRoads.push({ ...r, points: run });
   }
   const net = K.buildRoadNet(netRoads, 0.3);
+  if (L.lanes) apart(net);
+  const inLane = L.lanes ? driven(net) : () => false;
   // ---- the bridges: a street that crosses water rides over it on a deck of its own (bridges.js) ----
   // (they were laid on the river bed with the rest, and the traffic drove over the open Potomac)
   const pools = L.water.map((w) => ({ w, x0: Math.min(...w.polygon.map((p) => p[0])), x1: Math.max(...w.polygon.map((p) => p[0])), z0: Math.min(...w.polygon.map((p) => p[1])), z1: Math.max(...w.polygon.map((p) => p[1])) }));
@@ -680,7 +684,7 @@ export function buildDc(scene, world, opts, K) {
     const small = (x, z) => { for (const [x0, z0, x1, z1, k] of L.survey?.small || []) if (x > x0 && x < x1 && z > z0 && z < z1) return k; return 1; }; // (the young and the clipped trees of the small gardens)
     for (const [x, z, kind] of standing) {
       if (share < 1 && kind !== 'cherry' && _spot(x, z) > share) continue;
-      if (isWater(x, z) && !L.survey || !L.survey && onRoad(x, z, 0.3) || onLandmark(x, z) && !L.survey || inRingBox(x, z) || decks.at(x, z, null, 0.6)) continue;
+      if (isWater(x, z) && !L.survey || !L.survey && onRoad(x, z, 0.3) || onLandmark(x, z) && !L.survey || inRingBox(x, z) || inLane(x, z) || decks.at(x, z, null, 0.6)) continue;
       scene.add(makeParkTree(x, z, (0.84 + _spot(z, x) * 0.3) * small(x, z), kind)); trees++;
     }
   }
@@ -889,8 +893,8 @@ export function buildDc(scene, world, opts, K) {
     });
   }
 
-  if (park && L.streets) layStreetThings({ K, scene, world, lite, shut: (x, z) => inRingBox(x, z), trod: park.trod, prop: park.prop }, L.streets);
-  if (park && L.greens) layGreens({ shut: (x, z) => inRingBox(x, z), trod: park.trod, prop: park.prop, tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)), lawn: (rings, y) => addBatch(polygonGeom(rings[0], y, 1, rings.slice(1)), grounds(M, D).green) }, L.greens, lite);
+  if (park && L.streets) layStreetThings({ K, scene, world, lite, shut: (x, z) => inRingBox(x, z) || inLane(x, z), trod: park.trod, prop: park.prop }, L.streets);
+  if (park && L.greens) layGreens({ shut: (x, z) => inRingBox(x, z) || inLane(x, z), trod: park.trod, prop: park.prop, tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)), lawn: (rings, y) => addBatch(polygonGeom(rings[0], y, 1, rings.slice(1)), grounds(M, D).green) }, L.greens, lite);
   if (park && L.streets) { const lane = LK.roadIndex(roads, 0, 1); markLots({ lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, onRoad: lane, shut: (x, z) => inRingBox(x, z) || isWater(x, z), lite, paint: (g) => addBatch(g, LK.decal(M.whiteLine, 1)), prop: park.prop, trod: park.trod, near: (x, z) => { let d = 99; for (const r of roads) d = Math.min(d, distToPolyline(x, z, r.points) - r.width / 2); return d; } }); }
   if (L.streets) sky({ scene, world, animators, lite });
   if (L.edge) buildEdge({ scene, lite, tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)), lawn: (ring, y) => addBatch(polygonGeom(ring, y, 1), grounds(M, D).green) }, L.edge);
@@ -942,10 +946,11 @@ export function buildDc(scene, world, opts, K) {
     cityLights({ K, scene, world, animators, buildings, lite, roads, points: L.signals, traffic: net, prop: 'chi_traffic_signal', height: 1.7, tile: lite ? Infinity : 480,
       post: { c: { pole: [0, 15], head: [1, 15], red: [2, 15], amber: [3, 15], green: [4, 15] }, H: 4.4, two: true, walk: !Q_LOW }, arm: () => false,
       on: (x, z, pad) => streets.on(x, z, pad), free: (x, z) => !isWater(x, z) && !onRing(x, z) && !inRingBox(x, z) && !decks.at(x, z, null, 0.5) });
+    if (L.lanes) lookAhead(net);
     // Parked cars along the kerbs and in the surface lots (parkedCars.js)
     {
       const wet = (x, z) => isWater(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5), rows = lite || !L.lanes ? null : standVehicles({ K, scene, roads, extra: onTheKerb(), free: (x, z) => !wet(x, z) && !decks.at(x, z) });
-      if (rows) dstats.standing = rows.count;
+      if (rows) { dstats.standing = rows.count; keepClear(net, [...rows.at, ...IN_THE_WAY]); }
       const { kerb, lot } = parkCars({ K, scene, rng: Math.random, net, roads, lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, lite, majorW: MAJOR_W,
         blocked: (x, z) => rows?.stood(x, z, 0.5) || isWater(x, z) || !!decks.at(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) });
       dstats.parkedKerb = kerb; dstats.parkedLots = lot;
