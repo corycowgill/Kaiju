@@ -5,6 +5,7 @@
   const put = (o, m) => { box.copy(o.geometry.boundingBox || (o.geometry.computeBoundingBox(), o.geometry.boundingBox)).applyMatrix4(m); if (box.max.y < 1 || box.max.x - box.min.x > 90 || box.max.x - box.min.x < 1.2) return; const e = { g: o.geometry, mat: o.material, m: m.clone(), b: box.clone() }; for (let i = Math.floor(box.min.x / 10); i <= Math.floor(box.max.x / 10); i++) for (let j = Math.floor(box.min.z / 10); j <= Math.floor(box.max.z / 10); j++) { const k = i + ':' + j; if (!cells.has(k)) cells.set(k, []); cells.get(k).push(e); } };
   S.updateMatrixWorld(true);
   S.traverse((o) => { if (!o.isMesh || !/kit_|pioneer|belltown|low_|podium|warehouse|terracotta|officeslab/.test(o.material.name || '') || /roofkit/.test(o.material.name)) return; if (o.isInstancedMesh) for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M); W.multiplyMatrices(o.matrixWorld, M); put(o, W); } else put(o, o.matrixWorld); });
+  for (const b of Q.world.buildings) if (/heroes/.test(b.glbUrl || '')) for (const s of b._glbSlots || []) if (s.im.geometry?.attributes && !s.im.userData.lodFar) { s.im.getMatrixAt(s.idx, M); put(s.im, s.im.matrixWorld ? W.multiplyMatrices(s.im.matrixWorld, M) : M); } // (the houses with a model of their own)
   const t = new THREE.Mesh();
   for (const s of window.SLOTS) {
     const l = cells.get(Math.floor(s.x / 10) + ':' + Math.floor(s.z / 10)) || [], r = [];

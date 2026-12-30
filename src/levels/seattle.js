@@ -1048,8 +1048,6 @@ export function buildSeattle(scene, world, opts, K) {
   };
   for (const o of L.buildings) if (!(lite && o.phoneSkip) && !(/^fill_/.test(o.id) && inRingBox(o.x, o.z, 12, 12))) placeBlock(o); // (what tools/infill_layout.mjs put on bare ground gives way to the Title Match's ring)
 
-  if (L.fronts && glb) stats.fronts = hangFronts({ scene, world, animators, buildings, lite, data: L.fronts });
-
   // ---- landmarks ----
   stats.landmarkTris = raiseLandmarks({ waters, animators, world, K, scene, buildings, grid, lite, roads, high: glb && !lite, names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])), free: (x, z, hw, hd) => !onMat(x, z, hw, hd), cityW: world });
   waters.build(scene, world, animators, lite);
@@ -1139,6 +1137,8 @@ export function buildSeattle(scene, world, opts, K) {
     K.registerTemplate(url, mesh);
     K.queueGLB({ url, h: hTrue, building: b, maxW: 0, maxD: 0, rotY: lm.rotY || 0, landmark: true });
   }
+  // (the shops, on the named houses' walls too)
+  if (L.fronts && glb) stats.fronts = hangFronts({ scene, world, animators, buildings, lite, data: L.fronts });
 
   // ---- the Monorail: twin beams on T-pylons from Westlake Center up Fifth Avenue to Seattle Center ----
   // (seattle_detail.json monorail: polyline, deckHeightMetres, widthMetres,
