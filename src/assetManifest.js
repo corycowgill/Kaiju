@@ -4918,7 +4918,7 @@ export const ASSET_HASHES = {
   "assets/buildings/seattle/seattle_tower.glb": "a30e0a8354",
   "assets/buildings/seattle/seattle_tower_lod1.glb": "65d7bf33a6",
   "assets/buildings/seattle/seattle_traffic_signal.glb": "b69561312d",
-  "assets/buildings/seattle/seattle_traffic_signal_lod1.glb": "092a50fa8d",
+  "assets/buildings/seattle/seattle_traffic_signal_lod1.glb": "1f03c2f80a",
   "assets/buildings/seattle/seattle_trash_can.glb": "d03ff65644",
   "assets/buildings/seattle/seattle_trash_can_lod1.glb": "44ef488602",
   "assets/buildings/seattle/seattle_warehouse_a.glb": "c97d601eca",
