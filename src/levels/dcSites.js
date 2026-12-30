@@ -106,6 +106,8 @@ export function sites(c) {
     b.group.matrixAutoUpdate = false; b.group.updateMatrix(); scene.add(b.group); buildings.push(b); grid.add(b);
     tile(x, z, o.tile, id).add(b, g, x, z, ry); return b;
   };
+  /** What stands past the map's edge, or lies on the ground: drawn with the rest of tile key, and nothing more. */
+  S.still = (key, x, z, ry, H, make) => { if (c.dry) return; const m = new Mason(H, lite); make(m); tile(x, z, key, '').add(null, m.geometry(), x, z, ry); };
   /** A long wall or rail from a to b ([x, z]), a length at a time, each its own; make(m, l): one length, along x about its middle. */
   S.run = (id, name, a, b, [d, h], make, o = {}, every = 3) => {
     const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / every)), ry = Math.atan2(-(b[1] - a[1]), b[0] - a[0]), out = [];

@@ -26,6 +26,8 @@ import { DC_MEMORIALS } from './dcMemorials.js';
 import { DC_HEROES, DC_HEROES_FAR } from './dc_heroes.js';
 import { settleLots } from './lots.js';
 import { siteBuilt, builtOf, builtModel, madeProp, TAKEN } from './dcBuildings.js';
+import { clearTheLine, buildRail, inYard } from './dcRail.js';
+import { buildFreeways, tunnelMouths } from './dcFreeways.js';
 import { PARKS_URL, survey, layParks } from './dcParks.js';
 import { sites } from './dcSites.js';
 import { HERE, buildMonuments } from './dcMonuments.js';
@@ -46,6 +48,7 @@ const LAYOUT_URL = './assets/levels/dc_layout.json';
 const TREES_URL = './assets/levels/dc_trees.json';
 // Where the traffic lights are, from the survey (tools/build_chicago_signals.py): { signals: [[x, z], ...] }
 const SIGNALS_URL = './assets/levels/dc_signals.json';
+const WAYS = { rail: './assets/levels/dc_rail.json', freeways: './assets/levels/dc_freeways.json' };
 // Dressing detail (the Monument's flag circle; the WWII Memorial is its GLB)
 const DETAIL_URL = './assets/levels/dc_mall_detail.json';
 /** The Title Match belt on DC (mat, banners, HUD). */
@@ -72,6 +75,7 @@ export async function loadDcLayout() {
   const yard = new Set(['b1864', 'b1865', 'b1878', 'b1880']);
   raw.buildings = raw.buildings.filter((o) => !yard.has(o.id));
   _layout = LK.normalizeLayout(raw, { freeway: 5, least: { side: 1.3, h: 1.1 } });
+  clearTheLine(_layout); // (the railway's bed: dcRail.js)
   // (what stands in a landmark, or whole in another lot, is not built, and a lot a house wide gets a house: lots.js)
   const oneOff = new Set(_HEROES.map((h) => h.id));
   _layout.buildings = settleLots(_layout, { made: (lm) => !oneOff.has(lm.id) && !(builtOf(lm.id) && lm.kind === 'building' && builtOf(lm.id).name), keep: (o) => o.podiumOf });
@@ -98,6 +102,10 @@ export async function loadDcLayout() {
     const sg = await fetch(SIGNALS_URL, { cache: 'no-cache' });
     if (sg.ok) _layout.signals = (await sg.json()).signals;
   } catch (e) { /* no traffic lights */ }
+  for (const k in WAYS) try { // (the railway; the freeways as they stand on their piers: without the file they lie on the ground)
+    const f = await fetch(WAYS[k], { cache: 'no-cache' });
+    if (f.ok) _layout[k] = await f.json();
+  } catch (e) { /* none */ }
   return _layout;
 }
 
@@ -575,7 +583,7 @@ export function buildDc(scene, world, opts, K) {
     if (run.length >= 2) runs.push(run);
     return runs;
   };
-  const roads = L.roads.filter((r) => !(lite && r.kind === 'alley')).flatMap((r) => (ringBox ? clipVenue(r.points, r.width / 2).map((points) => ({ ...r, points })) : [r]));
+  const roads = L.roads.filter((r) => !(lite && r.kind === 'alley') && !(L.freeways && r.expressway)).flatMap((r) => (ringBox ? clipVenue(r.points, r.width / 2).map((points) => ({ ...r, points })) : [r]));
   const inB = ([x, z]) => x > B.minX - 10 && x < B.maxX + 10 && z > B.minZ - 10 && z < B.maxZ + 10;
   const netRoads = [];
   for (const r0 of L.netRoads) for (const points of clipVenue(r0.points, r0.width / 2)) {
@@ -605,6 +613,8 @@ export function buildDc(scene, world, opts, K) {
     roads[i] = { ...roads[i], points: end ? [...P, on] : [on, ...P] };
   }
   const chains = LK.chainRoads(roads);
+  // (H Street's hump over the tracks behind Union Station: open under it from curb to curb)
+  const hump = L.rail && !lite ? LK.waterCrossings(chains.filter((c) => /^H Street Northeast/.test(c.road.name) && c.pts.some(([x, z]) => inYard(x, z, 1))), { wet: (x) => x > 409 && x < 452, sw: SIDEWALK_W, H: 2.1, shore: (x) => Math.min(x - 407, (453.5 - x) * 2), style: () => 'beam' }) : [];
   const crossings = LK.waterCrossings(chains, { wet: (x, z) => inWater(x, z) || farWet(x, z), sw: SIDEWALK_W,
     shore: (x, z) => Math.min(...banks.map((b) => distToPolyline(x, z, b)), ...farWater.map(([x0, z0, x1, z1]) => (x < x0 || x > x1 || z < z0 || z > z1 ? Infinity : x < B.minX ? x - x0 : z > B.maxZ ? Math.min(x - x0, x1 - x) : Infinity))),
     style: (c) => (/Arlington Memorial/.test(c.road.name) ? 'arch' : 'beam') });
@@ -614,15 +624,17 @@ export function buildDc(scene, world, opts, K) {
     const [ax, az] = p.pts[Math.max(0, i - 1)], [bx, bz] = p.pts[Math.min(p.pts.length - 1, i + 1)], l = Math.hypot(bx - ax, bz - az) || 1, [x, z] = p.pts[i], wet = (f, o) => { const u = x + (bx - ax) / l * f - (bz - az) / l * o * p.hw, v = z + (bz - az) / l * f + (bx - ax) / l * o * p.hw; return inWater(u, v); };
     return h < 0.26 && [-1, 0, 1].some((o) => wet(-0.8, o) || wet(0, o) || wet(0.8, o)) ? 0.26 : h;
   });
+  crossings.push(...hump);
   const decks = new LK.Decks(crossings, nycGround(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 'asphalt'),
     { road: [0.039, 0.0376, 0.035], walk: [0.195, 0.168, 0.128], kerb: [0.18, 0.155, 0.118], stone: [0.28, 0.245, 0.19] });
   decks.mark(net);
-  let roadMat = null, streets = null;
+  let roadMat = null, streets = null, freewayMats = null;
   {
     const asphalt = roadMat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 });
     dcGround(asphalt, 'asphalt');
     // (streets.js: pavements, kerbs, carriageways and paint, the same for every city)
     streets = LK.layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, majorW: MAJOR_W, freeways: 'dressed', chains, decks });
+    freewayMats = { concrete: M.concrete, asphalt, white: M.whiteLine, yellow: M.yellow, under: asphalt };
   }
   K.setCarNet(net);
   // (dressing counts for the smoke test's summary: world.levelStats)
@@ -841,10 +853,14 @@ export function buildDc(scene, world, opts, K) {
   decks.raise({ K, scene, buildings, grid, one, bounds: B });
   one.build(scene);
 
+  // ---- the freeways on their piers ----
+  const freeway = L.freeways ? buildFreeways({ K, scene, world, buildings, grid, animators, roads, isWater, splash: waterSplash, bounds: B, lite, addBatch, mats: freewayMats, wetFar: (x, z) => isWater(x, z) || farWet(x, z) }, L.freeways) : null;
+
   // ---- the monuments, the squares' and gardens' things, the water that runs ----
   if (park) {
     const S = sites({ K, scene, world, splash: waterSplash, buildings, grid, lite, L, J: L.survey, animators, prop: park.prop, trod: park.trod, isWater, shut: (x, z, r = 0) => inRingBox(x, z, r, r), tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)) });
-    buildMonuments(S); buildSquares(S); buildWaterfront(S); buildHonor(S); S.build();
+    S.c.onStreet = (x, z, pad = 0) => streets.on(x, z, pad);
+    buildMonuments(S); buildSquares(S); buildWaterfront(S); buildHonor(S); if (L.rail) buildRail(S, L.rail); if (L.freeways) tunnelMouths(S); S.build();
   }
 
   // ---- the Washington Monument's circle of 50 flags, and the marble benches inside it ----

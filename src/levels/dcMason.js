@@ -9,7 +9,7 @@ import * as THREE from 'three';
 import { isMobile } from '../quality.js';
 
 // ---------------------------------------------------------------- the picture
-const PW = 2048, PH = 2560, K = isMobile ? 0.5 : 1;   // (its own measure; phones draw it at half)
+const PW = 2048, PH = 4096, K = isMobile ? 0.5 : 1;   // (its own measure; phones draw it at half)
 const PU = 64;                                        // of it to a unit along a wall
 /** Its bands: [top, height]. A wall's band is as high as the building, dirt at its foot and rain below its cornice. */
 const BAND = {
@@ -20,14 +20,18 @@ const BAND = {
   pics: [1792, 128], pics2: [1920, 128],
   fluteM: [2048, 16], fluteP: [2064, 16], fluteL: [2080, 16], fluteG: [2096, 16], dentM: [2112, 16], dentP: [2128, 16], dentL: [2144, 16], dentG: [2160, 16],
   cells: [2176, 128], text: [2304, 256],
+  pics3: [2560, 128], pics4: [2688, 128], words: [2816, 1280], // (the streets': more pictures; the names over shops, on signs and platforms, written as they are asked for: words())
 };
 // (a third brighter in the material than in the picture: the look layer draws every albedo toward the middle, and white marble came out grey)
 export const GAIN = 1.42;
 const STONE = { marble: '#eeebe4', pink: '#dfcfc4', lime: '#cfc8ba', granite: '#c6c4be', concrete: '#aaa498', white: '#efeeea', cream: '#e3dabd', buff: '#c2a988', sand: '#765848', brick: '#7f5144', brown: '#5f4138', tanbrick: '#b0926f' };
 /** Pictures of 64 x 128 (two rows of 32), by name. */
+/** ...and where the picture of number i begins, from the top: two rows, and two more further down. */
+const picY = (i) => (i < 64 ? BAND.pics[0] + Math.floor(i / 32) * 128 : BAND.pics3[0] + Math.floor(i / 32 - 2) * 128);
 const PICS = ['sash', 'sashDark', 'office', 'grid', 'tall', 'steel', 'shop', 'door', 'bronzeDoor', 'glassDoor', 'pane', 'flag', 'dcflag', 'louvre', 'stained', 'clock',
   'storefront', 'grille', 'garage', 'blind', 'aluDoor', 'sign', 'frieze0', 'frieze1', 'frieze2', 'frieze3', 'screenA', 'screenB', 'rose', 'fin', 'wreath', 'shade',
-  'seal', 'brickw', 'warm', 'sash2', 'flagRed', 'flagGreen', 'awnRed', 'awnGreen', 'awnBlue', 'marquee', 'pennant', 'art0', 'art1', 'art2', 'neon', 'menu', 'oval', 'fan', 'vent', 'hatch', 'corona', 'wahluck'];
+  'seal', 'brickw', 'warm', 'sash2', 'flagRed', 'flagGreen', 'awnRed', 'awnGreen', 'awnBlue', 'marquee', 'pennant', 'art0', 'art1', 'art2', 'neon', 'menu', 'oval', 'fan', 'vent', 'hatch', 'corona', 'wahluck', ...Array(10).fill(''),
+  'ballast', 'hazard', 'grate', 'brickwalk'];
 /** Lettering: name -> [text, colour, ground]. Plain letters of the building's own name. */
 const TEXT = {
   state: ['U.S. DEPARTMENT OF STATE', '#4d4a44', '#c6c4be'],
@@ -96,7 +100,7 @@ function draw(g) {
   roof('slate', '#62605c', 12, (x, y0, h) => { for (let y = 0; y < h; y += 8) { g.fillStyle = R() < 0.5 ? 'rgba(0,0,0,.12)' : 'rgba(255,250,240,.05)'; g.fillRect(x + (y / 8 % 2) * 6, y0 + y, 11, 7); } });
   roof('lead', '#8f9696', 40, (x, y0, h) => { g.fillStyle = 'rgba(20,26,30,.3)'; g.fillRect(x, y0, 2, h); });
   // ---- pictures
-  const at = (name, f) => { const i = PICS.indexOf(name), x = (i % 32) * 64, y = BAND.pics[0] + Math.floor(i / 32) * 128; g.save(); g.beginPath(); g.rect(x, y, 64, 128); g.clip(); g.translate(x, y); f(g); g.restore(); };
+  const at = (name, f) => { const i = PICS.indexOf(name), x = (i % 32) * 64, y = picY(i); g.save(); g.beginPath(); g.rect(x, y, 64, 128); g.clip(); g.translate(x, y); f(g); g.restore(); };
   const fill = (c, x = 0, y = 0, w = 64, h = 128) => { g.fillStyle = c[0] === '#' ? under(c) : c; g.fillRect(x, y, w, h); };
   const glass = (a = '#46545e', b = '#1c242a') => { const f = g.createLinearGradient(0, 0, 20, 128); f.addColorStop(0, under(a)); f.addColorStop(1, under(b)); g.fillStyle = f; g.fillRect(0, 0, 64, 128); };
   const bars = (c, nx, ny, t = 2, e = 4) => { for (let i = 0; i <= nx; i++) fill(c, i === 0 ? 0 : i === nx ? 64 - e : 64 * i / nx - t / 2, 0, i % nx ? t : e, 128); for (let i = 0; i <= ny; i++) fill(c, 0, i === 0 ? 0 : i === ny ? 128 - e : 128 * i / ny - t / 2, 64, i % ny ? t : e); };
@@ -131,11 +135,38 @@ function draw(g) {
     const c = STONE[s], [f0, fh] = BAND['flute' + q], [d0, dh] = BAND['dent' + q];
     for (let x = 0; x < PW; x += 16) { const v = g.createLinearGradient(x, 0, x + 16, 0); v.addColorStop(0, under(mixc(c, '#ffffff', 0.25))); v.addColorStop(0.3, under(mixc(c, '#2a2620', 0.42))); v.addColorStop(0.75, under(c)); v.addColorStop(1, under(mixc(c, '#ffffff', 0.25))); g.fillStyle = v; g.fillRect(x, f0, 16, fh); fill(c, x, d0, 9, dh); fill(mixc(c, '#1c1814', 0.62), x + 9, d0, 7, dh); }
   }
+  // ---- the streets' own
+  at('ballast', () => { fill('#6d655c'); const c = ['#8f877c', '#a59d92', '#7a7167', '#5a5249', '#b4ada3', '#443d36']; for (let i = 0; i < 620; i++) { fill(c[Math.floor(R() * 6)], R() * 64 - 2, R() * 128 - 2, 1.5 + R() * 3.4, 1.4 + R() * 2.6); } });
+  at('hazard', () => { fill('#e0b41c'); g.fillStyle = under('#1a1a18'); for (let y = -64; y < 192; y += 32) { g.beginPath(); g.moveTo(0, y + 64); g.lineTo(64, y); g.lineTo(64, y + 16); g.lineTo(0, y + 80); g.fill(); } });
+  at('grate', () => { fill('#26282a'); for (let x = 2; x < 64; x += 6) fill('#6f7476', x, 0, 2, 128); for (let y = 6; y < 128; y += 20) fill('#5c6163', 0, y, 64, 3); });
+  at('brickwalk', () => { fill('#6a4438'); for (let y = 0; y < 128; y += 8) for (let x = -8 + (y / 8 % 2) * 8; x < 64; x += 16) fill(mixc('#8f5646', R() < 0.5 ? '#5e3a30' : '#a8705c', R() * 0.6), x + 0.5, y + 0.5, 15, 7); });
   // ---- lettering
   g.textBaseline = 'middle'; let x = 0, y = BAND.text[0];
   for (const [k, [t, fg, bg]] of Object.entries(TEXT)) { g.font = '600 24px Georgia, "Times New Roman", serif'; const w = Math.ceil(g.measureText(t).width) + 20; if (x + w > PW) { x = 0; y += 32; } if (y + 32 > PH) { console.warn('[dc] no room for lettering', k); break; } g.fillStyle = under(bg); g.fillRect(x, y, w, 32); g.fillStyle = under(fg); g.fillText(t, x + 10, y + 17); _text.set(k, [x + 1, y + 1, w - 2, 30]); x += w; }
 }
 
+// ---- the names on the streets: a line for each, written when it is first asked for ----
+const _shelf = []; let _floor = 0;
+/**
+ * Words on a ground of their own colour; returns their name for pic(), panel() and text(). o: { h: how tall a line of the sheet (32), font, pad,
+ * edge: the colour of a line round it, w: as wide as this at least, draw(g, w, h): what else belongs on it }.
+ */
+export function words(text, fg = '#f2f2ee', bg = '#22262a', o = {}) {
+  const key = 'w|' + text + '|' + fg + '|' + bg + '|' + (o.key || '') + '|' + (o.h || 32); if (_text.has(key)) return key;
+  material(); const g = _g, h = o.h || 32, rows = String(text).split('\n'), px = Math.round((h - 6) / rows.length * (o.size || 0.86));
+  g.save(); g.textBaseline = 'middle'; g.textAlign = 'center'; g.font = (o.font || '600 %px "Helvetica Neue", Arial, sans-serif').replace('%', px);
+  const W = Math.min(PW, Math.max(o.w || 0, Math.ceil(Math.max(...rows.map((t) => g.measureText(t).width))) + (o.pad ?? 14)));
+  let s = _shelf.find((q) => q.h === h && q.x + W + 2 <= PW);
+  if (!s) { if (_floor + h > BAND.words[1]) { console.warn('[dc] no room for the words', text); g.restore(); _text.set(key, [0, BAND.cells[0], 8, 8]); return key; } _shelf.push(s = { x: 0, y: BAND.words[0] + _floor, h }); _floor += h; }
+  const x = s.x, y = s.y; s.x += W + 2; g.beginPath(); g.rect(x, y, W, h); g.clip(); g.fillStyle = under(bg); g.fillRect(x, y, W, h);
+  if (o.edge) { g.strokeStyle = under(o.edge); g.lineWidth = 2; g.strokeRect(x + 2.5, y + 2.5, W - 5, h - 5); }
+  if (o.draw) { g.save(); g.translate(x, y); o.draw(g, W, h, under); g.restore(); }
+  g.fillStyle = under(fg); rows.forEach((t, i) => g.fillText(t, x + W / 2 + (o.dx || 0), y + h / 2 + 1 + (i - (rows.length - 1) / 2) * (h - 6) / rows.length, W - 4));
+  g.restore(); _text.set(key, [x + 1, y + 1, W - 2, h - 2]); _tex.needsUpdate = true; return key;
+}
+
+/** A picture's or some words' four corners in the sheet's own measure, anticlockwise from the lower left: for quads not made by a mason. */
+export function corners(name) { const [x, y, w, h] = new Mason(1).frame(name); return [[x / PW, (y + h) / PH], [(x + w) / PW, (y + h) / PH], [(x + w) / PW, y / PH], [x / PW, y / PH]]; }
 /** The one material. */
 export function material() {
   if (_mat) return _mat;
@@ -211,12 +242,14 @@ export class Mason {
   wall(m, a, b, y0, y1, u0 = 0) { if (y1 - y0 < 1e-4) return this; return this.quad(m, [a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]], false, u0); }
   /** The same with a picture on it (or a storey of glass: m a band's name, laid once over its height). */
   pic(name, a, b, y0, y1, flip = false) {
-    let r; const i = PICS.indexOf(name); if (i >= 0) r = [(i % 32) * 64 + 1, BAND.pics[0] + Math.floor(i / 32) * 128 + 1, 62, 126]; else { material(); r = _text.get(name) || [0, BAND.cells[0], 8, 8]; }
+    const r = this.frame(name);
     const x0 = flip ? r[0] + r[2] : r[0], x1 = flip ? r[0] : r[0] + r[2];
     return this.q([a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]], [[x0, r[1] + r[3]], [x1, r[1] + r[3]], [x1, r[1]], [x0, r[1]]]);
   }
   /** A picture on any four corners, anticlockwise from its lower left. */
-  panel(name, a, b, c, d) { const i = PICS.indexOf(name), x = (i % 32) * 64 + 1, y = BAND.pics[0] + Math.floor(i / 32) * 128 + 1; return this.q(a, b, c, d, [[x, y + 126], [x + 62, y + 126], [x + 62, y], [x, y]]); }
+  panel(name, a, b, c, d) { const [x, y, w, h] = this.frame(name); return this.q(a, b, c, d, [[x, y + h], [x + w, y + h], [x + w, y], [x, y]]); }
+  /** Where a picture, or a piece of lettering, is in the sheet: [x, y, w, h]. */
+  frame(name) { const i = PICS.indexOf(name); if (i >= 0) return [(i % 32) * 64 + 1, picY(i) + 1, 62, 126]; material(); return _text.get(name) || [0, BAND.cells[0], 8, 8]; }
   strip(m, a, b, y0, y1, u0 = 0) { return this.quad(m, [a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]], true, u0); }
   /** A box w x h x d on (x, y, z); skip: faces left out, of n e s w t b (its bottom is, near the ground). */
   box(m, w, h, d, x = 0, y = 0, z = 0, skip = '', top = m) {
@@ -340,7 +373,7 @@ export class Mason {
     this.at(x, z, ry, () => {
       this.lathe(0xd6d8d6, [[0.032, 0], [0.018, h]], this.far ? 3 : 6, 0, 0); if (!this.far) this.lathe(0xc9a24a, [[0.001, h - 0.01], [0.04, h + 0.03], [0.001, h + 0.08]], 6, 0, 0);
       const w = size, t = size * 0.56, y1 = h - 0.04, n = this.far ? 1 : 3, wave = (i) => Math.sin(i / n * 5) * 0.05 * w; // (cloth: both sides)
-      const i0 = PICS.indexOf(pic), X = (i0 % 32) * 64 + 1, Y = BAND.pics[0] + Math.floor(i0 / 32) * 128 + 1;
+      const i0 = PICS.indexOf(pic), X = (i0 % 32) * 64 + 1, Y = picY(i0) + 1;
       for (let i = 0; i < n; i++) { const a = [w * i / n, wave(i)], b = [w * (i + 1) / n, wave(i + 1)], u0 = X + 62 * i / n, u1 = X + 62 * (i + 1) / n, d = 0.03 * w * i, e = 0.03 * w * (i + 1); const A = [a[0], y1 - t - d, a[1]], B = [b[0], y1 - t - e, b[1]], C = [b[0], y1 - e, b[1]], D = [a[0], y1 - d, a[1]]; this.q(A, B, C, D, [[u0, Y + 126], [u1, Y + 126], [u1, Y], [u0, Y]]); this.q(B, A, D, C, [[u1, Y + 126], [u0, Y + 126], [u0, Y], [u1, Y]]); }
     }, y); return this;
   }
@@ -348,7 +381,7 @@ export class Mason {
   text(name, h, x, y, z, w = 99) { material(); const r = _text.get(name); if (!r) return this; const W0 = Math.min(w, h * r[2] / r[3]); return this.pic(name, [x - W0 / 2, z], [x + W0 / 2, z], y, y + h); }
   /** An arched opening's pane (or an arched blind panel) facing +z, foot at y, w wide, h high in all. */
   arch(p, w, h, x, y, z, n = this.far ? 4 : 8) {
-    const r = w / 2, ys = y + h - r, i = PICS.indexOf(p), X = i >= 0 ? (i % 32) * 64 + 1 : 0, Y = i >= 0 ? BAND.pics[0] + Math.floor(i / 32) * 128 + 1 : 0, uv = (px, py) => (i >= 0 ? [X + 62 * (px - x + r) / w, Y + 126 * (1 - (py - y) / h)] : this._uv(p, px, py));
+    const r = w / 2, ys = y + h - r, i = PICS.indexOf(p), X = i >= 0 ? (i % 32) * 64 + 1 : 0, Y = i >= 0 ? picY(i) + 1 : 0, uv = (px, py) => (i >= 0 ? [X + 62 * (px - x + r) / w, Y + 126 * (1 - (py - y) / h)] : this._uv(p, px, py));
     const at = (k) => { const a = Math.PI * k / n; return [x + Math.cos(a) * r, ys + Math.sin(a) * r, z]; }, A = [x - r, y, z], B = [x + r, y, z]; if (ys > y) { const C = [x + r, ys, z], D = [x - r, ys, z]; this.q(A, B, C, D, [uv(...A), uv(...B), uv(...C), uv(...D)]); }
     for (let k = 0; k < n; k++) { const P = at(k), Q = at(k + 1), O = [x, ys, z]; this.q(O, P, Q, null, [uv(...O), uv(...P), uv(...Q)]); } return this;
   }

@@ -41,7 +41,10 @@ ground = lambda t: t.get('tunnel') not in ('yes', 'building_passage', 'covered')
 # ---- streets, water, buildings ----
 SIDE = 1.2
 street = U_([LineString(grown(r['points'], SIDE)).buffer(r['width'] / 2 + SIDE, cap_style=2, join_style=2, mitre_limit=2) for r in L['roads'] if r['kind'] != 'alley' and not r['expressway'] and r['id'] not in plan.NO_CARS])
-alley = U_([LineString(r['points']).buffer(r['width'] / 2 + (0.05 if r['expressway'] else 0.1), cap_style=2, join_style=2, mitre_limit=2) for r in L['roads'] if (r['kind'] == 'alley' or r['expressway']) and r['id'] not in plan.NO_CARS])
+alley = U_([LineString(r['points']).buffer(r['width'] / 2 + 0.1, cap_style=2, join_style=2, mitre_limit=2) for r in L['roads'] if r['kind'] == 'alley' and r['id'] not in plan.NO_CARS])
+# (the freeways as they stand on their piers, tools/build_dc_freeways.py: nothing of a park lies or grows under one)
+FW = [LineString([p[:2] for p in w['p']]).buffer(w['hw'] + 0.2, cap_style=2, join_style=2, mitre_limit=2) for w in load(os.path.join(ROOT, 'assets', 'levels', 'dc_freeways.json'))['ways']]
+alley = U_([alley, *FW])
 roads = clean(U_([street, alley]))
 def placed(l):
     if l.get('ring'):
@@ -57,15 +60,16 @@ free = clean(land.difference(roads))
 
 # ---- what the game's own monuments, kiosks and piers stand on; the Metro's ways down, each moved to the nearest place clear of the lanes and walls ----
 def plot_of(x, z, w, d, ry, by=0): return affinity.translate(affinity.rotate(box(-w / 2 - by, -d / 2 - by, w / 2 + by, d / 2 + by), -ry, origin=(0, 0), use_radians=True), x, z)
-lanes = U_([LineString(r['points']).buffer(r['width'] / 2 + 0.06, cap_style=2, join_style=2, mitre_limit=2) for r in L['roads'] if r['id'] not in plan.NO_CARS])
+lanes = U_([*[LineString(r['points']).buffer(r['width'] / 2 + 0.06, cap_style=2, join_style=2, mitre_limit=2) for r in L['roads'] if r['id'] not in plan.NO_CARS and not r['expressway']], *FW])
 sites = [(s[0], plot_of(*s[1:6])) for s in L.get('sites', [])]
 for n, p in sites:
+    if n.startswith('block_railway') or n in ('long_bridge', 'yellow_line_bridge'): continue
     for what, g in (('a street', lanes), ('a building', built), ('the river', river)):
         a = p.intersection(g).area
         if a > 0.04 and a > p.area * 0.04: print('!!', n, 'at', round(p.centroid.x, 1), round(p.centroid.y, 1), 'stands on', what, f'{a / p.area:.0%}')
 for i, (n, p) in enumerate(sites):
     for m, q in sites[i + 1:]:
-        if m != n and p.intersection(q).area > 0.1 * min(p.area, q.area): print('!!', n, 'and', m, 'overlap at', round(q.centroid.x, 1), round(q.centroid.y, 1))
+        if m != n and not m.startswith('block_') and not n.startswith('block_') and p.intersection(q).area > 0.1 * min(p.area, q.area): print('!!', n, 'and', m, 'overlap at', round(q.centroid.x, 1), round(q.centroid.y, 1))
 sitesU = U_([p for _, p in sites]); metro, shutU = [], U_([lanes, built.buffer(0.12), river, sitesU])
 rd = [LineString(r['points']) for r in L['roads'] if r['kind'] != 'alley' and not r['expressway']]; rt = STRtree(rd)
 for x, z, t in load(U + 'dc_metro_entrances.json')['entrances']:

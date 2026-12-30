@@ -39,10 +39,11 @@ function _chains(ways, atStreet) {
  * o: K, scene, world, buildings, grid, animators (the level's); ways: [{ points, width, layer }], streets: the roads under them;
  * H: how high a deck lies; pins: [{ x, z, h }] an end of a way there lies at h (a bridge's deck); lines: [{ pts, h: [...], hw }] decks
  * with heights of their own; mats: { concrete, asphalt, white, yellow }; isWater; splash; bounds; lite.
+ * dress({ D, i, at, box, quad, G, side, hang }): what else stands on a deck at its point i (lamps, gantries), built into the deck so that it falls with it; pictures go into G.sign (mats.sign).
  * A way that leaves the map goes on straight for `tail` past its edge (wetFar: the water out there).
  * Returns { decks, stats, crosses(x, z, w, d, rot, h): does a box h high there stand in a deck }.
  */
-export function raiseFreeways({ K, scene, world, buildings, grid, animators, ways, streets, H = 3, pins = [], lines = [], mats, isWater, splash = null, bounds: B, lite = false, skip = null, wetFar = isWater, tail = 240 }) {
+export function raiseFreeways({ K, scene, world, buildings, grid, animators, ways, streets, H = 3, pins = [], lines = [], mats, isWater, splash = null, bounds: B, lite = false, skip = null, wetFar = isWater, tail = 240, dress = null, most = 110 }) {
   const corners = new Map(); // (where a freeway comes down into a street: they share a point there)
   for (const r of streets) for (const p of r.points) corners.set(_key(p), p);
   const atStreet = (x, z) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const p = corners.get((Math.round(x * 2) + i) + ':' + (Math.round(z * 2) + j)); if (p && Math.hypot(p[0] - x, p[1] - z) < 0.6) return true; } return false; };
@@ -99,7 +100,7 @@ export function raiseFreeways({ K, scene, world, buildings, grid, animators, way
     }
     return [P, V];
   };
-  for (const l of lines) { const [P, h] = sample(l.pts, l.h); add(P, h, l.hw, true); }
+  for (const l of lines) { const [P, h] = sample(l.pts, l.h); add(P, h, l.hw, l.own !== false); } // (own: false, with traffic like the rest)
   for (const c of chains) {
     // (its height by the map's layers, rounded off; each end brought to where it has to be)
     const [P, up] = sample(c.pts, c.up.map((v) => H + (Math.max(1, Math.min(2, v)) - 1) * 1.9));
@@ -133,7 +134,7 @@ export function raiseFreeways({ K, scene, world, buildings, grid, animators, way
   }
 
   // ---- the decks ----
-  const G = ['concrete', 'asphalt', 'white', 'yellow'].reduce((o, k) => (o[k] = { pos: [], nor: [], uv: [], idx: [] }, o), {}), pieces = [];
+  const G = ['concrete', 'asphalt', 'white', 'yellow', 'sign'].reduce((o, k) => (o[k] = { pos: [], nor: [], uv: [], idx: [] }, o), {}), pieces = [];
   const quad = (g, a, b, c, d, up = false) => { // (counter-clockwise from the side it is seen from)
     const v = g.pos.length / 3; let nx = 0, ny = 1, nz = 0;
     if (!up) {
@@ -193,6 +194,7 @@ export function raiseFreeways({ K, scene, world, buildings, grid, animators, way
         for (const e of [-1, 1]) if (side[e < 0 ? 0 : 1][i] && side[e < 0 ? 0 : 1][j] && mid(e * (hw - 0.3))) paint(e < 0 ? G.yellow : G.white, e * (hw - 0.3), 0.045);
         if (Math.floor(s[i] / STEP) % 3 === 0) for (let q = 1; q < lanes; q++) { const o = -hw + 0.25 + (hw * 2 - 0.5) * q / lanes; if (mid(o)) paint(G.white, o, 0.045); }
       }
+      if (dress) for (let i = i0; i < i1; i++) dress({ D, i, at, box, quad, G, side });
       // the piers under it: a column (two, under a high deck) and a crosshead
       const stand = mark();
       for (let i = i0; i < i1; i++) if (pierAt.has(i)) {
@@ -231,7 +233,7 @@ export function raiseFreeways({ K, scene, world, buildings, grid, animators, way
   const all = (p) => p.b && p.b.destroyed;
 
   // ---- its traffic ----
-  const cars = [], fleet = [], long = decks.filter((D) => !D.own && D.total > 45), run = long.reduce((s, D) => s + D.total, 0), MOST = lite ? 0 : Math.min(110, Math.round(run / 16));
+  const cars = [], fleet = [], long = decks.filter((D) => !D.own && D.total > 45), run = long.reduce((s, D) => s + D.total, 0), MOST = lite ? 0 : Math.min(most, Math.round(run / 16));
   const M4 = new THREE.Matrix4(), M5 = new THREE.Matrix4(), Q4 = new THREE.Quaternion(), V = new THREE.Vector3(), ONE = new THREE.Vector3(1, 1, 1), E = new THREE.Euler();
   if (MOST && K.makeParkedCar) K.onTemplatesReady(() => {
     const kinds = [];
