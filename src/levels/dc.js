@@ -31,8 +31,9 @@ import { clearTheLine, buildRail, inYard } from './dcRail.js';
 import { buildFreeways, tunnelMouths } from './dcFreeways.js';
 import { buildChinatown } from './dcChinatown.js';
 import { layStreetThings } from './dcStreets.js';
+import { layGreens } from './dcGreens.js';
 import { hangFronts } from './dcFronts.js';
-import { PARKS_URL, survey, layParks } from './dcParks.js';
+import { PARKS_URL, survey, layParks, grounds } from './dcParks.js';
 import { sites } from './dcSites.js';
 import { HERE, buildMonuments } from './dcMonuments.js';
 import { buildSquares, onTheKerb } from './dcSquares.js';
@@ -53,7 +54,7 @@ const LAYOUT_URL = './assets/levels/dc_layout.json';
 const TREES_URL = './assets/levels/dc_trees.json';
 // Where the traffic lights are, from the survey (tools/build_chicago_signals.py): { signals: [[x, z], ...] }
 const SIGNALS_URL = './assets/levels/dc_signals.json';
-const WAYS = { rail: './assets/levels/dc_rail.json', freeways: './assets/levels/dc_freeways.json', lanes: './assets/levels/dc_lanes.json', streets: './assets/levels/dc_streets.json', fronts: './assets/levels/dc_fronts.json' };
+const WAYS = { rail: './assets/levels/dc_rail.json', freeways: './assets/levels/dc_freeways.json', lanes: './assets/levels/dc_lanes.json', streets: './assets/levels/dc_streets.json', fronts: './assets/levels/dc_fronts.json', greens: './assets/levels/dc_greens.json' };
 // Dressing detail (the Monument's flag circle; the WWII Memorial is its GLB)
 const DETAIL_URL = './assets/levels/dc_mall_detail.json';
 /** The Title Match belt on DC (mat, banners, HUD). */
@@ -443,11 +444,11 @@ export function buildDc(scene, world, opts, K) {
   // ---- ground ----
   const GROUND = Math.max(B.maxX - B.minX, B.maxZ - B.minZ) + 1000;
   {
-    const rep = GROUND / 6;
+    const rep = GROUND / (L.greens ? 2.4 : 6);
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(GROUND, GROUND, 1, 1), new THREE.MeshStandardMaterial({
       map: K.loadTileTex('sidewalk_color.jpg', rep, rep), normalMap: K.loadDataTex('sidewalk_normal.jpg', rep, rep),
       normalScale: new THREE.Vector2(0.8, 0.8), roughnessMap: K.loadDataTex('sidewalk_roughness.jpg', rep, rep),
-      roughness: 0.95, color: 0x9c9a94,
+      roughness: 0.95, color: L.greens ? 0xb2aea4 : 0x9c9a94,
     }));
     ground.rotation.x = -Math.PI / 2;
     ground.position.set(cxB, 0, czB);
@@ -641,7 +642,7 @@ export function buildDc(scene, world, opts, K) {
     // (streets.js: pavements, kerbs, carriageways and paint, the same for every city)
     const tint = L.lanes ? dcGround(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 'asphalt') : null;
     if (tint) tint.color.copy(asphalt.color);
-    streets = LK.layStreets({ K, scene, roads, ...(L.lanes ? { tint, wear: !lite, minorW: 2, walk: 1.1, bar: 0.42, rails: 0.09 } : null), addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, majorW: MAJOR_W, freeways: 'dressed', chains, decks });
+    streets = LK.layStreets({ K, scene, roads, ...(L.lanes ? { tint, wear: !lite, minorW: 2, walk: 1.1, bar: 0.42, rails: 0.09, walks: grounds(M, D) } : null), addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, majorW: MAJOR_W, freeways: 'dressed', chains, decks });
     freewayMats = { concrete: M.concrete, asphalt, white: M.whiteLine, yellow: M.yellow, under: asphalt };
   }
   K.setCarNet(net);
@@ -884,6 +885,7 @@ export function buildDc(scene, world, opts, K) {
   }
 
   if (park && L.streets) layStreetThings({ K, scene, world, lite, shut: (x, z) => inRingBox(x, z), trod: park.trod, prop: park.prop }, L.streets);
+  if (park && L.greens) layGreens({ shut: (x, z) => inRingBox(x, z), trod: park.trod, prop: park.prop, tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)), lawn: (rings, y) => addBatch(polygonGeom(rings[0], y, 1, rings.slice(1)), grounds(M, D).green) }, L.greens, lite);
   park?.trod.build(scene, world);
   if (L.fronts) hangFronts({ scene, world, animators, buildings, lite, shut: (x, z) => inRingBox(x, z) }, L.fronts); // ---- the shops ----
 

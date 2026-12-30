@@ -31,12 +31,12 @@ export function grounds(M, D) {
   const std = (c, roughness = 0.9, metalness = 0.03) => { const m = new THREE.MeshStandardMaterial({ color: c, roughness, metalness }); m.polygonOffset = true; m.polygonOffsetUnits = -3; m.userData.shared = true; return m; };
   _G = {
     path: q('pavement', 0.80, 0.71, 0.55, 'walk', 1), gravel: q('gravel', 1.02, 0.93, 0.72, 'gravel', 1), plaza: q('pavement', 0.86, 0.83, 0.77, 'plaza'), granite: q('pavement', 0.60, 0.59, 0.58, 'granite'),
-    setts: q('pavement', 0.60, 0.47, 0.44, 'setts'), brick: q('pavement', 1, 1, 1, 'brick', 1), asphalt: q('asphalt', 0.42, 0.42, 0.42, 'drive'), step: q('pavement', 1.0, 0.97, 0.9, 'steps'), slate: q('pavement', 0.40, 0.46, 0.43, 'slate'),
+    setts: q('pavement', 0.60, 0.47, 0.44, 'setts'), brick: q('pavement', 0.60, 0.60, 0.62, 'brick', 1), asphalt: q('asphalt', 0.42, 0.42, 0.42, 'drive'), step: q('pavement', 1.0, 0.97, 0.9, 'steps'), slate: q('pavement', 0.40, 0.46, 0.43, 'slate'),
     bed: q('grass', 0.50, 0.44, 0.32, 'bed'), lawn: q('grass', 0.62, 0.74, 0.44, 'cut lawn'), green: q('grass', 0.86, 1.05, 0.52, 'green'), fairway: q('grass', 0.76, 0.90, 0.50, 'fairway'), sand: q('asphalt', 4.7, 3.95, 2.75, 'sand'), clay: q('asphalt', 2.3, 1.3, 0.66, 'clay'),
     court: std(0x2c5f93), rubber: std(0x9c5a44, 0.95), boards: std(0x8a745a, 0.9), water: std(0x1c3134, 0.07, 0.35),
     hedge: q('grass', 0.30, 0.40, 0.23, 'hedge'), leaf: std(0x4b6a30, 1), leaf2: std(0x6d7f3e, 1), white: std(0xdcd8ca, 1), rose: std(0xb6476c, 1), yellow: std(0xd9b23c, 1), blue: std(0x5a55a0, 1),
   };
-  _G.brick.map = picture(256, bond([150, 84, 66], '#6a4a3e', 8, 16)); _G.brick.userData.chicagoSurface.tile = 1; _G.setts.map = picture(256, bond([176, 158, 152], '#6d605c', 8, 12, 0.24));
+  _G.brick.map = picture(256, bond([150, 84, 66], '#6a4a3e', 8, 16)); _G.brick.userData.chicagoSurface.tile = 0.6; _G.setts.map = picture(256, bond([176, 158, 152], '#6d605c', 8, 12, 0.24));
   return _G;
 }
 
@@ -72,11 +72,11 @@ export const THINGS = {
   table: (m) => { m.box(WOOD, 0.62, 0.02, 0.26, 0, 0.24, 0).box(WOOD, 0.62, 0.02, 0.09, 0, 0.14, 0.24).box(WOOD, 0.62, 0.02, 0.09, 0, 0.14, -0.24); for (const s of [-1, 1]) m.box(WOOD, 0.04, 0.24, 0.5, s * 0.2, 0, 0, 'tb'); },
 };
 
-/** What puts a thing down many times over: prop(proto, x, z, ry, scale, y). One draw a part for the whole map (or tiles, wide a side). */
+/** What puts a thing down many times over: prop(proto, x, z, ry, scale, y, how far off it is still drawn). One draw a part for the whole map (or tiles, wide a side). */
 export function propper(scene, tile = Infinity) {
-  return (proto, x, z, ry = 0, s = 1, y = 0) => {
+  return (proto, x, z, ry = 0, s = 1, y = 0, reach = 0) => {
     const g = new THREE.Group(); for (const [geometry, mat] of proto) { const q = new THREE.Mesh(geometry, mat); q.receiveShadow = true; g.add(q); }
-    g.position.set(x, y, z); g.rotation.y = ry; if (s.isVector3) g.scale.copy(s); else g.scale.setScalar(s); g.userData.instance = true; g.userData.instanceTile = tile; scene.add(g);
+    g.position.set(x, y, z); g.rotation.y = ry; if (s.isVector3) g.scale.copy(s); else g.scale.setScalar(s); g.userData.instance = true; g.userData.instanceTile = tile; if (reach) g.userData.instanceReach = reach; scene.add(g);
   };
 }
 /** Boxes, as one geometry of the mason's: m: Mason-like calls on a fresh one. */
@@ -134,7 +134,7 @@ export function layParks(c) {
 /** One of the city's globe lamps. */
 export function lampAt({ K, scene }, prop, x, z, ry = 0, y = 0) {
   if (!K.hasProp('dc_globe_lamp')) { prop(thing('lamp', THINGS.lamp), x, z, ry, 1, y); return; }
-  const l = K.cloneProp('dc_globe_lamp', 1.05); l.position.set(x, y, z); l.rotation.y = ry; l.userData.instance = true; l.userData.instanceTile = 480; scene.add(l);
+  const l = K.cloneProp('dc_globe_lamp', 1.05); l.position.set(x, y, z); l.rotation.y = ry; l.userData.instance = true; l.userData.instanceReach = 280; scene.add(l);
 }
 
 /** A clump of leaves at x, z: n blades h high leaning out over r. Lit as the lawn is. */

@@ -51,6 +51,8 @@ const MAKE = {
   // the Metro's pylon where its model is not loaded
   metro: (m) => m.box(0x4a3428, 0.16, 0.95, 0.16).box(0xf0f0ec, 0.17, 0.16, 0.17, 0, 0.74, 0, 'tb'),
 };
+// (how far off they are still more than a point, in units)
+const REACH = { twin: 300, arm: 300, metro: 300, stop: 240, shelter: 260, bikes: 200 };
 const PHONE = { twin: 2, arm: 2, stop: 1, shelter: 1, bikes: 2, metro: 1 };
 
 /** c: { K, scene, world, lite, shut(x, z): the Title Match stands here, trod, prop }; J: dc_streets.json. */
@@ -63,7 +65,7 @@ export function layStreetThings(c, J) {
       const x = l[i] / 100, z = l[i + 1] / 100, ry = l[i + 2] / 100; if (c.shut(x, z)) continue;
       if (k === 'globe') lampAt(c, prop, x, z, ry, y);
       else if (k === 'metro' && K.hasProp('dc_metro_pylon')) { const p = K.cloneProp('dc_metro_pylon', 0.95); p.position.set(x, y, z); p.rotation.y = ry; p.userData.instance = true; p.userData.instanceTile = Infinity; scene.add(p); }
-      else if (MAKE[k]) prop(thing(k === 'post' ? 'postbox' : 'st_' + k, MAKE[k]), x, z, ry, 1, y);
+      else if (MAKE[k]) prop(thing(k === 'post' ? 'postbox' : 'st_' + k, MAKE[k]), x, z, ry, 1, y, lite ? 0 : REACH[k] || 170);
     }
   }
   if (lite) return;

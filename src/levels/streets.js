@@ -110,11 +110,11 @@ function _grow(pts, by) {
  * decks (optional, bridges.js: what lies on a bridge is laid at its height and handed over to it; with the chains it was made from),
  * walk, bar, bend (how long a crossing, how far apart its bars, how far a corner is cut back), tint (the asphalt with vertex colours: coloured lanes), wear (patches, plates and manholes on the streets with a rule).
  * A road with a `rule` is marked by it: { lo, hi (where its traffic runs, right of the way it goes), n lanes, bus (of them, at the right),
- * kerb (how far from its middle the kerb comes in before the houses: a pavement is laid on what is left), tracks ([{ o (its middle, right of the road's points), w, two (both ways in it), way, posts, green (at its ends only) }]: cycle lanes anywhere across it), open (no line down the middle), loose (beside another carriageway it is marked as one street with it),
+ * walk ('edge' or 'all': brick along the kerb or all over, of the option walks { brick, green }), kerb (how far from its middle the kerb comes in before the houses: a pavement is laid on what is left), tracks ([{ o (its middle, right of the road's points), w, two (both ways in it), way, posts, green (at its ends only) }]: cycle lanes anywhere across it), open (no line down the middle), loose (beside another carriageway it is marked as one street with it),
  * bike (how wide a cycle lane at the left kerb), median, two (both ways) }, with road.way 1 or -1 where it is one-way.
  * Returns { on(x, z, pad): on a carriageway; signal(net, node, w): where a mast stands }.
  */
-export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile = 3, sw = 1.2, majorW = 6.9, minorW = 4, walk: WALK = 1.3, bar: BAR = 0.5, rails = 0, bend = 0.85, tint = null, paved = null, freeways = 'plain', chains = chainRoads(roads), decks = null, median = null, wear = false }) {
+export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile = 3, sw = 1.2, majorW = 6.9, minorW = 4, walk: WALK = 1.3, bar: BAR = 0.5, rails = 0, bend = 0.85, tint = null, paved = null, freeways = 'plain', chains = chainRoads(roads), decks = null, median = null, wear = false, walks = null }) {
   const { ribbon, quadAlong, geom } = LK;
   const idx = new Pieces(chains, 0.6, decks), wide = new Pieces(chains.filter((c) => c.ave || c.free), 7.6, decks), on = LK.roadIndex(roads, 0, 2);
   const uv = 1 / swTile, streets = chains.filter((c) => !c.free), free = chains.filter((c) => c.free);
@@ -334,7 +334,7 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
         });
       }
       if (t1 - t0 < 1.5) continue;
-      if (c.road.rule && !(q.twins && c.road.rule.loose)) { if (!q.twins) { ruled(c, c.road.rule, cut(pts, t0, t1), t1 - t0, A, B); if (c.road.rule.kerb) apron(c, c.road.rule, pts, len, A, B); } continue; }
+      if (c.road.rule && !(q.twins && c.road.rule.loose)) { if (!q.twins) { ruled(c, c.road.rule, cut(pts, t0, t1), t1 - t0, A, B); if (c.road.rule.kerb) apron(c, c.road.rule, pts, len, A, B); if (walks && c.road.rule.walk) paving(c, c.road.rule, pts, len, A, B); } continue; }
       if (q.half * 2 >= majorW) {
         // Double yellow down the middle (it opens where a side street crosses right through), white dashes between the lanes
         const body = cut(pts, t0, t1), gaps = [];
@@ -422,6 +422,14 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
       for (const [u, w, f] of [[P[0], P[1], 1], [P.at(-1), P.at(-2), -1]]) { const l = Math.hypot(w[0] - u[0], w[1] - u[1]) || 1, dx = (w[0] - u[0]) / l * f, dz = (w[1] - u[1]) / l * f, v = out[0].length / 3, at = (o, h) => out[0].push(u[0] - dz * o, h, u[1] + dx * o); at(s * r.kerb, Y_ROAD); at(o1, Y_ROAD); at(o1, y + 0.004); at(s * r.kerb, y + 0.004); out[1].push(0, 0, 1, 0, 1, 1, 0, 1); if (s * f > 0) out[2].push(v, v + 2, v + 1, v, v + 3, v + 2); else out[2].push(v, v + 1, v + 2, v, v + 2, v + 3); }
       addBatch(geom(...out), M.curb);
     }
+  }
+  /** What a pavement is laid with (r.walk: 'edge' a strip of brick along the kerb, 'all' brick with planted strips under the trees), on the pavement or on what is laid before the houses. */
+  function paving(c, r, pts, len, A, B) {
+    const y = (r.kerb ? Y_LINE + 0.03 : Y_WALK) + 0.012, k = r.kerb || c.hw, wide = r.kerb ? c.hw - r.kerb : sw - 0.04, lay = (mat, o0, o1, a, b) => { if (b - a < 0.25) return; const P = _straighten(cut(pts, a, b)); if (P.length > 1) for (const s of [-1, 1]) addBatch(ribbon(P, Math.min(s * (k + o0), s * (k + o1)), Math.max(s * (k + o0), s * (k + o1)), y, 1), mat, false); };
+    if (r.walk === 'edge') { lay(walks.brick, 0.13, 0.43, 0, len); return; }
+    const e = 0.38, a = A ? 1.7 : 0, b = len - (B ? 1.7 : 0); lay(walks.brick, e, wide, 0, len); lay(walks.brick, 0.13, e, 0, Math.max(a, 0)); let t = a;
+    for (; t + 2.2 < b; t += 2.5) { lay(walks.green, 0.13, e, t, t + 1.8); lay(walks.brick, 0.13, e, t + 1.8, t + 2.5); }
+    lay(walks.brick, 0.13, e, t, len);
   }
   /** What is written on a lane, t along the body and o right of it, read by who drives the way s: 'bus' (BUS ONLY), 'bike', 'turnL'. */
   function symbol(body, t, o, s, what, w) {
