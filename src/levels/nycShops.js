@@ -175,13 +175,13 @@ export function buildShops(c) {
   for (const b of c.buildings) if (b.landmarkId && !b.destroyed) by.set(b.landmarkId, b);
   // (where another module has given a house its own door or canopy, that stays)
   const own = new Map(); for (const [b, x, y, z] of c.dressed || []) if (y < 1.5) { if (own.has(b)) own.get(b).push([x, z]); else own.set(b, [[x, z]]); }
-  for (const [id, walls] of Object.entries(S.fronts)) {
-    const b = by.get(id), h = b?.h || 0;
-    if (!b || h < 1.7 || NOT.test(b.landmarkName || '')) continue;
+  const dress = (b, id, walls, on) => {
+    const h = b?.h || 0;
+    if (!b || h < 1.7 || NOT.test(b.landmarkName || '')) return;
     const seed = [...id].reduce((s, q) => (s * 31 + q.charCodeAt(0)) >>> 0, 7), theatre = /theat(er|re)$|playhouse/i.test(b.landmarkName || ''), top = Math.min(H, h * 0.62);
     walls.forEach(([x0, z0, x1, z1, st], wi) => {
       const l = Math.hypot(x1 - x0, z1 - z0); if (l < 1.1) return;
-      const dx = (x1 - x0) / l, dz = (z1 - z0) / l, nx = -dz, nz = dx, mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, a = mx * 0.875 + mz * 0.483, up = 34 + (mx * 0.483 - mz * 0.875 + 269) / 16.15, name = S.streets[st] || '', avenue = !/^(East|West) \d/.test(name);
+      const dx = (x1 - x0) / l, dz = (z1 - z0) / l, nx = -dz, nz = dx, mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, a = mx * 0.875 + mz * 0.483, up = 34 + (mx * 0.483 - mz * 0.875 + 269) / 16.15, name = typeof st === 'string' ? st : S.streets[st] || '', avenue = !/^(East|West) \d/.test(name);
       const set = theatre && l > 3 ? 'theatre' : setFor(name, up, a, h, rnd(seed + wi * 7), l < 4), cells = AT[set], m = Math.max(1, Math.round(l / W)), w = l / m, P = (u, y, o) => [x0 + dx * u + nx * o, y, z0 + dz * u + nz * o], plain = PLAIN.includes(set);
       for (let i = 0; i < m; i++) {
         const u = i * w, r = rnd(seed + wi * 131 + i * 17), r2 = rnd(seed + wi * 57 + i * 29), run = Math.floor(i / (set === 'fifth' || set === 'madison' ? 3 : 1)), at = plain ? (set === 'house' && r < 0.3 ? AT.houselimestone[0] : (set === 'lobby' || set === 'marble' || set === 'brick') && m > 3 && i % 3 !== 1 ? AT[set === 'lobby' ? 'lobby' : 'brick'][0] : cells[0]) : cells[Math.floor(rnd(seed + wi * 131 + run * 23) * cells.length)], f = frontOf(at), [px, , pz] = P(u + w / 2, 0, 0);
@@ -254,9 +254,16 @@ export function buildShops(c) {
         }
       }
     });
-  }
+  };
+  for (const [id, walls] of Object.entries(S.fronts)) dress(by.get(id), id, walls, on);
   if (!lite) for (const [id, [x, z, y, r]] of Object.entries(S.roofs || {})) roofTop(on, by.get(id), id, x, z, y, r);
   if (!lite) for (const [id, l] of Object.entries(S.painted || {})) { const b = by.get(id); if (b && !b.destroyed) for (const [x0, z0, x1, z1, y, t, k] of l) { on.face(b, [x0, y, z0], [x1, y, z1], [x1, y + t, z1], [x0, y + t, z0], MISC.painted[k]); on.piece(b, (x0 + x1) / 2, y + t / 2, (z0 + z1) / 2); } } // (what a painter wrote on a side wall, long ago)
+  // the kit's houses turn their fronts to the side streets: at a corner the avenue had a bare brick wall. Shops there too, once the models stand
+  if (!lite) c.K.onTemplatesReady(() => {
+    const t0 = performance.now(), hung = new Hung(c, shopMaterial(lite), { name: 'corner shops', tile: 420 }); let k = 0;
+    for (const [b, wall] of cornerWalls(c)) { dress(b, (b.layoutId || 'k') + Math.round(b.x) + ',' + Math.round(b.z), [wall], hung); k++; }
+    const n = { walls: k, draws: hung.done(), ms: Math.round(performance.now() - t0) }; if (c.world?.nycOwn) c.world.nycOwn.corners = n;
+  });
   const draws = on.done(); console.info('[nyc] shop fronts:', n, 'on', on.n, 'pieces,', draws, 'draws');
 }
 
@@ -276,4 +283,37 @@ function roofTop(on, b, id, x, z, y, r) {
     for (const o of [0.03, -0.03]) for (const g of [0, 1]) on.face(b, P(g ? w : -w, -0.1, o), P(g ? -w : w, -0.1, o), P(g ? -w : w, 0.52, o), P(g ? w : -w, 0.52, o), [back[0], back[1], back[2] + (back[2] - back[0]) * 0, back[3]]);
     on.piece(b, x, y - 0.2, z);
   }
+}
+/** The walls of the kit's houses that look on an avenue with no front of their own: [house, [x0, z0, x1, z1, street]], as the model has them. */
+function cornerWalls({ buildings, L }) {
+  const Q = 12, at = new Map(), rd = new Map(), key = (i, j) => i * 4096 + j, put = (m, x, z, v) => { const k = key(Math.floor(x / Q), Math.floor(z / Q)), l = m.get(k); if (l) l.push(v); else m.set(k, [v]); }, near = (m, x, z, f) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const v of m.get(key(Math.floor(x / Q) + i, Math.floor(z / Q) + j)) || []) if (f(v)) return v; return null; };
+  for (const b of buildings) if (!b.destroyed) put(at, b.x, b.z, b);
+  for (const r of L.roads) if (!r.expressway && (r.rule ? r.rule.big : r.kind === 'major') && r.name) for (let i = 0; i + 1 < r.points.length; i++) { const [a, b] = [r.points[i], r.points[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(l / 4)); if (l > 0.1) for (let k = 0; k < n; k++) put(rd, a[0] + (b[0] - a[0]) * (k + 0.5) / n, a[1] + (b[1] - a[1]) * (k + 0.5) / n, { x: a[0] + (b[0] - a[0]) * (k + 0.5) / n, z: a[1] + (b[1] - a[1]) * (k + 0.5) / n, dx: (b[0] - a[0]) / l, dz: (b[1] - a[1]) / l, w: r.width / 2, name: r.name }); }
+  const inside = (x, z, me) => (b) => { if (b === me || b.destroyed) return false; const dx = x - b.x, dz = z - b.z, q = b.obb; return q ? Math.abs(dx * q.c - dz * q.s) < q.hw && Math.abs(dx * q.s + dz * q.c) < q.hd : Math.abs(dx) < b.w / 2 && Math.abs(dz) < b.d / 2; };
+  const out = [], M = new THREE.Matrix4(), Y = 0.55;
+  for (const b of buildings) {
+    if (b.landmarkId || b.destroyed || b.onWater || !b._glbSlots?.length || b.h < 2) continue;
+    const q = b.obb || { hw: b.w / 2, hd: b.d / 2, c: 1, s: 0 }; let cut = null;
+    for (const [u, v] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) {
+      const nx = u * q.c + v * q.s, nz = -u * q.s + v * q.c, r = u ? q.hw : q.hd, side = u ? q.hd : q.hw, mx = b.x + nx * r, mz = b.z + nz * r; if (side < 1) continue;
+      const R = near(rd, mx + nx * 3, mz + nz * 3, (s) => { const o = (s.x - mx) * nx + (s.z - mz) * nz, t = -(s.x - mx) * nz + (s.z - mz) * nx; return o > 0.6 && o < s.w + 3.4 && Math.abs(t) < 3 && Math.abs(s.dx * nx + s.dz * nz) < 0.35; });
+      if (!R || near(at, mx + nx * 0.9, mz + nz * 0.9, inside(mx + nx * 0.9, mz + nz * 0.9, b))) continue;
+      if (!cut) { // (the model's outline a little over half a unit up)
+        cut = []; const p = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+        for (const s of b._glbSlots) {
+          if (s.im.userData.lodFar) continue; s.im.getMatrixAt(s.idx, M); const e = M.elements, P = s.im.geometry.attributes.position, ix = s.im.geometry.index, n = ix ? ix.count : P.count;
+          for (let i = 0; i + 2 < n; i += 3) {
+            let up = 0; for (let k = 0; k < 3; k++) { const w = ix ? ix.getX(i + k) : i + k, x = P.getX(w), y = P.getY(w), z = P.getZ(w); p[k * 3 + 1] = e[1] * x + e[5] * y + e[9] * z + e[13]; if (p[k * 3 + 1] > Y) up++; p[k * 3] = e[0] * x + e[4] * y + e[8] * z + e[12]; p[k * 3 + 2] = e[2] * x + e[6] * y + e[10] * z + e[14]; }
+            if (up === 0 || up === 3) continue; const g = []; for (let k = 0; k < 3; k++) { const a = k * 3, c = (k + 1) % 3 * 3; if (p[a + 1] > Y !== p[c + 1] > Y) { const f = (Y - p[a + 1]) / (p[c + 1] - p[a + 1]); g.push(p[a] + (p[c] - p[a]) * f, p[a + 2] + (p[c + 2] - p[a + 2]) * f); } } if (g.length === 4) cut.push(g);
+          }
+        }
+      }
+      // the outermost flat wall that way, and that it is one: few pieces, most of the side
+      const l = []; for (const [x0, z0, x1, z1] of cut) { const d0 = (x0 - b.x) * nx + (z0 - b.z) * nz, d1 = (x1 - b.x) * nx + (z1 - b.z) * nz; if (Math.abs(d0 - d1) > 0.03 || d0 < r * 0.5) continue; const t0 = (x0 - b.x) * nz - (z0 - b.z) * nx, t1 = (x1 - b.x) * nz - (z1 - b.z) * nx; if (Math.abs(t0 - t1) > 0.02) l.push([d0, Math.min(t0, t1), Math.max(t0, t1)]); }
+      let best = null; for (const [d] of l) { const w = l.filter((s) => Math.abs(s[0] - d) < 0.05), len = w.reduce((a, s) => a + s[2] - s[1], 0); if (len > side * 1.1 && (!best || d > best.d + 0.01)) best = { d, n: w.length, a: Math.min(...w.map((s) => s[1])), b: Math.max(...w.map((s) => s[2])) }; }
+      if (!best || best.b - best.a < 1.2 || l.filter((s) => s[0] > best.d - 0.45).length > 16) continue;
+      const P0 = (t) => [b.x + nx * best.d + nz * t, b.z + nz * best.d - nx * t], [x0, z0] = P0(best.a + 0.03), [x1, z1] = P0(best.b - 0.03); out.push([b, [x0, z0, x1, z1, R.name]]);
+    }
+  }
+  return out;
 }
