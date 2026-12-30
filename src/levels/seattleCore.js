@@ -204,13 +204,6 @@ function rainierClub(a) {
   for (const s of [-1, 1]) for (let i = 0; i < 4; i++) a.at(s * 2.67, 2.5, -3.75 + i * 2.5, s * PI / 2, () => { const O = [[-0.9, 0], [0.9, 0], [0.86, 0.4], [0.6, 0.6], [0.56, 0.95], [0.3, 1.15], [0, 1.5], [-0.3, 1.15], [-0.56, 0.95], [-0.6, 0.6], [-0.86, 0.4]]; for (let q = 1; q < 6; q++) a.quad('brown', [...O[(12 - q) % 11], 0.03], [...O[q], 0.03], [...O[q + 1 > 6 ? 6 : q + 1], 0.03], [...O[11 - q], 0.03]); for (let q = 1; q < 11; q++) a.bar(k, [...O[q], 0.05], [...O[(q + 1) % 11], 0.05], 0.08); a.pane('sash', 0.5, 0.6, 0, 0.15, 0.05); });
   a.at(-2.66, 0, 1.6, -PI / 2, () => { a.box(k, 1.4, 1.3, 0.5, 0, 0, 0.25); a.pane('wood', 0.8, 0.95, 0, 0.1, 0.51); }); a.box('brown', 0.8, 0.9, 0.5, 0, 3.6, 3.4).box('brown', 0.8, 0.9, 0.5, 0, 3.6, -3.4);
 }
-/** The Arctic Building (1916): cream and blue terra-cotta, a row of walruses at the third floor. */
-function arctic(a) {
-  const k = 0xe9dfc6, P = rect(7.1, 7.6); a.mass('terra', P, 0, [shopFloor(1.15, k), { h: 0.85, n: 2, pane: 'sash', pw: 0.62, ph: 0.62, line: 0x8fa9ad, lh: 0.16, lo: 0.14 }, ...sash(5, 0.76, k), { h: 0.8, n: 2, pane: 'sash', pw: 0.62, ph: 0.62, line: k }, { h: 0.85, n: 2, pane: 'sash', pw: 0.62, ph: 0.62, arch: 1, hood: 0x8fa9ad }], { bay: 1.42, pier: [k, 0.2, 0.07, 1.15], cornice: [k, 0.36, 0.34], parapet: 0.26 });
-  for (let f = 0; f < 4; f++) { const w = f % 2 ? 7.6 : 7.1, d = f % 2 ? 3.55 : 3.8; a.at(0, 2.36, 0, f * PI / 2, () => { for (let i = 0; i < 6; i++) { const u = -w / 2 + (w / 5) * i; if (i === 5) continue; a.ball(0xc9b48e, 0.17, u + 0.1, 0, d + 0.12, 8, 0.9, 1, 1).ball(0xd8c6a2, 0.1, u + 0.1, -0.06, d + 0.27, 6, 1.3, 0.8, 0.8); for (const s of [-1, 1]) a.limb(0xf6f2e8, [u + 0.1 + s * 0.05, -0.08, d + 0.3], [u + 0.1 + s * 0.06, -0.32, d + 0.27], 0.022, 0.008, 4); } }); }
-  a.dome('verd', 1.7, 0.7, 0, 7.45, 0, 16, 4); a.at(-3.57, 0, 0, -PI / 2, () => { a.pane('door', 0.9, 0.9, 0, 0, 0.04); a.box(0x8fa9ad, 1.6, 0.14, 0.6, 0, 1.0, 0.3); a.text('ARCTIC BUILDING', 0.2, 0, 1.2, 0.1, 0, 0x5b5344, { deep: 0.03 }); });
-}
-function pacificTower(a) { a.mass('terra', rect(4.6, 6.9, -1.1, 0), 0, [shopFloor(1.2), ...Array(21).fill({ h: 0.72, n: 2, pane: 'office', pw: 0.8, ph: 0.6 })], { bay: 1.15, pier: [0xd6cfba, 0.16, 0.08, 0], parapet: 0.3 }); a.mass('terra', rect(2.2, 6.9, 2.3, 0), 0, [shopFloor(1.2), ...Array(5).fill({ h: 0.72, pane: 'office', pw: 0.8, ph: 0.6 })], { bay: 1.15, parapet: 0.2 }); a.plant(-1.1, 16.33, 0, 2.6, 3.4, 0.9); }
 
 const D1 = 0.554, D2 = -0.716;
 export const CORE = [
@@ -232,8 +225,6 @@ export const CORE = [
   { id: 'trinity_parish', name: 'Trinity Parish Church', x: 241.06, z: 72.65, rot: 0.555, w: 7.8, d: 10.8, h: 9.7, make: trinity, lots: ['b354'], tint: 0x96928b },
   { id: 'plymouth_church', name: 'Plymouth Church', x: 148.2, z: -3.84, rot: 0.57, w: 7.2, d: 14.6, h: 6.5, make: plymouth, lots: ['b997'], tint: 0xe9e8e2 },
   { id: 'first_methodist', name: 'Daniels Recital Hall', x: 168.33, z: 67.2, rot: 0.552, w: 6.7, d: 6.3, h: 5.3, make: methodist, tint: 0xe2dccb }, { id: 'rainier_club', name: 'Rainier Club', x: 163.72, z: 71.81, rot: 0.55, w: 5.4, d: 10, h: 4.4, make: rainierClub, minor: true, tint: 0x643f30 },
-  { id: 'arctic_building', name: 'Arctic Building', x: 158.81, z: 103.57, rot: 0.553, w: 7.2, d: 7.6, h: 7.7, make: arctic, rooms: 'offices', tint: 0xe2dccb },
-  { id: 'pacific_building', name: 'Pacific Building', x: 155.07, z: 97.27, rot: D1, w: 6.9, d: 7.0, h: 17.2, make: pacificTower, rooms: 'offices', map: false, tint: 0xd6cfba }, { id: 'grand_central_garage', x: 161.23, z: 93.47, rot: D1, w: 7.4, d: 6.9, h: 4.0, make: plain(7.4, 6.9, 'brick', 5, { win: { n: 1, pane: 'factory', pw: 0.8, ph: 0.7 } }), minor: true, map: false, tint: 0x8c4633 },
 ];
 /** Models of the map that stand on their neighbours: put right. */
 export const MOVED = { f5_tower: { x: 171.95, z: 73.11, rot: 0.545, w: 8.0, d: 7.7 } };
