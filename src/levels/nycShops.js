@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { rnd } from './nycKit.js';
 import { Hung } from './nycHang.js';
 import { NYC_HEROES } from './nyc_heroes.js';
+import { OWN_IDS } from './nycOwn.js';
 
 const NW = 2560, NH = 2048, CW = 256, CH = 168, COLS = 10; // (a front: 256 by 168 of it, for 1.8 by 1.2 units: a door is as high as its people)
 const css = (c) => '#' + c.toString(16).padStart(6, '0');
@@ -170,6 +171,8 @@ const DARK = MISC.plain(0);
 const STONE = new Map(NYC_HEROES.filter((h) => h.stone).map((h) => [h.id, [0, 2, 4].map((i) => parseInt(h.stone.slice(i, i + 2), 16))]));
 
 /** The fronts on the foot of every one-off house, and what else hangs on it or stands on its roof. */
+const KEPT = new Set([]); // houses built in code that have a bare foot where the survey has a wall
+
 export function buildShops(c) {
   const S = c.L.streets; if (!S?.fronts) return;
   const { lite } = c, on = new Hung(c, shopMaterial(lite), { name: 'shop fronts', tile: lite ? 0 : 420 }), by = new Map(); let n = 0;
@@ -256,8 +259,9 @@ export function buildShops(c) {
       }
     });
   };
-  for (const [id, walls] of Object.entries(S.fronts)) dress(by.get(id), id, walls, on);
-  if (!lite) for (const [id, [x, z, y, r]] of Object.entries(S.roofs || {})) roofTop(on, by.get(id), id, x, z, y, r);
+  // (the houses built in code have ground floors of their own: the walls the survey measured are the old models', shops on them hung free in the street or hid the doors)
+  for (const [id, walls] of Object.entries(S.fronts)) if (!OWN_IDS.has(id) || KEPT.has(id)) dress(by.get(id), id, walls, on);
+  if (!lite) for (const [id, [x, z, y, r]] of Object.entries(S.roofs || {})) if (!OWN_IDS.has(id)) roofTop(on, by.get(id), id, x, z, y, r);
   if (!lite) for (const [id, l] of Object.entries(S.painted || {})) { const b = by.get(id); if (b && !b.destroyed) for (const [x0, z0, x1, z1, y, t, k] of l) { on.face(b, [x0, y, z0], [x1, y, z1], [x1, y + t, z1], [x0, y + t, z0], MISC.painted[k]); on.piece(b, (x0 + x1) / 2, y + t / 2, (z0 + z1) / 2); } } // (what a painter wrote on a side wall, long ago)
   // the kit's houses turn their fronts to the side streets: at a corner the avenue had a bare brick wall. Shops there too, once the models stand
   if (Q_HIGH && !lite) c.K.onTemplatesReady(() => {
