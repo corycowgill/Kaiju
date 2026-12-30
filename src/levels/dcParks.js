@@ -20,6 +20,13 @@ function picture(size, f) {
   const cv = document.createElement('canvas'); cv.width = cv.height = size; const g = cv.getContext('2d'); f(g, size);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.userData.shared = true; return t;
 }
+/** A bed in bloom from above: low leaves of many greens, and drifts of flowers through them. */
+const planted = (g, n) => {
+  g.fillStyle = '#2a3318'; g.fillRect(0, 0, n, n); const at = (x, y, f) => { for (const u of [-n, 0, n]) for (const v of [-n, 0, n]) if (x + u > -16 && x + u < n + 16 && y + v > -16 && y + v < n + 16) f(x + u, y + v); }; // (it repeats without a seam)
+  for (let i = 0; i < 2600; i++) { const x = hash(i, 1) * n, y = hash(i, 2) * n, t = hash(i, 3) * 6.283, l = 5 + hash(i, 4) * 6, k = 0.55 + hash(i, 5) * 0.75; g.fillStyle = `rgb(${72 * k + hash(i, 6) * 26 | 0},${98 * k + 8 | 0},${40 * k | 0})`; at(x, y, (a, b) => { g.save(); g.translate(a, b); g.rotate(t); g.beginPath(); g.ellipse(0, 0, l, l * 0.4, 0, 0, 7); g.fill(); g.restore(); }); }
+  const C = [['#d9d4c6', '#efece2'], ['#b23a58', '#cf6d86'], ['#cfa02e', '#e3c35c'], ['#5d549c', '#8279bd'], ['#c25c3a', '#d98a62'], ['#d9d4c6', '#c98aa6']];
+  for (let d = 0; d < 17; d++) { const X = hash(d, 11) * n, Y = hash(d, 12) * n, R = n * (0.07 + 0.07 * hash(d, 13)), e = 0.45 + hash(d, 14) * 0.5, t = hash(d, 15) * 3.14, c = C[d % C.length]; for (let i = 0; i < 90; i++) { const a = i * 2.39996, r = R * Math.sqrt((i + 0.5) / 90) * (0.85 + 0.3 * hash(i, d)), u = Math.cos(a) * r, v = Math.sin(a) * r * e; g.fillStyle = c[i % 3 ? 0 : 1]; at(X + u * Math.cos(t) - v * Math.sin(t), Y + u * Math.sin(t) + v * Math.cos(t), (p, q) => { g.beginPath(); g.arc(p, q, 2.2 + hash(d, i) * 1.8, 0, 7); g.fill(); }); } }
+};
 /** Bricks (or setts) in running bond: c the brick, j the joint, nx by ny of them to the picture. */
 const bond = (c, j, nx, ny, vary = 0.16) => (g, n) => {
   g.fillStyle = j; g.fillRect(0, 0, n, n); const w = n / nx, h = n / ny, [r, k, b] = c;
@@ -32,11 +39,11 @@ export function grounds(M, D) {
   _G = {
     path: q('pavement', 0.80, 0.71, 0.55, 'walk', 1), gravel: q('gravel', 1.02, 0.93, 0.72, 'gravel', 1), plaza: q('pavement', 0.86, 0.83, 0.77, 'plaza'), granite: q('pavement', 0.60, 0.59, 0.58, 'granite'),
     setts: q('pavement', 0.60, 0.47, 0.44, 'setts'), brick: q('pavement', 0.60, 0.60, 0.62, 'brick', 1), asphalt: q('asphalt', 0.42, 0.42, 0.42, 'drive'), step: q('pavement', 1.0, 0.97, 0.9, 'steps'), slate: q('pavement', 0.40, 0.46, 0.43, 'slate'),
-    bed: q('grass', 0.50, 0.44, 0.32, 'bed'), lawn: q('grass', 0.62, 0.74, 0.44, 'cut lawn'), green: q('grass', 0.86, 1.05, 0.52, 'green'), fairway: q('grass', 0.76, 0.90, 0.50, 'fairway'), sand: q('asphalt', 4.7, 3.95, 2.75, 'sand'), clay: q('asphalt', 2.3, 1.3, 0.66, 'clay'),
+    bed: q('grass', 0.85, 0.85, 0.85, 'bed'), lawn: q('grass', 0.62, 0.74, 0.44, 'cut lawn'), green: q('grass', 0.86, 1.05, 0.52, 'green'), fairway: q('grass', 0.76, 0.90, 0.50, 'fairway'), sand: q('asphalt', 4.7, 3.95, 2.75, 'sand'), clay: q('asphalt', 2.3, 1.3, 0.66, 'clay'),
     court: std(0x2c5f93), rubber: std(0x9c5a44, 0.95), boards: std(0x8a745a, 0.9), water: std(0x1c3134, 0.07, 0.35),
     hedge: q('grass', 0.30, 0.40, 0.23, 'hedge'), leaf: std(0x4b6a30, 1), leaf2: std(0x6d7f3e, 1), white: std(0xdcd8ca, 1), rose: std(0xb6476c, 1), yellow: std(0xd9b23c, 1), blue: std(0x5a55a0, 1),
   };
-  _G.brick.map = picture(256, bond([150, 84, 66], '#6a4a3e', 8, 16)); _G.brick.userData.chicagoSurface.tile = 0.6; _G.setts.map = picture(256, bond([176, 158, 152], '#6d605c', 8, 12, 0.24));
+  _G.brick.map = picture(256, bond([150, 84, 66], '#6a4a3e', 8, 16)); _G.brick.userData.chicagoSurface.tile = 0.6; _G.bed.map = picture(512, planted); _G.bed.userData.chicagoSurface.tile = 5.5; _G.setts.map = picture(256, bond([176, 158, 152], '#6d605c', 8, 12, 0.24));
   return _G;
 }
 
@@ -89,10 +96,11 @@ export function layParks(c) {
   flat(J.grass, 0.031, M.grass);
   for (const [k, l] of Object.entries(J.ground)) flat(l, k === 'water' ? Y + 0.012 : Y, G[k] || G.path);
   // ---- the pools' rims, a stone at a time ----
+  const seam = (a, b) => Math.abs(a - b) < 0.02 && Math.abs(a - Math.round(a / 48) * 48) < 0.02; // (where the tool cut a pool along its tiles: water on both sides, no rim)
   const walls = (line, w, h, mat, closed, cope = 0) => {
     const n = line.length - (closed ? 0 : 1);
     for (let i = 0; i < n; i++) {
-      const [ax, az] = line[i], [bx, bz] = line[(i + 1) % line.length], l = Math.hypot(bx - ax, bz - az), k = Math.max(1, Math.round(l / 2)), ry = Math.atan2(-(bz - az), bx - ax); if (l < 0.03) continue;
+      const [ax, az] = line[i], [bx, bz] = line[(i + 1) % line.length], l = Math.hypot(bx - ax, bz - az), k = Math.max(1, Math.round(l / 2)), ry = Math.atan2(-(bz - az), bx - ax); if (l < 0.03 || closed && (seam(ax, bx) || seam(az, bz))) continue;
       for (let j = 0; j < k; j++) { const x = ax + (bx - ax) * (j + 0.5) / k, z = az + (bz - az) * (j + 0.5) / k; if (shut(x, z)) continue; trod.add(material(), cut((m) => m.at(x, z, ry, () => { m.box(mat, l / k + (closed ? w * 0.4 : 0), h, w, 0, 0, 0, 'b'); if (cope) m.box(mat, l / k + 0.02, cope, w + 0.05, 0, h, 0, lite ? 'b' : ''); })), x, z, l / k / 2); }
     }
   };
@@ -119,8 +127,8 @@ export function layParks(c) {
       const b = box(p[0]);
       for (let x = Math.floor(b[0] / step) * step; x < b[2]; x += step) for (let z = Math.floor(b[1] / step) * step; z < b[3]; z += step) {
         const u = x + hash(x, z) * step, v = z + hash(z, x) * step; if (shut(u, v) || !inside(p, u, v)) continue;
-        const d = hash(Math.floor(u / 3.1), Math.floor(v / 3.1)), h = hash(u * 3, v), r = 0.2 + h * 0.16, t = 0.1 + h * 0.16, bloom = lite ? null : d < 0.42 ? null : d < 0.56 ? G.white : d < 0.72 ? G.rose : d < 0.88 ? G.yellow : G.blue;
-        trod.add(d < 0.2 ? G.leaf2 : G.leaf, clump(u, v, r, t, lite ? 4 : 6), u, v, r); if (bloom && h > 0.25) trod.add(bloom, bloomed(u, v, r, t, 5), u, v, r);
+        const d = hash(Math.floor(u / 3.1), Math.floor(v / 3.1)), h = hash(u * 3, v), r = 0.16 + h * 0.14, t = 0.09 + h * 0.13, bloom = lite ? null : d < 0.42 ? null : d < 0.56 ? G.white : d < 0.72 ? G.rose : d < 0.88 ? G.yellow : G.blue;
+        trod.add(d < 0.2 ? G.leaf2 : G.leaf, mound(u, v, r, t, lite ? 4 : 6), u, v, r); if (bloom && h > 0.25) trod.add(bloom, bloomed(u, v, r, t * 0.92, 7, 0.032), u, v, r);
       }
     }
   }
@@ -144,6 +152,12 @@ export function clump(x, z, r, h, n) {
     const t = i / n * 6.283 + hash(x + i, z) * 1.4, c = Math.cos(t), s = Math.sin(t), w = 0.025 + r * 0.12, k = h * (0.7 + hash(z, x + i) * 0.5), v = P.length / 3, bx = x + c * r * 0.15, bz = z + s * r * 0.15;
     P.push(bx - s * w, 0.04, bz + c * w, bx + s * w, 0.04, bz - c * w, x + c * r, k, z + s * r); for (let j = 0; j < 3; j++) { N.push(c * 0.35, 0.93, s * 0.35); U.push(0.5, 0.5); } I.push(v, v + 1, v + 2, v + 1, v, v + 2);
   }
+  return geo(P, N, U, I);
+}
+/** A low plant: a ragged dome of n sides, r across and h high. */
+export function mound(x, z, r, h, n) {
+  const P = [x, 0.04 + h, z], N = [0, 1, 0], U = [0.5, 0.5], I = [], T = hash(z, x) * 6.283;
+  for (let i = 0; i < n * 2; i++) { const t = T + i / n * Math.PI, k = i % 2 ? 0.62 : 0.86 + hash(x + i, z) * 0.3, c = Math.cos(t), s = -Math.sin(t); P.push(x + c * r * k, 0.04 + (i % 2 ? h * 0.42 : 0), z + s * r * k); N.push(c * 0.6, 0.8, s * 0.6); U.push(0.5, 0.5); I.push(0, 1 + i, 1 + (i + 1) % (n * 2)); }
   return geo(P, N, U, I);
 }
 export function bloomed(x, z, r, h, n, q = 0.035 + r * 0.12) {
