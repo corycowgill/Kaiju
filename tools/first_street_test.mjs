@@ -9,7 +9,7 @@ import rows, { SAME } from '../src/locales/first.js';
 import { FILES } from '../src/firstStreetFiles.js';
 import { ACTIONS } from '../src/controls.js';
 
-const root = new URL('../', import.meta.url), page = fs.readFileSync(new URL('index.html', root), 'utf8');
+const root = new URL('../', import.meta.url), page = fs.readFileSync(new URL('index.html', root), 'utf8').replaceAll('\r\n', '\n'); // (Windows checks it out with its own line ends)
 const decide = page.match(/window\.__taste = (\(function \(\) \{[\s\S]*?\}\)\(\);)/)[1];
 function visit({ search = '', hash = '', keys = [], was = null, blocked = false, webdriver = false } = {}) {
   const asked = [], link = () => ({ set href(v) { asked.push(v); } });
