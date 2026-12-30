@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import { LEVEL_KIT as LK } from './chicago.js';
 import { dcGround, dcFacade, tickDcMaterials, createDcTrees, dcWater } from './dcMaterials.js';
 import { configureChicagoWear } from './chicagoMaterials.js';
-import { isMobile } from '../quality.js';
+import { isMobile, Q_HIGH } from '../quality.js';
 import { furnitureUPM } from '../scale.js';
 import { parkCars } from './parkedCars.js';
 import { cityLights } from './signals.js';
@@ -26,6 +26,7 @@ import { DC_MEMORIALS } from './dcMemorials.js';
 import { DC_HEROES, DC_HEROES_FAR } from './dc_heroes.js';
 import { settleLots } from './lots.js';
 import { siteBuilt, builtOf, builtModel, madeProp, TAKEN } from './dcBuildings.js';
+import { PARKS_URL, survey, layParks } from './dcParks.js';
 
 // Real buildings from tools/chicago_buildings (KAIJU_CITY=dc): one-off models at true size on their
 // own footprints, each replacing the layout's kit blocks it lists. Desktop only unless marked.
@@ -80,6 +81,10 @@ export async function loadDcLayout() {
     const tr = await fetch(TREES_URL, { cache: 'no-cache' });
     if (tr.ok) _layout.trees = (await tr.json()).trees || null;
   } catch (e) { /* no tree survey */ }
+  try { // (the parks as surveyed: their ground, trees and furniture; without it, plain lawns)
+    const pk = await fetch(PARKS_URL, { cache: 'no-cache' });
+    if (pk.ok) _layout.survey = await pk.json();
+  } catch (e) { /* plain lawns */ }
   try {
     const dr = await fetch(DETAIL_URL, { cache: 'no-cache' });
     if (dr.ok) _layout.detail = await dr.json();
@@ -150,6 +155,7 @@ function _stoneOf(file) { // (asked at every collapse: found once per file)
   return stone;
 }
 const _stones = new Map();
+const _spot = (x, z) => { const v = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return v - Math.floor(v); };
 function _findStone(file) {
   const all = [...DC_LANDMARK_GLBS, ...DC_GENERIC_GLBS, ...DC_TOWN_GLBS, ...Object.values(DC_KIT_GLBS)];
   const def = all.find((g) => g.file === file || g.url === file || DC_BASE + g.file === file);
@@ -499,6 +505,7 @@ export function buildDc(scene, world, opts, K) {
     }
     const onEdge = (p) => p[0] >= B.maxX - 0.5 || p[0] <= B.minX + 0.5 || p[1] <= B.minZ + 0.5 || p[1] >= B.maxZ - 0.5;
     for (const w of L.water) {
+      if (L.survey && w.kind === 'pond') continue; // (still water, with the parks' ground: dcParks.js)
       const wm = new THREE.Mesh(polygonGeom(w.polygon, w.kind === 'pond' ? 0.08 : 0.2, 1, w.holes), M.water);
       wm.receiveShadow = true;
       wm.matrixAutoUpdate = false; wm.updateMatrix();
@@ -615,27 +622,26 @@ export function buildDc(scene, world, opts, K) {
   const onLandmark = (x, z) => lmBoxes.some(([lx, lz, hw, hd]) => Math.abs(x - lx) < hw && Math.abs(z - lz) < hd)
     || noTree.some((poly) => pointInPoly(x, z, poly));
   const onFoot = LK.offFreeways(roads);
-  for (const q of L.paths) for (const way of onFoot(q.points)) for (const pts of clipVenue(way, 0)) addBatch(ribbon(pts, -Math.max(0.3, q.width / 2), Math.max(0.3, q.width / 2), 0.04), D.gravel);
+  if (!L.survey) for (const q of L.paths) for (const way of onFoot(q.points)) for (const pts of clipVenue(way, 0)) addBatch(ribbon(pts, -Math.max(0.3, q.width / 2), Math.max(0.3, q.width / 2), 0.04), D.gravel);
   const inBuilding = LK.lotIndex(L.buildings, 0.25); // (the survey's trees and the map's outlines do not agree everywhere: crowns came up through the roofs)
   const treeOK = (x, z, poly) => (!poly || pointInPoly(x, z, poly)) && !isWater(x, z) && !onRoad(x, z, 1.2) && !onLandmark(x, z) && !inBuilding(x, z);
   let trees = 0;
   // (the surveyed trees: every elm and cherry, the rest thinned to the cap)
-  const TREE_CAP = L.trees ? (!glb ? 700 : lite ? 1300 : 3200) : lite ? 260 : 900;
+  const TREE_CAP = L.trees ? (!glb ? 900 : lite ? 2200 : Q_HIGH ? 20000 : 6000) : lite ? 260 : 900;
   const tree = (x, z, s, kind) => { if (trees < TREE_CAP) { scene.add(makeParkTree(x, z, s * PS, kind)); trees++; } };
-  if (L.trees) {
-    const special = L.trees.filter((t) => t[2] === 'elm' || t[2] === 'cherry'), other = L.trees.filter((t) => t[2] !== 'elm' && t[2] !== 'cherry');
-    const room = Math.max(0, TREE_CAP - special.length), step = other.length > room ? other.length / Math.max(1, room) : 1;
-    const list = [...special];
-    for (let i = 0; i < other.length && list.length < TREE_CAP; i += step) list.push(other[Math.floor(i)]);
-    const SIZE = { elm: [1.0, 0.18], cherry: [0.62, 0.12], park: [0.85, 0.35], street: [0.75, 0.2] };
-    for (const [x, z, kind] of list) {
-      if (isWater(x, z) || onRoad(x, z, 0.3) || onLandmark(x, z) || inRingBox(x, z) || decks.at(x, z, null, 0.6)) continue;
-      const [s0, sv] = SIZE[kind] || SIZE.park;
-      tree(x, z, s0 + Math.random() * sv, kind === 'cherry' ? 'cherry' : 'elm');
+  const standing = L.survey ? survey(L.survey).trees : (L.trees || []).map(([x, z, kind]) => [x, z, kind === 'park' ? 'oak' : kind === 'street' ? 'linden' : kind]);
+  {
+    // (all of them; a phone every few, the same ones each time)
+    const share = Math.min(1, TREE_CAP / Math.max(1, standing.length));
+    for (const [x, z, kind] of standing) {
+      if (share < 1 && _spot(x, z) > share) continue;
+      if (isWater(x, z) && !L.survey || !L.survey && onRoad(x, z, 0.3) || onLandmark(x, z) && !L.survey || inRingBox(x, z) || decks.at(x, z, null, 0.6)) continue;
+      scene.add(makeParkTree(x, z, 0.84 + _spot(z, x) * 0.3, kind)); trees++;
     }
   }
   const layers = LK.parkLayers(L.parks);
   for (const p of L.parks) {
+    if (L.survey && p.surface !== 'parking') continue;
     const plaza = { parking: roadMat, gravel: D.gravel, paved: swMat }[p.surface] || M.lot;
     const uv = p.kind === 'plaza' && p.surface === 'parking' ? 1 / ASPHALT_TILE : p.surface === 'paved' ? 1 / SW_TILE : 1 / 14;
     const base = p.kind === 'plaza' ? plaza : p.kind === 'lawn' ? M.lawn : M.grass;
@@ -668,6 +674,8 @@ export function buildDc(scene, world, opts, K) {
       if (treeOK(tx, tz, p.polygon)) tree(tx, tz, 0.9 + Math.random() * 0.5);
     }
   }
+
+  const park = L.survey ? layParks({ K, scene, world, J: L.survey, M, D, lite, glb, addBatch, polygonGeom, pointInPoly, shut: (x, z) => inRingBox(x, z) }) : null;
 
   // ---- buildings: federal and museum blocks from the kit ----
   const picked = new Map();
@@ -824,6 +832,8 @@ export function buildDc(scene, world, opts, K) {
       LK.placeStatic(scene, madeProp('bench', lite), false, round(6.15, seat, true), one); instance();
     });
   }
+
+  park?.trod.build(scene, world);
 
   // ---- the Title Match venue (wrestling mode only) ----
   if (ring) buildArena(scene, world, { lite, glb, animators, grid, inside: null });
