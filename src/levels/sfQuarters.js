@@ -1,0 +1,111 @@
+// What stands and hangs in San Francisco's streets, quarter by quarter: Grant Avenue's strings of lanterns and its dragon lamps, the
+// market stalls of Stockton Street, the lanes, cafe tables on the pavements of Columbus Avenue; and, where the map has them
+// (assets/levels/sf_streets.json "fur", (c) OpenStreetMap contributors, ODbL 1.0), the stairs down to the subway, letter boxes,
+// bicycle racks and docks, telephones, cabinets, the green kiosks. Drawn into the parks' meshes (sfParks.js): a foot treads each
+// piece down for itself. Units: .2 u a metre along the ground, things people use about .33; +X east, -Z north.
+import { Paint, smooth } from './sfPaint.js';
+
+const TAU = Math.PI * 2, drawn = {}, once = (k, draw) => (drawn[k] ||= (() => { const a = new Paint(false); draw(a); const g = a.geometry(); g.userData.noTwin = true; return g; })());
+const hash = (x, z) => { const s = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453; return s - Math.floor(s); };
+const RED = smooth(0xc4201a), GOLD = smooth(0xd2a240), DARK = smooth(0x24282a), TURQ = smooth(0x1f8a72), IRON = smooth(0x3a4144), GRAN = 0x8f8c86;
+
+/** How far it is from (x, z) along (dx, dz) to the first wall: a number up to `far`, or null. */
+export function wallFinder(buildings, C = 14) {
+  const cells = new Map(), key = (i, k) => i * 8192 + k;
+  for (const b of buildings) { if (b.h < 0.7) continue; const w = b.w / 2, d = b.d / 2; for (let i = Math.floor((b.x - w) / C); i <= Math.floor((b.x + w) / C); i++) for (let k = Math.floor((b.z - d) / C); k <= Math.floor((b.z + d) / C); k++) { const l = cells.get(key(i, k)); if (l) l.push(b); else cells.set(key(i, k), [b]); } }
+  const at = (x, z) => { for (const b of cells.get(key(Math.floor(x / C), Math.floor(z / C))) || []) { const o = b.obb, dx = x - b.x, dz = z - b.z; if (o ? Math.abs(dx * o.c - dz * o.s) < o.hw && Math.abs(dx * o.s + dz * o.c) < o.hd : Math.abs(dx) < b.w / 2 && Math.abs(dz) < b.d / 2) return b; } return null; };
+  const find = (x, z, dx, dz, from, far) => { for (let d = from; d <= far; d += 0.12) if (at(x + dx * d, z + dz * d)) return d; return null; };
+  return { at, find };
+}
+
+// ---- drawings ----
+const lantern = (a, x, y, r = 0.1, c = RED) => { a.lathe(c, [[r * 0.36, -r * 0.8], [r * 0.93, -r * 0.42], [r, 0], [r * 0.93, r * 0.42], [r * 0.36, r * 0.8]], 7, x, y); a.cyl(GOLD, r * 0.36, r * 0.36, r * 0.16, 6, x, y - r * 0.92).cyl(GOLD, r * 0.36, r * 0.36, r * 0.16, 6, x, y + r * 0.76).box(RED, r * 0.16, r * 0.62, r * 0.16, x, y - r * 1.52); };
+/** The lamp of the quarter: a foot of dark red and gold, a dragon round a green post, a lantern under a small red roof. */
+const dragonLamp = (a) => {
+  a.lathe(smooth(0x6e1a1e), [[0.13, 0], [0.13, 0.06], [0.095, 0.1], [0.115, 0.17], [0.085, 0.25], [0.05, 0.31]], 10); for (const [r, y] of [[0.125, 0.062], [0.118, 0.17], [0.07, 0.275]]) a.lathe(GOLD, [[r, y - 0.012], [r + 0.012, y], [r, y + 0.012]], 10);
+  a.cyl(TURQ, 0.026, 0.036, 0.98, 8, 0, 0.3, 0, { open: 1 }); let p = null; for (let i = 0; i <= 16; i++) { const t = i / 16, e = t * TAU * 1.9, r = 0.045 - t * 0.008, q = [Math.sin(e) * r, 0.42 + t * 0.72, Math.cos(e) * r]; if (p) a.limb(GOLD, p, q, 0.0075 + 0.009 * Math.sin(t * Math.PI), 0.0075 + 0.009 * Math.sin(Math.min(1, t + 0.06) * Math.PI), 4); p = q; }
+  a.box(GOLD, 0.04, 0.035, 0.065, p[0], p[1], p[2] + 0.02); a.lathe(GOLD, [[0.03, 1.24], [0.085, 1.3], [0.1, 1.33], [0, 1.335]], 6);
+  a.lathe('lit', [[0.06, 1.34], [0.078, 1.56]], 6); for (let i = 0; i < 6; i++) { const e = (i / 6) * TAU, s = Math.sin(e), c = Math.cos(e); a.limb(smooth(0x7a1c20), [s * 0.063, 1.335, c * 0.063], [s * 0.082, 1.57, c * 0.082], 0.007, 0.007, 4).limb(GOLD, [s * 0.15, 1.585, c * 0.15], [s * 0.185, 1.635, c * 0.185], 0.01, 0.005, 4); }
+  a.lathe(RED, [[0.165, 1.575], [0.13, 1.61], [0.07, 1.65], [0.035, 1.72], [0, 1.73]], 6).lathe(smooth(0x7a1c20), [[0.0, 1.565], [0.165, 1.575]].reverse(), 6).lathe(GOLD, [[0.012, 1.72], [0.024, 1.76], [0.01, 1.79], [0, 1.85]], 6);
+};
+const FRUIT = [0xd9722a, 0x5f9a3a, 0xc23a30, 0xe2c23e, 0x7aa64a, 0x8a4a7a, 0xe6d9b0, 0x3f7a3a, 0xd4553a].map(smooth);
+/** Crates of fruit and greens on a sloping stand before a shop; its back to the wall (-z). */
+const stall = (a, seed) => {
+  a.box(smooth(0x6a5038), 0.92, 0.13, 0.3, 0, 0, 0); for (const s of [-1, 1]) a.box(smooth(0x5a4530), 0.03, 0.27, 0.3, s * 0.46, 0, 0);
+  for (let i = 0; i < 4; i++) for (let k = 0; k < 2; k++) { const x = -0.345 + i * 0.23, z = 0.075 - k * 0.15, y = 0.14 + k * 0.075, c = FRUIT[Math.floor(hash(seed + i * 3.1, k * 7.7 + seed) * FRUIT.length)]; a.box(k ? smooth(0xb58d58) : smooth(0xd8d2c0), 0.215, 0.06, 0.14, x, y, z); a.hip(c, 0.195, 0.125, 0.045, x, y + 0.058, z, 0.06); }
+  if (hash(seed, 4.2) < 0.5) a.box(smooth(0xd2a878), 0.2, 0.15, 0.17, hash(seed, 1) * 0.5 - 0.25, 0, 0.24).box(smooth(0xeae2cc), 0.14, 0.1, 0.006, -0.3, 0.33, -0.02);
+};
+/** Stairs down to the trains between low walls of granite; a railing, and a post with the sign of it. l along x, the way in at +x. */
+const stairs = (l, roof) => (a) => {
+  const w = 0.92, n = 7; a.box(smooth(0x0d0f10), l - 0.1, 0.05, w - 0.08, 0, 0.01); for (let i = 0; i < n; i++) a.box([0x8f8c86, 0x7c7a75, 0x686662, 0x54524f, 0x403f3d, 0x2c2b2a, 0x1c1c1c].map(smooth)[i], 0.1, 0.006, w - 0.09, l / 2 - 0.1 - i * 0.155, 0.06); // (what one sees of a stair from above: its first steps, then the dark)
+  for (const s of [-1, 1]) a.box(GRAN, l, 0.3, 0.07, 0, 0, s * (w / 2)).box('steel', l, 0.018, 0.018, 0, 0.36, s * (w / 2)).box('steel', 0.016, 0.07, 0.016, -l / 2 + 0.1, 0.3, s * w / 2).box('steel', 0.016, 0.07, 0.016, l / 2 - 0.1, 0.3, s * w / 2); a.box(GRAN, 0.07, 0.3, w, -l / 2 + 0.03);
+  a.cyl(IRON, 0.02, 0.026, 1.0, 6, l / 2 - 0.05, 0, w / 2 + 0.12).box(smooth(0x1c2f52), 0.03, 0.2, 0.24, l / 2 - 0.05, 0.92, w / 2 + 0.12).box(smooth(0xeef0ee), 0.034, 0.035, 0.18, l / 2 - 0.05, 1.03, w / 2 + 0.12).box(smooth(0xeef0ee), 0.034, 0.1, 0.035, l / 2 - 0.05, 0.96, w / 2 + 0.12);
+  if (roof) { for (const s of [-1, 1]) for (const x of [-l / 2 + 0.2, l / 2 - 0.35]) a.box('steel', 0.03, x < 0 ? 0.72 : 0.92, 0.03, x, 0.3, s * (w / 2)); a.face('glassW', [-l / 2, 0.99, w / 2 + 0.08], [l / 2, 1.27, w / 2 + 0.08], [l / 2, 1.27, -w / 2 - 0.08], [-l / 2, 0.99, -w / 2 - 0.08]).face('glassD', [-l / 2, 0.975, -w / 2 - 0.08], [l / 2, 1.255, -w / 2 - 0.08], [l / 2, 1.255, w / 2 + 0.08], [-l / 2, 0.975, w / 2 + 0.08]); for (const s of [-1, 1]) a.limb('steel', [-l / 2, 0.985, s * (w / 2 + 0.08)], [l / 2, 1.265, s * (w / 2 + 0.08)], 0.016, 0.016, 4); }
+};
+const letterBox = (a) => { const b = smooth(0x24467e); for (const x of [-0.06, 0.06]) for (const z of [-0.055, 0.055]) a.box(DARK, 0.018, 0.05, 0.018, x, 0, z); a.box(b, 0.17, 0.24, 0.16, 0, 0.05).vault(b, 0.17, 0.16, 0.085, 0, 0.29, 0, 6).box(smooth(0xe8e8e2), 0.1, 0.05, 0.004, 0, 0.17, 0.081).box(DARK, 0.11, 0.018, 0.02, 0, 0.29, 0.075); };
+const rack = (a) => { const s = smooth(0x8f989c); a.box(s, 0.02, 0.2, 0.02, -0.09).box(s, 0.02, 0.2, 0.02, 0.09).box(s, 0.2, 0.02, 0.02, 0, 0.19).box(s, 0.18, 0.012, 0.012, 0, 0.1); };
+const bicycle = (a, c, x, z, ry) => a.at(x, 0, z, ry, (b) => { const T = DARK; for (const u of [-0.155, 0.155]) { let p = null; for (let i = 0; i <= 10; i++) { const e = i / 10 * TAU, q = [u + Math.sin(e) * 0.1, 0.105 + Math.cos(e) * 0.1, 0]; if (p) b.limb(T, p, q, 0.009, 0.009, 3); p = q; } } b.limb(c, [-0.155, 0.105, 0], [-0.05, 0.26, 0], 0.008, 0.008, 4).limb(c, [-0.05, 0.25, 0], [0.12, 0.25, 0], 0.01, 0.01, 4).limb(c, [-0.02, 0.1, 0], [0.12, 0.24, 0], 0.012, 0.012, 4).limb(c, [-0.02, 0.1, 0], [-0.06, 0.29, 0], 0.01, 0.01, 4).limb(c, [-0.155, 0.105, 0], [-0.02, 0.1, 0], 0.007, 0.007, 4).limb(c, [0.155, 0.105, 0], [0.115, 0.31, 0], 0.009, 0.009, 4).limb(T, [0.105, 0.32, -0.06], [0.105, 0.32, 0.06], 0.008, 0.008, 4).box(T, 0.08, 0.018, 0.035, -0.065, 0.29); });
+/** A row of hired bicycles in their docks, and the panel at its end. */
+const dock = (n) => (a) => { a.box(smooth(0x5a6266), n * 0.24 + 0.3, 0.02, 0.2, 0.05, 0, -0.17); for (let i = 0; i < n; i++) { const x = -n * 0.12 + 0.12 + i * 0.24; a.box(smooth(0x9aa3a6), 0.05, 0.2, 0.07, x, 0, -0.2).box(smooth(0x3c4448), 0.052, 0.04, 0.072, x, 0.2, -0.2); if ((i * 5) % 7 < 5) bicycle(a, smooth(0x3a7cc4), x, 0.03, Math.PI / 2 + 0.05); } a.box(IRON, 0.12, 0.52, 0.045, n * 0.12 + 0.18, 0, -0.18).box('glassB', 0.09, 0.2, 0.05, n * 0.12 + 0.18, 0.27, -0.178); };
+const phone = (a) => a.box(IRON, 0.05, 0.46, 0.05).box('steel', 0.16, 0.22, 0.11, 0, 0.38, 0.02).box(DARK, 0.1, 0.13, 0.02, 0, 0.42, 0.075).box(smooth(0x2b5a8a), 0.17, 0.045, 0.12, 0, 0.6, 0.02);
+const cabinet = (a) => a.box(0x9b988e, 0.4, 0.03, 0.2).box(smooth(0x5d6f5c), 0.36, 0.38, 0.16, 0, 0.03).box(smooth(0x51614f), 0.38, 0.02, 0.18, 0, 0.41).slab(DARK, 0.004, 0.32, 0, 0.06, 0.0815);
+/** The green kiosk of Market Street and the wharf, with a dome: a lavatory, or a column of posters. */
+const kiosk = (r, h) => (a) => { const g = smooth(0x24503f), k = smooth(0x1b3d31); a.cyl(k, r + 0.03, r + 0.05, 0.08, 14).cyl(g, r, r, h, 14, 0, 0.08, 0, { open: 1 }); for (let i = 0; i < 7; i++) { const e = i / 7 * TAU; a.limb(k, [Math.sin(e) * (r + 0.008), 0.08, Math.cos(e) * (r + 0.008)], [Math.sin(e) * (r + 0.008), h + 0.08, Math.cos(e) * (r + 0.008)], 0.014, 0.014, 4); } a.lathe(k, [[r + 0.01, h + 0.05], [r + 0.07, h + 0.09], [r + 0.05, h + 0.13], [r * 0.86, h + 0.2], [r * 0.5, h + 0.3], [0.03, h + 0.36], [0.035, h + 0.41], [0, h + 0.47]], 14); a.at(0, 0, 0, 0, (b) => b.slab(smooth(0xd8cdb0), r * 0.9, h * 0.62, 0, h * 0.25, r + 0.012)); };
+const tricolour = (a) => [0x2f8a4a, 0xf0ede4, 0xc23a30].forEach((c, i) => a.cyl(smooth(c), 0.038, 0.038, 0.075, 7, 0, 0.72 - i * 0.075, 0, { open: 1 }));
+
+/** All of it. c: sf.js's hand-over { roads, streets, buildings, J, lite, shut, inB }; kit: sfParks.js. */
+export function dressQuarters(c, kit) {
+  const { roads, streets, buildings, J, lite } = c, { hard, put, PR } = kit, wall = wallFinder(buildings), count = {}, spots = {}, tally = (k, x, z) => { count[k] = (count[k] || 0) + 1; if (x !== undefined && (spots[k] ||= []).length < 40) spots[k].push([x, z]); };
+  const clear = (x, z, pad = 0.05) => c.inB([x, z]) && !c.shut(x, z) && !streets.on(x, z, pad) && !wall.at(x, z);
+  /** Along the streets of a name, every `step`: fn(x, z, dx, dz, half, how far along, where the two walls are). */
+  const along = (name, step, fn, box = null) => {
+    let s = 0; for (const r of roads) { if (!name.test(r.name || '')) continue; let left = step * 0.5;
+      for (let i = 0; i + 1 < r.points.length; i++) { const [ax, az] = r.points[i], [bx, bz] = r.points[i + 1], l = Math.hypot(bx - ax, bz - az); if (l < 0.01) continue; const dx = (bx - ax) / l, dz = (bz - az) / l; for (; left < l; left += step) { const x = ax + dx * left, z = az + dz * left; if ((!box || (x > box[0] && z > box[1] && x < box[2] && z < box[3])) && c.inB([x, z]) && !c.shut(x, z)) fn(x, z, dx, dz, r.width / 2, s++); } left -= l; } }
+  };
+  const mouth = (x, z, dx, dz, H) => streets.on(x - dz * (H + 0.45), z + dx * (H + 0.45), 0) || streets.on(x + dz * (H + 0.45), z - dx * (H + 0.45), 0); // (another street comes in here)
+  /** A string over the street from wall to wall, and what hangs on it: draw(a, u, y) at each place. */
+  const string = (x, z, dx, dz, H, y, every, draw, sag = 0.14) => {
+    const nx = -dz, nz = dx, r = wall.find(x, z, nx, nz, 0.6, H + 2.4), l = wall.find(x, z, -nx, -nz, 0.6, H + 2.4); if (r === null || l === null) return false;
+    const L = r + l, mid = (r - l) / 2; hard.piece(x + nx * mid, z + nz * mid, L * 0.42, Math.atan2(-nz, nx), (a) => {
+      const Y = (t) => y - sag * 4 * t * (1 - t), n = lite ? 3 : 6; for (let i = 0; i < n; i++) a.limb(DARK, [(i / n - 0.5) * L, Y(i / n), 0], [((i + 1) / n - 0.5) * L, Y((i + 1) / n), 0], 0.005, 0.005, 3);
+      const k = Math.max(2, Math.floor((L - 0.5) / every)); for (let i = 0; i <= k; i++) { const u = (i / k - 0.5) * (L - 0.6); draw(a, u, Y(u / L + 0.5), i); }
+    }); return true;
+  };
+
+  // ---- Chinatown ----
+  along(/^Grant Avenue$/, lite ? 6 : 2.3, (x, z, dx, dz, H, i) => { if (!mouth(x, z, dx, dz, H) && string(x, z, dx, dz, H, 1.98 + (i % 3) * 0.1, lite ? 0.9 : 0.52, (a, u, y) => lantern(a, u, y - 0.15, 0.105))) tally('lantern strings'); }, [-60, -110, 0, 50]);
+  const LAMP = once('dragon', dragonLamp); c.J.ownLamps = (x, z) => x > -52 && x < -14 && z > -112 && z < 53 && roads.some((r) => r.name === 'Grant Avenue' && r.points.some((p, i) => { if (!i) return false; const q = r.points[i - 1], ex = p[0] - q[0], ez = p[1] - q[1], t = Math.max(0, Math.min(1, ((x - q[0]) * ex + (z - q[1]) * ez) / (ex * ex + ez * ez || 1))); return Math.hypot(x - q[0] - ex * t, z - q[1] - ez * t) < r.width / 2 + 0.7; }));
+  along(/^Grant Avenue$/, lite ? 12 : 3.1, (x, z, dx, dz, H, i) => { const s = i % 2 ? 1 : -1, X = x - dz * s * (H + 0.24), Z = z + dx * s * (H + 0.24); if (clear(X, Z) && put(LAMP, X, Z, Math.atan2(dx, dz))) tally('dragon lamps'); }, [-60, -112, 0, 53]);
+  if (!lite) along(/^Stockton Street$/, 1.12, (x, z, dx, dz, H, i) => {
+    for (const s of [-1, 1]) { if (hash(x * s, z) > 0.74) continue; const nx = -dz * s, nz = dx * s, w = wall.find(x, z, nx, nz, H + 0.3, H + 1.5); if (w === null || w < H + 0.52) continue; const o = w - 0.2, X = x + nx * o, Z = z + nz * o; if (streets.on(X, Z, 0.17) || streets.on(X - dx * 0.5, Z - dz * 0.5, 0) || streets.on(X + dx * 0.5, Z + dz * 0.5, 0)) continue; hard.piece(X, Z, 0.45, Math.atan2(-nx, -nz), (a) => stall(a, x * 1.7 + z + s)); tally('market stalls'); }
+  }, [-80, -108, -50, -8]);
+  const FLAGS = [0xc4201a, 0xd2a240, 0x2f7a4a, 0x2a5a9a, 0xe8e2d0].map(smooth);
+  along(/^Waverly Place$/, lite ? 6 : 2.6, (x, z, dx, dz, H, i) => { if (mouth(x, z, dx, dz, H)) return; if (i % 2 ? string(x, z, dx, dz, H, 2.0, lite ? 0.9 : 0.55, (a, u, y) => lantern(a, u, y - 0.14, 0.1, i % 4 === 1 ? smooth(0xd8a83c) : RED)) : string(x, z, dx, dz, H, 2.15, 0.24, (a, u, y, k) => { const f = FLAGS[k % 5]; a.face(f, [u - 0.09, y, 0], [u, y - 0.19, 0], [u + 0.09, y, 0]).face(f, [u + 0.09, y, 0], [u, y - 0.19, 0], [u - 0.09, y, 0]); }, 0.2)) tally('lane strings'); });
+  along(/^(Ross Alley|Spofford Street|Jack Kerouac Alley)$/, lite ? 5 : 2.2, (x, z, dx, dz, H) => { if (!mouth(x, z, dx, dz, H) && string(x, z, dx, dz, H, 1.8, 0.6, (a, u, y, i) => lantern(a, u, y - 0.13, 0.085, FLAGS[(i * 3) % 5]))) tally('lane strings'); });
+
+  // ---- tables on the pavements ----
+  const tables = (name, step, share, box, parasol = 0.5) => along(name, step, (x, z, dx, dz, H) => { for (const s of [-1, 1]) { if (hash(z, x * s) > share) continue; const nx = -dz * s, nz = dx * s, w = wall.find(x, z, nx, nz, H + 0.3, H + 3); if (w === null || w < H + 0.72) continue; const o = Math.min(w - 0.36, H + 0.62), X = x + nx * o, Z = z + nz * o; if (clear(X, Z, 0.22) && put(hash(X, Z) < parasol && PR.shade ? PR.shade : PR.cafe, X, Z, hash(Z, X) * TAU, 1, lite ? Infinity : 420)) tally('cafe tables', X, Z); } }, box);
+  tables(/^Columbus Avenue$/, lite ? 4 : 1.25, 0.62, [-190, -250, -28, -96], 0.35); tables(/^(Green Street|Vallejo Street)$/, lite ? 5 : 1.5, 0.4, [-90, -160, -30, -100], 0.3); tables(/^Belden Place$/, 0.95, 0.95, null, 0.8); tables(/^Maiden Lane$/, 1.5, 0.75, [-37, 100, 14, 112], 0.7);
+  tables(/^(Polk Street|Union Street)$/, lite ? 8 : 3, 0.35, null, 0.3); tables(/^(Hayes Street|Valencia Street|Jefferson Street|Beach Street)$/, lite ? 8 : 2.6, 0.4, null, 0.5);
+  const BAND = once('bands', tricolour); c.J.bands = (x, z) => x < -30 && x > -190 && z < -98 && z > -250; c.J.band = BAND;
+
+  // ---- what the map has at the kerb ----
+  const E = J.fur || {}, seg = new Map(), SC = 24; roads.forEach((r) => { for (let i = 0; i + 1 < r.points.length; i++) { const [ax, az] = r.points[i], [bx, bz] = r.points[i + 1], w = r.width / 2 + 3; for (let q = Math.floor((Math.min(ax, bx) - w) / SC); q <= Math.floor((Math.max(ax, bx) + w) / SC); q++) for (let k = Math.floor((Math.min(az, bz) - w) / SC); k <= Math.floor((Math.max(az, bz) + w) / SC); k++) { const h = q * 8192 + k, l = seg.get(h); if (l) l.push(r, i); else seg.set(h, [r, i]); } } });
+  /** Beside the street nearest to (x, z), `back` from the kerb: [x, z, the way to face the street], or null where there is no room. */
+  const kerb = (x, z, back, pad) => {
+    const l = seg.get(Math.floor(x / SC) * 8192 + Math.floor(z / SC)); if (!l) return null; let b = null, bd = 6;
+    for (let j = 0; j < l.length; j += 2) { const r = l[j], [ax, az] = r.points[l[j + 1]], [bx, bz] = r.points[l[j + 1] + 1], ex = bx - ax, ez = bz - az, L2 = ex * ex + ez * ez || 1, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / L2)), px = ax + ex * t, pz = az + ez * t, d = Math.hypot(x - px, z - pz), over = Math.abs(d - r.width / 2 - back); if (over < bd) { const L = Math.sqrt(L2); bd = over; b = { px, pz, H: r.width / 2, ux: ex / L, uz: ez / L, side: Math.sign((x - px) * -ez + (z - pz) * ex) || 1 }; } }
+    if (!b) return null; for (const s of [b.side, -b.side]) for (const go of [0, 0.8, -0.8, 1.7, -1.7, 2.8, -2.8]) { const nx = -b.uz * s, nz = b.ux * s, X = b.px + b.ux * go + nx * (b.H + back), Z = b.pz + b.uz * go + nz * (b.H + back); // (or a few steps along the kerb)
+      if (clear(X, Z, pad) && !wall.at(X + b.ux * pad, Z + b.uz * pad) && !wall.at(X - b.ux * pad, Z - b.uz * pad)) return [X, Z, Math.atan2(-nx, -nz)]; } return null;
+  };
+  const used = new Map(), room = (x, z, r) => { const k = (i, j) => i * 8192 + j, i = Math.floor(x / 4), j = Math.floor(z / 4); for (let q = -1; q < 2; q++) for (let w = -1; w < 2; w++) for (const p of used.get(k(i + q, j + w)) || []) if (Math.hypot(p[0] - x, p[1] - z) < r + p[2]) return false; const l = used.get(k(i, j)); if (l) l.push([x, z, r]); else used.set(k(i, j), [[x, z, r]]); return true; };
+  const at = (list, name, back, r, geo, most = Infinity) => { let n = 0; for (const [x, z] of list || []) { if (n >= most) break; const q = kerb(x, z, back, r); if (q && room(q[0], q[1], r) && put(geo, q[0], q[1], q[2], 1, lite ? Infinity : 420)) { n++; tally(name, q[0], q[1]); } } };
+  { const S1 = once('stairs', stairs(2.5, false)), S2 = once('stairs roofed', stairs(2.5, true)); // (they lie along the street)
+    (E.subway || []).forEach(([x, z], i) => { const q = kerb(x, z, 0.62, 0.42); if (!q) return; const s = Math.sin(q[2]), k = Math.cos(q[2]); if (!clear(q[0] + k * 1.2, q[1] - s * 1.2, 0.3) || !clear(q[0] - k * 1.2, q[1] + s * 1.2, 0.3) || !room(q[0], q[1], 1.3)) return; if (put(i % 3 === 1 ? S2 : S1, q[0], q[1], q[2] + (i % 2 ? Math.PI : 0), 1, lite ? Infinity : 420)) tally('subway stairs', q[0], q[1]); }); }
+  if (!lite) {
+    at(E.wc, 'kiosks', 0.5, 0.3, once('wc', kiosk(0.27, 0.72))); at(E.ad, 'kiosks', 0.4, 0.22, once('ad', kiosk(0.17, 0.86))); at(E.dock, 'bicycle docks', 0.42, 0.7, once('dock', dock(7)));
+    at(E.post, 'letter boxes', 0.24, 0.12, once('post', letterBox)); at(E.phone, 'telephones', 0.26, 0.1, once('phone', phone)); at(E.cabinet, 'cabinets', 0.28, 0.22, once('cabinet', cabinet));
+    at((E.rack || []).filter((_, i) => i % 3), 'bicycle racks', 0.2, 0.12, once('rack', rack)); at((E.rack || []).filter((_, i) => i % 3 === 0), 'bicycle racks', 0.24, 0.2, once('rack with one', (a) => { rack(a); bicycle(a, smooth(0x8a3a34), 0.03, 0.055, 0.12); }));
+  }
+  count.at = spots; return count;
+}

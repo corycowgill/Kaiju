@@ -188,7 +188,8 @@ class Wires {
     }
     world?.fellHooks?.push((x, z, rad) => {
       const R = rad + 1.4; for (let i = Math.floor((x - R) / 8); i <= Math.floor((x + R) / 8); i++) for (let k = Math.floor((z - R) / 8); k <= Math.floor((z + R) / 8); k++) { const l = cells.get(i * 8192 + k); if (!l) continue;
-        for (let j = l.length - 1; j >= 0; j--) { const p = l[j]; if (Math.hypot(p.x - x, p.z - z) > R) continue; l[j] = l[l.length - 1]; l.pop(); const A = p.pos.array, w = Math.sin(p.x * 7 + p.z * 3) * 0.6; for (let v = p.at * 3; v < (p.at + p.n) * 3; v += 3) { A[v] += w * (v % 4 ? 1 : 0.2); A[v + 1] = 0.09 + (A[v + 1] - WIRE_Y) * 0.05; } p.pos.addUpdateRange(p.at * 3, p.n * 3); p.pos.needsUpdate = true; } }
+        for (let j = l.length - 1; j >= 0; j--) { const p = l[j]; if (Math.hypot(p.x - x, p.z - z) > R) continue; l[j] = l[l.length - 1]; l.pop(); const A = p.pos.array, w = 0.35; for (let v = p.at * 3; v < (p.at + p.n) * 3; v += 3) { const X = A[v], Z = A[v + 2]; A[v] += w * Math.sin(X * 1.3 + Z * 0.9); A[v + 2] += w * Math.sin(Z * 1.1 - X * 0.7); A[v + 1] = 0.095 + (A[v + 1] - WIRE_Y) * 0.05; } // (both sides of it go the same way)
+          p.pos.addUpdateRange(p.at * 3, p.n * 3); p.pos.needsUpdate = true; } }
     });
     K.onCamera(scene, (cam) => { const p = cam.position; for (const q of mesh) q.visible = Math.hypot(q.userData.at[0] - p.x, p.y, q.userData.at[1] - p.z) < 185; });
   }

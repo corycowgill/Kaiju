@@ -141,7 +141,8 @@ export const SF_PROP_GLBS = [
   { name: 'sf_parking_meter', file: 'sf_parking_meter.glb', heightM: 1.4, ready: true }, // single-head parking meter; bbox [0.18, 1.40, 0.16], tris 84 / 27
   { name: 'sf_pier_pilings', file: 'sf_pier_pilings.glb', heightM: 5, ready: true }, // timber dolphin cluster, base at the waterline; bbox [1.77, 5.02, 1.73], tris 184 / 60
   { name: 'sf_streetlamp', file: 'sf_streetlamp.glb', heightM: 10, ready: true }, // Market Street 'Path of Gold' three-globe cast-iron standard, emissive globes; bbox [2.10, 10.00, 0.76], tris 530 / 173
-  { name: 'sf_streetlamp_cobra', file: 'sf_streetlamp_cobra.glb', heightM: 9.5, ready: true }, // plain grey cobra-head on a tapered pole, arm over the road (+Z); bbox [0.40, 9.50, 3.02], tris 80 / 25
+  { name: 'sf_streetlamp_cobra', file: 'sf_streetlamp_cobra.glb', heightM: 9.5, ready: true, lod1: false }, // (its far twin lost the arm and saved 55 triangles)
+  // plain grey cobra-head on a tapered pole, arm over the road (+Z); bbox [0.40, 9.50, 3.02], tris 80 / 25
   { name: 'sf_traffic_signal', file: 'sf_traffic_signal.glb', heightM: 7, ready: true }, // mast arm along +X with yellow signal heads; bbox [8.19, 7.00, 0.67], tris 470 / 155
   { name: 'sf_trash_can', file: 'sf_trash_can.glb', heightM: 1.1, ready: true }, // dark green round can; bbox [0.76, 1.10, 0.76], tris 200 / 66
   { name: 'sf_waterfront_rail', file: 'sf_waterfront_rail.glb', heightM: 1.1, ready: true }, // Embarcadero railing segment (repeat along X); bbox [3.10, 1.10, 0.20], tris 196 / 68

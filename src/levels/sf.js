@@ -53,6 +53,7 @@ import { sfTown } from './sfFronts.js';
 import { sfFleet } from './sfVehicles.js';
 import { alignWaterfront, joinNet, lookOfRoads, reserveRuns, reservePalms, roadFinder, keepClear, offReserve } from './sfStreets.js';
 import { layTransit, runTransit } from './sfTransit.js';
+import { dressQuarters } from './sfQuarters.js';
 import { setTown } from '../roofKit.js';
 
 // Real San Francisco buildings from public data (tools/chicago_buildings/, KAIJU_CITY=sf): each
@@ -1536,6 +1537,7 @@ export function buildSf(scene, world, opts, K) {
     const shut = (x, z) => onRing(x, z) || inRingBox(x, z, 1, 1);
     transit = layTransit({ K, scene, world, J: L.town, roads, streets, addBatch, D, M, lite, animators, runs, inB: ([x, z]) => x > B.minX && x < B.maxX && z > B.minZ && z < B.maxZ, shut, roadAt: roadFinder(roads) }, kit);
     for (const [x, z, kind, i] of L.palms || []) if (runs.some(([a, b]) => i >= a && i < b) && !transit.near(x, z, 2.7) && !shut(x, z)) tree(x, z, 0.92 + ((x * 7.3 + z * 3.1) % 1 + 1) % 1 * 0.2, kind);
+    stats.quarters = dressQuarters({ roads, streets, buildings, J: L.town, lite, shut, inB: ([x, z]) => x > B.minX && x < B.maxX && z > B.minZ && z < B.maxZ }, kit);
   };
   if (L.survey) buildSfParks({ K, scene, world, J: L.survey, L, M, D, S: { lawn: lawnMat, grass: grassMat, walk: swMat, plaza: plazaMat, asphalt: roadMat, deck: deckMat }, lite, glb, buildings, grid, animators, addBatch, polygonGeom, pointInPoly, tree, piers, isWater, splash: waterSplash, placeKit, kit: _kit, B,
     blocked: (x, z) => onRing(x, z) || inRingBox(x, z) || (inWater(x, z) && !piers?.on(x, z)), more: [inStreets].filter(Boolean) });
@@ -1566,6 +1568,7 @@ export function buildSf(scene, world, opts, K) {
     const lampEvery = own ? (lite ? 20 : 8) : lite ? 40 : 24;
     const putLamp = (x, z, ry) => {
       if (inWater(x, z) || onRing(x, z) || inRingBox(x, z) || streets.on(x, z)) return; // (a lamp of one street stood in the lanes of the next)
+      if (L.town?.ownLamps?.(x, z)) return; // (Grant Avenue's: sfQuarters.js)
       const name = market.length && onMarket(x, z) ? 'sf_streetlamp' : lampName;
       const lamp = hasLamp ? K.cloneProp(name, propH(name, 2)) : LK.makeLamp();
       if (!hasLamp) lamp.scale.setScalar(PS);
@@ -1608,11 +1611,12 @@ export function buildSf(scene, world, opts, K) {
     if (transit) stats.transit = runTransit({ K, world, J: L.town, lite, ...transit, net, animators }).trains;
     // Bus shelters on the avenues
     const art = net.edges.filter((e) => e.laneOff * 4 >= MAJOR_W && e.len > 15);
+    const shelterRng = _seeded('sf-shelters'); // (the same for everyone who plays)
     const shelterName = K.hasProp('sf_bus_shelter') ? 'sf_bus_shelter' : 'chi_bus_shelter';
     // (Market, Mission, Van Ness, Stockton: shelters on many avenue blocks; phones a handful)
     for (let i = 0; i < (lite ? 8 : 60) && art.length; i++) {
-      const e = art[Math.floor(Math.random() * art.length)];
-      const w = e.laneOff * 4, t = e.len * (0.2 + Math.random() * 0.6), s = Math.random() < 0.5 ? 1 : -1;
+      const e = art[Math.floor(shelterRng() * art.length)];
+      const w = e.laneOff * 4, t = e.len * (0.2 + shelterRng() * 0.6), s = shelterRng() < 0.5 ? 1 : -1;
       const off = s * (w / 2 + 0.3);
       const x = net.nodes[e.a].x + e.dx * t - e.dz * off, z = net.nodes[e.a].z + e.dz * t + e.dx * off;
       if (isWater(x, z) || onRing(x, z) || streets.on(x, z)) continue;
