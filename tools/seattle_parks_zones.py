@@ -10,7 +10,7 @@ def park(B, i): return B.clean(Polygon(next(p for p in B.L['parks'] if p['id'] =
 
 def center(B):
     A = B.area
-    z = B.Zone('center', lots=('b1446', 'b1933', 'b2092'), poly=B.U(A('w4755066').intersection(box(-196, -357, -70, -200)), box(-157.4, -358, -80, -300)), base='conc')
+    z = B.Zone('center', lots=('b1446', 'b1933', 'b2092', 'b660'), poly=B.U(A('w4755066').intersection(box(-196, -357, -70, -200)), box(-157.4, -358, -80, -300)), base='conc')
     # the walks laid in asphalt between the houses, from one end of the grounds to the other
     z.paint('asph', B.U(box(-156, -305.5, -79, -302), box(-156, -279.8, -79, -274.8), box(-157, -335, -132, -328.4), box(-156.9, -330, -154.4, -276), box(-136.6, -330, -133.6, -275)))
     z.ids('lawn', 'w394955954', 'w394955859', 'w394955873', 'w161587746', 'w394283529', 'w915288990')
@@ -44,5 +44,65 @@ def center(B):
     z.lamps('post', 6, (-116.8, -252, -113.2, -247, -113.4, -240, -117, -232), (-98, -253, -93.5, -260), (-160, -329.6, -174, -329.6), off=0.5)
     return z
 
+def waterfront(B):
+    """The rebuilt waterfront between the sea wall and Alaskan Way: pale concrete, beds, the bike track, blue glass in the paving."""
+    A = B.area; W = [B.clean(Polygon(w['polygon'])) for w in B.L['water']]; bay = W[0]
+    deck = B.U(*[B.clean(Polygon(p['polygon'])) for p in B.L['parks'] if p.get('surface') == 'pier'], A('w57391649'), A('w1155067802'))
+    sheds = B.U(box(-22.8, 21.8, 0.6, 27), box(-16, 10.2, -5.9, 21.9), Polygon([(-5, 49.4), (24.5, 49.4), (30.2, 58.8), (-5, 58.8)]), Polygon([(5, 64.2), (32.6, 64.2), (37.2, 72.2), (5, 72.2)]), box(30, 73.6, 45.6, 86.2), Polygon([(31, 92.3), (49.6, 92.3), (56.2, 102.6), (31, 102.6)]), box(43, 105.4, 59, 110.6))
+    band = P(-52, -27, -40, -17.5, -27, -5, -21, 1.5, -14.6, 7.6, -6.4, 14.4, 1.0, 20.6, 7.6, 26.6, 14.0, 34.4, 22.6, 48.6, 29.4, 59, 36.6, 70.8, 38.8, 74.4, 47.4, 87.6, 51.4, 93.8, 56.4, 102, 60.6, 109.6, 66, 118.4, 67.2, 120.4, 72.2, 119.6, 84.4, 137, 81, 141.8, 84.9, 149.4, 88.3, 154.8, 93.6, 165, 95.2, 171, 96, 180, 103, 180, 101, 160, 86, 134, 66, 102, 42, 63, 26, 38, 13, 17, 2, 3.2, -6, 3.4, -12.5, 1.6, -20, -5.4, -32, -16, -46, -30)
+    z = B.Zone('waterfront', poly=B.U(band.difference(bay.buffer(0.3)), A('w1417461574').buffer(.05)).difference(deck).difference(sheds).difference(B.U(box(-5, 1.6, 2, 5))), base='pale', water=('water_5', 'water_6', 'water_8'))
+    z.auto(skip=('w57391649', 'w1155067802', 'w1268424632'), wood='bed', only=None)
+    for i in ('w1358866774', 'w1268288454', 'w1268288455', 'w1268288832', 'w1268287926', 'w1268557926', 'w1268558713', 'w1505402289', 'w1505402299'): z.paint('pale', B.U(*[q for q in [A(i)]]).difference(B.U(*[g for k, g in z.coats if k == 'bed'])))
+    z.paint('deck', A('w1268307890'))
+    # the bike track along the road's pavement all the way, then beds with slanting ends, then the walk (the game's road is wider than the real one:
+    # the beds of the survey lie under it, so they stand here as wide as there is room)
+    broad = z.poly.buffer(-1.25, join_style=2).buffer(1.27, join_style=2); z.paint('asph', z.block.buffer(0.52, join_style=2).difference(z.block.buffer(0.04)).intersection(broad))
+    beds = z.block.buffer(1.62, join_style=2).difference(z.block.buffer(0.56, join_style=2)).intersection(broad)
+    for x, y in ((-20, -2), (-16, -2.4), (-11, 1.5), (-8.6, 5), (3.6, 17.6), (12.6, 26.0), (18.6, 34.6), (21.4, 39.4), (27.8, 50), (32.6, 58), (36.0, 64.6), (40.4, 70.6), (45.2, 78.8), (50.4, 86.4), (53.6, 92), (60.2, 101.6), (62.2, 105.4), (69.4, 117.4), (82.2, 138.4), (88, 151)): beds = beds.difference(strip(1.5, x - 3, y + 1.2, x + 3, y - 1.2))
+    beds = B.U(*[g for g in B.polys(beds) if g.area > 0.7]); z.paint('bed', beds)
+    n = 0
+    for l in B.polys_lines(z.block.buffer(1.08, join_style=2).boundary.intersection(beds)):
+        k = max(1, int(l.length / 1.9))
+        for i in range(k): q = l.interpolate((i + .5) / k, normalized=True); n += 1; z.trees.append([round(q.x, 2), round(q.y, 2), 'shorepine' if n % 5 not in (0, 3) else 'square'])
+    # bands of blue glass where the old piers met the shore
+    for a in ((10.6, 28.6, 14.4, 27.6), (23.8, 50.2, 27.6, 49.2), (29.6, 58.4, 33.6, 57.2), (33.4, 64.8, 36.4, 64), (37.4, 71.6, 41, 70.4), (43.2, 80.4, 46.4, 79.4), (47.4, 86.8, 51.4, 85.4), (50.6, 92.2, 54.0, 91), (56.8, 102.4, 60.6, 101), (66.6, 118.8, 70, 117.4), (3.4, 22.6, 7.4, 21.4)): z.paint('glass', strip(0.34, *a))
+    z.barriers(skip=('w1289027230',)).furnish()
+    dry = B.U(sheds.buffer(0.5), deck.buffer(0.35), P(52, 101, 57.4, 104.8, 60, 111, 53, 111))
+    z.edge_rail(bay, gap=dry); z.edge_rail(A('w1189020987'), gap=dry)
+    # long benches of heavy timber by the beds, lamps on tall masts along the middle of the walk
+    for x, y, r in ((9.4, 24.2, -.86), (12.6, 28.4, -.92), (16.0, 33.2, -.96), (20.4, 40.0, -1.03), (22.8, 44.2, -1.03), (28.0, 52.2, -1.03), (32.2, 58.8, -1.03), (36.2, 65.6, -1.03), (43.0, 76.4, -1.03), (44.8, 79.6, -1.03), (53.4, 95.2, -1.03), (55.2, 98.2, -1.03), (61.6, 107.6, -1.03), (64.2, 112.2, -1.03), (66.4, 115.8, -1.03), (82.2, 142.6, -1.03), (84.2, 146.0, -1.03), (-24.4, -4.4, -.75), (-9.4, 8.8, -.72), (-5.6, 12.0, -.72), (92.2, 160.8, -1.1)): z.put('timber', x, y, -r if r > 0 else r, 1.7)
+    z.lamps('mast', 6.2, (-49, -26.4, -27.6, -7.0), (-22, 0.6, -12, 9.0, 2.0, 20.4, 8.6, 25.6, 16.4, 35.8, 24.4, 49.4, 38.4, 72.6, 48.6, 87.2, 57.6, 102.6, 67.6, 118.6), (80.6, 140.0, 86.6, 149.8, 92.4, 161.6, 95.8, 173))
+    # the beach made for young salmon at the end of Washington Street
+    b = B.Zone('habitat', poly=A('w1189020987').difference(z.poly), base='beach'); b.paint('meadow', A('w1334968884'))
+    for i, (x, y, r) in enumerate(((84.6, 161.6, .6), (87.6, 166.2, 1.4), (83.2, 164.6, 2.2), (88.0, 159.4, .2), (86.0, 157.6, 1.0))): b.put('log', x, y, r, 1.6 + .3 * (i % 3))
+    for i in range(16): t = i * 2.4; b.put('boulder', 86.0 + math.cos(t) * (1.2 + i * .27), 162.6 + math.sin(t) * (1.4 + i * .27), t, .16 + .07 * (i % 4))
+    b.edge_rail(bay, kind='riprap', inset=0.35)
+    return [z, b]
+
+def piers(B):
+    """The two park piers, decks of pale concrete, and the coves of pebbles beside the walk."""
+    A = B.area
+    p = B.Zone('pier58', poly=A('w1155067802').difference(A('w1417461574').buffer(0.05)), base='pale', y=0.8)
+    p.ramp(14.6, 37.6, 21.4, 48.4, 22.9, 48.6, 15.9, 37.2)
+    play = A('w1417461575'); p.paint('c:3f86a8', play); p.paint('c:63a9c4', B.U(C(9.0, 34.6, 1.35), C(11.0, 36.0, .7)).intersection(play)); p.paint('c:2b5f86', B.U(C(8.6, 32.6, .55), C(10.4, 34.0, .42), C(12.2, 36.2, .3)).intersection(play))
+    p.paint('conc', box(7.4, 44.9, 20.6, 48.5)); p.paint('lawn', box(8.0, 45.4, 13.9, 47.4)); p.paint('gravel', box(15.0, 45.4, 18.4, 47.4))
+    p.line('low', 7.9, 45.3, 14.0, 45.3, 14.0, 47.5, 7.9, 47.5, 7.9, 45.3)
+    p.edge_rail(B.clean(Polygon(B.L['water'][0]['polygon'])), gap=box(14, 26, 24, 50)); p.line('rail', 8.0, 31.7, 9.2, 31.8, 13.0, 36.7)
+    for x, y in ((15.6, 46.0), (17.8, 46.0), (15.6, 47.1), (17.8, 47.1), (19.8, 45.4), (14.5, 44.2)): p.trees.append([x, y, 'square'])
+    for x, y, r, l in ((10.9, 44.6, 0, 1.8), (13.6, 44.6, 0, 1.2), (8.4, 40.0, 1.57, 1.6), (8.4, 43.0, 1.57, 1.6), (16.6, 44.8, 0, 1.4), (13.0, 38.4, .2, 1.6)): p.put('timber', x, y, r, l)
+    for x, y in ((9.6, 41.2), (11.2, 42.4), (12.8, 41.0), (11.4, 39.8), (14.4, 42.4)): p.put('table', x, y, x, [0xe0a63a, 0xd9572e, 0x3f8fa8][int(x) % 3])
+    p.lamps('mast', 6, (7.8, 38.4, 7.8, 48), (14.4, 41, 18.4, 47.6)); p.put('bin', 14.0, 38.2); p.put('bin', 19.6, 47.8)
+    q = B.Zone('pier62', poly=A('w57391649'), base='pale', y=0.8)
+    q.ramp(-28.8, -3.4, -23.3, 1.8, -21.8, 1.9, -27.3, -3.5); q.paint('c:3f7f92', A('w1268424632')); q.paint('c:cfe0df', B.U(*[A('w1268424632').buffer(-k).difference(A('w1268424632').buffer(-k - .05)) for k in (.12,)], C(-33.8, -.9, .5).difference(C(-33.8, -.9, .44)), strip(.05, -33.8, -1.7, -33.8, -.1)))
+    for x in (-52, -49, -46, -43, -40): q.paint('glass', strip(.22, x, -3.6, x + 1.4, 2.0))
+    q.edge_rail(B.clean(Polygon(B.L['water'][0]['polygon'])).union(A('w934499086')), gap=box(-32.2, 1.4, -30.6, 3)); q.lamps('mast', 5.6, (-55.4, -3.1, -30.4, -3.1), (-53.0, 1.75, -26.4, 1.75))
+    for x, y in ((-47, -1.4), (-45.2, .4), (-43.6, -1.6), (-41.6, .2), (-39.8, -1.2)): q.put('table', x, y, x, [0xe0a63a, 0xf0ece0, 0x3f8fa8][int(-x) % 3])
+    for x in (-50.6, -47.4, -44.2, -38.4, -30.0): q.put('timber', x, 1.35, 0, 1.6)
+    c = B.Zone('coves', poly=B.U(P(-22.9, 2.2, -21, 2.6, -14.8, 8.0, -14.6, 9.8, -16.6, 9.2, -20.4, 6.4), P(55.2, 113, 57.0, 110.7, 60.2, 110.7, 65.8, 119.6, 60.4, 120.2, 56.4, 118), P(-58, -33.8, -52.2, -28.2, -38.8, -17.4, -28.2, -6.6, -27.8, -4.2, -29.6, -4.2, -40.4, -16.6, -54.6, -28.0)).difference(B.U(A('w57391649'))), base='beach', y=0.22)
+    for i in range(34):
+        x, y = ((-21.6 + i * .55, 4.0 + i * .5 + (i % 3) * .5) if i < 12 else (56.6 + (i - 12) * .8, 112 + (i * 7 % 9) * .8) if i < 22 else (-53 + (i - 22) * 2.1, -29.8 + (i - 22) * 2.02)); c.put('boulder', x, y, i, .2 + .08 * (i % 4))
+    for x, y, r, l in ((-18.6, 6.2, -.7, 1.8), (-16.8, 8.4, -.3, 1.4), (58.2, 115.6, .9, 2.0), (61.4, 117.6, .3, 1.6), (59.6, 112.6, 1.3, 1.4)): c.put('log', x, y, r, l)
+    return [p, q, c]
+
 def zones(B):
-    return [center(B)]
+    return [center(B), *waterfront(B), *piers(B)]

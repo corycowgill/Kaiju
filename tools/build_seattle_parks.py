@@ -60,10 +60,16 @@ def level(t): return t.get('tunnel') in ('yes', 'building_passage', 'covered') o
 def above(t): return t.get('bridge') == 'yes' or str(t.get('layer', '0')) not in ('0', '') and not str(t.get('layer')).startswith('-')
 SURF = {'concrete': 'conc', 'concrete:plates': 'conc', 'asphalt': 'asph', 'paving_stones': 'stone', 'paved': 'conc', 'sett': 'setts', 'cobblestone': 'setts', 'bricks': 'brick', 'fine_gravel': 'gravel', 'gravel': 'gravel', 'compacted': 'gravel', 'unpaved': 'gravel', 'ground': 'gravel', 'dirt': 'gravel', 'woodchips': 'bed', 'wood': 'deck', 'boardwalk': 'deck', 'rock': 'rock'}
 
+def polys_lines(g):
+    from shapely.ops import linemerge
+    ls = [l for l in (getattr(g, 'geoms', [g])) if l.geom_type == 'LineString' and l.length > 0]
+    if not ls: return []
+    m = linemerge(ls); return list(getattr(m, 'geoms', [m]))
+
 class Zone:
-    def __init__(self, name, poly, base, cut=(), lots=()):
-        """name; its outline (shapely); what lies where nothing is painted; cut: streets not cut out of it (ids or names); lots: plain lots of the map that stand where nothing does"""
-        self.name, self.poly, self.coats, self.trees, self.walls, self.things, self.lots = name, clean(poly), [], [], [], {}, list(lots)
+    def __init__(self, name, poly, base, cut=(), lots=(), y=0, water=()):
+        """name; its outline (shapely); what lies where nothing is painted; cut: streets not cut out of it (ids or names); lots: plain lots of the map that stand where nothing does; y: how high its deck lies; water: the map's waters that are not there"""
+        self.name, self.poly, self.coats, self.trees, self.walls, self.things, self.lots, self.y, self.water, self.ramps = name, clean(poly), [], [], [], {}, list(lots), y, list(water), []
         self.block = streets(self.poly, cut); self.poly = clean(self.poly.difference(self.block)); self.paint(base, self.poly)
     def paint(self, kind, g):
         g = clean(g).intersection(self.poly) if g is not None else None
@@ -128,7 +134,20 @@ class Zone:
         return self
 
     # ---- what stands on it ----
-    def put(self, kind, x, z, ry=0, *more): self.things.setdefault(kind, []).append([round(x, 2), round(z, 2), round(ry, 2), *more]); return self
+    def ramp(self, *q):
+        """A slope of four corners, the first two at the top, the last two on the city's ground."""
+        g = clean(Polygon([(q[i], q[i + 1]) for i in range(0, 8, 2)])); self.coats = [(k, clean(c.difference(g))) for k, c in self.coats]; self.ramps.append([round(v, 2) for v in q]); return self
+    def edge_rail(self, by, kind='rail', gap=None, inset=0.12, least=0.8):
+        """A rail along the edge that lies by something (the water), but where gap covers it."""
+        g = self.poly.buffer(-inset, join_style=2).boundary.intersection(by.buffer(inset + 0.12))
+        if gap is not None: g = g.difference(gap)
+        for l in polys_lines(g):
+            l = l.simplify(0.06)
+            if l.length > least: self.walls.append([kind, [[round(x, 2), round(y, 2)] for x, y in l.coords]])
+        return self
+    def put(self, kind, x, z, ry=0, *more):
+        if not Point(x, z).intersects(self.poly): self.missed = getattr(self, 'missed', 0) + 1; return self
+        self.things.setdefault(kind, []).append([round(x, 2), round(z, 2), round(ry, 2), *more]); return self
     def line(self, kind, *q):
         self.walls.append([kind, [[round(q[i], 2), round(q[i + 1], 2)] for i in range(0, len(q), 2)]]); return self
     def barriers(self, skip=(), only=None, kinds={'retaining_wall': 'ret', 'wall': 'wall', 'fence': 'fence', 'hedge': 'hedge', 'bollard': 'bollards', 'handrail': 'rail'}):
@@ -209,7 +228,7 @@ if __name__ == '__main__':
             q = (round(t[0] * 2), round(t[1] * 2))
             if q in seen: continue
             seen.add(q); trees.setdefault(t[2], []).extend([round(t[0], 2), round(t[1], 2)])
-        J['zones'].append({'name': z.name, 'rings': [R2(p.simplify(0.1).exterior) for p in polys(z.poly) if p.area > 1], 'ground': g, 'trees': trees, 'walls': z.walls, 'things': z.things})
+        J['zones'].append({'name': z.name, 'rings': [R2(p.simplify(0.1).exterior) for p in polys(z.poly) if p.area > 1], 'ground': g, 'trees': trees, 'walls': z.walls, 'things': z.things, **({'y': z.y, 'ramps': z.ramps} if z.y else {})})
     drop = []
     for p in L['parks']:
         a = clean(Polygon(p['polygon'])) if len(p['polygon']) > 2 else Polygon()
@@ -217,8 +236,9 @@ if __name__ == '__main__':
         a = a.difference(streets(a))
         if a.intersection(whole).area > 0.5 * max(0.01, a.area): drop.append(p['id'])
     lots = [i for z in Z for i in z.lots]
-    J['drop'] = drop; J['lots'] = lots
+    J['drop'] = drop; J['lots'] = lots; J['dry'] = [i for z in Z for i in z.water]
     s = json.dumps(J, separators=(',', ':')); open(ROOT + '/assets/levels/seattle_parks.json', 'w', encoding='utf8', newline='\n').write(s)
+    print('things outside their zone, left out:', {z.name: z.missed for z in Z if getattr(z, 'missed', 0)})
     print(len(s) // 1024, 'KB;', n, len(seen), 'trees;', len(drop), 'parks of the layout replaced;', len(lots), 'lots cleared:', *lots)
     if '--plot' in sys.argv:
         from PIL import Image, ImageDraw

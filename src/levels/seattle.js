@@ -799,7 +799,7 @@ export function buildSeattle(scene, world, opts, K) {
   const waters = new Waters();
   const heroBoxes = LMS.filter((lm) => !OWN.has(lm.id)).map((lm) => [lm.x, lm.z, lm.w / 2 + 0.3, lm.d / 2 + 0.3, Math.cos(lm.rotY || 0), Math.sin(lm.rotY || 0)]);
   const onHero = (x, z) => heroBoxes.some(([X, Z, w, d, c, s]) => { const p = x - X, q = z - Z; return Math.abs(p) < 60 && Math.abs(q) < 60 && Math.abs(p * c - q * s) < w && Math.abs(p * s + q * c) < d; });
-  stats.parks = buildParks({ scene, world, lite, high: Q_HIGH, animators, tree, dry: (x, z) => !inWater(x, z), clear: (x, z) => !inBuilding(x, z) && !onHero(x, z), free: (x, z) => !onRing(x, z) && !inRingBox(x, z) });
+  stats.parks = buildParks({ scene, world, lite, high: Q_HIGH, animators, tree: (x, z, s, kind, y = 0) => { if (trees >= TREE_CAP) return; const o = makeParkTree(x, z, s * PS, kind); if (y) { o.position.y += y; o.updateMatrix(); } scene.add(o); trees++; }, dry: (x, z) => !inWater(x, z), clear: (x, z) => !inBuilding(x, z) && !onHero(x, z), free: (x, z) => !onRing(x, z) && !inRingBox(x, z) });
   if (L.trees) {
     // (open lawns stay open: the International Fountain lawn, the Mural Amphitheatre, the ring box)
     const meadows = L.parks.filter((p) => OPEN_LAWN.test(p.name)).map((p) => p.polygon);
@@ -991,6 +991,7 @@ export function buildSeattle(scene, world, opts, K) {
 
   // ---- landmarks ----
   stats.landmarkTris = raiseLandmarks({ waters, animators, world, K, scene, buildings, grid, lite, roads, high: glb && !lite, names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])), free: (x, z, hw, hd) => !onMat(x, z, hw, hd), cityW: world });
+  waters.build(scene, world, animators, lite);
   for (const lm of LMS) {
     if (OWN.has(lm.id)) continue;
     const c = Math.abs(Math.cos(lm.rotY || 0)), s = Math.abs(Math.sin(lm.rotY || 0));

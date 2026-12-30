@@ -18,8 +18,10 @@ import { NORTH, NORTH_GROUND } from './seattleNorth.js';
 import { TOWN } from './seattleTown.js';
 import { OLD } from './seattleStone.js';
 import { HIGH, HIGH_GROUND } from './seattleHigh.js';
+import { CENTER_ART } from './seattleMonuments.js';
+import { WATERFRONT_WORKS } from './seattleParkWorks.js';
 
-const AREAS = [[CENTER, CENTER_GROUND], [HALLS, HALLS_GROUND], [DOWNTOWN], [CORE], [SHORE, SHORE_GROUND], [SOUTH, SOUTH_GROUND], [NORTH, NORTH_GROUND], [TOWN], [OLD], [HIGH, HIGH_GROUND]];
+const AREAS = [[CENTER, CENTER_GROUND], [HALLS, HALLS_GROUND], [DOWNTOWN], [CORE], [SHORE, SHORE_GROUND], [SOUTH, SOUTH_GROUND], [NORTH, NORTH_GROUND], [TOWN], [OLD], [HIGH, HIGH_GROUND], [CENTER_ART], [WATERFRONT_WORKS]];
 const PUT = { ...MOVED, ...SHORE_MOVED };
 const ALL = AREAS.flatMap((a) => a[0]);
 /** The landmarks built here (the level's own loop leaves them out). */
