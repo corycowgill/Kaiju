@@ -4,10 +4,10 @@
 import { rect, grow } from './sfPaint.js';
 
 const V = Math.PI / 2, FR = 0x3c4644, IRON = 0x24302c, ROOF = 0x8c8a84, W = { glass: 'glass', mull: FR, bar: FR };
-const shop = (o = {}) => ({ k: 'rect', h: 0.9, w: 0.84, oh: 0.8, oy: 0, glass: 'glassD', frame: FR, mv: 3, mh: 1, pitch: 1.3, ...o }), band = (h, out, cor) => ({ k: 'band', h, out, cor });
+export const shop = (o = {}) => ({ k: 'rect', h: 0.9, w: 0.84, oh: 0.8, oy: 0, glass: 'glassD', frame: FR, mv: 3, mh: 1, pitch: 1.3, ...o }), band = (h, out, cor) => ({ k: 'band', h, out, cor });
 const plain = (h, f, c, o = {}) => [{ k: 'grid', h, f, pier: 0.62, sp: 0.56, glass: 'glassD', pitch: 1.2, c, ...o }];
 /** A crowning cornice along the sides that face a street, a parapet over it. */
-const crown = (a, R, c, y, h, out, only = () => true, para = 0.18) => a.sides(R, (b, l, i) => { if (only(i)) b.entab(c, l, 0, y, h, out, a.lite ? 0 : Math.max(0.14, h * 0.5)); b.wall(c, l, y + (only(i) ? h : 0), para + (only(i) ? 0 : h)); });
+export const crown = (a, R, c, y, h, out, only = () => true, para = 0.18) => a.sides(R, (b, l, i) => { if (only(i)) b.entab(c, l, 0, y, h, out, a.lite ? 0 : Math.max(0.14, h * 0.5)); b.wall(c, l, y + (only(i) ? h : 0), para + (only(i) ? 0 : h)); });
 
 /** The Hallidie Building of 1918: a wall of glass hung before the floors, blue and gilt cornices of iron lace, balconies for the fire stairs. */
 function hallidie(a) {

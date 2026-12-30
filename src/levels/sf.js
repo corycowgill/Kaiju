@@ -34,6 +34,7 @@ import { SF_LOOK } from './sfLook.js';
 import { SF_BASE, SF_LANDMARK_GLBS, SF_GENERIC_GLBS, SF_PROP_GLBS, SF_VEHICLE_GLBS, SF_KIT_GLBS } from './sfManifest.js';
 import { SF_HEROES, SF_HEROES_FAR } from './sf_heroes.js';
 import { sfModel } from './sfPaint.js';
+import { MARKET } from './sfMarket.js';
 import { TOWERS } from './sfTowers.js';
 import { OLDER } from './sfOlder.js';
 import { CENTER } from './sfCenter.js';
@@ -52,7 +53,7 @@ import { CIVIC } from './sfCivic.js';
 const _HEROES = SF_HEROES.filter((h) => !(isMobile && h.desktopOnly) && !isNeedle(h));
 for (const h of _HEROES) SF_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: true, lod1: false, ready: true, far: h.far, stone: parseInt(h.stone || 'a9a397', 16) });
 // The landmarks that are drawn in code (id: { draw(paint), rotY, y0, stone }), and the models that are still needed beside them
-const OWN = { ...TOWERS, ...OLDER, ...CENTER, ...BALLPARK, ...ALCATRAZ, ...WHARF, ...BLOCKS, ...THEATERS, ...WATERFRONT, ...DOWNTOWN, ...CIVIC }, LM_GLBS = SF_LANDMARK_GLBS.filter((g) => !(g.ids || [g.id]).every((id) => OWN[id])), _ownModels = new Map();
+const OWN = { ...MARKET, ...TOWERS, ...OLDER, ...CENTER, ...BALLPARK, ...ALCATRAZ, ...WHARF, ...BLOCKS, ...THEATERS, ...WATERFRONT, ...DOWNTOWN, ...CIVIC }, LM_GLBS = SF_LANDMARK_GLBS.filter((g) => !(g.ids || [g.id]).every((id) => OWN[id])), _ownModels = new Map();
 
 // The cartographer's layout (the integrator's placeholder before it: sf_layout_placeholder.json,
 // devtools/sf/integrator/make_placeholder.mjs)
@@ -1060,7 +1061,7 @@ export function buildSf(scene, world, opts, K) {
     }
     if (onMat(lm.x, lm.z, aw / 2, ad / 2) || (lm.kind === 'prop' && lm.h < 4 && inRingBox(lm.x, lm.z))) { console.info('[sf] landmark inside the ring venue, left out:', lm.id); continue; }
     const hp = lm.hp || Math.max(120, Math.round(lm.h * 3 + lm.w * lm.d * 0.05));
-    const b = new K.Building(lm.x, lm.z, aw, ad, lm.h, { skipWindows: true });
+    const b = new K.Building(lm.x, lm.z, aw, ad, OWN[lm.id]?.h ?? lm.h, { skipWindows: true }); // (h: where the map is wrong about it)
     orient(b, lm.w, lm.d, lm.rotY);
     b._skipBodyIM = true;
     b.maxHp = hp; b.hp = hp;
