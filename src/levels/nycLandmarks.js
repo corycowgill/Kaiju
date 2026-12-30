@@ -1,0 +1,11 @@
+// New York's landmarks that are built in code, neighbourhood by neighbourhood (what and where: nycOwn.js; the material and the
+// tools they are built with: nycKit.js). nyc.js calls this once the streets, the parks and the modelled buildings stand.
+import { skin } from './nycKit.js';
+import { buildLincoln } from './nycLincoln.js';
+
+export function buildNycOwn(c) {
+  skin();
+  const t = {};
+  for (const [name, f] of [['lincoln', buildLincoln]]) t[name] = f(c);
+  if (c.world) c.world.nycOwn = t;
+}

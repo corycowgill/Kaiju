@@ -26,6 +26,8 @@ import { NYC_LOOK } from './nycLook.js';
 import { NYC_BASE, NYC_LANDMARK_GLBS, NYC_GENERIC_GLBS, NYC_PROP_GLBS, NYC_VEHICLE_GLBS, NYC_KIT_GLBS, NYC_PIER_GLBS, NYC_PIER_LOTS } from './nycManifest.js';
 import { NYC_HEROES, NYC_HEROES_FAR } from './nyc_heroes.js';
 import { settleLots } from './lots.js';
+import { OWN, OWN_IDS, MOVED, RETIRED, LOTS_OUT } from './nycOwn.js';
+import { buildNycOwn } from './nycLandmarks.js';
 
 let _parkTones = null;
 /** A house of Central Park, w along x and d along z, h to its ridge: brick on a stone foot under a hipped slate roof. */
@@ -52,8 +54,10 @@ function parkHouse(w, d, h, kind) {
 
 // Real buildings from tools/chicago_buildings (KAIJU_CITY=nyc): one-off models at true size on their
 // own footprints, each replacing the layout's kit blocks it lists. Desktop only unless marked.
-const _HEROES = NYC_HEROES.filter((h) => !(isMobile && h.desktopOnly));
+const _HEROES = NYC_HEROES.filter((h) => !(isMobile && h.desktopOnly) && !RETIRED.has(h.id)); // (RETIRED: nycOwn.js, built in code)
 for (const h of _HEROES) NYC_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: true, lod1: false, ready: true, far: h.far, stone: parseInt(h.stone || 'a9a397', 16) });
+
+for (const g of NYC_LANDMARK_GLBS) if (g.id && OWN_IDS.has(g.id)) g.ready = false; // (built in code: its old model is not loaded)
 
 // The cartographer's layout once delivered; the integrator's placeholder until then
 const LAYOUT_URL = './assets/levels/nyc_layout.json';
@@ -81,9 +85,10 @@ export async function loadNycLayout() {
     raw.buildings = raw.buildings.filter((o) => !gone.has(o.id));
     raw.landmarks = [...raw.landmarks, ..._HEROES.map((h) => ({ id: h.id, name: h.name, x: h.x, z: h.z, rot: 0, w: h.w, d: h.d, height: h.height, heightMetres: h.heightMetres, kind: 'building' }))];
   }
-  // (the UN's low library, its outline bent round the Secretariat's foot: as a box it ran right through the tower, two
-  // supermarkets with their red fronts coming out on either side)
-  raw.buildings = raw.buildings.filter((o) => o.id !== 'b2724');
+  // (what is built in code stands as a landmark; nycOwn.js says too which lots of the map lie on open ground)
+  raw.lots = raw.lots || raw.buildings;
+  raw.buildings = raw.buildings.filter((o) => !LOTS_OUT.has(o.id));
+  raw.landmarks = [...raw.landmarks.filter((lm) => !RETIRED.has(lm.id) && !OWN_IDS.has(lm.id)).map((lm) => (MOVED[lm.id] ? { ...lm, ...MOVED[lm.id] } : lm)), ...OWN];
   _layout = LK.normalizeLayout(raw, { freeway: 5, least: { side: 1.5, h: 1 } });
   // (what stands in a landmark, or whole in another lot, is not built, and a lot a house wide gets a house: lots.js)
   const oneOff = new Set(_HEROES.map((h) => h.id));
@@ -1000,6 +1005,7 @@ export function buildNyc(scene, world, opts, K) {
 
   // ---- landmarks ----
   for (const lm of LMS) {
+    if (OWN_IDS.has(lm.id)) continue; // (nycLandmarks.js, below)
     const c = Math.abs(Math.cos(lm.rotY || 0)), s = Math.abs(Math.sin(lm.rotY || 0));
     const aw = lm.w * c + lm.d * s, ad = lm.w * s + lm.d * c;
     if (onMat(lm.x, lm.z, aw / 2, ad / 2) || (lm.kind === 'prop' && lm.h < 4 && inRingBox(lm.x, lm.z))) { console.info('[nyc] landmark inside the ring venue, left out:', lm.id); continue; }
@@ -1063,6 +1069,9 @@ export function buildNyc(scene, world, opts, K) {
     decks.raise({ K, scene, buildings, grid, one, hp: 60, tint: 0x9a948c });
     one.build(scene);
   }
+  // ---- the landmarks built in code ----
+  buildNycOwn({ K, scene, world, L, M, D, lite, glb, ring, buildings, grid, animators, addBatch, ribbon, polygonGeom, pointInPoly, distToPolyline, isWater, inRingBox, onRoad, splash: waterSplash,
+    names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])), tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s * PS, kind)) });
 
   // ---- Times Square: stacked LED screens and billboards on the faces round the bow-tie ----
   // (nyc_detail.json timesSquare.signs: a layout building and the faces of its
