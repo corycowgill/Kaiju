@@ -4,7 +4,7 @@
 import { quads } from './museumCampus.js';
 import { Skin, Quarter, GRID } from './nycKit.js';
 import { ownAt } from './nycOwn.js';
-import { win, cornice } from './nycTheatres.js';
+import { win, cornice, marquee } from './nycTheatres.js';
 import { lamp } from './nycCivic.js';
 
 /** A rectangle with its corners cut off by c. */
@@ -122,9 +122,70 @@ function pleats() {
   return q;
 }
 
+/** TSX Broadway (Mancini Duffy, 2024), the Palace Theatre lifted into it: a stage over the street in the middle of a bent screen, a tower of dark blue glass. */
+function tsx() {
+  const q = new Skin(), X = 5.8, Z = 2.8, R = 1.4, N = 8, Y = 9.4, W = -Math.PI / 2; // (-x: Seventh Avenue, -z: 47th Street)
+  const round = (o) => { const x = X + o, z = Z + o, P = []; for (let i = 0; i <= N; i++) { const a = Math.PI + i * Math.PI / 2 / N; P.push([-X + R + Math.cos(a) * (R + o), -Z + R + Math.sin(a) * (R + o)]); } P.push([x, -z], [x, z], [-x, z]); return P; };
+  q.ring('shops', round(-0.3), 0, 0.98, { m: 1, top: null, each: (i, l) => (l < 1 ? 'curtaindk' : 'shops') }); q.flat('cream', round(-0.02), 0.99); q.list.push(under(q.list.pop())); q.ring('curtaindk', round(0), 1, Y, { m: 9, top: 'paving' }); for (const [x, z] of [[-X + 0.2, Z - 0.3], [-X + 0.2, 0], [-1, -Z + 0.2], [X - 0.3, -Z + 0.2]]) q.box('steel', 0.2, 0.98, 0.2, x, 0, z);
+  // the screen, from the south end of the avenue's front round the corner; the stage's black mouth in it
+  const o = 0.12, P = [[-X - o, Z - 0.2]]; for (let i = 0; i <= N; i++) P.push(round(o)[i]); P.push([X - 3.4, -Z - o]); const y0 = 1.5, y1 = 9;
+  for (let i = 0; i + 1 < P.length; i++) { const a = P[i], b = P[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), s = (c, u0, u1, d) => { const n = [(b[1] - a[1]) / l * d, -(b[0] - a[0]) / l * d]; q.add(c, quads([[[b[0] + n[0], u0, b[1] + n[1]], [a[0] + n[0], u0, a[1] + n[1]], [a[0] + n[0], u1, a[1] + n[1]], [b[0] + n[0], u1, b[1] + n[1]]]])); }; s(0x17191b, y0 - 0.1, y1 + 0.1, 0); s('screenpink', y0, 4.2, 0.02); s('screenamber', 4.2, 6.6, 0.02); s('screenblue', 6.6, y1, 0.02); s('cream', 4.12, 4.28, 0.03); s('cream', 6.52, 6.68, 0.03); }
+  const say = (t, h, x, y, z, ry) => q.letters(t, 'cream', h, x, y, z, ry, { d: 0.02, th: 1.1 }); say('MIND', 0.72, -X - 0.16, 7.35, 0.75, W); say('THE', 0.72, -X - 0.16, 5, 0.75, W); say('MONSTER', 0.62, 0, 5.05, -Z - 0.17, Math.PI); say('TONIGHT', 0.62, 0, 7.4, -Z - 0.17, Math.PI);
+  q.box(0x0c0d0f, 0.1, 1.5, 2.2, -X - 0.13, 1.75, 0.85); q.box(0x2a2d30, 0.8, 0.1, 2.4, -X - 0.4, 1.66, 0.85); for (const v of [-0.3, 2]) q.box('steel', 0.7, 0.3, 0.03, -X - 0.4, 1.76, v); q.box('steel', 0.03, 0.3, 2.3, -X - 0.78, 1.76, 0.85); for (let i = 0; i < 5; i++) q.box('bulb', 0.06, 0.06, 0.06, -X - 0.2, 3.16, -0.1 + i * 0.47);
+  { const m = new Skin(); marquee(m, 0, { w: 3, title: 'BACK ON THE BOARDS', name: 'PALACE THEATRE', nh: 0.3 }); m.wall('doors', 2.6, 0.8, 0, 0.03, -0.27, 0); q.take(m, Math.PI, 3.8, 0, -Z - 0.01); q.blade('PALACE', 'red', 0.5, 5.4, 5.4, -Z - 0.45, W, { thick: 0.13, bulbs: 1 }); }
+  // the tower: blue glass between black piers
+  q.bar('curtain', -3.7, X - 0.1, -1.9, Z - 0.1, Y, 28.4, { m: 27, ribs: 1.35, rc: 0x15191c, rd: 0.16, rw: 0.3, rt: 0.5 }); q.bar('curtaindk', -4.6, -3.7, -1, Z - 0.1, Y, 24.6, { m: 21, top: 'roof' }); q.bar('louver', -2.8, 4.8, -1.2, 1.9, 28.4, 29.2, {}); for (let i = 0; i < 4; i++) q.box(0x3d5a2c, 0.8, 0.25, 0.3, -2 + i * 1.8, Y, -Z + 0.35);
+  return q;
+}
+
+/** Theatre Row, West 42nd Street: five small houses in a row, brick and painted, a canopy to each. */
+function theatreRow() {
+  const q = new Skin(), T = [['brickwin', 0x8a4c3c, 'THE LION', 'lit', 0xd8cdb8, 3.7], ['whitewin', 0xd8d3c6, 'HARBOR LIGHTS', 'blue', 0x9a9488, 3.2], ['buffwin', 0xb59b76, 'THE UNDERSTUDY', 'red', 0xe2d6bb, 3.9], ['brickwin', 0x7c4032, 'NINE LIVES', 'gold', 0xcabfa6, 3.4], ['limewin', 0xcfc4ae, 'SMALL HOURS', 'lit', 0xa79c86, 3.7]], w = 11.4 / 5, z = 3.5; // (+z: 42nd Street)
+  T.forEach(([t, c, show, ink, trim, h], i) => {
+    const x = -5.7 + (i + 0.5) * w; q.bar(t, x - w / 2, x + w / 2, -z, z, 0, h, { n: 3, nd: 9, m: Math.round((h - 0.2) / 0.72), rim: 0.14, rimc: trim }); q.box(0x24211f, w - 0.1, 1.02, 0.05, x, 0, z + 0.01); q.wall('doors', 1.1, 0.78, x, 0.03, z + 0.045, 0, { n: 3 }); for (const s of [-1, 1]) q.wall('posters', 0.42, 0.62, x + s * 0.82, 0.1, z + 0.045, 0, { n: 1 });
+    const m = new Skin(); marquee(m, z, { w: 1.7, title: show, ink, d: 0.6, h: 0.3, y: 0.86 }); q.take(m, 0, x, 0, 0); for (let k = -1; k <= 1; k++) for (let j = 0; j < Math.floor((h - 1.7) / 0.72); j++) win(q, z, x + k * 0.7, 1.62 + j * 0.74, 0.36, 0.5, trim, { head: 1 }); cornice(q, z, w - 0.04, h - 0.12, trim, 0.2, x); q.box(trim, 0.08, h - 1.1, 0.08, x - w / 2 + 0.04, 1.05, z + 0.03);
+    q.box(0x6a6864, 0.8, 0.5, 0.8, x + 0.3, h, -1.5 + i * 0.4);
+  });
+  q.blade('THEATRE ROW', 'blue', 0.27, 0, 4.4, z + 0.32, Math.PI / 2, { thick: 0.12, bulbs: 1 });
+  return q;
+}
+
+/** The Mount Vernon Hotel Museum, a coach house of 1799: brown rubble, two gables, a white veranda between them, white shutters. */
+function mountVernon() {
+  const q = new Skin(), S = 0x6f5e4c, C = 0xe9e2d0, z = 0.9; // (+z: 61st Street)
+  q.bar('rubble', -2.05, 2.05, -z, z - 0.35, 0, 1.25, { top: null }); pitched(q, -2.05, 2.05, -z, z - 0.35, 1.25, 0.42, 'x', S, 'steelsheet', 0.06);
+  for (const s of [-1, 1]) { const x = s * 1.38; q.bar('rubble', x - 0.68, x + 0.68, -z, z, 0, 1.25, { top: null }); pitched(q, x - 0.68, x + 0.68, -z, z, 1.25, 0.46, 'z', S, 'steelsheet', 0.07); q.box(C, 1.42, 0.05, 0.05, x, 1.22, z + 0.02); for (const e of [-1, 1]) q.limb(C, [x + e * 0.75, 1.22, z + 0.05], [x, 1.73, z + 0.05], 0.03, 0.03, 4);
+    for (const u of [-0.32, 0.32]) for (const y of [0.16, 0.74]) { win(q, z, x + u, y, 0.17, 0.32, C); for (const e of [-1, 1]) q.box(C, 0.09, 0.32, 0.03, x + u + e * 0.17, y, z + 0.02); } q.arch(C, 0.14, 0.24, x, 1.36, z + 0.01, 0, 'glass', { frame: 0.03, d: 0.02 }); for (const u of [-0.9, 0, 0.9]) q.wall('panes', 0.17, 0.32, s * 2.062, 0.74, u * 0.6, s * Math.PI / 2, { n: 1, m: 1 }); q.box(S, 0.3, 0.55, 0.22, s * 1.98, 1.25, -0.3); }
+  q.box(C, 1.36, 0.05, 0.42, 0, 0.62, z - 0.2); q.box(C, 1.4, 0.05, 0.46, 0, 1.22, z - 0.2); for (const x of [-0.62, -0.2, 0.2, 0.62]) q.box(C, 0.05, 1.22, 0.05, x, 0, z - 0.03); q.rail(C, [-0.64, z - 0.03], [0.64, z - 0.03], 0.67, 0.18, 0.06, { t: 0.02 }); for (const x of [-0.3, 0.3]) { q.box(0x2f4a3c, 0.2, 0.46, 0.03, x, 0.68, z - 0.34); q.box(0x2f4a3c, 0.2, 0.5, 0.03, x, 0.03, z - 0.34); }
+  q.sign('MOUNT VERNON HOTEL', 'gold', 0.08, 0, 1.08, z + 0.02, 0, { w: 0.8, board: 0.03, thick: 0.03 });
+  return q;
+}
+
+/** The Strecker laboratory (1892): grey gneiss with bands and arches of red brick, a wide dark eave, a blue door. */
+function strecker() {
+  const q = new Skin(), B = 0x8a4032, D = 0x4a2620, z = 1.65, x = 1.3; // (+z: the path)
+  q.bar('rubble', -x, x, -0.4, z, 0, 2, { top: null }); q.bar('rubble', -0.85, 0.85, -z, -0.4, 0, 1.2, { top: null, skip: 's' }); pitched(q, -0.85, 0.85, -z, -0.4, 1.2, 0.4, 'z', B);
+  q.box(D, 2 * x + 0.34, 0.08, 2.4, 0, 1.98, 0.62); { const r = [[-x - 0.15, z + 0.15], [x + 0.15, z + 0.15], [x + 0.15, -0.55], [-x - 0.15, -0.55]], t = [[-0.5, 2.36, 0.62], [0.5, 2.36, 0.62]]; q.add(D, quads([[[r[0][0], 2.06, r[0][1]], [r[1][0], 2.06, r[1][1]], t[1], t[0]], [[r[1][0], 2.06, r[1][1]], [r[2][0], 2.06, r[2][1]], t[1]], [[r[2][0], 2.06, r[2][1]], [r[3][0], 2.06, r[3][1]], t[0], t[1]], [[r[3][0], 2.06, r[3][1]], [r[0][0], 2.06, r[0][1]], t[0]]])); }
+  for (const y of [0.34, 1.18]) { q.box(B, 2 * x + 0.03, 0.06, 0.03, 0, y, z + 0.005); for (const s of [-1, 1]) q.box(B, 0.03, 0.06, 2.05, s * (x + 0.005), y, 0.62); }
+  q.arch(B, 0.44, 0.86, 0, 0.03, z + 0.01, 0, 0x2f7fa8, { frame: 0.11, d: 0.05 }); q.box(0x24607f, 0.02, 0.6, 0.02, 0, 0.05, z + 0.03); for (const u of [-0.85, 0.85]) { win(q, z, u, 0.46, 0.26, 0.46, B); win(q, z, u, 1.34, 0.24, 0.42, B); } win(q, z, 0, 1.34, 0.24, 0.42, B); q.box(B, 0.7, 0.09, 0.03, 0, 1.06, z + 0.01);
+  for (const s of [-1, 1]) for (const v of [0.05, 1.1]) { q.arch(B, 0.36, 0.62, s * (x + 0.01), 0.42, v, s * Math.PI / 2, 'panes', { frame: 0.07, d: 0.03 }); q.arch(B, 0.36, 0.58, s * (x + 0.01), 1.28, v, s * Math.PI / 2, 'panes', { frame: 0.07, d: 0.03 }); } for (const s of [-1, 1]) q.ball('cream', 0.05, s * 0.36, 0.72, z + 0.06, 1, 1, 1, 6);
+  return q;
+}
+
+/** Japan Society (Junzo Yoshimura, 1971): black walls, deep flat beams, screens of thin metal bars, a bamboo garden behind a low black fence. */
+function japan() {
+  const q = new Skin(), K = 0x26272a, z = 2.8, x = 3; // (+z: 47th Street)
+  q.block('greystone', 2 * x, 4, 2 * z - 0.7, 0, 0, -0.35, 0, { top: 'roof' }); const f = z - 0.7; q.box(K, 2 * x + 0.02, 4.02, 0.12, 0, 0, f + 0.01);
+  for (let k = 0; k < 4; k++) { const y = 1.12 + k * 0.72; q.wall('curtaindk', 2 * x - 0.5, 0.5, 0, y, f + 0.085, 0, { m: 1, n: 10 }); q.box(K, 2 * x + 0.1, 0.18, 0.4, 0, y - 0.2, f + 0.2); for (let i = 0; i <= 46; i++) q.box(0x6d6a63, 0.02, 0.5, 0.03, -x + 0.3 + i * (2 * x - 0.6) / 46, y, f + 0.3); } q.box(K, 2 * x + 0.16, 0.24, 0.5, 0, 3.86, f + 0.2);
+  q.wall('curtaindk', 3.6, 0.82, -0.9, 0.04, f + 0.085, 0, { m: 1, n: 5 }); q.box(0x8a5f3c, 1.4, 0.84, 0.05, 1.9, 0.03, f + 0.08); q.box(K, 1.8, 0.08, 0.8, 1.9, 0.9, f + 0.4); q.sign('JAPAN SOCIETY', 'dark', 0.2, -1.6, 0.93, f + 0.42, 0, { w: 2.2 }); q.flag([0xf4f0ea], 2.8, 1, f + 0.2, 2.6, 0, { l: 0.6, hh: 0.4 });
+  q.lid('bed', 3.8, 0.55, -1, 0.03, z - 0.3); q.lid('paving', 1.9, 0.62, 1.95, 0.03, z - 0.3); q.rail(K, [-x, z - 0.03], [0.9, z - 0.03], 0, 0.3, 0.09, { t: 0.02 }); for (let i = 0; i < 16; i++) { const u = -2.8 + i * 0.24, v = z - 0.32 + (i % 3 - 1) * 0.12, h = 0.9 + (i * 7 % 5) * 0.12; q.limb(0x8a9a4a, [u, 0, v], [u + 0.05, h, v + 0.03], 0.012, 0.008, 4); q.ball([0x6b8a3a, 0x7f9c48][i % 2], 0.17, u + 0.04, h - 0.1, v, 1, 1.3, 0.8, 5); }
+  return q;
+}
+
 export function buildHouses(c) {
   const Q = new Quarter(c), put = (id, paint, o = {}) => { const p = ownAt(id); return Q.put(id, p.x, p.z, p.rot + (o.turn || 0), [p.w, p.d, p.height], paint, { name: p.name, ...o }); };
   put('american_radiator_building', radiator(), { hp: 420, tint: 0x3a332e, turn: Math.PI }); put('greenwich_savings_bank', greenwich(), { hp: 190, tint: 0xcabfaa }); put('church_of_the_transfiguration', transfiguration(), { hp: 70, tint: 0x7a4a3a });
   put('times_square_20', twenty(), { hp: 460, tint: 0x5a7486 }); put('fifth_avenue_665', pleats(), { hp: 400, tint: 0x93a9b4 });
+  put('tsx_broadway', tsx(), { hp: 460, tint: 0x3a5a7a }); put('theatre_row', theatreRow(), { hp: 130, tint: 0x8a4c3c, turn: Math.PI }); put('mount_vernon_hotel', mountVernon(), { hp: 40, tint: 0x6f5e4c }); put('strecker_laboratory', strecker(), { hp: 40, tint: 0x74726a }); put('japan_society', japan(), { hp: 110, tint: 0x3a3b3e });
   return Q.done();
 }

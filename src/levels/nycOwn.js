@@ -59,6 +59,11 @@ own('greenwich_savings_bank', 'Greenwich Savings Bank', frame(-69.6, 222.7)(-0.2
 own('church_of_the_transfiguration', 'Church of the Transfiguration', frame(-47.7, 362.9)(-1.9, 0.3), 7.4, 5.8, 2.6);
 own('times_square_20', '20 Times Square', frame(-18.2, 50.4)(0.2, -0.2), 9.2, 5.6, 31.4);
 own('fifth_avenue_665', '665 Fifth Avenue', frame(124.9, 31.5)(-0.05, 1), 7.4, 3.7, 25.6);
+own('tsx_broadway', 'TSX Broadway', frame(-21.8, 59.3)(0.35, 0.1), 11.6, 5.6, 29.2);
+own('theatre_row', 'Theatre Row', frame(-175.8, 69.6)(1.2, -0.35), 11.4, 7, 3.9);
+own('mount_vernon_hotel', 'Mount Vernon Hotel Museum', frame(393.2, 21.5, -0.656)(0.2, -0.25), 4.1, 1.8, 1.7, { rot: -0.656 });
+own('strecker_laboratory', 'Strecker Memorial Laboratory', [418.2, 205.2], 2.6, 3.3, 2.3, { rot: -0.658 });
+own('japan_society', 'Japan Society', frame(249.2, 198.6)(0, -0.2), 6, 5.6, 4);
 
 /** As landmarks of the layout. */
 export const OWN = list;
@@ -71,7 +76,7 @@ export const MOVED = {
   un_general_assembly: at(UN(-6.93, -25.2).map((v) => v + 5.6), { rot: R, w: 11, d: 27 }), // (it lies square with the avenue; its model stands 28 m north-west of the place given)
 };
 /** One-off models and landmarks that give way to what is built here. */
-export const RETIRED = new Set(['david_h_koch_theater', 'irene_diamond_building', 'block_b1245', 'block_b1322', '1270_avenue_of_the_americas', 'british_empire_building', 'la_maison_fran_aise', 'park_425', 'block_b1404', 'holland_building', 'bryant_park_place', 'haier_building', '20_times_square', 'block_b1559']);
+export const RETIRED = new Set(['david_h_koch_theater', 'irene_diamond_building', 'block_b1245', 'block_b1322', '1270_avenue_of_the_americas', 'british_empire_building', 'la_maison_fran_aise', 'park_425', 'block_b1404', 'holland_building', 'bryant_park_place', 'haier_building', '20_times_square', 'block_b1559', 'block_b214']);
 /** Lots that are not built: what stood on open ground (plazas, parks, piers, ramps, the rail yard), and what gives way to the above. */
 export const LOTS_OUT = new Set([
   'b2724', // the UN's low library, its outline bent round the Secretariat's foot: as a box it ran right through the tower
@@ -86,6 +91,7 @@ export const LOTS_OUT = new Set([
   'b2853', // on the High Line
   'b1417', 'b1405', 'b320', 'b59', 'b39', 'b2839', 'b2867', // Rockefeller Center, built in code
   'b2655', 'b2745', 'b2781', 'b2771', // round Madison Square Garden
+  'b214', 'b2263', 'b2732', 'b2719', // TSX Broadway, Theatre Row, the Mount Vernon Hotel, the Strecker laboratory
   'b1671', 'b2718', // the Greenwich Savings Bank, the Transfiguration
   'b2248', 'b2695', 'b2452', // the Morgan, the Smallpox Hospital, Pier 62
   'b20', 'b1872', 'b2557', 'b1771', // 15 and 55 Hudson Yards, VIA 57 West, Sky
@@ -95,7 +101,7 @@ export const LOTS_OUT = new Set([
 export const PARTS = {
   b2022: [], b2080: [[3.1, 7.3, 0, 6.1], [-2.9, 0.1, -6.1, 0]], b2100: [[-10.7, -1.5, -6.15, 0], [-10.7, 0, 0, 6.15], [0, 10.7, 0, 6.15]], b2017: [[1.7, 7.3]], b2135: [[-12.8, -3], [-3, 6.8]], b2159: [[-10.65, -3], [-3, 4.4]], b1693: [[-7.3, -4.9], [1.1, 7.3]],
   b1940: [[-11.4, -2.7, -6.05, 0], [-2.7, 5.9, -6.05, 0], [-11.4, -5.6, 0, 6.05], [-0.8, 5.3, 0, 6.05]], b2211: [[-8.4, -2.35], [3.95, 8.4]], b2219: [], b1837: [[-6.7, -1.6, -6, 0], [5.15, 6.7, -6, 0], [-6.7, 6.7, 0, 6]], b2283: [[-8.6, -5.35, -6.1, 0], [2.95, 8.6, -6.1, 0], [-8.6, 0, 0, 6.1], [0, 8.6, 0, 6.1]],
-  b1245: [], b1750: [[-10.65, -6.25, -6.15, -6.1]], b1574: [], b1739: [], b1322: [], b1404: [[-4.55, 3.35]], b874: [[-1.3, 5.25]], b1863: [[-5.4, 0.05]], b1494: [[2.85, 7.45]], b1559: [[-4.7, 4.7, -2.55, 3.55]], b2378: [[-7.65, 7.65, -4.6, 1.3]], b1712: [[1.35, 7.5]], b1012: [[-4.75, 4.75, -6, 0.2]],
+  b1245: [], b1750: [[-10.65, -6.25, -6.15, -6.1]], b1574: [], b1739: [], b1322: [], b1404: [[-4.55, 3.35]], b874: [[-1.3, 5.25]], b1863: [[-5.4, 0.05]], b1494: [[2.85, 7.45]], b1559: [[-4.7, 4.7, -2.55, 3.55]], b2378: [[-7.65, 7.65, -4.6, 1.3]], b1985: [[-7.65, 1.6]], b1712: [[1.35, 7.5]], b1012: [[-4.75, 4.75, -6, 0.2]],
 };
 const parts = (o) => {
   const P = PARTS[o.id]; if (!P) return [o];
