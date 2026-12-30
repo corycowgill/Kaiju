@@ -221,7 +221,7 @@ function cart(S, a, b) {
   S.box('steel', 0.62, 0.26, 0.34, 0, 0.12, 0); S.box(a, 0.6, 0.16, 0.012, 0, 0.17, 0.176); S.box('chrome', 0.66, 0.02, 0.38, 0, 0.38, 0); for (const s of [-1, 1]) S.add('iron', new THREE.CylinderGeometry(0.09, 0.09, 0.03, 10), s * 0.2, 0.09, 0.16, 0, Math.PI / 2); S.cyl('steel', 0.01, 0.01, 0.62, 4, 0, 0.4, 0, true);
   for (let i = 0; i < 8; i++) { const p = i / 8 * Math.PI * 2, q = (i + 1) / 8 * Math.PI * 2, f = [[Math.cos(q) * 0.46, 0.86, Math.sin(q) * 0.46], [Math.cos(p) * 0.46, 0.86, Math.sin(p) * 0.46], [0, 1.04, 0]]; S.add(i % 2 ? a : b, quads([f, [...f].reverse()])); }
 }
-const _kinds = new Map(), REACH = { chair: 130, table: 150, bin: 120, bags: 130, racks: 140, bollards: 130, umbrella: 240, parasol: 240, rowboat: 260, carriage: 220, carriage2: 220, lamp: 230, pierlamp: 260 }; // (how far off each is still drawn)
+const _kinds = new Map(), REACH = { chair: 130, table: 150, bin: 120, bags: 130, racks: 140, bollards: 130, umbrella: 240, parasol: 240, rowboat: 260, carriage: 220, carriage2: 220, lamp: 230, pierlamp: 260, mall: 460, mallturf: 460, mallgrass: 460 }; // (how far off each is still drawn)
 /** Things of the parks that there are many of: each kind one instanced draw, each tips over by itself. prop(kind, x, z, turn, y). */
 export function props({ scene, lite }) {
   const LITE = { chair: 0, table: 'umbrella', urn: 0, planter: 0, bin: 0, modelboat: 0, cart2: 'cart', carriage2: 'carriage', pierlamp: 'lamp', dock: 0, kiosk: 0, clock: 0, bags: 0, racks: 0, redset: 'umbrella', bollards: 0, block: 0, trough: 0, parasol: 0, globes: 0 }; // (a phone draws fewer kinds)
@@ -259,6 +259,10 @@ export function props({ scene, lite }) {
     bollards(S) { for (let i = 0; i < 4; i++) S.cyl('steel', 0.045, 0.045, 0.3, 8, -0.75 + i * 0.5, 0, 0); },
     block(S) { S.box(0x77736c, 1.5, 0.17, 0.32, 0, 0, 0).box(0x8a867e, 1.5, 0.03, 0.32, 0, 0.17, 0).box(0x4c4a46, 1.44, 0.03, 0.27, 0, 0, 0); }, // (Times Square's benches: a length of granite)
     trough(S) { S.box(0x8a857a, 0.95, 0.26, 0.4, 0, 0, 0).box(0x3f342a, 0.87, 0.012, 0.32, 0, 0.25, 0); S.add(0x4c7034, mounds([[-0.25, 0.24, 0, 0.2, 0.16], [0.05, 0.24, 0.03, 0.22, 0.2], [0.3, 0.24, 0, 0.17, 0.15]], 6)); S.add(0xc8405a, mounds([[-0.2, 0.36, 0.07, 0.05, 0.06], [0.1, 0.4, -0.05, 0.06, 0.06], [0.32, 0.35, 0.05, 0.05, 0.05]], 4)); },
+    // ---- the middle of the avenues (nycMalls.js): 2.4 long, along x ----
+    mall(S) { S.box(0xb9b4a8, 2.42, 0.08, 0.96, 0, 0, 0).floor('hedge', 2.4, 0.84, 0, 0.0815, 0).box(0x3f342a, 2.1, 0.1, 0.44, 0, 0.04, 0).floor('flowers', 2.06, 0.4, 0, 0.1415, 0); for (const s of [-1, 1]) S.block('hedge', 2.16, 0.17, 0.09, 0, 0.06, s * 0.27, 0, { top: 0x46682f }); S.add(0xe8486a, mounds([-0.8, -0.3, 0.25, 0.75].map((u, i) => [u, 0.13, i % 2 ? 0.07 : -0.07, 0.14, 0.09]), 5)); S.add(0xf2c14a, mounds([-0.55, 0, 0.5].map((u, i) => [u, 0.13, i % 2 ? -0.06 : 0.07, 0.12, 0.08]), 5)); },
+    mallturf(S) { S.box(0xb9b4a8, 2.42, 0.08, 0.96, 0, 0, 0).floor('hedge', 2.4, 0.84, 0, 0.0815, 0); for (const s of [-1, 1]) S.block('hedge', 0.7, 0.2, 0.5, s * 0.75, 0.06, 0, 0, { top: 0x46682f }); },
+    mallgrass(S) { S.box(0x9d9a92, 2.42, 0.1, 0.88, 0, 0, 0).floor('hedge', 2.4, 0.74, 0, 0.1015, 0); S.add(0x5b7a3c, mounds([[-0.7, 0.09, 0.05, 0.25, 0.16], [0.2, 0.09, -0.08, 0.3, 0.2], [0.85, 0.09, 0.08, 0.2, 0.14]], 6)); S.add(0x8f9450, mounds([[-0.25, 0.09, 0.12, 0.16, 0.22], [0.6, 0.09, 0.1, 0.15, 0.24]], 5)); },
     bin(S) { S.cyl(0x2c3a30, 0.075, 0.065, 0.22, 8, 0, 0, 0, true); S.cyl(0x1c2420, 0.075, 0.075, 0.01, 8, 0, 0.2, 0); },
   };
   return (kind, x, z, ry = 0, y = 0) => {

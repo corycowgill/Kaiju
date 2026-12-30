@@ -32,6 +32,7 @@ import { parksInLayout, layParkGround } from './nycParkGround.js';
 import { streetsInLayout, builtMap, walksOf } from './nycStreets.js';
 import { dressStreets } from './nycFurniture.js';
 import { buildTimesSquare } from './nycSquare.js';
+import { buildMalls, buildGreenway } from './nycMalls.js';
 import { buildPeople } from './nycPeople.js';
 import { loadFestivalPeople } from './festivalPeople.js';
 
@@ -804,15 +805,15 @@ export function buildNyc(scene, world, opts, K) {
     decks.mark(net);
   }
   const onDeck = (x, z, pad = 0) => !!decks && !!decks.at(x, z, null, pad);
-  let roadMat = null, streets = null;
+  let roadMat = null, streets = null; const malls = []; // (the stretches down whose middle something is planted: nycMalls.js)
   {
     const asphalt = roadMat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 });
     nycGround(asphalt, 'asphalt');
     // (streets.js: pavements, kerbs, carriageways and paint, the same for every city)
-    const laid = roads.map((r) => (r.rule && r.kind === 'minor' ? { ...r, kind: 'major' } : r)); // (every crossing has its zebras, a side street's too)
+    const twice = new Set(L.streets?.double), laid = roads.filter((r) => !twice.has(r.id)).map((r) => (r.rule && r.kind === 'minor' ? { ...r, kind: 'major' } : r)); // (every crossing has its zebras, a side street's too)
     const tint = nycGround(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 'asphalt');
     if (L.streets) { asphalt.color.setRGB(1.5, 1.45, 1.36); tint.color.copy(asphalt.color); } // (the grey of tar that has been driven on for years, not of a road made yesterday)
-    streets = LK.layStreets({ K, scene, roads: laid, addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: L.streets ? 1.7 : SIDEWALK_W, majorW: 6.9, freeways: 'dressed', decks, ...(L.streets ? { tint, wear: !lite, minorW: 2, walk: 0.8, bar: 0.36, bend: 0.5, median: (r) => !!r.rule?.median } : null) });
+    streets = LK.layStreets({ K, scene, roads: laid, addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: L.streets ? 1.7 : SIDEWALK_W, majorW: 6.9, freeways: 'dressed', decks, ...(L.streets ? { tint, wear: !lite, minorW: 2, walk: 0.8, bar: 0.36, bend: 0.5, median: (r, pts) => { if (!r.rule?.median) return false; malls.push([r, pts]); return true; } } : null) });
   }
   K.setCarNet(net);
   // (dressing counts for the smoke test's summary: world.levelStats)
@@ -1272,6 +1273,11 @@ export function buildNyc(scene, world, opts, K) {
     buildTimesSquare(own, { led, built, gravel: D.gravel, decal: LK.decal });
     let shown = 0;
     animators.push({ update(dt, time) { const n = Math.floor(time / 3.5); if (n !== shown) { shown = n; tex.offset.set((n % 4) / 4, Math.floor(n / 4) % 4 / 4); for (const m of tsScreens) m.offset.copy(tex.offset); } } });
+  }
+
+  if (L.streets) { // the avenues' malls and the greenway by the Hudson
+    const path = nycGround(new THREE.MeshStandardMaterial({ roughness: 1 }), 'asphalt'); path.color.setRGB(1.05, 1.12, 1.02);
+    dstats.malls = buildMalls(own, malls, { onDeck }); dstats.greenway = buildGreenway(own, L.streets.greenway, { mat: path, yellow: M.yellow, streets, built, onDeck });
   }
 
   // ---- the Title Match venue (wrestling mode only) ----
