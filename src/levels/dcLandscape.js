@@ -116,14 +116,14 @@ function grow(kind, variant, far) {
   for (let i = 0; i < at.length; i += 3) if (at[i] !== at[i + 1] && at[i + 1] !== at[i + 2] && at[i] !== at[i + 2]) g.i.push(at[i], at[i + 1], at[i + 2]);
   ico.dispose();
   // the sprays on it
-  const n = far ? 16 : { elm: 86, oak: 78, linden: 58, cherry: 62, small: 40, pine: 64, holly: 46 }[kind];
+  const few = far ? (Q_LOW ? 11 : 14) : 0, n = few || { elm: 86, oak: 78, linden: 58, cherry: 62, small: 40, pine: 64, holly: 46 }[kind];
   for (let i = 0; i < n; i++) {
     const y = 1 - (i + 0.5) / n * (kind === 'holly' ? 1.95 : 1.86), l = Math.sqrt(Math.max(0, 1 - y * y)), a = i * 2.39996 + S, d = V(Math.cos(a) * l, y, Math.sin(a) * l), p = skin(d, far ? 0.92 : 0.9 + hash(i, S) * 0.14);
     const N = lit(p), out = kind === 'pine' ? V(d.x, 0.75, d.z).normalize() : N.clone().add(V(hash(i, S + 1) - 0.5, hash(i, S + 2) - 0.4, hash(i, S + 3) - 0.5).multiplyScalar(0.9)).normalize();
-    g.card(p, out, K.r * (far ? 0.62 : kind === 'pine' ? 0.36 : 0.36) * (0.8 + hash(i, S + 4) * 0.45) * (kind === 'elm' || kind === 'oak' ? 0.92 : 1.08), hash(i, S + 5) * 6.28, cellOf(kind, i % 2), tone(p, 0.86 + hash(i, S + 6) * 0.3), N);
+    g.card(p, out, K.r * (far ? 0.62 * Math.sqrt(16 / few) : 0.36) * (0.8 + hash(i, S + 4) * 0.45) * (kind === 'elm' || kind === 'oak' ? 0.92 : 1.08), hash(i, S + 5) * 6.28, cellOf(kind, i % 2), tone(p, 0.86 + hash(i, S + 6) * 0.3), N);
   }
   // the wood
-  const [r0, r1, th] = K.trunk, top = V((hash(S, 1) - 0.5) * 0.1, far ? Math.max(th, base + tall * 0.22) : th, (hash(S, 2) - 0.5) * 0.1), sides = far ? 4 : 7;
+  const [r0, r1, th] = K.trunk, top = V((hash(S, 1) - 0.5) * 0.1, far ? Math.max(th, base + tall * 0.22) : th, (hash(S, 2) - 0.5) * 0.1), sides = far ? (Q_LOW ? 3 : 4) : 7;
   if (K.stems) for (let i = 0; i < (far ? 2 : K.stems); i++) { const a = i * 6.2832 / K.stems + S; g.limb(V(Math.cos(a) * 0.05, -0.03, Math.sin(a) * 0.05), V(Math.cos(a) * K.r * 0.34, th + 0.25, Math.sin(a) * K.r * 0.34), r0, r1, far ? 3 : 5, bark, 0.9); }
   else {
     if (!far) g.limb(V(0, -0.04, 0), V(0, 0.16, 0), r0 * 1.45, r0, sides, bark, 0.86);
