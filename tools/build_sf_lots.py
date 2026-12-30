@@ -21,7 +21,8 @@ def rect(x,z,w,d,c,s): return Polygon([(x+c*u*w/2+s*v*d/2, z-s*u*w/2+c*v*d/2) fo
 D=[rect(x,z,o[0]*2,o[1]*2,o[2],o[3]) if o else box(x-w/2,z-d/2,x+w/2,z+d/2) for x,z,w,d,h,o in json.load(open(IN+'/drawn_bare.json')) if h>.5]; TD=STRtree(D)
 other=[fix(p['polygon']) for p in L['parks'] if len(p['polygon'])>2]+[fix(w['polygon']) for w in L['water'] if len(w.get('polygon') or [])>2]+[box(*y) for y in S['yard']]+[Polygon([(-58.3,-109.6),(-58.8,-118.8),(-45.4,-110.4)]).buffer(.4), Point(-49.9,-111.7).buffer(2.4)]
 other+=[rect(l['x'],l['z'],l['w'],l['d'],math.cos(l.get('rot') or 0),math.sin(l.get('rot') or 0)) for l in L['landmarks'] if l.get('kind') not in('district','line','bridge')]; TO=STRtree(other)
-taken=set(); [taken.update(re.findall(r"'((?:fill_)?b\d+)'",open(f,encoding='utf8').read())) for f in glob.glob(R+'src/levels/sf*.js')]
+taken={'fill_b%d'%i for i in (0,1,2,3,16)} # (on the railway's yard and Willie Mays Plaza: sfStation.js clearYard)
+[taken.update(re.findall(r"'((?:fill_)?b\d+)'",open(f,encoding='utf8').read())) for f in glob.glob(R+'src/levels/sf*.js')]
 def biggest(p,ang,st=.3):
     c,s=math.cos(ang),math.sin(ang); q=shapely.transform(p,lambda a:np.c_[a[:,0]*c-a[:,1]*s,a[:,0]*s+a[:,1]*c]); X0,Z0,X1,Z1=q.bounds; nx,nz=int((X1-X0)/st),int((Z1-Z0)/st)
     if nx<4 or nz<4: return None
