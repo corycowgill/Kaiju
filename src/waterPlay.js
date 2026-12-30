@@ -67,10 +67,9 @@ const SHALLOW = 0.15;   // depth under which a moving kaiju pushes a surge at th
 
 /** How far below the streets a kaiju's feet come down here. A large one's foot does not fit into the railway's cut. */
 function _below(world, x, z) {
-  const river = world.drop?.(x, z) || 0;
-  return river || (MINI.k < 1 && world.cutDepth ? world.cutDepth(x, z) : 0);
+  return riverDrop(world, x, z) || (MINI.k < 1 && world.cutDepth ? world.cutDepth(x, z) : 0);
 }
-export const riverDrop = (world, x, z) => world.drop?.(x, z) || 0;
+export const riverDrop = (world, x, z) => world.drop?.(x, z) || (world.cutWide && world.cutDepth(x, z)) || 0; // (cutWide: a freeway's cut, which takes a large one's foot too)
 
 /** Movement speed multiplier for the kaiju at its current depth. */
 export function wadeSpeedMult() { return 1 - SLOW_DEEP * WADE.depth; }

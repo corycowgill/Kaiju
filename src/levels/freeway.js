@@ -38,11 +38,12 @@ function _chains(ways, atStreet) {
 /**
  * o: K, scene, world, buildings, grid, animators (the level's); ways: [{ points, width, layer }], streets: the roads under them;
  * H: how high a deck lies; pins: [{ x, z, h }] an end of a way there lies at h (a bridge's deck); lines: [{ pts, h: [...], hw }] decks
- * with heights of their own; mats: { concrete, asphalt, white, yellow }; isWater; splash; bounds; lite.
+ * with heights of their own (run: with the freeway's traffic on them); bed(x, z): how low the ground lies there, 0 at the level of the streets
+ * (a freeway in its cut: seattleFreeway.js); mats: { concrete, asphalt, white, yellow }; isWater; splash; bounds; lite.
  * A way that leaves the map goes on straight for `tail` past its edge (wetFar: the water out there).
  * Returns { decks, stats, crosses(x, z, w, d, rot, h): does a box h high there stand in a deck }.
  */
-export function raiseFreeways({ K, scene, world, buildings, grid, animators, ways, streets, H = 3, pins = [], lines = [], mats, isWater, splash = null, bounds: B, lite = false, skip = null, wetFar = isWater, tail = 240 }) {
+export function raiseFreeways({ K, scene, world, buildings, grid, animators, ways, streets, H = 3, pins = [], lines = [], mats, isWater, splash = null, bounds: B, lite = false, skip = null, wetFar = isWater, tail = 240, bed = null }) {
   const corners = new Map(); // (where a freeway comes down into a street: they share a point there)
   for (const r of streets) for (const p of r.points) corners.set(_key(p), p);
   const atStreet = (x, z) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const p = corners.get((Math.round(x * 2) + i) + ':' + (Math.round(z * 2) + j)); if (p && Math.hypot(p[0] - x, p[1] - z) < 0.6) return true; } return false; };
@@ -75,7 +76,7 @@ export function raiseFreeways({ K, scene, world, buildings, grid, animators, way
     return near.deck ? near : null;
   };
   const add = (P, h, hw, own = false) => {
-    const D = { P, h, hw, own, s: [0], R: null, id: decks.length };
+    const D = { P, h, hw, own, g: P.map((p) => (bed ? Math.min(0, bed(p[0], p[1])) : 0)), s: [0], R: null, id: decks.length };
     for (let i = 1; i < P.length; i++) D.s.push(D.s[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
     D.R = P.map((p, i) => { // (to the right, mitred)
       const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, rx = -(b[1] - a[1]) / l, rz = (b[0] - a[0]) / l;
@@ -99,7 +100,7 @@ export function raiseFreeways({ K, scene, world, buildings, grid, animators, way
     }
     return [P, V];
   };
-  for (const l of lines) { const [P, h] = sample(l.pts, l.h); add(P, h, l.hw, true); }
+  for (const l of lines) { const [P, h] = sample(l.pts, l.h); add(P, h, l.hw, !l.run); }
   for (const c of chains) {
     // (its height by the map's layers, rounded off; each end brought to where it has to be)
     const [P, up] = sample(c.pts, c.up.map((v) => H + (Math.max(1, Math.min(2, v)) - 1) * 1.9));
@@ -152,7 +153,7 @@ export function raiseFreeways({ K, scene, world, buildings, grid, animators, way
   const onStreet = LK.roadIndex(streets, 0.35, 0), ROAD = 0.05;
   const mark = () => Object.fromEntries(Object.entries(G).map(([k, g]) => [k, g.pos.length / 3]));
   for (const D of decks) {
-    const { P, h, hw, s, R } = D, n = P.length, total = s[n - 1], N = Math.max(1, Math.round(total / PIECE));
+    const { P, h, g, hw, s, R } = D, n = P.length, total = s[n - 1], N = Math.max(1, Math.round(total / PIECE));
     const at = (i, o, y) => [P[i][0] + R[i][0] * o, y, P[i][1] + R[i][1] * o];
     // which sides have a parapet: not where another deck lies alongside at this height
     const side = [-1, 1].map((e) => P.map((p, i) => { const q = at(i, e * (hw + 0.05), 0), y = h[i]; return !over(q[0], q[2], D, (v) => Math.abs(v - y) < 0.7, -0.1); }));
@@ -160,10 +161,10 @@ export function raiseFreeways({ K, scene, world, buildings, grid, animators, way
     const pierAt = new Map();
     for (let t = Math.min(4, total / 2), wide = 6.4; t < total - 1; t += wide) { // a pier every 32 m (45 under a high deck), moved along it if a street is in the way
       for (const o of [0, 1.5, -1.5, 2.6, -2.6]) {
-        const i = s.findIndex((v) => v >= t + o); if (i < 1 || h[i] < 1.1) continue;
+        const i = s.findIndex((v) => v >= t + o); if (i < 1 || h[i] - g[i] < 1.1) continue;
         wide = h[i] > 6 ? 9 : 6.4;
         const [x, z] = P[i];
-        if (onStreet(x, z, 0) || over(x, z, D, (v) => v < h[i] - 0.8 && v > 0.2)) continue;
+        if (onStreet(x, z, 0) || over(x, z, D, (v) => v < h[i] - 0.8 && (v > 0.2 || g[i] < -0.2))) continue;
         pierAt.set(i, true); break;
       }
     }
@@ -172,10 +173,10 @@ export function raiseFreeways({ K, scene, world, buildings, grid, animators, way
       const i0 = Math.round(k * (n - 1) / N), i1 = Math.round((k + 1) * (n - 1) / N); if (i1 <= i0) continue;
       const from = mark();
       for (let i = i0; i < i1; i++) {
-        const j = i + 1, y0 = h[i] + ROAD, y1 = h[j] + ROAD, flat = Math.max(h[i], h[j]) < 0.12;
+        const j = i + 1, y0 = h[i] + ROAD, y1 = h[j] + ROAD, flat = Math.max(h[i] - g[i], h[j] - g[j]) < 0.12;
         quad(G.asphalt, at(i, -hw, y0), at(i, hw, y0), at(j, hw, y1), at(j, -hw, y1), true);
-        const lo = (y) => (y < 0.95 ? 0 : y - GIRDER); // (near the ground it is a ramp between walls)
-        const b0 = lo(h[i]), b1 = lo(h[j]);
+        const hung = Math.min(h[i] - g[i], h[j] - g[j]) >= 0.95, lo = (k) => (hung ? h[k] - GIRDER : g[k] - (g[k] < 0 ? 0.2 : 0)); // (near the ground it is a ramp between walls)
+        const b0 = lo(i), b1 = lo(j);
         if (!flat) for (const e of [-1, 1]) {
           const f = (a, b, c, d) => (e > 0 ? quad(G.concrete, a, b, c, d) : quad(G.concrete, d, c, b, a)), O = hw + T;
           const rail = side[e < 0 ? 0 : 1][i] && side[e < 0 ? 0 : 1][j], t0 = y0 + (rail ? RAIL : -0.12), t1 = y1 + (rail ? RAIL : -0.12);
@@ -184,9 +185,9 @@ export function raiseFreeways({ K, scene, world, buildings, grid, animators, way
           f(at(i, e * O, t0), at(j, e * O, t1), at(j, e * (hw - 0.04), t1), at(i, e * (hw - 0.04), t0));
           f(at(i, e * (hw - 0.04), t0), at(j, e * (hw - 0.04), t1), at(j, e * (hw - 0.04), y1), at(i, e * (hw - 0.04), y0));
           // (a line of shade under the edge: the deck oversails its girders)
-          if (b0 && b1) f(at(i, e * (O + 0.08), y0 - 0.14), at(j, e * (O + 0.08), y1 - 0.14), at(j, e * (O + 0.08), y1 + 0.02), at(i, e * (O + 0.08), y0 + 0.02));
+          if (hung) f(at(i, e * (O + 0.08), y0 - 0.14), at(j, e * (O + 0.08), y1 - 0.14), at(j, e * (O + 0.08), y1 + 0.02), at(i, e * (O + 0.08), y0 + 0.02));
         }
-        if (b0 && b1) quad(G.concrete, at(i, hw, b0), at(i, -hw, b0), at(j, -hw, b1), at(j, hw, b1));
+        if (hung) quad(G.concrete, at(i, hw, b0), at(i, -hw, b0), at(j, -hw, b1), at(j, hw, b1));
         // paint: the edge lines and the lanes, where this deck's surface is the one that shows
         const mid = (o) => { const p = at(i, o, 0), q = at(j, o, 0), x = (p[0] + q[0]) / 2, z = (p[2] + q[2]) / 2, y = (y0 + y1) / 2; const u = over(x, z, D, (v) => Math.abs(v + ROAD - y) < 0.7); return !u || (u.deck.id > D.id && u.d > Math.abs(o)) || u.d > u.deck.hw - 0.1; };
         const paint = (g, o, w) => quad(g, at(i, o - w, y0 + 0.018), at(i, o + w, y0 + 0.018), at(j, o + w, y1 + 0.018), at(j, o - w, y1 + 0.018), true);
@@ -196,8 +197,8 @@ export function raiseFreeways({ K, scene, world, buildings, grid, animators, way
       // the piers under it: a column (two, under a high deck) and a crosshead
       const stand = mark();
       for (let i = i0; i < i1; i++) if (pierAt.has(i)) {
-        const r = Math.hypot(R[i][0], R[i][1]) || 1, c = R[i][0] / r, sn = R[i][1] / r, [x, z] = P[i], top = h[i] - GIRDER, tall = h[i] > 6, w = tall ? 0.85 : 0.72;
-        for (const o of tall ? [-hw * 0.55, hw * 0.55] : [0]) box(G.concrete, x + c * o, 0, z + sn * o, w, 0, w * 0.8, c, sn, top - 0.3);
+        const r = Math.hypot(R[i][0], R[i][1]) || 1, c = R[i][0] / r, sn = R[i][1] / r, [x, z] = P[i], top = h[i] - GIRDER, tall = h[i] > 6, foot = g[i] - (g[i] < 0 ? 0.2 : 0), w = tall ? 0.85 : 0.72;
+        for (const o of tall ? [-hw * 0.55, hw * 0.55] : [0]) box(G.concrete, x + c * o, foot, z + sn * o, w, 0, w * 0.8, c, sn, top - 0.3);
         box(G.concrete, x, top - 0.36, z, hw * 1.7, 0.36, 0.72, c, sn);
       }
       const a = P[i0], b = P[i1], x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2, high = Math.max(h[i0], h[i1], h[(i0 + i1) >> 1]);
@@ -254,6 +255,8 @@ export function raiseFreeways({ K, scene, world, buildings, grid, animators, way
     });
     drive(0);
   });
+  // (where a freeway lies in the ground a kaiju treads on its cars: they are flat, and what follows them stops)
+  if (bed) world.fellHooks?.push((x, z, r) => { for (const c of cars) if (!c.flat && c.y < 0.5 && Math.hypot(c.x - x, c.z - z) < r + 0.5) { c.flat = c.stop = true; world.onCarDestroyed?.(); } });
   const _at = { x: 0, y: 0, z: 0, ry: 0, rx: 0, piece: null };
   const place = (c) => {
     const { P, h, s, R } = c.D; let i = c.i; if (i > s.length - 2 || s[i] > c.s) i = 0; while (i < s.length - 2 && s[i + 1] < c.s) i++; c.i = i;
@@ -276,11 +279,11 @@ export function raiseFreeways({ K, scene, world, buildings, grid, animators, way
       if (!c.stop) {
         const ahead = c.D.pieces[Math.min(c.D.pieces.length - 1, Math.floor((c.s + 3.2) / c.D.per))], here = c.D.pieces[Math.min(c.D.pieces.length - 1, Math.floor(c.s / c.D.per))];
         if (here && all(here)) c.stop = true;
-        else if (!(ahead && all(ahead))) { c.s += c.v * dt; if (c.s > c.D.total - 0.2) { c.s = 0.2; c.i = 0; } }
+        else if (!(ahead && all(ahead)) && !(bed && cars.some((q) => q.flat && q.D === c.D && q.s > c.s && q.s - c.s < 2.6 && Math.abs(q.o - c.o) < 1))) { c.s += c.v * dt; if (c.s > c.D.total - 0.2) { c.s = 0.2; c.i = 0; } }
       } else if (c.done) continue;
-      place(c);
-      M4.compose(V.set(_at.x, _at.y, _at.z), Q4.setFromEuler(E.set(_at.rx, _at.ry, 0, 'YXZ')), ONE);
-      if (c.stop && _at.piece) { fallen(_at.piece, Math.max(0, _at.piece.t), F4); M4.premultiply(F4); if (_at.piece.t >= 1) c.done = true; }
+      place(c); c.x = _at.x; c.y = _at.y; c.z = _at.z; if (c.flat) { c.done = true; ONE.y = 0.24; }
+      M4.compose(V.set(_at.x, _at.y, _at.z), Q4.setFromEuler(E.set(_at.rx, _at.ry, 0, 'YXZ')), ONE); ONE.y = 1;
+      if (c.stop && !c.flat && _at.piece) { fallen(_at.piece, Math.max(0, _at.piece.t), F4); M4.premultiply(F4); if (_at.piece.t >= 1) c.done = true; }
       for (const im of fleet[c.kind]) im.setMatrixAt(c.slot, M5.multiplyMatrices(M4, im.userData.local));
     }
     for (const l of fleet) for (const im of l) im.instanceMatrix.needsUpdate = true;

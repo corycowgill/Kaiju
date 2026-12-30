@@ -25,6 +25,7 @@ import { horizonMesh, outerGround } from './horizon.js';
 import { settleLots, cellTaken, cellOffRoad, isNeedle } from './lots.js';
 import { pierDecks, PIER_Y } from './piers.js';
 import { raiseFreeways } from './freeway.js';
+import { sinkFreeway } from './seattleFreeway.js';
 import { assetURL } from '../assetCache.js';
 import { splashPool } from './chicago_harbor.js';
 import { bakeShoreField, makeWaterMaterial, waterUniforms, waterFX } from './chicago_water.js';
@@ -51,6 +52,7 @@ for (const h of _HEROES) SEATTLE_LANDMARK_GLBS.push({ id: h.id, file: h.file, tr
 // The cartographer's layout (the integrator's placeholder before it: seattle_layout_placeholder.json,
 // devtools/seattle/integrator/make_placeholder.mjs)
 const LAYOUT_URL = './assets/levels/seattle_layout.json';
+const I5_URL = './assets/levels/seattle_i5.json';
 // The cartographer's tree survey ([x, z, kind, osm]; layout meta.trees: false when there is none)
 const TREES_URL = './assets/levels/seattle_trees.json';
 // Where the traffic lights are, from the survey (tools/build_chicago_signals.py): { signals: [[x, z], ...] }
@@ -119,6 +121,7 @@ export async function loadSeattleLayout() {
       if (r.ok) _layout[key] = await r.json();
     } catch (e) { /* optional */ }
   }
+  { const q = await fetch(I5_URL, { cache: 'no-cache' }); if (q.ok) _layout.i5 = await q.json(); } // (the freeway's cut: seattleFreeway.js)
   try {
     const sg = await fetch(SIGNALS_URL, { cache: 'no-cache' });
     if (sg.ok) _layout.signals = (await sg.json()).signals;
@@ -614,6 +617,7 @@ export function buildSeattle(scene, world, opts, K) {
     return m;
   };
 
+  const i5 = L.i5 ? sinkFreeway(L.i5, lite) : null;
   // ---- ground ----
   const GROUND = Math.max(B.maxX - B.minX, B.maxZ - B.minZ) + 1000;
   {
@@ -626,7 +630,7 @@ export function buildSeattle(scene, world, opts, K) {
     ground.rotation.x = -Math.PI / 2;
     ground.position.set(cxB, 0, czB);
     ground.receiveShadow = true;
-    ground.renderOrder = 1;
+    ground.renderOrder = 1; ground.userData.ground = true;
     ground.matrixAutoUpdate = false; ground.updateMatrix();
     scene.add(ground);
   }
@@ -787,7 +791,7 @@ export function buildSeattle(scene, world, opts, K) {
   const heroBoxes = LMS.filter((lm) => !OWN.has(lm.id)).map((lm) => [lm.x, lm.z, lm.w / 2 + 0.3, lm.d / 2 + 0.3, Math.cos(lm.rotY || 0), Math.sin(lm.rotY || 0)]);
   const onHero = (x, z) => heroBoxes.some(([X, Z, w, d, c, s]) => { const p = x - X, q = z - Z; return Math.abs(p) < 60 && Math.abs(q) < 60 && Math.abs(p * c - q * s) < w && Math.abs(p * s + q * c) < d; });
   const onLandmark = (x, z) => onOwn(x, z) || onHero(x, z)
-    || noTree.some((poly) => pointInPoly(x, z, poly));
+    || noTree.some((poly) => pointInPoly(x, z, poly)) || !!i5?.has(x, z);
   for (const q of L.paths) for (const pts of clipVenue(q.points, 0)) addBatch(ribbon(pts, -Math.max(0.3, q.width / 2), Math.max(0.3, q.width / 2), 0.04), D.gravel);
   const inBuilding = LK.lotIndex(L.buildings, 0.25); // (the survey's trees and the map's outlines do not agree everywhere: crowns came up through the roofs)
   const treeOK = (x, z, poly) => (!poly || pointInPoly(x, z, poly)) && !isWater(x, z) && !onRoad(x, z, 1.2) && !onLandmark(x, z) && !inBuilding(x, z);
@@ -1266,16 +1270,17 @@ export function buildSeattle(scene, world, opts, K) {
   // ---- the freeways on their piers: I-5 down the east side, SR 99 and its ramps, Aurora Avenue ----
   let freeway = null;
   {
-    freeway = raiseFreeways({ K, scene, world, buildings, grid, animators, ways: roads.filter((r) => r.expressway).map((r) => ({ points: r.points, width: r.width, layer: r.layer })), streets: roads.filter((r) => !r.expressway), H: 13 * S, isWater, splash: waterSplash, bounds: B, lite,
+    freeway = raiseFreeways({ K, scene, world, buildings, grid, animators, ways: roads.filter((r) => r.expressway).map((r) => ({ points: r.points, width: r.width, layer: r.layer })), streets: roads.filter((r) => !r.expressway), H: 13 * S, ...(i5 && { lines: i5.lines, skip: i5.skip, bed: i5.bed }), isWater, splash: waterSplash, bounds: B, lite,
       wetFar: (x, z) => isWater(x, z) || farWater.some((p) => pointInPoly(x, z, p.polygon)), mats: { concrete: M.concrete, asphalt: roadMat, white: M.whiteLine, yellow: M.yellow } });
     // (the ground under them is asphalt: yards and car parks)
     for (const D of freeway.decks) {
       let run = [];
       const lay = () => { if (run.length > 1) addBatch(ribbon(run, -D.hw, D.hw, 0.036), roadMat); run = []; };
-      D.P.forEach((p, i) => { if (D.h[i] > 0.12 && inPlayBox(p[0], p[1]) && !isWater(p[0], p[1])) run.push(p); else lay(); });
+      D.P.forEach((p, i) => { if (D.h[i] > 0.12 && !D.g[i] && inPlayBox(p[0], p[1]) && !isWater(p[0], p[1])) run.push(p); else lay(); });
       lay();
     }
     stats.freeways = freeway.stats;
+    if (i5) stats.i5 = i5.build({ scene, world, addBatch, polygonGeom, tree: (x, z, s, kind) => { scene.add(makeParkTree(x, z, s * PS, kind)); trees++; }, clear: (x, z) => !inBuilding(x, z) && !onRoad(x, z, 0.4) });
   }
 
   // ---- Elliott Bay: the Washington State ferries out of Colman Dock, a container ship, Harbor Island's cranes ----
@@ -1674,6 +1679,7 @@ export function buildSeattle(scene, world, opts, K) {
 
   animators.push(K.makePigeonFlock(scene));
   instance();
+  i5?.cuts.open(scene);
   K.mergeStaticMeshes(scene);
 
   // Pedestrians: on land inside the bounds, spawned on sidewalks
