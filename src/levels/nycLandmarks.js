@@ -9,10 +9,11 @@ import { buildTowers } from './nycTowers.js';
 import { buildCivic } from './nycCivic.js';
 import { buildCorners } from './nycCorners.js';
 import { buildHouses } from './nycHouses.js';
+import { buildFeet } from './nycTowerFeet.js';
 
 export function buildNycOwn(c) {
   skin();
   const t = {};
-  for (const [name, f] of [['lincoln', buildLincoln], ['highLine', buildHighLine], ['theatres', buildTheatres], ['rockefeller', buildRockefeller], ['towers', buildTowers], ['civic', buildCivic], ['corners', buildCorners], ['houses', buildHouses]]) t[name] = f(c);
+  for (const [name, f] of [['lincoln', buildLincoln], ['highLine', buildHighLine], ['theatres', buildTheatres], ['rockefeller', buildRockefeller], ['towers', buildTowers], ['civic', buildCivic], ['corners', buildCorners], ['houses', buildHouses], ['feet', buildFeet]]) t[name] = f(c);
   if (c.world) c.world.nycOwn = t;
 }
