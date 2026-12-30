@@ -8,7 +8,7 @@ html[data-localized=true] :is(.mc-body b,.tour-launch,.sheet-btn,.mn-back,.start
 html:is(:lang(ja),:lang(zh-CN)) :is(.start-btn,.trailer-btn,.sheet-btn,.tour-launch,.tour-selection,#deployment-selection,.level-card span,.mc-body b,.go-menu-btn,.mini-toast.hint) { word-break:keep-all;overflow-wrap:anywhere }
 html[data-localized=true] .mc-body b { font-size:clamp(18px,2.3vw,34px);line-height:1.15 }
 html[data-localized=true] .tour-launch { font-size:clamp(14px,1.6vw,24px);max-width:42vw }
-html[data-localized=true] #sprint-btn { font-size:11px;letter-spacing:0 }html[data-localized=true] #grab-btn { font-size:12px;letter-spacing:0 }
+html[data-localized=true] :is(#sprint-btn,#view-btn) { font-size:11px;letter-spacing:0 }html[data-localized=true] #grab-btn { font-size:12px;letter-spacing:0 }
 html[data-localized=true] .tour-controls { letter-spacing:.03em;line-height:1.5 }
 html[data-localized=true] :is(.mn-head,.fs-label,.trophy-tier,.pp-section-title,.hc-thresholds) { letter-spacing:.04em }
 html[data-localized=true]:not(:lang(ja)) :is(.jp,.jp-sub,.mc-jp,.jp-line,#fs-jp) { display:none!important }

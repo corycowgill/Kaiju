@@ -253,6 +253,7 @@ body[data-input="pad"] .cx-bump { display: inline-block; }
 body.touch.touch-left:not(.lone-mode) #joy-zone { left: auto; right: 0; }
 body.touch.touch-left:not(.lone-mode) #joystick { left: auto; right: calc(var(--safe-r) + var(--sp-3)); }
 body.touch.touch-left:not(.lone-mode) #sprint-btn { left: auto; right: calc(var(--safe-r) + var(--sp-3)); }
+body.touch.touch-left:not(.lone-mode) #view-btn { left: auto; right: calc(var(--safe-r) + var(--sp-3) + 48px + var(--sp-3)); }
 body.touch.touch-left:not(.lone-mode) #vs-moves { left: auto; right: calc(var(--safe-r) + var(--sp-3) + 55px); }
 body.touch.touch-left:not(.lone-mode) #attack-btn { right: auto; left: calc(var(--safe-l) + var(--sp-3)); }
 body.touch.touch-left:not(.lone-mode) #powers { right: auto; left: calc(var(--safe-l) + var(--sp-3) + var(--smash) / 2); }

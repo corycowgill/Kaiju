@@ -8,6 +8,7 @@ import { createLessons, firstLanguage, texts, STEPS } from './firstStreetSteps.j
 const $ = (id) => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
 const OPEN = { still: 1.3, fly: 5, hands: 2.8, first: 3.4 }; // (seconds from the first frame shown: the camera sets off, for what is made ready behind the logo holds a frame up here and there; it is down, the controls answer, the first lesson. The logo goes by itself: index.html)
 const END = { see: 6.5, black: 1.5, stay: 2.4 }; // (s: the last blow is watched, the picture goes, the last line stands; then the menu's page takes it over)
+const LOOK = 2.5; // (s: a look round through its eyes, nothing on the screen but that, before the way back is shown)
 const READ = 2.2; // (s: the title stands at least this long before the city shows behind it)
 
 /** g: what game.js lends (its state and world, the hand, the keys' names, the marker light...). */
@@ -16,7 +17,7 @@ export function createFirstStreet(g) {
   let stored = null; try { stored = localStorage.getItem('kaiju_language_v1'); } catch { /* none */ }
   const lang = firstLanguage(stored, navigator.languages || [navigator.language]), t = texts(lang);
   if (!stored && lang !== 'en') g.i18n.setLanguage(lang);
-  let at = -1, clock = 0, walked = null, tanks = [], bus = null, target = null, thrown = 0, left = false, after = 0, shown = '', pad = false, padWas = false, marked = null, parked = 0;
+  let at = -1, clock = 0, walked = null, tanks = [], bus = null, target = null, thrown = 0, left = false, after = 0, shown = '', pad = false, padWas = false, marked = null, parked = 0, quiet = 0;
   const lessons = createLessons((s) => { if (s) g.audio.tone(660, 0.09); begin(s); say(); });
   const at0 = new THREE.Vector3(), from = new THREE.Vector3(), look = new THREE.Vector3(), q0 = new THREE.Quaternion(), m4 = new THREE.Matrix4(), pose = { p: new THREE.Vector3(), q: new THREE.Quaternion(), on: false };
 
@@ -52,7 +53,7 @@ export function createFirstStreet(g) {
     if (p && (bus = g.standCar(scene, 'cta_bus', p))) state.cars.push(bus);
   }
   function begin(s) {
-    target = null; after = 0; marked = null;
+    target = null; after = 0; marked = null; quiet = s?.id === 'back' ? at + LOOK : 0;
     if (!s) { g.audio.tone(880, 0.16); return; }
     if (s.id === 'smash') target = pickBuilding();
     if (s.id === 'grab') park();
@@ -87,12 +88,12 @@ export function createFirstStreet(g) {
     write('GRAB CAR', 'E'); setTimeout(() => { if (at < OPEN.hands) write('', ''); }, 700);
   }
   function say() {
-    const s = at > OPEN.first && !left ? lessons.now() : null, box = $('ft-say'), line = s ? `${s.id}|${pad}` : '';
+    const s = at > OPEN.first && at >= quiet && !left ? lessons.now() : null, box = $('ft-say'), line = s ? `${s.id}|${pad}` : '';
     if (line === shown) return; shown = line;
     for (const o of document.querySelectorAll('.ft-now')) o.classList.remove('ft-now');
     if (!s) { box.classList.remove('on'); return; }
     fill(s); box.classList.remove('on'); void box.offsetWidth; box.classList.add('on');
-    const hud = { move: 'joystick', smash: 'attack-btn', grab: 'grab-btn', throw: 'grab-btn', beam: 'pw-beam', ult: 'pw-ult' }[s.id];
+    const hud = { move: 'joystick', smash: 'attack-btn', eyes: 'view-btn', back: 'view-btn', grab: 'grab-btn', throw: 'grab-btn', beam: 'pw-beam', ult: 'pw-ult' }[s.id];
     if (hud) $(hud)?.classList.add('ft-now');
   }
 
@@ -119,6 +120,7 @@ export function createFirstStreet(g) {
       state.hp = Math.max(state.hp, state.maxHp * 0.4);
       if (at > OPEN.hands) {
         if (walked) { const d = Math.hypot(k.x - walked.x, k.z - walked.z); if (d < 12 && Math.hypot(state.vel.x, state.vel.z) > 2) lessons.tell('walk', d); walked.copy(k); } else walked = k.clone();
+        if (s === 'eyes' || s === 'back') { lessons.tell('view', g.firstPerson() ? 1 : 0); if (quiet && at >= quiet) { quiet = 0; say(); } }
         if (g.grab.held && s === 'grab') lessons.tell('held'); else if (s === 'grab' && (!bus || bus.dead) && world.time - parked > 2.5) park();
         if (s === 'throw' && thrown && !g.flight.live.length && !g.grab.held) { after += dt; if (after > 0.35) { thrown = 0; lessons.tell('hit'); } }
         if (s === 'throw' && !thrown && !g.grab.held && (after += dt) > 1.2) { thrown = 0; lessons.tell('hit'); } // (it broke in the hand)

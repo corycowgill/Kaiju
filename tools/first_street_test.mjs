@@ -53,10 +53,12 @@ test('the lessons follow one another by doing them, and what is learned stays', 
   const seen = [], l = createLessons((s) => seen.push(s?.id));
   assert.equal(l.now().id, 'move'); assert.ok(!l.has('beam')); assert.ok(l.has('stomp'));
   assert.ok(!l.tell('walk', 9)); assert.ok(!l.tell('burnt', 0)); assert.ok(l.tell('walk', 9)); assert.ok(l.has('melee')); assert.ok(!l.has('grab'));
-  assert.ok(l.tell('fell')); assert.ok(!l.tell('hit')); assert.ok(l.tell('held')); assert.ok(l.tell('hit')); assert.ok(l.has('beam')); assert.ok(!l.tell('burnt', 1)); assert.ok(l.tell('burnt', 0));
+  assert.ok(l.tell('fell'));
+  assert.ok(!l.tell('view', 0), 'it is behind the kaiju already'); assert.ok(l.tell('view', 1)); assert.ok(!l.tell('view', 1)); assert.ok(!l.has('grab')); assert.ok(l.tell('view', 0));
+  assert.ok(!l.tell('hit')); assert.ok(l.tell('held')); assert.ok(l.tell('hit')); assert.ok(l.has('beam')); assert.ok(!l.tell('burnt', 1)); assert.ok(l.tell('burnt', 0));
   assert.ok(l.has('grab') && l.has('ult')); assert.ok(l.tell('ult')); assert.ok(l.done); assert.equal(l.now(), null); assert.ok(!l.tell('ult'));
-  assert.deepEqual(seen, ['smash', 'grab', 'throw', 'beam', 'ult', undefined]);
-  const quick = createLessons(); assert.ok(quick.tell('fell')); assert.equal(quick.now().id, 'grab', 'who smashes before walking knows both');
+  assert.deepEqual(seen, ['smash', 'eyes', 'back', 'grab', 'throw', 'beam', 'ult', undefined]);
+  const quick = createLessons(); assert.ok(quick.tell('fell')); assert.equal(quick.now().id, 'eyes', 'who smashes before walking knows both');
   for (const s of STEPS) assert.ok(s.act === null || ACTIONS.some((a) => a.id === s.act), s.id);
 });
 test('its words are in the five languages, and those the game has too are the same', () => {

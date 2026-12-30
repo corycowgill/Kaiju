@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.39.2', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.39.3', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -2761,7 +2761,7 @@ const _touchControls = []; // extra control elements a mode registered (ctx.inpu
 function isOnControl(target) {
   if (!target || !target.closest) return false;
   for (let i = 0; i < _touchControls.length; i++) if (_touchControls[i].contains(target)) return true;
-  return !!target.closest('#joy-zone, #attack-btn, #sprint-btn, #grab-btn,#pause-btn, #vs-moves, #lone-hud button, #powers, #menu, #gameover, #pause-menu, #upgrade-modal, #trophy-room, #championship-tour, #havoc-challenges, #player-profiles, #local-controls');
+  return !!target.closest('#joy-zone, #attack-btn, #sprint-btn, #grab-btn, #view-btn, #pause-btn, #vs-moves, #lone-hud button, #powers, #menu, #gameover, #pause-menu, #upgrade-modal, #trophy-room, #championship-tour, #havoc-challenges, #player-profiles, #local-controls');
 }
 window.addEventListener('touchstart', (e) => {
   if (!touchUI || state.gameOver || !state.kaiju) return;
@@ -3796,6 +3796,7 @@ async function _firstRest() {
     const tank = new Tank(0, 0).root, lent = _makeTracers(), rock = makeRubbleChunk(1, true), g = new THREE.Group(), held = spawnCars(g, 1, 380, 40)[0];
     for (const o of [tank, rock, held?.root]) o?.traverse((m) => { if (m.isMesh) m.castShadow = true; });
     await warm([tank, ...lent, rock, held?.root].filter(Boolean), 'tank and throw');
+    if (_fpArms && !_fpOn) await warm([_fpArms.mesh], 'first person'); // (its lesson: the arms' first drawing held the change of view up)
     if (held) held.dead = true; disposeInstance(tank);
   } catch (e) { console.warn('[first visit] not all of it is warm:', e); }
 }
@@ -4824,7 +4825,7 @@ function _hideRunHUD() {
   const ce = document.getElementById('combo');
   if (ce) ce.style.opacity = '0';
   _hudComboOn = false;
-  for (const id of ['joy-zone', 'joystick', 'attack-btn', 'sprint-btn', 'grab-btn']) document.getElementById(id)?.classList.add('hidden');
+  for (const id of ['joy-zone', 'joystick', 'attack-btn', 'sprint-btn', 'grab-btn', 'view-btn']) document.getElementById(id)?.classList.add('hidden');
   resetJoystick();
   touchInput.attackHeld = false;
 }
@@ -9327,7 +9328,7 @@ function _hudPrewarmBegin() {
   const hud = $('hud'), powers = $('powers'), obj = $('wave-objective'), boss = $('boss-bar');
   const modal = $('upgrade-modal'), cards = $('upgrade-cards'), msg = $('message'), banner = $('wave-banner');
   const extra = [], bounty = $('bounty-chip');
-  const touchIds = ['joy-zone', 'joystick', 'attack-btn', 'sprint-btn'];
+  const touchIds = ['joy-zone', 'joystick', 'attack-btn', 'sprint-btn', 'view-btn'];
   _hudPrewarm = { imgs: [], anim: 0, wr: null, trophy: null, restore: () => {
     clearInterval(_hudPrewarm && _hudPrewarm.anim);
     try { if (_hudPrewarm && _hudPrewarm.wr) _hudPrewarm.wr(); } catch (e) { /* hud.start() restores it too */ }
@@ -9848,10 +9849,16 @@ function _setCamView(v) {
   _camView = v === 'first' ? 'first' : 'third';
   toastMini(_camView === 'first' ? 'FIRST PERSON' : 'THIRD PERSON');
 }
+const _viewBtn = document.getElementById('view-btn'); // (touch: VIEW, beside RUN)
+let _viewTouch = false;
+_viewBtn?.addEventListener('touchstart', (e) => { e.preventDefault(); _viewTouch = true; }, { passive: false });
 function _viewTick() {
-  if (_mode !== MODES.waves || lone || duel || wrestling || localMatch || onlineSession || state.gameOver) return;
+  const can = _mode === MODES.waves && !lone && !duel && !wrestling && !localMatch && !onlineSession && !state.gameOver, tapped = _viewTouch;
+  _viewTouch = false;
+  if (_viewBtn && _viewBtn.classList.contains('hidden') === (can && touchUI)) _viewBtn.classList.toggle('hidden', !(can && touchUI));
+  if (!can) return;
   const [a, b] = controls.kb('view');
-  if ((a !== null && _keyHit[a]) || (b !== null && _keyHit[b]) || padInput.pressed.view) _setCamView(_camView === 'first' ? 'third' : 'first');
+  if (tapped || (a !== null && _keyHit[a]) || (b !== null && _keyHit[b]) || padInput.pressed.view) _setCamView(_camView === 'first' ? 'third' : 'first');
 }
 // ---- KAIJU CAM (src/kaijuCam): the run taped as it is played, its highlights behind the result
 // screen, and the replay theater (WATCH REPLAY): any moment of the run, from any camera.
@@ -11632,7 +11639,7 @@ if (_FIRST) {
     state, world, scene, camera, controls, i18n, touchUI, audio, spawnPlace: () => world.spawn,
     key: _powerKey, pad: _powerPad, padName, grab: _grab, flight: _flight, streetPoints, standCar, Tank, restrictShadowCasters,
     beam: _bountyBeamMesh, control: _pctl, setCameraOverride, message: showMessage, spawnCivilians, slowMo,
-    bodyHeight: () => state.kaiju?._camH || 22,
+    bodyHeight: () => state.kaiju?._camH || 22, firstPerson: () => _fpOn,
   });
   if (window.__qa) window.__qa.first = _firstStreet;
   startGame('cindervault').then((ok) => { if (ok) { window.__taste.ready(); _firstStreet.show(); _firstRest().then(() => import('./firstStreetAhead.js')).then((m) => m.fetchAhead()).catch(() => { /* the menu loads as it always does */ }); } else window.__taste.leave(null); });

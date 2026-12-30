@@ -7,6 +7,8 @@ export const FLAG = 'kaiju_first_taste_v1';
 export const STEPS = Object.freeze([
   { id: 'move', say: 'WALK DOWN THE STREET', act: null, label: 'MOVE' },
   { id: 'smash', say: 'BRING THAT BUILDING DOWN', act: 'melee', label: 'SMASH' },
+  { id: 'eyes', say: 'SWITCH TO FIRST PERSON', act: 'view', label: 'VIEW' },
+  { id: 'back', say: 'SWITCH BACK TO THIRD PERSON', act: 'view', label: 'VIEW' },
   { id: 'grab', say: 'PICK UP THE BUS', act: 'grab', label: 'GRAB' },
   { id: 'throw', say: 'THROW IT AT THE TANK', act: 'grab', label: 'THROW' },
   { id: 'beam', say: 'BURN THE TANKS', act: 'beam', label: 'BEAM' },
@@ -14,7 +16,8 @@ export const STEPS = Object.freeze([
 ].map(Object.freeze));
 const WALK = 16;
 
-/** The lessons over what happens in the street. tell(event, n): 'walk' (n: how far), 'fell' (a building), 'held', 'hit' (what was thrown
+/** The lessons over what happens in the street. tell(event, n): 'walk' (n: how far), 'fell' (a building), 'view' (n: 1 through its eyes, 0 from
+ *  behind it), 'held', 'hit' (what was thrown
  *  arrived), 'burnt' (n: tanks left), 'ult'. Returns true when that ended the lesson. */
 export function createLessons(onStep = () => {}) {
   let i = 0, walked = 0;
@@ -27,6 +30,7 @@ export function createLessons(onStep = () => {}) {
       const s = now()?.id;
       if (event === 'walk') { walked += n; return s === 'move' && walked >= WALK && next(); }
       if (event === 'fell') return (s === 'move' || s === 'smash') ? (i = 1, next()) : false; // (who smashes before walking knows both)
+      if (event === 'view') return ((s === 'eyes' && n > 0) || (s === 'back' && n <= 0)) && next();
       if (event === 'held') return s === 'grab' && next();
       if (event === 'hit') return s === 'throw' && next();
       if (event === 'burnt') return s === 'beam' && n <= 0 && next();

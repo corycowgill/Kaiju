@@ -8,7 +8,7 @@
 #local-controls p { line-height:1.5;letter-spacing:.5px }
 #local-connection { display:none;position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:70;max-width:90vw;pointer-events:none;font:14px var(--f-display),sans-serif;letter-spacing:1px }
 #local-connection:not(:empty) { display:block;background:#6e2321;color:#fff0d5;padding:10px;text-align:center }
-body.local-play #help,body.local-play #powers,body.local-play #joy-zone,body.local-play #joystick,body.local-play #attack-btn,body.local-play #sprint-btn,body.local-play #wr-touch,body.local-play #wr-defend-btn { display:none!important }
+body.local-play #help,body.local-play #powers,body.local-play #joy-zone,body.local-play #joystick,body.local-play #attack-btn,body.local-play #sprint-btn,body.local-play #view-btn,body.local-play #wr-touch,body.local-play #wr-defend-btn { display:none!important }
 body.local-play #rotate-hint { display:none!important }
 @media(max-width:600px) { .local-seats { font-size:10px;gap:5px }.local-seats span { display:none } }
 body.local-play .local-prompt { display:flex;align-items:center;gap:8px }
