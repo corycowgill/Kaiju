@@ -301,6 +301,8 @@ export class Skin {
     const at = ([u, v]) => this._p(x + u * cs, y + v, z - u * sn, ...N, ...(c ? [c.u0 + (c.u1 - c.u0) * (u / w + 0.5), c.v0 + (c.v1 - c.v0) * v / h] : f)), o = at([0, sp * 0.5]), I = P.map(at); for (let i = 0; i < I.length; i++) this.a.idx.push(o, I[i], I[(i + 1) % I.length]);
     return this;
   }
+  /** A round spot on a wall that faces +z before the turn. */
+  disc(c, r, x, y, z, ry = 0, n = 16) { return this.at(x, y, z, ry, () => { const t = flat(c); for (let i = 0; i < n; i++) { const a = i / n * 6.28318, b = (i + 1) / n * 6.28318; this._q([[0, 0, 0], [Math.cos(a) * r, Math.sin(a) * r, 0], [Math.cos(b) * r, Math.sin(b) * r, 0]], [0, 0, 1], [t, t, t]); } }); }
   /** The moulding round such a head: t broad, o out of the wall; legs: down to its foot. */
   hood(c, w, h, x, y, z, ry = 0, t = 0.06, o = 0.05, n = 8, rise = 0.5, legs = true) {
     return this.at(x, y, z, ry, () => {
