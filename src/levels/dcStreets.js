@@ -75,14 +75,14 @@ BANNERS.forEach(([t, fg, bg], i) => { MAKE['banner' + i] = (m) => { const f = wo
 const REACH = { flags: 260, flex: 110, bollard: 130, scooter: 110, banner0: 200, banner1: 200, banner2: 200, banner3: 200, banner4: 200, banner5: 200, twin: 300, arm: 300, metro: 300, stop: 240, shelter: 260, bikes: 200 };
 const PHONE = { twin: 2, arm: 2, stop: 1, shelter: 1, bikes: 2, metro: 1 };
 
-/** c: { K, scene, world, lite, shut(x, z): the Title Match stands here, trod, prop }; J: dc_streets.json. */
+/** c: { K, scene, world, lite, shut(x, z): the Title Match stands here, tar(x, z): a carriageway, trod, prop }; J: dc_streets.json. */
 export function layStreetThings(c, J) {
   const { K, scene, lite, prop, trod } = c;
   for (const [kind, l] of Object.entries(J.at)) {
     const k = kind.replace('^', ''), y = k === kind ? 0 : 0.06; // (^: on the pavement before the houses, a kerb's height up)
     const every = lite ? PHONE[k] || (k === 'globe' ? 2 : 0) : 1; if (!every) continue;
     for (let i = 0; i < l.length; i += 3 * every) {
-      const x = l[i] / 100, z = l[i + 1] / 100, ry = l[i + 2] / 100; if (c.shut(x, z)) continue;
+      const x = l[i] / 100, z = l[i + 1] / 100, ry = l[i + 2] / 100; if (c.shut(x, z) || k !== 'flex' && c.tar(x, z)) continue; // (the white posts of a cycle track are meant to be out there)
       if (k === 'globe') lampAt(c, prop, x, z, ry, y);
       else if (k === 'metro' && K.hasProp('dc_metro_pylon')) { const p = K.cloneProp('dc_metro_pylon', 0.95); p.position.set(x, y, z); p.rotation.y = ry; p.userData.instance = true; p.userData.instanceTile = Infinity; scene.add(p); }
       else if (MAKE[k]) prop(thing(k === 'post' ? 'postbox' : 'st_' + k, MAKE[k]), x, z, ry, 1, y, lite ? 0 : REACH[k] || 170);
@@ -92,7 +92,7 @@ export function layStreetThings(c, J) {
   // the names of the streets, green, one over the other on a thin post
   const plate = J.names.map((n) => words(n, '#f4f6f0', '#12613c', { h: 32, font: '600 %px "Helvetica Neue", Arial, sans-serif', pad: 18, edge: '#f4f6f0' }));
   for (const [X, Z, ...w] of J.plates) {
-    const x = X / 100, z = Z / 100; if (c.shut(x, z)) continue; const m = new Mason(1, false); m.at(x, z, 0, () => {
+    const x = X / 100, z = Z / 100; if (c.shut(x, z) || c.tar(x, z)) continue; const m = new Mason(1, false); m.at(x, z, 0, () => {
       m.box(0x8d9294, 0.03, 1.24, 0.03, 0, 0, 0, 'b');
       for (let k = 0; k < 2; k++) { const f = m.frame(plate[w[k * 2]]), h = 0.125, l = Math.min(0.92, h * f[2] / f[3]), y = 1.0 + k * 0.135; for (const t of [0, Math.PI]) m.at(0, 0, w[k * 2 + 1] / 100 + t, () => m.pic(plate[w[k * 2]], [-l / 2, 0.017], [l / 2, 0.017], y, y + h)); }
     }); trod.add(smooth(), m.geometry(), x, z, 0.15);

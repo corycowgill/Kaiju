@@ -14,12 +14,12 @@ const BOX = (m) => {
   for (let i = 0; i < 6; i++) { const t = i * 1.05 + 0.4; bush(m, LEAVES[i % 3], Math.cos(t) * 0.13, Math.sin(t) * 0.13, 0.066, 0.06 + (i % 3) * 0.018, 5, y - 0.01); }
 };
 
-/** c: { shut(x, z): the Title Match stands here, prop, trod, tree(x, z, scale, kind), lawn(rings, y) }; J: dc_greens.json. */
+/** c: { shut(x, z): the Title Match stands here, tar(x, z): a carriageway, prop, trod, tree(x, z, scale, kind), lawn(rings, y) }; J: dc_greens.json. */
 export function layGreens(c, J, lite) {
-  for (const [kind, l] of Object.entries(J.trees)) for (let i = 0; i < l.length; i += 3 * (lite ? 3 : 1)) if (!c.shut(l[i] / 100, l[i + 1] / 100)) c.tree(l[i] / 100, l[i + 1] / 100, l[i + 2] / 100, kind);
+  for (const [kind, l] of Object.entries(J.trees)) for (let i = 0; i < l.length; i += 3 * (lite ? 3 : 1)) if (!c.shut(l[i] / 100, l[i + 1] / 100) && !c.tar(l[i] / 100, l[i + 1] / 100)) c.tree(l[i] / 100, l[i + 1] / 100, l[i + 2] / 100, kind);
   for (const p of J.yards) { const r = p.map(unpack), [x, z] = r[0][0]; if (!c.shut(x, z)) c.lawn(r, 0.026); }
   if (lite) return;
-  for (let i = 0, b = J.boxes; i < b.length; i += 4) if (!c.shut(b[i] / 100, b[i + 1] / 100)) c.prop(thing('treebox', BOX), b[i] / 100, b[i + 1] / 100, b[i + 2] / 100, 1, b[i + 3] ? 0.06 : 0.01, 120);
+  for (let i = 0, b = J.boxes; i < b.length; i += 4) if (!c.shut(b[i] / 100, b[i + 1] / 100) && !c.tar(b[i] / 100, b[i + 1] / 100)) c.prop(thing('treebox', BOX), b[i] / 100, b[i + 1] / 100, b[i + 2] / 100, 1, b[i + 3] ? 0.06 : 0.01, 120);
   for (let i = 0, g = J.gardens; i < g.length; i += 6) {
     const [x0, z0, x1, z1, deep] = g.slice(i, i + 5).map((v) => v / 100), side = g[i + 5], x = (x0 + x1) / 2, z = (z0 + z1) / 2, len = Math.hypot(x1 - x0, z1 - z0); if (c.shut(x, z)) continue;
     // (the fence along x, the street before it at -z, the house behind at +z)

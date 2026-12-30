@@ -121,6 +121,7 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
   // (a deck is one mesh a length: what the street lays on it goes to it in the deck's own tones. c: the street at work; what
   //  only passes under a bridge stays where it is)
   let cur = null;
+  const laid = [], patches = []; // (the pavements laid on the carriageway before the houses: apron; asphalt laid beside the streets' own: [ring, at a corner])
   const TONE = decks ? decks.tone : {}, up = (x, z, pad = 0) => (decks && cur ? decks.under(cur, x, z, pad) : null);
   const onDeck = (pts) => pts.some((p) => up(p[0], p[1]));
   /** What of a ribbon lies on a deck goes to the deck; the rest of it comes back as geometry (or null). */
@@ -179,7 +180,7 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
     const most = Math.max(...n.rays.map((r) => r.hw));
     if (n.ends && most > through + 0.3) {
       const disc = (r) => Array.from({ length: 12 }, (_, i) => [n.p[0] + Math.cos(i * Math.PI / 6) * r, n.p[1] + Math.sin(i * Math.PI / 6) * r]);
-      poly(walk, disc(most + sw), Y_WALK); poly(kerb, disc(most + KERB), Y_KERB); poly(tar, disc(most), Y_ROAD);
+      poly(walk, disc(most + sw), Y_WALK); poly(kerb, disc(most + KERB), Y_KERB); poly(tar, disc(most), Y_ROAD); patches.push([disc(most), false]);
     }
     if (n.rays.length < 3) continue;
     const rays = n.rays.slice().sort((a, b) => a.a - b.a);
@@ -192,7 +193,7 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
       const r = Math.min(bend, a.len - s - 0.4, b.len - t - 0.4);
       if (!(s > 0 && t > 0 && r > 0.3)) continue;
       const cut = (q) => [X, [X[0] + a.dx * q, X[1] + a.dz * q], [X[0] + b.dx * q, X[1] + b.dz * q]];
-      poly(kerb, cut(r + KERB * 1.7), Y_KERB); poly(tar, cut(r), Y_ROAD);
+      poly(kerb, cut(r + KERB * 1.7), Y_KERB); poly(tar, cut(r), Y_ROAD); patches.push([cut(r), true]);
     }
   }
   // (a scrap of pavement no bigger than a car, asphalt all round it, is no island: it lay in the middle of a junction like a dropped slab)
@@ -212,7 +213,7 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
         if (!q) break;
         rim.push([x + ux * (q + 0.15), z + uz * (q + 0.15)]);
       }
-      if (rim.length === 12) { filled.push([x, z]); poly(tar, rim, Y_ROAD); }
+      if (rim.length === 12) { filled.push([x, z]); poly(tar, rim, Y_ROAD); patches.push([rim, false]); }
     }
   }
   for (const [g, mat] of [[walk, swMat], [kerb, M.curb], [tar, asphalt]]) if (g[0].length) addBatch(geom(...g), mat);
@@ -414,7 +415,8 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
       const a0 = A ? reach(pts[0], ...d0, -s) : 0, a1 = B ? reach(pts[n], ...d1, s) : 0, Q = cut(pts, Math.max(0, -a0), len + Math.min(0, a1));
       if (Q.length < 2) continue;
       if (a0 > 0) Q[0] = [pts[0][0] + d0[0] * a0, pts[0][1] + d0[1] * a0]; if (a1 > 0) Q[Q.length - 1] = [pts[n][0] + d1[0] * a1, pts[n][1] + d1[1] * a1];
-      const P = _straighten(Q), o0 = s * (r.kerb + 0.09), o1 = s * (c.hw + 0.06), g = ribbon(P, Math.min(o0, o1), Math.max(o0, o1), y, uv); addBatch(g, swMat);
+      const P = _straighten(Q), o0 = s * (r.kerb + 0.09), o1 = s * (c.hw + 0.06), g = ribbon(P, Math.min(o0, o1), Math.max(o0, o1), y, uv), v0 = g.attributes.position.array;
+      laid.push({ width: Math.abs(o1 - o0) + 0.1, points: P.map((_, i) => [(v0[i * 6] + v0[i * 6 + 3]) / 2, (v0[i * 6 + 2] + v0[i * 6 + 5]) / 2]) }); addBatch(g, swMat);
       addBatch(ribbon(P, Math.min(s * r.kerb, o0), Math.max(s * r.kerb, o0), y + 0.004), M.curb);
       const e = ribbon(P, s * r.kerb, s * r.kerb + 0.001, 0), a = e.attributes.position.array, out = [[], [], []]; e.dispose();
       for (let i = 0; i + 1 < P.length; i++) { const k = i * 6, v = out[0].length / 3, p = [a[k], a[k + 2]], q = [a[k + 6], a[k + 8]]; out[0].push(p[0], Y_ROAD, p[1], q[0], Y_ROAD, q[1], q[0], y + 0.004, q[1], p[0], y + 0.004, p[1]); out[1].push(0, 0, 1, 0, 1, 1, 0, 1); if (s > 0) out[2].push(v, v + 1, v + 2, v, v + 2, v + 3); else out[2].push(v, v + 2, v + 1, v, v + 3, v + 2); }
@@ -560,8 +562,16 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
     scene.add(zm);
   }
 
+  const cells = new Map(), cellAt = (x, z) => Math.floor(x / 8) * 73856093 ^ Math.floor(z / 8) * 19349663; let sorted = false;
+  const onPatch = (x, z, pad) => { // (a post that may stand on the kerbstone may stand at a cut corner)
+    if (!sorted) { sorted = true; for (const q of patches) { const X = q[0].map((p) => p[0]), Z = q[0].map((p) => p[1]); for (let i = Math.floor(Math.min(...X) / 8); i <= Math.floor(Math.max(...X) / 8); i++) for (let j = Math.floor(Math.min(...Z) / 8); j <= Math.floor(Math.max(...Z) / 8); j++) { const k = cellAt(i * 8, j * 8); (cells.get(k) || cells.set(k, []).get(k)).push(q); } } }
+    return (cells.get(cellAt(x, z)) || []).some(([ring, corner]) => !(corner && pad < 0) && LK.pointInPoly(x, z, ring));
+  };
+  const onLaid = laid.length ? LK.roadIndex(laid, 0, 0) : () => false;
   return {
     on: (x, z, pad = 0) => on(x, z, pad),
+    /** On the carriageway as it is seen: not where a pavement is laid on it before the houses. */
+    bare: (x, z, pad = 0) => !onLaid(x, z, 0) && (on(x, z, pad) || onPatch(x, z, pad)),
     /** Where a signal mast stands at a junction: at the kerb on the left of the traffic coming in by one of its avenues,
      *  its arm over their lanes: [x, z, ry], or null when every such corner is in some other street's lanes. */
     signal(net, node, w0 = majorW) {
