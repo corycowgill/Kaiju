@@ -175,8 +175,13 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
       const disc = (r) => Array.from({ length: 12 }, (_, i) => [n.p[0] + Math.cos(i * Math.PI / 6) * r, n.p[1] + Math.sin(i * Math.PI / 6) * r]);
       poly(walk, disc(most + sw), Y_WALK); poly(kerb, disc(most + KERB), Y_KERB); poly(tar, disc(most), Y_ROAD);
     }
-    if (n.rays.length < 3) continue;
     const rays = n.rays.slice().sort((a, b) => a.a - b.a);
+    // (two pieces of one street that end here and bend a little: outside the bend a wedge of kerb was left between them, as wide as a car on a wide street)
+    if (n.ends) for (let i = 0; i < rays.length; i++) {
+      const a = rays[i], b = rays[(i + 1) % rays.length], turn = ((b.a - a.a) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2); if (turn < Math.PI + 0.02 || turn > 4.2) continue;
+      for (const [to, e, y] of [[walk, sw, Y_WALK], [kerb, KERB, Y_KERB], [tar, 0, Y_ROAD]]) poly(to, [n.p, [n.p[0] - a.dz * (a.hw + e), n.p[1] + a.dx * (a.hw + e)], [n.p[0] + b.dz * (b.hw + e), n.p[1] - b.dx * (b.hw + e)]], y);
+    }
+    if (n.rays.length < 3) continue;
     for (let i = 0; i < rays.length; i++) {
       const a = rays[i], b = rays[(i + 1) % rays.length], turn = ((b.a - a.a) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
       if (turn < 0.7 || turn > 2.6) continue;

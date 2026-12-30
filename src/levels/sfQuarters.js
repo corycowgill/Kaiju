@@ -87,7 +87,9 @@ export function dressQuarters(c, kit) {
   const tables = (name, step, share, box, parasol = 0.5) => along(name, step, (x, z, dx, dz, H) => { for (const s of [-1, 1]) { if (hash(z, x * s) > share) continue; const nx = -dz * s, nz = dx * s, w = wall.find(x, z, nx, nz, H + 0.3, H + 3); if (w === null || w < H + 0.72) continue; const o = Math.min(w - 0.36, H + 0.62), X = x + nx * o, Z = z + nz * o; if (clear(X, Z, 0.22) && put(hash(X, Z) < parasol && PR.shade ? PR.shade : PR.cafe, X, Z, hash(Z, X) * TAU, 1, lite ? Infinity : 420)) tally('cafe tables', X, Z); } }, box);
   tables(/^Columbus Avenue$/, lite ? 4 : 1.25, 0.62, [-190, -250, -28, -96], 0.35); tables(/^(Green Street|Vallejo Street)$/, lite ? 5 : 1.5, 0.4, [-90, -160, -30, -100], 0.3); tables(/^Belden Place$/, 0.95, 0.95, null, 0.8); tables(/^Maiden Lane$/, 1.5, 0.75, [-37, 100, 14, 112], 0.7);
   tables(/^(Polk Street|Union Street)$/, lite ? 8 : 3, 0.35, null, 0.3); tables(/^(Hayes Street|Valencia Street|Jefferson Street|Beach Street)$/, lite ? 8 : 2.6, 0.4, null, 0.5);
-  const BAND = once('bands', tricolour); c.J.bands = (x, z) => x < -30 && x > -190 && z < -98 && z > -250; c.J.band = BAND;
+  { // (Columbus Avenue's lamp posts wear the Italian colours: where sf.js puts its lamps)
+    const BAND = once('bands', tricolour); if (!lite) for (const e of c.net.edges) { if (e.name !== 'Columbus Avenue') continue; const w = e.laneOff * 4, A = c.net.nodes[e.a]; for (const s of [-1, 1]) for (let t = Math.min(6, e.len / 2) + (s > 0 ? 4 : 0); t < e.len - 3; t += 8) { const x = A.x + e.dx * t - e.dz * s * (w / 2 + 0.25), z = A.z + e.dz * t + e.dx * s * (w / 2 + 0.25); if (!streets.on(x, z) && put(BAND, x, z, 0, 1, 300)) tally('tricolour bands', x, z); } }
+  }
 
   // ---- what the map has at the kerb ----
   const E = J.fur || {}, seg = new Map(), SC = 24; roads.forEach((r) => { for (let i = 0; i + 1 < r.points.length; i++) { const [ax, az] = r.points[i], [bx, bz] = r.points[i + 1], w = r.width / 2 + 3; for (let q = Math.floor((Math.min(ax, bx) - w) / SC); q <= Math.floor((Math.max(ax, bx) + w) / SC); q++) for (let k = Math.floor((Math.min(az, bz) - w) / SC); k <= Math.floor((Math.max(az, bz) + w) / SC); k++) { const h = q * 8192 + k, l = seg.get(h); if (l) l.push(r, i); else seg.set(h, [r, i]); } } });
@@ -99,7 +101,8 @@ export function dressQuarters(c, kit) {
       if (clear(X, Z, pad) && !wall.at(X + b.ux * pad, Z + b.uz * pad) && !wall.at(X - b.ux * pad, Z - b.uz * pad)) return [X, Z, Math.atan2(-nx, -nz)]; } return null;
   };
   const used = new Map(), room = (x, z, r) => { const k = (i, j) => i * 8192 + j, i = Math.floor(x / 4), j = Math.floor(z / 4); for (let q = -1; q < 2; q++) for (let w = -1; w < 2; w++) for (const p of used.get(k(i + q, j + w)) || []) if (Math.hypot(p[0] - x, p[1] - z) < r + p[2]) return false; const l = used.get(k(i, j)); if (l) l.push([x, z, r]); else used.set(k(i, j), [[x, z, r]]); return true; };
-  const at = (list, name, back, r, geo, most = Infinity) => { let n = 0; for (const [x, z] of list || []) { if (n >= most) break; const q = kerb(x, z, back, r); if (q && room(q[0], q[1], r) && put(geo, q[0], q[1], q[2], 1, lite ? Infinity : 420)) { n++; tally(name, q[0], q[1]); } } };
+  const at = (list, name, back, r, geo, most = Infinity) => { // (r: half its length; what it needs of depth is no more than it stands back)
+    let n = 0; for (const [x, z] of list || []) { if (n >= most) break; const q = kerb(x, z, back, Math.min(r, back - 0.04)); if (q && room(q[0], q[1], r) && put(geo, q[0], q[1], q[2], 1, lite ? Infinity : 420)) { n++; tally(name, q[0], q[1]); } } };
   { const S1 = once('stairs', stairs(2.5, false)), S2 = once('stairs roofed', stairs(2.5, true)); // (they lie along the street)
     (E.subway || []).forEach(([x, z], i) => { const q = kerb(x, z, 0.62, 0.42); if (!q) return; const s = Math.sin(q[2]), k = Math.cos(q[2]); if (!clear(q[0] + k * 1.2, q[1] - s * 1.2, 0.3) || !clear(q[0] - k * 1.2, q[1] + s * 1.2, 0.3) || !room(q[0], q[1], 1.3)) return; if (put(i % 3 === 1 ? S2 : S1, q[0], q[1], q[2] + (i % 2 ? Math.PI : 0), 1, lite ? Infinity : 420)) tally('subway stairs', q[0], q[1]); }); }
   if (!lite) {
@@ -107,8 +110,35 @@ export function dressQuarters(c, kit) {
     at(E.post, 'letter boxes', 0.24, 0.12, once('post', letterBox)); at(E.phone, 'telephones', 0.26, 0.1, once('phone', phone)); at(E.cabinet, 'cabinets', 0.28, 0.22, once('cabinet', cabinet));
     at((E.rack || []).filter((_, i) => i % 3), 'bicycle racks', 0.2, 0.12, once('rack', rack)); at((E.rack || []).filter((_, i) => i % 3 === 0), 'bicycle racks', 0.24, 0.2, once('rack with one', (a) => { rack(a); bicycle(a, smooth(0x8a3a34), 0.03, 0.055, 0.12); }));
   }
+  known(c, kit, { clear, wall, tally, string, along, once });
   const t0 = performance.now(); yards(c, kit, { clear, wall, tally }); count.ms = Math.round(performance.now() - t0);
   count.at = spots; return count;
+}
+
+/** What stands or hangs in one place only. */
+function known(c, kit, { clear, wall, tally, string, along, once }) {
+  const { lite } = c, { hard, put } = kit, IRON = smooth(0x23282a), WHITE = smooth(0xf2efe6), STEEL = smooth(0xb9bfc2), GAY = [0xd8402c, 0xe8b02c, 0x2f8f8a, 0x3a63b0, 0xd8567c, 0x7a4aa0, 0x5a9a3a, 0xe87a2a].map(smooth);
+  // Umbrella Alley, off Beach Street: open umbrellas on wires from wall to wall
+  for (let i = 0; i < (lite ? 5 : 11); i++) { const t = i * (lite ? 2.4 : 1.1), z = -299.4 + t, x = -293.6 + t * 0.155; if (string(x, z, 0.153, 0.988, 0.2, 1.24 + (i % 2) * 0.16, 0.52, (a, u, y, k) => {
+    const q = GAY[(i * 3 + k * 5) % 8], q2 = (i + k) % 3 ? q : WHITE, r = 0.2; for (let n = 0; n < 8; n++) { const e = n * TAU / 8, e1 = e + TAU / 8, C = n % 2 ? q2 : q, p = [u + Math.cos(e) * r, y - 0.12, Math.sin(e) * r], p1 = [u + Math.cos(e1) * r, y - 0.12, Math.sin(e1) * r], top = [u, y - 0.02, 0]; a.face(C, p1, p, top).face(C, p, p1, top); }
+    a.cyl(DARK, 0.005, 0.005, 0.24, 4, u, y - 0.25); }, 0.05)) tally('umbrellas', x, z); }
+  // Language of the Birds, Broadway and Columbus: open books in flight over the corner, lit from within
+  if (!lite) hard.piece(-49.9, -111.7, 1.3, 0.5, (a) => {
+    for (const [x, z] of [[-1.5, -0.35], [1.5, 0.1], [0.1, 0.7]]) a.cyl(IRON, 0.02, 0.03, 2.1, 8, x, 0.04, z); for (const [p, q] of [[[-1.5, 2.1, -0.35], [1.5, 2.1, 0.1]], [[1.5, 2.1, 0.1], [0.1, 2.1, 0.7]], [[0.1, 2.1, 0.7], [-1.5, 2.1, -0.35]]]) a.limb(DARK, p, q, 0.005, 0.005, 3);
+    for (let i = 0; i < 23; i++) { const t = i / 23, e = t * TAU * 2.1, x = -1.15 + t * 2.3, y = 1.62 + Math.sin(e) * 0.2 + hash(i, 3) * 0.16, z = -0.15 + Math.cos(e) * 0.24 + t * 0.15; a.limb(DARK, [x, y + 0.02, z], [x, 2.09, z * 0.6], 0.0022, 0.0022, 3);
+      a.at(x, y, z, hash(i, 1) * 1.6 - 0.8, (b) => { const w = 0.1, d = 0.065, h = 0.055; for (const s of [-1, 1]) for (const l of [0, 0.35]) { const p = [0, l * 0.02, -d], q = [0, l * 0.02, d], u = [s * w, h * (1 - l), d * 0.94], v = [s * w, h * (1 - l), -d * 0.94]; b.face('lit', p, q, u, v).face('lit', v, u, q, p); } }); }
+  }) !== false && tally('flying books', -49.9, -111.7);
+  { const g = c.geom([-58.3, 0.0465, -109.6, -58.8, 0.0465, -118.8, -45.4, 0.0465, -110.4], [0, 0, 0, 4.6, 6.4, 0], [0, 2, 1]); c.addBatch(g, kit.S.plaza); } // (its corner, paved)
+  // Maiden Lane's gates, folded back against the kerbs by day
+  for (const [x, z, s] of [[9.6, 102.33, -1], [-31, 108.93, 1]]) for (const e of [-1, 1]) { const dx = -0.987 * -s, dz = 0.158 * -s, X = x + 0.158 * e * 2.4, Z = z + 0.987 * e * 2.4; hard.piece(X, Z, 0.7, Math.atan2(-dz, dx), (a) => {
+    a.box(IRON, 0.09, 1.0, 0.09, -0.7, 0.04).ball(GOLD, 0.055, -0.7, 1.09, 0); for (const y of [0.1, 0.42, 0.78]) a.box(IRON, 1.34, 0.022, 0.022, 0, y); for (let i = 0; i <= 11; i++) { const u = i / 11; a.box(IRON, 0.012, 0.74 + Math.sin(u * Math.PI / 2) * 0.2, 0.012, 0.66 - u * 1.3, 0.07); a.ball(GOLD, 0.014, 0.66 - u * 1.3, 0.83 + Math.sin(u * Math.PI / 2) * 0.2, 0, 1, 1, 1, 6); }
+    for (let i = 0; i < 5; i++) a.at(-0.52 + i * 0.26, 0.6, 0.012, 0, (b) => { for (let n = 0; n < 8; n++) { const p = n * TAU / 8, q = p + TAU / 8; b.limb(GOLD, [Math.cos(p) * 0.09, Math.sin(p) * 0.09, 0], [Math.cos(q) * 0.09, Math.sin(q) * 0.09, 0], 0.006, 0.006, 3); } }); }); tally('Maiden Lane gates', X, Z); }
+  // the crab stands by the wharf's wheel: boiling pots, a counter with ice and crabs, a striped roof
+  const RED2 = smooth(0xc8371f), BLUE = smooth(0x2a5a8a), stand = once('crab stand', (a) => {
+    a.box(WHITE, 1.1, 0.3, 0.36, 0, 0.04).box(BLUE, 1.12, 0.05, 0.37, 0, 0.16).box(STEEL, 1.16, 0.02, 0.42, 0, 0.34).box(smooth(0xdfe9ee), 0.6, 0.03, 0.28, -0.22, 0.36); for (let i = 0; i < 12; i++) { const x = -0.47 + (i % 6) * 0.1, z = -0.06 + (i > 5 ? 0.12 : 0); a.ball(RED2, 0.036, x, 0.405, z, 1.2, 0.7, 1, 6); for (const s of [-1, 1]) a.limb(RED2, [x + s * 0.02, 0.4, z], [x + s * 0.055, 0.42, z + 0.035], 0.009, 0.006, 4); }
+    for (const x of [0.22, 0.42]) a.cyl(STEEL, 0.085, 0.085, 0.16, 12, x, 0.36).cyl(smooth(0x8e9698), 0.09, 0.09, 0.015, 12, x, 0.52); for (const x of [-0.55, 0.55]) for (const z of [-0.16, 0.2]) a.box(STEEL, 0.022, 0.6, 0.022, x, 0.35, z);
+    for (let i = 0; i < 8; i++) { const C = i % 2 ? WHITE : RED2, x0 = -0.6 + i * 0.15, x1 = x0 + 0.15; a.face(C, [x0, 0.9, 0.36], [x1, 0.9, 0.36], [x1, 1.06, -0.2], [x0, 1.06, -0.2]).face(C, [x1, 0.89, 0.36], [x0, 0.89, 0.36], [x0, 1.05, -0.2], [x1, 1.05, -0.2]).face(C, [x0, 0.82, 0.36], [x1, 0.82, 0.36], [x1, 0.9, 0.36], [x0, 0.9, 0.36]).face(C, [x1, 0.82, 0.355], [x0, 0.82, 0.355], [x0, 0.9, 0.355], [x1, 0.9, 0.355]); } });
+  c.steam = []; for (let i = 0; i < 5; i++) { const X = -196.6 + (i % 2) * 0.03, Z = -346.6 + i * 1.32; if (clear(X, Z, 0.26) && put(stand, X, Z, -Math.PI / 2, 1, lite ? Infinity : 500)) { tally('crab stands', X, Z); c.steam.push([X, 0.58, Z + 0.32]); } }
 }
 
 /** The ground inside the blocks: gardens behind the houses, a fence between each and the next, shrubs, a shed, washing on a line; south of

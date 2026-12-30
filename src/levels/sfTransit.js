@@ -138,11 +138,18 @@ export function layTransit(c, kit) {
     if (name === 'f') for (let i = 3; i + 3 < pts.length; i++) { const [x, z] = pts[i]; if (i - last < 9 || onBed(x, z, 1)) continue; const h = dist(pts[i - 1], pts[i + 1]) || 1, dx = (pts[i + 1][0] - pts[i - 1][0]) / h, dz = (pts[i + 1][1] - pts[i - 1][1]) / h, r = c.roadAt(x, z, dx, dz); if (!r) continue; last = i; const w = r.half + 0.25, o = r.off; if (near(x - dz * (w + o), z + dx * (w + o), 2.8)) continue; span(x, z, -dz, dx, -w * 0.02, w + o, [[x, 1.86, z]]); if (!/^Market/.test(r.name)) stand(POST, x - dz * (w + o), z + dx * (w + o), 0, 0.04); }
   }
   // (the trolley coaches': two pairs, one over each way's lane; one over a street that runs one way)
-  for (const w of J.wires) for (const run of clipped(w)) for (let i = 1; i < run.length; i++) {
-    const a = run[i - 1], b = run[i], l = dist(a, b), dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l, n = Math.max(1, Math.round(l / 9)); if (l < 0.4) continue;
-    const r = c.roadAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, dx, dz), H = r ? r.half : 3, o0 = r ? r.off : 0, ways = r?.way ? [r.way * (H - 1.5)] : [-(H - 1.3), H - 1.3];
-    for (let k = 0; k < n; k++) for (const o of ways) for (const e of [-0.075, 0.075]) { const p = (t) => [a[0] + dx * l * t - dz * (o0 + o + e), WIRE_Y, a[1] + dz * l * t + dx * (o0 + o + e)]; wires.add([p(k / n), p((k + 1) / n)]); }
-    if (l > 5) for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, x = a[0] + dx * l * t - dz * o0, z = a[1] + dz * l * t + dx * o0; span(x, z, -dz, dx, -H - 0.25, H + 0.25, ways.map((o) => [x - dz * o, 1.84, z + dx * o])); }
+  // (pieces of one street end to end first, and at each bend the wires of the next stretch take up those of the last: nothing hangs loose)
+  for (const { pts } of LK.chainRoads(J.wires.map((points) => ({ points, width: 1, kind: 'wire' })))) for (const run of clipped(pts)) {
+    const seg = []; for (let i = 1; i < run.length; i++) {
+      const a = run[i - 1], b = run[i], l = dist(a, b), dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l; if (l < 0.4 && i + 1 < run.length) { run.splice(i, 1); i--; continue; } if (l < 0.4) continue;
+      const r = c.roadAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, dx, dz), H = r ? r.half : 3, o0 = r ? r.off : 0, ways = r?.way ? [r.way * (H - 1.5)] : [-(H - 1.3), H - 1.3];
+      const at = (p, o) => [p[0] - dz * (o0 + o), p[1] + dx * (o0 + o)], wire = ways.flatMap((o) => [-0.075, 0.075].map((e) => ({ e, o: o0 + o, a: at(a, o + e), b: at(b, o + e) }))); seg.push({ a, l, dx, dz, H, o0, ways, wire });
+    }
+    for (let i = 0; i + 1 < seg.length; i++) { const A = seg[i].wire, C = seg[i + 1].wire, like = (w, L) => L.reduce((q, v) => (v.e === w.e && (!q || Math.abs(v.o - w.o) < Math.abs(q.o - w.o)) ? v : q), null); for (const w of C) { const v = like(w, A); w.a = [(v.b[0] + w.a[0]) / 2, (v.b[1] + w.a[1]) / 2]; } for (const v of A) v.b = like(v, C).a; }
+    for (const { a, l, dx, dz, H, o0, ways, wire } of seg) {
+      const n = Math.max(1, Math.round(l / 9)); for (const { a: p, b: q } of wire) for (let k = 0; k < n; k++) wires.add([k / n, (k + 1) / n].map((t) => [p[0] + (q[0] - p[0]) * t, WIRE_Y, p[1] + (q[1] - p[1]) * t]));
+      if (l > 5) for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, x = a[0] + dx * l * t - dz * o0, z = a[1] + dz * l * t + dx * o0; span(x, z, -dz, dx, -H - 0.25, H + 0.25, ways.map((o) => [x - dz * o, 1.84, z + dx * o])); }
+    }
   }
   layStation(c, kit, wires);
   wires.build(scene, world, c.K);
