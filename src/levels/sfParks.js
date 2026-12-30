@@ -342,7 +342,7 @@ export function buildSfParks(c) {
   for (const p of [...J.ground.play?.g || [], ...J.ground.play?.d || []]) playground(kit, p);
 
   // ---- furniture ----
-  for (const [x, z, ry, plain] of J.bench) bench(x, z, ry, plain);
+  for (const [x, z, ry, plain] of inRows(J.bench, L.paths)) bench(x, z, ry, plain);
   for (const [x, z] of J.lamp) lamp(x, z);
   if (!lite) for (const [x, z] of J.bin) bin(x, z);
   if (!lite) for (const [x, z] of J.bollard) put(PR.bollard, x, z);
@@ -363,6 +363,19 @@ export function buildSfParks(c) {
 }
 
 const surfaces = ({ S, D }, P) => ({ lawn: S.lawn, rough: S.grass, slab: S.walk, path: S.walk, plaza: S.plaza, brick: P.brick, bed: P.bed, gravel: D.gravel, deck: S.deck || D.gravel, sand: P.sand, asphalt: S.asphalt });
+/** The benches of a row stand side by side. Where the map's bearings put one behind the other's back, across the path like rungs, they are
+ *  turned to face the path they stand at, and one that would then stand in its neighbour is left out. */
+export function inRows(list, paths) {
+  const rung = list.map(([x, z, ry], i) => list.some(([X, Z, r], k) => { const d = Math.hypot(X - x, Z - z); return k !== i && d < 0.62 && d > 0.02 && Math.abs(Math.cos(r - ry)) > 0.9 && Math.abs((X - x) * Math.sin(ry) + (Z - z) * Math.cos(ry)) / d > 0.75; })), out = [], set = [];
+  list.forEach((b, i) => {
+    if (!rung[i]) { out.push(b); return; }
+    const [x, z, ry, ...rest] = b; if (set.some((p) => Math.hypot(p[0] - x, p[1] - z) < 0.72)) return; set.push(b);
+    let best = 9, to = null; for (const { points: P } of paths) for (let k = 0; k + 1 < P.length; k++) { const [ax, az] = P[k], dx = P[k + 1][0] - ax, dz = P[k + 1][1] - az, l = dx * dx + dz * dz || 1e-6, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / l)), ex = ax + dx * t - x, ez = az + dz * t - z, d = Math.hypot(ex, ez); if (d < best && d > 0.1) { best = d; to = [ex, ez]; } }
+    const q = ry + Math.PI / 2; out.push([x, z, to && Math.sin(q) * to[0] + Math.cos(q) * to[1] < 0 ? q + Math.PI : q, ...rest]);
+  });
+  return out;
+}
+
 function hedges(scene, world, list, mat) {
   const pos = [], nor = [], uv = [], idx = [], pieces = [];
   for (const q of list) { const g = q.g, at = pos.length / 3; pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array); uv.push(...g.attributes.uv.array); for (const i of g.index.array) idx.push(at + i); pieces.push({ x: q.x, z: q.z, r: q.r, y: 0, at, n: pos.length / 3 - at }); g.dispose(); }

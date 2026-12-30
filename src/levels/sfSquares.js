@@ -81,9 +81,10 @@ function civicCenter(k) {
   }
   // United Nations Plaza: granite posts with a lamp on each, the names of the members on them; the fountain's blocks; market tents
   { const U = k.frame(-176, 290.6, R), post = k.PR.unPost ||= k.protoOf((a) => a.box(0xa19d94, 0.13, 0.95, 0.13).box(0xb4b0a6, 0.17, 0.05, 0.17, 0, 0.95).pane(smooth(0x55534d), 0.08, 0.5, 0, 0.3, 0.07).ball('lit', 0.085, 0, 1.08, 0, 1, 1, 1, 8));
-    for (let i = 0; i < 9; i++) for (const s of [-1, 1]) U.put(post, -11.5 + i * 2.5, s * 2.05);
-    for (let i = 0; i < 6; i++) for (const s of [-1, 1]) U.put(PR.tent, -11 + i * 1.55, s * 3.05, s > 0 ? 0 : Math.PI);
-    U.line(smooth(0xcfcac0), [[-13, 0], [11, 0]], 0.2, 0.062); for (let i = 0; i < 12; i++) U.rect(smooth(0xcfcac0), -12 + i * 2, 0, 0.12, 3.6, 0.062);
+    // (from Hyde Street's kerb on: the stalls stood across the street)
+    for (let i = 2; i < 9; i++) for (const s of [-1, 1]) U.put(post, -11.5 + i * 2.5, s * 2.05);
+    for (let i = 2; i < 8; i++) for (const s of [-1, 1]) U.put(PR.tent, -11 + i * 1.55, s * 3.05, s > 0 ? 0 : Math.PI);
+    U.line(smooth(0xcfcac0), [[-8, 0], [11, 0]], 0.2, 0.062); for (let i = 3; i < 12; i++) U.rect(smooth(0xcfcac0), -12 + i * 2, 0, 0.12, 3.6, 0.062);
   }
   { const F = k.frame(-157.1, 283.4, R); // (a sunken pool with great blocks of granite adrift in it, water thrown between them)
     const G = 0xa9a398; let i = 0;
@@ -94,7 +95,7 @@ function civicCenter(k) {
     F.railing([[-3.9, -2.5], [3.9, -2.5]], 0.2, 0x59605e, { bars: 0 });
   }
   const statue = (name, id, x, z, ry, w, h, d = w, c = GRANITE, o = {}) => k.place(id, x, z, ry, [w * 1.4, d * 1.4, h], (a) => pedestal(a, c, w, h, d, { plate: true, ...o }), { name, hp: 70, soft: false, tint: c });
-  statue('Simon Bolivar Monument', 'bolivar_pedestal', -184.8, 292.6, R + Math.PI / 2, 0.62, 0.8, 1.05, 0x6f6a66); statue('Abraham Lincoln', 'lincoln_pedestal', -247.3, 313, R + Math.PI / 2, 0.55, 0.5, 0.65); statue('Hall McAllister', 'mcallister_pedestal', -262.3, 288.2, R + Math.PI, 0.42, 0.62); statue('Ashurbanipal', 'ashurbanipal_pedestal', -202.3, 290.9, R + Math.PI, 0.5, 0.42, 0.5, 0x9a9488);
+  statue('Simon Bolivar Monument', 'bolivar_pedestal', -183.3, 292.4, R + Math.PI / 2, 0.62, 0.8, 1.05, 0x6f6a66); statue('Abraham Lincoln', 'lincoln_pedestal', -247.3, 313, R + Math.PI / 2, 0.55, 0.5, 0.65); statue('Hall McAllister', 'mcallister_pedestal', -262.3, 288.2, R + Math.PI, 0.42, 0.62); statue('Ashurbanipal', 'ashurbanipal_pedestal', -202.3, 290.9, R + Math.PI, 0.5, 0.42, 0.5, 0x9a9488);
   // Rickey's two steel L's that turn in the wind, by the library
   k.place('double_l_gyratory', -211.7, 302.9, R, [0.9, 0.9, 1.75], (a) => a.cyl(0x9a968c, 0.16, 0.18, 0.05, 10).cyl('steel', 0.03, 0.045, 1.2, 8, 0, 0.05), { name: 'Double L Excentric Gyratory', hp: 45, tint: 0xb9c0c4, uproot: { label: 'STEEL MOBILE', power: 0.7 }, own: (q, b) => {
     const p = k.PR.gyratoryArm ||= k.protoOf((a) => a.box('steel', 0.07, 0.95, 0.03, 0.3, -0.35).box('steel', 0.6, 0.07, 0.03, 0.03, -0.35)); const arms = [0, 1].map((i) => { const h = new THREE.Mesh(p, q.material); h.castShadow = h.receiveShadow = true; h.position.set(0, 1.28 + i * 0.03, i ? 0.05 : -0.05); q.add(h); return h; });
@@ -186,6 +187,6 @@ function market(k) {
   }
   // The Mechanics' granite with the punching press on it (its five men: wanted); Admission Day's shaft
   k.place('mechanics_monument', 93.6, 37.2, -0.785, [1.5, 0.95, 1.15], (a) => { a.box(0x8f897d, 1.5, 0.08, 0.95).box(0x9c968a, 1.3, 0.1, 0.78, 0, 0.08).box(0x9c968a, 1.12, 0.34, 0.6, 0, 0.18).box(0x9c968a, 1.2, 0.05, 0.68, 0, 0.52); const s = smooth(0x3f3a30); a.box(s, 0.5, 0.05, 0.44, 0.2, 0.57).box(s, 0.13, 0.44, 0.34, 0.3, 0.6).add(s, new THREE.TorusGeometry(0.15, 0.06, 6, 12, Math.PI * 1.2), 0.17, 0.84, 0, 0, 0, 1.6).box(s, 0.12, 0.2, 0.16, 0.02, 0.62).limb(s, [0.12, 0.98, 0], [-0.5, 1.1, 0], 0.022, 0.018, 5).add(s, new THREE.CylinderGeometry(0.17, 0.17, 0.04, 14).rotateX(Math.PI / 2), 0.3, 0.86, 0.2).add(s, new THREE.CylinderGeometry(0.17, 0.17, 0.04, 14).rotateX(Math.PI / 2), 0.3, 0.86, -0.2); a.pane('bronze', 0.4, 0.16, 0, 0.26, 0.312); }, { name: 'Mechanics Monument', hp: 90, soft: false, tint: 0x9c968a });
-  { const M = k.frame(93.6, 37.2, -0.785); M.disc(smooth(0x9c5a48), 0, 0, 2.1, 0.053).ring(smooth(0xc9c4b6), 0, 0, 1.75, 0.12, 0.061); for (let i = 0; i < 8; i++) M.put(k.PR.bollard, Math.cos(i / 8 * TAU + 0.4) * 2, Math.sin(i / 8 * TAU + 0.4) * 2); }
+  { const M = k.frame(93.6, 37.2, -0.785); M.disc(smooth(0x9c5a48), 0, 0, 2.1, 0.053).ring(smooth(0xc9c4b6), 0, 0, 1.75, 0.12, 0.061); for (let i = 0; i < 8; i++) { const u = Math.cos(i / 8 * TAU + 0.4) * 2, v = Math.sin(i / 8 * TAU + 0.4) * 2; if (M.w(u, v)[1] < 37.9) M.put(k.PR.bollard, u, v); } } // (none in Bush Street or in Market)
   k.place('admission_day_monument', 47.1, 84.8, -0.785, [0.95, 0.95, 1.75], (a) => { const G = 0xb8b2a4; a.box(G, 0.95, 0.06, 0.95).box(G, 0.78, 0.06, 0.78, 0, 0.06); pedestalAt(a, G, 0.5, 0.52, 0.12); a.box(G, 0.34, 0.12, 0.34, 0, 0.64).lathe(G, [[0.15, 0], [0.12, 0.04], [0.11, 0.7]], 12, 0, 0.76, 0, { flat: true }).lathe(G, [[0.11, 0], [0.17, 0.1], [0.19, 0.12]], 12, 0, 1.46, 0).box(G, 0.36, 0.04, 0.36, 0, 1.58).box(G, 0.2, 0.08, 0.2, 0, 1.62); for (let i = 0; i < 4; i++) a.at(0, 0, 0, i * Math.PI / 2, (d) => d.pane('bronze', 0.26, 0.16, 0, 0.3, 0.27)); }, { name: 'Admission Day Monument', hp: 90, soft: false });
 }
