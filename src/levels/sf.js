@@ -33,12 +33,16 @@ import { setLookLayerKey } from '../look.js';
 import { SF_LOOK } from './sfLook.js';
 import { SF_BASE, SF_LANDMARK_GLBS, SF_GENERIC_GLBS, SF_PROP_GLBS, SF_VEHICLE_GLBS, SF_KIT_GLBS } from './sfManifest.js';
 import { SF_HEROES, SF_HEROES_FAR } from './sf_heroes.js';
+import { sfModel } from './sfPaint.js';
+import { CIVIC } from './sfCivic.js';
 
 // Real San Francisco buildings from public data (tools/chicago_buildings/, KAIJU_CITY=sf): each
 // replaces the layout's kit blocks in `replaces` with its own model, in world axes at exact
 // scale, as Chicago's (chicago.js). Desktop only unless the spec says otherwise: a draw call each.
 const _HEROES = SF_HEROES.filter((h) => !(isMobile && h.desktopOnly) && !isNeedle(h));
 for (const h of _HEROES) SF_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: true, lod1: false, ready: true, far: h.far, stone: parseInt(h.stone || 'a9a397', 16) });
+// The landmarks that are drawn in code (id: { draw(paint), rotY, y0, stone }), and the models that are still needed beside them
+const OWN = { ...CIVIC }, LM_GLBS = SF_LANDMARK_GLBS.filter((g) => !(g.ids || [g.id]).every((id) => OWN[id])), _ownModels = new Map();
 
 // The cartographer's layout (the integrator's placeholder before it: sf_layout_placeholder.json,
 // devtools/sf/integrator/make_placeholder.mjs)
@@ -224,7 +228,7 @@ function _stoneOf(file) { // (asked at every collapse: found once per file)
 }
 const _stones = new Map();
 function _findStone(file) {
-  const all = [...SF_LANDMARK_GLBS, ...SF_GENERIC_GLBS, ...Object.values(SF_KIT_GLBS)];
+  const all = [...LM_GLBS, ...SF_GENERIC_GLBS, ...Object.values(SF_KIT_GLBS)];
   const def = all.find((g) => g.file === file || SF_BASE + g.file === file);
   if (def && def.stone != null) return def.stone;
   const f = String(file);
@@ -277,14 +281,14 @@ function _seeded(key) {
 /** Building GLB urls the San Francisco level loads. */
 export function sfBuildingGLBs() {
   return [...new Set([
-    ...SF_LANDMARK_GLBS.filter((g) => g.ready).map((g) => SF_BASE + g.file),
+    ...LM_GLBS.filter((g) => g.ready).map((g) => SF_BASE + g.file),
     ...Object.keys(SF_KIT_GLBS).filter((id) => id !== 'yerba_buena_island' && !(isMobile && SF_KIT_GLBS[id].desktopOnly)).map(_kit).filter(Boolean), // (the island is the landscape's own: below, the surround)
     ..._kitDefs().map((g) => g.url),
   ])];
 }
 /** GLB urls with a <name>_lod1.glb twin on disk. */
 export function sfLod1GLBs() {
-  return [...SF_LANDMARK_GLBS.filter((g) => g.ready && g.lod1 !== false).map((g) => SF_BASE + g.file),
+  return [...LM_GLBS.filter((g) => g.ready && g.lod1 !== false).map((g) => SF_BASE + g.file),
     ...Object.keys(SF_KIT_GLBS).filter((id) => SF_KIT_GLBS[id].lod1 !== false).map(_kit).filter(Boolean),
     ...SF_GENERIC_GLBS.filter((g) => _ok(g) && g.lod1 !== false).map((g) => SF_BASE + g.file),
     ...SF_PROP_GLBS.filter((p) => p.ready && p.lod1 !== false).map((p) => SF_BASE + p.file),
@@ -560,7 +564,7 @@ export function buildSf(scene, world, opts, K) {
   const animators = [];
   const makeParkTree = createSfTrees(K, lite, glb);
   K.onTemplatesReady((sc, get) => {
-    for (const g of [..._kitDefs(), ...SF_LANDMARK_GLBS.filter((d) => d.ready).map((d) => ({ ...d, url: SF_BASE + d.file }))]) {
+    for (const g of [..._kitDefs(), ...LM_GLBS.filter((d) => d.ready).map((d) => ({ ...d, url: SF_BASE + d.file }))]) {
       get(g.url)?.traverse((o) => {
         if (!o.isMesh) return;
         // A model's own pool surface (material 'water'): the layout's water stands there
@@ -1051,6 +1055,21 @@ export function buildSf(scene, world, opts, K) {
     b.debrisTint = _stoneOf(_landmarkGLB(lm.id)?.file || lm.id);
     b.group.matrixAutoUpdate = false; b.group.updateMatrix();
     scene.add(b.group); buildings.push(b); grid.add(b);
+    // The best known are drawn here, not modelled: stone cut to their own measures (sfCivic.js, sfPaint.js), as a template of
+    // their own, so they can be lifted, torn open and brought down as a model can
+    const own = OWN[lm.id];
+    if (own) {
+      const url = 'proc:sf/' + lm.id + (lite ? ':l' : '');
+      let h = _ownModels.get(url); // (drawn once a visit)
+      if (!K.hasTemplate(url)) {
+        const m = sfModel(own.draw, lite), g = m.geometry;
+        if (m.lod) K.registerLod1(g, m.lod);
+        g.computeBoundingBox(); _ownModels.set(url, h = g.boundingBox.max.y - g.boundingBox.min.y); K.registerTemplate(url, m.group);
+      }
+      b.pendingGLB = lm.id + ' (drawn)'; b.debrisTint = own.stone || 0xd6d2c8; b.placedRotY = own.rotY ?? lm.rotY ?? 0;
+      K.queueGLB({ url, h, building: b, maxW: 0, maxD: 0, rotY: b.placedRotY, landmark: true, atOrigin: true, y0: own.y0 ?? deckUnder(lm.x, lm.z, lm.w, lm.d, lm.rotY) ?? 0 });
+      continue;
+    }
     const def = _landmarkGLB(lm.id);
     if (def) {
       // sf-design's models are built at true size: uniform 0.2 u/m (a spire
