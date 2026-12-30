@@ -146,10 +146,10 @@ function maritime(a) {
   a.limb(rail, [-0.4, 2.8, 0], [-0.4, 4.7, 0], 0.035, 0.015, 6).limb(rail, [-0.85, 3.9, 0], [0.05, 3.9, 0], 0.014, 0.014, 4); a.flag('us', 0.5, -0.4, 4.2, 0, 0.4, 0.8); a.cyl(c, 0.2, 0.22, 0.4, 10, 1.6, 2.36, 0);
 }
 /** The concrete bleachers that curve on either side of it, a tower with loudspeakers at the end. */
-const bleachers = (s) => (a) => {
+const bleachers = (s, q = 0.42) => (a) => {
   const c = 0xcbc6b9, n = a.lite ? 6 : 16, r = 11, P = []; for (let i = 5; i > 0; i--) P.push([r + i * 0.42, i * 0.2], [r + (i - 1) * 0.42, i * 0.2]); P.push([r, 0]);
-  a.at(0, 0, -r - 1, 0, (b) => { b.lathe(c, P, n, 0, 0, 0, { a0: -0.42, a1: 0.42, flat: true }).lathe(0xb9b4a7, [[r + 2.1, 0], [r + 2.1, 1.0]], n, 0, 0, 0, { a0: -0.42, a1: 0.42 }); for (const k of [-1, 1]) for (let i = 1; i <= 5; i++) b.at(0, 0, 0, k * 0.42 , (q) => q.at(0, 0, 0, k > 0 ? V : -V, (f) => f.pane(0xb9b4a7, 0.42, i * 0.2, (k > 0 ? -1 : 1) * (r + (i - 0.5) * 0.42), 0, 0))); });
-  a.at(s * 5.1, 0, 0.6, 0, (b) => b.cyl(0xe2ded3, 0.34, 0.38, 1.7, 12).cyl(0xe2ded3, 0.5, 0.5, 0.1, 12, 0, 1.7, 0).cyl('glass', 0.3, 0.3, 0.3, 10, 0, 1.8, 0).cyl(0xe2ded3, 0.46, 0.46, 0.08, 12, 0, 2.1, 0));
+  a.at(0, 0, -r - 1, 0, (b) => { b.lathe(c, P, n, 0, 0, 0, { a0: -q, a1: q, flat: true }).lathe(0xb9b4a7, [[r + 2.1, 0], [r + 2.1, 1.0]], n, 0, 0, 0, { a0: -q, a1: q }); for (const k of [-1, 1]) for (let i = 1; i <= 5; i++) b.at(0, 0, 0, k * q, (e) => e.at(0, 0, 0, k > 0 ? V : -V, (f) => f.pane(0xb9b4a7, 0.42, i * 0.2, (k > 0 ? -1 : 1) * (r + (i - 0.5) * 0.42), 0, 0))); });
+  a.at(s * q * 12.1, 0, 0.6, 0, (b) => b.cyl(0xe2ded3, 0.34, 0.38, 1.7, 12).cyl(0xe2ded3, 0.5, 0.5, 0.1, 12, 0, 1.7, 0).cyl('glass', 0.3, 0.3, 0.3, 10, 0, 1.8, 0).cyl(0xe2ded3, 0.46, 0.46, 0.08, 12, 0, 2.1, 0));
 };
 
 const on = (X, Z, r, x, z) => ({ x: X + x * Math.cos(r) + z * Math.sin(r), z: Z - x * Math.sin(r) + z * Math.cos(r), rot: r });
@@ -160,6 +160,6 @@ export const WHARF = {
   ss_jeremiah_obrien: { draw: obrien, onWater: true, y0: 0.15, stone: 0x7f8789, site: { name: "SS Jeremiah O'Brien", x: -42.7, z: -348.5, rot: 1.694, w: 26.9, d: 3.4, h: 6.4 } },
   uss_pampanito: { draw: pampanito, onWater: true, y0: 0.15, stone: 0x4d5559, site: { name: 'USS Pampanito', x: -208.7, z: -375.7, rot: -0.663, w: 19, d: 1.65, h: 2.6, gone: ['pier_45_ships'] } },
   ghirardelli_square: { draw: ghirardelli, stone: 0x7d4a3c }, national_maritime_museum: { draw: maritime, rotY: 0.166, stone: 0xe2ded3 },
-  aquatic_bleachers_w: { draw: bleachers(-1), stone: 0xcbc6b9, site: { name: 'Aquatic Park bleachers', ...on(-341.75, -297.65, 0.166, -13.4, -0.6), w: 10.5, d: 2.4, h: 1.0, desk: true } },
+  aquatic_bleachers_w: { draw: bleachers(-1, 0.23), stone: 0xcbc6b9, site: { name: 'Aquatic Park bleachers', ...on(-341.75, -297.65, 0.166, -10.55, -0.6), w: 5.7, d: 2.4, h: 1.0, desk: true } },
   aquatic_bleachers_e: { draw: bleachers(1), stone: 0xcbc6b9, site: { name: 'Aquatic Park bleachers', ...on(-341.75, -297.65, 0.166, 13.4, -0.6), w: 10.5, d: 2.4, h: 1.0, desk: true } },
 };
