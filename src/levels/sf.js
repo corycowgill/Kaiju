@@ -49,6 +49,8 @@ import { DOWNTOWN } from './sfDowntown.js';
 import { CIVIC } from './sfCivic.js';
 import { PIER39 } from './sfShore.js';
 import { loadParks, clearForParks, buildSfParks } from './sfParks.js';
+import { sfTown } from './sfFronts.js';
+import { setTown } from '../roofKit.js';
 
 // Real San Francisco buildings from public data (tools/chicago_buildings/, KAIJU_CITY=sf): each
 // replaces the layout's kit blocks in `replaces` with its own model, in world axes at exact
@@ -66,6 +68,7 @@ const TREES_URL = './assets/levels/sf_trees.json';
 // Where the traffic lights are, from the survey (tools/build_chicago_signals.py): { signals: [[x, z], ...] }
 const SIGNALS_URL = './assets/levels/sf_signals.json';
 const PARKS_URL = './assets/levels/sf_parks.json'; // (tools/build_sf_parks.py)
+const STREETS_URL = './assets/levels/sf_streets.json'; // (tools/build_sf_streets.py: one-way streets, lanes, rails, wires, shops, street furniture)
 // The city past the bounds from the footprint data (boxes, the bay and the lakes over the fetch area: cartographer)
 const SURROUND_URL = './assets/levels/sf_surround.json';
 // Dressing detail: the cable-car and streetcar lines, the ferry routes, the Bay Bridge, Alcatraz (cartographer)
@@ -187,6 +190,7 @@ export async function loadSfLayout() {
     if (sg.ok) _layout.signals = (await sg.json()).signals;
   } catch (e) { /* no traffic lights */ }
   _layout.survey = await loadParks(PARKS_URL);
+  try { const r = await fetch(STREETS_URL, { cache: 'no-cache' }); if (r.ok) _layout.town = await r.json(); } catch (e) { /* bare streets */ }
   if (_layout.survey) clearForParks(_layout, _layout.survey);
   return _layout;
 }
@@ -846,6 +850,8 @@ export function buildSf(scene, world, opts, K) {
 
   // ---- parks: Union Square, Washington Square, Yerba Buena Gardens, Civic Center Plaza, the piers and plazas ----
   const onRoad = LK.roadIndex(roads, SIDEWALK_W, 2);
+  const town = L.town ? sfTown(L.town, onRoad) : null;
+  setTown('sf', town); stats.town = town;
   // (by the lot as it lies: the boxes round the slanting ones took five thousand trees)
   const lmLots = LMS.map((lm) => { const q = lm.lot || lm, r = q.rotY || 0; return { x: lm.x, z: lm.z, c: Math.cos(r), s: Math.sin(r), hw: q.w / 2 + 0.7, hd: q.d / 2 + 0.7, r: Math.hypot(q.w, q.d) / 2 + 1 }; });
   const noTree = ringPoly ? [ringPoly] : [];

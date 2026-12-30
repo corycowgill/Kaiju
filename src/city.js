@@ -7145,7 +7145,7 @@ function _dressAll(scene, entries, level) {
   for (const e of entries) if (e.building._roofAt) { taken.set(e.building, e.building._roofAt); delete e.building._roofAt; }
   const list = jobs.filter((j) => !no.has(j.b)); // (tools/street_kit's fronts have their shops and signs drawn on them: no others over those)
   const own = (s) => { if (s.userData.ownShops === undefined) { s.userData.ownShops = false; s.traverse((o) => { if (o.isMesh && /^(gen_low3|nyc_st)_/.test(o.material.name || '')) s.userData.ownShops = true; }); } return s.userData.ownShops; };
-  for (const j of list) { j.taken = taken.get(j.b); j.roofOnly = roofOnly.has(j.b) || own(j.scene); }
+  for (const j of list) { j.taken = taken.get(j.b); j.named = roofOnly.has(j.b); j.drawn = own(j.scene); j.roofOnly = j.named || j.drawn; }
   // (what stands where, by squares of 16: the buildings' own grid is of centres, and has to look as far as the widest)
   const at = new Map(), Q = 16, key = (i, k) => i * 8192 + k;
   for (const { building: o } of entries) {
