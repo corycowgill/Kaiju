@@ -33,6 +33,7 @@ import { setLookLayerKey } from '../look.js';
 import { SEATTLE_LOOK } from './seattleLook.js';
 import { SEATTLE_BASE, SEATTLE_LANDMARK_GLBS, SEATTLE_GENERIC_GLBS, SEATTLE_PROP_GLBS, SEATTLE_VEHICLE_GLBS, SEATTLE_KIT_GLBS } from './seattleManifest.js';
 import { SEATTLE_HEROES, SEATTLE_HEROES_FAR } from './seattle_heroes.js';
+import { HERO_BOXES } from './seattle_hero_boxes.js';
 import { BERTHS } from './seattleShore.js';
 import { OWN, onOwn, stoodIn, settleLandmarks, raiseLandmarks } from './seattleLandmarks.js';
 import { loadParks, settleParks, inParks, buildParks, crowded } from './seattleParks.js';
@@ -43,7 +44,9 @@ import { launchBoats } from './seattleBoats.js';
 // own footprints, each replacing the layout's kit blocks it lists. Desktop only unless marked.
 const _HEROES = SEATTLE_HEROES.filter((h) => !(isMobile && h.desktopOnly) && !isNeedle(h) && !stoodIn(h.id));
 for (const g of SEATTLE_LANDMARK_GLBS) if (stoodIn(g.id)) g.ready = false; // (built in seattleLandmarks.js: not loaded)
-for (const h of _HEROES) SEATTLE_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: true, lod1: false, ready: true, far: h.far, stone: parseInt(h.stone || 'a9a397', 16) });
+// (their models are in world axes; the box a body meets is turned with the street grid: seattle_hero_boxes.js)
+const _heroBox = (h) => { const [w, d, rot, dx, dz] = HERO_BOXES[h.id] || [h.w, h.d, 0, 0, 0]; return { x: h.x + dx, z: h.z + dz, w, d, rot }; };
+for (const h of _HEROES) SEATTLE_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: { x: h.x, z: h.z }, lod1: false, ready: true, far: h.far, stone: parseInt(h.stone || 'a9a397', 16) });
 
 // The cartographer's layout (the integrator's placeholder before it: seattle_layout_placeholder.json,
 // devtools/seattle/integrator/make_placeholder.mjs)
@@ -75,7 +78,7 @@ export async function loadSeattleLayout() {
   if (_HEROES.length) {
     const gone = new Set(_HEROES.flatMap((h) => h.replaces));
     raw.buildings = raw.buildings.filter((o) => !gone.has(o.id));
-    raw.landmarks = [...raw.landmarks, ..._HEROES.map((h) => ({ id: h.id, name: h.name, x: h.x, z: h.z, rot: 0, w: h.w, d: h.d, height: h.height, heightMetres: h.heightMetres, kind: 'building' }))];
+    raw.landmarks = [...raw.landmarks, ..._HEROES.map((h) => ({ id: h.id, name: h.name, ..._heroBox(h), height: h.height, heightMetres: h.heightMetres, kind: 'building' }))];
   }
   // (Western Avenue goes on under the Market's back on the map's lower level; here it ends at a kerb a car's length short of it, and
   //  not in the wall)
@@ -778,13 +781,12 @@ export function buildSeattle(scene, world, opts, K) {
 
   // ---- parks: Seattle Center, the Olympic Sculpture Park, Occidental and Victor Steinbrueck, the plazas ----
   const onRoad = LK.roadIndex(roads, SIDEWALK_W, 2);
-  const lmBoxes = LMS.filter((lm) => !OWN.has(lm.id)).map((lm) => {
-    const c = Math.abs(Math.cos(lm.rotY || 0)), s = Math.abs(Math.sin(lm.rotY || 0));
-    return [lm.x, lm.z, (lm.w * c + lm.d * s) / 2 + 2, (lm.w * s + lm.d * c) / 2 + 2];
-  });
   const noTree = ringPoly ? [ringPoly] : [];
   const onRing = (x, z) => !!ringPoly && pointInPoly(x, z, ringPoly);
-  const onLandmark = (x, z) => onOwn(x, z) || lmBoxes.some(([lx, lz, hw, hd]) => Math.abs(x - lx) < hw && Math.abs(z - lz) < hd)
+  // (each as it stands, turned with its street: the upright box round a turned tower took the trees of its pavements)
+  const heroBoxes = LMS.filter((lm) => !OWN.has(lm.id)).map((lm) => [lm.x, lm.z, lm.w / 2 + 0.3, lm.d / 2 + 0.3, Math.cos(lm.rotY || 0), Math.sin(lm.rotY || 0)]);
+  const onHero = (x, z) => heroBoxes.some(([X, Z, w, d, c, s]) => { const p = x - X, q = z - Z; return Math.abs(p) < 60 && Math.abs(q) < 60 && Math.abs(p * c - q * s) < w && Math.abs(p * s + q * c) < d; });
+  const onLandmark = (x, z) => onOwn(x, z) || onHero(x, z)
     || noTree.some((poly) => pointInPoly(x, z, poly));
   for (const q of L.paths) for (const pts of clipVenue(q.points, 0)) addBatch(ribbon(pts, -Math.max(0.3, q.width / 2), Math.max(0.3, q.width / 2), 0.04), D.gravel);
   const inBuilding = LK.lotIndex(L.buildings, 0.25); // (the survey's trees and the map's outlines do not agree everywhere: crowns came up through the roofs)
@@ -798,8 +800,6 @@ export function buildSeattle(scene, world, opts, K) {
   const tree = (x, z, s, kind) => { if (trees < TREE_CAP && !inWater(x, z) && !onQuay(x, z)) { scene.add(makeParkTree(x, z, s * PS, kind)); trees++; } };
   // The parks and squares as surveyed (seattleParks.js): ground, beds, trees, benches, lamps; and the water of the fountains
   const waters = new Waters();
-  const heroBoxes = LMS.filter((lm) => !OWN.has(lm.id)).map((lm) => [lm.x, lm.z, lm.w / 2 + 0.3, lm.d / 2 + 0.3, Math.cos(lm.rotY || 0), Math.sin(lm.rotY || 0)]);
-  const onHero = (x, z) => heroBoxes.some(([X, Z, w, d, c, s]) => { const p = x - X, q = z - Z; return Math.abs(p) < 60 && Math.abs(q) < 60 && Math.abs(p * c - q * s) < w && Math.abs(p * s + q * c) < d; });
   stats.parks = buildParks({ scene, world, lite, high: Q_HIGH, animators, tree: (x, z, s, kind, y = 0) => { if (trees >= TREE_CAP) return; const o = makeParkTree(x, z, s * PS, kind); if (y) { o.position.y += y; o.updateMatrix(); } scene.add(o); trees++; }, dry: (x, z) => !inWater(x, z), clear: (x, z) => !inBuilding(x, z) && !onHero(x, z), free: (x, z) => !onRing(x, z) && !inRingBox(x, z) });
   if (L.trees) {
     // (open lawns stay open: the International Fountain lawn, the Mural Amphitheatre, the ring box)
@@ -821,46 +821,47 @@ export function buildSeattle(scene, world, opts, K) {
         }
       }
     }
-    const toKerb = (t) => {
-      if (t[2] !== 'street' && t[2] !== 'plane') return t;
-      const [x, z] = t, list = segs.get(Math.floor(x / SC) + ':' + Math.floor(z / SC));
-      if (!list) return t;
-      let best = null, bd = Infinity;
-      for (let j = 0; j < list.length; j += 2) {
+    // (nearest carriageway edge: its foot, the way out from it, its direction and half width)
+    const edgeAt = (x, z, within) => {
+      const list = segs.get(Math.floor(x / SC) + ':' + Math.floor(z / SC));
+      let best = null, bd = within;
+      for (let j = 0; list && j < list.length; j += 2) {
         const r = list[j], i = list[j + 1], [ax, az] = r.points[i], [bx, bz] = r.points[i + 1];
         const dx = bx - ax, dz = bz - az, l2 = dx * dx + dz * dz || 1, u = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / l2));
         const px = ax + dx * u, pz = az + dz * u, d = Math.hypot(x - px, z - pz), over = d - r.width / 2;
-        if (over < 0.4 && over - 0.4 < bd) { bd = over - 0.4; best = [px, pz, d, r.width / 2 + 0.5, dx, dz]; }
+        if (over < bd) { bd = over; const l = Math.sqrt(l2); best = [px, pz, d > 1e-3 ? (x - px) / d : -dz / l, d > 1e-3 ? (z - pz) / d : dx / l, dx / l, dz / l, r.width / 2]; }
       }
-      if (!best) return t;
-      const [px, pz, d, to, dx, dz] = best;
-      // (a tree on the centre line: off to the side square to the road)
-      const nx = d > 1e-3 ? (x - px) / d : -dz / Math.hypot(dx, dz), nz = d > 1e-3 ? (z - pz) / d : dx / Math.hypot(dx, dz);
-      return [px + nx * to, pz + nz * to, t[2], t[3]];
+      return best;
     };
-    L.trees = L.trees.map(toKerb);
-    const ok = ([x, z, kind]) => !isWater(x, z) && (kind === 'street' || kind === 'plane' ? !carriage(x, z, 0.15) : !onRoad(x, z, 0.3)) && !onLandmark(x, z) && !inRingBox(x, z) && !meadows.some((q) => pointInPoly(x, z, q));
+    const inLot = LK.lotIndex(L.buildings, 0.12), dry = (x, z) => !isWater(x, z) && !inRingBox(x, z) && !meadows.some((q) => pointInPoly(x, z, q));
+    const walk = (x, z) => dry(x, z) && !carriage(x, z, 0.12) && !onLandmark(x, z) && !inLot(x, z);
+    // (one at a time: none within a tree's width of another, now that some have moved over)
+    const stood = new Map(), apart = (x, z, r) => { for (let i = Math.floor((x - r) / 4); i <= Math.floor((x + r) / 4); i++) for (let k = Math.floor((z - r) / 4); k <= Math.floor((z + r) / 4); k++) for (const q of stood.get(i + ':' + k) || []) if (Math.hypot(q[0] - x, q[1] - z) < r) return false; return true; };
+    const stand = (x, z) => { const k = Math.floor(x / 4) + ':' + Math.floor(z / 4); if (!stood.has(k)) stood.set(k, []); stood.get(k).push([x, z]); };
+    // A street tree stands at the kerb where the pavement has room for it: as near its own place as the walls let it
+    const settle = ([x, z, kind, ...rest]) => {
+      if (kind !== 'street' && kind !== 'plane') { if (!dry(x, z) || onRoad(x, z, 0.3) || onLandmark(x, z) || inLot(x, z)) return null; stand(x, z); return [x, z, kind, ...rest]; }
+      const e = edgeAt(x, z, 0.4);
+      if (!e) { if (!walk(x, z) || !apart(x, z, 1.1)) return null; stand(x, z); return [x, z, kind, ...rest]; }
+      const [px, pz, nx, nz, dx, dz, hw] = e;
+      for (const along of [0, 0.8, -0.8, 1.6, -1.6]) for (const side of [1, -1]) for (const out of [0.45, 0.22]) {
+        const X = px + dx * along + nx * side * (hw + out), Z = pz + dz * along + nz * side * (hw + out);
+        if (walk(X, Z) && apart(X, Z, 1.3)) { stand(X, Z); return [X, Z, kind, ...rest]; }
+      }
+      return null;
+    };
+    const settled = L.trees.map(settle).filter(Boolean); // (L itself is kept from run to run)
+    stats.treesSurvey = L.trees.length; stats.treesDropped = L.trees.length - settled.length;
     const list = [];
     for (const kinds of [['park', 'evergreen'], ['plane'], ['street', null]]) {
-      const tier = L.trees.filter((t) => kinds.includes(t[2]) || (kinds.includes(null) && !['park', 'evergreen', 'plane', 'street'].includes(t[2]))).filter(ok);
-      const room = TREE_CAP - list.length;
+      const tier = settled.filter((t) => kinds.includes(t[2]) || (kinds.includes(null) && !['park', 'evergreen', 'plane', 'street'].includes(t[2])));
+      const room = TREE_CAP - trees - list.length;
       if (room <= 0) break;
       const step = tier.length > room ? tier.length / room : 1;
-      for (let i = 0; i < tier.length && list.length < TREE_CAP; i += step) list.push(tier[Math.floor(i)]);
+      for (let i = 0; i < tier.length && trees + list.length < TREE_CAP; i += step) list.push(tier[Math.floor(i)]);
     }
     // (seattleLandscape.js sizes each layout kind to its species' true height at s = 1)
     for (const [x, z, kind] of list) tree(x, z, 0.9 + Math.random() * 0.2, kind);
-    stats.treesSurvey = L.trees.length; stats.treesOk = L.trees.filter(ok).length;
-    // (why the rest were left out: the first test each fails)
-    const why = { water: 0, road: 0, landmark: 0, ring: 0, lawn: 0 };
-    for (const [x, z, kind] of L.trees) {
-      if (isWater(x, z)) why.water++;
-      else if (kind === 'street' || kind === 'plane' ? carriage(x, z, 0.15) : onRoad(x, z, 0.3)) why.road++;
-      else if (onLandmark(x, z)) why.landmark++;
-      else if (inRingBox(x, z)) why.ring++;
-      else if (meadows.some((q) => pointInPoly(x, z, q))) why.lawn++;
-    }
-    stats.treesDropped = why;
   }
   stats.trees = trees;
   // The waterfront piers (parks with surface 'pier'; piers.js): decks over the water under their sheds, ending at the
@@ -1018,7 +1019,7 @@ export function buildSeattle(scene, world, opts, K) {
       // makes the layout's roof height a poor scale reference)
       const h = def.trueHeightM * S;
       const url = SEATTLE_BASE + def.file;
-      const rotY = def.face ? LK.faceRot(lm.rotY || 0, def.face) : def.faceX ? LK.faceRot(lm.rotY || 0, def.faceX, true) : (lm.rotY || 0);
+      const rotY = def.atOrigin?.x !== undefined ? 0 : def.face ? LK.faceRot(lm.rotY || 0, def.face) : def.faceX ? LK.faceRot(lm.rotY || 0, def.faceX, true) : (lm.rotY || 0);
       b.placedRotY = rotY; // (Colman Dock's ferry berths are placed in the model's frame)
       if (def.shiftM || def.offsetM) {
         // A model whose origin is not its building's centre: the site moves
@@ -1058,7 +1059,7 @@ export function buildSeattle(scene, world, opts, K) {
       // (a model turned a quarter to face its street has its length along the lot's width: fitted the wrong way round, a pier's
       //  shed as long as a block came out as a hut in the middle of its deck)
       const across = Math.abs(Math.sin(rotY - (lm.rotY || 0))) > 0.7;
-      if (def.exact) K.queueGLB({ url, h: def.trueHeightM * S, building: b, maxW: 0, maxD: 0, rotY, landmark: true, atOrigin: !!def.atOrigin, y0 });
+      if (def.exact) K.queueGLB({ url, h: def.trueHeightM * S, building: b, maxW: 0, maxD: 0, rotY, landmark: true, atOrigin: def.atOrigin || false, y0 });
       else if (def.fit === 'footprint') K.queueGLB({ url, h: lm.h * (def.maxH || 1.6), building: b, maxW: aw, maxD: ad, rotY, landmark: true, stretch: def.stretch || 1.3, lot: across ? lotOf(lm.d, lm.w, lm.rotY) : lotOf(lm.w, lm.d, lm.rotY), y0 });
       else K.queueGLB({ url, h, building: b, maxW: 0, maxD: 0, rotY, landmark: true, y0 });
       continue;

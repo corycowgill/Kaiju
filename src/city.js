@@ -7075,7 +7075,7 @@ class _Placed {
 // stretch > 1: per-axis scale allowed up to stretch x the uniform fit, so a
 // generic block fills its footprint and reaches its height (Chicago kit)
 // atOrigin: put the model's own origin (not its bbox centre) on the
-// building position, for models authored around a meaningful centre
+// building position, for models authored around a meaningful centre ({ x, z }: there instead, where the building's box is not centred on it)
 function placeBuildingGLB(url, targetHeight, building, scene, maxW, maxD, rotY, stretch = 1, atOrigin = false, lot = null, y0 = null) {
   const tpl = _glbTemplates.get(url);
   if (!tpl || building.destroyed) return;
@@ -7126,7 +7126,7 @@ function placeBuildingGLB(url, targetHeight, building, scene, maxW, maxD, rotY, 
   const yOffset = y0 != null ? y0 : Math.abs(boxScaled.min.y) > 0.5 ? -boxScaled.min.y : 0;
   const centerX = (boxScaled.min.x + boxScaled.max.x) / 2;
   const centerZ = (boxScaled.min.z + boxScaled.max.z) / 2;
-  if (atOrigin) root.position.set(building.x, yOffset, building.z);
+  if (atOrigin) root.position.set(atOrigin.x ?? building.x, yOffset, atOrigin.z ?? building.z);
   else root.position.set(building.x - centerX, yOffset, building.z - centerZ);
 
   _bucketGLBNodes(P.nodes(), url, building);
@@ -7538,7 +7538,7 @@ export function flushPendingGLBBuildings(scene) {
       _placeFillGLB({ ...entry, url }, scene);
       _placeRoofKit(entry);
     } else if (url) {
-      placeBuildingGLB(url, entry.h, entry.building, scene, entry.maxW || 0, entry.maxD || 0, entry.rotY || 0, entry.stretch || 1, !!entry.atOrigin, entry.lot || null, entry.y0 ?? null);
+      placeBuildingGLB(url, entry.h, entry.building, scene, entry.maxW || 0, entry.maxD || 0, entry.rotY || 0, entry.stretch || 1, entry.atOrigin || false, entry.lot || null, entry.y0 ?? null);
       if (entry.make && !entry.building.destroyed) { const t = _glbTemplates.get(url).box; entry.building.h = t.max.y; entry.building.hangs = t.min.y > 1; } // (a part may hang high up, a bridge's span: its top, not its depth)
       _placeRoofKit(entry);
     } else if (!entry.building.destroyed) {

@@ -19,7 +19,7 @@ import { chicagoTreeSurface } from './chicagoMaterials.js';
 //  - 'plane': London plane (street / plaza), mottled bark, rounded crown (~12 m).
 //  - 'cherry': ornamental cherry, low and spreading, pale pink blossom (~8 m).
 // Layout kinds: 'park' (fir, cedar, big-leaf maple with the odd plane / red
-// maple), 'street' (red maple / plane / cherry ~8-12 m), 'evergreen' (and its
+// maple), 'street' (red maple / plane / maple ~11-13 m), 'evergreen' (and its
 // alias 'conifer': Douglas fir and red cedar). Unknown kinds fall back to 'park'.
 // Sizes: `fit` is computed from each template's real height so that a placement
 // scale of 0.8 (seattle.js PS x 1.0) lands on the species' true height at the
@@ -239,7 +239,7 @@ const KINDS = {
   plane: [[1, 'plane', 12]],
   cherry: [[1, 'cherry', 8]],
   park: [[.36, 'fir', 34], [.56, 'cedar', 24], [.84, 'maple', 19], [.93, 'plane', 18], [1, 'redmaple', 12]],
-  street: [[.45, 'redmaple', 11], [.8, 'plane', 12], [1, 'cherry', 8]],
+  street: [[.5, 'redmaple', 11], [.9, 'plane', 12], [1, 'maple', 13]], // (the city's own list of its street trees: maple, plane, linden, oak; cherries are for parks)
   evergreen: [[.62, 'fir', 35], [1, 'cedar', 25]],
   // (seattleParks.js: the big old shade trees along the walks, the small ones of squares and streets of today)
   elm: [[.5, 'maple', 16], [.86, 'plane', 15], [1, 'redmaple', 13]],
