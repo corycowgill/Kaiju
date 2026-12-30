@@ -621,7 +621,7 @@ export function dressBuildings(scene, jobs, opts) {
   let meshes = 0;
   for (const t of tiles.values()) {
     const near = new THREE.Group(), far = new THREE.Group(), S = new THREE.Sphere(); S.makeEmpty();
-    near.name = far.name = 'roofkit'; near.matrixAutoUpdate = far.matrixAutoUpdate = false;
+    near.name = far.name = 'roofkit'; near.matrixAutoUpdate = far.matrixAutoUpdate = near.matrixWorldAutoUpdate = far.matrixWorldAutoUpdate = false;
     for (const l of t.lists.values()) {
       const { kind, items } = l, geo = geomsOf(kind)[l.far ? 'far' : 'near'];
       const im = new THREE.InstancedMesh(opts.ownVAO(geo), material, items.length);

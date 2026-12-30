@@ -95,6 +95,7 @@ export const NYC_LANDMARK_GLBS = [
   { id: 'tavern_on_the_green', file: 'tavern_on_the_green.glb', trueHeightM: 14.2, face: 'west', stone: 0x8a4a3a, ready: true }, // 57 x 55 m; +Z Central Park West
   { id: 'central_park_zoo', file: 'central_park_zoo.glb', trueHeightM: 18.9, face: 'west', stone: 0x8a5a48, ready: true }, // 118 x 117 m incl. the sea-lion pool court
   { id: 'pepsi_cola_sign', file: 'pepsi_cola_sign.glb', trueHeightM: 17.2, face: 'west', offsetM: [33, 17.5], stone: 0x8a2420, ready: true }, // 38 m steel-frame sign on the LIC shore reading QUEENS COLA (invented); +Z faces Manhattan
+  { id: 'maine_monument', file: 'maine_monument.glb', trueHeightM: 22.3, face: 'west', stone: 0xb0aca4, ready: true }, // 26 x 21 m, +Z the fountain side, facing the circle
   { id: 'apple_cube', file: 'apple_cube.glb', trueHeightM: 10.3, face: 'west', stone: 0xc0ccd4, ready: true }, // 14 m glass cube entrance (no logo), Fifth Ave GM plaza
   { id: 'roosevelt_island_tramway', file: 'roosevelt_island_tramway.glb', trueHeightM: 76.1, face: 'east', stone: 0x808890, ready: true }, // tower + red cabin, 76 m
   { id: 'new_york_life_clock_paramount', file: 'new_york_life_clock_paramount.glb', trueHeightM: 8.5, face: 'north', stone: 0xb8b4a8, ready: true }, // small bell-ringer clock monument
@@ -212,11 +213,11 @@ export const NYC_PROP_GLBS = [
 // Extra traffic: { url, len, weight, parked?, albedo?, minRoadW?, ready }
 export const NYC_VEHICLE_GLBS = [
   // nyc-design (devtools/nyc/design/tools/build_nyc_vehicles.py). Front +Z, wheels at y 0, metres
-  { url: NYC_BASE + 'nyc_taxi.glb', len: 4.9, weight: 30, ready: true }, // yellow cab (roof sign TAXI, no logos)
-  { url: NYC_BASE + 'nyc_bus.glb', len: 12.5, weight: 3, parked: false, minRoadW: 6.5, ready: true }, // MTA-style 40 ft bus, invented livery
-  { url: NYC_BASE + 'nyc_box_truck.glb', len: 7.6, weight: 3, ready: true }, // white box truck
+  { url: NYC_BASE + 'nyc_taxi.glb', len: 4.9, weight: 28, ready: true }, // yellow cab (roof sign TAXI, no logos)
+  { url: NYC_BASE + 'nyc_bus.glb', len: 12.5, weight: 7, parked: false, minRoadW: 3, ready: true }, // MTA-style 40 ft bus, invented livery
+  { url: NYC_BASE + 'nyc_box_truck.glb', len: 7.6, weight: 6, ready: true }, // white box truck
   { url: NYC_BASE + 'nyc_delivery_van.glb', len: 5.9, weight: 3, ready: true }, // delivery van
-  { url: NYC_BASE + 'nyc_suv_black.glb', len: 5.7, weight: 3, ready: true }, // black livery SUV
+  { url: NYC_BASE + 'nyc_suv_black.glb', len: 5.7, weight: 9, ready: true }, // black livery SUV
   { url: NYC_BASE + 'nyc_police.glb', len: 5.05, weight: 4, lightBar: true, parked: false, ready: true }, // blue-and-white POLICE car (3 primitives)
 ];
 
@@ -228,9 +229,6 @@ export const NYC_KIT_GLBS = {
   nyc_water_tank: { file: 'nyc_water_tank.glb', heightM: 7.6, ready: true },
   // Rooftop cooling tower / mechanical box cluster (8 x 4.3 x 4.5 m) for flat roofs of procedural masses and glass slabs
   nyc_rooftop_mech: { file: 'nyc_rooftop_mech.glb', heightM: 4.3, ready: true },
-  // USS Maine Monument at Merchants' Gate (the park corner of Columbus Circle, north-east of the circle): 26 x 21 m,
-  // pylon to 22.3 m, +Z the fountain side facing the circle (true size, place exact)
-  maine_monument: { file: 'maine_monument.glb', heightM: 22.3, ready: true },
 };
 
 // What stands on the river piers. The layout has their buildings as plain outlines (and the T- and L-shaped ones as one box
@@ -250,9 +248,9 @@ export const NYC_PIER_LOTS = {
   b2544: [['terminal', -258.7, -168.4, 44, 7.1, 3]], b2577: [['house', -232.4, -153.8, 13, 7.1, 2.2]],
   b1912: [['shed', -203.5, -266.5, 40.9, 6.4, 3]],
   b2252: [['shed', -246.9, -191.3, 45.7, 7.65, 3], [null, -224.4, -173.8, 10.65, 35.7, 3.7]],
-  b1864: [['shed', -453.6, 330.5, 22, 7.3, 2.6], [null, -436, 332.6, 13.3, 23.1, 4.6]],
-  b1888: [['shed', -452, 307.6, 25, 7.2, 2.6], [null, -432.8, 309.6, 13.3, 23.4, 4.8]],
-  b2018: [[null, -439.2, 355.5, 13.3, 23, 4.3]],
+  b1864: [['shed', -453.6, 330.5, 22, 7.3, 2.6]],
+  b1888: [['shed', -452, 307.6, 25, 7.2, 2.6]],
+  b2018: [],
   b2689: [['shed', -383.6, 52.6, 39.1, 13.5, 2.8]],
   b2682: [['house', -199.9, -248.3, 6, 3, 1.4]], b2687: [['house', -279.1, -67, 8.9, 5, 1.9]],
   b2706: [['house', -313.4, -56.2, 6, 3, 1.4]], b2736: [['house', -312.7, -28.3, 4.9, 3.4, 1.4]],

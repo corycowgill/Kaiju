@@ -5,6 +5,8 @@ import { buildChicagoWear } from './chicagoWear.js';
 const textures=new Map(),loader=new THREE.TextureLoader();
 const blankWear=new THREE.DataTexture(new Uint8Array([0,0,0,255]),1,1);blankWear.needsUpdate=true;
 const shared={chiTime:{value:0},chiWearField:{value:blankWear},chiWearBounds:{value:new THREE.Vector4(0,0,1,1)}};
+// (paving laid with a city's grid where that is turned against the map: cosine and sine, material.userData.chicagoTurn)
+const noTurn=new THREE.Vector2(1,0);
 let wearTexture;
 export function configureChicagoWear(festival,paths,lite=false) {
   const field=buildChicagoWear(festival,paths,lite?128:256),b=field.bounds;
@@ -31,10 +33,10 @@ export function chicagoWeather(material,kind,wear=0,tile=2.4) {
   if(material.userData.chicagoWeather)return material;
   material.userData.chicagoWeather=true;
   material.userData.chicagoSurface={kind,wear,tile};
-  const uniforms={chiKind:{value:kind},chiWear:{value:wear},chiTile:{value:tile},chiTreeColors:{value:material.userData.treeColors?1:0},chiStructure:{value:material.userData.neutralStage?1:0},chiFabric:{value:texture('chi_canvas_color.jpg',true)}};
+  const uniforms={chiKind:{value:kind},chiWear:{value:wear},chiTile:{value:tile},chiTurn:{value:material.userData.chicagoTurn||noTurn},chiTreeColors:{value:material.userData.treeColors?1:0},chiStructure:{value:material.userData.neutralStage?1:0},chiFabric:{value:texture('chi_canvas_color.jpg',true)}};
   material.onBeforeCompile=shader=>{
     Object.assign(shader.uniforms,uniforms,shared);
-    shader.vertexShader='uniform float chiKind;uniform float chiTile;uniform float chiTime;attribute vec3 chiTint;varying vec3 chiTreeTint;varying vec3 chiWorld;varying float chiSeed;\n'+shader.vertexShader
+    shader.vertexShader='uniform float chiKind;uniform float chiTile;uniform vec2 chiTurn;uniform float chiTime;attribute vec3 chiTint;varying vec3 chiTreeTint;varying vec3 chiWorld;varying float chiSeed;\n'+shader.vertexShader
       .replace('#include <uv_vertex>',`#include <uv_vertex>
         vec4 chiPosition=vec4(position,1.0);vec4 chiOrigin=vec4(0,0,0,1);
         #ifdef USE_INSTANCING
@@ -44,7 +46,7 @@ export function chicagoWeather(material,kind,wear=0,tile=2.4) {
         chiWorld=(modelMatrix*chiPosition).xyz;chiOrigin=modelMatrix*chiOrigin;
         chiSeed=fract(sin(dot(chiOrigin.xz,vec2(12.9898,78.233)))*43758.5453);
         if(chiKind<2.5){
-          vec2 chiUv=abs(normal.y)>.5?chiWorld.xz:vec2(chiWorld.x+chiWorld.z,chiWorld.y);
+          vec2 chiUv=abs(normal.y)>.5?vec2(chiWorld.x*chiTurn.x-chiWorld.z*chiTurn.y,chiWorld.x*chiTurn.y+chiWorld.z*chiTurn.x):vec2(chiWorld.x+chiWorld.z,chiWorld.y);
           #ifdef USE_MAP
             vMapUv=chiUv/chiTile;
           #endif
@@ -65,7 +67,7 @@ export function chicagoWeather(material,kind,wear=0,tile=2.4) {
           mvPosition.xyz+=mat3(viewMatrix)*vec3(breeze*crown,0.0,breeze*crown*.4);
           gl_Position=projectionMatrix*mvPosition;
         }`);
-    shader.fragmentShader='uniform float chiKind;uniform float chiWear;uniform float chiTreeColors;uniform float chiStructure;uniform sampler2D chiFabric;uniform sampler2D chiWearField;uniform vec4 chiWearBounds;varying vec3 chiTreeTint;varying vec3 chiWorld;varying float chiSeed;\n'+noise+shader.fragmentShader
+    shader.fragmentShader='uniform float chiKind;uniform vec2 chiTurn;uniform float chiWear;uniform float chiTreeColors;uniform float chiStructure;uniform sampler2D chiFabric;uniform sampler2D chiWearField;uniform vec4 chiWearBounds;varying vec3 chiTreeTint;varying vec3 chiWorld;varying float chiSeed;\n'+noise+shader.fragmentShader
       .replace('#include <alphatest_fragment>', `#include <alphatest_fragment>
         if (chiTreeColors > .5 && diffuseColor.a < .42) discard;`)
       .replace('#include <color_fragment>',`#include <color_fragment>
@@ -82,7 +84,7 @@ export function chicagoWeather(material,kind,wear=0,tile=2.4) {
           float footSoil=footTraffic.r*(.35+.65*smoothstep(.10,.75,grain));
           diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.11,.077,.043),footSoil*.72);
         }else if(chiKind<1.5){
-          vec2 slab=chiWorld.xz/vec2(2.0,1.65),edge=min(fract(slab),1.0-fract(slab));
+          vec2 slab=vec2(chiWorld.x*chiTurn.x-chiWorld.z*chiTurn.y,chiWorld.x*chiTurn.y+chiWorld.z*chiTurn.x)/vec2(2.0,1.65),edge=min(fract(slab),1.0-fract(slab));
           float joint=1.0-smoothstep(.002,.010,min(edge.x,edge.y));
           float panel=chiHash(floor(slab));
           diffuseColor.rgb*=mix(.94,1.04,panel)*(1.0-joint*.23*(1.0-chiWear))*( .94+macro*.08);
@@ -118,7 +120,7 @@ export function chicagoWeather(material,kind,wear=0,tile=2.4) {
           diffuseColor.rgb*=mix(vec3(.96,.94,.91),summer,leaf);
         }`);
   };
-  material.customProgramCacheKey=()=> 'chicago-materials-lakefront-v3';material.needsUpdate=true;return material;
+  material.customProgramCacheKey=()=> 'chicago-materials-lakefront-v4';material.needsUpdate=true;return material;
 }
 
 export function chicagoTreeSurface(material) {

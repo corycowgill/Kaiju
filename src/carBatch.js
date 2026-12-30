@@ -62,7 +62,7 @@ const _parts = (c, r) => {
 
 /** Copy every live mover's visible parts into the batches. Call once per
  *  frame before rendering, after the movers and the camera have moved.
- *  sets: [[items, rootOf, reach, far], ...] (rootOf(item) -> its root Object3D;
+ *  sets: [[items, rootOf, reach, far, rigid], ...] (rootOf(item) -> its root Object3D;
  *  an item is gone once item.dead or its root has no parent; reach: a
  *  radius around the root holding everything it draws; far (phones): past
  *  this camera distance the item isn't drawn at all, its own meshes hidden
@@ -83,7 +83,7 @@ export function batchMovers(sets, root, camera, cull = true) {
     _frustum.setFromProjectionMatrix(_pm);
     _camPos.setFromMatrixPosition(camera.matrixWorld);
   }
-  for (const [items, rootOf, reach = 12, far = 0] of sets) {
+  for (const [items, rootOf, reach = 12, far = 0, rigid = false] of sets) {
     if (!items) continue;
     for (const c of items) {
       const r = rootOf(c);
@@ -103,7 +103,7 @@ export function batchMovers(sets, root, camera, cull = true) {
         if (!_frustum.intersectsSphere(_sphere)) { _sleep(c, r); continue; }
       } else if (c._farHidden) _showFar(c);
       if (c._asleep) _wake(c);
-      r.updateMatrixWorld(true);
+      if (!rigid || r.parent !== root || !cull || _moved(c, r)) r.updateMatrixWorld(true);
       for (const p of _parts(c, r)) {
         if (!p.visible && !p.userData.batched) continue; // hidden by someone else
         if (!p.geometry.boundingSphere) p.geometry.computeBoundingSphere();
@@ -131,6 +131,12 @@ export function batchMovers(sets, root, camera, cull = true) {
     b.im.visible = b.n > 0 || !cull;
     if (b.n) uploadFirst(b.im.instanceMatrix, b.n);
   }
+}
+// (rigid: nothing in it moves by itself, a car. At a red light, or far off where it is moved every few frames, its matrices are still last frame's)
+function _moved(c, r) {
+  const p = r.position, q = r.quaternion, s = r.scale, a = c._stood;
+  if (a && a[0] === p.x && a[1] === p.y && a[2] === p.z && a[3] === q.x && a[4] === q.y && a[5] === q.z && a[6] === q.w && a[7] === s.x && a[8] === s.y) return false;
+  const b = a || (c._stood = new Float64Array(9)); b[0] = p.x; b[1] = p.y; b[2] = p.z; b[3] = q.x; b[4] = q.y; b[5] = q.z; b[6] = q.w; b[7] = s.x; b[8] = s.y; return true;
 }
 /** Upload a rewritten instance attribute's first n entries, not all it has room for. */
 export function uploadFirst(attr, n) {

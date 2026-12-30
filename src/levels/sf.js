@@ -862,7 +862,7 @@ export function buildSf(scene, world, opts, K) {
     // (the freeways stand on their piers: below, freeway.js)
     streets = LK.layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, majorW: MAJOR_W, freeways: 'none' });
   }
-  K.setCarNet(net); if (L.town) keepClear(net, L.town);
+  net.keepClear = true; K.setCarNet(net); if (L.town) keepClear(net, L.town); // (its crossings are kept clear in its own way: city.js Car._keepClear)
   stats.net = net; stats.reserveRuns = runs; stats.netEdges = net.edges.length; stats.netMajor = net.edges.filter((e) => e.laneOff * 4 >= MAJOR_W).length;
 
   // ---- parks: Union Square, Washington Square, Yerba Buena Gardens, Civic Center Plaza, the piers and plazas ----

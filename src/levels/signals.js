@@ -291,7 +291,7 @@ const WIDE = 1.002; // (a mast of the ways across is this much wider than it is:
  * junction that get one, far (mastFor's), tile (how wide its batches are), post ({ c, H, two }: postGeometry's) for the ways where
  * arm(w) is false, paint (repaint's cells), lit: the model's emissive map holds the lamps' colours, not a mask of them.
  */
-export function plantSignals({ K, scene, world, animators, buildings, lite, list, at, traffic, prop, height, on, free, shown, far = 0, tile = 0, post = null, arm = null, paint = null, lit = false }) {
+export function plantSignals({ K, scene, world, animators, buildings, lite, list, at, traffic, prop, height, on, free, shown, far = 0, tile = 0, reach = 0, post = null, arm = null, paint = null, lit = false }) {
   const stand = new Map(); // (the walls as they were built: a landmark's outline on the map runs out over the pavement)
   for (const b of buildings) for (let i = Math.floor((b.x - b.w / 2) / 16); i <= Math.floor((b.x + b.w / 2) / 16); i++) for (let k = Math.floor((b.z - b.d / 2) / 16); k <= Math.floor((b.z + b.d / 2) / 16); k++) {
     const c = i * 4096 + k, l = stand.get(c); if (l) l.push(b); else stand.set(c, [b]);
@@ -325,7 +325,7 @@ export function plantSignals({ K, scene, world, animators, buildings, lite, list
     sig.position.set(m.x, 0, m.z);
     sig.rotation.y = m.ry;
     sig.matrixAutoUpdate = false; sig.updateMatrix();
-    sig.userData.instance = true; sig.userData.instanceLight = true; if (tile) sig.userData.instanceTile = tile;
+    sig.userData.instance = true; sig.userData.instanceLight = true; if (reach) sig.userData.instanceReach = reach; else if (tile) sig.userData.instanceTile = tile;
     scene.add(sig);
   }
   if (world) world.trafficSignals = { junctions: list, masts };

@@ -19,13 +19,27 @@ import { cityLights } from './signals.js';
 import { crown } from './outskirts.js';
 import { assetURL } from '../assetCache.js';
 import { splashPool } from './chicago_harbor.js';
-import { bakeShoreField, makeWaterMaterial, waterUniforms, waterFX } from './chicago_water.js';
+import { bakeShoreField, makeWaterMaterial, waterUniforms, waterFX, calmWater } from './chicago_water.js';
 import { buildArena, arenaNoTree, setArenaSite } from './chicago_arena.js';
 import { setLookLayerKey } from '../look.js';
 import { NYC_LOOK } from './nycLook.js';
 import { NYC_BASE, NYC_LANDMARK_GLBS, NYC_GENERIC_GLBS, NYC_PROP_GLBS, NYC_VEHICLE_GLBS, NYC_KIT_GLBS, NYC_PIER_GLBS, NYC_PIER_LOTS } from './nycManifest.js';
 import { NYC_HEROES, NYC_HEROES_FAR } from './nyc_heroes.js';
 import { settleLots } from './lots.js';
+import { OWN, OWN_IDS, ADDED, MOVED, RETIRED, LOTS_OUT, HIGH_LINE_STRIPS, CLEAR, FITTED, fitted, leftOf, cutLots } from './nycOwn.js';
+import { buildNycOwn } from './nycLandmarks.js';
+import { parksInLayout, layParkGround } from './nycParkGround.js';
+import { streetsInLayout, builtMap, walksOf } from './nycStreets.js';
+import { dressStreets } from './nycFurniture.js';
+import { buildTimesSquare } from './nycSquare.js';
+import { buildMalls, buildGreenway } from './nycMalls.js';
+import { buildYard, YARD_LOT } from './nycYard.js';
+import { buildTunnels } from './nycDecks.js';
+import { buildCuts, openCuts, sinkCars } from './nycCuts.js';
+import { buildLots } from './nycLots.js';
+import { buildPeople } from './nycPeople.js';
+import { buildRiders, drivesOf } from './nycRiders.js';
+import { loadFestivalPeople } from './festivalPeople.js';
 
 let _parkTones = null;
 /** A house of Central Park, w along x and d along z, h to its ridge: brick on a stone foot under a hipped slate roof. */
@@ -50,10 +64,21 @@ function parkHouse(w, d, h, kind) {
   return m.build();
 }
 
+/** A one-off model drawn in to a plot w by d, in the frame of the streets (r): in units, about its middle. */
+function drawnIn(tpl, w, d, r, S, plain) {
+  if (!tpl) return null; const out = new THREE.Group(), l = [], box = new THREE.Box3(), M = new THREE.Matrix4(); tpl.updateMatrixWorld(true);
+  tpl.traverse((m) => { if (!m.isMesh) return; const g = plain(m.geometry).clone(); g.applyMatrix4(M.makeRotationY(-r).multiply(new THREE.Matrix4().makeScale(S, S, S)).multiply(m.matrixWorld)); g.computeBoundingBox(); box.union(g.boundingBox); l.push([g, m.material]); });
+  const s = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+  for (const [g, mat] of l) { g.translate(-c.x, 0, -c.z); g.applyMatrix4(M.makeRotationY(r).scale(new THREE.Vector3(w / s.x, 1, d / s.z))); const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; out.add(m); }
+  return out;
+}
+
 // Real buildings from tools/chicago_buildings (KAIJU_CITY=nyc): one-off models at true size on their
 // own footprints, each replacing the layout's kit blocks it lists. Desktop only unless marked.
-const _HEROES = NYC_HEROES.filter((h) => !(isMobile && h.desktopOnly));
+const _HEROES = NYC_HEROES.filter((h) => !(isMobile && h.desktopOnly) && !RETIRED.has(h.id)); // (RETIRED: nycOwn.js, built in code)
 for (const h of _HEROES) NYC_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: true, lod1: false, ready: true, far: h.far, stone: parseInt(h.stone || 'a9a397', 16) });
+
+for (const g of NYC_LANDMARK_GLBS) if (g.id && OWN_IDS.has(g.id)) g.ready = false; // (built in code: its old model is not loaded)
 
 // The cartographer's layout once delivered; the integrator's placeholder until then
 const LAYOUT_URL = './assets/levels/nyc_layout.json';
@@ -65,6 +90,10 @@ const SIGNALS_URL = './assets/levels/nyc_signals.json';
 const SURROUND_URL = './assets/levels/nyc_surround.json';
 // Dressing detail: Times Square's sign faces, the High Line (cartographer)
 const DETAIL_URL = './assets/levels/nyc_detail.json';
+// The parks, squares and piers as surveyed: their ground, water, trees, walls (tools/build_nyc_parks.py)
+const PARKS_URL = './assets/levels/nyc_parks.json';
+// The streets: which way each runs, the stairs, stops, docks and boxes along them, the walls that face them (tools/build_nyc_streets.py)
+const STREETS_URL = './assets/levels/nyc_streets.json';
 /** The Title Match belt on NYC (mat, banners, HUD). */
 export const NYC_TITLE = 'NEW YORK HEAVYWEIGHT CHAMPIONSHIP';
 
@@ -78,12 +107,13 @@ export async function loadNycLayout() {
   if (_HEROES.length) {
     const gone = new Set(_HEROES.flatMap((h) => h.replaces));
     raw.lots = raw.buildings; // (all of them: what the detail file says of a lot still holds where a model of its own stands on it)
-    raw.buildings = raw.buildings.filter((o) => !gone.has(o.id));
-    raw.landmarks = [...raw.landmarks, ..._HEROES.map((h) => ({ id: h.id, name: h.name, x: h.x, z: h.z, rot: 0, w: h.w, d: h.d, height: h.height, heightMetres: h.heightMetres, kind: 'building' }))];
+    raw.buildings = [...raw.buildings.filter((o) => !gone.has(o.id)), ...leftOf(raw.lots)];
+    raw.landmarks = [...raw.landmarks, ..._HEROES.map((h) => ({ id: h.id, name: h.name, x: h.x, z: h.z, rot: 0, w: h.w, d: h.d, height: h.height, heightMetres: h.heightMetres, kind: 'building', ...fitted(h) }))];
   }
-  // (the UN's low library, its outline bent round the Secretariat's foot: as a box it ran right through the tower, two
-  // supermarkets with their red fronts coming out on either side)
-  raw.buildings = raw.buildings.filter((o) => o.id !== 'b2724');
+  // (what is built in code stands as a landmark; nycOwn.js says too which lots of the map lie on open ground)
+  raw.lots = raw.lots || raw.buildings;
+  raw.buildings = cutLots(raw.buildings.filter((o) => !LOTS_OUT.has(o.id)));
+  raw.landmarks = [...raw.landmarks.filter((lm) => !RETIRED.has(lm.id) && !OWN_IDS.has(lm.id)).map((lm) => (MOVED[lm.id] ? { ...lm, ...MOVED[lm.id] } : lm)), ...ADDED, ...OWN];
   _layout = LK.normalizeLayout(raw, { freeway: 5, least: { side: 1.5, h: 1 } });
   // (what stands in a landmark, or whole in another lot, is not built, and a lot a house wide gets a house: lots.js)
   const oneOff = new Set(_HEROES.map((h) => h.id));
@@ -92,7 +122,7 @@ export async function loadNycLayout() {
   // Layout extras (DC's): the ring site, VS spawns, the Lone Soldier start, wave entry points
   // (ring east / west: runway and west screens pulled in, u; gate: false drops the entrance gateway)
   _layout.ring = raw.ring ? { ...pt(raw.ring), east: +raw.ring.east || 0, west: +raw.ring.west || 0, gate: raw.ring.gate } : null;
-  _layout.duel = raw.duel ? { a: pt(raw.duel.a), b: pt(raw.duel.b) } : null;
+  _layout.duel = raw.duel ? { a: pt({ ...raw.duel.a, x: -5.3, z: 174.1 }), /* (the open middle of Bryant Park's lawn, nine units from its fountain and its carousel) */ b: pt(raw.duel.b) } : null;
   _layout.soldier = pt(raw.soldier);
   _layout.gridRotationDeg = raw.meta?.gridRotationDeg ?? 29;
   _layout.onPier = new Set((raw.buildings || []).filter((o) => o.onPier).map((o) => o.id));
@@ -118,6 +148,15 @@ export async function loadNycLayout() {
     const sg = await fetch(SIGNALS_URL, { cache: 'no-cache' });
     if (sg.ok) _layout.signals = (await sg.json()).signals;
   } catch (e) { /* no traffic lights */ }
+  try {
+    const pk = await fetch(PARKS_URL, { cache: 'no-cache' });
+    if (pk.ok) parksInLayout(_layout, await pk.json(), LK.pointInPoly);
+  } catch (e) { console.warn('[nyc] the parks as they were:', e.message); }
+  try {
+    const st = await fetch(STREETS_URL, { cache: 'no-cache' });
+    if (st.ok) streetsInLayout(_layout, await st.json());
+  } catch (e) { console.warn('[nyc] the streets as they were:', e.message); }
+  if (!isMobile) await loadFestivalPeople().catch((e) => console.info('[nyc] the crowd did not load:', e.message)); // (who walks its pavements: nycPeople.js)
   return _layout;
 }
 
@@ -276,7 +315,7 @@ function nycMats(M) {
   _D = {
     limestone: std(0xd2c6ae, 0.85), limeShade: std(0xb8ab94, 0.88), brick: std(0x9a6a52, 0.9), granite: std(0x8f8a82, 0.8),
     glass: std(0x3e5366, 0.3, 0.1), glassLight: std(0x8ea4b6, 0.32, 0.1), steel: std(0xb6bcc2, 0.35, 0.1),
-    steelDark: std(0x37403c, 0.6, 0.2), // (the High Line's painted girders and columns)
+    steelDark: std(0x37403c, 0.6, 0.2),
     copper: std(0x6c9c86, 0.7), roofDark: std(0x4a4c50, 0.85), slate: std(0x5c6066, 0.8),
     gravel: nycGround(new THREE.MeshStandardMaterial(), 'gravel'),
   };
@@ -568,7 +607,7 @@ export function buildNyc(scene, world, opts, K) {
   if (world) world.chicagoSurfaceWear = surfaceWear;
   animators.push({ update(dt, time) { tickNycMaterials(time); } });
   const SW_TILE = K.TILE.SIDEWALK, ASPHALT_TILE = 2;
-  const MAJOR_W = 6.9, SIDEWALK_W = 1.2, PS = 0.8;
+  const MAJOR_W = L.streets ? 3.1 : 6.9, SIDEWALK_W = 1.2, PS = 0.8;
   const ring = opts.mode === 'wrestling' && L.ring ? L.ring : null;
   // Landmarks that stand: a district or an area with no structure of its own
   // (Times Square, Bryant Park) is a name on the map, nothing is built there
@@ -613,16 +652,14 @@ export function buildNyc(scene, world, opts, K) {
   // ---- ground ----
   const GROUND = Math.max(B.maxX - B.minX, B.maxZ - B.minZ) + 1000;
   {
-    const rep = GROUND / 6;
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(GROUND, GROUND, 1, 1), new THREE.MeshStandardMaterial({
-      map: K.loadTileTex('sidewalk_color.jpg', rep, rep), normalMap: K.loadDataTex('sidewalk_normal.jpg', rep, rep),
-      normalScale: new THREE.Vector2(0.8, 0.8), roughnessMap: K.loadDataTex('sidewalk_roughness.jpg', rep, rep),
-      roughness: 0.95, color: 0x9c9a94,
-    }));
-    ground.rotation.x = -Math.PI / 2;
+    // (what lies open between the houses, and round a tower's foot: New York's flagstones, laid with the grid, a shade under the pavements'.
+    //  The city kit's herringbone was here, at six units to the picture: each brick of it seven metres long)
+    const flags = nycGround(new THREE.MeshStandardMaterial({ roughness: 1 }), 'pavement'), plane = new THREE.PlaneGeometry(GROUND, GROUND, 1, 1);
+    flags.color.setHex(0xc9c6be); plane.rotateX(-Math.PI / 2); // (lying flat in its own frame: the ground's shader reads the normal there)
+    const ground = new THREE.Mesh(plane, flags);
     ground.position.set(cxB, 0, czB);
     ground.receiveShadow = true;
-    ground.renderOrder = 1;
+    ground.renderOrder = 1; ground.userData.ground = true;
     ground.matrixAutoUpdate = false; ground.updateMatrix();
     scene.add(ground);
   }
@@ -684,9 +721,10 @@ export function buildNyc(scene, world, opts, K) {
       const wm = new THREE.Mesh(polygonGeom(w.polygon, w.kind === 'pond' ? 0.08 : 0.2, 1, w.holes), M.water);
       wm.receiveShadow = true;
       wm.matrixAutoUpdate = false; wm.updateMatrix();
-      wm.userData.batch = true;
+      wm.userData.batch = true; wm.userData.pond = w.kind === 'pond';
       scene.add(wm);
       waterMeshes.push(wm);
+      if (w.natural) continue; // (a lake's own shore: reeds and stones, nycCentralPark.js)
       // Granite coping round the pools and the basin, a seawall on the river
       for (const ring of [w.polygon, ...w.holes]) {
         for (let i = 0; i < ring.length; i++) {
@@ -702,7 +740,8 @@ export function buildNyc(scene, world, opts, K) {
     // (the same rivers past the edge of the map: as a lake they turned another colour there, in a dead straight line)
     const field = bakeShoreField([...L.water, ...farWater.map((p) => ({ kind: 'river', polygon: p.polygon, holes: p.holes }))], [], { x0: B.minX - 100, z0: B.minZ - 100, x1: B.maxX + 100, z1: B.maxZ + 100 });
     const waterMat = makeWaterMaterial(field);
-    for (const wm of waterMeshes) wm.material = waterMat;
+    const ponds = calmWater(waterMat, { uRiver: 0x2c3a2e, uRiverEdge: 0x46523a }); // (the parks' lakes and basins: green, and no surf on their shores)
+    for (const wm of waterMeshes) wm.material = wm.userData.pond ? ponds : waterMat;
     const WU = waterUniforms(waterMat);
     nycWater(WU); // (nyc-design's river colours)
     animators.push({ update(dt, time) { WU.uTime.value = time; } });
@@ -748,19 +787,20 @@ export function buildNyc(scene, world, opts, K) {
   const inB = ([x, z]) => x > B.minX - 10 && x < B.maxX + 10 && z > B.minZ - 10 && z < B.maxZ + 10;
   const netRoads = [];
   for (const r0 of L.netRoads) for (const points of clipVenue(r0.points, r0.width / 2)) {
-    const r = { width: r0.width, points };
+    const r = { ...r0, points };
     let run = [];
     for (const p of r.points) {
       if (inB(p)) run.push(p);
-      else { if (run.length >= 2) netRoads.push({ width: r.width, points: run }); run = []; }
+      else { if (run.length >= 2) netRoads.push({ ...r, points: run }); run = []; }
     }
-    if (run.length >= 2) netRoads.push({ width: r.width, points: run });
+    if (run.length >= 2) netRoads.push({ ...r, points: run });
   }
   const net = K.buildRoadNet(netRoads, 0.3);
+  if (L.streets) net.gather = { near: 130, share: 0.62, far: 150 }; // (New York's streets are full)
   // ---- the Queensboro Bridge's road: up its approach from Second Avenue and over the river on the model's lower deck ----
   // (it lay on the river bed, and at the Manhattan end three lanes ran into the anchor pier's bare wall, eight units under the deck)
   const qb = LMS.find((lm) => lm.id === 'queensboro_bridge'), qbRoad = roads.find((r) => r.id === 'road_qb');
-  let decks = null;
+  let decks = null; const spans = (L.raised || []).map((p) => (p.pts.some(([x, z]) => inRingBox(x, z, 2, 2)) ? null : p)).filter(Boolean); // (and the city's other raised roads: nycDecks.js)
   if (qb && qbRoad && _landmarkGLB(qb.id)) {
     const c = Math.cos(qb.rotY), s = -Math.sin(qb.rotY), at = (m) => [qb.x + c * m * S, qb.z + s * m * S];
     // the model's lower roadway: metres along it from its middle, metres up
@@ -772,17 +812,24 @@ export function buildNyc(scene, world, opts, K) {
       const rise = t < 0.18 ? t * t / 0.36 : t > 0.86 ? 0.84 - (1 - t) ** 2 / 0.28 : t - 0.09; // (an eased foot and head, one slope between)
       up.pts.push([x, z]); up.h.push(h * rise / 0.84); up.open.push(up.h[i] > 2 && crossing(x, z, 0)); // (First Avenue goes under it)
     }
-    decks = new LK.Decks([up, { pts: DECK.map(([m]) => at(m)), h: DECK.map(([, y]) => y * S), open: DECK.map(() => true), hw: 3.6, drawn: true, road: qbRoad }], nycGround(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 'asphalt'),
+    spans.push(up, { pts: DECK.map(([m]) => at(m)), h: DECK.map(([, y]) => y * S), open: DECK.map(() => true), hw: 3.6, drawn: true, road: qbRoad });
+  }
+  if (spans.length) {
+    decks = new LK.Decks(spans, nycGround(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 'asphalt'),
       { walk: [0.334, 0.329, 0.309], kerb: [0.19, 0.165, 0.13], stone: [0.2, 0.18, 0.137] });
     decks.mark(net);
   }
+  if (L.trenches) sinkCars(L, net, { lt_n: 'lt_n', lt_s: 'lt_s', lt_x: 'lt_x', transverse: 'transverse' });
   const onDeck = (x, z, pad = 0) => !!decks && !!decks.at(x, z, null, pad);
-  let roadMat = null, streets = null;
+  let roadMat = null, streets = null; const malls = []; // (the stretches down whose middle something is planted: nycMalls.js)
   {
     const asphalt = roadMat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 });
     nycGround(asphalt, 'asphalt');
     // (streets.js: pavements, kerbs, carriageways and paint, the same for every city)
-    streets = LK.layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, majorW: MAJOR_W, freeways: 'dressed', decks });
+    const twice = new Set(L.streets?.double), laid = roads.filter((r) => !twice.has(r.id)).map((r) => (r.rule && r.kind === 'minor' ? { ...r, kind: 'major' } : r)); // (every crossing has its zebras, a side street's too)
+    const tint = nycGround(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 'asphalt');
+    if (L.streets) { asphalt.color.setRGB(1.5, 1.45, 1.36); tint.color.copy(asphalt.color); } // (the grey of tar that has been driven on for years, not of a road made yesterday)
+    streets = LK.layStreets({ K, scene, roads: laid, addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: L.streets ? 1.7 : SIDEWALK_W, majorW: 6.9, freeways: 'dressed', decks, ...(L.streets ? { tint, wear: !lite, minorW: 2, walk: 0.8, bar: 0.36, bend: 0.5, median: (r, pts) => { if (!r.rule?.median) return false; malls.push([r, pts]); return true; } } : null) });
   }
   K.setCarNet(net);
   // (dressing counts for the smoke test's summary: world.levelStats)
@@ -791,28 +838,33 @@ export function buildNyc(scene, world, opts, K) {
 
   // ---- parks: Central Park, Bryant Park, the plazas ----
   const onRoad = LK.roadIndex(roads, SIDEWALK_W, 2);
-  const lmBoxes = LMS.map((lm) => {
+  const built = builtMap(L); // (the buildings by their own outlines; the boxes round the turned ones took in half the pavement)
+  const lmBoxes = LMS.filter((lm) => !L.streets || !/building|district/.test(lm.kind)).map((lm) => {
     const c = Math.abs(Math.cos(lm.rotY || 0)), s = Math.abs(Math.sin(lm.rotY || 0));
     return [lm.x, lm.z, (lm.w * c + lm.d * s) / 2 + 2, (lm.w * s + lm.d * c) / 2 + 2];
   });
-  const noTree = ringPoly ? [ringPoly] : [];
+  const noTree = [...(ringPoly ? [ringPoly] : []), ...HIGH_LINE_STRIPS, ...CLEAR];
   const onRing = (x, z) => !!ringPoly && pointInPoly(x, z, ringPoly);
-  const onLandmark = (x, z) => lmBoxes.some(([lx, lz, hw, hd]) => Math.abs(x - lx) < hw && Math.abs(z - lz) < hd)
+  const onLandmark = (x, z) => built(x, z, 0.35) || lmBoxes.some(([lx, lz, hw, hd]) => Math.abs(x - lx) < hw && Math.abs(z - lz) < hd)
     || noTree.some((poly) => pointInPoly(x, z, poly));
   const onFoot = LK.offFreeways(roads);
-  for (const q of L.paths) for (const way of onFoot(q.points)) for (const pts of clipVenue(way, 0)) addBatch(ribbon(pts, -Math.max(0.3, q.width / 2), Math.max(0.3, q.width / 2), 0.04), D.gravel);
+  for (const q of L.paths) if (!q.laid) for (const way of onFoot(q.points)) for (const pts of clipVenue(way, 0)) addBatch(ribbon(pts, -Math.max(0.3, q.width / 2), Math.max(0.3, q.width / 2), 0.04), D.gravel);
   const inBuilding = LK.lotIndex(L.buildings, 0.25); // (the survey's trees and the map's outlines do not agree everywhere: crowns came up through the roofs)
+  // (the parks' own trees, benches and lamps: not in a house or on the rink's ice either, and none where the ground is kept open. The Library's terrace and the
+  //  old hospital's shell have trees standing in them)
+  const inLandmark = LK.lotIndex(L.landmarks.filter((lm) => Math.abs(Math.sin(2 * (lm.rotY || 0))) > 0.05 && !/^(nypl|smallpox_hospital)$/.test(lm.id)), 0.15);
+  const taken = (x, z) => inBuilding(x, z) || inLandmark(x, z) || CLEAR.some((poly) => pointInPoly(x, z, poly));
   const treeOK = (x, z, poly) => (!poly || pointInPoly(x, z, poly)) && !isWater(x, z) && !onRoad(x, z, 1.2) && !onLandmark(x, z) && !inBuilding(x, z);
   let trees = 0;
   // The surveyed trees, in order until the cap: every elm (the Mall), Central
   // Park's woodland, the plane trees, then the street trees thinned evenly.
   // Instanced (draws by template, not by tree); phone LOW keeps the park.
-  const TREE_CAP = L.trees ? (!glb ? 1400 : lite ? 2800 : 7500) : lite ? 260 : 900;
-  const tree = (x, z, s, kind) => { if (trees < TREE_CAP) { scene.add(makeParkTree(x, z, s * PS, kind)); trees++; } };
+  const TREE_CAP = L.trees ? (!glb ? 1400 : lite ? 2800 : 7500) - (L.treesGone || 0) : lite ? 260 : 900; // (the parks' own come with their ground: nycParkGround.js)
+  const tree = (x, z, s, kind) => { if (trees < TREE_CAP && !onDeck(x, z, 0.4)) { scene.add(makeParkTree(x, z, s * PS, kind)); trees++; } };
   if (L.trees) {
     // (open lawns stay open: Sheep Meadow, the Great Lawn, the ring box)
     const meadows = L.parks.filter((p) => /meadow|great lawn/i.test(p.name)).map((p) => p.polygon);
-    const ok = ([x, z]) => !isWater(x, z) && !onRoad(x, z, 0.3) && !onLandmark(x, z) && !inRingBox(x, z) && !meadows.some((q) => pointInPoly(x, z, q));
+    const ok = ([x, z]) => !isWater(x, z) && !onRoad(x, z, L.streets ? 0.15 - SIDEWALK_W : 0.3) && !onLandmark(x, z) && !inRingBox(x, z) && !meadows.some((q) => pointInPoly(x, z, q));
     const list = [];
     for (const kinds of [['elm'], ['park'], ['plane'], ['street', null]]) {
       const tier = L.trees.filter((t) => kinds.includes(t[2]) || (kinds.includes(null) && !['elm', 'park', 'plane', 'street'].includes(t[2]))).filter(ok);
@@ -830,7 +882,7 @@ export function buildNyc(scene, world, opts, K) {
   const pierPolys = L.parks.filter((p) => p.surface === 'pier').map((p) => p.polygon);
   for (const p of L.parks) {
     if (p.surface !== 'pier') continue;
-    pierDecks.push(polygonGeom(p.polygon, PIER_Y, 1 / SW_TILE));
+    if (!p.laid) pierDecks.push(polygonGeom(p.polygon, PIER_Y, 1 / SW_TILE));
     const [pos, , idx] = pierEdge;
     for (let i = 0; i < p.polygon.length; i++) {
       const a = p.polygon[i], b = p.polygon[(i + 1) % p.polygon.length], i0 = pos.length / 3;
@@ -847,6 +899,7 @@ export function buildNyc(scene, world, opts, K) {
     g.computeVertexNormals();
     addBatch(g, D.steelDark);
   }
+  layParkGround({ L, addBatch, polygonGeom, base: lawnMat });
   const cpPoly = L.parks.find((q) => /^central park$/i.test(q.name))?.polygon || null;
   const layers = LK.parkLayers(L.parks);
   for (const p of L.parks) {
@@ -913,7 +966,7 @@ export function buildNyc(scene, world, opts, K) {
   };
   // Central Park's own houses (one draw with the bridge's decks), where the kit had city buildings for them: diners by the rink, row
   // houses at the head of the Mall
-  const one = decks ? new LK.OneMesh(decks.material) : null, centralPark = L.parks.filter((p) => /^central park$/i.test(p.name || ''));
+  const one = decks ? new LK.OneMesh(decks.material) : null, centralPark = L.centralPark ? [L.centralPark] : L.parks.filter((p) => /^central park$/i.test(p.name || ''));
   const placeBlock = (o) => {
     if (one && !o.cell && o.h < 2.4 && centralPark.some((p) => pointInPoly(o.x, o.z, p.polygon))) {
       const b = new K.Building(o.x, o.z, o.w, o.d, o.h, { skipWindows: true });
@@ -1000,6 +1053,7 @@ export function buildNyc(scene, world, opts, K) {
 
   // ---- landmarks ----
   for (const lm of LMS) {
+    if (OWN_IDS.has(lm.id)) continue; // (nycLandmarks.js, below)
     const c = Math.abs(Math.cos(lm.rotY || 0)), s = Math.abs(Math.sin(lm.rotY || 0));
     const aw = lm.w * c + lm.d * s, ad = lm.w * s + lm.d * c;
     if (onMat(lm.x, lm.z, aw / 2, ad / 2) || (lm.kind === 'prop' && lm.h < 4 && inRingBox(lm.x, lm.z))) { console.info('[nyc] landmark inside the ring venue, left out:', lm.id); continue; }
@@ -1036,7 +1090,8 @@ export function buildNyc(scene, world, opts, K) {
         b.farSlot = { u: (def.far[0] + 0.5) / NYC_HEROES_FAR.cols, v0: def.far[1] / NYC_HEROES_FAR.bands, vs: 1 / NYC_HEROES_FAR.bands };
         K.setFarAtlas(NYC_BASE + NYC_HEROES_FAR.file);
       }
-      if (def.exact) K.queueGLB({ url, h: def.trueHeightM * S, building: b, maxW: 0, maxD: 0, rotY, landmark: true, atOrigin: !!def.atOrigin, y0 });
+      if (FITTED[lm.id]) K.queueGLB({ url: url + '#' + lm.id, make: (get) => drawnIn(get(url), lm.w, lm.d, lm.rotY, S, K.floatGeom), h: 1, building: b, maxW: 0, maxD: 0, rotY: 0, landmark: true, atOrigin: true, y0: 0 });
+      else if (def.exact) K.queueGLB({ url, h: def.trueHeightM * S, building: b, maxW: 0, maxD: 0, rotY, landmark: true, atOrigin: !!def.atOrigin, y0 });
       else if (def.fit === 'footprint') K.queueGLB({ url, h: lm.h * (def.maxH || 1.6), building: b, maxW: aw, maxD: ad, rotY, landmark: true, stretch: def.stretch || 1.3, lot: lotOf(lm.w, lm.d, lm.rotY) });
       else K.queueGLB({ url, h, building: b, maxW: 0, maxD: 0, rotY, landmark: true, y0 });
       continue;
@@ -1059,17 +1114,21 @@ export function buildNyc(scene, world, opts, K) {
   }
 
   if (decks) {
-    decks.paths[1].building = buildings.find((b) => b.landmarkId === 'queensboro_bridge');
-    decks.raise({ K, scene, buildings, grid, one, hp: 60, tint: 0x9a948c });
+    const main = decks.paths.find((p) => p.drawn); if (main) main.building = buildings.find((b) => b.landmarkId === 'queensboro_bridge');
+    decks.raise({ K, scene, buildings, grid, one, hp: 60, tint: 0x9a948c, bounds: B });
     one.build(scene);
   }
+  // ---- the landmarks built in code ----
+  const own = { K, scene, world, L, M, D, lite, glb, ring, buildings, grid, animators, addBatch, lawnMat, ribbon, polygonGeom, pointInPoly, distToPolyline, isWater, inRingBox, onRoad, taken, splash: waterSplash,
+    names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])), tree: (x, z, s, kind, y = 0) => { if (y < 0.5 && onDeck(x, z, 0.4)) return; const t = makeParkTree(x, z, s * PS, kind); if (y) t.position.y += y; scene.add(t); } };
+  buildNycOwn(own);
 
   // ---- Times Square: stacked LED screens and billboards on the faces round the bow-tie ----
   // (nyc_detail.json timesSquare.signs: a layout building and the faces of its
   // rect that look onto the square). One mesh per sign building, a child of
   // its group so the screens come down with it; one shared unlit atlas whose
   // offset steps every few seconds (the screens change together)
-  const signs = L.detail?.timesSquare?.signs || [];
+  const signs = (L.detail?.timesSquare?.signs || []).filter((s) => !['b1494', 'b127', 'b78', 'b148', 'b2017', 'b2135', 'b653', 'b91', 'b2514'].includes(s.id)); // (20 Times Square has its own: nycHouses.js; and nycSquare.js hangs those that stand on frames)
   if (signs.length) {
     const TS = 512, cv = document.createElement('canvas'); cv.width = cv.height = TS;
     const g2 = cv.getContext('2d');
@@ -1158,7 +1217,7 @@ export function buildNyc(scene, world, opts, K) {
         const nl = ax ? [sg1, 0] : [0, sg1], tl = ax ? [0, 1] : [1, 0], half = (ax ? hd : hw) + 0.6; // (wraps 0.6u round the corners)
         const off = (ax ? hw : hd) + 0.14;
         const N = [nl[0] * c + nl[1] * s, -nl[0] * s + nl[1] * c], T = [tl[0] * c + tl[1] * s, -tl[0] * s + tl[1] * c];
-        const emit = (mid, y, cw, rh, out) => {
+        const emit = (mid, y, cw, rh, out, thick = 0.12) => {
           const px = o.cx + N[0] * (off + out) + T[0] * mid, pz = o.cz + N[1] * (off + out) + T[1] * mid;
           let best = owners[0], bd = Infinity;
           for (const b of owners) { const d = Math.hypot(b.x - px, b.z - pz); if (d < bd) { bd = d; best = b; } }
@@ -1171,6 +1230,12 @@ export function buildNyc(scene, world, opts, K) {
             pos.push(px + T[0] * tt - best.x, yy, pz + T[1] * tt - best.z); uv.push(u0 + uu / 4, v0 + vv / 4); col.push(k, k, k);
           }
           idx.push(i0, i0 + 1, i0 + 2, i0, i0 + 2, i0 + 3);
+          // (its case: four dark sides back to the wall)
+          for (let e = 0; e < 4; e++) {
+            const a = i0 + e, b = i0 + (e + 1) % 4, j = pos.length / 3;
+            for (const [q, back] of [[b, 0], [a, 0], [a, thick], [b, thick]]) { pos.push(pos[q * 3] - N[0] * back, pos[q * 3 + 1], pos[q * 3 + 2] - N[1] * back); uv.push(u0 + 0.125, v0 + 0.125); col.push(0.05, 0.05, 0.06); }
+            idx.push(j, j + 1, j + 2, j, j + 2, j + 3);
+          }
         };
         if (model) { // (packed onto the walls the model has: a little past the lot's ends too)
           const H = half + 2.5, fits = wallMap(model, hero, o, off, N, T, H, top);
@@ -1226,52 +1291,15 @@ export function buildNyc(scene, world, opts, K) {
         hang(sg, o, owners, hero, tpl);
       });
     }
+    buildTimesSquare(own, { led, built, gravel: D.gravel, decal: LK.decal });
     let shown = 0;
     animators.push({ update(dt, time) { const n = Math.floor(time / 3.5); if (n !== shown) { shown = n; tex.offset.set((n % 4) / 4, Math.floor(n / 4) % 4 / 4); for (const m of tsScreens) m.offset.copy(tex.offset); } } });
   }
 
-  // ---- the High Line: the planted deck on its girders and riveted columns, 9 m over the West Side ----
-  const hl = L.detail?.highLine;
-  if (hl?.polylines?.length) {
-    const yD = (hl.deckHeightMetres || 9) * S, hwD = (hl.widthMetres || 11) * S / 2, fascia = 0.45;
-    const deck = [], steel = [];
-    for (const pts0 of hl.polylines) {
-      const pts = pts0.filter((p) => !inRingBox(p[0], p[1]));
-      if (pts.length < 2) continue;
-      deck.push(ribbon(pts, -hwD, hwD, yD, 1 / 6));
-      // the girder fascia both sides, and a pair of columns every ~7u
-      const pos = [], idx = [];
-      for (let i = 0; i + 1 < pts.length; i++) {
-        const [ax, az] = pts[i], [bx, bz] = pts[i + 1], l = Math.hypot(bx - ax, bz - az);
-        if (l < 0.05) continue;
-        const dx = (bx - ax) / l, dz = (bz - az) / l, rx = -dz, rz = dx;
-        for (const sd of [-1, 1]) {
-          const i0 = pos.length / 3, ox = rx * hwD * sd, oz = rz * hwD * sd;
-          pos.push(ax + ox, yD - fascia, az + oz, bx + ox, yD - fascia, bz + oz, bx + ox, yD + 0.02, bz + oz, ax + ox, yD + 0.02, az + oz);
-          if (sd > 0) idx.push(i0, i0 + 1, i0 + 2, i0, i0 + 2, i0 + 3); else idx.push(i0, i0 + 2, i0 + 1, i0, i0 + 3, i0 + 2); // (facing out)
-        }
-        for (let t = 0; t < l; t += 7) for (const sd of [-0.8, 0.8]) {
-          const cx = ax + dx * t + rx * hwD * sd, cz = az + dz * t + rz * hwD * sd;
-          if (isWater(cx, cz)) continue;
-          steel.push(new THREE.BoxGeometry(0.28, yD - fascia, 0.28).translate(cx, (yD - fascia) / 2, cz).toNonIndexed());
-        }
-      }
-      const fg = new THREE.BufferGeometry();
-      fg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-      fg.setIndex(idx);
-      steel.push(fg.toNonIndexed());
-    }
-    if (deck.length) {
-      const dm = addBatch(mergeGeometries(deck, false), D.gravel);
-      dm.castShadow = true;
-    }
-    if (steel.length) {
-      for (const g of steel) { g.deleteAttribute('uv'); g.deleteAttribute('normal'); }
-      const sg = mergeGeometries(steel, false);
-      sg.computeVertexNormals();
-      const sm = addBatch(sg, D.steelDark);
-      sm.castShadow = true;
-    }
+  if (L.streets) { // the avenues' malls and the greenway by the Hudson
+    const path = nycGround(new THREE.MeshStandardMaterial({ roughness: 1 }), 'asphalt'); path.color.setRGB(1.05, 1.12, 1.02);
+    dstats.yard = buildYard(own); dstats.tunnels = buildTunnels(own, decks); dstats.cuts = buildCuts(own); dstats.lots = buildLots(own); own.lateQ?.finish();
+    dstats.malls = buildMalls(own, malls, { onDeck }); dstats.greenway = buildGreenway(own, L.streets.greenway, { mat: path, yellow: M.yellow, streets, built, onDeck });
   }
 
   // ---- the Title Match venue (wrestling mode only) ----
@@ -1309,33 +1337,15 @@ export function buildNyc(scene, world, opts, K) {
         lamp.position.set(x, 0, z);
         lamp.rotation.y = Math.atan2(e.dx, e.dz) + (s > 0 ? -Math.PI / 2 : Math.PI / 2);
         lamp.matrixAutoUpdate = false; lamp.updateMatrix();
-        lamp.userData.instance = true;
+        lamp.userData.instance = true; if (!lite) lamp.userData.instanceReach = 300;
         scene.add(lamp);
         dstats.lamps++;
       }
     }
     // Traffic lights (signals.js: what to say there to add one or refuse one): arms out over the avenues, posts at the side streets
-    cityLights({ K, scene, world, animators, buildings, lite, roads, points: L.signals, traffic: net, prop: 'nyc_traffic_signal', height: propH('nyc_traffic_signal', 1.6), tile: lite ? Infinity : 480,
-      post: { c: { pole: [0, 15], head: [1, 15], red: [3, 15], amber: [4, 15], green: [5, 15] } }, arm: (w) => w.half > 2.5,
-      on: (x, z, pad) => streets.on(x, z, pad), free: (x, z) => !isWater(x, z) && !onDeck(x, z, 0.5) && !onRing(x, z) && !inRingBox(x, z) });
-    // Bus shelters on the avenues
-    const art = net.edges.filter((e) => e.laneOff * 4 >= MAJOR_W && e.len > 15);
-    dstats.avenueEdges = art.length;
-    const shelterName = K.hasProp('nyc_bus_shelter') ? 'nyc_bus_shelter' : 'chi_bus_shelter';
-    for (let i = 0; i < (lite ? 6 : 14) && art.length; i++) {
-      const e = art[Math.floor(Math.random() * art.length)];
-      const w = e.laneOff * 4, t = e.len * (0.2 + Math.random() * 0.6), s = Math.random() < 0.5 ? 1 : -1;
-      const off = s * (w / 2 + 0.3);
-      const x = net.nodes[e.a].x + e.dx * t - e.dz * off, z = net.nodes[e.a].z + e.dz * t + e.dx * off;
-      if (isWater(x, z) || onRing(x, z) || streets.on(x, z) || onDeck(x, z, 0.5)) continue;
-      const p = K.hasProp(shelterName) ? K.cloneProp(shelterName, propH(shelterName, 0.9)) : LK.makeShelter();
-      if (!K.hasProp(shelterName)) p.scale.setScalar(PS);
-      p.position.set(x, 0, z);
-      p.rotation.y = Math.atan2(e.dx, e.dz) + (s > 0 ? -Math.PI / 2 : Math.PI / 2);
-      p.matrixAutoUpdate = false; p.updateMatrix();
-      p.userData.instance = true;
-      scene.add(p);
-    }
+    cityLights({ K, scene, world, animators, buildings, lite, roads, points: L.signals, traffic: net, prop: 'nyc_traffic_signal', reach: lite ? 0 : 300, height: propH('nyc_traffic_signal', 1.6), tile: lite ? Infinity : 480,
+      post: { c: { pole: [0, 15], head: [1, 15], red: [3, 15], amber: [4, 15], green: [5, 15] } }, arm: (w) => w.half > (L.streets ? 1.55 : 2.5),
+      on: (x, z, pad) => streets.on(x, z, pad), free: (x, z) => !isWater(x, z) && !onDeck(x, z, 0.5) && !onRing(x, z) && !inRingBox(x, z) && !(L.mouths || []).some(([mx, mz, to, w]) => { const dx = x - mx, dz = z - mz, c = Math.cos(to), s = Math.sin(to), f = dx * c + dz * s; return f > -2 && f < 7 && Math.abs(dz * c - dx * s) < w / 2 + 0.8; }) }); // (nor in a tunnel's portal)
     // One prop at true size, instanced (seeded so a run looks the same each time)
     const rng = _seeded('nyc-dressing');
     const put = (name, x, z, ry, inLane = false) => {
@@ -1344,37 +1354,21 @@ export function buildNyc(scene, world, opts, K) {
       p.position.set(x, 0, z); p.rotation.y = ry;
       p.matrixAutoUpdate = false; p.updateMatrix();
       p.userData.instance = true;
+      if (!lite && !/rock|lamp/.test(name)) p.userData.instanceReach = /hydrant|trash|mailbox/.test(name) ? 130 : 220;
       scene.add(p);
       return true;
     };
-    // Corners of the avenues: hydrants, trash cans, mailboxes, the odd subway entrance and newsstand; carts and steam stacks mid-block
-    const corners = net.nodes.map((nd, i) => [nd, i]).filter(([nd]) => nd.edges.length >= 3);
-    const caps = { nyc_hydrant: lite ? 0 : 220, nyc_trash_can: lite ? 0 : 220, nyc_mailbox: lite ? 0 : 60, nyc_subway_entrance: lite ? 14 : 40, nyc_newsstand: lite ? 8 : 30 };
-    const count = {};
-    for (const [nd, ni] of corners) {
-      const e = net.edges[nd.edges[0]], w = e.laneOff * 4, ux = e.a === ni ? e.dx : -e.dx, uz = e.a === ni ? e.dz : -e.dz;
-      for (const [name, chance, back, side] of [['nyc_hydrant', 0.5, 1.6, 0.4], ['nyc_trash_can', 0.5, 1.2, -0.4], ['nyc_mailbox', 0.15, 2.2, 0.5], ['nyc_subway_entrance', w >= MAJOR_W ? 0.18 : 0, 3.2, 0.9], ['nyc_newsstand', w >= MAJOR_W ? 0.12 : 0, 4.4, 0.8]]) {
-        if ((count[name] || 0) >= caps[name] || rng() > chance) continue;
-        const o = w / 2 + SIDEWALK_W * side + 0.6, x = nd.x + ux * (w / 2 + back) - uz * o, z = nd.z + uz * (w / 2 + back) + ux * o;
-        if (put(name, x, z, Math.atan2(ux, uz))) count[name] = (count[name] || 0) + 1;
-      }
-    }
-    for (let i = 0; i < (lite ? 10 : 36) && art.length; i++) {
-      const e = art[Math.floor(rng() * art.length)], w = e.laneOff * 4, t = e.len * (0.2 + rng() * 0.6), sd = rng() < 0.5 ? 1 : -1;
-      const x0 = net.nodes[e.a].x + e.dx * t, z0 = net.nodes[e.a].z + e.dz * t;
-      if (i % 3 === 2) put('nyc_steam_stack', x0 - e.dz * sd * w * 0.18, z0 + e.dx * sd * w * 0.18, Math.atan2(e.dx, e.dz), true); // (in the roadway, off the centre line)
-      else put('nyc_food_cart', x0 - e.dz * sd * (w / 2 + 0.5), z0 + e.dx * sd * (w / 2 + 0.5), Math.atan2(e.dx, e.dz) + (sd > 0 ? -Math.PI / 2 : Math.PI / 2));
-    }
-    // Sidewalk sheds (scaffolding) along a few avenue frontages
-    for (let i = 0; i < (lite ? 0 : 30) && art.length; i++) {
-      const e = art[Math.floor(rng() * art.length)], w = e.laneOff * 4, t = e.len * (0.25 + rng() * 0.5), sd = rng() < 0.5 ? 1 : -1;
-      const o = sd * (w / 2 + SIDEWALK_W * 0.6);
-      put('nyc_scaffold', net.nodes[e.a].x + e.dx * t - e.dz * o, net.nodes[e.a].z + e.dz * t + e.dx * o, Math.atan2(e.dz, -e.dx));
-    }
+    // What stands on the pavements, at its surveyed places (nycFurniture.js), and who walks there (nycPeople.js)
+    const count = {}, sunk = (x, z) => !!L.sunk?.near(x, z, 0.3), walks = walksOf(roads, (x, z) => !sunk(x, z) && !streets.on(x, z, 0.02) && !isWater(x, z) && !onRing(x, z) && !inRingBox(x, z) && !built(x, z));
+    const steam = net.edges.filter((e) => e.rule?.big && e.len > 14 && Math.hypot(net.nodes[e.a].x - 30, net.nodes[e.a].z - 40) < 330).filter((_, i) => i % 23 === 4).slice(0, lite ? 8 : 26).map((e) => { const t = e.len * 0.4, o = (e.rule.hi - 0.35) * 0.5; return [net.nodes[e.a].x + e.dx * t - e.dz * o, net.nodes[e.a].z + e.dz * t + e.dx * o]; });
+    const dressed = dressStreets(own, { put, walks, rng, steam });
+    if (world) world.nycStreets = dressed.n;
+    if (!ring) buildRiders(own);
+    if (!lite && !ring) buildPeople(own, { walks: walks.map((w) => [w.x0, w.z0, w.x1, w.z1]), runs: drivesOf(L), places: own.places || [], built: (x, z, pad) => sunk(x, z) || built(x, z, pad) || dressed.taken(x, z, 0.2) });
     // Parked cars along the kerbs and in the surface lots (parkedCars.js): Manhattan parks bumper to bumper
     {
-      const { kerb, lot } = parkCars({ K, scene, rng, net, roads, lots: L.parks.filter((p) => p.surface === 'parking').map((p) => p.polygon), inside: pointInPoly, lite, majorW: MAJOR_W, busy: 0.62,
-        blocked: (x, z) => isWater(x, z) || onDeck(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) });
+      const { kerb, lot } = parkCars({ K, scene, rng, net, roads, lots: [...L.parks.filter((p) => p.surface === 'parking' && !p.coaches).map((p) => p.polygon), YARD_LOT], inside: pointInPoly, lite, majorW: MAJOR_W, busy: 0.62, ...(lite ? {} : { kerbCap: 3000, reach: 240 }),
+        blocked: (x, z) => isWater(x, z) || sunk(x, z) || onDeck(x, z) || onRing(x, z) || inRingBox(x, z, 1.5, 1.5) || onLandmark(x, z) });
       count.parkedKerb = kerb; count.parkedLots = lot;
     }
     // Central Park: bishop-crook lamps and benches along the walks, schist outcrops on the wooded lawns
@@ -1421,7 +1415,7 @@ export function buildNyc(scene, world, opts, K) {
   const inPlay = (x, z, pad) => x > B.minX - pad && x < B.maxX + pad && z > B.minZ - pad && z < B.maxZ + pad;
   // Central Park past the bounds: the v range of the layout's park polygon, from its south edge north
   const cpark = (() => {
-    const p = L.parks.find((q) => /^central park$/i.test(q.name));
+    const p = L.centralPark || L.parks.find((q) => /^central park$/i.test(q.name));
     if (!p) return null;
     const vs = p.polygon.map(([x, z]) => toV(x, z)), us = p.polygon.map(([x, z]) => toU(x, z));
     return { v0: Math.min(...vs), v1: Math.max(...vs), u0: Math.min(...us) };
@@ -1635,6 +1629,7 @@ export function buildNyc(scene, world, opts, K) {
 
   animators.push(K.makePigeonFlock(scene));
   instance();
+  dstats.opened = openCuts(L, scene, world); // (the ground opens over the cuttings: nycCuts.js)
   K.mergeStaticMeshes(scene);
 
   // Pedestrians: on land inside the bounds, spawned on sidewalks

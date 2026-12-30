@@ -52,7 +52,7 @@ export function flightFloor(actor, dt, world, ahead = .6, pad = 4) {
 }
 let queryX = 0, queryZ = 0, queryRadius = 0, penetration = 0;
 function inspectBuilding(b) {
-  if (b.destroyed || b.isBridge || b.h < 1) return;
+  if (b.destroyed || b.isBridge || b.overhead || b.h < 1) return;
   const dx = queryX - b.x, dz = queryZ - b.z;
   const lx = b.obb ? dx * b.obb.c - dz * b.obb.s : dx;
   const lz = b.obb ? dx * b.obb.s + dz * b.obb.c : dz;
@@ -79,7 +79,7 @@ function navigationIndex(world, radius) {
 function indexBuildings(buildings, cell, pad) {
   const cells = new Map();
   for (const b of buildings) {
-    if (b.destroyed || b.isBridge || b.h < 1) continue;
+    if (b.destroyed || b.isBridge || b.overhead || b.h < 1) continue;
     const hw = (b.obb ? Math.abs(b.obb.hw * b.obb.c) + Math.abs(b.obb.hd * b.obb.s) + pad * Math.SQRT2 : b.w / 2 + pad);
     const hd = (b.obb ? Math.abs(b.obb.hw * b.obb.s) + Math.abs(b.obb.hd * b.obb.c) + pad * Math.SQRT2 : b.d / 2 + pad);
     for (let x = Math.floor((b.x - hw) / cell); x <= Math.floor((b.x + hw) / cell); x++) {

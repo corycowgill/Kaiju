@@ -14,7 +14,7 @@ export function createStreetFlow(world) {
   const at = (x, z) => { const i = Math.floor((x - x0) / CELL), j = Math.floor((z - z0) / CELL); return i < 0 || j < 0 || i >= nx || j >= nz ? -1 : j * nx + i; };
   const cellsOf = new Map();
   for (const b of world.buildings) {
-    if (b.destroyed || b.isBridge || b.h < 1) continue;
+    if (b.destroyed || b.isBridge || b.overhead || b.h < 1) continue;
     const o = b.obb, hw = (o ? o.hw : b.w / 2) + PAD, hd = (o ? o.hd : b.d / 2) + PAD, c = o ? o.c : 1, s = o ? o.s : 0;
     const rx = Math.abs(hw * c) + Math.abs(hd * s), rz = Math.abs(hw * s) + Math.abs(hd * c), mine = [];
     for (let j = Math.max(0, Math.floor((b.z - rz - z0) / CELL)); j <= Math.min(nz - 1, Math.floor((b.z + rz - z0) / CELL)); j++) for (let i = Math.max(0, Math.floor((b.x - rx - x0) / CELL)); i <= Math.min(nx - 1, Math.floor((b.x + rx - x0) / CELL)); i++) {

@@ -71,6 +71,7 @@ function atlas() {
   words('fuel', 256, 544, 256, 64, '#b9bdbf', '#2a4f86', [['MIDWAY FUELS', 32, 43]], 'steel');
   words('plumb', 512, 576, 256, 96, '#cccdc9', '#22528c', [['HALSTED', 36, 40], ['PLUMBING & HEATING', 23, 72, '#b0301f']]);
   words('electric', 768, 576, 256, 96, '#2f4f78', '#eceadf', [['VOLT BROS.', 38, 42, '#e8c23a'], ['ELECTRIC', 28, 76]]);
+  words('cab', 0, 704, 128, 32, '#e8a80c', '#17181a', [['TAXI', 28, 17]]); words('dsny', 128, 704, 256, 32, '#d4d6d2', '#3d6b3a', [['CITY SANITATION', 25, 17]]);
   pic('star', 0, 608, 96, 96, 'paint', (c, w) => { c.fillStyle = '#d4d5d1'; c.fillRect(0, 0, w, w); c.fillStyle = '#1f5cae'; for (let i = 0; i < 3; i++) { c.save(); c.translate(48, 48); c.rotate(i * Math.PI / 3); c.fillRect(-10, -42, 20, 84); c.restore(); } c.fillStyle = '#eef0ee'; c.fillRect(46, 18, 4, 60); });
   pic('stop', 96, 608, 96, 96, 'paint', (c, w) => { c.fillStyle = '#222'; c.fillRect(0, 0, w, w); c.beginPath(); for (let i = 0; i < 8; i++) c.lineTo(48 + Math.cos(i * 0.785 + 0.39) * 46, 48 + Math.sin(i * 0.785 + 0.39) * 46); c.fillStyle = '#b81f1c'; c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 4; c.stroke(); c.fillStyle = '#fff'; c.font = 'bold 30px Arial'; c.textAlign = 'center'; c.fillText('STOP', 48, 59); });
   pic('chevron', 192, 608, 192, 96, 'paint', (c, w, h) => { c.fillStyle = '#d9c22e'; c.fillRect(0, 0, w, h); c.fillStyle = '#b3201c'; for (let x = -h; x < w; x += 48) for (const s of [0, 1]) { c.beginPath(); const X = s ? w - x : x; const d = s ? -1 : 1; c.save(); c.beginPath(); c.rect(s ? w / 2 : 0, 0, w / 2, h); c.clip(); c.beginPath(); c.moveTo(X, h); c.lineTo(X + d * 24, h); c.lineTo(X + d * (24 + h), 0); c.lineTo(X + d * h, 0); c.fill(); c.restore(); } });
@@ -307,6 +308,16 @@ const BUILD = {
     const w = 1.95, W = [1.46, -1.44]; k.shell({ c, z0: -2.44, z1: 2.42, w, sill: 0.33, r: 0.39, wheels: W, trim: 0x1c1d1f, tumble: 0.13, deck: [[-2.44, 0.9], [-2.38, 1.1], [1.1, 1.1], [2.05, 1.03], [2.34, 0.92], [2.42, 0.7]], roof: [[-2.36, 1.12], [-2.1, 1.68], [-1.4, 1.76], [0.2, 1.72], [1.12, 1.12]], pillars: [-0.5, -1.5] });
     dress(k, c, { w, zf: 2.42, zb: -2.44, belt: 1.12, doors: [-1.42, -0.5, 0.78], cowl: 1.12, y: 0.84, yb: 1.02, grille: [0.95, 0.26, 0.74], wheels: W, r: 0.39, tyre: 0.26, pb: 0.85 }); for (const s of [-1, 1]) k.box(0x2a2c2e, 0.04, 0.05, 1.9, s * 0.66, 1.76, -0.75, 0.01, 'plastic');
   },
+  cab(k) { // (New York's cab of today: tall, yellow, a lamp on its roof)
+    BUILD.suv(k, 0xe0a00a); k.box(0x1a1b1d, 0.62, 0.05, 0.3, 0, 1.77, -0.15, 0.01, 'plastic'); k.box(0xf3e6b4, 0.56, 0.16, 0.2, 0, 1.82, -0.15, 0.03, 'lamp'); k.pic('cab', 0.42, 0.12, 0, 1.9, -0.045).pic('cab', 0.42, 0.12, 0, 1.9, -0.255, Math.PI); k.sides('cab', 0.62, 0.17, 0.985, 0.86, 0.12);
+    k.box(0x17181a, 0.7, 0.24, 1.05, 0, 1.8, -1.25, 0.03, 'plastic'); for (const s of [-1, 1]) k.box(0x2f8fc0, 0.012, 0.18, 0.95, s * 0.36, 1.83, -1.25, 0, 'lamp');
+  },
+  ebike(k, c, bag) { // (a courier: a bicycle with a motor, and the box behind)
+    const n = k.low ? 8 : 18, bar = (x, y, z, l, rx) => k.add(c, 'paint', new THREE.CylinderGeometry(0.028, 0.028, l, 5), x, y, z, rx); for (const z of [0.56, -0.56]) { k.add(0x1b1c1d, 'rubber', new THREE.TorusGeometry(0.31, 0.03, k.low ? 3 : 6, n), 0, 0.34, z, 0, Math.PI / 2); k.add(0x9aa0a3, 'steel', new THREE.CylinderGeometry(0.05, 0.05, 0.05, 8), 0, 0.34, z, 0, 0, Math.PI / 2); if (!k.low) for (let i = 0; i < 5; i++) k.box(0xb9bdc0, 0.006, 0.58, 0.008, 0, 0.05, 0, 0, 'steel', 0), k.list.at(-1).translate(0, -0.34, 0).rotateX(i * Math.PI / 5).translate(0, 0.34, z); }
+    bar(0, 0.6, 0.12, 0.7, 0.95); bar(0, 0.62, -0.24, 0.6, -0.35); bar(0, 0.84, 0.08, 0.62, 1.5); bar(0, 0.68, 0.46, 0.75, -0.28); k.rod(0x17181a, 0.018, 0.56, 0, 1.02, 0.37, 'x', 'rubber'); k.box(0x15161a, 0.17, 0.07, 0.28, 0, 0.9, -0.32, 0.03, 'cargo'); k.box(0x2c2e31, 0.12, 0.16, 0.34, 0, 0.44, 0.06, 0.02, 'plastic');
+    k.box(0x2c2e31, 0.34, 0.03, 0.42, 0, 0.74, -0.72, 0, 'steel'); if (bag) { k.box(bag, 0.44, 0.42, 0.44, 0, 0.77, -0.76, 0.04, 'cargo'); k.box(0xd8d8d4, 0.45, 0.03, 0.45, 0, 1.0, -0.76, 0, 'plastic'); } k.add(0xf6f1e0, 'lamp', new THREE.SphereGeometry(0.05, 8, 6), 0, 0.86, 0.56); k.box(0xb0201a, 0.08, 0.05, 0.02, 0, 0.7, -0.98, 0, 'tail');
+    k.person('rider', 0, 0.92, -0.26);
+  },
   pickup(k, c, load) {
     const w = 2.02, W = [1.86, -1.72]; k.shell({ c, z0: -2.92, z1: 2.9, w, sill: 0.42, r: 0.42, wheels: W, nose: 0.09, tumble: 0.13, deck: [[-2.92, 1.12], [1.35, 1.13], [2.5, 1.08], [2.8, 0.98], [2.9, 0.74]], roof: [[-0.92, 1.15], [-0.78, 1.82], [-0.2, 1.88], [0.62, 1.84], [1.42, 1.15]], pillars: [0.12] });
     k.box(0x141516, 1.6, 0.03, 1.85, 0, 1.135, -1.92, 0, 'plastic'); for (const s of [-1, 1]) k.box(c, 0.16, 0.1, 1.95, s * 0.86, 1.1, -1.93, 0.03); k.box(c, 1.86, 0.1, 0.1, 0, 1.1, -2.86, 0.03);
@@ -370,9 +381,9 @@ const BUILD = {
     if (ladder) { k.rod(0x3a3d40, 0.8, 0.45, 0, 2.95, -3.5, 'y', 'steel', 0.72, 18); k.box(0xbcc1c3, 1.1, 0.4, 1.5, 0, 3.1, -3.4, 0.05, 'steel'); ladderOf(k, 9.0, 0.44, 0, 3.4, 0.7); ladderOf(k, 8.2, 0.34, 0, 3.58, 1.0); k.box(WHITE, 1.35, 0.85, 0.75, 0, 3.05, 5.6, 0.05); for (const s of [-1, 1]) k.box(STEEL, 0.5, 0.1, 0.3, s * 1.1, 0.5, -3.95, 0.02, 'steel'); } else { ladderOf(k, 4.6, 0.24, 0.85, 2.72, -2.0); for (let i = 0; i < 4; i++) k.box([0xd0c08c, 0xb9a978][i % 2], 0.32, 0.09, 4.8, -0.75 + i * 0.33, 2.69, -2.0, 0.03, 'cargo'); k.rod(0xb08a3a, 0.09, 1.0, 0, 2.95, 1.6, 'z', 'chrome', 0.05); k.rod(BLACK, 0.12, 0.35, 0, 2.8, 1.35, 'y', 'plastic'); }
     k.box(0x17181a, 1.8, 0.06, 0.32, 0, 2.99, 4.0, 0, 'plastic'); for (const s of [-1, 1]) k.box(0xc41f1a, 0.75, 0.13, 0.28, s * 0.5, 3.03, 4.0, 0.03, 'tail'); k.wheels(0.52, 2.44, [3.05], 0.33, 'truckred'); k.wheels(0.52, 2.46, ladder ? [-2.55, -3.68] : [-2.8], 0.56, 'truckred');
   },
-  garbage(k, c, tub) {
+  garbage(k, c, tub, sign = 'sanitation') {
     frame(k, -3.6, 3.6, [-3.75], 1.75); cab(k, c, 2.46, 2.8, 1.85, 4.45); k.box(tub, 2.46, 2.35, 4.9, 0, 0.98, -0.1, 0.12); for (let i = 0; i < (k.low ? 0 : 6); i++) for (const s of [-1, 1]) k.box(0xb3b6b2, 0.07, 2.2, 0.09, s * 1.25, 1.03, 2.05 - i * 0.88, 0.02); k.box(tub, 2.48, 0.1, 5.0, 0, 3.28, -0.1, 0.03);
-    k.shell({ c: tub, z0: -4.35, z1: -2.45, w: 2.46, sill: 0.72, nose: 0.02, deck: [[-4.35, 1.75], [-4.1, 2.35], [-3.4, 3.1], [-2.45, 3.32]] }); k.box(0x1a1b1c, 2.05, 0.85, 0.08, 0, 0.95, -4.36, 0, 'cargo'); k.sides('sanitation', 2.5, 0.72, 1.295, 2.25, 0.5); k.pic('chevron', 2.0, 0.34, 0, 0.78, -4.42, Math.PI); for (const s of [-1, 1]) { k.rod(CHROME, 0.05, 1.5, s * 1.28, 2.3, -3.5, 'y', 'chrome'); k.box(0xd9b52c, 0.05, 0.9, 0.05, s * 1.2, 1.0, -4.42, 0, 'paint'); k.pic('taillamp', 0.16, 0.24, s * 1.0, 1.95, -4.32, Math.PI, 0.35); }
+    k.shell({ c: tub, z0: -4.35, z1: -2.45, w: 2.46, sill: 0.72, nose: 0.02, deck: [[-4.35, 1.75], [-4.1, 2.35], [-3.4, 3.1], [-2.45, 3.32]] }); k.box(0x1a1b1c, 2.05, 0.85, 0.08, 0, 0.95, -4.36, 0, 'cargo'); k.sides(sign, 2.5, 0.72, 1.295, 2.25, 0.5); k.pic('chevron', 2.0, 0.34, 0, 0.78, -4.42, Math.PI); for (const s of [-1, 1]) { k.rod(CHROME, 0.05, 1.5, s * 1.28, 2.3, -3.5, 'y', 'chrome'); k.box(0xd9b52c, 0.05, 0.9, 0.05, s * 1.2, 1.0, -4.42, 0, 'paint'); k.pic('taillamp', 0.16, 0.24, s * 1.0, 1.95, -4.32, Math.PI, 0.35); }
     k.box(0xd9841c, 0.3, 0.14, 0.18, 0, 3.4, 1.9, 0.04, 'lamp'); k.box(0x2f5a35, 0.55, 0.85, 0.55, 0.62, 0.55, -4.75, 0.05, 'plastic'); k.box(0x24462a, 0.58, 0.06, 0.6, 0.62, 1.4, -4.75, 0.02, 'plastic'); k.wheels(0.52, 2.44, [3.1], 0.32, 'trucksteel'); k.wheels(0.52, 2.46, [-1.5, -2.65], 0.56, 'trucksteel');
   },
   schoolbus(k) {
@@ -445,8 +456,16 @@ const KINDS = [
   ['garbage_truck', 'garbage', [0x27507c, 0xbfc1bd], 9.3, 4, { big: true, phone: true }], ['school_bus', 'schoolbus', [], 10.4, 4, { big: true, phone: true }], ['cement_mixer', 'mixer', [0xa3301b], 8.7, 4, { big: true, phone: true }],
   ['dump_truck', 'dump', [0xb96c12], 7.9, 4, { big: true }], ['tow_truck', 'tow', [0x8f1a1f], 7.6, 3], ['flatbed_pipes', 'flatbed', [0x2a5542, 'pipes'], 9.7, 3, { big: true }], ['flatbed_steel', 'flatbed', [0x26354f, 'beams'], 9.7, 3, { big: true }],
   ['semi_red', 'semi', [0x861f1b, 0xc6c8c6, 'trailer'], 14.95, 4, { big: true, phone: true }], ['semi_blue', 'semi', [0x20406c, 0xc6c8c6, 'trailerblue'], 14.95, 3, { big: true }], ['tanker', 'tanker', [0x2b2e33], 13.6, 3, { big: true }],
+  ['yellow_cab', 'cab', [], 4.86, 0, { own: 'nyc', phone: true }], ['white_garbage_truck', 'garbage', [0xd4d6d2, 0xc4c7c3, 'dsny'], 9.3, 0, { big: true, own: 'nyc' }], ['courier', 'ebike', [0x23272b, 0xd8601a], 1.9, 0, { own: 'nyc' }], ['courier_green', 'ebike', [0x9a1f1c, 0x2a8a5a], 1.9, 0, { own: 'nyc' }],
   ['sightseeing_bus', 'sightseer', [], 9.8, 3, { big: true }], ['taco_truck', 'foodtruck', [0xc7852a], 6.75, 3], ['ice_cream_van', 'icecream', [], 5.96, 3],
 ];
+
+// A city's own traffic, where it is not the common one: each name its weight there (what is not named has a fifth of its usual one).
+// New York: a cab for every third car, black cars for hire, vans and lorries bringing things, couriers; hardly anything that is only for show.
+const MIX = { nyc: { yellow_cab: 26, sedan_black: 7, sedan_silver: 4, sedan_white: 4, suv_grey: 5, suv_white: 4, van_white: 4, parcel_van: 5, bread_van: 3, white_garbage_truck: 2.5, garbage_truck: 0, ambulance: 2, courier: 4, courier_green: 3, sightseeing_bus: 2, tanker: 0, school_bus: 0.6, limo: 1 } };
+
+/** Somebody on a bicycle, for whoever moves them (levels/nycRiders.js): one mesh in metres, its nose to +z. Null until the people are here. */
+export function cyclist() { if (!_people?.rider) return null; const k = new Kit(false); BUILD.ebike(k, 0x2456a0, 0); return k.scene().children[0]; }
 
 /** The sheet with the people's picture on it, once that is there (townPeople.js), else null. */
 export const peopleMaterial = () => (_people ? atlas() : null);
@@ -456,7 +475,7 @@ export function fleetVehicles(levels, phone, load) {
   _half = phone ? 0.5 : 1;
   const ready = _ready = load('./assets/vehicles/people.glb').then(({ scene }) => { const o = {}; scene.traverse((m) => { if (m.isMesh) { o[m.name] = m.geometry; o.picture = m.material.map?.image; } }); if (o.picture) _people = o; }).catch((e) => console.warn('fleet: no people', e));
   return KINDS.filter((v) => !phone || v[5]?.phone).map(([name, make, args, len, weight, o = {}]) => ({
-    url: 'fleet:' + name, len, weight, levels, parked: false, minRoadW: o.big ? 6.5 : 0,
+    url: 'fleet:' + name, len, weight, levels: o.own ? [o.own] : levels, mix: Object.fromEntries(Object.entries(MIX).map(([k, m]) => [k, m[name] ?? weight * 0.2])), parked: false, minRoadW: o.big ? 6.5 : 0,
     ready, build: (low = false) => { const k = new Kit(low || phone); BUILD[make](k, ...args); return k.scene(); },
   }));
 }

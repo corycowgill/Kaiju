@@ -71,22 +71,16 @@ export class OneMesh {
       if (b.uproot) { const own = b.customMesh = new THREE.Mesh(p.g, this.material); own.position.set(p.x, 0, p.z); own.rotation.y = p.ry; b._farProxy = { index: mesh.geometry.index, start: p.start, count: p.count }; }
       // (a tall one breaks up like a tower, in pieces drawn with a copy of this material: shown to the loading screen's warm-up)
       if (b.h >= 5 && !warm) { warm = new THREE.InstancedMesh(p.g, this.material, 1); warm.setMatrixAt(0, new THREE.Matrix4().makeTranslation(p.x, 0, p.z)); warm.castShadow = warm.receiveShadow = true; b._warmSlots = [{ im: warm, idx: 0 }]; }
-      // (out of the one mesh and into one of its own: it falls, or is torn up whole, city.js nearestStatue)
-      b.loosen = () => {
-        b.loosen = null;
-        if (!b.destroyed && mesh.parent) {
-          const index = mesh.geometry.index;
-          index.array.fill(0, p.start, p.start + p.count); index.needsUpdate = true;
-          const own = new THREE.Mesh(p.g, this.material);
-          own.position.set(p.x, 0, p.z); own.rotation.y = p.ry; own.castShadow = own.receiveShadow = true; own.updateMatrixWorld(true);
-          mesh.parent.add(own); b.customMesh = own;
-        }
+      // (also city.js _uproot: a sculpture pulled up whole. It used to stay where it stood, and nothing was seen in the hand)
+      b.comeOut = () => {
+        b.comeOut = null; if (b.destroyed || !mesh.parent) return;
+        const index = mesh.geometry.index;
+        index.array.fill(0, p.start, p.start + p.count); index.needsUpdate = true;
+        const own = new THREE.Mesh(p.g, this.material);
+        own.position.set(p.x, 0, p.z); own.rotation.y = p.ry; own.castShadow = own.receiveShadow = true; own.updateMatrixWorld(true);
+        mesh.parent.add(own); b.customMesh = own;
       };
-      b.collapse = (world) => {
-        b.loosen?.();
-        b.collapse = collapse;
-        return b.collapse(world);
-      };
+      b.collapse = (world) => { b.comeOut?.(); b.collapse = collapse; return b.collapse(world); };
     }
     return mesh;
   }

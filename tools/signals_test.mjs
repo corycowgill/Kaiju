@@ -76,25 +76,31 @@ test('the cars are told: stop lines before the crossing, on the edges driven up 
   assert.ok(bend >= 0 && edge, 'the street is two edges in the net');
   const l = edge.lights[bend]; assert.ok(l && l.across, 'the light is seen from the edge before'); assert.ok(l.line > edge.len, 'and its line is beyond that edge');
 });
+// (the cars' own driving, out of src/city.js)
+const driven = (() => {
+  const city = fs.readFileSync(new URL('../src/city.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n'), cut = (from, to) => { const i = city.indexOf(from), j = city.indexOf(to, i); assert.ok(i > 0 && j > i, from); return city.slice(i, j); };
+  return new Function('lightAt', `const ROAD_Y = 0.27; ${cut('/** The ways into short ends', 'const _carTemplates = [];')} ${cut('/** An edge of the net at random', 'const _tfF =')}
+    class Car { constructor(net, o) { Object.assign(this, { net, edge: 0, from: 0, lane: 0.1, len: 1, speed: 5, cruise: 5, _rides: 0.1, root: { position: { x: 0, y: 0, z: 0 }, rotation: { x: 0, y: 0 } } }, o); if (o._occEdge === undefined) this._occupy(this.edge); }
+    ${cut('  /** Move this car to edge ei', '  update(dt, world, kaijuPos')} } return { Car };`)(S.lightAt);
+})();
 test('cars wait behind one another at a light, and nobody waits for a car that is not driven', () => {
-  const city = fs.readFileSync(new URL('../src/city.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n'), follow = city.match(/\n  _follow\(dt\) \{\n[\s\S]*?\n  \}\n/)[0], lanes = city.match(/const _lanes = .*\nconst _laneNo = .*\n/)[0];
-  const Car = new Function('lightAt', `${lanes} return class { constructor(net, o) { Object.assign(this, { net, edge: 0, from: 0, lane: 0.1, len: 1, speed: 5, cruise: 5, _occEdge: 0 }, o); } _occupy() {} ${follow} };`)(S.lightAt);
-  const street = () => ({ signals: { time: 9, queue: true }, edges: [{ a: 0, b: 1, len: 20, dx: 1, dz: 0, laneOff: 1.75, lights: { 1: { across: false, line: 15 } } }, { a: 1, b: 2, len: 20, dx: 1, dz: 0, laneOff: 1.75 }], _occ: new Map([[0, []], [1, []]]) });
-  const put = (net, o) => { const c = new Car(net, o); net._occ.get(c.edge).push(c); return c; };
+  const { Car } = driven;
+  const street = () => ({ nodes: [{ x: 0, z: 0, edges: [0] }, { x: 20, z: 0, edges: [0, 1] }, { x: 40, z: 0, edges: [1] }], signals: { time: 9, queue: true }, edges: [{ a: 0, b: 1, len: 20, dx: 1, dz: 0, laneOff: 1.75, lights: { 1: { across: false, line: 15 } } }, { a: 1, b: 2, len: 20, dx: 1, dz: 0, laneOff: 1.75 }], _occ: new Map([[0, []], [1, []]]) });
+  const put = (net, o) => new Car(net, o);
   const run = (net, cars, s) => { for (let t = 0; t < s; t += 0.05) for (const c of cars) { c._follow(0.05); c.t += c.speed * 0.05; } };
   let net = street(), first = put(net, { t: 5, lane: 0.05 }), second = put(net, { t: 1, lane: 0.15 }); // (red at 9 s; one lane, not one number)
   run(net, [first, second], 12); assert.ok(first.t + 0.5 < 15.3 && first.t > 14, 'at the line: ' + first.t); assert.ok(first.t - second.t > 1.2, 'behind it: ' + (first.t - second.t));
   net.signals.time = 2; run(net, [first, second], 2); assert.ok(second.t > 15, 'they go on green');
   net = street(); net.edges[0].lights = null; put(net, { t: 10 }); const c = put(net, { t: 1 }); // (the first was put there and never driven: what the shaders are warmed with)
   run(net, [c], 3); assert.ok(c.t > 12, 'the street is not shut behind it');
-  net = street(); net.edges[0].lights = null; net.edges[0].on = { 0: 1 }; const far = put(net, { edge: 1, from: 1, t: 1, speed: 0, cruise: 0, _occEdge: 1 }), d = put(net, { t: 12 });
+  net = street(); net.edges[0].lights = null; net.edges[0].on = { 0: 1 }; const far = put(net, { edge: 1, from: 1, t: 1, speed: 0, cruise: 0, }), d = put(net, { t: 12 });
   run(net, [far, d], 6); assert.ok(d.t < 20.2, 'it sees who waits over the end of its edge: ' + d.t);
 });
 test('nobody drives into those who wait just over a junction, nor past the line because of them', () => {
   const city = fs.readFileSync(new URL('../src/city.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n'), method = (n) => city.match(new RegExp(`\\n  ${n}\\([^)]*\\) \\{\\n[\\s\\S]*?\\n  \\}\\n`))[0], line = (n) => city.match(new RegExp(`\\nconst ${n} = .*\\n`))[0];
-  const Car = new Function('lightAt', `${['_lanes', '_laneNo', '_mayUse', '_enter', '_roomIn'].map(line).join('')} return class { constructor(net, o) { Object.assign(this, { net, edge: 0, from: 0, lane: 0.1, len: 1, speed: 5, cruise: 5, _occEdge: 0 }, o); } _occupy() {} ${['_follow', '_waysOn', '_roomOn', '_keepClear'].map(method).join('')} };`)(S.lightAt);
+  const Car = new Function('lightAt', `${['_lanes', '_laneNo', '_mayUse', '_open', '_roomIn'].map(line).join('')} return class { constructor(net, o) { Object.assign(this, { net, edge: 0, from: 0, lane: 0.1, len: 1, speed: 5, cruise: 5, _occEdge: 0 }, o); } _occupy() {} ${['_follow', '_waysOn', '_roomOut', '_keepClear'].map(method).join('')} };`)(S.lightAt);
   // (one way: a street of 20, then a piece of 2.4 between two crossings, with a car standing in it; a second street off the junction runs up to it)
-  const net = { oneWay: true, signals: { time: 2, queue: true }, nodes: [{ edges: [0] }, { edges: [0, 1, 2] }, { edges: [1] }, { edges: [2] }], edges: [{ a: 0, b: 1, len: 20 }, { a: 1, b: 2, len: 2.4 }, { a: 3, b: 1, len: 9 }].map((e) => ({ ...e, way: 1, dx: 1, dz: 0, laneOff: 1 })), _occ: new Map([[0, []], [1, []], [2, []]]) };
+  const net = { oneWay: true, keepClear: true, signals: { time: 2, queue: true }, nodes: [{ edges: [0] }, { edges: [0, 1, 2] }, { edges: [1] }, { edges: [2] }], edges: [{ a: 0, b: 1, len: 20 }, { a: 1, b: 2, len: 2.4 }, { a: 3, b: 1, len: 9 }].map((e) => ({ ...e, way: 1, dx: 1, dz: 0, laneOff: 1 })), _occ: new Map([[0, []], [1, []], [2, []]]) };
   const put = (o) => { const c = new Car(net, o); net._occ.get(c.edge).push(c); return c; }, stood = put({ edge: 1, from: 1, t: 0.8, speed: 0, cruise: 0, _occEdge: 1 }), c = put({ t: 14 });
   const run = (s) => { for (let t = 0; t < s; t += 0.05) for (const q of [stood, c]) { q._follow(0.05); q._keepClear(0.05); q.t += q.speed * 0.05; } };
   run(6); assert.ok(c.t < 19.6 && c.t > 18.5, 'before the junction: ' + c.t);
@@ -109,6 +115,23 @@ test('San Francisco: a one-way street that stops short of where it goes on is jo
   assert.equal(list.length, 10, 'one link'); assert.deepEqual(list[9].points, [[10, 10], [12, 12.4]]); assert.equal(list[9].net.way, 1);
   const net = buildRoadNet(list, 0.3); assert.equal(openWays(net, (x) => x > 90), 1, 'the blind one'); const blind = net.edges.find((e) => net.nodes[e.b].x === 55); assert.equal(blind.shut, 1);
   assert.equal(net.nodes.filter((n) => n.leaves).length, 1); assert.deepEqual(net.gates.map(([k]) => net.nodes[net.edges[k].a].z), [20]);
+});
+test('a car waits at the mouth of a full street, and a ring of full streets does not stand for ever', () => {
+  // one street into two that go on: the left one is full to its mouth. Who means to go there stays before it, and nobody stands in another
+  const roads = [road(7, [-20, 0], [0, 0]), road(7, [0, 0], [20, 0])], net = buildRoadNet(roads, 0.3); S.driveTo(net, []); net._occ = new Map();
+  const { Car } = driven, tail = [0.4, 1.8, 3.2].map((t) => new Car(net, { edge: 1, from: 1, t, speed: 0, cruise: 0 })), come = [18, 16, 13, 9].map((t) => new Car(net, { t })), all = [...tail, ...come], at = (c) => (c.edge === 0 ? c.t - 20 : c.t);
+  for (let t = 0; t < 7; t += 0.05) for (const c of all) c._updateNet(0.05);
+  const x = all.map(at).sort((a, b) => a - b); for (let i = 1; i < x.length; i++) assert.ok(x[i] - x[i - 1] > 0.9, 'in one another: ' + x.map((v) => v.toFixed(2)).join(' '));
+  // a square of one-way streets, every one full: they get round it
+  const P = [[0, 0], [8, 0], [8, 8], [0, 8]], ring = buildRoadNet(P.map((p, i) => ({ width: 3, way: 1, points: [p, P[(i + 1) % 4]] })), 0.3); S.driveTo(ring, []); ring._occ = new Map();
+  for (const e of ring.edges) e.on = undefined; // (as at corners with more streets)
+  const cars = []; ring.edges.forEach((e, edge) => { for (let t = 0.5; t < 7.6; t += 1.3) cars.push(new Car(ring, { edge, from: e.a, t, speed: 0, _rides: cars.length / 24 })); });
+  let gone = 0; for (let t = 0; t < 60; t += 0.05) for (const c of cars) { const was = c.edge; c._updateNet(0.05); if (c.edge !== was) gone++; }
+  assert.ok(gone > 24, 'round the corners: ' + gone);
+});
+test('no car turns into a stub it could only turn round in', () => {
+  const net = buildRoadNet([road(7, [-20, 0], [0, 0]), road(7, [0, 0], [20, 0]), road(7, [0, 0], [0, 4])], 0.3); S.driveTo(net, []); net._occ = new Map();
+  for (let i = 0; i < 60; i++) { const c = new driven.Car(net, { t: 10 }); assert.equal(c._ahead(), 1); }
 });
 test('a post: its lenses to +Z, its second head to -X, every face turned outwards', () => {
   const c = { pole: [0, 0], head: [1, 0], red: [2, 0], amber: [3, 0], green: [4, 0] };
