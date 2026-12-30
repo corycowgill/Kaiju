@@ -16,6 +16,11 @@ import { LEVEL_KIT as LK } from './chicago.js';
 import { furnitureUPM } from '../scale.js';
 import { PIER_Y } from './piers.js';
 import { squares } from './sfSquares.js';
+import { harbor } from './sfHarbor.js';
+import { lombard } from './sfLombard.js';
+import { sculpture } from './sfSculpture.js';
+import { gardens, SOUTH_PARK } from './sfGardens.js';
+import { shore } from './sfShore.js';
 
 const TAU = Math.PI * 2;
 export const m = (v) => v * 0.2; // metres
@@ -26,10 +31,17 @@ export async function loadParks(url) {
   try { const r = await fetch(url, { cache: 'no-cache' }); if (r.ok) _survey = await r.json(); } catch (e) { /* no parks */ }
   return _survey;
 }
+// (footprints that are no houses: the old market's arch in Walton Square)
+const NOT_HOUSES = new Set(['b1190']);
+// where no tree of the survey's may stand: before the works of art, round the carousel
+const OPEN = [[289.6, 267.6, 3.2], [41.8, 214.6, 3.4], [-63.9, -333.5, 1.7], [-100.6, -343.4, 2.4], [48.3, 238.55, 1.2], [9.2, 12.4, 2.4], [-23.5, -213.5, 3.2], [-29.5, -221.5, 3.4], [284.2, 67.9, 1.6]];
 /** The layout without what the survey takes the place of: its polygons, the stretches of its paths and the trees in the parks. */
 export function clearForParks(L, J) {
   const gone = new Set(J.gone), key = (t) => t[0] + ',' + t[1], mine = new Set([...J.trees, ...J.noTrees].map(key));
-  L.parks = L.parks.filter((p) => !gone.has(p.id));
+  const H = J.harbor, afloat = new Set(H?.gone); // (the marinas' docks lie on the water: sfHarbor.js; of a pier drawn in one with its docks, the pier)
+  L.parks = [...L.parks.filter((p) => !gone.has(p.id) && !afloat.has(p.id)), ...(H?.decks || []).map(([id, polygon]) => ({ ...L.parks.find((p) => p.id === id), polygon }))];
+  const byHand = new Set([J.lombard?.road, SOUTH_PARK.road]); L.roads = L.roads.filter((r) => !byHand.has(r.id)); // (the crooked block, sfLombard.js, and the lane round South Park, sfGardens.js)
+  for (const k of ['blocks', 'buildings']) if (L[k]) L[k] = L[k].filter((b) => !NOT_HOUSES.has(b.id));
   L.paths = L.paths.flatMap((q, i) => (J.paths[i] ? J.paths[i].map((points) => ({ ...q, points })) : [q]));
   if (L.trees) L.trees = L.trees.filter((t) => !mine.has(key(t)));
 }
@@ -38,7 +50,7 @@ function mats() {
   if (_mats) return _mats;
   const G = (kind, r, g, b, name) => { const q = sfGround(new THREE.MeshStandardMaterial({ roughness: 1 }), kind); q.color.setRGB(r, g, b); q.name = name; q.userData.shared = true; q.polygonOffset = true; q.polygonOffsetFactor = -1; q.polygonOffsetUnits = -2; return q; };
   _mats = {
-    brick: G('plaza', 0.62, 0.36, 0.28, 'SF park brick'), bed: G('lawn', 0.52, 0.5, 0.34, 'SF planting'), sand: G('beach', 1, 0.95, 0.84, 'SF sand'), hedge: G('lawn', 0.42, 0.56, 0.36, 'SF hedge'),
+    brick: G('plaza', 0.62, 0.36, 0.28, 'SF park brick'), bed: G('lawn', 0.52, 0.5, 0.34, 'SF planting'), sand: G('asphalt', 3.4, 2.75, 1.85, 'SF sand'), hedge: G('lawn', 0.42, 0.56, 0.36, 'SF hedge'),
   };
   return _mats;
 }
@@ -103,7 +115,7 @@ class Growth {
       }
       t.I.push(v, v + 2, v + 1, v, v + 3, v + 2);
     }
-    t.list.push({ x, z, r, y: y0, at, n: t.P.length / 3 - at });
+    t.list.push({ x, z, r, y: y0 > 2 ? 0 : y0, at, n: t.P.length / 3 - at }); // (from a roof it comes down to the street)
   }
   build(scene, world) {
     const M = shrubLeaves();
@@ -113,6 +125,60 @@ class Growth {
       g.setIndex(t.I); treadable(world, lay(scene, g, t.flower ? M.bloom : M.leaf, t.flower ? 'park flowers' : 'park shrubs'), t.list);
     }
   }
+}
+/** Running water: sheets off a lip, jets and arcs, all one mesh; one picture of streaks slides along it. What it runs from takes it along when it goes. */
+class Flow {
+  constructor() { this.P = []; this.N = []; this.U = []; this.I = []; this.list = []; }
+  _strip(rows, k = 1) { // (rows of [left, right] from the top down; k: how fast it runs)
+    const v = this.P.length / 3; let d = 0;
+    rows.forEach(([a, b], i) => {
+      if (i) d += Math.hypot(a[0] - rows[i - 1][0][0], a[1] - rows[i - 1][0][1], a[2] - rows[i - 1][0][2]);
+      const w = Math.hypot(b[0] - a[0], b[2] - a[2], b[1] - a[1]);
+      this.P.push(...a, ...b); this.N.push(0, 1, 0, 0, 1, 0); this.U.push(0, -d * k, Math.max(0.12, w * 0.7), -d * k);
+      if (i) { const e = v + i * 2; this.I.push(e - 2, e, e + 1, e - 2, e + 1, e - 1); }
+    });
+  }
+  _own(o, at) { if (o) this.list.push({ o, at, n: this.P.length / 3 - at }); return this; }
+  /** Water over a lip from p to q ([x, z]) at height h0 down to h1, thrown `out` to the right of p..q. */
+  sheet(o, p, q, h0, h1, out = 0.06, n = 4) {
+    const at = this.P.length / 3, l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, nx = -(q[1] - p[1]) / l, nz = (q[0] - p[0]) / l;
+    this._strip(Array.from({ length: n + 1 }, (_, i) => { const t = i / n, e = out * t, y = h0 - (h0 - h1) * t * t; return [[p[0] + nx * e, y, p[1] + nz * e], [q[0] + nx * e, y, q[1] + nz * e]]; }), 0.9);
+    return this._own(o, at);
+  }
+  /** An arc from a to b ([x, y, z]), rising `up` over the straight line, w thick at its foot. */
+  arc(o, a, b, up, w = 0.035, n = 7) {
+    const at = this.P.length / 3, l = Math.hypot(b[0] - a[0], b[2] - a[2]) || 1, px = -(b[2] - a[2]) / l, pz = (b[0] - a[0]) / l;
+    const c = (i) => { const t = i / n; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t + up * 4 * t * (1 - t), a[2] + (b[2] - a[2]) * t]; };
+    for (const v of [0, 1]) this._strip(Array.from({ length: n + 1 }, (_, i) => { const [x, y, z] = c(i), r = w * (0.5 + i / n); return v ? [[x, y - r, z], [x, y + r, z]] : [[x - px * r, y, z - pz * r], [x + px * r, y, z + pz * r]]; }), 1.4);
+    return this._own(o, at);
+  }
+  /** A jet straight up, h high. */
+  jet(o, x, y, z, h, w = 0.05) {
+    const at = this.P.length / 3;
+    for (const [c, s] of [[1, 0], [0.5, 0.87], [-0.5, 0.87]]) this._strip([[1, 2.6], [0.9, 1.9], [0.55, 1.15], [0, 0.6]].map(([t, r]) => [[x - c * w * r, y + h * t, z - s * w * r], [x + c * w * r, y + h * t, z + s * w * r]]), -1.2);
+    return this._own(o, at);
+  }
+  build(scene, animators) {
+    if (!this.I.length) return;
+    const g = new THREE.BufferGeometry(); for (const [k, a, n] of [['position', this.P, 3], ['normal', this.N, 3], ['uv', this.U, 2]]) g.setAttribute(k, new THREE.Float32BufferAttribute(a, n));
+    g.setIndex(this.I); const M = flowMat(), q = new THREE.Mesh(g, M); q.name = 'park water'; q.matrixAutoUpdate = false; q.receiveShadow = false; scene.add(q);
+    const list = this.list, pos = g.attributes.position; let t = 0, i = 0;
+    animators.push({ update(dt) { M.map.offset.y = (M.map.offset.y + dt * 1.1) % 1; t += dt; if (t < 0.05 || !list.length) return; t = 0; // (one of them a look: nobody counts the frames)
+      i = (i + 1) % list.length; const e = list[i]; if (!e.o.destroyed) return;
+      pos.array.fill(-50, e.at * 3, (e.at + e.n) * 3); pos.addUpdateRange(e.at * 3, e.n * 3); pos.needsUpdate = true; list.splice(i, 1); } });
+  }
+}
+let _flow = null;
+function flowMat() {
+  if (_flow) return _flow;
+  const N = 64, D = new Uint8Array(N * N * 4);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { // (streaks: noise drawn out along the fall)
+    const s = 0.5 + 0.5 * Math.sin(x * 0.9 + 1.7 * Math.sin(x * 0.41) + 0.6 * Math.sin(y / N * TAU + x)), k = 0.55 + 0.45 * Math.sin(y / N * TAU * 2 + x * 1.9 + 2 * hash(x, 3)), a = 0.3 + 0.65 * s * k, i = (y * N + x) * 4;
+    D.set([196 + 55 * a, 218 + 34 * a, 226 + 27 * a, 255 * Math.min(1, a)], i);
+  }
+  const t = new THREE.DataTexture(D, N, N); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; t.userData.shared = true;
+  _flow = new THREE.MeshStandardMaterial({ name: 'running water', map: t, transparent: true, depthWrite: false, side: THREE.DoubleSide, roughness: 0.35, metalness: 0, emissive: 0x3c464c }); _flow.userData.shared = true;
+  return _flow;
 }
 // what a bed is planted with: leaves' tints, flowers' tints (the blossom's picture is a pale pink)
 export const LEAFS = { dark: [1.15, 1.2, 1], mid: [1.6, 1.6, 1.15], light: [2.2, 2, 1.1], grey: [2.3, 2, 2.1], olive: [2, 1.6, 1], red: [2.6, 0.8, 0.9], clip: [1.35, 1.45, 1] };
@@ -133,6 +199,10 @@ function protos() {
     cafe: proto((a) => { const s = smooth(0x2f3a38), t = smooth(0xb9bdb8), g = smooth(0x3f6a4c); a.cyl(t, 0.13, 0.13, 0.012, 9, 0, 0.24).cyl(s, 0.012, 0.012, 0.24, 5, 0, 0, 0, { open: 1 }); for (const e of [-1, 1]) a.box(g, 0.13, 0.015, 0.13, e * 0.23, 0.14).box(g, 0.012, 0.15, 0.13, e * 0.295, 0.15).box(s, 0.012, 0.14, 0.012, e * 0.18, 0, 0.05).box(s, 0.012, 0.14, 0.012, e * 0.28, 0, -0.05); }),
     // (the same under a parasol, and one in the green of the cafes)
     shade: proto((a) => { const s = smooth(0x3a3f40); a.cyl(smooth(0xb9bdb8), 0.14, 0.14, 0.012, 9, 0, 0.24).cyl(s, 0.012, 0.012, 0.78, 5, 0, 0, 0, { open: 1 }).lathe(smooth(0xe6dfcc), [[0.46, 0], [0, 0.15]], 8, 0, 0.62, 0, { flat: 1 }).lathe(smooth(0xa89f88), [[0, 0.14], [0.46, -0.004]], 8, 0, 0.62, 0, { flat: 1 }); for (const e of [-1, 1]) a.box(s, 0.13, 0.015, 0.13, e * 0.25, 0.14).box(s, 0.012, 0.15, 0.13, e * 0.315, 0.15); }),
+    tent: proto((a) => { const s = smooth(0x9aa0a0), w = smooth(0xe9e7de); for (const x of [-0.5, 0.5]) for (const z of [-0.5, 0.5]) a.box(s, 0.025, 0.52, 0.025, x, 0, z); a.hip(w, 1.1, 1.1, 0.26, 0, 0.6, 0).at(0, 0, 0, 0, (b) => b.sides(rect(1.1, 1.1), (d, l) => d.pane(w, l, 0.09, 0, 0.515, 0))); const t = smooth(0x6d5a44); a.box(t, 0.9, 0.17, 0.3, 0, 0, 0.32); [0xc85a2a, 0x5a8a3a, 0xd8b03a, 0xa8303a, 0x7a9a4a].forEach((c, i) => a.box(smooth(c), 0.16, 0.05, 0.26, -0.36 + i * 0.18, 0.17, 0.32)); }),
+    // (Union Square's: blue tables and chairs)
+    blue: proto((a) => { const s = smooth(0x3a68a8); a.cyl(s, 0.12, 0.12, 0.012, 9, 0, 0.24).cyl(s, 0.012, 0.012, 0.24, 5, 0, 0, 0, { open: 1 }); for (const [x, z, r] of [[-0.24, 0.02, 0], [0.2, -0.14, 2.4], [0.12, 0.2, 4.2]]) a.at(x, 0, z, r, (b) => { b.box(s, 0.12, 0.012, 0.12, 0, 0.14).box(s, 0.012, 0.14, 0.12, -0.055, 0.15); for (const e of [-1, 1]) b.box(s, 0.01, 0.14, 0.01, e * 0.05, 0, 0.05).box(s, 0.01, 0.14, 0.01, e * 0.05, 0, -0.05); }); }),
+    chess: proto((a) => { const s = smooth(0x9a968a); a.box(s, 0.24, 0.02, 0.24, 0, 0.23).box(s, 0.07, 0.23, 0.07).box(smooth(0x3a3632), 0.15, 0.004, 0.15, 0, 0.25); for (const [x, z] of [[-0.25, 0], [0.25, 0], [0, -0.25], [0, 0.25]]) a.cyl(s, 0.06, 0.05, 0.14, 7, x, 0, z); }),
     bollard: proto((a) => a.lathe(smooth(0x2c3230), [[0.05, 0], [0.036, 0.03], [0.034, 0.26], [0.045, 0.28], [0.03, 0.34], [0, 0.36]], 7)),
   };
 }
@@ -140,7 +210,7 @@ function protos() {
 /** Everything. c: sf.js's own helpers and what it is building. */
 export function buildSfParks(c) {
   const { K, scene, world, J, L, M, D, S, lite, glb, buildings, grid, animators, addBatch, polygonGeom, pointInPoly, tree, piers, blocked, water, onBoat } = c;
-  const P = mats(), Y = 0.045, hard = new Trample(lite), green = new Growth(), one = new Map(), flat = new Paint(lite), PR = protos();
+  const P = mats(), Y = 0.045, hard = new Trample(lite), green = new Growth(), one = new Map(), flat = new Paint(lite), PR = protos(), flow = new Flow();
   const deckY = (x, z) => (piers?.on(x, z) ? PIER_Y : 0);
   const names = new Map(L.landmarks.map((l) => [l.id, l.name]));
 
@@ -148,7 +218,7 @@ export function buildSfParks(c) {
   /** Something that stands and falls: draw(paint) about its own middle, its front +z before the turn ry. o: hp, name, y0 (its floor; a pier's by itself),
    *  own (a mesh of its own: what moves with it, or can be pulled up: uproot { label, power }), soft (goes under a foot), tint (its rubble's). */
   const place = (id, x, z, ry, [w, d, h], draw, o = {}) => {
-    if (blocked(x, z)) return null;
+    if (!o.wet && blocked(x, z)) return null; // (wet: it stands in the water)
     const y0 = o.y0 ?? deckY(x, z), cr = Math.abs(Math.cos(ry)), sr = Math.abs(Math.sin(ry)), b = new K.Building(x, z, w * cr + d * sr, w * sr + d * cr, h + y0, { skipWindows: true });
     if (Math.abs(Math.sin(2 * ry)) > 0.05) b.obb = { hw: w / 2, hd: d / 2, c: Math.cos(ry), s: Math.sin(ry) };
     b._skipBodyIM = true; b.maxHp = b.hp = o.hp || Math.max(40, Math.round(20 + w * d * h * 6)); b.landmarkId = id; const name = o.name || names.get(id); if (name) b.landmarkName = name;
@@ -207,10 +277,32 @@ export function buildSfParks(c) {
   const bench = (x, z, ry, plain = false) => (plain || !K.hasProp('sf_bench') ? !blocked(x, z) && hard.piece(x, z, 0.3, ry, (a) => a.box(0xb8b2a4, 0.6, 0.13, 0.17), deckY(x, z)) : put('sf_bench', x, z, ry, furn(0.9)));
   const lamp = (x, z) => put(PR.lamp, x, z, hash(x, z) * 3), bin = (x, z) => put('sf_trash_can', x, z, 0, furn(1.1));
 
-  const kit = { ...c, P, Y, hard, green, flat, place, put, bush, bloom, scatter, inside, paint, line, along, wall, railing, steps, bench, lamp, bin, tree, deckY, PR, boundsOf, smooth, rect };
+  /** A place with axes of its own: u along ry, v to the right of it (south, unturned). What stands there is given in them. */
+  const frame = (x0, z0, r) => {
+    const C = Math.cos(r), S = Math.sin(r), w = (u, v) => [x0 + u * C + v * S, z0 - u * S + v * C], W = (l) => l.map(([u, v]) => w(u, v));
+    const F = { w, W, r, x0, z0,
+      hard: (u, v, rad, ry, draw, y) => { const [x, z] = w(u, v); if (!blocked(x, z)) hard.piece(x, z, rad, r + ry, draw, y ?? deckY(x, z)); return F; },
+      place: (id, u, v, ry, size, draw, o) => place(id, ...w(u, v), r + ry, size, draw, o), put: (g, u, v, ry = 0, s = 1) => put(g, ...w(u, v), r + ry, s),
+      bush: (u, v, ...o) => { bush(...w(u, v), ...o); return F; }, bloom: (u, v, ...o) => { bloom(...w(u, v), ...o); return F; }, lamp: (u, v) => { lamp(...w(u, v)); return F; }, bench: (u, v, ry, plain) => { bench(...w(u, v), r + ry, plain); return F; },
+      tree: (u, v, s, kind) => { const [x, z] = w(u, v); if (!blocked(x, z)) tree(x, z, s, kind); return F; },
+      poly: (col, l, y = 0.053) => { const [x, z] = w(l[0][0], l[0][1]); paint(col, [W(l)], y + deckY(x, z)); return F; }, rect: (col, u, v, a, b, y, ry = 0) => { const c1 = Math.cos(ry), s1 = Math.sin(ry); return F.poly(col, rect(a, b).map(([p, q]) => [u + p * c1 + q * s1, v - p * s1 + q * c1]), y); },
+      disc: (col, u, v, rad, y, n = 20) => F.poly(col, Array.from({ length: n }, (_, i) => [u + Math.cos(i / n * TAU) * rad, v + Math.sin(i / n * TAU) * rad]), y),
+      ring: (col, u, v, rad, t, y = 0.053, n = 28, a0 = 0, a1 = TAU) => { line(col, W(Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [u + Math.cos(a) * rad, v + Math.sin(a) * rad]; })), t, y); return F; },
+      line: (col, l, t, y = 0.053) => { const p = W(l); line(col, p, t, y + deckY(...p[0])); return F; }, wall: (l, ...o) => { wall(W(l), ...o); return F; }, railing: (l, ...o) => { railing(W(l), ...o); return F; }, steps: (t, l) => { steps(t, W(l)); return F; },
+      ground: (mat, l, y = Y) => { addBatch(polygonGeom(W(l), y + deckY(...w(...l[0])), 1 / 3), mat); return F; },
+      hedge: (u0, v0, u1, v1, h, t) => { const l = Math.hypot(u1 - u0, v1 - v0), nx = -(v1 - v0) / l * t / 2, nz = (u1 - u0) / l * t / 2; hedge(h, [W([[u0 + nx, v0 + nz], [u1 + nx, v1 + nz], [u1 - nx, v1 - nz], [u0 - nx, v0 - nz]])]); return F; },
+    };
+    return F;
+  };
+  const hedge = (h, rings) => { const b = boundsOf(rings[0]), x = (b[0] + b[2]) / 2, z = (b[1] + b[3]) / 2; if (!blocked(x, z)) (kit.hedges ||= []).push({ x, z, r: Math.hypot(b[2] - b[0], b[3] - b[1]) / 2, g: slab(rings, deckY(x, z), h, polygonGeom) }); };
+
+  /** What stands on a roof goes down with what is under it: b, a building, or a spot [x, z] whose pieces are trodden. */
+  const riders = [], rides = (b, id) => { const on = buildings.find((q) => q.landmarkId === id || q.id === id); if (on) riders.push({ b, on }); };
+  animators.push({ update(dt) { if (!riders.length || (riders.t = (riders.t || 0) + dt) < 0.2) return; riders.t = 0; for (let i = riders.length - 1; i >= 0; i--) { const { b, on } = riders[i]; if (!on.destroyed) continue; riders.splice(i, 1); if (b.damage) { if (!b.destroyed) b.damage(Infinity, { x: b.x, y: 1, z: b.z }, world); } else for (const f of world.fellHooks) f(b[0], b[1], 3); } } });
+  const kit = { ...c, rides, P, Y, SF: surfaces(c, P), frame, flow, hedge, protoOf: proto, playground, court, diamond, placeWet: (id, x, z, ry, size, draw, o) => place(id, x, z, ry, size, draw, { ...o, wet: true }), hard, green, flat, place, put, bush, bloom, scatter, inside, paint, line, along, wall, railing, steps, bench, lamp, bin, tree, deckY, PR, boundsOf, smooth, rect };
 
   // ---- ground ----
-  const surf = { lawn: S.lawn, rough: S.grass, slab: S.walk, path: S.walk, plaza: S.plaza, brick: P.brick, bed: P.bed, gravel: D.gravel, deck: S.deck || D.gravel, sand: P.sand, asphalt: S.asphalt };
+  const surf = kit.SF;
   const plain = { water: 'pool', turf: smooth(0x4f8a45), court: smooth(0x4a5a58), play: smooth(0x9a5a3e) };
   const ponds = L.water.filter((w) => w.kind === 'pond').map((w) => w.polygon);
   for (const [set, y] of [[J.base, 0.031], [J.ground, Y]]) for (const [k, v] of Object.entries(set)) for (const [list, y0] of [[v.g, 0], [v.d, PIER_Y]]) for (const p of list) {
@@ -225,7 +317,7 @@ export function buildSfParks(c) {
   const paved = kit.paved = (x, z, r = 0) => (HARD.get(hk(x, z)) || []).some((p) => (r ? [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]] : [[0, 0]]).some(([a, b]) => inside(p, x + a, z + b)));
 
   // ---- what grows ----
-  for (const [x, z, kind, s] of J.trees) if (!blocked(x, z)) tree(x, z, s, kind);
+  for (const [x, z, kind, s] of J.trees) if (!blocked(x, z) && !OPEN.some((o) => Math.hypot(o[0] - x, o[1] - z) < o[2])) tree(x, z, s, kind);
   const beds = [...J.ground.bed?.g || [], ...J.ground.bed?.d || []], rough = J.base.rough?.g || [], BL = Object.values(BLOOMS), LF = [LEAFS.mid, LEAFS.dark, LEAFS.light, LEAFS.mid, LEAFS.grey];
   // (each bed keeps to a few kinds: which, by where it lies)
   scatter(beds, lite ? 1.2 : 0.62, (x, z, q) => {
@@ -233,7 +325,7 @@ export function buildSfParks(c) {
     if (f < 0.4) bloom(x, z, r * 0.85, 0.16 + q * 0.16, LF[Math.floor(e * 5)], BL[Math.floor((e * 7 + (f < 0.12 ? 3 : 0)) % 8)]); else bush(x, z, r, 0.2 + q * 0.34, LF[Math.floor(e * 5 + (f > 0.8 ? 2 : 0)) % 5]);
   });
   scatter(rough, lite ? 3.4 : 1.7, (x, z, q) => { if (!paved(x, z, 0.4)) bush(x, z, 0.35 + q * 0.35, 0.28 + q * 0.4, q > 0.7 ? LEAFS.olive : q > 0.35 ? LEAFS.mid : LEAFS.dark); });
-  for (const [h, rings] of J.hedges) { const b = boundsOf(rings[0]), x = (b[0] + b[2]) / 2, z = (b[1] + b[3]) / 2; if (!blocked(x, z)) kit.hedge = [...(kit.hedge || []), { x, z, r: Math.hypot(b[2] - b[0], b[3] - b[1]) / 2, g: slab(rings, deckY(x, z), h, polygonGeom) }]; }
+  for (const [h, rings] of J.hedges) hedge(h, rings);
 
   // ---- walls, fences, courts, playgrounds ----
   for (const [h, kind, pts] of J.walls) wall(pts, h, kind === 1 ? 0.02 : 0.07, kind === 1 ? 'glassW' : kind === 2 ? 0x8f5a44 : 0xa8a498);
@@ -252,16 +344,19 @@ export function buildSfParks(c) {
   for (const [x, z, h] of J.flag) put(PR[hash(x, z) < 0.72 ? 'flagUS' : 'flagCA'], x, z, 0, h / 2.65);
   for (const [x, z] of J.drink) if (!blocked(x, z)) hard.piece(x, z, 0.12, 0, (a) => a.cyl(0x9a968a, 0.05, 0.07, 0.26, 7).cyl('steel', 0.09, 0.06, 0.04, 8, 0, 0.26), deckY(x, z));
 
-  squares(kit);
+  squares(kit); gardens(kit);
+  harbor(kit); lombard(kit); sculpture(kit); shore(kit);
 
   // ---- all of it into the scene ----
   hard.build(scene, world); green.build(scene, world);
   for (const q of one.values()) q.build(scene);
   if (flat.I.length) { const g = flat.geometry(); g.userData.template = false; lay(scene, g, sfStone(), 'park paint'); }
-  if (kit.hedge) hedges(scene, world, kit.hedge, P.hedge);
+  if (kit.hedges) hedges(scene, world, kit.hedges, P.hedge);
+  flow.build(scene, animators);
   return kit;
 }
 
+const surfaces = ({ S, D }, P) => ({ lawn: S.lawn, rough: S.grass, slab: S.walk, path: S.walk, plaza: S.plaza, brick: P.brick, bed: P.bed, gravel: D.gravel, deck: S.deck || D.gravel, sand: P.sand, asphalt: S.asphalt });
 function hedges(scene, world, list, mat) {
   const pos = [], nor = [], uv = [], idx = [], pieces = [];
   for (const q of list) { const g = q.g, at = pos.length / 3; pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array); uv.push(...g.attributes.uv.array); for (const i of g.index.array) idx.push(at + i); pieces.push({ x: q.x, z: q.z, r: q.r, y: 0, at, n: pos.length / 3 - at }); g.dispose(); }
@@ -336,5 +431,18 @@ function playground(k, p) {
     if (!free(x, z, r)) continue;
     at.push([x, z, r]); n++; hard.piece(x, z, r, hash(x, z) * TAU, draw, deckY(x, z));
   }
+}
+/** A geometry in more than one colour: col(x, y, z) of a triangle's middle. */
+export function tinted(a, g, col, x = 0, y = 0, z = 0, ry = 0) {
+  const G = g.index ? g.toNonIndexed() : g, P = G.attributes.position, N = G.attributes.normal, by = new Map();
+  for (let i = 0; i < P.count; i += 3) { const c = col((P.getX(i) + P.getX(i + 1) + P.getX(i + 2)) / 3, (P.getY(i) + P.getY(i + 1) + P.getY(i + 2)) / 3, (P.getZ(i) + P.getZ(i + 1) + P.getZ(i + 2)) / 3); let l = by.get(c); if (!l) by.set(c, l = { p: [], n: [] }); for (let k = i; k < i + 3; k++) { l.p.push(P.getX(k), P.getY(k), P.getZ(k)); l.n.push(N.getX(k), N.getY(k), N.getZ(k)); } }
+  for (const [c, l] of by) { const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(l.p, 3)); q.setAttribute('normal', new THREE.Float32BufferAttribute(l.n, 3)); a.add(c, q, x, y, z, ry); }
+  g.dispose(); if (G !== g) G.dispose(); return a;
+}
+/** A pedestal in the old manner: steps, a foot, its die and a cap; h in all. */
+export function pedestal(a, c, w, h, d = w, o = {}) {
+  let y = 0; const n = o.steps ?? 1; for (let i = 0; i < n; i++) { const k = 0.24 * (n - i); a.box(o.sc ?? c, w * 1.2 + k, 0.05, d * 1.2 + k, 0, y); y += 0.05; }
+  const H = h - y; a.box(c, w * 1.2, H * 0.12, d * 1.2, 0, y).box(c, w * 1.08, H * 0.06, d * 1.08, 0, y + H * 0.12).box(c, w, H * 0.68, d, 0, y + H * 0.18).box(c, w * 1.08, H * 0.05, d * 1.08, 0, y + H * 0.86).box(c, w * 1.18, H * 0.09, d * 1.18, 0, y + H * 0.91);
+  if (o.plate) a.pane('bronze', w * 0.5, H * 0.24, 0, y + H * 0.42, d / 2 + 0.012); return a;
 }
 export { court, diamond, playground };

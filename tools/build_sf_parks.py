@@ -295,10 +295,19 @@ for sp, a in courts:
     C.append([sp, round(r.centroid.x, 2), round(r.centroid.y, 2), round(math.atan2(-(q[k + 1][1] - q[k][1]), q[k + 1][0] - q[k][0]), 3), round(max(d), 2), round(min(d), 2), 1 if pier.contains(r.centroid) else 0])
 S2 = SITE.difference(custom)
 ST = [[round(w, 2), R2(m.coords)] for l, w in steps for m in lines(l.intersection(S2)) if m.length > 0.25]
+from build_sf_harbor import harbor
+HB = harbor(LAY, unary_union([lot(b) for b in BUILT if b.get('id') not in ('pier_39', 'golden_gate_bridge')]))
+# ---- the crooked block of Lombard Street: its lane, its beds, the stairs beside it (sfLombard.js) ----
+LB = box(-265.5, -206.5, -238.4, -198); inLB = lambda g: g is not None and not g.is_empty and LB.contains(g.centroid)
+LOMB = {'lane': R2(LineString([p for r in LIVE['roads'] if r['id'] == 'road_1158' for p in r['pts']]).simplify(0.03).coords), 'road': 'road_1158',
+        'beds': [R2(p.exterior.coords[:-1]) for f in FEAT if f.get('leisure') == 'garden' and inLB(area(f)) for p in polys(area(f).simplify(0.04))],
+        'steps': [R2(LineString(f['line']).simplify(0.04).coords) for f in FEAT if f.get('highway') == 'steps' and 'line' in f and LB.contains(LineString(f['line']).centroid)]}
+gone += [p['id'] for p in LIVE['parks'] if p['id'] not in gone and inLB(clean(Polygon(p['poly'])))]
+print('lombard', {k: len(v) for k, v in LOMB.items()})
 J = {'meta': {'units': 'sf_layout units (0.2 u/m), +X east, -Z north; polygons [outer ring, hole...]', 'source': 'OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)', 'by': 'tools/build_sf_parks.py'},
      'gone': gone, 'paths': cut, 'base': {k: split(g) for k, g in base.items() if not g.is_empty}, 'ground': {k: split(g) for k, g in OUT.items() if not g.is_empty},
      'sites': [[n, out(g, 0.15, 4000)] for n, s, g in site if g.area > 8],
-     'hedges': hedges, 'walls': low, 'fences': fences, 'steps': ST, 'courts': C, 'trees': trees, 'noTrees': dropped, **P}
+     'hedges': hedges, 'walls': low, 'fences': fences, 'steps': ST, 'courts': C, 'trees': trees, 'noTrees': dropped, 'harbor': HB, 'lombard': LOMB, **P}
 o = ROOT + '/assets/levels/sf_parks.json'
 open(o, 'w', encoding='utf8', newline='\n').write(json.dumps(J, separators=(',', ':'), ensure_ascii=False))
 print(os.path.getsize(o) // 1024, 'KB', {k: len(v['g']) + len(v['d']) for k, v in J['ground'].items()}, 'base', {k: round(g.area) for k, g in base.items()}, 'gone', len(gone), 'stay', len(stay), 'cut paths', len(cut))

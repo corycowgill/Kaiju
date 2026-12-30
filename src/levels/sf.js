@@ -47,6 +47,7 @@ import { THEATERS } from './sfTheaters.js';
 import { WATERFRONT } from './sfWaterfront.js';
 import { DOWNTOWN } from './sfDowntown.js';
 import { CIVIC } from './sfCivic.js';
+import { PIER39 } from './sfShore.js';
 import { loadParks, clearForParks, buildSfParks } from './sfParks.js';
 
 // Real San Francisco buildings from public data (tools/chicago_buildings/, KAIJU_CITY=sf): each
@@ -55,7 +56,7 @@ import { loadParks, clearForParks, buildSfParks } from './sfParks.js';
 const _HEROES = SF_HEROES.filter((h) => !(isMobile && h.desktopOnly) && !isNeedle(h));
 for (const h of _HEROES) SF_LANDMARK_GLBS.push({ id: h.id, file: h.file, trueHeightM: h.trueHeightM, exact: true, atOrigin: true, lod1: false, ready: true, far: h.far, stone: parseInt(h.stone || 'a9a397', 16) });
 // The landmarks that are drawn in code (id: { draw(paint), rotY, y0, stone }), and the models that are still needed beside them
-const OWN = { ...FAMOUS, ...MARKET, ...TOWERS, ...OLDER, ...CENTER, ...BALLPARK, ...ALCATRAZ, ...WHARF, ...BLOCKS, ...THEATERS, ...WATERFRONT, ...DOWNTOWN, ...CIVIC }, LM_GLBS = SF_LANDMARK_GLBS.filter((g) => !(g.ids || [g.id]).every((id) => OWN[id])), _ownModels = new Map();
+const OWN = { ...FAMOUS, ...MARKET, ...TOWERS, ...OLDER, ...CENTER, ...BALLPARK, ...ALCATRAZ, ...WHARF, ...BLOCKS, ...THEATERS, ...WATERFRONT, ...DOWNTOWN, ...CIVIC, ...PIER39 }, LM_GLBS = SF_LANDMARK_GLBS.filter((g) => !(g.ids || [g.id]).every((id) => OWN[id])), _ownModels = new Map();
 
 // The cartographer's layout (the integrator's placeholder before it: sf_layout_placeholder.json,
 // devtools/sf/integrator/make_placeholder.mjs)
@@ -560,9 +561,9 @@ function _builderFor(id, h = 0) {
 }
 
 // --------------- the builder ---------------
-// The road off the Golden Gate: south over the shore, round to the west and down along the bay past the edge of the map (where
-// Doyle Drive ran on its own piers); north, level into the headland. The bridge ended in the air at both ends. u: [x, z, deck height]
-const GG_ROAD = [[[-340, -326.4, 13.4], [-341, -316, 13], [-345, -307.5, 12.3], [-352.5, -302, 11.3], [-362, -299.5, 10.3], [-380, -298, 8.4], [-420, -296.5, 4.2], [-466, -295, 0]], [[-340, -871, 13.4], [-340, -940, 13.4]]]
+// The road off the Golden Gate: from the Fort Point arch round to the west and down past the edge of the map (where Doyle Drive
+// ran on its own piers), short of the Aquatic Park cove; north, level into the headland. The bridge ended in the air at both ends. u: [x, z, deck height]
+const GG_ROAD = [[[-340, -389, 13.4], [-341, -379, 13.2], [-345.5, -370, 12.7], [-353, -363, 11.8], [-365, -357, 10.6], [-383, -351, 8.6], [-422, -337, 4.2], [-466, -320, 0]], [[-340, -871, 13.4], [-340, -940, 13.4]]]
   .map((l) => ({ pts: l.map(([x, z]) => [x, z]), h: l.map((p) => p[2]), hw: 2.74 }));
 const nearGGRoad = (x, z, r) => GG_ROAD.some((l) => LK.distToPolyline(x, z, l.pts) < r);
 // Park lawns kept open of the tree scatter (and of the survey's trees)
@@ -1068,11 +1069,11 @@ export function buildSf(scene, world, opts, K) {
     if (lm.id === 'golden_gate_bridge' && _landmarkGLB(lm.id)) {
       // By its lengths, x along the model from San Francisco to Marin (longBridge.js). The approaches' bents are modelled down
       // to a hillside that is not there: they go on down to the water
-      const L0 = [[-1423, -1110, 60], [-1110, -945, 220], [-945, -690, 70, 3], [-690, -590, 330], [-590, -300, 70, 3, 8], [-300, 0, 70, 3, 8], [0, 300, 70, 3, 8], [300, 590, 70, 3, 8], [590, 690, 330], [690, 945, 70, 8], [945, 1031, 160], [1031, 1314, 60]];
+      const L0 = [/* (from -1423 the model's southern viaduct: it would stand in the cove) */ [-1110, -945, 220], [-945, -690, 70, 3], [-690, -590, 330], [-590, -300, 70, 3, 8], [-300, 0, 70, 3, 8], [0, 300, 70, 3, 8], [300, 590, 70, 3, 8], [590, 690, 330], [690, 945, 70, 8], [945, 1031, 160], [1031, 1314, 60]];
       const hill = (x) => (x < -1100 ? 16.3 - (x + 1137) * 0.1443 : x > 1031 ? 21.1 + (x - 1049) * 0.138 : -9);
       raiseLongBridge({ K, scene, world, buildings, grid, animators, at: { x: lm.x, z: lm.z, rotY: lm.rotY || 0 }, url: SF_BASE + _landmarkGLB(lm.id).file, key: 'sf/golden_gate', S, middle: -54.5, name: lm.name, id: lm.id, stone: 0xb0452e,
         foot: (x, y) => (y < Math.min(50.6, hill(x) + 1.3) ? 0 : y),
-        lengths: L0.map(([from, to, hp, ...hangs], i) => ({ from, to, hp, tower: i === 3 || i === 8, hangs })) });
+        lengths: L0.map(([from, to, hp, ...hangs], i) => ({ from, to, hp, tower: i === 2 || i === 7, hangs })) });
       continue;
     }
     if (onMat(lm.x, lm.z, aw / 2, ad / 2) || (lm.kind === 'prop' && lm.h < 4 && inRingBox(lm.x, lm.z))) { console.info('[sf] landmark inside the ring venue, left out:', lm.id); continue; }
@@ -1589,7 +1590,7 @@ export function buildSf(scene, world, opts, K) {
     if (kCrane) for (const c of cranes) placeKit(kCrane, c.x, c.z, c.rot || 0, 0);
     // Small craft in open water clear of the piers and the ferry lanes (seeded: the same every run)
     const kSail = _kit('sf_sailboat'), kTug = _kit('sf_tug'), kFish = _kit('sf_fishing_boat');
-    if (kSail || kTug || kFish) {
+    if (!L.survey && (kSail || kTug || kFish)) { // (with the survey: sfHarbor.js)
       const rnd = _seeded('sf-bay-craft');
       const nearFerry = (x, z) => ferryRoutes.some((f) => distToPolyline(x, z, f.route) < 12);
       const open = (x, z, r) => [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]].every(([dx, dz]) => isWater(x + dx, z + dz) || x + dx < B.minX || x + dx > B.maxX || z + dz < B.minZ) && !nearFerry(x, z);

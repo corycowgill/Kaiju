@@ -9,7 +9,7 @@
 // (at): most are drawn on a wall, x along it, y up, z out of it.
 import * as THREE from 'three';
 
-const CELLS = 32, _cells = new Map();
+const CELLS = 64, _cells = new Map();
 let _mat = null, _tint = null, _gloss = null, _glow = null;
 // Surfaces that are more than a colour: [colour, roughness, metalness, glow]
 const SURF = {
