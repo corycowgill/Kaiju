@@ -42,22 +42,6 @@ export const DC_MEMORIALS = {
     m.add(D.domeWhite, new THREE.SphereGeometry(R * 0.7, 24, 8, 0, Math.PI * 2, 0, Math.PI / 2), 0, y + 0.45, 0, 0, 0, 0, 1, Math.max(0.2, h - y - 0.45) / (R * 0.7), 1);
     return m.build();
   },
-  vietnam_wall(h, w, d, M, D) {
-    // Two arms of black granite in a shallow V, rising from nothing at the ends to the apex, the lawn level with their top behind
-    const m = new LK.Massing(), B = _mat(0x15171b, 0.18, 0.15), W = w / 2, z0 = -1.9, z1 = 2.4, back = 3.2, H = h * 1.15;
-    for (const e of [-1, 1]) {
-      const N = 6, at = (t) => ({ x: e * W * t, z: z0 + (z1 - z0) * t, y: Math.max(0.06, H * (1 - t)), b: back * (1 - t * 0.6) });
-      for (let i = 0; i < N; i++) {
-        const [l, r] = e > 0 ? [at(i / N), at((i + 1) / N)] : [at((i + 1) / N), at(i / N)]; // (left and right as seen from the south, where one stands)
-        m.add(B, _quads([[[l.x, 0, l.z], [r.x, 0, r.z], [r.x, r.y, r.z], [l.x, l.y, l.z]]]), 0, 0, 0);
-        m.add(D.granite, _quads([[[l.x, l.y, l.z], [r.x, r.y, r.z], [r.x, r.y, r.z - 0.12], [l.x, l.y, l.z - 0.12]]]), 0, 0, 0);
-        m.add(M.lawn, _quads([[[l.x, l.y, l.z - 0.12], [r.x, r.y, r.z - 0.12], [r.x * 1.05, 0.03, r.z - r.b], [l.x * 1.05, 0.03, l.z - l.b]]]), 0, 0, 0);
-      }
-      const n = [[0, z0 + 0.04], [e * W, z1 + 0.04], [e * W, z1 + 0.95], [0, z0 + 1.05]];
-      _slab(m, D.granite, n, 0.05);
-    }
-    return m.build();
-  },
   sylvan_theater(h, w, d, M, D) {
     const m = new LK.Massing(), P = _mat(0x9a8f7c), R = _mat(0xe9e7e0, 0.6);
     m.box(P, w, 0.24, d * 0.72, 0, 0, d * 0.1); m.box(P, w * 0.4, 0.12, d * 0.86, 0, 0, d * 0.16);

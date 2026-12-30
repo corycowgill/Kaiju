@@ -1233,6 +1233,10 @@ test('memorials that are never called out are real places in the cities, and the
     if(fs.existsSync(heroes))for(const m of fs.readFileSync(heroes,'utf8').matchAll(/"id": "([^"]+)", "name": "([^"]+)"/g))places.set(m[1],m[2]);
   }
   for(const b of (await import('../src/levels/dcBuildings.js')).BUILT)places.set(b.id,b.name||places.get(b.id)||''); // (Washington's, made in code)
+  { // (and its monuments and squares)
+    const read=(f)=>JSON.parse(fs.readFileSync(new URL(`../assets/levels/${f}.json`,import.meta.url)));
+    for(const s of await (await import('./lib/dc_dry.mjs')).drySites({...read('dc_layout'),survey:read('dc_parks')})){const id=s[8]?.as||s[0];places.set(id,s[9]||places.get(id)||'');}
+  }
   for(const id of QUIET_PLACES)assert.ok(places.has(id),`${id} is not a building in any city`);
   for(const [id,name] of places)if(/holocaust|world trade center|war memorial|veterans memorial|world war/i.test(name))assert.ok(QUIET_PLACES.has(id),`${name} would get a banner`);
   for(const id of ['lincoln_memorial','jefferson_memorial','washington_monument','willis_tower'])assert.equal(isQuietPlace({landmarkId:id}),false);

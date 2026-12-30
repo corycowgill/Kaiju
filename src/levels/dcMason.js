@@ -146,6 +146,9 @@ export function material() {
   _mat.userData.shared = true; _mat.userData.dcFacade = true;
   return _mat;
 }
+/** The same, for what is not laid in courses: the look layer draws joints of masonry over the walls of the great buildings' material (look.js). */
+let _smooth = null;
+export function smooth() { if (!_smooth) { _smooth = material().clone(); _smooth.name = 'dc smooth'; _smooth.aoMapIntensity = 1; _smooth.userData.shared = true; } return _smooth; }
 
 // ---------------------------------------------------------------- plans
 export const area = (r) => { let s = 0; for (let i = 0; i < r.length; i++) { const [x, z] = r[i], [u, v] = r[(i + 1) % r.length]; s += u * z - x * v; } return s / 2; };

@@ -14,12 +14,12 @@ U = unary_union
 # streets that are squares now: Pennsylvania Avenue before the White House and the streets beside it (siteBuilt takes them off the traffic's map too)
 NO_CARS = {'road_1474', 'road_1481', 'road_1494', 'road_2043', 'road_1577', 'road_1680'}
 NO_PATH = set()
-NO_WALL = {'w624570203', 'w624570214', 'w173927227', 'w173927229'}
+NO_WALL = {'w895641518', 'w903224410', 'w903224417', 'w624570203', 'w624570214', 'w173927227', 'w173927229'}
 NO_GAP = [rect(-134.8, -234.4, -92, -212)]   # (what lies open between the mapped lawns here is lawn too)
-NO_WALL_IN = [rect(-161, -242, -83, -234.7), rect(-138, -234.6, -85, -168), rect(-116.3, -258, -110, -252), rect(-95, -44, -87, -20), rect(-114, -134, -83, -130), rect(-146, -134, -82, -130)]  # (this year's sheds and barriers; the White House's own fence is below)
-OPEN = {'navy_memorial', 'korean_war_memorial', 'vietnam_wall', 'fdr_memorial', 'einstein_memorial', 'bartholdi_fountain', 'peace_monument', 'garfield_monument', 'japanese_pagoda', 'sylvan_theater'}  # one walks into them: the ground goes on under them
+NO_WALL_IN = [rect(-161, -242, -83, -234.7), rect(-138, -234.6, -85, -168), rect(-116.3, -258, -110, -252), rect(-95, -44, -87, -20), rect(-114, -134, -83, -130), rect(-146, -134, -82, -130), rect(-193, -43, -165, -18)]  # (this year's sheds and barriers; the White House's own fence is below)
+OPEN = {'navy_memorial', 'korean_war_memorial', 'vietnam_wall', 'fdr_memorial', 'einstein_memorial', 'bartholdi_fountain', 'peace_monument', 'garfield_monument', 'japanese_pagoda', 'sylvan_theater', 'wwii_memorial', 'mlk_memorial', 'grant_memorial'}  # one walks into them: the ground goes on under them
 IN_WATER = set()
-SMALL = [(106, -88, 137, -58, 0.72), (-60, -181, -36, -168, 0.72), (174, -101, 190, -90, 0.7), (54, -16, 88, 6, 0.74), (-309, -4, -290, 15, 0.72), (-368, -90, -350, -70, 0.74), (110, -29, 134, -17, 0.72), (-248, 86, -200, 128, 0.8), (142, -134, 152, -120, 0.7), (195, -168, 236, -153, 0.8), (108, -144, 138, -124, 0.75), (386, -198, 424, -178, 0.8), (245, -18, 256, -6, 0.8), (36, 140, 152, 262, 0.62)]   # (x0, z0, x1, z1, how big): the young or clipped trees of the small gardens
+SMALL = [(106, -88, 137, -58, 0.72), (-60, -181, -36, -168, 0.72), (174, -101, 190, -90, 0.7), (54, -16, 88, 6, 0.74), (-309, -4, -290, 15, 0.72), (-368, -90, -350, -70, 0.74), (110, -29, 134, -17, 0.72), (-248, 86, -200, 128, 0.8), (142, -134, 152, -120, 0.7), (195, -168, 236, -153, 0.8), (108, -144, 138, -124, 0.75), (386, -198, 424, -178, 0.8), (245, -18, 256, -6, 0.8), (36, 140, 152, 262, 0.62), (-262, 24, -228, 54, 0.72), (-300, -62, -288, -51, 0.8), (174, 192, 194, 212, 0.74), (-128, 124, -99, 162, 0.8), (456, 190, 471, 254, 0.62)]   # (x0, z0, x1, z1, how big): the young or clipped trees of the small gardens
 NO_POOL = [rect(-233, 102, -205, 122)]
 DRY = {'water_32', 'w156333783', 'w1571482748', 'w624570204', 'w624570205', 'w624570215', 'w624580059'}  # basins the game's own monuments bring with them (dcMonuments.js)
 POOLS, GROUND, FIRST, GAPS, REST, LAWN = [], [], [], [], [], []
@@ -154,3 +154,27 @@ GOLF = [(12, 232), (28, 252), (-4, 262), (44, 268), (-30, 262), (6, 246), (58, 2
 FIRST += [('sand', Polygon(oval(x + a, z + b, 0.8, 0.5, 14))) for x, z in GOLF for a, b in ((2.4, 0.5), (-1.7, 1.7))]
 FIRST += [('green', Polygon(oval(x, z, 1.7, 1.25, 20))) for x, z in GOLF]
 LAWN += [('fairway', LineString([(x + 1, z + 1), (x + 9, z + 8), (x + 17, z + 13)]).buffer(1.7)) for x, z in GOLF]
+
+# ---- the National World War II Memorial (its own stone is in dcHonor.js): pale granite with panels of green slate about the pool, lawns on the steps from 17th Street ----
+_n2, _s2 = (-182.37, -35.25), (-182.23, -26.85)
+_w2 = U([Polygon(oval(*_n2, 7.4)), Polygon(oval(*_s2, 7.4)), Polygon(rect(-189.7, -35.3, -174.9, -26.8))])
+_lawns2 = [Polygon([(x + 0.72 * (1 - ((z + 31.2) / 3.4) ** 2), z) for z in (-34.6, -33.4, -32.2, -31.2, -30.2, -29, -27.8)] + [(x + 1.5 + 0.72 * (1 - ((z + 31.2) / 3.4) ** 2), z) for z in (-27.8, -29, -30.2, -31.2, -32.2, -33.4, -34.6)]) for x in (-174.2, -171.8)]
+_slate = [*[rect(x, z, x + 0.36, z + 0.36) for x, n, z0 in ((-189.0, 4, -33.6), (-177.5, 3, -34.5)) for x in [x + i * 0.52 for i in range(n)] for z in [z0 + j * 0.52 for j in range(10 if n == 4 else 13)]],
+          *[[(c[0] + math.cos(t + a) * q, c[1] + g * math.sin(t + a) * q) for q, a in ((r, -0.19 / r), (r + 0.36, -0.19 / r), (r + 0.36, 0.19 / r), (r, 0.19 / r))] for c, g in ((_n2, -1), (_s2, 1)) for r in (4.0, 4.52, 5.04) for t in [0.32 + k * (math.pi - 0.64) / 18 for k in range(19)]]]
+FIRST.append(('slate', U([Polygon(q) for q in _slate])))
+FIRST.append(('plaza', U([_w2, Polygon(rect(-175, -36.1, -165.6, -26.3)), Polygon(rect(-169.8, -39.4, -165.8, -36)), Polygon(rect(-169.6, -26.4, -165.8, -23.6))]).difference(U([*_lawns2, Polygon(rect(-191.9, -35.5, -189.3, -26.4))]))))
+LAWN += [('lawn', p) for p in _lawns2]
+NO_TREES += [_w2.buffer(1.1), rect(-176, -40, -165, -23)]
+# ---- the wall of names: a walk of granite along its foot, open lawn before it; Dr King's plaza; the Jefferson's front, open to the basin ----
+FIRST.append(('granite', LineString([(-318.4, -61.6), (-306.55, -72.1), (-291, -69.45)]).buffer(0.55, cap_style=2, join_style=2)))
+NO_TREES += [rect(293, -49, 299.4, -29.6), [(-321, -62), (-317.6, -66), (-307, -76.4), (-289, -73.6), (-289.4, -64), (-306, -58.6)], rect(-251.6, 33.4, -243.6, 41.6), [(-254.6, 28.4), (-248, 35.6), (-251, 38), (-257.4, 32.4)], rect(-125.4, 127, -102.4, 140)]
+FIRST.append(('plaza', Polygon([(-255.6, 31.2), (-253.9, 30.8), (-249.6, 35.2), (-243.8, 37.6), (-242.9, 40.6), (-245.4, 43), (-248.4, 41.8), (-251.6, 38), (-255.6, 34.4)])))
+FIRST += [('bed', Polygon(oval(296.1, -47.4, 1.4))), ('bed', Polygon(oval(296.1, -31, 1.4))), ('granite', Polygon(rect(293.2, -49, 299, -29.6)))]
+# ---- the Virginia shore: Lyndon Johnson's grove of white pines, the woods along the parkway and the channel ----
+_v = lambda *p: Polygon([(-460 + x / 9, 120 + y / 9) for x, y in p])
+grove(['pine', 'pine', 'pine', 'oak'], _v((330, 310), (520, 390), (660, 500), (800, 640), (880, 740), (980, 820), (950, 930), (820, 860), (700, 730), (600, 620), (480, 520), (370, 420)).difference(Polygon(oval(-369, 207.6, 3))), 2.3, 0.9, 21)
+grove(['oak', 'linden', 'oak', 'pine', 'small'], _v((600, 700), (720, 760), (900, 960), (1010, 1180), (1000, 1290), (880, 1080), (760, 930), (650, 790)), 2.6, 0.8, 22)
+grove(['oak', 'linden', 'oak', 'small', 'linden'], _v((880, 1000), (990, 990), (1060, 1130), (1180, 1150), (1290, 1290), (1370, 1380), (1100, 1400), (1000, 1280)), 3.0, 0.62, 24)
+grove(['oak', 'linden', 'oak', 'pine'], _v((0, 20), (130, 60), (330, 190), (330, 260), (180, 280), (0, 330)), 3.0, 0.72, 23)
+for _k, _p in enumerate((((240, 20), (330, 110), (450, 250), (560, 330)), ((620, 380), (720, 470), (800, 520)), ((960, 700), (1050, 780), (1130, 880), (1250, 1010), (1350, 1080), (1430, 1160)), ((10, 455), (170, 490), (300, 610), (440, 760), (560, 890), (650, 1040), (730, 1180), (760, 1390)))):
+    grove(['oak', 'pine', 'oak', 'small', 'linden'], LineString([(-460 + x / 9, 120 + y / 9) for x, y in _p]).buffer(1.7), 2.5, 0.8, 30 + _k)

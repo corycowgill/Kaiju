@@ -12,12 +12,7 @@ export const DC_BASE = './assets/buildings/dc/';
 // true-height uniform scale. exact (+ atOrigin): map scale, no fit.
 // Most of the landmarks are made in code: dcBuildings.js and the files it takes them from.
 export const DC_LANDMARK_GLBS = [
-  // dc-design, procedural Blender builds at true size (devtools/dc/design/tools/build_*.py).
-  // All: metres, Y up, base y=0 (street grade), centred X/Z, front +Z, LOD1 twin, metal 0.
-  { id: 'wwii_memorial', file: 'wwii_memorial.glb', trueHeightM: 16.8, face: 'east', ready: true }, // 93 x 148 m; +Z the 17th St entrance; pool material "water" for the game to replace
-  { id: 'grant_memorial', file: 'grant_memorial.glb', trueHeightM: 13.0, face: 'west', ready: true }, // tier B
-  { id: 'mlk_memorial', file: 'mlk_memorial.glb', trueHeightM: 9.1, face: 'south-east', ready: true }, // tier B
-  // Tier-B federal blocks: build_fedblock.py (courtyard ring plans from the layout's w x d, height, front)
+  // (none any more by hand: the last three, the memorials of the Second World War, of Grant and of Dr King, are made in dcHonor.js; dc.js adds those of dc_heroes.js)
 ];
 
 // Generic blocks by height bucket (game units: low < 7, short 7-18,

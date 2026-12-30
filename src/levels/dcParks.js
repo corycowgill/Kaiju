@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { dcGround } from './dcMaterials.js';
 import { Trodden, slab, geo, hash } from './grantPark.js';
-import { Mason, material } from './dcMason.js';
+import { Mason, material, smooth } from './dcMason.js';
 import { isMobile } from '../quality.js';
 
 export const PARKS_URL = './assets/levels/dc_parks.json';
@@ -31,7 +31,7 @@ export function grounds(M, D) {
   const std = (c, roughness = 0.9, metalness = 0.03) => { const m = new THREE.MeshStandardMaterial({ color: c, roughness, metalness }); m.polygonOffset = true; m.polygonOffsetUnits = -3; m.userData.shared = true; return m; };
   _G = {
     path: q('pavement', 0.80, 0.71, 0.55, 'walk', 1), gravel: q('gravel', 1.02, 0.93, 0.72, 'gravel', 1), plaza: q('pavement', 0.86, 0.83, 0.77, 'plaza'), granite: q('pavement', 0.60, 0.59, 0.58, 'granite'),
-    setts: q('pavement', 0.60, 0.47, 0.44, 'setts'), brick: q('pavement', 1, 1, 1, 'brick', 1), asphalt: q('asphalt', 0.42, 0.42, 0.42, 'drive'), step: q('pavement', 1.0, 0.97, 0.9, 'steps'),
+    setts: q('pavement', 0.60, 0.47, 0.44, 'setts'), brick: q('pavement', 1, 1, 1, 'brick', 1), asphalt: q('asphalt', 0.42, 0.42, 0.42, 'drive'), step: q('pavement', 1.0, 0.97, 0.9, 'steps'), slate: q('pavement', 0.40, 0.46, 0.43, 'slate'),
     bed: q('grass', 0.50, 0.44, 0.32, 'bed'), lawn: q('grass', 0.62, 0.74, 0.44, 'cut lawn'), green: q('grass', 0.86, 1.05, 0.52, 'green'), fairway: q('grass', 0.76, 0.90, 0.50, 'fairway'), sand: q('pavement', 1.25, 1.12, 0.84, 'sand', 1), clay: q('asphalt', 2.3, 1.3, 0.66, 'clay'),
     court: std(0x2c5f93), rubber: std(0x9c5a44, 0.95), boards: std(0x8a745a, 0.9), water: std(0x1c3134, 0.07, 0.35),
     hedge: q('grass', 0.30, 0.40, 0.23, 'hedge'), leaf: std(0x4b6a30, 1), leaf2: std(0x6d7f3e, 1), white: std(0xdcd8ca, 1), rose: std(0xb6476c, 1), yellow: std(0xd9b23c, 1), blue: std(0x5a55a0, 1),
@@ -58,7 +58,7 @@ const _things = new Map();
 export function thing(name, make, far = isMobile) {
   const k = name + (far ? '|far' : ''); let g = _things.get(k);
   if (!g) { const m = new Mason(2, far); make(m); g = m.geometry(); g.name = 'dc_' + name; g.userData.shared = g.userData.noTwin = true; _things.set(k, g); }
-  return [[g, material()]];
+  return [[g, smooth()]];
 }
 const WOOD = 0x5d4a36, IRON = 0x23282a, GREEN = 0x26382e;
 export const THINGS = {

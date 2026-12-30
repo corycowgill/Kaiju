@@ -24,7 +24,7 @@ export const builtOf = (id) => _by.get(id);
 // The real heights, in metres, of the kit's houses that stay (the District's lidar), and what the map has where nothing stands.
 const TRUE = { b1521: 17, b1516: 20.5, b1684: 11.5, b1546: 14, b1557: 12.5, b1524: 21.5, b1554: 15, b1797: 15.5, b1547: 16.5, b1520: 20, b1555: 16, b1532: 11.5, b1534: 17, b1691: 15.5, b1491: 14, b1536: 15.5, b1552: 12.5, b1690: 4, b1548: 14, b1682: 15, b1685: 14, b1544: 14.5, b1507: 4, b1505: 4, b1509: 4, b1585: 11, b1549: 9, b1553: 9.5 };
 const SQUARES = new Set(['road_1474', 'road_1481', 'road_1494', 'road_2043', 'road_1577', 'road_1680']);
-const NOWHERE = ['b537', 'fill_b117', 'b564', 'b1870']; // (b564, b1870: the tennis club's dome and the sculpture garden's cafe, dcSquares.js)
+const NOWHERE = ['b537', 'fill_b117', 'b564', 'b1870', 'b1806']; // (b564, b1870: the tennis club's dome and the sculpture garden's cafe, dcSquares.js; b1806: Canal Park's pavilion, dcHonor.js)
 
 /** On the map as fetched: the blocks give way, the buildings stand among its landmarks. */
 export function siteBuilt(raw, lite) {

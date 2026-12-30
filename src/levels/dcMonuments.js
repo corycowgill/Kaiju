@@ -5,7 +5,7 @@ import { BRONZE, VERD, GOLD, STEEL, IRON, WATER, tube, ball, plinth, drum, basin
 
 const PI = Math.PI, cos = Math.cos, sin = Math.sin;
 /** The layout's landmarks that are built here (dc.js leaves them to this file). */
-export const HERE = new Set(['zero_milestone', 'korean_war_memorial', 'fdr_memorial', 'einstein_memorial', 'navy_memorial', 'peace_monument', 'garfield_monument', 'bartholdi_fountain']);
+export const HERE = new Set(['zero_milestone', 'korean_war_memorial', 'fdr_memorial', 'einstein_memorial', 'navy_memorial', 'peace_monument', 'garfield_monument', 'bartholdi_fountain', 'wwii_memorial', 'vietnam_wall', 'mlk_memorial', 'grant_memorial']); // (the last four: dcHonor.js)
 
 /** A bronze gun on its carriage, .7 long, its muzzle to +x. */
 const cannon = (m) => {

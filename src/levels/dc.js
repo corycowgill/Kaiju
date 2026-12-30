@@ -31,6 +31,7 @@ import { sites } from './dcSites.js';
 import { HERE, buildMonuments } from './dcMonuments.js';
 import { buildSquares } from './dcSquares.js';
 import { buildWaterfront } from './dcWaterfront.js';
+import { buildHonor } from './dcHonor.js';
 
 // Real buildings from tools/chicago_buildings (KAIJU_CITY=dc): one-off models at true size on their
 // own footprints, each replacing the layout's kit blocks it lists. Desktop only unless marked.
@@ -830,7 +831,7 @@ export function buildDc(scene, world, opts, K) {
   // ---- the monuments, the squares' and gardens' things, the water that runs ----
   if (park) {
     const S = sites({ K, scene, world, splash: waterSplash, buildings, grid, lite, L, J: L.survey, animators, prop: park.prop, trod: park.trod, isWater, shut: (x, z, r = 0) => inRingBox(x, z, r, r), tree: (x, z, s, kind) => scene.add(makeParkTree(x, z, s, kind)) });
-    buildMonuments(S); buildSquares(S); buildWaterfront(S); S.build();
+    buildMonuments(S); buildSquares(S); buildWaterfront(S); buildHonor(S); S.build();
   }
 
   // ---- the Washington Monument's circle of 50 flags, and the marble benches inside it ----

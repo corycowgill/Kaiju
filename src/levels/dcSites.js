@@ -2,7 +2,7 @@
 // pulled up whole), all of a neighbourhood in one draw (OneMesh) of the great buildings' one material (dcMason.js); and the fountains' water.
 // Units: .2 u a metre. +X east, -Z north.
 import * as THREE from 'three';
-import { Mason, material } from './dcMason.js';
+import { Mason, material, smooth } from './dcMason.js';
 import { LEVEL_KIT as LK } from './chicago.js';
 import { propper, thing } from './dcParks.js';
 import { QUIET_PLACES } from '../quietPlaces.js';
@@ -87,14 +87,16 @@ export class Jets {
   }
 }
 
+// what is not walls of laid stone: hulls, trucks, bronze and steel, rock, stones a man high in one piece
+const SMOOTH = /^(wharf_(?!dock)|food_truck|tour_bus|mall_kiosk|sculpture_garden_work|mlk_|vietnam_wall|smithsonian_carousel|moongate|columbus_lion|spanish_cannon|japanese_lantern|navy_merchant|desert_storm|canal_park|east_potomac|flaming_sword|einstein|freedom_bell|lbj_|disabled_veterans|fourth_street|grant_lion|jefferson_pier|zero_mile)/;
 /** The tools for one run. c: { K, scene, world, buildings, grid, lite, glb, names, shut(x, z), trod, animators, addBatch, polygonGeom }. */
 export function sites(c) {
   const { K, scene, buildings, grid, lite, shut } = c, tiles = new Map(), jets = new Jets(), prop = c.prop || propper(scene);
-  const tile = (x, z, own) => { const k = own || Math.floor((x + 480) / 160) + ',' + Math.floor((z + 280) / 140); let t = tiles.get(k); if (!t) tiles.set(k, t = new LK.OneMesh(material())); return t; };
-  const S = { c, jets, prop, lite, shut, trod: c.trod, thing, dry: c.dry, later: [] }; // (later: what waits until the one draw of each neighbourhood stands)
+  const tile = (x, z, own, id) => { const s = SMOOTH.test(id), k = own || (s ? 'smooth' : Math.floor((x + 480) / 160) + ',' + Math.floor((z + 280) / 140)); let t = tiles.get(k); if (!t) tiles.set(k, t = new LK.OneMesh(s ? smooth() : material())); return t; };
+  const S = { c, jets, prop, lite, shut, trod: c.trod, thing: c.dry ? () => [] : thing, dry: c.dry, later: [] }; // (later: what waits until the one draw of each neighbourhood stands)
   /** A structure at (x, z), w x d on the ground and h high, made by make(mason) about its own middle. o: { ry, hp, lift: its name when pulled up, power, as: landmark id, tint, soft, phone, tile: a draw of its own with the others that say so } */
   S.put = (id, name, x, z, [w, d, h], make, o = {}) => {
-    if (c.dry) { c.dry.push([id, x, z, w, d, o.ry || 0, h, make, o]); return null; } // (tools/dump_dc_layout.mjs asks only where)
+    if (c.dry) { c.dry.push([id, x, z, w, d, o.ry || 0, h, make, o, name]); return null; } // (tools/dump_dc_layout.mjs asks only where)
     if (shut(x, z, Math.max(w, d) / 2) || (lite && !o.phone)) return null;
     const m = new Mason(o.H || Math.max(0.8, h), lite); make(m); const g = m.geometry(), ry = o.ry || 0, k = Math.abs(Math.cos(ry)), s = Math.abs(Math.sin(ry));
     const b = new K.Building(x, z, w * k + d * s, w * s + d * k, h, { skipWindows: true });
@@ -102,7 +104,7 @@ export function sites(c) {
     if (o.soft || (h > 2.4 && w * d < 1.8)) b.crushOnContact = true; // (a mast or a slender sculpture has no storeys to stand on: it goes over at once)
     if (o.lift && !QUIET_PLACES.has(b.landmarkId)) b.uproot = { label: o.lift, power: o.power || 0.7 };
     b.group.matrixAutoUpdate = false; b.group.updateMatrix(); scene.add(b.group); buildings.push(b); grid.add(b);
-    tile(x, z, o.tile).add(b, g, x, z, ry); return b;
+    tile(x, z, o.tile, id).add(b, g, x, z, ry); return b;
   };
   /** A long wall or rail from a to b ([x, z]), a length at a time, each its own; make(m, l): one length, along x about its middle. */
   S.run = (id, name, a, b, [d, h], make, o = {}, every = 3) => {
