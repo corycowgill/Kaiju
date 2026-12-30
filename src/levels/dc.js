@@ -613,7 +613,7 @@ export function buildDc(scene, world, opts, K) {
   }
   const net = K.buildRoadNet(netRoads, 0.3);
   if (L.lanes) apart(net);
-  const onLane = L.lanes ? driven(net) : () => false, circle = L.lanes && !lite && !ringBox ? CIRCLE : [];
+  const onLane = L.lanes ? driven(net) : () => false, circle = ringBox ? [] : CIRCLE;
   const inLane = (x, z) => circle.some((l) => distToPolyline(x, z, l) < 2.3) || onLane(x, z); // (nor in that asphalt)
   circle.forEach((points, i) => roads.push({ id: 'circle_' + i, name: '', kind: 'alley', expressway: false, width: i === 2 ? 3.2 : 3.6, points })); // (after the net: nobody drives by it)
   // ---- the bridges: a street that crosses water rides over it on a deck of its own (bridges.js) ----
