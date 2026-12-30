@@ -135,7 +135,9 @@ function known(c, kit, { clear, wall, tally, string, along, once }) {
   // the pavement goes up to the walls, and over the tips of the blocks where streets meet at a slant (tools/build_sf_streets.py forecourts)
   { const g = []; for (const f of c.J.court || []) { const p = []; for (let i = 0; i < f.length; i += 2) p.push([f[i], f[i + 1]]); if (p.every(([x, z]) => c.free(x, z))) g.push(LK.polygonGeom(p, 0.03, 1 / 1.5)); } if (g.length) c.addBatch(mergeGeometries(g, false), kit.S.walk); }
   // Market Street's pavements are brick from the bay to the hill
-  { const g = LK.chainRoads(c.roads.filter((r) => /^Market St/.test(r.name || ''))).flatMap(({ pts, hw }) => [LK.ribbon(pts, hw + 0.14, hw + c.sw, 0.0475, 1 / 1.5), LK.ribbon(pts, -hw - c.sw, -hw - 0.14, 0.0475, 1 / 1.5)]); if (g.length) c.addBatch(mergeGeometries(g, false), kit.P.brick); }
+  // (and those of Jackson Square's old streets)
+  const old = (r) => /^(Jackson Street|Gold Street|Balance Street|Hotaling Place|Osgood Place)$/.test(r.name || '') && r.points.every(([x, z]) => x > 5 && x < 52 && z > -92 && z < -55);
+  { const g = LK.chainRoads(c.roads.filter((r) => /^Market St/.test(r.name || '') || old(r))).flatMap(({ pts, hw }) => [LK.ribbon(pts, hw + 0.14, hw + c.sw, 0.0475, 1 / 1.5), LK.ribbon(pts, -hw - c.sw, -hw - 0.14, 0.0475, 1 / 1.5)]); if (g.length) c.addBatch(mergeGeometries(g, false), kit.P.brick); }
   const { lite } = c, { hard, put } = kit, IRON = smooth(0x23282a), WHITE = smooth(0xf2efe6), STEEL = smooth(0xb9bfc2), GAY = [0xd8402c, 0xe8b02c, 0x2f8f8a, 0x3a63b0, 0xd8567c, 0x7a4aa0, 0x5a9a3a, 0xe87a2a].map(smooth);
   // Umbrella Alley, off Beach Street: open umbrellas on wires from wall to wall
   for (let i = 0; i < (lite ? 5 : 11); i++) { const t = i * (lite ? 2.4 : 1.1), z = -299.4 + t, x = -293.6 + t * 0.155; if (string(x, z, 0.153, 0.988, 0.2, 1.24 + (i % 2) * 0.16, 0.52, (a, u, y, k) => {

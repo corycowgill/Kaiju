@@ -1644,7 +1644,7 @@ export function buildSf(scene, world, opts, K) {
     };
     // Corners: hydrants, trash cans, newspaper boxes; coffee carts mid-block (sf-design's props, as shipped)
     const corners = net.nodes.map((nd, i) => [nd, i]).filter(([nd]) => nd.edges.length >= 3);
-    const caps = { sf_hydrant: lite ? 0 : 220, sf_trash_can: lite ? 0 : 220, sf_newspaper_box: lite ? 0 : 60 };
+    const caps = { sf_hydrant: lite ? 0 : 420, sf_trash_can: lite ? 0 : 380, sf_newspaper_box: lite ? 0 : 60 };
     const count = {};
     for (const [nd, ni] of corners) {
       const e = net.edges[nd.edges[0]], w = e.laneOff * 4, ux = e.a === ni ? e.dx : -e.dx, uz = e.a === ni ? e.dz : -e.dz;
