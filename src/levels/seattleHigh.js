@@ -1,6 +1,7 @@
 // Seattle's downtown elders and the library among them: the Central Library's folded net of steel and glass, the Jackson Federal Building
 // on its brick plaza, the Exchange Building's block and the Norton's, the Arctic Building with its walruses and the white ribs behind it,
-// the Dexter Horton's three light courts, the Hoge, the Alaska and the Colman. Outlines: OpenStreetMap contributors, ODbL 1.0; heights
+// the Dexter Horton's three light courts, the Hoge, the Alaska and the Colman, the
+// old Federal Office Building under its caps of terra cotta, the Federal Reserve with glass on its stone. Outlines: OpenStreetMap contributors, ODbL 1.0; heights
 // and roofs off the aerial photograph of 2025. How the rows are read: seattleLandmarks.js.
 import { METAL, GLOW, rect, grow } from './seattleKit.js';
 import { there } from './seattleShore.js';
@@ -30,13 +31,13 @@ function library(a, { lite }) {
 }
 
 // ---- The Henry M. Jackson Federal Building (1974): 37 storeys of tan concrete, ribbed, its corners cut, a mansard of brown metal; brick terraces ----
-const FED = [[107.35, 81.26], [111.3, 87.67], [111.03, 88.87], [104.55, 92.85], [103.34, 92.54], [99.43, 86.2], [99.82, 84.85], [106.14, 80.97]], TAN = 0xb59d80;
+const FED = [[107.35, 81.26], [111.3, 87.67], [111.03, 88.87], [104.55, 92.85], [103.34, 92.54], [99.43, 86.2], [99.82, 84.85], [106.14, 80.97]], TAN = 0xd0c0a4;
 function federal(a, { lite }) {
-  const y0 = 1.4, n = 34, h = 0.8, H = y0 + n * h, w = { h, pane: 'office', pw: 0.72, ph: 0.5, foot: 0.3 }, rib = [0xa88f72, 0.11, 0.11, 0], X = grow(FED, -0.34);
+  const y0 = 1.4, n = 34, h = 0.8, H = y0 + n * h, w = { h, pane: 'office', pw: 0.72, ph: 0.5, foot: 0.3 }, rib = [0xd6c7ab, 0.11, 0.11, 0], X = grow(FED, -0.34);
   a.prism('cwD', grow(FED, -0.7), 0, y0, null); a.facade(FED, 0, 1.24, [{ h: y0 }], { pier: [TAN, 0.3, 0.16, 0] }); a.prism('tan', X, y0, H - y0, null); a.band(TAN, X, y0 - 0.04, 0.3, 0.3); a.facade(X, y0, 0.62, Array.from({ length: n }, (_, i) => (i === 11 || i === n - 1 ? { h, pane: 'louver', pw: 0.86, ph: 0.86, foot: 0.06 } : w)), { pier: rib, min: 0.5 });
-  for (let i = 1; i <= n; i += lite ? 4 : 1) a.band(0xbfa88b, X, y0 + i * h - 0.09, 0.13, 0.13); a.band(TAN, X, H - 0.05, 0.3, 0.3);
+  for (let i = 1; i <= n; i += lite ? 4 : 1) a.band(0xc4b396, X, y0 + i * h - 0.09, 0.13, 0.13); a.band(TAN, X, H - 0.05, 0.3, 0.3);
   const O = grow(X, 0.3), I = grow(X, -2.1); for (let i = 0; i < O.length; i++) { const j = (i + 1) % O.length, k = 0x5f4c40; a.both(METAL + k, [O[i][0], H + 0.25, O[i][1]], [O[j][0], H + 0.25, O[j][1]], [I[j][0], H + 1.05, I[j][1]], [I[i][0], H + 1.05, I[i][1]]); a.both(0x4a3d35, [I[i][0], H, I[i][1]], [I[j][0], H, I[j][1]], [I[j][0], H + 1.05, I[j][1]], [I[i][0], H + 1.05, I[i][1]]); }
-  a.cap('white', X, H); a.plant(105.4, H, 86.9, 2.6, 2.0, 0.6, 0.551); on(a, face(FED[3], FED[2]), (W) => a.text('FEDERAL BUILDING', 0.34, 0, 1.44, 0.03, 0, 0x3a2f26, { deep: 0.04 }));
+  a.cap('white', X, H); a.plant(105.4, H, 86.9, 2.6, 2.0, 0.6, 0.551); on(a, face(FED[3], FED[2]), (W) => a.text('HENRY M. JACKSON FEDERAL BUILDING', 0.24, 0, 1.44, 0.03, 0, 0x3a2f26, { deep: 0.04 }));
 }
 /** Its plaza: brick beds in six-sided steps with trees' bushes in them. */
 function federalPlaza(a, { lite }) { const B = 0x8f5f4a; for (const [u, v, r] of [[-3.0, 0.3, 0.8], [-1.6, -0.5, 0.6], [-0.4, 0.5, 0.7], [1.0, -0.3, 0.8], [2.4, 0.5, 0.6], [3.3, -0.6, 0.7]]) { const P = Array.from({ length: 6 }, (_, i) => [u + Math.cos(i * 1.0472) * r, v + Math.sin(i * 1.0472) * r]); a.prism('brick', P, 0, 0.3, B); a.prism('brick', grow(P, -0.18), 0.3, 0.14, 0x4a3a2a); if (!lite || r > 0.7) for (let k = 0; k < 3; k++) a.bush(u + Math.cos(k * 2.1) * r * 0.36, 0.42, v + Math.sin(k * 2.1) * r * 0.36, 0.26); } a.steps('brick', 5.0, 0.3, 0.9, 3, 0, 1.0); }
@@ -142,10 +143,54 @@ function colman(a, { lite }) {
   on(a, face(COL[1], COL[2], -1), (w) => { a.both('cwC', [-w * 0.32, 0.9, 0.86], [w * 0.32, 0.9, 0.86], [w * 0.32, 1.02, 0.04], [-w * 0.32, 1.02, 0.04]); a.box(IRON, w * 0.64, 0.14, 0.05, 0, 0.8, 0.86); if (!lite) for (let i = 0; i <= 8; i++) a.bar(IRON, [-w * 0.32 + i * w * 0.08, 0.95, 0.84], [-w * 0.32 + i * w * 0.08, 1.5, 0.04], 0.025); a.text('COLMAN BUILDING', 0.2, 0, 1.13, 0.05, 0, METAL + 0xc9a24a, { deep: 0.04 }); });
 }
 
+// ---- The old Federal Office Building (1932): red brick on a stone foot, every pier and corner under a stepped cap of cream terra cotta as if
+// it had snowed; two wings and a front that climbs to its middle; a yard behind, roofed over, with arches to Western Avenue ----
+function federalOffice(a, { lite }) {
+  const Z = 0xe2d8c2, AL = METAL + 0xc4c9cb, y0 = 1.5, f = 0.74;
+  // one body: R its plan, from y to H, the bays of its open sides with brick piers and pale panels under the windows, and the cap
+  const body = (R, y, H, sides) => {
+    a.prism('brick', R, y, H - y, 'gravel');
+    for (const i of sides) on(a, face(R[i], R[(i + 1) % 4], -1), (w) => {
+      const c = 0.62, n = Math.max(1, Math.round((w - 2 * c) / 1.02)), b = (w - 2 * c) / n, k = Math.max(1, Math.round((H - y - 0.62) / f)), g = (H - y - 0.62) / k;
+      for (let q = 0; q < n; q++) { const u = -w / 2 + c + (q + 0.5) * b; a.box(AL, b * 0.6, k * g - 0.1, 0.03, u, y + 0.06, 0.01); for (let r = 0; r < k; r++) (r === k - 1 ? a.arch('tall', b * 0.6, g * 0.86, u, y + r * g + 0.14, 0.04, 0, 6, 0.16) : a.pane('pair', b * 0.6, g * 0.62, u, y + r * g + 0.24, 0.04)); }
+      a.box(Z, w - 2 * c, 0.34, 0.07, 0, H - 0.3, 0.02);
+      for (let q = 0; q <= n; q++) { const u = -w / 2 + c + q * b; a.box('brick', b * 0.26, H - y - 0.5, 0.14, u, y, 0.04); a.box(Z, b * 0.3, 0.86, 0.18, u, H - 0.68, 0.05); if (!lite) a.box(Z, b * 0.14, 0.24, 0.17, u, H - 0.92, 0.05).box(Z, b * 0.17, 0.2, 0.13, u, H + 0.18, 0.05); }
+      // the corners: a broad cap with the brick showing through it in steps
+      for (const s of [-1, 1]) { const u = s * (w / 2 - c * 0.45); a.box(Z, c * 0.9, 1.05, 0.12, u, H - 0.72, 0.02).box(Z, c * 0.6, 0.18, 0.14, u, H + 0.33, 0.02); if (!lite) a.box('brick', c * 0.5, 0.34, 0.05, u, H - 0.74, 0.07).box('brick', c * 0.24, 0.62, 0.05, u, H - 0.74, 0.073).box('brick', c * 0.38, 0.14, 0.05, u, H - 0.26, 0.071); }
+    });
+  };
+  a.at(90.55, 0, 97.7, 0.546, () => {
+    const q = (u0, u1, v0, v1) => [[u0, v0], [u1, v0], [u1, v1], [u0, v1]], X = 7.0, V = 6.65, stone = (R, sides, h, pane) => { a.prism('lime', R, 0, h, null); a.facade(R, 0, 1.15, [{ h: h * 0.55, pane, pw: 0.5, ph: 0.68, foot: 0.12 }, { h: h * 0.45, pane: 'sashDk', pw: 0.44, ph: 0.66, foot: 0.16 }], { skip: (i) => !sides.includes(i), min: 1 }); a.band(0xd0c4ac, R, h - 0.08, 0.14, 0.08); };
+    const N = q(-X, 3.8, -V, -3.1), S = q(-X, 3.8, 3.0, V), E = q(3.8, X, -V, V); stone(N, [0, 3], y0, 'tall'); stone(S, [2, 3], y0, 'tall'); stone(E, [0, 1, 2], y0, 'tall');
+    body(N, y0, 6.0, [0, 2, 3]); body(S, y0, 6.0, [0, 2, 3]); body(E, y0, 6.3, [0, 1, 2, 3]); body(q(4.0, X - 0.02, -4.4, 4.4), 6.3, 7.4, [0, 1, 2, 3]); body(q(4.1, X - 0.04, -2.3, 2.3), 7.4, 8.4, [0, 1, 2, 3]);
+    // the stepped top of the middle, the chimneys, the flag
+    for (const [w, d, y, h] of [[2.5, 3.2, 8.4, 0.34], [2.1, 2.5, 8.74, 0.26], [1.6, 1.7, 9.0, 0.22]]) a.box('terra', w, h, d, 5.4, y, 0); for (const v of [-3.6, 3.6]) a.box('terra', 0.5, 0.8, 0.7, 4.7, 7.4, v).box(DARK, 0.3, 0.02, 0.44, 4.7, 8.2, v); a.flag(5.4, 9.22, 0, 1.7, 'us', 0.5);
+    for (const v of [-4.9, 4.9]) a.box('buff', 1.3, 0.7, 1.4, -2.6, 6.0, v, 0, 'white');
+    // the yard's roof and the wall on Western Avenue
+    a.prism('gran', q(-X + 0.02, 1.5, -3.1, 3.0), 0, 2.3, 'white').band(0xd0c4ac, q(-X + 0.02, 1.5, -3.1, 3.0), 2.18, 0.16, 0.06); a.prism('gran', q(1.5, 3.8, -3.1, 3.0), 0, 1.3, 'gravel'); a.plant(-2.2, 2.3, 0, 1.6, 1.3, 0.5);
+    a.at(-X, 0, 0, -PI / 2, () => { for (let i = 0; i < 5; i++) { const u = -2.4 + i * 1.2; a.arch(DARK, 0.92, 0.92, u, 0.04, 0.03, 0, 8, 0.2).pane('sashDk', 0.42, 0.62, u, 1.26, 0.03); } });
+    // First Avenue's door between two lamps of bronze
+    const G = METAL + 0xa8802f; a.at(X, 0, 0, PI / 2, () => { a.box('lime', 2.6, 1.72, 0.2, 0, 0, 0.1); for (const s of [-1, 0, 1]) a.pane('door', 0.5, 0.94, s * 0.72, 0.08, 0.21); a.text('FEDERAL OFFICE BUILDING', 0.14, 0, 1.3, 0.21, 0, 0x4a4438, { deep: 0.02, thin: true }); a.steps('gran', 2.7, 0.08, 0.2, 2, 0, 0.24); if (!lite) for (const s of [-1.55, 1.55]) { a.box('gran', 0.3, 0.16, 0.3, s, 0, 0.32).cyl(G, 0.03, 0.05, 0.4, 6, s, 0.16, 0.32).cyl(G, 0.14, 0.05, 0.16, 8, s, 0.5, 0.32); for (let k = 0; k < 3; k++) a.limb(G, [s + Math.cos(k * 2.1) * 0.08, 0.16, 0.32 + Math.sin(k * 2.1) * 0.08], [s + Math.cos(k * 2.1) * 0.13, 0.64, 0.32 + Math.sin(k * 2.1) * 0.13], 0.014, 0.014, 4); a.ball(LAMP, 0.09, s, 0.7, 0.32, 6); } });
+  });
+}
+// ---- The old Federal Reserve Bank (1950): four storeys of plain limestone; since 2022 seven of glass set over them on a dark gap ----
+function federalReserve(a, { lite }) {
+  const K = 0x2a2e30, T = 0xb8ab98, y0 = 3.5; a.at(100.93, 0, 69.84, 0.564, () => {
+    const R = rect(5.9, 13.0), G = rect(6.2, 13.3); a.prism('pearl', R, 0, y0, K).band(K, R, y0 - 0.05, 0.08, 0.05); a.prism(K, rect(5.2, 12.3), y0, 0.3, null).box(K, 6.16, 0.04, 13.26, 0, y0 + 0.27, 0); a.prism('cwC', G, y0 + 0.3, 4.9, 'white').rim(0x9fb0b2, G, y0 + 5.2, 0.12, 0.1); a.facade(G, y0 + 0.3, 0.52, [{ h: 4.9 }], { pier: [METAL + 0x9fb0b2, 0.025, 0.03, 0] });
+    if (!lite) for (let i = 1; i < 7; i++) a.band(METAL + 0x7f9294, G, y0 + 0.3 + i * 0.7, 0.03, 0.02); a.band(K, G, y0 + 0.24, 0.1, 0.02); a.box('cwD', 2.6, 0.5, 6.2, -0.2, y0 + 5.2, 0.6, 0, 'white'); a.plant(-1.8, y0 + 5.2, 4.6, 1.4, 1.4, 0.4); if (!lite) a.box('deck', 4.4, 0.03, 2.6, 0.2, y0 + 5.2, -4.8);
+    const win = (w, n, W, pw) => { for (let r = 1; r < 4; r++) for (let i = 0; i < n; i++) a.pane('office', pw, 0.44, -W / 2 + (i + 0.5) * W / n, 0.72 + (r - 1) * 0.84 + 0.2, 0.02); };
+    // Second Avenue and the alley: twelve windows a floor between fins; the ends: three
+    for (const s of [1, -1]) a.at(s * 2.95, 0, 0, s * PI / 2, () => { win(13, 12, 11.2, 0.62); for (let i = 0; i <= 12; i++) a.box(T, 0.1, 2.56, 0.12, -5.6 + i * 11.2 / 12, 0.8, 0.04); a.box(T, 11.4, 0.08, 0.14, 0, 0.74, 0.04).box(T, 11.4, 0.08, 0.14, 0, 3.34, 0.04); for (let i = 0; i < 10; i++) if (s < 0 || Math.abs(i - 4.5) > 1) a.pane('sashDk', 0.26, 0.34, -5 + i * 1.11, 0.22, 0.02); if (s > 0) { a.box(K, 1.9, 0.66, 0.05, 0, 0.02, 0.02); for (const k of [-0.5, 0.5]) a.pane('door', 0.6, 0.56, k, 0.03, 0.06); } });
+    for (const s of [1, -1]) a.at(0, 0, s * 6.5, s > 0 ? 0 : PI, () => { win(5.9, 3, 5.0, 0.74); for (let i = 0; i < 3; i++) a.pane('sashDk', 0.6, 0.42, -1.67 + i * 1.67, 0.16, 0.02); });
+  });
+}
+/** Its terrace toward Madison Street: walls of red granite, hedges, and at the corner the black block a bronze Adam stands on (wanted: Botero's). */
+function reserveTerrace(a) { const Q = 0x6a4a44; a.at(100.93, 0, 69.84, 0.564, () => { a.box('gran', 5.6, 0.24, 0.42, -0.1, 0, 6.72, 0, 0x5a4a38); a.box(Q, 5.7, 0.28, 0.07, -0.1, 0, 6.95); for (let i = 0; i < 6; i++) if (i !== 5) a.bush(-2.4 + i * 0.86, 0.26, 6.74, 0.17); a.box(0x17191b, 0.32, 0.3, 0.32, 2.4, 0.24, 6.74); }); }
+
 const F = 0.551;
 export const HIGH = [
   { id: 'seattle_central_library', name: 'Seattle Central Library', fixed: true, x: 147.85, z: 40.45, rot: 0.555, w: 14.2, d: 14.0, h: 11.6, make: library, hp: 330, tint: 0x8a9aa4 },
-  there('henry_m_jackson_federal_building', 'Henry M. Jackson Federal Building', [105.35, 86.91, F, 9.0, 9.0], 30, federal, { hp: 340, tint: 0xb59d80, rooms: 'offices' }),
+  there('henry_m_jackson_federal_building', 'Henry M. Jackson Federal Building', [105.35, 86.91, F, 9.0, 9.0], 30, federal, { hp: 340, tint: 0xcbbba0, rooms: 'offices' }),
   there('federal_plaza', null, [108.6, 91.8, F, 7.4, 1.8], 0.8, federalPlazaAt, { minor: true, soft: true, map: false, hp: 14, tint: 0x8f5f4a }),
   there('exchange_building', 'Exchange Building', [115.95, 97.92, 0.552, 10.5, 3.5], 17.2, exchange(false), { hp: 230, tint: 0xb59a70, rooms: 'offices', lots: ['b117'] }),
   there('exchange_wing', null, [112.46, 101.89, 0.552, 7.4, 7.0], 12.6, exchange(true), { hp: 190, tint: 0xb59a70, rooms: 'offices', map: false, is: 'exchange_building' }),
@@ -159,6 +204,9 @@ export const HIGH = [
   there('dexter_horton_building', 'Dexter Horton Building', [145.59, 111.67, 0.55, 14.5, 7.5], 10.6, dexter, { hp: 230, tint: 0xe2dccb, rooms: 'offices', lots: ['b155', 'b639', 'b640'] }),
   there('chamber_of_commerce_building', null, [144.95, 103.43, F, 6.8, 6.8], 3.4, chamber, { hp: 80, tint: 0xb5907a, rooms: 'halls', map: false }),
   there('united_way_building', null, [138.38, 107.46, F, 6.1, 6.8], 2.3, unitedWay, { hp: 70, tint: 0xcfc5ae, rooms: 'offices', map: false }),
+  there('federal_office_building', 'Federal Office Building', [90.5, 97.6, 0.546, 13.9, 13.0], 9.4, federalOffice, { hp: 230, tint: 0x8c4633, rooms: 'offices', lots: ['b229', 'b1655', 'b1656'] }),
+  there('old_federal_reserve_bank_building', 'Old Federal Reserve Bank Building', [100.93, 69.84, 0.564, 5.9, 13.0], 9.2, federalReserve, { hp: 200, tint: 0xb8ab98, rooms: 'offices', lots: ['b342'] }),
+  there('federal_reserve_terrace', null, [104.46, 75.5, 0.564, 5.5, 0.4], 0.6, reserveTerrace, { minor: true, soft: true, map: false, hp: 14, tint: 0x6a4a44 }),
   there('hoge_building', 'Hoge Building', [133.14, 121.64, 0.55, 6.8, 3.8], 12.8, hoge, { hp: 170, tint: 0x8a7763, rooms: 'offices', lots: ['b144'] }),
   there('alaska_building', 'Alaska Building', [148.33, 123.48, 0.553, 6.4, 7.1], 11, alaska, { hp: 170, tint: 0xd8cbab, rooms: 'hotel', lots: ['b179', 'b1035'] }),
   there('colman_building', 'Colman Building', [104.0, 111.4, 0.555, 6.3, 14.3], 6, colman, { hp: 180, tint: 0x8c4633, rooms: 'offices', lots: ['b287'] }),
