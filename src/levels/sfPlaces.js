@@ -127,6 +127,31 @@ export function kayak(a, c0, l) {
   a.box(K, l * 0.2, l * 0.025, B * 1.1, -l * 0.03, H).box(K, l * 0.035, l * 0.085, B * 1.1, -l * 0.14, H); a.at(l * 0.07, H + l * 0.045, 0, 1.25, (p) => p.box(P, l * 0.55, l * 0.014, l * 0.014).box(c, l * 0.11, l * 0.008, l * 0.05, -l * 0.28).box(c, l * 0.11, l * 0.008, l * 0.05, l * 0.28));
 }
 
+// ---- the small houses that the widened streets and alleys left out (tools/build_sf_small.py: J.small), one to seven storeys on a narrow lot ----
+const WOOD = [0xd9c9a4, 0xb9c7c9, 0xc9a9a0, 0xa9b8a0, 0xd8d4c8, 0xc7b0c0, 0xe0cf9a, 0x9fb0bf], PLAIN = [0xb58a6e, 0x9a5a45, 0xc9c1ae, 0xa8a49a, 0x8f4f3e, 0xbfb39a, 0xd0cabb];
+function smallHouse(a, w, d, h, zone, front, seed) {
+  const pick = (l, k) => l[Math.floor(hash(seed, k) * l.length * 0.9999)], wood = /russian|north_beach|telegraph|nob_hill/.test(zone), c0 = pick(wood ? WOOD : PLAIN, 1), c = wood ? smooth(c0) : c0, T = smooth(wood ? 0xf0ece0 : 0xd6d0c0), D = smooth(pick([0x3a3d3c, 0x6a4a34, 0x4a5f66, 0x7a2f28], 2));
+  const f = Math.max(1, Math.round(h / 0.66)), s = h / f, win = { glass: hash(seed, 3) < 0.25 ? 'glassWarm' : 'glassD', frame: 0xe4e0d4 };
+  a.sides(rect(w, d), (b, l, i) => {
+    const n = Math.max(1, Math.round(l / (wood ? 0.72 : 0.95)));
+    if (i !== front) { // (the sides and the back: a window here and there above the ground floor)
+      b.wall(c, l, 0, h, []); if (!a.lite) for (let j = f > 1 ? 1 : 0; j < f; j++) for (let k = 0; k < n; k++) if (hash(seed + k, i * 7 + j) < 0.5) { const u = l * ((k + 0.5) / n - 0.5); b.pane(T, 0.3, 0.38, u, j * s + s * 0.28, 0.008).pane(win.glass, 0.24, 0.32, u, j * s + s * 0.28 + 0.03, 0.014); } return;
+    }
+    // (the street: wide doors and a small one below, or a shop's glass; windows above, a cornice)
+    if (wood) { const g = Math.min(0.62, l * 0.45); b.wall(c, l, 0, s, [{ u: -l / 2 + g / 2 + 0.1, w: g, h: s * 0.66, y: 0.02, glass: D, frame: T, mv: 2, mh: 4 }, { u: l / 2 - 0.26, w: 0.24, h: s * 0.72, y: 0.04, glass: D, frame: T, mv: 1, mh: 2 }], { deep: 0.06 }); } else b.wall(c, l, 0, s, b.row(n, l, { w: l / n * 0.72, h: s * 0.66, y: 0.05, ...win, mv: 3, mh: 3 }).map((q, k) => (k === (seed % n | 0) ? { ...q, glass: D, mv: 1, mh: 6 } : q)), { deep: 0.07 });
+    if (f > 1) b.wall(c, l, s, h - s, [], {}); 
+    for (let j = 1; j < f; j++) for (let k = 0; k < n; k++) { const u = l * ((k + 0.5) / n - 0.5), W = Math.min(0.34, l / n * 0.6), y = j * s + s * 0.22;
+      if (wood && n > 1 && k === n - 1) { b.lump(c, W * 1.5, s * 0.9, 0.14, u, j * s + s * 0.05).pane(win.glass, W * 1.1, s * 0.5, u, y, 0.146).pane(T, 0.02, s * 0.5, u, y, 0.15); if (!a.lite) b.lump(T, W * 1.6, 0.04, 0.17, u, j * s + s * 0.92); continue; }
+      b.pane(T, W + 0.07, s * 0.56, u, y - 0.03, 0.008).pane(win.glass, W, s * 0.5, u, y, 0.014); if (!a.lite) b.pane(T, W, 0.018, u, y + s * 0.25, 0.018); }
+    b.lump(T, l + 0.04, 0.06, 0.1, 0, h - 0.05); if (!wood && !a.lite) b.lump(T, l, 0.035, 0.05, 0, s - 0.03);
+  });
+  a.lid(smooth(pick([0x8f8b82, 0x77736c, 0xa39e93], 4)), rect(w, d), h); if (!a.lite) { a.box(smooth(0x9a958a), 0.26, 0.16, 0.22, w * 0.2, h, -d * 0.2); if (wood) a.box(0x9a5a45, 0.14, 0.3, 0.14, -w * 0.32, h, d * 0.18); }
+}
+export function smallHouses(k) {
+  let n = 0; (k.L.town?.small || []).forEach(([x, z, w, d, rot, h, zone, front], i) => { if (k.place('small_house_' + i, x, z, rot, [w, d, h], (a) => smallHouse(a, w, d, h, zone, front, i + 1), { tint: 0xb8ad98, soft: false })) n++; });
+  return n;
+}
+
 export const PLACES = {
   rose_pak_station: { draw: rosePak, y0: 0, rotY: 0.157, stone: 0xc9cccb, site: { name: 'Chinatown-Rose Pak Station', x: -66.47, z: -36.91, rot: 0.157, w: 4.6, d: 8.4, h: 1.7 } },
   merchants_exchange: { draw: merchantsExchange, y0: 0, rotY: 0.155, stone: 0xc3b08f, site: { name: 'Merchants Exchange', x: 41.2, z: 8.6, rot: 0.155, w: 7.0, d: 8.7, h: 12.0, gone: ['block_b1662', 'b1662', 'b234', 'b1633'] } },

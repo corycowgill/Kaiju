@@ -4,14 +4,14 @@
 import * as THREE from 'three';
 import { Paint, smooth, rect, oval, grow, ccw } from './sfPaint.js';
 import { CENTER } from './sfCenter.js';
-import { gondola } from './sfPlaces.js';
+import { gondola, smallHouses } from './sfPlaces.js';
 import { hash } from './grantPark.js';
 import { LEAFS, BLOOMS, pedestal } from './sfParks.js';
 
 const TAU = Math.PI * 2, R = 0.157, POOL = 'pool', GRAN = 0xb3ada0;
 
 export function gardens(k) {
-  telegraphHill(k); levis(k); towers(k); yerbaBuena(k); roofPark(k); centerGreens(k); hallidie(k); mays(k); southPark(k); small(k);
+  telegraphHill(k); levis(k); towers(k); yerbaBuena(k); roofPark(k); centerGreens(k); hallidie(k); mays(k); southPark(k); small(k); smallHouses(k);
 }
 
 /** A rise in a lawn: a dome of grass r wide and h high. */
