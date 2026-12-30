@@ -7689,16 +7689,19 @@ const CAR_GLBS_FALLBACK = [
 const ROAD_Y = 0.27;
 /** Where a lane runs from the middle of its street: each side has as many as fit it, the kerb's own (parked cars) left out. */
 function laneOffset(e, lane) {
-  const half = e.laneOff * 2;
+  const half = e.laneOff * 2; if (e.keep !== undefined) return e.keep; // (one lane, there: beside the rails)
+  if (e.way && !e.median) { const n = _lanes(e); return n < 2 ? 0 : ((Math.min(n - 1, Math.floor(lane * n)) + 0.5) / n * 2 - 1) * (half - 0.75); } // (one way: its lanes lie across the whole of it)
   if (half < 2) return half * 0.42;
   const mid = e.median || 0, room = half - 0.75 - mid, n = _lanes(e); // (median: half of what stands down the middle)
   return mid + (Math.min(n - 1, Math.floor(lane * n)) + 0.5) * room / n;
 }
-const _lanes = (e) => (e.laneOff < 1 ? 1 : Math.min(4, Math.max(1, Math.floor((e.laneOff * 2 - 0.75 - (e.median || 0)) / 0.78))));
+const _lanes = (e) => (e.keep !== undefined ? 1 : e.way && !e.median ? Math.min(4, Math.max(1, Math.round((e.laneOff * 4 - 1.5) / 1.45))) : e.laneOff < 1 ? 1 : Math.min(4, Math.max(1, Math.floor((e.laneOff * 2 - 0.75 - (e.median || 0)) / 0.78))));
 const _laneNo = (e, lane) => { const n = _lanes(e); return Math.min(n - 1, Math.floor(lane * n)); };
 /** May this vehicle go down that street? (Long ones keep to wide streets, lorries off Lake Shore Drive: levels mark it noTrucks.) */
 const _LORRY = /^fleet:(garbage|cement|dump|tow|flatbed|semi|tanker|taco|parcel|bread)/;
 const _mayUse = (c, e) => !(c.minRoadW && e.laneOff * 4 < c.minRoadW) && !(e.noTrucks && c.lorry);
+/** May one drive into this edge from that end of it? (way: a one-way street, from its a to its b; only where a level says so) */
+const _enter = (e, from) => !e.way || from === e.a;
 const _carTemplates = []; // array of { scene, box, len, parked } after loading
 
 /** Car clone length in world units (old templates have no len: a 4.5 m sedan). */
@@ -7730,7 +7733,7 @@ function _loadCarList(list, onProgress) {
       }
       // albedo: a per-model base-colour scale (a white body over a level's bloom threshold)
       if (def.albedo) s.traverse((o) => { if (o.isMesh && o.material.color) o.material.color.multiplyScalar(def.albedo); });
-      _carTemplates.push({ url: def.url, scene: s, box: new THREE.Box3().setFromObject(s), len: def.len, parked: def.parked !== false, kerb: !!def.kerb, paints: def.paints || null, weight: def.weight ?? 1, levels: def.levels, minRoadW: def.minRoadW, lightBar: !!def.lightBar, flash: _flashMats(s) });
+      _carTemplates.push({ url: def.url, scene: s, box: new THREE.Box3().setFromObject(s), len: def.len, parked: def.parked !== false, kerb: !!def.kerb, paints: def.paints || null, weight: def.weight ?? 1, levels: def.levels, minRoadW: def.minRoadW, pace: def.pace, lightBar: !!def.lightBar, flash: _flashMats(s) });
       if (onProgress) onProgress(idx + 1, list.length, def.url.split('/').pop().replace('.glb', ''));
       if (def.build) { if (!isMobile) { const g0 = [], g1 = [], low = await turn(() => def.build(true)); s.traverse((o) => { if (o.isMesh) g0.push(o.geometry); }); low.traverse((o) => { if (o.isMesh) g1.push(o.geometry); }); g0.forEach((g, i) => _lod1ByGeom.set(g, g1[i])); } return undefined; } // (its light model, for far off)
       return _attachLod1(def.url, s);
@@ -7825,7 +7828,7 @@ const markSharedGeom = (g) => { g.userData.shared = true; return g; };
 function _vehicleLabel(tpl) {
   const u = tpl.url || '', m = /^fleet:(.*)$/.exec(u);
   if (m) return [[/sedan/, 'CAR'], [/suv/, 'SUV'], [/pickup/, 'PICKUP'], [/sports|convertible/, 'SPORTS CAR'], [/jeep/, 'JEEP'], [/limo/, 'LIMO'], [/motorcycle/, 'MOTORCYCLE'], [/ambulance/, 'AMBULANCE'], [/fire|ladder/, 'FIRE TRUCK'], [/garbage/, 'GARBAGE TRUCK'], [/school/, 'SCHOOL BUS'], [/mixer/, 'CEMENT MIXER'], [/tanker/, 'TANKER'],
-    [/sightseeing/, 'BUS'], [/taco/, 'FOOD TRUCK'], [/ice_cream/, 'ICE CREAM VAN'], [/van/, 'VAN'], [/./, 'TRUCK']].find(([re]) => re.test(m[1]))[1];
+    [/sightseeing|coach/, 'BUS'], [/cable/, 'CABLE CAR'], [/pcc|tram|light_rail/, 'STREETCAR'], [/train/, 'TRAIN'], [/bicycle/, 'BICYCLE'], [/moped/, 'SCOOTER'], [/robot/, 'CAR'], [/taco/, 'FOOD TRUCK'], [/ice_cream/, 'ICE CREAM VAN'], [/van/, 'VAN'], [/./, 'TRUCK']].find(([re]) => re.test(m[1]))[1];
   return /bus/.test(u) ? 'BUS' : /taxi/.test(u) ? 'TAXI' : /police/.test(u) ? 'POLICE CAR' : /truck/.test(u) ? 'TRUCK' : /van/.test(u) ? 'VAN' : 'CAR';
 }
 
@@ -7834,13 +7837,13 @@ export class Car {
     this.dead = false;
     this.axis = axis; this.dir = dir;
     this.speed = 4.6 + Math.random() * 3.2; // (13 to 22 m/s, at a car's own size)
-    this.cruise = this.speed; // the speed it eases back to behind a clear road
+    this.cruise = this.speed; // the speed it eases back to behind a clear road (below: times its kind's pace)
     this.len = 4.5 * CAR_UPM; // length (u) for following gaps; GLB cars set their own
     const root = new THREE.Group();
     root.position.set(x, ROAD_Y, z);
 
     let tpls = _carTemplates.filter(_carFor);
-    if (tpls.filter((t) => /^fleet:/.test(t.url)).length > 9) tpls = tpls.filter((t) => !t.kerb); // (the kerb's own models stand at the kerb)
+    if (tpls.filter((t) => /^fleet:/.test(t.url) && t.weight).length > 9) tpls = tpls.filter((t) => !t.kerb); // (the kerb's own models stand at the kerb)
     if (tpls.length > 0) {
       // GLB car: pick a template by traffic weight
       let pick = Math.random() * tpls.reduce((s, t) => s + t.weight, 0);
@@ -7853,7 +7856,7 @@ export class Car {
       // major streets: Loop bus routes run on State, Michigan, Madison,
       // Jackson... not 4.5u side streets
       this.minRoadW = tpl.minRoadW ?? (tpl.len && tpl.len >= 10 ? 6.5 : 0);
-      this.lorry = _LORRY.test(tpl.url);
+      this.lorry = _LORRY.test(tpl.url); if (tpl.pace) { this.speed *= tpl.pace; this.cruise = this.speed; }
       const size = tpl.box.getSize(new THREE.Vector3());
       const targetLen = _carTargetLen(tpl);
       this.len = targetLen; this.label = _vehicleLabel(tpl); this.kind = tpl.url; this.metres = tpl.len || 4.5;
@@ -8034,13 +8037,17 @@ export class Car {
       const out = net.nodes[node].edges;
       // Any edge but the one we came along (U-turn only at dead ends)
       let next = this.edge;
-      if (out.length > 1) {
-        const wide = this.minRoadW || this.lorry ? out.filter((ei) => ei !== this.edge && _mayUse(this, net.edges[ei])) : [];
+      if (this.route) next = this.route.after(this, node); // (one that keeps to a line of its own: a bus)
+      else if (out.length > 1) {
+        let may = net.oneWay ? out.filter((ei) => ei !== this.edge && _enter(net.edges[ei], node)) : out;
+        if (net.oneWay && may.length > 1) { const s = this.from === e.a ? 1 : -1, on = may.filter((ei) => { const q = net.edges[ei]; return (q.dx * e.dx + q.dz * e.dz) * s * (q.a === node ? 1 : -1) > -0.9; }); if (on.length) may = on; } // (nor back by the other carriageway, over what lies between)
+        const ways = may.length ? may : out; // (all of them the wrong way: a mistake of the map's, and it goes on)
+        const wide = this.minRoadW || this.lorry ? ways.filter((ei) => ei !== this.edge && _mayUse(this, net.edges[ei])) : [];
         // (queue: rather into a street with room in it than into the tail of those who wait at its lights)
-        const room = net.signals?.queue && out.length > 2 ? (wide.length ? wide : out).filter((ei) => ei !== this.edge && _clearAt(net, this, ei, node, 0)) : [];
+        const room = net.signals?.queue && out.length > 2 ? (wide.length ? wide : ways).filter((ei) => ei !== this.edge && _clearAt(net, this, ei, node, 0)) : [];
         if (room.length) next = room[Math.floor(Math.random() * room.length)];
         else if (wide.length) next = wide[Math.floor(Math.random() * wide.length)];
-        else do { next = out[Math.floor(Math.random() * out.length)]; } while (next === this.edge);
+        else do { next = ways[Math.floor(Math.random() * ways.length)]; } while (next === this.edge);
       }
       this.edge = next;
       this.from = node;
@@ -8145,6 +8152,9 @@ export class Car {
 // Road network the cars follow on a non-Tokyo level (set by its builder via
 // CITY_KIT.setCarNet); null for Tokyo's block grid.
 let _carNet = null;
+/** What runs on a line of its own among the cars (a level's streetcars: levels/sfTransit.js), of this Car or a kind of it: { start(scene) -> the
+ *  cars, when a run starts; again(scene) -> new ones for some that were lost, or null }. Gone with the net it came with. */
+let _transit = null;
 
 /** Road graph from polylines [{ points: [[x, z], ...], width }]. Points
  *  closer than `snap` are merged into one node, so roads that share
@@ -8167,13 +8177,13 @@ export function buildRoadNet(roads, snap = 1.5) {
       const A = nodes[a], B = nodes[b];
       const len = Math.hypot(B.x - A.x, B.z - A.z);
       const ei = edges.length;
-      edges.push({ a, b, len, dx: (B.x - A.x) / len, dz: (B.z - A.z) / len, laneOff: (r.width || 8) / 4 });
+      edges.push({ a, b, len, dx: (B.x - A.x) / len, dz: (B.z - A.z) / len, laneOff: (r.width || 8) / 4, ...r.net }); // (r.net: way, median: see laneOffset)
       A.edges.push(ei); B.edges.push(ei);
     }
   }
   let total = 0;
   for (const e of edges) total += e.len;
-  return { nodes, edges, total };
+  return { nodes, edges, total, oneWay: edges.some((e) => e.way) };
 }
 
 /** An edge of the net at random: by its length, and an avenue of many lanes before a side street. */
@@ -8201,11 +8211,11 @@ export function keepTrafficNear(cars, pos, camera, dt, fill = false /* a run is 
   const seen = (x, z) => { if (fill) return false; _tfS.center.set(x, 1, z); return _tfF.intersectsSphere(_tfS); };
   for (let k = 0; k < (fill ? cars.length : 6); k++) {
     const c = cars[_tfAt = (_tfAt + 1) % cars.length], p = c.root.position;
-    if (c.dead || c._held || c.net !== net || d2(p) < TRAFFIC.far ** 2 || (d2(p) < 340 ** 2 && seen(p.x, p.z))) continue;
+    if (c.dead || c._held || c.net !== net || c.route || d2(p) < TRAFFIC.far ** 2 || (d2(p) < 340 ** 2 && seen(p.x, p.z))) continue;
     for (let q = 0; q < 24; q++) {
       const ei = _busyEdge(net), e = net.edges[ei];
       if (e.deck || !_mayUse(c, e)) continue;
-      const from = Math.random() < 0.5 ? e.a : e.b, t = Math.random() * e.len, A = net.nodes[from], s = from === e.a ? 1 : -1, x = A.x + e.dx * s * t, z = A.z + e.dz * s * t, r2 = (x - pos.x) ** 2 + (z - pos.z) ** 2;
+      const from = e.way || Math.random() < 0.5 ? e.a : e.b, t = Math.random() * e.len, A = net.nodes[from], s = from === e.a ? 1 : -1, x = A.x + e.dx * s * t, z = A.z + e.dz * s * t, r2 = (x - pos.x) ** 2 + (z - pos.z) ** 2;
       if (r2 < 30 ** 2 || r2 > TRAFFIC.near ** 2 || (r2 < 150 ** 2 && seen(x, z)) || !_clearAt(net, c, ei, from, t)) continue;
       c._posedEdge = null; c._cut = 0; c._placeOnNet(net, ei, from, t); _tfNear++;
       if (!fill || _tfNear >= cars.length * TRAFFIC.share) return;
@@ -8218,6 +8228,7 @@ export function spawnCars(scene, count, cityRadius = 380, blockSize = 36) {
   const cars = [];
   if (_carNet && _carNet.edges.length) {
     const net = _carNet;
+    const again = count === 1 && _transit?.again(scene); if (again) { for (const c of again) scene.add(c.root); return again; }
     for (let i = 0; i < count; i++) {
       let ei = _busyEdge(net);
       if (net.edges[ei].deck?.broken) ei = Math.max(0, net.edges.findIndex((q) => !q.deck)); // (not out over a broken bridge)
@@ -8229,11 +8240,12 @@ export function spawnCars(scene, count, cityRadius = 380, blockSize = 36) {
         if (wide.length) { ei = wide[Math.floor(Math.random() * wide.length)]; e = net.edges[ei]; }
       }
       let from = e.a, t = 0;
-      for (let k = 0; k < 5; k++) { from = Math.random() < 0.5 ? e.a : e.b; t = Math.random() * e.len; if (_clearAt(net, c, ei, from, t)) break; }
+      for (let k = 0; k < 5; k++) { from = e.way || Math.random() < 0.5 ? e.a : e.b; t = Math.random() * e.len; if (_clearAt(net, c, ei, from, t)) break; }
       c._placeOnNet(net, ei, from, t);
       scene.add(c.root);
       cars.push(c);
     }
+    if (count >= 40 && _transit) for (const c of _transit.start(scene)) { scene.add(c.root); cars.push(c); }
     return cars;
   }
   for (let i = 0; i < count; i++) {
@@ -8542,6 +8554,7 @@ export function getTemplateStats(level = 'tokyo') {
 // (src/levels/*.js) so they reuse the same building, instancing, LOD,
 // destruction and prop systems as Tokyo without a circular import.
 const CITY_KIT = {
+  Car, setTransit: (t) => { _transit = t; }, vehicleTemplate: (name) => _carTemplates.find((t) => _carFor(t) && t.url === 'fleet:' + name) || null,
   Building, BuildingGrid, setBuildingLite, buildGlobalBodies, buildGlobalWindows,
   instanceStaticClones: _instanceStaticClones, mergeStaticMeshes: _mergeStaticMeshes,
   makeTree, makePigeonFlock, onCamera: _onCamera, lod1Of: (geom) => _lod1ByGeom.get(geom) || null, cloneProp: _cloneProp, hasProp: (n) => _propTemplates.has(n),
@@ -8589,7 +8602,7 @@ const CITY_KIT = {
     clone.userData.instance = true; clone.userData.parkedCar = { label: _vehicleLabel(tpl), len: tpl.len || 4.5 }; // (it can be picked up: propFall.js takeParked)
     return clone;
   },
-  setCarNet: (net) => { _carNet = net; },
+  setCarNet: (net) => { _carNet = net; _transit = null; },
   setPedCfg: (cfg) => { _pedCfg = cfg; },
   TILE: { LOT: LOT_TILE, STREET: STREET_TILE, SIDEWALK: SIDEWALK_TILE },
 };

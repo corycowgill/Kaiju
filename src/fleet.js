@@ -14,7 +14,7 @@ const S = 1024, SH = 2048, PAL_Y = 768, CW = 16, CH = 64; // (its lower half: th
 // surface: [gloss 0..255 rough, metal, glow]
 const SURF = { paint: [62, 40, 0], satin: [120, 30, 0], glass: [22, 120, 0], rubber: [235, 0, 0], plastic: [165, 0, 0], chrome: [70, 200, 0], steel: [105, 190, 0], lamp: [30, 60, 90], tail: [40, 40, 95], cargo: [225, 0, 0] };
 const PICS = {}; // name -> [x, y, w, h] on the canvas
-let _half = 1, _people = null, _mat = null, _cv = null, _cells = new Map(), _tex = [];
+let _half = 1, _ready = null, _people = null, _mat = null, _cv = null, _cells = new Map(), _tex = [];
 const rgb = (h, k = 1) => `rgb(${(h >> 16 & 255) * k | 0},${(h >> 8 & 255) * k | 0},${(h & 255) * k | 0})`;
 
 function atlas() {
@@ -77,10 +77,14 @@ function atlas() {
   pic('planks', 384, 608, 128, 96, 'cargo', (c, w, h) => { for (let y = 0; y < h; y += 12) { c.fillStyle = ['#7d6245', '#8a6d4d', '#73593e', '#866a4a'][(y / 12) % 4]; c.fillRect(0, y, w, 11); c.fillStyle = '#4a3827'; c.fillRect(0, y + 11, w, 1); } });
   pic('dirt', 512, 672, 128, 96, 'cargo', (c, w, h) => { c.fillStyle = '#6b5640'; c.fillRect(0, 0, w, h); let q = 7; for (let i = 0; i < 700; i++) { q = (q * 16807) % 2147483647; const x = q % w, y = (q >> 8) % h, k = 0.6 + (q % 97) / 120; c.fillStyle = rgb(0x6b5640, k); c.fillRect(x, y, 2 + q % 3, 2 + q % 2); } });
   pic('vent', 640, 672, 128, 96, 'plastic', (c, w, h) => { c.fillStyle = '#1b1d1f'; c.fillRect(0, 0, w, h); c.fillStyle = '#4a4e51'; for (let y = 6; y < h; y += 12) c.fillRect(6, y, w - 12, 5); });
+  for (const fn of _more) fn(pic);
   _tex = _cv.map((g, i) => { const t = new THREE.CanvasTexture(g.canvas); if (i !== 1) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; });
   _mat = new THREE.MeshStandardMaterial({ name: 'fleet', color: 0xffffff, map: _tex[0], roughnessMap: _tex[1], metalnessMap: _tex[1], roughness: 1, metalness: 1, emissive: 0xffffff, emissiveMap: _tex[2], emissiveIntensity: 1 });
   return _mat;
 }
+const _more = [];
+/** A city's own pictures for the atlas: fn(pic), pic as above. Free for them: 384 x 64 at 0, 704 and 256 x 96 at 768, 672 (sfVehicles.js has both). Before anything is built. */
+export const fleetPictures = (fn) => { _more.push(fn); };
 /** Where a paint of a surface is on the atlas (made the first time it is asked for). */
 function swatch(color, surf) {
   atlas();
@@ -102,7 +106,7 @@ const lerp = (a, b, k) => a + (b - a) * k, clamp = (x, a, b) => Math.min(b, Math
 /** A line of [z, y] points, read at z (they run from front to back or back to front). */
 const along = (pts) => { const p = [...pts].sort((a, b) => a[0] - b[0]); return (z) => { if (z <= p[0][0]) return p[0][1]; for (let i = 1; i < p.length; i++) if (z <= p[i][0]) return lerp(p[i - 1][1], p[i][1], (z - p[i - 1][0]) / (p[i][0] - p[i - 1][0])); return p[p.length - 1][1]; }; };
 
-class Kit {
+export class Kit {
   constructor(low) { this.low = low; this.list = []; }
   _put(g, x, y, z, rx, ry, rz) {
     if (rx || ry || rz) { g.rotateZ(rz); g.rotateX(rx); g.rotateY(ry); }
@@ -138,6 +142,11 @@ class Kit {
     return this.add(color, surf, g, x, y + h / 2, z, rx);
   }
   rod(color, r, l, x, y, z, axis = 'y', surf = 'chrome', r1 = r, n = this.low ? 6 : 10) { return this.add(color, surf, new THREE.CylinderGeometry(r1, r, l, n), x, y, z, axis === 'z' ? Math.PI / 2 : 0, 0, axis === 'x' ? Math.PI / 2 : 0); }
+  /** A round bar from a to b. */
+  limb(a, b, r, color = 0x2b2a2a, surf = 'steel') {
+    const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), g = new THREE.CylinderGeometry(r, r, d.length(), this.low ? 3 : 6);
+    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())); return this.add(color, surf, g, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
+  }
   /** Rows of points skinned over, smooth across; at(i, j) paints the patch from row i, point j: [colour, surface]. */
   skin(rows, at) {
     const m = rows[0].length, pos = rows.flat(2), g = new THREE.BufferGeometry(), idx = [], keep = [];
@@ -422,6 +431,7 @@ const BUILD = {
   },
 };
 
+export const FLEET = BUILD;
 // name, builder and its paints, length (m), weight (its share of the traffic), and: big (avenues only), bar (a flashing
 // light bar), kerb (parks at the kerb too), phone (on phones as well)
 const KINDS = [
@@ -441,9 +451,15 @@ const KINDS = [
 /** The fleet as vehicle defs (city.js _levelCars): url is only a name, build(low) the model or its light one once ready; load fetches a GLB. */
 export function fleetVehicles(levels, phone, load) {
   _half = phone ? 0.5 : 1;
-  const ready = load('./assets/vehicles/people.glb').then(({ scene }) => { const o = {}; scene.traverse((m) => { if (m.isMesh) { o[m.name] = m.geometry; o.picture = m.material.map?.image; } }); if (o.picture) _people = o; }).catch((e) => console.warn('fleet: no people', e));
+  const ready = _ready = load('./assets/vehicles/people.glb').then(({ scene }) => { const o = {}; scene.traverse((m) => { if (m.isMesh) { o[m.name] = m.geometry; o.picture = m.material.map?.image; } }); if (o.picture) _people = o; }).catch((e) => console.warn('fleet: no people', e));
   return KINDS.filter((v) => !phone || v[5]?.phone).map(([name, make, args, len, weight, o = {}]) => ({
     url: 'fleet:' + name, len, weight, levels, parked: false, minRoadW: o.big ? 6.5 : 0,
     ready, build: (low = false) => { const k = new Kit(low || phone); BUILD[make](k, ...args); return k.scene(); },
   }));
+}
+/** A city's own vehicle, drawn with the kit (draw(k)); after fleetVehicles, whose people it waits for. o.phone: on phones too (else null
+ *  there), o.pace: its speed, times a car's. weight 0: never among the traffic by itself. */
+export function fleetDef(name, draw, len, weight, levels, o = {}) {
+  const phone = _half < 1; if (phone && !o.phone) return null;
+  return { url: 'fleet:' + name, len, weight, levels, parked: false, minRoadW: o.big ? 6.5 : 0, pace: o.pace, ready: _ready, build: (low = false) => { const k = new Kit(low || phone); draw(k); return k.scene(); } };
 }

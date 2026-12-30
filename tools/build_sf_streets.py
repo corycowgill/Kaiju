@@ -10,7 +10,7 @@ The extracts are OpenStreetMap features (Overpass, December 2026; OpenStreetMap 
   sf_furniture.json      post boxes, bicycle docks and racks, toilets, telephones, information boards
   sf_shops.json          shops, cafes, bars, hotels: where, and of what kind (no names are kept but a few that are sights)
 """
-import collections, json, math, os, re, sys
+import collections, heapq, json, math, os, re, sys
 
 SRC = sys.argv[1]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -123,6 +123,58 @@ subway = at(lambda n: n.get('railway') == 'subway_entrance')
 FSTOP = [p for p in at(lambda n: n.get('railway') == 'tram_stop') if any(near(p, ROUTE[k])[0] < 0.6 for k in ('fIn', 'fOut'))]
 CSTOP = [p for p in at(lambda n: n.get('railway') == 'tram_stop') if oncable(p)]
 
+# ---- the waterfront's reserve: the ground between the two carriageways of the Embarcadero and King Street, with the two tracks in it.
+# [x, z, half its width] from pier 39 to the last of King Street
+def way_through(a, b, ban=()):
+    """The shortest way over the rails from near a to near b; what is in ban costs forty times as much."""
+    key = lambda p: (round(p[0] / .12), round(p[1] / .12)); G, P = collections.defaultdict(list), {}
+    for w in rail['ways']:
+        if not surface(w) or w['railway'] not in ('tram', 'light_rail'): continue
+        for p, q in zip(w['line'], w['line'][1:]): P[key(p)], P[key(q)] = p, q; G[key(p)].append((key(q), dist(p, q))); G[key(q)].append((key(p), dist(p, q)))
+    s, t = (min(P, key=lambda k: dist(P[k], c)) for c in (a, b)); D, F, todo = {s: 0}, {}, [(0, s)]
+    while todo:
+        d, k = heapq.heappop(todo)
+        if k == t: break
+        for n, l in G[k]:
+            c = d + l * (40 if frozenset((k, n)) in ban else 1)
+            if c < D.get(n, 9e9): D[n], F[n] = c, k; heapq.heappush(todo, (c, n))
+    o = [t]
+    while o[-1] != s: o.append(F[o[-1]])
+    return [P[k] for k in o[::-1]], {frozenset(e) for e in zip(o, o[1:])}
+
+
+def onto(p, l):
+    """The nearest point of a line."""
+    best = None
+    for a, b in zip(l, l[1:]):
+        dx, dz = b[0] - a[0], b[1] - a[1]; u = max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / ((dx * dx + dz * dz) or 1))); q = (a[0] + dx * u, a[1] + dz * u)
+        if best is None or dist(p, q) < dist(p, best): best = q
+    return best
+
+
+def every(l, step):
+    out, rest = [l[0]], step
+    for a, b in zip(l, l[1:]):
+        d = dist(a, b); at = rest
+        while at <= d: out.append((a[0] + (b[0] - a[0]) * at / d, a[1] + (b[1] - a[1]) * at / d)); at += step
+        rest = at - d
+    return out
+
+
+ends = (212, -14), (146, 406); METRO_A, used = way_through(*ends); METRO_B, _ = way_through(*ends, used)
+north = [p for p in every(ROUTE['fIn'][::-1], 2.5) if p[0] > -62 and p[1] < 1000]; cut = min(range(len(north)), key=lambda i: dist(north[i], ends[0])); north = north[:cut]
+RESERVE = []
+for line, other in ((north, ROUTE['fOut']), (every(METRO_A, 2.5), METRO_B)):
+    for p in line:
+        q = onto(p, other); g = dist(p, q)
+        if 0.4 < g < 5.5: RESERVE.append([(p[0] + q[0]) / 2, (p[1] + q[1]) / 2, max(1.6, g / 2 + 0.95)])
+for _ in range(3): RESERVE = [RESERVE[0]] + [[(a[i] + 2 * b[i] + c[i]) / 4 for i in range(3)] for a, b, c in zip(RESERVE, RESERVE[1:], RESERVE[2:])] + [RESERVE[-1]]
+RESERVE = [[round(v, 2) for v in p] for p in RESERVE]
+
+# (the light rail comes up out of its tunnel between the two streetcar tracks, by Folsom Street, and has the reserve to itself down King Street)
+LRT_A, used = way_through((239.3, 21.7), ends[1]); LRT_B, _ = way_through((241.0, 21.2), ends[1], used)
+MSTOP = [p for p in at(lambda n: n.get('railway') == 'tram_stop') if any(near(p, l)[0] < 0.6 for l in (LRT_A, LRT_B)) and p not in CSTOP]
+
 # ---- wires
 wires = [[R1(p) for p in simple(l, 0.12)] for l in joined([q for w in load('sf_trolleywires.json')['ways'] for q in clipped(w['line'], 2)], 0.2)]
 
@@ -153,7 +205,7 @@ for f in load('sf_shops.json')['features']:
 
 # (what is written over Chinatown's doors, sfFronts.js)
 WORDS = {'wine': '酒家', 'dimsum': '點心', 'roast': '燒臘', 'noodle': '麵家', 'greens': '菜市', 'grocer': '雜貨', 'sea': '海鮮', 'cakes': '餅家', 'tea': '茶莊', 'jewels': '珠寶', 'gifts': '禮品', 'curios': '古玩', 'silk': '絲綢', 'herbs': '藥材', 'bank': '銀行', 'books': '書局', 'flowers': '花店', 'barber': '理髮'}
-out = {'source': 'OpenStreetMap contributors, ODbL 1.0', 'ways': WAYS, 'route': ROUTE, 'track': TRACK, 'fstop': FSTOP, 'cstop': CSTOP, 'wires': wires, 'fur': dict(fur), 'shops': dict(sorted(shops.items())), 'words': WORDS}
+out = {'source': 'OpenStreetMap contributors, ODbL 1.0', 'ways': WAYS, 'route': ROUTE, 'track': TRACK, 'fstop': FSTOP, 'cstop': CSTOP, 'reserve': RESERVE, 'metro': [[R2(p) for p in simple(l, 0.05)] for l in (LRT_A, LRT_B)], 'mstop': MSTOP, 'wires': wires, 'fur': dict(fur), 'shops': dict(sorted(shops.items())), 'words': WORDS}
 p = os.path.join(ROOT, 'assets/levels/sf_streets.json')
 json.dump(out, open(p, 'w', encoding='utf8', newline='\n'), separators=(',', ':'), ensure_ascii=False)
 print(os.path.getsize(p), 'bytes;', len(WAYS), 'ways', collections.Counter(w[0] for w in WAYS.values()), 'pairs', sum('d' in w for w in WAYS.values()))

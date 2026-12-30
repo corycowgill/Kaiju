@@ -35,7 +35,7 @@ export async function loadParks(url) {
 // (footprints that are no houses: the old market's arch in Walton Square, the pavilion of Woh Hei Yuen)
 const NOT_HOUSES = new Set(['b1190', 'b1337']);
 // where no tree of the survey's may stand: before the works of art, round the carousel
-const OPEN = [[-171, 287.3, 1.8], [-168.5, 286.9, 1.8], [-166, 286.5, 1.8], [289.6, 267.6, 3.2], [41.8, 214.6, 3.4], [-63.9, -333.5, 1.7], [-100.6, -343.4, 2.4], [48.3, 238.55, 1.2], [9.2, 12.4, 2.4], [-23.5, -213.5, 3.2], [-29.5, -221.5, 3.4], [-25.5, -217.5, 3.0], [284.2, 67.9, 1.6]];
+const OPEN = [[-294.4, -311.8, 3.3], [-291.4, -309.6, 2], [-171, 287.3, 1.8], [-168.5, 286.9, 1.8], [-166, 286.5, 1.8], [289.6, 267.6, 3.2], [41.8, 214.6, 3.4], [-63.9, -333.5, 1.7], [-100.6, -343.4, 2.4], [48.3, 238.55, 1.2], [9.2, 12.4, 2.4], [-23.5, -213.5, 3.2], [-29.5, -221.5, 3.4], [-25.5, -217.5, 3.0], [284.2, 67.9, 1.6]];
 const open = (x, z) => !OPEN.some((o) => Math.hypot(o[0] - x, o[1] - z) < o[2]);
 /** The layout without what the survey takes the place of: its polygons, the stretches of its paths and the trees in the parks. */
 export function clearForParks(L, J) {
@@ -349,6 +349,7 @@ export function buildSfParks(c) {
 
   squares(kit); gardens(kit);
   harbor(kit); lombard(kit); sculpture(kit); shore(kit);
+  for (const f of c.more || []) f(kit); // (what else stands about, in the same meshes: the streets', sf.js)
 
   // ---- all of it into the scene ----
   hard.build(scene, world); green.build(scene, world);
