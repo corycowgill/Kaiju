@@ -7,6 +7,7 @@
 import * as THREE from 'three';
 import { Q_LOW } from '../quality.js';
 import { Paint, sfStone, smooth, rect } from './sfPaint.js';
+import { kayak } from './sfPlaces.js';
 import { hash } from './grantPark.js';
 
 const SEA = 0.2, WHITE = smooth(0xe4e3dc), GLASS = smooth(0x1b262c), DECK = smooth(0xc9c5b8), TEAK = smooth(0x9a7650), SPAR = smooth(0xb9bdbd), DARK = smooth(0x22272a);
@@ -52,6 +53,7 @@ const KINDS = {
     if (!lite) { for (const s of [-1, 1]) a.limb(TEAK, [0.06, 0.4, s * 0.34], [-0.12, 1.75, s * 0.52], 0.012, 0.007, 4); a.limb(DARK, [0, 1.33, 0], [1.1, 0.5, 0], 0.004, 0.004, 3).limb(DARK, [0, 1.33, 0], [-1.12, 0.32, 0], 0.004, 0.004, 3).box(smooth(0xc8622c), 0.14, 0.1, 0.14, -0.78, 0.22, 0.16).box(smooth(0xc8622c), 0.14, 0.1, 0.14, -0.78, 0.22, -0.06).box(smooth(0x4a4f50), 0.12, 0.12, 0.12, -0.02, 0.22, 0.24); }
   },
   fish2: (a, lite) => KINDS.fish(a, lite, 0x3a7a4a),
+  kayak: (a) => kayak(a, 0xe0a81e, L0), kayak2: (a) => kayak(a, 0xc8322a, L0), kayak3: (a) => kayak(a, 0x2f7fb8, L0),
 };
 
 // ---- larger craft, at their own size ----
@@ -156,6 +158,11 @@ export function harbor(k) {
   H.boats.forEach(([x, z, ry, l, kind], i) => { if (!lite || i % 3 === 0) add(x, z, ry, l, kind); });
   // (at anchor in McCovey Cove and along the dock on Mission Creek)
   for (const [x, z, ry, l, kind] of [[318, 344, 0.4, 2.2, 'sloop'], [309, 339, 0.6, 1.6, 'runabout'], [326, 336, 0.5, 2.4, 'yacht'], [298, 348, 0.3, 1.5, 'runabout'], [334, 350, 0.45, 2.3, 'sloop'], [211.9, 401.5, 2.35, 2.2, 'sloop'], [209.6, 403.9, 2.35, 2.0, 'sloop'], [207.2, 406.2, 2.35, 1.9, 'yacht'], [212.2, 408.0, -0.78, 1.7, 'runabout']]) if (k.isWater(x, z)) add(x, z, ry, l, kind);
+  // (the outer lagoon, before Scoma's: the crab boats side by side along Pier 47, a few across the water at Pier 45's foot)
+  for (let i = 0; i < (lite ? 6 : 13); i++) { const x = -269.4 + i * (lite ? 3.8 : 1.78), z = -359.3 - hash(i, 41) * 0.35; if (k.isWater(x, z) && !k.piers?.on(x, z)) add(x, z, (hash(i, 43) < 0.7 ? 1 : -1) * Math.PI / 2 + (hash(i, 47) - 0.5) * 0.12, 1.9 + hash(i, 53) * 0.6, 'fish'); }
+  for (let i = 0; i < (lite ? 0 : 5); i++) { const x = -236.4 - i * 2.5, z = -371.2 - i * 2.05; if (k.isWater(x, z) && !k.piers?.on(x, z)) add(x, z, 2.46 + (hash(i, 61) - 0.5) * 0.1, 2.0 + hash(i, 67) * 0.5, 'fish'); }
+  // (and in the cove, off the wall of right field, the kayaks that wait for a ball over it: a loose crowd of them, nobody aboard)
+  for (let i = 0; i < (lite ? 9 : 30); i++) { const t = (i + 0.5) / (lite ? 9 : 30), o = 1.2 + hash(i, 5) * 5.2, x = 266.5 + 21 * t + 0.42 * o, z = 347 - 10.5 * t + 0.9 * o; if (k.isWater(x, z)) add(x, z, 0.45 + (hash(i, 9) - 0.5) * 2.4 + (i % 2) * Math.PI, 1.02 + hash(i, 3) * 0.2, lite ? 'kayak' : ['kayak', 'kayak2', 'kayak3'][Math.floor(hash(i, 7) * 2.99)]); }
   const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), V = new THREE.Vector3(), S3 = new THREE.Vector3();
   const pose = (im, i, x, y, z, ry, s, roll = 0, pitch = 0) => im.setMatrixAt(i, M4.compose(V.set(x, y, z), Q.setFromEuler(E.set(roll, ry, pitch, 'YZX')), S3.setScalar(s)));
   for (const g of groups.values()) {

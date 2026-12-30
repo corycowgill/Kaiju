@@ -1,5 +1,5 @@
 // Places of San Francisco that came last: the Transit Center with First and Fremont Streets running under it, the gondola up to the park
-// on its roof. (sfPaint.js)
+// on its roof, the station at Stockton and Washington Streets, the Merchants Exchange, the kayaks of McCovey Cove. (sfPaint.js)
 import * as THREE from 'three';
 import { rect, smooth } from './sfPaint.js';
 
@@ -79,6 +79,57 @@ export function gondola(a, l) {
   });
 }
 
+// ---- Chinatown-Rose Pak station, at Stockton and Washington Streets: a low house of glass and pale metal over the escalators, the big red
+// picture of paper-cut dancers behind its front, and a square with trees on its roof. +x looks at Stockton Street, -z at Washington ----
+function rosePak(a) {
+  const W = 4.6, D = 8.4, H = 1.62, M = smooth(0xc9cccb), G = smooth(0x6a7072), ST = 0xb7b2a6, RED = smooth(0xb3261e), lite = a.lite;
+  const front = (b, l, n, door) => {
+    b.wall(M, l, 0, H, b.row(n, l, { w: l / n - 0.12, h: H - 0.3, y: 0.08, glass: 'glassD', frame: 0x8d9598, mv: 2, mh: 3, deep: 0.1 }), { deep: 0.1 }); if (lite) return;
+    for (let i = 0; i < n; i++) { const x = -l / 2 + l * (i + 0.5) / n; b.pane('lit', l / n - 0.5, 0.05, x, 1.2, -0.085); }
+    // (the dancers: figures cut from red metal, hung behind the glass)
+    if (door) for (let i = 0; i < 16; i++) { const x = -l * 0.33 + i * l * 0.045, y = 0.52 + 0.16 * Math.sin(i * 0.9); b.pane(RED, 0.13, 0.36, x, y, -0.08).pane(RED, 0.25, 0.05, x, y + 0.22 + 0.05 * Math.sin(i * 2.1), -0.078).pane(RED, 0.09, 0.09, x + 0.02, y + 0.38, -0.078); }
+    for (let i = 0; i <= n * 3; i++) b.box(M, 0.03, 0.3, 0.1, -l / 2 + l * i / (n * 3), H - 0.24, 0.04); // (the fins along its edge)
+  };
+  a.sides(rect(W, D), (b, l, i) => { if (i === 1) front(b, l, 6, true); else if (i === 2) front(b, l, 3, false); else { b.wall(ST, l, 0, H, lite ? [] : b.row(3, l, { w: 0.5, h: 0.42, y: 0.8, glass: 'glassD', frame: 0x8d9598 })); } });
+  a.lid(smooth(0xa8a49a), rect(W, D), H).band(M, rect(W, D), H - 0.02, 0.14, 0.16, { in: 0.12 });
+  // the way in, at the corner, under its own roof; the name along it
+  a.at(W / 2, 0, -D / 2 + 1.35, Math.PI / 2, (b) => { b.box(M, 2.5, 0.1, 0.95, 0, 1.02, 0.42).box(G, 2.3, 0.02, 0.8, 0, 1.0, 0.42); for (const s of [-1, 1]) b.cyl(M, 0.035, 0.035, 1.02, 6, s * 1.1, 0, 0.8); for (const x of [-0.72, -0.24, 0.24, 0.72]) b.pane('glassW', 0.42, 0.78, x, 0.04, 0.02).pane(G, 0.03, 0.82, x + 0.24, 0.04, 0.024); });
+  a.at(W / 2 + 0.17, 0, 0.7, Math.PI / 2, (b) => b.text(smooth(0x2a3036), 'CHINATOWN - ROSE PAK', 0.17, 0, 1.63, 0.01, 0.02)); a.at(-0.2, 0, -D / 2 - 0.17, Math.PI, (b) => b.text(smooth(0x2a3036), 'CHINATOWN - ROSE PAK', 0.15, 0, 1.63, 0.01, 0.02));
+  // the square on the roof: benches round beds with small trees, the glass over the hall, the lift's house, a rail
+  a.box(M, 1.5, 0.8, 1.2, -1.2, H, 3.2).box('glassD', 0.9, 0.55, 0.02, -1.2, H + 0.06, 2.59).box('glassW', 1.5, 0.22, 2.4, 0.9, H, 0.3).box(M, 1.6, 0.04, 0.05, 0.9, H + 0.22, 0.3);
+  for (const [x, z, w, d] of [[-1.2, -2.8, 1.5, 0.8], [1.0, -2.9, 1.3, 0.7], [-1.35, 0.1, 0.9, 2.0], [1.0, 3.0, 1.3, 1.1]]) { a.box(ST, w, 0.16, d, x, H, z).box(smooth(0x4f6a3a), w - 0.12, 0.06, d - 0.12, x, H + 0.14, z); a.box(smooth(0x8a6a46), w * 0.8, 0.09, 0.14, x, H, z + d / 2 + 0.14); for (let i = 0; i < (lite ? 1 : 3); i++) { const t = x + (i - 1) * w * 0.3; a.cyl(smooth(0x5a4636), 0.02, 0.028, 0.4, 5, t, H + 0.18, z).ball(smooth([0x5d7f3c, 0x6d8c45, 0x7a3f34][i]), 0.2, t, H + 0.68, z, 1.1, 0.85, 1, lite ? 5 : 8); } }
+  a.sides(rect(W - 0.16, D - 0.16), (b, l) => { b.box(M, l, 0.03, 0.03, 0, H + 0.42, 0); if (!lite) for (let i = 0, n = Math.round(l / 0.4); i < n; i++) b.box(M, 0.02, 0.32, 0.02, -l / 2 + l * (i + 0.5) / n, H + 0.11, 0); b.pane('glassW', l, 0.24, 0, H + 0.13, 0.0); });
+}
+
+// ---- the Merchants Exchange (1904) and 300 Montgomery Street beside it. -z looks at California Street ----
+function merchantsExchange(a) {
+  const W = 7.0, D = 8.7, S = 0xc9c6bd, B = 0xc3b08f, T = 0xd2cdc0, w = { glass: 'glassD', frame: 0x3a3d3c }, lite = a.lite;
+  const base = (street) => [{ k: 'rect', h: 1.5, w: 0.66, oh: 0.84, oy: 0.03, n: street ? 9 : 10, c: S, ...w, mv: 2, mh: 3, pil: [0.24, 0.07], pc: S }, { k: 'band', h: 0.34, out: 0.12, c: S }, { k: 'rect', h: 0.78, n: street ? 18 : 20, w: 0.62, oh: 0.7, oy: 0.12, c: S, ...w }, { k: 'band', h: 0.12, out: 0.12, c: S }];
+  const top = (street) => [...base(street), { k: 'rect', h: 0.74, f: 9, n: street ? 14 : 16, w: 0.52, oh: 0.6, oy: 0.2, c: B, ...w, sill: true }, { k: 'band', h: 0.12, out: 0.1, c: T }, { k: 'arch', h: 1.5, n: street ? 7 : 8, w: 0.6, oh: 0.84, oy: 0.06, c: T, ...w, mv: 2, mh: 4, col: { r: 0.085, kind: 'ionic' } }, { k: 'band', h: 0.34, out: 0.4, c: T, cor: 0.3 }];
+  a.block(rect(W, D), top(false), { c: B, para: 0.2, sideOf: (i) => top(i % 2 === 0) });
+  a.at(0, 0, -D / 2, Math.PI, (b) => { // the way in: two columns before a deep porch, the name on the beam, flags
+    b.pane(0x23211e, 2.3, 1.46, 0, 0.02, 0.09); if (!lite) { for (const x of [-0.72, 0, 0.72]) b.pane('glassD', 0.52, 0.62, x, 0.04, 0.1).pane('glassWarm', 0.52, 0.42, x, 0.8, 0.1); }
+    for (const x of [-0.36, 0.36]) b.column(T, 0.13, 1.5, x, 0, 0.2, 'ionic'); for (const x of [-1.25, 1.25]) b.box(S, 0.3, 1.5, 0.2, x, 0, 0.1); b.text(smooth(0x8d8264), 'THE MERCHANTS EXCHANGE', 0.15, 0, 1.6, 0.14, 0.02); for (const [x, k] of [[-1.7, 'us'], [1.7, 'ca']]) b.flag(k, 0.8, x, 1.3, 0.2, 0, 0.8);
+  });
+  a.box(B, 2.2, 0.5, 1.6, 1.6, a.lite ? 11.2 : 11.2, 1.8).box(smooth(0x8d9294), 1.0, 0.3, 1.0, -1.8, 11.2, 1.0);
+}
+const M300 = (() => { const c = Math.cos(0.16), s = Math.sin(0.16); return [[33.3, 5.9], [35.8, 21.5], [46.3, 19.8], [45.7, 15.2], [44.2, 13.2], [38.0, 14.2], [36.7, 5.3]].map(([x, z]) => { const X = x - 39.8, Z = z - 13.4; return [X * c - Z * s, X * s + Z * c]; }); })();
+function montgomery300(a) {
+  const S = 0xc6c2b6, w = { glass: 'glassD', frame: 0x4a4f50 };
+  a.block(M300, [{ k: 'plain', h: 0.16 }, { k: 'rect', h: 2.3, pitch: 1.0, w: 0.6, oh: 0.88, oy: 0.03, ...w, mv: 2, mh: 5, col: { r: 0.12, kind: 'doric' } }, { k: 'band', h: 0.3, out: 0.16 }, { k: 'rect', h: 0.78, f: 8, pitch: 0.62, w: 0.5, oh: 0.6, oy: 0.2, ...w, sill: true }, { k: 'band', h: 0.12, out: 0.1 }, { k: 'rect', h: 1.0, pitch: 0.62, w: 0.54, oh: 0.66, oy: 0.14, ...w, pil: [0.12, 0.05] }, { k: 'band', h: 0.26, out: 0.3, cor: 0.26 }], { c: S, para: 0.2 });
+}
+
+/** One of the kayaks that wait in McCovey Cove for a ball over the wall, l long along x: a hull of bright plastic, the cockpit, the paddle laid
+ *  across it. Nobody is in it. (sfHarbor.js has where they lie) */
+export function kayak(a, c0, l) {
+  const c = smooth(c0), K = smooth(0x1d2022), P = smooth(0xd6d4cc), L = l / 2, H = l * 0.1, B = l * 0.09, R = (k, y) => [[-L * k, y, 0], [-L * 0.45 * k, y, B * k], [L * 0.45 * k, y, B * k], [L * k, y, 0], [L * 0.45 * k, y, -B * k], [-L * 0.45 * k, y, -B * k]], lo = R(0.86, 0), hi = R(1, H), up = [0, H * 1.25, 0];
+  for (let j = 0; j < 6; j++) { const q = (j + 1) % 6; a.face(c, lo[j], lo[q], hi[q], hi[j]).face(c, hi[j], hi[q], up); }
+  a.box(K, l * 0.2, l * 0.025, B * 1.1, -l * 0.03, H).box(K, l * 0.035, l * 0.085, B * 1.1, -l * 0.14, H); a.at(l * 0.07, H + l * 0.045, 0, 1.25, (p) => p.box(P, l * 0.55, l * 0.014, l * 0.014).box(c, l * 0.11, l * 0.008, l * 0.05, -l * 0.28).box(c, l * 0.11, l * 0.008, l * 0.05, l * 0.28));
+}
+
 export const PLACES = {
+  rose_pak_station: { draw: rosePak, y0: 0, rotY: 0.157, stone: 0xc9cccb, site: { name: 'Chinatown-Rose Pak Station', x: -66.47, z: -36.91, rot: 0.157, w: 4.6, d: 8.4, h: 1.7 } },
+  merchants_exchange: { draw: merchantsExchange, y0: 0, rotY: 0.155, stone: 0xc3b08f, site: { name: 'Merchants Exchange', x: 41.2, z: 8.6, rot: 0.155, w: 7.0, d: 8.7, h: 12.0, gone: ['block_b1662', 'b1662', 'b234', 'b1633'] } },
+  montgomery_300: { draw: montgomery300, y0: 0, rotY: 0.16, stone: 0xc6c2b6, site: { name: '300 Montgomery Street', x: 39.8, z: 13.4, rot: 0.16, w: 11.2, d: 16, h: 10.6 } },
   salesforce_transit_center: { draw: transitCenter, y0: 0, h: 4.8, stone: 0xc9cdcd },
 };

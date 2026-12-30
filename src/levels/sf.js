@@ -137,6 +137,8 @@ export async function loadSfLayout() {
   try { const s = await fetch(STREETS_URL, { cache: 'no-cache' }); if (s.ok) town = await s.json(); } catch (e) { /* bare streets */ }
   if (town) { alignWaterfront(raw, town); if (town.track.rail?.length) clearYard(raw); slantedLots(raw, town); }
   // (First and Fremont Streets run through under the Transit Center at the level of the street: the map calls that a tunnel)
+  // (the station of 2022 and the mission beside it are one house on the map: the station is drawn by hand, sfPlaces.js)
+  { const b = raw.buildings.find((o) => o.id === 'b1440'); if (b) Object.assign(b, { footprint: [[-69, -32.3], [-68.4, -28.4], [-63.2, -29.2], [-63.8, -33.1]], cx: -66.1, cz: -30.75, w: 5.3, d: 3.95, aabb: [-69, -33.1, -63.2, -28.4] }); }
   for (const r of raw.roads || []) if (r.tunnel && /^(1st|Fremont) Street$/.test(r.name || '')) r.tunnel = false;
   // (the Broadway and Stockton tunnels, and the bus ramps under the Transit Center, are below the street: not drawn. Broadway's
   // ran on as an avenue through the blocks above it, into the front of a hospital; the streets up there are roads of their own)

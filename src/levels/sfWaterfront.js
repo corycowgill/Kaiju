@@ -24,7 +24,7 @@ function bulkhead(a, p, q, deep, o) {
     b.at(u0, 0, 0.16, 0, (d) => { // the portal
       const r = o.k === 'office' ? 0.62 : 0.78, ah = r + (o.k === 'mission' ? 0.72 : 0.85);
       for (const s of [-1, 1]) d.jamb(c, s * pw / 2, -0.16, 0, -D, ph + D, s);
-      d.wall(c, pw, -D, ph + D, [{ u: 0, w: r * 2, h: ah + D, arch: true, glass: o.open ? 0x23282a : DOOR, frame: o.open ? undefined : 0x5d6967, mv: 2, mh: 7, deep: o.open ? 1.0 : 0.3, trim: c2 }], { deep: 0.3 });
+      d.wall(c, pw, -D, ph + D, [{ u: 0, w: r * 2, h: ah + D, arch: true, glass: o.open ? 0x23282a : DOOR, frame: o.open ? undefined : 0x5d6967, mv: 2, mh: 7, deep: o.open ? 1.0 : o.door || 0.3, trim: c2 }], { deep: 0.3 });
       d.archivolt(c2, r, 0.13, 0, ah - r, 0.05).lump(c2, 0.2, 0.3, 0.12, 0, ah - 0.04); if (o.open) d.box(DOOR, r * 1.9, 0.26, 0.05, 0, ah - 0.4, -0.35);
       if (o.k === 'mission') { // (a parapet that curves up in steps to a round head)
         const pts = [[-pw / 2, 0], [-pw / 2, 0.1], [-1.2, 0.1], [-1.05, 0.3], [-0.72, 0.36], ...Array.from({ length: 7 }, (_, i) => { const t = Math.PI * (1 - i / 6); return [Math.cos(t) * 0.6, 0.42 + Math.sin(t) * 0.42]; }), [0.72, 0.36], [1.05, 0.3], [1.2, 0.1], [pw / 2, 0.1], [pw / 2, 0]];
@@ -39,7 +39,8 @@ function bulkhead(a, p, q, deep, o) {
       d.flag(o.flag || 'us', 1.4, 0, ph + (o.k === 'classic' ? 0.6 : o.k === 'mission' ? 0.8 : 0.26), -0.3, 0.7, 1.1);
     });
     // its back and ends, its flat roof
-    b.at(0, 0, -deep, Math.PI, (d) => d.wall(c, L, 0, H + 0.22)); for (const s of [-1, 1]) b.at(s * L / 2, 0, -deep / 2, s * V, (d) => (D ? d.wall(c, deep, -D, D) : d).wall(c, deep, 0, H + 0.22, deep > 1.8 ? d.row(2, deep, { w: 0.4, h: 0.62, y: 0.3, ...W, mv: 2 }) : []));
+    b.at(0, 0, -deep, Math.PI, (d) => { if (!o.back) return d.wall(c, L, 0, H + 0.22); const n = Math.round(L / 1.1); // (no shed behind this one: offices look out over the water)
+      d.wall(c, L, 0, 1.0, d.row(n, L, { w: 0.74, h: 0.78, y: 0.08, ...W, mv: 3, mh: 3 }), { deep: 0.1 }).lump(c2, L, 0.07, 0.06, 0, 0.97).wall(c, L, 1.0, H - 0.78, d.row(n, L, { w: 0.62, h: 0.5, y: 0.2, ...W, mv: 3, mh: 2, sill: c2 }), { deep: 0.1 }).lump(c2, L, 0.1, 0.12, 0, H + 0.06); if (!lite) d.lump(0x5f7a74, L * 0.9, 0.04, 0.5, 0, 0.94); }); for (const s of [-1, 1]) b.at(s * L / 2, 0, -deep / 2, s * V, (d) => (D ? d.wall(c, deep, -D, D) : d).wall(c, deep, 0, H + 0.22, deep > 1.8 ? d.row(2, deep, { w: 0.4, h: 0.62, y: 0.3, ...W, mv: 2 }) : []));
     b.face(0x8f8f8b, [-L / 2, H + 0.08, 0], [L / 2, H + 0.08, 0], [L / 2, H + 0.08, -deep], [-L / 2, H + 0.08, -deep]); b.at(u0, 0, 0, 0, (d) => d.box(c, pw, ph - H + 0.02, 0.9, 0, H, -0.32));
   });
 }
@@ -69,18 +70,18 @@ const exploratorium = pier(15, 'arcade', WHITE, TRIM, [-25.0, -4.9], [-25.0, 6.0
 
 export const WATERFRONT = {
   pier_1: pier(1, 'office', WHITE, TRIM, [-22.7, -6.5], [-22.7, 6.5], 2.6, [-20.2, -0.6], [22.4, -1.4], 5.8, { deck: true, sh: 1.6, name: 'PIER 1', h: 2.05 }),
-  pier_5: pier(5, 'office', WHITE, TRIM, [-1.5, -6.6], [-1.5, 6.6], 2.9, null, null, 0, { name: 'PIER 5', h: 2.05, at: 3.6 }),
+  pier_5: pier(5, 'office', WHITE, TRIM, [-1.5, -6.6], [-1.5, 6.6], 2.9, null, null, 0, { name: 'PIER 5', h: 2.05, at: 3.6, back: true }),
   pier_9: pier(9, 'classic', CREAM, TRIM, [-25.3, -4.8], [-25.3, 4.9], 2.0, [-23.3, 0.5], [25.3, 1.4], 7.0, { deck: true, open: true }),
   exploratorium_pier_15: exploratorium,
-  pier_17: pier(17, 'classic', WHITE, TRIM, [-23.9, -4.3], [-23.9, 4.3], 1.9, [-22.2, 0], [23.6, 0], 8.3),
+  pier_17: pier(17, 'classic', WHITE, TRIM, [-24.08, -4.3], [-24.08, 4.3], 2.0, [-22.2, 0], [23.6, 0], 8.3, { deck: true, door: 0.16 }),
   pier_19: pier(19, 'arcade', CREAM, 0xcfc8b8, [-25.2, -7.3], [-25.2, 7.3], 2.2, [-23.2, 3.0], [25.2, 3.8], 7.2, { at: 2.4, sc: GREY }),
   pier_23: pier(23, 'arcade', CREAM, 0xcfc8b8, [-25.2, -7.3], [-25.2, 7.3], 2.2, [-23.2, -2.7], [25.2, -3.2], 7.0, { at: -2.4, open: true, sc: GREY }),
   pier_29: pier(29, 'classic', WHITE, GREY, [-9.0, 22.7], [9.9, 23.3], 3.6, [4.6, 19.4], [4.0, -23.2], 9.6, { at: 1.2 }),
   pier_31: pier(31, 'arcade', WHITE, GREY, [-9.0, 24.4], [9.6, 25.9], 2.6, [-1.8, 22.6], [-5.7, -25.6], 6.8, { at: -0.6, open: true }),
   pier_33: pier(33, 'classic', GREY, WHITE, [-11.0, 25.1], [11.1, 25.6], 2.4, [2.4, 23.4], [-7.4, -24.9], 7.0, { at: 2.4, flag: 'sf' }),
   pier_35: pier(35, 'arcade', CREAM, TRIM, [-8.2, 22.1], [6.8, 34.4], 2.3, [0.2, 27.0], [3.2, -34.0], 9.4, { sc: WHITE, open: true }),
-  pier_26: pier(26, 'mission', WHITE, 0xd9d4c8, [-22.4, -4.9], [-22.6, 5.1], 1.7, [-20.8, 0], [22.8, 0], 9.8, { sc: GREY }),
-  pier_28: pier(28, 'mission', CREAM, 0xd3cbbb, [-20.1, -3.4], [-20.1, 3.4], 1.6, [-18.6, 0], [20.2, 0], 6.5),
+  pier_26: pier(26, 'mission', WHITE, 0xd9d4c8, [-22.52, -4.9], [-22.72, 5.1], 1.8, [-20.8, 0], [22.8, 0], 9.8, { sc: GREY, deck: true, door: 0.16 }),
+  pier_28: pier(28, 'mission', CREAM, 0xd3cbbb, [-20.24, -3.4], [-20.24, 3.4], 1.7, [-18.6, 0], [20.2, 0], 6.5, { deck: true, door: 0.16 }),
   pier_38: pier(38, 'mission', WHITE, 0xd9d4c8, [-28.3, -9.6], [-28.8, 9.6], 2.2, [-26.3, -5.4], [28.8, -5.6], 7.4, { at: -4.0, open: true, sc: GREY }),
   pier_40: pier(40, 'mission', GREY, WHITE, [-12.8, -3.2], [-12.8, 3.2], 1.5, [-11.4, 0], [12.8, 0], 6.1),
 };

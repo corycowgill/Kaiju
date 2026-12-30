@@ -45,14 +45,14 @@ const FASCIA = {
   c_food: [['{wine} RESTAURANT', R, Y, SER, 1], ['{dimsum} DIM SUM', Y, R, SAN], ['{roast} BARBECUE', '#1f6a46', Y, SAN]], c_noodle: [['{noodle} NOODLES', '#d8402a', W, SAN]], c_market: [['{greens} PRODUCE', '#2a7a3a', W, SAN], ['{grocer} GROCERY', R, W, SAN], ['{sea} FISH', B, W, SAN]], c_bakery: [['{cakes} BAKERY', '#f0c84a', '#8a1c1c', SAN]], c_tea: [['{tea} TEA', '#1f4a34', Y, SER]], c_jewel: [['{jewels} JADE', '#0f3a2c', '#e0b84a', SER, 1]],
   c_gifts: [['{gifts} GIFTS', '#c4281f', W, SAN], ['{curios} ARTS', '#5a2414', Y, SER], ['{silk} SILK', '#8a1f4a', Y, SER]], c_herbs: [['{herbs} HERBS', '#6a3a18', Y, SER]], c_bank: [['{bank} BANK', '#14506a', W, SAN]], c_shop: [['{books} BOOKS', '#26508a', W, SAN], ['{flowers} FLOWERS', '#b83a6a', W, SAN], ['{barber} BARBER', '#2a5a8a', W, SAN]],
   // (the places everybody knows by name: NAMED below)
-  named: [['CITY LIGHTS  Booksellers & Publishers', '#d9c69a', '#2a3644', SER], ['VESUVIO CAFE', '#1d2a22', Y, SER], ['CONDOR', '#14100f', N, FAT, 1], ['THE BUENA VISTA', '#20140f', '#ff5a3a', SER, 1], ["TOMMY'S JOYNT", '#1c3f86', Y, FAT, 1], ['UMBRELLA ALLEY', '#2a7a86', W, HAND], ['HOT CRAB', W, R, FAT]],
+  named: [['CITY LIGHTS  Booksellers & Publishers', '#d9c69a', '#2a3644', SER], ['VESUVIO CAFE', '#1d2a22', Y, SER], ['CONDOR', '#14100f', N, FAT, 1], ['THE BUENA VISTA', '#20140f', '#ff5a3a', SER, 1], ["TOMMY'S JOYNT", '#1c3f86', Y, FAT, 1], ['UMBRELLA ALLEY', '#2a7a86', W, HAND], ['HOT CRAB', W, R, FAT], ['SAN FRANCISCO RAILWAY MUSEUM', '#d9793a', W, SER]],
 };
 const BLADE = { // upright signs: [letters one under another, ground, ink, glow]
   hotel: [['HOTEL', '#1f2c3a', W, 1], ['HOTEL', '#7a1c1c', Y, 1], ['HOTEL', '#20402f', C, 0], ['ROOMS', '#e3dac4', '#7a1c1c', 0]], bar: [['BAR', '#26120f', N, 1], ['COCKTAILS', '#101a30', '#58d0ff', 1], ['SALOON', '#3a2214', Y, 0]], liquor: [['LIQUOR', '#8a1420', Y, 1]], cafe: [['CAFE', G, C, 0], ['ESPRESSO', '#3a2418', C, 0]], pizza: [['PIZZA', R, W, 1]], food: [['GRILL', K, Y, 1], ['DINER', '#1f5a68', W, 1]],
   market: [['MARKET', '#1f5a3a', W, 0]], garage: [['GARAGE', B, W, 0], ['PARKING', '#d8b02c', K, 0]], sea: [['SEAFOOD', B, W, 1], ['CRAB', R, W, 1]], theatre: [['THEATRE', '#5a1418', Y, 1]], club: [['JAZZ', '#1b1330', '#ff62b0', 1], ['DANCE', '#14182c', '#ffd23a', 1]], laundry: [['LAUNDRY', '#2f6fae', W, 0]], books: [['BOOKS', '#5a2418', C, 0]], viet: [['PHO', '#1f6a46', Y, 1]], lofts: [['LOFTS', '#2b2e33', W, 0]],
   // (wine house, tea, jewels, seafood, dim sum, herbs, gifts, barbecue, cakes)
   china: [['{wine}', R, Y, 1], ['{tea}', '#1f4a34', Y, 0], ['{jewels}', '#0f3a2c', '#e8c25a', 1], ['{sea}', B, W, 0], ['{dimsum}', '#e8b92e', R, 0], ['{herbs}', '#5a2f14', Y, 0], ['{gifts}', '#c4281f', W, 0], ['{roast}', '#1f6a46', W, 1], ['{cakes}', '#f0d9a0', R, 0], ['TEA', '#7a1c1c', Y, 0], ['SILK', '#6a1f4a', Y, 0], ['JADE', '#14523c', W, 1], ['BAKERY', '#c4401c', W, 0]],
-  named: [['CONDOR', '#1a0f0e', N, 1], ['VESUVIO', '#1c3a2a', Y, 1], ['JOYNT', '#8a1f1c', Y, 1], ['', '#efece4', W, 0], ['', '#efece4', W, 0]],
+  named: [['CONDOR', '#1a0f0e', N, 1], ['VESUVIO', '#1c3a2a', Y, 1], ['JOYNT', '#8a1f1c', Y, 1], ['', '#efece4', W, 0], ['', '#efece4', W, 0], ['MUSEUM', '#22302c', C, 0], ['TIN HOW', R, Y, 0]],
 };
 const PAL = ['#a81f1d', '#c8322a', '#1d5a3c', '#2f8a5c', '#1d3f7a', '#3f78b4', '#e8b92e', '#c98a24', '#f2ecdd', '#d8cfba', '#1b1c1e', '#33383a', '#5a5f60', '#8d9290', '#6a4a30', '#8d6a49', '#2f8f8a', '#59b8a8', '#d8567c', '#6a2a6a', '#e07a2a', '#7a1c22', '#9fb3a0', '#b9a98a', '#c7b08a', '#4a3a2c', '#3f5a34', '#e6d44a', '#ffcf80', '#ff4a30', '#b8bcc0', '#22302c'];
 const pal = Object.fromEntries(PAL.map((c, i) => [c, 'pal' + i]));
@@ -85,7 +85,7 @@ function paint(g, e) {
     draw(g, bg, ink); draw(e, glow ? '#0c0503' : '#14110d', glow ? ink : '#4a4338');
   }
   // (long white cloths with black waves and stars on them, as they hang over the bookshop's windows; coloured glass)
-  BLA.named.slice(3).forEach(({ n }, i) => on(n, (q, w, h) => { fill(q, '#efece4', 0, 0, w, h); for (let k = 0; k < 9; k++) fill(q, '#26282a', 8, 12 + k * 13, 24 + ((k * 7 + i * 5) % 5) * 5, 5); for (let k = 0; k < 6; k++) { q.fillStyle = k % 2 ? '#efece4' : '#1c1e20'; q.beginPath(); q.moveTo(0, h); q.lineTo(0, h - 100 + k * 17); q.bezierCurveTo(w * 0.35, h - 128 + k * 17 + i * 14, w * 0.6, h - 66 + k * 17, w, h - 104 + k * 17); q.lineTo(w, h); q.fill(); } }));
+  BLA.named.slice(3, 5).forEach(({ n }, i) => on(n, (q, w, h) => { fill(q, '#efece4', 0, 0, w, h); for (let k = 0; k < 9; k++) fill(q, '#26282a', 8, 12 + k * 13, 24 + ((k * 7 + i * 5) % 5) * 5, 5); for (let k = 0; k < 6; k++) { q.fillStyle = k % 2 ? '#efece4' : '#1c1e20'; q.beginPath(); q.moveTo(0, h); q.lineTo(0, h - 100 + k * 17); q.bezierCurveTo(w * 0.35, h - 128 + k * 17 + i * 14, w * 0.6, h - 66 + k * 17, w, h - 104 + k * 17); q.lineTo(w, h); q.fill(); } }));
   for (const q0 of [g, e]) on('stained', (q, w, h) => { fill(q, '#17130f', 0, 0, w, h); const c = q0 === g ? ['#c8402c', '#e0b03a', '#2f7a5a', '#2f5a9a', '#8a3a7a', '#e07a2a'] : ['#a8301c', '#c8902a', '#1f5a3a', '#1f3a7a', '#6a2a5a', '#b85a1a']; for (let x = 0; x < 21; x++) for (let y = 0; y < 3; y++) { q.fillStyle = c[(x * 5 + y * 7 + x * y) % 6]; q.beginPath(); const X = x * 16 + 2, Y0 = y * 19 + 3; if ((x + y) % 2) { q.moveTo(X, Y0); q.lineTo(X + 13, Y0); q.lineTo(X + 13, Y0 + 16); q.lineTo(X, Y0 + 16); } else { q.moveTo(X + 6, Y0 - 1); q.lineTo(X + 14, Y0 + 8); q.lineTo(X + 6, Y0 + 17); q.lineTo(X - 1, Y0 + 8); } q.fill(); } }, q0);
   PAL.forEach((c, k) => { on('pal' + k, (q, w, h) => fill(q, c, 0, 0, w, h)); if (k === 28 || k === 29) on('pal' + k, (q, w, h) => fill(q, c, 0, 0, w, h), e); });
   // (shop fronts: glass between posts, a door, what is in the window. Lit at dusk)
@@ -211,7 +211,7 @@ const ESCAPES = { tenderloin: 0.8, saigon: 0.6, nob: 0.5, union: 0.34, northbeac
 /** A wall that no axis of its house runs along, from one end to the other as one looks at it from the street: what roofKit.js calls a run. */
 const slant = ([x0, z0], [x1, z1]) => { const l = Math.hypot(x1 - x0, z1 - z0), ux = (x1 - x0) / l, uz = (z1 - z0) / l; return { len: l, yaw: Math.atan2(-uz, ux), street: true, out: () => 0, at: (u, h, z = 0) => new THREE.Vector3((x0 + x1) / 2 + ux * u - uz * z, h, (z0 + z1) / 2 + uz * u + ux * z) }; };
 /** Houses known by name: { c: the middle of the house, wall: its slanted front, at: the corner that is meant, r: how far from it a wall may be, draw(tools of the wall, is it the main one) }. */
-const NAME = Object.fromEntries(['city', 'vesuvio', 'condor', 'buena', 'tommy', 'umbrella', 'crab'].map((k, i) => [k, FAS.named[i].n])), UP = Object.fromEntries(['condor', 'vesuvio', 'joynt', 'cloth0', 'cloth1'].map((k, i) => [k, BLA.named[i].n]));
+const NAME = Object.fromEntries(['city', 'vesuvio', 'condor', 'buena', 'tommy', 'umbrella', 'crab', 'rail'].map((k, i) => [k, FAS.named[i].n])), UP = Object.fromEntries(['condor', 'vesuvio', 'joynt', 'cloth0', 'cloth1', 'museum', 'tinhow'].map((k, i) => [k, BLA.named[i].n]));
 const NAMED = {
   city_lights_booksellers: { c: [-38.8, -102.9], wall: [[-35.95, -102.2], [-38.75, -104.72]], at: [-38.8, -103], r: 9, draw: (t, main) => {
     t.windows('front0', '#1b1c1e'); if (!main) { t.board('mural3', Math.min(1.8, t.len * 0.7), 0.8, 0.86); return; }
@@ -225,6 +225,18 @@ const NAMED = {
   block_b330: { c: [-297.2, -294.8], at: [-294, -297], r: 5, keep: true, draw: (t, main) => { if (main) t.board(NAME.umbrella, 1.9, 0.34, 0.98); } },
   // (the gate of the first housing built for Chinatown's people: red posts, a carved beam, a tiled roof; a mural beside it)
   central_ping_yuen: { c: [-55.4, -79.2], at: [-55.4, -83], r: 12, keep: true, draw: (t, main) => { if (main) { t.gate(0); t.board('mural3', 2.4, 1.0, 1.0, -t.len * 0.3); } } },
+  // (the Railway Museum, in the ground floor of the hotel at Steuart Street and Don Chee Way: glass doors in the brick over a foot of rough
+  //  stone, the painted board beside them, an old semaphore of Market Street, its name down the corner)
+  '1_hotel_san_francisco': { c: [197.42, -15.26], at: [193.8, -11.7], r: 4.5, keep: true, draw: (t, main) => {
+    if (!main) return; t.hold(-t.len / 2, -t.len / 2 + 2.3); const u = -t.len * 0.5 + 0.95, F = pal['#33383a'], S = pal['#d8cfba'];
+    t.put((q) => { q.quad([-1.7, 0, 0.1], [1.7, 0, 0.1], [1.7, 3.1, 0.1], [-1.7, 3.1, 0.1], 'front0'); for (const x of [-1.75, 0, 1.75]) q.box(x, 0, 0.12, 0.1, 3.2, 0.12, F); q.box(0, 2.35, 0.12, 3.5, 0.08, 0.12, F).box(0, 3.1, 0.12, 3.7, 0.14, 0.2, F); for (const x of [-2.5, 2.9]) q.box(x, 0, 0.1, x < 0 ? 1.2 : 2.0, 1.1, 0.22, S);
+      q.cyl(1.95, 0, 0.75, 0.13, 1.5, 7, pal['#2f8a5c'], pal['#2f8a5c']).box(1.95, 1.5, 0.75, 0.34, 0.9, 0.3, pal['#e8b92e']).box(1.95, 1.62, 0.92, 0.2, 0.2, 0.06, pal['#2f8a5c']).box(1.95, 2.06, 0.92, 0.2, 0.2, 0.06, pal['#c8322a']); }, u, 0);
+    t.board(NAME.rail, 1.5, 0.24, 0.68, u + 0.1); t.upright(UP.museum, 5.6, 0.9, -t.len * 0.5 + 0.12);
+  } },
+  // (Waverly Place's oldest temple, three flights up: the red board with its name, the painted balcony, the flags on the roof)
+  b1429: { c: [-48.72, -39.44], at: [-45.6, -39.9], r: 3.4, keep: true, draw: (t, main) => {
+    if (!main) return; const w = Math.min(4.2, t.len * 0.8) / 0.2; t.put(balcony(w, 10.2, pal['#2f8a5c'], pal['#e8b92e'], 'tile'), 0, 0); t.put(balcony(w, 6.6, pal['#a81f1d'], pal['#e8b92e'], null), 0, 0); t.upright(UP.tinhow, 6, 1.0, -t.len * 0.36); for (const x of [-1, 1]) t.put(flag(pal[x < 0 ? '#c8322a' : '#e8b92e'], 0), x * w * 0.07, 2.75);
+  } },
   b2289: { c: [-303.9, 169.2], at: [-303.9, 169.2], r: 9, draw: (t, main) => { t.windows('front1', '#1d3f7a'); t.board(NAME.tommy, Math.min(2.6, t.len * 0.8), 0.46, 0.6); t.board('mural2', t.len * 0.86, 0.7, 1.12); if (main) t.upright(UP.joynt, 5.2, 0.42); } },
 };
 
@@ -274,7 +286,9 @@ export function sfTown(J, walk) {
           windows: (pic, c) => { const n = Math.max(1, Math.floor(r.len / 1.15)), w = r.len / n; for (let i = 0; i < n; i++) q.add(shopfront(w / 0.2 - 0.3, pic, null, pal[c]), at(r, (i + 0.5) * w - r.len / 2, 0.012), r.yaw); },
           board: (n, w, h, y, u = 0) => q.add(picture(n, w / 0.2, h / 0.2, 0), at(r, u, y, over(u, y + h / 2) + 0.012), r.yaw, true),
           gate: (u) => q.add((s) => { const red = pal['#a81f1d'], gold = pal['#e8b92e'], green = pal['#2f8a5c']; for (const x of [-5.2, -2.1, 2.1, 5.2]) s.box(x, 0, 1.1, 0.5, Math.abs(x) < 3 ? 6.4 : 4.9, 0.5, red).box(x, 0, 1.1, 0.8, 0.5, 0.8, pal['#d8cfba']); s.box(0, 5.2, 1.1, 4.4, 0.9, 0.3, green, green, 'lattice').box(0, 6.1, 1.1, 5.0, 0.3, 0.5, gold); for (const x of [-3.65, 3.65]) s.box(x, 3.9, 1.1, 3.0, 0.7, 0.3, green, green, 'lattice').box(x, 4.6, 1.1, 3.4, 0.25, 0.5, gold); eaves(s, 5.8, 6.4, 1.1, 'tile', 2.2); }, at(r, u, 0.012), r.yaw, true),
-          upright: (n, h, y) => { const u = -r.len * 0.42; q.add(blade(n, h, h * 0.27, 0.6, pal['#c98a24']), at(r, u, y + 0.4, over(u, y + 0.6)), r.yaw, true); },
+          hold: (from, to) => { r.hold = [from, to]; }, // (no other shop on this stretch)
+          put: (fn, u, y) => q.add(fn, at(r, u, y, over(u, y + 0.2) + 0.012), r.yaw, true),
+          upright: (n, h, y, u = -r.len * 0.42) => { q.add(blade(n, h, h * 0.27, 0.6, pal['#c98a24']), at(r, u, y + 0.4, over(u, y + 0.6)), r.yaw, true); },
           shade: (c) => q.add(awning(r.len / 0.2 * 0.9, 2.35, 1.35, pal[c], pal[c], 0.42), at(r, 0, 0.012), r.yaw, true) }, r === first);
       }
     }
@@ -285,6 +299,7 @@ export function sfTown(J, walk) {
       if (hotel && b.h > 1.6 && r === main && !l.some((s) => s.k === 'hotel')) l.push({ k: 'hotel', u: 0 });
       const n = Math.min(l.length, room, 26);
       for (let i = 0; i < n; i++) {
+        if (r.hold && r.len * ((i + 1) / n - 0.5) > r.hold[0] && r.len * (i / n - 0.5) < r.hold[1]) continue;
         const wide = r.len / n, w = Math.min(1.62, wide - 0.08) / 0.2, u = -r.len / 2 + wide * (i + 0.5), k = l[Math.floor(i * l.length / n)].k, p = at(r, u, 0.012), k2 = China && CHINA[k] ? CHINA[k] : k, sign = pick(FAS[k2] || FAS.shop, rnd), A = AWN[Q] || AWN.any, shut = k === 'vacant' || k === 'auto'; tally.shops++;
         const pic = shut ? (k === 'auto' ? 'rollup' : 'shut') : k === 'produce' || k2 === 'c_market' ? 'front1' : pick(China ? ['front1', 'front1', 'front2', 'front3'] : ['front0', 'front0', 'front2', 'front3'], rnd);
         q.add(shopfront(w, pic, k === 'vacant' ? null : sign.n, China ? pick(P_('#7a1c22', '#1d5a3c', '#c98a24'), rnd) : pal['#33383a']), p, r.yaw, k !== 'vacant');
