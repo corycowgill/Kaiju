@@ -377,7 +377,7 @@ export class Mason {
   /** A pediment facing +z on (x, y, z): its field set back, the raking cornices, the roof d deep behind it. */
   pediment(m, w, h, d, x, y, z, roof = m, field = m) {
     const a = w / 2, t = Math.min(0.16, h * 0.17), p = t * 1.1, back = z - d;
-    this.quad(field, [x - a, y, z - 0.02], [x + a, y, z - 0.02], [x, y + h, z - 0.02], null);
+    this.quad(field, [x - a - p, y, z - 0.02], [x + a + p, y, z - 0.02], [x, y + h + p * 0.4, z - 0.02], null); // (up to the raking cornices: the sky showed between)
     for (const s of [-1, 1]) {
       const E = [x + s * (a + p), y], T = [x, y + h + p * 0.4], f = (q, dy, zz) => [q[0], q[1] + dy, zz], L = (A, B, C, D) => (s < 0 ? this.quad(m, A, B, C, D) : this.quad(m, B, A, D, C));
       L(f(E, 0, z + p), f(T, 0, z + p), f(T, t, z + p), f(E, t, z + p)); if (!this.far) L(f(E, 0, z - 0.02), f(T, 0, z - 0.02), f(T, 0, z + p), f(E, 0, z + p));
