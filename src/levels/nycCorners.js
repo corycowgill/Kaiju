@@ -117,7 +117,7 @@ function morgan(c, Q) {
 }
 
 /** A clock's face, r across from its middle, looking along +z: black, gilt round it, gilt hours and hands. */
-function clock(r) {
+export function clock(r) {
   const k = new Skin(), fan = (c, a, z) => k.add(c, quads(Array.from({ length: 16 }, (_, i) => { const p = i * Math.PI / 8, q = p + Math.PI / 8; return [[0, 0, z], [Math.cos(p) * a, Math.sin(p) * a, z], [Math.cos(q) * a, Math.sin(q) * a, z]]; })));
   fan('gold', r, 0); fan(0x1c1c20, r * 0.88, 0.012); for (let i = 0; i < 12; i++) k.add('gold', quads([[[-0.012, r * 0.62, 0.024], [0.012, r * 0.62, 0.024], [0.012, r * 0.82, 0.024], [-0.012, r * 0.82, 0.024]]]), 0, 0, 0, 0, 0, i * Math.PI / 6);
   for (const [a, l] of [[0.9, 0.7], [-1.9, 0.48]]) k.add('gold', quads([[[-0.018, -0.03, 0.03], [0.018, -0.03, 0.03], [0.01, r * l, 0.03], [-0.01, r * l, 0.03]]]), 0, 0, 0, 0, 0, a);
