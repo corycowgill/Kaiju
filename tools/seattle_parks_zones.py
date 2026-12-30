@@ -1,7 +1,9 @@
 """What Seattle's parks, squares and shores are made of (build_seattle_parks.py): each zone's outline, then its coats in the order they are laid."""
 import math
+import zlib
 from shapely.geometry import Polygon, LineString, Point, box
 from shapely.affinity import rotate
+from seattle_parks_squares import squares
 
 P = lambda *q: Polygon([(q[i], q[i + 1]) for i in range(0, len(q), 2)])
 C = lambda x, z, r, n=12: Point(x, z).buffer(r, quad_segs=n)
@@ -27,6 +29,9 @@ def center(B):
     z.paint('lawn', P(-133.0, -273.6, -128.0, -273.6, -126.6, -271, -126.8, -259.2, -131.5, -258.4, -134.6, -263, -134.5, -271.5))
     # the stadium's site: down to the earth, but for the wall on its east side
     z.paint('dirt', P(-129.6, -328.6, -96.4, -326.4, -90.6, -327.0, -90.8, -305.6, -121.6, -305.6, -129.6, -310.5))
+    z.paint('gravel', strip(1.6, -92, -311.0, -104, -311.0, -114.5, -311.8, -116, -319.6, -104, -319.0, -97, -317.6)); z.line('fence', -129.2, -327.9, -96.4, -326.0, -91.0, -326.6); z.line('fence', -91.2, -310.2, -91.2, -306.0, -121.4, -306.0, -129.2, -310.8, -129.2, -327.9)
+    for i, q in enumerate(((-119.4, -321.2, 0.2), (-117.4, -321.0, 0.1), (-105.6, -317.4, 1.4), (-120.6, -313.0, 1.5), (-94.6, -322.4, 0.4), (-95.0, -320.6, 0.2), (-101.4, -308.4, 0), (-113.0, -311.0, 0.5))): z.put('stack', *q, i)
+    z.put('skip', -99.6, -309.4, 0.2); z.put('skip', -97.6, -323.8, 1.2, 0xc8702a)
     z.walks(wide=0.5, skip=('w394955913',), within=B.U(A('w394955954'), A('w161587746'), park(B, 'park_13'), park(B, 'park_17'), A('w374471012'), A('w394955904'), A('w394282417'), A('w329416202')))
     # the playground by the museum: asphalt with rings of concrete and islands of green
     play = P(-114.8, -301.6, -95.6, -301.6, -94.6, -296, -96.6, -290.4, -114.8, -290.4); z.paint('asph', play)
@@ -106,7 +111,7 @@ def piers(B):
 
 def sculpture(B):
     """The Olympic Sculpture Park (the game's Elliott Avenue is wider than the real one: its west side starts a little nearer the bay) and Myrtle Edwards Park."""
-    A = B.area; bay = B.clean(Polygon(B.L['water'][0]['polygon'])); D = [e for e in B.E.values() if e['_k'] == 'rails'] if any(e['_k'] == 'rails' for e in B.E.values()) else []
+    A = B.area; bay = B.clean(Polygon(B.L['water'][0]['polygon']))
     poly = P(-200.8, -203, -168, -172, -171, -165, -181, -161, -184, -155, -187.4, -149, -188.2, -143.8, -194, -143.6, -300, -230, -300, -276, -252.6, -223.4, -227, -194.6, -219.5, -187.2, -213, -190, -206, -197.5)
     z = B.Zone('sculpture_park', poly=poly.difference(bay.buffer(0.15)).difference(box(-300, -300, -293.2, -100)), base='lawn')
     z.paint('meadow', P(-222, -192, -214, -192, -180, -158, -184, -153, -198.8, -165.2, -218.3, -186.2)); z.paint('meadow', A('w361785347')); z.paint('meadow', P(-188.8, -181.6, -183.6, -177.2, -174.4, -171.2, -180.6, -165.0, -188.4, -173.4))
@@ -121,12 +126,10 @@ def sculpture(B):
     z.paint('gravel', strip(1.1, -183.6, -177.6, -178, -174.0, -171.6, -170.2)); z.paint('stone', A('w520369340')); z.paint('conc', P(-194, -149.6, -188, -149.6, -187, -143.8, -194.6, -143.8))
     for q in ((-186.8, -185.0, -183.0, -180.6), (-188.2, -183.8, -184.4, -179.6), (-189.4, -182.4, -186.2, -179.0)): z.line('low', *q)
     valley = P(-206, -202, -168, -172, -181, -161.5, -196, -181); strip2 = P(-222, -194, -182, -160, -184, -153, -199, -165.4, -219, -186.6); keep = B.U(C(-196.5, -192.1, 3.2), strip(3.4, -185.6, -178.9, -195.4, -184.1), strip(3.2, -211.2, -184.6, -199.6, -166.4), strip(3.6, -199.6, -166.4, -192.6, -148.8), C(-202.3, -174.9, 4.2), C(-199.2, -171, 2.4), rail.buffer(-.6), P(-190, -181, -184, -176.8, -174.6, -171, -180.8, -166, -188, -173))
-    z.add_trees('square', 'grove', skip=B.U(keep, bay.buffer(.8)), pick=lambda e: 'grove' if Point(e['at']).within(valley) else 'aspen' if Point(e['at']).within(strip2) else 'square' if hash(e['id']) % 3 else 'shorepine')
+    z.add_trees('square', 'grove', skip=B.U(keep, bay.buffer(.8)), pick=lambda e: 'grove' if Point(e['at']).within(valley) else 'aspen' if Point(e['at']).within(strip2) else 'square' if zlib.crc32(e['id'].encode()) % 3 else 'shorepine')
     z.grove(P(-196.6, -168.6, -183.0, -157.6, -185, -154.8, -197.6, -166.0).difference(B.U(C(-190.4, -161.7, 1.6), C(-186.2, -156.8, 1.8))), ['aspen'], 1.75, 3)
-    for a in ((-204.0, -196.8, -190.0, -189.8, 0), ): pass
     z.lamps('mast', 8, (-226, -184.8, -208.6, -166.2, -197.0, -155.4)); z.furnish()
     z.edge_rail(bay, kind='riprap', inset=-0.3)
-    for a in ((-186.8, -148.6, -198.6, -159.6, -218.4, -180.6, -252.8, -221.0, -292.4, -265.4), (-187.8, -150.6, -198.2, -161.4, -218.0, -182.4, -252.8, -222.4 + .6, -292.6, -267.0)): pass
     for o in (-1.05, 0.0, 1.05):
         mid = LineString([(-189.0, -153.0), (-198.0, -161.0), (-217.7, -181.4), (-228.2, -192.8), (-253.6, -221.4), (-296, -268.8)]); l = mid.parallel_offset(abs(o), 'left' if o > 0 else 'right') if o else mid
         l = l.intersection(z.poly)
@@ -159,4 +162,4 @@ def lake(B):
     return [z]
 
 def zones(B):
-    return [center(B), *waterfront(B), *piers(B), *sculpture(B), *lake(B)]
+    return [center(B), *waterfront(B), *piers(B), *sculpture(B), *lake(B), *squares(B)]

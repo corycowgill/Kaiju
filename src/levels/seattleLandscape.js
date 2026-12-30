@@ -243,7 +243,7 @@ const KINDS = {
   evergreen: [[.62, 'fir', 35], [1, 'cedar', 25]],
   // (seattleParks.js: the big old shade trees along the walks, the small ones of squares and streets of today)
   elm: [[.5, 'maple', 16], [.86, 'plane', 15], [1, 'redmaple', 13]],
-  square: [[.6, 'plane', 13], [1, 'redmaple', 11]],
+  square: [[.6, 'plane', 13], [1, 'redmaple', 11]], oldplane: [[1, 'plane', 21]],
   shorepine: [[1, 'fir', 9]], grove: [[.5, 'fir', 20], [1, 'cedar', 17]], aspen: [[1, 'redmaple', 12]],
 };
 KINDS.conifer = KINDS.evergreen;

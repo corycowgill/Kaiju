@@ -8,6 +8,7 @@ import { LEVEL_KIT as LK } from './chicago.js';
 import { Beds, F, LAMPS, PLANT, Waters, along, blades, groundOf, hash, inside, many, shrub, within, METAL, SHINY, ringOf } from './seattleParkKit.js';
 import { onOwn } from './seattleLandmarks.js';
 import { ART, fountainBowl } from './seattleMonuments.js';
+import { SQUARES } from './seattleSquares.js';
 
 const Y = 0.04; // (over the city's ground, a hair under the pavements; the forecourts of the landmarks, .05 and up, lie on it)
 let _J = null;
@@ -21,6 +22,10 @@ export function settleParks(raw, J) {
   const parks = new Set(J.drop), lots = new Set(J.lots); raw.parks = raw.parks.filter((p) => !parks.has(p.id)); raw.buildings = raw.buildings.filter((b) => !lots.has(b.id)); raw.water = raw.water.filter((w) => !J.dry.includes(w.id));
   raw.paths = raw.paths.flatMap((q) => { const out = []; let run = []; for (const p of q.points) if (inParks(p[0], p[1])) { if (run.length > 1) out.push(run); run = []; } else run.push(p); if (run.length > 1) out.push(run); return out.length === 1 && out[0].length === q.points.length ? [q] : out.map((points) => ({ ...q, points })); });
 }
+
+// (a work of art is to be seen: no tree close before it)
+const ROOM = [...ART, ...SQUARES].filter((a) => !a.trees && a.w < 6).map((a) => [a.x, a.z, Math.max(a.w, a.d) / 2 + (a.h > 0.6 ? 1.3 : 0.6)]);
+export const crowded = (x, z) => ROOM.some(([X, Z, r]) => Math.abs(x - X) < r && Math.hypot(x - X, z - Z) < r);
 
 // What a district has besides, that is trodden down piece by piece: (Beds, { lite, ok })
 const EXTRA = {
@@ -46,7 +51,6 @@ export function buildParks(c) {
     for (const [x0, z0, x1, z1, x2, z2, x3, z3] of z.ramps) flat.piece(x0, z0, 1, (a) => { const t = z.y + Y, g = 0.05; a.both(0xc9c4b8, [x0, t, z0], [x1, t, z1], [x2, g, z2], [x3, g, z3]); for (const [p, q] of [[[x0, z0], [x3, z3]], [[x1, z1], [x2, z2]]]) a.both(0xa9a498, [p[0], 0, p[1]], [q[0], 0, q[1]], [q[0], g, q[1]], [p[0], t, p[1]]); }); }
   if (flat.list.length) { const m = flat.build(scene, null, 'park paint'); m.castShadow = false; }
   // ---- what grows and stands on it, a mesh a district ----
-  const room = ART.filter((a) => !a.trees).map((a) => [a.x, a.z, Math.max(a.w, a.d) / 2 + (a.h > 0.6 ? 1.3 : 0.6)]), crowded = (x, z) => room.some(([X, Z, r]) => Math.hypot(x - X, z - Z) < r); // (a work of art is to be seen)
   const lamp = {}, ok = (x, z) => free(x, z) && clear(x, z) && !onOwn(x, z, 0.12);
   for (const z of J.zones) {
     const H = z.y || 0, B = new Beds(lite), scatter = (list, step, f) => { for (const P of list) { let a = Infinity, b = Infinity, e = -Infinity, g = -Infinity; for (const [x, y] of P[0]) { a = Math.min(a, x); b = Math.min(b, y); e = Math.max(e, x); g = Math.max(g, y); } for (let i = Math.floor(a / step); i * step < e; i++) for (let j = Math.floor(b / step); j * step < g; j++) { const h = hash(i, j), k = hash(j, i + 0.5), x = (i + 0.15 + h * 0.7) * step, y = (j + 0.15 + k * 0.7) * step; if (within(x, y, P) && ok(x, y)) f(x, y, hash(x, y)); } } };

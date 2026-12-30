@@ -5,9 +5,9 @@ import { Skin, METAL, SHINY, GLOW, F, PLANT, blades, hash, ringOf, rect, shrub }
 const PI = Math.PI, TAU = PI * 2, V = Math, sin = V.sin, cos = V.cos;
 const BRONZE = METAL + 0x5f4d34, PATINA = METAL + 0x5f8a74, STEEL = METAL + 0xb9c0c4, BLACK = METAL + 0x17191b, RED = SHINY + 0xc4281c, STONE = 0xaaa598, GRANITE = 0x8d8a84;
 /** A row for a work of art: it can be pulled up and thrown. label: what the player reads. */
-const art = (id, name, x, z, w, d, h, make, o = {}) => ({ id, name, x, z, w, d, h, make, minor: true, fixed: true, map: false, soft: h < 1.7, metal: true, hp: o.hp || Math.round(24 + h * 14), tint: 0x8a8f92, pull: { label: o.label || name, power: o.power || 1 }, ...o });
+export const art = (id, name, x, z, w, d, h, make, o = {}) => ({ id, name, x, z, w, d, h, make, minor: true, fixed: true, map: false, soft: h < 1.7, metal: true, hp: o.hp || Math.round(24 + h * 14), tint: 0x8a8f92, pull: { label: o.label || name, power: o.power || 1 }, ...o });
 /** Something that stands there and only falls. */
-const thing = (id, name, x, z, w, d, h, make, o = {}) => ({ id, name, x, z, w, d, h, make, minor: true, fixed: true, map: false, soft: h < 1.7, hp: Math.round(20 + h * 12), ...o });
+export const thing = (id, name, x, z, w, d, h, make, o = {}) => ({ id, name, x, z, w, d, h, make, minor: true, fixed: true, map: false, soft: h < 1.7, hp: Math.round(20 + h * 12), ...o });
 /** A slanted cylinder of rolled steel, both ends seen, cut on the bias. */
 const tube = (a, c, x, y, z, r, l, ry, tilt, bias = 0.5, n = 10) => a.at(x, y, z, ry, () => {
   const C = cos(tilt), S = sin(tilt), at = (u, q, k) => { const Y = cos(q) * r * k, X = sin(q) * r * k, L = u + (u > 0 ? 1 : -1) * bias * Y; return [X, Y * C + L * S, -Y * S + L * C]; };

@@ -35,7 +35,7 @@ import { SEATTLE_BASE, SEATTLE_LANDMARK_GLBS, SEATTLE_GENERIC_GLBS, SEATTLE_PROP
 import { SEATTLE_HEROES, SEATTLE_HEROES_FAR } from './seattle_heroes.js';
 import { BERTHS } from './seattleShore.js';
 import { OWN, onOwn, stoodIn, settleLandmarks, raiseLandmarks } from './seattleLandmarks.js';
-import { loadParks, settleParks, inParks, buildParks } from './seattleParks.js';
+import { loadParks, settleParks, inParks, buildParks, crowded } from './seattleParks.js';
 import { Waters } from './seattleParkKit.js';
 import { launchBoats } from './seattleBoats.js';
 
@@ -104,7 +104,7 @@ export async function loadSeattleLayout() {
   if (raw.meta?.trees !== false) {
     try {
       const tr = await fetch(TREES_URL, { cache: 'no-cache' });
-      if (tr.ok) _layout.trees = ((await tr.json()).trees || []).filter((t) => !inParks(t[0], t[1])); // (the parks have their own)
+      if (tr.ok) _layout.trees = ((await tr.json()).trees || []).filter((t) => !inParks(t[0], t[1]) && !crowded(t[0], t[1])); // (the parks have their own)
     } catch (e) { /* no tree survey */ }
   }
   // (meta.surround / meta.detail false: none shipped, nothing fetched; the placeholder carries them inline)
