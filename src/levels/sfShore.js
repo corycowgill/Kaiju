@@ -22,7 +22,7 @@ export function shore(k) {
 
 // ---- along every edge ----
 function edges(k, built) {
-  const { L, isWater, pointInPoly, piers, hard, flat, lite } = k, pub = new Set(['876', '877', '880', '882', '890', '903', '908', '915', '923', '930', '931', '872', '883'].map((n) => 'park_' + n));
+  const { L, isWater, piers, hard, flat, lite } = k, pub = new Set(['876', '877', '880', '882', '890', '903', '908', '915', '923', '930', '931', '872', '883'].map((n) => 'park_' + n));
   const walk = (R, step, fn) => { for (let i = 0; i < R.length; i++) { const [ax, az] = R[i], [bx, bz] = R[(i + 1) % R.length], l = Math.hypot(bx - ax, bz - az); if (l < 0.3) continue; const n = Math.max(1, Math.round(l / step)), ux = (bx - ax) / l, uz = (bz - az) / l; for (let j = 0; j < n; j++) { const t = (j + 0.5) / n * l; fn(ax + ux * t, az + uz * t, ux, uz, l / n); } } };
   const on = (x, z) => !!piers?.on(x, z), rail = (x, z, ux, uz, l, fine) => { const y = on(x, z) ? DECK : 0; hard.piece(x, z, l / 2, Math.atan2(-uz, ux), (a) => { const c = smooth(IRON); a.box(c, l, 0.024, 0.034, 0, 0.226).box(c, l, 0.014, 0.014, 0, 0.12).box(c, l, 0.014, 0.014, 0, 0.04).box(c, 0.032, 0.25, 0.032, -l / 2); if (fine && !lite && !Q_LOW) for (let i = 1, n = Math.round(l / 0.09); i < n; i++) a.picket(c, 0.01, 0.17, -l / 2 + l * i / n, 0.05); }, y); };
   // the piers: piles where water is, a rail where the public walks, steps where the street is
@@ -39,7 +39,6 @@ function edges(k, built) {
     if (x < -130 || z > 345 || (z > 255 && z < 322) || on(x, z)) return;
     for (const s of [1, -1]) { const nx = uz * s, nz = -ux * s, lx = x - nx * 0.45, lz = z - nz * 0.45; if (!isWater(x + nx * 0.4, z + nz * 0.4) || isWater(lx, lz) || on(lx, lz) || on(x + nx * 0.4, z + nz * 0.4) || built(lx, lz, 0.05)) continue; rail(lx, lz, ux, uz, l); break; }
   });
-  void pointInPoly;
 }
 /** Where a pier lies across a frame's v at u: [its middle, half its width], or null. */
 const across = (k, F, u, reach = 3) => { let a = null, b = null; for (let v = -reach; v <= reach; v += 0.1) if (k.piers.on(...F.w(u, v))) { a ??= v; b = v; } return a === null ? null : [(a + b) / 2, (b - a) / 2]; };
@@ -83,7 +82,6 @@ function pier27(k) {
     a.prism(N, rect(3.2, 1.9, -11.5), 6.57, 1.9, { up: rect(2.2, 1.5, -12.4), top: smooth(0x15181a) }).box(Y, 2.6, 0.3, 1.86, -11.9, 7.5); a.limb(W, [9.5, 6.57, 0], [9.0, 9.2, 0], 0.16, 0.05, 6).box(W, 0.12, 0.08, 1.5, 9.2, 8.2).ball(W, 0.38, 6.8, 7.2, 1.2, 1, 1, 1, 9).ball(W, 0.38, 6.8, 7.2, -1.2, 1, 1, 1, 9);
     for (const s of [-1, 1]) for (let i = 0; i < 9; i++) a.at(-14 + i * 3.3, 2.5, s * B * 0.49, 0, (b) => b.ball(Y, 0.26, 0, 0.1, 0, 3.2, 0.85, 1, 6).box(W, 1.3, 0.1, 0.34, 0, -0.08)); for (let i = 0; i < 40; i++) a.ball('lit', 0.03, -20 + i, 6.66 + Math.abs(Math.sin(i * 0.31)) * 1.1, 0, 1, 1, 1, 4);
   }), { name: 'Cruise Ship', hp: 620, soft: false, tint: 0xe6e4dc, y0: 0, onWater: true });
-  for (const u of [-19, 0, 17]) { const q = A.w(u, 3.6); void q; } // (she lies clear of the terminal's fenders)
   // the plaza before the terminal: light masts, benches of timber, a row of flags
   const P = k.frame(47, -261.8, 0.12); for (let i = 0; i < 6; i++) P.put([k.PR.flagUS, k.PR.flagCA, k.PR.flagSF][i % 3], -4.5 + i * 1.8, 1.9, 0); for (const [u, v] of [[-6, -1], [0, -1.2], [5.8, -1], [-3, 4], [4, 5]]) P.lamp(u, v); for (const [u, v] of [[-3.4, 0.7], [0.4, 0.7], [3.6, 0.7]]) P.hard(u, v, 0.8, 0, (a) => a.box(smooth(0x8f7450), 1.6, 0.05, 0.3, 0, 0.1).box(0xa9a49a, 1.4, 0.1, 0.22));
 }
@@ -123,7 +121,7 @@ function pier39(k) {
   for (const [u, v] of [[-9.6, -0.8], [-5.4, 1.5], [0.2, -2.0], [4.4, 1.7], [9.2, -0.6]]) F.put(lantern(k), u, v); for (const [u, v, r] of [[-5.2, -0.5, 0], [0.1, 0.2, 0], [4.2, -0.6, 0], [-8.8, 1.8, 0]]) F.bench(u, v, r);
   // the way between the shops: carts under striped awnings, lamps, bunting overhead; the carousel, two storeys, near the bay
   const P = k.frame(-103.5, -381.2, 0.325), cart = (c) => (k.PR['cart' + c] ||= k.protoOf((a) => { const w = smooth(0x8a6a46); a.box(w, 0.8, 0.3, 0.42, 0, 0.06).box(smooth(0xd8cfb8), 0.86, 0.03, 0.48, 0, 0.36); for (const u of [-0.38, 0.38]) for (const v of [-0.2, 0.2]) a.box(w, 0.03, 0.5, 0.03, u, 0.3, v); for (let i = 0; i < 6; i++) { const u0 = -0.5 + i / 6, u1 = u0 + 1 / 6, q = smooth(i % 2 ? 0xeae6da : c); a.face(q, [u0, 0.76, 0.34], [u1, 0.76, 0.34], [u1, 0.94, 0], [u0, 0.94, 0]).face(q, [u1, 0.76, -0.34], [u0, 0.76, -0.34], [u0, 0.94, 0], [u1, 0.94, 0]).face(q, [u0, 0.69, 0.345], [u1, 0.69, 0.345], [u1, 0.76, 0.34], [u0, 0.76, 0.34]); } for (let i = 0; i < 5; i++) a.ball(smooth([0xd8442f, 0xe0a030, 0x3f8a5a, 0x2f6fae, 0xc05a9a][i]), 0.055, -0.3 + i * 0.15, 0.42, 0.08, 1, 1, 1, 6); }));
-  const lane = P.r; void lane; for (let i = 0; i < 9; i++) { const v = 24 - i * 5.2; P.put(lantern(k), (i % 2 ? 1 : -1) * 1.15, v); if (i !== 7) P.put(cart(i % 2 ? 0xb8302a : 0x2f6fae), (i % 2 ? -1 : 1) * 0.9, v - 2.2, i % 2 ? Math.PI / 2 : -Math.PI / 2); }
+  for (let i = 0; i < 9; i++) { const v = 24 - i * 5.2; P.put(lantern(k), (i % 2 ? 1 : -1) * 1.15, v); if (i !== 7) P.put(cart(i % 2 ? 0xb8302a : 0x2f6fae), (i % 2 ? -1 : 1) * 0.9, v - 2.2, i % 2 ? Math.PI / 2 : -Math.PI / 2); }
   { const [x, z] = P.w(-0.2, -14.4); carousel(k, 'san_francisco_carousel', x, z, 1.75, 2.15, [0.05, 0.78], 'San Francisco Carousel', { top: 0x2f5a9a }); }
 }
 

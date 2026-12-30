@@ -6,7 +6,7 @@ import { smooth, rect, oval, grow, ccw } from './sfPaint.js';
 import { hash } from './grantPark.js';
 import { LEAFS, BLOOMS, pedestal } from './sfParks.js';
 
-const TAU = Math.PI * 2, R = 0.157, POOL = 'pool', IRON = 0x1f2624, GRAN = 0xb3ada0;
+const TAU = Math.PI * 2, R = 0.157, POOL = 'pool', GRAN = 0xb3ada0;
 
 export function gardens(k) {
   telegraphHill(k); levis(k); towers(k); yerbaBuena(k); roofPark(k); hallidie(k); mays(k); southPark(k); small(k);
@@ -124,7 +124,7 @@ function yerbaBuena(k) {
   carousel(k, 'leroy_king_carousel', 41.8, 214.6, 1.85, 1.35, [0.05], 'LeRoy King Carousel', { glass: true, top: 0x7a8a8c });
   k.place('esplanade_stage', 37.3, 177.9, 0.8, [2.4, 2.0, 0.9], (a) => { a.cyl(0xa9a398, 1.2, 1.25, 0.12, 22); for (const s of [-1, 1]) a.limb('steel', [s * 0.95, 0.12, -0.6], [s * 0.8, 0.85, -0.3], 0.03, 0.025, 6); a.face(smooth(0xdcdad0), [-1.1, 0.8, -0.7], [1.1, 0.8, -0.7], [0.9, 0.98, 0.5], [-0.9, 0.98, 0.5]).face(smooth(0xb8b6ac), [-0.9, 0.98, 0.5], [0.9, 0.98, 0.5], [1.1, 0.8, -0.7], [-1.1, 0.8, -0.7]); }, { hp: 45, soft: true });
   // the footbridge over Howard Street
-  { const B = k.frame(45.6, 202.9, -0.785 - Math.PI / 2 + Math.PI / 2), L = 10.4; void B; const D = k.frame(45.4, 202.4, Math.atan2(-0.71, 0.71)); D.place('howard_footbridge', 0, 0, 0, [L, 1.0, 1.45], (a) => { a.box(0xb4aea2, L, 0.12, 0.95, 0, 1.1); for (const s of [-1, 1]) { a.box(smooth(0x59605e), L, 0.02, 0.02, 0, 1.42, s * 0.45); for (let i = 0; i <= 26; i++) a.box(smooth(0x59605e), 0.014, 0.2, 0.014, -L / 2 + L * i / 26, 1.22, s * 0.45); a.box(0xa49e92, 0.5, 1.1, 0.8, s * (L / 2 - 0.45)); a.box(0xa49e92, L * 0.98, 0.1, 0.1, 0, 1.02, s * 0.32); } }, { name: 'Yerba Buena Footbridge', hp: 70, soft: true }); }
+  { const L = 10.4, D = k.frame(45.4, 202.4, Math.atan2(-0.71, 0.71)); D.place('howard_footbridge', 0, 0, 0, [L, 1.0, 1.45], (a) => { a.box(0xb4aea2, L, 0.12, 0.95, 0, 1.1); for (const s of [-1, 1]) { a.box(smooth(0x59605e), L, 0.02, 0.02, 0, 1.42, s * 0.45); for (let i = 0; i <= 26; i++) a.box(smooth(0x59605e), 0.014, 0.2, 0.014, -L / 2 + L * i / 26, 1.22, s * 0.45); a.box(0xa49e92, 0.5, 1.1, 0.8, s * (L / 2 - 0.45)); a.box(0xa49e92, L * 0.98, 0.1, 0.1, 0, 1.02, s * 0.32); } }, { name: 'Yerba Buena Footbridge', hp: 70, soft: true }); }
   // the Ohlone memorial: basalt in a ring of planting
   rocks(k, [[27.0, 181.2, 0.26], [27.9, 181.4, 0.2], [27.3, 182.3, 0.3], [28.1, 182.2, 0.16]], 0x5f5a50); for (let i = 0; i < 7; i++) k.bush(27.5 + Math.cos(i) * 0.9, 181.8 + Math.sin(i) * 0.9, 0.2, 0.26, LEAFS.olive);
 }
@@ -139,7 +139,7 @@ function roofPark(k) {
   for (let i = 0, n = lite ? 90 : 250; i < n; i++) { const u = -HU + hash(i, 1) * HU * 2, s = i % 2 ? 1 : -1, v = s * (HV - 0.12 - hash(i, 2) * 0.8), q = hash(i, 3); bush(u, v, 0.26 + q * 0.2, 0.3 + q * 0.4, [LEAFS.mid, LEAFS.olive, LEAFS.grey, LEAFS.dark, LEAFS.light][Math.floor(hash(i, 4) * 5)]); if (q > 0.72) bush(u, v, 0.24, 0.4 + q * 0.3, [BLOOMS.orange, BLOOMS.violet, BLOOMS.white][i % 3], { flower: 1, card: 0.5 }); }
   for (let i = 0, n = lite ? 34 : 84; i < n; i++) { const u = -HU + 1 + (i + hash(i, 6) * 0.6) * (HU * 2 - 2) / n, s = hash(i, 7) < 0.5 ? -1 : 1, v = s * (1.9 + hash(i, 8) * 1.9), h = 0.7 + hash(i, 9) * 0.7; lay(u, v, 0.3, (a) => a.limb(smooth(0x6a5a48), [0, 0, 0], [0.03, h, 0], 0.035, 0.022, 5)); bush(u, v, 0.55 + h * 0.18, 0.8, hash(i, 5) < 0.3 ? LEAFS.olive : hash(i, 5) < 0.6 ? LEAFS.light : LEAFS.mid, { up: h * 0.75, n: lite ? 6 : 12, card: 0.7 }); }
   // the bus fountain: jets along the north walk that rise with the buses below; the cafe, the glass of the gondola, the amphitheatre, the great skylight
-  { const A = T.w(-6, 0); for (let i = 0; i < (lite ? 12 : 26); i++) { const [x, z] = T.w(4 + i * 0.9, -2.75); k.flow.jet(on, x, Y + 0.03, z, 0.35 + 0.22 * Math.sin(i * 0.7), 0.02); } void A; }
+  for (let i = 0; i < (lite ? 12 : 26); i++) { const [x, z] = T.w(4 + i * 0.9, -2.75); k.flow.jet(on, x, Y + 0.03, z, 0.35 + 0.22 * Math.sin(i * 0.7), 0.02); }
   lay(-6, 0, 1.6, (a) => { a.lathe('glassW', [[1.35, 0.05], [1.2, 0.3], [0.7, 0.5], [0, 0.56]], 16); for (let i = 0; i < 8; i++) { const t = i / 8 * TAU; a.limb(smooth(0xd8d8d2), [Math.cos(t) * 1.36, 0.05, Math.sin(t) * 1.36], [Math.cos(t) * 0.7, 0.52, Math.sin(t) * 0.7], 0.022, 0.018, 4); } a.lathe(smooth(0xb4b2a8), [[1.55, 0], [1.55, 0.1], [1.35, 0.1]], 18); });
   lay(24, 0.4, 2.2, (a) => { for (let i = 0; i < 4; i++) a.lathe(smooth(0xb4aea0), [[2.1 - i * 0.38, 0], [2.1 - i * 0.38, 0.28 - i * 0.07], [1.76 - i * 0.38, 0.28 - i * 0.07]], 14, 0, 0.03, 0, { a0: -Math.PI / 2, a1: Math.PI / 2 }); a.box(smooth(0x7a5f45), 1.5, 0.08, 0.6, 0, 0.03, -0.8); });
   lay(-27, 0.2, 2, (a) => { a.box(smooth(0xd8d6cc), 2.8, 0.62, 1.2, 0, 0.03).box('glassWarm', 2.84, 0.34, 1.1, 0, 0.14).box(smooth(0x9a7a54), 3.4, 0.05, 1.9, 0, 0.66); for (const x of [-1.5, 1.5]) a.box(smooth(0x9a7a54), 0.05, 0.63, 0.05, x, 0.03, 0.85); });
@@ -169,13 +169,12 @@ function mays(k) {
   k.place('willie_mays_plinth', mx, mz, 0.785 + Math.PI, [1.05, 0.85, 0.42], (a) => { a.box(0x8f8a80, 1.3, 0.06, 1.1).box(0x5d5a56, 0.95, 0.32, 0.75, 0, 0.06).box(0x6d6a64, 1.02, 0.04, 0.82, 0, 0.38).pane('bronze', 0.6, 0.18, 0, 0.12, 0.385).text(0xe4d9b8, 'WILLIE MAYS', 0.075, 0, 0.31, 0.39); }, { name: 'Willie Mays', hp: 60, soft: true, tint: 0x5d5a56 });
   // the plinths of the other four round the park: McCovey over the cove, Marichal at the Lefty O'Doul gate, Cepeda and Perry on Second Street
   for (const [id, x, z, ry, name] of [['mccovey_plinth', 282.8, 364.9, 2.4, 'Willie McCovey'], ['marichal_plinth', 247.7, 349, 3.6, 'Juan Marichal'], ['cepeda_plinth', 266.8, 294.7, 0.8, 'Orlando Cepeda'], ['perry_plinth', 265.5, 296.1, 0.8, 'Gaylord Perry']]) k.place(id, x, z, ry, [0.8, 0.8, 0.36], (a) => pedestal(a, 0x6a6762, 0.62, 0.34, 0.62, { plate: true }), { name, hp: 45, soft: true, tint: 0x6a6762 });
-  void oval; void IRON;
 }
 
 // ---- South Park (1855; laid out again in 2017): the oval between two rows of houses, a lane round it no wider than a car and a parked one ----
 export const SOUTH_PARK = { road: 'road_32', loop: [[196.1, 240.5], [194.8, 240.6], [193.1, 241.2], [182.9, 250.9], [173.5, 260.5], [172.9, 262.1], [172.9, 263.7], [173.9, 265.5], [175.7, 265.7], [177.5, 265.3], [180, 263.5], [188.6, 254.8], [196.6, 246.6], [197.8, 244.6], [198, 242.5], [197.4, 241]] };
 function southPark(k) {
-  const { K, scene, hard } = k, R = ccw(SOUTH_PARK.loop), out = grow(R, 1.0), inn = grow(R, -0.55), S = k.frame(185.3, 253.1, 0.785), W = smooth(0xb9b2a4);
+  const { K, scene } = k, R = ccw(SOUTH_PARK.loop), out = grow(R, 1.0), inn = grow(R, -0.55), S = k.frame(185.3, 253.1, 0.785), W = smooth(0xb9b2a4);
   k.addBatch(k.polygonGeom(out, 0.052, 1 / 3, [[...inn].reverse()]), k.SF.asphalt); k.line(W, [...inn, inn[0]], 0.09, 0.066); k.line(W, [...out, out[0]], 0.1, 0.066);
   // cars at the outer kerb, nose to tail but for gaps
   const c = grow(R, 0.62); for (let i = 0; i < c.length; i++) { const a = c[i], b = c[(i + 1) % c.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 5) continue; for (let d = 1.2, n = 0; d < l - 1; d += 2.05, n++) { if (hash(i, n) < 0.3) continue; const car = K.makeParkedCar?.(a[0] + (b[0] - a[0]) * d / l, a[1] + (b[1] - a[1]) * d / l, Math.atan2(b[0] - a[0], b[1] - a[1])); if (car) { car.userData.instanceLight = true; if (!k.lite) car.userData.instanceTile = 480; scene.add(car); } } }
@@ -184,7 +183,6 @@ function southPark(k) {
   for (let u = -13; u < 13; u += 0.8) for (const s of [-1, 1]) { const h = 0.05 + 0.09 * Math.max(0, Math.sin(u * 0.42 * 2 + s)), q = Math.atan2(path(u + 0.4) - path(u - 0.4), 0.8); if (h > 0.07) S.hard(u, path(u) + s * 0.4, 0.4, -q, (a) => a.box(0xc4beb0, 0.82, h, 0.1)); }
   S.hard(6.6, 0.9, 1.3, 0.2, (a) => { const T = smooth(0xe8e4d8), r = smooth(0x3a6a8a); for (let i = 0; i < 5; i++) { const x = -1.1 + i * 0.55, n = 8; for (let j = 0; j < n; j++) { const P = (t) => [x, Math.sin(t / n * Math.PI) * (0.55 + 0.12 * Math.sin(i * 1.7)), -0.55 + 1.1 * t / n]; a.limb(T, P(j), P(j + 1), 0.022, 0.022, 5); } } for (let j = 1; j < 8; j++) { const y = Math.sin(j / 8 * Math.PI) * 0.56, z = -0.55 + 1.1 * j / 8; a.limb(r, [-1.1, y, z], [1.1, y, z], 0.009, 0.009, 3); } });
   for (const [u, v] of [[-9, 1.0], [-3.4, -1.1], [1.5, 1.2]]) S.put(k.PR.table, u, v, 0.3); for (const u of [-10, -4.4, 0.6, 5, 10.8]) S.lamp(u, -path(u) * 0.4 + 1.5);
-  void hard;
 }
 
 // ---- small parks: what the survey's areas do not say ----

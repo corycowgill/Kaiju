@@ -6,7 +6,7 @@ import { hash } from './grantPark.js';
 import { LEAFS, BLOOMS } from './sfParks.js';
 
 export function lombard(k) {
-  const { J, P, SF, addBatch, polygonGeom, hard, lite, K, scene } = k, Q = J.lombard; if (!Q) return;
+  const { J, P, SF, addBatch, polygonGeom, lite, K, scene } = k, Q = J.lombard; if (!Q) return;
   const lane = Q.lane, half = 0.56, ring = (l, d) => { // (the lane with a side step d to either hand, as one outline)
     const n = l.map((p, i) => { const a = l[Math.max(0, i - 1)], b = l[Math.min(l.length - 1, i + 1)], m = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / m, (b[0] - a[0]) / m]; });
     return [...l.map((p, i) => [p[0] + n[i][0] * d, p[1] + n[i][1] * d]), ...l.map((p, i) => [p[0] - n[i][0] * d, p[1] - n[i][1] * d]).reverse()];
@@ -49,5 +49,4 @@ export function lombard(k) {
     const j = Math.max(0, i - 4), n = Math.min(on.length - 1, i + 4), car = K.makeParkedCar?.(x, z, Math.atan2(on[n][0] - on[j][0], on[n][1] - on[j][1])); // (along the chord of the bend)
     if (!car) continue; car.userData.instanceLight = true; if (!lite) car.userData.instanceTile = 480; scene.add(car);
   }
-  void hard;
 }
