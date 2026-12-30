@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { Beds, F, groundOf, hash, shrub, blades, METAL } from './seattleParkKit.js';
 
 const KERB = 0.05; // (just over the pavement)
-const flat = (tris, y) => {
+export const flat = (tris, y) => {
   const P = new Float32Array(tris.length / 2 * 3), N = new Float32Array(P.length); for (let i = 0, k = 0; i < tris.length; i += 2, k += 3) { P[k] = tris[i]; P[k + 1] = y; P[k + 2] = tris[i + 1]; N[k + 1] = 1; }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(tris.length), 2)); return g;
 };

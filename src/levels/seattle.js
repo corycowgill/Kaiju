@@ -26,9 +26,10 @@ import { settleLots, cellTaken, cellOffRoad, isNeedle } from './lots.js';
 import { pierDecks, PIER_Y } from './piers.js';
 import { raiseFreeways } from './freeway.js';
 import { sinkFreeway } from './seattleFreeway.js';
-import { layBlocks } from './seattleBlocks.js';
+import { layBlocks, flat as flatOf } from './seattleBlocks.js';
 import { hood } from './seattleHoods.js';
 import { hangFronts } from './seattleFronts.js';
+import { clearTerminal, layTerminal, inTerminal, CRANES } from './seattleTerminal.js';
 import { assetURL } from '../assetCache.js';
 import { splashPool } from './chicago_harbor.js';
 import { bakeShoreField, makeWaterMaterial, waterUniforms, waterFX } from './chicago_water.js';
@@ -41,7 +42,7 @@ import { HERO_BOXES } from './seattle_hero_boxes.js';
 import { BERTHS } from './seattleShore.js';
 import { OWN, onOwn, stoodIn, settleLandmarks, raiseLandmarks } from './seattleLandmarks.js';
 import { loadParks, settleParks, inParks, buildParks, crowded } from './seattleParks.js';
-import { Waters } from './seattleParkKit.js';
+import { Waters, Beds } from './seattleParkKit.js';
 import { launchBoats } from './seattleBoats.js';
 
 // Real buildings from tools/chicago_buildings (KAIJU_CITY=seattle): one-off models at true size on their
@@ -79,6 +80,7 @@ export async function loadSeattleLayout() {
   if (!r.ok) throw new Error(`seattle layout: HTTP ${r.status}`);
   const raw = await r.json();
   settleLandmarks(raw, SEATTLE_HEROES);
+  clearTerminal(raw);
   settleParks(raw, await loadParks()); // (the parks and squares as surveyed take the place of the map's: seattleParks.js)
   if (_HEROES.length) {
     const gone = new Set(_HEROES.flatMap((h) => h.replaces));
@@ -813,6 +815,11 @@ export function buildSeattle(scene, world, opts, K) {
   const waters = new Waters();
   stats.parks = buildParks({ scene, world, lite, high: Q_HIGH, animators, tree: (x, z, s, kind, y = 0) => { if (trees >= TREE_CAP) return; const o = makeParkTree(x, z, s * PS, kind); if (y) { o.position.y += y; o.updateMatrix(); } scene.add(o); trees++; }, dry: (x, z) => !inWater(x, z), clear: (x, z) => !inBuilding(x, z) && !onHero(x, z), free: (x, z) => !onRing(x, z) && !inRingBox(x, z) });
   if (L.blocks) stats.blocks = layBlocks({ scene, world, lite, data: L.blocks, tree, ok: (x, z) => !inRingBox(x, z, 0.6, 0.6) && !onLandmark(x, z) });
+  {
+    const beds = new Beds(lite);
+    layTerminal({ beds, ok: (x, z) => !inRingBox(x, z), addFlat: (T, y, c) => { const g = flatOf(T, y); const m = new THREE.Mesh(g, LK.decal(new THREE.MeshStandardMaterial({ color: c, roughness: 0.9 }), 2)); m.receiveShadow = true; m.matrixAutoUpdate = false; m.name = 'terminal paint'; scene.add(m); } });
+    beds.build(scene, world, 'terminal quay');
+  }
   if (L.trees) {
     // (open lawns stay open: the International Fountain lawn, the Mural Amphitheatre, the ring box)
     const meadows = L.parks.filter((p) => OPEN_LAWN.test(p.name)).map((p) => p.polygon);
@@ -862,7 +869,7 @@ export function buildSeattle(scene, world, opts, K) {
       }
       return null;
     };
-    const settled = L.trees.map(settle).filter(Boolean); // (L itself is kept from run to run)
+    const settled = L.trees.filter((t) => !inTerminal(t[0], t[1])).map(settle).filter(Boolean); // (L itself is kept from run to run)
     stats.treesSurvey = L.trees.length; stats.treesDropped = L.trees.length - settled.length;
     const list = [];
     for (const kinds of [['park', 'evergreen'], ['plane'], ['street', null]]) {
@@ -1422,6 +1429,13 @@ export function buildSeattle(scene, world, opts, K) {
       g.position.set(ship.x, 0.2, ship.z); g.rotation.y = ship.rot || 0;
       g.traverse((o) => { o.matrixAutoUpdate = false; o.updateMatrix(); });
       scene.add(g);
+    }
+    // Terminal 46: the three at its quay, which come down like any building
+    if (kCrane) for (const [x, z, ry] of CRANES) {
+      if (inRingBox(x, z, 5, 5)) continue;
+      const b = new K.Building(x, z, 12, 6, 20.8, { skipWindows: true }); orient(b, 4.4, 11, ry); b._skipBodyIM = true; b.maxHp = b.hp = 170; b.landmarkId = 't46_crane'; b.debrisTint = 0xb8483a; b.destructionMaterial = 'metal';
+      b.group.matrixAutoUpdate = false; b.group.updateMatrix(); scene.add(b.group); buildings.push(b); grid.add(b);
+      K.queueGLB({ url: kCrane, h: 103.9 * S, building: b, maxW: 0, maxD: 0, rotY: ry, landmark: true });
     }
     if (cranes.length && kCrane) for (const c of cranes) placeKit(kCrane, c.x, c.z, c.rot || 0, 0);
     else if (cranes.length) {
