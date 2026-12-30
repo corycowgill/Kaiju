@@ -93,7 +93,7 @@ export function buildLots(c) {
     run(x, z, w + 0.4, d + 0.4, s.weeds ? link : plywood, s.weeds ? 1.6 : 1.7, s.weeds ? null : [0, w * 0.2, 0.9]);
     if (s.weeds) for (let k = 0; k < (lite ? 3 : 9); k++) { const [X, Z] = on((rnd(k * 5.1 + i) - 0.5) * (w - 1), (rnd(k * 6.3 + i) - 0.5) * (d - 1)), q = new Skin(), h = 0.25 + rnd(k) * 0.5; for (let j = 0; j < 5; j++) { const a = j * 1.26 + k; q.limb(j % 2 ? 0x5f7038 : 0x7f8a4a, [0, 0.03, 0], [Math.cos(a) * h * 0.45, h * (0.7 + 0.3 * rnd(j + k)), Math.sin(a) * h * 0.45], 0.05, 0.01, 4); } Q.small(q, X, Z, 0, 0.3); }
     if (s.frame) { const [fw, fd, fl, o, u, v] = s.frame, [X, Z] = on(u, v), h = o.h || 0.84; Q.put(s.id, X, Z, GRID, [fw, fd, (fl + 1.2) * h], frame(fw, fd, fl, o), { one: true, land: null, hp: 20 + fl * 4, tint: o.steel ? 0x8a6a5c : CONC }); }
-    if (s.crane) { const [u, v, h, l] = s.crane, [X, Z] = on(u, v), b = Q.put(s.id + '_crane', X, Z, GRID, [0.7, 0.7, h], mast(h), { one: true, land: null, hp: 8, tint: 0xd8d4c8 }); if (b) cranes.push({ b, x: X, z: Z, h, k: l / 8, ry: rnd(i) * 6, from: rnd(i) * 6, to: rnd(i + 3) * 6, t: rnd(i) * 9, state: 0, vy: 0, rz: 0 }); }
+    if (s.crane) { const [u, v, h, l] = s.crane, [X, Z] = on(u, v), b = Q.put(s.id + '_crane', X, Z, GRID, [0.7, 0.7, h], mast(h), { one: true, bridge: true, land: null, hp: 14, tint: 0xd8d4c8 }); if (b) cranes.push({ b, x: X, z: Z, h, k: l / 8, ry: rnd(i) * 6, from: rnd(i) * 6, to: rnd(i + 3) * 6, t: rnd(i) * 9, state: 0, vy: 0, rz: 0 }); }
     s.things.forEach(([what, u, v, r], k) => { if (lite && k % 2) return; const [X, Z] = on(u, v); Q.small(MAKE[what](k + i), X, Z, GRID + r, REACH[what]); });
   }
   // ---- a taxi garage (46th Street between Eleventh and Twelfth), and the school's yard on 52nd ----

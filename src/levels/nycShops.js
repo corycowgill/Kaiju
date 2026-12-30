@@ -246,6 +246,7 @@ export function buildShops(c) {
     });
   }
   if (!lite) for (const [id, [x, z, y, r]] of Object.entries(S.roofs || {})) roofTop(on, by.get(id), id, x, z, y, r);
+  if (!lite) for (const [id, l] of Object.entries(S.painted || {})) { const b = by.get(id); if (b && !b.destroyed) for (const [x0, z0, x1, z1, y, t, k] of l) { on.face(b, [x0, y, z0], [x1, y, z1], [x1, y + t, z1], [x0, y + t, z0], MISC.painted[k]); on.piece(b, (x0 + x1) / 2, y + t / 2, (z0 + z1) / 2); } } // (what a painter wrote on a side wall, long ago)
   const draws = on.done(); console.info('[nyc] shop fronts:', n, 'on', on.n, 'pieces,', draws, 'draws');
 }
 
