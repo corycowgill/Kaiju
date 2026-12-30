@@ -78,3 +78,37 @@ export const WATERFRONT_WORKS = [
   row('waterfront_fountain', 'Waterfront Fountain', 19.4, 46.6, 1.9, 1.5, DK + 1.25, cubes, { tint: 0x6a5638, metal: true, hp: 60, wet: true, run: cubeWater, pull: { label: 'Waterfront Fountain', power: 1.3 } }),
   row('pier62_float', null, -33.1, 3.35, 17.8, 1.6, 1.5, float62, { instead: ['pier_62'], wet: true, rot: -0.02 }), row('pier62_truck_1', null, -40.6, -2.8, 1.3, 0.6, DK + 0.65, truck(0x3f8f8a), { wet: true, metal: true }), row('pier62_truck_2', null, -38.2, -2.8, 1.3, 0.6, DK + 0.65, truck(0xd9a03a), { wet: true, metal: true }),
 ];
+
+// ---- the Olympic Sculpture Park: one path in a Z over the avenue and the railway ----
+/** A stretch of it from a to b ([x, y, z] of the path's top), w wide. solid: a bank between leaning slabs of concrete; else a deck on beams with a fence of steel mesh. */
+const stretch = (id, a, b, w, solid, o = {}) => {
+  const dx = b[0] - a[0], dz = b[2] - a[2], l = Math.hypot(dx, dz), r = Math.atan2(-dz, dx), h = Math.max(a[1], b[1]);
+  return row(id, 'Olympic Sculpture Park', (a[0] + b[0]) / 2, (a[2] + b[2]) / 2, l, w, h + (solid ? 0.1 : 0.35), (s) => {
+    const Y = (t) => a[1] + (b[1] - a[1]) * t, X = (t) => (t - 0.5) * l, n = s.lite ? 1 : 4, W = w / 2;
+    for (let i = 0; i < n; i++) { const t = i / n, u = (i + 1) / n; s.quad('gravel', [X(t), Y(t), W * 0.55], [X(u), Y(u), W * 0.55], [X(u), Y(u), -W * 0.3], [X(t), Y(t), -W * 0.3]).quad(0x7f9a4c, [X(t), Y(t), W], [X(u), Y(u), W], [X(u), Y(u), W * 0.55], [X(t), Y(t), W * 0.55]).quad(0x7f9a4c, [X(t), Y(t), -W * 0.3], [X(u), Y(u), -W * 0.3], [X(u), Y(u), -W], [X(t), Y(t), -W]); }
+    if (solid) { // (slabs that overlap like scales, each leaning out at the top)
+      const m = Math.max(2, Math.round(l / 1.5)); for (const g of [-1, 1]) for (let i = 0; i < m; i++) { const t = i / m, u = Math.min(1, (i + 1.12) / m), k = i % 2 ? 0.05 : 0, z0 = g * (W - 0.1 + k), z1 = g * (W + 0.1 + k), P = [[X(t), 0, z0], [X(u), 0, z0], [X(u), Y(u) + 0.12, z1], [X(t), Y(t) + 0.12, z1]]; s.both(i % 2 ? 0xc6c1b5 : 0xb7b2a6, ...(g > 0 ? P : [P[1], P[0], P[3], P[2]])); s.quad(0xd2cdc2, [X(t), Y(t) + 0.12, g > 0 ? z1 : z1], [X(u), Y(u) + 0.12, z1], [X(u), Y(u) + 0.12, z1 - g * 0.09 * g * g], [X(t), Y(t) + 0.12, z1 - 0.09]); }
+      s.quad(0xb7b2a6, [X(0), 0, -W], [X(0), 0, W], [X(0), Y(0), W], [X(0), Y(0), -W]).quad(0xb7b2a6, [X(1), 0, W], [X(1), 0, -W], [X(1), Y(1), -W], [X(1), Y(1), W]);
+    } else {
+      const g = 0.32; s.both(0xc6c1b5, [X(0), Y(0) - g, W], [X(1), Y(1) - g, W], [X(1), Y(1) + 0.04, W + 0.06], [X(0), Y(0) + 0.04, W + 0.06]).both(0xc6c1b5, [X(1), Y(1) - g, -W], [X(0), Y(0) - g, -W], [X(0), Y(0) + 0.04, -W - 0.06], [X(1), Y(1) + 0.04, -W - 0.06]).quad(0x8f8b82, [X(0), Y(0) - g, -W], [X(1), Y(1) - g, -W], [X(1), Y(1) - g, W], [X(0), Y(0) - g, W]);
+      for (const t of o.legs || []) for (const z of [-W * 0.6, W * 0.6]) s.limb(0xa9a498, [X(t), 0, z], [X(t), Y(t) - g, z], 0.1, 0.1, 7);
+      if (!s.lite) for (const z of [-W, W]) { const k = Math.round(l / 0.8); for (let i = 0; i <= k; i++) { const t = i / k; s.limb(STEEL, [X(t), Y(t), z], [X(t), Y(t) + 0.34, z * 1.05], 0.012, 0.012, 4); } for (const y of [0.12, 0.23, 0.34]) s.bar(STEEL, [X(0), Y(0) + y, z], [X(1), Y(1) + y, z], 0.014, 0.014); }
+      if (o.glass && !s.lite) for (let i = 0; i < 14; i++) { const t = 0.12 + i * 0.054, u = t + 0.05, c = [0x3f7fc0, 0x5fa8d8, 0xe08a4a, 0xe8c05a, 0x8f6ac0, 0xd8607a, 0x6fc0a8][i % 7]; s.both(SHINY + c, [X(t), Y(t) + 0.02, W + 0.02], [X(u), Y(u) + 0.02, W + 0.02], [X(u), Y(u) + 0.62, W + 0.05], [X(t), Y(t) + 0.62, W + 0.05]); }
+    }
+  }, { rot: r, tint: 0xc6c1b5, hp: Math.round(26 + l * 1.6), is: 'olympic_sculpture_park', ...(solid ? {} : { bridge: true, high: true }), ...o });
+};
+export const SCULPTURE_WORKS = [
+  stretch('sp_ramp_east', [-185.6, 0.12, -178.9], [-195.4, 2.2, -184.1], 2.0, true), stretch('sp_bridge_elliott', [-195.4, 2.2, -184.1], [-211.2, 2.2, -185.1], 2.2, false, { legs: [0.03, 0.97], hp: 60 }),
+  stretch('sp_bank_1', [-211.4, 2.2, -185.0], [-205.5, 2.05, -175.6], 2.2, true), stretch('sp_bank_2', [-205.5, 2.05, -175.6], [-199.6, 1.9, -166.2], 2.2, true),
+  stretch('sp_bridge_rail', [-199.6, 1.9, -166.2], [-195.6, 1.9, -156.4], 2.0, false, { legs: [0.02, 0.98], glass: true, hp: 55 }), stretch('sp_ramp_shore', [-195.6, 1.9, -156.4], [-192.6, 0.1, -148.9], 2.0, true),
+];
+
+// ---- a freight train waiting on the line below ----
+const car = (k) => (a) => { const D = 0x2a2c2e; for (const x of [-1.2, 1.2]) { a.box(D, 0.5, 0.12, 0.34, x, 0.1, 0); for (const z of [-0.144, 0.144]) for (const q of [-0.14, 0.14]) a.at(x + q, 0.16, z, z > 0 ? 0 : PI, () => a.disc(0x4a4c4e, 0.085, 0, 0, 0.04, 0, 8)); }
+  if (k === 0) { a.box(0x2f5f4a, 3.5, 0.14, 0.56, 0, 0.2, 0).box(0xd98a2e, 2.3, 0.56, 0.4, -0.35, 0.34, 0, 0, 0x3a3c3e).box(0x2f5f4a, 2.3, 0.14, 0.405, -0.35, 0.44, 0).box(0xd98a2e, 0.62, 0.68, 0.54, 1.12, 0.34, 0, 0, 0x3a3c3e).box(0xd98a2e, 0.3, 0.4, 0.4, 1.56, 0.34, 0).pane('shop', 0.44, 0.18, 1.435, 0.8, 0, PI / 2).pane('shop', 0.4, 0.18, 1.12, 0.78, 0.275, 0).pane('shop', 0.4, 0.18, 1.12, 0.78, -0.275, PI).cap(GLOW + 0xfff2cc, ringOf(0.04, 6, 1.5, 0), 0.746); a.rail(METAL + 0xc8ccce, [[-1.7, 0.26], [1.7, 0.26]], 0.34, 0.16, 0.5, 0.008); return; }
+  a.box(D, 3.2, 0.1, 0.5, 0, 0.18, 0); const c = [0x8a3a2a, 0x2f5f8f, 0xb8b4a8, 0x3f6a4a, 0xc0762e, 0x7a7f84][(k * 7) % 6], c2 = [0x3f6a8a, 0xa8432e, 0x6a6f74, 0xc9a23a][(k * 5) % 4]; if (k % 4 === 3) { a.surf(0x3a3c3e, (s, t) => { const q = s * TAU; return [(t - 0.5) * 3.0, 0.62 + cos(q) * 0.3, sin(q) * 0.3]; }, 10, 1).disc(0x3a3c3e, 0.3, 1.5, 0.62, 0, PI / 2, 10).disc(0x3a3c3e, 0.3, -1.5, 0.62, 0, -PI / 2, 10).cyl(0x3a3c3e, 0.1, 0.1, 0.1, 7, 0, 0.9, 0); return; }
+  a.box(c, 2.6, 0.55, 0.5, 0, 0.26, 0); if (k % 2) a.box(c2, 2.7, 0.55, 0.5, 0, 0.82, 0); if (!a.lite) for (let i = 0; i < 12; i++) for (const z of [-0.252, 0.252]) a.box(0x000000 + ((c >> 1) & 0x7f7f7f), 0.04, 0.5, 0.008, -1.2 + i * 0.218, 0.28, z); };
+export const FREIGHT = Array.from({ length: 11 }, (_, k) => { // (its nose just north of the footbridge; along the middle track)
+  const P = [[-199.4, -162.45], [-217.7, -181.4], [-228.2, -192.8], [-253.6, -221.4], [-296, -268.8]]; let s = 5.2 + k * 3.62, i = 0; for (; i < 3; i++) { const l = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); if (s < l) break; s -= l; } const [p, q] = [P[i], P[i + 1]], l = Math.hypot(q[0] - p[0], q[1] - p[1]), dx = (q[0] - p[0]) / l, dz = (q[1] - p[1]) / l;
+  return row('freight_' + k, null, p[0] + dx * s, p[1] + dz * s, 3.5, 0.6, k % 2 && k % 4 !== 3 ? 1.4 : 1.05, car(k), { rot: Math.atan2(dz, -dx), metal: true, soft: true, hp: 40, tint: 0x6a5a4e });
+});

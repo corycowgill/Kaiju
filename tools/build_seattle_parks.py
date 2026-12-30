@@ -139,7 +139,7 @@ class Zone:
         g = clean(Polygon([(q[i], q[i + 1]) for i in range(0, 8, 2)])); self.coats = [(k, clean(c.difference(g))) for k, c in self.coats]; self.ramps.append([round(v, 2) for v in q]); return self
     def edge_rail(self, by, kind='rail', gap=None, inset=0.12, least=0.8):
         """A rail along the edge that lies by something (the water), but where gap covers it."""
-        g = self.poly.buffer(-inset, join_style=2).boundary.intersection(by.buffer(inset + 0.12))
+        g = self.poly.buffer(-inset, join_style=2).boundary.intersection(by.buffer(abs(inset) + 0.5))
         if gap is not None: g = g.difference(gap)
         for l in polys_lines(g):
             l = l.simplify(0.06)

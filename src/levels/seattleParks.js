@@ -68,6 +68,7 @@ export function buildParks(c) {
 /** Walls, hedges, fences and rows of posts, in lengths that go down one by one. */
 function wallsOf(B, k, P, ok, lite, y0 = 0) {
   if (k === 'riprap') { along(P, 0.55, (p, q, x, z) => { for (let i = 0; i < (lite ? 1 : 3); i++) { const X = x + (hash(x + i, z) - 0.5) * 0.7, Z = z + (hash(z, x + i) - 0.5) * 0.7; B.piece(X, Z, 0.25, (a) => F.boulder(a, 0.17 + 0.16 * hash(X, Z), i ? 0x77756e : 0x8a867c, X, Z, 0)); } }); return; }
+  if (k === 'track') { along(P, 1.3, (p, q, x, z, l, ry) => { if (!ok(x, z)) return; B.piece(x, z, 0.6, (a) => a.at(x, y0 + 0.02, z, ry, () => { for (const s of [-0.144, 0.144]) a.box(METAL + 0x8a7f76, l + 0.02, 0.07, 0.028, 0, 0.02, s); if (!lite) for (let i = 0; i < 4; i++) a.box(0x5a4a3c, 0.055, 0.035, 0.5, (i - 1.5) * l / 4, 0, 0); })); }); return; }
   if (lite && (k === 'fence' || k === 'rail' || k === 'bollards')) return;
   if (k === 'bollards') { along(P, 0.42, (p) => { if (ok(p[0], p[1])) B.piece(p[0], p[1], 0.05, (a) => a.at(p[0], y0 + 0.03, p[1], 0, () => F.bollard(a))); }); return; }
   const H = { ret: 0.2, wall: 0.34, hedge: 0.24, low: 0.13 }[k];

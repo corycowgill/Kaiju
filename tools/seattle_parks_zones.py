@@ -76,7 +76,7 @@ def waterfront(B):
     b = B.Zone('habitat', poly=A('w1189020987').difference(z.poly), base='beach'); b.paint('meadow', A('w1334968884'))
     for i, (x, y, r) in enumerate(((84.6, 161.6, .6), (87.6, 166.2, 1.4), (83.2, 164.6, 2.2), (88.0, 159.4, .2), (86.0, 157.6, 1.0))): b.put('log', x, y, r, 1.6 + .3 * (i % 3))
     for i in range(16): t = i * 2.4; b.put('boulder', 86.0 + math.cos(t) * (1.2 + i * .27), 162.6 + math.sin(t) * (1.4 + i * .27), t, .16 + .07 * (i % 4))
-    b.edge_rail(bay, kind='riprap', inset=0.35)
+    b.edge_rail(bay, kind='riprap', inset=-0.3)
     return [z, b]
 
 def piers(B):
@@ -104,5 +104,40 @@ def piers(B):
     for x, y, r, l in ((-18.6, 6.2, -.7, 1.8), (-16.8, 8.4, -.3, 1.4), (58.2, 115.6, .9, 2.0), (61.4, 117.6, .3, 1.6), (59.6, 112.6, 1.3, 1.4)): c.put('log', x, y, r, l)
     return [p, q, c]
 
+def sculpture(B):
+    """The Olympic Sculpture Park (the game's Elliott Avenue is wider than the real one: its west side starts a little nearer the bay) and Myrtle Edwards Park."""
+    A = B.area; bay = B.clean(Polygon(B.L['water'][0]['polygon'])); D = [e for e in B.E.values() if e['_k'] == 'rails'] if any(e['_k'] == 'rails' for e in B.E.values()) else []
+    poly = P(-200.8, -203, -168, -172, -171, -165, -181, -161, -184, -155, -187.4, -149, -188.2, -143.8, -194, -143.6, -300, -230, -300, -276, -252.6, -223.4, -227, -194.6, -219.5, -187.2, -213, -190, -206, -197.5)
+    z = B.Zone('sculpture_park', poly=poly.difference(bay.buffer(0.15)).difference(box(-300, -300, -293.2, -100)), base='lawn')
+    z.paint('meadow', P(-222, -192, -214, -192, -180, -158, -184, -153, -198.8, -165.2, -218.3, -186.2)); z.paint('meadow', A('w361785347')); z.paint('meadow', P(-188.8, -181.6, -183.6, -177.2, -174.4, -171.2, -180.6, -165.0, -188.4, -173.4))
+    # the railway's bed between its two walls
+    rail = P(-187.6, -154.6, -198.6, -165.0, -218.3, -186.0, -227.0, -194.8, -252.6, -223.4, -300, -276, -300, -268, -254.6, -219.4, -229.4, -190.8, -217.0, -176.6, -197.3, -156.8, -190.4, -151.2); z.paint('gravel', rail); z.rail = rail
+    z.paint('wood', P(-200.6, -201.4, -186.0, -188.0, -188.6, -186.6, -199.6, -196.6, -203.0, -193.0, -205.4, -195.8)); z.paint('wood', P(-181.2, -165.4, -190.2, -174.2, -196.6, -181.0, -195.6, -181.6, -187.2, -173.0, -180.2, -166.4))
+    z.paint('wood', B.U(A('w958319270'), A('w958319274'), A('w958319275'))); z.paint('gravel', A('w361813517'))
+    # the shore: a bank of rock, coves of pebbles, the trail and the walk side by side
+    z.paint('rock', bay.buffer(1.1)); z.paint('beach', B.U(A('w254452875'), A('w254452873'), A('w465038633')))
+    z.paint('bed', P(-226, -183.4, -213.2, -168.6, -209.6, -166.6, -204.8, -162.0, -205.4, -161.2, -215.6, -169.6, -227.4, -182.6))
+    z.walks(wide=0.7, skip=('w808139323', 'w132922668', 'w808139322', 'w355823451', 'w356104365', 'w356104368', 'w223783262', 'w415358601', 'w144481466')); z.paint('gravel', strip(1.0, -193.4, -148.6, -197.8, -155.0, -207.6, -164.2, -217.7, -175.4, -226.7, -184.3, -229.6, -186.8))
+    z.paint('gravel', strip(1.1, -183.6, -177.6, -178, -174.0, -171.6, -170.2)); z.paint('stone', A('w520369340')); z.paint('conc', P(-194, -149.6, -188, -149.6, -187, -143.8, -194.6, -143.8))
+    for q in ((-186.8, -185.0, -183.0, -180.6), (-188.2, -183.8, -184.4, -179.6), (-189.4, -182.4, -186.2, -179.0)): z.line('low', *q)
+    valley = P(-206, -202, -168, -172, -181, -161.5, -196, -181); strip2 = P(-222, -194, -182, -160, -184, -153, -199, -165.4, -219, -186.6); keep = B.U(C(-196.5, -192.1, 3.2), strip(3.4, -185.6, -178.9, -195.4, -184.1), strip(3.2, -211.2, -184.6, -199.6, -166.4), strip(3.6, -199.6, -166.4, -192.6, -148.8), C(-202.3, -174.9, 4.2), C(-199.2, -171, 2.4), rail.buffer(-.6), P(-190, -181, -184, -176.8, -174.6, -171, -180.8, -166, -188, -173))
+    z.add_trees('square', 'grove', skip=B.U(keep, bay.buffer(.8)), pick=lambda e: 'grove' if Point(e['at']).within(valley) else 'aspen' if Point(e['at']).within(strip2) else 'square' if hash(e['id']) % 3 else 'shorepine')
+    z.grove(P(-196.6, -168.6, -183.0, -157.6, -185, -154.8, -197.6, -166.0).difference(B.U(C(-190.4, -161.7, 1.6), C(-186.2, -156.8, 1.8))), ['aspen'], 1.75, 3)
+    for a in ((-204.0, -196.8, -190.0, -189.8, 0), ): pass
+    z.lamps('mast', 8, (-226, -184.8, -208.6, -166.2, -197.0, -155.4)); z.furnish()
+    z.edge_rail(bay, kind='riprap', inset=-0.3)
+    for a in ((-186.8, -148.6, -198.6, -159.6, -218.4, -180.6, -252.8, -221.0, -292.4, -265.4), (-187.8, -150.6, -198.2, -161.4, -218.0, -182.4, -252.8, -222.4 + .6, -292.6, -267.0)): pass
+    for o in (-1.05, 0.0, 1.05):
+        mid = LineString([(-189.0, -153.0), (-198.0, -161.0), (-217.7, -181.4), (-228.2, -192.8), (-253.6, -221.4), (-296, -268.8)]); l = mid.parallel_offset(abs(o), 'left' if o > 0 else 'right') if o else mid
+        l = l.intersection(z.poly)
+        for g in getattr(l, 'geoms', [l]):
+            if g.length > 3: z.walls.append(['track', [[round(x, 2), round(y, 2)] for x, y in g.simplify(.03).coords]])
+    for a in ((-218.5, -186.4, -199.2, -165.7), (-198.2, -165.0, -188.2, -155.4), (-216.8, -176.3, -198.0, -157.3), (-194.4, -154.2, -190.8, -151.4)): z.line('ret', *a)
+    for a in ((-227.2, -195.0, -252.0, -222.6, -292, -266.8),): z.line('fence', *a)
+    for x, y, r, l in ((-233.4, -190.0, .6, 1.8), (-238.4, -193.0, .2, 2.0), (-236.0, -191.2, 1.2, 1.4), (-269.6, -221.0, .5, 1.6), (-264.6, -243.4, .9, 1.5), (-222.4, -179.4, .8, 1.7), (-241.6, -198.0, .8, 1.6)): z.put('log', x, y, r, l)
+    for x, y, r in ((-268.6, -240.6, .62), (-270.0, -241.6, .5), (-267.6, -242.2, .7), (-243.8, -206, .3), (-252, -212, .4), (-261, -222, .3)): z.put('boulder', x, y, r, r, 0x8a8278)
+    for x, y in ((-232, -196.2), (-243, -203.4), (-256, -219), (-268, -232), (-280, -248), (-217, -173.0), (-206, -163.6)): z.put('timber', x, y, .85, 1.3)
+    return [z]
+
 def zones(B):
-    return [center(B), *waterfront(B), *piers(B)]
+    return [center(B), *waterfront(B), *piers(B), *sculpture(B)]
