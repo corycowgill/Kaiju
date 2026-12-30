@@ -110,7 +110,8 @@ const STUFF = {
   shSilver: [64, 0.44, 4, shingle([0xbcc2c7, 0xcbd0d4, 0xaab2b9], 0.28, 0.7)], shPurple: [64, 0.44, 4, shingle([0x5c1f5e, 0x7c2450, 0x4a2464, 0x8a2f42], 0.26, 0.6)], shGold: [64, 0.44, 4, shingle([0xb58a48, 0xc79c5c, 0x9f743a, 0xbd9150], 0.28, 0.68)], shBlue: [64, 0.44, 4, shingle([0x6a9ccc, 0x7aaad6, 0x5e8ec0], 0.34, 0.35)], shRed: [64, 0.44, 4, shingle([0xb01c26, 0xbf242c, 0xa01822], 0.28, 0.3)],
   tile: [32, 0.5, 4, tiles(0xa8553a)], tileO: [32, 0.36, 2.4, tiles(0xc4703a)], tileB: [32, 0.36, 2.4, tiles(0x2f558f)], ribT: [32, 0.5, 4, ribs(0x2c7f86)], net: [64, 0.84, 8, net(0x566a72, 0xb2c0c4, 0xe4e7e7)], tan: [32, 0.6, 5, poured(0xcbbb9f)], pearl: [64, 0.7, 5, ashlar(0xb4a896)], taupe: [64, 0.5, 4, brick(0x8a7763, 0x9d8f7d)], rose: [64, 0.6, 4, ashlar(0xb99b86)], olive: [32, 0.5, 4, setts(0x63643f, 0x474a30, 4, 16)], verd: [32, 1, 4, seam(0x6f9a86)], slate: [32, 0.5, 4, setts(0x50555a, 0x34383c, 4, 16)], shake: [32, 0.5, 4, setts(0x66544a, 0x43362f, 4, 16)], seam: [32, 1, 4, seam(0x5b6166)], seamW: [32, 1, 4, seam(0xcfd2d0, 32, 0.15)], gravel: [32, 1, 6, speck(0x8a8880, 0x6c6a64)], jade: [32, 0.5, 4, tiles(0x2f7a66)],
   cedar: [32, 0.5, 4, slats(0xb98a5c, 8, 0x3a2b20)], deck: [32, 0.6, 5, slats(0x8d7a64, 5, 0x4a4036)],
-  pave: [64, 1.6, 6, setts(0xb9b4a8, 0x8a867c, 4, 42)], sedum: [32, 1, 5, leaves([0x6d8a45, 0x8aa050, 0x5a7a3e, 0xa08a4e], 0x55663a)], leaf: [32, 0.7, 3.5, leaves([0x3f6b34, 0x5c8a42, 0x2f5a2e, 0x79a052], 0x24401f)], jungle: [32, 0.8, 4, leaves([0x2f6b34, 0x4f9a48, 0x1f4a2a, 0x86b85a, 0xa8506a], 0x142a18)],
+  pave: [64, 1.6, 6, setts(0xb9b4a8, 0x8a867c, 4, 42)], sedum: [32, 1, 5, leaves([0x6d8a45, 0x8aa050, 0x5a7a3e, 0xa08a4e], 0x55663a)], leaf: [32, 0.7, 3.5, leaves([0x3f6b34, 0x5c8a42, 0x2f5a2e, 0x79a052], 0x24401f)], bush: [96, 0.75, 8, leaves([0x46662f, 0x5a7a3c, 0x36552a, 0x6f8a46], 0x24381c, 7000)], bushL: [96, 0.75, 8, leaves([0x6f8248, 0x87954f, 0x5c7040, 0x98a05c], 0x39452a, 7000)],
+  jungle: [32, 0.8, 4, leaves([0x2f6b34, 0x4f9a48, 0x1f4a2a, 0x86b85a, 0xa8506a], 0x142a18)],
   cw: [64, 0.8, 4, curtain(0x3d6b86, 0xc3cacd, 0x5b7484), 8, 1], cwG: [64, 0.8, 4, curtain(0x5b8f8c, 0xd7dcda, 0x8fb0aa, 0.16), 8, 1], cwD: [64, 0.8, 4, curtain(0x26323a, 0x4b5257, 0x30383e), 8, 1], cwC: [64, 0.8, 4, curtain(0x7fa0ad, 0xe6e9e8, 0xb8c6c8, 0.1), 8, 1],
   shops: [64, 0.7, 4, shops, 8, 1],
   seatG: [32, 0.6, 5, seats(0x1f5a48, 0x163f34)], seatB: [32, 0.6, 5, seats(0x23405f, 0x182c44)], seatN: [32, 0.6, 5, seats(0x5d6468, 0x40464a)],
@@ -364,6 +365,13 @@ export class Skin {
   }
   /** A row of railing: posts every step, two rails. */
   rail(c, P, y, h, step = 0.5, r = 0.012) { for (let i = 0; i + 1 < P.length; i++) { const [a, b] = [P[i], P[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(l / step)); for (let k = 0; k <= n; k++) { const t = k / n, x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t; this.limb(c, [x, y, z], [x, y + h, z], r, r, 3); } for (const f of [0.5, 1]) this.limb(c, [a[0], y + h * f, a[1]], [b[0], y + h * f, b[1]], r, r, 3); } return this; }
+  /** A heap: an uneven round thing on the ground (a bush, a boulder, a mound), r across half and h high; shape: [share of r, share of h] from the foot up; j(i, k): how uneven. */
+  heap(c, x, y, z, r, h, n = 6, shape = [[1, 0.02], [0.86, 0.62], [0, 1]], j = () => 1, sx = 1, sz = 1) {
+    const w = typeof c === 'string' ? ROW[c] : null, f = w ? null : flat(c), m = shape.length, b = this.a.pos.length / 3, U = w ? Math.max(1, Math.round(6.28 * r / w.u * 2)) / 2 : 0;
+    for (let k = 0; k < m; k++) for (let i = 0; i <= n; i++) { const a = i / n * 6.28318, S = Math.sin(a), C = Math.cos(a), e = shape[k][0] * r * j(i % n, k), up = 0.25 + 0.75 * (k / (m - 1)), l = Math.hypot(1 - up * 0.8, up); this._p(x + S * e * sx, y + shape[k][1] * h, z + C * e * sz, S * (1 - up * 0.8) / l, up / l, C * (1 - up * 0.8) / l, ...(w ? [i / n * U, w.v0 + (w.v1 - w.v0) * k / (m - 1)] : f)); }
+    for (let k = 0; k + 1 < m; k++) for (let i = 0; i < n; i++) { const p = b + k * (n + 1) + i, q = p + n + 1; if (shape[k][0] > 0.001) this.a.idx.push(p, p + 1, q + 1); if (shape[k + 1][0] > 0.001 || k + 2 < m) this.a.idx.push(p, q + 1, q); else this.a.idx.push(p, p + 1, q); }
+    return this;
+  }
   /** Bushes: round heads of leaves. */
   bush(x, y, z, r, c = 'leaf') { return this.ball(c, r, x, y + r * 0.55, z, 6, 1, 0.8, 1); }
   /** Air plant on a roof: a box with its louvres and two fans. */

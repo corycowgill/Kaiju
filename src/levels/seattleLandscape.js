@@ -47,9 +47,9 @@ function dataTexture(pixels, size) {
 const LEAF = {
   fir: { shape: 'needle', bg: [40, 62, 46], twigs: 7, green: [64, 30], tint: [.62, .5] },
   cedar: { shape: 'frond', bg: [70, 92, 44], twigs: 5, green: [92, 40], tint: [.78, .4] },
-  maple: { shape: 'lobed', bg: [86, 112, 48], count: 46, len: [8, 5], green: [104, 50] },
-  redmaple: { shape: 'lobed', bg: [70, 94, 44], count: 110, len: [3.5, 3], green: [86, 50] },
-  plane: { shape: 'lobed', bg: [74, 96, 50], count: 70, len: [6, 6], green: [84, 54] },
+  maple: { shape: 'lobed', bg: [74, 92, 46], count: 150, len: [4.6, 3.4], green: [70, 52], tint: [.7, .42] },
+  redmaple: { shape: 'lobed', bg: [66, 84, 44], count: 190, len: [3.2, 2.6], green: [66, 50], tint: [.72, .42] },
+  plane: { shape: 'lobed', bg: [76, 94, 52], count: 165, len: [4, 3.6], green: [74, 54], tint: [.72, .44] },
   cherry: { shape: 'blossom', bg: [214, 168, 184], count: 150, len: [2.6, 2.2], green: [96, 50] },
 };
 
@@ -241,6 +241,9 @@ const KINDS = {
   park: [[.36, 'fir', 34], [.56, 'cedar', 24], [.84, 'maple', 19], [.93, 'plane', 18], [1, 'redmaple', 12]],
   street: [[.45, 'redmaple', 11], [.8, 'plane', 12], [1, 'cherry', 8]],
   evergreen: [[.62, 'fir', 35], [1, 'cedar', 25]],
+  // (seattleParks.js: the big old shade trees along the walks, the small ones of squares and streets of today)
+  elm: [[.5, 'maple', 16], [.86, 'plane', 15], [1, 'redmaple', 13]],
+  square: [[.6, 'plane', 13], [1, 'redmaple', 11]],
 };
 KINDS.conifer = KINDS.evergreen;
 

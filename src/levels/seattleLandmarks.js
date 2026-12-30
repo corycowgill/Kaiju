@@ -81,7 +81,7 @@ export function raiseLandmarks(c) {
       const name = names.get(o.id) || o.name; if (name) b.landmarkName = name;
       b.pendingGLB = o.id + ' (procedural)'; b.debrisTint = o.tint || 0xb8b2a4;
       if (o.soft) b.crushOnContact = true; if (o.rooms) b.furnished = o.rooms; if (o.wet) b.onWater = true; if (o.pull) b.uproot = o.pull; if (o.metal) b.destructionMaterial = 'metal'; if (o.bridge) b.isBridge = true;
-      b.group.matrixAutoUpdate = false; b.group.updateMatrix(); scene.add(b.group); buildings.push(b); grid.add(b);
+      b.group.matrixAutoUpdate = false; b.group.updateMatrix(); scene.add(b.group); buildings.push(b); grid.add(b); if (o.run) o.run(b, c, o);
       const m = a.build(); if (fx !== 1 || fz !== 1) for (const q of m.children) q.geometry.scale(fx, 1, fz);
       b.drawnIn = o.cut;
       if (lite || (o.minor && m.children.length === 1)) { one.add(b, m.children[0].geometry, o.x, o.z, r); continue; }

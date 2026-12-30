@@ -16,7 +16,7 @@ import { LEVEL_KIT as LK } from './chicago.js';
 import { seattleGround, seattleFacade, tickSeattleMaterials, createSeattleTrees, seattleWater } from './seattleMaterials.js';
 import { createSeattleHills, seattleHillHeight } from './seattleLandscape.js';
 import { configureChicagoWear } from './chicagoMaterials.js';
-import { isMobile } from '../quality.js';
+import { isMobile, Q_HIGH } from '../quality.js';
 import { furnitureUPM } from '../scale.js';
 import { parkCars } from './parkedCars.js';
 import { cityLights } from './signals.js';
@@ -35,6 +35,8 @@ import { SEATTLE_BASE, SEATTLE_LANDMARK_GLBS, SEATTLE_GENERIC_GLBS, SEATTLE_PROP
 import { SEATTLE_HEROES, SEATTLE_HEROES_FAR } from './seattle_heroes.js';
 import { BERTHS } from './seattleShore.js';
 import { OWN, onOwn, stoodIn, settleLandmarks, raiseLandmarks } from './seattleLandmarks.js';
+import { loadParks, settleParks, inParks, buildParks } from './seattleParks.js';
+import { Waters } from './seattleParkKit.js';
 
 // Real buildings from tools/chicago_buildings (KAIJU_CITY=seattle): one-off models at true size on their
 // own footprints, each replacing the layout's kit blocks it lists. Desktop only unless marked.
@@ -68,6 +70,7 @@ export async function loadSeattleLayout() {
   if (!r.ok) throw new Error(`seattle layout: HTTP ${r.status}`);
   const raw = await r.json();
   settleLandmarks(raw, SEATTLE_HEROES);
+  settleParks(raw, await loadParks()); // (the parks and squares as surveyed take the place of the map's: seattleParks.js)
   if (_HEROES.length) {
     const gone = new Set(_HEROES.flatMap((h) => h.replaces));
     raw.buildings = raw.buildings.filter((o) => !gone.has(o.id));
@@ -100,7 +103,7 @@ export async function loadSeattleLayout() {
   if (raw.meta?.trees !== false) {
     try {
       const tr = await fetch(TREES_URL, { cache: 'no-cache' });
-      if (tr.ok) _layout.trees = (await tr.json()).trees || null;
+      if (tr.ok) _layout.trees = ((await tr.json()).trees || []).filter((t) => !inParks(t[0], t[1])); // (the parks have their own)
     } catch (e) { /* no tree survey */ }
   }
   // (meta.surround / meta.detail false: none shipped, nothing fetched; the placeholder carries them inline)
@@ -792,6 +795,11 @@ export function buildSeattle(scene, world, opts, K) {
   // (phones with GLB trees: 2000, the survey's park and evergreen trees first; the VS walk view sat over the 2M budget)
   const TREE_CAP = L.trees ? (!glb ? 1400 : lite ? 2000 : 7500) : lite ? 260 : 900;
   const tree = (x, z, s, kind) => { if (trees < TREE_CAP && !inWater(x, z) && !onQuay(x, z)) { scene.add(makeParkTree(x, z, s * PS, kind)); trees++; } };
+  // The parks and squares as surveyed (seattleParks.js): ground, beds, trees, benches, lamps; and the water of the fountains
+  const waters = new Waters();
+  const heroBoxes = LMS.filter((lm) => !OWN.has(lm.id)).map((lm) => [lm.x, lm.z, lm.w / 2 + 0.3, lm.d / 2 + 0.3, Math.cos(lm.rotY || 0), Math.sin(lm.rotY || 0)]);
+  const onHero = (x, z) => heroBoxes.some(([X, Z, w, d, c, s]) => { const p = x - X, q = z - Z; return Math.abs(p) < 60 && Math.abs(q) < 60 && Math.abs(p * c - q * s) < w && Math.abs(p * s + q * c) < d; });
+  stats.parks = buildParks({ scene, world, lite, high: Q_HIGH, animators, tree, dry: (x, z) => !inWater(x, z), clear: (x, z) => !inBuilding(x, z) && !onHero(x, z), free: (x, z) => !onRing(x, z) && !inRingBox(x, z) });
   if (L.trees) {
     // (open lawns stay open: the International Fountain lawn, the Mural Amphitheatre, the ring box)
     const meadows = L.parks.filter((p) => OPEN_LAWN.test(p.name)).map((p) => p.polygon);
@@ -982,7 +990,7 @@ export function buildSeattle(scene, world, opts, K) {
   for (const o of L.buildings) if (!(lite && o.phoneSkip) && !(/^fill_/.test(o.id) && inRingBox(o.x, o.z, 12, 12))) placeBlock(o); // (what tools/infill_layout.mjs put on bare ground gives way to the Title Match's ring)
 
   // ---- landmarks ----
-  stats.landmarkTris = raiseLandmarks({ K, scene, buildings, grid, lite, roads, high: glb && !lite, names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])), free: (x, z, hw, hd) => !onMat(x, z, hw, hd), cityW: world });
+  stats.landmarkTris = raiseLandmarks({ waters, animators, world, K, scene, buildings, grid, lite, roads, high: glb && !lite, names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])), free: (x, z, hw, hd) => !onMat(x, z, hw, hd), cityW: world });
   for (const lm of LMS) {
     if (OWN.has(lm.id)) continue;
     const c = Math.abs(Math.cos(lm.rotY || 0)), s = Math.abs(Math.sin(lm.rotY || 0));
