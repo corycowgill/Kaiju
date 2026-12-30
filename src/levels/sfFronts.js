@@ -233,6 +233,7 @@ const NAMED = {
       q.cyl(1.95, 0, 0.75, 0.13, 1.5, 7, pal['#2f8a5c'], pal['#2f8a5c']).box(1.95, 1.5, 0.75, 0.34, 0.9, 0.3, pal['#e8b92e']).box(1.95, 1.62, 0.92, 0.2, 0.2, 0.06, pal['#2f8a5c']).box(1.95, 2.06, 0.92, 0.2, 0.2, 0.06, pal['#c8322a']); }, u, 0);
     t.board(NAME.rail, 1.5, 0.24, 0.68, u + 0.1); t.upright(UP.museum, 5.6, 0.9, -t.len * 0.5 + 0.12);
   } },
+  rose_pak_station: { c: [-68.15, -36.29], at: [-67, -36.5], r: 7, draw: () => {} }, // (no shops and no fruit before the station's glass)
   // (Waverly Place's oldest temple, three flights up: the red board with its name, the painted balcony, the flags on the roof)
   b1429: { c: [-48.72, -39.44], at: [-45.6, -39.9], r: 3.4, keep: true, draw: (t, main) => {
     if (!main) return; const w = Math.min(4.2, t.len * 0.8) / 0.2; t.put(balcony(w, 10.2, pal['#2f8a5c'], pal['#e8b92e'], 'tile'), 0, 0); t.put(balcony(w, 6.6, pal['#a81f1d'], pal['#e8b92e'], null), 0, 0); t.upright(UP.tinhow, 6, 1.0, -t.len * 0.36); for (const x of [-1, 1]) t.put(flag(pal[x < 0 ? '#c8322a' : '#e8b92e'], 0), x * w * 0.07, 2.75);

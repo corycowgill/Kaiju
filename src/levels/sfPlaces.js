@@ -82,7 +82,7 @@ export function gondola(a, l) {
 // ---- Chinatown-Rose Pak station, at Stockton and Washington Streets: a low house of glass and pale metal over the escalators, the big red
 // picture of paper-cut dancers behind its front, and a square with trees on its roof. +x looks at Stockton Street, -z at Washington ----
 function rosePak(a) {
-  const W = 4.6, D = 8.4, H = 1.62, M = smooth(0xc9cccb), G = smooth(0x6a7072), ST = 0xb7b2a6, RED = smooth(0xb3261e), lite = a.lite;
+  const W = 4.6, D = 7.7, H = 1.62, M = smooth(0xc9cccb), G = smooth(0x6a7072), ST = 0xb7b2a6, RED = smooth(0xb3261e), lite = a.lite;
   const front = (b, l, n, door) => {
     b.wall(M, l, 0, H, b.row(n, l, { w: l / n - 0.12, h: H - 0.3, y: 0.08, glass: 'glassD', frame: 0x8d9598, mv: 2, mh: 3, deep: 0.1 }), { deep: 0.1 }); if (lite) return;
     for (let i = 0; i < n; i++) { const x = -l / 2 + l * (i + 0.5) / n; b.pane('lit', l / n - 0.5, 0.05, x, 1.2, -0.085); }
@@ -153,7 +153,7 @@ export function smallHouses(k) {
 }
 
 export const PLACES = {
-  rose_pak_station: { draw: rosePak, y0: 0, rotY: 0.157, stone: 0xc9cccb, site: { name: 'Chinatown-Rose Pak Station', x: -66.47, z: -36.91, rot: 0.157, w: 4.6, d: 8.4, h: 1.7 } },
+  rose_pak_station: { draw: rosePak, y0: 0, rotY: 0.157, stone: 0xc9cccb, site: { name: 'Chinatown-Rose Pak Station', x: -68.15, z: -36.29, rot: 0.157, w: 4.6, d: 7.7, h: 1.7 } },
   merchants_exchange: { draw: merchantsExchange, y0: 0, rotY: 0.155, stone: 0xc3b08f, site: { name: 'Merchants Exchange', x: 41.2, z: 8.6, rot: 0.155, w: 7.0, d: 8.7, h: 12.0, gone: ['block_b1662', 'b1662', 'b234', 'b1633'] } },
   montgomery_300: { draw: montgomery300, y0: 0, rotY: 0.16, stone: 0xc6c2b6, site: { name: '300 Montgomery Street', x: 39.8, z: 13.4, rot: 0.16, w: 11.2, d: 16, h: 10.6 } },
   salesforce_transit_center: { draw: transitCenter, y0: 0, h: 4.8, stone: 0xc9cdcd },
