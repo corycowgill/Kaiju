@@ -1164,7 +1164,7 @@ export function buildSeattle(scene, world, opts, K) {
     K.registerTemplate(url, mesh);
     K.queueGLB({ url, h: hTrue, building: b, maxW: 0, maxD: 0, rotY: lm.rotY || 0, landmark: true });
   }
-  { const w = buildings.find((b) => b.landmarkId === 'westin_seattle'); let on = !!w && glb; if (on) animators.push({ update() { if (on && (w.destroyed || cutPodium(w, 73.75, 2))) on = false; } }); }
+  { const w = buildings.find((b) => b.landmarkId === 'westin_seattle'); let on = !!w; if (on) animators.push({ update() { if (on && w._glbSlots?.length && (w.destroyed || cutPodium(w, 73.75, 2))) on = false; } }); }
   // (the shops, on the named houses' walls too)
   if (L.fronts && glb) stats.fronts = hangFronts({ scene, world, animators, buildings, lite, data: L.fronts });
 
