@@ -1,6 +1,7 @@
 // Washington's great memorials of the Mall's west end, made here stone by stone: the World War II Memorial, the wall of names of Vietnam,
 // Dr King's stones and his wall of words; and the small parks of the southeast (Canal Park). Places of respect: nothing here is called out
 // (quietPlaces.js). Their ground (paving, slate, lawns, pools) is the survey's: tools/dc_parks_plan.py. Units: .2 u a metre, +X east, -Z north.
+import { figure } from './dcStatues.js';
 import { BRONZE, GOLD, STEEL, WATER, lion, tube } from './dcSites.js';
 import { flagpole } from './dcMonuments.js';
 
@@ -101,7 +102,7 @@ function king(S) {
   const id = 'mlk_memorial', nm = 'Martin Luther King Jr. Memorial', o = { phone: 1, tint: 0xd8cfc0 }, D = PI / 4, W = 0xead6b6, d = [cos(D), sin(D)];
   const gate = [-250, 36.95], at = (a, b) => [gate[0] + d[0] * a - d[1] * b, gate[1] + d[1] * a + d[0] * b]; // (a: along the way in, southeast; b: across it)
   for (const s of [-1, 1]) { const [x, z] = at(0, s * 1.02); S.put(id, nm, x, z, [1.35, 1.3, 1.8], (m) => hewn(m, W, s > 0 ? [[-0.68, 0.62], [0.3, 0.72], [0.62, 0.3], [0.62, -0.44], [-0.6, -0.44]] : [[-0.6, 0.44], [0.62, 0.44], [0.62, -0.3], [0.3, -0.72], [-0.68, -0.62]], 1.72 - (s > 0 ? 0.08 : 0), (i) => (s > 0 ? i !== 3 : i !== 0), s + 3, 7), { ...o, ry: -D, hp: 40, H: 1.8 }); }
-  // (the stone itself; the figure of the man on its face, to the southeast, is wanting: a plain field of dressed stone waits for it)
+  // (the stone itself; the figure of the man on its face, to the southeast, is left out on purpose: a plain field of dressed stone)
   { const [x, z] = at(4.0, 0); S.put(id, nm, x, z, [1.0, 1.14, 1.84], (m) => { hewn(m, W, [[-0.5, 0.56], [0.42, 0.56], [0.5, 0.46], [0.5, -0.46], [0.42, -0.56], [-0.5, -0.56]], 1.82, (i) => i === 5, 9, 7); if (!m.far) for (const s of [-1, 1]) for (let k = 0; k < 7; k++) { const y = 0.24 + k * 0.23 + hash(k, s) * 0.05, a = -0.44, b = 0.3 - hash(k, 5 * s) * 0.14; if (s > 0) m.quad(0xb9ae9c, [a, y, 0.563], [b, y, 0.563], [b, y + 0.008, 0.563], [a, y + 0.008, 0.563]); else m.quad(0xb9ae9c, [b, y, -0.563], [a, y, -0.563], [a, y + 0.008, -0.563], [b, y + 0.008, -0.563]); } m.box(W, 1.5, 0.07, 1.6, 0, 0, 0, 'b'); }, { ...o, ry: -D, hp: 44, H: 1.84 }); }
   // the wall: highest at the mountain, running out into the grass; fourteen of his sayings cut in it
   const wall = (P, seed) => {
@@ -115,19 +116,19 @@ function king(S) {
   wall([[-251.5, 38.45], [-252.5, 40.5], [-253.6, 42.9], [-254.4, 45.7], [-254.7, 48], [-254.6, 50.1]], 1);
 }
 
-/** Grant's memorial at the foot of the Capitol: a terrace of white marble, four lions about the high pedestal, a low one at either end. (The general on his
- *  horse, the cavalry and the gun's crew are wanting: no figure is made of blocks here.) */
+/** Grant's memorial at the foot of the Capitol: a terrace of white marble, four lions about the high pedestal, a low one at either end. The general sits
+ *  his horse, looking west down the Mall; the cavalry charge to his right hand, to his left the horses drag a gun through the mud. */
 function grant(S) {
   const { put } = S, id = 'grant_memorial', nm = 'Ulysses S. Grant Memorial', x = 296.1, z = -39.2, o = { phone: 1, tint: 0xdedad0 }, LION = 0x414a3e;
   for (const s of [-1, 1]) {
     for (const k of [0, 1]) put(id, nm, x, z + s * (1.75 + 2.7 * (k + 0.5)), [3.5, 2.7, 0.14], (m) => { m.box('marble', 3.9, 0.07, 2.7, 0, 0, 0, 'b').box('marble', 3.5, 0.07, 2.7, 0, 0.07, 0, 'b').box('pink', 1.0, 0.008, 2.7, 0, 0.14, 0, 'nsb'); }, { ...o, hp: 16 });
-    put(id, nm, x, z + s * 6.55, [2.4, 1.7, 0.6], (m) => { m.box('marble', 3.7, 0.07, 1.6, 0, 0, 0, 'b').box('marble', 2.6, 0.12, 1.5, 0, 0.07, 0, 'b').box('marble', 2.2, 0.36, 1.1, 0, 0.19, 0, 'b').box('marble', 2.32, 0.06, 1.2, 0, 0.55, 0).box(0x3a4238, 2.0, 0.03, 0.94, 0, 0.61, 0, 'b'); }, { ...o, hp: 20, lift: 'MARBLE PEDESTAL', power: 0.95 });
+    put(id, nm, x, z + s * 6.55, [2.4, 1.7, 0.6], (m) => { m.box('marble', 3.7, 0.07, 1.6, 0, 0, 0, 'b').box('marble', 2.6, 0.12, 1.5, 0, 0.07, 0, 'b').box('marble', 2.2, 0.36, 1.1, 0, 0.19, 0, 'b').box('marble', 2.32, 0.06, 1.2, 0, 0.55, 0).box(0x3a4238, 2.0, 0.03, 0.94, 0, 0.61, 0, 'b'); if (s < 0) figure(m, 'cavalry', 'bronze', 0.42, 0.1, 0.62, 0, -PI / 2); else figure(m, 'gunners', 'bronze', 0.34, -0.2, 0.62, 0, -PI / 2); }, { ...o, hp: 20, lift: 'MARBLE PEDESTAL', power: 0.95 });
     for (const e of [-1, 1]) put('grant_lion', nm, x + e * 1.12, z + s * 1.5, [1.0, 0.5, 0.75], (m) => { m.box('marble', 1.06, 0.12, 0.62, 0, 0.14, 0, 'b').box('marble', 0.92, 0.2, 0.48, 0, 0.26, 0, 'b'); m.at(0.02, 0, PI, () => lion(m, LION, 0.82), 0.46); }, { ...o, hp: 9, lift: 'BRONZE LION', power: 0.7 });
   }
   put(id, nm, x, z, [3.5, 3.5, 1.7], (m) => {
     m.box('marble', 4.0, 0.07, 3.5, 0, 0, 0, 'b').box('marble', 3.6, 0.07, 3.5, 0, 0.07, 0, 'b'); for (const [w, d, y, h] of [[2.3, 1.9, 0.14, 0.1], [2.05, 1.6, 0.24, 0.1], [1.8, 1.34, 0.34, 0.14], [1.52, 0.86, 0.48, 1.0], [1.66, 0.98, 1.48, 0.08], [1.58, 0.92, 1.56, 0.06]]) m.box('marble', w, h, d, 0, y, 0, 'b');
     for (const s of [-1, 1]) { const w = (a, b, y0, y1, c, k) => (s > 0 ? m.wall(c, [a, 0.43 + k], [b, 0.43 + k], y0, y1) : m.wall(c, [b, -0.43 - k], [a, -0.43 - k], y0, y1)); w(-0.56, 0.56, 0.7, 1.24, 0x2f372f, 0.006); w(-0.52, 0.52, 0.74, 1.2, 0x4c584a, 0.01); }
-    m.box(0x3a4238, 1.3, 0.03, 0.66, 0, 1.62, 0, 'b');
+    m.box(0x3a4238, 1.3, 0.03, 0.66, 0, 1.62, 0, 'b'); figure(m, 'grant', 'bronze', 0.5, 0.04, 1.64, 0, -PI / 2);
   }, { ...o, hp: 40, H: 1.7 });
 }
 

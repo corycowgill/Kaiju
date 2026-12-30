@@ -1,6 +1,7 @@
 // Capitol Hill: the Capitol, the Supreme Court, the Library's three buildings, the offices of the House and the Senate, the Folger, Union
 // Station and the post office beside it. Each is built about its middle, +x east and +z south, from the survey's outline (r, a ring) and
 // the heights in life (.2 u a metre). dcBuildings.js puts them on the map.
+import { figure } from './dcStatues.js';
 import { portico, base, palace, dome, tower, office, fl, rect, tidy, turn, flags } from './dcOrders.js';
 
 const PI = Math.PI, N = PI, E = PI / 2, W = -PI / 2; // (a face's turn: a portico is made facing +z, south)
@@ -41,7 +42,7 @@ function capitol(m) {
   if (!m.far) for (let i = 0; i < 36; i++) { const a = (i + 0.5) / 36 * 2 * PI; m.at(X, Z, a, () => { for (let j = 0; j < k; j++) { const [r0, y0] = sh[j], [r1, y1] = sh[j + 1], q = 0.055 * (1 - j / k * 0.62); m.quad(w, [r0 + 0.045, y0 + 0.02, q], [r0 + 0.045, y0 + 0.02, -q], [r1 + 0.04, y1 + 0.03, -q], [r1 + 0.04, y1 + 0.03, q]); if (j < 6) for (const s of [1, -1]) m.quad(w, ...(s > 0 ? [[r0 - 0.03, y0, q], [r0 + 0.045, y0 + 0.02, q], [r1 + 0.04, y1 + 0.03, q], [r1 - 0.03, y1, q]] : [[r0 + 0.045, y0 + 0.02, -q], [r0 - 0.03, y0, -q], [r1 - 0.03, y1, -q], [r1 + 0.04, y1 + 0.03, -q]])); } }); if (i % 3 === 0) for (const j of [2, 5, 7]) { const [r0, y0] = sh[j]; m.at(X, Z, a + PI / 36 + PI / 2, () => m.arch('sash2', 0.14, 0.24, 0, y0 + 0.02, r0 + 0.03, 5)); } }
   const [rt, yt] = sh[k]; L([[rt + 0.1, yt - 0.06], [1.02, yt + 0.02], [1.02, yt + 0.16], [0.9, yt + 0.16], [0.9, yt + 0.42], [1.0, yt + 0.44], [1.0, yt + 0.5], [0.56, yt + 0.5], [0.5, yt + 1.5]], m.far ? 8 : 20);
   if (!m.far) for (let i = 0; i < 12; i++) { const a = i / 12 * 2 * PI; m.column(w, X + Math.cos(a) * 0.72, yt + 0.5, Z - Math.sin(a) * 0.72, 0.92, 0.055, 'plain'); m.at(X, Z, a + PI / 12 + PI / 2, () => m.arch('tall', 0.16, 0.7, 0, yt + 0.6, 0.545, 4)); }
-  L([[0.8, yt + 1.4], [0.84, yt + 1.56], [0.6, yt + 1.6], [0.6, yt + 1.86], [0.52, yt + 1.92], [0.36, yt + 2.26], [0.2, yt + 2.36], [0.2, yt + 2.5]], m.far ? 8 : 20); L([[0.16, yt + 2.5], [0.24, yt + 2.62], [0.16, yt + 2.76], [0.001, yt + 2.8]], m.far ? 6 : 12, 0x3f4a47); // (the globe the Statue of Freedom stands on: she is a figure, and not made here)
+  L([[0.8, yt + 1.4], [0.84, yt + 1.56], [0.6, yt + 1.6], [0.6, yt + 1.86], [0.52, yt + 1.92], [0.36, yt + 2.26], [0.2, yt + 2.36], [0.2, yt + 2.5]], m.far ? 8 : 20); L([[0.16, yt + 2.5], [0.24, yt + 2.62], [0.16, yt + 2.76], [0.001, yt + 2.8]], m.far ? 6 : 12, 0x3f4a47); figure(m, 'freedom', 'bronze', 0.64, X, yt + 2.78, Z, E); // (Freedom on her globe, looking east)
   // ---- the terrace: arcaded wall, balustrade, planted beds; the two west stairs and their landing
   const t = 0.98, TR = [[-13.8, 26], [5.6, 26], [5.6, 22.9], [-9.3, 22.9], [-9.3, -22.9], [5.6, -22.9], [5.6, -26], [-13.8, -26], [-13.8, -12], [-15.9, -12], [-15.9, 12], [-13.8, 12]];
   m.faces([TR], 0, (i, a, b, len) => ({ m: st, bay: 1.25, least: 2, floors: [fl(t, 'small', { w: 0.3, y: 0.3, t: 0.74 })] })); m.band(st, [TR], t - 0.1, 0.12, 0.08); m.cap(0xcfcbc0, [TR], t);
@@ -85,9 +86,9 @@ function jeffersonLibrary(m, r) {
       m.storey(st, -4.6, 4.6, 3.86, 4.75, [-3, -2, -1, 0, 1, 2, 3].map((x) => ({ x, w: 0.4, y: 4.05, t: 4.55, pic: 'oval', deep: 0.05 }))); for (const s of [-1, 1]) m.box(st, 1.2, 5.1, 0.35, s * 4.05, 0, 0.15, 'n');
     });
     m.band(st, [rect(-4.6, 0, 4.6, 2.2)], 4.65, 0.14, 0.12); m.skirt('slate', [rect(-4.5, 0.1, 4.5, 2.2).map(([x, z]) => [x, z])], 4.79, 0.7, 0.7, 0x6b6e70); flags(m, [[0, 1]], 5.4, 2.2);
-    // the double stair, and the basin of Neptune under it (his court of bronze is not made here)
+    // the double stair, and the basin of Neptune under it
     for (const s of [-1, 1]) m.at(s * 1.9, 4.2, s * PI / 2, () => m.steps(st, 1.5, 1.05, 2.6, 10, 0, 0, 0.16)); m.box(st, 3.9, 1.05, 2.0, 0, 0, 3.4, 'n'); m.box(st, 9.6, 1.05, 1.3, 0, 0, 2.8, 'n'); m.rail(st, [-4.7, 3.42], [-1.95, 3.42], 1.05, 0.22, 0.9); m.rail(st, [1.95, 3.42], [4.7, 3.42], 1.05, 0.22, 0.9); m.rail(st, [-1.9, 4.4], [1.9, 4.4], 1.05, 0.22, 0.95);
-    for (const x of [-1.2, 0, 1.2]) { m.arch(0x2c2a25, 0.78, 0.92, x, 0.05, 4.42); if (!m.far) for (let k = 0; k < 7; k++) { const a = PI * k / 6; m.at(x + Math.cos(a) * 0.43, 4.42, 0, () => m.at(0, 0, 0, () => m.box(st, 0.13, 0.13, 0.1, 0, 0, 0.03, 'n'), 0.51 + Math.sin(a) * 0.43)); } } m.lathe(st, [[2.5, 0], [2.5, 0.26], [2.36, 0.26], [2.36, 0.16]], m.far ? 8 : 20, 0, 4.42, { a0: PI, a1: 2 * PI }); m.disc(0x4c7f86, 2.36, m.far ? 8 : 20, 0, 0.18, 4.42);
+    for (const x of [-1.2, 0, 1.2]) { m.arch(0x2c2a25, 0.78, 0.92, x, 0.05, 4.42); if (!m.far) for (let k = 0; k < 7; k++) { const a = PI * k / 6; m.at(x + Math.cos(a) * 0.43, 4.42, 0, () => m.at(0, 0, 0, () => m.box(st, 0.13, 0.13, 0.1, 0, 0, 0.03, 'n'), 0.51 + Math.sin(a) * 0.43)); } } m.lathe(st, [[2.5, 0], [2.5, 0.26], [2.36, 0.26], [2.36, 0.16]], m.far ? 8 : 20, 0, 4.42, { a0: PI, a1: 2 * PI }); m.disc(0x4c7f86, 2.36, m.far ? 8 : 20, 0, 0.18, 4.42); m.lathe(0x6f6a5e, [[0.52, 0.16], [0.44, 0.36], [0.3, 0.42], [0.001, 0.42]], 7, 0, 5.0); figure(m, 'neptune', 'verd', 0.56, 0, 0.34, 5.0);
   });
   m.at(8.1, 0, E, () => { m.box(st, 9, 4.3, 2, 0, 0, 1, 'n'); m.box('white', 4.6, 3.6, 3.2, 0, 0, 3.4, 'n'); m.at(0, 5, 0, () => m.storey('white', -2.3, 2.3, 0, 3.6, [-1.4, 0, 1.4].map((x) => ({ x, w: 0.6, y: 0.4, t: 2.6, pic: 'tall', deep: 0.1 })))); });
   // the arms to the octagon, the octagon, its eight great half-round windows, the collar and the lantern with the torch

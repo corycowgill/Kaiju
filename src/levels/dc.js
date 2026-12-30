@@ -38,12 +38,13 @@ import { GONE, buildYards, markLots } from './dcYards.js';
 import { hangFronts } from './dcFronts.js';
 import { PARKS_URL, survey, layParks, grounds } from './dcParks.js';
 import { sites } from './dcSites.js';
-import { HERE, buildMonuments } from './dcMonuments.js';
+import { HERE, OPEN, buildMonuments } from './dcMonuments.js';
 import { buildSquares, onTheKerb } from './dcSquares.js';
 import { standVehicles } from './dcStanding.js';
 import { buildWaterfront } from './dcWaterfront.js';
 import { buildHonor } from './dcHonor.js';
 import { TownPeople, loadTownPeople, wallsOf } from './townPeople.js';
+import { loadStatues } from './dcStatues.js';
 import { peopleTown } from './dcPeople.js';
 
 // Real buildings from tools/chicago_buildings (KAIJU_CITY=dc): one-off models at true size on their
@@ -91,6 +92,13 @@ export async function loadDcLayout() {
   // stand square they were one huddle, wall in wall: the two outer rows are left)
   const yard = new Set(['b1864', 'b1865', 'b1878', 'b1880']);
   raw.buildings = raw.buildings.filter((o) => !yard.has(o.id));
+  // (the two circles below the Capitol: their lanes, drawn as wide as an avenue's, ran under the monuments; they go round further out, as in
+  //  life, and the monuments stand on islands of five yards' paving)
+  for (const [x, z, id] of [[306.4, -58.6, 'road_1658'], [306.4, -21.9, 'road_1663']]) {
+    const out = (p) => { const d = Math.hypot(p[0] - x, p[1] - z); return d > 3 && d < 4 ? [x + (p[0] - x) * 4.25 / d, z + (p[1] - z) * 4.25 / d] : p; };
+    for (const r of raw.roads) if (r.points.some((p) => Math.hypot(p[0] - x, p[1] - z) < 4)) { r.points = r.points.map(out); if (r.id === id) r.width = 3.2; }
+    if (raw.roadGraph) { raw.roadGraph.nodes = raw.roadGraph.nodes.map(out); for (const e of raw.roadGraph.edges) if (e.points.some((p) => Math.hypot(p[0] - x, p[1] - z) < 4)) { e.points = e.points.map(out); if (e.road === id) e.width = 3.2; } }
+  }
   _layout = LK.normalizeLayout(raw, { freeway: 5, least: { side: 1.3, h: 1.1 } });
   clearTheLine(_layout); _layout.buildings = _layout.buildings.filter((b) => !GONE.has(b.id)); // (the railway's bed: dcRail.js; the filling station: dcYards.js)
   // (what stands in a landmark, or whole in another lot, is not built, and a lot a house wide gets a house: lots.js)
@@ -119,7 +127,7 @@ export async function loadDcLayout() {
     const sg = await fetch(SIGNALS_URL, { cache: 'no-cache' });
     if (sg.ok) _layout.signals = (await sg.json()).signals;
   } catch (e) { /* no traffic lights */ }
-  const folk = loadTownPeople(); // (the people of the streets: dcPeople.js)
+  const folk = Promise.all([loadTownPeople(), loadStatues()]); // (the people of the streets: dcPeople.js; the figures of the monuments)
   for (const k in WAYS) try { // (the railway; the freeways as they stand on their piers: without the file they lie on the ground)
     const f = await fetch(WAYS[k], { cache: 'no-cache' });
     if (f.ok) _layout[k] = await f.json();
@@ -661,7 +669,7 @@ export function buildDc(scene, world, opts, K) {
     // (streets.js: pavements, kerbs, carriageways and paint, the same for every city)
     const tint = L.lanes ? dcGround(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 'asphalt') : null;
     if (tint) tint.color.copy(asphalt.color);
-    streets = LK.layStreets({ K, scene, roads, ...(L.lanes ? { tint, wear: !lite, minorW: 2, walk: 1.1, bar: 0.42, rails: 0.09, walks: grounds(M, D) } : null), addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, bend: 0.55 /* (cut back further, a signal at the corner stood in the gutter) */, majorW: MAJOR_W, freeways: 'dressed', chains, decks });
+    streets = LK.layStreets({ K, scene, roads, ...(L.lanes ? { tint, wear: !lite, minorW: 2, walk: 1.1, bar: 0.42, rails: 0.09, walks: grounds(M, D), guides: 4 } : null), addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, bend: 0.55 /* (cut back further, a signal at the corner stood in the gutter) */, majorW: MAJOR_W, freeways: 'dressed', chains, decks });
     freewayMats = { concrete: M.concrete, asphalt, white: M.whiteLine, yellow: M.yellow, under: asphalt };
   }
   K.setCarNet(net);
@@ -693,6 +701,7 @@ export function buildDc(scene, world, opts, K) {
     const pink = standing.filter((t) => t[2] === 'cherry').length, share = Math.min(1, (TREE_CAP - pink) / Math.max(1, standing.length - pink));
     const small = (x, z) => { for (const [x0, z0, x1, z1, k] of L.survey?.small || []) if (x > x0 && x < x1 && z > z0 && z < z1) return k; return 1; }; // (the young and the clipped trees of the small gardens)
     for (const [x, z, kind] of standing) {
+      if (OPEN.some(([a, b, r]) => (x - a) ** 2 + (z - b) ** 2 < r * r)) continue;
       if (share < 1 && kind !== 'cherry' && _spot(x, z) > share) continue;
       if (isWater(x, z) && !L.survey || !L.survey && onRoad(x, z, 0.3) || onLandmark(x, z) && !L.survey || inRingBox(x, z) || inLane(x, z) || streets.bare(x, z, 0.05) || decks.at(x, z, null, 0.6)) continue;
       scene.add(makeParkTree(x, z, (0.84 + _spot(z, x) * 0.3) * small(x, z), kind)); trees++;

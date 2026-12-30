@@ -1,11 +1,17 @@
 // The Mall and the President's end of town: the temples of Lincoln and Jefferson, the White House and its west wing, the Treasury, the
 // National Archives, the two halves of the National Gallery, Natural History, the Castle, Agriculture, the Holocaust Museum, the Bureau of
 // Engraving, the State Department and the Kennedy Center. As in dcHill.js: about the middle of each, +x east, +z south, .2 u a metre.
+import { figure } from './dcStatues.js';
 import { portico, base, palace, dome, tower, fl, grow, rect, tidy, turn, flags, along } from './dcOrders.js';
 
 const PI = Math.PI, N = PI, E = PI / 2, W = -PI / 2;
 const court = (...q) => turn(rect(...q), true);
-/** The Lincoln Memorial. Thirty-six Doric columns round a cella, the attic with its festoons over them; the terrace it stands on. The seated figure is not made here: its pedestal waits in the chamber. */
+/** The man in his chair, k to each of its metres: its arms are bundles of rods, a flag is thrown over them (that is of a piece with him: dcStatues.js). */
+function seatOfLincoln(m, k) {
+  const st = 'sMarble', b = (w, h, d, x, y, z) => m.box(st, w * k, h * k, d * k, x * k, y * k, z * k); if (figure(m, 'lincoln', 'marble', k), !m.far) for (const s of [-1, 1]) for (let i = 0; i < 9; i++) { const a = PI * (i / 8 - 0.0); m.cyl(st, 0.02 * k, 0.02 * k, 0.84 * k, 5, (s * 0.52 + Math.cos(a) * 0.082) * k, 0, (0.24 + Math.sin(a) * 0.082) * k); }
+  for (const s of [-1, 1]) { b(0.19, 0.86, 0.62, s * 0.52, 0, -0.05); m.cyl(st, 0.085 * k, 0.085 * k, 0.865 * k, 10, s * 0.52 * k, 0, 0.24 * k); } b(0.9, 0.47, 0.62, 0, 0, -0.05); b(1.2, 1.0, 0.1, 0, 0, -0.41);
+}
+/** The Lincoln Memorial. Thirty-six Doric columns round a cella, the attic with its festoons over them; the terrace it stands on. He sits in the chamber, looking east. */
 function lincoln(m) {
   const st = 'marble', T = 0.86, B = 1.46, h = 2.56, Y = B + h; // terrace, floor, columns
   const R = rect(-5.7, -7.85, 5.7, 7.85); m.walls('granite', [R], 0, T); m.band('granite', [R], T - 0.1, 0.12, 0.07); m.cap(0xd6d2c8, [R], T); m.cap(0x587a3a, [grow(R, -0.32)], T + 0.02);
@@ -17,12 +23,12 @@ function lincoln(m) {
   // the cella: walls with the great opening east, two Ionic screens within, the pedestal at its west end
   const c = rect(-2.4, -4.05, 2.4, 4.05), out = [[2.4, 1.3], [2.4, 4.05], [-2.4, 4.05], [-2.4, -4.05], [2.4, -4.05], [2.4, -1.3]], inn = [[2.2, 1.3], [2.2, 3.85], [-2.2, 3.85], [-2.2, -3.85], [2.2, -3.85], [2.2, -1.3]];
   for (let i = 0; i < 5; i++) { m.wall(st, out[i + 1], out[i], B, Y); m.wall(st, inn[i], inn[i + 1], B, Y); } m.wall(st, out[0], inn[0], B, Y); m.wall(st, inn[5], out[5], B, Y); m.cap(0xb9b2a4, [c], B + 0.004); m.cap(0xcfc8b8, [c], Y - 0.002, true);
-  for (const x of [-1.2, 0, 1.2]) for (const z of [-1.55, 1.55]) m.column(st, x, B, z, h, 0.13, 'ionic'); m.box(st, 1.0, 0.62, 1.05, -1.35, B, 0); m.box(st, 1.25, 0.12, 1.3, -1.35, B, 0); m.row(st, [2.3, -0.62], [2.3, 0.62], 2, B, h, 0.17, 'doric');
+  for (const x of [-1.2, 0, 1.2]) for (const z of [-1.55, 1.55]) m.column(st, x, B, z, h, 0.13, 'ionic'); m.box(st, 1.0, 0.62, 1.05, -1.35, B, 0); m.box(st, 1.25, 0.12, 1.3, -1.35, B + 0.62, 0); m.at(-1.47, 0, E, () => seatOfLincoln(m, 0.95), B + 0.74); m.row(st, [2.3, -0.62], [2.3, 0.62], 2, B, h, 0.17, 'doric');
   // the stairs: the short flight from the terrace, the long one between its cheek walls with the two urns' blocks
   m.at(3.7, 0, E, () => m.steps(st, 4.6, B, 1.4, 7, 0, 0.45, 0.3, T)); m.at(5.7, 0, E, () => { m.steps('granite', 4.8, T, 1.8, 9, 0, 0, 0.55); for (const s of [-1, 1]) { m.box('granite', 0.85, 0.55, 0.85, s * 2.7, 0, 2.3); m.cyl(st, 0.2, 0.32, 0.28, 10, s * 2.7, 0.55, 2.3); } });
 }
 
-/** The Jefferson Memorial: a ring of Ionic columns, open walls and a shallow dome; the portico toward the Tidal Basin and its stair. His figure is not made here: the pedestal of black granite stands under the dome. */
+/** The Jefferson Memorial: a ring of Ionic columns, open walls and a shallow dome; the portico toward the Tidal Basin and its stair. He stands under the dome on black granite. */
 function jefferson(m) {
   const st = 'marble', sg = m.far ? 20 : 44, B = 0.8, h = 2.5, Y = B + h, Z = 0.6;
   for (const [r, y0, y1] of [[8.2, 0, 0.32], [5.9, 0.32, 0.56], [5.6, 0.56, 0.68], [5.3, 0.68, B]]) { m.lathe(y0 ? st : 'granite', [[r, y0], [r, y1]], sg, 0, Z); m.disc(y0 ? 0xdad6cc : 0x5f8340, r, sg, 0, y1, Z); }
@@ -32,7 +38,7 @@ function jefferson(m) {
   const ga = 0.36; for (let k = 0; k < 4; k++) { const a0 = k * PI / 2 + ga, a1 = (k + 1) * PI / 2 - ga, p = (a, r) => [Math.cos(a) * r, Z - Math.sin(a) * r]; m.lathe(st, [[3.4, B], [3.4, Y]], m.far ? 4 : 8, 0, Z, { a0, a1 }); m.lathe(st, [[3.05, Y], [3.05, B]], m.far ? 4 : 8, 0, Z, { a0, a1 }); m.wall(st, p(a0, 3.05), p(a0, 3.4), B, Y); m.wall(st, p(a1, 3.4), p(a1, 3.05), B, Y); for (const s of [-1, 1]) m.column(st, Math.cos(k * PI / 2 + s * 0.16) * 3.22, B, Z - Math.sin(k * PI / 2 + s * 0.16) * 3.22, h, 0.14, 'ionic'); }
   m.lathe(st, [[3.5, Y + 0.5], [3.5, 5.0], [3.62, 5.02], [3.62, 5.16], [3.4, 5.16]], sg, 0, Z); const sh = []; for (let i = 0; i <= 10; i++) { const a = i / 10 * PI / 2; sh.push([3.44 * Math.cos(a), 5.16 + 2.05 * Math.sin(a)]); } if (!m.far) for (let i = 0; i < 4; i++) m.lathe(st, [[3.5 - i * 0.12, 5.16 + i * 0.13], [3.5 - i * 0.12, 5.29 + i * 0.13], [3.3 - i * 0.12, 5.29 + i * 0.13]], sg, 0, Z); m.lathe(st, m.far ? sh.filter((_, i) => i % 2 === 0) : sh, sg, 0, Z); m.cyl(st, 0.5, 0.42, 0.08, 16, 0, 7.18, Z);
   m.lathe(0xc9c2b2, [...sh].map(([r, y]) => [r * 0.93, y - 0.16]).reverse().filter((_, i) => i % 2 === 0), m.far ? 10 : 20, 0, Z); m.lathe(st, [[3.05, 5.0], [3.05, Y]], m.far ? 10 : 24, 0, Z); // (within)
-  m.cyl(0x2b2b2c, 0.42, 0.42, 0.36, 12, 0, B, Z); m.cyl(0x232324, 0.32, 0.32, 0.1, 12, 0, B + 0.36, Z);
+  m.cyl(0x2b2b2c, 0.42, 0.42, 0.36, 12, 0, B, Z); m.cyl(0x232324, 0.32, 0.32, 0.1, 12, 0, B + 0.36, Z); figure(m, 'jefferson', 'bronze', 0.75, 0, B + 0.46, Z, N);
   m.at(0, -2.9, N, () => portico(m, { m: st, w: 5.9, d: 2.45, n: 8, y: B, h, r: 0.16, order: 'ionic', ent: 0.6, ped: 0.95, back: 1.4, rows: 2, thin: 1 })); // eight across, two ranks, the pediment
   m.at(0, -5.35, N, () => { m.steps(st, 6.2, B, 1.5, 8, 0, 0, 0.3); m.box('granite', 12.6, 0.3, 1.0, 0, 0, 2, 'n'); m.steps('granite', 7, 0.3, 1.2, 4, 0, 2.5); });
 }
@@ -90,7 +96,7 @@ function archives(m) {
   m.box(st, 21.6, B, 13.2, 0, 0, -0.4, 'b'); m.band(st, [rect(-10.8, -7, 10.8, 6.2)], 0, 0.3, 0.1);
   m.faces([rect(-9.3, -5.7, 9.3, 4.9)], B, { m: st, bay: 1.02, floors: [fl(h, { w: 0.46, y: 0.1, t: 0.86, pic: 'grid', deep: 0.12 })] }); m.entablature(st, [grow(R, -0.02)], T, ent, 0.36); m.cap(st, [R], T + 0.002, true); m.cap(0xc4beb0, [grow(R, 0.2)], T + ent);
   for (const s of [-1, 1]) { const z = s > 0 ? 5.35 : -6.15, x = s * 9.95; m.row(st, [-9.95, z], [-3.9, z], 7, B, h, c, 'corinthian').row(st, [3.9, z], [9.95, z], 7, B, h, c, 'corinthian').row(st, [x, -5.1], [x, 4.3], 10, B, h, c, 'corinthian'); }
-  for (const [z, ry, run] of [[5.6, 0, 1.9], [-6.4, N, 1.0]]) m.at(0, z, ry, () => { portico(m, { m: st, w: 7.2, d: 1.55, n: 8, y: B, h, r: 0.19, order: 'corinthian', ent, ped: 1.0, back: 2.4, rows: 2, roof: st }); m.steps('granite', 6.4, B, run, 9, 0, 1.6, 0.5); if (ry === 0) { m.pic('bronzeDoor', [-0.75, -0.68], [0.75, -0.68], B, B + 2.35); m.text('archives', 0.24, 0, T + 0.27, 1.5); } else m.pic('bronzeDoor', [-0.5, -0.68], [0.5, -0.68], B, B + 1.7); for (const s of [-1, 1]) m.box(st, 0.9, 0.95, 0.9, s * 3.75, 0, 1.9 + run * 0.4); });
+  for (const [z, ry, run] of [[5.6, 0, 1.9], [-6.4, N, 1.0]]) m.at(0, z, ry, () => { portico(m, { m: st, w: 7.2, d: 1.55, n: 8, y: B, h, r: 0.19, order: 'corinthian', ent, ped: 1.0, back: 2.4, rows: 2, roof: st }); m.steps('granite', 6.4, B, run, 9, 0, 1.6, 0.5); if (ry === 0) { m.pic('bronzeDoor', [-0.75, -0.68], [0.75, -0.68], B, B + 2.35); m.text('archives', 0.24, 0, T + 0.27, 1.5); } else m.pic('bronzeDoor', [-0.5, -0.68], [0.5, -0.68], B, B + 1.7); for (const s of [-1, 1]) { m.box(st, 0.9, 0.95, 0.9, s * 3.75, 0, 1.9 + run * 0.4); figure(m, s * (ry ? -1 : 1) > 0 ? 'robed_man' : 'robed_woman', 'stone', 0.66, s * 3.75, 0.95, 1.8 + run * 0.4); } });
   // the attic: a plain storey, then the block of the stacks
   palace(m, [rect(-8.2, -5, 8.2, 4.2)], { m: st, y0: T + ent, bay: 1.2, floors: [{ h: 1.35 }], ent: 0.28, ek: 0.1 }); palace(m, [rect(-7.3, -4.3, 7.3, 3.5)], { m: st, y0: T + ent + 1.63, bay: 1.1, floors: [{ h: 0.4 }, fl(1.55, { w: 0.3, y: 0.06, t: 0.94, pic: 'louvre', deep: 0.08 }), { h: 0.35 }], ent: 0.3, ek: 0.12 }); m.box(0xb7b1a4, 5, 0.5, 3, 0, 8.83, -0.4, 'b');
   m.flag(0, 6.3, 5.2, 2.2); m.flag(0, 6.3, -6, 2.2);

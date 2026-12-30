@@ -1,6 +1,7 @@
 // What stands in Washington's squares and gardens and on the Mall: the carousel, kiosks, food trucks, gates and works in the gardens,
 // Columbus Circle, the Capitol's east plaza, the Metro's ways down, the plans laid in the paving; and the smaller waters that run.
 // Units: .2 u a metre. +X east, -Z north. (The memorials: dcMonuments.js; the ground under all of it: dcParks.js.)
+import { figure } from './dcStatues.js';
 import * as THREE from 'three';
 import { Mason, material, smooth } from './dcMason.js';
 import { Y, THINGS, cut } from './dcParks.js';
@@ -152,9 +153,9 @@ function capitolHill(S) {
   { const id = 'columbus_fountain', nm = 'Columbus Fountain', x = 405.5, z = -186.3, b = put(id, nm, x, z, [4.4, 3.4, 3.35], (m) => {
       m.box('marble', 1.9, 0.14, 1.5, 0, 0, -0.6).box('marble', 1.5, 0.62, 1.0, 0, 0.14, -0.6).box('marble', 1.62, 0.08, 1.12, 0, 0.76, -0.6).box('marble', 0.84, 0.4, 0.84, 0, 0.84, -0.6).box('marble', 0.96, 0.07, 0.96, 0, 1.24, -0.6).box('marble', 0.56, 1.3, 0.56, 0, 1.31, -0.6, 'tb').box('marble', 0.7, 0.1, 0.7, 0, 2.61, -0.6); ball(m, 'marble', 0.26, 0, 2.98, -0.6, 16);
       for (let i = 0; i < 4; i++) { const a = i * PI / 2 + PI / 4; m.at(cos(a) * 0.27, -0.6 + sin(a) * 0.27, -a, () => { tube(m, 'marble', [[0, 2.71, 0], [0.03, 2.84, 0], [0.06, 2.93, 0]], [0.05, 0.06, 0.02], 5); for (const s of [-1, 1]) m.quad('marble', [0, 2.74, 0], [0.02, 2.86, s * 0.2], [0, 3.0, s * 0.26], null).quad('marble', [0.02, 2.86, s * 0.2], [0, 2.74, 0], [0, 3.0, s * 0.26], null); }); }
-      // the prow of a ship over the basin, the pedestal where he is to stand above it
+      // the prow of a ship over the basin, he stands above it; the old world and the new sit to either side
       m.box('marble', 0.42, 0.36, 0.5, 0, 0.84, 0.0); tube(m, 'marble', [[0, 0.42, -0.1], [0, 0.44, 0.4], [0, 0.62, 0.8]], [0.3, 0.24, 0.02], 8); m.lathe('marble', [[2.05, 0], [2.0, 0.14], [2.1, 0.17], [2.1, 0.22], [1.9, 0.22], [1.88, 0.1]], 22, 0, 0, { a0: PI, a1: 2 * PI }); m.lathe(WATER, [[1.9, 0.15], [0.001, 0.15]].reverse(), 22, 0, 0, { a0: PI, a1: 2 * PI });
-      dish(m, 'marble', 0.7, 0.14, 0.4, 0, 0.7, 0.16);
+      dish(m, 'marble', 0.7, 0.14, 0.4, 0, 0.7, 0.16); figure(m, 'columbus', 'marble', 0.55, 0, 1.2, 0.02); for (const s of [-1, 1]) figure(m, 'robed_man', 'marble', 0.42, s * 0.5, 0.84, -0.5, s * PI / 2);
     }, { hp: 60, lift: 'COLUMBUS FOUNTAIN', power: 1.3, H: 3.3, phone: 1, ry: 0.22 });
     if (b) jets.of(b, (j) => { const f = (a, y, c) => [x + a * cos(0.22) + c * sin(0.22), y, z - a * sin(0.22) + c * cos(0.22)]; for (const a of [-1.2, -0.7, 0.7, 1.2]) j.arc(f(a, 0.5, -0.1), f(a * 1.05, 0.16, 0.8), 0.2, 0.06); const [p, , q] = f(0, 0, 0.7); j.spill(p, q, 0.7, 0.4, 0.16, 0.06, 14); });
     for (const s of [-1, 1]) put('columbus_lion_' + (s < 0 ? 'west' : 'east'), nm, x + s * 3.1 * cos(0.22), z - s * 3.1 * sin(0.22) - 0.2, [1.3, 0.6, 0.86], (m) => { m.box('marble', 1.2, 0.3, 0.56).box('marble', 1.26, 0.05, 0.62, 0, 0.3, 0); m.at(0, 0, 0, () => lion(m, 'marble', 1), 0.35); }, { ry: -PI / 2 + 0.22, hp: 18, lift: 'MARBLE LION', power: 0.9 });

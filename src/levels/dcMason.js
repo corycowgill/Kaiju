@@ -28,9 +28,11 @@ const STONE = { marble: '#eeebe4', pink: '#dfcfc4', lime: '#cfc8ba', granite: '#
 /** Pictures of 64 x 128 (two rows of 32), by name. */
 /** ...and where the picture of number i begins, from the top: two rows, and two more further down. */
 const picY = (i) => (i < 64 ? BAND.pics[0] + Math.floor(i / 32) * 128 : BAND.pics3[0] + Math.floor(i / 32 - 2) * 128);
+/** What statues are cast in or cut from: plain fields in the picture (the joints of laid stone are not drawn over those). */
+const CAST = { sMarble: '#e9e5dc', sStone: '#cbc5b8', sPink: '#cdb3a5', sBronze: '#50463a', sVerd: '#5a7d6d', sGold: '#caa24a', sSteel: '#868e90', sWhite: '#efeeea' };
 const PICS = ['sash', 'sashDark', 'office', 'grid', 'tall', 'steel', 'shop', 'door', 'bronzeDoor', 'glassDoor', 'pane', 'flag', 'dcflag', 'louvre', 'stained', 'clock',
   'storefront', 'grille', 'garage', 'blind', 'aluDoor', 'sign', 'frieze0', 'frieze1', 'frieze2', 'frieze3', 'screenA', 'screenB', 'rose', 'fin', 'wreath', 'shade',
-  'seal', 'brickw', 'warm', 'sash2', 'flagRed', 'flagGreen', 'awnRed', 'awnGreen', 'awnBlue', 'marquee', 'pennant', 'art0', 'art1', 'art2', 'neon', 'menu', 'oval', 'fan', 'vent', 'hatch', 'corona', 'wahluck', ...Array(10).fill(''),
+  'seal', 'brickw', 'warm', 'sash2', 'flagRed', 'flagGreen', 'awnRed', 'awnGreen', 'awnBlue', 'marquee', 'pennant', 'art0', 'art1', 'art2', 'neon', 'menu', 'oval', 'fan', 'vent', 'hatch', 'corona', 'wahluck', ...Object.keys(CAST), ...Array(2).fill(''),
   'ballast', 'hazard', 'grate', 'brickwalk'];
 /** Lettering: name -> [text, colour, ground]. Plain letters of the building's own name. */
 const TEXT = {
@@ -130,6 +132,7 @@ function draw(g) {
   at('fan', () => { fill('#3a3e40'); g.strokeStyle = under('#8a8f90'); g.lineWidth = 4; g.beginPath(); g.ellipse(32, 64, 28, 56, 0, 0, 7); g.stroke(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; g.beginPath(); g.moveTo(32, 64); g.lineTo(32 + Math.cos(a) * 26, 64 + Math.sin(a) * 52); g.stroke(); } }); at('vent', () => { fill('#8a8d8c'); for (let y = 6; y < 128; y += 12) fill('#54585a', 4, y, 56, 6); }); at('hatch', () => { fill('#9aa09e'); bars('#6a706e', 2, 4, 2, 3); });
   at('wahluck', () => { fill('#dfcfc4'); g.fillStyle = under('#94503f'); g.font = '600 30px "Songti SC", SimSun, "Noto Serif CJK TC", serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.save(); g.scale(1.7, 1); /* (the house's name on its wall, in the machine's own letters: not a text of the game's, whose fonts lack one of the four) */ [0x83ef, 0x6a02, 0x5927, 0x5ec8].forEach((c, i) => g.fillText(String.fromCodePoint(c), 19, 17 + i * 31.4)); g.restore(); });
   at('corona', () => { fill('#30241a'); g.strokeStyle = under('#6a4f37'); for (let y = 0; y < 3; y++) for (let x = 0; x < 4; x++) { const X = x * 16 + 8, Y = y * 42.6 + 21.3; g.lineWidth = 2.6; g.beginPath(); g.ellipse(X, Y, 5.4, 14.5, 0, 0, 7); g.stroke(); g.lineWidth = 2; g.beginPath(); for (let k = 0; k < 4; k++) { const a = k * Math.PI / 4; g.moveTo(X - Math.cos(a) * 8, Y - Math.sin(a) * 21); g.lineTo(X + Math.cos(a) * 8, Y + Math.sin(a) * 21); } g.stroke(); } bars('#76593e', 1, 1, 2, 2); });
+  for (const k in CAST) at(k, () => fill(CAST[k]));
   // ---- fluting, and the teeth under a cornice: strips that run on along a wall
   for (const [q, s] of [['M', 'marble'], ['P', 'pink'], ['L', 'lime'], ['G', 'granite']]) {
     const c = STONE[s], [f0, fh] = BAND['flute' + q], [d0, dh] = BAND['dent' + q];
@@ -268,6 +271,7 @@ export class Mason {
   /** Where stuff lies in the picture for a point u along a wall, at height y: [px, py]. */
   _uv(m, u, y) {
     if (typeof m === 'number') { const i = cell(m); return [(i % 128) * 16 + 8, BAND.cells[0] + Math.floor(i / 128) * 16 + 8]; }
+    if (m in CAST) { const i = PICS.indexOf(m); return [(i % 32) * 64 + 32, picY(i) + 64]; }
     const [t, h] = BAND[m], k = Math.max(0, Math.min(1, (y + this.ty) / this.H)), e = h > 40 ? 3 : 2; return [u * PU, t + e + (h - 2 * e) * (1 - k)];
   }
   /** A quad (or, d left out, a triangle), anticlockwise from outside; uv: a corner's [px, py] each. */
@@ -312,7 +316,7 @@ export class Mason {
   /** Turned on a lathe about (x, z): profile [[r, y], ..] from the foot up; n sides; from angle a0 to a1 (0: +x, on toward -z). */
   lathe(m, prof, n, x = 0, z = 0, o = {}) {
     const a0 = o.a0 ?? 0, a1 = o.a1 ?? Math.PI * 2, u = o.u ?? null, H = prof.length - 1; let len = 0; const run = prof.map((p, i) => (i ? (len += Math.hypot(p[0] - prof[i - 1][0], p[1] - prof[i - 1][1])) : 0)), R = Math.max(...prof.map((p) => p[0]));
-    const flute = typeof m === 'string' && BAND[m][1] <= 16, lay = o.lay && typeof m !== 'number' && !flute;
+    const flute = typeof m === 'string' && BAND[m]?.[1] <= 16, lay = o.lay && typeof m !== 'number' && !flute;
     for (let k = 0; k < H; k++) {
       const [r0, y0] = prof[k], [r1, y1] = prof[k + 1]; if (r0 < 1e-5 && r1 < 1e-5) continue;
       const dl = Math.hypot(r1 - r0, y1 - y0) || 1, nr = (y1 - y0) / dl, ny = -(r1 - r0) / dl, v0 = this.P.length / 3;

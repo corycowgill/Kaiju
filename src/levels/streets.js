@@ -109,12 +109,13 @@ function _grow(pts, by) {
  * median(road, points) (optional: true if a planted strip or a barrier will stand along these; only its edges are painted then),
  * decks (optional, bridges.js: what lies on a bridge is laid at its height and handed over to it; with the chains it was made from),
  * walk, bar, bend (how long a crossing, how far apart its bars, how far a corner is cut back), tint (the asphalt with vertex colours: coloured lanes), wear (patches, plates and manholes on the streets with a rule).
+ * guides (from this length on, a street's way over a junction is dashed on: 0 none).
  * A road with a `rule` is marked by it: { lo, hi (where its traffic runs, right of the way it goes), n lanes, bus (of them, at the right),
  * walk ('edge' or 'all': brick along the kerb or all over, of the option walks { brick, green }), kerb (how far from its middle the kerb comes in before the houses: a pavement is laid on what is left), tracks ([{ o (its middle, right of the road's points), w, two (both ways in it), way, posts, green (at its ends only) }]: cycle lanes anywhere across it), open (no line down the middle), loose (beside another carriageway it is marked as one street with it),
  * bike (how wide a cycle lane at the left kerb), median, two (both ways) }, with road.way 1 or -1 where it is one-way.
  * Returns { on(x, z, pad): on a carriageway; signal(net, node, w): where a mast stands }.
  */
-export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile = 3, sw = 1.2, majorW = 6.9, minorW = 4, walk: WALK = 1.3, bar: BAR = 0.5, rails = 0, bend = 0.85, tint = null, paved = null, freeways = 'plain', chains = chainRoads(roads), decks = null, median = null, wear = false, walks = null }) {
+export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile = 3, sw = 1.2, majorW = 6.9, minorW = 4, walk: WALK = 1.3, bar: BAR = 0.5, rails = 0, bend = 0.85, tint = null, paved = null, freeways = 'plain', chains = chainRoads(roads), decks = null, median = null, wear = false, walks = null, guides = 0 }) {
   const { ribbon, quadAlong, geom } = LK;
   const idx = new Pieces(chains, 0.6, decks), wide = new Pieces(chains.filter((c) => c.ave || c.free), 7.6, decks), on = LK.roadIndex(roads, 0, 2);
   const uv = 1 / swTile, streets = chains.filter((c) => !c.free), free = chains.filter((c) => c.free);
@@ -274,6 +275,7 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
     for (const b of beside) if (b.in) { const e = Math.abs(b.d - mid) - Math.abs(mid); if (e < -0.05 || (e < 0.05 && b.c.id < c.id)) own = false; if (Math.abs(b.d) > 1.2) two = true; }
     return { twins, mid, half: (R - L) / 2, own, two };
   };
+  const bare = []; // (guides: the lengths of a street that run over a junction too wide to be left unmarked)
   const right = (p, dx, dz, o) => [p[0] - dz * o, p[1] + dx * o];
   /** The stretches of c that are clear, as [{ pts (its middle), n (pieces), half, two, from, to }]: from / to say what ends it. */
   const stretches = (c, step) => {
@@ -287,7 +289,7 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
       if (!u.own) { shut('other'); continue; }
       let hit = 0;
       for (const o of [u.mid, u.mid - u.half + 0.4, u.mid + u.half - 0.4]) { const v = across(x - dz * o, z + dx * o, dx, dz, c, u.twins, 0, h); if (v === 2) { hit = 2; break; } if (v > hit) hit = v; }
-      if (hit >= 2) { shut(hit === 2 ? 'junction' : 'slant'); continue; }
+      if (hit >= 2) { shut(hit === 2 ? 'junction' : 'slant'); if (guides) { const w = bare.at(-1); if (w && w.c === c && w.i === i) { w.pts.push(b); w.i++; } else bare.push({ c, i: i + 1, pts: [a, b], open: i > 0 }); } continue; }
       if (run && (Math.abs(u.mid - run.mid) > 0.3 || Math.abs(u.half - run.half) > 0.5 || u.two !== run.two)) shut('other');
       if (!run) run = { pts: [right(a, dx, dz, u.mid)], from: was, mid: u.mid, half: u.half, two: u.two, twins: u.twins };
       run.pts.push(right(b, dx, dz, u.mid)); run.mid = u.mid; run.half = u.half;
@@ -354,6 +356,24 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
         }
       } else dashes(c, pts, t0 + 0.5, t1);
     }
+  }
+  if (guides) guide();
+  /** Over a wide junction the lanes are led on in dashes, those of the longest way first; none within a hand of other paint, nor across another way's. */
+  function guide() {
+    const at = new Map(), key = (x, z) => _hash(Math.floor(x), Math.floor(z)), put = (x, z, who) => { const k = key(x, z); (at.get(k) || at.set(k, []).get(k)).push([x, z, who]); };
+    const taken = (x, z, r, who) => { for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) for (const p of at.get(key(x + a, z + b)) || []) if ((who === undefined || p[2] !== who) && Math.hypot(p[0] - x, p[1] - z) < r) return true; return false; };
+    for (const [g, who] of [[wht, 0], [yel, 0], [zeb, 0]]) for (let i = 0; i < g[2].length; i += 3) for (let e = 0; e < 3; e++) { const a = g[2][i + e] * 3, b = g[2][i + (e + 1) % 3] * 3, dx = g[0][b] - g[0][a], dz = g[0][b + 2] - g[0][a + 2], n = Math.ceil(Math.hypot(dx, dz) / 0.45); for (let k = 0; k < n; k++) put(g[0][a] + dx * k / n, g[0][a + 2] + dz * k / n, who); }
+    const runs = bare.map((q) => ({ ...q, len: length(q.pts) })).filter((q) => q.len >= guides).sort((a, b) => b.len * b.c.hw - a.len * a.c.hw);
+    runs.forEach((q, id) => {
+      const { c } = q, r = c.road.rule, one = !!c.road.way, lines = []; cur = c;
+      if (r) { const W = (r.hi - r.lo) / r.n; for (const s of r.two ? [1, -1] : [c.road.way || 1]) for (let k = r.two ? 0 : 1; k < r.n; k++) if (k || s > 0) lines.push([k ? s * (r.lo + W * k) : 0, k ? wht : yel]); }
+      else { const n = Math.max(2, Math.round(c.hw * 2 / 1.75)); for (let k = 1; k < n; k++) { const o = -c.hw + c.hw * 2 * k / n; lines.push([o, !one && n % 2 === 0 && k === n / 2 ? yel : wht]); } }
+      const P = _straighten(q.pts);
+      for (const [o, to] of lines) along(P, 0.7, q.len - 0.7, 2.3, (x, z, dx, dz) => {
+        const X = x - dz * o, Z = z + dx * o; for (const t of [-0.55, 0, 0.55]) if (taken(X + dx * t, Z + dz * t, 0.62, id + 1) || !on(X + dx * t, Z + dz * t, -0.2)) return;
+        dab(to, X, Z, dx, dz, 1.0, LW * 0.75, Y_LINE); for (const t of [-0.5, 0, 0.5]) put(X + dx * t, Z + dz * t, id + 1);
+      });
+    });
   }
   /** The marks of a street with a rule: lanes, bus lanes in red, the cycle lane in green, what divides the two ways, the stop lines. */
   function ruled(c, r, body, len, A, B) {

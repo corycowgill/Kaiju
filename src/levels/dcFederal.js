@@ -1,6 +1,7 @@
 // The Federal Triangle under its one cornice (Commerce, the Clinton buildings with the hemicycle and the Mellon Auditorium, Internal Revenue,
 // Justice, Trade), the District's own hall beside it; and the end of the Mall's other avenue: Union Station, the old City Post Office, the
 // Government Printing Office. As in dcHill.js: about the middle of each, +x east, +z south, .2 u a metre.
+import { figure } from './dcStatues.js';
 import { portico, base, palace, fl, grow, rect, turn, tidy, flags, along, arc, barrel } from './dcOrders.js';
 
 const PI = Math.PI, N = PI, E = PI / 2, W = -PI / 2;
@@ -94,7 +95,7 @@ function unionStation(m) {
   // the middle: three arches fifty feet high, six columns standing clear of the piers, each with its own length of cornice and a plinth on it
   const c = ring(cx - 5.8, 6, cx + 5.8, F - 0.5); m.faces(c, 0, (i) => (i === 0 ? { m: st, n: 1, floors: [{ h: 0.01 }] } : i === 2 ? null : { m: st, n: 1, floors: [{ h: T + 0.55 }] })); m.at(cx, F - 0.5, 0, () => { m.storey(st, -5.8, 5.8, 0, T, [-3.1, 0, 3.1].map((x) => ({ x, w: 2.0, y: 0.02, t: 3.02, arch: 1, pic: 'grid', deep: 0.7, frame: 0.12 }))); });
   m.entablature(st, c, T, 0.55, 0.3); const at = ring(cx - 5.6, 6, cx + 5.6, F - 0.7); m.walls(st, at, T + 0.55, 5.3); m.band(st, at, 5.14, 0.18, 0.12); m.cap(flat, at, 5.32); for (const s of [-1, 1]) { m.box(st, 1.7, 0.5, 3.2, cx + s * 4.65, 5.32, F - 2.3, 'b', flat); m.box(st, 1.2, 0.2, 2.6, cx + s * 4.65, 5.82, F - 2.3, 'b', flat); }
-  for (const x of [-5.15, -4.4, -1.55, 1.55, 4.4, 5.15]) { m.at(cx + x, F, 0, () => { m.box(st, 0.72, 0.5, 0.62, 0, 0, 0, 'b'); m.column(st, 0, 0.5, 0.02, h - 0.2, 0.225, 'ionic'); m.box(st, 0.66, 0.5, 0.66, 0, T, 0); m.box(st, 0.78, 0.08, 0.78, 0, T + 0.5, 0); if (Math.abs(x) < 5) m.box(st, 0.5, 0.42, 0.42, 0, T + 0.58, 0, 'b'); }); }
+  for (const x of [-5.15, -4.4, -1.55, 1.55, 4.4, 5.15]) { m.at(cx + x, F, 0, () => { m.box(st, 0.72, 0.5, 0.62, 0, 0, 0, 'b'); m.column(st, 0, 0.5, 0.02, h - 0.2, 0.225, 'ionic'); m.box(st, 0.66, 0.5, 0.66, 0, T, 0); m.box(st, 0.78, 0.08, 0.78, 0, T + 0.5, 0); m.box(st, 0.5, 0.42, 0.42, 0, T + 0.58, 0, 'b'); figure(m, Math.round(x * 10) % 2 ? 'robed_stand' : 'robed_stand_b', 'stone', 0.62, 0, T + 1.0, 0); }); } // (Fire, Electricity, Freedom, Imagination, Agriculture, Mechanics)
   m.text('union', 0.3, cx, 4.45, F - 0.68, 3); m.steps(st, 11, 0.16, 0.34, 2, cx, F + 0.3); m.at(cx, F - 0.5, 0, () => { for (const x of [-3.1, 0, 3.1]) for (const d of [-0.55, 0, 0.55]) m.pic('door', [x + d - 0.2, -0.66], [x + d + 0.2, -0.66], 0.02, 0.62); });
   // the Main Hall's vault, its half-round windows to east and west; the concourse
   const H = ring(cx - 7, -0.9, cx + 7.4, 8.7); m.walls(st, H, 0, 3.8); m.band(st, H, 3.6, 0.2, 0.14); m.cap(flat, H, 3.8); barrel(m, cx - 6.6, cx + 7, 3.9, 4.3, 3.8, 3.4, { win: 'grid', ribs: 7, roof: 'lead' });
