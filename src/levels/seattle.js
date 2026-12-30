@@ -27,6 +27,8 @@ import { pierDecks, PIER_Y } from './piers.js';
 import { raiseFreeways } from './freeway.js';
 import { sinkFreeway } from './seattleFreeway.js';
 import { layBlocks } from './seattleBlocks.js';
+import { hood } from './seattleHoods.js';
+import { hangFronts } from './seattleFronts.js';
 import { assetURL } from '../assetCache.js';
 import { splashPool } from './chicago_harbor.js';
 import { bakeShoreField, makeWaterMaterial, waterUniforms, waterFX } from './chicago_water.js';
@@ -53,7 +55,7 @@ for (const h of _HEROES) SEATTLE_LANDMARK_GLBS.push({ id: h.id, file: h.file, tr
 // The cartographer's layout (the integrator's placeholder before it: seattle_layout_placeholder.json,
 // devtools/seattle/integrator/make_placeholder.mjs)
 const LAYOUT_URL = './assets/levels/seattle_layout.json';
-const I5_URL = './assets/levels/seattle_i5.json', BLOCKS_URL = './assets/levels/seattle_blocks.json';
+const I5_URL = './assets/levels/seattle_i5.json', BLOCKS_URL = './assets/levels/seattle_blocks.json', FRONTS_URL = './assets/levels/seattle_fronts.json';
 // The cartographer's tree survey ([x, z, kind, osm]; layout meta.trees: false when there is none)
 const TREES_URL = './assets/levels/seattle_trees.json';
 // Where the traffic lights are, from the survey (tools/build_chicago_signals.py): { signals: [[x, z], ...] }
@@ -122,8 +124,8 @@ export async function loadSeattleLayout() {
       if (r.ok) _layout[key] = await r.json();
     } catch (e) { /* optional */ }
   }
-  // (the freeway's cut: seattleFreeway.js; the ground of the blocks: seattleBlocks.js)
-  for (const [k, u] of [['i5', I5_URL], ['blocks', BLOCKS_URL]]) { const q = await fetch(u, { cache: 'no-cache' }); if (q.ok) _layout[k] = await q.json(); }
+  // (the freeway's cut: seattleFreeway.js; the ground of the blocks: seattleBlocks.js; the shops: seattleFronts.js)
+  for (const [k, u] of [['i5', I5_URL], ['blocks', BLOCKS_URL], ['fronts', FRONTS_URL]]) { const q = await fetch(u, { cache: 'no-cache' }); if (q.ok) _layout[k] = await q.json(); }
   try {
     const sg = await fetch(SIGNALS_URL, { cache: 'no-cache' });
     if (sg.ok) _layout.signals = (await sg.json()).signals;
@@ -173,15 +175,21 @@ function _styled(defs, style) {
  *  height is within ~35% of h (a piece is scaled to the lot height, so a 50 m
  *  piece on a 90 m lot draws storeys 1.8x tall; else the nearest heights),
  *  then to the lot's style where any of those suit it. */
-function _sizedDefs(h, style) {
-  const all = _bucketDefs(LK.bucket(h));
+// Where a piece of the kit does not belong: the motor shop and the marine supply sheds outside SoDo, bungalows downtown, glass in Pioneer Square
+const NOT_IN = [
+  [/low_[gh]\./, /^(?!sodo|port|stadium)/], [/house_[abc]\./, /^(?!hill|uptown)/], [/house_d\./, /pioneer|core|retail|market|id|denny|sodo/], [/pioneer_/, /slu|denny|uptown/],
+  [/warehouse_/, /core|retail|denny|uptown|hill/], [/podium_|glasstower|officeslab|belltown_b/, /pioneer|market/], [/podium_|glasstower/, /^id|sodo|port/], [/garage_/, /market/], [/low_d\./, /pioneer|core|retail|denny/],
+];
+const _suits = (g, q) => !q || !NOT_IN.some(([f, w]) => f.test(g.file) && w.test(q));
+function _sizedDefs(h, style, q = null) {
+  let all = _bucketDefs(LK.bucket(h)); { const own = all.filter((g) => _suits(g, q)); if (own.length) all = own; }
   const off = (g) => (g.trueM ? Math.abs(Math.log(h / (g.trueM[1] * 0.2))) : 0);
   const near = all.filter((g) => off(g) < 0.3);
   const best = Math.min(...all.map(off));
   return _styled(near.length ? near : all.filter((g) => off(g) <= best + 0.15), style);
 }
-function _pickGeneric(h, avoid, rnd = Math.random, style = null) {
-  const all = _sizedDefs(h, style);
+function _pickGeneric(h, avoid, rnd = Math.random, style = null, q = null) {
+  const all = _sizedDefs(h, style, q);
   const fit = all.filter((g) => !g.maxH || h <= g.maxH);
   const own = fit.length ? fit : all;
   const ok = avoid ? own.filter((g) => !avoid.has(g.url)) : own;
@@ -949,7 +957,7 @@ export function buildSeattle(scene, world, opts, K) {
       return;
     }
     const rnd = _seeded(o.id + ':' + Math.round(o.x) + ':' + Math.round(o.z));
-    const url = _pickGeneric(o.h, null, rnd, o.style);
+    const quarter = hood(o.x, o.z), url = _pickGeneric(o.h, null, rnd, o.style, quarter);
     if (!url) {
       const b = new K.Building(o.x, o.z, aw, ad, o.h, { color, noDecor: true, noRoofProps: true, windows: { scale: 0.65, faces: lite ? 2 : 4, minH: 2.5 } });
       b.group.matrixAutoUpdate = false; b.group.updateMatrix();
@@ -983,7 +991,7 @@ export function buildSeattle(scene, world, opts, K) {
     const cx = Math.floor(o.x / 24), cz = Math.floor(o.z / 24);
     const avoid = new Set();
     for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const u of picked.get((cx + i) + ':' + (cz + j)) || []) avoid.add(u);
-    const pick = _pickGeneric(o.h, avoid, rnd, o.style) || url;
+    const pick = _pickGeneric(o.h, avoid, rnd, o.style, quarter) || url;
     const k = cx + ':' + cz;
     if (!picked.has(k)) picked.set(k, []);
     picked.get(k).push(pick);
@@ -991,9 +999,11 @@ export function buildSeattle(scene, world, opts, K) {
     // (read at the collapse: a fill row may have placed another kit piece than the pick)
     Object.defineProperty(b, 'debrisTint', { get() { return _stoneOf(this.glbUrl || pick); } });
     orient(b, o.w, o.d, o.rotY);
-    K.queueGLB({ url: pick, h: o.h, building: b, maxW: aw, maxD: ad, rotY: o.rotY || 0, pool: _sizedDefs(o.h, o.style).map((g) => g.url), stretch: 1.3, fill, lot: lotOf(o.w, o.d, o.rotY), y0: deckUnder(o.x, o.z, o.w, o.d, o.rotY), roof: roofFor(o, rnd) });
+    K.queueGLB({ url: pick, h: o.h, building: b, maxW: aw, maxD: ad, rotY: o.rotY || 0, pool: _sizedDefs(o.h, o.style, quarter).map((g) => g.url), stretch: 1.3, fill, lot: lotOf(o.w, o.d, o.rotY), y0: deckUnder(o.x, o.z, o.w, o.d, o.rotY), roof: roofFor(o, rnd) });
   };
   for (const o of L.buildings) if (!(lite && o.phoneSkip) && !(/^fill_/.test(o.id) && inRingBox(o.x, o.z, 12, 12))) placeBlock(o); // (what tools/infill_layout.mjs put on bare ground gives way to the Title Match's ring)
+
+  if (L.fronts && glb) stats.fronts = hangFronts({ scene, world, animators, buildings, lite, data: L.fronts });
 
   // ---- landmarks ----
   stats.landmarkTris = raiseLandmarks({ waters, animators, world, K, scene, buildings, grid, lite, roads, high: glb && !lite, names: new Map(L.landmarks.map((lm) => [lm.id, lm.name])), free: (x, z, hw, hd) => !onMat(x, z, hw, hd), cityW: world });

@@ -289,7 +289,7 @@ function makeTemplate(kind, variant, far) {
         const mid = start.clone().add(dir.clone().multiplyScalar(spread * .6)).add(new THREE.Vector3(0, -drop * .9, 0));
         const tip = start.clone().add(dir.clone().multiplyScalar(spread)).add(new THREE.Vector3(0, -drop + sp.upturn * spread * .5, 0));
         const r = sp.trunkR * (.3 - .2 * f);
-        if (far) wood.push(branch(start, tip, r, .03, 3));
+        if (far || f > .3 || !sp.upturn) wood.push(branch(start, tip, r, .03, 3)); // (under its needles a bend does not show)
         else { wood.push(branch(start, mid, r, r * .6, 3)); wood.push(branch(mid, tip, r * .6, .02, 3)); }
         const n = far ? Math.max(1, Math.ceil(sp.cards / 2)) : sp.cards;
         // sprays along the outer two thirds of the branch; cedar sprays hang (steeper pitch)
@@ -310,11 +310,11 @@ function makeTemplate(kind, variant, far) {
       const tip = new THREE.Vector3(dir.x * spread, tipH, dir.z * spread);
       if (far) wood.push(branch(top, tip, sp.trunkR * .42, .04, 4));
       else {
-        wood.push(branch(top, mid, sp.trunkR * .5, sp.trunkR * .3, 6));
-        wood.push(branch(mid, tip, sp.trunkR * .3, .05, 5));
+        wood.push(branch(top, mid, sp.trunkR * .5, sp.trunkR * .3, 5));
+        wood.push(branch(mid, tip, sp.trunkR * .3, .05, 3));
         const twig = tip.clone().add(dir.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), 1.0).multiplyScalar(spread * .3));
         twig.y -= sp.h * .06;
-        wood.push(branch(mid, twig, sp.trunkR * .18, .02, 4));
+        wood.push(branch(mid, twig, sp.trunkR * .18, .02, 3));
       }
       addCards(mid, tip, i, far ? Math.ceil(sp.cards / 2.5) : sp.cards);
     }
