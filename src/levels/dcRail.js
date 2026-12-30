@@ -164,7 +164,7 @@ function mouth(S, D, i, dir, keyOf, id = 'block_portal', name = null) {
     m.wall(0x0b0c0d, [-f + 0.32, w], [-f + 0.32, -w], h, h + 1.62).wall(DIM, [-f, -w + 0.01], [f - 0.35, -w + 0.01], h, h + 1.6).wall(DIM, [f - 0.35, w - 0.01], [-f, w - 0.01], h, h + 1.6).quad(DIM, [-f, h + 1.6, -w], [f - 0.3, h + 1.6, -w], [f - 0.3, h + 1.6, w], [-f, h + 1.6, w]).quad(DIM, [-f, h + 0.12, w], [f, h + 0.12, w], [f, h + 0.12, -w], [-f, h + 0.12, -w]);
     if (!m.far && !metro) { m.box(0x2d3032, 0.03, 0.03, W, f - 0.1, T + 0.42, 0); for (let k = -4; k <= 4; k++) m.box(0x2d3032, 0.03, 0.3, 0.03, f - 0.1, T + 0.13, k * W / 9); m.box(mat, 0.1, 0.32, 1.5, f + 0.03, T - 0.62, 0); }
     if (name) m.pic(words(name.toUpperCase(), '#5a564e', '#c6c4be', { font: '600 %px Georgia, serif' }), [f + 0.085, 0.72], [f + 0.085, -0.72], T - 0.58, T - 0.36);
-  }, { ry: Math.atan2(-d[1], d[0]), hp: 8, tile: keyOf(x, z), H: 4, tint: 0xb6b0a4, phone: true });
+  }, { ry: Math.atan2(-d[1], d[0]), hp: 60, whole: true, tile: keyOf(x, z), H: 4, tint: 0xb6b0a4, phone: true });
 }
 /** L'Enfant station: one platform on the bank's north side, a gabled roof of dark green steel, white globes, red panels. */
 const GREEN = 0x2c3a34, RED = 0x8f2430;
@@ -188,7 +188,7 @@ function station(S, D, keyOf) {
         const s = words("L'Enfant", '#22262a', '#f0eee6', { font: '600 %px Georgia, serif', edge: '#8f2430' }); m.box(RED, 0.34, 0.5, 0.08, -L / 3, 0.02, -0.12); for (const f of [0, Math.PI]) m.at(-L / 3, -0.12, f, () => m.pic(s, [-0.27, 0.05], [0.27, 0.05], 0.72, 0.92));
         m.box(0x5a4a3a, 0.62, 0.03, 0.18, 0.6, 0.16, -0.3).box(IRON, 0.03, 0.16, 0.14, 0.36, 0, -0.3).box(IRON, 0.03, 0.16, 0.14, 0.84, 0, -0.3).lathe(0x2f5fa8, [[0.07, 0], [0.075, 0.26], [0.001, 0.29]], 8, 1.5, -0.3);
       }, h + 0.22);
-    }, { ry: Math.atan2(-(b[2] - a[2]), b[0] - a[0]), hp: 4, tile: keyOf(x, z), H: 3, tint: 0x8c918c, phone: true });
+    }, { ry: Math.atan2(-(b[2] - a[2]), b[0] - a[0]), hp: 40, whole: true, tile: keyOf(x, z), H: 3, tint: 0x8c918c, phone: true });
   }
 }
 /** Behind Union Station: seven tracks at the city's own height, their platforms' long white roofs, portals with the wires. */

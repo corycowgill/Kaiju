@@ -102,6 +102,7 @@ export function sites(c) {
     const b = new K.Building(x, z, w * k + d * s, w * s + d * k, h, { skipWindows: true });
     b._skipBodyIM = true; b.maxHp = b.hp = o.hp || Math.max(8, Math.round(6 + w * d * h * 14)); b.landmarkId = o.as || id; if (name) b.landmarkName = name; b.pendingGLB = id + ' (procedural)'; b.debrisTint = o.tint || 0xc9c4b6;
     if (o.soft || (h > 2.4 && w * d < 1.8)) b.crushOnContact = true; // (a mast or a slender sculpture has no storeys to stand on: it goes over at once)
+    if (o.whole) b.comesDownWhole = true; // (a solid bank with a roof on it: worked out as a structure, its slab bore every blow for ever)
     if (o.lift && !QUIET_PLACES.has(b.landmarkId)) b.uproot = { label: o.lift, power: o.power || 0.7 };
     b.group.matrixAutoUpdate = false; b.group.updateMatrix(); scene.add(b.group); buildings.push(b); grid.add(b);
     tile(x, z, o.tile, id).add(b, g, x, z, ry); return b;
