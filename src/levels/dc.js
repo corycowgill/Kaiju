@@ -58,6 +58,8 @@ const TREES_URL = './assets/levels/dc_trees.json';
 // Where the traffic lights are, from the survey (tools/build_chicago_signals.py): { signals: [[x, z], ...] }
 const SIGNALS_URL = './assets/levels/dc_signals.json';
 // (the feet of the Agriculture's two bridges over Independence Avenue, two traffic lights on a corner)
+// (Columbus Circle: three corners between its lanes were left as splinters of pavement out in the carriageway; asphalt over them)
+const CIRCLE = [[[387.4, -200.9], [393, -200.9]], [[423.6, -190.9], [430.6, -191.1]], [[412.2, -177.8], [417.8, -178.2]], [[381.6, -195.9], [385.8, -198.1]]];
 const IN_THE_WAY = [{ x: -21.7, z: 9.7 }, { x: 21.4, z: 9.55 }, { x: 306.3, z: -108.56 }, { x: 260.17, z: -87.5 }];
 const WAYS = { rail: './assets/levels/dc_rail.json', freeways: './assets/levels/dc_freeways.json', lanes: './assets/levels/dc_lanes.json', streets: './assets/levels/dc_streets.json', fronts: './assets/levels/dc_fronts.json', greens: './assets/levels/dc_greens.json', edge: './assets/levels/dc_edge.json' };
 // Dressing detail (the Monument's flag circle; the WWII Memorial is its GLB)
@@ -611,7 +613,9 @@ export function buildDc(scene, world, opts, K) {
   }
   const net = K.buildRoadNet(netRoads, 0.3);
   if (L.lanes) apart(net);
-  const inLane = L.lanes ? driven(net) : () => false;
+  const onLane = L.lanes ? driven(net) : () => false, circle = L.lanes && !lite && !ringBox ? CIRCLE : [];
+  const inLane = (x, z) => circle.some((l) => distToPolyline(x, z, l) < 2.3) || onLane(x, z); // (nor in that asphalt)
+  circle.forEach((points, i) => roads.push({ id: 'circle_' + i, name: '', kind: 'alley', expressway: false, width: i === 2 ? 3.2 : 3.6, points })); // (after the net: nobody drives by it)
   // ---- the bridges: a street that crosses water rides over it on a deck of its own (bridges.js) ----
   // (they were laid on the river bed with the rest, and the traffic drove over the open Potomac)
   const pools = L.water.map((w) => ({ w, x0: Math.min(...w.polygon.map((p) => p[0])), x1: Math.max(...w.polygon.map((p) => p[0])), z0: Math.min(...w.polygon.map((p) => p[1])), z1: Math.max(...w.polygon.map((p) => p[1])) }));
