@@ -54,6 +54,7 @@ import { sfFleet } from './sfVehicles.js';
 import { alignWaterfront, joinNet, lookOfRoads, reserveRuns, reservePalms, roadFinder, keepClear, offReserve } from './sfStreets.js';
 import { layTransit, runTransit } from './sfTransit.js';
 import { dressQuarters } from './sfQuarters.js';
+import { clearYard, inYard } from './sfStation.js';
 import { setTown } from '../roofKit.js';
 
 // Real San Francisco buildings from public data (tools/chicago_buildings/, KAIJU_CITY=sf): each
@@ -129,7 +130,7 @@ export async function loadSfLayout() {
   const raw = await r.json();
   let town = null;
   try { const s = await fetch(STREETS_URL, { cache: 'no-cache' }); if (s.ok) town = await s.json(); } catch (e) { /* bare streets */ }
-  if (town) alignWaterfront(raw, town);
+  if (town) { alignWaterfront(raw, town); if (town.track.rail?.length) clearYard(raw); }
   // (the Broadway and Stockton tunnels, and the bus ramps under the Transit Center, are below the street: not drawn. Broadway's
   // ran on as an avenue through the blocks above it, into the front of a hospital; the streets up there are roads of their own)
   const under = new Set((raw.roads || []).filter((r) => r.tunnel).map((r) => r.id));
@@ -915,7 +916,7 @@ export function buildSf(scene, world, opts, K) {
       return [px + nx * to, pz + nz * to, t[2], t[3]];
     };
     if (L.town && !L.palms) { const q = reservePalms(L.town, L.trees); L.trees = q.rest; L.palms = q.palms; } // (the reserve's own: below, when its stops are known)
-    L.trees = L.trees.map(toKerb);
+    L.trees = L.trees.map(toKerb); if (L.town) L.trees = L.trees.filter((t) => !inYard(t[0], t[1], 0.4)); // (none between the rails)
     const ok = ([x, z, kind]) => !isWater(x, z) && (kind === 'street' || kind === 'plane' || kind === 'palm' ? !carriage(x, z, 0.15) : !onRoad(x, z, 0.3)) && !onLandmark(x, z) && !inRingBox(x, z) && !meadows.some((q) => pointInPoly(x, z, q));
     const list = [];
     for (const kinds of [['park', 'evergreen'], ['plane'], ['street', null]]) {

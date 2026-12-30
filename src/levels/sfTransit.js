@@ -8,6 +8,7 @@ import { LEVEL_KIT as LK } from './chicago.js';
 import { Paint, sfStone, smooth } from './sfPaint.js';
 import { lineFinder } from './sfStreets.js';
 import { lightAt } from './signals.js';
+import { layStation, trainLines } from './sfStation.js';
 
 const TABLES = { powell: [-56.4, 183.3], hyde: [-294.4, -311.8], mason: [-189.05, -271.2] }, TABLE_R = 1.56;
 const WIRE_Y = 1.78, RAIL_Y = 0.085, BED_Y = 0.1, TAU = Math.PI * 2, TEAL = smooth(0x3d6f6a), GREY = smooth(0xb9bcb6), DARKW = smooth(0x23272a);
@@ -40,7 +41,9 @@ function linesOf(J, lite) {
     f: { legs: [leg(R.fIn, R.fOut)], ends: [{ gone: 6 }], cars: [['sf_pcc_green'], ['sf_pcc_red'], ['sf_tram_milan'], ['sf_pcc_yellow'], ['sf_pcc_silver'], ['sf_pcc_mint']], n: lite ? 3 : 11, v: 4.2, every: 30, stops: J.fstop },
     metro: { legs: [leg(J.metro[0]), leg(J.metro[1].slice().reverse())], ends: [{ gone: 14 }, { gone: 10 }], cars: [['sf_light_rail_n', '-sf_light_rail_n'], ['sf_light_rail_t', '-sf_light_rail_t'], ['sf_light_rail_n', '-sf_light_rail_n', 'sf_light_rail_n', '-sf_light_rail_n']], n: lite ? 1 : 4, v: 5.2, every: 40, stops: J.mstop },
   };
-  for (const [name, l] of Object.entries(lines)) { l.name = name; l.legs.forEach((g, i) => { g.i = i; g.end = l.ends[i]; }); }
+  // (a train goes out by its own track and comes back by it, the other end first)
+  for (const t of trainLines(J, lite)) lines[t.name] = t.still ? { legs: [new Leg(t.out)], ends: [{ back: 1 }], cars: [t.cars], n: 1, v: 0, every: 99, stops: [], still: t.still } : { legs: [new Leg(t.out), new Leg(t.back)], ends: [{ gone: 30 + t.wait }, { back: t.wait }], cars: [t.cars], n: 1, v: 5, every: 99, stops: [], first: t.wait };
+  for (const [name, l] of Object.entries(lines)) { l.name = name; l.legs.forEach((g, i) => { g.i = i; g.end = l.ends[i]; g.before = l.ends[(i + l.ends.length - 1) % l.ends.length]; }); }
   return lines;
 }
 
@@ -141,6 +144,7 @@ export function layTransit(c, kit) {
     for (let k = 0; k < n; k++) for (const o of ways) for (const e of [-0.075, 0.075]) { const p = (t) => [a[0] + dx * l * t - dz * (o0 + o + e), WIRE_Y, a[1] + dz * l * t + dx * (o0 + o + e)]; wires.add([p(k / n), p((k + 1) / n)]); }
     if (l > 5) for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, x = a[0] + dx * l * t - dz * o0, z = a[1] + dz * l * t + dx * o0; span(x, z, -dz, dx, -H - 0.25, H + 0.25, ways.map((o) => [x - dz * o, 1.84, z + dx * o])); }
   }
+  layStation(c, kit, wires);
   wires.build(scene, world, c.K);
 
   // ---- the tables the cable cars are turned on, by hand ----
@@ -211,7 +215,7 @@ export function runTransit(c) {
       const t = this.train, g = t.leg, d = t.d - this.off, n = this.len * 0.33, r = this.root;
       if (t.yaw !== null) { r.position.x = t.table.x; r.position.z = t.table.z; r.rotation.y = t.yaw; r.position.y = 0.27 + 0.05; r.visible = true; return; }
       const x0 = g.x(d + n), z0 = g.z(d + n), x1 = g.x(d - n), z1 = g.z(d - n); r.position.set((x0 + x1) / 2, 0.27 + g.lift(d), (z0 + z1) / 2); r.rotation.y = Math.atan2(x0 - x1, z0 - z1) + (this.flip ? Math.PI : 0);
-      this.gone = !!g.end.gone && (d < -0.2 || d > g.total + 0.2) || (g.end.gone && t.leg.i === 0 && t.line.name === 'metro' && d < this.len * 0.3); r.visible = !this.gone;
+      this.gone = (!!g.before.gone && d < -0.2) || (!!g.end.gone && d > g.total + 0.2) || (g.i === 0 && t.line.name === 'metro' && d < this.len * 0.3); r.visible = !this.gone;
     }
     _updateNet() { this.speed = this.train.v; this._pose(); }
     _afterMove(w, p) { if (!this.gone) super._afterMove(w, p); }
@@ -228,7 +232,7 @@ export function runTransit(c) {
       return best;
     }
     update(dt) {
-      if (this.stuck || !this.cars.length) { this.v = 0; return; }
+      if (this.stuck || !this.cars.length || this.line.still) { this.v = 0; return; }
       if (this.cars.some((c) => c.dead || c._held)) { this.stuck = true; this.v = 0; lost.push(this); this.since = 0; if (this.table?.busy === this) this.table.busy = null; return; }
       const g = this.leg, end = g.end;
       if (this.yaw !== null) { // on the table: round it goes
@@ -241,7 +245,7 @@ export function runTransit(c) {
       let room = this.room, at = 0; const front = this.d + this.head;
       const s = g.stops[this.stop]; if (s !== undefined) { if (this.d > s + 0.4) this.stop++; else if (s - this.d < room) { room = s - this.d; at = 1; } }
       for (const [q, across] of g.lights) if (q - front > -0.25) { const r = q - front - 0.1; if (r < room && r < 14) { const k = lightAt(net.signals?.time || 0, across); if (k === 'red' || (k === 'yellow' && r > this.v * 0.5)) { room = r; at = 0; } } break; }
-      const last = end.gone ? g.total + this.span + 0.5 : g.total, T = end.table && tables[end.table]; if (last - this.d < room) { room = last - this.d; at = 2; }
+      const last = end.gone ? g.total + this.span + 0.5 : end.back && this.cars.length > 1 ? g.total - this.head - 0.3 : g.total, T = end.table && tables[end.table]; if (last - this.d < room) { room = last - this.d; at = 2; }
       if (T && T.busy && T.busy !== this && g.total - 4.7 - this.d < room) { room = g.total - 4.7 - this.d; at = 0; }
       if (T && !T.busy && g.total - this.d < 5.2) T.busy = this;
       if (this.held && this.d > 4.6) { if (this.held.busy === this) this.held.busy = null; this.held = null; }
@@ -250,13 +254,14 @@ export function runTransit(c) {
       if (room < 0.06 && at === 1) { this.wait = 3.5 + (this.kind % 3); this.stop++; }
       if (room < 0.06 && at === 2) {
         if (T) { this.table = T; this.held = T; T.busy = this; this.yaw = this.from = Math.atan2(this.hx, this.hz); T.ry = this.from; this.wait = 1.5; }
-        else { this.next(); this.wait = end.gone || 7; if (end.gone) this.d = -this.head; this.where(); }
+        else { this.next(); this.wait = end.gone || (end.back > 1 ? end.back : 7); this.d = end.gone ? -this.head : this.cars[this.cars.length - 1].off; this.where(); } // (it stands where it stood: its other end leads now)
       }
     }
   }
   let made = false; const coaches = coachLines(c, net, K, LINE), start = () => {
     if (made) return []; made = true;
-    for (const l of Object.values(lines)) { const total = l.legs.reduce((s, g) => s + g.total, 0); for (let i = 0; i < l.n; i++) { let d = total * (i + 0.45) / l.n, k = 0; while (d > l.legs[k].total - 6 && k < l.legs.length - 1) { d = Math.max(3, d - l.legs[k].total); k++; } const t = new Train(l, i, l.legs[k], d); while (t.leg.stops[t.stop] < d) t.stop++; trains.push(t); } }
+    for (const l of Object.values(lines)) { const total = l.legs.reduce((s, g) => s + g.total, 0); for (let i = 0; i < l.n; i++) { let d = total * (i + 0.45) / l.n, k = 0; while (d > l.legs[k].total - 6 && k < l.legs.length - 1) { d = Math.max(3, d - l.legs[k].total); k++; } if (l.still) d = l.still; else if (l.first) { k = 0; d = 28; }
+      const t = new Train(l, i, l.legs[k], d); t.wait = l.first ? l.first * 0.6 : 0; while (t.leg.stops[t.stop] < d) t.stop++; trains.push(t); } }
     return [...trains.flatMap((t) => t.make()), ...coaches.start()];
   };
   /** A car lost to the kaiju: a new one after a while, from the end of its line, when nobody is there to see it. */

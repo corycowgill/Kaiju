@@ -52,7 +52,7 @@ function mats() {
   if (_mats) return _mats;
   const G = (kind, r, g, b, name) => { const q = sfGround(new THREE.MeshStandardMaterial({ roughness: 1 }), kind); q.color.setRGB(r, g, b); q.name = name; q.userData.shared = true; q.polygonOffset = true; q.polygonOffsetFactor = -1; q.polygonOffsetUnits = -2; return q; };
   _mats = {
-    brick: G('plaza', 0.62, 0.36, 0.28, 'SF park brick'), bed: G('lawn', 0.52, 0.5, 0.34, 'SF planting'), sand: G('asphalt', 3.4, 2.75, 1.85, 'SF sand'), hedge: G('lawn', 0.42, 0.56, 0.36, 'SF hedge'),
+    brick: G('plaza', 0.62, 0.36, 0.28, 'SF park brick'), bed: G('lawn', 0.52, 0.5, 0.34, 'SF planting'), sand: G('asphalt', 3.4, 2.75, 1.85, 'SF sand'), gravel: G('asphalt', 1.75, 1.6, 1.42, 'SF ballast'), hedge: G('lawn', 0.42, 0.56, 0.36, 'SF hedge'),
   };
   return _mats;
 }
