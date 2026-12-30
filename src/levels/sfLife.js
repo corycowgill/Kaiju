@@ -72,12 +72,16 @@ export function sfLife(c) {
     // (a stall that is trodden flat boils no more)
     world?.fellHooks?.push((x, z, r) => { const p = g.attributes.position; own.forEach(([a, b], i) => { if (steam[i][1] < 0.2 || Math.hypot(a - x, b - z) > r + 0.4) return; p.array.fill(-50, i * n * 3, (i + 1) * n * 3); p.needsUpdate = true; }); });
   }
-  // ---- the fog bank: it lies on the sea side of the bridge, comes through under the deck, and the towers stand out of it
+  // ---- the fog bank: it lies on the sea side of the bridge, comes through under the deck, and the towers stand out of it. Leaves that
+  //      stand, for the eye at the water; leaves that lie, for the eye above it. None meets the water or ends in an edge: as walls on
+  //      the sea they were white lines ruled across the bay from the air
   let F = null;
   if (c.gate) {
     const { x, z0, z1 } = c.gate, L = Math.abs(z1 - z0), list = [];
-    for (const [dx, top, a] of [[-150, 40, 1], [-95, 33, 0.95], [-52, 27, 0.9], [-20, 19, 0.85], [9, 9.5, 0.75], [24, 5.5, 0.55]]) { const N = 26, d = hash(dx, 5) * 7; list.push([0, 0.28, 0.6, 0.83, 1].map((t, j) => Array.from({ length: N + 1 }, (_, i) => {
-      const q = i / N, end = Math.min(1, q * 4, (1 - q) * 4), h = top * (0.68 + 0.32 * Math.sin(q * 11 + d) * Math.sin(q * 4.7 + d)); return [x + dx + Math.sin(q * 6 + d) * 5 + t * t * (dx < 0 ? 7 : 3), 0.2 + h * t, z0 + (z1 - z0) * q, q * L / 74 + d, t * h / 74 + d, a * end * [0.9, 1, 0.8, 0.4, 0][j]]; }))); }
+    for (const [dx, top, a] of [[-150, 40, 0.9], [-95, 33, 0.8], [-52, 27, 0.7], [-20, 19, 0.42]]) { const N = 26, d = hash(dx, 5) * 7; list.push([0.04, 0.34, 0.6, 0.83, 1].map((t, j) => Array.from({ length: N + 1 }, (_, i) => {
+      const q = i / N, end = Math.min(1, q * 4, (1 - q) * 4), h = top * (0.68 + 0.32 * Math.sin(q * 11 + d) * Math.sin(q * 4.7 + d)); return [x + dx + Math.sin(q * 6 + d) * 5 + t * t * (dx < 0 ? 7 : 3), 0.2 + h * t, z0 + (z1 - z0) * q, q * L / 74 + d, t * h / 74 + d, a * end * [0, 0.85, 0.8, 0.4, 0][j]]; }))); }
+    const soft = (v) => Math.max(0, Math.min(1, v)); for (const [y, x0, x1, a] of [[3, -170, 34, 0.62], [9, -180, 14, 0.6], [17, -185, -14, 0.55], [26, -190, -44, 0.5]]) { const N = 22, M = 9, d = hash(y, 3) * 5; list.push(Array.from({ length: M + 1 }, (_, j) => Array.from({ length: N + 1 }, (_, i) => {
+      const q = i / N, p = j / M, X = x0 + (x1 - x0) * p, Z = z0 + (z1 - z0) * q, w = Math.sin(q * 9 + d) * 0.12 + Math.sin(q * 23 + d * 2) * 0.05; return [x + X, y + Math.sin(q * 8 + p * 5 + d) * 1.3, Z, Z / 92 + d, X / 92, a * soft(Math.min(q, 1 - q) * 5) * soft((1 - p - w) * 3.2) * soft((1 - p) * 4.5) * soft(p * 4)]; }))); }
     F = new THREE.Mesh(sheets(list), haze(0xf0f4f6, 1, true)); F.name = 'fog bank'; F.matrixAutoUpdate = false; F.castShadow = F.receiveShadow = false; scene.add(F);
   }
   let t = 0; animators.push({ update(dt) {
