@@ -250,6 +250,19 @@ export class Skin extends Paint {
     if (o.rim) { const r = o.rim, e = o.wide || 0.14, col = o.rimc || 0xc4baa6; for (const [u, v, a, b] of [[0, d / 2 - e / 2, w, e], [0, -d / 2 + e / 2, w, e], [w / 2 - e / 2, 0, e, d - e * 2], [-w / 2 + e / 2, 0, e, d - e * 2]]) { const [px, pz] = at(u, v); this.box(col, a, r, b, px, y + h, pz, ry); } }
     return this;
   }
+  /** A block by its bounds. o.ribs: piers up its walls so far apart, o.rc their colour, o.rd how far they stand out (o.rs: only on these sides). */
+  bar(t, x0, x1, z0, z1, y0, y1, o = {}) {
+    const w = x1 - x0, d = z1 - z0, h = y1 - y0, X = (x0 + x1) / 2, Z = (z0 + z1) / 2;
+    this.block(t, w, h, d, X, y0, Z, 0, o);
+    if (o.ribs) {
+      const c = o.rc || 0xcdc2ab, p = o.rd || 0.08, b = o.rw || o.ribs * 0.3;
+      for (const [k, l] of [['s', w], ['n', w], ['e', d], ['w', d]]) {
+        if ((o.rs && !o.rs.includes(k)) || (o.skip || '').includes(k)) continue;
+        for (let i = 0, n = Math.max(1, Math.round(l / o.ribs)); i <= n; i++) { const u = -l / 2 + l * i / n; if (k === 's' || k === 'n') this.box(c, b, h + (o.rt || 0), p, X + u, y0, k === 's' ? z1 + p / 2 : z0 - p / 2); else this.box(c, p, h + (o.rt || 0), b, k === 'e' ? x1 + p / 2 : x0 - p / 2, y0, Z + u); }
+      }
+    }
+    return this;
+  }
   lid(c, w, d, x, y, z, ry = 0) {
     if (typeof c === 'string' && LUT().has(c)) return this.floor(c, w, d, x, y, z, ry);
     return this.add(c, quads([[[-w / 2, 0, d / 2], [w / 2, 0, d / 2], [w / 2, 0, -d / 2], [-w / 2, 0, -d / 2]]]), x, y, z, ry);
@@ -381,6 +394,13 @@ export class Skin extends Paint {
     return g;
   }
 }
+
+/** The nations' flags, as bands of colour ([colours], and pale: they run down the cloth): enough of them to line a plaza. */
+export const FLAGS = [
+  [[0x3c3b6e, 0xb22234, 0xf4f0ea, 0xb22234]], [[0x1a3a8a, 0xf4f0ea, 0xc8202a], 1], [[0x1f8a4c, 0xf4f0ea, 0xc8202a], 1], [[0x17171a, 0xc8202a, 0xe8b830]], [[0x17171a, 0xe8b830, 0xc8202a], 1], [[0xc8202a, 0xf4f0ea, 0x2a4a9a]], [[0xc8202a, 0xf4f0ea, 0xc8202a]], [[0xc8202a, 0xe8b830, 0xc8202a]],
+  [[0x1f8a4c, 0xf4f0ea, 0xe07a2a], 1], [[0x6ab0e0, 0xf4f0ea, 0x6ab0e0]], [[0xe07a2a, 0xf4f0ea, 0x1f8a4c]], [[0x1f8a4c, 0xe8b830, 0x1f8a4c]], [[0xf4f0ea, 0x2a4a9a, 0xc8202a]], [[0x2a4a9a, 0xe8b830]], [[0xe8b830, 0x2a4a9a, 0xc8202a]], [[0xf4f0ea, 0xc8202a]], [[0x2a4a9a, 0xe8b830, 0x2a4a9a]], [[0xf4f0ea, 0xc8202a, 0xf4f0ea], 1],
+  [[0x1f8a4c, 0xf4f0ea, 0x1f8a4c], 1], [[0xc8202a, 0x17171a, 0x1f8a4c]], [[0xc8202a, 0x1f8a4c]], [[0xe8b830, 0x1f8a4c, 0xc8202a]], [[0x2a4a9a, 0xf4f0ea, 0x2a4a9a]], [[0xc8202a, 0xf4f0ea, 0x17171a]], [[0x1f8a4c, 0xc8202a], 1], [[0x7fc0e8, 0xf4f0ea, 0x7fc0e8]],
+];
 
 /** One neighbourhood's worth: what stands (put: each falls by itself), and what is trodden flat (trod). The low and small things of
  *  it, and on a phone all of it, are one draw. */

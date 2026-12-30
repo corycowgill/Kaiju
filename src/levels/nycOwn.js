@@ -7,6 +7,9 @@ const frame = (x0, z0, r = R) => { const c = Math.cos(r), s = Math.sin(r); retur
 /** Lincoln Center's, from the middle of its fountain. */
 export const LINCOLN = frame(-6.7, -240.2);
 
+/** Rockefeller Center's, by the middle of its Channel Gardens. */
+export const ROCK = frame(80.5, 68.2);
+
 const list = [];
 const own = (id, name, [x, z], w, d, h, o = {}) => list.push({ id, name, x, z, rot: o.rot ?? R, w, d, height: h, heightMetres: h / 0.2, kind: o.kind || 'building' });
 own('david_h_koch_theater', 'David H. Koch Theater', LINCOLN(0.14, 13.2), 11.9, 15.9, 6.34);
@@ -16,6 +19,13 @@ own('vivian_beaumont_theater', 'Vivian Beaumont Theater', LINCOLN(-28.55, -12.4)
 own('juilliard_school', 'The Juilliard School', LINCOLN(-13.4, -31.9), 26.6, 7.8, 7.2);
 own('guggenheim_bandshell', 'Guggenheim Bandshell', LINCOLN(-34.4, 14.9), 4.4, 6.6, 3.7);
 
+own('british_empire_building', 'British Empire Building', ROCK(4.25, -5.02), 10.7, 2.75, 7.1);
+own('la_maison_fran_aise', 'La Maison Française', ROCK(4.25, -0.18), 10.7, 2.75, 7.1);
+own('rockefeller_rink', 'The Rink at Rockefeller Center', ROCK(-5, -2.61), 5.2, 7, 1.3, { kind: 'prop' });
+own('radio_city_music_hall', 'Radio City Music Hall', ROCK(-30.35, -19.4), 14.1, 9.2, 6.6);
+own('1270_avenue_of_the_americas', '1270 Avenue of the Americas', ROCK(-40.75, -19.4), 6.7, 9.2, 24.9);
+own('international_building', 'International Building', ROCK(0.7, -19.4), 17.8, 9.2, 31.2);
+
 /** As landmarks of the layout. */
 export const OWN = list;
 export const OWN_IDS = new Set(list.map((o) => o.id));
@@ -24,7 +34,7 @@ export const ownAt = (id) => list.find((o) => o.id === id);
 /** Landmarks of the layout that stood off their place: where they are. */
 export const MOVED = {};
 /** One-off models and landmarks that give way to what is built here. */
-export const RETIRED = new Set(['david_h_koch_theater', 'irene_diamond_building', 'block_b1245', 'block_b1322']);
+export const RETIRED = new Set(['david_h_koch_theater', 'irene_diamond_building', 'block_b1245', 'block_b1322', '1270_avenue_of_the_americas', 'british_empire_building', 'la_maison_fran_aise']);
 /** Lots that are not built: what stood on open ground (plazas, parks, piers, ramps, the rail yard), and what gives way to the above. */
 export const LOTS_OUT = new Set([
   'b2724', // the UN's low library, its outline bent round the Secretariat's foot: as a box it ran right through the tower
@@ -37,6 +47,7 @@ export const LOTS_OUT = new Set([
   'b2814', // Father Duffy's place
   'b2859', // on Grand Central's viaduct
   'b2853', // on the High Line
+  'b1417', 'b1405', 'b320', 'b59', 'b39', 'b2839', 'b2867', // Rockefeller Center, built in code
 ]);
 
 /** Lots that give up a part to what is built here: what is left of them, each [u0, u1] or [u0, u1, v0, v1] from the lot's middle. */
