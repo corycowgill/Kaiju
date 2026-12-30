@@ -13,6 +13,7 @@ import { configureChicagoWear } from './chicagoMaterials.js';
 import { isMobile, Q_HIGH } from '../quality.js';
 import { furnitureUPM } from '../scale.js';
 import { parkCars } from './parkedCars.js';
+import { lanesInLayout } from './dcLanes.js';
 import { cityLights } from './signals.js';
 import { crown } from './outskirts.js';
 import { nycGround } from './nycMaterials.js';
@@ -50,7 +51,7 @@ const LAYOUT_URL = './assets/levels/dc_layout.json';
 const TREES_URL = './assets/levels/dc_trees.json';
 // Where the traffic lights are, from the survey (tools/build_chicago_signals.py): { signals: [[x, z], ...] }
 const SIGNALS_URL = './assets/levels/dc_signals.json';
-const WAYS = { rail: './assets/levels/dc_rail.json', freeways: './assets/levels/dc_freeways.json', streets: './assets/levels/dc_streets.json', fronts: './assets/levels/dc_fronts.json' };
+const WAYS = { rail: './assets/levels/dc_rail.json', freeways: './assets/levels/dc_freeways.json', lanes: './assets/levels/dc_lanes.json', streets: './assets/levels/dc_streets.json', fronts: './assets/levels/dc_fronts.json' };
 // Dressing detail (the Monument's flag circle; the WWII Memorial is its GLB)
 const DETAIL_URL = './assets/levels/dc_mall_detail.json';
 /** The Title Match belt on DC (mat, banners, HUD). */
@@ -108,6 +109,7 @@ export async function loadDcLayout() {
     const f = await fetch(WAYS[k], { cache: 'no-cache' });
     if (f.ok) _layout[k] = await f.json();
   } catch (e) { /* none */ }
+  if (_layout.lanes) lanesInLayout(_layout, _layout.lanes);
   return _layout;
 }
 
@@ -589,13 +591,13 @@ export function buildDc(scene, world, opts, K) {
   const inB = ([x, z]) => x > B.minX - 10 && x < B.maxX + 10 && z > B.minZ - 10 && z < B.maxZ + 10;
   const netRoads = [];
   for (const r0 of L.netRoads) for (const points of clipVenue(r0.points, r0.width / 2)) {
-    const r = { width: r0.width, points };
+    const { road: _id, ...r } = { ...r0, points };
     let run = [];
     for (const p of r.points) {
       if (inB(p)) run.push(p);
-      else { if (run.length >= 2) netRoads.push({ width: r.width, points: run }); run = []; }
+      else { if (run.length >= 2) netRoads.push({ ...r, points: run }); run = []; }
     }
-    if (run.length >= 2) netRoads.push({ width: r.width, points: run });
+    if (run.length >= 2) netRoads.push({ ...r, points: run });
   }
   const net = K.buildRoadNet(netRoads, 0.3);
   // ---- the bridges: a street that crosses water rides over it on a deck of its own (bridges.js) ----
@@ -614,7 +616,7 @@ export function buildDc(scene, world, opts, K) {
     const on = [p[0] + d[0] * (t + 14), p[1] + d[1] * (t + 14)];
     roads[i] = { ...roads[i], points: end ? [...P, on] : [on, ...P] };
   }
-  const chains = LK.chainRoads(roads);
+  const chains = LK.chainRoads(L.lanes ? roads.map((r) => (r.rule && r.kind === 'minor' ? { ...r, kind: 'major' } : r)) : roads); // (every crossing has its ladder, a side street's too)
   // (H Street's hump over the tracks behind Union Station: open under it from curb to curb)
   const hump = L.rail && !lite ? LK.waterCrossings(chains.filter((c) => /^H Street Northeast/.test(c.road.name) && c.pts.some(([x, z]) => inYard(x, z, 1))), { wet: (x) => x > 409 && x < 452, sw: SIDEWALK_W, H: 2.1, shore: (x) => Math.min(x - 407, (453.5 - x) * 2), style: () => 'beam' }) : [];
   const crossings = LK.waterCrossings(chains, { wet: (x, z) => inWater(x, z) || farWet(x, z), sw: SIDEWALK_W,
@@ -635,7 +637,9 @@ export function buildDc(scene, world, opts, K) {
     const asphalt = roadMat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 });
     dcGround(asphalt, 'asphalt');
     // (streets.js: pavements, kerbs, carriageways and paint, the same for every city)
-    streets = LK.layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, majorW: MAJOR_W, freeways: 'dressed', chains, decks });
+    const tint = L.lanes ? dcGround(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), 'asphalt') : null;
+    if (tint) tint.color.copy(asphalt.color);
+    streets = LK.layStreets({ K, scene, roads, ...(L.lanes ? { tint, wear: !lite, minorW: 2, walk: 1.1, bar: 0.42, rails: 0.09 } : null), addBatch, swMat, asphalt, M, swTile: SW_TILE, sw: SIDEWALK_W, majorW: MAJOR_W, freeways: 'dressed', chains, decks });
     freewayMats = { concrete: M.concrete, asphalt, white: M.whiteLine, yellow: M.yellow, under: asphalt };
   }
   K.setCarNet(net);

@@ -473,15 +473,15 @@ function _instanceStaticClones(scene, tile = BATCH_TILE, lodDist = LOD1_DIST, sm
   for (const c of clones) {
     // userData.instanceTile: a coarser tile for one kind (lot cars: many
     // small copies spread thin, where 120u tiles cost a draw each)
-    const t = c.userData.instanceTile || (wide && _wide(c, wide) ? tile * 4 : tile);
+    const reach = c.userData.instanceReach || 0, t = reach ? Infinity : c.userData.instanceTile || (wide && _wide(c, wide) ? tile * 4 : tile);
     const prop = { parts: [], box: new THREE.Box3() }; // (what of it to tip over: propFall.js)
     c.traverse((m) => {
       if (!m.isMesh) return;
       const e = m.matrixWorld.elements;
       // (t Infinity: one tile for the whole map; a finite one splits at the origin's axes at least)
-      const key = `${m.geometry.uuid}|${m.material.uuid}|${t}:${t === Infinity ? 'all' : Math.floor(e[12] / t) + ',' + Math.floor(e[14] / t)}`;
+      const key = `${m.geometry.uuid}|${m.material.uuid}|${t}:${reach || ''}${t === Infinity ? 'all' : Math.floor(e[12] / t) + ',' + Math.floor(e[14] / t)}`;
       let b = buckets.get(key);
-      if (!b) buckets.set(key, b = { geometry: m.geometry, material: m.material, recv: m.receiveShadow, lodDistance:c.userData.instanceLodDistance, light: c.userData.instanceLight, matrices: [] });
+      if (!b) buckets.set(key, b = { geometry: m.geometry, material: m.material, recv: m.receiveShadow, lodDistance:c.userData.instanceLodDistance, light: c.userData.instanceLight, reach, matrices: [] });
       b.matrices.push(m.matrixWorld.clone());
       (b.owners || (b.owners = [])).push(prop);
       if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
@@ -495,6 +495,7 @@ function _instanceStaticClones(scene, tile = BATCH_TILE, lodDist = LOD1_DIST, sm
     const cull2 = smallCull ? _smallCullDist2(b, smallCull) : 0;
     // (light: small enough for its light model to be its only one, parked cars: a draw and a buffer fewer a tile)
     const light = _lod1ByGeom.get(b.geometry);
+    if (b.reach) { const im = _reachBatch(scene, b, light); b.owners.forEach((p, i) => p.parts.push({ ims: [im], i })); continue; }
     const ims = (b.light && light ? [light] : [b.geometry, light]).filter(Boolean).map((geom) => {
       const im = new THREE.InstancedMesh(_ownVAO(geom), b.material, b.matrices.length);
       b.matrices.forEach((mat, i) => im.setMatrixAt(i, mat));
@@ -543,6 +544,32 @@ function _instanceStaticClones(scene, tile = BATCH_TILE, lodDist = LOD1_DIST, sm
   }
 }
 const _propBox = new THREE.Box3();
+
+/** Small things that a map is full of (userData.instanceReach: how far off they are still worth drawing, u): the batch that knows
+ *  them all is never drawn; one is that holds those round the camera, a near one with the full model and a far one with the
+ *  light one. A draw or two for the whole map, and only the triangles of the streets one is in. */
+function _reachBatch(scene, b, light) {
+  const all = new THREE.InstancedMesh(_ownVAO(b.light && light ? light : b.geometry), b.material, b.matrices.length); b.matrices.forEach((m, i) => all.setMatrixAt(i, m)); all.visible = false; all.matrixAutoUpdate = false; all.name = 'reach (all)'; scene.add(all);
+  const R = b.reach, near = !b.light && light ? Math.min(80, R * 0.4) : 0, views = (near ? [[b.geometry, 0, near], [light, near, R]] : [[all.geometry, 0, R]]).map(([g, r0, r1]) => {
+    const im = new THREE.InstancedMesh(_ownVAO(g), b.material, b.matrices.length); im.castShadow = false; im.receiveShadow = b.recv; im.frustumCulled = false; im.matrixAutoUpdate = false; im.userData.kcDerived = true; im.count = 0; scene.add(im); return { im, r0: r0 * r0, r1: r1 * r1 };
+  });
+  let S = scene.userData.reach; if (!S) { S = scene.userData.reach = { list: [], x: Infinity, z: 0 }; const at = new THREE.Vector3(); _onCamera(scene, (camera) => { camera.getWorldPosition(at); _reachRound(S, at.x, at.z); }); }
+  S.list.push({ all, views, v: -1 }); S.x = Infinity;
+  { let x = 0, z = 0; for (const m of b.matrices) { x += m.elements[12]; z += m.elements[14]; } _reachPack(S.list.at(-1), x / b.matrices.length, z / b.matrices.length); } // (until a camera has looked: those round the middle of them)
+  return all;
+}
+function _reachRound(S, x, z) {
+  const moved = (S.x - x) ** 2 + (S.z - z) ** 2 > 100; if (moved) { S.x = x; S.z = z; }
+  for (const q of S.list) if (moved || q.v !== q.all.instanceMatrix.version) _reachPack(q, S.x, S.z);
+}
+function _reachPack(q, x, z) {
+  const a = q.all.instanceMatrix.array; q.v = q.all.instanceMatrix.version; for (const w of q.views) w.im.count = 0;
+  for (let i = 0; i < a.length; i += 16) {
+    const d = (a[i + 12] - x) ** 2 + (a[i + 14] - z) ** 2;
+    for (const w of q.views) if (d >= w.r0 && d < w.r1 && a[i + 15] && Math.abs(a[i]) + Math.abs(a[i + 1]) + Math.abs(a[i + 2]) > 0.001) { const o = w.im.count++ * 16, t = w.im.instanceMatrix.array; for (let k = 0; k < 16; k++) t[o + k] = a[i + k]; }
+  }
+  for (const w of q.views) { const m = w.im.instanceMatrix; w.im.visible = w.im.count > 0; m.clearUpdateRanges(); m.addUpdateRange(0, w.im.count * 16); m.needsUpdate = true; }
+}
 
 // Past this distance to a tile's nearest edge its small props draw their
 // coarse twin: a 1.5 u car is under 4 px tall on a 1080p view there, and the
@@ -4577,24 +4604,36 @@ function _stTearSigns(world, st) {
   for (const m of st.b.group.children) {
     if (!m.userData.tears || !m.geometry.index) continue;
     const pos = m.geometry.attributes.position, ix = m.geometry.index, ox = st.b.group.position.x, oz = st.b.group.position.z;
-    let cut = false;
-    for (let q = 0; q * 6 < ix.count; q++) {
-      const v = ix.getX(q * 6);
-      if (ix.getX(q * 6 + 1) === v) continue;   // (gone already)
+    // (pieces: things of any shape fixed to the building, each [first index, how many, its middle])
+    const P = m.userData.pieces;
+    let cut = 0;
+    for (let q = 0, n = P ? P.length : ix.count / 6; q < n; q++) {
+      const at0 = P ? P[q][0] : q * 6, many = P ? P[q][1] : 6, v = ix.getX(at0);
+      if (ix.getX(at0 + 1) === v) continue;   // (gone already)
       let x = 0, y = 0, z = 0;
-      for (let e = 0; e < 4; e++) { x += pos.getX(v + e) / 4; y += pos.getY(v + e) / 4; z += pos.getZ(v + e) / 4; }
+      if (P) [, , x, y, z] = P[q];
+      else for (let e = 0; e < 4; e++) { x += pos.getX(v + e) / 4; y += pos.getY(v + e) / 4; z += pos.getZ(v + e) / 4; }
       // (the wall behind its middle: a step in toward the building)
       const l = _stLocal(st, x + ox, y, z + oz, [0, 0, 0]), dx = st.W / 2 - l[0], dz = st.D / 2 - l[2];
       const along = Math.abs(dx) / st.W > Math.abs(dz) / st.D, fx = THREE.MathUtils.clamp(Math.floor((l[0] + (along ? Math.sign(dx) * 0.7 : 0)) / F.sx), 0, F.nx - 1);
       const fz = THREE.MathUtils.clamp(Math.floor((l[2] + (along ? 0 : Math.sign(dz) * 0.7)) / F.sz), 0, F.nz - 1), fy = THREE.MathUtils.clamp(Math.floor(l[1] / F.sy), 0, F.ny - 1);
-      if (st.sid[fx + F.nx * (fz + F.nz * fy)] === 1) continue;
-      for (let e = 0; e < 6; e++) ix.setX(q * 6 + e, v);
-      cut = true;
+      if (st.sid[P ? P[q][5] ?? (P[q][5] = _stBears(st, fx, fy, fz)) : fx + F.nx * (fz + F.nz * fy)] === 1) continue;
+      for (let e = 0; e < many; e++) ix.setX(at0 + e, v);
+      if (cut++ > 9) continue;
       const at = new THREE.Vector3(x + ox, y, z + oz);
       world.spawnSparks?.(at, 7); world.spawnGlass?.(at, 8);
     }
     if (cut) ix.needsUpdate = true;
   }
+}
+/** The bit of the building that carries what is fixed at (x, y, z) of its fine grid: there, or below, or further in. */
+function _stBears(st, x, y, z) {
+  const F = st.F, cx = (F.nx - 1) / 2, cz = (F.nz - 1) / 2;
+  for (let k = 0; k < 24; k++) {
+    for (let j = y; j >= 0; j--) { const i = Math.round(x) + F.nx * (Math.round(z) + F.nz * j); if (F.solid ? F.solid[i] : st.S.solid[_stCoarse(st, i)]) return i; }
+    x += Math.sign(cx - x) * Math.min(1, Math.abs(cx - x)); z += Math.sign(cz - z) * Math.min(1, Math.abs(cz - z));
+  }
+  return Math.round(x) + F.nx * Math.round(z);
 }
 /** What still stands of st, for the pieces to land on. */
 function _stStatic(st) {
@@ -7694,16 +7733,26 @@ const CAR_GLBS_FALLBACK = [
 const ROAD_Y = 0.27;
 /** Where a lane runs from the middle of its street: each side has as many as fit it, the kerb's own (parked cars) left out. */
 function laneOffset(e, lane) {
-  const half = e.laneOff * 2;
+  const half = e.laneOff * 2, u = e.rule;
+  if (u) return u.lo + (Math.min(u.n - 1, Math.floor(lane * u.n)) + 0.5) * (u.hi - u.lo) / u.n; // (a street with marks of its own: levels/streets.js)
   if (half < 2) return half * 0.42;
   const mid = e.median || 0, room = half - 0.75 - mid, n = _lanes(e); // (median: half of what stands down the middle)
   return mid + (Math.min(n - 1, Math.floor(lane * n)) + 0.5) * room / n;
 }
-const _lanes = (e) => (e.laneOff < 1 ? 1 : Math.min(4, Math.max(1, Math.floor((e.laneOff * 2 - 0.75 - (e.median || 0)) / 0.78))));
+const _lanes = (e) => (e.rule ? e.rule.n : e.laneOff < 1 ? 1 : Math.min(4, Math.max(1, Math.floor((e.laneOff * 2 - 0.75 - (e.median || 0)) / 0.78))));
 const _laneNo = (e, lane) => { const n = _lanes(e); return Math.min(n - 1, Math.floor(lane * n)); };
 /** May this vehicle go down that street? (Long ones keep to wide streets, lorries off Lake Shore Drive: levels mark it noTrucks.) */
 const _LORRY = /^fleet:(garbage|cement|dump|tow|flatbed|semi|tanker|taco|parcel|bread)/;
-const _mayUse = (c, e) => !(c.minRoadW && e.laneOff * 4 < c.minRoadW) && !(e.noTrucks && c.lorry);
+const _mayUse = (c, e) => !(c.minRoadW && (e.rule ? !e.rule.big : e.laneOff * 4 < c.minRoadW)) && !(e.noTrucks && c.lorry);
+/** Down a one-way street only its own way (e.way: 1 from a to b, -1 from b to a): the node one enters it by, or either. */
+const _enter = (e) => (e.way ? (e.way > 0 ? e.a : e.b) : Math.random() < 0.5 ? e.a : e.b);
+const _open = (e, node) => !e.way || (e.way > 0 ? e.a : e.b) === node;
+/** The lane a car keeps to (0: by the middle, or at a one-way street's left kerb; to 1): buses in the red one, the others left of it. */
+function _laneIn(c, e) {
+  const u = e.rule, r = c._rides ??= Math.random();
+  if (!u) return c.minRoadW ? 0 : r;
+  return c.minRoadW ? 0.999 : u.bus ? r * (r > 0.93 ? 1 : (u.n - u.bus) / u.n) * 0.999 : r;
+}
 const _carTemplates = []; // array of { scene, box, len, parked } after loading
 
 /** Car clone length in world units (old templates have no len: a 4.5 m sedan). */
@@ -7735,7 +7784,7 @@ function _loadCarList(list, onProgress) {
       }
       // albedo: a per-model base-colour scale (a white body over a level's bloom threshold)
       if (def.albedo) s.traverse((o) => { if (o.isMesh && o.material.color) o.material.color.multiplyScalar(def.albedo); });
-      _carTemplates.push({ url: def.url, scene: s, box: new THREE.Box3().setFromObject(s), len: def.len, parked: def.parked !== false, kerb: !!def.kerb, paints: def.paints || null, weight: def.weight ?? 1, levels: def.levels, minRoadW: def.minRoadW, lightBar: !!def.lightBar, flash: _flashMats(s) });
+      _carTemplates.push({ url: def.url, scene: s, box: new THREE.Box3().setFromObject(s), len: def.len, parked: def.parked !== false, kerb: !!def.kerb, paints: def.paints || null, weight: def.weight ?? 1, mix: def.mix || null, levels: def.levels, minRoadW: def.minRoadW, lightBar: !!def.lightBar, flash: _flashMats(s) });
       if (onProgress) onProgress(idx + 1, list.length, def.url.split('/').pop().replace('.glb', ''));
       if (def.build) { if (!isMobile) { const g0 = [], g1 = [], low = await turn(() => def.build(true)); s.traverse((o) => { if (o.isMesh) g0.push(o.geometry); }); low.traverse((o) => { if (o.isMesh) g1.push(o.geometry); }); g0.forEach((g, i) => _lod1ByGeom.set(g, g1[i])); } return undefined; } // (its light model, for far off)
       return _attachLod1(def.url, s);
@@ -7781,7 +7830,7 @@ function _levelCars(level) {
   // (its three scanned saloons are out: what a private car looks like is San Francisco's three clean models in the paints
   // below, in every American city. A quarter of the triangles, and a street of cars is not three cars over and over)
   const american = ['chicago', ...Object.keys(MAP_LEVELS).filter((k) => k !== 'tokyo')];
-  const us = chicagoVehicleGLBs().filter((v) => !/sedan_(red|blue|silver)/.test(v.url)).map((v) => ({ ...v, levels: /cta_bus/.test(v.url) ? ['chicago'] : american }));
+  const us = chicagoVehicleGLBs().filter((v) => !/sedan_(red|blue|silver)/.test(v.url)).map((v) => ({ ...v, levels: /cta_bus/.test(v.url) ? ['chicago'] : /chicago_taxi/.test(v.url) ? american.filter((k) => k !== 'nyc') : american }));
   const private_ = sfVehicleGLBs().filter((v) => /sf_(hatch_ev|sedan|suv)\./.test(v.url)).map((v) => ({ ...v, levels: american }));
   const fleet = level === 'tokyo' ? [] : fleetVehicles(american, isMobile, _cachedGLB);
   const own = level === 'chicago' ? [...us, ...private_, ...fleet] : MAP_LEVELS[level] ? [...us.filter((v) => v.levels.includes(level)), ...(level === 'tokyo' ? [] : [...private_, ...fleet]), ...MAP_LEVELS[level].vehicles()] : [];
@@ -7830,7 +7879,7 @@ const markSharedGeom = (g) => { g.userData.shared = true; return g; };
 function _vehicleLabel(tpl) {
   const u = tpl.url || '', m = /^fleet:(.*)$/.exec(u);
   if (m) return [[/sedan/, 'CAR'], [/suv/, 'SUV'], [/pickup/, 'PICKUP'], [/sports|convertible/, 'SPORTS CAR'], [/jeep/, 'JEEP'], [/limo/, 'LIMO'], [/motorcycle/, 'MOTORCYCLE'], [/ambulance/, 'AMBULANCE'], [/fire|ladder/, 'FIRE TRUCK'], [/garbage/, 'GARBAGE TRUCK'], [/school/, 'SCHOOL BUS'], [/mixer/, 'CEMENT MIXER'], [/tanker/, 'TANKER'],
-    [/sightseeing/, 'BUS'], [/taco/, 'FOOD TRUCK'], [/ice_cream/, 'ICE CREAM VAN'], [/van/, 'VAN'], [/./, 'TRUCK']].find(([re]) => re.test(m[1]))[1];
+    [/sightseeing/, 'BUS'], [/cab$/, 'TAXI'], [/courier/, 'BICYCLE'], [/taco/, 'FOOD TRUCK'], [/ice_cream/, 'ICE CREAM VAN'], [/van/, 'VAN'], [/./, 'TRUCK']].find(([re]) => re.test(m[1]))[1];
   return /bus/.test(u) ? 'BUS' : /taxi/.test(u) ? 'TAXI' : /police/.test(u) ? 'POLICE CAR' : /truck/.test(u) ? 'TRUCK' : /van/.test(u) ? 'VAN' : 'CAR';
 }
 
@@ -7848,9 +7897,10 @@ export class Car {
     if (tpls.filter((t) => /^fleet:/.test(t.url)).length > 9) tpls = tpls.filter((t) => !t.kerb); // (the kerb's own models stand at the kerb)
     if (tpls.length > 0) {
       // GLB car: pick a template by traffic weight
-      let pick = Math.random() * tpls.reduce((s, t) => s + t.weight, 0);
+      const share = (t) => t.mix?.[_carLevel] ?? t.weight;
+      let pick = Math.random() * tpls.reduce((s, t) => s + share(t), 0);
       let tpl = tpls[tpls.length - 1];
-      for (const t of tpls) { pick -= t.weight; if (pick < 0) { tpl = t; break; } }
+      for (const t of tpls) { pick -= share(t); if (pick < 0) { tpl = t; break; } }
       if (model) tpl = model;
       const clone = _cloneCarScene(tpl);
       if (tpl.paints) _paintCar(clone, tpl.paints);
@@ -7922,7 +7972,7 @@ export class Car {
   _placeOnNet(net, ei, from, t) {
     this.net = net;
     this.edge = ei;
-    this.lane = this.minRoadW ? 0 : Math.random(); // (which of its side's lanes: laneOffset)
+    this.lane = _laneIn(this, net.edges[ei]); // (which of its side's lanes: laneOffset)
     this.from = from;
     this.t = t;
     this._occupy(ei);
@@ -8029,17 +8079,24 @@ export class Car {
     // (a length of its bridge has come down: back the way it came)
     if (e.deck && e.deck.broken) {
       const p = this.root.position, s = this.from === e.a ? 1 : -1, d = this.speed * dt + this.len * 1.2;
-      if (e.deck.gone(p.x + e.dx * s * d, p.z + e.dz * s * d)) { this.t = e.len - this.t; this.from = this.from === e.a ? e.b : e.a; }
+      if (!e.way && e.deck.gone(p.x + e.dx * s * d, p.z + e.dz * s * d)) { this.t = e.len - this.t; this.from = this.from === e.a ? e.b : e.a; }
     }
     this.t += this.speed * dt;
     let guard = 0;
     while (this.t > e.len && guard++ < 4) {
       this.t -= e.len;
       const node = this.from === e.a ? e.b : e.a;
-      const out = net.nodes[node].edges;
+      const out = net.oneWay ? net.nodes[node].edges.filter((ei) => _open(net.edges[ei], node)) : net.nodes[node].edges;
       // Any edge but the one we came along (U-turn only at dead ends)
       let next = this.edge;
-      if (out.length > 1) {
+      if (net.oneWay && !out.some((ei) => ei !== this.edge)) {
+        if (!e.way) { this.from = node; continue; }
+        this._comeIn(); e = net.edges[this.edge]; break; // (off the end of the map: in again somewhere else)
+      }
+      // (mostly straight on, as the traffic of an avenue goes)
+      const on = net.oneWay && Math.random() < 0.72 ? out.find((ei) => { const q = net.edges[ei], s = (q.a === node ? 1 : -1) * (this.from === e.a ? 1 : -1); return ei !== this.edge && (q.dx * e.dx + q.dz * e.dz) * s > 0.8 && _mayUse(this, q); }) : undefined;
+      if (on !== undefined) next = on;
+      else if (out.length > 1 || out[0] !== this.edge) {
         const wide = this.minRoadW || this.lorry ? out.filter((ei) => ei !== this.edge && _mayUse(this, net.edges[ei])) : [];
         // (queue: rather into a street with room in it than into the tail of those who wait at its lights)
         const room = net.signals?.queue && out.length > 2 ? (wide.length ? wide : out).filter((ei) => ei !== this.edge && _clearAt(net, this, ei, node, 0)) : [];
@@ -8050,9 +8107,22 @@ export class Car {
       this.edge = next;
       this.from = node;
       e = net.edges[next];
+      if (e.rule) this.lane = _laneIn(this, e);
     }
     if (this._occEdge !== this.edge) this._occupy(this.edge);
     this._netPose(this.speed * dt);
+  }
+
+  /** Into the map again at the start of a street that begins at its edge. */
+  _comeIn() {
+    const net = this.net, w = net._ways ||= net.edges.map((e, i) => i).filter((i) => { const e = net.edges[i], from = e.way > 0 ? e.a : e.b; return e.way && !e.deck && !net.nodes[from].edges.some((k) => k !== i && (!net.edges[k].way || !_open(net.edges[k], from))); });
+    for (let k = 0; k < 20 && w.length; k++) {
+      const ei = w[Math.floor(Math.random() * w.length)], e = net.edges[ei];
+      if (!_mayUse(this, e) || (k < 15 && !_clearAt(net, this, ei, _enter(e), 0))) continue;
+      this._posedEdge = null; this._cut = 0; this.t = 0; this.edge = ei; this.from = _enter(e); this.lane = _laneIn(this, e);
+      return;
+    }
+    const ei = _busyEdge(net); this._posedEdge = null; this._cut = 0; this.t = 0; this.edge = ei; this.from = _enter(net.edges[ei]); this.lane = _laneIn(this, net.edges[ei]);
   }
 
   update(dt, world, kaijuPos, cityRadius, blockSize) {
@@ -8172,18 +8242,18 @@ export function buildRoadNet(roads, snap = 1.5) {
       const A = nodes[a], B = nodes[b];
       const len = Math.hypot(B.x - A.x, B.z - A.z);
       const ei = edges.length;
-      edges.push({ a, b, len, dx: (B.x - A.x) / len, dz: (B.z - A.z) / len, laneOff: (r.width || 8) / 4 });
+      edges.push({ a, b, len, dx: (B.x - A.x) / len, dz: (B.z - A.z) / len, laneOff: (r.width || 8) / 4, ...(r.way ? { way: r.way } : null), ...(r.rule ? { rule: r.rule } : null) });
       A.edges.push(ei); B.edges.push(ei);
     }
   }
   let total = 0;
   for (const e of edges) total += e.len;
-  return { nodes, edges, total };
+  return { nodes, edges, total, oneWay: edges.some((e) => e.way) };
 }
 
 /** An edge of the net at random: by its length, and an avenue of many lanes before a side street. */
 function _busyEdge(net) {
-  if (!net._busy) { let t = 0; net._busy = net.edges.map((e) => (t += e.deck?.broken ? 0 : e.len * Math.min(5, Math.max(1, (e.laneOff * 4 / 5) ** 1.3)))); }
+  if (!net._busy) { let t = 0; net._busy = net.edges.map((e) => (t += e.deck?.broken ? 0 : e.len * (e.rule ? e.rule.n * (e.rule.two ? 2 : 1) * (e.rule.big ? 1.2 : 0.7) : Math.min(5, Math.max(1, (e.laneOff * 4 / 5) ** 1.3))))); }
   const w = net._busy, r = Math.random() * w[w.length - 1];
   let a = 0, b = w.length - 1;
   while (a < b) { const m = (a + b) >> 1; if (w[m] < r) a = m + 1; else b = m; }
@@ -8193,11 +8263,11 @@ const _clearAt = (net, c, ei, from, t) => !(net._occ?.get(ei) || []).some((o) =>
 
 const _tfF = new THREE.Frustum(), _tfM = new THREE.Matrix4(), _tfS = new THREE.Sphere(new THREE.Vector3(), 4);
 let _tfAt = 0, _tfNear = 0, _tfClock = 0;
-const TRAFFIC = { near: 165, share: 0.5, far: 185 };
+const GATHER = { near: 165, share: 0.5, far: 185 };
 /** The streets round the kaiju stay busy: a car a long way off and out of sight goes round to a street nearer, also out of
  *  sight (or well off down the road), until most of the traffic there is, is where it is seen. A couple of cars a frame. */
 export function keepTrafficNear(cars, pos, camera, dt, fill = false /* a run is starting: all of it now, in sight or not */) {
-  const net = _carNet;
+  const net = _carNet, TRAFFIC = net?.gather || GATHER;
   if (!net || !net.edges.length || cars.length < 20) return;
   const d2 = (p) => (p.x - pos.x) ** 2 + (p.z - pos.z) ** 2;
   if ((_tfClock -= dt) <= 0 || fill) { _tfClock = 0.5; _tfNear = 0; for (const c of cars) if (!c.dead && d2(c.root.position) < TRAFFIC.near ** 2) _tfNear++; }
@@ -8210,7 +8280,7 @@ export function keepTrafficNear(cars, pos, camera, dt, fill = false /* a run is 
     for (let q = 0; q < 24; q++) {
       const ei = _busyEdge(net), e = net.edges[ei];
       if (e.deck || !_mayUse(c, e)) continue;
-      const from = Math.random() < 0.5 ? e.a : e.b, t = Math.random() * e.len, A = net.nodes[from], s = from === e.a ? 1 : -1, x = A.x + e.dx * s * t, z = A.z + e.dz * s * t, r2 = (x - pos.x) ** 2 + (z - pos.z) ** 2;
+      const from = _enter(e), t = Math.random() * e.len, A = net.nodes[from], s = from === e.a ? 1 : -1, x = A.x + e.dx * s * t, z = A.z + e.dz * s * t, r2 = (x - pos.x) ** 2 + (z - pos.z) ** 2;
       if (r2 < 30 ** 2 || r2 > TRAFFIC.near ** 2 || (r2 < 150 ** 2 && seen(x, z)) || !_clearAt(net, c, ei, from, t)) continue;
       c._posedEdge = null; c._cut = 0; c._placeOnNet(net, ei, from, t); _tfNear++;
       if (!fill || _tfNear >= cars.length * TRAFFIC.share) return;
@@ -8234,7 +8304,7 @@ export function spawnCars(scene, count, cityRadius = 380, blockSize = 36) {
         if (wide.length) { ei = wide[Math.floor(Math.random() * wide.length)]; e = net.edges[ei]; }
       }
       let from = e.a, t = 0;
-      for (let k = 0; k < 5; k++) { from = Math.random() < 0.5 ? e.a : e.b; t = Math.random() * e.len; if (_clearAt(net, c, ei, from, t)) break; }
+      for (let k = 0; k < 5; k++) { from = _enter(e); t = Math.random() * e.len; if (_clearAt(net, c, ei, from, t)) break; }
       c._placeOnNet(net, ei, from, t);
       scene.add(c.root);
       cars.push(c);
@@ -8273,7 +8343,7 @@ export function streetPoints(x, z, r0, r1, step = 6) {
 export function standCar(scene, kind, at, from = null) {
   const tpl = _carTemplates.find((t) => _carFor(t) && t.url.includes(kind));
   if (!tpl || !_carNet) return null;
-  const c = new Car(0, 0, 'z', 1, tpl), e = _carNet.edges[at.edge], back = from === e.b;
+  const c = new Car(0, 0, 'z', 1, tpl), e = _carNet.edges[at.edge], back = (e.way ? _enter(e) : from) === e.b;
   c._placeOnNet(_carNet, at.edge, back ? e.b : e.a, back ? e.len - at.t : at.t);
   c.speed = c.cruise = 0;
   scene.add(c.root);
