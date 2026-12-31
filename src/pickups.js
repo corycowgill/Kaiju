@@ -144,8 +144,16 @@ export class Pickup {
 }
 
 // Roll a random pickup type. Building drops favor HP/Rage; enemy drops favor Rage/Score.
-export function rollDrop(source = 'building') {
+// (scarce: in a Havoc run one building in seven drops something, not two in three. A street of them healed the kaiju and
+// filled its rage faster than an army could hurt it)
+export function rollDrop(source = 'building', scarce = false) {
   const r = Math.random();
+  if (source === 'building' && scarce) {
+    if (r < 0.85) return null;
+    if (r < 0.91) return 'hp';
+    if (r < 0.95) return 'rage';
+    return 'score';
+  }
   if (source === 'building') {
     if (r < 0.35) return null;       // 65% chance to drop
     if (r < 0.55) return 'hp';

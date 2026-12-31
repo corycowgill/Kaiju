@@ -43,6 +43,32 @@ export const HAVOC_LEVELS = Object.freeze({
 });
 export const havocLevel = (id) => HAVOC_LEVELS[id] || HAVOC_LEVELS.medium;
 
+/** The wave each power wakes in. (With all of them from the first second, a run had shown everything the kaiju can do, and
+ *  flattened the city with it, by its third wave.) */
+export const POWER_WAVES = Object.freeze({ beam: 1, stomp: 1, roar: 2, charge: 3, ult: 4 });
+export const powerAwake = (id, wave) => wave >= (POWER_WAVES[id] || 1);
+/** The powers that wake as this wave begins ([] in the first: those are simply there). */
+export const powersWaking = (wave) => (wave > 1 ? Object.keys(POWER_WAVES).filter((id) => POWER_WAVES[id] === wave) : []);
+
+/** Rage in a run comes from the fight more than from the rubble: units pay ARMY_RAGE times their worth, and wreckage
+ *  (buildings, cars, people underfoot) shares WRECK_RAGE.perSecond, of which bank is kept for a big fall. (A falling block paid
+ *  for the next beam, which felled the next block: wreckage was four fifths of all rage, and the ultimate came every 19 s.) */
+export const ARMY_RAGE = 2.5, ORB_RAGE = 15;
+export const WRECK_RAGE = Object.freeze({ perSecond: 3, bank: 8 });
+export function createWreckRage({ perSecond, bank } = WRECK_RAGE) {
+  let have = bank, at = null;
+  return {
+    /** What of want is paid, at time now (s). */
+    take(want, now) {
+      if (at !== null) have = Math.min(bank, have + Math.max(0, now - at) * perSecond);
+      at = now;
+      const paid = Math.min(Math.max(0, want), have);
+      have -= paid;
+      return paid;
+    },
+  };
+}
+
 /** How many of a wave's units of one kind are elites (tougher, bigger, worth more). */
 export function eliteCount(wave, count) {
   if (wave < 4 || count <= 0) return 0;

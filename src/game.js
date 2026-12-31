@@ -1,5 +1,5 @@
 // Build stamp for the on-page console (visible via ?debug in the URL).
-console.info('[KAIJU HAVOC] build', '1.40.1', new Date().toISOString());
+console.info('[KAIJU HAVOC] build', '1.41.0', new Date().toISOString());
 window.__dbg && window.__dbg('DBG · game.js module starting');
 import * as THREE from 'three';
 import { LoneSoldier, loadLoneView } from './loneSoldier.js';
@@ -82,7 +82,7 @@ import { createSettingsUI } from './settingsUI.js';
 import { createHavocChallenges, CHALLENGE_NAMES } from './havocChallenges.js';
 import { wavePlan, placeGroup, pickAxis, AIR_KINDS } from './waveDirector.js';
 import { VARIANT_CLASSES } from './enemyVariants.js';
-import { createHavocMeta, PERKS, FINAL_WAVE, threatStage, stageStarts, eliteCount, dnaForRun, HAVOC_LEVELS, havocLevel } from './havocRun.js';
+import { createHavocMeta, PERKS, FINAL_WAVE, threatStage, stageStarts, eliteCount, dnaForRun, HAVOC_LEVELS, havocLevel, POWER_WAVES, powerAwake, powersWaking, createWreckRage, ARMY_RAGE, ORB_RAGE } from './havocRun.js';
 import { createHavocChallengesUI } from './havocChallengesUI.js';
 import { createHavocChallengeMode, missionClock } from './havocChallengeMode.js';
 import { prebakeAnims } from './wrestling/anims.js';
@@ -91,6 +91,7 @@ import { prebakeMeleeClips, playMeleeSwing, applyHitTilt } from './meleeAnims.js
 import { loopAct, prebakeActs, playAct, breathMouth, aimHead, twistSpine, unpose, sweepTurn, diesOnItsFace, LEAP, DASH, SWEEP } from './kaijuActs.js';
 import { createScorePops } from './hitFeedback.js';
 import { createBashes } from './buildingBash.js';
+import { BURN, BURN_SHARE, wrapAngle, turnBeam, createContacts } from './beamSweep.js';
 import { matchVoiceIds } from './wrestling/commentary.js';
 import { isQuietPlace } from './quietPlaces.js';
 import { placeTitle } from './placeNames.js';
@@ -4346,8 +4347,9 @@ if (/[?&]debug\b/.test(location.search)) {
     wrestling:()=>wrestling,
     power: (name) => {
       const action = { beam: fireBeam, roar: fireRoar, charge: fireCharge, stomp: fireStomp, ult: fireUltimate }[name];
+      if (state.run) state.run.awake = true; // (a test asks for any power in any wave)
       if (action && state.kaiju) { state.rage = 100; state.cooldowns[name] = 0; action(); }
-    }, composer: () => composer, fastDraw: _fastDraw, opaqueSort: isMobile ? null : _opaqueSort, ult: () => { state.rage = 100; state.cooldowns.ult = 0; fireUltimate(); }, wave: (n) => startWave(n), objective: (kind) => progressObjective(kind), pause: (on) => togglePause(on), gameOver: (v) => gameOver(!!v), upgrades: () => offerUpgrades() };
+    }, composer: () => composer, fastDraw: _fastDraw, opaqueSort: isMobile ? null : _opaqueSort, ult: () => { if (state.run) state.run.awake = true; state.rage = 100; state.cooldowns.ult = 0; fireUltimate(); }, wave: (n) => startWave(n), objective: (kind) => progressObjective(kind), pause: (on) => togglePause(on), gameOver: (v) => gameOver(!!v), upgrades: () => offerUpgrades() };
 }
 async function startGame(key) {
   if (_startingGame) return false;
@@ -4893,14 +4895,19 @@ function _powerAsked(id, tap = false) {
   }
   const w = hudRefs.pw?.[id], cfg = state.monsterCfg;
   if (!w || !cfg || state.gameOver || state.paused || lone || onlineSession || _mode !== MODES.waves || !challengePowerAllowed(id)) return;
-  const cost = _powerCost(id), cooling = state.cooldowns[id] > 0;
-  if (!cooling && state.rage >= cost) return;
-  w.dataset.why = cooling ? i18n.t('COOLING') : i18n.t('NEED {count} RAGE', { count: cost });
+  const cost = _powerCost(id), asleep = _powerAsleep(id), cooling = !asleep && state.cooldowns[id] > 0;
+  if (!asleep && !cooling && state.rage >= cost) return;
+  w.dataset.why = asleep ? i18n.t('WAKES IN WAVE {count}', { count: POWER_WAVES[id] }) : cooling ? i18n.t('COOLING') : i18n.t('NEED {count} RAGE', { count: cost });
   w.classList.remove('denied'); void w.offsetWidth; w.classList.add('denied');
   clearTimeout(w._deny); w._deny = setTimeout(() => w.classList.remove('denied'), 900);
-  if (!cooling) { const r = document.getElementById('ragBar'); if (r) { r.classList.remove('short'); void r.offsetWidth; r.classList.add('short'); } }
+  if (!cooling && !asleep) { const r = document.getElementById('ragBar'); if (r) { r.classList.remove('short'); void r.offsetWidth; r.classList.add('short'); } }
   audio.ui('deny');
 }
+/** A run that is held back so that its city lasts: powers that wake wave by wave, less rage for rubble, walls that stand more.
+ *  (Not a mini kaiju's: it does a sixth of the damage as it is.) */
+const _paced = () => !!state.run && MINI.k === 1;
+/** A Havoc run starts with the fists, the stomp and the beam: the others wake wave by wave (havocRun.js POWER_WAVES). */
+function _powerAsleep(id) { return _paced() && !state.run.awake && !powerAwake(id, state.wave); }
 function _powerKey(id) { const [a, b] = controls.kb(id); const l = keyLabel(a ?? b); return l === 'SPACE' ? 'SPC' : l || '—'; }
 function _powerPad(id) { const i = controls.padFirst(id); return i >= 0 ? (PAD_KEY[i] ?? String(i)) : ''; }
 function _refreshPowerKeys() {
@@ -4984,7 +4991,8 @@ function buildPowersBar() {
         <span class="key"><span class="kk">${it.key}</span><span class="pk" data-pad-btn="${it.pad}">${it.pad ? padName(it.pad) : '—'}</span></span>
         <svg class="cooldown" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
       </div>
-      <span class="cd-num" id="cd-${it.id}"></span>
+      <span class="cd-num" id="cd-${it.id}"></span>${POWER_WAVES[it.id] > 1 ? `
+      <span class="asleep">WAVE ${POWER_WAVES[it.id]}</span>` : ''}
       <span class="lbl">${it.short}</span>`;
     bar.appendChild(w);
     const pwEl = w.querySelector('.power');
@@ -5083,9 +5091,13 @@ function updateHUD() {
     if (!w) return;
     const ps = _pwState[id] || (_pwState[id] = { s: '', max: 0, txt: '', q: -1 });
     const t = state.cooldowns[id];
-    const s = t > 0 ? 'cd' : state.rage < cost ? 'low' : 'ready';
+    const s = _powerAsleep(id) ? 'asleep' : t > 0 ? 'cd' : state.rage < cost ? 'low' : 'ready';
     if (s !== ps.s) {
-      w.classList.remove('is-' + ps.s);
+      if (s === 'asleep' || ps.s === 'asleep') {
+        w.classList.toggle('woken', s !== 'asleep');
+        const p = w.querySelector('.power'); if (s === 'asleep') p.setAttribute('aria-disabled', 'true'); else p.removeAttribute('aria-disabled');
+      }
+      if (ps.s) w.classList.remove('is-' + ps.s);
       w.classList.add('is-' + s);
       if (s === 'cd') ps.max = t;
       ps.s = s;
@@ -5104,7 +5116,7 @@ function updateHUD() {
   updateP('stomp', 15);
   updateP('ult', 100);
   // Ultimate charge ring fills with rage
-  _hudSet('ultR', Math.round(Math.min(1, state.rage / 100) * 40), (v) => _ring(hudRefs.pw.ult, v / 40));
+  _hudSet('ultR', _powerAsleep('ult') ? 0 : Math.round(Math.min(1, state.rage / 100) * 40), (v) => _ring(hudRefs.pw.ult, v / 40));
 
   // Combo HUD (stats column)
   if (hudRefs.combo) {
@@ -5420,6 +5432,14 @@ function startWave(n, reinforce = false) {
     if (plan.hint) later(4.6, () => { if (state.wave === n) toastMini(plan.hint, 'bad hint'); });
   }
 
+  // (after the pill of a new stage of the army, which comes at 2.6 s, stays as long, and hangs where this would be written)
+  if (_paced() && !reinforce && !run.awake) for (const id of powersWaking(n)) later(stageStarts(n) ? 5.4 : 2.2, () => {
+    if (state.wave !== n || state.gameOver) return;
+    const cfg = state.monsterCfg, name = id === 'ult' ? cfg.ultimateName || 'ULTIMATE' : cfg[id].name;
+    havocNews(name.toUpperCase(), touchUI ? '' : padInput.connected && document.body.dataset.input === 'pad' ? padName(_powerPad(id)) : _powerKey(id), 'NEW POWER', () => state.wave === n);
+    audio.tone(520, 0.12); audio.tone(780, 0.18);
+  });
+
   const enemies = world.enemies;
   const kpos = state.kaiju.root.position;
   // Keep all spawns inside the city. The naive ring-spawn around the
@@ -5629,13 +5649,15 @@ function addScore(base) {
   if (_dmgSrc) return;
   state.score += Math.floor(base * comboMult());
 }
-function addRage(amount) {
+/** for: 'wreck' (the default: what is broken or trodden on), 'army' (a unit), 'orb' (picked up). A Havoc run pays each its own way. */
+function addRage(amount, from = 'wreck') {
   if (_dmgSrc) return;
   // (a Havoc run pays out a fifth less: the ultimate is earned, not waited for. And what the ultimate itself brings down in the
   // seconds after it pays for no other: the bar stood at 100 again before its dust had settled)
-  if (state.run && state.cooldowns.ult > 11) amount *= 0.12;
+  if (_paced()) { if (from === 'army') amount *= ARMY_RAGE; else if (from === 'wreck') amount = state.run.wreck.take(amount, world.time); }
+  if (state.run && state.cooldowns.ult > (_paced() ? ULT_REST.run - 12 : 11)) amount *= 0.12;
   state.rage = Math.min(state.maxRage, state.rage + amount * (state.run ? 0.8 * state.run.diff.rage : 1) * (state.upgrades?.rageGainMult || 1));
-  if (state.rage >= state.maxRage && !state._announcedUlt) {
+  if (state.rage >= state.maxRage && !state._announcedUlt && !_powerAsleep('ult')) {
     state._announcedUlt = true;
     toastMini(touchUI ? 'ULTIMATE READY' : `ULTIMATE READY · ${padInput.connected && document.body.dataset.input === 'pad' ? padName(_powerPad('ult')) : _powerKey('ult')}`, 'good');
   }
@@ -5652,7 +5674,7 @@ const MAX_PICKUPS = isMobile ? 10 : 24;
 let _dropT = -1, _dropN = 0;
 function maybeDropPickup(pos, source = 'building') {
   if (_mode.id === 'wrestling' || _onRange() || _onFirst()) return; // (owner: no power-ups in the title match, whatever falls)
-  const t = rollDrop(source);
+  const t = rollDrop(source, _paced());
   if (!t) return;
   const heart = t === 'hp' && state.hp < state.maxHp * 0.5;
   if (_dropT !== world.time) { _dropT = world.time; _dropN = 0; }
@@ -5674,42 +5696,42 @@ world.onTankKilled = () => {
   if (!_dmgSrc) achievements.havoc('kill', 'tank');
   if (!_dmgSrc) state.tanksKilled++;
   audio.vehicleDestroyed('tank');
-  addScore(250); addRage(8); bumpCombo(); registerKill();
+  addScore(250); addRage(8, 'army'); bumpCombo(); registerKill();
   progressObjective('tanks');
 };
 world.onHeliKilled = () => {
   if (!_dmgSrc) achievements.havoc('kill', 'heli');
   if (!_dmgSrc) state.helisKilled++;
   audio.vehicleDestroyed('heli');
-  addScore(350); addRage(10); bumpCombo(); registerKill();
+  addScore(350); addRage(10, 'army'); bumpCombo(); registerKill();
 };
 world.onMechKilled = () => {
   if (!_dmgSrc) achievements.havoc('kill', 'mech');
   if (!_dmgSrc) state.mechsKilled++;
-  addScore(700); addRage(18); bumpCombo(); registerKill();
+  addScore(700); addRage(18, 'army'); bumpCombo(); registerKill();
 };
 world.onJetKilled = () => {
   if (!_dmgSrc) achievements.havoc('kill', 'jet');
   if (!_dmgSrc) state.jetsKilled++;
   audio.vehicleDestroyed('jet');
-  addScore(450); addRage(12); bumpCombo(); registerKill();
+  addScore(450); addRage(12, 'army'); bumpCombo(); registerKill();
   toastMini('JET DOWN!', 'good');
 };
 world.onArtilleryKilled = () => {
   if (!_dmgSrc) achievements.havoc('kill', 'artillery');
   if (!_dmgSrc) state.artilleryKilled++;
-  addScore(400); addRage(10); bumpCombo(); registerKill();
+  addScore(400); addRage(10, 'army'); bumpCombo(); registerKill();
 };
 world.onSoldierKilled = () => {
   if (!_dmgSrc) achievements.havoc('kill', 'soldier');
   if (!_dmgSrc) state.soldiersKilled++;
-  addScore(50); addRage(2); registerKill();
+  addScore(50); addRage(2, 'army'); registerKill();
 };
 world.onBossKilled = () => {
   challengeMode?.kill('boss', _dmgSrc || 'player');
   if (!_dmgSrc) achievements.havoc('kill', 'boss');
   state.bossesKilled++;
-  addScore(5000); addRage(40);
+  addScore(5000); addRage(40, 'army');
   toast('BOSS DESTROYED · +5000', 'good');
   if (state.boss?.root) { const p = state.boss.root.position; kcam.moment('boss', p.x, p.y + 10, p.z, 1.5); }
   document.getElementById('boss-bar').style.display = 'none';
@@ -5733,14 +5755,14 @@ const VARIANT_BOUNTY = { juggernaut: ['JUGGERNAUT', 400], carrier: ['MISSILE CAR
 world.onVariantKilled = (e) => {
   const b = VARIANT_BOUNTY[e.variant];
   if (!b || _dmgSrc) return;
-  addScore(b[1]); addRage(8);
+  addScore(b[1]); addRage(8, 'army');
   toastMini(`${b[0]} DOWN · +${b[1]}`, 'good');
 };
 world.onDroneKilled = () => {
   audio.vehicleDestroyed('heli');
   if (!_dmgSrc) achievements.havoc('kill', 'drone');
   if (!_dmgSrc) state.dronesKilled = (state.dronesKilled || 0) + 1;
-  addScore(80); addRage(3); bumpCombo(); registerKill();
+  addScore(80); addRage(3, 'army'); bumpCombo(); registerKill();
 };
 // A drone that reaches the kaiju goes off on its hide
 world.onDroneStrike = (e) => {
@@ -5796,7 +5818,7 @@ world.onPickup = (type, pos) => {
   if (type === 'hp') {
     state.hp = Math.min(state.maxHp, state.hp + 25);
   } else if (type === 'rage') {
-    addRage(30);
+    addRage(_paced() ? ORB_RAGE : 30, 'orb');
   } else if (type === 'score') {
     addScore(500);
   }
@@ -6349,8 +6371,9 @@ function _shoveOf(kind, x, z) {
   return l < 0.5 || (kind === 'charge' && state.monsterCfg.variant !== 'gorrak') ? { x: Math.sin(state.yaw), z: Math.cos(state.yaw) } : { x: dx / l, z: dz / l };
 }
 let _treadT = 0;
-// A run's blows on buildings: a city has to last past the fifth wave (by then much of the Loop lay flat)
-const HAVOC_MASONRY = 0.7;
+// A run's blows on buildings: a city has to last past the sixth wave (at 0.7 for all of them, and powers without end, all of
+// Chicago lay flat in the third). The fists, which cost nothing and have to feel like it, keep most of theirs; a mini kaiju all of it.
+const HAVOC_MASONRY = 0.42, HAVOC_FISTS = 0.55, MINI_MASONRY = 0.7;
 function damageInRadius(center, radius, amount, isAerialAlso = true, isTrample = false, kind = 'aoe', src = null, rivalScale = 1) {
   const other = src && src !== 'player' ? src : null;
   if (!other) amount *= playerMight();
@@ -6360,7 +6383,8 @@ function damageInRadius(center, radius, amount, isAerialAlso = true, isTrample =
   const radiusSq = radius * radius;
   // (the player's own blows on buildings are counted and paid for: _bashLand. The ultimate is made for them: it
   // still levels all but the towers)
-  const bash = !other && !isTrample && BASH_KINDS.has(kind), masonry = kind === 'ult' ? amount * 1.8 : amount;
+  const bash = !other && !isTrample && BASH_KINDS.has(kind), held = !other && _paced(), masonry = kind === 'ult' ? amount * (held ? 1.1 : 1.8) : kind === 'stomp' && held ? amount * 0.5 : amount,
+    wall = other || !state.run ? 1 : !held ? MINI_MASONRY : kind === 'melee' ? HAVOC_FISTS : HAVOC_MASONRY;
   // Spatial-grid query so we only touch buildings in nearby cells
   const grid = world.buildingGrid;
   if (grid) {
@@ -6379,8 +6403,9 @@ function damageInRadius(center, radius, amount, isAerialAlso = true, isTrample =
         _tmpV1.set(Math.max(bx - b.w / 2, Math.min(bx + b.w / 2, ax)), Math.max(1, fist ? Math.min(b.h * 0.72, _fistAim.y) : Math.min(b.h, center.y)), Math.max(bz - b.d / 2, Math.min(bz + b.d / 2, az)));
         const before = b.hp;
         if (!other && !_chainBlast && OWN_BLOWS.has(kind)) b._ownBlow = world.time;
+        else if (_chainBlast && held) b._ownBlow = undefined; // (CHAIN REACTION: what a blast fells sets off no other. One roar and the first fall took seven hundred buildings)
         // (shove: a charge or a roar pushes a tower over, away from the kaiju; a fist cuts it, and it falls over the cut: steelFrame.js)
-        b.damage(!other && state.run ? masonry * HAVOC_MASONRY : masonry, _tmpV1, world, { r: Math.max(small ? 1.3 : 3, Math.min(10, radius * 0.35)), shove: !other && (kind === 'charge' || kind === 'roar') ? _shoveOf(kind, bx, bz) : null });
+        b.damage(masonry * wall, _tmpV1, world, { r: Math.max(small ? 1.3 : 3, Math.min(10, radius * 0.35)), shove: !other && (kind === 'charge' || kind === 'roar') ? _shoveOf(kind, bx, bz) : null });
         if (bash) _bashLand(b, before);
       }
     });
@@ -6578,7 +6603,7 @@ const ATOMIC_RANGE = 190;
 // ult) were cut by the same quarter where they are defined.
 const POWER_RADIUS = 0.75;
 const ATOMIC_CORE_R = 30 * POWER_RADIUS, ATOMIC_OUTER_R = 60 * POWER_RADIUS;
-function _atomicDetonate(pos) {
+function _atomicDetonate(pos, core = 2.2, outer = 0.5) {
   if (state.gameOver || !state.kaiju) return;
   const cfg = state.monsterCfg.beam;
   const ground = _tmpV2.set(pos.x, 0.3, pos.z);
@@ -6589,8 +6614,8 @@ function _atomicDetonate(pos) {
   later(2.3, () => _fxW().spawnSmokeColumn(_fxP(at.setY(0)), isMobile ? 28 : 55));
   if (!isMobile) audio.explosion(3);
   world.shake(1.5, 0.9);
-  damageInRadius(pos, ATOMIC_CORE_R * MINI.k, cfg.damage * 2.2, true, false, 'atomic', null, .3);
-  damageInRadius(pos, ATOMIC_OUTER_R * MINI.k, cfg.damage * 0.5, true, false, 'atomic', null, .3);
+  damageInRadius(pos, ATOMIC_CORE_R * MINI.k, cfg.damage * core, true, false, 'atomic', null, .3);
+  damageInRadius(pos, ATOMIC_OUTER_R * MINI.k, cfg.damage * outer, true, false, 'atomic', null, .3);
   waterImpact(world, pos.x, pos.z, 3 * _splashK(), 'ult');
   if (typeof audio.atomicBlast === 'function') audio.atomicBlast(isMobile ? 0.8 : 1);
   else audio.explosion(3);
@@ -6615,8 +6640,8 @@ function _breathFrom(out) {
 }
 // The head is held on dir for sec seconds, and what was just let go from the mouth (ride) goes along with it: the
 // kaiju walks on and turns while the beam burns, and the beam used to stay behind in the air
-const _breath = { t: 0, sec: 0, dir: new THREE.Vector3(0, 0, 1), ride: [], from: new THREE.Vector3(), moved: new THREE.Vector3(), eye: null };
-function _breathAim(dir, sec) { _breath.t = 0; _breath.sec = sec; _breath.dir.copy(dir).normalize(); _breath.ride.length = 0; }
+const _breath = { t: 0, sec: 0, dir: new THREE.Vector3(0, 0, 1), ride: [], from: new THREE.Vector3(), moved: new THREE.Vector3(), eye: null, swept: false };
+function _breathAim(dir, sec) { _breath.t = 0; _breath.sec = sec; _breath.dir.copy(dir).normalize(); _breath.ride.length = 0; _breath.swept = false; }
 /** Everything spawned since the marks (_live powers, world.effects) hangs on the mouth. */
 function _breathRide(origin, powers, effects) {
   _breath.from.copy(origin); _breath.moved.set(0, 0, 0); _breath.eye = _fpOn ? _fpEye.clone() : null;
@@ -6640,12 +6665,143 @@ function _breathTick(k, dt) {
   if (!B.ride.length || B.eye) return;
   const u = THREE.MathUtils.smoothstep(B.t, 0.06, 0.2);
   _breathCarry(_tmpV1.copy(_mouthAt(_tmpV2)).sub(B.from).multiplyScalar(u));
+  if (B.swept) _breathTurn();
 }
 /** What rides on the mouth stands this far from where it was let go. (First person: as far as the eyes have gone, _firstPersonCam.) */
 function _breathCarry(by) {
   const B = _breath;
   _tmpV2.copy(by).sub(B.moved); B.moved.copy(by);
   for (const e of B.ride) if (!e.dead && e.mesh?.parent) { const o = e.rides || e.mesh; o.position.addScaledVector(_tmpV2, 1 / miniOf(o)); }
+}
+
+// ---- the burn: a beam or a breath follows the aim until it goes out, and bites into what it is drawn across (beamSweep.js:
+// which way it points and what each thing takes). In a title match, a duel and online it stays on the line it left along, as
+// both sides know it. ----
+const _burn = { left: 0, gather: false, landed: false, first: false, atomic: null, share: BURN_SHARE.beam.run, contacts: null, way: { yaw: 0, pitch: 0 }, off: { yaw: 0, pitch: 0 }, want: { yaw: 0, pitch: 0 },
+  dmg: 0, reach: 0, tube: 0, len0: 1, len: 1, cutT: 0, burstT: 0, markT: 0, from: new THREE.Vector3(), dir: new THREE.Vector3(0, 0, 1), at: new THREE.Vector3(), burstAt: new THREE.Vector3(), dir0: new THREE.Vector3(0, 0, 1) };
+const _burnRay = new THREE.Ray(), _burnAim = new THREE.Vector3(), _burnV = new THREE.Vector3(), _burnTurn = new THREE.Quaternion(), _burnE = new THREE.Euler(0, 0, 0, 'YXZ');
+const _sweeps = () => _mode === MODES.waves && !onlineSession && !duel && !lone && !_rival && !!state.kaiju?.glb;
+const _burnShare = (kind) => BURN_SHARE[kind][_paced() ? 'run' : 'else'];
+const _wayOf = (d, out) => { out.yaw = Math.atan2(d.x, d.z); out.pitch = Math.asin(THREE.MathUtils.clamp(d.y, -1, 1)); return out; };
+const _wayDir = (yaw, pitch, out) => out.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+function _burnStop() { _burn.left = 0; _burn.gather = false; _burn.atomic = _burn.contacts = null; }
+/** It has left the mouth along dir and first lands len u away. opened: what the shot itself has hit. shot: Gorrak's breath (atomicBlast.js), which has yet to land. */
+function _burnStart(dir, len, reach, tube, dmg, opened, shot = null) {
+  const B = _burn, m = MINI.k;
+  B.gather = false; B.atomic = shot; B.landed = !shot; B.left = shot ? 9 : BURN.short[state.monsterCfg.variant] || BURN.sec; B.first = _fpOn; B.share = _burnShare(shot ? 'breath' : 'beam'); B.contacts = createContacts(B.share);
+  B.dir.copy(dir); B.dir0.copy(dir); _wayOf(dir, B.way); _breath.swept = true;
+  // (it left for what the aim had found, a little beside the aim itself: it stays that far beside it)
+  if (_fpOn) B.off.yaw = B.off.pitch = 0;
+  else { _wayOf(_aimDir(_burnAim), B.want); B.off.yaw = wrapAngle(B.way.yaw - B.want.yaw); B.off.pitch = B.way.pitch - B.want.pitch; }
+  B.dmg = dmg; B.tube = tube; B.len0 = B.len = Math.max(1, len); B.reach = Math.min(reach, Math.max(BURN.least * m, len * BURN.longer));
+  B.cutT = 0.2; B.burstT = B.markT = 0; B.burstAt.copy(B.at.copy(_breath.from).addScaledVector(dir, len));
+  for (const t of opened) B.contacts.opened(t);
+  if (state.run && !state.run.sweepTold) { state.run.sweepTold = true; toastMini('KEEP TURNING · THE BEAM FOLLOWS YOUR AIM', 'good hint'); }
+}
+/** Once a frame, before the head is set on the aim (_breathTick). */
+function _burnTick(dt) {
+  const B = _burn;
+  if (state.gameOver) { _burnStop(); return; }
+  if (B.gather && !_fpOn) _aimDir(_breath.dir); // (he draws breath: his head goes where he looks)
+  if (!(B.left > 0) || !(dt > 0)) return;
+  const yaw = B.way.yaw, pitch = B.way.pitch;
+  let went = 0;
+  if (B.first !== _fpOn) { /* (the eyes went in or out while it burns: it goes out the way it points) */ }
+  else if (B.first) { _fpMouth(B.from, _burnAim); went = turnBeam(B.way, _wayOf(_burnAim, B.want), dt, BURN.turn * 2); }
+  else {
+    _wayOf(_aimDir(_burnAim), B.want); B.want.yaw += B.off.yaw; B.want.pitch = THREE.MathUtils.clamp(B.want.pitch + B.off.pitch, -1.2, 0.9);
+    went = turnBeam(B.way, B.want, dt);
+  }
+  if (!B.first) _mouthAt(B.from);
+  const turned = wrapAngle(B.way.yaw - yaw), raised = B.way.pitch - pitch, n = Math.max(1, Math.min(6, Math.ceil(went / BURN.arc)));
+  for (let i = 1; i <= n; i++) { _wayDir(yaw + turned * i / n, pitch + raised * i / n, B.dir); _burnAlong(dt / n); }
+  _breath.dir.copy(B.dir);
+  B.left -= dt;
+  const s = B.atomic;
+  if (s) s.pos.copy(B.at).divideScalar(MINI.k); // (the breath runs from his jaws to there, wherever they are)
+  if (B.landed && (B.cutT -= dt) <= 0 && went > 0.01) { B.cutT = 0.2; _breathCuts(B.from, B.dir, B.len, 5 * MINI.k); }
+  if (B.left <= 0) _burnStop();
+}
+/** What lies along B.dir now, dt s of it. */
+function _burnAlong(dt) {
+  const B = _burn, m = MINI.k, dir = B.dir;
+  _burnRay.origin.copy(B.from); _burnRay.direction.copy(dir);
+  let far = B.reach;
+  if (dir.y < -1e-3) far = Math.min(far, B.from.y / -dir.y);
+  const hit = atomicCoverQuery.nearest(world, _burnRay, far, true, 0.5), b = hit ? hit.building : null;
+  if (hit) far = hit.distance;
+  B.len = Math.max(1, far); B.at.copy(B.from).addScaledVector(dir, B.len);
+  if (!B.landed) return;
+  B.contacts.pass(dt); B.markT -= dt; B.burstT -= dt;
+  if (b) {
+    const fresh = B.contacts.first(b), share = B.contacts.under(b, dt);
+    if (share > 0) {
+      const before = b.hp, at = B.at.clone();
+      b._ownBlow = world.time;
+      b.damage(B.dmg * share, at, world);
+      if (!B.atomic) { _bashLand(b, before); _bashFeel(); }
+      if (fresh) _burnMark(at);
+    }
+  }
+  for (const e of world.enemies) {
+    if (e.dead) continue;
+    const air = e.type === 'heli' || e.type === 'jet';
+    _burnV.copy(e.root.position).sub(B.from); _burnV.y += e.aimY || (air ? 0 : 3);
+    const along = _burnV.dot(dir);
+    if (along < 0 || along > far + B.tube) continue;
+    // (on the ground it is enough to stand under it: it hangs a few storeys over the street all the way to where it lands)
+    _burnV.addScaledVector(dir, -along);
+    if (!air && _burnV.y < 0) _burnV.y = Math.min(0, _burnV.y + 10 * m);
+    if (_burnV.lengthSq() > B.tube * B.tube) continue;
+    const fresh = B.contacts.first(e), share = B.contacts.under(e, dt, true);
+    if (!(share > 0)) continue;
+    e.damage(B.dmg * 0.7 * share, world);
+    if (fresh) { _tmpV1.copy(e.root.position); _tmpV1.y += e.aimY || 3; world.spawnHitPulse(_tmpV1, state.monsterCfg.beam.color); }
+  }
+  // Gorrak's sets off lesser blasts along the way its end is drawn
+  if (B.atomic && B.burstT <= 0 && B.at.distanceToSquared(B.burstAt) > (18 * m) ** 2) {
+    B.burstT = 0.11; B.burstAt.copy(B.at);
+    const at = B.at.clone(), W = _fxW();
+    _fxDo(() => spawnPowerAccent(W, 'gorrak', 'impact', _fxP(at), 18)); // (in his own green: no plain orange explosions in the middle of it)
+    const fx = vfx.spawn('beamImpact', { world: W, pos: _fxP(at), color: state.monsterCfg.beam.color });
+    if (fx) world.effects.push(fx);
+    if (!isMobile) audio.explosion(1);
+    damageInRadius(at, 18 * m, state.monsterCfg.beam.damage * B.share.burst, true, false, 'atomic');
+    waterImpact(world, at.x, at.z, 1.5 * _splashK(), 'beam');
+  }
+}
+/** Where it bites into another building. */
+function _burnMark(at) {
+  const B = _burn;
+  if (!B.atomic) world.spawnExplosion(at, 0.6 * _splashK()); else world.spawnHitPulse(at, state.monsterCfg.beam.color);
+  if (B.atomic || B.markT > 0) return;
+  B.markT = 0.12;
+  const fx = vfx.spawn('beamImpact', { world: _fxW(), pos: _fxP(at), color: state.monsterCfg.variant === 'mecha' ? PLASMA : state.monsterCfg.beam.color });
+  if (fx) world.effects.push(fx);
+}
+/** What was let go is swung round the mouth onto B.dir, and drawn out or in to where it lands. */
+function _breathTurn() {
+  const B = _breath, dir = _burn.dir, stretch = THREE.MathUtils.clamp(_burn.len / _burn.len0, 0.12, 5);
+  for (const e of B.ride) {
+    const o = !e.dead && e.mesh?.parent ? e.rides || e.mesh : null;
+    if (!o) continue;
+    if (e.rides) { // (a power's own frame: it stands at the mouth, +z along the beam)
+      o.quaternion.setFromEuler(_burnE.set(-Math.asin(THREE.MathUtils.clamp(dir.y, -1, 1)), Math.atan2(dir.x, dir.z), 0, 'YXZ'));
+      // (what runs along it, not the frame: arcs are struck from his shoulders by that, behind the mouth, and they went off backwards.
+      // Mechra's is all at the muzzle)
+      if (state.monsterCfg.variant !== 'mecha') for (const c of o.children) if (!c.isLight) c.scale.z = stretch;
+      continue;
+    }
+    // (anything else: turned about the mouth by as much as the beam since it was last seen to)
+    const was = e._sweptDir || (e._sweptDir = _burn.dir0.clone());
+    _burnTurn.setFromUnitVectors(was, dir); was.copy(dir);
+    _tmpV1.copy(B.from).add(B.moved).multiplyScalar(1 / miniOf(o));
+    o.position.sub(_tmpV1).applyQuaternion(_burnTurn);
+    if (e._beamLen) { // Mechra's plasma: laid along its own +z (powerVfx.js beam), or, without its pictures, a rod about its middle (vfx.js)
+      if (o.isMesh) { o.position.setLength(e._beamLen * stretch / 2); o.scale.y = e._beamLen * stretch; } else o.scale.z = stretch;
+    }
+    o.position.add(_tmpV1); o.quaternion.premultiply(_burnTurn);
+  }
 }
 
 function beginAtomicBreath(cfg) {
@@ -6656,30 +6812,42 @@ function beginAtomicBreath(cfg) {
   const ray = new THREE.Ray(origin, dir);
   let building, enemy;
   const damage = cfg.damage * playerMight();
-  let sent = null; // (first person: where the eyes were as it left)
+  const sweeps = _sweeps(), share = sweeps ? _burnShare('breath') : null, along = new THREE.Vector3(); // (along: the way from the mouth to the reticle, which only the burn follows)
+  let sent = null, shot = null; // (first person: where the eyes were as it left)
   const getMouth = (point) => {
+    if (_fpOn && sent && sweeps) { _fpMouth(point, along); return; }
     if (_fpOn && sent) { point.copy(origin).add(_fpEye).sub(sent); return; }
     if (_fpOn) { _fpMouth(point, aim); dir.copy(aim); return; } // (the eyes may still move while it gathers)
     _mouthAt(point);
   };
+  _burnStop();
   _breathAim(aim, 1.1);
+  _burn.gather = sweeps;
   getMouth(origin);
   const m = MINI.k, range = _beamReach(ATOMIC_RANGE), mouthFx = m < 1 ? (point) => { getMouth(point); point.divideScalar(m); } : getMouth;
 
-  fireAtomicBreath(scene, _fxP(origin), dir, range / m, cfg.color, at => {
+  shot = fireAtomicBreath(scene, _fxP(origin), dir, range / m, cfg.color, at => {
     if (state.gameOver || state.kaiju !== kaiju) return;
-    const pos = at.clone().multiplyScalar(m);
+    const pos = at.clone().multiplyScalar(m), swung = share && _burn.atomic === shot, open = share ? share.open : 1;
+    if (swung) { // (it has been drawn along since it left: what it lands on is what is there now)
+      _burn.landed = true; _burn.left = BURN.hold; _burn.burstAt.copy(pos); _burn.burstT = 0.15;
+      origin.copy(_burn.from); dir.copy(_burn.dir);
+      const met = atomicCoverQuery.nearest(world, ray, origin.distanceTo(pos) + 2, true, .5);
+      building = met ? met.building : null;
+      _burn.contacts.opened(building); _burn.contacts.opened(enemy);
+    }
     _breathCuts(origin, dir, origin.distanceTo(pos), 6 * m);
-    if (building && !building.destroyed) { building._ownBlow = world.time; building.damage(damage, pos, world); }
+    if (building && !building.destroyed) { building._ownBlow = world.time; building.damage(damage * open, pos, world); }
     if (enemy && !enemy.dead) {
       _tmpV1.copy(enemy.root.position);
       _tmpV1.y += enemy.aimY || 3;
-      if (_tmpV1.distanceToSquared(pos) <= (m < 1 ? 16 : 100)) enemy.damage(damage * (enemy === duel ? .55 : .7), world);
+      if (_tmpV1.distanceToSquared(pos) <= (m < 1 ? 16 : 100)) enemy.damage(damage * open * (enemy === duel ? .55 : .7), world);
     }
-    _atomicDetonate(pos);
+    if (share) _atomicDetonate(pos, share.core, share.outer); else _atomicDetonate(pos);
   }, {
-    kaijuRoot: kaiju.root, world: _fxW(), getMouth: mouthFx, follow: !!kaiju.glb, first: _fpOn, // (seen from behind its own teeth: thinner, or it is all there is to see)
+    kaijuRoot: kaiju.root, world: _fxW(), getMouth: mouthFx, follow: !!kaiju.glb, first: _fpOn, hold: sweeps ? BURN.hold : undefined, // (seen from behind its own teeth: thinner, or it is all there is to see)
     onRelease() {
+      if (sweeps && !_fpOn) { _aimDir(aim); dir.copy(aim); } // (he may have turned while it gathered)
       getMouth(origin);
       if (!reducedCombatMotion) { _cast.punch = Math.max(_cast.punch, 0.6); _cast.punchT = 0; } // (the lens kicks as it leaves him)
       sent = _fpOn ? _fpEye.clone() : null;
@@ -6690,6 +6858,7 @@ function beginAtomicBreath(cfg) {
         dir.sub(origin).normalize();
         _breathAim(dir, 1.1);
       }
+      if (sweeps) _breathAim(dir, 0.45 + BURN.hold);
 
       let distance = range;
       if (dir.y < -1e-3) distance = Math.min(distance, -origin.y / dir.y);
@@ -6721,6 +6890,7 @@ function beginAtomicBreath(cfg) {
       }
       world.shake(.3, .4);
       audio.beam();
+      if (sweeps) { _breath.from.copy(origin); _burn.from.copy(origin); _burnStart(dir, distance, range, 6 * (m < 1 ? 0.3 : 1), damage, [], shot); }
       return { origin: _fxP(origin), dir, distance: distance / m };
     },
   });
@@ -6787,7 +6957,7 @@ function updateCastPresence(dt) {
       const r = _cast.rise, u = _cast.t < r ? _cast.t / r : _cast.t < r + _cast.hold ? 1 : 1 - (_cast.t - r - _cast.hold) / _cast.fade;
       if (u <= 0) _cast.peak = 0; else g = _cast.peak * u;
     }
-    if (!lone && state.rage >= 100 && !(state.cooldowns.ult > 0) && state.monsterCfg) {
+    if (!lone && state.rage >= 100 && !(state.cooldowns.ult > 0) && state.monsterCfg && !_powerAsleep('ult')) {
       const ready = 0.13 + 0.07 * Math.sin(_cast.clock * 3.2);
       if (ready > g) { g = ready; hex = state.monsterCfg.beam.glow ?? state.monsterCfg.beam.color; }
     }
@@ -6817,7 +6987,7 @@ function _breathCuts(origin, dir, dist, r = 5) {
 }
 function fireBeam() {
   if (onlineSession?.seat === 1) return onlineSession.queuePower('beam');
-  if (!challengePowerAllowed('beam')) return;
+  if (!challengePowerAllowed('beam') || _powerAsleep('beam')) return;
   if (lone || (wrestling && wrestling.locked(wrestling.player))) return;
   const cfg = state.monsterCfg.beam;
   if (state.rage < cfg.cost || state.cooldowns.beam > 0) return;
@@ -6831,7 +7001,7 @@ function fireBeam() {
   castPresence('beam', variant === 'mecha' ? PLASMA : cfg.glow ?? cfg.color);
 
   state._beamStanceT = 0.6; // pose: head leans forward, jaw opens
-  _beamView.left = atomic ? 1.5 : 0.85;
+  _beamView.left = atomic ? _sweeps() ? 0.8 + BURN.hold : 1.5 : 0.85;
   // The head goes out over the aim and stays on it while the beam burns (kaijuActs.js; the models' own casts swung it
   // away, and the beam hung in the air beside it)
   if (state.kaiju.glb && !playAct(state.kaiju.glb, atomic ? 'h_breath' : 'h_beam', 0.08, { commit: atomic ? 1.25 : 0.95 })) {
@@ -6858,6 +7028,7 @@ function fireBeam() {
     _tmpV1.copy(tgt.root.position); _tmpV1.y += tgt.aimY || 3; // (a kaiju-sized target: its chest)
     _beamDir.subVectors(_tmpV1, _beamOrigin).normalize();
   }
+  _burnStop();
   _breathAim(_beamDir, 0.85);
 
   world.shake(0.3, 0.4);
@@ -6866,7 +7037,7 @@ function fireBeam() {
   // Hit detection along ray -- single raycast against the global body IM
   _beamRay.set(_beamOrigin, _beamDir);
   _beamRay.near = 0.5; _beamRay.far = length;
-  const beamDmg = cfg.damage * playerMight();
+  const might = cfg.damage * playerMight(), sweeps = _sweeps(), beamDmg = sweeps ? might * _burnShare('beam').open : might, opened = []; // (the rest of it as it burns: _burnTick)
   // The beam stops at the NEAREST building, whether it's an instance in
   // bodiesIM (procedural) or a GLB tower (customMesh, not in bodiesIM, so
   // tested via its footprint AABB). Exactly one building takes the hit,
@@ -6896,6 +7067,7 @@ function fireBeam() {
     const before = hitB.hp;
     hitB.damage(beamDmg, hp, world);
     _bashLand(hitB, before); _bashFeel();
+    opened.push(hitB);
     world.spawnExplosion(hp, 0.8 * _splashK());
     if (!profile) _fxDo(() => spawnPowerAccent(W, variant, 'impact', _fxP(hp), 16));
     // Variant-specific impact signature at the hit point
@@ -6917,7 +7089,7 @@ function fireBeam() {
   if (profile) {
     W.spawnKaijuPower(state.monsterCfg, 'beam', _fxP(_beamOrigin), { direction: _beamDir, extent: visualLength / m });
   }
-  if (variant === 'mecha') W.spawnBeam(_fxP(_beamOrigin), _beamDir, visualLength / m, PLASMA, 0xffb060);
+  if (variant === 'mecha') { W.spawnBeam(_fxP(_beamOrigin), _beamDir, visualLength / m, PLASMA, 0xffb060); world.effects[world.effects.length - 1]._beamLen = visualLength / m; }
   if (!profile) _fxDo(() => spawnPowerAccent(W, variant, 'beam', _fxP(_beamOrigin), visualLength / m, _beamDir)); // (the original's own extra layers)
   // Per-variant beam signature: a few extras spawned alongside the beam.
   if (variant === 'tridon') {
@@ -6946,6 +7118,7 @@ function fireBeam() {
     _tmpV1.copy(tgt.root.position); _tmpV1.y += tgt.aimY || 4;
     if (_tmpV1.distanceTo(_beamOrigin) <= impactDist) { // (what stands behind the building that stopped it is not hit)
       tgt.damage(beamDmg * 0.7, world);
+      opened.push(tgt);
       world.spawnExplosion(_tmpV1, 0.7 * _splashK());
     }
   }
@@ -6959,6 +7132,7 @@ function fireBeam() {
     _tmpV3.copy(_beamOrigin).addScaledVector(_beamDir, along);
     const distSq = _tmpV3.distanceToSquared(_tmpV1);
     if (distSq < tubeR ** 2) {
+      opened.push(e);
       e.damage(beamDmg * 0.7, world);
       world.spawnExplosion(_tmpV1, 0.7 * _splashK());
     }
@@ -6973,11 +7147,12 @@ function fireBeam() {
       world.spawnExplosion(_tmpV1, 0.7 * _splashK());
     }
   }
+  if (sweeps) _burnStart(_beamDir, visualLength, length, tubeR, might, opened);
 }
 
 function fireRoar() {
   if (onlineSession?.seat === 1) return onlineSession.queuePower('roar');
-  if (!challengePowerAllowed('roar')) return;
+  if (!challengePowerAllowed('roar') || _powerAsleep('roar')) return;
   if (lone || (wrestling && wrestling.locked(wrestling.player))) return;
   const cfg = state.monsterCfg.roar;
   const variant = state.monsterCfg.variant;
@@ -7050,7 +7225,7 @@ function fireRoar() {
 
 function fireCharge() {
   if (onlineSession?.seat === 1) return onlineSession.queuePower('charge');
-  if (!challengePowerAllowed('charge')) return;
+  if (!challengePowerAllowed('charge') || _powerAsleep('charge')) return;
   if (lone || (wrestling && wrestling.locked(wrestling.player))) return;
   if (_climbLeap(true)) return;
   const cfg = state.monsterCfg.charge;
@@ -7190,13 +7365,13 @@ function _dashTick(k, dt) {
 
 function fireStomp() {
   if (onlineSession?.seat === 1) return onlineSession.queuePower('stomp');
-  if (!challengePowerAllowed('stomp')) return;
+  if (!challengePowerAllowed('stomp') || _powerAsleep('stomp')) return;
   if (lone || (wrestling && wrestling.locked(wrestling.player))) return;
   if (_climbLeap(false)) return;
   if (state.rage < 15 || state.cooldowns.stomp > 0) return;
   state.rage -= 15;
   achievements.havoc('power', 'stomp');
-  state.cooldowns.stomp = 1.5;
+  state.cooldowns.stomp = _paced() ? 3 : 1.5; // (in a run: twice a second and a half, for 15 rage, was the quickest way through a city)
   // Begin a JUMP. The actual ground impact (shockwave + AOE damage) fires
   // at the apex's down-leg in updateKaijuAnim when the jump phase lands.
   // _stompJumpT is total airtime, _stompJumpD is total airtime (constant
@@ -7225,9 +7400,10 @@ function _aftershock(pos) {
   });
 }
 
+const ULT_REST = { run: 40, else: 20 }; // s
 function fireUltimate() {
   if (onlineSession?.seat === 1) return onlineSession.queuePower('ult');
-  if (!challengePowerAllowed('ult')) return;
+  if (!challengePowerAllowed('ult') || _powerAsleep('ult')) return;
   if (lone || (wrestling && wrestling.locked(wrestling.player))) return;
   if (state.rage < 100 || state.cooldowns.ult > 0) return;
   state.rage = 0;
@@ -7236,7 +7412,7 @@ function fireUltimate() {
   // Long cooldown to keep ultimates as a real moment of power instead
   // of a spammable spell. The HUD power bar already shows the countdown
   // generically from state.cooldowns[id].
-  state.cooldowns.ult = 20.0;
+  state.cooldowns.ult = _paced() ? ULT_REST.run : ULT_REST.else;
   castPresence('ult', state.monsterCfg.variant === 'mecha' ? PLASMA : state.monsterCfg.beam.glow ?? state.monsterCfg.beam.color);
   state._announcedUlt = false;
   const cfg = state.monsterCfg;
@@ -7585,7 +7761,7 @@ function _meleeReset() {
   _bashes.reset(); _bashOf = _bashTop = null;
   _swat.t = 0; _reactDmg = 0; _reactFresh = false;
   state._dash = state._sweep = null; state._twist = 0;
-  _breath.sec = 0; _breath.ride.length = 0;
+  _breath.sec = 0; _breath.ride.length = 0; _burnStop();
   if (state.kaiju?.glb) { unpose(state.kaiju.glb); applyHitTilt(state.kaiju.glb, 0, 0); }
 }
 
@@ -7916,6 +8092,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
       const off = acting && free && !swept ? Math.atan2(Math.sin(state.yaw - k.root.rotation.y), Math.cos(state.yaw - k.root.rotation.y)) : 0;
       state._twist = (state._twist || 0) + (THREE.MathUtils.clamp(off, -TWIST, TWIST) - (state._twist || 0)) * (1 - Math.exp(-dt * 15));
       twistSpine(glb, state._twist);
+      _burnTick(dt);
       _breathTick(k, dt);
     }
     state._locoHoldT = Math.max(0, (state._locoHoldT || 0) - dt);
@@ -9281,7 +9458,7 @@ const UPGRADE_POOL = [
   { id: 'hpkit', icon: '✨', img: './assets/ui/upgrades/hpkit.webp', ac: '#ffe066', name: 'BATTLE READY',   desc: 'Restore 60 HP and 60 rage', apply: () => { state.hp = Math.min(state.maxHp, state.hp + 60); state.rage = Math.min(state.maxRage, state.rage + 60); } },
   // Power modifiers (Havoc runs only)
   { havoc: true, id: 'aftershock', img: './assets/ui/upgrades/aftershock.webp', once: true, icon: '🌋', ac: '#ffb347', name: 'AFTERSHOCK', desc: 'Every stomp is followed by a second, wider shockwave', apply: () => { state.upgrades.aftershock = true; } },
-  { havoc: true, id: 'stunroar', img: './assets/ui/upgrades/stunroar.webp', once: true, icon: '📣', ac: '#c9a2ff', name: 'PARALYZING ROAR', desc: 'Roar reaches 40% further and stuns the military for 3s', apply: () => { state.upgrades.stunRoar = true; } },
+  { havoc: true, id: 'stunroar', power: 'roar', img: './assets/ui/upgrades/stunroar.webp', once: true, icon: '📣', ac: '#c9a2ff', name: 'PARALYZING ROAR', desc: 'Roar reaches 40% further and stuns the military for 3s', apply: () => { state.upgrades.stunRoar = true; } },
   { havoc: true, id: 'chain', img: './assets/ui/upgrades/chain.webp', once: true, icon: '💣', ac: '#ff5a2a', name: 'CHAIN REACTION', desc: 'Falling buildings explode and wreck everything near them', apply: () => { state.upgrades.chain = true; } },
   { havoc: true, id: 'vamp', img: './assets/ui/upgrades/vamp.webp', icon: '🩸', ac: '#d81e5b', name: 'DEVOURER', desc: 'Every unit destroyed heals 3 HP', apply: () => { state.upgrades.vampiric += 3; } },
   { havoc: true, id: 'haste', img: './assets/ui/upgrades/haste.webp', icon: '⚡', ac: '#ffe14a', name: 'ADRENAL GLANDS', desc: 'All powers recharge 25% faster', apply: () => { state.upgrades.cdMult *= 1.25; } },
@@ -9607,7 +9784,7 @@ function _pickRandom(pool, n) {
 // mode passes its own continuation (wrestling: back to the bell).
 function offerUpgrades(onChosen) {
   const run = state.run;
-  const pool = UPGRADE_POOL.filter((u) => !u.havoc || (run && !(u.once && run.taken.has(u.id))));
+  const pool = UPGRADE_POOL.filter((u) => (!u.havoc || (run && !(u.once && run.taken.has(u.id)))) && !(_paced() && !run.awake && u.power && !powerAwake(u.power, state.wave + 1))); // (none for a power that will still be asleep in the next wave)
   // A claimed bounty buys a second pick from a fresh hand
   const extra = run && run.bonusPicks > 0;
   offerCards(_pickRandom(pool, 3), (u) => {
@@ -10054,7 +10231,7 @@ function _firstPersonCam(k, dt) {
   const wall = _fpWallQ.nearest(world, _fpWall, V.ahead + 1.5 * MINI.k, true, 0), out = wall ? Math.max(0, wall.distance - 1.5 * MINI.k) : V.ahead;
   _fpEye.set(rp.x + sinY * out - cosY * Math.sin(ph) * bob * 0.6, rp.y + V.up - dip * bob, rp.z + cosY * out + sinY * Math.sin(ph) * bob * 0.6);
   camera.position.copy(_fpEye);
-  if (_breath.eye && _breath.ride.length) _breathCarry(_tmpV1.copy(_fpEye).sub(_breath.eye)); // (the beam goes along: it used to stay behind)
+  if (_breath.eye && _breath.ride.length && !_breath.swept) _breathCarry(_tmpV1.copy(_fpEye).sub(_breath.eye)); // (the beam goes along: it used to stay behind)
   if (world._shakeTime > 0) {
     if (!state.paused) {
       camera.position.x += (Math.random() - 0.5) * world._shakeMag * 0.9 * MINI.k;
@@ -10074,6 +10251,7 @@ function _firstPersonCam(k, dt) {
   const fov = CAM_FOV + V.fov;
   if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
   camera.updateMatrixWorld();
+  if (_breath.eye && _breath.ride.length && _breath.swept) { _breathCarry(_fpMouth(_tmpV1, _burnAim).sub(_breath.from)); _breathTurn(); } // (it burns on where the eyes go)
   camera.getWorldDirection(_fpFwd); _fpUp.setFromMatrixColumn(camera.matrixWorld, 1);
   _fpMouthObj.position.copy(camera.position).addScaledVector(_fpFwd, 13 * MINI.k).addScaledVector(_fpUp, -7 * MINI.k); _fpMouthObj.updateMatrixWorld(true);
   // ---- the arms
@@ -10430,7 +10608,7 @@ const _flight = createFlight({
       kcam.moment(hit.felled ? 'demolished' : swat ? 'crash' : 'impact', hit.b.x, Math.max(6, (hit.b._h0 || hit.b.h || 0) * 0.5), hit.b.z, hit.felled ? 1.5 : 1);
       if (hit.felled) hitStop(0.05);
     } else if (hit.kind === 'unit' && hit.unit) {
-      addScore(400); addRage(6);
+      addScore(400); addRage(6, 'army');
       toastMini(`${i18n.t(swat ? 'MIDAIR COLLISION' : 'BULLSEYE')} · +${Math.floor(400 * comboMult())}`, 'good');
       { const p = hit.unit.root?.position; if (p) kcam.moment('impact', p.x, p.y + 4, p.z, 1, swat ? 'MIDAIR COLLISION' : 'BULLSEYE'); }
       hitStop(0.05);
@@ -10841,7 +11019,8 @@ function _havocRunStart() {
   const lv = world.level || selectedLevel;
   // (guest: a holiday stage. It pays DNA like any run; its landmarks and its conquest are not Chicago's)
   state.run = { city: lv, guest: !!world.winter, level: havocLevelPicker.value, diff: havocLevel(havocLevelPicker.value), waveT: 0, bounty: null, bountyTried: false, bounties: 0, bonusPicks: 0, newLandmarks: 0,
-    taken: new Set(), evos: new Set(), endless: false, stragT: -1, retreated: false, reinforced: false, spawned: 0, auraT: 0, blasts: [], paid: false };
+    taken: new Set(), evos: new Set(), endless: false, stragT: -1, retreated: false, reinforced: false, spawned: 0, auraT: 0, blasts: [], paid: false,
+    wreck: createWreckRage(), awake: false, sweepTold: false }; // (awake: every power at once, for tests)
   const names = new Set();
   for (const b of world.buildings || []) { const n = _checklistName(b); if (n && !b.destroyed) names.add(n); }
   if (!state.run.guest) havocMeta.setTotal(lv, names.size, names);
@@ -11157,7 +11336,7 @@ function _commandTanks(dt) {
     world.spawnExplosion(at.clone().setY(4), 2.2);
     world.spawnSmokeColumn?.(at, 26);
     world.shake?.(0.7, 0.4);
-    addScore(600); addRage(10);
+    addScore(600); addRage(10, 'army');
     havocNews('COMMAND TANK DOWN', 'THEIR LINE BREAKS');
   }
   for (let i = 0; i < _cmdAts.value.length; i++) { const c = _cmds[i]; if (c) _cmdAts.value[i].set(c.root.position.x, c.root.position.z, 1); else _cmdAts.value[i].z = 0; }

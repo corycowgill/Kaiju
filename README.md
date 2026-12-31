@@ -6,7 +6,7 @@
 
 A [Hallucinated Games](https://www.hallucinatedgames.com) joint -- the studio that lets the model cook, then eats whatever comes out of the oven.
 
-Current build: **v1.40.1** (`index.html` import map; `src/game.js` logs it on boot).
+Current build: **v1.41.0** (`index.html` import map; `src/game.js` logs it on boot).
 
 ---
 
@@ -193,7 +193,7 @@ and hits harder (`AI_LEVELS` in `src/wrestling/match.js`, `AI_BRAIN` in `src/wre
 ### The loop
 1. Smash buildings, eat the score. Every building comes down for real (see [Destruction](#destruction)).
 2. Pop pickups for HP / rage / bonus score (they fall out of the rubble).
-3. Survive a wave of military. Each wave also marks one named landmark as a **bounty**: raze it in time for score, full rage and a second upgrade pick.
+3. Survive a wave of military. You start with your fists, the stomp and the beam; the **roar wakes in wave 2, the charge in wave 3 and the Ultimate in wave 4**. Keep turning while a beam burns: it follows your aim. Each wave also marks one named landmark as a **bounty**: raze it in time for score, full rage and a second upgrade pick.
 4. **Pick an upgrade card**: Titan Heart, Crushing Blows, Kaiju Fury, Regen Scales, Wrath Overflow, Blood Frenzy, Battle Ready, or a power modifier (Aftershock, Paralyzing Roar, Chain Reaction, Devourer, Adrenal Glands).
 5. The army escalates (Local Defense, National Guard, Total War, Last Line). A boss arrives every 4 waves, each followed by an **evolution** (Apex Form, Storm Hide, Blood Rage, Second Wind).
 6. Wave 12 is the finale against the **Dreadnought**. Claim the city, or go endless.
@@ -205,6 +205,13 @@ Chained kills and destruction ramp a **combo multiplier** up to 5x. Big kills, f
 it leaves behind; `src/game.js` wires it in (`_havocRunStart`, `_havocRunUpdate`,
 `_afterWave`). Each wave marks one named landmark as a bounty (gold beam, minimap
 diamond, timer): razing it in time pays score, full rage and a second upgrade pick.
+Powers wake wave by wave (`POWER_WAVES`: stomp and beam 1, roar 2, charge 3, Ultimate 4); a
+sleeping one shows its wave on its button, and its upgrade cards are not dealt until it wakes.
+Rage comes mostly from fighting: what is wrecked shares a budget (`WRECK_RAGE`, 3 a second with
+8 banked), a destroyed unit pays 2.5 times its worth, a rage orb 15, and rubble drops fewer orbs.
+A run's blows on buildings are cut (`HAVOC_MASONRY`, `HAVOC_FISTS` in `src/game.js`), the stomp
+rests 3 s, the Ultimate 40 s, and a Chain Reaction blast sets off no other, so that a city lasts past the first boss. A mini kaiju keeps every
+power and the older numbers, and nothing outside a Havoc run is held back this way.
 Upgrades include power modifiers (Aftershock, Paralyzing Roar, Chain Reaction,
 Devourer, Adrenal Glands) and each boss (waves 4, 8, 12) is followed by an
 evolution. Elites and reinforcements arrive at wave 4; from wave 3 a gold-marked command
@@ -262,6 +269,12 @@ through the streets (`src/streetFlow.js`), aircraft go round or over towers, and
 Confirmed hits produce impact sparks, a brief hit marker (gold on a kill), and
 local flinch/recoil without changing shared model materials. Surviving ordinary
 units briefly stagger and interrupt cannon windups; boss telegraphs remain intact.
+**A beam sweeps.** `src/beamSweep.js` owns which way a beam or Gorrak's breath points while it
+burns and what each thing in its way takes: it turns after the aim (3.2 rad/s, faster the further
+behind it is), whatever it first hits takes the most, what it is drawn across takes a bite once and
+then burns for as long as it stays there. Solo wave modes only: in a title match, VS and online a
+beam stays on the line it left along, as both sides know it.
+
 Melee, stomp, and charge contacts add a rate-limited impact sound, light camera
 kick, and a short hit pause. Continuous beams do not repeatedly freeze combat.
 Reduced-motion preferences disable that extra camera kick and hit pause. Ground

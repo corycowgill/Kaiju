@@ -39,6 +39,9 @@ HP|PV|PV|体力|生命
 Rage|Furia|Rage|怒り|怒气
 NEED {count} RAGE|FALTAN {count} DE FURIA|{count} DE RAGE REQUIS|怒り{count}必要|需要 {count} 怒气
 COOLING|RECARGANDO|EN RECHARGE|再使用待ち|冷却中
+WAKES IN WAVE {count}|DESPIERTA EN LA OLEADA {count}|S’ÉVEILLE À LA VAGUE {count}|ウェーブ{count}で覚醒|第{count}波觉醒
+NEW POWER|NUEVO PODER|NOUVEAU POUVOIR|新たな力|新技能
+KEEP TURNING · THE BEAM FOLLOWS YOUR AIM|SIGUE GIRANDO · EL RAYO SIGUE TU PUNTERÍA|CONTINUEZ À TOURNER · LE RAYON SUIT VOTRE VISÉE|回り続けろ · ビームは狙いを追う|继续转身 · 光束会跟随你的瞄准
 Wave|Oleada|Vague|ウェーブ|波次
 Razed|Arrasados|Rasés|破壊|已摧毁
 Buildings|Edificios|Bâtiments|建物|建筑

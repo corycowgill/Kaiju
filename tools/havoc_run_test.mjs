@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createHavocMeta, HAVOC_META_KEY, PERKS, FINAL_WAVE, threatStage, stageStarts, eliteCount, dnaForRun, HAVOC_LEVELS, havocLevel } from '../src/havocRun.js';
+import { createHavocMeta, HAVOC_META_KEY, PERKS, FINAL_WAVE, threatStage, stageStarts, eliteCount, dnaForRun, HAVOC_LEVELS, havocLevel, POWER_WAVES, powerAwake, powersWaking, createWreckRage, WRECK_RAGE } from '../src/havocRun.js';
 import { PROFILE_SAVE_KEYS } from '../src/playerProfiles.js';
 
 function store(initial) {
@@ -84,4 +84,23 @@ test('difficulty levels: hard is the army unscaled, each step down is easier on 
   assert.ok(easy.late > medium.late && medium.late > hard.late && hard.late === 0);
   assert.ok(easy.dna < medium.dna && medium.dna < hard.dna);
   assert.equal(havocLevel('nightmare'), medium); assert.equal(havocLevel('hard'), hard);
+});
+
+test('a run begins with the stomp and the beam, and has every power by its first boss', () => {
+  const awake = (w) => Object.keys(POWER_WAVES).filter((id) => powerAwake(id, w));
+  assert.deepEqual(awake(1), ['beam', 'stomp']);
+  assert.deepEqual(powersWaking(1), []);
+  assert.deepEqual([2, 3, 4, 5].map(powersWaking), [['roar'], ['charge'], ['ult'], []]);
+  assert.equal(awake(4).length, 5);
+  assert.equal(powerAwake('melee', 1), true);
+});
+
+test('wreckage shares a trickle of rage however much of it falls at once, and a pause banks no more than one good fall', () => {
+  const w = createWreckRage(), { perSecond, bank } = WRECK_RAGE;
+  let got = 0; for (let i = 0; i < 100; i++) got += w.take(6, 10); // (a hundred buildings in one frame)
+  assert.equal(got, bank);
+  got = 0; for (let t = 1; t <= 600; t++) got += w.take(6, 10 + t / 10);
+  assert.ok(Math.abs(got - perSecond * 60) < 1e-6, String(got));
+  assert.equal(w.take(100, 1000), bank);
+  assert.equal(w.take(-5, 1001), 0);
 });
