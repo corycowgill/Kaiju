@@ -102,7 +102,8 @@ export class Trample {
     const k = quarter(x, z); let t = this.q.get(k); if (!t) this.q.set(k, t = { a: new Paint(this.lite), list: [] });
     const at = t.a.P.length / 3; t.a.at(x, y, z, ry, draw); t.list.push({ x, z, r, y, at, n: t.a.P.length / 3 - at });
   }
-  build(scene, world) { for (const t of this.q.values()) treadable(world, lay(scene, t.a.geometry(), sfStone(), 'park pieces', !this.lite), t.list); }
+  // (the lists it was drawn into go with q: they are copied, and what outlives the building holds on to this)
+  build(scene, world) { for (const t of this.q.values()) treadable(world, lay(scene, t.a.geometry(), sfStone(), 'park pieces', !this.lite), t.list); this.q.clear(); }
 }
 /** Shrubs and flowers: cards of leaves set round a dome, lit as the dome is. */
 class Growth {
@@ -133,6 +134,7 @@ class Growth {
       for (const [k, a, n] of [['position', t.P, 3], ['normal', t.N, 3], ['uv', t.U, 2], ['chiTint', t.C, 3]]) g.setAttribute(k, new THREE.Float32BufferAttribute(a, n));
       g.setIndex(t.I); treadable(world, lay(scene, g, t.flower ? M.bloom : M.leaf, t.flower ? 'park flowers' : 'park shrubs'), t.list);
     }
+    this.q.clear();
   }
 }
 /** Running water: sheets off a lip, jets and arcs, all one mesh; one picture of streaks slides along it. What it runs from takes it along when it goes. */
@@ -361,7 +363,7 @@ export function buildSfParks(c) {
   // ---- all of it into the scene ----
   hard.build(scene, world); green.build(scene, world);
   for (const q of one.values()) q.build(scene);
-  if (flat.I.length) { const g = flat.geometry(); g.userData.template = false; lay(scene, g, sfStone(), 'park paint'); }
+  if (flat.I.length) { const g = flat.geometry(); g.userData.template = false; lay(scene, g, sfStone(), 'park paint'); flat.P = flat.N = flat.U = flat.I = []; }
   if (kit.hedges) hedges(scene, world, kit.hedges, P.hedge);
   flow.build(scene, animators);
   return kit;

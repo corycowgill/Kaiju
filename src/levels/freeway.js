@@ -227,7 +227,7 @@ export function raiseFreeways({ K, scene, world, buildings, grid, animators, way
     if (!g.idx.length) continue;
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(g.pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(g.nor, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(g.uv, 2));
-    geo.setIndex(g.idx); geo.computeBoundingSphere();
+    geo.setIndex(g.idx); geo.computeBoundingSphere(); g.pos = g.nor = g.uv = g.idx = []; // (copied: what runs on in play holds on to G)
     const m = new THREE.Mesh(geo, mats[k]);
     m.receiveShadow = true; m.castShadow = k === 'concrete' || k === 'asphalt';
     m.matrixAutoUpdate = false; m.updateMatrix(); m.name = 'freeway_' + k;
