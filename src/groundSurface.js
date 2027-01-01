@@ -153,14 +153,17 @@ export function outsideHoles(m) {
   m.stencilFail = m.stencilZFail = m.stencilZPass = THREE.KeepStencilOp;
   return m;
 }
-/** A copy of a ground material that leaves the marked holes open. (clone() leaves the shader hooks behind.) */
+/** A copy of a ground material that leaves the marked holes open. (clone() leaves the shader hooks behind.) alone: nothing else
+ *  is drawn with it, now or in the next city: then it is that material itself, and whoever makes it glow or fade still has it. */
 const _cut = new WeakMap();
-function cuttable(m) {
+function cuttable(m, alone = false) {
   if (m.userData.groundCut) return m;
+  if (alone) { outsideHoles(m).userData.groundCut = true; return m; }
   let c = _cut.get(m);
   if (!c) {
     c = m.clone();
     c.onBeforeCompile = m.onBeforeCompile; c.customProgramCacheKey = m.customProgramCacheKey;
+    if (m.isShaderMaterial) c.uniforms = m.uniforms;
     c.name = m.name; c.defines = m.defines ? { ...m.defines } : m.defines;
     outsideHoles(c).userData.groundCut = true;
     _cut.set(m, c);
@@ -200,7 +203,8 @@ export function readGround(scene, world, skip = null) {
   const S = new GroundSurface(world.bounds), report = [], sheets = S.sheets = [], laid = new Map(), low = [];
   const T0 = performance.now();
   S.parts = []; // (meshes that stand, whose triangles on the ground have moved into a sheet: GroundSurface.follow)
-  const owned = lots(S, world.buildings), uses = new Map(); scene.traverse((o) => { if (o.isMesh) uses.set(o.geometry, (uses.get(o.geometry) || 0) + 1); });
+  const owned = lots(S, world.buildings), uses = new Map(), count = (k) => uses.set(k, (uses.get(k) || 0) + 1); scene.traverse((o) => { if (o.isMesh) { count(o.geometry); for (const m of [].concat(o.material)) count(m); } });
+  const alone = (m) => uses.get(m) === 1 && !m.userData.shared;
   for (const o of [...scene.children]) {
     const m = o.material, g = o.geometry, u = o.userData;
     if (!o.isMesh || !g || !g.attributes.position || !m || Array.isArray(m) || o.isSkinnedMesh || (skip && skip.has(o)) || _skip.some((k) => u[k]) || WET.test(m.customProgramCacheKey())) continue;
@@ -216,7 +220,7 @@ export function readGround(scene, world, skip = null) {
       if (!(o.count > 0) || o.count > 400 || _box.max.y - _box.min.y > 0.3) continue;
       let hi = -9, lo = 9;
       for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, _M); _box.copy(g.boundingBox).applyMatrix4(_M).applyMatrix4(o.matrix); hi = Math.max(hi, _box.max.y); lo = Math.min(lo, _box.min.y); }
-      if (hi < FLAT && lo > -0.03) { report.push([o.name || '', m.name || '', kindOf(m, o.name), o.count, 0, +lo.toFixed(3), +hi.toFixed(3), '', m.map ? 1 : 0, 'over', 'instanced']); o.material = cuttable(m); sheets.push({ mesh: o, order: o.renderOrder }); }
+      if (hi < FLAT && lo > -0.03) { report.push([o.name || '', m.name || '', kindOf(m, o.name), o.count, 0, +lo.toFixed(3), +hi.toFixed(3), '', m.map ? 1 : 0, 'over', 'instanced']); o.material = cuttable(m, alone(m)); sheets.push({ mesh: o, order: o.renderOrder }); }
       continue;
     }
     if (_box.min.y > DECK_TOP) continue;
@@ -249,7 +253,7 @@ export function readGround(scene, world, skip = null) {
     if (stands && own && !u.backdrop && !u.outerGround && !m.transparent) low.push([o, M]);
     if (!lows) continue;
     report.push([o.name || '', m.name || '', kind, lows, highs, +_box.min.y.toFixed(3), +_box.max.y.toFixed(3), m.color ? m.color.getHexString() : '', m.map ? 1 : 0, over ? 'over' : '', m.transparent ? 'tr' : '', Math.round(Math.min(lies, 999999))]);
-    if (!highs) { o.material = cuttable(m); sheets.push({ mesh: o, order: o.renderOrder }); }
+    if (!highs) { o.material = cuttable(m, alone(m)); sheets.push({ mesh: o, order: o.renderOrder }); }
     else if (lies > 4 && own) lay(laid, S, o, M, W, isLow, lows, highs);
   }
   const T1 = performance.now();
@@ -333,19 +337,20 @@ class LowThings {
     for (let o = p * AREA * 4 + 2, n = 0; n < AREA; n += 3, o += 12) { const t = d[o]; if (t < 0) continue; if (t < t0) t0 = t; if (t > t1) t1 = t; }
     if (t1 < t0) return;
     let q = this.moved.get(k); if (!q) this.moved.set(k, q = { x: tx * TILE, z: tz * TILE, t0, t1, is: 1 });
-    q.t0 = t0; q.t1 = t1 + RISE; q.is = 1;
+    q.t0 = t0; q.t1 = t1 + RISE; q.is = 1; this.still = false;
   }
   /** Once a frame. Each tile while it moves, and once when it is done; a clock set back (Kaiju Cam) sets them up again. */
   run(F, now) {
-    this.turn ^= 1; let n = 0;
+    if (this.still && now >= this.was) { this.was = now; return; }
+    this.turn ^= 1; this.was = now; this.still = true; let n = 0;
     for (const q of this.moved.values()) {
-      const want = now <= q.t0 ? 0 : now >= q.t1 ? 2 : 1;
+      const want = now <= q.t0 ? 0 : now >= q.t1 ? 2 : 1; if (want < 2) this.still = false;
       if (want === 1 ? (n++ & 1) !== this.turn : q.is === want) continue;
       q.is = want; this.settle(q.x, q.z, F);
     }
   }
   /** Something round (x, z) has been trodden flat, on the street as it was (propFall.js fellHooks): down into the hole with it. */
-  touch(x, z, r) { for (const q of this.moved.values()) if (x + r > q.x - 1 && x - r < q.x + TILE + 1 && z + r > q.z - 1 && z - r < q.z + TILE + 1) q.is = -1; }
+  touch(x, z, r) { for (const q of this.moved.values()) if (x + r > q.x - 1 && x - r < q.x + TILE + 1 && z + r > q.z - 1 && z - r < q.z + TILE + 1) { q.is = -1; this.still = false; } }
   /** All as it was built. */
   reset() {
     for (const [k, d] of this.done) {

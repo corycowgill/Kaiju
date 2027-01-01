@@ -30,7 +30,7 @@ export class GroundDamage {
     world.fellHooks?.push((x, z, rad) => this.surface.low?.touch(x, z, rad));
     _field.surface = this.surface; _field.clear();
     this.field = _field; this.view = _view;
-    _view.world = world; _view.attach(scene); _view.tones(null);
+    _view.world = world; _view.attach(scene); _view.tones(null, world.winter);
     _view.bake?.dispose(); _view.bake = new GroundBake(this.surface.sheets);
     this.cracks = new GroundCracks(scene, this.surface);
     this.clear();
@@ -41,7 +41,7 @@ export class GroundDamage {
   warm(renderer) {
     const p = this.world.spawn || { x: 0, z: 0 };
     _view.warm(renderer); _view.bake.warm(renderer, p.x, p.z);
-    _view.tones(_view.bake.means(renderer, this.surface));
+    _view.tones(_view.bake.means(renderer, this.surface), this.world.winter);
   }
   /** Just before a picture is drawn (game.js): what was asked for since the last one is written. */
   prepare(renderer, camera) {

@@ -53,7 +53,7 @@ export class GroundBake {
     this.cam = new THREE.OrthographicCamera(-SPAN / 2, SPAN / 2, SPAN / 2, -SPAN / 2, 0.1, 6);
     this.cam.rotation.set(-Math.PI / 2, 0, 0);
     for (const { mesh, order } of sheets) {
-      if (mesh.userData.backdrop) continue; // (the far city's picture; no plate of it is ever looked at)
+      if (mesh.userData.backdrop || !mesh.material.color) continue; // (the far city's picture, and what has a shader all its own)
       const m = mesh.material, g = mesh.geometry, cs = m.userData.chicagoSurface, turn = m.userData.chicagoTurn, world = !!cs && cs.kind <= 2, colours = !!(m.vertexColors && g.attributes.color);
       const b = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, side: THREE.DoubleSide, transparent: true, depthWrite: !m.transparent,
         uniforms: { dyed: { value: colours ? 1 : 0 }, map: { value: m.map }, mapped: { value: m.map ? 1 : 0 }, tint: { value: m.color }, alpha: { value: m.transparent ? m.opacity : 0 }, way: { value: new THREE.Vector4(world ? cs.tile : 1, turn ? turn.x : 1, turn ? turn.y : 0, world ? 1 : 0) } } });
@@ -78,6 +78,10 @@ export class GroundBake {
   /** Draw the blocks that are broken near the camera and not drawn yet, the nearest first, a few a frame. */
   keep(renderer, F, eye) {
     this.beat++;
+    // (nothing has been broken since, and the camera is in the same block: nothing to look for)
+    const near = GroundBake.key(eye.x, eye.z), some = isMobile ? 1 : 2;
+    if (this.done === F.stamped && this.near === near && this.ver === F.version) return;
+    this.done = -1; this.near = near; this.ver = F.version;
     const want = new Map();
     for (let p = 0; p < F.top; p++) {
       if (!F.used[p]) continue;
@@ -88,8 +92,9 @@ export class GroundBake {
       const w = want.get(k);
       if (!w || w.d > d) want.set(k, { k, d, x: Math.floor(x / BLOCK) * BLOCK, z: Math.floor(z / BLOCK) * BLOCK });
     }
+    if (want.size <= some) this.done = F.stamped;
     if (!want.size) return;
-    const list = [...want.values()].sort((a, b) => a.d - b.d).slice(0, isMobile ? 1 : 4);
+    const list = [...want.values()].sort((a, b) => a.d - b.d).slice(0, some);
     const was = renderer.getRenderTarget(), clear = renderer.autoClear, shadow = renderer.shadowMap.autoUpdate, need = renderer.shadowMap.needsUpdate;
     renderer.autoClear = true; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = false;
     const T = this.target, mips = T.texture;
@@ -131,7 +136,7 @@ export class GroundBake {
   /** Behind the loading screen: its programs linked, one block drawn (the first crater did that in play). */
   warm(renderer, x, z) { this.keep(renderer, { top: 1, used: [1], tx: [Math.floor(x / TILE)], tz: [Math.floor(z / TILE)] }, { x, z }); this.forget(); }
   /** Nothing is drawn yet. */
-  forget() { this.at.clear(); this.slots.fill(null); }
+  forget() { this.done = -1; this.at.clear(); this.slots.fill(null); }
   dispose() { for (const o of this.scene.children) o.material.dispose(); this.scene.clear(); this.at.clear(); }
 }
 let _target = null, _one = null, _lay = null;

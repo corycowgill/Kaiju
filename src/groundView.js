@@ -17,7 +17,8 @@ import { DUST } from './rubbleLook.js';
 import { HOLE } from './groundSurface.js';
 import { GroundBake, BLOCK, SPAN, ACROSS, DOWN } from './groundBake.js';
 
-const NEAR = isMobile ? 70 : Q_LOW ? 110 : 170; // u from the camera: the fine patch to here, the coarse one beyond
+const CLOSE = isMobile ? 0 : Q_HIGH ? 80 : 60;   // u from the camera: loose pieces and every corner to here, and the shadow map's shade
+const NEAR = isMobile ? 70 : Q_LOW ? 110 : 170; // the fine patch to here, the coarse one beyond
 const FAR = isMobile ? 260 : 620;
 const THICK = 0.2;                               // u: a plate of street (a car is 0.3 high)
 const CRUMBS = isMobile ? 0 : 1;                 // (loose pieces, one to a square of a unit)
@@ -183,7 +184,7 @@ void gPlace( out vec3 P, out vec3 Nr ) {
     float die = gHash( c, 60 ), turn = gHash( c, 61 ) * 6.2831853; vec2 site = vec2( c ) + vec2( gHash( c, 62 ), gHash( c, 63 ) ), at = ( site - aTile.xy ) / ${f(CELL)} + 1.0;
     vec4 g = gSmooth( aTile.z, at ); ivec2 s = ivec2( floor( at + 0.5 ) ); float kind = gSample( aTile.z, s ).w, mill = clamp( g.y - 1.0, 0.0, 1.0 );
     vGS = vec4( at, 3.0, die );
-    if ( gHash( c, 64 ) > 0.3 * smoothstep( 0.04, 0.3, g.y ) + 0.5 * mill ) { P = vec3( aTile.x, -40.0, aTile.y ); vGO = vec3( 0.0, 0.0, -1.0 ); return; }
+    if ( gHash( c, 64 ) > 0.42 * smoothstep( 0.04, 0.3, g.y ) + 0.45 * mill ) { P = vec3( aTile.x, -40.0, aTile.y ); vGO = vec3( 0.0, 0.0, -1.0 ); return; }
     float size = mix( 0.05, 0.27, die * die * die ) * ( 0.8 + 0.5 * mill ), under = aPart.w; vec2 off = vec2( 0.0 ), slope = vec2( gHash( c, 65 ), gHash( c, 66 ) ) * 1.1 - 0.55;
     slope += clamp( vec2( gSample( aTile.z, s + ivec2( 1, 0 ) ).x - gSample( aTile.z, s - ivec2( 1, 0 ) ).x, gSample( aTile.z, s + ivec2( 0, 1 ) ).x - gSample( aTile.z, s - ivec2( 0, 1 ) ).x ) / ${f(CELL * 2)}, -0.8, 0.8 );
     if ( aPart.z < 1.5 ) { float an = turn + aPart.z * 6.2831853 + ( gHash( c * 3 + int( aPart.z * 16.0 + 0.5 ), 67 ) - 0.5 ) * 0.8; off = vec2( cos( an ), sin( an ) ) * size * mix( 0.62, 1.0, under ) * ( 0.75 + 0.5 * gHash( c * 5 + int( aPart.z * 16.0 + 0.5 ), 68 ) ); }
@@ -202,8 +203,8 @@ void gPlace( out vec3 P, out vec3 Nr ) {
     vec2 slope = vec2( gSample( aTile.z, s + ivec2( 2, 0 ) ).x - gSample( aTile.z, s - ivec2( 2, 0 ) ).x, gSample( aTile.z, s + ivec2( 0, 2 ) ).x - gSample( aTile.z, s - ivec2( 0, 2 ) ).x ) / ${f(CELL * 4)};
     float stir = clamp( abs( g.x ) * 1.3 + length( slope ), 0.0, 1.0 );
     // whole plates outside, shards where the street is bent or struck, and here and there a chunk in what was ground up
-    float broken = mill + 0.35 * stir, fine = step( 0.52 + 0.3 * gHash( ( c - ( shard > 0.5 ? ( c & 1 ) : ivec2( 0 ) ) ) / ( shard > 0.5 ? 2 : 1 ), 9 ), broken ) * ( 1.0 - coarse ), chunk = smoothstep( 0.5, 0.62, mill - 0.2 * die );
-    bool none = g.y < 0.86 || abs( fine - shard ) > 0.5 || ( chunk > 0.5 && rare > ( shard > 0.5 ? 0.42 : 0.6 ) );
+    float broken = mill + 0.35 * stir, fine = step( 0.2 + 0.5 * gHash( ( c - ( shard > 0.5 ? ( c & 1 ) : ivec2( 0 ) ) ) / ( shard > 0.5 ? 2 : 1 ), 9 ), broken ) * ( 1.0 - coarse ), chunk = smoothstep( 0.5, 0.62, mill - 0.2 * die );
+    bool none = g.y < 0.86 || abs( fine - shard ) > 0.5 || ( chunk > 0.5 && rare > ( shard > 0.5 ? 0.46 : 0.6 ) );
     float thick = ${f(THICK)} * ( 1.0 + 1.1 * chunk );
     // soft ground has no plates. Turf is torn off in sods, that lie on the rim and slide down the wall, most of them green side up
     if ( kind > 3.5 ) { none = shard < 0.5 || abs( kind - 4.0 ) > 0.5 || g.y < 0.8 || rare > ( g.x > 0.02 ? 0.52 : g.x > -0.7 ? 0.34 : 0.1 ); chunk = 0.35; thick = 0.1 + 0.1 * die; what = 2.0; }
@@ -220,7 +221,9 @@ void gPlace( out vec3 P, out vec3 Nr ) {
     vec2 off = vec2( 0.0 );
     if ( aPart.z < 1.5 ) {
       // how far out the plate goes this way: to the line half way to each plate round it
-      int turn = int( aPart.z * 32.0 + 0.5 ); float an = ( aPart.z + gHash( c, 8 ) + ( gHash( c * 5 + turn, 4 ) - 0.5 ) * 0.045 ) * 6.2831853, r = 1.8 * size, bite = gHash( c * 7 + turn, 3 );
+      // (a shard, and a plate that was struck, has few corners and sharp ones: its points go together, four to nine are left)
+      float few = shard > 0.5 ? 4.0 + floor( gHash( c, 21 ) * 3.6 ) : stir > 0.3 && flag < 0.5 && coarse < 0.5 ? 6.0 + floor( gHash( c, 21 ) * 4.0 ) : 0.0, way01 = few > 0.5 ? floor( aPart.z * few + 0.01 ) / few : aPart.z;
+      int turn = int( way01 * 32.0 + 0.5 ); float an = ( way01 + gHash( c, 8 ) + ( gHash( c * 5 + turn, 4 ) - 0.5 ) * ( few > 0.5 ? 0.6 / few : 0.045 ) ) * 6.2831853, r = 1.8 * size, bite = gHash( c * 7 + turn, 3 );
       vec2 way = vec2( cos( an ), sin( an ) );
       for ( int j = -1; j <= 1; j++ ) for ( int i = -1; i <= 1; i++ ) {
         if ( i == 0 && j == 0 ) continue;
@@ -230,7 +233,7 @@ void gPlace( out vec3 P, out vec3 Nr ) {
       // (two in five have broken across, and the smaller part is gone: no two of them are of a size)
       float snap = gHash( c, 18 + q ); if ( snap < 0.4 && flag < 0.5 && stir > 0.12 ) { float sa = snap * 15.7; r = min( r, size * ( 0.16 + 1.1 * gHash( c, 19 + q ) ) / max( 0.001, dot( way, vec2( cos( sa ), sin( sa ) ) ) ) ); }
       stir *= 1.0 - 0.85 * flag;
-      r *= ( 0.982 - 0.12 * stir * die - ( 0.04 + 0.26 * stir ) * bite * bite * bite ) * ( 1.0 - min( 1.0, chunk ) * ( 0.2 + 0.4 * die ) );
+      r *= ( 0.982 - 0.12 * stir * die - ( 0.04 + 0.26 * stir ) * bite * bite * bite ) * ( 1.0 - min( 1.0, chunk ) * ( 0.05 + 0.6 * die ) );
       off = way * r;
     }
     vGS = vec4( at, what, die ); vGE = vec2( aPart.z < 1.5 ? 1.0 : 0.0, under );
@@ -287,7 +290,7 @@ function groundMaterial(per) {
         gFace = normalize( cross( dFdx( vGP ), dFdy( vGP ) ) ); if ( gFace.y < 0.0 ) gFace = -gFace;
         vec3 w = abs( gFace );
         float kindF = gSample( vGPage, ivec2( floor( vGS.xy + 0.5 ) ) ).w; int kind = int( min( kindF, 7.0 ) + 0.5 );
-        vec2 uv = w.y > 0.6 ? vGP.xz : w.x > w.z ? vGP.zy : vGP.xy, dx = dFdx( vGP.xz + vGP.y ), dy = dFdy( vGP.xz + vGP.y );
+        vec2 uv = w.y > 0.72 ? vGP.xz : w.x > w.z ? vGP.zy : vGP.xy, dx = dFdx( vGP.xz + vGP.y ), dy = dFdy( vGP.xz + vGP.y );
         vec4 fine = textureGrad( uEarth, uv * 0.23, dx * 0.23, dy * 0.23 ), wide = textureGrad( uEarth, uv.yx * 0.061 + 0.31, dx.yx * 0.061, dy.yx * 0.061 );
         float mill = clamp( gG.y - 1.0, 0.0, 1.0 ), y = vGP.y, soft = step( 3.5, kindF ), turf = 1.0 - step( 0.5, abs( kindF - 4.0 ) ), chip = gHashF( vGS.w );
         vec3 tone = uTone[ kind ]; vec4 gRough; vec2 sees = gSeen( vGPage, vGS.xy );
@@ -322,8 +325,8 @@ function groundMaterial(per) {
             // a plate: the street's own top, a few cracks across it, chipped pale along its edge, and dust that has settled on it;
             // its broken side shows what it is made of, and under asphalt the bed it was laid on
             face *= 1.0 - 0.42 * fine.b * smoothstep( 0.15, 0.5, wide.g );
-            face = mix( face, uDustC * ( 0.32 + 0.4 * fine.g ), clamp( ( 0.06 + 0.5 * smoothstep( 0.3, 0.75, wide.a ) * chip + 0.45 * mill ) * smoothstep( 0.0, 0.45, abs( y ) + mill ), 0.0, 0.75 ) );
-            face = mix( face, face * 1.3 + 0.035, smoothstep( 0.9, 0.97, vGE.x + rag ) );
+            face = mix( face, uDustC * ( 0.32 + 0.4 * fine.g ), clamp( ( 0.04 + 0.34 * smoothstep( 0.3, 0.75, wide.a ) * chip + 0.3 * mill ) * smoothstep( 0.0, 0.45, abs( y ) + mill ), 0.0, 0.5 ) );
+            face = mix( face, face * 1.3 + 0.025, smoothstep( 0.9, 0.97, vGE.x + rag ) );
             vec3 cut = kind == 1 ? mix( vec3( 0.05, 0.049, 0.048 ) * ( 0.7 + 0.8 * fine.r ), stones * 0.8, smoothstep( 0.45, 0.6, vGE.y + rag ) ) : mix( tone * 0.9 + 0.02, stones, 0.45 ) * ( 0.65 + 0.5 * fine.g );
             diffuseColor.rgb = mix( cut, face, top );
             gRough = mix( vec4( 0.06, 0.03, 0.0, 0.03 ), vec4( 0.0, 0.03, -0.03, 0.0 ), top );
@@ -345,12 +348,12 @@ function groundMaterial(per) {
           diffuseColor.rgb *= mix( 0.3, 1.0, max( soft, smoothstep( 0.02, 0.5, mill ) ) );
           gRough = mix( vec4( 0.1, 0.03, 0.0, 0.05 ), vec4( 0.05 * some, 0.03, 0.0, 0.17 ), deep );
         }
-        diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.55, 0.58, 0.63 ) * ( 0.8 + 0.3 * fine.g ), uSnow * ( gPiece > 0.5 && gPiece < 2.5 ? step( vGE.y, 0.02 ) * smoothstep( 0.5, 0.8, w.y ) * ( 0.3 + 0.7 * smoothstep( 0.35, 0.55, wide.a + 0.3 * fine.g ) ) * ( 1.0 - 0.6 * mill ) : 0.0 ) );
-        diffuseColor.rgb *= mix( 0.36, 1.0, sees.x )${SHADE ? '' : ' * mix( 0.52, 1.0, sees.y )'};
+        diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.55, 0.58, 0.63 ) * ( 0.8 + 0.3 * fine.g ), uSnow * ( gPiece > 0.5 && gPiece < 2.5 ? step( vGE.y, 0.02 ) * smoothstep( 0.5, 0.8, w.y ) * ( 0.3 + 0.7 * smoothstep( 0.35, 0.55, wide.a + 0.3 * fine.g ) ) * ( 1.0 - 0.6 * mill ) : gPiece < 0.5 ? soft * smoothstep( 0.9, 0.7, gG.y + ( fine.a - 0.45 ) * 0.34 ) : 0.0 ) );
+        diffuseColor.rgb *= mix( 0.36, 1.0, sees.x ) * mix( ${SHADE ? `mix( 1.0, 0.56, smoothstep( ${f(CLOSE * 0.65)}, ${f(CLOSE * 0.95)}, length( vViewPosition ) ) )` : '0.56'}, 1.0, sees.y );
         // its bumps: how high the picture stands a little further along each way
         vec2 e = vec2( 0.035 + 0.5 * ( abs( dx.x ) + abs( dy.y ) ), 0.0 );
         float h0 = dot( fine, gRough ), hu = ( dot( textureGrad( uEarth, ( uv + e ) * 0.23, dx * 0.23, dy * 0.23 ), gRough ) - h0 ) / e.x, hv = ( dot( textureGrad( uEarth, ( uv + e.yx ) * 0.23, dx * 0.23, dy * 0.23 ), gRough ) - h0 ) / e.x;
-        gDent = w.y > 0.6 ? vec3( hu, 0.0, hv ) : w.x > w.z ? vec3( 0.0, hv, hu ) : vec3( hu, hv, 0.0 );
+        gDent = w.y > 0.72 ? vec3( hu, 0.0, hv ) : w.x > w.z ? vec3( 0.0, hv, hu ) : vec3( hu, hv, 0.0 );
         float char = gG.z * ( 0.55 + 0.7 * wide.a );
         diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.018, 0.016, 0.014 ) * ( 0.6 + fine.g ), clamp( char, 0.0, 0.88 ) );
       }`)
@@ -401,12 +404,13 @@ export class GroundView {
     const mesh = (g, m, name) => { const o = new THREE.Mesh(g, m); o.name = name; o.frustumCulled = false; o.matrixAutoUpdate = false; o.castShadow = false; o.receiveShadow = true; o.userData.groundView = o.userData.vfxPool = o.userData.kcDerived = true; return o; };
     const mat = groundMaterial(per);
     this.near = mesh(tiles(geometryOf(1, isMobile ? 8 : 13, isMobile ? 5 : 8, CRUMBS * 5), field.cap), mat, 'broken ground');
+    this.mid = isMobile ? null : mesh(tiles(geometryOf(1, 13, 6), field.cap), mat, 'broken ground, a street off');
     this.far = mesh(tiles(geometryOf(2, 5, 0), field.cap), mat, 'broken ground, far');
     if (Q_HIGH && !isMobile) { this.near.castShadow = true; this.near.customDepthMaterial = shadowMaterial(per); }
     const q = new THREE.InstancedBufferGeometry();
     q.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, N, 0, 0, 0, 0, N, N, 0, N], 3)); q.setIndex([0, 2, 1, 1, 2, 3]); q.userData.shared = true;
     this.holes = mesh(tiles(q, field.cap), holeMaterial(per), 'holes in the ground'); this.holes.renderOrder = -50; this.holes.receiveShadow = false;
-    this.all = [this.holes, this.near, this.far];
+    this.all = [this.holes, this.near, this.mid, this.far].filter(Boolean);
     this.bake = null;
   }
   /** On the scene, before its first frame. */
@@ -418,7 +422,7 @@ export class GroundView {
     scene.onBeforeRender = (r, s, camera, target) => { prev.call(scene, r, s, camera, target); scene.userData.groundView.frame(r, camera); };
   }
   /** The colours of this city's ground, by KIND (the earth under it is the same everywhere). */
-  tones(list) { TONES.forEach((t, i) => U.uTone.value[i].fromArray((list && i !== 5 && list[i]) || t)); }
+  tones(list, snow = false) { U.uSnow.value = snow ? 1 : 0; TONES.forEach((t, i) => U.uTone.value[i].fromArray((list && i !== 5 && list[i]) || t)); }
   /** Behind the loading screen. */
   warm(renderer) {
     if (!_drawn) drawEarth(renderer);
@@ -444,11 +448,11 @@ export class GroundView {
       }
       F.dirty.clear();
     }
-    let a = 0, b = 0, h = 0;
+    let a = 0, b = 0, c = 0, h = 0;
     if (F.count) {
       _frustum.setFromProjectionMatrix(_pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
       camera.getWorldPosition(_at);
-      const A = this.near.geometry.attributes.aTile.array, B = this.far.geometry.attributes.aTile.array, H = this.holes.geometry.attributes.aTile.array;
+      const A = this.near.geometry.attributes.aTile.array, B = this.far.geometry.attributes.aTile.array, C = this.mid && this.mid.geometry.attributes.aTile.array, H = this.holes.geometry.attributes.aTile.array;
       for (let p = 0; p < F.top; p++) {
         if (!F.used[p]) continue;
         const x = F.tx[p] * TILE, z = F.tz[p] * TILE, d = Math.hypot(x + TILE / 2 - _at.x, z + TILE / 2 - _at.z);
@@ -457,17 +461,17 @@ export class GroundView {
         const seen = _frustum.intersectsSphere(_ball);
         if (seen) _put(H, h++, x, z, p, -1);
         // (near, out of the picture: its shadow may be in it)
-        if (d < NEAR) { if (seen || (this.near.castShadow && d < 60)) _put(A, a++, x, z, p, this.bake ? this.bake.slotOf(x, z, d) : -1); } else if (seen) _put(B, b++, x, z, p, this.bake ? this.bake.slotOf(x, z, d) : -1);
+        if (C && d > CLOSE && d < NEAR) { if (seen) _put(C, c++, x, z, p, this.bake ? this.bake.slotOf(x, z, d) : -1); } else if (d < NEAR) { if (seen || (this.near.castShadow && d < 60)) _put(A, a++, x, z, p, this.bake ? this.bake.slotOf(x, z, d) : -1); } else if (seen) _put(B, b++, x, z, p, this.bake ? this.bake.slotOf(x, z, d) : -1);
       }
     }
-    for (const [o, n] of [[this.near, a], [this.far, b], [this.holes, h]]) {
-      const g = o.geometry, at = g.attributes.aTile;
+    for (const o of this.all) {
+      const n = o === this.near ? a : o === this.far ? b : o === this.mid ? c : h, g = o.geometry, at = g.attributes.aTile;
       g.instanceCount = n; o.visible = n > 0;
       if (n) { at.clearUpdateRanges(); at.addUpdateRange(0, n * 4); at.needsUpdate = true; }
     }
   }
   /** The card lost its memory: everything again. */
   lost() { _drawn = false; if (this.bake) this.bake.forget(); for (let p = 0; p < this.field.top; p++) if (this.field.used[p]) this.field.dirty.add(p); this.tex.needsUpdate = true; }
-  counts() { return { near: this.near.geometry.instanceCount, far: this.far.geometry.instanceCount, tiles: this.field.count }; }
+  counts() { return { near: this.near.geometry.instanceCount, mid: this.mid ? this.mid.geometry.instanceCount : 0, far: this.far.geometry.instanceCount, tiles: this.field.count }; }
 }
 export { LIP };
