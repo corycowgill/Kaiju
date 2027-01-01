@@ -125,9 +125,11 @@ export function carOnGround(c, dt) {
   let o = c._gs;
   if (!o) { if (c._up || wholeAt(p.x, p.z, c.len * 0.4)) return; o = c._gs = newStance(); }
   else if (c._up) { o.on = false; o.g = o.v = o.pitch = o.roll = 0; return; }
-  const base = c.onLine ? p.y : ROAD; // (a streetcar's height is set anew every frame, by its line)
+  // (a streetcar's height is set by its line, but only while it runs: if it is still what was put here last, it was not)
+  const base = !c.onLine ? ROAD : p.y === c._putY ? c._lineY : p.y;
+  c._lineY = base; c._putY = undefined;
   if (!stance(o, p.x, p.z, r.rotation.y, c.len * 0.36, 0.12 + c.len * 0.05, dt)) return;
-  r.rotation.order = 'YXZ'; p.y = base + o.g; r.rotation.x = o.pitch; r.rotation.z = o.roll;
+  r.rotation.order = 'YXZ'; p.y = c._putY = base + o.g; r.rotation.x = o.pitch; r.rotation.z = o.roll;
   // the ground has gone from under it: there it stays
   if (!c._stuck && stirring(p.x, p.z) && restY(p.x, p.z) < DEEP - 0.1) { c._stuck = 0.01; c.speed = 0; c._still = 6; c._spin = (Math.random() - 0.5) * 1.6; }
 }
