@@ -239,7 +239,7 @@ function corners(P, M) {
   }
   return _W;
 }
-const _skip = ['rubblePool', 'vfxPool', 'groundView', 'lodFar', 'contactShadow', 'groundDust', 'groundCrack', 'carBatch', 'festivalPeople', 'rubbleHeap', 'fallWreck'];
+const _skip = ['rubblePool', 'vfxPool', 'groundView', 'lodFar', 'contactShadow', 'groundDust', 'carBatch', 'festivalPeople', 'rubbleHeap', 'fallWreck'];
 const PAINT = /line|yellow|white|zebra|paint/i, WET = /^chi-water/, HOUSES = /skin|masonry|smooth|stone/i; // (HOUSES: the pictures whole quarters are drawn with)
 
 /** The squares that houses stand on: what belongs to one stands until all of it goes. */

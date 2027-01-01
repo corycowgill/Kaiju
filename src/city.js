@@ -39,7 +39,8 @@ import { groundY, broken } from './groundStand.js';
 import { emitGrit, tickGrit, resetGrit, stageGrit } from './grit.js';
 import { museumOf } from './museumRooms.js';
 import { roomSpaceSteps, ROOM_LODS, planRooms, hallsReady, hallCells, hallClear, fillRooms, trimRooms, roomsTick, roomMaterial, roomStub, loadRoomAtlas, dropRoomMaterial, ROOM_ATLAS } from './buildingInteriors.js';
-import { addGroundDust, addGroundCracks, addGroundStain, stageGroundMarks, setGroundWater } from './groundMarks.js';
+import { addGroundDust, addGroundStain, stageGroundMarks, setGroundWater } from './groundMarks.js';
+import { addGroundCracks } from './groundCracks.js';
 import { outsideHoles } from './groundSurface.js';
 import { groundOf, fellOnStreet, towerLies, pieceFalls, lumpFalls, pieceLies, tickFallGround, resetFallGround, lie, inBoxes } from './groundFall.js';
 import { bulkOf, loadOf, WEIGHT } from './groundWeight.js';
@@ -2221,7 +2222,7 @@ function _fallStage(world, f, i) {
     }
     const mid = pts[pts.length >> 1];
     // (the street it fell along: split where it hit, coated in its dust)
-    for (const p of pts) if (!(world.isWater && world.isWater(p.x, p.z))) { if (!_G) addGroundCracks(f.scene, p.x, p.z, wide * 0.65 + 2); addGroundDust(f.scene, p.x, p.z, wide * 1.4 + 6, f.color); }
+    for (const p of pts) if (!(world.isWater && world.isWater(p.x, p.z))) addGroundDust(f.scene, p.x, p.z, wide * 1.4 + 6, f.color);
     { const ax = Math.abs(f.ax), az = Math.abs(f.az); towerLies(world, f.x + f.ax * (e + 1), f.z + f.az * (e + 1), f.x + f.ax * (e + len), f.z + f.az * (e + len), ax * f.d + az * f.w, len * Math.sqrt(loadOf(_bulkOf(f.b))), f.b); }
     if (!f.crown) _fellOn(world, f, 0.6);
     world.spawnShockwave(mid.clone(), 0xaa8866, Math.max(spread, len * 0.55) * 1.4);
@@ -2252,7 +2253,6 @@ function _fallStage(world, f, i) {
     if (!(world.isWater && world.isWater(f.x, f.z))) {
       if (f.size >= 0.2) addGroundDust(f.scene, f.x, f.z, spread * (1.4 + f.size) + 3, f.color);
       _fellOn(world, f);
-      if (f.size >= 0.5 && !_G) addGroundCracks(f.scene, f.x, f.z, Math.max(f.w, f.d) * 0.7 + 3);
     }
     world.tremble?.(0.7 + f.size * 0.9, 0.5 + f.size * 0.4);
     world.onBuildingFell?.(f.b, f.size);

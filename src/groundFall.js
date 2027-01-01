@@ -11,7 +11,7 @@
 // No seeded dice in here (rand(), pick()): a fall is the same with and without it.
 import * as THREE from 'three';
 import { emitGrit } from './grit.js';
-import { addGroundCracks } from './groundMarks.js';
+import { addGroundCracks } from './groundCracks.js';
 import { boxDist, isHard } from './groundField.js';
 import { configureWeight, resetWeight, tickWeight, sinkDents, sagUnder, comesDown, crumb, comesToLie, boxPrint, WEIGHT } from './groundWeight.js';
 import { isMobile, Q_LOW } from './quality.js';
