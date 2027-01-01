@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import { isMobile } from './quality.js';
 import { outsideHoles } from './groundSurface.js';
 
-const DUST_CAP = isMobile ? 60 : 200, CRACK_CAP = isMobile ? 24 : 80;
+const DUST_CAP = isMobile ? 60 : 200, CRACK_CAP = isMobile ? 24 : 160;
 const _M = new THREE.Matrix4(), _M2 = new THREE.Matrix4(), _col = new THREE.Color();
 const _rnd = (a, b) => a + Math.random() * (b - a);
 
