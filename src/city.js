@@ -39,7 +39,8 @@ import { museumOf } from './museumRooms.js';
 import { roomSpaceSteps, ROOM_LODS, planRooms, hallsReady, hallCells, hallClear, fillRooms, trimRooms, roomsTick, roomMaterial, roomStub, loadRoomAtlas, dropRoomMaterial, ROOM_ATLAS } from './buildingInteriors.js';
 import { addGroundDust, addGroundCracks, addGroundStain, stageGroundMarks, setGroundWater } from './groundMarks.js';
 import { outsideHoles } from './groundSurface.js';
-import { groundOf, fellOnStreet, towerLies, pieceLanded, tickFallGround, resetFallGround, lie, inBoxes } from './groundFall.js';
+import { groundOf, fellOnStreet, towerLies, pieceFalls, lumpFalls, pieceLies, tickFallGround, resetFallGround, lie, inBoxes } from './groundFall.js';
+import { bulkOf, loadOf } from './groundWeight.js';
 import { trimClips, hideBones } from './enemies.js';
 import { createStructure, strike, settle, fail, allocId, stressOf, crushCells, crushOf, freeChunk, splitChunk, groupsOf, shardsOf, boxesOf, bodyBoxesOf, massOf, integrity, standingLevels, shownId, columnStands, crushEnergy, insideOf } from './structure.js';
 import { createChunkWorld, loadChunkPhysics, chunkPhysicsReady, GRAVITY, fallScale } from './chunkPhysics.js';
@@ -2217,7 +2218,7 @@ function _fallStage(world, f, i) {
     const mid = pts[pts.length >> 1];
     // (the street it fell along: split where it hit, coated in its dust)
     for (const p of pts) if (!(world.isWater && world.isWater(p.x, p.z))) { if (!_G) addGroundCracks(f.scene, p.x, p.z, wide * 0.65 + 2); addGroundDust(f.scene, p.x, p.z, wide * 1.4 + 6, f.color); }
-    { const ax = Math.abs(f.ax), az = Math.abs(f.az); towerLies(world, f.x + f.ax * (e + 1), f.z + f.az * (e + 1), f.x + f.ax * (e + len), f.z + f.az * (e + len), ax * f.d + az * f.w, len, f.b); }
+    { const ax = Math.abs(f.ax), az = Math.abs(f.az); towerLies(world, f.x + f.ax * (e + 1), f.z + f.az * (e + 1), f.x + f.ax * (e + len), f.z + f.az * (e + len), ax * f.d + az * f.w, len * Math.sqrt(loadOf(_bulkOf(f.b))), f.b); }
     if (!f.crown) _fellOn(world, f, 0.6);
     world.spawnShockwave(mid.clone(), 0xaa8866, Math.max(spread, len * 0.55) * 1.4);
     world.spawnSmokeColumn?.(mid.clone(), Math.max(10, wide * 1.2));
@@ -2279,7 +2280,17 @@ function _fallStage(world, f, i) {
 /** The ground under a fall that has landed on its lot (groundFall.js). k: a share of its height (most of it lies down the street). */
 function _fellOn(world, f, k = 1) {
   const ob = f.b && f.b.obb;
-  fellOnStreet(world, { x: f.x, z: f.z, W: ob ? ob.hw * 2 : f.w, D: ob ? ob.hd * 2 : f.d, H: f.h * k, rot: ob ? Math.atan2(ob.s, ob.c) : 0, size: f.size, color: f.color, b: f.b });
+  fellOnStreet(world, { x: f.x, z: f.z, W: ob ? ob.hw * 2 : f.w, D: ob ? ob.hd * 2 : f.d, H: f.h * k, rot: ob ? Math.atan2(ob.s, ob.c) : 0, size: f.size, color: f.color, b: f.b, load: loadOf(_bulkOf(f.b)) });
+}
+/** What a unit cube of building b weighs (groundWeight.js): by its name and its stone. */
+function _bulkOf(b) {
+  if (!b) return 1;
+  return b._bulk ?? (b._bulk = bulkOf(String(b.glbUrl || '').split('/').pop() + ' ' + (b.landmarkId || ''), b._h0 || b.h || 1, _isConcrete(b), _tintOf(b)));
+}
+/** A block of a broken band lands in the street: as heavy as the building it is a part of. (On its own lot it is the lot's business: _fellOn.) */
+function _blockWeighs(world, f, k) {
+  if (!_G || !k.size || (Math.abs(k.p.x - f.x) < f.w / 2 + 1.5 && Math.abs(k.p.z - f.z) < f.d / 2 + 1.5)) return;
+  lumpFalls(world, k.p.x, k.p.z, k.size, k.q, k.v, 0.6 * _bulkOf(f.b), f);
 }
 const _fallEase = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u) * (0.35 + 0.65 * u));   // (slow to give, then gone)
 /** The transform of a band (or of the whole mass) of f: its foot at height `base`, flattened to
@@ -2422,7 +2433,7 @@ function _breakBand(world, f, band, M, lying = false) {
     const side = lying ? rand(-1, 1) * (4 + f.size * 3) : 0, on = lying ? rand(1, 5.5) : 0;
     const blk = { meshes: [], cores: [], keep: false, keepSink: 0, bmin, bmax, p: pc.clone(), v: lying ? new THREE.Vector3(f.ax * on + f.az * side, rand(1.5, 6), f.az * on - f.ax * side) : new THREE.Vector3(ox * sp + f.ax * 3.5 + rand(-1.5, 1.5), rand(-1, 4.5), oz * sp + f.az * 3.5 + rand(-1.5, 1.5)),
       q: new THREE.Quaternion(), w: new THREE.Vector3(oz, rand(-0.4, 0.4), -ox).normalize(), spin: rand(0.9, 2.6) * (lying ? 0.5 : top ? 1.5 : 1) * (Math.random() < 0.85 ? 1 : -1),
-      A: new THREE.Matrix4().makeTranslation(-pc.x, -pc.y, -pc.z).multiply(M), rest: Math.max(0.8, Math.min(band.hgt, cw, cd) * rand(0.28, 0.42)), hits: 0 };
+      size: [cw, band.hgt, cd], A: new THREE.Matrix4().makeTranslation(-pc.x, -pc.y, -pc.z).multiply(M), rest: Math.max(0.8, Math.min(band.hgt, cw, cd) * rand(0.28, 0.42)), hits: 0 };
     for (const s of f.near) {
       const im = _takePiece(s), U = im.userData.carve;
       U.uCarveMode.value = 2.25; U.uCarveGlow.value = 0.9; // (a block of a storey or two: soot five units deep left it black all through)
@@ -2490,7 +2501,7 @@ function _moveBlocks(world, f, band, dt, sink) {
         k.p.y = k.rest; k.hits++;
         if (k.hits === 1) {
           if (k.v.y < -9 && _falls.length <= 10) world.spawnDustBurst?.(new THREE.Vector3(k.p.x, 0, k.p.z), 2.5 + k.rest * 1.5, 3);
-          _blockLands(world, f, k);
+          _blockWeighs(world, f, k); _blockLands(world, f, k);
           k.v.set(k.v.x * 0.35, -k.v.y * 0.22, k.v.z * 0.35); k.spin *= 0.3;
         } else k.v.set(0, 0, 0);
       }
@@ -4279,6 +4290,7 @@ function _stHero(world, st, x, z, crushed) {
   for (let k = kind === 'tank' || kind === 'stairs' ? 1 : isMobile ? 1 : 3; k > 0; k--) {
     const hx = x + vrand(-j, j) * 1.4, hz = z + vrand(-j, j) * 1.4;
     placeHero(world.scene, kind, hx, heapTopAt(hx, hz) * 0.9 + vrand(0, 0.15), hz, vrand(0, Math.PI * 2), vrand(-0.2, 0.2), sc * vrand(0.8, 1.25), st.color, Math.random(), _G ? _lowAt(hx, hz) : 0);
+    if (_G && !_onLot(st, hx, hz)) lumpFalls(world, hx, hz, (kind === 'tank' ? 6 : 3) * sc * sc * sc, null, _HERO_V, undefined, st);
   }
 }
 /** Cars that stood at the kerb when it came down: crushed flat, half under what fell (the city's own car models,
@@ -4959,6 +4971,7 @@ function _beamDrop(world, p, q, w, col, vx = 0, vy = 0, vz = 0, spin = 1, post =
   _barQ.setFromUnitVectors(_barUp, _barD.multiplyScalar(1 / l));
   const s = () => vrand(-spin, spin), x = (p.x + q.x) / 2, y = Math.max(w, (p.y + q.y) / 2), z = (p.z + q.z) / 2, t = Math.max(0.12, w / 2);
   const body = _chunkWorld.addBody({ x, y, z, q: [_barQ.x, _barQ.y, _barQ.z, _barQ.w], boxes: [[0, 0, 0, t, l / 2, t]], density: 0.12, vel: [vx, vy, vz], spin: [s(), s() * 0.4, s()], ghost: 0.25, light: true });
+  if (body) body.lump = [t, l, t]; // (what it weighs as it lands: _stHit)
   _beams.push({ body, x, y, z, q: [_barQ.x, _barQ.y, _barQ.z, _barQ.w], l, w, col: col.clone(), t0: world.time, rest: -1, fade: -1, drawn: false });
 }
 /** A floor torn out of its bay, w x d and lying as q has it: a slab, falling. */
@@ -4967,6 +4980,7 @@ function _slabDrop(world, at, q, w, t, d, col, vx, vy, vz, spin = 0.6) {
   if (!_chunkWorld || !world.scene) return;
   if (_slabs >= _SLABS) { const old = _beams.find((e) => e.d && e.fade < 0 && e.rest >= 0) || _beams.find((e) => e.d); _beamGone(old); _beams.splice(_beams.indexOf(old), 1); }
   const s = () => vrand(-spin, spin), body = _chunkWorld.addBody({ x: at.x, y: Math.max(t, at.y), z: at.z, q: [q.x, q.y, q.z, q.w], boxes: [[0, 0, 0, Math.max(0.1, w * 0.44), Math.max(0.1, t / 2), Math.max(0.1, d * 0.44)]], density: 0.1, vel: [vx, vy, vz], spin: [s(), s() * 0.3, s()], ghost: 0.35, light: true });
+  if (body) body.lump = [w * 0.88, t, d * 0.88];
   _slabs++;
   _beams.push({ body, x: at.x, y: at.y, z: at.z, q: [q.x, q.y, q.z, q.w], l: t, w, d, col: col.clone(), t0: world.time, rest: -1, fade: -1, drawn: false });
 }
@@ -5594,7 +5608,8 @@ function _stPulverise(world, st, id, cells, M) {
  *  under it, and is itself crushed from below as it lands, floor by floor, until the energy is gone. */
 function _stHit(world, h, now) {
   const rec = h.body.tag;
-  if (!rec || rec.dead || rec.fade >= 0) return;
+  if (!rec) { if (h.body.lump && h.tag === 'ground' && h.pvy < -5) lumpFalls(world, h.x, h.z, h.body.lump, h.body.q, _hitV.set(h.pvx, h.pvy, h.pvz)); return; } // (a loose slab or beam)
+  if (rec.dead || rec.fade >= 0) return;
   // (the walls round the lifts take what comes down round them; a blow, or what comes later, breaks them)
   if (rec.lift && world.time - rec.t0 < 5 && world.time >= rec.t0) return;
   const st = rec.st, n = Math.max(1, (st.F.chunks.get(rec.id) || rec.cells).length) / st.K3;   // (its mass, in cells of the structure)
@@ -5618,7 +5633,8 @@ function _stHit(world, h, now) {
     return;
   }
   if (h.tag === 'ground') {
-    if (!rec.pit && n >= 6) _stPit(world, rec, h);
+    if (!rec.pit && n >= 6) _stPit(world, rec);
+    if (_stWeighs(world, rec, h, E, rec)) rec.dent = true;
     if (!rec.landed) {
       rec.landed = true;
       // (what it landed on in the street is the game's to crush)
@@ -5639,10 +5655,12 @@ function _stHit(world, h, now) {
         world.tremble?.(0.12 + big * 1.1, 0.2 + big * 0.4);
         world.onChunkLanded?.(st.b, h.x, h.z, big);
         if (big > 0.3) _stWave(world, h.x, h.z, rec.r, rec.r + 10 + 22 * big, 1.2 + big, st.color);
-        if (!(world.isWater && world.isWater(h.x, h.z))) { addGroundDust(st.world.scene, h.x, h.z, rec.r * 1.6 + 2, st.color); if (big > 0.25 && !(_G && rec.pit)) addGroundCracks(st.world.scene, h.x, h.z, rec.r + 2); }
+        if (!(world.isWater && world.isWater(h.x, h.z))) { addGroundDust(st.world.scene, h.x, h.z, rec.r * 1.6 + 2, st.color); if (big > 0.25 && !(_G && (rec.pit || rec.dent))) addGroundCracks(st.world.scene, h.x, h.z, rec.r + 2); }
       }
     }
   }
+  // (on one that lies there already: most of the blow goes on through that one into the street under it)
+  else if (_G && spec > 8 && h.other && h.other.tag && h.other.tag.st && h.other.tag.landed && h.other.y < h.other.tag.r + 1.5 && h.pvy < -4) _stWeighs(world, rec, h, E * 0.7, h.other.tag);
   let spent = 0;
   if (target && rec.hits <= 200) {
     const T0 = target.b._st, T = T0 && T0.fade < 0 ? T0 : null;
@@ -5666,9 +5684,45 @@ function _stHit(world, h, now) {
   if (rec.hits > 90 && spec < 60 * (1 + rec.hits / 200)) return; // (nor one that has been shaking there for a while)
   _stBreak(world, rec, h, E, spent, before, spec, now);
 }
-/** A great piece comes down on the street: the hole it makes (groundFall.js). One that lies long and flat, a good part of a tower,
- *  ploughs a trench as it goes over, deeper to the crown, once it is down; the rest a pit, where it first lands. */
-function _stPit(world, rec, h) {
+const _NO_TURN = [0, 0, 0, 1], _HERO_V = new THREE.Vector3(0, -18, 0), _hitV = new THREE.Vector3(), _soleM = new THREE.Matrix4(), _sole = { x: 0, z: 0, hw: 1, hd: 1, c: 1, s: 0, vx: 0, vz: 0, e: 0, low: 0 }, _soleP = new Float32Array(400);
+const _onLot = (st, x, z) => { const l = _stLocal(st, x, 0, z, _stL); return l[0] > -1.5 && l[0] < st.W + 1.5 && l[2] > -1.5 && l[2] < st.D + 1.5; };
+/** The patch of street a piece stands on as its body lies now: its lowest cells, in the narrowest box they fit: out { x, z, hw, hd, c, s, low }. */
+function _stSole(rec, out) {
+  const st = rec.st, F = st.F, b = rec.body, cells = F.chunks.get(rec.id) || rec.cells, P = _soleP;
+  if (!b || !cells.length) return null;
+  _soleM.compose(_stP.set(b.x, b.y, b.z), _stQ.set(b.q[0], b.q[1], b.q[2], b.q[3]), _stOne).multiply(rec.inv0);
+  const step = Math.max(1, Math.ceil(cells.length / 130)), size = Math.max(F.sx, F.sz);
+  let n = 0, lo = Infinity;
+  for (let q = 0; q < cells.length && n < 399; q += step) { const p = _stFineAt(st, cells[q], _stP).applyMatrix4(_soleM); P[n++] = p.x; P[n++] = p.z; P[n++] = p.y; if (p.y < lo) lo = p.y; }
+  let m = 0; for (let q = 0; q < n; q += 3) if (P[q + 2] < lo + size * 0.55 + 0.25) { P[m++] = P[q]; P[m++] = P[q + 1]; }
+  let best = Infinity;
+  for (let k = 0; k < 8; k++) {
+    const a = k * Math.PI / 16, c = Math.cos(a), s = Math.sin(a); let u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9;
+    for (let q = 0; q < m; q += 2) { const u = P[q] * c - P[q + 1] * s, v = P[q] * s + P[q + 1] * c; if (u < u0) u0 = u; if (u > u1) u1 = u; if (v < v0) v0 = v; if (v > v1) v1 = v; }
+    const hw = (u1 - u0) / 2 + F.sx * 0.42, hd = (v1 - v0) / 2 + F.sz * 0.42; if (hw * hd >= best - 1e-4) continue;
+    best = hw * hd; const u = (u0 + u1) / 2, v = (v0 + v1) / 2; out.hw = hw; out.hd = hd; out.c = c; out.s = s; out.x = u * c + v * s; out.z = v * c - u * s;
+  }
+  out.low = lo - size / 2;
+  return out;
+}
+/** What a piece of a building does to the street where it lands: by its weight, how fast it came, and what it came down on (groundWeight.js). E: the
+ *  energy it has lost there, in cells; on: the piece that lies on the street there, itself or the one it came down on. On its own lot it is the
+ *  heap's business (_stGives). True: it leaves a hole. */
+function _stWeighs(world, rec, h, E, on) {
+  const st = rec.st, e = E * st.sx * st.sy * st.sz * _bulkOf(st.b);
+  if (!_G || !rec.body || e < 250 || st.b.isBridge || st.b.onWater) return false;
+  const p = _stSole(on, _sole); if (!p || _onLot(st, p.x, p.z) || (on !== rec && p.low > 1)) return false;
+  const k = (on === rec ? 1 : 0) / Math.sqrt(rec.gs); p.vx = h.pvx * k; p.vz = h.pvz * k; p.e = e;
+  return pieceFalls(world, p, st);
+}
+/** A piece has stopped: a great one settles a little into the street, and it is known what it stands on, to lay it by (_stLies). */
+function _stStops(world, rec) {
+  const p = _stSole(rec, rec.sole || (rec.sole = { ..._sole })); if (!p || rec.bed || p.low > 0.8) return;
+  const st = rec.st, w = rec.n * st.F.sx * st.F.sy * st.F.sz * _bulkOf(st.b); if (w < 60 || _onLot(st, p.x, p.z)) return;
+  rec.bed = true; pieceLies(world, { ...p, vx: 0, vz: 0 }, w, st);
+}
+/** One that lies long and flat, a good part of a tower, ploughs a trench as it goes over, deeper to the crown, once it is down (groundFall.js). */
+function _stPit(world, rec) {
   const st = rec.st, F = st.F, cells = F.chunks.get(rec.id) || rec.cells;
   if (!_G || st.H < 12 || rec.mass < 6 || !cells.length || st.b.isBridge || st.b.onWater) return;
   // (how it lies: its cells' spread over the street, the long way and across)
@@ -5686,15 +5740,8 @@ function _stPit(world, rec, h) {
   const long = l1 - l0 + F.sx, wide = w * 2 + F.sx;
   if (rec.mass >= 0.1 * st.S.solidCount && st.H >= 20 && Math.abs(e[5]) < 0.45 && long > 9 && long > wide * 1.3 && hi - lo < long * 0.75) {
     rec.pit = true;
-    if ((st.lain = (st.lain || 0) + 1) <= 3) towerLies(world, mx + ux * l0, mz + uz * l0, mx + ux * l1, mz + uz * l1, wide, st.H, st.b, fy >= F.ny - 4);
-    return;
+    if ((st.lain = (st.lain || 0) + 1) <= 3) towerLies(world, mx + ux * l0, mz + uz * l0, mx + ux * l1, mz + uz * l1, wide, st.H * Math.sqrt(loadOf(_bulkOf(st.b))), st.b, fy >= F.ny - 4);
   }
-  // (how hard: how fast it came, in the measure of full gravity, and how much of it there is)
-  const big = Math.min(1, h.speed / Math.sqrt(rec.gs) / 24) * THREE.MathUtils.clamp(Math.cbrt(rec.mass * st.sx * st.sy * st.sz) / 7, 0.3, 1);
-  if (rec.landed || big < 0.25) return;
-  // (on its own lot it is the heap's business)
-  const l = _stLocal(st, mx, 0, mz, _stL); if (l[0] > -1.5 && l[0] < st.W + 1.5 && l[2] > -1.5 && l[2] < st.D + 1.5) return;
-  rec.pit = pieceLanded(world, st, mx, mz, wide, long, big, st.b);
 }
 /** A piece lands on what stands of T with `budget` of energy to spend there: the cells under it are crushed while
  *  it lasts (each costs what it takes to crush it, structure.js crushEnergy). Returns what was spent. */
@@ -6037,6 +6084,7 @@ function _statueDown(world, b, at) {
   b.group.position.set(at.x, 0, at.z);
   const big = Math.max(b.w, b.d);
   if (_debrisTemplates.length && !world.isWater?.(at.x, at.z)) for (let i = 0; i < 5; i++) _placeRubbleInstanced(world.scene, Math.max(0.4, big * (0.16 + Math.random() * 0.16)), _tintOf(b), at.x + (Math.random() - 0.5) * big * 1.6, 0.05, at.z + (Math.random() - 0.5) * big * 1.6, Math.random() - 0.5, Math.random() * 3, Math.random() - 0.5);
+  lumpFalls(world, at.x, at.z, b.w * b.d * (b.h || 1) * 0.4, null, _HERO_V, 12);
   _queueCollapseFx(world, b, true);
   world.onBuildingDestroyed?.(b);
   b.group.parent?.remove(b.group);
@@ -6135,6 +6183,8 @@ function _moveStructs(world, now, dt) {
       } else {
         rec.held = null; rec.gs = 1;
         const v = hd.vel, cells = rec.st.F.chunks.get(rec.id) || rec.cells, st = rec.st, id = rec.id;
+        // (thrown at the street, the street takes what it loses there)
+        if (hd.last.y < rec.r + 3 && v.lengthSq() > 200) { const a = rec.r * 1.1; lumpFalls(world, hd.last.x, hd.last.z, [a, a, a], _NO_TURN, v, cells.length * st.F.sx * st.F.sy * st.F.sz * _bulkOf(st.b) / (a * a * a), st); }
         _stKill(rec, false);
         // (what it hit took most of its speed: it drops from there, and breaks as it lands)
         const nr = _stSpawn(world, st, id, cells, rec, [v.x * 0.25, Math.min(0, v.y * 0.25), v.z * 0.25], true, 0, true);
@@ -6150,7 +6200,7 @@ function _moveStructs(world, now, dt) {
       }
       else {
         const moving = !b.sleeping && (b.vx * b.vx + b.vy * b.vy + b.vz * b.vz > 0.05 || now - rec.t0 < 0.3);
-        if (!moving) { if (rec.restT < 0) { rec.restT = now; _stGlow(rec, 0.2); } } else rec.restT = -1;
+        if (!moving) { if (rec.restT < 0) { rec.restT = now; _stGlow(rec, 0.2); if (_G) _stStops(world, rec); } } else rec.restT = -1;
         // (drawn once more where it stopped, then left alone)
         if (moving || rec.wasMoving || !rec.still) { rec.M.compose(_stP.set(b.x, b.y, b.z), _stQ.set(b.q[0], b.q[1], b.q[2], b.q[3]), _stOne).multiply(rec.inv0); rec.still = false; }
         rec.wasMoving = moving;
@@ -6362,7 +6412,7 @@ export function nearestPiece(x, z, reach) {
     rec.held = { root, base: new THREE.Matrix4().makeTranslation(-rec.body.x, -rec.body.y, -rec.body.z).multiply(rec.M), last: root.position.clone(), vel: new THREE.Vector3() };
     if (_chunkWorld) _chunkWorld.removeBody(rec.body);
     rec.body = null; rec.restT = -1;
-    _stGlow(rec, 0.2);
+    _stGlow(rec, 0.2); root.userData.weighs = true; // (the hole it makes is its own weight's: _moveStructs)
     return root;
   } };
 }
@@ -6455,7 +6505,7 @@ function _stGives(world, st, now) {
   const share = 1 - Math.min(1, up / Math.max(1, st.S.solidCount));
   if (share < had + (had ? 0.25 : 0.15)) return;
   st.gave = share;
-  fellOnStreet(world, { x: st.x, z: st.z, W: st.W, D: st.D, H: st.H, rot: st.rot, size: st.size, color: st.color, b: st.b, share, again: had > 0 });
+  fellOnStreet(world, { x: st.x, z: st.z, W: st.W, D: st.D, H: st.H, rot: st.rot, size: st.size, color: st.color, b: st.b, share, again: had > 0, load: loadOf(_bulkOf(st.b), st.S.solidCount * st.sx * st.sy * st.sz / (st.W * st.D * st.H)) });
 }
 /** What still stands of st goes down with its lot (only once it has come down: a standing building holds its ground). */
 function _stLotSinks(st, dt) {
@@ -6474,8 +6524,13 @@ function _stLies(rec, dt) {
   const b = rec.body, g = rec.g || (rec.g = [0, 0, 0]);
   let h = 0, tx = 0, tz = 0;
   if (_G && b) {
-    const near = THREE.MathUtils.clamp(1 - (b.y - rec.r - 1) / 14, 0, 1);
-    if (near > 0) {
+    const near = THREE.MathUtils.clamp(1 - (b.y - rec.r - 1) / 14, 0, 1), p = rec.restT >= 0 ? rec.sole : null;
+    if (p) { // (at rest: by the patch it stands on, or one lying in a narrow dent would hang over it)
+      const a = p.hw * 0.75, d = p.hd * 0.75, at = (u, v) => _lowAt(p.x + p.c * u + p.s * v, p.z - p.s * u + p.c * v), m = at(0, 0), e = at(a, 0), w = at(-a, 0), n = at(0, d), o = at(0, -d);
+      h = near * Math.max(Math.min(m, e, w, n, o) * 0.5 + (m * 2 + e + w + n + o) / 12, Math.min(m, e, w, n, o) * 0.8 + 0.2 * m);
+      const su = THREE.MathUtils.clamp((e - w) / (2 * Math.max(0.6, a)), -0.2, 0.2), sv = THREE.MathUtils.clamp((n - o) / (2 * Math.max(0.6, d)), -0.2, 0.2);
+      tx = p.c * su + p.s * sv; tz = p.c * sv - p.s * su;
+    } else if (near > 0) {
       const a = Math.min(4, rec.r * 0.6), e = _lowAt(b.x + a, b.z), w = _lowAt(b.x - a, b.z), n = _lowAt(b.x, b.z + a), o = _lowAt(b.x, b.z - a);
       h = near * (0.25 * (e + w + n + o) * 0.6 + 0.4 * Math.min(e, w, n, o, _lowAt(b.x, b.z)));
       if (rec.restT >= 0) { tx = THREE.MathUtils.clamp((e - w) / (2 * a), -0.2, 0.2); tz = THREE.MathUtils.clamp((n - o) / (2 * a), -0.2, 0.2); }
@@ -6884,6 +6939,7 @@ function _cloneDebris(targetSize, tpl = _pickDebrisTemplate()) {
   );
   const s = rawSize > 0 ? targetSize / rawSize : 1;
   root.scale.setScalar(s);
+  root.userData.lump = 0.3 * targetSize * targetSize * targetSize; // (u3 of it: what it weighs as it lands, game.js)
   return root;
 }
 
@@ -6965,7 +7021,7 @@ function _boxDebris(color, w, h, d) {
     _boxDebrisPool.push(m);
   }
   m.material = _boxMat(color);
-  m.scale.set(w, h, d);
+  m.scale.set(w, h, d); m.userData.lump = w * h * d;
   return m;
 }
 const BOX_RUBBLE_CAP = 360; // pieces kept (oldest overwritten): ~100 collapsed buildings

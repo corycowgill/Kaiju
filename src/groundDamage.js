@@ -119,6 +119,8 @@ export class GroundDamage {
   sag(x, z, w, d, rot, depth, wide, o = {}) {
     return this._ask(sag({ x, z, W: w, D: d, rot, depth, wide, heap: o.heap ?? 1, seed: o.seed ?? this.seed++ % 97 + 1, arms: o.arms ?? 7 }), { speed: 6, ...o });
   }
+  /** Dents that what falls leaves (groundWeight.js): worked out from what lay there already, so not deepened here, nor run again. */
+  dent(shape, o = {}) { this.asked.push({ shape, o: { t: this.world.time, ...o } }); return shape; }
   /** A sole pressed into soft ground (grass, earth, sand); hard ground is left as it is. See groundField.js press. */
   press(o) { return this.solid(o.x, o.z, 0.5) ? this._ask(press(o), { now: true, speed: 60 }) : null; }
   /** A building is gone: blows that had reached it reach over its lot now. */

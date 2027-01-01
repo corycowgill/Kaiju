@@ -51,7 +51,7 @@ import { cutLightCost, installFastDraw, quickStill } from './renderPerf.js';
 import { createResolutionState, resolutionForFrame, stepOnlineFrame, frameSeconds } from './framePerformance.js';
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
 import { addGroundCracks } from './groundMarks.js';
-import { groundBlow, groundSkid, bodyFalls } from './groundFall.js';
+import { groundBlow, groundSkid, bodyFalls, lumpFalls } from './groundFall.js';
 import { GroundDamage } from './groundDamage.js';
 import { createClimb, shapeFrom, boxShape } from './miniClimb.js';
 import { MINI, MINI_SIZE, MINI_DAMAGE, MINI_PACE, MINI_REACH, miniWorld, miniOf } from './miniKaiju.js';
@@ -8902,6 +8902,7 @@ function updateWorldEffects(dt) {
       }
       d.position.y = 0;
       u.vel.x *= 0.5; u.vel.z *= 0.5;
+      if (u.lump && u.vel.y < -7) lumpFalls(world, d.position.x, d.position.z, u.lump, null, u.vel); // (what it weighs, the street feels)
       u.vel.y = Math.abs(u.vel.y) * 0.3;
       u.angVel.multiplyScalar(0.55);
       if (u.vel.y < 1.2 && Math.abs(u.vel.x) + Math.abs(u.vel.z) < 1.5) u.rest = true;
@@ -10629,7 +10630,8 @@ const _flight = createFlight({
     const swat = proj.tag === 'swat';
     if (hit.kind === 'water') { waterImpact(world, hit.x, hit.z, 1.6, 'debris'); return; }
     audio.meleeImpact('stomp', hit.kind === 'building' ? 1 : 0.7);
-    if (hit.y < 4 && (hit.kind === 'ground' || hit.kind === 'unit')) world.groundBlow(proj.spec?.boom > 1 ? 'crash' : 'thrown', hit.x, hit.z, Math.min(1.5, Math.max(0.8, (proj.spec?.r || 2.6) / 2.6)));
+    if (hit.y < 4 && (proj.kind === 'boulder' || proj.kind === 'statue')) { const a = (proj.spec?.r || 2) * 1.5, v = proj.body; if (hit.kind !== 'building' && !proj.root?.userData.weighs) lumpFalls(world, hit.x, hit.z, [a, a * 0.8, a], [0, 0, 0, 1], { x: v.vx, y: v.vy, z: v.vz }, 5); } // (a lump of building: by its weight)
+    else if (hit.y < 4 && (hit.kind === 'ground' || hit.kind === 'unit')) world.groundBlow(proj.spec?.boom > 1 ? 'crash' : 'thrown', hit.x, hit.z, Math.min(1.5, Math.max(0.8, (proj.spec?.r || 2.6) / 2.6)));
     if (hit.kind === 'building' && hit.b && !(hit.b.isFence || hit.b.fest)) {
       const bonus = (swat ? 300 : 200) + (hit.felled ? 300 : 0);
       addScore(bonus); addRage(swat ? 6 : 4);

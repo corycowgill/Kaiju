@@ -12,12 +12,12 @@
 import * as THREE from 'three';
 import { emitGrit } from './grit.js';
 import { addGroundCracks } from './groundMarks.js';
-import { boxDist } from './groundField.js';
-import { isMobile } from './quality.js';
+import { boxDist, isHard } from './groundField.js';
+import { configureWeight, resetWeight, tickWeight, sinkDents, sagUnder, comesDown, crumb, comesToLie, boxPrint, WEIGHT } from './groundWeight.js';
+import { isMobile, Q_LOW } from './quality.js';
 
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const SPEED = 5.5;            // u/s: the breaks run outward from the lot at this
-const PITS = isMobile ? 2 : 6; // holes the pieces of one building may make
 
 /** The ground under one that fell: how deep its lot goes (u) and how far past its walls the street goes with it. null: it only cracks. */
 export function sagSize(W, D, H) {
@@ -32,15 +32,18 @@ const _shocks = [];           // streets giving way now: { x, z, hw, hd, c, s, t
 export const groundOf = (world) => { const g = world && world.ground; return g && g.field && g.field.at instanceof Map ? g : null; };
 
 /** A building has landed on its lot: o: { x, z, W, D, H, rot, size 0..1, color, b, share: how much of it has come down so far (0..1);
- *  again: it has sunk before, with less of it. */
+ *  again: it has sunk before, with less of it; load: how heavy it is, 1: an ordinary one of concrete (groundWeight.js). */
 export function fellOnStreet(world, o) {
   const G = groundOf(world), b = o.b;
   if (!G || (b && (b.isBridge || b.onWater || b.hangs || b.fest || b.isFence)) || (world.isWater && world.isWater(o.x, o.z))) return;
   const S = sagSize(o.W, o.D, o.H), R = Math.hypot(o.W, o.D) / 2, rot = o.rot || 0, part = Math.min(1, 0.3 + 0.9 * (o.share ?? 1));
+  if (S && o.load) Object.assign(S, sagUnder(S, o.load));
   if (S) { S.depth *= part; S.wide *= 0.55 + 0.45 * part; }
   if (!S) { if (o.H > 2.2 && R > 1.5) addGroundCracks(world.scene, o.x, o.z, R + 2.5); return; }
   const heap = 0.5 + 0.05 * Math.max(o.W, o.D), seed = 1 + Math.abs(Math.round(o.x * 7 + o.z * 13)) % 96; // (its own, so that it sinks along the same cracks a second time)
-  if (!G.sag(o.x, o.z, o.W, o.D, rot, S.depth, S.wide, { heap, seed, speed: SPEED, but: b || null, arms: clamp(Math.round(3 + R * 0.25 + S.wide * 0.3), 4, 11) })) return;
+  const lot = G.sag(o.x, o.z, o.W, o.D, rot, S.depth, S.wide, { heap, seed, speed: SPEED, but: b || null, arms: clamp(Math.round(3 + R * 0.25 + S.wide * 0.3), 4, 11) });
+  if (!lot) return;
+  sinkDents(lot);
   const c = Math.cos(rot), s = Math.sin(rot);
   // (the cracks go on into whole street: stars with their middles in the broken part, so that only their arms show)
   if (o.H >= 15 && !o.again) for (let k = 0, n = clamp(Math.round((o.W + o.D) / 9) + 2, 4, isMobile ? 4 : 9); k < n; k++) {
@@ -60,6 +63,7 @@ function edgeOf(hw, hd, a, out) {
 }
 /** Once a frame: dust and grit out of the cracks as they open. */
 export function tickFallGround(world, now) {
+  tickWeight(groundOf(world), now);
   for (let i = _shocks.length - 1; i >= 0; i--) {
     const q = _shocks[i], t = now - q.t0, end = (q.heap + q.wide) / SPEED + 0.35;
     if (t > end || t < 0) { _shocks.splice(i, 1); continue; }
@@ -91,17 +95,39 @@ export function towerLies(world, x0, z0, x1, z1, w, H, b = null, crown = true) {
   if (crown && e > 0.95) G.crater(X1 - ux * w * 0.35, Z1 - uz * w * 0.35, clamp(w * 0.72, 2.2, 9), depth * 1.15, { rim: 0.3, mill: 0.7, now: false, speed: 60, but: b });
   for (let k = 0, n = clamp(Math.round(len / 9), 1, 5); k < n; k++) addGroundCracks(world.scene, X0 + (X1 - X0) * (k + 0.6) / n, Z0 + (Z1 - Z0) * (k + 0.6) / n, r + 6);
 }
-/** A great piece has come down in the open street at (x, z): w, l: how wide and long it lies there; big: 0..1, how hard it hit.
- *  held: what counts the pits of one building ({ pits }). True: it left one. */
-export function pieceLanded(world, held, x, z, w, l, big, b = null) {
-  const G = groundOf(world);
-  if (!G || (held.pits || 0) >= PITS || Math.max(w, l) < 3 || (world.isWater && world.isWater(x, z))) return false;
-  const r = clamp(0.62 * Math.sqrt(w * l) + 0.5, 1.6, 5.5), sunk = Math.max(0, -G.field.restAt(x, z)), dug = G.field.brokenAt(x, z) > 1.3;
-  for (const p of held.at || (held.at = [])) if (Math.hypot(p[0] - x, p[1] - z) < 1.5 * r) return false;
-  const depth = (0.3 + 0.6 * big) * (dug ? 0.5 : 1);
-  if (!G.crater(x, z, r, Math.min(1.9, depth + sunk), { now: false, speed: 30, rim: depth * 0.3, mill: 0.6, but: b })) return false;
-  held.pits = (held.pits || 0) + 1; held.at.push([x, z]);
-  return true;
+// ------------------------------------------------------------------ what falls off a building, by its weight (groundWeight.js)
+let _marks = null; // (the scene the cracks are laid in)
+const _SOD = [0x5a4a35, 0x6b5a40, 0x8a8378, 0x77716a];
+configureWeight({ mobile: isMobile, low: Q_LOW, fx: {
+  cracks: (x, z, r) => { if (_marks) addGroundCracks(_marks, x, z, r); },
+  // (clods, or bits of paving, out of the hole's edge)
+  clods: (m, gain) => {
+    if (!_marks) return;
+    const hard = isHard(m.kind), n = Math.round((isMobile ? 3 : 7) + gain * (isMobile ? 8 : 26));
+    emitGrit(_marks, _v.set(m.x + m.tx * m.len * 0.8, 0.15, m.z + m.tz * m.len * 0.8), n, { spread: Math.max(m.hw, m.hd) + 0.4, speed: [1, 3 + 4 * m.own], up: [3, 6 + 7 * m.own], size: [0.07, 0.16 + 0.22 * m.own], color: _SOD[hard ? 2 + (n & 1) : n & 1] });
+  } } });
+/** A piece of a building comes down on the street: p: groundWeight.js comesDown; who: the building (its share of what a collapse may cost). True: it leaves a hole. */
+export function pieceFalls(world, p, who = null) {
+  const G = groundOf(world); if (!G || !G.dent || (world.isWater && world.isWater(p.x, p.z))) return false;
+  _marks = world.scene; return comesDown(G, p, who, world.time);
+}
+const _h = [0, 0, 0], _pr = { x: 0, z: 0, hw: 0, hd: 0, c: 1, s: 0, vx: 0, vz: 0, e: 0 };
+/** A lump (a slab, a block of rubble, a chunk of wall) lands: size: its sides [x, y, z] (u), or how many u3 it is; q: how it is turned (x, y, z, w; or
+ *  an array), if that is known; v: how fast it is going (u/s); heavy: what a unit cube of it weighs (groundWeight.js). */
+export function lumpFalls(world, x, z, size, q, v, heavy = WEIGHT.solid, who = null) {
+  const G = groundOf(world); if (!G || !G.dent || !v || (world.isWater && world.isWater(x, z))) return false;
+  const vol = typeof size === 'number' ? size : size[0] * size[1] * size[2], e = 0.5 * vol * heavy * (v.x * v.x + v.y * v.y + v.z * v.z);
+  if (!(e > 20)) return false; // (gravel)
+  _marks = world.scene;
+  if (e < 1500) return crumb(G, x, z, e, who, world.time);
+  if (q && size.length) { _h[0] = size[0] / 2; _h[1] = size[1] / 2; _h[2] = size[2] / 2; boxPrint(_h, q.length ? q : [q.x, q.y, q.z, q.w], _pr); } else { _pr.hw = _pr.hd = 0.55 * Math.cbrt(vol); _pr.c = 1; _pr.s = 0; }
+  _pr.x = x; _pr.z = z; _pr.vx = v.x; _pr.vz = v.z; _pr.e = e; _pr.spot = null;
+  return comesDown(G, _pr, who, world.time);
+}
+/** A piece of weight w has come to lie on the patch p (x, z, hw, hd, c, s): it settles. */
+export function pieceLies(world, p, w, who = null) {
+  const G = groundOf(world); if (!G || !G.dent || (world.isWater && world.isWater(p.x, p.z))) return false;
+  _marks = world.scene; return comesToLie(G, p, w, who, world.time);
 }
 // ------------------------------------------------------------------ what comes out of the sky, and the rest that strikes the street
 // r, depth (u), burnt (0..1), and the purse it is paid from. A long battle rains shells: each kind has so many holes at hand, and
@@ -148,7 +174,7 @@ export function bodyFalls(world, x0, z0, x1, z1, tall, t = world.time) {
   G.trench(x0 + ux * 3 * k, z0 + uz * 3 * k, x1, z1, 5.2 * k, 0.75 * k, { grow: 0.35, rim: 0.4 * k, mill: 0.5, speed: 60, t });
   for (let q = 0; q < 3; q++) addGroundCracks(world.scene, x0 + (x1 - x0) * (0.3 + 0.33 * q), z0 + (z1 - z0) * (0.3 + 0.33 * q), 10 * k);
 }
-export function resetFallGround() { _shocks.length = 0; for (const k in _purse) delete _purse[k]; }
+export function resetFallGround() { _shocks.length = 0; for (const k in _purse) delete _purse[k]; resetWeight(); }
 
 // ------------------------------------------------------------------ what lies on it
 const _N = new THREE.Vector3(), _Q = new THREE.Quaternion(), _UP = new THREE.Vector3(0, 1, 0), _A = new THREE.Matrix4();
