@@ -55,7 +55,7 @@ import { groundBlow, groundSkid, bodyFalls, lumpFalls } from './groundFall.js';
 import { GroundDamage } from './groundDamage.js';
 import { carWrecks, tickCarGround, clearWrecks } from './groundCars.js';
 import { unitsOnGround } from './groundUnits.js';
-import { standOn, tickStand, groundY, restY, broken, stance, newStance, settleTo } from './groundStand.js';
+import { standOn, tickStand, groundY, broken } from './groundStand.js';
 import { GroundPrints } from './groundPrints.js';
 import { feetOf } from './kaijuFeet.js';
 import { createClimb, shapeFrom, boxShape } from './miniClimb.js';
@@ -2989,7 +2989,7 @@ _syncDeployment();
 function updateLoneSoldier(dt) {
   readGamepad();
   if(padInput.pressed.pause){togglePause();return;}
-  tickStand(dt); tickCarGround(dt, world); unitsOnGround(world.enemies, dt); // (as updateWorldEffects does for the kaiju's own modes)
+  tickStand(); tickCarGround(dt, world); unitsOnGround(world.enemies, dt); // (as updateWorldEffects does for the kaiju's own modes)
   lone.update(dt, {
     x: (+!!keys.KeyD)-(+!!keys.KeyA)+touchInput.moveX+padInput.moveX,
     z: (+!!keys.KeyW)-(+!!keys.KeyS)+touchInput.moveZ+padInput.moveZ,
@@ -8876,7 +8876,7 @@ function _debrisWall(d, u) {
 function updateWorldEffects(dt) {
   world._fxSpawned = 0;
   world._dbSpawned = 0;
-  tickStand(dt); tickCarGround(dt, world); unitsOnGround(world.enemies, dt); // (what a blow has broken the ground under is set down on it)
+  tickStand(); tickCarGround(dt, world); unitsOnGround(world.enemies, dt); // (what a blow has broken the ground under is set down on it)
   if (state.kaiju) updateContactShadows(scene, state.kaiju.root.position.x, state.kaiju.root.position.z, world.enemies, state.cars || [], state.civilians || []);
   // Shared instanced sparks/shrapnel/embers (one draw for all of them).
   vfx.tickParticles(dt);

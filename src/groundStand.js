@@ -20,7 +20,7 @@ export const WEIGHT = 15;          // u/s2: what falls into a hole falls a littl
 /** A new city, its ground made (game.js); null: none. */
 export function standOn(ground) {
   _g = ground && ground.field ? ground : null; _f = _g && _g.field;
-  _fresh.length = _stirs.length = 0; _loose.length = 0; _drapes.clear(); _beds.clear(); _sinking.clear();
+  _fresh.length = _stirs.length = 0; _drapes.clear(); _seen.clear(); _low = null;
   if (_f) { _f.onTile = _written; _version = _f.version; }
 }
 /** Is the ground broken anywhere at all? */
@@ -58,19 +58,16 @@ export const stirs = () => _stirs;
 export function stirring(x, z, pad = 0) { for (const s of _stirs) if (x > s.x0 - pad && x < s.x1 + pad && z > s.z0 - pad && z < s.z1 + pad) return true; return false; }
 
 /** Once a frame, before what stands on it is moved (game.js updateWorldEffects). */
-export function tickStand(dt) {
+export function tickStand() {
   if (_f === null) return;
   if (_version !== _f.version) { _version = _f.version; _fresh.length = _stirs.length = 0; for (const fn of _wholes) fn(); } // (whole again)
   if (_fresh.length) {
     let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
     for (let i = 0; i < _fresh.length; i += 2) { const x = _fresh[i], z = _fresh[i + 1]; x0 = Math.min(x0, x); z0 = Math.min(z0, z); x1 = Math.max(x1, x + TILE); z1 = Math.max(z1, z + TILE); _drape(x, z); for (const fn of _listeners) fn(x, z, x + TILE, z + TILE); }
     _fresh.length = 0;
-    for (const o of _beds) if (o.x + o.r > x0 && o.x - o.r < x1 && o.z + o.r > z0 && o.z - o.r < z1) _bed(o);
     for (const fn of _wide) fn(x0, z0, x1, z1);
   }
   if (_stirs.length) { const now = _g.world.time; for (let i = _stirs.length - 1; i >= 0; i--) if (now > _stirs[i].until || now < _stirs[i].born) _stirs.splice(i, 1); }
-  if (_loose.length) _tickLoose(dt);
-  if (_sinking.size) _tickBeds(dt);
 }
 const _wholes = new Set();
 /** fn(): the ground is whole again all at once (a run that begins anew in the same city). */
@@ -148,27 +145,6 @@ export function lieOn(x, z, dx, dz, len, out, rest = false) {
   return out;
 }
 
-// ------------------------------------------------------------------ what lies loose, by the hundred
-// { x, z, g, pose(o) }: set down on the new ground one by one, as many at once as show; the rest lie there already.
-const _loose = [];
-const AT_ONCE = 260;
-/** o lies on ground that is changing: it falls or rises with it. o: { x, z, g (the height it is posed at now), pose(o) (writes it) }.
- *  A thing already on its way is not taken twice. */
-export function loosen(o) {
-  if (o.loose) return;
-  if (_loose.length < AT_ONCE) { o.loose = true; o.v = 0; o.lt = 0; _loose.push(o); return; }
-  o.g = restY(o.x, o.z); o.pose(o);
-}
-function _tickLoose(dt) {
-  for (let i = _loose.length - 1; i >= 0; i--) {
-    const o = _loose[i], was = o.g;
-    o.lt += dt;
-    const air = settleTo(o, _g.heightAt(o.x, o.z), dt);
-    if (o.g !== was) o.pose(o);
-    if (!air && o.lt > 0.25 && !stirring(o.x, o.z)) { o.loose = false; _loose[i] = _loose[_loose.length - 1]; _loose.pop(); }
-  }
-}
-
 // ------------------------------------------------------------------ pressed flat in a mesh of many
 // Seats, hedges, flower beds and shop fronts that a foot has pressed flat are runs of vertices in a merged mesh, left at the height
 // of the street. They are laid over the ground that is there: now, and again after every blow that reaches them.
@@ -218,34 +194,10 @@ function _drape(x0, z0) {
 }
 
 // ------------------------------------------------------------------ what lies there as one broad thing
-// A house pressed flat, the merged wreckage of a tower, a boat on a lawn: too broad for one height. It lies on the plane that fits
-// the new ground best, low enough that little of it is left in the air.
-const _beds = new Set(), _sinking = new Set(), _gap = new Float64Array(25), _hs = new Float64Array(25), _M = new THREE.Matrix4();
-/** o: { x, z, rot, hw, hd (its footprint), gap (how far it may hang free), pose(M) (M: what has become of where it lay; once a frame while it
- *  sinks) }. From now on it goes down with the ground. */
-export function bedDown(o) {
-  if (_f === null) return;
-  o.g = o.v = o.gx = o.gz = 0; o.tg = o.tx = o.tz = 0;
-  o.r = Math.hypot(o.hw, o.hd); _beds.add(o);
-  if (_f.count) _bed(o);
-}
-export function unbed(o) { _beds.delete(o); _sinking.delete(o); }
-function _bed(o) {
-  const c = Math.cos(o.rot || 0), s = Math.sin(o.rot || 0);
-  let m = 0, a = 0, b = 0, q = 0;
-  for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) {
-    const u = (i / 2 - 1) * 0.92, v = (j / 2 - 1) * 0.92, h = _f.restAt(o.x + c * u * o.hw + s * v * o.hd, o.z - s * u * o.hw + c * v * o.hd);
-    _hs[i * 5 + j] = h; m += h; a += h * u; b += h * v; q += u * u;
-  }
-  m /= 25; a = clamp(a / q / o.hw, -0.34, 0.34); b = clamp(b / q / o.hd, -0.34, 0.34); // (the slope along its own two sides)
-  for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) _gap[i * 5 + j] = m + a * (i / 2 - 1) * 0.92 * o.hw + b * (j / 2 - 1) * 0.92 * o.hd - _hs[i * 5 + j];
-  _gap.sort();
-  const tg = m - Math.max(0, _gap[22] - (o.gap ?? 0.4)), tx = a * c + b * s, tz = b * c - a * s;
-  if (Math.abs(tg - o.tg) + Math.abs(tx - o.tx) * o.r + Math.abs(tz - o.tz) * o.r < 0.02) return;
-  o.tg = tg; o.tx = tx; o.tz = tz; _sinking.add(o);
-}
+// A kiosk, a platform: too broad for one height. It lies on the plane that fits the ground best, low enough that little of it is
+// left in the air.
 const _P = new Float64Array(13), _RX = [0, 1, .707, 0, -.707, -1, -.707, 0, .707, .5, 0, -.5, 0], _RZ = [0, 0, .707, 1, .707, 0, -.707, -1, -.707, 0, .5, 0, -.5];
-/** The same for a round thing of radius r, asked for where it is now: out.y (its middle), and the turn that lays it on the slope in q. */
+/** How a round thing of radius r lies at (x, z): out.y (its middle), and the turn that lays it on the slope in q. */
 export function bedAt(x, z, r, out, q, max = 0.34, gap = 0.3, rest = false) {
   if (_f === null || !_f.count) { out.y = 0; q.identity(); return out; }
   let m = 0, a = 0, b = 0;
@@ -256,19 +208,9 @@ export function bedAt(x, z, r, out, q, max = 0.34, gap = 0.3, rest = false) {
   out.y = m - Math.max(0, hang - gap); q.setFromUnitVectors(_up, _n.set(-a / r, 1, -b / r).normalize());
   return out;
 }
-function _tickBeds(dt) {
-  for (const o of _sinking) {
-    const air = settleTo(o, o.tg, dt), k = 1 - Math.exp(-dt * 8);
-    o.gx += (o.tx - o.gx) * k; o.gz += (o.tz - o.gz) * k;
-    const rest = !air && Math.abs(o.tx - o.gx) + Math.abs(o.tz - o.gz) < 0.002;
-    if (rest) { o.gx = o.tx; o.gz = o.tz; _sinking.delete(o); }
-    _q.setFromUnitVectors(_up, _n.set(-o.gx, 1, -o.gz).normalize());
-    o.pose(_M.makeTranslation(o.x, o.g, o.z).multiply(_R.makeRotationFromQuaternion(_q)).multiply(_T.makeTranslation(-o.x, 0, -o.z)));
-  }
-}
 
-// ------------------------------------------------------------------ small help for the matrices
-const _q = new THREE.Quaternion(), _up = new THREE.Vector3(0, 1, 0), _n = new THREE.Vector3(), _T = new THREE.Matrix4(), _R = new THREE.Matrix4();
+// ------------------------------------------------------------------ the slope of it
+const _up = new THREE.Vector3(0, 1, 0), _n = new THREE.Vector3();
 /** The turn that takes "up" to the slope of the ground at (x, z), at most `max` rad; rest: as it will lie. Into out (a Quaternion). */
 export function slopeQuat(x, z, out, max = 0.5, e = 0.6, rest = false) {
   if (_f === null || !_f.count) return out.identity();
@@ -277,60 +219,5 @@ export function slopeQuat(x, z, out, max = 0.5, e = 0.6, rest = false) {
   const f = k > m ? m / k : 1;
   return out.setFromUnitVectors(_up, _n.set(-gx * f, 1, -gz * f).normalize());
 }
-/** What a blow has done to the square (x, z) lies in: out[0] the deepest, out[1] the highest place of it. False: it is whole. */
-export function squareOf(x, z, out) {
-  const p = _f === null ? -1 : _f.page(Math.floor(x / TILE), Math.floor(z / TILE));
-  if (p < 0) { out[0] = out[1] = 0; return false; }
-  out[0] = _f.lo[p]; out[1] = _f.hi[p]; return true;
-}
 /** Is the square whole, and those its neighbours that are nearer than r? (What stands there need not ask further.) */
 export const wholeAt = (x, z, r = 1) => _f === null || !_f.count || !(_tileAt(x - r, z - r) || _tileAt(x + r, z - r) || _tileAt(x - r, z + r) || _tileAt(x + r, z + r));
-
-// ------------------------------------------------------------------ what has a body in the physics
-// The bodies' floor is flat and stays so: a collider of the broken ground would have to be made anew with every blow, under
-// hundreds of sleeping bodies. What lies there is only drawn lower (or higher), and turned with the slope, by the time it has come
-// down to the street: a heap goes down with the ground under it, each piece by what holds it up.
-/** rec: { gr } a piece about r in size whose body is at (x, y, z). True: it has moved, draw it again (drawnPiece). */
-export function sinkPiece(rec, x, y, z, r, rests, dt) {
-  let o = rec.gr;
-  const whole = wholeAt(x, z, r * 0.5);
-  if (!o) { if (whole) return false; o = rec.gr = { g: 0, v: 0, q: new THREE.Quaternion(), x, z }; }
-  else if (whole && !o.g && o.q.w > 0.99999) { rec.gr = null; return true; }
-  const k = 1 - clamp((y - r - 2) / 7, 0, 1), e = r * 0.5;
-  let h = groundY(x, z);
-  if (r > 0.9) h = Math.max(h, (groundY(x + e, z) + groundY(x - e, z)) / 2, (groundY(x, z + e) + groundY(x, z - e)) / 2);
-  h *= k;
-  const g = o.g, w = o.q.w;
-  if (rests) settleTo(o, h, dt); else { o.g += (h - o.g) * Math.min(1, dt * 12); o.v = 0; }
-  slopeQuat(x, z, _q, r < 7 ? 0.36 * k : 0, Math.max(0.6, e)); o.q.slerp(_q, 1 - Math.exp(-dt * 7));
-  const moved = Math.abs(o.g - g) > 0.002 || Math.abs(o.q.w - w) > 1e-6 || o.x !== x || o.z !== z;
-  o.x = x; o.z = z;
-  return moved;
-}
-/** Its matrix M as it is to be drawn (into out), or M itself. */
-export function drawnPiece(rec, M, out) {
-  const o = rec.gr;
-  if (!o) return M;
-  return out.makeTranslation(o.x, o.g, o.z).multiply(_R.makeRotationFromQuaternion(o.q)).multiply(_T.makeTranslation(-o.x, 0, -o.z)).multiply(M);
-}
-
-// ------------------------------------------------------------------ what lies there as one instance of many
-/** A set of matrices lying about: { mats: [arrays of 16 numbers each, the parts of one thing at the same place in each], g: the height of the
- *  ground each was laid on, n: how many, moved(i, dy) }. Those in the square are set down on the ground as it is now. */
-export function stirMany(S, x0, z0, x1, z1) {
-  const m = S.mats[0];
-  if (!m) return;
-  for (let i = 0, o = 0; i < S.n; i++, o += 16) {
-    const x = m[o + 12], z = m[o + 14];
-    if (x < x0 || x >= x1 || z < z0 || z >= z1 || (m[o] === 0 && m[o + 5] === 0 && m[o + 10] === 0)) continue;
-    if (Math.abs(restY(x, z) - S.g[i]) < 0.01) continue;
-    loosen({ x, z, g: S.g[i], v: 0, lt: 0, loose: false, S, i, pose: _poseOne });
-  }
-}
-function _poseOne(t) {
-  const { S, i } = t, o = i * 16, m = S.mats[0];
-  if (Math.abs(m[o + 12] - t.x) > 0.01 || Math.abs(m[o + 14] - t.z) > 0.01) return; // (another lies in its place by now)
-  const dy = t.g - S.g[i];
-  for (const a of S.mats) a[o + 13] += dy;
-  S.g[i] = t.g; S.moved(i, dy);
-}
