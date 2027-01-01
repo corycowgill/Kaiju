@@ -11694,7 +11694,7 @@ function _frameFailed(e) {
   document.body.appendChild(box); b.focus();
 }
 function _frame(now) {
-  const dtRaw = (now - last) / 1000;
+  const dtRaw = Math.max(0, (now - last) / 1000); // (never back: the first frame of a tab just shown can be stamped earlier than `last`, set as it was shown)
   last = now;
   if(document.hidden){if(onlineSession)onlineSession.input({});return;}
   if (localMatch && state.kaiju && !_startingGame && !state.gameOver) {
