@@ -417,12 +417,15 @@ class LowThings {
   stir(F, p) {
     const tx = F.tx[p], tz = F.tz[p], k = tx * 65536 + tz, d = F.d; let t0 = Infinity, t1 = -Infinity;
     for (let o = p * AREA * 4 + 2, n = 0; n < AREA; n += 3, o += 12) { const t = d[o]; if (t < 0) continue; if (t < t0) t0 = t; if (t > t1) t1 = t; }
-    if (t1 < t0) return;
-    let q = this.moved.get(k); if (!q) this.moved.set(k, q = { x: tx * TILE, z: tz * TILE, t0, t1, is: 1 });
+    let q = this.moved.get(k);
+    if (t1 < t0) { if (q) { q.is = -1; this.still = false; } return; } // (made room and made anew, whole so far)
+    if (!q) this.moved.set(k, q = { x: tx * TILE, z: tz * TILE, t0, t1, is: 1 });
     q.t0 = t0; q.t1 = t1 + RISE; q.is = 1; this.still = false;
   }
   /** Once a frame. Each tile while it moves, and once when it is done; a clock set back (Kaiju Cam) sets them up again. */
   run(F, now) {
+    // (the field was full and a tile made room for another: the street there is whole again, and what stands on it comes up)
+    if (F.drops !== this.drops) { this.drops = F.drops; for (const [k, q] of this.moved) if (F.page(q.x / TILE, q.z / TILE) < 0) { this.moved.delete(k); this.settle(q.x, q.z, F); } }
     if (this.still && now >= this.was) { this.was = now; return; }
     this.turn ^= 1; this.was = now; this.still = true; let n = 0;
     for (const q of this.moved.values()) {

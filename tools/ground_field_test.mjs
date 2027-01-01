@@ -126,6 +126,21 @@ test('the field is full: prints far away make room, a crater and what lies near 
   F.clear(); assert.equal(F.count, 0); assert.equal(F.heightAt(0, 0), 0);
 });
 
+test('what the card holds is what the field says: a tile made and left whole is sent too, in a second run and in a full field', () => {
+  const card = new Float32Array(300 * AREA * 4), F = field({ at: (x, z) => (Math.abs(x % 60) < 14 || Math.abs(z % 60) < 14 ? KIND.ASPHALT : KIND.GRASS), clear: () => 30 }, 300);
+  let made = 0;
+  for (let run = 0; run < 3; run++) {
+    F.clear();
+    for (let k = 0; k < 60; k++) {
+      const x = (hash2(k, run, 1) - 0.5) * 700, z = (hash2(k, run, 2) - 0.5) * 700; F.now = k; F.stamp(k % 3 ? landing({ feet: feet(x, z), depth: 1.3, seed: k + 1 }) : bowl({ x, z, r: 2.5, depth: 0.5, seed: k + 1 }));
+      for (const p of F.dirty) card.set(F.d.subarray(p * AREA * 4, (p + 1) * AREA * 4), p * AREA * 4);
+      F.dirty.clear();
+    }
+    for (let p = 0; p < F.top; p++) if (F.used[p]) { made++; assert.deepEqual(card.subarray(p * AREA * 4, (p + 1) * AREA * 4), F.d.subarray(p * AREA * 4, (p + 1) * AREA * 4), `run ${run}, page ${p}: another street's`); }
+  }
+  assert.ok(made > 800);
+});
+
 // ------------------------------------------------------------------ the reader
 const named = (name, more = {}) => Object.assign(new THREE.MeshStandardMaterial(more), { name });
 const sheet = (x0, z0, x1, z1, y = 0) => { const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0, 4, 4); g.rotateX(-Math.PI / 2); g.translate((x0 + x1) / 2, y, (z0 + z1) / 2); return g; };
@@ -193,4 +208,15 @@ test('what stands low on the street and belongs to a larger mesh goes down with 
   assert.ok(down > 4, `${down} corners went down`);
   F.now = 5; for (let k = 0; k < 4; k++) low.run(F, F.now); for (let v = 0; v < P.count; v++) assert.ok(Math.abs(P.array[v * 3 + 1] - was[v * 3 + 1]) < LIP + 0.01, 'before the blow it stood');
   F.now = 20; for (let k = 0; k < 4; k++) low.run(F, F.now); low.reset(); assert.deepEqual(P.array, was);
+});
+
+test('a tile that made room for another is whole street again, and the kerb that had sunk in it stands', () => {
+  const T = town(), S = readGround(T.scene, WORLD(T)), F = field(S, 40), P = T.plaza.geometry.attributes.position, was = P.array.slice(), low = S.low;
+  const frame = () => { for (const p of F.dirty) low.stir(F, p); F.dirty.clear(); low.run(F, F.now); }, off = () => P.array.reduce((n, y, i) => n + (i % 3 === 1 && Math.abs(y - was[i]) > 0.02 ? 1 : 0), 0);
+  F.stamp(bowl({ x: -35, z: 12, r: 6, depth: 1.8 })); F.now = 20; for (let k = 0; k < 4; k++) frame(); assert.ok(off() > 4);
+  // (far away, where nothing low stands, until the field has no room)
+  S.at = () => KIND.GRASS; S.clear = () => 30;
+  for (let k = 0; k < 40 && F.at.size && F.page(-5, 1) >= 0; k++) { F.now += 1; F.stamp(bowl({ x: 200 + k * 30, z: 200, r: 6, depth: 2.5, seed: k + 1 })); frame(); }
+  assert.ok(F.page(-5, 1) < 0, 'the old crater is still there'); F.now += 2; for (let k = 0; k < 4; k++) frame();
+  for (let v = 0; v < P.count; v++) { const o = v * 3, h = F.heightAt(P.array[o], P.array[o + 2]); if (h === 0) assert.equal(P.array[o + 1], was[o + 1], `${P.array[o + 1]} where it stood at ${was[o + 1]}`); }
 });
