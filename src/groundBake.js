@@ -15,16 +15,16 @@ const PX = isMobile ? 256 : 512, REACH = isMobile ? 70 : 150; // (beyond it a pl
 const VS = /* glsl */`
 varying vec2 vU; varying vec3 vC;
 uniform vec4 way; // tile, turn (cos, sin), and 1: laid by where it is in the world, 0: by its own corners
-#ifdef USE_COLOR
-#endif
+uniform mat3 lay;  // (the map's own turn and repeat)
+uniform float dyed; attribute vec3 color; // (1: its corners have colours. Not three's own switch: that would be a program more)
 void main() {
-  vec4 w = modelMatrix * vec4( position, 1.0 );
-  vU = way.w > 0.5 ? vec2( w.x * way.y - w.z * way.z, w.x * way.z + w.z * way.y ) / way.x : uv;
-  #ifdef USE_COLOR
-    vC = color.rgb;
-  #else
-    vC = vec3( 1.0 );
+  vec4 w = vec4( position, 1.0 );
+  #ifdef USE_INSTANCING
+    w = instanceMatrix * w;
   #endif
+  w = modelMatrix * w;
+  vU = way.w > 0.5 ? vec2( w.x * way.y - w.z * way.z, w.x * way.z + w.z * way.y ) / way.x : ( lay * vec3( uv, 1.0 ) ).xy;
+  vC = mix( vec3( 1.0 ), color, dyed );
   gl_Position = projectionMatrix * viewMatrix * w;
 }`;
 const FS = /* glsl */`
@@ -39,17 +39,30 @@ void main() {
 export class GroundBake {
   /** sheets: the meshes of the ground (groundSurface.js), as they lie. */
   constructor(sheets) {
-    this.target = _target || (_target = new THREE.WebGLRenderTarget(ACROSS * PX, DOWN * PX, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, depthBuffer: true, stencilBuffer: false }));
+    this.target = _target || (_target = new THREE.WebGLRenderTarget(ACROSS * PX, DOWN * PX, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false, stencilBuffer: false }));
+    // (each square is drawn by itself with smooth edges first, then laid in its place: a lane line was a row of beads)
+    this.one = _one || (_one = new THREE.WebGLRenderTarget(PX, PX, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, samples: 4 }));
+    if (!_lay) {
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
+      _lay = new THREE.Scene(); _lay.matrixWorldAutoUpdate = false;
+      const o = new THREE.Mesh(g, new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { one: { value: this.one.texture } }, vertexShader: 'varying vec2 vU; void main() { vU = position.xy * 0.5 + 0.5; gl_Position = vec4( position.xy, 0.0, 1.0 ); }', fragmentShader: 'varying vec2 vU; uniform sampler2D one; void main() { gl_FragColor = texture2D( one, vU ); }' }));
+      o.frustumCulled = false; _lay.add(o);
+    }
     this.target.texture.anisotropy = isMobile ? 2 : 4; this.target.scissorTest = true;
     this.scene = new THREE.Scene(); this.scene.matrixWorldAutoUpdate = false;
     this.cam = new THREE.OrthographicCamera(-SPAN / 2, SPAN / 2, SPAN / 2, -SPAN / 2, 0.1, 6);
     this.cam.rotation.set(-Math.PI / 2, 0, 0);
     for (const { mesh, order } of sheets) {
+      if (mesh.userData.backdrop) continue; // (the far city's picture; no plate of it is ever looked at)
       const m = mesh.material, g = mesh.geometry, cs = m.userData.chicagoSurface, turn = m.userData.chicagoTurn, world = !!cs && cs.kind <= 2, colours = !!(m.vertexColors && g.attributes.color);
-      const b = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, vertexColors: colours, side: THREE.DoubleSide, transparent: !!m.transparent, depthWrite: !m.transparent,
-        uniforms: { map: { value: m.map }, mapped: { value: m.map ? 1 : 0 }, tint: { value: m.color }, alpha: { value: m.transparent ? m.opacity : 0 }, way: { value: new THREE.Vector4(world ? cs.tile : 1, turn ? turn.x : 1, turn ? turn.y : 0, world ? 1 : 0) } } });
+      const b = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, side: THREE.DoubleSide, transparent: true, depthWrite: !m.transparent,
+        uniforms: { dyed: { value: colours ? 1 : 0 }, map: { value: m.map }, mapped: { value: m.map ? 1 : 0 }, tint: { value: m.color }, alpha: { value: m.transparent ? m.opacity : 0 }, way: { value: new THREE.Vector4(world ? cs.tile : 1, turn ? turn.x : 1, turn ? turn.y : 0, world ? 1 : 0) } } });
       if (!g.attributes.uv && !world) b.uniforms.mapped.value = 0;
-      const o = new THREE.Mesh(g, b); o.frustumCulled = false; o.matrixAutoUpdate = false; o.matrix.copy(mesh.matrix); o.matrixWorld.copy(mesh.matrix); o.renderOrder = order; o.source = mesh;
+      if (m.map && m.map.matrixAutoUpdate) m.map.updateMatrix();
+      b.uniforms.lay = { value: m.map ? m.map.matrix : new THREE.Matrix3() };
+      const o = mesh.isInstancedMesh ? new THREE.InstancedMesh(g, b, mesh.count) : new THREE.Mesh(g, b);
+      if (mesh.isInstancedMesh) o.instanceMatrix = mesh.instanceMatrix;
+      o.frustumCulled = false; o.matrixAutoUpdate = false; o.matrix.copy(mesh.matrix); o.matrixWorld.copy(mesh.matrix); o.renderOrder = order + (m.transparent ? 1000 : 0); o.source = mesh; // (all of them go the see-through way, for one program; the solid ones first)
       this.scene.add(o);
     }
     this.at = new Map(); this.slots = new Array(ACROSS * DOWN).fill(null); this.beat = 0; this.made = 0;
@@ -90,14 +103,35 @@ export class GroundBake {
       this.cam.position.set(w.x + BLOCK / 2, 3, w.z + BLOCK / 2); this.cam.scale.set(1, -1, 1); this.cam.updateMatrixWorld(true);
       for (const o of this.scene.children) o.visible = !!o.source.parent;
       mips.generateMipmaps = n === list.length - 1;
-      renderer.setRenderTarget(T); renderer.render(this.scene, this.cam);
+      renderer.setRenderTarget(this.one); renderer.render(this.scene, this.cam);
+      renderer.setRenderTarget(T); renderer.render(_lay, this.cam);
       this.made++;
     });
     mips.generateMipmaps = true;
     renderer.setRenderTarget(was); renderer.autoClear = clear; renderer.shadowMap.autoUpdate = shadow; renderer.shadowMap.needsUpdate = need;
   }
+  /** The mean colour of each kind of ground in this city (linear, by KIND; null where there is next to none): the whole of it from
+   *  above, a dot every few units, read back once. */
+  means(renderer, S) {
+    const W = Math.ceil(S.w / 3), H = Math.ceil(S.d / 3), T = new THREE.WebGLRenderTarget(W, H, { depthBuffer: true }), px = new Uint8Array(W * H * 4), was = renderer.getRenderTarget(), shadow = renderer.shadowMap.autoUpdate, need = renderer.shadowMap.needsUpdate;
+    const cam = new THREE.OrthographicCamera(-S.w / 2, S.w / 2, S.d / 2, -S.d / 2, 0.1, 6), sum = [], out = [];
+    cam.rotation.set(-Math.PI / 2, 0, 0); cam.position.set(S.x0 + S.w / 2, 3, S.z0 + S.d / 2); cam.scale.set(1, -1, 1); cam.updateMatrixWorld(true);
+    for (const o of this.scene.children) o.visible = true;
+    renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = false;
+    renderer.setRenderTarget(T); renderer.clear(); renderer.render(this.scene, cam); renderer.readRenderTargetPixels(T, 0, 0, W, H, px);
+    renderer.setRenderTarget(was); renderer.shadowMap.autoUpdate = shadow; renderer.shadowMap.needsUpdate = need; T.dispose();
+    for (let j = 1, n = 0; j < H - 1; j++) for (let i = 1; i < W - 1; i++) {
+      const o = (j * W + i) * 4, at = Math.min(S.d - 3, Math.floor((j + 0.5) / H * S.d)) * S.w + Math.min(S.w - 3, Math.floor((i + 0.5) / W * S.w)), k = S.kind[at];
+      if (k > 7 || px[o + 3] < 200 || S.kind[at + 2] !== k || S.kind[at - 2] !== k || S.kind[at + S.w * 2] !== k || S.kind[at - S.w * 2] !== k) continue;
+      const s = sum[k] || (sum[k] = [0, 0, 0, 0]); for (let c = 0; c < 3; c++) s[c] += (px[o + c] / 255) ** 2; s[3]++;
+    }
+    for (let k = 0; k < 8; k++) out.push(sum[k] && sum[k][3] > 30 ? sum[k].slice(0, 3).map((v) => v / sum[k][3]) : null);
+    return out;
+  }
   /** Behind the loading screen: its programs linked, one block drawn (the first crater did that in play). */
-  warm(renderer, x, z) { this.keep(renderer, { top: 1, used: [1], tx: [Math.floor(x / TILE)], tz: [Math.floor(z / TILE)] }, { x, z }); this.at.clear(); this.slots.fill(null); }
+  warm(renderer, x, z) { this.keep(renderer, { top: 1, used: [1], tx: [Math.floor(x / TILE)], tz: [Math.floor(z / TILE)] }, { x, z }); this.forget(); }
+  /** Nothing is drawn yet. */
+  forget() { this.at.clear(); this.slots.fill(null); }
   dispose() { for (const o of this.scene.children) o.material.dispose(); this.scene.clear(); this.at.clear(); }
 }
-let _target = null;
+let _target = null, _one = null, _lay = null;

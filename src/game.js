@@ -3937,6 +3937,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   for (const t of effectTextures()) _texQueue.add(t);
   await _preuploadTextures([scene, stage, kaijuRoot, rivalRoot]);
   _miniWarm(); // (the minimap layer's first paints, behind the loading screen)
+  try { world.ground?.warm?.(renderer); } catch (e) { warnOnce('prewarm|ground', '[prewarm] ground not warmed:', e && e.message); }
   // One warm frame behind the opaque loading screen, shadow pass back on and
   // the staged kaiju/enemies in the scene unculled: links the shadow-depth
   // variants (compile() can't build them) with nothing else queued.

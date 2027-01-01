@@ -9,39 +9,45 @@
 // (groundView.js marks the holes). A copy, because the same paving also lies on piers and the same stone stands in walls,
 // and those must not have holes looked through them. It has the same shader: no new program.
 import * as THREE from 'three';
-import { KIND, isBlocked } from './groundField.js';
+import { KIND, isBlocked, TILE, AREA, RISE } from './groundField.js';
 
 const FLAT = 0.14;          // u: what lies lower than this is ground (levels/sunken.js)
 const DECK_TOP = 2.2;       // u: a flat top up to here is a deck, a quay, a podium
+const SPECK = 14;           // squares: a smaller flat top is a bench, a step or a kerb's corner, and goes down with the ground it stands on
+const KERB = 0.5, LONG = 4; // u: a long low thing (a kerb, a quay's edge) is cut open like a sheet: it cannot bend down into a hole
+const UNDER = 2.6;          // u: what is built lower than that under the streets is out of a crater's reach
 export const HOLE = 1;      // the stencil's mark
 
 const NAMES = [
-  [/ballast|gravel|yard/i, KIND.GRAVEL], [/sand|beach/i, KIND.SAND], [/brick/i, KIND.BRICK], [/asphalt|road|freeway|lane|lots?\b|line|zebra|yellow|white/i, KIND.ASPHALT],
-  [/path|plaza|granite|court/i, KIND.PAVING],
-  [/grass|lawn|turf|park|green|meadow|planting|strip|ivy/i, KIND.GRASS], [/soil|dirt|earth|(^| )bed( |$)|rock|mulch/i, KIND.SOIL],
-  [/pave|sidewalk|plaza|kerb|curb|sett|marble|stone|path|concrete|tile|terrace/i, KIND.PAVING],
+  [/ballast|gravel|yard|track ?bed|sleepers|\brock\b/i, KIND.GRAVEL], [/sand|beach/i, KIND.SAND], [/soil|dirt|earth|(^| )bed( |$)|mulch|clay|wood chip/i, KIND.SOIL], [/brick/i, KIND.BRICK],
+  [/ lots$|(^| )lot$|concrete|conc( |$)/i, KIND.LOT],
+  [/path|plaza|granite|court|pavement|pavers|sidewalk|kerb|curb|sett|marble|stone|pale|weave|deck|wood|glass|slate|steps|walk|inlay|tile|terrace|pier|seawall|quay|forecourt/i, KIND.PAVING],
+  [/asph|road|freeway|drive|lane|line|zebra|yellow|white/i, KIND.ASPHALT],
+  [/grass|lawn|turf|green|meadow|planting|strip|ivy|fairway|hedge|trodden/i, KIND.GRASS],
+  [/skin|masonry|smooth|\bpark\b/i, KIND.PAVING],
 ];
-/** The kind of ground a material is, by its name and its mesh's (own), its shader's own class, or its colour. */
+/** The kind of ground a material is, by its name (then its mesh's own), its shader's own class, or its colour. */
 export function kindOf(m, own = '') {
-  const cs = m.userData && m.userData.chicagoSurface, name = (m.name || '') + ' ' + own;
-  if (/pool|water|fountain|pond/i.test(name)) return KIND.WATER;
-  for (const [re, k] of NAMES) if (re.test(name)) return k;
+  const cs = m.userData && m.userData.chicagoSurface;
+  if (/pool|water|fountain|pond/i.test((m.name || '') + ' ' + own)) return KIND.WATER;
+  for (const name of [m.name || '', own]) if (name) for (const [re, k] of NAMES) if (re.test(name)) return k;
   if (cs && cs.kind <= 2) return [KIND.GRASS, KIND.PAVING, KIND.ASPHALT][cs.kind];
   const c = m.color;
   if (c && c.g > c.r * 1.12 && c.g > c.b * 1.12) return KIND.GRASS;
   return KIND.LOT;
 }
 
-const _v = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], _box = new THREE.Box3();
+const _box = new THREE.Box3();
 
 export class GroundSurface {
   constructor(bounds, pad = 24) {
+    this.bounds = bounds;
     this.x0 = Math.floor(bounds.minX - pad); this.z0 = Math.floor(bounds.minZ - pad);
     this.w = Math.ceil(bounds.maxX + pad) - this.x0; this.d = Math.ceil(bounds.maxZ + pad) - this.z0;
     this.kind = new Uint8Array(this.w * this.d);          // KIND.LOT: the plain the city stands on
     this.top = new Float32Array(this.w * this.d).fill(-1); // (its height: the topmost counts)
+    this.shut = new Uint8Array(this.w * this.d);          // 1 a deck over it, 2 something hollow under it
     this.room = null;                                     // tenths of a unit to what must not be cut, at most 25.5
-    this.isWater = null;
   }
   at(x, z) {
     const i = Math.floor(x) - this.x0, j = Math.floor(z) - this.z0;
@@ -54,34 +60,89 @@ export class GroundSurface {
     const o = j * this.w + i, R = this.room, a = u - i, b = v - j;
     return ((R[o] * (1 - a) + R[o + 1] * a) * (1 - b) + (R[o + this.w] * (1 - a) + R[o + this.w + 1] * a) * b) * 0.1;
   }
-  /** Write one triangle that lies at height y. */
-  tri(ax, az, bx, bz, cx, cz, y, kind) {
-    const i0 = Math.max(0, Math.floor(Math.min(ax, bx, cx) - this.x0)), i1 = Math.min(this.w - 1, Math.floor(Math.max(ax, bx, cx) - this.x0));
-    const j0 = Math.max(0, Math.floor(Math.min(az, bz, cz) - this.z0)), j1 = Math.min(this.d - 1, Math.floor(Math.max(az, bz, cz) - this.z0));
+  /** What has been wiped out of a mesh since (a house that fell, with its plaza) is wiped out of the sheet its flat parts lie in. */
+  follow() {
+    for (const p of this.parts) {
+      if (p.index.version === p.v) continue;
+      p.v = p.index.version;
+      const A = p.index.array, lie = p.lie.geometry.index, L = lie.array; let lo = -1, hi = -1, back = false;
+      for (let i = 0; i < p.tris.length; i++) {
+        const o = (p.first + i * 3), t = p.tris[i], gone = p.a[i] !== 0 && A[t] === 0, b = gone ? 0 : p.own[i * 3 + 1];
+        if (!gone && A[t + 1] !== A[t]) { A[t + 1] = A[t + 2] = A[t]; back = true; } // (a run begun anew has put it back as it was built)
+        if (L[o + 1] === b) continue;
+        L[o] = gone ? 0 : p.own[i * 3]; L[o + 1] = b; L[o + 2] = gone ? 0 : p.own[i * 3 + 2];
+        if (lo < 0) lo = o; hi = o + 3;
+      }
+      if (lo >= 0) { lie.addUpdateRange(lo, hi - lo); lie.needsUpdate = true; }
+      if (back) { p.index.clearUpdateRanges(); p.index.needsUpdate = true; p.v = p.index.version; }
+    }
+  }
+  /** Write one triangle that lies at height y. shut: 0 ground of a kind, 1 a deck, 2 something under the ground (every square it
+   *  touches, not only those whose middle it covers: a coping is narrower than a square). */
+  tri(ax, az, bx, bz, cx, cz, y, kind, shut = 0) {
+    const x0 = this.x0, z0 = this.z0, w = this.w, more = shut ? 0.4 : 0;
+    const i0 = Math.max(0, Math.floor(Math.min(ax, bx, cx) - more - x0)), i1 = Math.min(w - 1, Math.floor(Math.max(ax, bx, cx) + more - x0));
+    const j0 = Math.max(0, Math.floor(Math.min(az, bz, cz) - more - z0)), j1 = Math.min(this.d - 1, Math.floor(Math.max(az, bz, cz) + more - z0));
     const den = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz);
-    if (!den) return;
-    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
-      const x = this.x0 + i + 0.5, z = this.z0 + j + 0.5, a = ((bz - cz) * (x - cx) + (cx - bx) * (z - cz)) / den, b = ((cz - az) * (x - cx) + (ax - cx) * (z - cz)) / den;
-      if (a < -1e-6 || b < -1e-6 || a + b > 1 + 1e-6) continue;
-      const o = j * this.w + i;
-      if (y >= this.top[o]) { this.top[o] = y; this.kind[o] = kind; }
+    if (!den || i1 < i0 || j1 < j0) return;
+    const ux = (bz - cz) / den, uz = (cx - bx) / den, vx = (cz - az) / den, vz = (ax - cx) / den;
+    const ea = shut ? more * Math.hypot(ux, uz) : 1e-6, eb = shut ? more * Math.hypot(vx, vz) : 1e-6, ec = shut ? more * Math.hypot(ux + vx, uz + vz) : 1e-6;
+    for (let j = j0; j <= j1; j++) {
+      const dz = z0 + j + 0.5 - cz;
+      for (let i = i0, o = j * w + i0; i <= i1; i++, o++) {
+        const dx = x0 + i + 0.5 - cx, a = ux * dx + uz * dz, b = vx * dx + vz * dz;
+        if (a < -ea || b < -eb || a + b > 1 + ec) continue;
+        if (shut) this.shut[o] |= shut; else if (y >= this.top[o]) { this.top[o] = y; this.kind[o] = kind; }
+      }
     }
   }
   /** Water, holes under the streets, the ring, the edge of the world; then how far everything is from any of them. */
   finish({ isWater = null, hollow = null, arena = null } = {}) {
-    const { w, d, kind } = this, big = 255;
+    const { w, d, kind, shut, x0, z0, bounds: B } = this, big = 255;
+    const box = arena ? [arena, ...(arena.stands || [])].reduce((b, q) => [Math.min(b[0], q.x0 ?? q.cx - q.half), Math.max(b[1], q.x1 ?? q.cx + q.half), Math.min(b[2], q.z0 ?? q.cz - q.half), Math.max(b[3], q.z1 ?? q.cz + q.half)], [1e9, -1e9, 1e9, -1e9]) : null;
     for (let j = 0, o = 0; j < d; j++) for (let i = 0; i < w; i++, o++) {
-      const x = this.x0 + i + 0.5, z = this.z0 + j + 0.5;
-      if (isWater && isWater(x, z)) kind[o] = kind[o] === KIND.DECK ? KIND.DECK : KIND.WATER;
-      else if (hollow && hollow(x, z)) kind[o] = KIND.HOLLOW;
-      else if (arena && Math.abs(x - arena.x) < arena.half + 1 && Math.abs(z - arena.z) < arena.half + 1) kind[o] = KIND.DECK;
+      const x = x0 + i + 0.5, z = z0 + j + 0.5;
+      // (past the edge of the play area the water goes on as it was at the edge; the level's own test may know nothing of it)
+      const ex = Math.min(B.maxX - 1, Math.max(B.minX + 1, x)), ez = Math.min(B.maxZ - 1, Math.max(B.minZ + 1, z));
+      if (isWater && (isWater(x, z) || ((ex !== x || ez !== z) && isWater(ex, ez)))) shut[o] |= 4;
+      if (shut[o] & 2) shut[o] |= 8;
+      if (box && x > box[0] - 3 && x < box[1] + 3 && z > box[2] - 3 && z < box[3] + 3) shut[o] |= 16;
+      if (kind[o] === KIND.WATER) shut[o] |= 4;
     }
+    // (the level's own word for what is open below: dear to ask, so every third square is, and round what it finds all of them)
+    if (hollow) {
+      const ask = [], put = (o) => { if (!(shut[o] & 32)) { shut[o] |= 32; ask.push(o); } };
+      for (let j = 1; j < d - 1; j += 3) for (let i = 1; i < w - 1; i += 3) put(j * w + i);
+      for (let n = 0; n < ask.length; n++) { const o = ask[n], i = o % w, j = (o - i) / w; if (!hollow(x0 + i + 0.5, z0 + j + 0.5)) continue; shut[o] |= 8; if (i > 1 && i < w - 2 && j > 1 && j < d - 2) for (const k of [1, -1, w, -w, w + 1, w - 1, 1 - w, -w - 1]) put(o + k); }
+      for (let o = 0; o < shut.length; o++) shut[o] &= 31;
+    }
+    // (a deck of a few squares, or as thin as a wall, is no deck: it goes down with the ground)
+    const seen = new Uint8Array(w * d), heap = [], way = [1, -1, w, -w];
+    for (let o = w; o < w * (d - 1); o++) {
+      if (shut[o] !== 1 || seen[o]) continue;
+      let n = 0, moored = false, broad = false; heap.length = 0; heap.push(o); seen[o] = 1;
+      for (; n < heap.length; n++) {
+        let round = 0;
+        for (const k of way) {
+          const q = heap[n] + k; if (q < 0 || q >= shut.length) continue;
+          if (shut[q]) round++;
+          if (shut[q] > 1) moored = true; else if (shut[q] === 1 && !seen[q]) { seen[q] = 1; heap.push(q); }
+        }
+        if (round === 4) broad = true;
+      }
+      // (a coping stands a little off the water's squares, which are only as fine as the level's own)
+      if (!moored && !broad && isWater) for (let c = 0; c < n && !moored; c += 7) { const i = heap[c] % w, j = (heap[c] - i) / w; for (let k = 0; k < 8 && !moored; k++) moored = isWater(x0 + i + 0.5 + Math.cos(k * 0.785) * 4, z0 + j + 0.5 + Math.sin(k * 0.785) * 4); }
+      if (!moored && (n < SPECK || !broad)) for (const q of heap) shut[q] = 0;
+    }
+    for (let o = 0; o < kind.length; o++) { const s = shut[o]; if (s) kind[o] = s & 16 ? KIND.DECK : s & 8 ? KIND.HOLLOW : s & 4 && !(s & 1) ? KIND.WATER : KIND.DECK; }
     // (a chamfer: twice over the grid, straight and slanting steps)
-    const R = this.room = new Uint8Array(w * d), at = (i, j) => (i < 0 || j < 0 || i >= w || j >= d ? 0 : R[j * w + i]);
+    const R = this.room = new Uint8Array(w * d);
     for (let o = 0; o < R.length; o++) R[o] = isBlocked(kind[o]) ? 0 : big;
-    for (let j = 0; j < d; j++) for (let i = 0; i < w; i++) { const o = j * w + i; if (R[o]) R[o] = Math.min(R[o], at(i - 1, j) + 10, at(i, j - 1) + 10, at(i - 1, j - 1) + 14, at(i + 1, j - 1) + 14); }
-    for (let j = d - 1; j >= 0; j--) for (let i = w - 1; i >= 0; i--) { const o = j * w + i; if (R[o]) R[o] = Math.min(R[o], at(i + 1, j) + 10, at(i, j + 1) + 10, at(i + 1, j + 1) + 14, at(i - 1, j + 1) + 14); }
-    this.top = null;
+    for (let i = 0; i < w; i++) R[i] = R[(d - 1) * w + i] = 0;
+    for (let j = 0; j < d; j++) R[j * w] = R[j * w + w - 1] = 0;
+    for (let o = w + 1; o < w * (d - 1) - 1; o++) if (R[o]) R[o] = Math.min(R[o], R[o - 1] + 10, R[o - w] + 10, R[o - w - 1] + 14, R[o - w + 1] + 14);
+    for (let o = w * (d - 1) - 2; o > w; o--) if (R[o]) R[o] = Math.min(R[o], R[o + 1] + 10, R[o + w] + 10, R[o + w + 1] + 14, R[o + w - 1] + 14);
+    this.top = this.shut = null;
     return this;
   }
 }
@@ -107,46 +168,215 @@ function cuttable(m) {
   return c;
 }
 
+/** World positions of a geometry's corners (x, y, z), its own numbers where nothing turns or moves them. */
+let _W = new Float32Array(0);
+function corners(P, M) {
+  const e = M.elements, n = P.count, plain = P.isBufferAttribute && P.itemSize === 3 && P.array instanceof Float32Array && !P.normalized;
+  if (plain && e[0] === 1 && e[5] === 1 && e[10] === 1 && !e[1] && !e[2] && !e[4] && !e[6] && !e[8] && !e[9] && !e[12] && !e[13] && !e[14]) return P.array;
+  if (_W.length < n * 3) _W = new Float32Array(Math.ceil(n * 3.6));
+  for (let i = 0, o = 0; i < n; i++, o += 3) {
+    const x = P.getX(i), y = P.getY(i), z = P.getZ(i);
+    _W[o] = e[0] * x + e[4] * y + e[8] * z + e[12]; _W[o + 1] = e[1] * x + e[5] * y + e[9] * z + e[13]; _W[o + 2] = e[2] * x + e[6] * y + e[10] * z + e[14];
+  }
+  return _W;
+}
+const _skip = ['rubblePool', 'vfxPool', 'groundView', 'lodFar', 'contactShadow', 'groundDust', 'groundCrack', 'carBatch', 'festivalPeople', 'rubbleHeap', 'fallWreck'];
+const PAINT = /line|yellow|white|zebra|paint/i, WET = /^chi-water/, HOUSES = /skin|masonry|smooth|stone/i; // (HOUSES: the pictures whole quarters are drawn with)
+
+/** The squares that houses stand on: what belongs to one stands until all of it goes. */
+function lots(S, houses) {
+  const own = new Uint8Array(S.w * S.d);
+  for (const b of houses || []) {
+    const o = b.obb, c = o ? o.c : 1, s = o ? o.s : 0, hw = (o ? o.hw : b.w / 2) + 0.3, hd = (o ? o.hd : b.d / 2) + 0.3, ex = Math.abs(c) * hw + Math.abs(s) * hd, ez = Math.abs(s) * hw + Math.abs(c) * hd;
+    for (let j = Math.max(0, Math.floor(b.z - ez - S.z0)); j < Math.min(S.d, b.z + ez - S.z0); j++) for (let i = Math.max(0, Math.floor(b.x - ex - S.x0)); i < Math.min(S.w, b.x + ex - S.x0); i++) {
+      const dx = S.x0 + i + 0.5 - b.x, dz = S.z0 + j + 0.5 - b.z; if (Math.abs(dx * c - dz * s) < hw && Math.abs(dx * s + dz * c) < hd) own[j * S.w + i] = 1;
+    }
+  }
+  return own;
+}
+
 /** Go through a built city. Returns its GroundSurface. skip: objects that are not the city's. */
 export function readGround(scene, world, skip = null) {
-  const S = new GroundSurface(world.bounds), report = [], sheets = S.sheets = [];
+  const S = new GroundSurface(world.bounds), report = [], sheets = S.sheets = [], laid = new Map(), low = [];
+  const T0 = performance.now();
+  S.parts = []; // (meshes that stand, whose triangles on the ground have moved into a sheet: GroundSurface.follow)
+  const owned = lots(S, world.buildings), uses = new Map(); scene.traverse((o) => { if (o.isMesh) uses.set(o.geometry, (uses.get(o.geometry) || 0) + 1); });
   for (const o of [...scene.children]) {
-    if (!o.isMesh || !o.geometry || !o.geometry.attributes.position || Array.isArray(o.material) || (skip && skip.has(o)) || o.userData.rubblePool || o.userData.vfxPool || o.userData.groundView) continue;
-    if (o.isInstancedMesh || o.isSkinnedMesh || o.userData.backdrop || o.userData.outerGround || o.userData.lodFar) continue;
-    const m = o.material, g = o.geometry, P = g.attributes.position;
+    const m = o.material, g = o.geometry, u = o.userData;
+    if (!o.isMesh || !g || !g.attributes.position || !m || Array.isArray(m) || o.isSkinnedMesh || (skip && skip.has(o)) || _skip.some((k) => u[k]) || WET.test(m.customProgramCacheKey())) continue;
+    const P = g.attributes.position;
     if (o.matrixAutoUpdate) o.updateMatrix();
     if (!g.boundingBox) g.computeBoundingBox();
     _box.copy(g.boundingBox).applyMatrix4(o.matrix);
+    // (a mesh nobody else draws, that stands still: only such a one is taken apart. One copy of itself counts as one)
+    const own = uses.get(g) === 1 && !g.userData.shared && !g.userData.template && !g.morphAttributes.position, single = own && o.isInstancedMesh && o.count === 1, M = single ? new THREE.Matrix4() : o.matrix;
+    if (single) { o.getMatrixAt(0, M); M.premultiply(o.matrix); _box.copy(g.boundingBox).applyMatrix4(M); }
+    else if (o.isInstancedMesh) {
+      // (paint and words laid in the street a few at a time: cut like any sheet, as long as all of them lie)
+      if (!(o.count > 0) || o.count > 400 || _box.max.y - _box.min.y > 0.3) continue;
+      let hi = -9, lo = 9;
+      for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, _M); _box.copy(g.boundingBox).applyMatrix4(_M).applyMatrix4(o.matrix); hi = Math.max(hi, _box.max.y); lo = Math.min(lo, _box.min.y); }
+      if (hi < FLAT && lo > -0.03) { report.push([o.name || '', m.name || '', kindOf(m, o.name), o.count, 0, +lo.toFixed(3), +hi.toFixed(3), '', m.map ? 1 : 0, 'over', 'instanced']); o.material = cuttable(m); sheets.push({ mesh: o, order: o.renderOrder }); }
+      continue;
+    }
     if (_box.min.y > DECK_TOP) continue;
-    const named = !!(m.userData && m.userData.chicagoSurface && m.userData.chicagoSurface.kind <= 2), kind = kindOf(m, o.name), ix = g.index, n = ix ? ix.count : P.count;
-    const flat = _box.max.y < FLAT && _box.min.y > -0.02, M = o.matrix, over = m.transparent || (!named && m.polygonOffset && m.polygonOffsetFactor < 0) || /line|yellow|white|zebra|paint/i.test(m.name || '');
-    let low = 0, high = 0, lies = 0;
+    const trodden = o.name === 'park trodden', named = !!(m.userData && m.userData.chicagoSurface && m.userData.chicagoSurface.kind <= 2), kind = kindOf(m, o.name);
+    const ix = g.index ? g.index.array : null, n = ix ? g.index.count : P.count, W = corners(P, M);
+    const firm = named || (kind !== KIND.LOT && !HOUSES.test(m.name || '')), flat = _box.max.y < FLAT && _box.min.y > -0.03, over = m.transparent || (!named && m.polygonOffset && m.polygonOffsetFactor < 0) || PAINT.test(m.name || '') || u.outerGround || u.backdrop;
+    let lows = 0, highs = 0, lies = 0, stands = false;
     const isLow = flat ? null : new Uint8Array(n / 3);
     for (let t = 0; t < n; t += 3) {
-      for (let k = 0; k < 3; k++) _v[k].fromBufferAttribute(P, ix ? ix.getX(t + k) : t + k).applyMatrix4(M);
-      const [a, b, c] = _v, y1 = Math.max(a.y, b.y, c.y), y0 = Math.min(a.y, b.y, c.y);
+      const a = (ix ? ix[t] : t) * 3, b = (ix ? ix[t + 1] : t + 1) * 3, c = (ix ? ix[t + 2] : t + 2) * 3;
+      const ay = W[a + 1], by = W[b + 1], cy = W[c + 1];
+      if (ay > DECK_TOP && by > DECK_TOP && cy > DECK_TOP) { highs++; continue; }
+      const y1 = ay > by ? (ay > cy ? ay : cy) : by > cy ? by : cy, y0 = ay < by ? (ay < cy ? ay : cy) : by < cy ? by : cy;
+      // (a wall that stands on the street: most of what is left)
+      if (y1 > DECK_TOP) { highs++; continue; }
+      const ax = W[a], az = W[a + 2], bx = W[b], bz = W[b + 2], cx = W[c], cz = W[c + 2], twice = (bx - ax) * (cz - az) - (cx - ax) * (bz - az), area = Math.abs(twice) / 2;
       // (the bed of a river drawn as one sheet under the whole city: a crater is deeper)
-      if (y1 < -0.9 && y1 - y0 < 0.01 && Math.abs((b.x - a.x) * (c.z - a.z) - (c.x - a.x) * (b.z - a.z)) > 20000) { low++; lies += 1e6; if (isLow) isLow[t / 3] = 1; continue; }
-      if (y1 < FLAT && y0 > -0.02) { low++; lies += Math.abs((b.x - a.x) * (c.z - a.z) - (c.x - a.x) * (b.z - a.z)) / 2; if (isLow) isLow[t / 3] = 1; if (!over) S.tri(a.x, a.z, b.x, b.z, c.x, c.z, y1, kind); }
-      else { high++; if (y1 - y0 < 0.05 && y1 <= DECK_TOP && y0 > 0 && (named || kind !== KIND.LOT)) S.tri(a.x, a.z, b.x, b.z, c.x, c.z, y1, KIND.DECK); }
+      if (y1 < -0.9 && y1 - y0 < 0.01 && area > 10000) { lows++; lies += 1e6; if (isLow) isLow[t / 3] = 1; continue; }
+      if (y1 < FLAT && y0 > -0.03) { lows++; lies += area; if (isLow) isLow[t / 3] = 1; if (!over && !trodden && area > 0) S.tri(ax, az, bx, bz, cx, cz, y1, kind); continue; }
+      if (isLow && y1 < KERB && y0 > -0.03 && !trodden && Math.max(Math.abs(ax - bx), Math.abs(bx - cx), Math.abs(cx - ax), Math.abs(az - bz), Math.abs(bz - cz), Math.abs(cz - az)) > LONG) {
+        const i = Math.floor((ax + bx + cx) / 3) - S.x0, j = Math.floor((az + bz + cz) / 3) - S.z0;
+        if (i >= 0 && j >= 0 && i < S.w && j < S.d && !owned[j * S.w + i]) { isLow[t / 3] = 1; lows++; lies += area; } else highs++;
+      } else highs++;
+      if (area < 1e-4 || trodden) { if (y1 < DECK_TOP && y0 > -0.3) stands = true; continue; }
+      // (a cutting's floor, a tunnel's ceiling under the street: whatever it is made of, there is no ground there to break)
+      if (y1 < -0.05) { if (y1 > -UNDER && area > 0.05) S.tri(ax, az, bx, bz, cx, cz, y1, kind, 2); continue; }
+      if (y1 <= DECK_TOP) stands = true;
+      if (y1 <= DECK_TOP && y0 > 0 && firm && (y1 - y0) ** 2 < area * 0.06) S.tri(ax, az, bx, bz, cx, cz, y1, KIND.DECK, 1);
     }
-    if (!low) continue;
-    report.push([o.name || '', m.name || '', kind, low, high, +_box.min.y.toFixed(3), +_box.max.y.toFixed(3), m.color ? m.color.getHexString() : '', m.map ? 1 : 0, over ? 'over' : '', m.transparent ? 'tr' : '']);
-    if (!high) { o.material = cuttable(m); sheets.push({ mesh: o, order: o.renderOrder }); }
-    else if (ix && lies > 60 && !o.userData.ownIndex) { // (own index: a mesh whose parts are wiped out of it as they fall, levels/oneMesh.js)
-      // (less than that: a few thresholds and plinths, not worth a draw)
-      // part of it lies on the ground, part of it stands (a kerb's stone in a quay, paving on a pier): two meshes of one geometry
-      const A = ix.array, on = new A.constructor(low * 3), off = new A.constructor(high * 3);
-      for (let t = 0, u = 0, v = 0; t < n; t += 3) { const to = isLow[t / 3] ? on : off; for (let k = 0; k < 3; k++) to[isLow[t / 3] ? u++ : v++] = A[t + k]; }
-      const part = (arr) => { const q = new THREE.BufferGeometry(); for (const id in g.attributes) q.setAttribute(id, g.attributes[id]); q.setIndex(new THREE.BufferAttribute(arr, 1)); q.computeBoundingBox(); q.computeBoundingSphere(); return q; };
-      const lie = new THREE.Mesh(part(on), cuttable(m));
-      lie.castShadow = false; lie.receiveShadow = o.receiveShadow; lie.matrixAutoUpdate = false; lie.matrix.copy(o.matrix); lie.renderOrder = o.renderOrder; lie.name = (o.name || m.name || '') + ' (ground)';
-      scene.add(lie); sheets.push({ mesh: lie, order: lie.renderOrder });
-      o.geometry = part(off);
-    }
+    if (stands && own && !u.backdrop && !u.outerGround && !m.transparent) low.push([o, M]);
+    if (!lows) continue;
+    report.push([o.name || '', m.name || '', kind, lows, highs, +_box.min.y.toFixed(3), +_box.max.y.toFixed(3), m.color ? m.color.getHexString() : '', m.map ? 1 : 0, over ? 'over' : '', m.transparent ? 'tr' : '', Math.round(Math.min(lies, 999999))]);
+    if (!highs) { o.material = cuttable(m); sheets.push({ mesh: o, order: o.renderOrder }); }
+    else if (lies > 4 && own) lay(laid, S, o, M, W, isLow, lows, highs);
   }
+  const T1 = performance.now();
+  for (const l of laid.values()) {
+    const g = new THREE.BufferGeometry();
+    for (const id in l.at) { const src = l.at[id][0], A = new (src.array.constructor)(l.n * src.itemSize); let k = 0; for (const a of l.at[id]) { A.set(a.array, k); k += a.array.length; } g.setAttribute(id, new THREE.BufferAttribute(A, src.itemSize, src.normalized)); }
+    g.setIndex(new THREE.BufferAttribute(Uint32Array.from(l.ix), 1)); g.computeBoundingBox(); g.computeBoundingSphere();
+    const lie = l.single ? new THREE.InstancedMesh(g, cuttable(l.m), 1) : new THREE.Mesh(g, cuttable(l.m)); // (drawn the way its like is: no other program)
+    if (l.single) lie.setMatrixAt(0, _M.identity());
+    for (const k of ['backdrop', 'outerGround']) if (l.u[k]) { lie.userData[k] = true; lie.frustumCulled = false; }
+    lie.castShadow = false; lie.receiveShadow = l.receive; lie.matrixAutoUpdate = false; lie.updateMatrix(); lie.renderOrder = l.order; lie.name = (l.m.name || 'ground') + ' (lying)'; lie.userData.ownIndex = true;
+    scene.add(lie); sheets.push({ mesh: lie, order: l.order });
+    for (const p of l.parts) { p.lie = lie; S.parts.push(p); }
+  }
+  const T2 = performance.now();
   const cuts = world.cut, drop = world.drop;
   S.finish({ isWater: world.isWater, arena: world.arena, hollow: cuts || drop ? (x, z) => !!((cuts && cuts(x, z)) || (drop && drop(x, z) > 0.2)) : null });
+  const T3 = performance.now();
+  S.low = new LowThings(low, S, owned);
+  S.ms = [T1 - T0, T2 - T1, T3 - T2, performance.now() - T3].map(Math.round); S.ms.push(S.low.size, S.low.pos.length, [...laid.values()].map((l) => l.m.name + ':' + l.n).join(' '));
   S.report = report;
   return S;
+}
+
+/** The triangles of a mesh that lie on the ground (a kerb's stone in a quay, a plaza in the one mesh of a hundred houses) go into
+ *  a sheet of their own, one for all meshes of a material. In the mesh they came from they stay, without area, their first corner
+ *  still named: a house that falls wipes its own stretch of that index, and follow() sees it and wipes them in the sheet too. */
+function lay(laid, S, o, M, W, isLow, lows, highs) {
+  const g = o.geometry, m = o.material, names = Object.keys(g.attributes).filter((k) => g.attributes[k].isBufferAttribute && !g.attributes[k].isInstancedBufferAttribute);
+  const key = m.uuid + '|' + !!o.isInstancedMesh + !!o.userData.backdrop + !!o.userData.outerGround + '|' + o.receiveShadow + '|' + o.renderOrder + '|' + names.map((k) => k + g.attributes[k].itemSize + g.attributes[k].array.constructor.name).join();
+  let l = laid.get(key);
+  if (!l) laid.set(key, l = { m, u: o.userData, single: o.isInstancedMesh, receive: o.receiveShadow, order: o.renderOrder, at: Object.fromEntries(names.map((k) => [k, []])), ix: [], n: 0, parts: [] });
+  const ix = g.index ? g.index.array : null, nv = g.attributes.position.count, to = new Int32Array(nv).fill(-1), take = [], tris = new Uint32Array(lows), first = l.ix.length; let u = 0;
+  for (let t = 0; t < isLow.length; t++) if (isLow[t]) { tris[u++] = t * 3; for (let k = 0; k < 3; k++) { const v = ix ? ix[t * 3 + k] : t * 3 + k; if (to[v] < 0) { to[v] = l.n + take.length; take.push(v); } l.ix.push(to[v]); } }
+  const still = W === g.attributes.position.array;
+  for (const k of names) {
+    const a = g.attributes[k], s = a.itemSize, out = new a.array.constructor(take.length * s);
+    if (k === 'position') for (let i = 0; i < take.length; i++) { const v = take[i] * 3; out[i * 3] = W[v]; out[i * 3 + 1] = W[v + 1]; out[i * 3 + 2] = W[v + 2]; }
+    else for (let i = 0; i < take.length; i++) for (let c = 0; c < s; c++) out[i * s + c] = a.array[take[i] * s + c];
+    if (k === 'normal' && !still) { const N = new THREE.BufferAttribute(out, 3, a.normalized); N.applyNormalMatrix(_N.getNormalMatrix(M)); }
+    l.at[k].push({ array: out, itemSize: s, normalized: a.normalized });
+  }
+  l.n += take.length;
+  if (ix) { for (const t of tris) ix[t + 1] = ix[t + 2] = ix[t]; g.index.needsUpdate = true; l.parts.push({ index: g.index, v: g.index.version, tris, first, a: Uint32Array.from(tris, (t) => ix[t]), own: Uint32Array.from(l.ix.slice(first)) }); }
+  else { const on = new Uint32Array(highs * 3); let k = 0; for (let t = 0; t < isLow.length; t++) if (!isLow[t]) { on[k++] = t * 3; on[k++] = t * 3 + 1; on[k++] = t * 3 + 2; } g.setIndex(new THREE.BufferAttribute(on.subarray(0, k), 1)); }
+}
+const _M = new THREE.Matrix4(), _N = new THREE.Matrix3();
+
+/** What stands low on the ground and belongs to a mesh of many things (kerbs, walls, hedges, steps): each corner by the tile it
+ *  stands in. Where the ground goes down, they go down with it. */
+class LowThings {
+  constructor(list, S, own) {
+    const T = TILE, tw = this.w = Math.ceil(S.w / T) + 1, td = Math.ceil(S.d / T) + 1, count = new Uint32Array(tw * td + 1), marks = [];
+    this.x0 = S.x0; this.z0 = S.z0; this.pos = []; this.done = new Map(); this.moved = new Map(); this.turn = 0;
+    const inT = (x, z) => { const i = Math.floor((x - S.x0) / T), j = Math.floor((z - S.z0) / T); return i < 0 || j < 0 || i >= tw || j >= td ? -1 : j * tw + i; };
+    let total = 0;
+    for (const [o, M] of list) {
+      const P = o.geometry.attributes.position, e = M.elements, ix = o.geometry.index ? o.geometry.index.array : null, n = ix ? ix.length : P.count;
+      if (!(P.array instanceof Float32Array) || P.isInterleavedBufferAttribute || Math.abs(e[5] - 1) > 1e-3 || Math.abs(e[1]) + Math.abs(e[9]) > 1e-4) continue;
+      const W = corners(P, M), use = new Uint8Array(P.count);
+      for (let t = 0; t < n; t += 3) {
+        const a = ix ? ix[t] : t, b = ix ? ix[t + 1] : t + 1, c = ix ? ix[t + 2] : t + 2;
+        if (a === b) continue;
+        const ay = W[a * 3 + 1], by = W[b * 3 + 1], cy = W[c * 3 + 1];
+        if (ay > DECK_TOP || by > DECK_TOP || cy > DECK_TOP || ay < -0.3 || by < -0.3 || cy < -0.3) continue;
+        use[a] = use[b] = use[c] = 1;
+      }
+      const at = new Int32Array(P.count).fill(-1); let any = 0;
+      for (let v = 0; v < P.count; v++) if (use[v]) { const x = W[v * 3], z = W[v * 3 + 2]; const i = Math.floor(x) - S.x0, j = Math.floor(z) - S.z0; if (i < 0 || j < 0 || i >= S.w || j >= S.d || own[j * S.w + i] || !S.room[j * S.w + i]) continue; const k = inT(x, z); if (k >= 0) { at[v] = k; count[k]++; any++; } }
+      if (any) { marks.push([this.pos.length, at]); this.pos.push({ P, M }); total += any; }
+    }
+    this.start = new Uint32Array(count.length + 1); for (let k = 0; k < count.length; k++) this.start[k + 1] = this.start[k] + count[k];
+    this.mesh = new Uint16Array(total); this.vert = new Uint32Array(total);
+    const fill = this.start.slice();
+    for (const [m, at] of marks) for (let v = 0; v < at.length; v++) if (at[v] >= 0) { const o = fill[at[v]]++; this.mesh[o] = m; this.vert[o] = v; }
+  }
+  get size() { return this.vert.length; }
+  /** A blow has written page p of the field: what stands in that tile goes along with it. */
+  stir(F, p) {
+    const tx = F.tx[p], tz = F.tz[p], k = tx * 65536 + tz, d = F.d; let t0 = Infinity, t1 = -Infinity;
+    for (let o = p * AREA * 4 + 2, n = 0; n < AREA; n += 3, o += 12) { const t = d[o]; if (t < 0) continue; if (t < t0) t0 = t; if (t > t1) t1 = t; }
+    if (t1 < t0) return;
+    let q = this.moved.get(k); if (!q) this.moved.set(k, q = { x: tx * TILE, z: tz * TILE, t0, t1, is: 1 });
+    q.t0 = t0; q.t1 = t1 + RISE; q.is = 1;
+  }
+  /** Once a frame. Each tile while it moves, and once when it is done; a clock set back (Kaiju Cam) sets them up again. */
+  run(F, now) {
+    this.turn ^= 1; let n = 0;
+    for (const q of this.moved.values()) {
+      const want = now <= q.t0 ? 0 : now >= q.t1 ? 2 : 1;
+      if (want === 1 ? (n++ & 1) !== this.turn : q.is === want) continue;
+      q.is = want; this.settle(q.x, q.z, F);
+    }
+  }
+  /** Something round (x, z) has been trodden flat, on the street as it was (propFall.js fellHooks): down into the hole with it. */
+  touch(x, z, r) { for (const q of this.moved.values()) if (x + r > q.x - 1 && x - r < q.x + TILE + 1 && z + r > q.z - 1 && z - r < q.z + TILE + 1) q.is = -1; }
+  /** All as it was built. */
+  reset() {
+    for (const [k, d] of this.done) {
+      const a = this.start[k]; let P = null;
+      for (let i = 0; i < d.put.length; i++) { const Q = this.pos[this.mesh[a + i]].P, o = this.vert[a + i] * 3 + 1; if (Q.array[o] !== d.put[i] || d.put[i] === d.base[i]) continue; Q.array[o] = d.base[i]; if (Q !== P) { P = Q; P.clearUpdateRanges(); P.needsUpdate = true; } }
+    }
+    this.done.clear(); this.moved.clear();
+  }
+  /** Put everything that stands in the tile at (x, z) where the ground is now. F: the field. */
+  settle(x, z, F) {
+    const i = Math.floor((x - this.x0) / TILE), j = Math.floor((z - this.z0) / TILE);
+    for (let b = j; b <= j + 1; b++) for (let a = i; a <= i + 1; a++) this._tile(b * this.w + a, F); // (the field's tiles are laid from 0, these from the map's corner)
+  }
+  _tile(k, F) {
+    const a = this.start[k], b = this.start[k + 1]; if (!(b > a)) return;
+    let d = this.done.get(k); if (!d) this.done.set(k, d = { base: new Float32Array(b - a).fill(NaN), put: new Float32Array(b - a).fill(NaN) });
+    let m = -1, P = null, e = null, from = -1, to = -1;
+    const send = () => { if (from >= 0) { P.addUpdateRange(from * 3, (to - from + 1) * 3); P.needsUpdate = true; from = -1; } };
+    for (let q = a; q < b; q++) {
+      if (this.mesh[q] !== m) { send(); m = this.mesh[q]; P = this.pos[m].P; e = this.pos[m].M.elements; }
+      const A = P.array, v = this.vert[q], o = v * 3, lx = A[o], lz = A[o + 2], h = F.heightAt(e[0] * lx + e[8] * lz + e[12], e[2] * lx + e[10] * lz + e[14]);
+      // (something else has laid it down in the meantime: that is where it stands now)
+      if (A[o + 1] !== d.put[q - a]) d.base[q - a] = A[o + 1];
+      // (down in the hole it is under the earth: a hedge laid over a crater like a ribbon is no hedge)
+      const under = Math.min(1, Math.max(0, (-h - 0.25) / 0.45)), y = Math.fround(d.base[q - a] * (1 - under) + h - 0.3 * under);
+      d.put[q - a] = y; if (y === A[o + 1]) continue;
+      A[o + 1] = y;
+      if (from >= 0 && v - to > 24) send();
+      if (from < 0) from = v;
+      to = v;
+    }
+    send();
+  }
 }
