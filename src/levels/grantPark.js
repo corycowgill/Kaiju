@@ -6,6 +6,7 @@
 // Ground: each surface is a set of polygons that overlap no other, merged by material (one draw each). What stands and can be
 // knocked down is a building (place) or, if small, a prop that tips over (prop: userData.instance, propFall.js).
 import * as THREE from 'three';
+import { drape } from '../groundStand.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { chicagoGround } from './chicagoMaterials.js';
 
@@ -162,6 +163,7 @@ export class Trodden {
           c[i] = c[c.length - 1]; c.pop(); state.left--;
           const A = p.pos.array, jx = (hash(p.x, p.z) - 0.5) * 0.12, jz = (hash(p.z, p.x) - 0.5) * 0.12;
           for (let v = p.at * 3; v < (p.at + p.n) * 3; v += 3) { A[v] += jx; A[v + 1] = 0.068 + Math.max(0, A[v + 1] - 0.05) * 0.12; A[v + 2] += jz; }
+          drape(p.pos, p.at, p.n);
           const u = runs.get(p.pos); if (u) { u[0] = Math.min(u[0], p.at); u[1] = Math.max(u[1], p.at + p.n); } else runs.set(p.pos, [p.at, p.at + p.n]);
         }
       }

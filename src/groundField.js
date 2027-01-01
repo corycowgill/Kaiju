@@ -201,7 +201,7 @@ export class GroundField {
     this.last = new Float32Array(tiles); // (the time of its last blow)
     this.used = new Uint8Array(tiles);
     this.worth = new Float32Array(tiles); // (how deep the deepest blow in it was: a print makes room before a crater does)
-    this.now = 0; this.sun = null;
+    this.now = 0; this.sun = null; this.onTile = null; // (onTile(tx, tz, job): told of every tile a blow has changed, groundStand.js)
     this.clear();
   }
   clear() { this.count = 0; this.top = 0; this.at = new Map(); this.free = []; this.dirty = new Set(); this.used.fill(0); this.jobs = []; this.dim = []; this.lost = 0; this.stamped = 0; this.version = (this.version || 0) + 1; }
@@ -360,6 +360,6 @@ export class GroundField {
       if (b > 0.5 && i > 0 && j > 0 && i <= N && j <= N) { J.area += CELL * CELL; if (h1 < J.deep) J.deep = h1; }
       if (h1 < this.lo[p]) this.lo[p] = h1; if (h1 > this.hi[p]) this.hi[p] = h1;
     }
-    if (touched) { this.dirty.add(p); this.last[p] = J.t; this.worth[p] = Math.max(this.worth[p], shape.soft ? 0 : Math.abs(shape.depth)); J.done.push(p); this.stamped++; }
+    if (touched) { this.dirty.add(p); this.last[p] = J.t; this.worth[p] = Math.max(this.worth[p], shape.soft ? 0 : Math.abs(shape.depth)); J.done.push(p); this.stamped++; if (this.onTile) this.onTile(tx, tz, J); }
   }
 }

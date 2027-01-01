@@ -2,6 +2,7 @@
 // Hudson. The bicycle and its rider are the fleet's courier without his box (fleet.js: one of the festival's people, sitting). Each keeps
 // to the middle of its lane, takes a way on at every fork, turns from the monster and lies where it is knocked down. Desktop only.
 import * as THREE from 'three';
+import { groundY } from '../groundStand.js';
 import { PERSON_H } from '../scale.js';
 import { cyclist } from '../fleet.js';
 import { rnd, fewSeen } from './nycKit.js';
@@ -36,7 +37,7 @@ export function buildRiders(c) {
           if (near && o.turn < 0 && ux * dx + uz * dz > 0) { o.d = -o.d; o.turn = 4; } // (not toward that)
           const ry = Math.atan2(ux, uz); o.ry = o.ry === null ? ry : o.ry + Math.atan2(Math.sin(ry - o.ry), Math.cos(ry - o.ry)) * Math.min(1, dt * 5); const far = o.x ? Math.min(1, dt * 6) : 1; o.x += (x - o.x) * far; o.z += (z - o.z) * far;
         } else if (o.roll < 1.45) o.roll = Math.min(1.45, o.roll + dt * 5);
-        q.setFromAxisAngle(UP, o.ry || 0); if (o.roll) q.multiply(lie.setFromAxisAngle(Z, o.roll * o.down)); g.im.setMatrixAt(i, m.compose(at.set(o.x, 0.05 + (o.roll ? 0.05 : 0), o.z), q, size));
+        q.setFromAxisAngle(UP, o.ry || 0); if (o.roll) q.multiply(lie.setFromAxisAngle(Z, o.roll * o.down)); g.im.setMatrixAt(i, m.compose(at.set(o.x, 0.05 + (o.roll ? 0.05 : 0) + groundY(o.x, o.z), o.z), q, size));
       }
       g.im.instanceMatrix.needsUpdate = true;
     };

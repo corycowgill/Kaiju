@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { groundY } from './groundStand.js';
 import { disposeInstance, markShared } from './assetCache.js';
 import { puffs, releasePowerPart, randStable } from './powerVfx.js';
 import { flipTexture } from './vfx.js';
@@ -68,7 +69,7 @@ export class Pickup {
 
     const M = _mats(type);
     const root = new THREE.Group();
-    root.position.set(x, y, z);
+    root.position.set(x, y, z); this.y0 = y; this.g = 0;
 
     const body = new THREE.Mesh(_G[type], M.body);
     root.add(body);
@@ -87,7 +88,7 @@ export class Pickup {
   }
 
   _shine(dt) {
-    const T = (this.age += dt), on = Math.min(1, T * 4) * (this.life < 3 ? 0.35 + 0.65 * Math.abs(Math.sin(this.life * 5)) : 1), y0 = this.body.position.y, foot = 0.2 - this.root.position.y;
+    const T = (this.age += dt), on = Math.min(1, T * 4) * (this.life < 3 ? 0.35 + 0.65 * Math.abs(Math.sin(this.life * 5)) : 1), y0 = this.body.position.y, foot = 0.2 - this.y0;
     // (0: the shaft, from the ground up through it; 1, 2: the strands)
     this.aura.set(0, 0, foot + 4.6, 0, 2.2 + 0.3 * Math.sin(T * 3), 9.6, 0, 0.26 * on, (T * 20) % 63);
     for (let i = 1; i < 3; i++) { const s = (5.2 + 0.5 * Math.sin(T * 2.3 + i * 2)) * (i === 1 ? 1 : 0.8); this.aura.set(i, 0, y0, 0, s, s, (i === 1 ? -1 : 1.3) * T + i * 2, 0.36 * on, (T * 24 + i * 25) % 63); }
@@ -105,6 +106,8 @@ export class Pickup {
     this.life -= dt;
     if (this.life <= 0) { this.destroy(); return false; }
 
+    // (it hangs over the ground there is: down into a crater, up again over its rim)
+    const g = groundY(this.root.position.x, this.root.position.z); this.g += (g - this.g) * (1 - Math.exp(-dt * 9)); this.root.position.y = this.y0 + this.g;
     this.bobPhase += dt * 2.5;
     const come = Math.min(1, this.age * 3.2), pop = 1 + 0.45 * Math.sin(come * Math.PI); // (it springs out when it drops)
     this.body.position.y = 1.5 + Math.sin(this.bobPhase) * 0.35;

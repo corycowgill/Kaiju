@@ -2,6 +2,7 @@
 // surfaces, beds and their plants, benches, lamps, railings, and the water of the fountains. Small things of one district share one
 // mesh that wears the buildings' sheet (seattleKit.js skin), and are still trodden down one by one. Units: .2 u a metre.
 import * as THREE from 'three';
+import { drape } from '../groundStand.js';
 import { Skin, skin, METAL, SHINY, GLOW, ringOf, rect, turnOf } from './seattleKit.js';
 import { seattleGround } from './seattleMaterials.js';
 import { chicagoWeather } from './chicagoMaterials.js';
@@ -60,7 +61,7 @@ export class Beds {
       const R = rad + far; if (x < x0 - R || x > x1 + R || z < z0 - R || z > z1 + R) return; let a = Infinity, b = -1;
       for (let cx = Math.floor((x - R) / CELL); cx <= Math.floor((x + R) / CELL); cx++) for (let cz = Math.floor((z - R) / CELL); cz <= Math.floor((z + R) / CELL); cz++) {
         const c = cells.get(cx * 8192 + cz); if (!c) continue;
-        for (let k = c.length - 1; k >= 0; k--) { const p = c[k]; if ((p.x - x) ** 2 + (p.z - z) ** 2 > (rad + p.r) ** 2) continue; c[k] = c[c.length - 1]; c.pop(); const jx = (hash(p.x, p.z) - 0.5) * 0.12, jz = (hash(p.z, p.x) - 0.5) * 0.12, P = at.array; for (let q = p.at * 3; q < (p.at + p.n) * 3; q += 3) { P[q] += jx; P[q + 1] = 0.075 + Math.max(0, P[q + 1] - 0.05) * 0.1; P[q + 2] += jz; } a = Math.min(a, p.at); b = Math.max(b, p.at + p.n); }
+        for (let k = c.length - 1; k >= 0; k--) { const p = c[k]; if ((p.x - x) ** 2 + (p.z - z) ** 2 > (rad + p.r) ** 2) continue; c[k] = c[c.length - 1]; c.pop(); const jx = (hash(p.x, p.z) - 0.5) * 0.12, jz = (hash(p.z, p.x) - 0.5) * 0.12, P = at.array; for (let q = p.at * 3; q < (p.at + p.n) * 3; q += 3) { P[q] += jx; P[q + 1] = 0.075 + Math.max(0, P[q + 1] - 0.05) * 0.1; P[q + 2] += jz; } drape(at, p.at, p.n); a = Math.min(a, p.at); b = Math.max(b, p.at + p.n); }
       }
       if (b > 0) { at.addUpdateRange(a * 3, (b - a) * 3); at.needsUpdate = true; }
     });

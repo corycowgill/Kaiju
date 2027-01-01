@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { wreckOnGround } from './groundUnits.js';
+import { groundY, broken } from './groundStand.js';
 import { initMilitaryMotion, observeTarget, moveMilitary, turnToward, damageMilitary, flightFloor } from './militaryMotion.js';
 import { heapTopAt } from './rubbleHeap.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -351,6 +353,7 @@ function animateMilitary(actor, dt, bank = 0, pitch = 0) {
     rig.tick(dt, actor, _aim, (_aim.x - actor.root.position.x) ** 2 + (_aim.z - actor.root.position.z) ** 2 < 170 * 170 || actor.type === 'artillery');
     bank += rig.lean; pitch += rig.sway;
   }
+  if (actor._gs) { bank += actor._gs.roll; pitch += actor._gs.pitch; } // (the slope it stands on: groundUnits.js)
   const gait = actor.type === 'soldier' ? 11 : 5;
   const stride = actor._stride?.[actor._currentAnim]; // (what the clip in play covers in a second, at this unit's size)
   const moving = Math.min(1.5, speed / (actor.speed || 1));
@@ -495,6 +498,7 @@ class Wreck {
     if (this.life <= 0 || !this.root.parent) { this._end(); return; } // (finishEffect, restart, or the cap)
     this.life -= dt; this.t += dt;
     const w = this.world, p = this.root.position, a = this.actor;
+    if (this.kind !== 'crash' && (this.kind !== 'fall' || this.down)) wreckOnGround(a, p, this.root.rotation.y, this.kind === 'hulk' || this.kind === 'titan' ? this.visual : null, dt);
     if (this.kind === 'crash') {
       this.vy -= 30 * dt; p.y += this.vy * dt; p.x += this.vx * dt; p.z += this.vz * dt;
       if (a.type === 'jet') { this.visual.rotation.z += 5.5 * dt * this.dir; this.visual.rotation.x = Math.min(.9, this.visual.rotation.x + 1.2 * dt); }
@@ -514,8 +518,8 @@ class Wreck {
         this._end();
         return;
       }
-      if (p.y <= .6) {
-        p.y = .6;
+      if (p.y <= .6 + groundY(p.x, p.z)) {
+        p.y = .6 + groundY(p.x, p.z);
         w.spawnExplosion(p.clone(), a.type === 'jet' ? 1.25 : 1.05); w.spawnDustBurst?.(p, 5, 7); w.shake(.5, .4);
         // What it lands on takes the hit
         for (const e of w.enemies || []) {
@@ -565,7 +569,8 @@ class Wreck {
       if (!this.down) {
         this.vy -= 30 * dt; p.x += this.vx * dt; p.z += this.vz * dt; p.y += this.vy * dt;
         this.visual.rotation.x += this.fallW * dt; this.root.rotation.y += this.spin * dt;
-        if (p.y <= this.y0) { p.y = this.y0; this.down = true; this.visual.rotation.x = this.fallW < 0 ? -1.5 : 1.5; w.spawnTrackDust?.(_aiVD.set(p.x, .15, p.z), .45); }
+        const y0 = broken() ? groundY(p.x, p.z) : this.y0;
+        if (p.y <= y0) { p.y = y0; this.down = true; if (a._gs) a._gs.g = y0; this.visual.rotation.x = this.fallW < 0 ? -1.5 : 1.5; w.spawnTrackDust?.(_aiVD.set(p.x, .15, p.z), .45); }
       }
     }
     else if (this.kind === 'giant') { this._smoke(dt, .28, 2.5, 1.7); if (this.life < 3) p.y -= dt * 2.4; return; }

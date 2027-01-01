@@ -5,6 +5,7 @@
 // The line lies in a cut (sunken.js), with Jackson, Congress and Balbo on bridges over it, and comes up to the ground south of Balbo.
 // While the festival stands on the tracks the trains turn back short of its crowds, and the cut is boarded over from there.
 import * as THREE from 'three';
+import { trackAhead, layCar, moving } from '../groundStand.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Trodden } from './grantPark.js';
 import { Paint, stone, makers } from './museumCampus.js';
@@ -77,25 +78,28 @@ function trains(c, lines, stops) {
   const pose = () => { let i = 0; for (const t of fleet) for (const o of t.cars) {
     if (o.state === 2) { im.setMatrixAt(i++, none); continue; }
     const r = Math.min(1, o.over), a = (1 - (1 - r) * (1 - r)) * 1.5, nx = Math.cos(o.ry), nz = -Math.sin(o.ry), out = o.dx + o.side * r * 0.55;
-    e.set(0, o.ry + (o.state ? o.side * r * 0.12 : o.dx), -o.side * a); q.setFromEuler(e);
-    im.setMatrixAt(i++, m.compose(v.set(o.x + nx * out, bedAt(o.z) + RAIL + Math.sin(r * Math.PI) * 0.35 + Math.sin(a) * WIDE / 2, o.z + nz * out), q, one));
+    const G = layCar(o.x + nx * out, o.z + nz * out, Math.sin(o.ry), Math.cos(o.ry), LEN); // (off its track it lies on what ground there is)
+    e.set(-G.a, o.ry + (o.state ? o.side * r * 0.12 : o.dx), -o.side * a); q.setFromEuler(e);
+    im.setMatrixAt(i++, m.compose(v.set(o.x + nx * out, G.y + bedAt(o.z) + RAIL + Math.sin(r * Math.PI) * 0.35 + Math.sin(a) * WIDE / 2, o.z + nz * out), q, one));
   } im.instanceMatrix.needsUpdate = true; };
   const run = (t, dt) => {
     if (t.wreck) { t.v = 0; return; }
     if (t.wait > 0) { t.wait -= dt; t.v = 0; if (t.wait <= 0 && t.turn) { t.dir = -t.dir; t.head += t.dir * span; t.turn = false; t.stop = -1; } return; }
     // the next place to stop at, for its leading end: a platform's far end, or the end of the line
     const lead = t.head, end = t.dir > 0 ? t.path.total - 1 : 1; let to = end, which = -1;
+    const torn = trackAhead(t.path.at, lead, t.dir, 14); if (torn < 14) { to = lead + t.dir * torn; if ((to - end) * t.dir > 0) to = end; if (torn < 0.05) { t.v = 0; return; } } // (the track is torn up there: it stops short of that)
     stops.forEach((z, i) => { const d = t.path.of(z) + t.dir * span / 2, room = (d - lead) * t.dir; if (i !== t.stop && room > -0.4 && (to - d) * t.dir > 0) { to = d; which = i; } });
+    if (torn < 14 && which < 0) which = -2;
     const room = Math.max(0, (to - lead) * t.dir), want = Math.min(9, Math.sqrt(2 * 2.2 * room) + 0.15);
     t.v += Math.max(-6 * dt, Math.min(2.2 * dt, want - t.v)); t.head += t.dir * Math.min(room, t.v * dt);
-    if (room < 0.05) { t.v = 0; if (which >= 0) { t.stop = which; t.wait = 5; } else { t.turn = true; t.wait = 7; } }
+    if (room < 0.05) { t.v = 0; if (which === -2) return; if (which >= 0) { t.stop = which; t.wait = 5; } else { t.turn = true; t.wait = 7; } }
   };
   const set = (t) => t.cars.forEach((o, i) => { if (t.wreck) return; const d = t.head - t.dir * (LEN / 2 + i * (LEN + GAP)), a = t.path.at(Math.max(0, d - LEN * 0.36)), b = t.path.at(Math.min(t.path.total, d + LEN * 0.36)); o.x = (a[0] + b[0]) / 2; o.z = (a[1] + b[1]) / 2; o.ry = Math.atan2(b[0] - a[0], b[1] - a[1]); });
   for (const t of fleet) set(t); pose();
   animators.push({ update(dt) {
     if (!im.parent) return;
     dt = Math.min(dt, 0.1); let moved = false;
-    for (const t of fleet) { const h = t.head, d = t.dir; run(t, dt); if (h !== t.head || d !== t.dir) { set(t); moved = true; } for (const o of t.cars) if (o.state === 1 && o.over < 1) { o.over = Math.min(1, o.over + dt * 1.7); moved = true; } }
+    for (const t of fleet) { const h = t.head, d = t.dir; run(t, dt); if (h !== t.head || d !== t.dir) { set(t); moved = true; } for (const o of t.cars) { if (o.state === 1 && o.over < 1) { o.over = Math.min(1, o.over + dt * 1.7); moved = true; } if (!moved && moving(o.x, o.z)) moved = true; } }
     const kp = world?.kaijuPos; tread -= dt;
     if (kp && (kp.y || 0) < 2 && tread <= 0) { tread = 0.12; near(kp.x, kp.z, (world.tread ?? 1) < 1 ? 1 : 1.5); moved = true; }
     if (moved) pose();

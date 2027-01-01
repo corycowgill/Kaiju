@@ -270,7 +270,7 @@ function _capEnsure(scene) {
     _capIM.frustumCulled = false; _capIM.matrixAutoUpdate = false;
     _capIM.userData.ruinCap = true;
   }
-  if (_capIM.parent !== scene) { _capNext = 0; _capCount = 0; _capIM.count = 0; scene.add(_capIM); }
+  if (_capIM.parent !== scene) { _capNext = 0; _capCount = 0; _capSerial += CAP_CAP; _capIM.count = 0; scene.add(_capIM); }
 }
 const _soot = new THREE.Color(0.16, 0.15, 0.14);
 /** A cap on a crushed building: M places the unit mound (radius 0.5, height 1, foot at y 0) in
@@ -288,8 +288,15 @@ export function addRuinCap(scene, M, color = null) {
   _col.setRGB(0.55, 0.53, 0.5).lerp(_stone, 0.35).lerp(_soot, _rand(0.35, 0.72));
   _capIM.setColorAt(i, _col);
   uploadSpan(_capIM.instanceColor, i, i + 1);
-  _capIM.count = _capCount;
+  _capIM.count = _capCount; _capSerial++;
   return i;
 }
+/** The cap in slot i, put there as the n-th of all (ruinCapSerial when it was laid), lies at M now: nothing if another has its slot. */
+export function moveRuinCap(i, n, M) {
+  if (!_capIM || _capSerial - n >= CAP_CAP) return;
+  _capIM.setMatrixAt(i, M); uploadSpan(_capIM.instanceMatrix, i, i + 1);
+}
+let _capSerial = 0;
+export const ruinCapSerial = () => _capSerial;
 /** Caps on the ground now (tests). */
 export function ruinCapCount() { return _capCount; }

@@ -3,6 +3,7 @@
 // One soft patch under each, all of them one instanced draw.
 import * as THREE from 'three';
 import { isMobile } from './quality.js';
+import { broken, groundY, wholeAt } from './groundStand.js';
 
 const CAP = isMobile ? 90 : 320, REACH = isMobile ? 90 : 150;
 // width x length on the ground of each kind (u, as drawn)
@@ -22,23 +23,30 @@ function _make() {
   _im = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, fog: true }), CAP);
   _im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   _im.count = 0; _im.frustumCulled = false; _im.matrixAutoUpdate = false; _im.renderOrder = -0.6; _im.userData.contactShadow = true;
+  _im.userData.kcDerived = true; // (Kaiju Cam draws them anew under what it shows: taped, each slid half way to another car whenever one before it in the list was gone)
 }
-let _n = 0, _cx = 0, _cz = 0;
+let _n = 0, _cx = 0, _cz = 0, _br = false;
 function _put(root, w, l) {
   if (_n >= CAP || !root.visible) return;
   const p = root.position, dx = p.x - _cx, dz = p.z - _cz;
-  if (p.y > 1.4 || dx * dx + dz * dz > REACH * REACH) return;
+  if (dx * dx + dz * dz > REACH * REACH) return;
   const c = Math.cos(root.rotation.y), s = Math.sin(root.rotation.y), m = _M.elements;
-  m[0] = c * w; m[1] = 0; m[2] = -s * w; m[4] = 0; m[5] = 1; m[6] = 0; m[8] = s * l; m[9] = 0; m[10] = c * l; m[12] = p.x; m[13] = 0.11; m[14] = p.z;
+  let y = 0, a = 0, b = 0;
+  if (_br && !wholeAt(p.x, p.z, l * 0.4)) { // (on broken ground: along its slope, clear of what lies between)
+    const u = w * 0.4, v = l * 0.4, l0 = groundY(p.x - c * u, p.z + s * u), l1 = groundY(p.x + c * u, p.z - s * u), f0 = groundY(p.x - s * v, p.z - c * v), f1 = groundY(p.x + s * v, p.z + c * v);
+    y = Math.max(groundY(p.x, p.z), (l0 + l1) / 2, (f0 + f1) / 2); a = (l1 - l0) / 0.8; b = (f1 - f0) / 0.8;
+  }
+  if (p.y - y > 1.4) return;
+  m[0] = c * w; m[1] = a; m[2] = -s * w; m[4] = 0; m[5] = 1; m[6] = 0; m[8] = s * l; m[9] = b; m[10] = c * l; m[12] = p.x; m[13] = y + 0.11; m[14] = p.z;
   _im.setMatrixAt(_n++, _M);
 }
 /** Once a frame: under the army's ground units, the cars and the people within reach of (x, z). */
 export function updateContactShadows(scene, x, z, enemies, cars, people) {
   if (!_im) _make();
   if (_im.parent !== scene) scene.add(_im);
-  _n = 0; _cx = x; _cz = z;
+  _n = 0; _cx = x; _cz = z; _br = broken();
   for (const e of enemies) {
-    if (e.type === 'heli' || e.type === 'jet' || e._held) continue;
+    if (e.type === 'heli' || e.type === 'jet' || e._held || !e.root.parent) continue;
     const s = SIZE[e.kind] || SIZE[e.variant] || SIZE[e.type];
     if (s) { const k = e.elite ? 1.2 : 1; _put(e.root, s[0] * k, s[1] * k); }
   }

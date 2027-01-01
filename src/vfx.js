@@ -4,6 +4,8 @@
 //
 // Originally this module also imported three.quarks BatchedRenderer for
 // future GPU particle emitters. That import was removed because (a) no
+import { groundY } from './groundStand.js';
+import { outsideHoles } from './groundSurface.js';
 // quarks emitters are actually used yet, and (b) the unpkg ESM build was
 // failing to resolve the bare `three` specifier in some browsers, which
 // broke the entire import chain (vfx.js -> effects.js -> game.js) and
@@ -530,10 +532,10 @@ function _disposeFlip(m) {
 const _MAX_SCORCH = 28;
 const _scorchPool = [];
 let _scorchCursor = 0, _scorchMat = null;
-const _scorchMaterial = (map) => new THREE.MeshStandardMaterial({
+const _scorchMaterial = (map) => outsideHoles(new THREE.MeshStandardMaterial({ // (where a hole opens under it, it is gone with the street)
   map, transparent: true, opacity: 0.9, depthWrite: false, roughness: 1.0, metalness: 0,
   polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4,
-});
+}));
 const _G_SCORCH = new THREE.PlaneGeometry(1, 1);
 _G_SCORCH.rotateX(-Math.PI / 2);
 function _placeScorch(world, pos, radius) {
@@ -1155,7 +1157,7 @@ const _SMOKE_AGE = [0xe08a4a, 0xa8683e, 0x6f5243, 0x4f4742, 0x4b4744, 0x524e4a, 
  *  effects' lamps under it all when there is one to spare. One layer of cards each.
  *  size: how wide the fire is (u), height: how far its smoke climbs, flames: how many tongues (0: only smoke). ctl.kill >= 0: burns out in that many seconds. */
 function _spawnBurning(world, pos, life, size, height, flames, puffN, ctl = null) {
-  const group = new THREE.Group(); group.position.copy(pos); group.position.y = Math.max(0.1, pos.y);
+  const group = new THREE.Group(); group.position.copy(pos); group.position.y = Math.max(0.1 + groundY(pos.x, pos.z), pos.y); // (down in a crater with what burns there)
   const few = isMobile || PMUL < 0.5 ? 0.6 : 1, tongues = flames ? puffs(group, Math.max(2, Math.round(flames * few)), _sheetOf, { sheet: 'fire_loop_8x8', textureWeight: 3, color: 0xffdcb0 }) : null;
   const smoke = puffs(group, Math.max(5, Math.round(puffN * few)), _sheetOf, { color: 0xffffff }), sparks = flames ? puffs(group, Math.max(4, Math.round(12 * few)), _sheetOf, { hot: true, ember: true, color: 0xff9a3c }) : null;
   const seed = (Math.random() * 400) | 0, wind = Math.min(1, height / 24), lamp = flames && size > 2 ? _lightBurst(world, _v0.copy(group.position).setY(group.position.y + size * 0.6), size / 9, { color: 0xff8a34, quiet: true }) : null;
@@ -1194,7 +1196,8 @@ const _wreckFireSlot = _slotLimiter(PMUL >= 1 ? 7 : (PMUL >= 0.5 ? 4 : 2));
 function _spawnWreckFire(opts) {
   const { world, pos, args = [] } = opts, life = args[0] || 7, size = args[1] || 3;
   if (!_flipTex.fire_loop_8x8 || !_flipTex.smoke_plume_8x8 || !_wreckFireSlot(life)) return null;
-  return _spawnBurning(world, _v1.set(pos.x, pos.y + 0.15, pos.z), life, size * 1.25, size * 4.2, 4, 12);
+  // (one in a crater leans on its wall: the flames come out on top of it, or the earth would hide them)
+  return _spawnBurning(world, _v1.set(pos.x, pos.y + (pos.y < -0.2 ? 0.7 : 0.15), pos.z), life, size * 1.25, size * 4.2, 4, 12);
 }
 
 function _spawnSmokePuffShader(opts) {

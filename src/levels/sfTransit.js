@@ -3,6 +3,7 @@
 // the slot of the cable, the reserve with its setts and palms, platforms, poles and wires, the tower that watches the crossing.
 // Tracks, stops and wires from OpenStreetMap (assets/levels/sf_streets.json). Units: .2 u a metre; +X east, -Z north.
 import * as THREE from 'three';
+import { drape, trackAhead } from '../groundStand.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { LEVEL_KIT as LK } from './chicago.js';
 import { Paint, sfStone, smooth } from './sfPaint.js';
@@ -200,7 +201,7 @@ class Wires {
     world?.fellHooks?.push((x, z, rad) => {
       const R = rad + 1.4; for (let i = Math.floor((x - R) / 8); i <= Math.floor((x + R) / 8); i++) for (let k = Math.floor((z - R) / 8); k <= Math.floor((z + R) / 8); k++) { const l = cells.get(i * 8192 + k); if (!l) continue;
         for (let j = l.length - 1; j >= 0; j--) { const p = l[j]; if (Math.hypot(p.x - x, p.z - z) > R) continue; l[j] = l[l.length - 1]; l.pop(); const A = p.pos.array, w = 0.35; for (let v = p.at * 3; v < (p.at + p.n) * 3; v += 3) { const X = A[v], Z = A[v + 2]; A[v] += w * Math.sin(X * 1.3 + Z * 0.9); A[v + 2] += w * Math.sin(Z * 1.1 - X * 0.7); A[v + 1] = 0.095 + (A[v + 1] - WIRE_Y) * 0.05; } // (both sides of it go the same way)
-          p.pos.addUpdateRange(p.at * 3, p.n * 3); p.pos.needsUpdate = true; } }
+          p.pos.addUpdateRange(p.at * 3, p.n * 3); p.pos.needsUpdate = true; drape(p.pos, p.at, p.n); } }
     });
     K.onCamera(scene, (cam) => { const p = cam.position; for (const q of mesh) q.visible = Math.hypot(q.userData.at[0] - p.x, p.y, q.userData.at[1] - p.z) < 185; });
   }
@@ -240,7 +241,7 @@ export function runTransit(c) {
     }
     update(dt) {
       if (this.stuck || !this.cars.length || this.line.still) { this.v = 0; return; }
-      if (this.cars.some((c) => c.dead || c._held)) { this.stuck = true; this.v = 0; lost.push(this); this.since = 0; if (this.table?.busy === this) this.table.busy = null; return; }
+      if (this.cars.some((c) => c.dead || c._held || c._stuck)) { this.stuck = true; this.v = 0; lost.push(this); this.since = 0; if (this.table?.busy === this) this.table.busy = null; return; }
       const g = this.leg, end = g.end;
       if (this.yaw !== null) { // on the table: round it goes
         const T = this.table; if (!T.b || T.b.destroyed) return; if (this.wait > 0) { this.wait -= dt; return; }
@@ -248,7 +249,7 @@ export function runTransit(c) {
         if (this.turned >= 1) { this.next(); this.wait = 5; this.yaw = null; this.turned = 0; this.where(); } return;
       }
       if (this.wait > 0) { this.wait -= dt; this.v = 0; return; }
-      if ((this.tick -= dt) <= 0) { this.tick = 0.16; this.room = this.look(); } else this.room -= this.v * dt;
+      if ((this.tick -= dt) <= 0) { this.tick = 0.16; this.room = this.look(); const g = this.leg, at = this.d + this.head, r = trackAhead((d, o) => { o[0] = g.x(d); o[1] = g.z(d); return o; }, at, 1, Math.min(12, g.total - at)); if (r < 12 && at + r < g.total - 0.5) this.room = Math.min(this.room, r); } else this.room -= this.v * dt;
       let room = this.room, at = 0; const front = this.d + this.head;
       const s = g.stops[this.stop]; if (s !== undefined) { if (this.d > s + 0.4) this.stop++; else if (s - this.d < room) { room = s - this.d; at = 1; } }
       for (const [q, across] of g.lights) if (q - front > -0.25) { const r = q - front - 0.1; if (r < room && r < 14) { const k = lightAt(net.signals?.time || 0, across); if (k === 'red' || (k === 'yellow' && r > this.v * 0.5)) { room = r; at = 0; } } break; }

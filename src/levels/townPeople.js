@@ -3,6 +3,7 @@
 // frame of a stride in one table the vertex shader reads, their picture that of the people in the traffic (fleet.js): no skeletons, one
 // draw for each of the nine and for how fine it is, however many there are.
 import * as THREE from 'three';
+import { groundY, intoHole } from '../groundStand.js';
 import { peopleMaterial } from '../fleet.js';
 import { cachedFetch } from '../assetCache.js';
 
@@ -68,7 +69,9 @@ export class TownPeople {
   _on(q, dt) {
     const { P, s, L } = q.way; q.d += q.dir * q.v * dt; if (q.one && q.d > L) q.d %= L; if (q.d > L || q.d < 0) { q.dir = -q.dir; q.d = Math.max(0, Math.min(L, q.d > L ? 2 * L - q.d : -q.d)); }
     let i = 1; while (i < s.length - 1 && q.d > s[i]) i++; const a = P[i - 1], b = P[i], l = s[i] - s[i - 1] || 1, t = (q.d - s[i - 1]) / l, dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l;
-    const o = q.pose === 'ride' ? q.off * q.dir : q.off; q.x = a[0] + (b[0] - a[0]) * t - dz * o; q.z = a[1] + (b[1] - a[1]) * t + dx * o; q.ry = Math.atan2(dx * q.dir, dz * q.dir);
+    const o = q.pose === 'ride' ? q.off * q.dir : q.off; const x = a[0] + (b[0] - a[0]) * t - dz * o, z = a[1] + (b[1] - a[1]) * t + dx * o;
+    if (dt > 0 && !q.on && intoHole(q.x, q.z, x, z)) { if (q.one) { q.d -= q.v * dt; return; } q.dir = -q.dir; q.d += 2 * q.dir * q.v * dt; return; } // (the way is broken there: back again)
+    q.x = x; q.z = z; q.ry = Math.atan2(dx * q.dir, dz * q.dir);
   }
 
   build(scene) {
@@ -96,7 +99,7 @@ export class TownPeople {
     if (q.late > 0) { q.late -= dt; if (d > 9) return; q.late = 0; } if (q.pose !== 'run') { if (q.pose === 'ride') q.left = [q.x, q.z, q.ry]; q.pose = 'run'; q.way = null; q.y = this.ground ? this.ground(q.x, q.z) : 0.045; q.ry = Math.atan2(dx, dz); q.v = 2.7 + q.ph * 1.2; }
     const want = Math.atan2(dx, dz) + Math.sin(uTime.value * 0.7 + q.ph * 40) * 0.5; let a = want - q.ry; a = Math.atan2(Math.sin(a), Math.cos(a)); q.ry += Math.max(-4 * dt, Math.min(4 * dt, a));
     if (this.ground) q.y = this.ground(q.x, q.z); const go = q.v * dt, W = this.walls; if (W(q.x, q.z)) { q.x += Math.sin(q.ry) * go; q.z += Math.cos(q.ry) * go; return; }
-    for (const t of q.ph < 0.5 ? [0, 0.7, -0.7, 1.4, -1.4, 2.2] : [0, -0.7, 0.7, -1.4, 1.4, -2.2]) { const r = q.ry + t, X = q.x + Math.sin(r) * 0.55, Z = q.z + Math.cos(r) * 0.55; if (W(X, Z)) continue; q.x += Math.sin(r) * go; q.z += Math.cos(r) * go; if (t) q.ry = r; return; }
+    for (const t of q.ph < 0.5 ? [0, 0.7, -0.7, 1.4, -1.4, 2.2] : [0, -0.7, 0.7, -1.4, 1.4, -2.2]) { const r = q.ry + t, X = q.x + Math.sin(r) * 0.55, Z = q.z + Math.cos(r) * 0.55; if (W(X, Z) || intoHole(q.x, q.z, X, Z)) continue; q.x += Math.sin(r) * go; q.z += Math.cos(r) * go; if (t) q.ry = r; return; }
   }
 
   // (down: left lying on its side)
@@ -113,12 +116,12 @@ export class TownPeople {
       const q = this.all[i]; if (q.on?.destroyed) q.gone = true; if (q.gone) continue; const d2 = (q.x - v.x) ** 2 + (q.z - v.z) ** 2;
       if (k && !q.fear && (q.x - k.x) ** 2 + (q.z - k.z) ** 2 < FEAR * FEAR) q.fear = 9;
       if (q.fear && k) this._flee(q, k, dt); else if (q.way) { if (d2 < reach) this._on(q, dt); else if (far) this._on(q, far); }
-      if (q.left && B && B.count < B.instanceMatrix.count && (q.left[0] - v.x) ** 2 + (q.left[1] - v.z) ** 2 < reach) this._bike(B, q, q.left[0], 0.08, q.left[1], q.left[2], true);
+      if (q.left && B && B.count < B.instanceMatrix.count && (q.left[0] - v.x) ** 2 + (q.left[1] - v.z) ** 2 < reach) this._bike(B, q, q.left[0], 0.08 + groundY(q.left[0], q.left[1]), q.left[1], q.left[2], true);
       if (d2 > reach) continue; if (F) { c.set(q.x, q.y + 0.4, q.z); if (!F.intersectsSphere(this.sphere)) continue; }
-      let m = d2 + (v.y - q.y) ** 2 < FINE * FINE && q.pose !== 'run' && q.pose !== 'ride' ? S[0][q.who] : null; if (!m || m.count >= m.instanceMatrix.count) m = S[1][q.who]; if (!m || m.count >= m.instanceMatrix.count) continue;
+      const y = q.on ? q.y : q.y + groundY(q.x, q.z); let m = d2 + (v.y - y) ** 2 < FINE * FINE && q.pose !== 'run' && q.pose !== 'ride' ? S[0][q.who] : null; if (!m || m.count >= m.instanceMatrix.count) m = S[1][q.who]; if (!m || m.count >= m.instanceMatrix.count) continue;
       const o = m.count++, a = m.instanceMatrix.array, j = o * 16, cs = Math.cos(q.ry) * q.s, sn = Math.sin(q.ry) * q.s, f = _data.F[q.pose], p = m.userData.pose.array;
-      a[j] = cs; a[j + 1] = 0; a[j + 2] = -sn; a[j + 3] = 0; a[j + 4] = 0; a[j + 5] = q.s; a[j + 6] = 0; a[j + 7] = 0; a[j + 8] = sn; a[j + 9] = 0; a[j + 10] = cs; a[j + 11] = 0; a[j + 12] = q.x; a[j + 13] = q.y; a[j + 14] = q.z; a[j + 15] = 1;
-      p[o * 4] = f[0]; p[o * 4 + 1] = f[1]; p[o * 4 + 2] = q.ph; p[o * 4 + 3] = f[1] > 1 ? q.v / (q.pose === 'run' ? 1.05 : q.pose === 'ride' ? 2.2 : 0.62) : 0; if (B && q.pose === 'ride' && B.count < B.instanceMatrix.count) this._bike(B, q, q.x, 0.06, q.z, q.ry, false); // (strides a second: his feet stay where they are put down)
+      a[j] = cs; a[j + 1] = 0; a[j + 2] = -sn; a[j + 3] = 0; a[j + 4] = 0; a[j + 5] = q.s; a[j + 6] = 0; a[j + 7] = 0; a[j + 8] = sn; a[j + 9] = 0; a[j + 10] = cs; a[j + 11] = 0; a[j + 12] = q.x; a[j + 13] = y; a[j + 14] = q.z; a[j + 15] = 1;
+      p[o * 4] = f[0]; p[o * 4 + 1] = f[1]; p[o * 4 + 2] = q.ph; p[o * 4 + 3] = f[1] > 1 ? q.v / (q.pose === 'run' ? 1.05 : q.pose === 'ride' ? 2.2 : 0.62) : 0; if (B && q.pose === 'ride' && B.count < B.instanceMatrix.count) this._bike(B, q, q.x, 0.06 + y - q.y, q.z, q.ry, false); // (strides a second: his feet stay where they are put down)
     }
     if (B) { B.visible = B.count > 0; if (B.visible) for (const [b, n] of [[B.instanceMatrix, 16], [B.instanceColor, 3]]) { b.clearUpdateRanges(); b.addUpdateRange(0, B.count * n); b.needsUpdate = true; } }
     for (const s of S) for (const m of s) if (m) { m.visible = m.count > 0; if (m.visible) for (const [b, n] of [[m.instanceMatrix, 16], [m.userData.pose, 4]]) { b.clearUpdateRanges(); b.addUpdateRange(0, m.count * n); b.needsUpdate = true; } }
