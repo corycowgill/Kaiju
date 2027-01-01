@@ -29,7 +29,7 @@ const LAND = { stomp: 1.3, duel: 1, lone: 0.5 }; // u: how deep a stomp goes und
 const f = (v) => (Number.isInteger(v) ? v + '.0' : String(v));
 const U = { uSole: { value: null }, uDet: { value: null }, uNow: { value: 0 }, uSun: { value: new THREE.Vector4(0, 1, 0, 1) }, uFlat: { value: 0 }, uSnow: { value: 0 } };
 // aAt: x, z, and the way the toes point (sin, cos); aSole: its place in the picture, half the picture's width (u), size, born;
-// aHow: kind, dice, depth (u), number
+// aHow: kind (a deck's: and a tenth of how high it lies), dice, depth (u), number
 const VERT = /* glsl */`
 attribute vec4 aAt; attribute vec4 aSole; attribute vec4 aHow;
 uniform highp float uNow;
@@ -40,7 +40,7 @@ void main() {
   vSole = aSole; vHow = aHow; vWay = aAt.zw;
   float s = aAt.z, c = aAt.w;
   vec2 q = position.xz * aSole.y;
-  vec3 P = vec3( aAt.x + ( q.x * c + q.y * s ) * aSole.z, aHow.x > 3.5 && aHow.x < 7.5 ? 0.26 * aSole.z : 0.1, aAt.y + ( q.y * c - q.x * s ) * aSole.z ), E = ( cameraPosition - P ) / aSole.z;
+  vec3 P = vec3( aAt.x + ( q.x * c + q.y * s ) * aSole.z, aHow.x > 3.5 && aHow.x < 7.5 ? 0.26 * aSole.z : 0.1 + max( 0.0, aHow.x - 8.0 ) * 10.0, aAt.y + ( q.y * c - q.x * s ) * aSole.z ), E = ( cameraPosition - P ) / aSole.z;
   vAt = vec3( q, length( cameraPosition - P ) ); vEye = vec3( E.x * c - E.z * s, E.x * s + E.z * c, E.y );
   gl_Position = uNow < aSole.w || vAt.z > ${f(SEEN + 30)} ? vec4( 0.0, 0.0, -9.0, 1.0 ) : projectionMatrix * viewMatrix * vec4( P, 1.0 );
 }`;
@@ -69,7 +69,7 @@ float hard( vec2 p ) {
 // Soft ground is pressed in already, as far as its own cells go: here only what they leave out
 float soft( vec2 p ) {
   float far = pic( p, gLod + ${isMobile ? '2.0' : '3.0'} ).r, here = pic( p, gLod ).r; vec4 g = grain( p );
-  return - vHow.z * max( - 0.12, here - far ) * 1.1 + 0.05 * ( g.a - 0.5 ) + 0.07 * ( g.r - 0.3 ) * smoothstep( 0.05, 0.5, here ); // (and clods in it)
+  return - vHow.z * max( - 0.12, here - far ) * 1.1 + 0.16 * ( g.a - 0.5 ) * smoothstep( 0.05, 0.5, here ); // (and lumps in it)
 }
 void main() {
   bool isSoft = vHow.x > 3.5 && vHow.x < 7.5;
@@ -115,7 +115,7 @@ void main() {
   vec3 F;
   if ( isSoft ) {
     float low = smoothstep( 0.1, 0.8, t.r );
-    F = vec3( mix( 1.0, shade, 0.85 ) ) * mix( 1.0, 0.7 + 0.75 * g.r, low * 0.8 ) * mix( vec3( 1.0 ), vec3( 0.76, 0.72, 0.66 ) * ( 0.75 + 0.5 * g.g ), low * ( vHow.x > 5.5 ? 0.45 : 0.8 ) );
+    F = vec3( mix( 1.0, shade, 0.85 ) ) * mix( 1.0, 0.72 + 0.5 * g.a + 0.16 * ( g.r - 0.4 ), low * 0.9 ) * mix( vec3( 1.0 ), vec3( 0.76, 0.72, 0.66 ) * ( 0.8 + 0.4 * c.a ), low * ( vHow.x > 5.5 ? 0.45 : 0.8 ) );
     F *= 1.0 - 0.45 * clamp( ( t.r - pic( p, gLod + ${isMobile ? '2.0' : '3.0'} ).r ) * 1.6, 0.0, 1.0 );
   } else {
     bool deck = vHow.x > 7.5; float pale = vHow.x < 1.5 ? 1.0 : 0.0; // (asphalt is darker than the stone it is made of, paving paler)
@@ -270,7 +270,7 @@ export class GroundPrints {
     if (isHard(kind)) return b > 0 && (h < -0.3 || b > 1.25) ? null : kind;
     return h < -0.3 && this._crater(x, z) ? null : kind;
   }
-  _wet(x, z) { const W = this.world; return W.ground.kindAt(x, z) === KIND.WATER || !!(W.isWater && W.isWater(x, z)); }
+  _wet(x, z) { const W = this.world, K = W.ground.kindAt(x, z); return K === KIND.WATER || (K !== KIND.DECK && !!(W.isWater && W.isWater(x, z))); } // (a pier has water under it)
   /** Has something worse than a foot been there? */
   _crater(x, z) { const F = this.world.ground.field, p = F.page(Math.floor(x / 8), Math.floor(z / 8)); return p >= 0 && F.worth[p] > 0.01; }
   _lands(F, s, b) {
@@ -294,7 +294,7 @@ export class GroundPrints {
         if (soft && k > 0.5) { const d = deep(kS) * k; G.press({ x, z, yaw, L: o.L, W: o.W, depth: d, lip: d * 0.42, mask: soleMask(sole), push: 1.7 }); P.soft.put(slot, sole.half, x, z, yaw, k, t, kS, die, d / k); }
         else if (soft) P.hard.put(slot, sole.half, x, z, yaw, k, t, 2, die, 0.24); // (a small kaiju's foot: too small for the ground's cells)
         // (a mark is a picture laid flat: with water beside the foot it would lie on that too)
-        if (hard && !wet) { P.hard.put(slot, sole.half, x, z, yaw, k, t, kH, die, deep(kH)); if (kH <= 3 && k > 0.5) this._slabs(sole, x, z, yaw, kH, t, k, n); }
+        if (hard && !wet) { P.hard.put(slot, sole.half, x, z, yaw, k, t, kH === KIND.DECK ? kH + (G.surface?.deckTop?.(x, z) || 0) / 10 : kH, die, deep(kH)); if (kH <= 3 && k > 0.5) this._slabs(sole, x, z, yaw, kH, t, k, n); }
       }
     }
     b.step?.(o, kind, F);

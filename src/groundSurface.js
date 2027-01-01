@@ -81,8 +81,15 @@ export class GroundSurface {
     for (let o = 0; o < R.length; o++) R[o] = isBlocked(kind[o]) ? 0 : big;
     for (let j = 0; j < d; j++) for (let i = 0; i < w; i++) { const o = j * w + i; if (R[o]) R[o] = Math.min(R[o], at(i - 1, j) + 10, at(i, j - 1) + 10, at(i - 1, j - 1) + 14, at(i + 1, j - 1) + 14); }
     for (let j = d - 1; j >= 0; j--) for (let i = w - 1; i >= 0; i--) { const o = j * w + i; if (R[o]) R[o] = Math.min(R[o], at(i + 1, j) + 10, at(i, j + 1) + 10, at(i + 1, j + 1) + 14, at(i - 1, j + 1) + 14); }
+    this.high = new Uint8Array(w * d); // (how high the decks lie, hundredths of a unit)
+    for (let o = 0; o < kind.length; o++) if (kind[o] === KIND.DECK) this.high[o] = Math.max(0, Math.min(255, this.top[o] * 100));
     this.top = null;
     return this;
+  }
+  /** How high the deck at (x, z) lies; 0 where there is none. */
+  deckTop(x, z) {
+    const i = Math.floor(x) - this.x0, j = Math.floor(z) - this.z0;
+    return !this.high || i < 0 || j < 0 || i >= this.w || j >= this.d ? 0 : this.high[j * this.w + i] / 100;
   }
 }
 
