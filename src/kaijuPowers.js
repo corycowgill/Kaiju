@@ -2487,7 +2487,7 @@ function _landShare(wet, pos, R, yaw, attr) {
 }
 /** A mark lies in the crater it was made with: its corners follow the ground down, as long as that is still moving. */
 function _drape(d) {
-  const G = d.ground, v = G ? G.field.stamped : 0;
+  const G = d.ground && d.ground.field ? d.ground : null, v = G ? G.field.stamped : 0;
   if (!G || (d.laid === v && d.age > 0.7)) return;
   d.laid = v;
   const P = d.mesh.geometry.attributes.position, n = DECAL_GRID + 1, c = Math.cos(d.yaw) * d.R, s = Math.sin(d.yaw) * d.R, px = d.mesh.position.x, pz = d.mesh.position.z;
@@ -3362,6 +3362,7 @@ export function spawnPowerStomp(world, variant, pos, R, dug = false) {
   // the street: broken up round the foot, plates of it on end leaning every way, others hopping where the front goes by, bits flung
   if (!wet) {
     const RIM = 14, HOP = 12, wetAt = typeof world.isWater === 'function' ? (x, z) => world.isWater(p.x + x, p.z + z) : () => false, fly = flung(R * 0.95, 0.4, 1.2, 80, 0.8);
+    const low = dug && world.ground ? (x, z) => world.ground.heightAt(p.x + x, p.z + z) : () => 0; // (what hops lies in the crater, or on its lip)
     shards(fx, g, 'slab', 36, STREET, (i, T, o) => {
       const n = Math.floor(i * 36 / Math.max(1, count(36))), out = 1 - sm((T - 1.7) / 0.45); // (fewer of them on a phone: some of every kind)
       if (n < RIM) {
@@ -3374,7 +3375,8 @@ export function spawnPowerStomp(world, variant, pos, R, dug = false) {
         const a = ph + n * 2.399, r = R * Math.sqrt(rs(n + 1, 0.12, 0.92)), x = Math.sin(a) * r, z = Math.cos(a) * r, age = T - frontTime(r, R), v = rs(n + 2, 9, 17) * (1.1 - 0.5 * r / R), y = v * age - 21 * age * age, s = rs(n + 4, 0.9, 2.3);
         if (age < 0 || wetAt(x, z)) return;
         const k = Math.min(age, v / 21); // (it lies as it fell)
-        o.position.set(x + Math.sin(a) * k * 5, Math.max(0.1, y), z + Math.cos(a) * k * 5); o.rotation.set(k * rs(n + 5, -3, 3) * (y > 0 ? 1 : 0.2), a + k * 2, k * rs(n + 6, -2.4, 2.4) * (y > 0 ? 1 : 0.2)); o.scale.set(s * out, s * 0.66 * out, s * out);
+        const X = x + Math.sin(a) * k * 5, Z = z + Math.cos(a) * k * 5;
+        o.position.set(X, Math.max(0.1 + low(X, Z), y), Z); o.rotation.set(k * rs(n + 5, -3, 3) * (y > 0 ? 1 : 0.2), a + k * 2, k * rs(n + 6, -2.4, 2.4) * (y > 0 ? 1 : 0.2)); o.scale.set(s * out, s * 0.66 * out, s * out);
       } else fly(n, T, o);
     });
   }

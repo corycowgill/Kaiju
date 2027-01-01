@@ -527,7 +527,7 @@ if (mode === 'wrestling') await step('wrestling', async () => {
     damageInRadius: noop, forEachBuildingNear: noop, sweepBuildings: sweepBlocks, damageBuilding: (b, a) => a,
     buildingAt: (x, z) => blocks.find((b) => !b.destroyed && Math.abs(x - b.x) < b.w / 2 && Math.abs(z - b.z) < b.d / 2) || null,
     collapseBuilding: (b, src) => { if (!b.destroyed) { b.destroyed = true; wr.onBuildingDestroyed(b, src); } },
-    resolveBuildingCollisions: () => null, clampToBounds: noop, isWater: never, waterDepth: () => 0, landmarkName: (b) => (b.landmarkId ? 'Test Tower' : ''), isLandmark: (b) => !!b.landmarkId, nameFeed: noop, forEachPieceNear: noop,
+    resolveBuildingCollisions: () => null, clampToBounds: noop, isWater: never, waterDepth: () => 0, sunk: () => 0, landmarkName: (b) => (b.landmarkId ? 'Test Tower' : ''), isLandmark: (b) => !!b.landmarkId, nameFeed: noop, forEachPieceNear: noop,
     fx: { dustBurst: noop, add: noop, waterImpact: never }, markShadowCaster: noop,
     ui: { popup: noop, message: noop, banner: noop, toast: noop, toastMini: noop, warnIndicator: noop, damageIndicator: noop },
     input: { keys: {}, held: never, pressed: never, released: never, moveX: 0, moveZ: 0, sprint: false, attack: false, wheel: 0, lookX: 0, lookY: 0, pointerLocked: false, registerTouchControl: noop, bindTouchButton: noop, pad: { connected: false, down: never, pressed: never, axis: () => 0, lt: 0, rt: 0, reserve: noop } },
