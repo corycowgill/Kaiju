@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
 import { GroundField, KIND, boxDist, sag, bowl, AREA } from '../src/groundField.js';
+import * as W from '../src/groundWeight.js';
 
 const field = (kind = KIND.PAVING) => { const F = new GroundField({ tiles: 300, surface: { at: () => kind, clear: () => 25 } }); F.sun = { x: 0.5, y: 0.5, z: 0.3 }; F.now = 1; return F; };
 const lot = (o = {}) => sag({ x: 3, z: -2, W: 12, D: 9, rot: 0.3, depth: 1.2, wide: 8, seed: 11, ...o });
@@ -42,8 +43,8 @@ test('while a replay runs nothing new is written', () => {
 
 // (groundFall.js as it stands, its imports put by)
 const src = fs.readFileSync(new URL('../src/groundFall.js', import.meta.url), 'utf8').replaceAll('\r\n', '\n').replace(/^import .*$/gm, '').replace(/^export /gm, '');
-const V3 = class { set() { return this; } }, made = (cracks) => new Function('THREE', 'emitGrit', 'addGroundCracks', 'boxDist', 'isMobile', src + '\nreturn { sagSize, fellOnStreet, towerLies, pieceLanded, groundBlow, groundSkid, bodyFalls, tickFallGround, resetFallGround };')(
-  { Vector3: V3, Quaternion: V3, Matrix4: V3 }, () => {}, (...a) => cracks.push(a), boxDist, false);
+const V3 = class { set() { return this; } }, made = (cracks) => new Function('THREE', 'emitGrit', 'addGroundCracks', 'boxDist', 'isMobile', 'Q_LOW', ...Object.keys(W), src + '\nreturn { sagSize, fellOnStreet, towerLies, lumpFalls, groundBlow, groundSkid, bodyFalls, tickFallGround, resetFallGround };')(
+  { Vector3: V3, Quaternion: V3, Matrix4: V3 }, () => {}, (...a) => cracks.push(a), boxDist, false, false, ...Object.values(W));
 const stage = () => {
   const asked = [], cracks = [], say = (k) => (...a) => { asked.push([k, ...a]); return true; };
   const ground = { field: { at: new Map(), restAt: () => 0, brokenAt: () => 0 }, solid: () => true, walls: () => [], crater: say('crater'), trench: say('trench'), sag: say('sag') };
@@ -56,17 +57,16 @@ test('the bigger it was the deeper the street: a house only cracks it', () => {
   fall.fellOnStreet(world, { x: 0, z: 0, W: 12, D: 12, H: 50 }); assert.equal(asked.length, 1); assert.equal(asked[0][0], 'sag');
   fall.fellOnStreet(world, { x: 600, z: 0, W: 12, D: 12, H: 50 }); fall.fellOnStreet(world, { x: 0, z: 0, W: 12, D: 12, H: 50, b: { isBridge: true } }); assert.equal(asked.length, 1);
 });
-test('one building leaves so many holes, and a rain of shells so many at a time', () => {
-  const { fall, world, asked, cracks } = stage(), held = {};
-  for (let k = 0; k < 40; k++) fall.pieceLanded(world, held, k * 30, 0, 6, 6, 1); assert.equal(asked.length, 6);
-  asked.length = 0; for (let k = 0; k < 40; k++) fall.groundBlow(world, 'shell', k * 9, 0); assert.equal(asked.length, 6); assert.ok(cracks.length >= 34);
+test('a rain of shells leaves so many at a time', () => {
+  const { fall, world, asked, cracks } = stage();
+  for (let k = 0; k < 40; k++) fall.groundBlow(world, 'shell', k * 9, 0); assert.equal(asked.length, 6); assert.ok(cracks.length >= 34);
   world.time += 13; for (let k = 0; k < 40; k++) fall.groundBlow(world, 'shell', k * 9, 0); assert.equal(asked.length, 8);
   assert.equal(fall.groundBlow(world, 'nothing of the kind', 0, 0), null);
 });
 test('a world without ground, or with anything at all in its place, is left alone', () => {
   const { fall } = stage(), any = new Proxy(function () {}, { get: (t, k) => (k === Symbol.toPrimitive ? () => 0 : any), apply: () => any });
   for (const world of [{}, { ground: null }, { ground: any, time: 1 }]) {
-    fall.fellOnStreet(world, { x: 0, z: 0, W: 12, D: 12, H: 50 }); fall.towerLies(world, 0, 0, 30, 0, 8, 50); assert.equal(fall.pieceLanded(world, {}, 0, 0, 6, 6, 1), false);
+    fall.fellOnStreet(world, { x: 0, z: 0, W: 12, D: 12, H: 50 }); fall.towerLies(world, 0, 0, 30, 0, 8, 50); fall.lumpFalls(world, 0, 0, [4, 3, 4], [0, 0, 0, 1], { x: 0, y: -40, z: 0 }, 1, null);
     assert.equal(fall.groundBlow(world, 'bomb', 0, 0), null); fall.groundSkid(world, 0, 0, 20, 0); fall.bodyFalls(world, 0, 0, 0, 20, 27); fall.tickFallGround(world, 1);
   }
 });

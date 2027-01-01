@@ -30,7 +30,7 @@ export class GroundDamage {
     if (!_field) { _field = new GroundField({ tiles: TILES }); _view = new GroundView(_field); }
     world.fellHooks?.push((x, z, rad) => this.surface.low?.touch(x, z, rad));
     _field.surface = this.surface; _field.clear();
-    this.field = _field; this.view = _view; _field.keep = isMobile ? 120 : 600;
+    this.field = _field; this.view = _view; _field.keep = isMobile ? 240 : Q_LOW ? 1000 : 2000; // (some 40 tiles a tower, 6 KB each: the film goes back over many towers)
     _view.world = world; _view.attach(scene); _view.tones(null, world.winter);
     _view.bake?.dispose(); _view.bake = new GroundBake(this.surface.sheets);
     this.cracks = new GroundCracks(scene, this.surface);
@@ -136,6 +136,8 @@ export class GroundDamage {
   sag(x, z, w, d, rot, depth, wide, o = {}) {
     return this._ask(sag({ x, z, W: w, D: d, rot, depth, wide, heap: o.heap ?? 1, seed: o.seed ?? this.seed++ % 97 + 1, arms: o.arms ?? 7 }), { speed: 6, ...o });
   }
+  /** Dents that what falls leaves (groundWeight.js): worked out from what lay there already, so not deepened here, nor run again. */
+  dent(shape, o = {}) { this.asked.push({ shape, o: { t: this.world.time, ...o } }); return shape; }
   /** A sole pressed into soft ground (grass, earth, sand); hard ground is left as it is. See groundField.js press. */
   press(o) { return this.solid(o.x, o.z, 0.5) ? this._ask(press(o), { now: true, speed: 60 }) : null; }
   /** A building is gone: blows that had reached it reach over its lot now. */

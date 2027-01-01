@@ -225,6 +225,7 @@ export class GroundField {
     this.lo = new Float32Array(tiles); this.hi = new Float32Array(tiles);
     this.last = new Float32Array(tiles); // (the time of its last blow)
     this.first = new Float32Array(tiles); // (and of its first: a replay that goes back before it finds the street whole. A sample knows one blow back, no more)
+    this.put = new Float32Array(tiles); // (when it was last put by as it was: see _tile)
     this.used = new Uint8Array(tiles);
     this.worth = new Float32Array(tiles); // (how deep the deepest blow in it was: a print makes room before a crater does)
     this.now = 0; this.sun = null; this.onTile = null; // (onTile(tx, tz, job): told of every tile a blow has changed, groundStand.js)
@@ -355,7 +356,9 @@ export class GroundField {
     // (walls that reach this tile)
     const near = walls.filter((w) => boxDist(w, X + TILE / 2, Z + TILE / 2) < TILE * 0.71 + CELL + 2);
     let p = this.page(tx, tz), touched = false;
-    const was = p >= 0 && !shape.soft && this.keep ? d.slice(p * AREA * 4, (p + 1) * AREA * 4) : null;
+    // (put by as it was, for a replay; but a collapse strikes the same tile many times over: what follows within 0.4 s is taken back with the blow before it.
+    // Each sample has its own time and the height it had before, so only one struck twice in that time is a moment early)
+    const when = Math.max(J.t, this.now - 0.02), was = p >= 0 && !shape.soft && this.keep && !(when >= this.put[p] && when - this.put[p] < 0.4) ? d.slice(p * AREA * 4, (p + 1) * AREA * 4) : null;
     for (let j = 0; j < PAGE; j++) for (let i = 0; i < PAGE; i++) {
       const x = X + (i - 1) * CELL, z = Z + (j - 1) * CELL;
       if (x < shape.x0 || x > shape.x1 || z < shape.z0 || z > shape.z1) continue;
@@ -383,7 +386,7 @@ export class GroundField {
       move += (0.05 + 0.1 * mill) * noise2(x * 1.25, z * 1.25, 17);
       edge = Math.min(edge, room - 0.2);
       if (edge < -0.75) continue;
-      if (p < 0) { p = this._make(tx, tz); if (p < 0) return; this.first[p] = Math.max(J.t, this.now - 0.02); }
+      if (p < 0) { p = this._make(tx, tz); if (p < 0) return; this.first[p] = this.put[p] = when; }
       const at = (p * AREA + j * PAGE + i) * 4, was = d[at + 3], b0 = upB(was), h0 = b0 > 0.5 ? d[at] : 0;
       move *= step01(0.1, 2.5, room);
       const b1 = turf ? clamp(0.5 + edge / 1.5, 0, 0.74) : clamp(0.5 + edge / 1.5, 0, 1) + (edge > 0.25 ? clamp(mill, 0, 1) : 0), b = Math.max(b0, b1);
@@ -400,7 +403,7 @@ export class GroundField {
       if (b > 0.5 && i > 0 && j > 0 && i <= N && j <= N) { J.area += CELL * CELL; if (h1 < J.deep) J.deep = h1; }
       if (h1 < this.lo[p]) this.lo[p] = h1; if (h1 > this.hi[p]) this.hi[p] = h1;
     }
-    if (touched && was && this.wound === this.was.length) { this.was.push({ p, t: Math.max(J.t, this.now - 0.02), d: was }); if (this.was.length > this.keep) this.was.shift(); this.wound = this.was.length; }
+    if (touched && was && this.wound === this.was.length) { this.put[p] = when; this.was.push({ p, t: when, d: was }); if (this.was.length > this.keep) this.was.shift(); this.wound = this.was.length; }
     if (touched) { this.dirty.add(p); this.last[p] = J.t; this.worth[p] = Math.max(this.worth[p], shape.soft ? 0 : Math.abs(shape.depth)); J.done.push(p); this.stamped++; if (this.onTile) this.onTile(tx, tz, J); }
   }
 }
