@@ -82,7 +82,7 @@ function mesh() {
       }`,
   }));
   _mesh = new THREE.Mesh(g, m); _mesh.name = 'cracks in the street'; _mesh.frustumCulled = false; _mesh.matrixAutoUpdate = false; _mesh.renderOrder = -0.75;
-  _mesh.userData.groundCrack = _mesh.userData.vfxPool = _mesh.userData.kcDerived = true;
+  _mesh.userData.groundView = _mesh.userData.vfxPool = _mesh.userData.kcDerived = true;
   return _mesh;
 }
 

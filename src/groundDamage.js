@@ -10,7 +10,7 @@
 import { GroundField, KIND, bowl, landing, sag, press, isBlocked, isHard } from './groundField.js';
 import { GroundView } from './groundView.js';
 import { GroundBake } from './groundBake.js';
-import { readGround } from './groundSurface.js';
+import { readGround, sweep } from './groundSurface.js';
 import { GroundCracks } from './groundCracks.js';
 import { lookSunDir } from './look.js';
 import { isMobile, Q_LOW } from './quality.js';
@@ -42,6 +42,7 @@ export class GroundDamage {
     const p = this.world.spawn || { x: 0, z: 0 };
     _view.warm(renderer); _view.bake.warm(renderer, p.x, p.z);
     _view.tones(_view.bake.means(renderer, this.surface), this.world.winter);
+    sweep();
   }
   /** Just before a picture is drawn (game.js): what was asked for since the last one is written. */
   prepare(renderer, camera) {

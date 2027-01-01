@@ -46,6 +46,7 @@ export class GroundSurface {
     this.w = Math.ceil(bounds.maxX + pad) - this.x0; this.d = Math.ceil(bounds.maxZ + pad) - this.z0;
     this.kind = new Uint8Array(this.w * this.d);          // KIND.LOT: the plain the city stands on
     this.top = new Float32Array(this.w * this.d).fill(-1); // (its height: the topmost counts)
+    this.high = new Uint8Array(this.w * this.d);          // how high the decks lie, hundredths of a unit
     this.shut = new Uint8Array(this.w * this.d);          // 1 a deck over it, 2 something hollow under it
     this.room = null;                                     // tenths of a unit to what must not be cut, at most 25.5
   }
@@ -92,7 +93,7 @@ export class GroundSurface {
       for (let i = i0, o = j * w + i0; i <= i1; i++, o++) {
         const dx = x0 + i + 0.5 - cx, a = ux * dx + uz * dz, b = vx * dx + vz * dz;
         if (a < -ea || b < -eb || a + b > 1 + ec) continue;
-        if (shut) this.shut[o] |= shut; else if (y >= this.top[o]) { this.top[o] = y; this.kind[o] = kind; }
+        if (shut) { this.shut[o] |= shut; if (shut === 1 && y * 100 > this.high[o]) this.high[o] = Math.min(255, y * 100); } else if (y >= this.top[o]) { this.top[o] = y; this.kind[o] = kind; }
       }
     }
   }
@@ -145,6 +146,11 @@ export class GroundSurface {
     this.top = this.shut = null;
     return this;
   }
+  /** How high the deck at (x, z) lies; 0 where there is none. */
+  deckTop(x, z) {
+    const i = Math.floor(x) - this.x0, j = Math.floor(z) - this.z0, o = j * this.w + i;
+    return i < 0 || j < 0 || i >= this.w || j >= this.d || this.kind[o] !== KIND.DECK ? 0 : this.high[o] / 100;
+  }
 }
 
 /** A material that is not drawn across a hole (what lies flat on the ground: cracks, dust, prints, scorch). */
@@ -155,10 +161,10 @@ export function outsideHoles(m) {
 }
 /** A copy of a ground material that leaves the marked holes open. (clone() leaves the shader hooks behind.) alone: nothing else
  *  is drawn with it, now or in the next city: then it is that material itself, and whoever makes it glow or fade still has it. */
-const _cut = new WeakMap();
+const _cut = new WeakMap(), _copies = new Set(), _lent = new Set();
 function cuttable(m, alone = false) {
   if (m.userData.groundCut) return m;
-  if (alone) { outsideHoles(m).userData.groundCut = true; return m; }
+  if (alone) { outsideHoles(m).userData.groundCut = true; _lent.add(m); return m; }
   let c = _cut.get(m);
   if (!c) {
     c = m.clone();
@@ -168,8 +174,17 @@ function cuttable(m, alone = false) {
     outsideHoles(c).userData.groundCut = true;
     _cut.set(m, c);
   }
+  _copies.add(c);
   return c;
 }
+/** A new city: a material of the last one that was cut itself is as it was again (it may be a wall's here); its copies are
+ *  handed back by sweep(), once what this city draws is linked: a program both use is not built twice. */
+let _old = [];
+function giveBack() {
+  for (const m of _lent) { m.stencilWrite = false; m.stencilFunc = THREE.AlwaysStencilFunc; delete m.userData.groundCut; }
+  _lent.clear(); _old = [..._copies, ..._old]; _copies.clear();
+}
+export function sweep() { for (const c of _old) if (!_copies.has(c)) c.dispose(); _old = []; }
 
 /** World positions of a geometry's corners (x, y, z), its own numbers where nothing turns or moves them. */
 let _W = new Float32Array(0);
@@ -202,7 +217,7 @@ function lots(S, houses) {
 export function readGround(scene, world, skip = null) {
   const S = new GroundSurface(world.bounds), report = [], sheets = S.sheets = [], laid = new Map(), low = [];
   const T0 = performance.now();
-  S.parts = []; // (meshes that stand, whose triangles on the ground have moved into a sheet: GroundSurface.follow)
+  giveBack(); S.parts = []; // (meshes that stand, whose triangles on the ground have moved into a sheet: GroundSurface.follow)
   const owned = lots(S, world.buildings), uses = new Map(), count = (k) => uses.set(k, (uses.get(k) || 0) + 1); scene.traverse((o) => { if (o.isMesh) { count(o.geometry); for (const m of [].concat(o.material)) count(m); } });
   const alone = (m) => uses.get(m) === 1 && !m.userData.shared;
   for (const o of [...scene.children]) {

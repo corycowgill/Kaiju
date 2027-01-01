@@ -377,11 +377,16 @@ function shadowMaterial(per) {
   m.customProgramCacheKey = () => 'rubble-ground-depth-' + per;
   return m;
 }
+// (uUnder: the eye is down in a hole, and sees the lid from below. All that it looks down on is then in the hole: one square over
+//  the whole picture, up to the horizon)
+U.uUnder = { value: 0 };
 function holeMaterial(per) {
   const m = new THREE.ShaderMaterial({
     uniforms: U,
-    vertexShader: `attribute vec4 aTile; varying vec2 vS; flat varying float vP; void main() { vS = position.xz + 1.0; vP = aTile.z; gl_Position = projectionMatrix * modelViewMatrix * vec4( aTile.x + position.x * ${f(CELL)}, 0.0, aTile.y + position.z * ${f(CELL)}, 1.0 ); }`,
-    fragmentShader: `varying vec2 vS; flat varying float vP; ${READ(per)} void main() { if ( gSmooth( vP, vS ).y < 0.5 ) discard; gl_FragColor = vec4( 1.0 ); }`,
+    vertexShader: `attribute vec4 aTile; uniform float uUnder; varying vec2 vS; flat varying float vP; void main() { vS = position.xz + 1.0; vP = aTile.z; gl_Position = projectionMatrix * modelViewMatrix * vec4( aTile.x + position.x * ${f(CELL)}, 0.0, aTile.y + position.z * ${f(CELL)}, 1.0 );
+      if ( uUnder > 0.5 ) { vec2 q = vec2( 1.0 - position.x * ${f(2 / N)}, position.z * ${f(2 / N)} - 1.0 ); gl_Position = gl_InstanceID == 0 ? vec4( q, 0.0, 1.0 ) : vec4( 2.0, 2.0, 2.0, 1.0 );
+        vS.y = dot( viewMatrix[1].xyz, vec3( ( q.x + projectionMatrix[2][0] ) / projectionMatrix[0][0], ( q.y + projectionMatrix[2][1] ) / projectionMatrix[1][1], -1.0 ) ); } }`,
+    fragmentShader: `uniform float uUnder; varying vec2 vS; flat varying float vP; ${READ(per)} void main() { if ( uUnder > 0.5 ? vS.y > 0.0 : gSmooth( vP, vS ).y < 0.5 ) discard; gl_FragColor = vec4( 1.0 ); }`,
   });
   m.colorWrite = false; m.depthWrite = false; m.depthTest = false;
   m.stencilWrite = true; m.stencilRef = HOLE; m.stencilFunc = THREE.AlwaysStencilFunc; m.stencilZPass = THREE.ReplaceStencilOp; m.stencilZFail = THREE.ReplaceStencilOp;
@@ -432,7 +437,7 @@ export class GroundView {
   prepare(renderer, camera) {
     const F = this.field;
     if (!_drawn) drawEarth(renderer);
-    F.now = this.world ? this.world.time : 0;
+    F.now = this.world ? this.world.time : 0; if (F.rewind) F.rewind(F.now);
     if (F.jobs.length || F.dim.length) F.run(isMobile ? 3 : 2);
     if (this.bake && F.count) { U.uBake.value = this.bake.target.texture; camera.getWorldPosition(_at); this.bake.keep(renderer, F, _at); }
   }
@@ -441,6 +446,7 @@ export class GroundView {
     // (the clock the blows are timed by: a replay sets it back)
     U.uNow.value = F.now = this.world ? this.world.time : 0;
     if (this.version !== F.version) { this.version = F.version; this.fresh = true; }
+    camera.getWorldPosition(_at); U.uUnder.value = F.count && _at.y < (camera.near || 0) * 1.3 && F.heightAt(_at.x, _at.z) < -0.05 ? 1 : 0;
     if (F.dirty.size && renderer.capabilities.isWebGL2) {
       for (const p of F.dirty) {
         this._page.image.data = F.d.subarray(p * AREA * 4, (p + 1) * AREA * 4);
@@ -454,7 +460,7 @@ export class GroundView {
       camera.getWorldPosition(_at);
       const A = this.near.geometry.attributes.aTile.array, B = this.far.geometry.attributes.aTile.array, C = this.mid && this.mid.geometry.attributes.aTile.array, H = this.holes.geometry.attributes.aTile.array;
       for (let p = 0; p < F.top; p++) {
-        if (!F.used[p]) continue;
+        if (!F.used[p] || (F.first && F.now < F.first[p])) continue;
         const x = F.tx[p] * TILE, z = F.tz[p] * TILE, d = Math.hypot(x + TILE / 2 - _at.x, z + TILE / 2 - _at.z);
         if (d > FAR) continue;
         _ball.center.set(x + TILE / 2, (F.lo[p] + F.hi[p]) / 2, z + TILE / 2); _ball.radius = TILE * 0.75 + (F.hi[p] - F.lo[p]) / 2 + 1;
@@ -474,4 +480,4 @@ export class GroundView {
   lost() { _drawn = false; if (this.bake) this.bake.forget(); for (let p = 0; p < this.field.top; p++) if (this.field.used[p]) this.field.dirty.add(p); this.tex.needsUpdate = true; }
   counts() { return { near: this.near.geometry.instanceCount, mid: this.mid ? this.mid.geometry.instanceCount : 0, far: this.far.geometry.instanceCount, tiles: this.field.count }; }
 }
-export { LIP };
+export { LIP, TONES, detailTexture };
