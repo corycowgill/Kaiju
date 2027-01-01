@@ -47,7 +47,7 @@ export class GroundBake {
     for (const { mesh, order } of sheets) {
       const m = mesh.material, g = mesh.geometry, cs = m.userData.chicagoSurface, turn = m.userData.chicagoTurn, world = !!cs && cs.kind <= 2, colours = !!(m.vertexColors && g.attributes.color);
       const b = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, vertexColors: colours, side: THREE.DoubleSide, transparent: !!m.transparent, depthWrite: !m.transparent,
-        uniforms: { map: { value: m.map }, mapped: { value: m.map ? 1 : 0 }, tint: { value: m.color }, alpha: { value: m.transparent ? m.opacity : 0 }, way: { value: new THREE.Vector4(world ? cs.tile : 1, turn ? turn.x : 1, turn ? turn.y : 0, world ? 1 : 0) } } });
+        uniforms: { map: { value: m.map }, mapped: { value: m.map ? 1 : 0 }, tint: { value: m.color || GREY }, alpha: { value: m.transparent ? m.opacity : 0 }, way: { value: new THREE.Vector4(world ? cs.tile : 1, turn ? turn.x : 1, turn ? turn.y : 0, world ? 1 : 0) } } });
       if (!g.attributes.uv && !world) b.uniforms.mapped.value = 0;
       const o = new THREE.Mesh(g, b); o.frustumCulled = false; o.matrixAutoUpdate = false; o.matrix.copy(mesh.matrix); o.matrixWorld.copy(mesh.matrix); o.renderOrder = order; o.source = mesh;
       this.scene.add(o);
@@ -101,3 +101,4 @@ export class GroundBake {
   dispose() { for (const o of this.scene.children) o.material.dispose(); this.scene.clear(); this.at.clear(); }
 }
 let _target = null;
+const GREY = new THREE.Color(0.12, 0.12, 0.12); // (a sheet with a shader of its own says no colour)

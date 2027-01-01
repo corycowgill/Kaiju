@@ -39,7 +39,14 @@ export function fellOnStreet(world, o) {
   const S = sagSize(o.W, o.D, o.H), R = Math.hypot(o.W, o.D) / 2, rot = o.rot || 0, part = Math.min(1, 0.3 + 0.9 * (o.share ?? 1));
   if (S && o.load) Object.assign(S, sagUnder(S, o.load));
   if (S) { S.depth *= part; S.wide *= 0.55 + 0.45 * part; }
-  if (!S) { if (o.H > 2.2 && R > 1.5) addGroundCracks(world.scene, o.x, o.z, R + 2.5); return; }
+  if (!S) {
+    // (at its walls' foot: under the middle of a flat roof nobody saw them)
+    if (o.H > 2.2 && R > 1.5) for (let k = 0, n = isMobile ? 1 : 3, a0 = Math.random() * 6; k < n; k++) {
+      const e = edgeOf(o.W / 2, o.D / 2, a0 + (k + 0.5 * Math.random()) / n * Math.PI * 2, 0.4), c = Math.cos(rot), s = Math.sin(rot);
+      addGroundCracks(world.scene, o.x + c * e.u + s * e.v, o.z - s * e.u + c * e.v, 4 + R * 0.5);
+    }
+    return;
+  }
   const heap = 0.5 + 0.05 * Math.max(o.W, o.D), seed = 1 + Math.abs(Math.round(o.x * 7 + o.z * 13)) % 96; // (its own, so that it sinks along the same cracks a second time)
   const lot = G.sag(o.x, o.z, o.W, o.D, rot, S.depth, S.wide, { heap, seed, speed: SPEED, but: b || null, arms: clamp(Math.round(3 + R * 0.25 + S.wide * 0.3), 4, 11) });
   if (!lot) return;
