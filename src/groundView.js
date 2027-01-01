@@ -281,11 +281,16 @@ function shadowMaterial(per) {
   m.customProgramCacheKey = () => 'rubble-ground-depth-' + per;
   return m;
 }
+// (uUnder: the eye is down in a hole, and sees the lid from below. All that it looks down on is then in the hole: one square over
+//  the whole picture, up to the horizon)
+U.uUnder = { value: 0 };
 function holeMaterial(per) {
   const m = new THREE.ShaderMaterial({
     uniforms: U,
-    vertexShader: `attribute vec4 aTile; varying vec2 vS; flat varying float vP; void main() { vS = position.xz + 1.0; vP = aTile.z; gl_Position = projectionMatrix * modelViewMatrix * vec4( aTile.x + position.x * ${f(CELL)}, 0.0, aTile.y + position.z * ${f(CELL)}, 1.0 ); }`,
-    fragmentShader: `varying vec2 vS; flat varying float vP; ${READ(per)} void main() { if ( gSmooth( vP, vS ).y < 0.5 ) discard; gl_FragColor = vec4( 1.0 ); }`,
+    vertexShader: `attribute vec4 aTile; uniform float uUnder; varying vec2 vS; flat varying float vP; void main() { vS = position.xz + 1.0; vP = aTile.z; gl_Position = projectionMatrix * modelViewMatrix * vec4( aTile.x + position.x * ${f(CELL)}, 0.0, aTile.y + position.z * ${f(CELL)}, 1.0 );
+      if ( uUnder > 0.5 ) { vec2 q = vec2( 1.0 - position.x * ${f(2 / N)}, position.z * ${f(2 / N)} - 1.0 ); gl_Position = gl_InstanceID == 0 ? vec4( q, 0.0, 1.0 ) : vec4( 2.0, 2.0, 2.0, 1.0 );
+        vS.y = dot( viewMatrix[1].xyz, vec3( ( q.x + projectionMatrix[2][0] ) / projectionMatrix[0][0], ( q.y + projectionMatrix[2][1] ) / projectionMatrix[1][1], -1.0 ) ); } }`,
+    fragmentShader: `uniform float uUnder; varying vec2 vS; flat varying float vP; ${READ(per)} void main() { if ( uUnder > 0.5 ? vS.y > 0.0 : gSmooth( vP, vS ).y < 0.5 ) discard; gl_FragColor = vec4( 1.0 ); }`,
   });
   m.colorWrite = false; m.depthWrite = false; m.depthTest = false;
   m.stencilWrite = true; m.stencilRef = HOLE; m.stencilFunc = THREE.AlwaysStencilFunc; m.stencilZPass = THREE.ReplaceStencilOp; m.stencilZFail = THREE.ReplaceStencilOp;
@@ -338,6 +343,7 @@ export class GroundView {
     // (the clock the blows are timed by: a replay sets it back)
     U.uNow.value = F.now = this.world ? this.world.time : 0;
     if (this.version !== F.version) { this.version = F.version; this.fresh = true; }
+    camera.getWorldPosition(_at); U.uUnder.value = F.count && _at.y < (camera.near || 0) * 1.3 && F.heightAt(_at.x, _at.z) < -0.05 ? 1 : 0;
     if (F.dirty.size && renderer.capabilities.isWebGL2) {
       for (const p of F.dirty) {
         this._page.image.data = F.d.subarray(p * AREA * 4, (p + 1) * AREA * 4);

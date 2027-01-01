@@ -2983,6 +2983,7 @@ _syncDeployment();
 function updateLoneSoldier(dt) {
   readGamepad();
   if(padInput.pressed.pause){togglePause();return;}
+  tickStand(dt); tickCarGround(dt, world); unitsOnGround(world.enemies, dt); // (as updateWorldEffects does for the kaiju's own modes)
   lone.update(dt, {
     x: (+!!keys.KeyD)-(+!!keys.KeyA)+touchInput.moveX+padInput.moveX,
     z: (+!!keys.KeyW)-(+!!keys.KeyS)+touchInput.moveZ+padInput.moveZ,
@@ -3005,7 +3006,7 @@ function updateLoneSoldier(dt) {
     const d=world.debris[i];d.userData.life-=dt;
     if(d.userData.life<=0){d.removeFromParent();_disposeDebris(d);world.debris.splice(i,1);continue;}
     d.userData.vel.y-=25*dt;d.position.addScaledVector(d.userData.vel,dt);
-    if(d.position.y<.2){d.position.y=.2;d.userData.vel.multiplyScalar(.2);}
+    const floor=.2+groundY(d.position.x,d.position.z);if(d.position.y<floor){d.position.y=floor;d.userData.vel.multiplyScalar(.2);}
   }
   while(world.debris.length>MAX_DEBRIS){const d=world.debris.shift();d.removeFromParent();_disposeDebris(d);}
   flushBodiesIM(world.bodiesIM);
