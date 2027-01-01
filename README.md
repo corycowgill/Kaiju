@@ -628,8 +628,25 @@ draws in all, no new lit program). Plates show the street as it was, lane lines 
 from above when a block is first broken (`src/groundBake.js`), and thin cracks run on past the hole
 (`src/groundCracks.js`). Kerbs, hedges and low walls that belong to a larger mesh go down with the ground under
 them. Craters change no damage, score or speed. Everything runs by `world.time`, so a Kaiju Cam replay shows the
-street whole before the blow. `tools/ground_field_test.mjs` checks the rules, and the smoke test breaks the ground
+street whole before the blow. `tools/ground_*_test.mjs` check the rules, and the smoke test breaks the ground
 in every city.
+
+**Footprints and stomps.** `src/kaijuFeet.js` reads each kaiju's soles off its own model, pads, toes and claws, and sees
+when and where a foot really comes down. `src/groundPrints.js` lays the print there: in grass, soil and sand it is
+pressed into the height field; on asphalt and paving it is one flat card whose shader draws a hollow of the sole's own
+shape into the street, lit from where the sun stands, with a few slabs pushed up at the toes. A stomp opens its crater under the foot or feet that came down, with a
+saddle between two of them, and the body stands in the hole afterwards.
+
+**What falls has weight.** A piece of a building weighs its solid volume times the density of what its building is made
+of (`src/groundWeight.js`: glass towers 0.65, concrete 1, masonry 1.5, timber 0.5). Where it lands, its energy and the patch
+it lands on give the depth of its dent; sideways speed makes a gouge; soft ground gives more and throws up a lip, and
+a light landing only cracks the paving. Landings on one spot are added up in a ledger, each adding less than the last,
+and small rubble is pooled there. A fallen building also presses its lot down by its height, its stone and how
+much of it has come down (`src/groundFall.js`), and pieces lie in the dents they made. Only so many tiles may be broken
+at a time (fewer on LOW and phones), the heaviest first; the rest crack the street.
+
+**What stands on it goes with it** (`src/groundStand.js`): cars, units, trees, lamps, wrecks, rubble and people follow
+the ground down, tip with its slope, or fall over.
 
 **Rubble heaps.** Every building of 5 u and up that comes down (not over water)
 leaves a heap of its own floors on its lot (`src/rubbleHeap.js`): a faceted mound
@@ -642,7 +659,7 @@ on the street instead of skating, a big one kicks up a puff when it lands hard,
 and every chunk shrinks away over its last half-second; a chunk that flies into
 a standing building bounces off its wall. Every break rains fine grit (`src/grit.js`,
 one instanced mesh) and glints of glass; the street round a fallen block is left
-coated in its dust, and the paving cracks where a tower lands (`src/groundMarks.js`).
+coated in its dust (`src/groundMarks.js`).
 A collapse sounds in layers: a crack as it gives way, a rumble under the fall, the
 landing and a rain of gravel after it (`audio.collapseLayer`). Every random choice
 of a fall comes from the building's own seeded stream, so the same lot falls the
@@ -960,6 +977,12 @@ src/
   groundSurface.js        # ...what each square of a city is made of, and its sheets set up to be cut open
   groundView.js, groundBake.js, groundCracks.js
                           # ...how it is drawn: earth, plates and shards; the street's picture on them; the cracks beyond
+  groundFall.js, groundWeight.js
+                          # ...what fallen buildings and their pieces do to it, by what they weigh
+  groundStand.js, groundCars.js, groundUnits.js
+                          # ...what stands on it goes down with it: things, cars, units and their wrecks
+  kaijuFeet.js, groundPrints.js
+                          # Each kaiju's soles and when they land; the footprints, and where a stomp opens the ground
   rubbleHeap.js, rubbleLook.js
                           # The rubble mounds every fallen building leaves, and their dusty broken surface
   propFall.js             # Trees, lamps, parked cars, boats and Chicago's elevated track fall, flatten or sink

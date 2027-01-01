@@ -246,4 +246,11 @@ Destruction section. What was weighed, so that nobody has to do it again:
   triangles on the ground are taken out into a sheet of their own (up to nine draws a city on desktops); small bits go down with the
   ground. Phones have no draws to spare: there the few plazas that are part of a building's mesh do not break.
 - **Reading a city takes 0.1 to 0.3 s** of its load on a desktop, most of it for the corners of merged house meshes.
+- **Depth from energy, not from a table of sizes.** The cube root of a piece's energy sets the depth, as with real falling
+  weights, so a piece eight times as heavy goes about twice as deep, and a pile of landings levels off by itself. Everything is
+  kept in order of size: a footprint is shallower than a piece's dent, that than a stomp, that than a giant's whole lot.
+- **Prints on hard ground are flat cards, in soft ground they are real hollows.** A sole goes some 0.25 u into a street: too
+  shallow to cut it open for, and there are too many of them. On a lawn the height field gives way, and the card adds the
+  toes and claws that its half unit cells are too coarse for.
+- **Marks where nothing broke through are plates too.** A star of branching cracks looked like the shadow of a bare tree.
 - **Left out:** pipes and cables in the crater walls, water running into holes at the shore, and ground that gets repaired.
