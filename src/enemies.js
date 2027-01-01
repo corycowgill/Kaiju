@@ -467,7 +467,9 @@ class Wreck {
       }
     }
     _wrecks[kind]++;
+    this.low = this._ground();
   }
+  _ground() { const p = this.root.position, h = this.world.ground?.heightAt?.(p.x, p.z); return typeof h === 'number' ? h : 0; }
   // Burnt-out look: a darkened copy of each of its materials, one for all the wrecks there ever are (a material of its
   // own for every wreck was set up from nothing in the frame it blew up in)
   _char() {
@@ -516,7 +518,7 @@ class Wreck {
       }
       if (p.y <= .6) {
         p.y = .6;
-        w.spawnExplosion(p.clone(), a.type === 'jet' ? 1.25 : 1.05); w.spawnDustBurst?.(p, 5, 7); w.shake(.5, .4);
+        w.spawnExplosion(p.clone(), a.type === 'jet' ? 1.25 : 1.05); w.spawnDustBurst?.(p, 5, 7); w.shake(.5, .4); w.groundBlow?.('crash', p.x, p.z);
         // What it lands on takes the hit
         for (const e of w.enemies || []) {
           if (e.dead || e === a || e.type === 'boss' || e.type === 'heli' || e.type === 'jet' || !e.damage) continue;
@@ -527,6 +529,8 @@ class Wreck {
       }
       return;
     }
+    // (the street gives way under it: down with it)
+    if (this.kind !== 'fall') { const d = (this._ground() - this.low) * Math.min(1, dt * 12); this.low += d; p.y += d; }
     if (this.kind === 'titan') { this._titan(dt, w, p, a); return; }
     if (this.kind === 'giant' && !this.down) {
       // Its knees go; three blasts up the body as it leans; the ground jumps when it lands
@@ -541,6 +545,7 @@ class Wreck {
       if (lean >= 1.5) {
         this.visual.rotation.x = -1.5 * this.dir; this.down = true; this._char();
         for (const h of [3, 8, 13]) { _aiVD.set(p.x + Math.sin(yaw) * s * h, 1.4, p.z + Math.cos(yaw) * s * h); w.spawnExplosion(_aiVD.clone(), h === 8 ? 4.2 : 2.8); w.spawnDustBurst?.(_aiVD, 10, 9); w.spawnWreckFire?.(_aiVD.clone(), this.life - 2, 2.4); }
+        w.groundBlow?.('giant', p.x + Math.sin(yaw) * s * 10, p.z + Math.cos(yaw) * s * 10);
         w.shake(1.3, .9);
       }
       return;
@@ -551,7 +556,7 @@ class Wreck {
       this.visual.position.y = Math.min(1, Math.abs(Math.sin(this.visual.rotation.x))) * ((this.dir > 0 ? 1.5 : 1.9) + heapTopAt(p.x, p.z) / (a._k || 1));
       if (Math.abs(this.visual.rotation.x) >= 1.5) {
         this.visual.rotation.x = -1.5 * this.dir; this.down = true; this._char();
-        _aiVD.set(p.x, 1.1, p.z); w.spawnExplosion(_aiVD.clone(), 1.15); w.spawnDustBurst?.(_aiVD, 6, 8); w.shake(.6, .4);
+        _aiVD.set(p.x, 1.1, p.z); w.spawnExplosion(_aiVD.clone(), 1.15); w.spawnDustBurst?.(_aiVD, 6, 8); w.shake(.6, .4); w.groundBlow?.('boom', p.x, p.z, .9);
       }
       return;
     }
@@ -699,6 +704,7 @@ export class Tank {
     if (this.dead) return;
     this.dead = true;
     world.spawnExplosion(this.root.position.clone().setY(1.1), 0.75);
+    if (!this._crushed) world.groundBlow?.('boom', this.root.position.x, this.root.position.z, 0.85);
     world.shake(0.3, 0.3);
     if (!leaveWreck(this, world, 'hulk')) { this.root.parent && this.root.parent.remove(this.root); disposeInstance(this.root); }
     world.onTankKilled?.();
@@ -1127,6 +1133,7 @@ export class Artillery {
     if (this.dead) return;
     this.dead = true;
     world.spawnExplosion(this.root.position.clone().setY(1.2), 0.9);
+    if (!this._crushed) world.groundBlow?.('boom', this.root.position.x, this.root.position.z, 0.85);
     world.shake(0.4, 0.3);
     if (!leaveWreck(this, world, 'hulk')) { this.root.parent && this.root.parent.remove(this.root); disposeInstance(this.root); }
     world.onArtilleryKilled?.();

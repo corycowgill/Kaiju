@@ -51,6 +51,7 @@ import { cutLightCost, installFastDraw, quickStill } from './renderPerf.js';
 import { createResolutionState, resolutionForFrame, stepOnlineFrame, frameSeconds } from './framePerformance.js';
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
 import { addGroundCracks } from './groundMarks.js';
+import { groundBlow, groundSkid, bodyFalls } from './groundFall.js';
 import { GroundDamage } from './groundDamage.js';
 import { createClimb, shapeFrom, boxShape } from './miniClimb.js';
 import { MINI, MINI_SIZE, MINI_DAMAGE, MINI_PACE, MINI_REACH, miniWorld, miniOf } from './miniKaiju.js';
@@ -3882,6 +3883,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   if (!_FIRST) stage.add(new THREE.Mesh(CMD_RING_GEOM, _cmdRimMat())); stage.add(new THREE.Mesh(CMD_PULSE_GEOM, _cmdRingMat()));
   try { batchMovers([[spawnCars(stage, 16, 10, 40).concat(destr ? destr.cars : []), (c) => c.root], [destr ? destr.debris : null, (d) => d]], stage, camera, false); } catch (e) { warnOnce('prewarm|cars', '[prewarm] car spawn failed:', e); }
   if (!_FIRST) try { spawnCivilians(stage, 2, 10); } catch (e) { warnOnce('prewarm|civs', '[prewarm] civilian spawn failed:', e); }
+  world.ground?.warm?.(renderer); // (the street's picture and the blows' own code: the first crater of a run made both in its frame)
   // Gameplay set first: kaiju + enemies, and the whole scene (the GLB
   // buildings were just flushed in; after a level switch nothing of the new
   // city is linked yet). Awaited in full, with linked/total on the bar.
@@ -6033,6 +6035,7 @@ world.onStructStyle = (kind, b, v) => {
   kcam.moment(kind === 'pancake' ? 'pancake' : kind, b.x, Math.max(6, (b._h0 || b.h || 0) * 0.5), b.z, size * 1.6);
 };
 world.onChunkSplash = (x, z, r) => { waterImpact(world, x, z, Math.max(0.6, Math.min(3, r * 0.45)), 'debris'); };
+world.groundBlow = (kind, x, z, k) => groundBlow(world, kind, x, z, k); // (a shell, a bomb, a wreck out of the sky: its hole in the street)
 world.onBuildingFell = (b, size) => { if (size >= 0.2) audio.collapseLayer('land', size, _fallVol(b)); _fallCrush(b, size); };
 // A fallen building lands on what stood at its feet: the ground units, cars and people in its
 // footprint and in the spill of its rubble are crushed, to the credit of whoever felled it.
@@ -6165,6 +6168,7 @@ function gameOver(victory, text) {
   if (achievements.mode === 'havoc') achievements.endRun();
   state.gameOver = true;
   state._afterT = _mode === MODES.waves && !onlineSession && !lone && !duel ? AFTERMATH : 0;
+  state._deadLies = null;
   if (_fpOn) _fpLeave();
   if (_grabReady && _grab.held) { // (it falls from a dead hand: it used to hang where the hand had been)
     const { root, own } = _grab.held;
@@ -6185,6 +6189,7 @@ function gameOver(victory, text) {
       // As a one-shot so per-frame locomotion 'idle' can't override it.
       _cheer(0.3);
     } else {
+      state._deadLies = { h: 0, was: 0, done: false }; // (_deadLands)
       // Every bundled kaiju has a death anim (hold: stay on the final frame).
       // A rig without one gets a procedural topple instead of
       // standing upright on a stomp end-frame.
@@ -6581,9 +6586,20 @@ function _updateTopple(dt) {
     world.shake(1.2, 0.5);
     _tmpV1.copy(k.root.position).setY(0);
     tp.fx = makeDustBurst(_fxW(), _fxP(_tmpV1), 26, 10);
+    { const a = k.root.rotation.y, h = _kaijuHeadH(); bodyFalls(world, _tmpV1.x, _tmpV1.z, _tmpV1.x - Math.cos(a) * tp.side * h, _tmpV1.z + Math.sin(a) * tp.side * h, h, world.time - (state._afterT > 0.4 ? 0 : 2)); }
     audio.collapse && audio.collapse();
     if (k.glb) k.glb.mixer.timeScale = 0;
   }
+}
+
+/** The dead kaiju's head has come down (its clip, whichever its model has): the street takes the length of it. Once a game. */
+function _deadLands() {
+  const k = state.kaiju, D = state._deadLies;
+  if (!D || D.done || !k.glb) return;
+  const y = _mouthAt(_tmpV1).y, still = Math.abs(D.was - y) < 0.01; D.h = Math.max(D.h, y); D.was = y;
+  if (y > D.h * (still ? 0.42 : 0.26)) return;
+  D.done = true; _tmpV1.y = 0;
+  const p = k.root.position; if (p.y < 1) bodyFalls(world, p.x, p.z, _tmpV1.x, _tmpV1.z, D.h, world.time - (state._afterT > 0.4 ? 0 : 2));
 }
 
 // Play the first one-shot clip this kaiju actually has (rigs differ: e.g.
@@ -6621,6 +6637,7 @@ function _atomicDetonate(pos, core = 2.2, outer = 0.5) {
   later(2.3, () => _fxW().spawnSmokeColumn(_fxP(at.setY(0)), isMobile ? 28 : 55));
   if (!isMobile) audio.explosion(3);
   world.shake(1.5, 0.9);
+  if (pos.y < 7) world.groundBlow('atomic', pos.x, pos.z, MINI.k * (core < 2 ? 0.7 : 1));
   damageInRadius(pos, ATOMIC_CORE_R * MINI.k, cfg.damage * core, true, false, 'atomic', null, .3);
   damageInRadius(pos, ATOMIC_OUTER_R * MINI.k, cfg.damage * outer, true, false, 'atomic', null, .3);
   waterImpact(world, pos.x, pos.z, 3 * _splashK(), 'ult');
@@ -7367,6 +7384,7 @@ function _dashTick(k, dt) {
   state._dash = null;
   state.vel.set(D.dx * DASH.stop * m, 0, D.dz * DASH.stop * m); // (what is left of it runs out over the skid)
   D.on.end();
+  if (p.y < 1 && D.len > 6 * m) groundSkid(world, p.x - D.dx * D.len, p.z - D.dz * D.len, p.x, p.z, m);
   if (!waterImpact(world, p.x, p.z, _splashK(), 'stomp')) world.effects.push(makeDustBurst(_fxW(), _fxP(p), 12, 8));
 }
 
@@ -7744,6 +7762,7 @@ function _swingLand(index, step) {
     _tmpV2.copy(_impact).setY(0.3 * MINI.k);
     _fxW().spawnShockwave(_fxP(_tmpV2.clone()), 0xffcc66, step.radius / MINI.k);
     if (!waterImpact(world, _impact.x, _impact.z, _splashK(), 'stomp')) world.effects.push(makeDustBurst(_fxW(), _fxP(_tmpV2), low ? 14 : 9, low ? 10 : 6));
+    if (low && (k.root.position.y || 0) < 1) world.groundBlow('slam', _impact.x, _impact.z, MINI.k);
     rumble(0.6, 0.8, 140);
   } else if (low && material && !waterDepth(_impact.x, _impact.z)) {
     world.effects.push(makeDustBurst(_fxW(), _fxP(_tmpV2.copy(_impact).setY(0.3 * MINI.k)), 6, 4));
@@ -8946,7 +8965,7 @@ function _aftermath(dt) {
       s.vel.y -= s.gravity * dt;
       s.mesh.position.addScaledVector(s.vel, dt);
       if ((s.life -= dt) > 0 && s.mesh.position.y > 0) continue;
-      world.spawnExplosion(s.target.clone().setY(0), 1.5);
+      world.spawnExplosion(s.target.clone().setY(0), 1.5); world.groundBlow('shell', s.target.x, s.target.z);
       scene.remove(s.mesh);
       if (s.ring) landingDone(s.ring);
       disposeInstance(s.mesh);
@@ -8955,7 +8974,7 @@ function _aftermath(dt) {
     for (let i = state.airstrikes.length - 1; i >= 0; i--) { // (and a bomb on its way comes down: it hung in the sky over the result)
       const a = state.airstrikes[i];
       if (a.mesh && (a.timer -= dt) > 0) { a.mesh.position.set(a.x, 0, a.z).addScaledVector(a.way, -a.timer); landingClock(a.ring, world.time, 1 - a.timer / 2.2, 0.6); continue; }
-      if (a.mesh) world.spawnExplosion(new THREE.Vector3(a.x, 0, a.z), 2.0);
+      if (a.mesh) { world.spawnExplosion(new THREE.Vector3(a.x, 0, a.z), 2.0); world.groundBlow('bomb', a.x, a.z); }
       landingDone(a.ring);
       state.airstrikes.splice(i, 1);
     }
@@ -9176,6 +9195,7 @@ function updateWorld(dt, dtReal = dt) {
     if (s.mesh.position.y <= 0 || s.life <= 0) {
       const impact = s.target.clone().setY(0);
       world.spawnExplosion(impact, 1.5);
+      world.groundBlow('shell', impact.x, impact.z);
       world.shake(0.4, 0.4);
       // AOE damage to player and buildings
       damageInRadius(impact, 18, s.damage * 0.6, false, false, 'military', 'env');
@@ -9210,6 +9230,7 @@ function updateWorld(dt, dtReal = dt) {
       // Drop bombs in sequence
       const impact = new THREE.Vector3(a.x, 0, a.z);
       world.spawnExplosion(impact, 2.0);
+      world.groundBlow('bomb', impact.x, impact.z);
       world.shake(1.0, 0.7);
       damageInRadius(impact, 22, 40, false, false, 'military', 'env');
       const dx = state.kaiju.root.position.x - a.x;
@@ -10608,6 +10629,7 @@ const _flight = createFlight({
     const swat = proj.tag === 'swat';
     if (hit.kind === 'water') { waterImpact(world, hit.x, hit.z, 1.6, 'debris'); return; }
     audio.meleeImpact('stomp', hit.kind === 'building' ? 1 : 0.7);
+    if (hit.y < 4 && (hit.kind === 'ground' || hit.kind === 'unit')) world.groundBlow(proj.spec?.boom > 1 ? 'crash' : 'thrown', hit.x, hit.z, Math.min(1.5, Math.max(0.8, (proj.spec?.r || 2.6) / 2.6)));
     if (hit.kind === 'building' && hit.b && !(hit.b.isFence || hit.b.fest)) {
       const bonus = (swat ? 300 : 200) + (hit.felled ? 300 : 0);
       addScore(bonus); addRage(swat ? 6 : 4);
@@ -11685,7 +11707,7 @@ function _frame(now) {
       state.kaiju.mixer.update(Math.min(0.05, dtRaw));
       state.kaiju.glb?.tailMotion?.(Math.min(0.05, dtRaw));
       if (state.gameOver && state.kaiju.glb) _easeOff(state.kaiju, Math.min(0.05, dtRaw));
-      if (state._topple) _updateTopple(Math.min(0.05, dtRaw));
+      if (state._topple) _updateTopple(Math.min(0.05, dtRaw)); else if (state.gameOver) _deadLands();
       if (state._deadFall != null) { // (it died, or won, in the middle of a stomp's leap)
         const p = state.kaiju.root.position, h = Math.min(0.05, dtRaw), floor = -wadeSink();
         state._deadFall += 90 * h; p.y = Math.max(floor, p.y - state._deadFall * h);

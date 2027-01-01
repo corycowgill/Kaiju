@@ -329,7 +329,7 @@ export class GroundView {
   /** Before a picture is drawn (outside any drawing): the blows are written, and the street's picture made where it is broken. */
   prepare(renderer, camera) {
     const F = this.field;
-    F.now = this.world ? this.world.time : 0;
+    F.now = this.world ? this.world.time : 0; F.rewind(F.now);
     if (F.jobs.length || F.dim.length) F.run(isMobile ? 3 : 2);
     if (this.bake && F.count) { U.uBake.value = this.bake.target.texture; camera.getWorldPosition(_at); this.bake.keep(renderer, F, _at); }
   }
@@ -351,7 +351,7 @@ export class GroundView {
       camera.getWorldPosition(_at);
       const A = this.near.geometry.attributes.aTile.array, B = this.far.geometry.attributes.aTile.array, H = this.holes.geometry.attributes.aTile.array;
       for (let p = 0; p < F.top; p++) {
-        if (!F.used[p]) continue;
+        if (!F.used[p] || F.now < F.first[p]) continue;
         const x = F.tx[p] * TILE, z = F.tz[p] * TILE, d = Math.hypot(x + TILE / 2 - _at.x, z + TILE / 2 - _at.z);
         if (d > FAR) continue;
         _ball.center.set(x + TILE / 2, (F.lo[p] + F.hi[p]) / 2, z + TILE / 2); _ball.radius = TILE * 0.75 + (F.hi[p] - F.lo[p]) / 2 + 1;
