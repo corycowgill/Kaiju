@@ -390,7 +390,7 @@ const _M = new THREE.Matrix4(), _N = new THREE.Matrix3();
 class LowThings {
   constructor(list, S, own) {
     const T = TILE, tw = this.w = Math.ceil(S.w / T) + 1, td = Math.ceil(S.d / T) + 1, count = new Uint32Array(tw * td + 1), marks = [];
-    this.x0 = S.x0; this.z0 = S.z0; this.pos = []; this.done = new Map(); this.moved = new Map(); this.turn = 0;
+    this.x0 = S.x0; this.z0 = S.z0; this.pos = []; this.done = new Map(); this.moved = new Map(); this.todo = new Set(); this.turn = 0;
     const inT = (x, z) => { const i = Math.floor((x - S.x0) / T), j = Math.floor((z - S.z0) / T); return i < 0 || j < 0 || i >= tw || j >= td ? -1 : j * tw + i; };
     let total = 0;
     for (const [o, M, tris, laid, gone] of list) {
@@ -425,13 +425,18 @@ class LowThings {
   /** Once a frame. Each tile while it moves, and once when it is done; a clock set back (Kaiju Cam) sets them up again. */
   run(F, now) {
     // (the field was full and a tile made room for another: the street there is whole again, and what stands on it comes up)
-    if (F.drops !== this.drops) { this.drops = F.drops; for (const [k, q] of this.moved) if (F.page(q.x / TILE, q.z / TILE) < 0) { this.moved.delete(k); this.settle(q.x, q.z, F); } }
-    if (this.still && now >= this.was) { this.was = now; return; }
-    this.turn ^= 1; this.was = now; this.still = true; let n = 0;
+    if (F.drops !== this.drops) { this.drops = F.drops; for (const [k, q] of this.moved) if (F.page(q.x / TILE, q.z / TILE) < 0) { this.moved.delete(k); this._over(q); } }
+    if (!this.still || now < this.was) this._moving(now);
+    this.was = now;
+    for (const k of this.todo) this._tile(k, F);
+    this.todo.clear();
+  }
+  _moving(now) {
+    this.turn ^= 1; this.still = true; let n = 0;
     for (const q of this.moved.values()) {
       const want = now <= q.t0 ? 0 : now >= q.t1 ? 2 : 1; if (want < 2) this.still = false;
       if (want === 1 ? (n++ & 1) !== this.turn : q.is === want) continue;
-      q.is = want; this.settle(q.x, q.z, F);
+      q.is = want; this._over(q);
     }
   }
   /** Something round (x, z) has been trodden flat, on the street as it was (propFall.js fellHooks): down into the hole with it. */
@@ -444,19 +449,22 @@ class LowThings {
     }
     this.done.clear(); this.moved.clear();
   }
-  /** Put everything that stands in the tile at (x, z) where the ground is now. F: the field. */
-  settle(x, z, F) {
-    const i = Math.floor((x - this.x0) / TILE), j = Math.floor((z - this.z0) / TILE);
-    for (let b = j; b <= j + 1; b++) for (let a = i; a <= i + 1; a++) this._tile(b * this.w + a, F); // (the field's tiles are laid from 0, these from the map's corner)
+  /** What stands in this tile of the field is to be put where the ground is now. (The field's tiles are laid from 0, these from the
+   *  map's corner: each lies over four, and its neighbours over the same ones. So they are noted, and each is gone through once a frame.) */
+  _over(q) {
+    const i = Math.floor((q.x - this.x0) / TILE), j = Math.floor((q.z - this.z0) / TILE);
+    for (let b = j; b <= j + 1; b++) for (let a = i; a <= i + 1; a++) this.todo.add(b * this.w + a);
   }
   _tile(k, F) {
     const a = this.start[k], b = this.start[k + 1]; if (!(b > a)) return;
     let d = this.done.get(k); if (!d) this.done.set(k, d = { base: new Float32Array(b - a).fill(NaN), put: new Float32Array(b - a).fill(NaN) });
-    let m = -1, P = null, e = null, from = -1, to = -1;
+    let m = -1, P = null, e = null, from = -1, to = -1, tx = NaN, tz = NaN, p = -1; // (p: the field's page under the corner before this one)
     const send = () => { if (from >= 0) { P.addUpdateRange(from * 3, (to - from + 1) * 3); P.needsUpdate = true; from = -1; } };
     for (let q = a; q < b; q++) {
       if (this.mesh[q] !== m) { send(); m = this.mesh[q]; P = this.pos[m].P; e = this.pos[m].M.elements; }
-      const A = P.array, v = this.vert[q], o = v * 3, lx = A[o], lz = A[o + 2], h = F.heightAt(e[0] * lx + e[8] * lz + e[12], e[2] * lx + e[10] * lz + e[14]);
+      const A = P.array, v = this.vert[q], o = v * 3, lx = A[o], lz = A[o + 2], x = e[0] * lx + e[8] * lz + e[12], z = e[2] * lx + e[10] * lz + e[14], i = Math.floor(x / TILE), j = Math.floor(z / TILE);
+      if (i !== tx || j !== tz) { tx = i; tz = j; p = F.page(i, j); if (p >= 0 && F.now < F.first[p]) p = -1; }
+      const h = p < 0 ? 0 : F.heightIn(p, x - i * TILE, z - j * TILE);
       // (something else has laid it down in the meantime: that is where it stands now)
       if (A[o + 1] !== d.put[q - a]) d.base[q - a] = A[o + 1];
       // (down in the hole it is under the earth: a hedge laid over a crater like a ribbon is no hedge. And a leaf, a dash of paint:

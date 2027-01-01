@@ -273,8 +273,11 @@ export class GroundField {
   heightAt(x, z) {
     if (!this.count) return 0;
     const tx = Math.floor(x / TILE), tz = Math.floor(z / TILE), p = this.page(tx, tz);
-    if (p < 0 || this.now < this.first[p]) return 0;
-    const u = (x - tx * TILE) / CELL + 1, v = (z - tz * TILE) / CELL + 1, i = Math.min(PAGE - 2, u | 0), j = Math.min(PAGE - 2, v | 0), fu = u - i, fv = v - j;
+    return p < 0 || this.now < this.first[p] ? 0 : this.heightIn(p, x - tx * TILE, z - tz * TILE);
+  }
+  /** ...in page p, (dx, dz) from its tile's corner. */
+  heightIn(p, dx, dz) {
+    const u = dx / CELL + 1, v = dz / CELL + 1, i = Math.min(PAGE - 2, u | 0), j = Math.min(PAGE - 2, v | 0), fu = u - i, fv = v - j;
     const o = (p * AREA + j * PAGE + i) * 4, w = PAGE * 4;
     return (this._h(o) * (1 - fu) + this._h(o + 4) * fu) * (1 - fv) + (this._h(o + w) * (1 - fu) + this._h(o + w + 4) * fu) * fv;
   }
