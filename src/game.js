@@ -52,6 +52,8 @@ import { createResolutionState, resolutionForFrame, stepOnlineFrame, frameSecond
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
 import { addGroundCracks } from './groundMarks.js';
 import { GroundDamage } from './groundDamage.js';
+import { GroundPrints } from './groundPrints.js';
+import { feetOf } from './kaijuFeet.js';
 import { createClimb, shapeFrom, boxShape } from './miniClimb.js';
 import { MINI, MINI_SIZE, MINI_DAMAGE, MINI_PACE, MINI_REACH, miniWorld, miniOf } from './miniKaiju.js';
 import { KAIJU_POWERS, bigLens, spawnKaijuPower, spawnPowerAftermath, spawnPowerAccent, spawnPowerStomp, stompFront, updateKaijuPowers, resetKaijuPowers, liveKaijuPowers, stagePowerDecals, ensurePowerArt } from './kaijuPowers.js';
@@ -1415,16 +1417,18 @@ const world = {
     _bends.push({ x: pos.x, y: pos.y + 4, z: pos.z, r, k, life, t: 0 });
   },
   /** A stomp of `variant` lands at pos and strikes out to r: the front it drives out along the ground as far as it hits, the street
-   *  split under the foot, and the kaiju's own element with it (kaijuPowers.js). */
-  spawnStomp: function (pos, variant, r = 36 * POWER_RADIUS) {
+   *  split under the foot, and the kaiju's own element with it (kaijuPowers.js). by: { glb, whose feet they are; away: the blow may
+   *  have fallen away from them, at pos; how, k: groundPrints.js stomp; roof: not on the ground }. */
+  spawnStomp: function (pos, variant, r = 36 * POWER_RADIUS, by = null) {
     const at = new THREE.Vector3(pos.x, 0, pos.z), wet = waterImpact(this, at.x, at.z, 2.6, 'stomp');
     if (LEGACY_VFX) { this.spawnShockwave(at, 0xffcc44, r * 1.5); if (!wet) this.effects.push(makeDustBurst(this, at, r * 0.6, 14)); return; }
     const front = vfx.spawn('shockwave', { world: this, pos: at, args: [0xffcc44, r, stompFront(variant)] });
     if (front) this.effects.push(front);
-    // (one star of cracks to a place: stamping on one spot laid them on each other until it was black)
-    const m = this.mini || 1;
-    if (!wet) this.ground?.landing([-1, 1].map((s) => ({ x: (at.x + s * 8) * m, z: at.z * m, yaw: s * 0.25, L: 6.6 * m, W: 5.8 * m })), 1.5 * m); // (stand-in feet: see feet agent)
-    spawnPowerStomp(this, variant, at, r);
+    const m = this.mini || 1, here = !by || !by.glb || by.away ? { x: at.x * m, z: at.z * m } : null;
+    const dug = !wet && !by?.roof && !!this.prints?.stomp(by?.glb, by?.how, here, m, by?.k);
+    // (a deck cannot give: it cracks. One star of cracks to a place: stamping on one spot laid them on each other until it was black)
+    if (!wet && !dug && !by?.roof && !this.arena && Math.hypot(at.x - _lastCrack.x, at.z - _lastCrack.z) > 9) { _lastCrack.copy(at); addGroundCracks(scene, at.x * m, at.z * m, 11.5 * m); }
+    spawnPowerStomp(this, variant, at, r, dug);
   },
   spawnMuzzleFlash: function (pos, s, dir = null) { if (!dir && this.time === _howitzer.t && _howitzer.at.distanceToSquared(pos) < 4) dir = _howitzer.way; if (this._fxRoom()) this.effects.push(makeMuzzleFlash(this, pos, s, dir)); }, // (dir: the way the shot goes)
   spawnSmoke: function (pos, s, trail = false) { if (this._fxRoom()) this.effects.push(makeSmokePuff(this, pos, s, trail)); },
@@ -1700,6 +1704,7 @@ function buildWorldCity() {
   window.__barrier = res.barrier || _tokyoBarrier;
   applyLevelLook(_onRange() || _onFirst() ? 'chicago' : world.stage);
   world.ground = new GroundDamage(scene, world, _sceneBaseline); // (what the streets are made of, and how they break)
+  world.prints = new GroundPrints(scene, world); // (what the kaiju's feet leave on them)
   _dressStage();
 }
 /** Winter: snow for all that stands in the city (after a build, and again once its models are placed, before anything links). */
@@ -3909,6 +3914,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   // ...the marks the powers leave on the street (after the sheets: each needs its pattern)
   const marks = new THREE.Group();
   stagePowerDecals(marks, fighters);
+  world.prints?.ready(state.kaiju?.glb, _rivalCache?.glb); const unprint = world.prints?.stage(camera.position.x, camera.position.z); // (the footprints: in the city already)
   const marksLink = _linkAsync(marks);
   stage.add(marks);
   // ...and the shadow pass's depth variants of all of it. That pass draws
@@ -3996,7 +4002,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
     for (const o of fxCulled) o.frustumCulled = true;
     _vfxWarmLevel = world.level;
   }
-  unshade();
+  unshade(); unprint?.();
   if (destr) destr.release();
   for (const o of lent) o.removeFromParent(); // (each goes into the scene when it is first used)
   resetKaijuPowers(); resetPooledLights(); // (the staged powers: their parts into the pool; the marks away; and the lamps of their blasts, never ticked, that stayed lit at the level's middle)
@@ -6337,7 +6343,7 @@ const _climb = createClimb({
   land(drop, S) {
     if (drop < 3) return;
     const at = _impact.set(S.x, S.y, S.z), k = Math.min(1, drop / 30);
-    _fxW().spawnStomp(_fxP(at), state.monsterCfg.variant); world.shake(0.4 + 0.8 * k, 0.4); audio.stomp();
+    _fxW().spawnStomp(_fxP(at), state.monsterCfg.variant, undefined, { glb: state.kaiju.glb, k, roof: S.y > 0.5 }); world.shake(0.4 + 0.8 * k, 0.4); audio.stomp();
     damageInRadius(at, 36 * POWER_RADIUS * MINI.k * (0.6 + 0.6 * k), 90 + 200 * k, true, false, 'stomp');
   },
 });
@@ -6575,7 +6581,7 @@ function _updateTopple(dt) {
   tp.t = Math.min(1, tp.t + dt / 1.1);
   const e = tp.t * tp.t; // accelerate like a falling body
   k.root.rotation.z = tp.side * e * Math.PI * 0.47;
-  k.root.position.y = -e * 1.5 * MINI.k;
+  k.root.position.y = (tp.y0 ??= k.root.position.y) - e * 1.5 * MINI.k; // (from where it stands: in the water, in a hole)
   if (tp.t >= 1 && !tp.landed) {
     tp.landed = true;
     world.shake(1.2, 0.5);
@@ -7929,6 +7935,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
   if (localMatch) { readGamepad(); state.vel.set(0, 0, 0); k.glb?.mixer.update(dt); return; }
   // Pull live gamepad state once per frame
   readGamepad();
+  state._walks = 0;
   // The control gate (_pctl): all defaults in the classic mode
   const C = _pctl;
   // Right stick aims the camera
@@ -8152,13 +8159,13 @@ function updatePlayer(dt, lookDt = 1 / 60) {
       const dur = (state._stompJumpD || LEAP.land) - LEAP.crouch;
       const t = Math.max(0, 1 - state._stompJumpT / dur); // (it gathers itself first)
       const JUMP_PEAK_H = 28 * MINI.k;
-      k.root.position.y = JUMP_PEAK_H * 4 * t * (1 - t);
+      k.root.position.y = JUMP_PEAK_H * 4 * t * (1 - t) + (world.prints?.sunk(glb) || 0); // (out of the hole it stands in, if it does)
     } else {
       if (!state._stompImpacted && state._stompJumpD) {
         state._stompImpacted = true;
         state._stompJumpD = 0;
         const impactPos = _impact.copy(k.root.position);
-        _fxW().spawnStomp(_fxP(impactPos), state.monsterCfg.variant); // (its front stops where the damage does: it ran on half as far again)
+        _fxW().spawnStomp(_fxP(impactPos), state.monsterCfg.variant, undefined, { glb }); // (its front stops where the damage does: it ran on half as far again)
         world.shake(1.2, 0.55);
         damageInRadius(impactPos, 36 * POWER_RADIUS * MINI.k, 220, true, false, 'stomp');
         audio.stomp();
@@ -8178,9 +8185,11 @@ function updatePlayer(dt, lookDt = 1 / 60) {
       state.walkPhase += dt * (sprint ? 6.5 : 4.5) * (small ? 1.8 : 1);
       const phase = state.walkPhase % (Math.PI * 2);
       if (!state._lastPhase) state._lastPhase = phase;
+      const felt = !_climb.on && world.prints && feetOf(glb); // (heard, and felt, when a foot comes down: _footDown)
+      if (felt) state._walks = sprint ? 2 : 1;
       if ((state._lastPhase < Math.PI && phase >= Math.PI) || (state._lastPhase > phase)) {
-        if (!_climb.on) { damageInRadius(k.root.position, 11 * MINI.k, 60, false, true); world.shake(0.10, 0.12); }
-        if (_climb.wall || _climb.S.mode === 'air') { /* (no footfall) */ } else if (_climb.on) audio.footstep(); else if (!waterFootfall(world, k.root.position, sprint)) audio.footstep();
+        if (!_climb.on) { damageInRadius(k.root.position, 11 * MINI.k, 60, false, true); if (!felt) world.shake(0.10, 0.12); }
+        if (felt || _climb.wall || _climb.S.mode === 'air') { /* (no footfall) */ } else if (_climb.on) audio.footstep(); else if (!waterFootfall(world, k.root.position, sprint)) audio.footstep();
       }
       state._lastPhase = phase;
     }
@@ -8424,7 +8433,7 @@ function updatePlayer(dt, lookDt = 1 / 60) {
   if (!ext) {
     updateWading(world, k.root.position, state.vel.x * (moving ? 1 : 0), state.vel.z * (moving ? 1 : 0), dt, airborne);
     if (!airborne) {
-      if (k.glb) k.root.position.y = -wadeSink();
+      if (k.glb) k.root.position.y = -wadeSink() + (world.prints?.sunk(k.glb) || 0);
       else k.root.position.y -= wadeSink();
     }
   }
@@ -10383,7 +10392,7 @@ function _rivalWorldTick(dt) {
   _rw.depth += (raw - _rw.depth) * (1 - Math.exp(-dt / 0.4));
   b.waterDepth = _rw.depth;
   _rw.low += ((grounded ? riverDrop(world, p.x, p.z) : 0) - _rw.low) * (1 - Math.exp(-dt / 0.4));
-  b.waterSink = 3.2 * _rw.depth + _rw.low;
+  b.waterSink = 3.2 * _rw.depth + _rw.low - (world.prints?.sunk(b.glb) || 0); // (and the hole it stands in)
   b.waterSlow = 1 - 0.22 * _rw.depth;
   const moved = Math.hypot(p.x - _rw.x, p.z - _rw.z);
   _rw.x = p.x; _rw.z = p.z;
@@ -10849,6 +10858,8 @@ const ctx = {
   isWater(x, z) { return !!world.isWater && world.isWater(x, z); },
   /** 0 on land, 0..1 with the depth of the water at (x, z). */
   waterDepth,
+  /** How far the ground has given way under a kaiju (u, minus: down). */
+  sunk: (glb) => world.prints?.sunk(glb) || 0,
   // effects (the budgeted world.spawn* family is on ctx.world)
   fx: {
     dustBurst(pos, radius = 14, count = 8) { const e = makeDustBurst(world, pos, radius, count); if (e) world.effects.push(e); },
@@ -11565,6 +11576,41 @@ function _dynResTick(dtRaw) {
   }
 }
 let _msaaSlow = 0;
+// The feet of every kaiju on the street, once a frame after all has moved: their prints, the sound and the jolt of the player's
+// own steps, and how deep they stand (groundPrints.js). Nothing while Kaiju Cam has the clock: the prints are there, by their time.
+const _footed = [{}, {}], _footAt = new THREE.Vector3();
+function _footDown(at, kind, F) {
+  const hard = kind !== null && kind <= 3, k = F.k;
+  if (hard && k > 0.5 && _footAt.set(at.x, 0.1, at.z).distanceToSquared(camera.position) < 160 * 160) {
+    // (a breath of dust at the toes and at one side)
+    for (let i = 0; i < (isMobile ? 1 : 3); i++) {
+      const a = at.yaw + [0.5, -0.6, 2.4][i], r = at.L * 0.5;
+      _footAt.set(at.x + Math.sin(a) * r, 0.1, at.z + Math.cos(a) * r);
+      const e = vfx.spawn('trackDust', { world, pos: _footAt, args: [2.1, 0xb9b0a2] }); if (e) world.effects.push(e);
+    }
+  }
+}
+function _playerFootDown(at, kind, F) {
+  _footDown(at, kind, F);
+  if (!state._walks) return;
+  world.shake(0.10, 0.12);
+  if (!waterFootfall(world, _footAt.set(at.x, 0, at.z), state._walks > 1)) audio.footstep();
+}
+const _fighterDrop = (F, from) => { if (from > 9) world.prints.stomp(F.glb, 'stomp', null, 1, Math.min(1, from / 18)); }; // (a leap in a title match: its stomp, and off the ropes)
+function _feetTick() {
+  const P = world.prints, k = state.kaiju;
+  if (!P) return;
+  if (kcam.driving || !k || !k.glb) { P.time = null; return; }
+  const me = _footed[0], it = _footed[1], W = _wr && _wr.W, mine = W && W.player, his = duel || _rival;
+  me.glb = k.glb; me.sets = !!lone;
+  me.free = !_climb.on && !(mine && (mine.held || mine.lie > 0.3)) && !(wrestling && wrestling.locked(wrestling.player));
+  me.air = (state._stompJumpT || 0) > 0 && state._stompJumpT < (state._stompJumpD || LEAP.land) - LEAP.crouch || k.root.position.y > 2;
+  me.fast = state._walks > 1; me.step = _playerFootDown; me.drop = mine ? _fighterDrop : null;
+  it.glb = his ? his.glb : null; it.sets = !!duel;
+  it.free = !!his && !his.held && !(his.lie > 0.3) && !(duel && wrestling && wrestling.locked(wrestling.rival));
+  it.air = !!his && !!his.root && his.root.position.y > 2; it.fast = false; it.step = _footDown; it.drop = duel ? null : _fighterDrop;
+  P.step(_footed);
+}
 window.__dynRes = () => ({ pr: _curPR, emaMs: +_dyn.ema.toFixed(1) });
 
 // The loop. A frame that throws costs that frame and no more: the next one is asked for all the same (it used to be asked for
@@ -11687,7 +11733,7 @@ function _frame(now) {
       if (state.gameOver && state.kaiju.glb) _easeOff(state.kaiju, Math.min(0.05, dtRaw));
       if (state._topple) _updateTopple(Math.min(0.05, dtRaw));
       if (state._deadFall != null) { // (it died, or won, in the middle of a stomp's leap)
-        const p = state.kaiju.root.position, h = Math.min(0.05, dtRaw), floor = -wadeSink();
+        const p = state.kaiju.root.position, h = Math.min(0.05, dtRaw), floor = -wadeSink() + (world.prints?.sunk(state.kaiju.glb) || 0);
         state._deadFall += 90 * h; p.y = Math.max(floor, p.y - state._deadFall * h);
         if (p.y <= floor) state._deadFall = null;
       }
@@ -11787,7 +11833,9 @@ function _frame(now) {
     if (!kcam.driving) { cullMilitary(world.enemies, _viewFrustum, camera.position, sun); _flushTracers(); }
     const bare = _fpBodyHide();
     try {
+      _feetTick();
       world.ground?.prepare(renderer, camera); // (what has struck the ground since the last picture)
+      world.prints?.prepare(!composer);
       if (composer) composer.render();
       else renderer.render(scene, camera);
     } finally { if (bare) _fpBodyShow(); }

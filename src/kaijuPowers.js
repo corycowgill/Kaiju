@@ -3346,8 +3346,9 @@ const STOMPS = {
     soot(fx, g, 10, R * 0.5, 0x6a645f);
   } },
 };
-/** A stomp of `variant` lands at pos (its feet) and strikes out to R. False for a kaiju without one. */
-export function spawnPowerStomp(world, variant, pos, R) {
+/** A stomp of `variant` lands at pos (its feet) and strikes out to R. dug: the street has given way under it (groundPrints.js stomp),
+ *  and needs no plates stood round the foot to say so. False for a kaiju without one. */
+export function spawnPowerStomp(world, variant, pos, R, dug = false) {
   const S = STOMPS[variant];
   if (!S || !world?.scene || !world.effects || !(R > 1)) return false;
   const p = pos.clone(); p.y = Math.max(0.2, p.y);
@@ -3364,6 +3365,7 @@ export function spawnPowerStomp(world, variant, pos, R) {
     shards(fx, g, 'slab', 36, STREET, (i, T, o) => {
       const n = Math.floor(i * 36 / Math.max(1, count(36))), out = 1 - sm((T - 1.7) / 0.45); // (fewer of them on a phone: some of every kind)
       if (n < RIM) {
+        if (dug) return;
         const near = n % 3 === 0, a = ph + (n + rs(n, -0.45, 0.45)) / RIM * TAU, r = near ? rs(n + 3, 3.4, 5) : rs(n + 3, 5.4, 9.4), u = cl((T - r * 0.005) / 0.12), s = near ? rs(n + 5, 2.6, 4.4) : rs(n + 5, 1.3, 3.4), x = Math.sin(a) * r, z = Math.cos(a) * r;
         if (u <= 0 || wetAt(x, z)) return;
         const tilt = rs(n + 7, 0.25, 1.05) * u, hop = 0.5 * Math.exp(-T * 6) * Math.abs(Math.sin(T * 26));

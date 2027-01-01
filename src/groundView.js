@@ -247,7 +247,7 @@ function groundMaterial(per) {
           vec3 earth = mix( uTone[ 5 ], tone, kindF > 5.5 ? 0.85 : 0.0 ), soil = earth * ( 0.42 + 0.7 * det.a + 0.4 * grit + 0.5 * small.a + 0.28 * stone );
           diffuseColor.rgb = mix( stones, soil, max( deep * 0.9, soft * ( kindF > 6.5 ? 0.0 : 0.96 ) ) );
           // (the sod still on the lip)
-          diffuseColor.rgb = mix( diffuseColor.rgb, tone * mix( 0.55 + 0.9 * grit, 0.9, own ), soft * smoothstep( 1.02, 0.62, gG.y + ( det.a - 0.5 ) * 0.5 ) );
+          diffuseColor.rgb = mix( diffuseColor.rgb, tone * mix( 0.55 + 0.9 * grit, 0.9, own ), soft * smoothstep( 1.3, 0.95, gG.y + ( det.a - 0.5 ) * 0.5 ) );
           // (between plates it is dark)
           diffuseColor.rgb *= mix( 0.34, 1.0, max( soft, smoothstep( 0.02, 0.5, mill ) ) );
           diffuseColor.rgb = mix( diffuseColor.rgb, uDustC * ( 0.3 + 0.7 * wide.a ), 0.2 * ( 1.0 - soft ) * ( 1.0 - deep ) );
@@ -371,4 +371,4 @@ export class GroundView {
   lost() { for (let p = 0; p < this.field.top; p++) if (this.field.used[p]) this.field.dirty.add(p); this.tex.needsUpdate = true; }
   counts() { return { near: this.near.geometry.instanceCount, far: this.far.geometry.instanceCount, tiles: this.field.count }; }
 }
-export { LIP };
+export { LIP, TONES, detailTexture };

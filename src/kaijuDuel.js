@@ -290,7 +290,7 @@ export class KaijuDuelRival {
     const stomp = this.kind === 'stomp';
     const radius = stomp ? 17 : 12;
     this.point.copy(this.target).setY(.3);
-    if (stomp) { if (world.spawnStomp) world.spawnStomp(this.point, this.config.variant, radius); else world.spawnShockwave?.(this.point, 0xffb777, radius); }
+    if (stomp) { if (world.spawnStomp) world.spawnStomp(this.point, this.config.variant, radius, { glb: this.glb, away: true, how: 'duel' }); else world.spawnShockwave?.(this.point, 0xffb777, radius); }
     world.spawnDustBurst?.(this.point, radius, stomp ? 12 : 8);
     const inWarning = Math.hypot(player.x - this.target.x, player.z - this.target.z) < radius;
     const position = this.root.position;
