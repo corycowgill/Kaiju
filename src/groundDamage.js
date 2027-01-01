@@ -10,7 +10,8 @@
 import { GroundField, KIND, bowl, landing, sag, press, isBlocked, isHard } from './groundField.js';
 import { GroundView } from './groundView.js';
 import { GroundBake } from './groundBake.js';
-import { readGround } from './groundSurface.js';
+import { readGround, sweep } from './groundSurface.js';
+import { GroundCracks } from './groundCracks.js';
 import { lookSunDir } from './look.js';
 import { isMobile, Q_LOW } from './quality.js';
 
@@ -23,18 +24,28 @@ let _field = null, _view = null; // (kept from city to city: some 24 MB, and the
 export class GroundDamage {
   constructor(scene, world, skip = null) {
     this.world = world; this.scene = scene;
-    this.surface = readGround(scene, world, skip);
+    const t0 = performance.now();
+    this.surface = readGround(scene, world, skip, isMobile);
+    this.readMs = performance.now() - t0;
     if (!_field) { _field = new GroundField({ tiles: TILES }); _view = new GroundView(_field); }
+    world.fellHooks?.push((x, z, rad) => this.surface.low?.touch(x, z, rad));
     _field.surface = this.surface; _field.clear();
     this.field = _field; this.view = _view; _field.keep = isMobile ? 120 : 600;
-    _view.world = world; _view.attach(scene);
+    _view.world = world; _view.attach(scene); _view.tones(null, world.winter);
     _view.bake?.dispose(); _view.bake = new GroundBake(this.surface.sheets);
+    this.cracks = new GroundCracks(scene, this.surface);
     this.clear();
   }
   /** Whole again (a run that begins anew in the same city). */
-  clear() { this.field.clear(); this.asked = []; this.blows = []; this.places = []; this.stir = []; this.seed = 1; }
-  /** Behind the loading screen. */
-  warm(renderer) { const p = this.world.spawn || { x: 0, z: 0 }; _view.bake.warm(renderer, p.x, p.z); this._rehearse(); }
+  clear() { this.field.clear(); this.surface.low?.reset(); this.cracks.clear(); this.asked = []; this.blows = []; this.places = []; this.stir = []; this.seed = 1; }
+  /** Behind the loading screen: what would be linked, made or measured with the first blow. */
+  warm(renderer) {
+    const p = this.world.spawn || { x: 0, z: 0 };
+    _view.warm(renderer); _view.bake.warm(renderer, p.x, p.z);
+    _view.tones(_view.bake.means(renderer, this.surface), this.world.winter);
+    sweep();
+    this._rehearse();
+  }
   /** A few blows on a small field of their own: the browser compiles this code as it is first used, and that was 10 ms of the frame
    *  the first stomp landed in. */
   _rehearse() {
@@ -54,7 +65,11 @@ export class GroundDamage {
     F.now = this.world.time; F.sun = lookSunDir();
     for (const q of this.asked) this._write(q);
     this.asked.length = 0;
-    _view.prepare(renderer, camera);
+    _view.prepare(renderer, camera); this.cracks.frame(F.now);
+    // (what stands low on the street and is part of a large mesh: it goes down with what it stands on)
+    const S = this.surface, low = S.low;
+    if (F.count && low) { for (const p of F.dirty) low.stir(F, p); low.run(F, F.now); }
+    S.follow();
   }
   heightAt(x, z) { const F = this.field; if (!F.count) return 0; F.now = this.world.time; return F.heightAt(x, z); }
   kindAt(x, z) { return this.surface.at(x, z); }
@@ -76,6 +91,7 @@ export class GroundDamage {
     const R = Math.max(shape.x1 - shape.x0, shape.z1 - shape.z0) / 2, x = (shape.x0 + shape.x1) / 2, z = (shape.z0 + shape.z1) / 2;
     const job = this.field.stamp(shape, { walls: this.walls(x, z, R, o.but), burnt: o.burnt, speed: o.speed, t: only ? this.world.time : o.t, only, later: !o.now });
     if (!shape.soft) this.stir.push({ x0: shape.x0, x1: shape.x1, z0: shape.z0, z1: shape.z1, until: job.t + R * 1.5 / job.speed + 0.5, job });
+    if (o.star && !only) for (const [a, b, r] of o.star) this.cracks.add(a, b, r, o.t, Math.min(1, 0.45 + 0.35 * shape.depth), shape.seed);
   }
   /** Where the ground is on the move, as boxes { x0, x1, z0, z1 }: what lies there goes down with it (city.js _lieDown). Each is
    *  given until a little after it has come to rest. */
@@ -100,14 +116,15 @@ export class GroundDamage {
   crater(x, z, r, depth, o = {}) {
     if (!this.solid(x, z, 0.5)) return null;
     const k = this._again(x, z, r);
-    return k && this._ask(bowl({ x, z, seed: this.seed++ % 97 + 1, ...o, r: r * k.wide, depth: depth * k.deep }), { now: true, ...o });
+    return k && this._ask(bowl({ x, z, seed: this.seed++ % 97 + 1, ...o, r: r * k.wide, depth: depth * k.deep }), { now: true, star: k.deep < 1.4 ? [[x, z, r]] : null, ...o });
   }
   /** A kaiju lands on its feet: [{ x, z, yaw, L, W }] (each sole's middle, the way its toes point, its size). Null if no foot is on ground that gives. */
   landing(feet, depth, o = {}) {
     const on = feet.filter((f) => this.solid(f.x, f.z, 0.5));
     if (!on.length) return null;
     const k = this._again(on[0].x, on[0].z, on[0].r || on[0].L);
-    return k && this._ask(landing({ seed: this.seed++ % 97 + 1, ...o, feet: on.map((f) => ({ ...f, r: (f.r || Math.min(8, Math.max(4.5, 0.95 * f.L))) * k.wide })), depth: depth * k.deep }), { now: true, ...o });
+    const wide = (f) => f.r || Math.min(8, Math.max(4.5, 0.95 * f.L));
+    return k && this._ask(landing({ seed: this.seed++ % 97 + 1, ...o, feet: on.map((f) => ({ ...f, r: wide(f) * k.wide })), depth: depth * k.deep }), { now: true, star: k.deep < 1.4 ? on.map((f) => [f.x, f.z, wide(f)]) : null, ...o });
   }
   /** Something long came down from (x0, z0) to (x1, z1): a furrow, half-width r; grow: 0 as deep all along .. 1 from nothing. */
   trench(x0, z0, x1, z1, r, depth, o = {}) {

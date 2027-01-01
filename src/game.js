@@ -3888,7 +3888,6 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   if (!_FIRST) stage.add(new THREE.Mesh(CMD_RING_GEOM, _cmdRimMat())); stage.add(new THREE.Mesh(CMD_PULSE_GEOM, _cmdRingMat()));
   try { batchMovers([[spawnCars(stage, 16, 10, 40).concat(destr ? destr.cars : []), (c) => c.root], [destr ? destr.debris : null, (d) => d]], stage, camera, false); } catch (e) { warnOnce('prewarm|cars', '[prewarm] car spawn failed:', e); }
   if (!_FIRST) try { spawnCivilians(stage, 2, 10); } catch (e) { warnOnce('prewarm|civs', '[prewarm] civilian spawn failed:', e); }
-  try { world.ground?.warm?.(renderer); } catch (e) { warnOnce('prewarm|ground', '[prewarm] broken ground not staged:', e && e.message); } // (the street's picture and the blows' own code: the first crater of a run made both in its frame)
   // Gameplay set first: kaiju + enemies, and the whole scene (the GLB
   // buildings were just flushed in; after a level switch nothing of the new
   // city is linked yet). Awaited in full, with linked/total on the bar.
@@ -3944,6 +3943,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   for (const t of effectTextures()) _texQueue.add(t);
   await _preuploadTextures([scene, stage, kaijuRoot, rivalRoot]);
   _miniWarm(); // (the minimap layer's first paints, behind the loading screen)
+  try { world.ground?.warm?.(renderer); } catch (e) { warnOnce('prewarm|ground', '[prewarm] ground not warmed:', e && e.message); }
   // One warm frame behind the opaque loading screen, shadow pass back on and
   // the staged kaiju/enemies in the scene unculled: links the shadow-depth
   // variants (compile() can't build them) with nothing else queued.

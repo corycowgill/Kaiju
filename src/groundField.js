@@ -390,7 +390,7 @@ export class GroundField {
       if (b1 <= 0.02 && b0 <= 0) continue;
       let h1 = h0;
       // (two blows in one place: the deeper hole, the higher rim, never their sum; and no rim inside a hole)
-      if (b1 > 0.5) h1 = clamp(b0 <= 0.5 ? move : move < 0 ? Math.min(h0, move) : Math.max(h0, move * step01(-0.7, 0, h0)), -MAX_DEPTH, MAX_RIM);
+      if (b1 > 0.5) h1 = clamp(b0 <= 0.5 ? move : move < 0 ? Math.min(h0, move) : Math.max(h0, h0 < 0 ? h0 + (move - h0) * step01(-0.7, 0, h0) : move), -MAX_DEPTH, MAX_RIM);
       if (b <= 0.95) h1 = Math.max(h1, LIP - 9 * step01(0.55, 0.95, b));
       if (b === b0 && Math.abs(h1 - d[at]) < 0.004) continue; // (nothing new here)
       d[at + 1] = pack2(b0 > 0.5 ? d[at] : LIP, 1, 1); d[at] = h1;

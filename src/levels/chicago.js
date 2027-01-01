@@ -1165,6 +1165,7 @@ function mats() {
   };
   chicagoGround(_M.grass,'grass');chicagoGround(_M.lawn,'grass',.18);chicagoGround(_M.path,'pavement');
   chicagoGround(_M.curb,'pavement',1);chicagoGround(_M.seawall,'pavement',1);
+  for (const k of ['lot', 'ballast', 'gravel', 'sand', 'concrete']) _M[k].name = k; _M.trackBed.name = 'track bed'; _M.railSteel.name = 'rail steel'; _M.yellow.name = 'yellow line'; _M.whiteLine.name = 'white line'; // (groundSurface.js reads what the ground is by these)
   for (const m of Object.values(_M)) m.userData.shared = true;
   return _M;
 }

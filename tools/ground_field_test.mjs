@@ -1,0 +1,196 @@
+// The broken ground without a picture of it: the height field a blow is stamped into (src/groundField.js), and the reader that
+// finds out what a city's ground is made of and sets its sheets up to be cut open (src/groundSurface.js).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import * as THREE from 'three';
+import { GroundField, KIND, CELL, TILE, N, PAGE, AREA, PLATE, RISE, LIP, MAX_DEPTH, MAX_RIM, bowl, landing, press, sag, pack, pack2, hash2, plateX, plateZ, isHard, isBlocked, boxDist } from '../src/groundField.js';
+import { GroundSurface, readGround, kindOf, HOLE } from '../src/groundSurface.js';
+
+const ALL = (kind, clear = 30) => ({ at: () => kind, clear: () => clear });
+const field = (surface, tiles = 400) => { const F = new GroundField({ tiles, surface }); F.now = 10; return F; };
+/** Every sample that belongs to a tile, once: f(x, z, height to come, broken). */
+const each = (F, f) => { for (let p = 0; p < F.top; p++) if (F.used[p]) for (let j = 1; j <= N; j++) for (let i = 1; i <= N; i++) { const o = (p * AREA + j * PAGE + i) * 4; f(F.tx[p] * TILE + (i - 1) * CELL, F.tz[p] * TILE + (j - 1) * CELL, F.d[o], Math.floor(F.d[o + 3] / 65536) / 63.5, F.d[o + 3] & 15); } };
+const feet = (x, z, gap = 5.4) => [{ x: x - gap, z, yaw: -0.25, L: 6.6, W: 5, r: 6 }, { x: x + gap, z, yaw: 0.25, L: 6.6, W: 5, r: 6 }];
+
+test('numbers packed four to a sample come back as they were, and a float of 32 bits holds them whole', () => {
+  for (const b of [0, 0.5, 1, 1.37, 2]) for (const b0 of [0, 0.7, 2]) for (const burnt of [0, 0.4, 1]) for (const k of [0, 4, 10]) {
+    const v = pack(b, b0, burnt, k); assert.equal(Math.fround(v), v);
+    assert.ok(Math.abs(Math.floor(v / 65536) / 63.5 - b) < 0.009 && Math.abs((Math.floor(v / 512) & 127) / 63.5 - b0) < 0.009 && Math.abs(((v >> 4) & 31) / 31 - burnt) < 0.017 && (v & 15) === k);
+  }
+  for (const h of [-MAX_DEPTH, -0.5, 0, LIP, MAX_RIM]) for (const s of [0, 0.5, 1]) { const v = pack2(h, s, 1); assert.equal(Math.fround(v), v); assert.ok(Math.abs(Math.floor(v / 4096) / 256 - 8 - h) < 0.0021 && Math.abs(((v >> 6) & 63) / 63 - s) < 0.009 && (v & 63) === 63); }
+});
+
+test('the vertex shader throws the same dice as the field: the plates it draws are the plates the ground was broken along', () => {
+  const src = fs.readFileSync(new URL('../src/groundView.js', import.meta.url), 'utf8'), at = src.indexOf('float gHash( ivec2 c, int s )'), body = src.slice(at, src.indexOf('\n}', at));
+  const [, kx, ky, ks] = /c\.x \) \* (\d+)u \+ uint\( c\.y \) \* (\d+)u \+ uint\( s \) \* (\d+)u/.exec(body), [, r1, k2] = /n >> (\d+)u \) \) \* (\d+)u/.exec(body), [, r2, all] = /n >> (\d+)u \) \) \/ ([\d.]+)/.exec(body);
+  const u = (v) => BigInt.asUintN(32, BigInt(v)), glsl = (x, y, s) => { let n = u(u(x) * BigInt(kx) + u(y) * BigInt(ky) + u(s) * BigInt(ks)); n = u((n ^ (n >> BigInt(r1))) * BigInt(k2)); return Number(n ^ (n >> BigInt(r2))) / +all; };
+  for (let i = 0; i < 4000; i++) { const x = ((i * 7919) % 1601) - 800, z = ((i * 104729) % 1601) - 800, s = i % 70; assert.equal(glsl(x, z, s), hash2(x, z, s)); }
+  assert.match(src, /gHash\( c, 1 \+ s \), gHash\( c, 2 \+ s \)/); // (the plate's middle: plateX, plateZ)
+  // (and they are dice: even, and not the same in a row)
+  let sum = 0; for (let i = 0; i < 2000; i++) sum += hash2(i % 50, (i / 50) | 0, 3); assert.ok(Math.abs(sum / 2000 - 0.5) < 0.03);
+});
+
+test('a bowl: as deep as asked, a raised rim where it was asked for, flat past its reach, and no wall steeper than earth stands', () => {
+  for (const [r, depth] of [[4, 0.9], [6, 1.7], [8, 2.4]]) for (const seed of [1, 9, 40]) {
+    const s = bowl({ x: 3, z: -2, r, depth, seed }); let crest = 0, at = 0;
+    assert.ok(Math.abs(s.at(3, -2)[0] + depth) < 0.02);
+    for (let a = 0; a < 6.28; a += 0.7) for (let d = 0, was = null; d < r * 2.2; d += 0.25) {
+      const q = s.at(3 + Math.cos(a) * d, -2 + Math.sin(a) * d), h = q[0];
+      if (was !== null) assert.ok(Math.abs(h - was) / 0.25 < 1.15, `${r} u wide, ${depth} deep: a slope of ${(Math.abs(h - was) / 0.25).toFixed(2)}`);
+      was = h; if (h > crest) { crest = h; at = d; }
+      if (d > r * 1.95) assert.ok(q[1] < 0 && Math.abs(h) < 1e-6);
+    }
+    assert.ok(crest > depth * 0.2 && crest < depth * 0.5 && Math.abs(at - r) < r * 0.35);
+    for (let a = 0; a < 6.28; a += 0.3) { const q = s.at(3 + Math.cos(a) * (r * 2), -2 + Math.sin(a) * (r * 2)); assert.ok(q[1] <= 0 || (3 + Math.cos(a) * r * 2 <= s.x1)); }
+  }
+});
+
+test('a landing: two soles deep, a saddle between them; a sole alone in grass: a print, and none in a street', () => {
+  const s = landing({ feet: feet(0, 0), depth: 1.8 }), l = s.at(-5.4, 0)[0], m = s.at(0, 0)[0], r = s.at(5.4, 0)[0];
+  assert.ok(Math.abs(l + 1.8) < 0.1 && Math.abs(r + 1.8) < 0.1 && m < -0.3 && m > -1.5);
+  const p = press({ x: 2, z: 3, yaw: 0.4, L: 6.6, W: 5, depth: 0.5 });
+  const grass = field(ALL(KIND.GRASS)), street = field(ALL(KIND.ASPHALT)); grass.stamp(p); street.stamp(p); grass.now = 20;
+  assert.ok(grass.heightAt(2, 3) < -0.35 && grass.brokenAt(2, 3) > 0); assert.equal(street.count, 0);
+  const g = sag({ x: 0, z: 0, W: 14, D: 10, depth: 1.2, wide: 8 }), F = field(ALL(KIND.ASPHALT)); F.stamp(g); F.now = 60;
+  assert.ok(F.heightAt(9, 0) < -0.3, 'the street beside a lot sags'); assert.ok(Math.abs(F.heightAt(40, 0)) < 1e-6);
+});
+
+test('hard ground breaks along its plates: each goes whole or stays whole', () => {
+  const F = field(ALL(KIND.ASPHALT)); F.stamp(bowl({ x: 0.7, z: 0.3, r: 6, depth: 1.7 })); F.now = 20;
+  let broken = 0, whole = 0;
+  for (let iz = -6; iz < 6; iz++) for (let ix = -6; ix < 6; ix++) {
+    const x = plateX(ix, iz), z = plateZ(ix, iz), b = F.brokenAt(x, z) > 0;
+    if (b) broken++; else whole++;
+    // (round its middle, well inside: the nearest other middle is much farther off)
+    let near = 9; for (let b2 = -1; b2 <= 1; b2++) for (let a = -1; a <= 1; a++) if (a || b2) near = Math.min(near, Math.hypot(plateX(ix + a, iz + b2) - x, plateZ(ix + a, iz + b2) - z));
+    if (near > 1.7) for (let k = 0; k < 6; k++) assert.equal(F.brokenAt(x + Math.cos(k) * 0.25, z + Math.sin(k) * 0.25) > 0, b);
+  }
+  assert.ok(broken > 15 && whole > 40);
+  each(F, (x, z, h, b) => { if (b > 0.95) return; assert.ok(h >= LIP - 9 - 1e-6); if (b > 0.5 && b < 0.55) assert.ok(h >= LIP - 1e-6, 'the edge of a cut lies under the sheet beside it'); });
+});
+
+test('a standing house, water and a deck hold the ground at their feet', () => {
+  const W = [9, 0, Math.cos(0.5), Math.sin(0.5), 4, 6], S = { at: (x) => (x < -5 ? KIND.WATER : KIND.ASPHALT), clear: (x) => Math.max(0, x + 5) }, F = field(S);
+  F.stamp(bowl({ x: 1, z: 0, r: 7, depth: 2 }), { walls: [W] });
+  F.now = 30; let cut = 0;
+  each(F, (x, z, h, b) => { if (b <= 0.5) return; cut++; assert.ok(x > -5, `cut at ${x}: water`); assert.ok(boxDist(W, x, z) > 0, `cut under the house, ${boxDist(W, x, z)}`); if (h < -0.8) assert.ok(boxDist(W, x, z) > 0.5 && x > -4.4); });
+  assert.ok(cut > 200 && F.heightAt(1, 0) < -1.5);
+  const D = field(ALL(KIND.DECK, 0)); D.stamp(bowl({ x: 0, z: 0, r: 6, depth: 2 })); assert.equal(D.count, 0); // (a pier is not ground)
+  assert.ok([8, 9, 10].every(isBlocked) && [0, 1, 2, 3].every(isHard) && ![4, 5, 6, 7].some((k) => isHard(k) || isBlocked(k)));
+});
+
+test('two blows in one place never add up, and nothing goes deeper than the deepest there may be', () => {
+  const F = field(ALL(KIND.GRASS)), blow = bowl({ x: 0, z: 0, r: 6, depth: 1.5 }), low = () => { let m = 0; each(F, (x, z, h) => { m = Math.min(m, h); }); return m; };
+  F.stamp(blow); const once = low(); F.now = 20; F.stamp(blow); assert.ok(Math.abs(low() - once) < 0.01);
+  for (let k = 0; k < 6; k++) { F.now += 5; F.stamp(bowl({ x: k - 3, z: k % 2, r: 7, depth: 9, seed: k + 1 })); }
+  each(F, (x, z, h) => assert.ok(h >= -MAX_DEPTH - 1e-6 && h <= MAX_RIM + 1e-6));
+  // (no rim of a second blow standing in the hole of the first)
+  const G = field(ALL(KIND.ASPHALT)); G.stamp(bowl({ x: 0, z: 0, r: 7, depth: 2 })); G.now = 20; G.stamp(bowl({ x: 7, z: 0, r: 7, depth: 2, seed: 4 })); G.now = 40;
+  assert.ok(G.heightAt(0, 0) < -1.4, 'the second rim has filled the first hole');
+});
+
+test('the ground goes down as the front passes, and a clock set back finds it whole', () => {
+  const F = field(ALL(KIND.ASPHALT)); F.stamp(bowl({ x: 0, z: 0, r: 6, depth: 1.7 }), { speed: 20 });
+  F.now = 9.9; assert.ok(Math.abs(F.heightAt(0, 0)) <= LIP + 0.003);
+  F.now = 10 + RISE; const mid = F.heightAt(0, 0), edge = F.heightAt(3.5, 0); F.now = 12;
+  assert.ok(mid < -1.5 && edge > F.heightAt(3.5, 0) + 0.02, 'the front has not run out');
+  const deep = F.heightAt(0, 0); F.now = 15; F.stamp(bowl({ x: 1, z: 0, r: 7, depth: 2.6, seed: 2 }));
+  F.now = 14; assert.ok(Math.abs(F.heightAt(0, 0) - deep) < 0.01, 'between two blows it lies as the first left it');
+  F.now = 20; assert.ok(F.heightAt(0, 0) < deep - 0.5); assert.ok(Math.abs(F.restAt(0, 0) - F.heightAt(0, 0)) < 1e-6);
+});
+
+test('a blow written a little at a time ends as one written at once, and the same blows leave the same ground', () => {
+  const S = { at: (x, z) => (z > 3 ? KIND.GRASS : KIND.ASPHALT), clear: () => 25 }, A = field(S), B = field(S), C = field(S), blows = [landing({ feet: feet(0, 0), depth: 1.8, seed: 3 }), bowl({ x: 9, z: 6, r: 5, depth: 1.2, seed: 8 })];
+  for (const b of blows) { A.stamp(b); C.stamp(b); B.stamp(b, { later: true }); }
+  let n = 0; while (B.jobs.length) { B.run(0); n++; }
+  assert.ok(n > 8, `${n} goes`); assert.deepEqual(A.d, C.d);
+  const at = (F) => { const m = new Map(); each(F, (x, z, h, b, k) => m.set(x + ':' + z, [h, b, k])); return m; }, a = at(A), b = at(B);
+  assert.equal(a.size, b.size); for (const [k, v] of a) assert.deepEqual(b.get(k), v);
+});
+
+test('tiles meet: what two of them say of their seam is the same, and no cut stops at a tile that was never made', () => {
+  const S = { at: (x, z) => (x + z * 0.4 > 6 ? KIND.GRASS : KIND.PAVING), clear: () => 25 }, F = field(S); F.stamp(landing({ feet: feet(3, -2), depth: 1.8 })); F.stamp(bowl({ x: 20, z: 4, r: 7, depth: 1.5 }));
+  const at = (p, i, j) => { const o = (p * AREA + j * PAGE + i) * 4; return [F.d[o], F.d[o + 3]]; };
+  for (let p = 0; p < F.top; p++) for (const [dx, dz] of [[1, 0], [0, 1]]) {
+    const q = F.page(F.tx[p] + dx, F.tz[p] + dz);
+    for (let k = 1; k <= N + 1; k++) { const a = dx ? at(p, N + 1, k) : at(p, k, N + 1); if (q < 0) assert.ok(Math.floor(a[1] / 65536) / 63.5 <= 0.5); else assert.deepEqual(a, dx ? at(q, 1, k) : at(q, k, 1)); }
+  }
+});
+
+test('the field is full: prints far away make room, a crater and what lies near stays', () => {
+  const F = field(ALL(KIND.GRASS), 160); F.stamp(bowl({ x: 0, z: 0, r: 6, depth: 1.8 })); const deep = F.restAt(0, 0);
+  for (let k = 0; k < 160; k++) { F.now += 1; F.stamp(press({ x: 140 + k * 9, z: 60 + (k % 5) * 14, yaw: k, L: 6.6, W: 5, depth: 0.4 })); }
+  assert.ok(F.count <= 160 && F.top === 160 && F.at.size === F.count); assert.equal(F.restAt(0, 0), deep);
+  for (const [key, p] of F.at) assert.ok(F.used[p] && GroundField.key(F.tx[p], F.tz[p]) === key);
+  F.clear(); assert.equal(F.count, 0); assert.equal(F.heightAt(0, 0), 0);
+});
+
+// ------------------------------------------------------------------ the reader
+const named = (name, more = {}) => Object.assign(new THREE.MeshStandardMaterial(more), { name });
+const sheet = (x0, z0, x1, z1, y = 0) => { const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0, 4, 4); g.rotateX(-Math.PI / 2); g.translate((x0 + x1) / 2, y, (z0 + z1) / 2); return g; };
+const merge = (...gs) => { const P = [], ix = []; for (const g of gs) { const b = P.length / 3; P.push(...g.attributes.position.array); for (const i of g.index.array) ix.push(b + i); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3)); g.setIndex(ix); g.computeVertexNormals(); return g; };
+const block = (x, y, z, w, h, d) => { const g = new THREE.BoxGeometry(w, h, d); g.translate(x, y + h / 2, z); return g; };
+const town = () => {
+  const scene = new THREE.Scene(), add = (g, m) => { const o = new THREE.Mesh(g, m); scene.add(o); return o; }, out = { scene };
+  out.road = add(sheet(-50, -50, 50, 50), named('asphalt'));
+  out.lawn = add(sheet(10, 10, 40, 40, 0.03), named('lawn'));
+  out.line = add(sheet(-50, -1, 50, -0.8, 0.02), named('yellow line', { transparent: true }));
+  out.stone = named('granite'); // (a plaza's floor and the walls that stand on it, in one mesh; and the same stone on a wall elsewhere)
+  out.plaza = add(merge(block(-30, 0, 12, 12, 1.2, 0.4), sheet(-40, 10, -20, 30, 0.05), block(-30, 0, 28, 6, 9, 3)), out.stone);
+  out.wall = add(block(30, 0, -40, 20, 12, 2), out.stone);
+  out.pier = add(block(-40, 0, -40, 14, 1.1, 14), named('pier deck'));
+  return out;
+};
+const WORLD = (T, more = {}) => ({ bounds: { minX: -50, maxX: 50, minZ: -50, maxZ: 50 }, buildings: [], isWater: (x, z) => z > 44, ...more });
+
+test('the reader: each kind where it lies, and water, a deck and a hollow kept whole', () => {
+  const T = town(), S = readGround(T.scene, WORLD(T, { cut: (x, z) => x > 30 && x < 40 && z > -20 && z < -10 }));
+  for (const [x, z, k] of [[0, -20, KIND.ASPHALT], [25, 25, KIND.GRASS], [-25, 20, KIND.PAVING], [0, 47, KIND.WATER], [-40, -40, KIND.DECK], [35, -15, KIND.HOLLOW]]) assert.equal(S.at(x, z), k, `${x}, ${z}`);
+  assert.ok(S.clear(-40, -40) === 0 && S.clear(0, 47) === 0 && S.clear(35, -15) === 0 && Math.abs(S.clear(0, 34) - 10) < 2 && S.clear(0, -20) > 20);
+  assert.ok(Math.abs(S.deckTop(-40, -40) - 1.1) < 0.02 && S.deckTop(0, 0) === 0);
+  for (const [n, k] of [['Chicago track bed', KIND.GRAVEL], ['beach sand', KIND.SAND], ['brick walk', KIND.BRICK], ['road paint yellow', KIND.ASPHALT], ['reflecting pool', KIND.WATER]]) assert.equal(kindOf(named(n)), k, n);
+});
+
+test('the reader: a pier as low as the street is no ground, a broad landfill and a shore are', () => {
+  const T = town(), S = readGround(T.scene, WORLD(T, { isWater: (x, z) => z > 10 && (x < -45 || (x > -38 && x < 0)) }));
+  assert.equal(S.at(-41.5, 30), KIND.DECK); for (const [x, z] of [[-41, -5], [20, 30], [2, 30], [-20, 8]]) assert.ok(!isBlocked(S.at(x, z)), `${x}, ${z} is a ${S.at(x, z)}`);
+});
+
+test('the reader: every sheet that lies is cut by the mark, nothing that stands is, and not a triangle is lost', () => {
+  const T = town(), all = T.plaza.geometry.index.count / 3, S = readGround(T.scene, WORLD(T)), cut = (o) => o.material.stencilWrite && o.material.stencilFunc === THREE.NotEqualStencilFunc && o.material.stencilRef === HOLE;
+  assert.ok([T.road, T.lawn, T.line].every(cut)); assert.ok(!cut(T.wall) && !cut(T.pier) && !cut(T.plaza)); assert.ok(!T.stone.stencilWrite, 'the stone of the walls would have holes looked through it');
+  const lie = S.sheets.map((s) => s.mesh).find((o) => ![T.road, T.lawn, T.line].includes(o)); assert.ok(lie && cut(lie) && lie.parent === T.scene, 'the plaza floor is no sheet of its own');
+  const ix = T.plaza.geometry.index.array; let left = 0; for (let t = 0; t < ix.length; t += 3) if (ix[t] !== ix[t + 1]) left++;
+  assert.equal(left + lie.geometry.index.count / 3, all);
+  // (the house there falls and its mesh is wiped: its floor goes too; whole again, it is back)
+  const g = T.plaza.geometry, own = g.index.array.slice(), L = lie.geometry.index.array, was = L.slice();
+  g.index.array.fill(0); g.index.needsUpdate = true; S.follow(); assert.ok(L.every((v, i) => i % 3 === 0 || L[i - i % 3] === v), 'the floor of a house that is gone still lies there');
+  g.index.array.set(own); g.index.needsUpdate = true; S.follow(); assert.deepEqual(L, was);
+});
+
+test('the reader: no draw of its own for a street with a few kerbs on it, nor for a doorstep', () => {
+  const T = town(), before = T.scene.children.length, tile = (x, z) => { const g = new THREE.PlaneGeometry(0.6, 0.6); g.rotateX(-Math.PI / 2); g.translate(x, 0.04, z); return g; };
+  T.road.geometry = merge(T.road.geometry, block(0, 0, -20, 8, 0.6, 0.4)); // (32 triangles that lie, 12 of a kerb)
+  T.wall.geometry = merge(T.wall.geometry, ...Array.from({ length: 16 }, (_, i) => tile(24 + i * 0.7, -38))); T.scene.remove(T.plaza);
+  const S = readGround(T.scene, WORLD(T), null, true), P = T.wall.geometry.attributes.position, F = field(S);
+  assert.equal(T.scene.children.length, before - 1, 'a sheet was added'); assert.ok(T.road.material.stencilWrite && !T.wall.material.stencilWrite);
+  F.stamp(bowl({ x: 28, z: -36, r: 5, depth: 1.8 })); F.now = 20; for (const p of F.dirty) S.low.stir(F, p); for (let k = 0; k < 4; k++) S.low.run(F, F.now);
+  let left = 0; for (let v = 0; v < P.count; v++) if (P.array[v * 3 + 1] > 0.03 && P.array[v * 3 + 1] < 0.05 && F.brokenAt(P.array[v * 3], P.array[v * 3 + 2]) && Math.abs(F.heightAt(P.array[v * 3], P.array[v * 3 + 2])) > 0.02) left++;
+  assert.equal(left, 0, `${left} corners of a doorstep hang over the hole`);
+});
+
+test('the reader, a second city: a material cut itself is given back, and may be a wall there', () => {
+  const T = town(), road = T.road.material; readGround(T.scene, WORLD(T)); assert.ok(T.road.material === road && road.stencilWrite);
+  const U = town(); U.wall.material = road; readGround(U.scene, WORLD(U)); assert.ok(!road.stencilWrite || U.wall.material !== road, 'a wall with a hole in it');
+});
+
+test('what stands low on the street and belongs to a larger mesh goes down with it, by the clock, and comes back', () => {
+  const T = town(), S = readGround(T.scene, WORLD(T)), F = field(S), P = T.plaza.geometry.attributes.position, was = P.array.slice(), low = S.low;
+  assert.ok(low && low.size > 0);
+  F.stamp(bowl({ x: -35, z: 12, r: 6, depth: 1.8 })); F.now = 20; for (const p of F.dirty) low.stir(F, p); for (let k = 0; k < 4; k++) low.run(F, F.now);
+  let down = 0; for (let v = 0; v < P.count; v++) { const d = P.array[v * 3 + 1] - was[v * 3 + 1]; if (d < -0.05) down++; if (was[v * 3 + 1] > 2.2) assert.equal(d, 0, 'a tall wall was bent'); assert.ok(Number.isFinite(d)); }
+  assert.ok(down > 4, `${down} corners went down`);
+  F.now = 5; for (let k = 0; k < 4; k++) low.run(F, F.now); for (let v = 0; v < P.count; v++) assert.ok(Math.abs(P.array[v * 3 + 1] - was[v * 3 + 1]) < LIP + 0.01, 'before the blow it stood');
+  F.now = 20; for (let k = 0; k < 4; k++) low.run(F, F.now); low.reset(); assert.deepEqual(P.array, was);
+});
