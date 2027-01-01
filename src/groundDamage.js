@@ -89,7 +89,7 @@ export class GroundDamage {
   }
   _write({ shape, o, only }) {
     const R = Math.max(shape.x1 - shape.x0, shape.z1 - shape.z0) / 2, x = (shape.x0 + shape.x1) / 2, z = (shape.z0 + shape.z1) / 2;
-    const job = this.field.stamp(shape, { walls: this.walls(x, z, R, o.but), burnt: o.burnt, speed: o.speed, t: only ? this.world.time : o.t, only, later: !o.now });
+    const job = this.field.stamp(shape, { walls: this.walls(x, z, R, o.but), burnt: o.burnt, speed: o.speed, t: only ? this.world.time : o.t, only, later: !o.now, spread: true });
     if (!shape.soft) this.stir.push({ x0: shape.x0, x1: shape.x1, z0: shape.z0, z1: shape.z1, until: job.t + R * 1.5 / job.speed + 0.5, job });
     if (o.star && !only) for (const [a, b, r] of o.star) this.cracks.add(a, b, r, o.t, Math.min(1, 0.45 + 0.35 * shape.depth), shape.seed);
   }

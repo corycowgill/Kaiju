@@ -97,7 +97,7 @@ export function landing({ feet, depth, saddle = depth * 0.42, rim = depth * 0.34
   const F = feet.map((f) => ({ ...f, s: Math.sin(f.yaw), c: Math.cos(f.yaw), a: f.L / 2 * 1.08, b: f.W / 2 * 1.08 })), A = F[0], B = F[F.length - 1];
   const sx = B.x - A.x, sz = B.z - A.z, span = Math.hypot(sx, sz) || 1, sr = (A.r + B.r) * 0.36;
   return {
-    x: mx, z: mz, seed, depth,
+    x: mx, z: mz, seed, depth, spots: feet.map((f) => [f.x, f.z]),
     x0: Math.min(...feet.map((f) => f.x)) - far, x1: Math.max(...feet.map((f) => f.x)) + far, z0: Math.min(...feet.map((f) => f.z)) - far, z1: Math.max(...feet.map((f) => f.z)) + far,
     at(px, pz) {
       const w1 = 1 + ragged * (noise2(px * 0.21 + seed, pz * 0.21 - seed, seed) + 0.6 * noise2(px * 0.5 - seed, pz * 0.5 + seed, seed + 5));
@@ -302,13 +302,14 @@ export class GroundField {
   /** A shape into the ground at time t. walls: standing things that hold it, each [x, z, c, s, hw, hd]; burnt: 0..1;
    *  speed: of the front that runs out from the blow (u/s); only: one such box, and nothing outside it is touched (a lot
    *  that has come free inside an older blow). At once, or `later`: run() does it while there is time, the nearest to the
-   *  blow first. Returns the job: { area, deep } say what has been broken so far. */
-  stamp(shape, { walls = [], burnt = 0, t = this.now, speed = 35, only = null, later = false } = {}) {
+   *  blow first; or `spread`: where it struck at once, and what the front reaches later in the next frames if there is no time
+   *  now (a whole crater was 10 ms of the frame a phone landed in). Returns the job: { area, deep } say what has been broken so far. */
+  stamp(shape, { walls = [], burnt = 0, t = this.now, speed = 35, only = null, later = false, spread = false } = {}) {
     const tx0 = Math.floor((shape.x0 - CELL) / TILE), tx1 = Math.floor((shape.x1 + CELL) / TILE), tz0 = Math.floor((shape.z0 - CELL) / TILE), tz1 = Math.floor((shape.z1 + CELL) / TILE);
-    const tiles = [];
+    const tiles = [], spots = shape.spots || [[shape.x, shape.z]]; // (spots: where it struck. A sole's own tiles lie within 9 u of its middle)
     for (let tz = tz0; tz <= tz1; tz++) for (let tx = tx0; tx <= tx1; tx++) {
       const mx = (tx + 0.5) * TILE, mz = (tz + 0.5) * TILE;
-      if (!only || boxDist(only, mx, mz) < TILE * 0.72 + CELL) tiles.push([tx, tz, Math.hypot(mx - shape.x, mz - shape.z)]);
+      if (!only || boxDist(only, mx, mz) < TILE * 0.72 + CELL) { let far = Infinity; for (const [x, z] of spots) far = Math.min(far, Math.hypot(mx - x, mz - z)); tiles.push([tx, tz, far]); }
     }
     tiles.sort((a, b) => a[2] - b[2]);
     // the plates it breaks: asked once each, here
@@ -319,7 +320,10 @@ export class GroundField {
       P[o + 2] = shape.at(x, z)[1] > (hash2(ix, iz, 4) - 0.35) * PLATE * 0.8 ? 1 : 0;
     }
     const job = { shape, walls, burnt, t, speed, only, tiles, i: 0, P, px0, pz0, pw, pd, area: 0, deep: 0, done: [] };
-    if (later) this.jobs.push(job); else { while (job.i < tiles.length) this._tile(job, tiles[job.i++]); this.dim.push(...job.done); }
+    if (later) { this.jobs.push(job); return job; }
+    const t0 = performance.now();
+    while (job.i < tiles.length && (!spread || shape.soft || tiles[job.i][2] < 9.1 || performance.now() - t0 < 2.5)) this._tile(job, tiles[job.i++]);
+    if (job.i < tiles.length) this.jobs.unshift(job); else this.dim.push(...job.done);
     return job;
   }
   /** The blows still to be written, for at most ms milliseconds (one tile at the least). */

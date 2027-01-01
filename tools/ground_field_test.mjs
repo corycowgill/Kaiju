@@ -105,8 +105,14 @@ test('a blow written a little at a time ends as one written at once, and the sam
   for (const b of blows) { A.stamp(b); C.stamp(b); B.stamp(b, { later: true }); }
   let n = 0; while (B.jobs.length) { B.run(0); n++; }
   assert.ok(n > 8, `${n} goes`); assert.deepEqual(A.d, C.d);
+  // (spread: where it struck is there at once, the rest in the next frames)
+  const D = field(S), clock = performance.now; let ms = 0; performance.now = () => (ms += 1); // (a slow phone: a tile takes a millisecond)
+  let job; try { D.stamp(blows[1], { later: true }); job = D.stamp(blows[0], { spread: true }); } finally { performance.now = clock; }
+  D.now += 0.3; for (const f of feet(0, 0)) for (const [u, v] of [[0, 0], [2, 0], [-2, 0], [0, 2.6], [0, -2.6]]) assert.ok(D.heightAt(f.x + u, f.z + v) < -1.2, 'a sole hangs over whole street');
+  assert.ok(job.i < job.tiles.length && D.jobs[0] === job && !D.dim.length, `${job.i} of ${job.tiles.length}`);
+  while (D.jobs.length) D.run(0); assert.ok(job.i === job.tiles.length && job.tiles.slice(0, 6).every((t) => t[2] < 9.1)); D.now = A.now;
   const at = (F) => { const m = new Map(); each(F, (x, z, h, b, k) => m.set(x + ':' + z, [h, b, k])); return m; }, a = at(A), b = at(B);
-  assert.equal(a.size, b.size); for (const [k, v] of a) assert.deepEqual(b.get(k), v);
+  const c = at(D); assert.equal(a.size, b.size); assert.equal(a.size, c.size); for (const [k, v] of a) { assert.deepEqual(b.get(k), v); assert.deepEqual(c.get(k), v); }
 });
 
 test('tiles meet: what two of them say of their seam is the same, and no cut stops at a tile that was never made', () => {
