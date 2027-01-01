@@ -107,11 +107,21 @@ function cuttable(m) {
   return c;
 }
 
+/** A merged mesh drawn as an instanced mesh of one, all of it lying flat on the street (paint, the strip along a platform): it is cut
+ *  where a hole opens, as the ground is. */
+function lowOne(o) {
+  const g = o.geometry, e = o.instanceMatrix.array;
+  if (!o.visible || o.material.transparent || o.material.stencilWrite || e[0] !== 1 || e[5] !== 1 || e[13] !== 0) return false;
+  if (!g.boundingBox) g.computeBoundingBox();
+  return g.boundingBox.max.y < 0.5 && g.boundingBox.min.y > -0.1;
+}
+
 /** Go through a built city. Returns its GroundSurface. skip: objects that are not the city's. */
 export function readGround(scene, world, skip = null) {
   const S = new GroundSurface(world.bounds), report = [], sheets = S.sheets = [];
   for (const o of [...scene.children]) {
     if (!o.isMesh || !o.geometry || !o.geometry.attributes.position || Array.isArray(o.material) || (skip && skip.has(o)) || o.userData.rubblePool || o.userData.vfxPool || o.userData.groundView) continue;
+    if (o.isInstancedMesh && o.count === 1 && !o.userData.lodFar && lowOne(o)) { o.material = cuttable(o.material); continue; }
     if (o.isInstancedMesh || o.isSkinnedMesh || o.userData.backdrop || o.userData.outerGround || o.userData.lodFar) continue;
     const m = o.material, g = o.geometry, P = g.attributes.position;
     if (o.matrixAutoUpdate) o.updateMatrix();

@@ -3,6 +3,7 @@
 // stadiums; the cuts they lie in, the platforms, the gates at the crossings. The cars themselves: seattleTrains.js; the wires:
 // seattleWires.js. Units: .2 u a metre. +X east, -Z north.
 import * as THREE from 'three';
+import { trackAhead, layCar, moving } from '../groundStand.js';
 import { skin } from './seattleKit.js';
 import { Beds, Skin, METAL, GLOW, SHINY, groundOf, along, hash } from './seattleParkKit.js';
 import { inRing } from './sunken.js';
@@ -57,6 +58,7 @@ const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Eule
 /** The trains. One kind of car is one mesh. A train goes its legs one after the other and round again: a leg that ends in a stub is left
  *  the other way about, one that ends under the ground or past the edge of the map is run right out of. A car that is trodden on or
  *  struck goes over on its side and the rest of its train stands; struck again it is broken up. */
+const _LEVEL = { y: 0, a: 0 };
 class Stock {
   constructor(c) { this.c = c; this.kinds = {}; this.trains = []; this.turns = 0; }
 
@@ -96,8 +98,9 @@ class Stock {
       const K = this.kinds[q.k]; let m = _none;
       if (q.state < 2 && !q.hid) {
         const r = Math.min(1, q.over), a = (1 - (1 - r) * (1 - r)) * 1.5, nx = Math.cos(q.ry), nz = -Math.sin(q.ry), out = q.dx + q.side * r * 0.5;
-        _e.set(q.pitch, q.ry + (q.state ? q.side * r * 0.12 : q.dx), -q.side * a); _q.setFromEuler(_e);
-        m = _m.compose(_v.set(q.x + nx * out, q.y - (q.high || 0) * r * r + Math.sin(r * Math.PI) * 0.35 + Math.sin(a) * q.w / 2, q.z + nz * out), _q, _one);
+        const G = q.y > 0.6 && !q.high ? _LEVEL : layCar(q.x + nx * out, q.z + nz * out, Math.sin(q.ry), Math.cos(q.ry), q.len), g = q.high ? r * r : 1; // (off its track it lies on what ground there is)
+        _e.set(q.pitch - G.a * g, q.ry + (q.state ? q.side * r * 0.12 : q.dx), -q.side * a); _q.setFromEuler(_e);
+        m = _m.compose(_v.set(q.x + nx * out, G.y * g + q.y - (q.high || 0) * r * r + Math.sin(r * Math.PI) * 0.35 + Math.sin(a) * q.w / 2, q.z + nz * out), _q, _one);
       }
       for (const im of K.im) { im.setMatrixAt(q.i, m); im.instanceMatrix.needsUpdate = true; }
     }
@@ -130,9 +133,10 @@ class Stock {
     if (t.wait > 0) { t.wait -= dt; t.v = 0; t.free?.(t); return; }
     const end = L.out ? L.path.total + t.span + 1 : L.path.total; let to = end, stop = -1;
     if (L.stops) for (let i = 0; i < L.stops.length; i++) { const d = Math.min(L.path.total, L.stops[i] + t.span / 2); if (!t.done.has(i) && d > t.head - 0.6 && d < to + 0.01) { to = d; stop = i; } }
+    const torn = L.path && t.head >= 0 && t.head <= L.path.total ? trackAhead(L.path.at, t.head, 1, 14, true) : 14; if (t.head + torn < to) { to = t.head + torn; if (torn < 0.1) { t.v = 0; return; } } // (the track is torn up there)
     const room = Math.max(0, to - t.head); let want = Math.min(t.speed, Math.sqrt(2 * t.brake * room) + 0.12); if (t.free) want = Math.min(want, t.free(t));
     t.v = Math.max(0, t.v + Math.max(-t.brake * 2.4 * dt, Math.min(t.pull * dt, want - t.v))); t.head += Math.min(room, t.v * dt); if (t.v > 0) t.moved = true;
-    if (room > 0.05) return;
+    if (room > 0.05 || torn < 14) return;
     t.v = 0; if (stop >= 0 && to < end - 0.01) { t.done.add(stop); t.wait = t.dwell; return; }
     // (the next leg: out of sight it starts from the beginning, at a stub it goes back the way it came)
     t.leg = (t.leg + 1) % t.legs.length; t.done.clear(); const N = t.legs[t.leg];
@@ -335,7 +339,7 @@ export function layRails({ scene, world, lite, animators, net, data: R, dig, add
   let tread = 0;
   animators.push({ update(dt) {
     dt = Math.min(dt, 0.1);
-    for (const t of S.trains) { S.run(t, dt); for (const q of t.cars) if (q.state === 1 && q.over < 1) { q.over = Math.min(1, q.over + dt * 1.7); t.moved = true; } if (t.moved) { S.set(t); S.pose(t); t.moved = false; } }
+    for (const t of S.trains) { S.run(t, dt); for (const q of t.cars) if (q.state === 1 && q.over < 1) { q.over = Math.min(1, q.over + dt * 1.7); t.moved = true; } else if (!t.moved && moving(q.x, q.z)) t.moved = true; if (t.moved) { S.set(t); S.pose(t); t.moved = false; } }
     const kp = world?.kaijuPos; tread -= dt; if (kp && tread <= 0) { tread = 0.12; if ((kp.y || 0) < 2) S.near(kp.x, kp.z, (world.tread ?? 1) < 1 ? 1 : 1.5); }
   } });
   return { trains: S.trains.length, gates: GATE.length, stock: S, slu: slu[0].path.total, fh: fh[0].path.total };

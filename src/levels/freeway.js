@@ -7,6 +7,7 @@
 // All of a city's decks are four meshes (concrete, asphalt, white and yellow paint) and its traffic one or two for each kind
 // of car, however much freeway there is; a length that falls moves its own vertices in them.
 import * as THREE from 'three';
+import { restY, stirs } from '../groundStand.js';
 import { LEVEL_KIT as LK } from './chicago.js';
 
 const STEP = 1.5, PIECE = 12, RAIL = 0.24, GIRDER = 0.42, LANE = 1.5;
@@ -284,8 +285,8 @@ export function raiseFreeways({ K, scene, world, buildings, grid, animators, way
         const ahead = c.D.pieces[Math.min(c.D.pieces.length - 1, Math.floor((c.s + 3.2) / c.D.per))], here = c.D.pieces[Math.min(c.D.pieces.length - 1, Math.floor(c.s / c.D.per))];
         if (here && all(here)) c.stop = true;
         else if (!(ahead && all(ahead)) && !(bed && cars.some((q) => q.flat && q.D === c.D && q.s > c.s && q.s - c.s < 2.6 && Math.abs(q.o - c.o) < 1))) { c.s += c.v * dt; if (c.s > c.D.total - 0.2) { c.s = 0.2; c.i = 0; } }
-      } else if (c.done) continue;
-      place(c); c.x = _at.x; c.y = _at.y; c.z = _at.z; if (c.flat) { c.done = true; ONE.y = 0.24; }
+      } else if (c.done && !(c.flat && stirs().length)) continue;
+      place(c); c.x = _at.x; c.y = _at.y; c.z = _at.z; if (c.flat) { c.done = true; ONE.y = 0.24; _at.y += restY(c.x, c.z); }
       M4.compose(V.set(_at.x, _at.y, _at.z), Q4.setFromEuler(E.set(_at.rx, _at.ry, 0, 'YXZ')), ONE); ONE.y = 1;
       if (c.stop && !c.flat && _at.piece) { fallen(_at.piece, Math.max(0, _at.piece.t), F4); M4.premultiply(F4); if (_at.piece.t >= 1) c.done = true; }
       for (const im of fleet[c.kind]) im.setMatrixAt(c.slot, M5.multiplyMatrices(M4, im.userData.local));

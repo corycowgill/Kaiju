@@ -4,6 +4,7 @@
 // the street when it is kicked in, and all go when the house does. Desktops only: phones have the kit's own blocks there.
 // Units: .2 u a metre. +X east, -Z north.
 import * as THREE from 'three';
+import { drape } from '../groundStand.js';
 import { Q_LOW } from '../quality.js';
 import { Mason, smooth } from './dcMason.js';
 import { along } from './dcOrders.js';
@@ -60,7 +61,7 @@ export function layGrounds({ scene, world, animators, buildings, shut }, houses,
   for (const p of parts) p.mesh = mesh.get(p.k);
   const mark = (p, a, b) => { const t = p.mesh.geometry.attributes.position; t.addUpdateRange(a * 3, (b - a) * 3); t.needsUpdate = true; };
   /** One bay on its face, out into the street. */
-  const fell = (p, o) => { o.down = true; const A = p.mesh.geometry.attributes.position.array; for (let v = o.a * 3; v < o.b * 3; v += 3) { const X = A[v] - o.x, Z = A[v + 2] - o.z, y = A[v + 1], out = X * o.s + Z * o.c, u = X * o.c - Z * o.s; A[v] = o.x + u * o.c + (y * 0.94 + 0.1) * o.s; A[v + 2] = o.z - u * o.s + (y * 0.94 + 0.1) * o.c; A[v + 1] = 0.07 + out * 0.5 + Math.abs(u) * 0.03; } mark(p, o.a, o.b); };
+  const fell = (p, o) => { o.down = true; const A = p.mesh.geometry.attributes.position.array; for (let v = o.a * 3; v < o.b * 3; v += 3) { const X = A[v] - o.x, Z = A[v + 2] - o.z, y = A[v + 1], out = X * o.s + Z * o.c, u = X * o.c - Z * o.s; A[v] = o.x + u * o.c + (y * 0.94 + 0.1) * o.s; A[v + 2] = o.z - u * o.s + (y * 0.94 + 0.1) * o.c; A[v + 1] = 0.07 + out * 0.5 + Math.abs(u) * 0.03; } mark(p, o.a, o.b); drape(p.mesh.geometry.attributes.position, o.a, o.b - o.a); };
   /** All of a house: it goes down with the walls behind it. */
   const gone = (p) => { p.down = true; const A = p.mesh.geometry.attributes.position.array; for (let v = p.a * 3 + 1; v < p.z * 3; v += 3) A[v] = -3; mark(p, p.a, p.z); };
   let turnOf = 0;

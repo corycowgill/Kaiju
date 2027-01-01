@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { groundY, intoHole, stirs, stirring } from '../groundStand.js';
 import { createCrowdRoutes } from './crowdRoutes.js';
 
 let authoredPerson = null, shirtAtlas = null;
@@ -198,6 +199,7 @@ export function animateCrowd(c, { world, buildings, gates, isWater, bounds }) {
         else c.panic[i] = Math.max(0, c.panic[i] - step);
         if (c.panic[i] <= delay[i]) {
           if (motion.getY(i)) { motion.setY(i, 0); dirty = true; }
+          if (stirs().length && stirring(x, z)) { c.im.getMatrixAt(i, pose.matrix); pose.matrix.elements[13] = .04 + groundY(x, z); c.im.setMatrixAt(i, pose.matrix); dirty = true; } // (the ground goes from under him)
           continue;
         }
         if (!snapped) snap();
@@ -247,12 +249,12 @@ export function animateCrowd(c, { world, buildings, gates, isWater, bounds }) {
         const side = i % 2 ? 1 : -1;
         for (const turn of [0, .6 * side, -.6 * side, 1.2 * side, -1.2 * side, 2.1 * side]) {
           const a = yaw + turn, vx = Math.sin(a), vz = Math.cos(a);
-          if (blocked(x + vx * .85, z + vz * .85) || blocked(x + vx * travel, z + vz * travel)) continue;
+          if (blocked(x + vx * .85, z + vz * .85) || blocked(x + vx * travel, z + vz * travel) || intoHole(x, z, x + vx * .85, z + vz * .85)) continue;
           c.pts[i * 2] = x + vx * travel; c.pts[i * 2 + 1] = z + vz * travel;
           c.heading[i] += Math.atan2(Math.sin(a - c.heading[i]), Math.cos(a - c.heading[i])) * Math.min(1, step * 12);
           moved = true; break;
         }
-        pose.position.set(c.pts[i * 2], .04, c.pts[i * 2 + 1]);
+        pose.position.set(c.pts[i * 2], .04 + groundY(c.pts[i * 2], c.pts[i * 2 + 1]), c.pts[i * 2 + 1]);
         pose.rotation.set(moved ? .14 : 0, c.heading[i], 0); pose.scale.setScalar(sizes[i]);
         pose.updateMatrix(); c.im.setMatrixAt(i, pose.matrix);
         motion.setY(i, motion.getY(i) + ((moved ? 1 : .2) - motion.getY(i)) * Math.min(1, step * 8)); dirty = true;

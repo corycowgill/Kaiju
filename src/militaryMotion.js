@@ -205,6 +205,7 @@ export function moveMilitary(actor, dt, world, dx, dz, speed, radius = 2, airbor
     }
     if (actor._swerve) { const c = Math.cos(actor._swerve), s = Math.sin(actor._swerve), x = dx * c - dz * s; dz = dx * s + dz * c; dx = x; }
   }
+  if (!airborne && actor._gs && actor._gs.g < -.6 && actor.type !== 'boss') speed *= .6; // (down in a crater: groundUnits.js)
   const length = Math.hypot(dx, dz);
   const a = 1 - Math.exp(-dt * (airborne ? 3 : 7)), stopped = actor._stagger > 0;
   actor._vx += ((length && !stopped ? dx / length * speed : 0) - actor._vx) * a;

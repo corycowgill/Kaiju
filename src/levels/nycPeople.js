@@ -2,6 +2,7 @@
 // pavements and over the crossings round the player, and standing about where people stand: Times Square, the plazas, the stops.
 // They are a thousand at most and all of them near: one left far behind walks in again out of sight. Desktop only.
 import * as THREE from 'three';
+import { groundY, intoHole, stirs, stirring } from '../groundStand.js';
 import { createFestivalPeople, festivalPersonHeight, festivalPeopleReady } from './festivalPeople.js';
 import { PERSON_H } from '../scale.js';
 
@@ -36,7 +37,7 @@ export function buildPeople(c, { walks, runs = [], places, built, count = 720 })
   const x = new Float32Array(n), z = new Float32Array(n), y = new Float32Array(n), yaw = new Float32Array(n), v = new Float32Array(n), fear = new Float32Array(n), dead = new Float32Array(n), size = new Float32Array(n);
   const walk = new Int32Array(n).fill(-1), to = new Uint8Array(n), side = new Float32Array(n), spot = new Int32Array(n).fill(-1), taken = new Set(), m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), at = new THREE.Vector3(), s = new THREE.Vector3();
   const ball = new THREE.Sphere(new THREE.Vector3(), 1.5);
-  const put = (i, run) => { q.setFromAxisAngle(up, yaw[i]); m.compose(at.set(x[i], 0.045 + y[i], z[i]), q, s.setScalar(size[i])); im.setMatrixAt(i, m); motion.setXYZ(i, motion.getX(i), run, 1); };
+  const put = (i, run) => { q.setFromAxisAngle(up, yaw[i]); m.compose(at.set(x[i], 0.045 + y[i] + groundY(x[i], z[i]), z[i]), q, s.setScalar(size[i])); im.setMatrixAt(i, m); motion.setXYZ(i, motion.getX(i), run, 1); };
   for (let i = 0; i < n; i++) { size[i] = scale * (0.92 + rnd() * 0.15); v[i] = PERSON_H * (0.62 + rnd() * 0.3); motion.setXYZ(i, rnd() * 40, 0, 1); im.setMatrixAt(i, m.makeScale(0, 0, 0)); x[i] = 1e5; }
   const near = []; // (the walks round the player, by their length)
   let nearAt = [1e9, 0], nearLen = 0, thick = 0; // (thick 1: so many places to stand round here that two in three do)
@@ -82,10 +83,10 @@ export function buildPeople(c, { walks, runs = [], places, built, count = 720 })
         if (fear[i] > 0) {
           // (away from it, round whatever stands in the way)
           const a0 = Math.atan2(dx, dz) + Math.sin(i * 2.4) * 0.5, go = PERSON_H * 3 * step;
-          for (const t of [0, 0.7, -0.7, 1.5, -1.5]) { const a = a0 + (i % 2 ? t : -t), nx = x[i] + Math.sin(a) * go, nz = z[i] + Math.cos(a) * go; if (built(nx + Math.sin(a) * 0.4, nz + Math.cos(a) * 0.4) || c.isWater(nx, nz)) continue; x[i] = nx; z[i] = nz; yaw[i] += Math.atan2(Math.sin(a - yaw[i]), Math.cos(a - yaw[i])) * Math.min(1, step * 10); break; }
+          for (const t of [0, 0.7, -0.7, 1.5, -1.5]) { const a = a0 + (i % 2 ? t : -t), nx = x[i] + Math.sin(a) * go, nz = z[i] + Math.cos(a) * go; if (built(nx + Math.sin(a) * 0.4, nz + Math.cos(a) * 0.4) || c.isWater(nx, nz) || intoHole(x[i], z[i], nx, nz)) continue; x[i] = nx; z[i] = nz; yaw[i] += Math.atan2(Math.sin(a - yaw[i]), Math.cos(a - yaw[i])) * Math.min(1, step * 10); break; }
           y[i] = 0; if (spot[i] >= 0) { taken.delete(spot[i]); spot[i] = -1; } walk[i] = -1; put(i, 1); continue;
         }
-        if (spot[i] >= 0) { if (spots[spot[i]][5]?.destroyed) fear[i] = 4; continue; } // (standing; what one stood on has gone)
+        if (spot[i] >= 0) { if (spots[spot[i]][5]?.destroyed) fear[i] = 4; if (stirs().length && stirring(x[i], z[i])) { m.fromArray(im.instanceMatrix.array, i * 16); m.elements[13] = 0.045 + y[i] + groundY(x[i], z[i]); im.setMatrixAt(i, m); } continue; } // (standing; what one stood on has gone)
         if (walk[i] < 0) { // (it is over: to the nearest pavement)
           let best = 1e9; for (const j of near) { const w = W[j], e = Math.hypot((w.x0 + w.x1) / 2 - x[i], (w.z0 + w.z1) / 2 - z[i]); if (e < best) { best = e; walk[i] = j; } }
           if (walk[i] < 0) continue; to[i] = i & 1; side[i] = 0;
@@ -93,7 +94,7 @@ export function buildPeople(c, { walks, runs = [], places, built, count = 720 })
         if (d2 > 80 * 80 && (i & 1) !== (beat & 1)) continue; // (far off: every other time)
         const w = W[walk[i]], e = to[i], ox = -(w.z1 - w.z0) / w.l * side[i], oz = (w.x1 - w.x0) / w.l * side[i], tx = (e ? w.x1 : w.x0) + ox - x[i], tz = (e ? w.z1 : w.z0) + oz - z[i], l = Math.hypot(tx, tz), runs = w.run && i & 3, go = v[i] * step * (d2 > 80 * 80 ? 2 : 1) * (runs ? 2.1 : 1);
         if (l < 0.25) { const on = w.next[e]; if (on.length && rnd() < 0.92) { const [j, f] = on[Math.floor(rnd() * on.length)]; walk[i] = j; to[i] = 1 - f; } else to[i] = 1 - e; continue; }
-        const a = Math.atan2(tx, tz); x[i] += tx / l * go; z[i] += tz / l * go; yaw[i] += Math.atan2(Math.sin(a - yaw[i]), Math.cos(a - yaw[i])) * Math.min(1, step * 6);
+        const a = Math.atan2(tx, tz); if (intoHole(x[i], z[i], x[i] + tx / l * go, z[i] + tz / l * go)) { to[i] = 1 - e; continue; } x[i] += tx / l * go; z[i] += tz / l * go; yaw[i] += Math.atan2(Math.sin(a - yaw[i]), Math.cos(a - yaw[i])) * Math.min(1, step * 6);
         put(i, runs ? 1 : 0.2);
       }
       first = false; motion.needsUpdate = true; im.instanceMatrix.needsUpdate = true;

@@ -4,6 +4,8 @@
 //
 // Originally this module also imported three.quarks BatchedRenderer for
 // future GPU particle emitters. That import was removed because (a) no
+import { groundY } from './groundStand.js';
+import { outsideHoles } from './groundSurface.js';
 // quarks emitters are actually used yet, and (b) the unpkg ESM build was
 // failing to resolve the bare `three` specifier in some browsers, which
 // broke the entire import chain (vfx.js -> effects.js -> game.js) and
@@ -530,10 +532,10 @@ function _disposeFlip(m) {
 const _MAX_SCORCH = 28;
 const _scorchPool = [];
 let _scorchCursor = 0, _scorchMat = null;
-const _scorchMaterial = (map) => new THREE.MeshStandardMaterial({
+const _scorchMaterial = (map) => outsideHoles(new THREE.MeshStandardMaterial({ // (where a hole opens under it, it is gone with the street)
   map, transparent: true, opacity: 0.9, depthWrite: false, roughness: 1.0, metalness: 0,
   polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4,
-});
+}));
 const _G_SCORCH = new THREE.PlaneGeometry(1, 1);
 _G_SCORCH.rotateX(-Math.PI / 2);
 function _placeScorch(world, pos, radius) {
@@ -1194,7 +1196,7 @@ const _wreckFireSlot = _slotLimiter(PMUL >= 1 ? 7 : (PMUL >= 0.5 ? 4 : 2));
 function _spawnWreckFire(opts) {
   const { world, pos, args = [] } = opts, life = args[0] || 7, size = args[1] || 3;
   if (!_flipTex.fire_loop_8x8 || !_flipTex.smoke_plume_8x8 || !_wreckFireSlot(life)) return null;
-  return _spawnBurning(world, _v1.set(pos.x, pos.y + 0.15, pos.z), life, size * 1.25, size * 4.2, 4, 12);
+  return _spawnBurning(world, _v1.set(pos.x, pos.y + 0.15 + (pos.y < 2 ? groundY(pos.x, pos.z) : 0), pos.z), life, size * 1.25, size * 4.2, 4, 12);
 }
 
 function _spawnSmokePuffShader(opts) {

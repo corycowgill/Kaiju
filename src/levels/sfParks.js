@@ -7,6 +7,7 @@
 // and flagpoles are props that tip over (propFall.js); a pavilion or a plinth is a building in a mesh shared by many (oneMesh.js);
 // what a kaiju can pull up and throw has a mesh of its own (place with own).
 import { Q_LOW } from '../quality.js';
+import { drape } from '../groundStand.js';
 import * as THREE from 'three';
 import { Paint, sfStone, smooth, rect } from './sfPaint.js';
 import { hash, slab } from './grantPark.js';
@@ -80,6 +81,7 @@ function treadable(world, mesh, pieces) {
         c[i] = c[c.length - 1]; c.pop();
         const A = pos.array, jx = (hash(p.x, p.z) - 0.5) * 0.12, jz = (hash(p.z, p.x) - 0.5) * 0.12;
         for (let v = p.at * 3; v < (p.at + p.n) * 3; v += 3) { A[v] += jx; A[v + 1] = p.y + 0.068 + Math.max(0, A[v + 1] - p.y - 0.05) * 0.1; A[v + 2] += jz; }
+        drape(pos, p.at, p.n);
         a = Math.min(a, p.at); b = Math.max(b, p.at + p.n);
       }
     }

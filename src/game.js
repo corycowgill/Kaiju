@@ -52,6 +52,9 @@ import { createResolutionState, resolutionForFrame, stepOnlineFrame, frameSecond
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
 import { addGroundCracks } from './groundMarks.js';
 import { GroundDamage } from './groundDamage.js';
+import { carWrecks, tickCarGround, clearWrecks } from './groundCars.js';
+import { unitsOnGround } from './groundUnits.js';
+import { standOn, tickStand, groundY, restY, broken, stance, newStance, settleTo } from './groundStand.js';
 import { createClimb, shapeFrom, boxShape } from './miniClimb.js';
 import { MINI, MINI_SIZE, MINI_DAMAGE, MINI_PACE, MINI_REACH, miniWorld, miniOf } from './miniKaiju.js';
 import { KAIJU_POWERS, bigLens, spawnKaijuPower, spawnPowerAftermath, spawnPowerAccent, spawnPowerStomp, stompFront, updateKaijuPowers, resetKaijuPowers, liveKaijuPowers, stagePowerDecals, ensurePowerArt } from './kaijuPowers.js';
@@ -1700,6 +1703,7 @@ function buildWorldCity() {
   window.__barrier = res.barrier || _tokyoBarrier;
   applyLevelLook(_onRange() || _onFirst() ? 'chicago' : world.stage);
   world.ground = new GroundDamage(scene, world, _sceneBaseline); // (what the streets are made of, and how they break)
+  standOn(world.ground); clearWrecks();
   _dressStage();
 }
 /** Winter: snow for all that stands in the city (after a build, and again once its models are placed, before anything links). */
@@ -8695,6 +8699,7 @@ function updateCamera(dt=1/60) {
     if (world._shakeTime <= 0) world._shakeMag = 0;
   }
   camera.position.lerp(target, cameraFollowAlpha(dt));
+  if (broken()) _camOverGround(camera.position, m);
   if (chase && _climb.on && !_climb.wall) _roofKeep(_camHead, camera.position, m);
   if (chase) _chase.settle(_camHead, camera.position, Math.max(_chaseArm.girth, _chaseArm.crown) + 5 * m);
   _camLook.copy(_camHead);
@@ -8716,6 +8721,13 @@ function updateCamera(dt=1/60) {
   }
   _camLookPrev.copy(_camLook);
   camera.lookAt(_camLook);
+}
+
+/** The lens stays over the ground there is: the rim of a crater is as high as a small kaiju's knee, and one that stands in a hole looks
+ *  out over its edge, not into it. */
+function _camOverGround(p, m) {
+  const e = 1.1 * m + 0.25, h = Math.max(groundY(p.x, p.z), groundY(p.x + e, p.z), groundY(p.x - e, p.z), groundY(p.x, p.z + e), groundY(p.x, p.z - e)) + 0.35 + 1.1 * m;
+  if (p.y < h) p.y = h;
 }
 
 /** The lens while it climbs: out from the wall and a little below its shoulders, round it as far as the wall lets the player look, and
@@ -8830,6 +8842,7 @@ function _debrisWall(d, u) {
 function updateWorldEffects(dt) {
   world._fxSpawned = 0;
   world._dbSpawned = 0;
+  tickStand(dt); tickCarGround(dt, world); unitsOnGround(world.enemies, dt); // (what a blow has broken the ground under is set down on it)
   if (state.kaiju) updateContactShadows(scene, state.kaiju.root.position.x, state.kaiju.root.position.z, world.enemies, state.cars || [], state.civilians || []);
   // Shared instanced sparks/shrapnel/embers (one draw for all of them).
   vfx.tickParticles(dt);
@@ -8853,11 +8866,13 @@ function updateWorldEffects(dt) {
   }
 
   _debrisFrame++;
+  const hole = broken();
   // Debris physics: falls, bounces with friction and tumbles less each bounce, comes to
   // rest on the street (a slab kicks up a puff of dust when it first lands hard), and
   // shrinks away over its last half-second instead of blinking out
   for (let i = world.debris.length - 1; i >= 0; i--) {
-    const d = world.debris[i], u = d.userData;
+    const d = world.debris[i], u = d.userData, gy = hole ? groundY(d.position.x, d.position.z) : 0; // (the ground under it, as broken as it is)
+    if (u.rest && gy !== (u.gy || 0)) { if (gy < d.position.y - 0.05) { u.rest = false; u.vel.set(0, 0, 0); } else d.position.y = gy; u.gy = gy; }
     if (!u.rest) {
       // A chunk that fell into water sinks slowly instead of bouncing
       if (u.sunk) u.vel.y = -2.5;
@@ -8872,16 +8887,16 @@ function updateWorldEffects(dt) {
     }
     if (u.sunk) {
       if (d.position.y < -5) u.life = 0;
-    } else if (d.position.y < 0 && !u.landed && (u.landed = true)
+    } else if (d.position.y < Math.min(0, gy) && !u.landed && (u.landed = true)
       && waterImpact(world, d.position.x, d.position.z, 0.6, 'debris')) {
       u.sunk = true;
       u.vel.x *= 0.2; u.vel.z *= 0.2;
-    } else if (d.position.y < 0 && !u.rest) {
+    } else if (d.position.y < gy && !u.rest) {
       if (u.big && !u.dusted && u.vel.y < -9) {
         u.dusted = true;
-        world.spawnDustBurst(new THREE.Vector3(d.position.x, 0, d.position.z), 2 + d.scale.x * 0.4, 3);
+        world.spawnDustBurst(new THREE.Vector3(d.position.x, gy, d.position.z), 2 + d.scale.x * 0.4, 3);
       }
-      d.position.y = 0;
+      d.position.y = u.gy = gy;
       u.vel.x *= 0.5; u.vel.z *= 0.5;
       u.vel.y = Math.abs(u.vel.y) * 0.3;
       u.angVel.multiplyScalar(0.55);
@@ -9048,7 +9063,7 @@ function updateWorld(dt, dtReal = dt) {
       world.shells.splice(i, 1);
       continue;
     }
-    if (s.life <= 0 || s.mesh.position.y < 0) {
+    if (s.life <= 0 || (s.mesh.position.y < 0 && (!broken() || (s.vel.y <= 0 && s.mesh.position.y < groundY(s.mesh.position.x, s.mesh.position.z))))) { // (one fired up out of a crater starts below the street)
       world.spawnExplosion(s.mesh.position.clone(), 0.4);
       scene.remove(s.mesh);
       world.shells.splice(i, 1);
@@ -10163,6 +10178,7 @@ const kcam = createKaijuCam({
     for (const c of state.cars) { _kcMovers.see(_kcMovers.cars, c); if (c.root) tape.minor(c.root); }
     for (const c of state.civilians) { _kcMovers.see(_kcMovers.civs, c); if (c.root) tape.minor(c.root); }
     for (const d of world.debris) _kcMovers.debris.add(d);
+    for (const w of carWrecks) _kcMovers.debris.add(w);
     for (const e of world.enemies) _kcMovers.units.add(e);
     // the rubble pools are drawn from their sets (city.js cullRubble): tape the sets
     rubbleTouched((set) => {
@@ -10598,7 +10614,7 @@ function _flingBlast(x, y, z, r, amount, skip) {
   return killed;
 }
 const _flight = createFlight({
-  world, point: new THREE.Vector3(),
+  world, point: new THREE.Vector3(), groundAt: groundY,
   damageBuilding: (b, amount, point) => damageBuilding(b, amount === Infinity ? amount : amount * playerMight(), point),
   might: playerMight,
   blast: _flingBlast,
@@ -11317,6 +11333,7 @@ function _commandTanks(dt) {
       // (the rim breathes; the pulse runs out from the hull every 1.6 s and fades as it arrives)
       const u = (world.time / 1.6 + (e._unitId || 0) * 0.37) % 1;
       e._cmdRim.visible = e._cmdPulse.visible = true;
+      if (e._gs) e._cmdRim.position.y = e._cmdPulse.position.y = (0.45 - e._gs.g) / e.root.scale.x; // (down in a crater its reach is still drawn on the street)
       e._cmdRim.material.uniforms.opacity.value = 0.42 + 0.12 * Math.sin(world.time * 3);
       e._cmdPulse.scale.set(e._cmdK * (0.06 + 0.94 * u), 1, e._cmdK * (0.06 + 0.94 * u));
       e._cmdPulse.material.opacity = 0.32 * (1 - u) * (1 - u);
@@ -11775,8 +11792,8 @@ function _frame(now) {
       renderer.shadowMap.needsUpdate = true;
     }
     scene.userData.replay = kcam.driving;
-    if (kcam.driving) { _batchSets[0][0] = _kcMovers.carList(); _batchSets[1][0] = _kcMovers.debrisList(); _batchSets[2][0] = _kcMovers.civList(); }
-    else { _batchSets[0][0] = state.cars; _batchSets[1][0] = world.debris; _batchSets[2][0] = state.civilians; }
+    if (kcam.driving) { _batchSets[0][0] = _kcMovers.carList(); _batchSets[1][0] = _kcMovers.debrisList(); _batchSets[2][0] = _kcMovers.civList(); _batchSets[3][0] = null; }
+    else { _batchSets[0][0] = state.cars; _batchSets[1][0] = world.debris; _batchSets[2][0] = state.civilians; _batchSets[3][0] = carWrecks; }
     batchMovers(_batchSets, scene, camera);
     cullRubble(camera);
     cullFestivalCrowd(camera);
@@ -11814,7 +11831,7 @@ function _tickBends(dt) {
 const IDLE_RENDER_MS = 66;
 // Traffic, flying debris and civilians (the phone-LOW box crowd; skinned
 // pedestrians stay individual), drawn batched (carBatch.js); items set per frame
-const _batchSets = [[null, (c) => c.root, 12, RP.carFar || 0, true], [null, (d) => d, 8], [null, (c) => c.root, 8, RP.civFar || 0]];
+const _batchSets = [[null, (c) => c.root, 12, RP.carFar || 0, true], [null, (d) => d, 8], [null, (c) => c.root, 8, RP.civFar || 0], [null, (w) => w, 8, RP.carFar || 0, true]];
 const _viewFrustum = new THREE.Frustum(), _viewPM = new THREE.Matrix4();
 // The scene itself never moves. With matrixAutoUpdate on, three recomposes its matrix every frame
 // and takes that for a move: it then multiplies the world matrix of every object under it, all

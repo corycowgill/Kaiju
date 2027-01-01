@@ -4,6 +4,7 @@
 // Capitol Hill. The names are painted on one sheet. A front falls on its face into the street when its house goes, or when it is kicked in.
 // Units: .2 u a metre (a front is as high as the people who use it: scale.js). +X east, -Z north.
 import * as THREE from 'three';
+import { drape } from '../groundStand.js';
 import { isMobile } from '../quality.js';
 import { Skin, skin, METAL, GLOW } from './seattleKit.js';
 import { hash } from './seattleParkKit.js';
@@ -81,7 +82,7 @@ export function hangFronts({ scene, world, animators, buildings, lite, data }) {
   /** On its face, out into the street. */
   const fell = (p) => {
     p.down = true;
-    for (const [i, a, b] of p.runs) { if (b <= a) continue; const at = p.cell[i].geometry.attributes.position, A = at.array; for (let v = a * 3; v < b * 3; v += 3) { const X = A[v] - p.x, Z = A[v + 2] - p.z, y = A[v + 1], o = X * p.s + Z * p.c, u = X * p.c - Z * p.s; A[v] = p.x + u * p.c + (y * 0.94 + 0.1) * p.s; A[v + 2] = p.z - u * p.s + (y * 0.94 + 0.1) * p.c; A[v + 1] = 0.06 + Math.max(0, 0.45 - o) * 0.18 + (i ? 0.02 : 0) + Math.abs(u) * 0.03; } at.addUpdateRange(a * 3, (b - a) * 3); at.needsUpdate = true; }
+    for (const [i, a, b] of p.runs) { if (b <= a) continue; const at = p.cell[i].geometry.attributes.position, A = at.array; for (let v = a * 3; v < b * 3; v += 3) { const X = A[v] - p.x, Z = A[v + 2] - p.z, y = A[v + 1], o = X * p.s + Z * p.c, u = X * p.c - Z * p.s; A[v] = p.x + u * p.c + (y * 0.94 + 0.1) * p.s; A[v + 2] = p.z - u * p.s + (y * 0.94 + 0.1) * p.c; A[v + 1] = 0.06 + Math.max(0, 0.45 - o) * 0.18 + (i ? 0.02 : 0) + Math.abs(u) * 0.03; } at.addUpdateRange(a * 3, (b - a) * 3); at.needsUpdate = true; drape(at, a, b - a); }
   };
   let turn = 0;
   animators.push({ update() { for (let i = 0; i < 24 && parts.length; i++) { const p = parts[turn = (turn + 1) % parts.length]; if (!p.down && p.b.destroyed) fell(p); } } });

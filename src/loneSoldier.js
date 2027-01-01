@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { broken, groundY } from './groundStand.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
@@ -199,6 +200,14 @@ export class LoneSoldier {
     this.emptyReload=this.ammo===0;this.reloadDuration=this.emptyReload?2.7:2.2;
     this.reloadTime=this.reloadDuration;this.visuals?.reload(this.emptyReload);this.handlingSound('release');return true;
   }
+  /** How high the ground is where he stands: broken plates and rubble he takes in his stride, a crater he walks down into. */
+  footing(dt,reach=.45) {
+    if(!broken()&&!this.ground)return 0;
+    const {x,z}=this.pos,h=(groundY(x,z)*2+groundY(x+reach,z)+groundY(x-reach,z)+groundY(x,z+reach)+groundY(x,z-reach))/6;
+    this.ground=(this.ground||0)+(h-(this.ground||0))*(1-Math.exp(-dt*18));
+    if(Math.abs(this.ground)<1e-4)this.ground=0;
+    return this.ground;
+  }
   moveInfantry(dt, input, vx, vz) {
     const {pos,world}=this, eye=this.unit.eye, radius=.4;
     // Edge-triggering prevents held Space (or touch/controller) from auto-hopping.
@@ -224,9 +233,10 @@ export class LoneSoldier {
       if(blocked())pos.x=oldX;
       const oldZ=pos.z;pos.z=THREE.MathUtils.clamp(pos.z+vz*step,world.bounds.minZ+2,world.bounds.maxZ-2);
       if(blocked())pos.z=oldZ;
-      let floor=0;
+      const ground=this.footing(step);let floor=ground;
       for(const b of nearby)if(b.h<=feet+1e-5 && overlaps(b))floor=Math.max(floor,b.h);
-      if(this.verticalSpeed<=0 && nextFeet<=floor) {
+      // (downhill his feet stay on it: he walks down, he does not fall from step to step)
+      if(this.verticalSpeed<=0 && nextFeet<=floor+(ground&&this.grounded?.3:0)) {
         pos.y=eye+floor;this.verticalSpeed=0;this.grounded=true;
       } else {pos.y=eye+nextFeet;this.grounded=false;}
     }
@@ -265,6 +275,7 @@ export class LoneSoldier {
     else {
       pos.x+=(Math.sin(state.yaw)*z-Math.cos(state.yaw)*x)*speed*dt;
       pos.z+=(Math.cos(state.yaw)*z+Math.sin(state.yaw)*x)*speed*dt;
+      if(this.role==='tank'&&(broken()||this.ground))pos.y=this.unit.eye+this.footing(dt,1.6);
       if(this.role==='helicopter')pos.y=THREE.MathUtils.clamp(pos.y+input.vertical*14*dt,8,65);
       const bounds=world.bounds;pos.x=THREE.MathUtils.clamp(pos.x,bounds.minX+2,bounds.maxX-2);pos.z=THREE.MathUtils.clamp(pos.z,bounds.minZ+2,bounds.maxZ-2);
       let blocked=this.role!=='helicopter' && world.isWater?.(pos.x,pos.z);

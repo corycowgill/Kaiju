@@ -2,6 +2,7 @@
 // Maryland line's double-deckers, a freight, the Metro. No company's sign on any of them. Each kind of car is one instanced draw.
 // Units: .27 u a metre; a car lies along x, its front to +x.
 import * as THREE from 'three';
+import { trackGone, layCar, moving } from '../groundStand.js';
 import { Mason, smooth } from './dcMason.js';
 import { tube, IRON } from './dcSites.js';
 
@@ -132,11 +133,13 @@ export function trains(S, beds, Y) {
     const { s: a, P } = w; let i = Math.min(P.length - 2, Math.max(0, Math.floor(s / w.total * (P.length - 1)))); while (i > 0 && a[i] > s) i--; while (i < P.length - 2 && a[i + 1] < s) i++;
     const t = (s - a[i]) / (a[i + 1] - a[i] || 1), p = P[i], q = P[i + 1]; out.x = p[0] + (q[0] - p[0]) * t; out.y = p[1] + (q[1] - p[1]) * t; out.z = p[2] + (q[2] - p[2]) * t; out.b = p[3]; out.in = p[4]; return out;
   };
+  const LEVEL = { y: 0, a: 0 };
   const pose = (o) => {
     o.k.dirty = true; if (o.state === 2 || o.hide) { o.k.im.setMatrixAt(o.slot, none); return; }
     const r = o.state ? Math.min(1, o.t) : 0, k = r * r, roll = o.side * k * (o.wet ? 0.5 : 1.45), nx = Math.sin(o.ry), nz = Math.cos(o.ry);
-    e4.set(roll, o.ry + (o.state ? o.side * r * 0.14 : 0), o.rz * (1 - k)); q4.setFromEuler(e4);
-    o.k.im.setMatrixAt(o.slot, m4.compose(v3.set(o.x + nx * o.side * k * 0.7, o.y - o.drop * k + (o.state ? Math.sin(r * Math.PI) * 0.25 + Math.abs(Math.sin(roll)) * 0.42 : 0), o.z + nz * o.side * k * 0.7), q4, one));
+    const G = o.wet || (!o.state && o.y > 0.6) ? LEVEL : layCar(o.x + nx * o.side * k * 0.7, o.z + nz * o.side * k * 0.7, Math.cos(o.ry), -Math.sin(o.ry), o.L), g = o.y > 0.6 ? k : 1; // (down off a bridge, or off its torn track)
+    e4.set(roll, o.ry + (o.state ? o.side * r * 0.14 : 0), o.rz * (1 - k) + G.a * g); q4.setFromEuler(e4);
+    o.k.im.setMatrixAt(o.slot, m4.compose(v3.set(o.x + nx * o.side * k * 0.7, G.y * g + o.y - o.drop * k + (o.state ? Math.sin(r * Math.PI) * 0.25 + Math.abs(Math.sin(roll)) * 0.42 : 0), o.z + nz * o.side * k * 0.7), q4, one));
   };
   const set = (T) => {
     const S1 = T.sets[T.at % T.sets.length], f = S1.dir;
@@ -159,7 +162,7 @@ export function trains(S, beds, Y) {
     }
   };
   world?.fellHooks?.push((x, z, r) => near(x, z, r));
-  const broken = (T, s) => { const w = T.way; if (s < 0 || s > w.total) return false; at(w, s, A); return !!(A.b && A.b.destroyed); };
+  const broken = (T, s) => { const w = T.way; if (s < 0 || s > w.total) return false; at(w, s, A); return !!(A.b && A.b.destroyed) || (A.y < 0.6 && trackGone(A.x, A.z)); };
   const start = (T) => { const S1 = T.sets[T.at % T.sets.length]; T.called = -1; T.next = -1; T.leaving = false; T.v = T.shuttle ? 0 : 7; T.head = T.shuttle ? T.way.total : S1.dir > 0 ? 0.5 : T.way.total - 0.5; };
   for (const T of LINES) if (T.still) T.head = T.sets[0].len + 1.6; else start(T);
   LINES[0].head = LINES[0].way.total * 0.36; LINES[lite ? 1 : 2].head = LINES[lite ? 1 : 2].way.total * 0.7; // (two of them on their way already)
@@ -185,7 +188,7 @@ export function trains(S, beds, Y) {
     dt = Math.min(dt, 0.1);
     for (const T of LINES) if (!T.still && run(T, dt)) set(T);
     for (const o of cars) {
-      if (o.state === 1 && o.t < 1) { o.t = Math.min(1, o.t + dt * (o.drop > 1 ? 1.25 : 1.7)); pose(o); if (o.t >= 1 && o.wet) { splash?.burst?.(o.x, o.z, 24, 1.4); o.state = 2; pose(o); } } else if (!o.state && !o.hide && o.on && o.on.destroyed) fell(o, o.on.x, o.on.z, true);
+      if (o.state === 1 && o.t < 1) { o.t = Math.min(1, o.t + dt * (o.drop > 1 ? 1.25 : 1.7)); pose(o); if (o.t >= 1 && o.wet) { splash?.burst?.(o.x, o.z, 24, 1.4); o.state = 2; pose(o); } } else if (!o.state && !o.hide && o.on && o.on.destroyed) fell(o, o.on.x, o.on.z, true); else if (!o.hide && moving(o.x, o.z)) pose(o);
     }
     const kp = world?.kaijuPos; tread -= dt; if (kp && (kp.y || 0) < 2.5 && tread <= 0) { tread = 0.12; near(kp.x, kp.z, (world.tread ?? 1) < 1 ? 1 : 1.4); }
     flush();

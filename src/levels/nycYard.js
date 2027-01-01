@@ -3,6 +3,7 @@
 // workshops along 30th Street, a wall round it all. Two of the trains are being shunted. Tracks: OpenStreetMap contributors,
 // ODbL 1.0; the rest from photographs. Laid out in the yard's own frame: s along the tracks (east), o across them (south).
 import * as THREE from 'three';
+import { trackGone, layCar, moving } from '../groundStand.js';
 import { quads } from './museumCampus.js';
 import { Skin, parkQuarter, skin, rnd } from './nycKit.js';
 import { nycGround } from './nycMaterials.js';
@@ -97,7 +98,7 @@ export function buildYard(c) {
     if (shunt) movers.push({ list, a: w + 0.6 + k * STEP, b: EAST - 0.5, v: i === 8 ? 1.5 : 1.15, off: i * 7, wreck: false });
   });
   const im = new THREE.InstancedMesh(car().geometry(), skin(), cars.length), M = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(0, 0, 0, 'YXZ'), v = new THREE.Vector3(), sc = new THREE.Vector3(); im.name = 'yard trains'; im.castShadow = !lite; im.receiveShadow = true; scene.add(im);
-  const pose = (i) => { const p = cars[i], a = Math.min(1, p.t), [x, z] = at(p.s, p.o + p.side * p.slip * a), flat = p.state === 2 ? 1 - 0.7 * a : 1; e.set(p.state === 1 ? p.side * a * p.w : 0, -FI + (p.state ? p.side * a * 0.07 : 0), 0); q.setFromEuler(e); im.setMatrixAt(i, M.compose(v.set(x, 0.07 + (p.state === 1 ? Math.sin(a * p.w) * 0.24 : 0), z), q, sc.set(1, flat, p.state === 2 ? 1 + 0.12 * a : 1))); };
+  const pose = (i) => { const p = cars[i], a = Math.min(1, p.t), [x, z] = at(p.s, p.o + p.side * p.slip * a), flat = p.state === 2 ? 1 - 0.7 * a : 1, G = layCar(x, z, C, Q, LEN); e.set(p.state === 1 ? p.side * a * p.w : 0, -FI + (p.state ? p.side * a * 0.07 : 0), G.a); q.setFromEuler(e); im.setMatrixAt(i, M.compose(v.set(x, G.y + 0.07 + (p.state === 1 ? Math.sin(a * p.w) * 0.24 : 0), z), q, sc.set(1, flat, p.state === 2 ? 1 + 0.12 * a : 1))); };
   for (let i = 0; i < cars.length; i++) pose(i);
   let live = 0;
   const near = (x, z, R) => {
@@ -114,6 +115,8 @@ export function buildYard(c) {
   animators.push({ update(dt, t) {
     let up = false;
     for (const m of movers) { if (m.wreck) continue; const run = m.b - m.a, T = run / m.v * 1.5, all = 2 * (T + 9), p = (t + m.off) % all, f = p < T ? p / T : p < T + 9 ? 1 : p < 2 * T + 9 ? 1 - (p - T - 9) / T : 0, h = m.a + run * f * f * (3 - 2 * f); if (h === m.at) continue; m.at = h; m.list.forEach((k, j) => { k.s = h - STEP * (j + 0.5); }); up = true; }
+    if (moving(at(-250, 297)[0], at(-250, 297)[1], 40)) for (let i = 0; i < cars.length; i++) { const p = cars[i], [x, z] = at(p.s, p.o); if (moving(x, z, LEN)) { pose(i); up = true; } } // (the ground under them is going)
+    for (const m of movers) if (!m.wreck && m.list.length) for (const k of [m.list[0].s + LEN * 0.7, m.list[m.list.length - 1].s - LEN * 0.7]) if (trackGone(...at(k, m.list[0].o))) m.wreck = true;
     if (live) { live = 0; for (let i = 0; i < cars.length; i++) { const p = cars[i]; if (p.state && p.t < 1) { p.t = Math.min(1, p.t + dt * (p.state === 1 ? 1.8 : 4)); pose(i); live = 1; } } up = true; }
     if (up) { for (const m of movers) if (!m.wreck) for (const k of m.list) pose(k.i ??= cars.indexOf(k)); im.instanceMatrix.needsUpdate = true; }
     const k = W?.kaijuPos; tread -= dt; if (k && (k.y || 0) < 2 && tread <= 0) { tread = 0.15; near(k.x, k.z, 1.9); }

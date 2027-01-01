@@ -9,6 +9,7 @@
 // own material (rubbleHeap.js), so they cost a draw a variant and no shader of their own.
 // city.js places them where parts of a building are crushed against the street (_stHero).
 import * as THREE from 'three';
+import { restY, stirMany } from './groundStand.js';
 
 export const HERO_KINDS = ['steel', 'slab', 'stairs', 'tank', 'column'];
 let VARIANTS = 2;
@@ -206,7 +207,7 @@ function _ensure(scene) {
       im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(CAP * 3).fill(1), 3);
       im.count = 0; im.castShadow = false; im.receiveShadow = true; im.frustumCulled = false; im.matrixAutoUpdate = false;
       im.userData.heroDebris = kind;
-      list.push({ im, next: 0, count: 0 });
+      list.push({ im, next: 0, count: 0, n: 0, mats: [im.instanceMatrix.array], g: new Float32Array(CAP), moved: () => { im.instanceMatrix.needsUpdate = true; } });
     }
     _sets.set(kind, list);
   });
@@ -224,7 +225,7 @@ export function placeHero(scene, kind, x, y, z, yaw = 0, tip = 0, scale = 1, tin
   const i = s.next;
   s.next = (s.next + 1) % CAP;
   s.count = Math.min(CAP, s.count + 1);
-  _M.compose(_P.set(x, y, z), _Q.setFromEuler(_E.set(tip, yaw, tip * 0.5)), _S.setScalar(scale));
+  _M.compose(_P.set(x, y + (s.g[i] = restY(x, z)), z), _Q.setFromEuler(_E.set(tip, yaw, tip * 0.5)), _S.setScalar(scale));
   s.im.setMatrixAt(i, _M);
   s.im.instanceMatrix.needsUpdate = true;
   // (steel stays steel; what is concrete or wood leans to the building's own colour a little)
@@ -245,6 +246,8 @@ export function crushHero(at) {
   }
   return n;
 }
+/** A blow has broken the ground between (x0, z0) and (x1, z1): what lies there goes down with it. */
+export function stirHero(x0, z0, x1, z1) { for (const list of _sets.values()) for (const s of list) { s.n = s.count; if (s.n) stirMany(s, x0, z0, x1, z1); } }
 /** Pieces lying about now, by kind (tests). */
 export function heroCounts() { const out = {}; for (const [k, list] of _sets) out[k] = list.reduce((n, s) => n + s.count, 0); return out; }
 /** Triangles of each kind's first variant (tests). */

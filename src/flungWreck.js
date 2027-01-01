@@ -32,6 +32,7 @@ export const isSoftStructure = (b) => !!(b.isFence || b.fest || (b.crushOnContac
  * Advance a flying body p = { x, y, z, vx, vy, vz, r } by dt. env:
  *   grid      a BuildingGrid (forEachNear), or null for open ground
  *   groundY   street level (default 0)
+ *   groundAt  (x, z) => how far the ground lies above or below that (a crater), optional
  *   isWater   (x, z) => boolean, optional
  *   soft      (b) => true to pass through b (it is called once per building touched), optional
  *   drag      1/s, optional
@@ -49,7 +50,7 @@ export function stepFlight(p, dt, env = {}) {
   if (!(dt > 0)) return null;
   const speed = Math.hypot(p.vx, p.vy, p.vz) + FLING_GRAVITY * dt;
   const n = Math.max(1, Math.min(24, Math.ceil(speed * dt / Math.min(MAX_STEP, Math.max(0.8, p.r)))));
-  const h = dt / n, g = env.gravity ?? FLING_GRAVITY, ground = env.groundY ?? 0, grid = env.grid || null;
+  const h = dt / n, g = env.gravity ?? FLING_GRAVITY, street = env.groundY ?? 0, grid = env.grid || null;
   const k = env.drag ? Math.exp(-env.drag * h) : 1;
   for (let i = 0; i < n; i++) {
     p.vy -= g * h;
@@ -61,6 +62,7 @@ export function stepFlight(p, dt, env = {}) {
       grid.forEachNear(p.x, p.z, p.r + Math.max(grid.maxHalfX || 0, grid.maxHalfZ || 0, 30), _visit);
       if (_found) { _hit.kind = 'building'; _hit.b = _found; _hit.x = p.x; _hit.y = Math.max(0.5, Math.min(_found.h, p.y)); _hit.z = p.z; _found = null; return _hit; }
     }
+    const ground = env.groundAt && p.y < street + 5 ? street + env.groundAt(p.x, p.z) : street;
     if (p.y - p.r * 0.5 <= ground) {
       p.y = ground + p.r * 0.5;
       _hit.kind = env.isWater && env.isWater(p.x, p.z) ? 'water' : 'ground'; _hit.b = null; _hit.x = p.x; _hit.y = ground; _hit.z = p.z;
@@ -156,7 +158,7 @@ export function createFlight(deps) {
   const { world } = deps;
   const live = [];
   const P = deps.point;
-  const env = { grid: null, groundY: 0, isWater: null, soft: null, drag: 0 };
+  const env = { grid: null, groundY: 0, groundAt: deps.groundAt || null, isWater: null, soft: null, drag: 0 };
   let softHit = null;
   const soft = (b) => { if (!isSoftStructure(b)) return false; softHit = b; return true; };
 
