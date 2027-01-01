@@ -32,7 +32,7 @@ const _shocks = [];           // streets giving way now: { x, z, hw, hd, c, s, t
 export const groundOf = (world) => { const g = world && world.ground; return g && g.field && g.field.at instanceof Map ? g : null; };
 
 /** A building has landed on its lot: o: { x, z, W, D, H, rot, size 0..1, color, b, share: how much of it has come down so far (0..1);
- *  again: it has sunk before, with less of it; load: how heavy it is, 1: an ordinary one of concrete (groundWeight.js). */
+ *  again: it has sunk before, with less of it; quiet: it only settles; load: how heavy it is, 1: an ordinary one of concrete (groundWeight.js). */
 export function fellOnStreet(world, o) {
   const G = groundOf(world), b = o.b;
   if (!G || (b && (b.isBridge || b.onWater || b.hangs || b.fest || b.isFence)) || (world.isWater && world.isWater(o.x, o.z))) return;
@@ -52,7 +52,7 @@ export function fellOnStreet(world, o) {
   }
   // (one shake for the whole of it, by its mass and how near it is: pieces landing do not move the camera)
   const kp = world.kaijuPos, far = kp && Number.isFinite(kp.x) ? Math.hypot(kp.x - o.x, kp.z - o.z) : 60, mag = S.depth * 1.5 * clamp(1.25 - far / 170, 0, 1);
-  if (S.depth > 0.55 && mag > 0.15) world.shake?.(mag, 0.45 + S.depth * 0.35);
+  if (S.depth > 0.55 && mag > 0.15 && !o.quiet) world.shake?.(mag, 0.45 + S.depth * 0.35);
   if (_shocks.length < (isMobile ? 2 : 5) && typeof world.time === 'number') _shocks.push({ x: o.x, z: o.z, hw: o.W / 2, hd: o.D / 2, c, s, t0: world.time, heap, wide: S.wide, deep: S.depth, size: o.size || 0, color: o.color || null, next: 0, k: Math.random() * 6 });
 }
 const _e = { u: 0, v: 0 };
@@ -111,13 +111,20 @@ export function pieceFalls(world, p, who = null) {
   const G = groundOf(world); if (!G || !G.dent || (world.isWater && world.isWater(p.x, p.z))) return false;
   _marks = world.scene; return comesDown(G, p, who, world.time);
 }
-const _h = [0, 0, 0], _pr = { x: 0, z: 0, hw: 0, hd: 0, c: 1, s: 0, vx: 0, vz: 0, e: 0 };
+const _h = [0, 0, 0], _pr = { x: 0, z: 0, hw: 0, hd: 0, c: 1, s: 0, vx: 0, vz: 0, e: 0, loose: true };
+const _lot = [0, 0, 1, 0, 0, 0];
+/** Does (x, z) lie on the lot of b, which has come down? (What falls there is the heap's: fellOnStreet.) */
+function onLotOf(b, x, z) {
+  if (!b || !b.destroyed) return false;
+  const o = b.obb; _lot[0] = b.x; _lot[1] = b.z; _lot[2] = o ? o.c : 1; _lot[3] = o ? o.s : 0; _lot[4] = o ? o.hw : b.w / 2; _lot[5] = o ? o.hd : b.d / 2;
+  return boxDist(_lot, x, z) < 0.8;
+}
 /** A lump (a slab, a block of rubble, a chunk of wall) lands: size: its sides [x, y, z] (u), or how many u3 it is; q: how it is turned (x, y, z, w; or
- *  an array), if that is known; v: how fast it is going (u/s); heavy: what a unit cube of it weighs (groundWeight.js). */
+ *  an array), if that is known; v: how fast it is going (u/s); heavy: what a unit cube of it weighs (groundWeight.js); who: the building it is of. */
 export function lumpFalls(world, x, z, size, q, v, heavy = WEIGHT.solid, who = null) {
   const G = groundOf(world); if (!G || !G.dent || !v || (world.isWater && world.isWater(x, z))) return false;
   const vol = typeof size === 'number' ? size : size[0] * size[1] * size[2], e = 0.5 * vol * heavy * (v.x * v.x + v.y * v.y + v.z * v.z);
-  if (!(e > 20)) return false; // (gravel)
+  if (!(e > 20) || onLotOf(who, x, z)) return false; // (gravel)
   _marks = world.scene;
   if (e < 1500) return crumb(G, x, z, e, who, world.time);
   if (q && size.length) { _h[0] = size[0] / 2; _h[1] = size[1] / 2; _h[2] = size[2] / 2; boxPrint(_h, q.length ? q : [q.x, q.y, q.z, q.w], _pr); } else { _pr.hw = _pr.hd = 0.55 * Math.cbrt(vol); _pr.c = 1; _pr.s = 0; }

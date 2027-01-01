@@ -8902,7 +8902,7 @@ function updateWorldEffects(dt) {
       }
       d.position.y = 0;
       u.vel.x *= 0.5; u.vel.z *= 0.5;
-      if (u.lump && u.vel.y < -7) lumpFalls(world, d.position.x, d.position.z, u.lump, null, u.vel); // (what it weighs, the street feels)
+      if (u.lump && u.vel.y < -7) lumpFalls(world, d.position.x, d.position.z, u.lump, null, u.vel, undefined, d._of || null); // (what it weighs, the street feels)
       u.vel.y = Math.abs(u.vel.y) * 0.3;
       u.angVel.multiplyScalar(0.55);
       if (u.vel.y < 1.2 && Math.abs(u.vel.x) + Math.abs(u.vel.z) < 1.5) u.rest = true;
@@ -10627,7 +10627,7 @@ const _flight = createFlight({
   embers: (pos, n) => vfx.emitParticles(world, pos, Math.max(1, Math.round(n * (QUALITY_PROFILE.particleMul || 1))), { speed: [0.5, 3.5], up: [-1, 4], gravity: 8, life: [0.35, 0.8], size: 0.3, color: 0xff7a22, hdr: 2.2 }),
   // The payoff: a wreck or a thrown thing that lands on something is called out and paid for
   onImpact(proj, hit) {
-    const swat = proj.tag === 'swat';
+    const swat = proj.tag === 'swat'; if (proj.root?.userData.weighs) proj.root.userData.met = hit.kind; // (a piece of a building: city.js _moveStructs)
     if (hit.kind === 'water') { waterImpact(world, hit.x, hit.z, 1.6, 'debris'); return; }
     audio.meleeImpact('stomp', hit.kind === 'building' ? 1 : 0.7);
     if (hit.y < 4 && (proj.kind === 'boulder' || proj.kind === 'statue')) { const a = (proj.spec?.r || 2) * 1.5, v = proj.body; if (hit.kind !== 'building' && !proj.root?.userData.weighs) lumpFalls(world, hit.x, hit.z, [a, a * 0.8, a], [0, 0, 0, 1], { x: v.vx, y: v.vy, z: v.vz }, 5); } // (a lump of building: by its weight)

@@ -26,7 +26,7 @@ export class GroundDamage {
     this.surface = readGround(scene, world, skip);
     if (!_field) { _field = new GroundField({ tiles: TILES }); _view = new GroundView(_field); }
     _field.surface = this.surface; _field.clear();
-    this.field = _field; this.view = _view; _field.keep = isMobile ? 120 : 600;
+    this.field = _field; this.view = _view; _field.keep = isMobile ? 240 : Q_LOW ? 1000 : 2000; // (some 40 tiles a tower, 6 KB each: the film goes back over many towers)
     _view.world = world; _view.attach(scene);
     _view.bake?.dispose(); _view.bake = new GroundBake(this.surface.sheets);
     this.clear();

@@ -17,7 +17,7 @@
 //
 // No three.js and nothing of the page in here (tools/ground_weight_test.mjs runs it in node); groundFall.js tells it what machine it is
 // on and gives it cracks and clods to throw. No dice: the same fall leaves the same ground.
-import { KIND, isHard, noise2, TILE } from './groundField.js';
+import { KIND, isHard, noise2, TILE, PLATE, plateX, plateZ, boxDist } from './groundField.js';
 
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const fade = (t) => t * t * (3 - 2 * t);
@@ -39,16 +39,22 @@ export const WEIGHT = {
 const GIVES = { [KIND.LOT]: [0.85, 0.2, 0.2], [KIND.ASPHALT]: [0.8, 0.2, 0.2], [KIND.PAVING]: [0.85, 0.2, 0.22], [KIND.BRICK]: [0.9, 0.18, 0.22], [KIND.GRASS]: [1.2, 0.14, 0.42], [KIND.SOIL]: [1.3, 0.12, 0.45], [KIND.SAND]: [1.35, 0.12, 0.35], [KIND.GRAVEL]: [1.2, 0.14, 0.35] };
 const givesOf = (kind) => GIVES[kind] || GIVES[KIND.LOT];
 
-const HEAVY = /brick|brownstone|limestone|sandstone|granite|marble|stone|deco|prewar|beaux|_fed|brutal|castle|church|cathedral|temple|synagogue|museum|court|library|theat|monument|memorial|masonic|club|mint|capitol|white_house|gallery|archives|treasury|palace|station(?!_tower)|loft|empire_state|chrysler|rockefeller|woolworth|wrigley|tribune_tower|board_of_trade|carbide/i;
-const LIGHT = /glass|curtain|crystal|sphere|pavilion|aquarium|greenhouse|shed|pier_|tokyo_tower|skytree|needle/i, TIMBER = /victorian|wooden|timber|teahouse|shrine|cottage/i;
-/** What a unit cube of a building weighs: by its name, or the brick in the colour the game keeps of its stone (0xRRGGBB or null), else by its height
- *  (a low one is masonry, a tall one a frame: of concrete or of steel). */
+const HEAVY = /brick|brownstone|limestone|sandstone|granite|marble|stone|deco|prewar|beaux|_fed|brutal|castle|church|cathedral|temple|synagogue|museum(?!_(?:park|tower|house))|court(?!yard|_center)|library|theat|monument|memorial|masonic|club|mint|capitol|city_hall|white_house|gallery(?!_on)|archives|treasury|palace|station(?!_tower)|loft|empire_state|chrysler|rockefeller|woolworth|wrigley|tribune_tower|board_of_trade|carbide|waldorf|essex_house|hampshire_house|the_plaza|plaza_hotel|paramount_building|daily_news|radiator_building|smith_tower|russ_building|shell_building|mills_|hobart|hunter_dulin|matson|exchange_building|pacific_building/i;
+// (the stone towers of the Loop, which has no colours to go by)
+const LOOP = /burnham_center|fisher_building|field_building|bankers_building|builders_building|civic_opera|engineering_building|garland_building|heyworth|insurance_exchange|intercontinental_chicago|lasalle_wacker|lawyers_building|london_(?:guarantee|house)|majestic_building|mallers|mccormick_building|merchandise_mart|metropolitan_(?:tower|building)|michigan_333|michigan_boulevard|millinery|north_american_building|old_republic|one_north_lasalle|pittsfield|randolph_(?:tower|wells)|sharp_building|south_la_salle_street|stevens_building|midland_hotel|national_building|palmer_house|transportation_building|warwick_allerton|willoughby|35_east_wacker/i;
+const LIGHT = /glass|curtain|crystal|sphere|pavilion|greenhouse|shed(?!d)|pier_|tokyo_tower|skytree|needle|dirksen|kluczynski|metcalfe|k_station|one_vanderbilt|toranomon/i, TIMBER = /victorian|wooden|timber|teahouse|shrine|cottage/i;
+/** What a unit cube of a building weighs: by its name, or the colour the game keeps of its stone (0xRRGGBB or null: brick and stone are warm, panes cold or
+ *  dark), else by its height (a low one is masonry, a tall one a frame: of concrete or of steel). */
 export function bulkOf(name, H, concrete = false, tint = null) {
   const W = WEIGHT, n = name || '';
   if (LIGHT.test(n)) return W.glass;
-  if (HEAVY.test(n)) return W.masonry;
+  if (HEAVY.test(n) || LOOP.test(n)) return W.masonry;
   if (H < 9 && TIMBER.test(n)) return W.timber;
-  if (typeof tint === 'number') { const r = tint >> 16 & 255, g = tint >> 8 & 255, b = tint & 255; if (r > 1.25 * g && r > 1.4 * b) return W.masonry; }
+  if (typeof tint === 'number') {
+    const r = tint >> 16 & 255, g = tint >> 8 & 255, b = tint & 255, warm = (r - b) / Math.max(1, r);
+    if ((r > 1.25 * g && r > 1.4 * b) || (H >= 15 && r >= 112 && warm >= 0.155)) return W.masonry;
+    if (H >= 15 && r >= 112 && warm >= 0.09) return W.concrete; // (pale panels, or the thin stone of a later tower)
+  }
   return H < 15 ? 0.5 * (W.masonry + W.concrete) : concrete ? W.concrete : W.glass;
 }
 /** How deep an energy e (weight x speed2 / 2) drives a patch of half sides hw, hd into this kind of ground: u, before what lay there. */
@@ -119,6 +125,7 @@ export function dents(marks) {
       let h = 0, edge = -9, mill = 0, far = 99;
       for (let k = 0; k < marks.length; k++) {
         const m = marks[k];
+        if (px === m.px && pz === m.pz) edge = 2; // (the plate it struck breaks: asked here by its middle, which may lie outside a small mark)
         if (px < m.x0 || px > m.x1 || pz < m.z0 || pz > m.z1 || !markAt(m, px, pz)) continue;
         // (the deeper hole, the higher lip, no lip in a hole)
         if (_out[0] < 0 ? _out[0] < h || h > 0 : h >= 0 && _out[0] > h) { h = _out[0]; far = Math.min(far, _out[3]); }
@@ -135,11 +142,17 @@ function markOf(p, own, base, kind) {
   // (going sideways it ploughs on: the further the faster, and no longer than a few times its own width)
   const len = slide > 3 ? Math.min(0.09 * slide * (soft ? 1.3 : 1), 0.5 + 2.2 * own, 1.6 * Math.max(p.hw, p.hd) + 1) : 0, hw = Math.max(0.35, p.hw), hd = Math.max(0.35, p.hd);
   const wall = Math.max(0.55, (soft ? 1.15 : 0.9) * own), reach = wall + (soft ? 0.5 + 0.9 * own : 0.45 + 0.8 * own);
-  const m = { x: p.x, z: p.z, hw, hd, c: p.c ?? 1, s: p.s ?? 0, round: Math.min(hw, hd) * 0.6, own, base, kind, rim, wall, reach, len: len > 0.6 ? len : 0, tx: 0, tz: 0, mill: clamp((soft ? 0.5 : 0.12) + own * 0.75, 0.15, 0.95), seed: 1 + Math.abs(Math.round(p.x * 7 + p.z * 13)) % 96, x0: 0, x1: 0, z0: 0, z1: 0 };
+  const m = { x: p.x, z: p.z, hw, hd, c: p.c ?? 1, s: p.s ?? 0, round: Math.min(hw, hd) * 0.6, own, base, kind, rim, wall, reach, len: len > 0.6 ? len : 0, tx: 0, tz: 0, mill: clamp((soft ? 0.5 : 0.12) + own * 0.75, 0.15, 0.95), seed: 1 + Math.abs(Math.round(p.x * 7 + p.z * 13)) % 96, x0: 0, x1: 0, z0: 0, z1: 0, px: NaN, pz: NaN, room: 1 };
   if (m.len) { m.tx = p.vx / slide; m.tz = p.vz / slide; }
   const ex = Math.abs(m.c) * hw + Math.abs(m.s) * hd + reach + 0.5, ez = Math.abs(m.s) * hw + Math.abs(m.c) * hd + reach + 0.5, gx = m.tx * m.len, gz = m.tz * m.len;
   m.x0 = p.x - ex + Math.min(0, gx); m.x1 = p.x + ex + Math.max(0, gx); m.z0 = p.z - ez + Math.min(0, gz); m.z1 = p.z + ez + Math.max(0, gz);
+  if (!soft) struckPlate(m);
   return m;
+}
+/** Which plate of hard ground the middle of m lies on: { px, pz: that plate's middle }. */
+function struckPlate(m) {
+  const x = m.x + m.tx * m.len, z = m.z + m.tz * m.len, i = Math.floor(x / PLATE), j = Math.floor(z / PLATE); let best = Infinity;
+  for (let a = i - 1; a <= i + 1; a++) for (let b = j - 1; b <= j + 1; b++) { const u = plateX(a, b), v = plateZ(a, b), d = (u - x) ** 2 + (v - z) ** 2; if (d < best) { best = d; m.px = u; m.pz = v; } }
 }
 
 // ------------------------------------------------------------------ the book: how much energy has come down where
@@ -173,24 +186,36 @@ export class Book {
 }
 
 // ------------------------------------------------------------------ the purse, and what is waiting
-const P = { mobile: false, tiles: 120, back: 45, one: 110, groups: 3, frame: 16, fx: null };
+// (one: the most one building's fall gets, loose: what its slabs and rubble may take of that; the rest is for its great pieces)
+const P = { mobile: false, tiles: 120, back: 45, one: 400, groups: 3, frame: 16, fx: null }, LOOSE = 0.6;
 /** mobile, low: what machine this is; fx: { cracks(x, z, r), clods(mark, gain) }. */
 export function configureWeight({ mobile = false, low = false, fx = null } = {}) {
-  Object.assign(P, { mobile, fx }, mobile ? { tiles: 12, back: 2, one: 14, groups: 1, frame: 4 } : low ? { tiles: 60, back: 10, one: 55, groups: 2, frame: 9 } : { tiles: 120, back: 45, one: 110, groups: 3, frame: 16 });
+  Object.assign(P, { mobile, fx }, mobile ? { tiles: 12, back: 2, one: 16, groups: 1, frame: 4 } : low ? { tiles: 60, back: 14, one: 130, groups: 2, frame: 9 } : { tiles: 120, back: 45, one: 400, groups: 3, frame: 16 });
   resetWeight();
 }
-const book = new Book(), wait = [], _was = { e: 0, wide: 0, cut: 0 };
+const book = new Book(), wait = [], paid = new Map(), _was = { e: 0, wide: 0, cut: 0 }; // (paid: what each building's fall has had of the purse, in tiles)
 let purse = 120, last = -1, flushed = -1, crackT = -1;
 const N = { landings: 0, pooled: 0, asked: 0, stamps: 0, tiles: 0, refused: 0, cracks: 0, beds: 0, deepest: 0 };
 /** Test and tuning: what has been done since the last reset; on: false: nothing is written (the cost without it). */
-export const weightStats = () => ({ ...N, spots: book.at.size, waiting: wait.length, purse: Math.round(purse) });
+export const weightStats = (who = null) => ({ ...N, spots: book.at.size, waiting: wait.length, purse: Math.round(purse), paid: paid.get(who) || 0 });
 export const weightSwitch = { on: true, log: null };
-export function resetWeight() { book.clear(); wait.length = 0; purse = P.tiles; last = flushed = crackT = -1; for (const k in N) N[k] = 0; }
+export function resetWeight() { book.clear(); wait.length = 0; paid.clear(); purse = P.tiles; last = flushed = crackT = -1; for (const k in N) N[k] = 0; }
 
 /** How far the ground under a patch has sunk, or will have when what is being written is done: u, down. */
 function sunkAt(G, p) {
   const F = G.field, a = 0.6 * p.hw, b = 0.6 * p.hd, ux = p.c * a, uz = -p.s * a, vx = p.s * b, vz = p.c * b;
   return -(2 * F.restAt(p.x, p.z) + F.restAt(p.x + ux, p.z + uz) + F.restAt(p.x - ux, p.z - uz) + F.restAt(p.x + vx, p.z + vz) + F.restAt(p.x - vx, p.z - vz)) / 6;
+}
+/** How much of a blow on the patch p the walls still standing beside it, and the water's edge, let through to the ground (groundField.js holds the
+ *  ground whole at their foot and gives it back over two units and a half): 0..1, where the patch has most room. */
+function roomAt(G, p) {
+  const L = G.walls ? G.walls(p.x, p.z, Math.max(p.hw, p.hd) + 2.5) : null, S = G.field.surface, a = 0.7 * p.hw, b = 0.7 * p.hd; let room = -9;
+  for (let k = 0; k < 5; k++) {
+    const u = k === 1 ? a : k === 2 ? -a : 0, v = k === 3 ? b : k === 4 ? -b : 0, x = p.x + p.c * u + p.s * v, z = p.z - p.s * u + p.c * v; let r = S ? S.clear(x, z) : 9;
+    if (L) for (const w of L) r = Math.min(r, boxDist(w, x, z));
+    if (r > room) room = r;
+  }
+  return fade(clamp((room - 0.1) / 2.4, 0, 1));
 }
 function crack(G, x, z, r, now, spot) {
   if (!P.fx || (spot && now - spot.cracked < 20 && spot.cracked) || (now - crackT < (P.mobile ? 0.5 : 0.07) && now >= crackT)) return;
@@ -202,17 +227,18 @@ function ask(G, p, own, base, kind, gain, who, now, slow = 0) {
   for (const q of wait) { // (one is waiting there already: the deeper)
     if (Math.abs(q.m.x - p.x) + Math.abs(q.m.z - p.z) > 0.5 * (Math.min(q.m.hw, q.m.hd) + Math.min(p.hw, p.hd)) + 0.4) continue;
     if (own + base <= q.m.own + q.m.base + 0.05) return false;
-    q.m = markOf(p, own, base, kind); q.worth = worth(q.m, gain); q.gain = Math.max(q.gain, gain); q.slow = slow; return true;
+    q.m = markOf(p, own, base, kind); q.m.room = p.room ?? 1; q.worth = worth(q.m, gain); q.gain = Math.max(q.gain, gain); q.slow = slow; return true;
   }
-  const m = markOf(p, own, base, kind);
-  wait.push({ m, gain, worth: worth(m, gain), t: now, who, slow, spot: p.spot });
+  const m = markOf(p, own, base, kind); m.room = p.room ?? 1;
+  wait.push({ m, gain, worth: worth(m, gain), t: now, who, slow, spot: p.spot, loose: !!p.loose });
   N.asked++;
   return true;
 }
 const worth = (m, gain) => gain * (1 + Math.sqrt(m.hw * m.hd));
 
 /** Something has come down: p { x, z, hw, hd, c, s: the patch it came down on; vx, vz: the way it was going along the ground (u/s);
- *  e: its energy: weight x speed2 / 2 }. who: what it fell from (its share of the purse is kept on it). True: it leaves a hole. */
+ *  e: its energy: weight x speed2 / 2; loose: a slab or a lump, no great piece }. who: the building it fell from (it has its share of the purse).
+ *  True: it leaves a hole. */
 export function comesDown(G, p, who, now) {
   if (!weightSwitch.on || !G || !(p.e > 4) || !Number.isFinite(p.x + p.z)) return false;
   N.landings++;
@@ -234,12 +260,14 @@ function settleSpot(G, p, e, wide, cut, spot, who, now) {
   if (own < g[1]) { if (own > 0.5 * g[1] && isHard(kind)) crack(G, p.x, p.z, 1.6 + 5 * own + Math.max(p.hw, p.hd), now, spot); return false; }
   const have = Math.max(0, sunkAt(G, p));
   own = Math.max(cut, further(own, have - cut));
-  const base = Math.min(Math.max(0, have - cut), Math.max(0, WEIGHT.floor - own)), gain = own + base - have;
-  if (gain < WEIGHT.grow) return false;
+  const base = Math.min(Math.max(0, have - cut), Math.max(0, WEIGHT.floor - own)); if (own + base - have < WEIGHT.grow) return false;
+  // (at the foot of a wall that stands the ground holds: it cracks there, and nothing is paid for a hole nobody would see)
+  p.room = roomAt(G, p); const gain = (own + base) * p.room - have;
+  if (gain < WEIGHT.grow) { if (p.room > 0 && own > 0.25 && isHard(kind)) crack(G, p.x, p.z, 2 + 2 * own + Math.max(p.hw, p.hd), now, spot); return false; }
   p.spot = spot;
   return ask(G, p, own, base, kind, gain, who, now);
 }
-const _p = { x: 0, z: 0, hw: 1.1, hd: 1.1, c: 1, s: 0, vx: 0, vz: 0, e: 0, spot: null };
+const _p = { x: 0, z: 0, hw: 1.1, hd: 1.1, c: 1, s: 0, vx: 0, vz: 0, e: 0, spot: null, room: 1, loose: true };
 /** A lump of rubble too small to ask by itself: written down; the spot is looked at again when there is enough of it. */
 export function crumb(G, x, z, e, who, now) {
   if (!weightSwitch.on || !G || !(e > 1) || !Number.isFinite(x + z)) return false;
@@ -256,8 +284,9 @@ export function comesToLie(G, p, w, who, now) {
   if (!weightSwitch.on || !G || !Number.isFinite(p.x + p.z) || !G.solid(p.x, p.z, 0.5)) return false;
   const kind = G.kindAt(p.x, p.z), a = Math.sqrt(4 * p.hw * p.hd / Math.PI);
   book.read(p.x, p.z, a, _was);
-  const have = Math.max(0, sunkAt(G, p)), mine = Math.min(have, _was.cut), bed = bedOf(w, p.hw, p.hd, kind), own = Math.min(WEIGHT.most * 1.1, mine + bed), base = Math.max(0, have - mine);
+  const have = Math.max(0, sunkAt(G, p)), mine = Math.min(have, _was.cut), bed = bedOf(w, p.hw, p.hd, kind), own = Math.min(WEIGHT.most, mine + bed), base = Math.max(0, have - mine);
   if (bed < 0.07 || own + base - have < 0.06 || own < 0.6 * givesOf(kind)[1]) return false;
+  p.room = roomAt(G, p); if ((own + base) * p.room - have < 0.05) return false;
   p.vx = p.vz = 0; p.spot = book.add(p.x, p.z, 1, 4 * p.hw * p.hd);
   N.beds++;
   return ask(G, p, own, base, kind, bed * 0.6, who, now, 1);
@@ -274,21 +303,21 @@ export function tickWeight(G, now) {
   wait.sort((a, b) => b.worth - a.worth);
   const groups = []; let spent = 0;
   for (let k = 0; k < wait.length; k++) {
-    const q = wait[k], m = q.m, who = q.who || P, used = who.gTiles || 0;
+    const q = wait[k], m = q.m, used = q.who ? paid.get(q.who) || 0 : 0, most = P.one * (q.loose ? LOOSE : 1);
     let to = null, cost = tiles(m);
     for (const g of groups) if (!g.slow === !q.slow) { const u = tiles(g, m); if (u - g.n <= Math.min(cost - 1, 2)) { to = g; cost = u - g.n; break; } }
     if (!to && groups.length >= P.groups) { if (now - q.t > 0.5) { wait.splice(k--, 1); N.refused++; } continue; }
-    if (purse < cost || (q.who && used + cost > P.one)) {
-      if (now - q.t > 0.5 || used + cost > P.one) { wait.splice(k--, 1); N.refused++; if (isHard(m.kind)) crack(G, m.x, m.z, 2 + Math.max(m.hw, m.hd) + 2 * m.own, now, q.spot); }
+    if (purse < cost || used + cost > most) {
+      if (now - q.t > 0.5 || used + cost > most) { wait.splice(k--, 1); N.refused++; if (isHard(m.kind)) crack(G, m.x, m.z, 2 + Math.max(m.hw, m.hd) + 2 * m.own, now, q.spot); }
       continue;
     }
     if (spent && spent + cost > P.frame) continue;
     wait.splice(k--, 1);
-    purse -= cost; spent += cost; if (q.who) q.who.gTiles = used + cost;
+    purse -= cost; spent += cost; if (q.who) paid.set(q.who, used + cost);
     if (!to) groups.push(to = { x0: m.x0, x1: m.x1, z0: m.z0, z1: m.z1, n: 0, marks: [], slow: q.slow });
     else { to.x0 = Math.min(to.x0, m.x0); to.x1 = Math.max(to.x1, m.x1); to.z0 = Math.min(to.z0, m.z0); to.z1 = Math.max(to.z1, m.z1); }
     to.n += cost; to.marks.push(m);
-    if (q.spot) { q.spot.cut = Math.max(q.spot.cut, m.own); q.spot.mark = m; }
+    if (q.spot) { q.spot.cut = Math.max(q.spot.cut, m.own * m.room); q.spot.mark = m; }
     if (m.own > N.deepest) N.deepest = m.own;
     if (P.fx && !q.slow) P.fx.clods(m, q.gain);
   }

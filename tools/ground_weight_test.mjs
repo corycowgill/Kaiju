@@ -24,6 +24,10 @@ test('what a building weighs: by its name, else by how tall it is and what its f
   assert.ok(bulkOf('x', 50, false) < bulkOf('x', 50, true) && bulkOf('x', 50, true) < bulkOf('x', 9));
   assert.ok(bulkOf(undefined, 3) > 0);
   assert.equal(bulkOf('kinzie_station_tower', 40), WEIGHT.glass); assert.equal(bulkOf('union_station', 7), WEIGHT.masonry); assert.equal(bulkOf('tokyo_tower', 67, false, 0xd9531e), WEIGHT.glass);
+  for (const n of ['smith_tower', 'russ_building', 'shell_building', 'mills_tower', 'hobart_building', 'pittsfield_building']) assert.equal(bulkOf(n, 30), WEIGHT.masonry, n);
+  // (by the colour of the stone: limestone, pale panels, panes, bronze panes)
+  assert.equal(bulkOf('x', 31, false, 0xc9bfa9), WEIGHT.masonry); assert.equal(bulkOf('x', 24, false, 0x9d988b), WEIGHT.concrete); assert.equal(bulkOf('x', 40, false, 0x718993), WEIGHT.glass); assert.equal(bulkOf('x', 38, false, 0x5a4a3a), WEIGHT.glass);
+  for (const n of ['dirksen_federal_building', 'museum_park_tower_1', 'alta_at_k_station']) assert.ok(bulkOf(n, 30) < WEIGHT.masonry, n);
   assert.equal(bulkOf('x', 12, false, 0x8a4a3a), WEIGHT.masonry); assert.equal(bulkOf('sf_victorian_d', 4), WEIGHT.timber); assert.notEqual(bulkOf('homewood_suites', 6), WEIGHT.timber);
 });
 test('heavier is deeper, higher is deeper, a small patch is deeper, soft ground is deeper', () => {
@@ -90,10 +94,28 @@ test('the purse: a storm of pieces is paid for the biggest first, so many tiles 
   for (let k = 0; k < 400; k++) { drop(S, fall(20 + (k % 20) * 40, 40, 2, 2, (k * 37 % 200) - 100, (k * 91 % 190) - 95), b); if (k % 4 === 0) S.pass(0.034); }
   S.pass(2);
   const n = weightStats();
-  assert.ok(b.gTiles <= 111, 'tiles ' + b.gTiles); assert.equal(n.waiting, 0); assert.ok(n.refused > 0 && S.cracks.length > 5); assert.ok(n.deepest > 0.6);
+  assert.ok(weightStats(b).paid > 60 && weightStats(b).paid <= 400, 'tiles ' + weightStats(b).paid); assert.equal(n.waiting, 0); assert.ok(n.refused > 0 && S.cracks.length > 5); assert.ok(n.deepest > 0.6);
   const P = ground(KIND.ASPHALT, { mobile: true }), p = {};
   for (let k = 0; k < 100; k++) { drop(P, fall(500, 40, 2, 2, (k * 37 % 200) - 100, (k * 91 % 190) - 95), p); P.pass(0.034); }
-  assert.ok(p.gTiles <= 15, 'phone ' + p.gTiles);
+  assert.ok(weightStats(p).paid <= 16, 'phone ' + weightStats(p).paid);
+});
+test('slabs and rubble may not take all a building gets: its great pieces have the rest', () => {
+  const S = ground(KIND.ASPHALT, { low: true }), b = {}, at = (k) => [(k * 37 % 200) - 100, (k * 91 % 190) - 95];
+  for (let k = 0; k < 300; k++) { drop(S, fall(200, 40, 1, 1, ...at(k), { loose: true }), b); S.pass(0.2); }
+  const loose = weightStats(b).paid; assert.ok(loose > 20 && loose <= 78, 'loose ' + loose);
+  assert.ok(drop(S, fall(900, 40, 2, 2, 300, 300), b)); S.pass(); assert.ok(S.low(300, 300) > 0.5 && weightStats(b).paid > loose);
+  resetWeight(); assert.equal(weightStats(b).paid, 0, 'a run begun anew has its purse again');
+});
+test('beside a wall that stands the street cracks and keeps its money; farther off it breaks', () => {
+  const S = ground(), b = {}; S.G.walls = () => [[0, 0, 1, 0, 5, 5]];
+  assert.equal(drop(S, fall(300, 40, 0.8, 0.8, 4.9, 0), b), false); S.pass(); assert.equal(weightStats(b).paid, 0); assert.equal(S.cracks.length, 1);
+  assert.ok(drop(S, fall(300, 40, 0.8, 0.8, 12, 0), b)); S.pass(); assert.ok(S.low(12, 0) > 0.4);
+  // (and when the house has gone, what comes down there finds whole ground)
+  S.G.walls = () => []; assert.ok(drop(S, fall(300, 40, 0.8, 0.8, 4.9, 0), b)); S.pass(); assert.ok(S.low(4.9, 0) > 0.4);
+});
+test('a small hard blow breaks the plate it strikes, wherever that has its middle', () => {
+  let least = 9; for (let k = 0; k < 120; k++) { const S = ground(), x = 100 + (k * 0.731) % 8, z = 100 + (k * 1.177) % 8; drop(S, { x, z, hw: 0.4, hd: 0.4, c: 1, s: 0, vx: 0, vz: 0, e: 3000 }); S.pass(0.4); let d = 0; for (let u = -1; u <= 1; u += 0.5) for (let v = -1; v <= 1; v += 0.5) d = Math.max(d, S.low(x + u, z + v)); least = Math.min(least, d); }
+  assert.ok(least > 0.05, 'the least of them: ' + least);
 });
 test('a lot that sinks takes the dents in it down with it', () => {
   const S = ground(); drop(S, fall(300, 40, 2)); S.pass(); const own = S.low(0, 0);
@@ -112,6 +134,13 @@ test('the same fall leaves the same ground, and a clock set back starts the book
   const run = (S) => { for (let k = 0; k < 30; k++) { drop(S, fall(50 + k * 9, 30, 1 + (k % 4) * 0.5, 1.5, (k * 13 % 20) - 10, (k * 7 % 20) - 10, { vx: k % 7 })); S.pass(0.05); } S.pass(1); let h = 0; for (let x = -14; x < 14; x++) for (let z = -14; z < 14; z++) h += S.low(x, z); return h; };
   const a = run(ground()), b = run(ground()); assert.equal(a, b); assert.ok(a > 5);
   assert.ok(weightStats().spots > 0); const G = ground().G; tickWeight(G, 50); comesDown(G, fall(300, 30), null, 50); assert.equal(weightStats().spots, 1); tickWeight(G, 20); assert.equal(weightStats().spots, 0);
+});
+test('a collapse strikes the same street many times over: few tiles are put by for a replay, and it finds the street as it was', () => {
+  const S = ground(), film = [], spots = []; for (let x = -9; x < 9; x += 1.5) for (let z = -9; z < 9; z += 1.5) spots.push([x, z]);
+  const look = () => spots.map(([x, z]) => S.field.heightAt(x, z));
+  for (let k = 0; k < 40; k++) { drop(S, fall(80 + k * 20, 30, 1.2, 1.2, (k * 13 % 15) - 7, (k * 7 % 15) - 7)); S.pass(0.1); if (k % 4 === 3) { S.pass(1.2); film.push([S.t, look()]); } }
+  assert.ok(S.field.was.length < S.field.stamped * 0.6, `${S.field.was.length} put by of ${S.field.stamped} written`);
+  for (const [t, was] of film.reverse()) { S.field.rewind(t); S.field.now = t; const is = look(); let worst = 0; is.forEach((h, k) => { worst = Math.max(worst, Math.abs(h - was[k])); }); assert.ok(worst < 1e-6, `at ${t} wrong by ${worst}`); }
 });
 test('nothing breaks it: no ground, no numbers, no name', () => {
   configureWeight(); resetWeight();

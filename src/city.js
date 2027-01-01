@@ -40,7 +40,7 @@ import { roomSpaceSteps, ROOM_LODS, planRooms, hallsReady, hallCells, hallClear,
 import { addGroundDust, addGroundCracks, addGroundStain, stageGroundMarks, setGroundWater } from './groundMarks.js';
 import { outsideHoles } from './groundSurface.js';
 import { groundOf, fellOnStreet, towerLies, pieceFalls, lumpFalls, pieceLies, tickFallGround, resetFallGround, lie, inBoxes } from './groundFall.js';
-import { bulkOf, loadOf } from './groundWeight.js';
+import { bulkOf, loadOf, WEIGHT } from './groundWeight.js';
 import { trimClips, hideBones } from './enemies.js';
 import { createStructure, strike, settle, fail, allocId, stressOf, crushCells, crushOf, freeChunk, splitChunk, groupsOf, shardsOf, boxesOf, bodyBoxesOf, massOf, integrity, standingLevels, shownId, columnStands, crushEnergy, insideOf } from './structure.js';
 import { createChunkWorld, loadChunkPhysics, chunkPhysicsReady, GRAVITY, fallScale } from './chunkPhysics.js';
@@ -1621,7 +1621,7 @@ function _queueCollapseFx(world, b, squash = false) {
   const t = typeof world.time === 'number' ? world.time : 0;
   const kp = world.kaijuPos; // chunks fly away from the kaiju
   _fxJobs.push({ x: b.group.position.x, z: b.group.position.z, w: b.w, d: b.d, h: b.h, color: _tintOf(b) != null ? new THREE.Color(_tintOf(b)) : _boxDebrisTint || b.body.material.color, tint: _tintOf(b), t,
-    fest: !!b.fest, fence: !!b.isFence, metal: b.destructionMaterial === 'metal', squash, kx: kp ? kp.x : NaN, kz: kp ? kp.z : NaN });
+    b, fest: !!b.fest, fence: !!b.isFence, metal: b.destructionMaterial === 'metal', squash, kx: kp ? kp.x : NaN, kz: kp ? kp.z : NaN });
   if (_fxInlineT !== t) { _fxInlineT = t; _fxInlineN = 0; }
   if (_fxJobs.length - _fxHead === 1 && _fxInlineN < _FX_INLINE) {
     _fxInlineN++;
@@ -1731,6 +1731,7 @@ function _shed(world, b, at, n, ox, oz, size, speed, spread = 0) {
     const sz = vrand(size[0], size[1]);
     const m = (_debrisTemplates.length ? _cloneDebris(sz, _pickDebrisTemplate(_tintOf(b), true)) : null)
       || _boxDebris(color, sz, sz * vrand(0.3, 0.7), sz * vrand(0.5, 1));
+    _ofIt(m, b);
     const along = vrand(-spread, spread);
     m.position.set(at.x - oz * along + ox * 0.2, Math.max(0.3, at.y + vrand(-spread, spread) * 0.8), at.z + ox * along + oz * 0.2);
     m.rotation.set(vrand(0, Math.PI), vrand(0, Math.PI), vrand(0, Math.PI));
@@ -1777,6 +1778,7 @@ function _throwChunks(world, j, n, y0, y1, up, ax, az, out = 1, sizes = null) {
         : sizes ? _boxDebris(j.color, targetSize, targetSize * vrand(0.3, 0.7), targetSize * vrand(0.5, 1))
         : _boxDebris(j.color, j.w * vrand(0.18, 0.55), j.h * vrand(0.08, 0.32), j.d * vrand(0.18, 0.55));
     }
+    _ofIt(m, j.b);
     // (from the walls, not the middle: the faces are what breaks off)
     const edge = Math.random() < 0.5, sx = Math.random() < 0.5 ? -1 : 1, sz = Math.random() < 0.5 ? -1 : 1;
     const px = edge ? sx * j.w * 0.46 : vrand(-j.w / 2.2, j.w / 2.2), pz = edge ? vrand(-j.d / 2.2, j.d / 2.2) : sz * j.d * 0.46;
@@ -2290,7 +2292,15 @@ function _bulkOf(b) {
 /** A block of a broken band lands in the street: as heavy as the building it is a part of. (On its own lot it is the lot's business: _fellOn.) */
 function _blockWeighs(world, f, k) {
   if (!_G || !k.size || (Math.abs(k.p.x - f.x) < f.w / 2 + 1.5 && Math.abs(k.p.z - f.z) < f.d / 2 + 1.5)) return;
-  lumpFalls(world, k.p.x, k.p.z, k.size, k.q, k.v, 0.6 * _bulkOf(f.b), f);
+  lumpFalls(world, k.p.x, k.p.z, k.size, k.q, k.v, 0.6 * _bulkOf(f.b), f.b);
+}
+/** Flying debris m is broken off b: as heavy as what b is made of (game.js, as it lands). */
+function _ofIt(m, b) { m._of = b || null; if (b) m.userData.lump *= _bulkOf(b); }
+/** The building that a loose slab or beam lying at (x, z) fell out of: of those with a structure the one whose lot is nearest. */
+function _whose(x, z) {
+  let best = null, bd = Infinity;
+  for (const st of _structs) { const l = _stLocal(st, x, 0, z, _stL), u = Math.max(-l[0], l[0] - st.W, 0), v = Math.max(-l[2], l[2] - st.D, 0), d = u * u + v * v; if (d < bd) { bd = d; best = st; } }
+  return best && best.b;
 }
 const _fallEase = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u) * (0.35 + 0.65 * u));   // (slow to give, then gone)
 /** The transform of a band (or of the whole mass) of f: its foot at height `base`, flattened to
@@ -4290,7 +4300,7 @@ function _stHero(world, st, x, z, crushed) {
   for (let k = kind === 'tank' || kind === 'stairs' ? 1 : isMobile ? 1 : 3; k > 0; k--) {
     const hx = x + vrand(-j, j) * 1.4, hz = z + vrand(-j, j) * 1.4;
     placeHero(world.scene, kind, hx, heapTopAt(hx, hz) * 0.9 + vrand(0, 0.15), hz, vrand(0, Math.PI * 2), vrand(-0.2, 0.2), sc * vrand(0.8, 1.25), st.color, Math.random(), _G ? _lowAt(hx, hz) : 0);
-    if (_G && !_onLot(st, hx, hz)) lumpFalls(world, hx, hz, (kind === 'tank' ? 6 : 3) * sc * sc * sc, null, _HERO_V, undefined, st);
+    if (_G && !_onLot(st, hx, hz)) lumpFalls(world, hx, hz, (kind === 'tank' ? 6 : 3) * sc * sc * sc, null, _HERO_V, WEIGHT.solid * _bulkOf(st.b), st.b);
   }
 }
 /** Cars that stood at the kerb when it came down: crushed flat, half under what fell (the city's own car models,
@@ -4329,7 +4339,7 @@ function _stDebris(world, st, at, n, ox, oz, speed, spread) {
   if (Number.isFinite(room)) rest = room;
   for (let i = 0; i < rest; i++) {
     const beam = Math.random() < 0.35, s = vrand(0.7, 2.0);
-    const m = beam ? _boxDebris(_stSteel, 0.15, 0.15, s * 1.7) : _boxDebris(st.slab, s * 1.3, 0.12, s);
+    const m = beam ? _boxDebris(_stSteel, 0.15, 0.15, s * 1.7) : _boxDebris(st.slab, s * 1.3, 0.12, s); m._of = st.b;
     const along = vrand(-spread, spread);
     m.position.set(at.x - oz * along + ox * 0.2, Math.max(0.3, at.y + vrand(-spread, spread) * 0.8), at.z + ox * along + oz * 0.2);
     m.rotation.set(vrand(0, Math.PI), vrand(0, Math.PI), vrand(0, Math.PI));
@@ -5608,7 +5618,7 @@ function _stPulverise(world, st, id, cells, M) {
  *  under it, and is itself crushed from below as it lands, floor by floor, until the energy is gone. */
 function _stHit(world, h, now) {
   const rec = h.body.tag;
-  if (!rec) { if (h.body.lump && h.tag === 'ground' && h.pvy < -5) lumpFalls(world, h.x, h.z, h.body.lump, h.body.q, _hitV.set(h.pvx, h.pvy, h.pvz)); return; } // (a loose slab or beam)
+  if (!rec) { if (h.body.lump && h.tag === 'ground' && h.pvy < -5) lumpFalls(world, h.x, h.z, h.body.lump, h.body.q, _hitV.set(h.pvx, h.pvy, h.pvz), undefined, _whose(h.x, h.z)); return; } // (a loose slab or beam: the same concrete and steel in all of them)
   if (rec.dead || rec.fade >= 0) return;
   // (the walls round the lifts take what comes down round them; a blow, or what comes later, breaks them)
   if (rec.lift && world.time - rec.t0 < 5 && world.time >= rec.t0) return;
@@ -5713,13 +5723,13 @@ function _stWeighs(world, rec, h, E, on) {
   if (!_G || !rec.body || e < 250 || st.b.isBridge || st.b.onWater) return false;
   const p = _stSole(on, _sole); if (!p || _onLot(st, p.x, p.z) || (on !== rec && p.low > 1)) return false;
   const k = (on === rec ? 1 : 0) / Math.sqrt(rec.gs); p.vx = h.pvx * k; p.vz = h.pvz * k; p.e = e;
-  return pieceFalls(world, p, st);
+  return pieceFalls(world, p, st.b);
 }
 /** A piece has stopped: a great one settles a little into the street, and it is known what it stands on, to lay it by (_stLies). */
 function _stStops(world, rec) {
   const p = _stSole(rec, rec.sole || (rec.sole = { ..._sole })); if (!p || rec.bed || p.low > 0.8) return;
   const st = rec.st, w = rec.n * st.F.sx * st.F.sy * st.F.sz * _bulkOf(st.b); if (w < 60 || _onLot(st, p.x, p.z)) return;
-  rec.bed = true; pieceLies(world, { ...p, vx: 0, vz: 0 }, w, st);
+  rec.bed = true; pieceLies(world, { ...p, vx: 0, vz: 0 }, w, st.b);
 }
 /** One that lies long and flat, a good part of a tower, ploughs a trench as it goes over, deeper to the crown, once it is down (groundFall.js). */
 function _stPit(world, rec) {
@@ -6183,8 +6193,8 @@ function _moveStructs(world, now, dt) {
       } else {
         rec.held = null; rec.gs = 1;
         const v = hd.vel, cells = rec.st.F.chunks.get(rec.id) || rec.cells, st = rec.st, id = rec.id;
-        // (thrown at the street, the street takes what it loses there)
-        if (hd.last.y < rec.r + 3 && v.lengthSq() > 200) { const a = rec.r * 1.1; lumpFalls(world, hd.last.x, hd.last.z, [a, a, a], _NO_TURN, v, cells.length * st.F.sx * st.F.sy * st.F.sz * _bulkOf(st.b) / (a * a * a), st); }
+        // (thrown at the street, the street takes what it loses there; stopped by a wall, the wall took it, and it drops at its foot: _stHit)
+        if (hd.last.y < rec.r + 3 && v.lengthSq() > 200 && root.userData.met !== 'building') { const a = rec.r * 1.1; lumpFalls(world, hd.last.x, hd.last.z, [a, a, a], _NO_TURN, v, cells.length * st.F.sx * st.F.sy * st.F.sz * _bulkOf(st.b) / (a * a * a), st.b); }
         _stKill(rec, false);
         // (what it hit took most of its speed: it drops from there, and breaks as it lands)
         const nr = _stSpawn(world, st, id, cells, rec, [v.x * 0.25, Math.min(0, v.y * 0.25), v.z * 0.25], true, 0, true);
@@ -6496,16 +6506,16 @@ function _lieDown(now) {
   }
 }
 /** The street gives way under what has come down of st: not for what still stands or hangs on its neighbours, and once more,
- *  deeper along the same cracks, when much of the rest has followed. */
+ *  deeper along the same cracks, when much of the rest has followed; and a last time when all of it lies, to what it weighs there. */
 function _stGives(world, st, now) {
   st.giveT = now + 0.4;
   const had = st.gave || 0; if (had > 0.7) return;
-  let up = st.S.standing;
-  for (const rec of st.chunks.values()) if (rec.body && !rec.dead && rec.body.y > Math.max(4.5, rec.r + 2.5)) up += rec.mass;
-  const share = 1 - Math.min(1, up / Math.max(1, st.S.solidCount));
-  if (share < had + (had ? 0.25 : 0.15)) return;
-  st.gave = share;
-  fellOnStreet(world, { x: st.x, z: st.z, W: st.W, D: st.D, H: st.H, rot: st.rot, size: st.size, color: st.color, b: st.b, share, again: had > 0, load: loadOf(_bulkOf(st.b), st.S.solidCount * st.sx * st.sy * st.sz / (st.W * st.D * st.H)) });
+  let up = st.S.standing, moves = 0;
+  for (const rec of st.chunks.values()) if (rec.body && !rec.dead) { if (rec.body.y > Math.max(4.5, rec.r + 2.5)) up += rec.mass; if (rec.restT < 0) moves += rec.mass; }
+  const share = 1 - Math.min(1, up / Math.max(1, st.S.solidCount)), last = had > 0 && !st.gaveLast && now - st.downT > 4 && moves < 0.03 * st.S.solidCount;
+  if (share < had + (last ? 0.05 : had ? 0.25 : 0.15)) return;
+  st.gave = share; if (last) st.gaveLast = true;
+  fellOnStreet(world, { x: st.x, z: st.z, W: st.W, D: st.D, H: st.H, rot: st.rot, size: st.size, color: st.color, b: st.b, share, again: had > 0, quiet: last, load: loadOf(_bulkOf(st.b), st.S.solidCount * st.sx * st.sy * st.sz / (st.W * st.D * st.H)) });
 }
 /** What still stands of st goes down with its lot (only once it has come down: a standing building holds its ground). */
 function _stLotSinks(st, dt) {
@@ -6939,7 +6949,7 @@ function _cloneDebris(targetSize, tpl = _pickDebrisTemplate()) {
   );
   const s = rawSize > 0 ? targetSize / rawSize : 1;
   root.scale.setScalar(s);
-  root.userData.lump = 0.3 * targetSize * targetSize * targetSize; // (u3 of it: what it weighs as it lands, game.js)
+  root.userData.lump = 0.3 * targetSize * targetSize * targetSize; root._of = null; // (u3 of it: what it weighs as it lands, game.js)
   return root;
 }
 
@@ -7021,7 +7031,7 @@ function _boxDebris(color, w, h, d) {
     _boxDebrisPool.push(m);
   }
   m.material = _boxMat(color);
-  m.scale.set(w, h, d); m.userData.lump = w * h * d;
+  m.scale.set(w, h, d); m.userData.lump = w * h * d; m._of = null;
   return m;
 }
 const BOX_RUBBLE_CAP = 360; // pieces kept (oldest overwritten): ~100 collapsed buildings
