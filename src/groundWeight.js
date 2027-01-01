@@ -187,7 +187,6 @@ export const weightStats = () => ({ ...N, spots: book.at.size, waiting: wait.len
 export const weightSwitch = { on: true, log: null };
 export function resetWeight() { book.clear(); wait.length = 0; purse = P.tiles; last = flushed = crackT = -1; for (const k in N) N[k] = 0; }
 
-const _b = { e: 0, cut: 0 };
 /** How far the ground under a patch has sunk, or will have when what is being written is done: u, down. */
 function sunkAt(G, p) {
   const F = G.field, a = 0.6 * p.hw, b = 0.6 * p.hd, ux = p.c * a, uz = -p.s * a, vx = p.s * b, vz = p.c * b;
