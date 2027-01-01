@@ -1659,7 +1659,7 @@ if (ground) await step('broken ground', async () => {
   const at = [], room = (x, z, r) => { let ok = S.clear(x, z) > r; if (ok) res.grid.forEachNear(x, z, r + 60, (b) => { if (!b.destroyed && Math.abs(b.x - x) < b.w / 2 + r && Math.abs(b.z - z) < b.d / 2 + r) ok = false; }); return ok; };
   for (const k of [KIND.ASPHALT, KIND.GRASS, KIND.PAVING, KIND.LOT]) { let got = 0; for (let x = B.minX + 20; x < B.maxX - 20 && got < 5; x += 3) for (let z = B.minZ + 20; z < B.maxZ - 20 && got < 5; z += 3) if (S.at(x, z) === k && !at.some((q) => Math.hypot(q.x - x, q.z - z) < 90) && room(x, z, 6)) { at.push({ x, z, k }); got++; } }
   if (!at.some((q) => q.k === KIND.ASPHALT) || !at.some((q) => q.k === KIND.GRASS)) fail('ground: nowhere to break a street and a lawn');
-  const P = S.low ? S.low.pos.map((q) => q.P) : [], was = P.map((p) => p.array.slice()), t0 = performance.now();
+  const P = S.low ? S.low.pos.map((q) => q.P) : [], was = P.map((p) => p.array.slice()), t0 = performance.now(), clock = world.time;
   for (const q of at) if (!ground.landing([{ x: q.x - 2, z: q.z, yaw: -0.25, L: 6.6, W: 5 }, { x: q.x + 2, z: q.z, yaw: 0.25, L: 6.6, W: 5 }], 1.8)) fail(`ground: kind ${q.k} at ${q.x}, ${q.z} does not give`);
   cam.position.set(at[0].x, 30, at[0].z + 40); cam.lookAt(at[0].x, 0, at[0].z); cam.updateMatrixWorld();
   for (let k = 0; k < 400 && (k < 30 || F.jobs.length || ground.asked.length); k++) { world.time += 0.05; ground.prepare(noGL, cam); ground.view.frame(noGL, cam); }
@@ -1679,7 +1679,7 @@ if (ground) await step('broken ground', async () => {
   // (and what nothing can break: water, a pier, a tunnel's roof)
   for (const k of [KIND.WATER, KIND.DECK, KIND.HOLLOW]) { const o = S.kind.findIndex((v, i) => v === k && i % 7 === 0); if (o < 0) continue; const x = S.x0 + o % S.w + 0.5, z = S.z0 + Math.floor(o / S.w) + 0.5; if (ground.crater(x, z, 5, 1.5) || ground.heightAt(x, z)) fail(`ground: kind ${k} at ${x}, ${z} was broken`); }
   let bent = 0; P.forEach((p, i) => { for (let v = 1; v < p.array.length; v += 3) if (p.array[v] !== was[i][v]) bent++; });
-  ground.clear(); ground.prepare(noGL, cam); ground.view.frame(noGL, cam);
+  ground.clear(); ground.prepare(noGL, cam); ground.view.frame(noGL, cam); world.time = clock;
   if (F.count || at.some((q) => ground.heightAt(q.x, q.z)) || ground.view.all.some((o) => o.visible)) fail('ground: not whole again for a new run');
   P.forEach((p, i) => { for (let v = 1; v < p.array.length; v += 3) if (p.array[v] !== was[i][v]) { fail('ground: what went down with it does not stand again'); return; } });
   summary += `ground read in ${Math.round(ground.readMs)} ms (${S.sheets.length} sheets, ${P.length ? S.low.size : 0} low corners), ${at.length} craters in ${ms.toFixed(0)} ms, ${bent} corners down with them; `;
