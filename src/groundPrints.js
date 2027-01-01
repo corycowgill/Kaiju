@@ -120,15 +120,15 @@ void main() {
   } else {
     bool deck = vHow.x > 7.5; float pale = vHow.x < 1.5 ? 1.0 : 0.0; // (asphalt is darker than the stone it is made of, paving paler)
     float mill = crushed( d, c );
-    vec3 stones = mix( vec3( 0.72, 0.68, 0.62 ), vec3( 1.42, 1.34, 1.2 ), pale ) * ( 0.42 + 1.05 * g.r + 0.3 * ( g.g - 0.5 ) ), lain = mix( vec3( 0.82, 0.8, 0.77 ), vec3( 1.0, 0.97, 0.92 ), pale ) * ( 0.86 + 0.28 * g.g ) * ( 1.0 - 0.62 * c.b );
+    vec3 stones = mix( vec3( 0.72, 0.68, 0.62 ), vec3( 1.9, 1.78, 1.56 ), pale ) * ( 0.42 + 1.05 * g.r + 0.3 * ( g.g - 0.5 ) ), lain = mix( vec3( 0.82, 0.8, 0.77 ), vec3( 1.22, 1.17, 1.08 ), pale ) * ( 0.86 + 0.28 * g.g ) * ( 1.0 - 0.62 * c.b );
     vec3 bed = mix( lain, stones, mill );
     float halo = smoothstep( 2.0, 0.1, d ) * ( 1.0 - inside ) * smoothstep( 0.35, 0.7, c.a + 0.2 * ( g.g - 0.5 ) );
-    F = mix( vec3( 1.0 ) * ( 1.0 + halo * mix( 0.05, 0.3, pale ) ) * ( 1.0 - 0.66 * crack ), deck ? vec3( 0.74, 0.72, 0.7 ) * ( 0.8 + 0.4 * g.g ) : bed, inside ) * shade;
+    F = mix( vec3( 1.0 ) * ( 1.0 + halo * mix( 0.05, 0.6, pale ) ) * ( 1.0 - 0.66 * crack ), deck ? vec3( 0.74, 0.72, 0.7 ) * ( 0.8 + 0.4 * g.g ) : bed, inside ) * shade;
     // (the joint along the edge)
     F *= 1.0 - 0.3 * smoothstep( 0.1, 0.0, abs( d + 0.03 ) ) * smoothstep( 4.0, 1.0, gLod );
   }
-  if ( uSnow > 0.0 ) F *= mix( 1.0, 0.5, uSnow * ( isSoft ? smoothstep( 0.2, 0.7, t.r ) : inside ) );
-  F = mix( vec3( 1.0 ), clamp( F, 0.05, 1.45 ), seen * age * smoothstep( 1.0, 0.94, max( abs( vAt.x ), abs( vAt.y ) ) / vSole.y ) );
+  if ( ! isSoft ) F *= mix( 1.0, 0.5, uSnow * inside );
+  F = mix( vec3( 1.0 ), clamp( F, 0.05, 1.9 ), seen * age * smoothstep( 1.0, 0.94, max( abs( vAt.x ), abs( vAt.y ) ) / vSole.y ) );
   if ( uFlat > 0.5 ) F = pow( F, vec3( 0.4545 ) ); // (straight onto the screen: what is there is in the screen's own scale)
   // what is there, times F (the blending adds the two halves: F may be more than one)
   float a = min( F.r, min( F.g, F.b ) ) * 0.5;
@@ -185,7 +185,7 @@ class Cards {
 }
 let _pool = null;
 const _M = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color(), _o = {}, _none = new THREE.Matrix4().makeScale(0, 0, 0);
-const AROUND = [[0, 0], [0, 0.36], [0, -0.36], [0.32, 0.2], [-0.32, 0.2]]; // (a sole's middle, its toes, its heel, its sides)
+const AROUND = [[0, 0], [0, 0.36], [0, -0.36], [0.32, 0.2], [-0.32, 0.2], [0.45, -0.15], [-0.45, -0.15]]; // (a sole's middle, its toes, its heel, its sides)
 function pools() {
   if (_pool) return _pool;
   const w = SOLE_PX * 4, h = SOLE_PX * KINDS / 2, tex = new THREE.DataTexture(new Uint8Array(w * h * 4), w, h, THREE.RGBAFormat);
@@ -262,14 +262,15 @@ export class GroundPrints {
   /** What a sole comes down on: its KIND, or null: no print there. */
   _under(x, z) {
     const W = this.world, G = W.ground, kind = G.kindAt(x, z), A = W.arena;
-    if (kind > KIND.DECK || (W.isWater && W.isWater(x, z))) return null;
-    if (A && Math.abs(x - (A.cx ?? A.x)) < A.half + 1 && Math.abs(z - (A.cz ?? A.z)) < A.half + 1) return null; // (the ring's mat)
+    if (kind > KIND.DECK || this._wet(x, z)) return null;
+    if (A && Math.abs(x - A.cx) < (A.matHalf || A.half) + 1 && Math.abs(z - A.cz) < (A.matHalf || A.half) + 1) return null; // (the ring's mat)
     if (heapTopAt(x, z) > 0.25) return null;
     if (kind === KIND.DECK) return kind;
     const h = G.heightAt(x, z), b = G.field.brokenAt(x, z);
     if (isHard(kind)) return b > 0 && (h < -0.3 || b > 1.25) ? null : kind;
     return h < -0.3 && this._crater(x, z) ? null : kind;
   }
+  _wet(x, z) { const W = this.world; return W.ground.kindAt(x, z) === KIND.WATER || !!(W.isWater && W.isWater(x, z)); }
   /** Has something worse than a foot been there? */
   _crater(x, z) { const F = this.world.ground.field, p = F.page(Math.floor(x / 8), Math.floor(z / 8)); return p >= 0 && F.worth[p] > 0.01; }
   _lands(F, s, b) {
@@ -277,10 +278,10 @@ export class GroundPrints {
     let kind = null;
     if (G) {
       const sn = Math.sin(o.yaw), cs = Math.cos(o.yaw), x = o.x, z = o.z;
-      let hard = 0, soft = 0, kH = -1, kS = -1;
+      let hard = 0, soft = 0, wet = 0, kH = -1, kS = -1;
       for (const [u, v] of AROUND) {
-        const K = this._under(x + u * o.W * cs + v * o.L * sn, z + v * o.L * cs - u * o.W * sn);
-        if (K === null) continue;
+        const px = x + u * o.W * cs + v * o.L * sn, pz = z + v * o.L * cs - u * o.W * sn, K = this._under(px, pz);
+        if (K === null) { if (this._wet(px, pz)) wet++; continue; }
         if (kind === null) kind = K;
         if (K <= 3 || K === KIND.DECK) { hard++; if (kH < 0) kH = K; } else { soft++; if (kS < 0) kS = K; }
       }
@@ -292,7 +293,8 @@ export class GroundPrints {
         this.newest = t;
         if (soft && k > 0.5) { const d = deep(kS) * k; G.press({ x, z, yaw, L: o.L, W: o.W, depth: d, lip: d * 0.42, mask: soleMask(sole), push: 1.7 }); P.soft.put(slot, sole.half, x, z, yaw, k, t, kS, die, d / k); }
         else if (soft) P.hard.put(slot, sole.half, x, z, yaw, k, t, 2, die, 0.24); // (a small kaiju's foot: too small for the ground's cells)
-        if (hard) { P.hard.put(slot, sole.half, x, z, yaw, k, t, kH, die, deep(kH)); if (kH <= 3 && k > 0.5) this._slabs(sole, x, z, yaw, kH, t, k, n); }
+        // (a mark is a picture laid flat: with water beside the foot it would lie on that too)
+        if (hard && !wet) { P.hard.put(slot, sole.half, x, z, yaw, k, t, kH, die, deep(kH)); if (kH <= 3 && k > 0.5) this._slabs(sole, x, z, yaw, kH, t, k, n); }
       }
     }
     b.step?.(o, kind, F);
@@ -325,13 +327,19 @@ export class GroundPrints {
     if (!G || !(deep > 0.03)) return false;
     let feet = [];
     if (F) {
+      // (one landing told twice, by the power and by the fall of the body: one hole)
+      const since = this.world.time - F.struck; if (since >= 0 && since < 0.3) return F.gave;
+      F.struck = this.world.time; F.gave = true;
       F.read(0); F.hush();
       feet = [0, 1].map((s) => { const o = F.soleOf(s, {}); o.r = how === 'lone' ? 4 : Math.min(8, Math.max(4.5, 0.95 * o.L / F.k)) * F.k; return o; });
       if (at) { const d = feet.map((o) => Math.hypot(o.x - at.x, o.z - at.z)), i = d[0] < d[1] ? 0 : 1; feet = d[i] < 6.5 ? [feet[i]] : []; }
     }
-    if (!feet.length) { if (!at || !G.solid(at.x, at.z, 0.5)) return false; G.crater(at.x, at.z, 5 * m, deep); return true; }
+    if (!feet.length) { if (!at || !G.solid(at.x, at.z, 0.5)) { if (F) F.gave = false; return false; } G.crater(at.x, at.z, 5 * m, deep); return true; }
     const on = feet.filter((o) => G.solid(o.x, o.z, 0.5));
-    if (on.length) G.landing(on, deep, { saddle: deep * 0.4 });
+    // (a small kaiju's soles are smaller than the plates a street breaks into: one hole round both)
+    if (on.length && m < 0.5) G.crater((feet[0].x + feet[1].x) / 2, (feet[0].z + feet[1].z) / 2, 15 * m, deep * 1.7, { mill: 1.05, reach: 1.35 });
+    else if (on.length) G.landing(on, deep, { saddle: deep * 0.4 });
+    if (F) F.gave = on.length > 0;
     return on.length > 0;
   }
 

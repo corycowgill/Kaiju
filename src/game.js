@@ -3914,7 +3914,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   // ...the marks the powers leave on the street (after the sheets: each needs its pattern)
   const marks = new THREE.Group();
   stagePowerDecals(marks, fighters);
-  world.prints?.ready(state.kaiju?.glb, _rivalCache?.glb); const unprint = world.prints?.stage(camera.position.x, camera.position.z); // (the footprints: in the city already)
+  const unprint = world.prints?.stage(camera.position.x, camera.position.z); // (the footprints: in the city already)
   const marksLink = _linkAsync(marks);
   stage.add(marks);
   // ...and the shadow pass's depth variants of all of it. That pass draws
@@ -4673,6 +4673,7 @@ async function _startGameInner(key) {
       : 'KAIJU READY';
     if (!_hudWarm.size && !_FIRST) await new Promise(r => setTimeout(r, cs.hits > 0 ? 600 : 400)); // (PLAY AGAIN has nothing to announce)
     loadingStatus.textContent = 'WARMING UP SHADERS';
+    world.prints?.ready(glb, rivalKey ? _rivalCache?.glb : null); // (their soles drawn for the footprints: 40 ms at the first step otherwise)
     await _prewarmShaders(glb.root, (ready, total) => {
       const pct = total ? Math.round((ready / total) * 100) : 100;
       loadingBar.style.width = pct + '%';
@@ -8625,7 +8626,10 @@ function updateCamera(dt=1/60) {
     // head bone: it sways with every step and swing (a camera this close would sway with it)
     // and sits anywhere from the neck to the crown, rig by rig.
     const rp = k.root.position, tall = k._camH || CAM_REF_TALL;
-    _camHead.set(rp.x, rp.y + tall * CAM_PIVOT, rp.z);
+    // (the hole it stands in comes slower to the lens than to the feet: its own steps in a lawn do not rock the picture)
+    const sunk = world.prints ? world.prints.sunk(k.glb) : 0;
+    _camSunk += (sunk - _camSunk) * (1 - Math.exp(-beamDt / 0.8));
+    _camHead.set(rp.x, rp.y - sunk + _camSunk + tall * CAM_PIVOT, rp.z);
     // (sized to the kaiju: the nine stand 0.9-1.2 of Gorrak's height)
     const s = THREE.MathUtils.clamp(tall / (CAM_REF_TALL * m), .85, 1.25) * m;
     desiredDist = rig.len * s;
@@ -10456,6 +10460,7 @@ async function loadRival(key) {
     if (_rivalCache) _disposeKaijuGLB(_rivalCache.glb);
     _rivalCache = { key, cfg: MONSTERS[key], glb };
     styleKaiju(glb.root, 1, key);
+    world.prints?.ready(glb);
     markShadowCaster(glb.root);
     for (const t of effectTextures()) _texQueue.add(t); // (the challenger's power sheets came with its model: uploaded here too)
     await _preuploadTextures([glb.root]);
@@ -11576,6 +11581,7 @@ function _dynResTick(dtRaw) {
   }
 }
 let _msaaSlow = 0;
+let _camSunk = 0;
 // The feet of every kaiju on the street, once a frame after all has moved: their prints, the sound and the jolt of the player's
 // own steps, and how deep they stand (groundPrints.js). Nothing while Kaiju Cam has the clock: the prints are there, by their time.
 const _footed = [{}, {}], _footAt = new THREE.Vector3();

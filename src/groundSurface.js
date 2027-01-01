@@ -146,7 +146,7 @@ export function readGround(scene, world, skip = null) {
     }
   }
   const cuts = world.cut, drop = world.drop;
-  S.finish({ isWater: world.isWater, arena: world.arena, hollow: cuts || drop ? (x, z) => !!((cuts && cuts(x, z)) || (drop && drop(x, z) > 0.2)) : null });
+  S.finish({ isWater: world.isWater, arena: world.arena && { x: world.arena.cx, z: world.arena.cz, half: world.arena.matHalf || world.arena.half }, hollow: cuts || drop ? (x, z) => !!((cuts && cuts(x, z)) || (drop && drop(x, z) > 0.2)) : null });
   S.report = report;
   return S;
 }

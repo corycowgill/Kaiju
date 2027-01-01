@@ -187,6 +187,7 @@ export class Feet {
     this.foot = SIDES.map((s, i) => ({ side: i, sole: this.soles[i], ankle: bone(s + 'Foot'), ball: bone(s + 'ToeBase'), x: 0, z: 0, yaw: 0, lift: 0, speed: 0, up: false, stands: 1 }));
     this.y = 0;          // how far over (+) or under (-) the street the body stands now
     this.goal = 0; this.fell = 0; this.seen = false; this.upright = true; this.bodySpeed = 0; this.bx = this.bz = 0;
+    this.struck = -9; this.gave = false; // (world.time of its last stomp, and whether the ground gave way: groundPrints.js)
   }
   /** Where they are in the pose the body has now (it may be asked at any moment). dt: s since it was last, 0: only where. */
   read(dt = 0) {

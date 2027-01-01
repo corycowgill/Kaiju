@@ -15,6 +15,7 @@ import { isMobile, Q_LOW, Q_HIGH } from './quality.js';
 import { TILE, CELL, N, PAGE, AREA, PLATE, JITTER, RISE, LIP, hash2 } from './groundField.js';
 import { rubbleTexture, DUST } from './rubbleLook.js';
 import { HOLE } from './groundSurface.js';
+import { snowOn } from './levels/winterSnow.js';
 import { GroundBake, BLOCK, SPAN, ACROSS, DOWN } from './groundBake.js';
 
 const NEAR = isMobile ? 70 : Q_LOW ? 110 : 170; // u from the camera: the fine patch to here, the coarse one beyond
@@ -28,7 +29,7 @@ const TONES = [
   [0.07, 0.1, 0.035], [0.105, 0.075, 0.05], [0.33, 0.27, 0.18], [0.17, 0.155, 0.135],
 ];
 const U = {
-  uPage: { value: null }, uNow: { value: 0 }, uTone: { value: TONES.map((t) => new THREE.Vector3(...t)) }, uRub: { value: null }, uDet: { value: null }, uBake: { value: null }, uDustC: { value: DUST },
+  uPage: { value: null }, uNow: { value: 0 }, uTone: { value: TONES.map((t) => new THREE.Vector3(...t)) }, uRub: { value: null }, uDet: { value: null }, uBake: { value: null }, uDustC: { value: DUST }, uWhite: { value: 0 },
 };
 
 /** What broken ground looks like close up, a tile that repeats (made here: no download). r: stones, each its own tone, dark
@@ -205,7 +206,7 @@ function groundMaterial(per) {
       .replace('#include <begin_vertex>', 'vec3 transformed = gP; vGP = gP;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
       varying highp vec3 vGP; varying vec4 vGS; varying highp vec3 vGO; flat varying float vGPage;
-      uniform sampler2D uBake; uniform vec3 uTone[8]; uniform sampler2D uRub; uniform sampler2D uDet; uniform vec3 uDustC;
+      uniform sampler2D uBake; uniform vec3 uTone[8]; uniform sampler2D uRub; uniform sampler2D uDet; uniform vec3 uDustC; uniform float uWhite;
       ${READ(per)}
       vec3 gFace, gDent = vec3( 0.0 );`)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
@@ -246,8 +247,8 @@ function groundMaterial(per) {
           vec3 stones = mix( vec3( 0.085, 0.075, 0.064 ), vec3( 0.26, 0.24, 0.21 ), stone ) * ( 0.62 + 0.3 * grit + 0.5 * big.g ) + ( big - 0.2 ) * 0.16;
           vec3 earth = mix( uTone[ 5 ], tone, kindF > 5.5 ? 0.85 : 0.0 ), soil = earth * ( 0.42 + 0.7 * det.a + 0.4 * grit + 0.5 * small.a + 0.28 * stone );
           diffuseColor.rgb = mix( stones, soil, max( deep * 0.9, soft * ( kindF > 6.5 ? 0.0 : 0.96 ) ) );
-          // (the sod still on the lip)
-          diffuseColor.rgb = mix( diffuseColor.rgb, tone * mix( 0.55 + 0.9 * grit, 0.9, own ), soft * smoothstep( 1.3, 0.95, gG.y + ( det.a - 0.5 ) * 0.5 ) );
+          // (the sod still on the lip; in winter the snow on it)
+          diffuseColor.rgb = mix( diffuseColor.rgb, mix( tone * mix( 0.55 + 0.9 * grit, 0.9, own ), vec3( 0.7, 0.74, 0.8 ), uWhite ), soft * smoothstep( 1.3, 0.95, gG.y + ( det.a - 0.5 ) * 0.5 ) );
           // (between plates it is dark)
           diffuseColor.rgb *= mix( 0.34, 1.0, max( soft, smoothstep( 0.02, 0.5, mill ) ) );
           diffuseColor.rgb = mix( diffuseColor.rgb, uDustC * ( 0.3 + 0.7 * wide.a ), 0.2 * ( 1.0 - soft ) * ( 1.0 - deep ) );
@@ -329,7 +330,7 @@ export class GroundView {
   /** Before a picture is drawn (outside any drawing): the blows are written, and the street's picture made where it is broken. */
   prepare(renderer, camera) {
     const F = this.field;
-    F.now = this.world ? this.world.time : 0;
+    F.now = this.world ? this.world.time : 0; U.uWhite.value = snowOn() ? 1 : 0;
     if (F.jobs.length || F.dim.length) F.run(isMobile ? 3 : 2);
     if (this.bake && F.count) { U.uBake.value = this.bake.target.texture; camera.getWorldPosition(_at); this.bake.keep(renderer, F, _at); }
   }
