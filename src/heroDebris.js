@@ -9,7 +9,6 @@
 // own material (rubbleHeap.js), so they cost a draw a variant and no shader of their own.
 // city.js places them where parts of a building are crushed against the street (_stHero).
 import * as THREE from 'three';
-import { restY, stirMany } from './groundStand.js';
 
 export const HERO_KINDS = ['steel', 'slab', 'stairs', 'tank', 'column'];
 let VARIANTS = 2;
@@ -207,7 +206,7 @@ function _ensure(scene) {
       im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(CAP * 3).fill(1), 3);
       im.count = 0; im.castShadow = false; im.receiveShadow = true; im.frustumCulled = false; im.matrixAutoUpdate = false;
       im.userData.heroDebris = kind;
-      list.push({ im, next: 0, count: 0, n: 0, mats: [im.instanceMatrix.array], g: new Float32Array(CAP), moved: () => { im.instanceMatrix.needsUpdate = true; } });
+      list.push({ im, next: 0, count: 0, low: new Float32Array(CAP) }); // (low: how far under the street the ground was, each piece)
     }
     _sets.set(kind, list);
   });
@@ -217,15 +216,16 @@ function _ensure(scene) {
   }
 }
 /** One piece of `kind` at (x, y, z), turned by yaw and tipped a little, `scale` times its size (about 4 u across at 1),
- *  shaded toward `tint` (a THREE.Color: the building's stone; null: as made). pick: 0..1, which variant. */
-export function placeHero(scene, kind, x, y, z, yaw = 0, tip = 0, scale = 1, tint = null, pick = Math.random()) {
+ *  shaded toward `tint` (a THREE.Color: the building's stone; null: as made). pick: 0..1, which variant. low: how far over
+ *  (+) or under (-) the street the ground lies there. */
+export function placeHero(scene, kind, x, y, z, yaw = 0, tip = 0, scale = 1, tint = null, pick = Math.random(), low = 0) {
   if (!scene || !_MAKE[kind]) return false;
   _ensure(scene);
   const list = _sets.get(kind), s = list[Math.min(list.length - 1, Math.floor(pick * list.length))];
   const i = s.next;
   s.next = (s.next + 1) % CAP;
   s.count = Math.min(CAP, s.count + 1);
-  _M.compose(_P.set(x, y + (s.g[i] = restY(x, z)), z), _Q.setFromEuler(_E.set(tip, yaw, tip * 0.5)), _S.setScalar(scale));
+  _M.compose(_P.set(x, y + low, z), _Q.setFromEuler(_E.set(tip, yaw, tip * 0.5)), _S.setScalar(scale)); s.low[i] = low;
   s.im.setMatrixAt(i, _M);
   s.im.instanceMatrix.needsUpdate = true;
   // (steel stays steel; what is concrete or wood leans to the building's own colour a little)
@@ -235,6 +235,18 @@ export function placeHero(scene, kind, x, y, z, yaw = 0, tip = 0, scale = 1, tin
   s.im.instanceColor.needsUpdate = true;
   s.im.count = s.count;
   return true;
+}
+/** The ground moves under them where inside(x, z): they go down with it. at(x, z): how far over or under the street it lies. */
+export function sinkHero(inside, at) {
+  for (const list of _sets.values()) for (const s of list) {
+    const m = s.im.instanceMatrix.array; let k = 0;
+    for (let i = 0; i < s.count; i++) {
+      const o = i * 16, x = m[o + 12], z = m[o + 14]; if (m[o + 5] === 0 && m[o] === 0 || !inside(x, z)) continue;
+      const h = at(x, z), d = h - s.low[i]; if (Math.abs(d) < 0.002) continue;
+      m[o + 13] += d; s.low[i] = h; k++;
+    }
+    if (k) s.im.instanceMatrix.needsUpdate = true;
+  }
 }
 /** The pieces for which at(x, z) is true are crushed: gone. Returns how many. */
 export function crushHero(at) {
@@ -246,8 +258,6 @@ export function crushHero(at) {
   }
   return n;
 }
-/** A blow has broken the ground between (x0, z0) and (x1, z1): what lies there goes down with it. */
-export function stirHero(x0, z0, x1, z1) { for (const list of _sets.values()) for (const s of list) { s.n = s.count; if (s.n) stirMany(s, x0, z0, x1, z1); } }
 /** Pieces lying about now, by kind (tests). */
 export function heroCounts() { const out = {}; for (const [k, list] of _sets) out[k] = list.reduce((n, s) => n + s.count, 0); return out; }
 /** Triangles of each kind's first variant (tests). */

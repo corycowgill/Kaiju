@@ -30,22 +30,23 @@ import { setArenaSite } from './levels/chicago_arena.js';
 import { snowMaterial } from './levels/winterSnow.js';
 import { carveUniforms, carveCloneMat, carveDepthMat } from './wrestling/carve.js';
 import { originalMatrix, rememberBuilding } from './online/buildings.js';
-import { addRubbleHeap, updateRubbleHeaps, stageRubbleHeaps, addRuinCap, moveRuinCap, ruinCapSerial, heapTopAt } from './rubbleHeap.js';
+import { addRubbleHeap, updateRubbleHeaps, stageRubbleHeaps, addRuinCap, getRuinCap, setRuinCap, heapTopAt } from './rubbleHeap.js';
 import { dustyMaterial } from './rubbleLook.js';
 import { fleetVehicles } from './fleet.js';
 import { resetFallingProps, addFallingProp, fellProps, tickFallingProps } from './propFall.js';
 import { carsKit, pitAhead, carOnGround, stuckCar, carAfresh, brokenLane, leaveWreck } from './groundCars.js';
-import { groundY, restY, broken, onStirAll, sinkPiece, drawnPiece, stirMany, bedDown, unbed } from './groundStand.js';
-import { outsideHoles } from './groundSurface.js';
+import { groundY, broken } from './groundStand.js';
 import { emitGrit, tickGrit, resetGrit, stageGrit } from './grit.js';
 import { museumOf } from './museumRooms.js';
 import { roomSpaceSteps, ROOM_LODS, planRooms, hallsReady, hallCells, hallClear, fillRooms, trimRooms, roomsTick, roomMaterial, roomStub, loadRoomAtlas, dropRoomMaterial, ROOM_ATLAS } from './buildingInteriors.js';
 import { addGroundDust, addGroundCracks, addGroundStain, stageGroundMarks, setGroundWater } from './groundMarks.js';
+import { outsideHoles } from './groundSurface.js';
+import { groundOf, fellOnStreet, towerLies, pieceLanded, tickFallGround, resetFallGround, lie, inBoxes } from './groundFall.js';
 import { trimClips, hideBones } from './enemies.js';
 import { createStructure, strike, settle, fail, allocId, stressOf, crushCells, crushOf, freeChunk, splitChunk, groupsOf, shardsOf, boxesOf, bodyBoxesOf, massOf, integrity, standingLevels, shownId, columnStands, crushEnergy, insideOf } from './structure.js';
 import { createChunkWorld, loadChunkPhysics, chunkPhysicsReady, GRAVITY, fallScale } from './chunkPhysics.js';
 import { createSteel, stepSteel, wakeSteel, weaken, stripSteel, strikeSteel, burnSteel, dropNodes, floorHold, strainOf, steelState, steelGoing, steelBreak, poseOf, bendOf, STEEL_TUNE } from './steelFrame.js';
-import { crushHero, placeHero, stirHero, resetHero, stageHero, configureHero } from './heroDebris.js';
+import { crushHero, placeHero, resetHero, stageHero, configureHero, sinkHero } from './heroDebris.js';
 import { blowsFor, PLAIN_BLOW } from './buildingBash.js';
 import { woundAt, ruinDown, tickRuinFx, resetRuinFx } from './ruinFx.js';
 import { MINI } from './miniKaiju.js';
@@ -1451,6 +1452,7 @@ export class Building {
     if (this._crit) _clearCritical(this, true);   // (upright again: the fall starts from its own pose)
     // Drop out of the spatial grid so future queries skip us
     if (this._grid) this._grid.remove(this);
+    world?.ground?.freed?.(this); // (a crater its walls held back runs on over its lot)
     // The fall: the building comes down as sections of its own model (or, past the caps,
     // as one sinking mass), and only then leaves the scene (_startFall / _updateFalls).
     // null: it goes at once, as every building used to.
@@ -2158,7 +2160,7 @@ function _startFall(world, b) {
       // Its last pose now (the landing's dust and fire come with it); it never joins the falls
       f.stage = f.n;
       _updateSquash(world, f, f.T + 1);
-      _ruinCap(f); _bedRuin(f);
+      _ruinCap(f); _ruinLies(f); _fellOn(world, f);
       f.done = true;
       return f;
     }
@@ -2191,7 +2193,7 @@ function _fallStage(world, f, i) {
     if (i < f.n) return;
     f.landed = true;
     if (f.ruin) {
-      _ruinCap(f);
+      _ruinCap(f); _ruinLies(f); _fellOn(world, f);
       const big = Math.max(f.w, f.d);
       if (!(world.isWater && world.isWater(f.x, f.z))) addGroundDust(f.scene, f.x, f.z, big * 0.9 + 2, f.color);
       world.spawnDustBurst?.(_fV.set(f.x, 0, f.z).clone(), Math.max(2, big * 0.7 + 1), _falls.length > 30 ? 2 : 4);
@@ -2216,7 +2218,9 @@ function _fallStage(world, f, i) {
     }
     const mid = pts[pts.length >> 1];
     // (the street it fell along: split where it hit, coated in its dust)
-    for (const p of pts) if (!(world.isWater && world.isWater(p.x, p.z))) { addGroundCracks(f.scene, p.x, p.z, wide * 0.65 + 2); addGroundDust(f.scene, p.x, p.z, wide * 1.4 + 6, f.color); }
+    for (const p of pts) if (!(world.isWater && world.isWater(p.x, p.z))) { if (!_G) addGroundCracks(f.scene, p.x, p.z, wide * 0.65 + 2); addGroundDust(f.scene, p.x, p.z, wide * 1.4 + 6, f.color); }
+    { const ax = Math.abs(f.ax), az = Math.abs(f.az); towerLies(world, f.x + f.ax * (e + 1), f.z + f.az * (e + 1), f.x + f.ax * (e + len), f.z + f.az * (e + len), ax * f.d + az * f.w, len, f.b); }
+    if (!f.crown) _fellOn(world, f, 0.6);
     world.spawnShockwave(mid.clone(), 0xaa8866, Math.max(spread, len * 0.55) * 1.4);
     world.spawnSmokeColumn?.(mid.clone(), Math.max(10, wide * 1.2));
     world.spawnDustHaze?.(mid.clone(), Math.max(14, len * 0.45 + wide), 8 + f.size * 2);
@@ -2244,7 +2248,8 @@ function _fallStage(world, f, i) {
     if (f.size >= 0.3) world.spawnDustHaze?.(at.clone(), spread * (1.2 + f.size), 7 + f.size * 2);
     if (!(world.isWater && world.isWater(f.x, f.z))) {
       if (f.size >= 0.2) addGroundDust(f.scene, f.x, f.z, spread * (1.4 + f.size) + 3, f.color);
-      if (f.size >= 0.5) addGroundCracks(f.scene, f.x, f.z, Math.max(f.w, f.d) * 0.7 + 3);
+      _fellOn(world, f);
+      if (f.size >= 0.5 && !_G) addGroundCracks(f.scene, f.x, f.z, Math.max(f.w, f.d) * 0.7 + 3);
     }
     world.tremble?.(0.7 + f.size * 0.9, 0.5 + f.size * 0.4);
     world.onBuildingFell?.(f.b, f.size);
@@ -2272,6 +2277,11 @@ function _fallStage(world, f, i) {
     }
   }
   if (i) world.tremble?.(0.22 + f.size * 0.4, 0.22);
+}
+/** The ground under a fall that has landed on its lot (groundFall.js). k: a share of its height (most of it lies down the street). */
+function _fellOn(world, f, k = 1) {
+  const ob = f.b && f.b.obb;
+  fellOnStreet(world, { x: f.x, z: f.z, W: ob ? ob.hw * 2 : f.w, D: ob ? ob.hd * 2 : f.d, H: f.h * k, rot: ob ? Math.atan2(ob.s, ob.c) : 0, size: f.size, color: f.color, b: f.b });
 }
 const _fallEase = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u) * (0.35 + 0.65 * u));   // (slow to give, then gone)
 /** The transform of a band (or of the whole mass) of f: its foot at height `base`, flattened to
@@ -2317,24 +2327,9 @@ function _ruinCap(f) {
     const capH = THREE.MathUtils.clamp(Math.min(W, D) * 0.09, 0.3, 0.8) * rand(0.8, 1.2);
     _fM.copy(pose).multiply(_fM2.makeTranslation(x, f.h * 0.8, z)).multiply(_fM2.makeRotationY(rot + (_rnd() < 0.5 ? 0 : Math.PI)))
       .multiply(_fM2.makeScale(W / nx * rand(0.7, 0.82), capH / Math.max(0.05, f.flat), D / nz * rand(0.7, 0.82)));
-    (f.caps ||= []).push({ i: addRuinCap(f.scene, _fM, f.tint), n: ruinCapSerial(), M: _fM.clone() });
+    (f.caps || (f.caps = [])).push(addRuinCap(f.scene, _fM, f.tint));
   }
 }
-/** It lies there for the rest of the round, and the ground may be broken under it yet: then it goes down with it, tipped
- *  toward the hole, and the rubble on it too. */
-function _bedRuin(f) {
-  const ob = f.b && f.b.obb, M0 = _squashMatrix(f, new THREE.Matrix4(), f.flat, f.splay, f.lean, f.roll, f.twist, Math.min(0.6, f.w * 0.04), f.bed);
-  if (f.b && f.b.onWater) return; // (on its piles, over the water)
-  const obj = f.obj && f.obj.position, y0 = obj ? obj.y : 0, rx = obj ? f.obj.rotation.x : 0, rz = obj ? f.obj.rotation.z : 0;
-  bedDown({ x: f.x, z: f.z, rot: ob ? Math.atan2(ob.s, ob.c) : 0, hw: (ob ? ob.hw : f.w / 2) || 0.5, hd: (ob ? ob.hd : f.d / 2) || 0.5, gap: Math.min(0.5, f.h * f.flat * 0.35), pose(M) {
-    _fM3.multiplyMatrices(M, M0);
-    for (const sl of f.slots) { sl.im.setMatrixAt(sl.idx, _fM2.multiplyMatrices(_fM3, sl.m0)); sl.im.instanceMatrix.needsUpdate = true; }
-    if (f.body) { f.body.im.setMatrixAt(f.body.idx, _fM2.multiplyMatrices(_fM3, f.body.m0)); f.body.im._matrixDirty = true; }
-    if (obj) { obj.y = y0 + this.g; f.obj.rotation.x = rx + this.gz; f.obj.rotation.z = rz - this.gx; }
-    if (f.caps) for (const c of f.caps) moveRuinCap(c.i, c.n, _fM2.multiplyMatrices(M, c.M));
-  } });
-}
-const _fM3 = new THREE.Matrix4();
 const _capPose = new THREE.Matrix4();
 function _updateSquash(world, f, t) {
   const u = Math.min(1, t / f.T);
@@ -2359,6 +2354,7 @@ function _updateFall(world, f, t) {
   if (sink > 0 && !f.kept) { f.kept = true; _pickKeepers(f); }
   const g = Math.min(1, t / f.T), shudder = t < f.T ? Math.sin(t * 47) * 0.05 * (1 - g) : 0;
   const dt = Math.min(0.05, Math.max(0, t - (f.lastT || 0))); f.lastT = t;
+  if (f.landed && _G) f.low = (f.low || 0) + ((_G.heightAt(f.x, f.z) || 0) - (f.low || 0)) * Math.min(1, dt * 12);
   if (f.bands) {
     let base = -sink;
     for (let i = 0; i < n; i++) {
@@ -2384,6 +2380,7 @@ function _updateFall(world, f, t) {
         else for (const im of band.meshes) { im.matrix.copy(_fM); im.matrixWorld.copy(_fM); }
       }
       base += band.hgt * s;
+      if (band.standing && f.low) for (const im of band.meshes) { im.matrix.elements[13] += f.low; im.matrixWorld.copy(im.matrix); } // (the lot has gone down with it)
       if (band.standing) base = band.hgt - sink;   // (what is above lands on it and settles with the rest)
       if (!i) f.toppleBase = band.standing ? band.hgt : base;
     }
@@ -2500,7 +2497,8 @@ function _moveBlocks(world, f, band, dt, sink) {
         } else k.v.set(0, 0, 0);
       }
     }
-    _fM2.makeRotationFromQuaternion(k.q).setPosition(k.p.x, k.p.y - (k.keep ? Math.min(sink, k.keepSink) : sink), k.p.z);
+    if (k.hits && _G) { const h = _G.heightAt(k.p.x, k.p.z) || 0; k.low = dt > 0 && k.low !== undefined ? k.low + (h - k.low) * Math.min(1, dt * 12) : k.low || 0; }
+    _fM2.makeRotationFromQuaternion(k.q).setPosition(k.p.x, k.p.y + (k.low || 0) - (k.keep ? Math.min(sink, k.keepSink) : sink), k.p.z);
     _fM2.multiply(k.A);
     for (const im of k.meshes) { im.matrix.copy(_fM2); im.matrixWorld.copy(_fM2); }
     if (k.cores.length && _core) { for (const c of k.cores) _core.im.setMatrixAt(c.slot, _fM.multiplyMatrices(_fM2, c.C0)); _coresMoved(); }
@@ -3074,16 +3072,17 @@ function _updateFires(world, now) {
   _fireIM.visible = _fires.length > 0;
   if (!_fires.length) return;
   for (let i = 0; i < _FIRE_MAX; i++) {
-    const f = _fires[i], fy = f ? f.y + (f.y < 3 ? groundY(f.x, f.z) : 0) : 0;
+    const f = _fires[i];
     if (!f) { _fireIM.setMatrixAt(i * 2, _zeroMatrix); _fireIM.setMatrixAt(i * 2 + 1, _zeroMatrix); continue; }
     // (it catches, burns unevenly, and dies down)
+    const low = _G && f.y < 5 ? _lowAt(f.x, f.z) : 0; // (it lies in the pit with what burns)
     const k = Math.min(1, (now - f.t0) / 0.6, (f.t1 - now) / 2.5), a = now * 9 + f.seed, w = f.s * k * (0.85 + 0.15 * Math.sin(a * 1.7)), h = f.s * k * (2.1 + 0.55 * Math.sin(a) + 0.3 * Math.sin(a * 2.3 + 1));
-    _fireIM.setMatrixAt(i * 2, _fM.makeTranslation(f.x + Math.sin(a * 0.7) * f.s * 0.08, fy, f.z + Math.cos(a * 0.9) * f.s * 0.08).multiply(_fM2.makeScale(w, h, w)));
-    _fireIM.setMatrixAt(i * 2 + 1, _fM.makeTranslation(f.x, fy, f.z).multiply(_fM2.makeScale(w * 0.5, h * 0.62, w * 0.5)));
+    _fireIM.setMatrixAt(i * 2, _fM.makeTranslation(f.x + Math.sin(a * 0.7) * f.s * 0.08, f.y + low, f.z + Math.cos(a * 0.9) * f.s * 0.08).multiply(_fM2.makeScale(w, h, w)));
+    _fireIM.setMatrixAt(i * 2 + 1, _fM.makeTranslation(f.x, f.y + low, f.z).multiply(_fM2.makeScale(w * 0.5, h * 0.62, w * 0.5)));
     if (now >= f.smokeT) {
       f.smokeT = now + rand(0.55, 1.0) * (_fires.length > 10 ? 1.7 : 1);
-      world.spawnSmoke?.(new THREE.Vector3(f.x + rand(-0.3, 0.3) * f.s, fy + h * 0.9, f.z + rand(-0.3, 0.3) * f.s), 0.8 + f.s * 0.35);
-      if (Math.random() < 0.3) world.spawnSparks?.(new THREE.Vector3(f.x, fy + h * 0.5, f.z), 3);
+      world.spawnSmoke?.(new THREE.Vector3(f.x + rand(-0.3, 0.3) * f.s, f.y + low + h * 0.9, f.z + rand(-0.3, 0.3) * f.s), 0.8 + f.s * 0.35);
+      if (Math.random() < 0.3) world.spawnSparks?.(new THREE.Vector3(f.x, f.y + low + h * 0.5, f.z), 3);
     }
   }
   _fireIM.instanceMatrix.needsUpdate = true;
@@ -3302,7 +3301,7 @@ function* _bakeWreck(f, keep) {
     _wk.n = 0;
     for (const k of keep) {
       // (where the block lies: its last transform, and the normals' with the instance's own)
-      _wX.makeRotationFromQuaternion(k.q).setPosition(k.p.x, k.p.y - k.keepSink, k.p.z).multiply(k.A);
+      _wX.makeRotationFromQuaternion(k.q).setPosition(k.p.x, k.p.y + (k.low || 0) - k.keepSink, k.p.z).multiply(k.A);
       const X = _wX.clone(), NM = new THREE.Matrix3().getNormalMatrix(_fM2.multiplyMatrices(X, s.m0));
       const lo = k.bmin, hi = k.bmax, cuts = [];   // (its finite sides: [axis, sign, at])
       for (let ax = 0; ax < 3; ax++) { if (lo.getComponent(ax) > -_FBIG / 2) cuts.push([ax, 1, lo.getComponent(ax)]); if (hi.getComponent(ax) < _FBIG / 2) cuts.push([ax, -1, hi.getComponent(ax)]); }
@@ -3328,7 +3327,7 @@ function* _bakeWreck(f, keep) {
   for (const im of rec.meshes) f.scene.add(im);
   for (const k of keep) {
     if (rec.meshes.length && _core) {
-      _wX.makeRotationFromQuaternion(k.q).setPosition(k.p.x, k.p.y - k.keepSink, k.p.z).multiply(k.A);
+      _wX.makeRotationFromQuaternion(k.q).setPosition(k.p.x, k.p.y + (k.low || 0) - k.keepSink, k.p.z).multiply(k.A);
       for (const c of k.cores) { const m = new THREE.Matrix4().multiplyMatrices(_wX, c.C0); _core.im.setMatrixAt(c.slot, m); rec.cores.push({ slot: c.slot, m }); }
       _coresMoved();
       k.cores.length = 0;
@@ -3348,9 +3347,8 @@ function* _bakeWreck(f, keep) {
     }
   }
   rec.scorch = _scorchAt(f.scene, cx, cz, THREE.MathUtils.clamp(far * 1.15, 4, 60));
+  rec.x = cx; rec.z = cz; rec.r = far; rec.low = 0; rec.at = keep.map((k) => [k.p.x, k.p.z, k.low || 0]); // (as the ground is now: _lieDown)
   _wrecks.push(rec);
-  rec.sunk = new THREE.Matrix4();
-  bedDown(rec.bed = { x: cx, z: cz, rot: 0, hw: Math.max(1, far * 0.7), hd: Math.max(1, far * 0.7), gap: 0.8, pose(M) { rec.sunk.copy(M); _wreckAt(rec, M); } });
   // (too much lying about: the oldest sinks away)
   const live = _wrecks.filter((w) => w.fade < 0);
   let meshes = live.reduce((n, w) => n + w.meshes.length, 0);
@@ -3369,17 +3367,12 @@ function _updateWrecks(now) {
     if (w.fade < 0) continue;
     const u = (now - w.fade) / _WRECK_FADE;
     if (u >= 1 || u < 0) { _dropWreck(w); _wrecks.splice(i, 1); continue; }
-    _fM.makeTranslation(0, -u * u * 9, 0);
-    if (w.sunk) _fM.multiply(w.sunk);
-    _wreckAt(w, _fM);
+    _fM.makeTranslation(0, (w.low || 0) - u * u * 9, 0);
+    for (const im of w.meshes) { im.matrix.copy(_fM); im.matrixWorld.copy(_fM); }
+    if (_core && w.cores.length) { for (const c of w.cores) _core.im.setMatrixAt(c.slot, _fM2.multiplyMatrices(_fM, c.m)); _coresMoved(); }
   }
 }
-function _wreckAt(w, M) {
-  for (const im of w.meshes) { im.matrix.copy(M); im.matrixWorld.copy(M); }
-  if (_core && w.cores.length) { for (const c of w.cores) _core.im.setMatrixAt(c.slot, _fM2.multiplyMatrices(M, c.m)); _coresMoved(); }
-}
 function _dropWreck(rec) {
-  if (rec.bed) unbed(rec.bed);
   for (const im of rec.meshes) { im.parent && im.parent.remove(im); im.geometry.dispose(); im.dispose(); }
   if (_core && rec.cores.length) { for (const c of rec.cores) _freeCore(c.slot); _coresMoved(); }
   if (_scorch && rec.scorch >= 0) { _scorch.im.setMatrixAt(rec.scorch, _zeroMatrix); _scorch.im.instanceMatrix.needsUpdate = true; _scorch.free.push(rec.scorch); rec.scorch = -1; }
@@ -3388,7 +3381,7 @@ function _endFall(f, inScene = true) {
   if (f.done) return;
   f.done = true;
   if (f.counted) { f.counted = false; _squashN--; }
-  if (f.ruin) { if (inScene) _bedRuin(f); return; }   // (it lies there flattened for the rest of the round: nothing to take away)
+  if (f.ruin) return;   // (it lies there flattened for the rest of the round: nothing to take away)
   // (the blocks that stay are handed to the merge; everything else goes now)
   const keep = [];
   if (f.bands && inScene && f.scene) for (const band of f.bands) if (band.blocks) { for (const k of band.blocks) if (k.keep) keep.push(k); band.blocks = band.blocks.filter((k) => !k.keep); }
@@ -3397,10 +3390,10 @@ function _endFall(f, inScene = true) {
   if (stand) {
     const pc = new THREE.Vector3(f.x, stand.hgt / 2, f.z);
     // (its box: its own footprint, a little over, from just under the street to the break; a model may hold parts far off)
-    keep.unshift({ meshes: stand.meshes.splice(0), cores: [], keep: true, keepSink: 0, stump: true,
+    keep.unshift({ meshes: stand.meshes.splice(0), cores: [], keep: true, keepSink: 0, stump: true, low: f.low || 0,
       bmin: new THREE.Vector3(f.x - f.w / 2 - 1.5, -0.5, f.z - f.d / 2 - 1.5), bmax: new THREE.Vector3(f.x + f.w / 2 + 1.5, stand.hgt, f.z + f.d / 2 + 1.5),
       p: pc, q: new THREE.Quaternion(), A: new THREE.Matrix4().makeTranslation(-pc.x, -pc.y, -pc.z), rest: stand.hgt / 2, hits: 1 });
-    addRuinCap(f.scene, _fM.makeTranslation(f.x, stand.hgt - 0.1, f.z).multiply(_fM2.makeScale(f.w * 0.9, Math.min(2.2, 0.6 + f.size * 1.6), f.d * 0.9)), f.tint);
+    addRuinCap(f.scene, _fM.makeTranslation(f.x, stand.hgt - 0.1 + (f.low || 0), f.z).multiply(_fM2.makeScale(f.w * 0.9, Math.min(2.2, 0.6 + f.size * 1.6), f.d * 0.9)), f.tint);
   }
   if (keep.length) _bakes.push({ f, keep, gen: _bakeWreck(f, keep) });
   if (f.bands) for (const band of f.bands) {
@@ -4287,7 +4280,7 @@ function _stHero(world, st, x, z, crushed) {
   // several for one, then, lying on what fell with them)
   for (let k = kind === 'tank' || kind === 'stairs' ? 1 : isMobile ? 1 : 3; k > 0; k--) {
     const hx = x + vrand(-j, j) * 1.4, hz = z + vrand(-j, j) * 1.4;
-    placeHero(world.scene, kind, hx, heapTopAt(hx, hz) * 0.9 + vrand(0, 0.15), hz, vrand(0, Math.PI * 2), vrand(-0.2, 0.2), sc * vrand(0.8, 1.25), st.color);
+    placeHero(world.scene, kind, hx, heapTopAt(hx, hz) * 0.9 + vrand(0, 0.15), hz, vrand(0, Math.PI * 2), vrand(-0.2, 0.2), sc * vrand(0.8, 1.25), st.color, Math.random(), _G ? _lowAt(hx, hz) : 0);
   }
 }
 /** Cars that stood at the kerb when it came down: crushed flat, half under what fell (the city's own car models,
@@ -5083,6 +5076,7 @@ function _strapsDraw(world, now, n) {
     // (they hold: two pieces with two bars between them are pinned to each other, for as long as those last)
     if (a.body && b.body && now - s.t0 < 4 && !(a.body.sleeping && b.body.sleeping)) { const key = a.id < b.id ? a.id + '|' + b.id : b.id + '|' + a.id, p = pairs.get(key); if (p) p.n++; else pairs.set(key, { a, b, n: 1, x: (_strA.x + _strB.x) / 2, y: (_strA.y + _strB.y) / 2, z: (_strA.z + _strB.z) / 2 }); }
     if (n + 2 >= _ST_BARS) continue;
+    if (_G) { _strA.y += a.g ? a.g[0] : a.gy || 0; _strB.y += b.g ? b.g[0] : b.gy || 0; } // (as its pieces are drawn: on the ground there is)
     const slack = Math.max(0, s.L0 * s.L0 - d * d), kink = Math.min(0.45 * s.L0, 0.5 * Math.sqrt(slack));
     if (kink < 0.1) n = _barPut(_beamIm, n, _strA, _strB, s.w, s.col);
     else { _strC.copy(_strA).add(_strB).multiplyScalar(0.5); _strC.x += Math.cos(s.j) * kink; _strC.z += Math.sin(s.j) * kink; const m = n; n = _barPut(_beamIm, n, _strA, _strC, s.w, s.col); if (n > m) { _strB.copy(_strapEnd(s.st, s.hi, _strB) ? _strB : _strC); n = _barPut(_beamIm, n, _strC, _strB, s.w, s.col); } }
@@ -5100,6 +5094,7 @@ function _beamsMove(world, now) {
   for (let k = _beams.length - 1; k >= 0; k--) {
     const e = _beams[k], b = e.body;
     if (b) {
+      if (_G && e.y < 6) { const h = _lowAt(e.x, e.z) * Math.min(1, (6 - e.y) / 4); if (Math.abs(h - (e.low || 0)) > 0.01) { e.low = h; dirty = true; } }
       if (!b.sleeping || !e.drawn) { e.x = b.x; e.y = b.y; e.z = b.z; e.q[0] = b.q[0]; e.q[1] = b.q[1]; e.q[2] = b.q[2]; e.q[3] = b.q[3]; e.drawn = true; dirty = true; }
       e.rest = b.sleeping ? (e.rest < 0 ? now : e.rest) : -1;
       if (e.y < -20 || (world.isWater && e.y < 0.6 && world.isWater(e.x, e.z))) { _beamGone(e); e.fade = now; }
@@ -5110,9 +5105,9 @@ function _beamsMove(world, now) {
   if (!dirty) return;
   let n = 0, m = 0;
   for (const e of _beams) {
-    const u = e.fade < 0 ? 0 : (now - e.fade) / 1.5;
-    if (e.d) { _plateIm.setMatrixAt(m, _barM.compose(_barS.set(e.x, e.y - u * u * 2, e.z), _barQ.set(e.q[0], e.q[1], e.q[2], e.q[3]), _barC.set(e.w, e.l, e.d))); _plateIm.setColorAt(m++, e.col); continue; }
-    _beamIm.setMatrixAt(n, _barM.compose(_barS.set(e.x, e.y - u * u * 2, e.z), _barQ.set(e.q[0], e.q[1], e.q[2], e.q[3]), _barC.set(e.w * 0.8, e.l, e.w)));
+    const u = e.fade < 0 ? 0 : (now - e.fade) / 1.5, low = e.low || 0;
+    if (e.d) { _plateIm.setMatrixAt(m, _barM.compose(_barS.set(e.x, e.y + low - u * u * 2, e.z), _barQ.set(e.q[0], e.q[1], e.q[2], e.q[3]), _barC.set(e.w, e.l, e.d))); _plateIm.setColorAt(m++, e.col); continue; }
+    _beamIm.setMatrixAt(n, _barM.compose(_barS.set(e.x, e.y + low - u * u * 2, e.z), _barQ.set(e.q[0], e.q[1], e.q[2], e.q[3]), _barC.set(e.w * 0.8, e.l, e.w)));
     _beamIm.setColorAt(n++, e.col);
   }
   n = _strapsDraw(world, now, n);
@@ -5485,7 +5480,7 @@ function _stSpawn(world, st, id, cells, from, kick, tumble = false, ghost = 0, d
     // (where the piece it came out of has carried it, and as that was moving)
     _stP.applyMatrix4(from.M);
     _stQ.premultiply(_fQ.setFromRotationMatrix(from.M));
-    rec.M.copy(from.M); if (from.gr) rec.gr = { ...from.gr, q: from.gr.q.clone() };
+    rec.M.copy(from.M); if (from.g) rec.g = from.g.slice();
     if (kick) { vx = kick[0]; vy = kick[1]; vz = kick[2]; }
     if (tumble) spin = [vrand(-1.5, 1.5), vrand(-1, 1), vrand(-1.5, 1.5)];
     else if (from.spin0) spin = from.spin0;
@@ -5529,13 +5524,11 @@ function _stDressDue(world) {
   if (_stBare.length > 1) _stBare.sort((p, q) => (p.meshes.length ? 1 : 0) - (q.meshes.length ? 1 : 0));
   for (let n = 0; _stBare.length && (!n || _stSpent(world) < _ST_BUSY_MS);) { const rec = _stBare.shift(); if (rec.owed && !rec.dead) { _stDress(world, rec); n++; } }
 }
-const _stDM = new THREE.Matrix4();
-/** Where a piece is drawn: as its body lies, and down in the broken ground (the bodies' floor is flat). */
-const _stDrawn = (rec) => (rec.gr ? drawnPiece(rec, rec.M, _stDM) : rec.M);
 /** The meshes of a piece. */
 function _stDress(world, rec) {
   const st = rec.st, id = rec.id, mass = rec.mass, dim = rec.restT >= 0 || rec.held;
   _stOweNot(rec);
+  const D = _stDrawn(rec);
   // (what it wore until now: the piece it broke out of, _stBreak)
   for (const im of rec.meshes.splice(0)) _stGive(im);
   // (it draws the part of the model its cells are in, not all of it: _stSubset)
@@ -5546,7 +5539,7 @@ function _stDress(world, rec) {
     const im = _stPiece(st, sl, id);
     if (sub) { im.geometry = sub.geo; im.userData.sub = sub; _stTag(sub.geo, id, dim ? 0.2 : 0.8); }
     im.frustumCulled = false;
-    im.matrix.copy(_stDrawn(rec)); im.matrixWorld.copy(im.matrix);
+    im.matrix.copy(D); im.matrixWorld.copy(D);
     world.scene.add(im);
     if (mass < 0.9) im.castShadow = false; // (its shadow is lost in the heap's)
     rec.meshes.push(im);
@@ -5555,7 +5548,7 @@ function _stDress(world, rec) {
     const im = _stInner(st, id), sub = _stInnerSubset(st, coarse);
     if (sub) { im.geometry = sub.geo; im.userData.sub = sub; _stTag(sub.geo, id, dim ? 0.2 : 0.6); rec.late = sub.late; }
     im.frustumCulled = false; im.userData.stRooms = true;
-    im.matrix.copy(_stDrawn(rec)); im.matrixWorld.copy(im.matrix);
+    im.matrix.copy(D); im.matrixWorld.copy(D);
     world.scene.add(im);
     rec.meshes.push(im);
   }
@@ -5627,6 +5620,7 @@ function _stHit(world, h, now) {
     return;
   }
   if (h.tag === 'ground') {
+    if (!rec.pit && n >= 6) _stPit(world, rec, h);
     if (!rec.landed) {
       rec.landed = true;
       // (what it landed on in the street is the game's to crush)
@@ -5647,7 +5641,7 @@ function _stHit(world, h, now) {
         world.tremble?.(0.12 + big * 1.1, 0.2 + big * 0.4);
         world.onChunkLanded?.(st.b, h.x, h.z, big);
         if (big > 0.3) _stWave(world, h.x, h.z, rec.r, rec.r + 10 + 22 * big, 1.2 + big, st.color);
-        if (!(world.isWater && world.isWater(h.x, h.z))) { addGroundDust(st.world.scene, h.x, h.z, rec.r * 1.6 + 2, st.color); if (big > 0.25) addGroundCracks(st.world.scene, h.x, h.z, rec.r + 2); }
+        if (!(world.isWater && world.isWater(h.x, h.z))) { addGroundDust(st.world.scene, h.x, h.z, rec.r * 1.6 + 2, st.color); if (big > 0.25 && !(_G && rec.pit)) addGroundCracks(st.world.scene, h.x, h.z, rec.r + 2); }
       }
     }
   }
@@ -5673,6 +5667,36 @@ function _stHit(world, h, now) {
   if (at - rec.t0 < 0.12 && at >= rec.t0) return;
   if (rec.hits > 90 && spec < 60 * (1 + rec.hits / 200)) return; // (nor one that has been shaking there for a while)
   _stBreak(world, rec, h, E, spent, before, spec, now);
+}
+/** A great piece comes down on the street: the hole it makes (groundFall.js). One that lies long and flat, a good part of a tower,
+ *  ploughs a trench as it goes over, deeper to the crown, once it is down; the rest a pit, where it first lands. */
+function _stPit(world, rec, h) {
+  const st = rec.st, F = st.F, cells = F.chunks.get(rec.id) || rec.cells;
+  if (!_G || st.H < 12 || rec.mass < 6 || !cells.length || st.b.isBridge || st.b.onWater) return;
+  // (how it lies: its cells' spread over the street, the long way and across)
+  let mx = 0, mz = 0, n = 0, xx = 0, zz = 0, xz = 0, lo = Infinity, hi = -Infinity, hx = 0, hz = 0, hn = 0;
+  const step = Math.max(1, Math.floor(cells.length / 90)), P = [], e = rec.M.elements;
+  let fy = 0; for (let q = 0; q < cells.length; q += step) fy = Math.max(fy, (cells[q] / (F.nx * F.nz)) | 0);
+  for (let q = 0; q < cells.length; q += step) {
+    const p = _stFineAt(st, cells[q], _stP).applyMatrix4(rec.M); P.push(p.x, p.z); mx += p.x; mz += p.z; n++; lo = Math.min(lo, p.y); hi = Math.max(hi, p.y);
+    if (((cells[q] / (F.nx * F.nz)) | 0) > fy - 3) { hx += p.x; hz += p.z; hn++; }
+  }
+  mx /= n; mz /= n; for (let q = 0; q < P.length; q += 2) { const x = P[q] - mx, z = P[q + 1] - mz; xx += x * x; zz += z * z; xz += x * z; }
+  const a = 0.5 * Math.atan2(2 * xz, xx - zz); let ux = Math.cos(a), uz = Math.sin(a), l0 = 0, l1 = 0, w = 0;
+  if (hn && (hx / hn - mx) * ux + (hz / hn - mz) * uz < 0) { ux = -ux; uz = -uz; } // (toward its top)
+  for (let q = 0; q < P.length; q += 2) { const x = P[q] - mx, z = P[q + 1] - mz, u = x * ux + z * uz; l0 = Math.min(l0, u); l1 = Math.max(l1, u); w = Math.max(w, Math.abs(z * ux - x * uz)); }
+  const long = l1 - l0 + F.sx, wide = w * 2 + F.sx;
+  if (rec.mass >= 0.1 * st.S.solidCount && st.H >= 20 && Math.abs(e[5]) < 0.45 && long > 9 && long > wide * 1.3 && hi - lo < long * 0.75) {
+    rec.pit = true;
+    if ((st.lain = (st.lain || 0) + 1) <= 3) towerLies(world, mx + ux * l0, mz + uz * l0, mx + ux * l1, mz + uz * l1, wide, st.H, st.b, fy >= F.ny - 4);
+    return;
+  }
+  // (how hard: how fast it came, in the measure of full gravity, and how much of it there is)
+  const big = Math.min(1, h.speed / Math.sqrt(rec.gs) / 24) * THREE.MathUtils.clamp(Math.cbrt(rec.mass * st.sx * st.sy * st.sz) / 7, 0.3, 1);
+  if (rec.landed || big < 0.25) return;
+  // (on its own lot it is the heap's business)
+  const l = _stLocal(st, mx, 0, mz, _stL); if (l[0] > -1.5 && l[0] < st.W + 1.5 && l[2] > -1.5 && l[2] < st.D + 1.5) return;
+  rec.pit = pieceLanded(world, st, mx, mz, wide, long, big, st.b);
 }
 /** A piece lands on what stands of T with `budget` of energy to spend there: the cells under it are crushed while
  *  it lasts (each costs what it takes to crush it, structure.js crushEnergy). Returns what was spent. */
@@ -6007,6 +6031,7 @@ function _uproot(b) {
   if (b._stPlan) _stPlanDrop(b);
   if (b._grid) b._grid.remove(b);
   b.destroyed = true; b.hp = 0;
+  _chunkWorld?.ground?.freed?.(b);
   return g;
 }
 /** ...and where it comes down it breaks: its rubble, its dust, and it counts as brought down. */
@@ -6086,6 +6111,7 @@ function _moveStructs(world, now, dt) {
     _chunkWorld.step(dt, (h) => _stTake(world, h, now));
   }
   let coreMoved = false, shedN = 0;
+  const stirs = _G && _G.stirring ? _G.stirring() : [];
   for (let k = _stRecs.length - 1; k >= 0; k--) {
     const rec = _stRecs[k];
     if (!rec.dead && rec.fade >= 0) {
@@ -6138,14 +6164,14 @@ function _moveStructs(world, now, dt) {
       }
     }
     if (rec.dead) { _stRecs[k] = _stRecs[_stRecs.length - 1]; _stRecs.pop(); continue; }
-    if (rec.held) rec.gr = null; else if (rec.body && (rec.gr || broken()) && sinkPiece(rec, rec.body.x, rec.body.y, rec.body.z, rec.r, rec.restT >= 0, dt)) rec.still = false; // (the ground under it is broken)
+    if (_G && dt > 0 && (!rec.still || rec.gOn || (stirs.length && rec.body && inBoxes(stirs, rec.body.x, rec.body.z, rec.r)))) { rec.gOn = _stLies(rec, dt); if (rec.gOn) rec.still = false; }
     if (rec.still) continue;
     rec.still = true;
-    const DM = _stDrawn(rec);
-    for (const im of rec.meshes) { im.matrix.copy(DM); im.matrixWorld.copy(DM); }
+    const D = _stDrawn(rec);
+    for (const im of rec.meshes) { im.matrix.copy(D); im.matrixWorld.copy(D); }
     if (_core) {
       if (!rec.cores) { rec.cores = []; for (const [, c] of rec.st.cores) if (c.id === rec.id) rec.cores.push(c); }
-      for (const c of rec.cores) { _core.im.setMatrixAt(c.slot, _stM.multiplyMatrices(DM, c.C0)); coreMoved = true; }
+      for (const c of rec.cores) { _core.im.setMatrixAt(c.slot, _stM.multiplyMatrices(D, c.C0)); coreMoved = true; }
     }
   }
   if (coreMoved) _coresMoved();
@@ -6184,6 +6210,7 @@ function _moveStructs(world, now, dt) {
     if (dt > 0 && st.fade < 0) { if (st.steel) _steelTick(world, st, now, dt); else if (st.work) _stWork(world, st, now, dt); }
     _stRefresh(world, st);
     _stSag(world, st, now, dt);
+    if (st.fade < 0 && (st.down || st.gy)) { if (st.fell && now >= (st.giveT || 0) && _G) _stGives(world, st, now); _stLotSinks(st, dt); }
     if (st.down && !st.fell && (st.landedBig || now - st.downT > 3.2 / Math.sqrt(st.gs) || now < st.downT)) {
       // The fall has landed: its smoke and dust, and what stood at its feet (the game's hook)
       st.fell = true;
@@ -6200,7 +6227,7 @@ function _moveStructs(world, now, dt) {
     if (st.fade >= 0) {
       const u = (now - st.fade) / _ST_RUIN;
       if (u >= 1 || u < 0) { _stDrop(st, false); continue; }
-      _stM.makeTranslation(0, -u * u * (st.b.h + 3), 0);
+      _stM.makeTranslation(0, (st.gy || 0) - u * u * (st.b.h + 3), 0);
       for (const im of st.meshes) { im.matrix.copy(_stM); im.matrixWorld.copy(_stM); }
       if (st.foot) for (const im of st.foot) { im.matrix.copy(_stM); im.matrixWorld.copy(_stM); }
       if (st.bars) { st.bars.matrix.copy(_stM); st.bars.matrixWorld.copy(_stM); }
@@ -6361,10 +6388,122 @@ export function structOf(b) {
   return st ? { nx: st.nx, ny: st.ny, nz: st.nz, cells: st.S.solidCount, standing: integrity(st.S), levels: standingLevels(st.S), chunks: st.chunks.size, down: st.down, failing: st.S.failing, type: st.S.type, st } : null;
 }
 
+// ---- The ground gives way (groundDamage.js): what lies on it goes down with it. The bodies, the heaps and the rest keep the
+// flat street they were reckoned on (y 0); each is drawn as much lower as the ground is where it lies, and only while the ground
+// there moves, or the thing itself does. So a heap sits in the pit its building made, and a stomp beside it takes it along.
+let _G = null;                 // (this frame's world.ground, or null)
+const _ruins = [];             // crushed low buildings as they lie: { slots: [{ im, idx, m, is }], caps, x, z, hw, hd, c, s, r }
+const _lowAt = (x, z) => _G.heightAt(x, z) || 0;
+/** A crushed low building has come to rest: how it lies on a whole street, to lay it otherwise when that gives way. */
+function _ruinLies(f) {
+  if (!f.b || f.b.onWater || (!f.slots.length && !f.body)) return;
+  const ob = f.b.obb, keep = (im, idx) => { const m = new THREE.Matrix4(); im.getMatrixAt(idx, m); return { im, idx, m, is: m.elements[13] }; };
+  const all = (f.slots || []).map((s) => keep(s.im, s.idx)); if (f.body) all.push(keep(f.body.im, f.body.idx));
+  const hw = ob ? ob.hw : f.w / 2, hd = ob ? ob.hd : f.d / 2;
+  _ruins.push({ slots: all, caps: (f.caps || []).map((i) => ({ i, m: getRuinCap(i, new THREE.Matrix4()) })), x: f.x, z: f.z, hw, hd, c: ob ? ob.c : 1, s: ob ? ob.s : 0, r: Math.hypot(hw, hd) });
+}
+const _lieM = new THREE.Matrix4(), _lieM2 = new THREE.Matrix4();
+function _lieDown(now) {
+  const boxes = _G && _G.stirring ? _G.stirring() : null, any = !!boxes && boxes.length > 0;
+  updateRubbleHeaps(now, _G ? _lowAt : null, boxes);
+  if (!any) return;
+  // the small rubble
+  for (const pool of _rubblePools.values()) for (const set of pool.sets.values()) {
+    let moved = false;
+    for (let i = 0, a = 0; i < set.count; i++, a += 4) {
+      const x = set.at[a], z = set.at[a + 2]; if (set.at[a + 1] < -900 || !inBoxes(boxes, x, z, 0)) continue;
+      const h = _lowAt(x, z), d = h - set.low[i]; if (Math.abs(d) < 0.003) continue;
+      set.low[i] = h; set.at[a + 1] += d; moved = true;
+      for (const m of set.all) m[i * 16 + 13] += d;
+    }
+    if (moved) { pool.dirty = true; if (!set.on) { set.on = true; _rubTouched.push(set); } }
+  }
+  const R = _boxRubble; // (and the boxes of a city without a kit)
+  if (R && R.im.parent && R.low) {
+    const m = R.im.instanceMatrix.array; let k = 0;
+    for (let i = 0; i < R.im.count; i++) { const o = i * 16, x = m[o + 12], z = m[o + 14]; if (!inBoxes(boxes, x, z, 0)) continue; const h = _lowAt(x, z), d = h - R.low[i]; if (Math.abs(d) < 0.003) continue; m[o + 13] += d; R.low[i] = h; k++; }
+    if (k) R.im.instanceMatrix.needsUpdate = true;
+  }
+  sinkHero((x, z) => inBoxes(boxes, x, z, 0), _lowAt);
+  for (const car of _stCarList) { const p = car.position; if (!inBoxes(boxes, p.x, p.z, 0)) continue; const h = _lowAt(p.x, p.z); p.y += h - (car.userData.low || 0); car.userData.low = h; }
+  // low buildings lying crushed: tipped as their lot is
+  for (let k = _ruins.length - 1; k >= 0; k--) {
+    const q = _ruins[k]; if (!inBoxes(boxes, q.x, q.z, q.r)) continue;
+    const a = q.slots[0]; a.im.getMatrixAt(a.idx, _lieM2);
+    if (Math.abs(_lieM2.elements[13] - a.is) > 1e-3) { _ruins.splice(k, 1); continue; } // (something else has been done with it: it stands again, or is gone)
+    if (!lie(_G, q.x, q.z, q.hw, q.hd, q.c, q.s, _lieM, 0.22)) { if (!q.sunk) continue; _lieM.identity(); }
+    q.sunk = true;
+    for (const s of q.slots) { s.im.setMatrixAt(s.idx, _lieM2.multiplyMatrices(_lieM, s.m)); s.im.instanceMatrix.needsUpdate = true; if (s.im._matrixDirty !== undefined) s.im._matrixDirty = true; s.im.getMatrixAt(s.idx, _lieM2); s.is = _lieM2.elements[13]; }
+    for (const c of q.caps) setRuinCap(c.i, _lieM2.multiplyMatrices(_lieM, c.m));
+  }
+  // the wreckage that stays of a tall one (one mesh each: as much lower as its blocks' places are now, on the whole)
+  for (const w of _wrecks) {
+    if (!w.at || !w.at.length || !inBoxes(boxes, w.x, w.z, w.r)) continue;
+    let d = 0; for (const p of w.at) d += Math.min(0.15, _lowAt(p[0], p[1]) - p[2]);
+    d /= w.at.length; if (Math.abs(d - w.low) < 0.003) continue;
+    w.low = d; _fM.makeTranslation(0, d, 0);
+    if (w.fade >= 0) continue;
+    for (const im of w.meshes) { im.matrix.copy(_fM); im.matrixWorld.copy(_fM); }
+    if (_core && w.cores.length) { for (const c of w.cores) _core.im.setMatrixAt(c.slot, _fM2.multiplyMatrices(_fM, c.m)); _coresMoved(); }
+  }
+}
+/** The street gives way under what has come down of st: not for what still stands or hangs on its neighbours, and once more,
+ *  deeper along the same cracks, when much of the rest has followed. */
+function _stGives(world, st, now) {
+  st.giveT = now + 0.4;
+  const had = st.gave || 0; if (had > 0.7) return;
+  let up = st.S.standing;
+  for (const rec of st.chunks.values()) if (rec.body && !rec.dead && rec.body.y > Math.max(4.5, rec.r + 2.5)) up += rec.mass;
+  const share = 1 - Math.min(1, up / Math.max(1, st.S.solidCount));
+  if (share < had + (had ? 0.25 : 0.15)) return;
+  st.gave = share;
+  fellOnStreet(world, { x: st.x, z: st.z, W: st.W, D: st.D, H: st.H, rot: st.rot, size: st.size, color: st.color, b: st.b, share, again: had > 0 });
+}
+/** What still stands of st goes down with its lot (only once it has come down: a standing building holds its ground). */
+function _stLotSinks(st, dt) {
+  if (_G && st.down) { const k = 0.35, h = (2 * _lowAt(st.x, st.z) + _lowAt(st.x + st.c * st.W * k, st.z - st.s * st.W * k) + _lowAt(st.x - st.c * st.W * k, st.z + st.s * st.W * k) + _lowAt(st.x + st.s * st.D * k, st.z + st.c * st.D * k) + _lowAt(st.x - st.s * st.D * k, st.z - st.c * st.D * k)) / 6; st.gy = (st.gy || 0) + (h - (st.gy || 0)) * Math.min(1, dt * 14); }
+  if (!st.gy) return;
+  // (whoever draws it sets its height anew: what was written here last is known by its value)
+  const put = (im) => { const e = im.matrix.elements, u = im.userData; if (e[13] !== u.gyY) u.gyB = e[13]; const y = u.gyB + st.gy; if (y === u.gyY) return; e[13] = u.gyY = y; im.matrixWorld.copy(im.matrix); };
+  for (const im of st.meshes) put(im);
+  if (st.foot) for (const im of st.foot) put(im);
+  if (st.bars) put(st.bars);
+  if (_core && st.cores.size && Math.abs(st.gy - (st.gyC || 0)) > 0.004) { st.gyC = st.gy; _fM.makeTranslation(0, st.gy, 0); for (const c of st.cores.values()) if (c.id === 1) _core.im.setMatrixAt(c.slot, _fM2.multiplyMatrices(_fM, c.C0)); _coresMoved(); }
+}
+/** Where a loose piece is drawn: on the ground as it is under it, let down the more the nearer it is to the street, and tipped
+ *  with the slope it lies on. rec.D is that (rec.M: where the bodies have it, on a flat street); true while it still moves. */
+function _stLies(rec, dt) {
+  const b = rec.body, g = rec.g || (rec.g = [0, 0, 0]);
+  let h = 0, tx = 0, tz = 0;
+  if (_G && b) {
+    const near = THREE.MathUtils.clamp(1 - (b.y - rec.r - 1) / 14, 0, 1);
+    if (near > 0) {
+      const a = Math.min(4, rec.r * 0.6), e = _lowAt(b.x + a, b.z), w = _lowAt(b.x - a, b.z), n = _lowAt(b.x, b.z + a), o = _lowAt(b.x, b.z - a);
+      h = near * (0.25 * (e + w + n + o) * 0.6 + 0.4 * Math.min(e, w, n, o, _lowAt(b.x, b.z)));
+      if (rec.restT >= 0) { tx = THREE.MathUtils.clamp((e - w) / (2 * a), -0.2, 0.2); tz = THREE.MathUtils.clamp((n - o) / (2 * a), -0.2, 0.2); }
+    }
+  } else if (!rec.held) return false; // (it sinks away: from where it is drawn)
+  const k = Math.min(1, dt * 11), d0 = h - g[0], d1 = tx - g[1], d2 = tz - g[2], on = Math.abs(d0) + Math.abs(d1) + Math.abs(d2) > 0.003;
+  if (on) { g[0] += d0 * k; g[1] += d1 * k; g[2] += d2 * k; } else { g[0] = h; g[1] = tx; g[2] = tz; }
+  return on;
+}
+/** The matrix to draw a piece with. */
+function _stDrawn(rec) {
+  const g = rec.g; if (!g || (!g[0] && !g[1] && !g[2])) return rec.M;
+  const D = rec.D || (rec.D = new THREE.Matrix4()), e = rec.M.elements;
+  if (!g[1] && !g[2]) { D.copy(rec.M); D.elements[13] += g[0]; return D; }
+  // (about the spot of street under its middle)
+  const b = rec.body, x = b ? b.x : rec.gx ?? e[12], z = b ? b.z : rec.gz ?? e[14]; rec.gx = x; rec.gz = z;
+  _fQ.setFromUnitVectors(_lieUp, _lieN.set(-g[1], 1, -g[2]).normalize());
+  return D.makeTranslation(x, g[0], z).multiply(_lieM.makeRotationFromQuaternion(_fQ)).multiply(_lieM.makeTranslation(-x, 0, -z)).multiply(rec.M);
+}
+const _lieUp = new THREE.Vector3(0, 1, 0), _lieN = new THREE.Vector3();
+
 /** Once a frame (a city animator): every fall, on game time. */
 let _propNow = 0;
 function _updateFalls(world) {
   const now = typeof world.time === 'number' ? world.time : 0;
+  _G = groundOf(world);
   for (let i = _falls.length - 1; i >= 0; i--) {
     const f = _falls[i];
     if (!f.done) _seeded(f.rng || _rnd, () => _updateFall(world, f, Math.max(0, now - f.t0)));
@@ -6379,7 +6518,7 @@ function _updateFalls(world) {
   tickGrit(now);
   tickFallingProps(Math.min(0.1, Math.max(0, now - _propNow))); _propNow = now;
   tickRuinFx(world, now);
-  updateRubbleHeaps(now);
+  tickFallGround(world, now); _lieDown(now);
   _updateWrecks(now);
   _updateDamage(world, now);
   _updateFires(world, now);
@@ -6397,7 +6536,7 @@ function _resetFalls() {
   _mains.length = 0;
   _burnLastNow = null;
   resetGrit();
-  resetRuinFx();
+  resetRuinFx(); resetFallGround(); _ruins.length = 0; _G = null;
   for (const rec of _wrecks) _dropWreck(rec);
   _wrecks.length = 0; _dropCores(); _dropFires(); _dropScorch();
   for (const m of _wreckMats.values()) m.dispose();
@@ -6843,14 +6982,15 @@ function _placeBoxRubble(scene, color, w, h, d, x, y, z, rx, ry, rz) {
     im.castShadow = false; im.receiveShadow = true;
     im.frustumCulled = false; // instances span the whole city
     im.userData.rubblePool = true; im.userData.vfxPool = true; // (kept through a restart: game.js _teardownScene)
-    R = _boxRubble = { im, next: 0, mats: [im.instanceMatrix.array], g: new Float32Array(BOX_RUBBLE_CAP), moved: () => { im.instanceMatrix.needsUpdate = true; } };
+    R = _boxRubble = { im, next: 0, low: new Float32Array(BOX_RUBBLE_CAP) };
   }
   if (R.im.parent !== scene) { R.next = 0; R.im.count = 0; scene.add(R.im); } // new city / after a restart swept it
   const i = R.next;
   R.next = (R.next + 1) % BOX_RUBBLE_CAP;
   R.im.count = Math.min(BOX_RUBBLE_CAP, Math.max(R.im.count, i + 1));
   _rubQ.setFromEuler(_rubE.set(rx, ry, rz));
-  _rubM.compose(_rubP.set(x, y + (R.g[i] = restY(x, z)), z), _rubQ, _rubS.set(w, h, d));
+  const low = R.low[i] = _G && !(_waterAt && _waterAt(x, z)) ? _lowAt(x, z) : 0;
+  _rubM.compose(_rubP.set(x, y + low, z), _rubQ, _rubS.set(w, h, d));
   R.im.setMatrixAt(i, _rubM);
   R.im.setColorAt(i, color);
   R.im.instanceMatrix.needsUpdate = true;
@@ -6917,11 +7057,11 @@ function _rubbleSet(pool, tint) {
   if (!set) {
     const c = tint == null ? null : new THREE.Color(tint);   // (as _tintedDebris)
     const k = c ? [c.r / DEBRIS_MARBLE.r, c.g / DEBRIS_MARBLE.g, c.b / DEBRIS_MARBLE.b] : [1, 1, 1];
-    pool.sets.set(tint, set = { k, next: 0, count: 0, room: 0, on: false, at: null, g: null, all: pool.parts.map(() => null) });
+    pool.sets.set(tint, set = { k, next: 0, count: 0, room: 0, on: false, at: null, low: null, all: pool.parts.map(() => null) });
   }
   if (set.next >= set.room) {
     const room = Math.min(RUBBLE_CAP, Math.max(16, set.room * 2)), grow = (old, w) => { const a = new Float32Array(room * w); if (old) a.set(old); return a; };
-    set.at = grow(set.at, 4); set.g = grow(set.g, 1); set.all = set.all.map((m) => grow(m, 16)); set.room = room;
+    set.at = grow(set.at, 4); set.low = grow(set.low, 1); set.all = set.all.map((m) => grow(m, 16)); set.room = room;
   }
   return set;
 }
@@ -6955,8 +7095,8 @@ function _placeRubbleInstanced(scene, targetSize, tint, x, y, z, rx, ry, rz) {
   const sc = rawSize > 0 ? targetSize / rawSize : 1;
   // (the shared kit's rubble stays as it is: _pickDebrisTemplate)
   const pool = _rubblePool(tpl, scene), set = _rubbleSet(pool, tpl.set === 'default' ? null : tint ?? null);
-  const idx = set.next, g = set.g[idx] = restY(x, z); // (on the ground there is)
-  _rubM.compose(_rubP.set(x, y + g - _layPiece(tpl, rx, ry, rz) * sc, z), _rubQ, _rubS.setScalar(sc));
+  const idx = set.next, low = set.low[idx] = _G ? _lowAt(x, z) : 0; // (low: how far over or under the street the ground is there: _lieDown)
+  _rubM.compose(_rubP.set(x, y + low - _layPiece(tpl, rx, ry, rz) * sc, z), _rubQ, _rubS.setScalar(sc));
   if (!set.on) { set.on = true; _rubTouched.push(set); }
   set.next = (set.next + 1) % RUBBLE_CAP;
   set.count = Math.min(RUBBLE_CAP, Math.max(set.count, idx + 1));
@@ -6968,16 +7108,6 @@ function _placeRubbleInstanced(scene, targetSize, tint, x, y, z, rx, ry, rz) {
   pool.dirty = true;
   return true;
 }
-/** A blow has broken the ground: the rubble lying there goes down with it. (A piece's place is its sphere's, its parts lie about it.) */
-onStirAll((x0, z0, x1, z1) => {
-  for (const pool of _rubblePools.values()) for (const set of pool.sets.values()) if (set.count) {
-    set.held ||= { set, pool, get mats() { return this.set.all; }, get g() { return this.set.g; }, get n() { return this.set.count; }, moved(i, dy) { this.set.at[i * 4 + 1] += dy; this.pool.dirty = true; if (!this.set.on) { this.set.on = true; _rubTouched.push(this.set); } } };
-    stirMany(set.held, x0, z0, x1, z1);
-  }
-  const R = _boxRubble;
-  if (R && R.im.parent) { R.n = R.im.count; stirMany(R, x0, z0, x1, z1); }
-  stirHero(x0, z0, x1, z1);
-});
 /** Room for n pieces in view at once. */
 function _growRubble(pool, n) {
   while (pool.cap < n) pool.cap *= 2;

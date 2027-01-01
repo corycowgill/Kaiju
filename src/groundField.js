@@ -44,10 +44,12 @@ export function hash2(ix, iz, s) {
 export const plateX = (ix, iz) => (ix + 0.5 + (hash2(ix, iz, 1) - 0.5) * JITTER) * PLATE;
 export const plateZ = (ix, iz) => (iz + 0.5 + (hash2(ix, iz, 2) - 0.5) * JITTER) * PLATE;
 const fade = (t) => t * t * (3 - 2 * t);
+const mix = (n) => { n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
 /** Smooth noise, -1..1. */
 export function noise2(x, z, s = 7) {
   const ix = Math.floor(x), iz = Math.floor(z), fx = fade(x - ix), fz = fade(z - iz);
-  const a = hash2(ix, iz, s), b = hash2(ix + 1, iz, s), c = hash2(ix, iz + 1, s), d = hash2(ix + 1, iz + 1, s);
+  // (hash2 of the four corners, the products taken once: a tile asks this thousands of times)
+  const n = (Math.imul(ix, 374761393) + Math.imul(iz, 668265263) + Math.imul(s, 1274126177)) | 0, a = mix(n), b = mix((n + 374761393) | 0), c = mix((n + 668265263) | 0), d = mix((n + 1043026656) | 0);
   return (a + (b - a) * fx + (c - a) * fz + (a - b - c + d) * fx * fz) * 2 - 1;
 }
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -65,8 +67,9 @@ const WALL = 0.62;
 /** A bowl with a raised, thrown-out rim: a shell, a falling piece, a landing with no foot to it. r: to the crest of the
  *  rim; depth: of the bowl under the street; rim: height of the crest; reach: how far out the ground is broken, in r.
  *  long, ax, az: drawn out along a way (a skid, a toppled tower's trench): r is then half its width; grow: how much
- *  shallower it is where it starts (0..1: a tower's trench deepens toward its crown). */
-export function bowl({ x, z, r, depth, rim = depth * 0.32, reach = 1.45, long = 0, ax = 1, az = 0, grow = 0, seed = 1, ragged = 0.13, mill = 0.8 }) {
+ *  shallower it is where it starts (0..1: a tower's trench deepens toward its crown);
+ *  wall: how much of r its wall runs down over. */
+export function bowl({ x, z, r, depth, rim = depth * 0.32, reach = 1.45, long = 0, ax = 1, az = 0, grow = 0, seed = 1, ragged = 0.13, mill = 0.8, wall = WALL }) {
   const half = long / 2, R = r * reach * (1 + ragged * 1.6);
   return {
     x: x - ax * half * (grow ? 1 : 0), z: z - az * half * (grow ? 1 : 0), seed, depth,
@@ -79,7 +82,7 @@ export function bowl({ x, z, r, depth, rim = depth * 0.32, reach = 1.45, long = 
       // (not a circle: no blow on a street leaves one)
       const wob = 1 + ragged * (noise2(dx * k * 1.7 + seed * 3.1 + along * 0.13, dz * k * 1.7 - seed * 1.7, seed) + 0.5 * noise2(dx * k * 4.1 - seed, dz * k * 4.1 + seed * 2.3 + along * 0.2, seed + 5));
       const q = d / (r * wob), deep = half > 0 && grow ? 1 - grow * (1 - (along / long) ** 0.67) : 1;
-      _out[0] = q < 0.9 ? -depth * deep * (1 - fade(clamp((q - 0.9 + WALL) / WALL, 0, 1))) + rim * deep * 0.25 * fade(q / 0.9) : rim * deep * (q < 1.08 ? 0.25 + 0.75 * fade((q - 0.9) / 0.18) : Math.max(0, 1 - (q - 1.08) / (reach - 1.08)) ** 1.6);
+      _out[0] = q < 0.9 ? -depth * deep * (1 - fade(clamp((q - 0.9 + wall) / wall, 0, 1))) + rim * deep * 0.25 * fade(q / 0.9) : rim * deep * (q < 1.08 ? 0.25 + 0.75 * fade((q - 0.9) / 0.18) : Math.max(0, 1 - (q - 1.08) / (reach - 1.08)) ** 1.6);
       _out[1] = (reach - q) * r * wob; _out[2] = 1 - step01(mill * 0.8, mill * 1.25, q); _out[3] = half > 0 ? along * 0.6 + d : d;
       return _out;
     },
@@ -143,29 +146,51 @@ export function press({ x, z, yaw, L, W, depth, lip = depth * 0.42, mask = null,
   };
 }
 
-/** What a fallen building does round its lot: W x D turned by rot (three's rotation.y). The lot itself stays (its heap
- *  lies on it); round it the street sags inward, in long steps along cracks that run with its walls, and lies tipped
- *  at the outer edge. No rim of earth: nothing was thrown out. depth: how far down at the heap's edge; heap: how far
- *  out from the lot that is; wide: how far out the damage goes. */
-export function sag({ x, z, W, D, rot = 0, depth, heap = 1, wide, seed = 1, speed = 1 }) {
-  const c = Math.cos(rot), s = Math.sin(rot), hx = W / 2, hz = D / 2, R = Math.hypot(hx, hz) + wide * 1.5, steps = wide > 6 ? 4 : 3;
+/** What a fallen building does to its lot and the street round it: W x D turned by rot (three's rotation.y). Its cellars give
+ *  way: the lot goes down whole, with the heap that lies on it, and round it the street breaks in long slabs along cracks that
+ *  run with the walls. Each slab has dropped at its inner edge and lies tipped toward the lot, lower the nearer it is; a step
+ *  stands between it and the next. No rim of earth: nothing was thrown out. From the outermost break single cracks run on.
+ *  depth: of the lot under the street; heap: how far past the walls the heap reaches; wide: how far out the slabs go; arms: how
+ *  many cracks run on, and how far (u). */
+export function sag({ x, z, W, D, rot = 0, depth, heap = 1, wide, seed = 1, arms = 7, run = wide * 0.55 }) {
+  const c = Math.cos(rot), s = Math.sin(rot), hx = W / 2, hz = D / 2, steps = wide > 7.5 ? 4 : wide > 4 ? 3 : 2, most = wide * 1.4 + 2;
+  const R = Math.sqrt(hx * hx + hz * hz) + most + run * 1.2, S1 = seed * 1.37, S2 = seed * 2.11, long = Math.max(hx, hz), small = Math.min(1, depth / 0.5);
+  // the cracks that run on: each starts somewhere on the lot's edge and goes outward, not quite straight away from it
+  const A = [];
+  for (let k = 0; k < arms; k++) {
+    const a = (k + 0.2 + 0.6 * hash2(k, seed, 61)) / arms * Math.PI * 2, e = a + (hash2(k, seed, 62) - 0.5) * 1.1, ca = Math.cos(a), sa = Math.sin(a), reach = Math.min(hx / Math.max(1e-3, Math.abs(ca)), hz / Math.max(1e-3, Math.abs(sa)));
+    const u = ca * reach, v = sa * reach, du = Math.cos(e), dv = Math.sin(e);
+    A.push(x + c * u + s * v, z - s * u + c * v, c * du + s * dv, -s * du + c * dv, wide * 0.8 + run * (0.35 + 0.85 * hash2(k, seed, 63)));
+  }
   return {
-    x, z, seed, depth,
+    x, z, seed, depth, sod: true, R,
     x0: x - R, x1: x + R, z0: z - R, z1: z + R,
     at(px, pz) {
-      const dx = px - x, dz = pz - z, u = Math.abs(c * dx - s * dz) - hx, v = Math.abs(s * dx + c * dz) - hz;
-      const out = Math.hypot(Math.max(u, 0), Math.max(v, 0)) + Math.min(Math.max(u, v), 0); // (from the lot's walls, outward)
-      const a = Math.atan2(dz, dx), w = wide * (1 + 0.26 * noise2(Math.cos(a) * 1.9 + seed, Math.sin(a) * 1.9 - seed, seed) + 0.2 * noise2(px * 0.14, pz * 0.14, seed + 3));
-      const q = (out - heap) / Math.max(1, w - heap);
-      let h;
-      if (out < 0) h = 0;
-      else if (q < 0) h = -depth * (0.3 + 0.7 * fade(out / heap)); // (up to the walls' feet: those may still stand)
+      const rx = px - x, rz = pz - z, far = Math.sqrt(rx * rx + rz * rz) || 1e-3;
+      // (the cracks wander: no wall of a lot is drawn again in the street)
+      const wx = noise2(px * 0.085 + S1, pz * 0.085 - S1, seed), wz = noise2(px * 0.085 - S2, pz * 0.085 + S2, seed + 2), jag = noise2(px * 0.31 + S2, pz * 0.31 + S1, seed + 4);
+      const dx = rx + 1.5 * wx + 0.45 * jag, dz = rz + 1.5 * wz - 0.45 * jag, u = Math.abs(c * dx - s * dz) - hx, v = Math.abs(s * dx + c * dz) - hz;
+      const ou = u > 0 ? u : 0, ov = v > 0 ? v : 0, out = ou || ov ? Math.sqrt(ou * ou + ov * ov) : u > v ? u : v; // (from the lot's walls, outward)
+      // how far it goes on this side, and how the slabs lie here
+      const kx = rx / far, kz = rz / far, side = noise2(kx * 1.7 + S1, kz * 1.7 - S1, seed + 6), lie = noise2(kx * 3.3 - S2, kz * 3.3 + S1, seed + 8);
+      const w = wide * (0.94 + 0.42 * side + 0.16 * jag), q = (out - heap) / Math.max(1.2, w - heap);
+      let h, mill, edge, t;
+      if (q < 0) { h = -depth * (0.93 + 0.1 * jag + 0.05 * wx); mill = 1; t = Math.max(0, out) * 0.6 + 0.9 * (1 + wz); edge = 3; }
       else {
-        // steps: each length of street between two cracks tips inward as one
-        const k = q * steps, i = Math.floor(k), f1 = k - i, lie = (j) => -depth * Math.max(0, 1 - j / steps) ** 1.35, step = lie(i) + (lie(i + 1) - lie(i)) * clamp(f1 * 0.72 + (f1 > 0.9 ? (f1 - 0.9) * 2.8 : 0), 0, 1);
-        h = q < 1 ? step + depth * 0.14 * step01(0.72, 0.95, q) * (1 - step01(0.95, 1, q)) : 0;
+        const k = Math.min(steps, q * steps), i = Math.floor(k), f = k - i, a = -depth * (1 - i / steps) ** 1.2, b = i < steps ? -depth * (1 - (i + 1) / steps) ** 1.2 : 0;
+        // (of each step so much is the slab's tilt, the rest the break at its outer edge; some lie level, some steep, some tipped back)
+        const tilt = clamp(0.42 + 0.62 * (i % 2 ? -lie : lie) + 0.2 * jag, -0.2, 0.9), brk = f > 0.9 ? (f - 0.9) / 0.1 : 0;
+        h = q < 1 ? a + (b - a) * (0.06 + tilt * Math.min(1, f / 0.9) + (0.94 - tilt) * brk * brk) * (i === steps - 1 ? 0.86 : 1) : 0;
+        mill = q < 1 ? Math.max(0.95 - q * 3.6, (f > 0.82 || f < 0.1 ? 0.42 + 0.2 * jag : 0.05) * small) : 0;
+        edge = (1 - q) * (w - heap); t = heap + (i + 0.3 * f) / steps * (w - heap) + 0.5 * (1 + jag); // (slab by slab, from the lot outward)
       }
-      _out[0] = h; _out[1] = Math.min((1 - q) * (w - heap), out + 0.9); _out[2] = q < 0 ? 0.85 : 0.5 * (1 - step01(0, 0.35, q)); _out[3] = Math.max(0, out) * speed;
+      if (edge < 1.2 && out > 0) for (let k = 0; k < A.length; k += 5) {
+        const ax = px - A[k], az = pz - A[k + 1], on = ax * A[k + 2] + az * A[k + 3];
+        if (on < 0 || on > A[k + 4]) continue;
+        const off = Math.abs(az * A[k + 2] - ax * A[k + 3] + 1.3 * noise2(on * 0.33 + k, S1, seed + 9) + 0.35 * jag), e = 1.05 - off - 0.6 * (on / A[k + 4]) ** 3;
+        if (e > edge) { edge = e; h = Math.min(h, -0.16 * small * (1 - on / A[k + 4]) * clamp(1 - off, 0, 1)); mill = Math.max(mill, 0.1); t = on * 0.8; }
+      }
+      _out[0] = h; _out[1] = edge; _out[2] = mill; _out[3] = t;
       return _out;
     },
   };
@@ -199,12 +224,14 @@ export class GroundField {
     this.tx = new Int32Array(tiles); this.tz = new Int32Array(tiles);
     this.lo = new Float32Array(tiles); this.hi = new Float32Array(tiles);
     this.last = new Float32Array(tiles); // (the time of its last blow)
+    this.first = new Float32Array(tiles); // (and of its first: a replay that goes back before it finds the street whole. A sample knows one blow back, no more)
     this.used = new Uint8Array(tiles);
     this.worth = new Float32Array(tiles); // (how deep the deepest blow in it was: a print makes room before a crater does)
     this.now = 0; this.sun = null; this.onTile = null; // (onTile(tx, tz, job): told of every tile a blow has changed, groundStand.js)
+    this.keep = 600; // (how many tiles are remembered as they were before a later blow: for a replay, rewind())
     this.clear();
   }
-  clear() { this.count = 0; this.top = 0; this.at = new Map(); this.free = []; this.dirty = new Set(); this.used.fill(0); this.jobs = []; this.dim = []; this.lost = 0; this.stamped = 0; this.version = (this.version || 0) + 1; }
+  clear() { this.was = []; this.wound = 0; this.count = 0; this.top = 0; this.at = new Map(); this.free = []; this.dirty = new Set(); this.used.fill(0); this.jobs = []; this.dim = []; this.lost = 0; this.stamped = 0; this.version = (this.version || 0) + 1; }
   static key(tx, tz) { return (tx + 8192) * 16384 + (tz + 8192); }
   page(tx, tz) { const p = this.at.get(GroundField.key(tx, tz)); return p === undefined ? -1 : p; }
   _make(tx, tz) {
@@ -229,13 +256,22 @@ export class GroundField {
     }
     return p;
   }
-  _drop(p) { this.at.delete(GroundField.key(this.tx[p], this.tz[p])); this.used[p] = 0; this.count--; this.free.push(p); this.dirty.delete(p); }
+  _drop(p) { if (this.was.length) { this.was = this.was.filter((e) => e.p !== p); this.wound = this.was.length; } this.at.delete(GroundField.key(this.tx[p], this.tz[p])); this.used[p] = 0; this.count--; this.free.push(p); this.dirty.delete(p); }
+
+  /** The ground as it was at time t. A sample knows what it was before its last blow and no further back: a tile that is struck
+   *  again is put by as it was, and while a replay turns the clock back the two change places, blow by blow. */
+  rewind(t) {
+    const W = this.was;
+    while (this.wound > 0 && t < W[this.wound - 1].t) this._swap(W[--this.wound]);
+    while (this.wound < W.length && t >= W[this.wound].t) this._swap(W[this.wound++]);
+  }
+  _swap(e) { const o = e.p * AREA * 4, now = this.d.slice(o, o + AREA * 4); this.d.set(e.d, o); e.d = now; this.dirty.add(e.p); }
 
   /** How far the ground at (x, z) lies above (+) or below (-) the street. 0 where nothing happened: cheap to ask. */
   heightAt(x, z) {
     if (!this.count) return 0;
     const tx = Math.floor(x / TILE), tz = Math.floor(z / TILE), p = this.page(tx, tz);
-    if (p < 0) return 0;
+    if (p < 0 || this.now < this.first[p]) return 0;
     const u = (x - tx * TILE) / CELL + 1, v = (z - tz * TILE) / CELL + 1, i = Math.min(PAGE - 2, u | 0), j = Math.min(PAGE - 2, v | 0), fu = u - i, fv = v - j;
     const o = (p * AREA + j * PAGE + i) * 4, w = PAGE * 4;
     return (this._h(o) * (1 - fu) + this._h(o + 4) * fu) * (1 - fv) + (this._h(o + w) * (1 - fu) + this._h(o + w + 4) * fu) * fv;
@@ -283,6 +319,7 @@ export class GroundField {
   }
   /** The blows still to be written, for at most ms milliseconds (one tile at the least). */
   run(ms = 2) {
+    if (this.wound < this.was.length) return; // (a replay: what is still to be written waits for its end)
     const t0 = performance.now();
     while (this.jobs.length) {
       const j = this.jobs[0];
@@ -313,10 +350,12 @@ export class GroundField {
   }
 
   _tile(J, [tx, tz]) {
+    if (J.shape.sod) { const qx = Math.max(0, Math.abs((tx + 0.5) * TILE - J.shape.x) - TILE / 2 - CELL), qz = Math.max(0, Math.abs((tz + 0.5) * TILE - J.shape.z) - TILE / 2 - CELL); if (qx * qx + qz * qz > J.shape.R ** 2) return; } // (the corners of its square)
     const S = this.surface, { shape, walls, P, px0, pz0, pw, only } = J, X = tx * TILE, Z = tz * TILE, d = this.d;
     // (walls that reach this tile)
     const near = walls.filter((w) => boxDist(w, X + TILE / 2, Z + TILE / 2) < TILE * 0.71 + CELL + 2);
     let p = this.page(tx, tz), touched = false;
+    const was = p >= 0 && !shape.soft && this.keep ? d.slice(p * AREA * 4, (p + 1) * AREA * 4) : null;
     for (let j = 0; j < PAGE; j++) for (let i = 0; i < PAGE; i++) {
       const x = X + (i - 1) * CELL, z = Z + (j - 1) * CELL;
       if (x < shape.x0 || x > shape.x1 || z < shape.z0 || z > shape.z1) continue;
@@ -340,13 +379,14 @@ export class GroundField {
         if (nb > 98) continue;
         edge = nu > 98 ? 2 : (Math.sqrt(nu) - Math.sqrt(nb)) * 0.5;
       } else { edge += 0.9 * noise2(x * 0.55, z * 0.55, 11); move += 0.1 * noise2(x * 0.9, z * 0.9, 13); mill = Math.max(mill, 0.6); }
+      const turf = shape.sod && !isHard(kind) && s[2] < 0.34 + 0.16 * noise2(x * 0.8, z * 0.8, 23); // (a lawn that sinks stays a lawn, torn where it breaks)
       move += (0.05 + 0.1 * mill) * noise2(x * 1.25, z * 1.25, 17);
       edge = Math.min(edge, room - 0.2);
       if (edge < -0.75) continue;
-      if (p < 0) { p = this._make(tx, tz); if (p < 0) return; }
+      if (p < 0) { p = this._make(tx, tz); if (p < 0) return; this.first[p] = Math.max(J.t, this.now - 0.02); }
       const at = (p * AREA + j * PAGE + i) * 4, was = d[at + 3], b0 = upB(was), h0 = b0 > 0.5 ? d[at] : 0;
       move *= step01(0.1, 2.5, room);
-      const b1 = clamp(0.5 + edge / 1.5, 0, 1) + (edge > 0.25 ? clamp(mill, 0, 1) : 0), b = Math.max(b0, b1);
+      const b1 = turf ? clamp(0.5 + edge / 1.5, 0, 0.74) : clamp(0.5 + edge / 1.5, 0, 1) + (edge > 0.25 ? clamp(mill, 0, 1) : 0), b = Math.max(b0, b1);
       if (b1 <= 0.02 && b0 <= 0) continue;
       let h1 = h0;
       // (two blows in one place: the deeper hole, the higher rim, never their sum; and no rim inside a hole)
@@ -360,6 +400,7 @@ export class GroundField {
       if (b > 0.5 && i > 0 && j > 0 && i <= N && j <= N) { J.area += CELL * CELL; if (h1 < J.deep) J.deep = h1; }
       if (h1 < this.lo[p]) this.lo[p] = h1; if (h1 > this.hi[p]) this.hi[p] = h1;
     }
+    if (touched && was && this.wound === this.was.length) { this.was.push({ p, t: Math.max(J.t, this.now - 0.02), d: was }); if (this.was.length > this.keep) this.was.shift(); this.wound = this.was.length; }
     if (touched) { this.dirty.add(p); this.last[p] = J.t; this.worth[p] = Math.max(this.worth[p], shape.soft ? 0 : Math.abs(shape.depth)); J.done.push(p); this.stamped++; if (this.onTile) this.onTile(tx, tz, J); }
   }
 }

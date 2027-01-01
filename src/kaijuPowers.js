@@ -2487,7 +2487,7 @@ function _landShare(wet, pos, R, yaw, attr) {
 }
 /** A mark lies in the crater it was made with: its corners follow the ground down, as long as that is still moving. */
 function _drape(d) {
-  const G = d.ground, v = G ? G.field.stamped : 0;
+  const G = d.ground && d.ground.field ? d.ground : null, v = G ? G.field.stamped : 0;
   if (!G || (d.laid === v && d.age > 0.7)) return;
   d.laid = v;
   const P = d.mesh.geometry.attributes.position, n = DECAL_GRID + 1, c = Math.cos(d.yaw) * d.R, s = Math.sin(d.yaw) * d.R, px = d.mesh.position.x, pz = d.mesh.position.z;

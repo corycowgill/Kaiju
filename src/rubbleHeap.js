@@ -21,7 +21,7 @@ const HEAP_CELL = 12; // (a wide lot gets several: one mound stretched over a ci
 const _rand = (a, b) => a + Math.random() * (b - a);
 let _im = null;
 let _next = 0, _count = 0;
-const _heaps = [];     // per slot: { x, z, sx, sy, sz, ry, t0, dur, grow }
+const _heaps = [];     // per slot: { x, z, sx, sy, sz, ry, t0, dur, grow, gy, tx, tz } (gy: how far the ground under it has gone down; tx, tz: how it tips)
 const _growing = [];   // slots still rising
 
 /** The unit mound: radius 0.5, height 1, flat bottom at y = 0. */
@@ -112,9 +112,24 @@ function _pose(i, g) {
   h.grow = g;
   const e = 1 - (1 - g) * (1 - g);
   _Q.setFromAxisAngle(_UP, h.ry);
-  _M.compose(_P.set(h.x, -0.05, h.z), _Q, _S.set(h.sx * (0.65 + 0.35 * e), Math.max(0.001, h.sy * e), h.sz * (0.65 + 0.35 * e)));
+  if (h.tx || h.tz) _Q.premultiply(_tip.setFromUnitVectors(_UP, _P.set(-h.tx, 1, -h.tz).normalize()));
+  _M.compose(_P.set(h.x, -0.05 + h.gy, h.z), _Q, _S.set(h.sx * (0.65 + 0.35 * e), Math.max(0.001, h.sy * e), h.sz * (0.65 + 0.35 * e)));
   _im.setMatrixAt(i, _M);
   uploadSpan(_im.instanceMatrix, i, i + 1);
+}
+
+const _tip = new THREE.Quaternion();
+/** The heap in slot i lies on the ground as it is at (x, z) (at: how far under the street that is, u, minus): down with it, and
+ *  tipped as it slopes. false: as it lay. */
+function _settle(i, at) {
+  const h = _heaps[i], c = Math.cos(h.ry), s = Math.sin(h.ry), a = h.sx * 0.44, b = h.sz * 0.44;
+  const e = at(h.x + c * a, h.z - s * a), w = at(h.x - c * a, h.z + s * a), n = at(h.x + s * b, h.z + c * b), o = at(h.x - s * b, h.z - c * b), m = at(h.x, h.z);
+  // (its rim lies on the ground all round: nearer the lowest side than the middle)
+  const y = Math.min(0.6 * m + 0.1 * (e + w + n + o), 0.25 * (e + w + n + o)), su = THREE.MathUtils.clamp((e - w) / (2 * a), -0.16, 0.16), sv = THREE.MathUtils.clamp((n - o) / (2 * b), -0.16, 0.16);
+  const tx = c * su + s * sv, tz = -s * su + c * sv;
+  if (Math.abs(y - h.gy) + Math.abs(tx - h.tx) + Math.abs(tz - h.tz) < 0.002) return false;
+  h.gy = y; h.tx = tx; h.tz = tz;
+  return true;
 }
 
 /** A heap on a fallen building's lot. (x, z): its middle; w, d: its footprint; h: how tall it
@@ -149,7 +164,7 @@ function _addHeap(scene, x, z, w, d, h, color, now, dur, rot, low) {
     // (a quarter-turned mound swaps its axes, to keep the lot's shape; a little over the lot's edges)
     sx: (quarter ? fd : fw) * _rand(1.0, 1.15), sz: (quarter ? fw : fd) * _rand(1.0, 1.15),
     sy: THREE.MathUtils.clamp(h * 0.07, 1.1, 7.5) * _rand(0.85, 1.15) * low,
-    ry: rot + (quarter ? Math.PI / 2 : 0) + (Math.random() < 0.5 ? 0 : Math.PI), t0: now, dur, grow: 0,
+    ry: rot + (quarter ? Math.PI / 2 : 0) + (Math.random() < 0.5 ? 0 : Math.PI), t0: now, dur, grow: 0, gy: 0, tx: 0, tz: 0,
   };
   // Concrete grey, toward the building's own stone, a little lighter or darker
   if (color != null) _stone.set(color); else _stone.setRGB(0.62, 0.6, 0.57);
@@ -163,12 +178,18 @@ function _addHeap(scene, x, z, w, d, h, color, now, dur, rot, low) {
   return i;
 }
 
-/** Heaps still rising, on game time. Once a frame (city.js _updateFalls). */
-export function updateRubbleHeaps(now) {
+/** Heaps still rising, on game time, and the ones the ground gives way under. Once a frame (city.js _updateFalls). at(x, z): how
+ *  far the ground there lies over or under the street, or null: nothing is broken; boxes: where it is moving ({ x0, x1, z0, z1 }). */
+export function updateRubbleHeaps(now, at = null, boxes = null) {
+  if (at && boxes && boxes.length) for (let i = 0; i < _count; i++) {
+    const h = _heaps[i], r = h ? (h.sx + h.sz) * 0.35 : 0;
+    if (h && boxes.some((q) => h.x > q.x0 - r && h.x < q.x1 + r && h.z > q.z0 - r && h.z < q.z1 + r) && _settle(i, at)) _pose(i, h.grow);
+  }
   for (let k = _growing.length - 1; k >= 0; k--) {
     const i = _growing[k], h = _heaps[i];
     if (!h) { _growing.splice(k, 1); continue; }
     const g = THREE.MathUtils.clamp((now - h.t0) / h.dur, 0, 1);
+    if (at) _settle(i, at);
     _pose(i, g);
     if (g >= 1 || now < h.t0 - 1) { if (g < 1) _pose(i, 1); _growing.splice(k, 1); }
   }
@@ -270,7 +291,7 @@ function _capEnsure(scene) {
     _capIM.frustumCulled = false; _capIM.matrixAutoUpdate = false;
     _capIM.userData.ruinCap = true;
   }
-  if (_capIM.parent !== scene) { _capNext = 0; _capCount = 0; _capSerial += CAP_CAP; _capIM.count = 0; scene.add(_capIM); }
+  if (_capIM.parent !== scene) { _capNext = 0; _capCount = 0; _capIM.count = 0; scene.add(_capIM); }
 }
 const _soot = new THREE.Color(0.16, 0.15, 0.14);
 /** A cap on a crushed building: M places the unit mound (radius 0.5, height 1, foot at y 0) in
@@ -288,15 +309,11 @@ export function addRuinCap(scene, M, color = null) {
   _col.setRGB(0.55, 0.53, 0.5).lerp(_stone, 0.35).lerp(_soot, _rand(0.35, 0.72));
   _capIM.setColorAt(i, _col);
   uploadSpan(_capIM.instanceColor, i, i + 1);
-  _capIM.count = _capCount; _capSerial++;
+  _capIM.count = _capCount;
   return i;
 }
-/** The cap in slot i, put there as the n-th of all (ruinCapSerial when it was laid), lies at M now: nothing if another has its slot. */
-export function moveRuinCap(i, n, M) {
-  if (!_capIM || _capSerial - n >= CAP_CAP) return;
-  _capIM.setMatrixAt(i, M); uploadSpan(_capIM.instanceMatrix, i, i + 1);
-}
-let _capSerial = 0;
-export const ruinCapSerial = () => _capSerial;
+/** Where the cap in a slot lies, into M; and to lay it otherwise (the ground under its ruin has gone down). */
+export function getRuinCap(i, M) { _capIM.getMatrixAt(i, M); return M; }
+export function setRuinCap(i, M) { _capIM.setMatrixAt(i, M); uploadSpan(_capIM.instanceMatrix, i, i + 1); }
 /** Caps on the ground now (tests). */
 export function ruinCapCount() { return _capCount; }
