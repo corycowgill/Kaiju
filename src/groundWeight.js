@@ -221,6 +221,9 @@ export function comesDown(G, p, who, now) {
   const spot = book.add(p.x, p.z, p.e, 4 * p.hw * p.hd);
   return settleSpot(G, p, p.e + _was.e, (p.e * 4 * p.hw * p.hd + _was.e * _was.wide) / (p.e + _was.e), _was.cut, spot, who, now);
 }
+/** What is broken already spreads a blow: a dent of its own depth, in ground that other things have sunk by so much, goes this much further
+ *  down. (Of two depths at one place the smaller counts half, whichever was first: sinkDents.) */
+const further = (own, other) => own - 0.5 * Math.min(own, Math.max(0, other));
 /** wide: the patch all of e came down on, on the whole (or a last crumb in the wide hole of a great piece would be reckoned to have made it, alone). */
 function settleSpot(G, p, e, wide, cut, spot, who, now) {
   const kind = G.kindAt(p.x, p.z), g = givesOf(kind);
@@ -230,7 +233,7 @@ function settleSpot(G, p, e, wide, cut, spot, who, now) {
   if (!G.solid(p.x, p.z, 0.5)) return false;
   if (own < g[1]) { if (own > 0.5 * g[1] && isHard(kind)) crack(G, p.x, p.z, 1.6 + 5 * own + Math.max(p.hw, p.hd), now, spot); return false; }
   const have = Math.max(0, sunkAt(G, p));
-  if (have - cut > 0.25) own = Math.max(cut, own * 0.8); // (what is broken already spreads a blow)
+  own = Math.max(cut, further(own, have - cut));
   const base = Math.min(Math.max(0, have - cut), Math.max(0, WEIGHT.floor - own)), gain = own + base - have;
   if (gain < WEIGHT.grow) return false;
   p.spot = spot;
@@ -299,7 +302,7 @@ function tiles(a, b = a) {
   return (Math.floor((Math.max(a.x1, b.x1) + 0.5) / TILE) - Math.floor((Math.min(a.x0, b.x0) - 0.5) / TILE) + 1) * (Math.floor((Math.max(a.z1, b.z1) + 0.5) / TILE) - Math.floor((Math.min(a.z0, b.z0) - 0.5) / TILE) + 1);
 }
 /** A lot and the street round it are about to sink (shape: groundField.js sag, not written yet). The dents made there by now go down with the
- *  ground they are in: added to it, or the sag, which is the deeper, would leave nothing of them. */
+ *  ground they are in: added to it (the smaller of the two by half), or the sag, which is the deeper, would leave nothing of them. */
 export function sinkDents(shape) {
   const C = 4, w = Math.ceil((shape.x1 - shape.x0) / C), list = new Map();
   let n = 0;
@@ -315,7 +318,7 @@ export function sinkDents(shape) {
     if (!l || o[1] < 0) return o;
     let d = 0, mill = 0;
     for (const m of l) { const base = m.base; m.base = 0; if (px >= m.x0 && px <= m.x1 && pz >= m.z0 && pz <= m.z1 && markAt(m, px, pz) && _out[0] < d) { d = _out[0]; mill = _out[2]; } m.base = base; }
-    o[0] += d; if (mill > o[2]) o[2] = mill;
+    o[0] += d + 0.5 * Math.min(-d, Math.max(0, -o[0])); if (mill > o[2]) o[2] = mill;
     return o;
   };
   return n;

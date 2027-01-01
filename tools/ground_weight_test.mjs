@@ -99,7 +99,7 @@ test('a lot that sinks takes the dents in it down with it', () => {
   const S = ground(); drop(S, fall(300, 40, 2)); S.pass(); const own = S.low(0, 0);
   const sag = { x: 0, z: 0, x0: -12, x1: 12, z0: -12, z1: 12, depth: 1.5, at: () => [-1, 2, 0.3, 0] };
   assert.equal(sinkDents(sag), 1); S.field.stamp(sag, { later: true }); S.pass();
-  assert.ok(Math.abs(S.low(0, 0) - own - 1) < 0.25, `${S.low(0, 0)} over ${own} + 1`); assert.ok(Math.abs(S.low(9, 9) - 1) < 0.15);
+  assert.ok(Math.abs(S.low(0, 0) - own / 2 - 1) < 0.2 && S.low(0, 0) > 1.15, `${S.low(0, 0)} over ${own} / 2 + 1`); assert.ok(Math.abs(S.low(9, 9) - 1) < 0.15);
 });
 test('a great piece that comes to lie settles a little further, a light one does not', () => {
   const S = ground(); drop(S, fall(400, 30, 2.5)); S.pass(); const d = S.low(0, 0);
