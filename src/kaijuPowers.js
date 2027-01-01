@@ -2439,13 +2439,14 @@ function _decalMesh() {
   return mesh;
 }
 /** Lay variant's mark at pos, radius R (strength scales its glow and stain; spread is how
- *  long it takes to reach its rim). Re-heats a fresh mark of the same kind under it instead. */
-function placePowerDecal(world, variant, pos, R, strength = 1, spread = 0.45) {
-  if (world?.mini > 0) return placePowerDecal(world.real, variant, new THREE.Vector3(pos.x, pos.y, pos.z).multiplyScalar(world.mini), Math.max(1.01, R * world.mini), strength, spread);
+ *  long it takes to reach its rim; hole: it lies in a crater, and must not hide it: it flares and is gone in a few seconds,
+ *  with hardly a stain). Re-heats a fresh mark of the same kind under it instead. */
+function placePowerDecal(world, variant, pos, R, strength = 1, spread = 0.45, hole = false) {
+  if (world?.mini > 0) return placePowerDecal(world.real, variant, new THREE.Vector3(pos.x, pos.y, pos.z).multiplyScalar(world.mini), Math.max(1.01, R * world.mini), strength, spread, hole);
   const D = DECALS[variant], map = D && flipTexture(`power_decal_${D.tex}`);
   if (!map || !world?.scene || !(R > 1) || pos.y > 6) return null;
   for (const d of _decals) {
-    if (!d.on || d.variant !== variant || d.age > DECAL_LIFE - DECAL_FADE) continue;
+    if (!d.on || d.variant !== variant || d.hole !== hole || d.age > d.life - d.fade) continue;
     const dx = d.mesh.position.x - pos.x, dz = d.mesh.position.z - pos.z;
     if (dx * dx + dz * dz < d.R * d.R * 0.3 && R < d.R * 1.5) { d.heatAge = 0; d.age = Math.min(d.age, d.spread); d.strength = Math.max(d.strength, strength); return d; }
   }
@@ -2456,7 +2457,7 @@ function placePowerDecal(world, variant, pos, R, strength = 1, spread = 0.45) {
   if (!d && _decals.length < MAX_DECALS) { d = { mesh: _decalMesh(), on: false }; _decals.push(d); }
   if (!d) d = _decals.reduce((a, b) => (a.age > b.age ? a : b));
   const u = d.mesh.material.uniforms;
-  Object.assign(d, { on: true, variant, D, R, strength, spread, age: 0, heatAge: 0, yaw, ground: world.ground || null, laid: -1 });
+  Object.assign(d, { on: true, variant, D, R, strength, spread, age: 0, heatAge: 0, yaw, ground: world.ground || null, laid: -1, hole, life: hole ? 7 : DECAL_LIFE, fade: hole ? 5 : DECAL_FADE });
   u.map.value = map; u.stain.value.setHex(D.stain); u.tint.value.setHex(D.tint ?? 0xffffff); u.mono.value = D.tint != null ? 1 : 0;
   u.wear.value.set(D.core || 0, D.warp || 0, D.broken || 0); u.seed.value = (_decalNext * 7.31) % 50;
   // (stacked a hair apart so two marks over each other never fight for the same depth)
@@ -2497,12 +2498,12 @@ function _drape(d) {
 function _tickDecal(d, dt) {
   d.age += dt; d.heatAge += dt;
   _drape(d);
-  if (d.age >= DECAL_LIFE) { d.on = false; d.mesh.visible = false; return; }
-  const u = d.mesh.material.uniforms, D = d.D, out = cl((DECAL_LIFE - d.age) / DECAL_FADE);
+  if (d.age >= d.life) { d.on = false; d.mesh.visible = false; return; }
+  const u = d.mesh.material.uniforms, D = d.D, out = cl((d.life - d.age) / d.fade);
   u.reveal.value = sm(d.age / d.spread) * 1.3;
   u.glow.value = (D.ember + (D.hot - D.ember) * Math.exp(-d.heatAge / D.cool)) * d.strength * out;
   u.cool.value = sm(d.heatAge / (D.cool * 1.6));
-  u.stainOp.value = D.op * Math.min(1, 0.55 + 0.45 * d.strength) * out;
+  u.stainOp.value = D.op * (d.hole ? 0.3 : Math.min(1, 0.55 + 0.45 * d.strength)) * out;
   u.time.value = d.age;
 }
 /** Shader prewarm (game.js _prewarmShaders): every pooled mark, drawn on `stage` in the warm
@@ -3382,7 +3383,7 @@ export function spawnPowerStomp(world, variant, pos, R, dug = false) {
   }
   _overSea = wet; S.land(fx, g, R, world, wet); _overSea = false;
   flash(fx, world, g, 6, S.light, 300, 44 + R, 0, 0.02, 0.07, 0.6);
-  at(fx, 0.001, () => { placePowerDecal(world, variant, p, Math.min(16, R * 0.52), 0.8, 0.22); world.bend?.(p, R * 1.3, 0.015, 0.5); });
+  at(fx, 0.001, () => { placePowerDecal(world, variant, p, Math.min(16, R * 0.52) * (dug ? 0.8 : 1), dug ? 0.34 : 0.8, 0.22, dug); world.bend?.(p, R * 1.3, 0.015, 0.5); });
   _live.push(fx.start());
   if (_live.length > MAX_LIVE) _live.shift().dispose();
   return true;
