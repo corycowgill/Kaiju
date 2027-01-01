@@ -3915,6 +3915,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   const marks = new THREE.Group();
   stagePowerDecals(marks, fighters);
   const unprint = world.prints?.stage(camera.position.x, camera.position.z); // (the footprints: in the city already)
+  world.ground?.warm?.(renderer); // (the picture of the street the craters are drawn with: its programs were built at the first one)
   const marksLink = _linkAsync(marks);
   stage.add(marks);
   // ...and the shadow pass's depth variants of all of it. That pass draws
