@@ -150,16 +150,30 @@ const CAP = isMobile ? (Q_LOW ? 0 : 5) : Q_HIGH ? 18 : Q_LOW ? 6 : 12;
 /** The shells lying about now: their roots, drawn with the traffic's batches (game.js _batchSets). */
 export const carWrecks = [];
 const _burnt = new Map(), _box3 = new THREE.Box3(), _b = new THREE.Box3(), _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _e = new THREE.Euler(0, 0, 0, 'YXZ');
-/** Burnt out: the same shader, its colour gone. One for all the paints of a model. */
-function _burntOf(src) {
-  const key = src.type + (src.map?.uuid || '-') + (src.normalMap?.uuid || '-') + (src.vertexColors ? 'v' : '') + src.side;
+/** What is left of any paint: soot, bare steel, rust. (Their own pictures darkened were an orange cab still; most of them are
+ *  compressed, and cannot be read.) A model's parts each take their shade from where they lie in its picture. */
+let _sootT = null;
+function _soot() {
+  if (_sootT) return _sootT;
+  const n = 32, d = new Uint8Array(n * n * 4), h = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const o = (y * n + x) * 4, a = h(x >> 2, y >> 2), b = h(x + 40, y), v = 36 + 46 * a * a + 20 * b, rust = h((x + 1) >> 2, (y + 90) >> 1) > 0.72 ? 1 : 0;
+    d[o] = v * (1 + 0.16 * rust); d[o + 1] = v * (0.965 - 0.03 * rust); d[o + 2] = v * (0.93 - 0.15 * rust); d[o + 3] = 255;
+  }
+  const t = _sootT = new THREE.DataTexture(d, n, n); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true;
+  return t;
+}
+/** Burnt out: the same shader, its colour gone. One for all the paints of a model. (trod: pressed flat by a foot, it keeps its paint, under the dirt.) */
+function _burntOf(src, trod) {
+  const key = (trod ? 't' : '') + src.type + (src.map?.uuid || '-') + (src.normalMap?.uuid || '-') + (src.vertexColors ? 'v' : '') + src.side;
   let m = _burnt.get(key);
   if (!m) {
     m = src.clone(); m.name = 'burnt ' + (src.name || 'car'); m.userData.shared = true;
     if (Object.hasOwn(src, 'onBeforeCompile')) m.onBeforeCompile = src.onBeforeCompile;
     if (Object.hasOwn(src, 'customProgramCacheKey')) m.customProgramCacheKey = src.customProgramCacheKey;
-    m.color?.setRGB(0.2, 0.165, 0.145); if (m.roughness !== undefined) m.roughness = 1; if (m.metalness !== undefined) m.metalness = 0.15;
-    if (m.emissive) m.emissiveIntensity = 0; if (m.envMapIntensity !== undefined) m.envMapIntensity = 0.35;
+    if (src.map && !trod) m.map = _soot();
+    if (trod) m.color?.setRGB(0.42, 0.37, 0.33); else if (src.map) m.color?.setRGB(0.9, 0.88, 0.86); else m.color?.setRGB(0.15, 0.128, 0.115); if (m.roughness !== undefined) m.roughness = 1; if (m.metalness !== undefined) m.metalness = trod ? 0.15 : 0;
+    if (m.emissive) m.emissiveIntensity = 0; if (m.envMapIntensity !== undefined) m.envMapIntensity = trod ? 0.35 : 0.2;
     _burnt.set(key, m);
   }
   return m;
@@ -172,17 +186,17 @@ export function leaveWreck(c, scene, from) {
   // (the one farthest off makes room)
   if (carWrecks.length >= CAP) { let far = 0, fd = -1; for (const [i, w] of carWrecks.entries()) { const q = from ? Math.hypot(w.position.x - from.x, w.position.z - from.z) : 0; if (q > fd) { fd = q; far = i; } } if (fd < d) return; _gone(far); }
   c.root.updateMatrixWorld(true);
-  const root = new THREE.Group(), inv = _m.copy(c.root.matrixWorld).invert(); _box3.makeEmpty();
+  const trod = d < 5.5, root = new THREE.Group(), inv = _m.copy(c.root.matrixWorld).invert(); _box3.makeEmpty();
   c.root.traverse((o) => {
     if (!o.isMesh || !o.material || Array.isArray(o.material) || o.material.transparent || o.isInstancedMesh) return; // (its glass is gone)
-    const q = new THREE.Mesh(o.geometry, _burntOf(o.material)); q.matrixAutoUpdate = false; q.receiveShadow = true;
+    const q = new THREE.Mesh(o.geometry, _burntOf(o.material, trod)); q.matrixAutoUpdate = false; q.receiveShadow = true;
     q.matrix.multiplyMatrices(inv, o.matrixWorld); if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
     _box3.union(_b.copy(o.geometry.boundingBox).applyMatrix4(q.matrix)); root.add(q);
   });
   if (!root.children.length) return;
   const hH = (_box3.max.y - _box3.min.y) / 2, hW = (_box3.max.x - _box3.min.x) / 2, mid = (_box3.max.y + _box3.min.y) / 2;
   for (const q of root.children) { q.matrix.elements[13] -= mid; }
-  const trod = d < 5.5, big = c.len > 1.7, lie = trod || big ? 0 : Math.random(), flat = trod ? 0.24 : 0.5 + Math.random() * 0.2, out = trod ? 0 : (0.6 + Math.random() * 2.2) * (big ? 0.4 : 1), k = d || 1;
+  const big = c.len > 1.7, lie = trod || big ? 0 : Math.random(), flat = trod ? 0.24 : 0.5 + Math.random() * 0.2, out = trod ? 0 : (0.6 + Math.random() * 2.2) * (big ? 0.4 : 1), k = d || 1;
   root.scale.set(trod ? 1.14 : 1.03, flat, trod ? 1.1 : 0.94 + Math.random() * 0.06);
   const over = lie > 0.72 ? Math.PI : lie > 0.5 ? (Math.random() < 0.5 ? -1 : 1) * 1.42 : 0; // (on its wheels, on its side, on its roof)
   const w = root.userData.wreck = {
