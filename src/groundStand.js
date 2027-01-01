@@ -229,7 +229,7 @@ function _bed(o) {
   m /= 25; a = clamp(a / q / o.hw, -0.34, 0.34); b = clamp(b / q / o.hd, -0.34, 0.34); // (the slope along its own two sides)
   for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) _gap[i * 5 + j] = m + a * (i / 2 - 1) * 0.92 * o.hw + b * (j / 2 - 1) * 0.92 * o.hd - _hs[i * 5 + j];
   _gap.sort();
-  const tg = m - Math.max(0, _gap[21] - (o.gap ?? 0.4)), tx = a * c + b * s, tz = b * c - a * s;
+  const tg = m - Math.max(0, _gap[22] - (o.gap ?? 0.4)), tx = a * c + b * s, tz = b * c - a * s;
   if (Math.abs(tg - o.tg) + Math.abs(tx - o.tx) * o.r + Math.abs(tz - o.tz) * o.r < 0.02) return;
   o.tg = tg; o.tx = tx; o.tz = tz; _sinking.add(o);
 }

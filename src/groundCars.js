@@ -64,8 +64,32 @@ function _room(c, e, lane, look) {
   return 99;
 }
 const _here = (c, e, lane, t, from) => { const n = K.laneNo(e, lane), now = c._seen || 0; for (const o of c.net._occ?.get(c.edge) || []) if (o !== c && !o.dead && o.from === from && now - (o._seen || 0) < 600 && K.laneNo(e, o.lane) === n && Math.abs(o.t - t) < (o.len + c.len) * 0.6) return true; return false; };
+// At a hole they come together from several streets, and not by the lanes: here each one minds the cars themselves.
+const _jam = new Set(); let _nr = 0;
+/** How far it is from c's bumper to the next car before it, whatever street that one is on (99: none near). */
+function _bumper(c) {
+  const p = c.root.position, yaw = c.root.rotation.y, s = Math.sin(yaw), k = Math.cos(yaw); let best = 99;
+  for (const o of _jam) {
+    if (o === c) continue;
+    const q = o.root.position, dx = q.x - p.x, dz = q.z - p.z; if (Math.abs(dx) + Math.abs(dz) > 9) continue;
+    const u = dx * s + dz * k; if (u <= 0) continue;
+    const y = o.root.rotation.y, along = Math.abs(Math.cos(y - yaw)), across = Math.abs(Math.sin(y - yaw));
+    if (Math.abs(dx * k - dz * s) > 0.36 + across * o.len * 0.45) continue;
+    // (two that cross: the later one waits)
+    if (o.speed > 0.4 && c._jamNo < o._jamNo && -(dx * Math.sin(y) + dz * Math.cos(y)) > 0) continue;
+    const g = u - c.len / 2 - along * o.len / 2 - across * 0.18 - 0.14;
+    if (g < best) best = g;
+  }
+  return best;
+}
 /** c is on an edge that a blow has reached: the speed it may go (v at most), and what it does when it stands before a hole. */
 export function pitAhead(c, e, v, dt) {
+  c._jamNo ??= ++_nr; _jam.add(c);
+  const gap = _bumper(c);
+  if (gap < 4) {
+    const s = Math.sqrt(9 * Math.max(0, gap)); if (s < v) v = s; if (c.speed > s) c.speed = s;
+    if (gap < -0.05 && c.speed < 0.3 && c.t > 0.1) c.t = Math.max(0.05, c.t - dt * 0.7); // (into the one before it: it backs off)
+  }
   const room = _room(c, e, c.lane, c.len / 2 + 1.6 + Math.min(7, c.speed * c.speed * 0.13)), rough = _rough;
   if (room < 90) {
     const s = Math.sqrt(12 * Math.max(0, room));
@@ -109,10 +133,13 @@ export function carOnGround(c, dt) {
 }
 /** One that has gone down in a hole: it slides to the foot of the wall, and stands. */
 export function stuckCar(c, dt) {
-  c.speed = 0; c._still = 6;
-  if (c._stuck > 1.9 && !stirring(c.root.position.x, c.root.position.z)) return;
+  c.speed = 0; c._still = 6; c._jamNo ??= ++_nr; _jam.add(c);
+  const p = c.root.position;
+  if (c._stuck > 3 && !stirring(p.x, p.z)) return;
   c._stuck += dt;
-  const p = c.root.position; downhill(p.x, p.z, _D);
+  // (two in one hole lie beside each other)
+  for (const o of _jam) if (o !== c && o._stuck) { const q = o.root.position, dx = p.x - q.x, dz = p.z - q.z, d = Math.hypot(dx, dz), r = Math.min(1.9, 0.34 + (c.len + o.len) * 0.2); if (d < r) { const v = Math.min(r - d, 2 * dt) / (d || 1); p.x += (d ? dx : 1) * v; p.z += dz * v; } }
+  downhill(p.x, p.z, _D);
   if (_D.k > 0.34 && c._stuck < 2.4) { const v = Math.min(3, _D.k * 3.4) * dt; p.x += _D.x * v; p.z += _D.z * v; c.root.rotation.y += c._spin * dt; }
 }
 /** c is set down somewhere else: nothing of that is left. */
@@ -168,10 +195,11 @@ export function leaveWreck(c, scene, from) {
 }
 function _gone(i) { const r = carWrecks[i]; r.removeFromParent(); carWrecks.splice(i, 1); }
 /** A new city, or a run that begins anew. */
-export function clearWrecks() { while (carWrecks.length) _gone(carWrecks.length - 1); for (const m of _burnt.values()) m.dispose(); _burnt.clear(); _marked = []; }
+export function clearWrecks() { while (carWrecks.length) _gone(carWrecks.length - 1); for (const m of _burnt.values()) m.dispose(); _burnt.clear(); _marked = []; _jam.clear(); }
 
 /** Once a frame, before the traffic moves (game.js). */
 export function tickCarGround(dt, world) {
+  for (const c of _jam) if (c.dead || !(c._stuck || c.net?.edges[c.edge]?.pit)) _jam.delete(c);
   for (const r of carWrecks) {
     const w = r.userData.wreck, p = r.position;
     if (w.smoke > 0 && (w.fume = (w.fume ?? Math.random()) - dt) < 0) { w.fume = 0.7 + Math.random() * 0.9; w.smoke--; world.spawnSmoke?.(new THREE.Vector3(p.x, p.y + 0.2, p.z), 0.5, true); }
