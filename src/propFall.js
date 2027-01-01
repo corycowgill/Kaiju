@@ -86,8 +86,11 @@ function _lies(p) {
   if (!p.k) return;
   const k = _key(p.x + p.ox, p.z + p.oz); let c = _down.get(k); if (!c) _down.set(k, c = []); c.push(p);
 }
+/** Out of the list of what is moving: nothing may stand in it twice. */
+function _still(p) { const q = _tipping.indexOf(p); if (q >= 0) { _tipping[q] = _tipping[_tipping.length - 1]; _tipping.pop(); } }
 /** Down it goes, its top toward (dx, dz), after `wait` s. */
 function _over(p, dx, dz, wait) {
+  _still(p); // (it was sinking with its pavement)
   p.ax = -dz; p.az = dx;
   p.to = p.how === 'drop' ? (Math.random() - 0.5) * 0.22 : -(1.42 + Math.random() * 0.13);
   if (!p.y && _world?.isWater?.(p.x, p.z)) p.sink = p.h * 1.3; // (a moored boat goes down)
@@ -157,7 +160,7 @@ function _again(p) {
   if (_tipping.length < SHOW * 2) { p.t = 9; p.v = 0; _tipping.push(p); } else { _ground(p, p.k, 0, true); _pose(p, p.k); _lies(p); }
 }
 onStir(_stir);
-onWhole(() => { for (const G of [_grid, _down]) for (const c of G.values()) for (const p of c) if (p.g || p.q || p.a) { _recall(p); p.g = p.a = 0; p.q = null; _pose(p, p.k); p.was = null; } });
+onWhole(() => { for (const G of [_grid, _down]) for (const c of G.values()) for (const p of c) if (p.g || p.q || p.a || p.was) { _still(p); _recall(p); p.g = p.a = p.v = 0; p.q = null; _pose(p, p.k); p.was = null; } });
 /** Everything within r of (x, z) goes down, away from it. Returns how many did. */
 export function fellProps(x, z, r) {
   for (const f of _world?.fellHooks || []) f(x, z, r); // (what moves by itself and is no prop: the river's boats)
@@ -171,8 +174,7 @@ export function fellProps(x, z, r) {
       const p = c[q], dx = p.x - x, dz = p.z - z, d = Math.hypot(dx, dz);
       if (d > r + p.near) continue;
       c[q] = c[c.length - 1]; c.pop(); _n--; n++;
-      const a = Math.atan2(dz, dx) + (Math.random() - 0.5) * (d < 1 ? 6 : 0.9), q0 = _tipping.indexOf(p);
-      if (q0 >= 0) { _tipping[q0] = _tipping[_tipping.length - 1]; _tipping.pop(); } // (it was sinking with its pavement)
+      const a = Math.atan2(dz, dx) + (Math.random() - 0.5) * (d < 1 ? 6 : 0.9);
       _over(p, -Math.cos(a), -Math.sin(a), Math.min(0.25, d * 0.006));
     }
   }
