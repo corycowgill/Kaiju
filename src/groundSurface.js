@@ -18,7 +18,7 @@ export const HOLE = 1;      // the stencil's mark
 const NAMES = [
   [/ballast|gravel|yard/i, KIND.GRAVEL], [/sand|beach/i, KIND.SAND], [/brick/i, KIND.BRICK], [/asphalt|road|freeway|lane|lots?\b|line|zebra|yellow|white/i, KIND.ASPHALT],
   [/path|plaza|granite|court/i, KIND.PAVING],
-  [/grass|lawn|turf|park|green|meadow|planting|strip|ivy/i, KIND.GRASS], [/soil|dirt|earth|\bbed\b|rock|mulch/i, KIND.SOIL],
+  [/grass|lawn|turf|park|green|meadow|planting|strip|ivy/i, KIND.GRASS], [/soil|dirt|earth|(^| )bed( |$)|rock|mulch/i, KIND.SOIL],
   [/pave|sidewalk|plaza|kerb|curb|sett|marble|stone|path|concrete|tile|terrace/i, KIND.PAVING],
 ];
 /** The kind of ground a material is, by its name and its mesh's (own), its shader's own class, or its colour. */
