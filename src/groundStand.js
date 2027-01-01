@@ -174,6 +174,16 @@ function _tickLoose(dt) {
 // of the street. They are laid over the ground that is there: now, and again after every blow that reaches them.
 const _drapes = new Map(), CELL = 8;
 const _dkey = (x, z) => Math.floor(x / CELL) * 8192 + Math.floor(z / CELL);
+/** The corners of pos that the ground's own reader takes down itself (groundSurface.js, what stands low in a mesh of many): not ours to move. */
+let _low = null; const _seen = new Map();
+function _taken(pos) {
+  const low = (_g && _g.surface && _g.surface.low) || null;
+  if (low !== _low) { _low = low; _seen.clear(); }
+  if (!low || !low.pos || !low.mesh || !low.vert) return null;
+  let t = _seen.get(pos);
+  if (t === undefined) { t = null; const m = low.pos.findIndex((q) => q.P === pos); if (m >= 0) { t = new Uint8Array(pos.count); for (let i = 0; i < low.vert.length; i++) if (low.mesh[i] === m) t[low.vert[i]] = 1; } _seen.set(pos, t); }
+  return t;
+}
 /** n vertices from `at` on of a position attribute (world coordinates) lie on the ground. */
 export function drape(pos, at, n) {
   if (_f === null || !(n > 0)) return;
@@ -184,7 +194,7 @@ export function drape(pos, at, n) {
   l.push(d); _laid(d);
 }
 function _laid(d) {
-  const A = d.pos.array;
+  const A = d.pos.array, taken = _taken(d.pos);
   let moved = false, sag = 0;
   if (d.a !== d.b) {
     const p = (d.at + d.a) * 3, q = (d.at + d.b) * 3, hp = restY(A[p], A[p + 2]), hq = restY(A[q], A[q + 2]);
@@ -192,6 +202,7 @@ function _laid(d) {
     if (sag < 0.25) sag = 0;
   }
   for (let v = 0, o = d.at * 3; v < d.n; v++, o += 3) {
+    if (taken && taken[d.at + v]) continue;
     const h = restY(A[o], A[o + 2]) - sag, was = d.had ? d.had[v] : 0;
     if (Math.abs(h - was) < 0.01) continue;
     if (!d.had) d.had = new Float32Array(d.n);
