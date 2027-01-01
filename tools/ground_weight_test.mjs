@@ -23,6 +23,8 @@ test('what a building weighs: by its name, else by how tall it is and what its f
   assert.equal(bulkOf('x', 50, true), WEIGHT.concrete);
   assert.ok(bulkOf('x', 50, false) < bulkOf('x', 50, true) && bulkOf('x', 50, true) < bulkOf('x', 9));
   assert.ok(bulkOf(undefined, 3) > 0);
+  assert.equal(bulkOf('kinzie_station_tower', 40), WEIGHT.glass); assert.equal(bulkOf('union_station', 7), WEIGHT.masonry); assert.equal(bulkOf('tokyo_tower', 67, false, 0xd9531e), WEIGHT.glass);
+  assert.equal(bulkOf('x', 12, false, 0x8a4a3a), WEIGHT.masonry); assert.equal(bulkOf('sf_victorian_d', 4), WEIGHT.timber); assert.notEqual(bulkOf('homewood_suites', 6), WEIGHT.timber);
 });
 test('heavier is deeper, higher is deeper, a small patch is deeper, soft ground is deeper', () => {
   const e = 40 * WEIGHT.g * 20;

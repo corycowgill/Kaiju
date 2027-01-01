@@ -39,8 +39,8 @@ export const WEIGHT = {
 const GIVES = { [KIND.LOT]: [0.85, 0.2, 0.2], [KIND.ASPHALT]: [0.8, 0.2, 0.2], [KIND.PAVING]: [0.85, 0.2, 0.22], [KIND.BRICK]: [0.9, 0.18, 0.22], [KIND.GRASS]: [1.2, 0.14, 0.42], [KIND.SOIL]: [1.3, 0.12, 0.45], [KIND.SAND]: [1.35, 0.12, 0.35], [KIND.GRAVEL]: [1.2, 0.14, 0.35] };
 const givesOf = (kind) => GIVES[kind] || GIVES[KIND.LOT];
 
-const HEAVY = /brick|brownstone|limestone|sandstone|granite|marble|stone|deco|prewar|beaux|_fed|brutal|castle|church|cathedral|temple|synagogue|museum|court|library|theat|monument|masonic|club|mint|capitol|palace|station|loft/i;
-const LIGHT = /glass|curtain|crystal|sphere|pavilion|aquarium|greenhouse|shed|pier_/i, TIMBER = /_house|victorian|wood|teahouse|shrine|cottage/i;
+const HEAVY = /brick|brownstone|limestone|sandstone|granite|marble|stone|deco|prewar|beaux|_fed|brutal|castle|church|cathedral|temple|synagogue|museum|court|library|theat|monument|memorial|masonic|club|mint|capitol|white_house|gallery|archives|treasury|palace|station(?!_tower)|loft|empire_state|chrysler|rockefeller|woolworth|wrigley|tribune_tower|board_of_trade|carbide/i;
+const LIGHT = /glass|curtain|crystal|sphere|pavilion|aquarium|greenhouse|shed|pier_|tokyo_tower|skytree|needle/i, TIMBER = /victorian|wooden|timber|teahouse|shrine|cottage/i;
 /** What a unit cube of a building weighs: by its name, or the brick in the colour the game keeps of its stone (0xRRGGBB or null), else by its height
  *  (a low one is masonry, a tall one a frame: of concrete or of steel). */
 export function bulkOf(name, H, concrete = false, tint = null) {
@@ -59,8 +59,8 @@ export function dentOf(e, hw, hd, kind = KIND.ASPHALT) {
 }
 /** How much further a weight goes down under itself as it comes to lie, on a patch of this size (u). */
 export function bedOf(w, hw, hd, kind = KIND.ASPHALT) { return clamp(0.07 * Math.sqrt(w / Math.max(0.6, 4 * hw * hd)) * givesOf(kind)[0], 0, 0.4); }
-/** How heavily a building bears on its lot, 1: an ordinary one of concrete. bulk: bulkOf; full: how much of its lot x height is building. */
-export const loadOf = (bulk, full = 0.85) => clamp(bulk * full / 0.85, 0.2, 2);
+/** How heavily a building bears on its lot, 1: an ordinary one of concrete. bulk: bulkOf; full: how much of its lot x height is building (most: two thirds). */
+export const loadOf = (bulk, full = 0.65) => clamp(bulk * full / 0.65, 0.2, 2);
 /** The sag under a fallen building of height H, made for one of load 1 (groundFall.js sagSize): by the weight that came down a unit of
  *  lot and how far it fell, so as the root of the load. */
 export function sagUnder(S, load = 1) {
@@ -176,7 +176,7 @@ export class Book {
 const P = { mobile: false, tiles: 120, back: 45, one: 110, groups: 3, frame: 16, fx: null };
 /** mobile, low: what machine this is; fx: { cracks(x, z, r), clods(mark, gain) }. */
 export function configureWeight({ mobile = false, low = false, fx = null } = {}) {
-  Object.assign(P, { mobile, fx }, mobile ? { tiles: 12, back: 3, one: 14, groups: 1, frame: 4 } : low ? { tiles: 60, back: 20, one: 55, groups: 2, frame: 9 } : { tiles: 120, back: 45, one: 110, groups: 3, frame: 16 });
+  Object.assign(P, { mobile, fx }, mobile ? { tiles: 12, back: 2, one: 14, groups: 1, frame: 4 } : low ? { tiles: 60, back: 10, one: 55, groups: 2, frame: 9 } : { tiles: 120, back: 45, one: 110, groups: 3, frame: 16 });
   resetWeight();
 }
 const book = new Book(), wait = [], _was = { e: 0, wide: 0, cut: 0 };
