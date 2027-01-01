@@ -8,6 +8,7 @@
 
 import * as THREE from 'three';
 import { isMobile } from './quality.js';
+import { outsideHoles } from './groundSurface.js';
 
 const DUST_CAP = isMobile ? 60 : 200, CRACK_CAP = isMobile ? 24 : 80;
 const _M = new THREE.Matrix4(), _M2 = new THREE.Matrix4(), _col = new THREE.Color();
@@ -60,7 +61,7 @@ function _pool(cap, map, order, tag, lit) {
   geo.rotateX(-Math.PI / 2);
   // (dust is lit like the street it lies on, or it glows white in a night city; the cracks are dark either way)
   const opts = { map, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3, fog: true };
-  const mat = lit ? new THREE.MeshLambertMaterial(opts) : new THREE.MeshBasicMaterial(opts);
+  const mat = outsideHoles(lit ? new THREE.MeshLambertMaterial(opts) : new THREE.MeshBasicMaterial(opts)); // (a crater made later opens under them)
   const im = new THREE.InstancedMesh(geo, mat, cap);
   im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(cap * 3).fill(1), 3);
   im.count = 0; im.frustumCulled = false; im.matrixAutoUpdate = false; im.castShadow = false; im.receiveShadow = false;

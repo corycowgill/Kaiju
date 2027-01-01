@@ -59,7 +59,7 @@ export class OneMesh {
       p.start = idx.length; p.count = p.g.index.count;
       for (let i = 0; i < p.count; i++) idx.push(v0 + p.g.index.getX(i));
     }
-    const mesh = new THREE.Mesh(OneMesh.geometry(pos, nor, col, uv, idx), this.material);
+    const mesh = new THREE.Mesh(OneMesh.geometry(pos, nor, col, uv, idx), this.material); mesh.userData.ownIndex = true; // (groundSurface.js)
     mesh.castShadow = true; mesh.receiveShadow = true; mesh.matrixAutoUpdate = false; mesh.updateMatrix();
     scene.add(mesh);
     let warm = null;

@@ -2420,7 +2420,7 @@ void main() {
 }`;
 const _decals = [];
 let _decalNext = 0;
-const DECAL_GRID = 14; // cells a side: each corner asks the level whether it is over water
+const DECAL_GRID = isMobile ? 14 : 30; // cells a side: each corner asks the level whether it is over water, and how the ground lies there
 function _decalMesh() {
   // (a grid of its own per mark, for its shoreline)
   const _decalGeo = new THREE.PlaneGeometry(2, 2, DECAL_GRID, DECAL_GRID); _decalGeo.rotateX(-PI / 2); _decalGeo.userData.keep = true;
@@ -2456,7 +2456,7 @@ function placePowerDecal(world, variant, pos, R, strength = 1, spread = 0.45) {
   if (!d && _decals.length < MAX_DECALS) { d = { mesh: _decalMesh(), on: false }; _decals.push(d); }
   if (!d) d = _decals.reduce((a, b) => (a.age > b.age ? a : b));
   const u = d.mesh.material.uniforms;
-  Object.assign(d, { on: true, variant, D, R, strength, spread, age: 0, heatAge: 0 });
+  Object.assign(d, { on: true, variant, D, R, strength, spread, age: 0, heatAge: 0, yaw, ground: world.ground || null, laid: -1 });
   u.map.value = map; u.stain.value.setHex(D.stain); u.tint.value.setHex(D.tint ?? 0xffffff); u.mono.value = D.tint != null ? 1 : 0;
   u.wear.value.set(D.core || 0, D.warp || 0, D.broken || 0); u.seed.value = (_decalNext * 7.31) % 50;
   // (stacked a hair apart so two marks over each other never fight for the same depth)
@@ -2485,8 +2485,18 @@ function _landShare(wet, pos, R, yaw, attr) {
   }
   return dry / (n * n);
 }
+/** A mark lies in the crater it was made with: its corners follow the ground down, as long as that is still moving. */
+function _drape(d) {
+  const G = d.ground, v = G ? G.field.stamped : 0;
+  if (!G || (d.laid === v && d.age > 0.7)) return;
+  d.laid = v;
+  const P = d.mesh.geometry.attributes.position, n = DECAL_GRID + 1, c = Math.cos(d.yaw) * d.R, s = Math.sin(d.yaw) * d.R, px = d.mesh.position.x, pz = d.mesh.position.z;
+  for (let j = 0, i = 0; j < n; j++) for (let k = 0; k < n; k++, i++) { const x = P.getX(i), z = P.getZ(i), h = G.heightAt(px + x * c + z * s, pz - x * s + z * c); P.setY(i, h ? h + 0.05 : 0); }
+  P.needsUpdate = true;
+}
 function _tickDecal(d, dt) {
   d.age += dt; d.heatAge += dt;
+  _drape(d);
   if (d.age >= DECAL_LIFE) { d.on = false; d.mesh.visible = false; return; }
   const u = d.mesh.material.uniforms, D = d.D, out = cl((DECAL_LIFE - d.age) / DECAL_FADE);
   u.reveal.value = sm(d.age / d.spread) * 1.3;

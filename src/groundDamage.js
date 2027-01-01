@@ -1,0 +1,111 @@
+// The ground gives way: what the game asks for when something heavy lands. One GroundDamage a city (world.ground).
+//
+// landing(), crater(), trench(), sag() and press() say what struck and how hard; here it is settled whether the ground can
+// take it (a roof, water, a pier's deck, a tunnel's roof cannot), what stands near and holds it (the houses still up), and the
+// field is stamped (groundField.js). groundView.js draws it; heightAt() is where everything that stands on the street asks.
+//
+// A blow is written just before the next picture is drawn, not in the call: by then the same blow has brought down what it
+// brings down, and the walls left are the ones that hold. And a house that falls later frees its lot: the blows of the last
+// minutes that reach it are run again there (freed()).
+import { GroundField, KIND, bowl, landing, sag, press, isBlocked, isHard } from './groundField.js';
+import { GroundView } from './groundView.js';
+import { GroundBake } from './groundBake.js';
+import { readGround } from './groundSurface.js';
+import { lookSunDir } from './look.js';
+import { isMobile, Q_LOW } from './quality.js';
+
+const TILES = (isMobile ? 26 : Q_LOW ? 42 : 64) ** 2;
+const AGAIN = [1, 1.3, 1.48, 1.56], WIDER = [1, 1.1, 1.16, 1.2]; // how much deeper and wider a second, third, fourth blow in one place makes it; then it stays
+const KEPT = 60;            // blows remembered, to be run again on a lot that comes free
+let _field = null, _view = null; // (kept from city to city: some 24 MB, and the shaders with them)
+
+export class GroundDamage {
+  constructor(scene, world, skip = null) {
+    this.world = world; this.scene = scene;
+    this.surface = readGround(scene, world, skip);
+    if (!_field) { _field = new GroundField({ tiles: TILES }); _view = new GroundView(_field); }
+    _field.surface = this.surface; _field.clear();
+    this.field = _field; this.view = _view;
+    _view.world = world; _view.attach(scene);
+    _view.bake?.dispose(); _view.bake = new GroundBake(this.surface.sheets);
+    this.clear();
+  }
+  /** Whole again (a run that begins anew in the same city). */
+  clear() { this.field.clear(); this.asked = []; this.blows = []; this.places = []; this.seed = 1; }
+  /** Behind the loading screen. */
+  warm(renderer) { const p = this.world.spawn || { x: 0, z: 0 }; _view.bake.warm(renderer, p.x, p.z); }
+  /** Just before a picture is drawn (game.js): what was asked for since the last one is written. */
+  prepare(renderer, camera) {
+    const F = this.field;
+    F.now = this.world.time; F.sun = lookSunDir();
+    for (const q of this.asked) this._write(q);
+    this.asked.length = 0;
+    _view.prepare(renderer, camera);
+  }
+  heightAt(x, z) { const F = this.field; if (!F.count) return 0; F.now = this.world.time; return F.heightAt(x, z); }
+  kindAt(x, z) { return this.surface.at(x, z); }
+  /** Can the ground be broken here? */
+  solid(x, z, r = 1) { return !isBlocked(this.surface.at(x, z)) && this.surface.clear(x, z) > r * 0.25; }
+  /** The standing buildings that reach within r of (x, z), as boxes the field keeps clear of. */
+  walls(x, z, r, but = null) {
+    const out = [], grid = this.world.buildingGrid;
+    if (!grid) return out;
+    grid.forEachNear(x, z, r + Math.max(grid.maxHalfX, grid.maxHalfZ), (b) => {
+      if (b.destroyed || b === but || !(b.h > 0.6)) return;
+      const o = b.obb, hw = o ? o.hw : b.w / 2, hd = o ? o.hd : b.d / 2;
+      if (Math.abs(b.x - x) > r + b.w / 2 + 1 || Math.abs(b.z - z) > r + b.d / 2 + 1) return;
+      out.push([b.x, b.z, o ? o.c : 1, o ? o.s : 0, hw, hd]);
+    });
+    return out;
+  }
+  _write({ shape, o, only }) {
+    const R = Math.max(shape.x1 - shape.x0, shape.z1 - shape.z0) / 2, x = (shape.x0 + shape.x1) / 2, z = (shape.z0 + shape.z1) / 2;
+    this.field.stamp(shape, { walls: this.walls(x, z, R, o.but), burnt: o.burnt, speed: o.speed, t: only ? this.world.time : o.t, only, later: !o.now });
+  }
+  _ask(shape, o) {
+    const q = { shape, o: { t: this.world.time, ...o } };
+    this.asked.push(q);
+    if (!shape.soft) { this.blows.push(q); if (this.blows.length > KEPT) this.blows.shift(); }
+    return shape;
+  }
+  /** Has something come down here before? How much deeper and wider this time; null: it can go no deeper. */
+  _again(x, z, r) {
+    for (const p of this.places) if (Math.hypot(p.x - x, p.z - z) < 0.35 * p.r) { if (++p.n >= AGAIN.length) { p.n = AGAIN.length; return null; } return { deep: AGAIN[p.n], wide: WIDER[p.n] }; }
+    this.places.push({ x, z, r, n: 0 }); if (this.places.length > 200) this.places.shift();
+    return { deep: 1, wide: 1 };
+  }
+  /** Something heavy came down at (x, z): a bowl, r to the crest of its rim, depth deep. o: { burnt, rim, reach, speed, but }. Null if the ground there cannot give. */
+  crater(x, z, r, depth, o = {}) {
+    if (!this.solid(x, z, 0.5)) return null;
+    const k = this._again(x, z, r);
+    return k && this._ask(bowl({ x, z, seed: this.seed++ % 97 + 1, ...o, r: r * k.wide, depth: depth * k.deep }), { now: true, ...o });
+  }
+  /** A kaiju lands on its feet: [{ x, z, yaw, L, W }] (each sole's middle, the way its toes point, its size). Null if no foot is on ground that gives. */
+  landing(feet, depth, o = {}) {
+    const on = feet.filter((f) => this.solid(f.x, f.z, 0.5));
+    if (!on.length) return null;
+    const k = this._again(on[0].x, on[0].z, on[0].r || on[0].L);
+    return k && this._ask(landing({ seed: this.seed++ % 97 + 1, ...o, feet: on.map((f) => ({ ...f, r: (f.r || Math.min(8, Math.max(4.5, 0.95 * f.L))) * k.wide })), depth: depth * k.deep }), { now: true, ...o });
+  }
+  /** Something long came down from (x0, z0) to (x1, z1): a furrow, half-width r; grow: 0 as deep all along .. 1 from nothing. */
+  trench(x0, z0, x1, z1, r, depth, o = {}) {
+    const long = Math.hypot(x1 - x0, z1 - z0) || 1;
+    return this._ask(bowl({ x: (x0 + x1) / 2, z: (z0 + z1) / 2, r, depth, long, ax: (x1 - x0) / long, az: (z1 - z0) / long, seed: this.seed++ % 97 + 1, reach: 1.6, rim: depth * 0.3, ...o }), o);
+  }
+  /** A building of w x d came down on its lot, its heap reaching `heap` u past the walls: the street round it sags. o.speed: how fast that runs out (u/s). */
+  sag(x, z, w, d, rot, depth, wide, o = {}) {
+    return this._ask(sag({ x, z, W: w, D: d, rot, depth, wide, heap: o.heap ?? 1, seed: this.seed++ % 97 + 1 }), { speed: 6, ...o });
+  }
+  /** A sole pressed into soft ground (grass, earth, sand); hard ground is left as it is. See groundField.js press. */
+  press(o) { return this.solid(o.x, o.z, 0.5) ? this._ask(press(o), { now: true, speed: 60 }) : null; }
+  /** A building is gone: blows that had reached it reach over its lot now. */
+  freed(b) {
+    const o = b.obb, hw = o ? o.hw : b.w / 2, hd = o ? o.hd : b.d / 2, R = Math.hypot(hw, hd) + 2.5, only = [b.x, b.z, o ? o.c : 1, o ? o.s : 0, hw, hd];
+    for (const q of this.blows) {
+      const s = q.shape;
+      if (s.x0 > b.x + R || s.x1 < b.x - R || s.z0 > b.z + R || s.z1 < b.z - R || this.world.time - q.o.t > 240 || this.asked.length > 60) continue;
+      this.asked.push({ shape: s, o: { ...q.o, now: false, speed: 200 }, only });
+    }
+  }
+}
+export { KIND, isHard, isBlocked };

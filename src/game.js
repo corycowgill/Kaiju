@@ -51,6 +51,7 @@ import { cutLightCost, installFastDraw, quickStill } from './renderPerf.js';
 import { createResolutionState, resolutionForFrame, stepOnlineFrame, frameSeconds } from './framePerformance.js';
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
 import { addGroundCracks } from './groundMarks.js';
+import { GroundDamage } from './groundDamage.js';
 import { createClimb, shapeFrom, boxShape } from './miniClimb.js';
 import { MINI, MINI_SIZE, MINI_DAMAGE, MINI_PACE, MINI_REACH, miniWorld, miniOf } from './miniKaiju.js';
 import { KAIJU_POWERS, bigLens, spawnKaijuPower, spawnPowerAftermath, spawnPowerAccent, spawnPowerStomp, stompFront, updateKaijuPowers, resetKaijuPowers, liveKaijuPowers, stagePowerDecals, ensurePowerArt } from './kaijuPowers.js';
@@ -663,6 +664,10 @@ if (RP.post) {
   // Edges: the scene is drawn into a multisampled target (the canvas's own antialiasing never sees it: it only gets
   // the last full-screen pass). Taken off again on a machine that stays slow at its lowest resolution (_dynResTick).
   composer.renderTarget1.samples = composer.renderTarget2.samples = Math.min(RP.msaa || 0, renderer.capabilities.maxSamples || 0);
+  composer.renderTarget1.stencilBuffer = composer.renderTarget2.stencilBuffer = true; // (the holes in the ground: groundView.js)
+  // (three resolves depth and stencil along with the colour of a multisampled target; nothing reads them afterwards, and a
+  // stencil resolve is known to go through the processor on Windows)
+  { const gl = renderer.getContext(), blit = gl.blitFramebuffer; if (blit) gl.blitFramebuffer = function (a, b, c, d, e, f, g, h, mask, filter) { blit.call(gl, a, b, c, d, e, f, g, h, mask & gl.COLOR_BUFFER_BIT || mask, filter); }; }
   composer.addPass(new RenderPass(scene, camera));
   bloomPass = new UnrealBloomPass(
     new THREE.Vector2(window.innerWidth * RP.bloomScale, window.innerHeight * RP.bloomScale),
@@ -1417,7 +1422,8 @@ const world = {
     const front = vfx.spawn('shockwave', { world: this, pos: at, args: [0xffcc44, r, stompFront(variant)] });
     if (front) this.effects.push(front);
     // (one star of cracks to a place: stamping on one spot laid them on each other until it was black)
-    if (!wet && Math.hypot(at.x - _lastCrack.x, at.z - _lastCrack.z) > 9) { const m = this.mini || 1; _lastCrack.copy(at); addGroundCracks(scene, at.x * m, at.z * m, 11.5 * m); }
+    const m = this.mini || 1;
+    if (!wet) this.ground?.landing([-1, 1].map((s) => ({ x: (at.x + s * 8) * m, z: at.z * m, yaw: s * 0.25, L: 6.6 * m, W: 5.8 * m })), 1.5 * m); // (stand-in feet: see feet agent)
     spawnPowerStomp(this, variant, at, r);
   },
   spawnMuzzleFlash: function (pos, s, dir = null) { if (!dir && this.time === _howitzer.t && _howitzer.at.distanceToSquared(pos) < 4) dir = _howitzer.way; if (this._fxRoom()) this.effects.push(makeMuzzleFlash(this, pos, s, dir)); }, // (dir: the way the shot goes)
@@ -1693,6 +1699,7 @@ function buildWorldCity() {
   }
   window.__barrier = res.barrier || _tokyoBarrier;
   applyLevelLook(_onRange() || _onFirst() ? 'chicago' : world.stage);
+  world.ground = new GroundDamage(scene, world, _sceneBaseline); // (what the streets are made of, and how they break)
   _dressStage();
 }
 /** Winter: snow for all that stands in the city (after a build, and again once its models are placed, before anything links). */
@@ -11780,6 +11787,7 @@ function _frame(now) {
     if (!kcam.driving) { cullMilitary(world.enemies, _viewFrustum, camera.position, sun); _flushTracers(); }
     const bare = _fpBodyHide();
     try {
+      world.ground?.prepare(renderer, camera); // (what has struck the ground since the last picture)
       if (composer) composer.render();
       else renderer.render(scene, camera);
     } finally { if (bare) _fpBodyShow(); }
