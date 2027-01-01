@@ -6088,7 +6088,7 @@ function _uproot(b) {
   if (b._stPlan) _stPlanDrop(b);
   if (b._grid) b._grid.remove(b);
   b.destroyed = true; b.hp = 0;
-  _chunkWorld?.ground?.freed?.(b);
+  _G?.freed?.(b); // (the blows beside it reach over its lot now)
   return g;
 }
 /** ...and where it comes down it breaks: its rubble, its dust, and it counts as brought down. */

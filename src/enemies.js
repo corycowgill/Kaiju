@@ -470,9 +470,7 @@ class Wreck {
       }
     }
     _wrecks[kind]++;
-    this.low = this._ground();
   }
-  _ground() { const p = this.root.position, h = this.world.ground?.heightAt?.(p.x, p.z); return typeof h === 'number' ? h : 0; }
   // Burnt-out look: a darkened copy of each of its materials, one for all the wrecks there ever are (a material of its
   // own for every wreck was set up from nothing in the frame it blew up in)
   _char() {
@@ -533,8 +531,6 @@ class Wreck {
       }
       return;
     }
-    // (the street gives way under it: down with it)
-    if (this.kind !== 'fall') { const d = (this._ground() - this.low) * Math.min(1, dt * 12); this.low += d; p.y += d; }
     if (this.kind === 'titan') { this._titan(dt, w, p, a); return; }
     if (this.kind === 'giant' && !this.down) {
       // Its knees go; three blasts up the body as it leans; the ground jumps when it lands
