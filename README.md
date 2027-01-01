@@ -611,6 +611,26 @@ Two or more units at once: **BURIED**. A toppled tower still flattens everything
 it falls across, buildings included, and the blocks of a breaking band crush what
 they land on: units, cars, and up to four low buildings a fall.
 
+**The ground breaks too.** Streets, pavements, lawns and yards can be broken open, in every city and mode
+(`world.ground`, `src/groundDamage.js`). Each blow is written into a height field (`src/groundField.js`) that
+exists only where something has happened: tiles of 8 u with a sample every half unit, up to 4,096 tiles on desktop
+HIGH, 1,764 on LOW and 676 on phones; when it is full, the shallowest old tile far away is whole again. Asphalt
+and paving break along plates two units wide, grass and earth in a ragged line. A second blow in the same place
+goes a little deeper, then no further. Standing houses, water, piers, bridges, decks and whatever is hollow
+underneath are never cut, and a lot that comes free later is broken by the blows that had already reached it.
+
+When a city is built, `src/groundSurface.js` goes through its meshes once and writes down what each square unit of
+it is made of (asphalt, paving, brick, grass, soil, sand, gravel, deck, hollow, water), by the names of its
+materials. So **a new ground material needs a name that says what it is**: `NAMES` in that file lists the words.
+The same walk prepares every sheet that lies on the street, paint and crossings included, to leave marked holes
+open: `src/groundView.js` marks the holes in the stencil and draws the earth, plates, shards and sods in them (five
+draws in all, no new lit program). Plates show the street as it was, lane lines and all, from a picture taken
+from above when a block is first broken (`src/groundBake.js`), and thin cracks run on past the hole
+(`src/groundCracks.js`). Kerbs, hedges and low walls that belong to a larger mesh go down with the ground under
+them. Craters change no damage, score or speed. Everything runs by `world.time`, so a Kaiju Cam replay shows the
+street whole before the blow. `tools/ground_field_test.mjs` checks the rules, and the smoke test breaks the ground
+in every city.
+
 **Rubble heaps.** Every building of 5 u and up that comes down (not over water)
 leaves a heap of its own floors on its lot (`src/rubbleHeap.js`): a faceted mound
 of slabs, chunks and bent beams in the building's stone, as wide as its
@@ -935,6 +955,11 @@ src/
   structure.js            # A building's load-bearing structure: cells, load paths, what is crushed, what comes loose
   chunkPhysics.js         # The rigid-body world its loose pieces fall in (Rapier, with a simple fallback)
   heroDebris.js           # What lies in the rubble: twisted steel, rebar slabs, stairs, water tanks, columns (made in code)
+  groundDamage.js         # Broken ground: what the game calls when something heavy lands (world.ground)
+  groundField.js          # ...the height field blows are stamped into, and their shapes (no three.js: it runs in node)
+  groundSurface.js        # ...what each square of a city is made of, and its sheets set up to be cut open
+  groundView.js, groundBake.js, groundCracks.js
+                          # ...how it is drawn: earth, plates and shards; the street's picture on them; the cracks beyond
   rubbleHeap.js, rubbleLook.js
                           # The rubble mounds every fallen building leaves, and their dusty broken surface
   propFall.js             # Trees, lamps, parked cars, boats and Chicago's elevated track fall, flatten or sink

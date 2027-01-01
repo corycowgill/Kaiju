@@ -152,6 +152,11 @@ test('the reader: each kind where it lies, and water, a deck and a hollow kept w
   for (const [n, k] of [['Chicago track bed', KIND.GRAVEL], ['beach sand', KIND.SAND], ['brick walk', KIND.BRICK], ['road paint yellow', KIND.ASPHALT], ['reflecting pool', KIND.WATER]]) assert.equal(kindOf(named(n)), k, n);
 });
 
+test('the reader: a pier as low as the street is no ground, a broad landfill and a shore are', () => {
+  const T = town(), S = readGround(T.scene, WORLD(T, { isWater: (x, z) => z > 10 && (x < -45 || (x > -38 && x < 0)) }));
+  assert.equal(S.at(-41.5, 30), KIND.DECK); for (const [x, z] of [[-41, -5], [20, 30], [2, 30], [-20, 8]]) assert.ok(!isBlocked(S.at(x, z)), `${x}, ${z} is a ${S.at(x, z)}`);
+});
+
 test('the reader: every sheet that lies is cut by the mark, nothing that stands is, and not a triangle is lost', () => {
   const T = town(), all = T.plaza.geometry.index.count / 3, S = readGround(T.scene, WORLD(T)), cut = (o) => o.material.stencilWrite && o.material.stencilFunc === THREE.NotEqualStencilFunc && o.material.stencilRef === HOLE;
   assert.ok([T.road, T.lawn, T.line].every(cut)); assert.ok(!cut(T.wall) && !cut(T.pier) && !cut(T.plaza)); assert.ok(!T.stone.stencilWrite, 'the stone of the walls would have holes looked through it');
@@ -162,6 +167,17 @@ test('the reader: every sheet that lies is cut by the mark, nothing that stands 
   const g = T.plaza.geometry, own = g.index.array.slice(), L = lie.geometry.index.array, was = L.slice();
   g.index.array.fill(0); g.index.needsUpdate = true; S.follow(); assert.ok(L.every((v, i) => i % 3 === 0 || L[i - i % 3] === v), 'the floor of a house that is gone still lies there');
   g.index.array.set(own); g.index.needsUpdate = true; S.follow(); assert.deepEqual(L, was);
+});
+
+test('the reader: no draw of its own for a street with a few kerbs on it, nor for a doorstep', () => {
+  const T = town(), before = T.scene.children.length, tile = (x, z) => { const g = new THREE.PlaneGeometry(0.6, 0.6); g.rotateX(-Math.PI / 2); g.translate(x, 0.04, z); return g; };
+  T.road.geometry = merge(T.road.geometry, block(0, 0, -20, 8, 0.6, 0.4)); // (32 triangles that lie, 12 of a kerb)
+  T.wall.geometry = merge(T.wall.geometry, ...Array.from({ length: 16 }, (_, i) => tile(24 + i * 0.7, -38))); T.scene.remove(T.plaza);
+  const S = readGround(T.scene, WORLD(T), null, true), P = T.wall.geometry.attributes.position, F = field(S);
+  assert.equal(T.scene.children.length, before - 1, 'a sheet was added'); assert.ok(T.road.material.stencilWrite && !T.wall.material.stencilWrite);
+  F.stamp(bowl({ x: 28, z: -36, r: 5, depth: 1.8 })); F.now = 20; for (const p of F.dirty) S.low.stir(F, p); for (let k = 0; k < 4; k++) S.low.run(F, F.now);
+  let left = 0; for (let v = 0; v < P.count; v++) if (P.array[v * 3 + 1] > 0.03 && P.array[v * 3 + 1] < 0.05 && F.brokenAt(P.array[v * 3], P.array[v * 3 + 2]) && Math.abs(F.heightAt(P.array[v * 3], P.array[v * 3 + 2])) > 0.02) left++;
+  assert.equal(left, 0, `${left} corners of a doorstep hang over the hole`);
 });
 
 test('the reader, a second city: a material cut itself is given back, and may be a wall there', () => {

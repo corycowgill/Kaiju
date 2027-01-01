@@ -24,7 +24,7 @@ export class GroundDamage {
   constructor(scene, world, skip = null) {
     this.world = world; this.scene = scene;
     const t0 = performance.now();
-    this.surface = readGround(scene, world, skip);
+    this.surface = readGround(scene, world, skip, isMobile);
     this.readMs = performance.now() - t0;
     if (!_field) { _field = new GroundField({ tiles: TILES }); _view = new GroundView(_field); }
     world.fellHooks?.push((x, z, rad) => this.surface.low?.touch(x, z, rad));

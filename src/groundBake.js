@@ -5,12 +5,12 @@
 // picture, made when the ground in them is first broken near the camera, and thrown away for another when it is not seen.
 // The colours only (no light, no shadow: groundView.js lights the plates), with a small shader of its own.
 import * as THREE from 'three';
-import { isMobile } from './quality.js';
+import { isMobile, Q_LOW } from './quality.js';
 import { TILE } from './groundField.js';
 
 export const BLOCK = 32, SPAN = 36;                   // u: a block, and the square drawn for it (plates at its edge reach over)
 export const ACROSS = isMobile ? 4 : 8, DOWN = 4;     // the squares in the picture
-const PX = isMobile ? 256 : 512, REACH = isMobile ? 70 : 150; // (beyond it a plate is a few pixels: its ground's plain tone does)
+const PX = isMobile || Q_LOW ? 256 : 512, REACH = isMobile ? 70 : 150; // (beyond it a plate is a few pixels: its ground's plain tone does)
 
 const VS = /* glsl */`
 varying vec2 vU; varying vec3 vC;

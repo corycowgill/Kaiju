@@ -230,3 +230,20 @@ squashes, haze, caps). Every item above must hold it. Check: perf (p99 frame tim
 
 Each item ships on its own: smoke and unit tests green, a look before and after, the README's
 Destruction section updated, and the `?v` bumped.
+
+## 5. The ground
+
+Built after the items above: streets and lawns break under stomps, falls and bombs. How it works is in the README's
+Destruction section. What was weighed, so that nobody has to do it again:
+
+- **A height field, not voxels or cut meshes.** A city's streets are a few merged sheets of up to a million triangles; changing
+  them in play means sending them to the card again. The sheets stay as they are: a hole is marked in the stencil, and a
+  patch of its own is drawn in it. No overhangs or tunnels follow from that, and none are seen from a kaiju's height.
+- **The cost is where the holes are.** One crater is about 18 tiles: three draws and some 65,000 triangles near the eye
+  (2,288 a tile past 80 u, 368 past 170 u), and on desktop HIGH three quarters of that in the shadow map every second frame. 25 craters
+  in one view came to 0.44 M triangles. Frames in which nothing breaks cost the script about 0.02 ms.
+- **What lies and stands in one mesh.** Streets with kerbs on them are cut as they are; from a mesh with houses or walls in it the broad
+  triangles on the ground are taken out into a sheet of their own (up to nine draws a city on desktops); small bits go down with the
+  ground. Phones have no draws to spare: there the few plazas that are part of a building's mesh do not break.
+- **Reading a city takes 0.1 to 0.3 s** of its load on a desktop, most of it for the corners of merged house meshes.
+- **Left out:** pipes and cables in the crater walls, water running into holes at the shore, and ground that gets repaired.

@@ -411,7 +411,13 @@ export class GroundView {
     this.near = mesh(tiles(geometryOf(1, isMobile ? 8 : 13, isMobile ? 5 : 8, CRUMBS * 5), field.cap), mat, 'broken ground');
     this.mid = isMobile ? null : mesh(tiles(geometryOf(1, 13, 6), field.cap), mat, 'broken ground, a street off');
     this.far = mesh(tiles(geometryOf(2, 5, 0), field.cap), mat, 'broken ground, far');
-    if (Q_HIGH && !isMobile) { this.near.castShadow = true; this.near.customDepthMaterial = shadowMaterial(per); }
+    if (Q_HIGH && !isMobile) {
+      // (into the shadow map: the tiles near the eye, and not their crumbs, which are as small as its dots)
+      const o = this.near, g = o.geometry, all = g.index.count, big = all - (TILE * TILE * CRUMBS * 5) * 9;
+      o.castShadow = true; o.customDepthMaterial = shadowMaterial(per);
+      o.onBeforeShadow = () => { g.instanceCount = this.casting; g.setDrawRange(0, big); };
+      o.onAfterShadow = () => { g.instanceCount = this.nears; g.setDrawRange(0, Infinity); };
+    }
     const q = new THREE.InstancedBufferGeometry();
     q.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, N, 0, 0, 0, 0, N, N, 0, N], 3)); q.setIndex([0, 2, 1, 1, 2, 3]); q.userData.shared = true;
     this.holes = mesh(tiles(q, field.cap), holeMaterial(per), 'holes in the ground'); this.holes.renderOrder = -50; this.holes.receiveShadow = false;
@@ -454,7 +460,7 @@ export class GroundView {
       }
       F.dirty.clear();
     }
-    let a = 0, b = 0, c = 0, h = 0;
+    let a = 0, b = 0, c = 0, h = 0, cast = 0;
     if (F.count) {
       _frustum.setFromProjectionMatrix(_pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
       camera.getWorldPosition(_at);
@@ -467,9 +473,15 @@ export class GroundView {
         const seen = _frustum.intersectsSphere(_ball);
         if (seen) _put(H, h++, x, z, p, -1);
         // (near, out of the picture: its shadow may be in it)
-        if (C && d > CLOSE && d < NEAR) { if (seen) _put(C, c++, x, z, p, this.bake ? this.bake.slotOf(x, z, d) : -1); } else if (d < NEAR) { if (seen || (this.near.castShadow && d < 60)) _put(A, a++, x, z, p, this.bake ? this.bake.slotOf(x, z, d) : -1); } else if (seen) _put(B, b++, x, z, p, this.bake ? this.bake.slotOf(x, z, d) : -1);
+        if (C && d > CLOSE && d < NEAR) { if (seen) _put(C, c++, x, z, p, this.bake ? this.bake.slotOf(x, z, d) : -1); } else if (d < NEAR) {
+          const casts = this.near.castShadow && d < 60; if (!seen && !casts) continue;
+          // (those that cast lie first)
+          if (casts && a > cast) { const q = cast * 4; for (let k = 0; k < 4; k++) A[a * 4 + k] = A[q + k]; _put(A, cast, x, z, p, this.bake ? this.bake.slotOf(x, z, d) : -1); a++; } else _put(A, a++, x, z, p, this.bake ? this.bake.slotOf(x, z, d) : -1);
+          if (casts) cast++;
+        } else if (seen) _put(B, b++, x, z, p, this.bake ? this.bake.slotOf(x, z, d) : -1);
       }
     }
+    this.nears = a; this.casting = cast;
     for (const o of this.all) {
       const n = o === this.near ? a : o === this.far ? b : o === this.mid ? c : h, g = o.geometry, at = g.attributes.aTile;
       g.instanceCount = n; o.visible = n > 0;

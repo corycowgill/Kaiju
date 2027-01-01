@@ -271,6 +271,12 @@ if (mode === 'wrestling' && Q.GLB_CONTENT) await step('ringside audience', async
 const { setSnow, dressSnow, snowMaterial, snowCount } = await imp('levels/winterSnow.js');
 if (winter) { setSnow(true); city.forgetPieceKeys(); world.winter = true; } // (as game.js buildWorldCity)
 const res = await step('buildCity', () => city.buildCity(scene, world, { lite: Q.isMobile, glb: Q.GLB_CONTENT, level, winter, mode }));
+// (as game.js buildWorldCity: what the streets are made of is read once the city stands, before its models are placed. The reader gets
+// a world of its own: the one above has an answer to every name)
+const { GroundDamage } = await imp('groundDamage.js');
+const ground = res && await step('the ground read', () => new GroundDamage(scene, { get time() { return world.time; }, bounds: res.bounds || { minX: -330, maxX: 330, minZ: -330, maxZ: 330 }, spawn: res.spawn || { x: 0, z: 0 },
+  isWater: res.isWater || null, buildings: res.buildings, buildingGrid: res.grid, winter, arena: 'arena' in world ? world.arena : null, cut: 'cut' in world ? world.cut : null, drop: 'drop' in world ? world.drop : null }));
+if (ground) world.ground = ground;
 if (res) await step('City Challenge objectives', async () => {
   const { CHALLENGES, selectChallengeTargets } = await imp('havocChallenges.js');
   for (const mission of CHALLENGES.filter((m) => m.city === level)) {
@@ -1639,6 +1645,44 @@ await step('squash', () => {
   for (const b of more) for (const sl of b._glbSlots) { sl.im.getMatrixAt(sl.idx, m4); if (Math.hypot(m4.elements[4], m4.elements[5], m4.elements[6]) < 1e-3) lost++; }
   if (lost) fail(`squash: ${lost} slots of ${more.length} low buildings crushed at once vanished`);
   summary += `squash ${lowB.length} low buildings (${flat} slots flattened, ${world.debris.length - deb0} crumbs), ${more.length} at once, ${scene.children.find((o) => o.userData.ruinCap)?.count || 0} caps; `;
+});
+
+// The ground breaks: a landing in a street and one on a lawn leave a crater, water and decks do not, no sheet is left lying over
+// the hole, what stands low goes down with it, and a run begun anew finds it all whole (tools/ground_field_test.mjs has the rules).
+const noGL = new Proxy({ capabilities: { isWebGL2: true, maxTextureSize: 8192 }, shadowMap: {}, domElement: makeEl('canvas'), getRenderTarget: () => null, getSize: (v) => v, getClearColor: (c) => c, getClearAlpha: () => 1 }, { get: (t, k) => (k in t ? t[k] : noop), set: () => true });
+if (ground) await step('broken ground', async () => {
+  const { KIND } = await imp('groundField.js'), S = ground.surface, F = ground.field, B = S.bounds, cam = new THREE.PerspectiveCamera(60, 16 / 9, 0.5, 2000), n = new Array(11).fill(0);
+  for (const k of S.kind) n[k]++;
+  for (const [k, least] of [[KIND.ASPHALT, 9000], [KIND.PAVING, 1500], [KIND.GRASS, 1500]]) if (n[k] < least) fail(`ground: only ${n[k]} squares of kind ${k} in ${level}`);
+  if (res.isWater && !n[KIND.WATER]) fail('ground: no water in it');
+  // (places with room round them: by kind, far apart)
+  const at = [], room = (x, z, r) => { let ok = S.clear(x, z) > r; if (ok) res.grid.forEachNear(x, z, r + 60, (b) => { if (!b.destroyed && Math.abs(b.x - x) < b.w / 2 + r && Math.abs(b.z - z) < b.d / 2 + r) ok = false; }); return ok; };
+  for (const k of [KIND.ASPHALT, KIND.GRASS, KIND.PAVING, KIND.LOT]) { let got = 0; for (let x = B.minX + 20; x < B.maxX - 20 && got < 5; x += 3) for (let z = B.minZ + 20; z < B.maxZ - 20 && got < 5; z += 3) if (S.at(x, z) === k && !at.some((q) => Math.hypot(q.x - x, q.z - z) < 90) && room(x, z, 6)) { at.push({ x, z, k }); got++; } }
+  if (!at.some((q) => q.k === KIND.ASPHALT) || !at.some((q) => q.k === KIND.GRASS)) fail('ground: nowhere to break a street and a lawn');
+  const P = S.low ? S.low.pos.map((q) => q.P) : [], was = P.map((p) => p.array.slice()), t0 = performance.now();
+  for (const q of at) if (!ground.landing([{ x: q.x - 2, z: q.z, yaw: -0.25, L: 6.6, W: 5 }, { x: q.x + 2, z: q.z, yaw: 0.25, L: 6.6, W: 5 }], 1.8)) fail(`ground: kind ${q.k} at ${q.x}, ${q.z} does not give`);
+  cam.position.set(at[0].x, 30, at[0].z + 40); cam.lookAt(at[0].x, 0, at[0].z); cam.updateMatrixWorld();
+  for (let k = 0; k < 400 && (k < 30 || F.jobs.length || ground.asked.length); k++) { world.time += 0.05; ground.prepare(noGL, cam); ground.view.frame(noGL, cam); }
+  const ms = performance.now() - t0, c = ground.view.counts();
+  for (const q of at) { const h = Math.min(ground.heightAt(q.x - 2, q.z), ground.heightAt(q.x + 2, q.z)); if (!(h < -0.7)) fail(`ground: a landing on kind ${q.k} at ${q.x}, ${q.z} went ${h.toFixed(2)} deep`); }
+  if (!(c.near + (c.mid || 0) > 0 && ground.view.holes.visible)) fail(`ground: nothing of it is drawn ${JSON.stringify(c)}`);
+  if (F.count > F.cap || F.d.length * 4 > (Q.isMobile ? 4.1e6 : 24.1e6)) fail(`ground: ${F.count} tiles of ${F.cap}, ${F.d.length * 4} bytes`);
+  for (let p = 0, bad = 0; p < F.top && !bad; p++) for (let o = p * 361 * 4, e = o + 361 * 4; o < e; o++) if (!Number.isFinite(F.d[o])) { bad++; fail('ground: a number in the field that is none'); break; }
+  // No hole with something of the street still lying over it: every triangle that lies within the hole is of a mesh that the mark cuts, or went down
+  const low = new Set(P), ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0), left = new Map();
+  for (const o of scene.children) {
+    const m = o.material, u = o.userData; if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || !o.visible || Array.isArray(m) || u.groundView || u.vfxPool || u.contactShadow || u.groundDust || u.backdrop || u.outerGround || m.stencilWrite || low.has(o.geometry.attributes.position)) continue;
+    if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox; if (b.min.y + o.position.y > 0.14) continue;
+    for (const q of at) for (const dx of [-2, 2]) { if (q.x + dx < b.min.x + o.position.x || q.x + dx > b.max.x + o.position.x || q.z < b.min.z + o.position.z || q.z > b.max.z + o.position.z) continue; ray.set(new THREE.Vector3(q.x + dx, 0.14, q.z), down); ray.far = 0.17; const side = m.side; m.side = THREE.DoubleSide; if (ray.intersectObject(o, false).length) left.set(m.name || o.name || '?', (left.get(m.name || o.name || '?') || 0) + 1); m.side = side; }
+  }
+  if (left.size) fail(`ground: still lying over a hole: ${[...left].map(([k, v]) => k + ' x' + v).join(', ')}`);
+  // (and what nothing can break: water, a pier, a tunnel's roof)
+  for (const k of [KIND.WATER, KIND.DECK, KIND.HOLLOW]) { const o = S.kind.findIndex((v, i) => v === k && i % 7 === 0); if (o < 0) continue; const x = S.x0 + o % S.w + 0.5, z = S.z0 + Math.floor(o / S.w) + 0.5; if (ground.crater(x, z, 5, 1.5) || ground.heightAt(x, z)) fail(`ground: kind ${k} at ${x}, ${z} was broken`); }
+  let bent = 0; P.forEach((p, i) => { for (let v = 1; v < p.array.length; v += 3) if (p.array[v] !== was[i][v]) bent++; });
+  ground.clear(); ground.prepare(noGL, cam); ground.view.frame(noGL, cam);
+  if (F.count || at.some((q) => ground.heightAt(q.x, q.z)) || ground.view.all.some((o) => o.visible)) fail('ground: not whole again for a new run');
+  P.forEach((p, i) => { for (let v = 1; v < p.array.length; v += 3) if (p.array[v] !== was[i][v]) { fail('ground: what went down with it does not stand again'); return; } });
+  summary += `ground read in ${Math.round(ground.readMs)} ms (${S.sheets.length} sheets, ${P.length ? S.low.size : 0} low corners), ${at.length} craters in ${ms.toFixed(0)} ms, ${bent} corners down with them; `;
 });
 
 // Rampage: collapses, car smashes and a traffic refill, then frames of
