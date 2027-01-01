@@ -11793,7 +11793,7 @@ function _frame(now) {
       renderer.shadowMap.needsUpdate = true;
     }
     scene.userData.replay = kcam.driving;
-    if (kcam.driving) { _batchSets[0][0] = _kcMovers.carList(); _batchSets[1][0] = _kcMovers.debrisList(); _batchSets[2][0] = _kcMovers.civList(); _batchSets[3][0] = null; }
+    if (kcam.driving) { _batchSets[0][0] = _kcMovers.carList(); _batchSets[1][0] = _kcMovers.debrisList(); _batchSets[2][0] = _kcMovers.civList(); _batchSets[3][0] = null; if (state.kaiju) updateContactShadows(scene, state.kaiju.root.position.x, state.kaiju.root.position.z, _kcMovers.units, _batchSets[0][0], _batchSets[2][0]); }
     else { _batchSets[0][0] = state.cars; _batchSets[1][0] = world.debris; _batchSets[2][0] = state.civilians; _batchSets[3][0] = carWrecks; }
     batchMovers(_batchSets, scene, camera);
     cullRubble(camera);

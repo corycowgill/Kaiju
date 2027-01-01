@@ -23,6 +23,7 @@ function _make() {
   _im = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, fog: true }), CAP);
   _im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   _im.count = 0; _im.frustumCulled = false; _im.matrixAutoUpdate = false; _im.renderOrder = -0.6; _im.userData.contactShadow = true;
+  _im.userData.kcDerived = true; // (Kaiju Cam draws them anew under what it shows: taped, each slid half way to another car whenever one before it in the list was gone)
 }
 let _n = 0, _cx = 0, _cz = 0, _br = false;
 function _put(root, w, l) {
@@ -45,7 +46,7 @@ export function updateContactShadows(scene, x, z, enemies, cars, people) {
   if (_im.parent !== scene) scene.add(_im);
   _n = 0; _cx = x; _cz = z; _br = broken();
   for (const e of enemies) {
-    if (e.type === 'heli' || e.type === 'jet' || e._held) continue;
+    if (e.type === 'heli' || e.type === 'jet' || e._held || !e.root.parent) continue;
     const s = SIZE[e.kind] || SIZE[e.variant] || SIZE[e.type];
     if (s) { const k = e.elite ? 1.2 : 1; _put(e.root, s[0] * k, s[1] * k); }
   }
