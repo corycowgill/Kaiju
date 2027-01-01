@@ -83,7 +83,7 @@ export class LoneKaijuAI {
     const reach=this.direction.length();this.direction.normalize();this.ray.set(this.origin,this.direction);
     const cover=this.coverQuery.nearest(world,this.ray,reach,true)?.building;
     if(cover)cover.damage(stomp?180:140,this.impact,world);
-    if(stomp)world.spawnShockwave?.(this.impact.clone(),0xe4b47c,radius);
+    if(stomp){world.spawnShockwave?.(this.impact.clone(),0xe4b47c,radius);if(!world.isWater?.(this.impact.x,this.impact.z))world.prints?.stomp(state.kaiju.glb,'lone',this.impact);}
     world.spawnDustBurst?.(this.impact.clone(),radius,stomp?12:8);
     const proximity=Math.max(0,1-Math.hypot(pos.x-this.impact.x,pos.z-this.impact.z)/35);
     if(proximity>0)s.meleeImpact?.(this.kind,proximity);

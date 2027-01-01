@@ -7,6 +7,7 @@ import { MONSTERS } from './monsters.js';
 import { ensurePowerArt } from './kaijuPowers.js';
 import { makeTailLayer } from './kaijuTail.js';
 import { gaitClips } from './kaijuActs.js';
+import { readSoles } from './kaijuFeet.js';
 
 /** Fetch a GLB via the asset cache, then parse it with GLTFLoader. */
 function _cachedGLB(loader, url) {
@@ -176,6 +177,7 @@ export async function loadKaijuModel(monsterKey, onProgress) {
   const gaits = gaitClips(monsterKey, rest) || {};
   _groundClips(root, Object.values(gaits), rest);
   for (const name in gaits) { animations[name] = gaits[name]; actions[name] = mixer.clipAction(gaits[name]); }
+  const soles = readSoles(monsterKey, root, rest, animations.walk); // (what its feet leave on the ground)
   // 'run' always came from the base Running file
   if (!animations.run) {
     const clip = clipsByName.get('Animation_Running_withSkin');
@@ -522,7 +524,7 @@ export async function loadKaijuModel(monsterKey, onProgress) {
   return {
     root, mixer, animations, actions, head, mouth, tail, melee,
     play, playOnce, playLayer, stepLayers, resetAnim, tailMotion, tailLayer,
-    key: monsterKey, rest, loop, addClip, overlay,
+    key: monsterKey, rest, soles, loop, addClip, overlay,
     lockLoco(on) { locoLocked = !!on; },
     get currentName() { return currentName; },
     get currentAction() { return currentAction; },

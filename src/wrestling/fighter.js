@@ -1446,7 +1446,7 @@ export class Fighter {
   _wade(dt) {
     const p = this.root.position, ctx = this.ctx;
     if (!this.isPlayer && this.waterSink !== undefined) { this.sink = this.waterSink; return; }
-    const wet = ctx.waterDepth ? ctx.waterDepth(p.x, p.z) * 3.2 : ctx.isWater(p.x, p.z) ? 3 : 0;
+    const wet = (ctx.waterDepth ? ctx.waterDepth(p.x, p.z) * 3.2 : ctx.isWater(p.x, p.z) ? 3 : 0) - (ctx.sunk ? ctx.sunk(this.glb) : 0); // (and the hole it stands in)
     this.sink += (wet - this.sink) * (1 - Math.exp(-3 * dt));
   }
 

@@ -127,7 +127,7 @@ export function landing({ feet, depth, saddle = depth * 0.42, rim = depth * 0.34
 
 /** A sole pressed into soft ground: no bowl, a print with a lip. mask(u, v): how deep the sole presses at (across, along),
  *  each -1..1 over its width and length (0..1); push: the ridge thrown up behind the heel. */
-export function press({ x, z, yaw, L, W, depth, lip = depth * 0.42, mask = null, push = 1.5 }) {
+export function press({ x, z, yaw, L, W, depth, lip = depth * 0.42, mask = null, push = 1.5 }) { // (the lip keeps its turf: it is pushed up, not torn)
   const s = Math.sin(yaw), c = Math.cos(yaw), R = Math.hypot(L, W) / 2 + 2.4;
   const sole = mask || ((u, v) => 1 - step01(0.84, 1.02, (Math.abs(u) ** 2.6 + Math.abs(v) ** 2.6) ** (1 / 2.6)));
   const at = (px, pz) => { const dx = px - x, dz = pz - z; return sole((dx * c - dz * s) / (W / 2), (dx * s + dz * c) / (L / 2)); };
@@ -140,7 +140,7 @@ export function press({ x, z, yaw, L, W, depth, lip = depth * 0.42, mask = null,
       if (in0 < 0.95) for (let k = 0; k < 8; k++) { const a = k * 0.7854; round += at(px + Math.cos(a) * 0.75, pz + Math.sin(a) * 0.75) + 0.6 * at(px + Math.cos(a) * 1.5, pz + Math.sin(a) * 1.5); }
       round = Math.min(1, round / 4.2);
       const v = ((px - x) * s + (pz - z) * c) / (L / 2), behind = v < -0.6 ? 1 + (push - 1) * step01(0.6, 1, -v) : 1;
-      _out[0] = -depth * in0 + lip * behind * round * (1 - in0) ** 2; _out[1] = Math.max(in0 * 2 - 0.5, round * 1.7 - 0.55); _out[2] = 0.6 + 0.4 * in0; _out[3] = 0;
+      _out[0] = -depth * in0 + lip * behind * round * (1 - in0) ** 2; _out[1] = Math.max(in0 * 2.4 - 0.5, Math.min(0.6, round * 1.7 - 0.5)); _out[2] = in0 > 0.3 ? 0.6 + 0.4 * in0 : 0; _out[3] = 0;
       return _out;
     },
   };
@@ -378,7 +378,7 @@ export class GroundField {
         }
         if (nb > 98) continue;
         edge = nu > 98 ? 2 : (Math.sqrt(nu) - Math.sqrt(nb)) * 0.5;
-      } else { edge += 0.9 * noise2(x * 0.55, z * 0.55, 11); move += 0.1 * noise2(x * 0.9, z * 0.9, 13); mill = Math.max(mill, 0.6); }
+      } else { edge += (shape.soft ? 0.12 : 0.9) * noise2(x * 0.55, z * 0.55, 11); move += 0.1 * noise2(x * 0.9, z * 0.9, 13); if (!shape.soft) mill = Math.max(mill, 0.6); }
       const turf = shape.sod && !isHard(kind) && s[2] < 0.34 + 0.16 * noise2(x * 0.8, z * 0.8, 23); // (a lawn that sinks stays a lawn, torn where it breaks)
       move += (0.05 + 0.1 * mill) * noise2(x * 1.25, z * 1.25, 17);
       edge = Math.min(edge, room - 0.2);

@@ -3346,8 +3346,9 @@ const STOMPS = {
     soot(fx, g, 10, R * 0.5, 0x6a645f);
   } },
 };
-/** A stomp of `variant` lands at pos (its feet) and strikes out to R. False for a kaiju without one. */
-export function spawnPowerStomp(world, variant, pos, R) {
+/** A stomp of `variant` lands at pos (its feet) and strikes out to R. dug: the street has given way under it (groundPrints.js stomp),
+ *  and needs no plates stood round the foot to say so. False for a kaiju without one. */
+export function spawnPowerStomp(world, variant, pos, R, dug = false) {
   const S = STOMPS[variant];
   if (!S || !world?.scene || !world.effects || !(R > 1)) return false;
   const p = pos.clone(); p.y = Math.max(0.2, p.y);
@@ -3361,9 +3362,11 @@ export function spawnPowerStomp(world, variant, pos, R) {
   // the street: broken up round the foot, plates of it on end leaning every way, others hopping where the front goes by, bits flung
   if (!wet) {
     const RIM = 14, HOP = 12, wetAt = typeof world.isWater === 'function' ? (x, z) => world.isWater(p.x + x, p.z + z) : () => false, fly = flung(R * 0.95, 0.4, 1.2, 80, 0.8);
+    const low = dug && world.ground ? (x, z) => world.ground.heightAt(p.x + x, p.z + z) : () => 0; // (what hops lies in the crater, or on its lip)
     shards(fx, g, 'slab', 36, STREET, (i, T, o) => {
       const n = Math.floor(i * 36 / Math.max(1, count(36))), out = 1 - sm((T - 1.7) / 0.45); // (fewer of them on a phone: some of every kind)
       if (n < RIM) {
+        if (dug) return;
         const near = n % 3 === 0, a = ph + (n + rs(n, -0.45, 0.45)) / RIM * TAU, r = near ? rs(n + 3, 3.4, 5) : rs(n + 3, 5.4, 9.4), u = cl((T - r * 0.005) / 0.12), s = near ? rs(n + 5, 2.6, 4.4) : rs(n + 5, 1.3, 3.4), x = Math.sin(a) * r, z = Math.cos(a) * r;
         if (u <= 0 || wetAt(x, z)) return;
         const tilt = rs(n + 7, 0.25, 1.05) * u, hop = 0.5 * Math.exp(-T * 6) * Math.abs(Math.sin(T * 26));
@@ -3372,7 +3375,8 @@ export function spawnPowerStomp(world, variant, pos, R) {
         const a = ph + n * 2.399, r = R * Math.sqrt(rs(n + 1, 0.12, 0.92)), x = Math.sin(a) * r, z = Math.cos(a) * r, age = T - frontTime(r, R), v = rs(n + 2, 9, 17) * (1.1 - 0.5 * r / R), y = v * age - 21 * age * age, s = rs(n + 4, 0.9, 2.3);
         if (age < 0 || wetAt(x, z)) return;
         const k = Math.min(age, v / 21); // (it lies as it fell)
-        o.position.set(x + Math.sin(a) * k * 5, Math.max(0.1, y), z + Math.cos(a) * k * 5); o.rotation.set(k * rs(n + 5, -3, 3) * (y > 0 ? 1 : 0.2), a + k * 2, k * rs(n + 6, -2.4, 2.4) * (y > 0 ? 1 : 0.2)); o.scale.set(s * out, s * 0.66 * out, s * out);
+        const X = x + Math.sin(a) * k * 5, Z = z + Math.cos(a) * k * 5;
+        o.position.set(X, Math.max(0.1 + low(X, Z), y), Z); o.rotation.set(k * rs(n + 5, -3, 3) * (y > 0 ? 1 : 0.2), a + k * 2, k * rs(n + 6, -2.4, 2.4) * (y > 0 ? 1 : 0.2)); o.scale.set(s * out, s * 0.66 * out, s * out);
       } else fly(n, T, o);
     });
   }
