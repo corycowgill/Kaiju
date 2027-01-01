@@ -188,7 +188,7 @@ export function bodyFalls(world, x0, z0, x1, z1, tall, t = world.time) {
   G.trench(x0 + ux * 3 * k, z0 + uz * 3 * k, x1, z1, 5.2 * k, 0.75 * k, { grow: 0.35, rim: 0.4 * k, mill: 0.5, speed: 60, t });
   for (let q = 0; q < 3; q++) addGroundCracks(world.scene, x0 + (x1 - x0) * (0.3 + 0.33 * q), z0 + (z1 - z0) * (0.3 + 0.33 * q), 10 * k);
 }
-export function resetFallGround() { _shocks.length = 0; for (const k in _purse) delete _purse[k]; resetWeight(); }
+export function resetFallGround() { _marks = null; _shocks.length = 0; for (const k in _purse) delete _purse[k]; resetWeight(); }
 
 // ------------------------------------------------------------------ what lies on it
 const _N = new THREE.Vector3(), _Q = new THREE.Quaternion(), _UP = new THREE.Vector3(0, 1, 0), _A = new THREE.Matrix4();

@@ -8840,6 +8840,7 @@ const MAX_DEBRIS  = isMobile ? (Q_LOW ? 30 : 40) : 140;
 // Mesh.copy is shallow), so disposing them would thrash GPU buffers and
 // risk freeing resources still in use by living siblings.
 function _disposeDebris(d) {
+  if (d) d._of = null; // (a pooled chunk outlives its city: what it fell off must not stay with it)
   d?.traverse?.((o) => {
     if (!o.userData?._ownedMat) return;
     if (o.geometry) o.geometry.dispose();
