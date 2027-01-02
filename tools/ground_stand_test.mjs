@@ -39,3 +39,14 @@ test('felled by a blow while it sinks, and the city made whole while things stil
   assert.ok(up > 10); // (what was not felled stands on the street as it was built)
   assert.equal(groundY(20, 8), 0);
 });
+
+test('a ploughed bank of snow: whole as it was built, flat under a foot, lumps with gaps where the street is broken', async () => {
+  const { snowBanks, breakBanks } = await import('../src/levels/chicagoWinter.js');
+  const S = street(), list = snowBanks([{ kind: 'street', width: 6, points: [[-200, 0], [200, 0]] }], { on: () => false, skip: () => false }); breakBanks(list, S.world);
+  const crest = (from, to) => { const H = []; for (const g of list) { const P = g.attributes.position; for (let v = 0; v < P.count; v += 4) { const x = P.getX(v), z = P.getZ(v); if (z > 0 && x > from && x < to) H.push(Math.max(...[0, 1, 2, 3].map((k) => P.getY(v + k)))); } } return H; };
+  const was = crest(-24, 24), mean = (H) => H.reduce((a, b) => a + b, 0) / H.length; assert.ok(was.length > 40 && mean(was) > 0.25, `${was.length}, ${mean(was)}`);
+  fellProps(-15, 3.3, 9); assert.deepEqual(crest(-24, 24), was); // (a blast leaves it)
+  fellProps(-15, 3.3, 2.6); assert.ok(Math.max(...crest(-17, -13)) < 0.12); assert.deepEqual(crest(-11, 24), was.slice(-crest(-11, 24).length));
+  S.blow(10, 3.3, 5, 1.3); S.step(3);
+  const H = crest(6, 14), gaps = H.filter((y) => y < 0).length; assert.ok(gaps >= 2 && gaps < H.length, `${gaps} gaps of ${H.length}`); assert.ok(Math.max(...crest(-8, -3)) > 0.2);
+});

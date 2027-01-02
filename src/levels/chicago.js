@@ -34,7 +34,7 @@ import { signalJunctions, driveBy, plantSignals } from './signals.js';
 import { buildArena, arenaDisplaces, arenaNoTree } from './chicago_arena.js';
 import { setLookLayerKey } from '../look.js';
 import { canonMaterialMaps } from '../assetCache.js';
-import { WINTER_LOOK, makeSnowfall, snowBanks, christmasTree, bulbMaterial } from './chicagoWinter.js';
+import { WINTER_LOOK, makeSnowfall, snowBanks, breakBanks, christmasTree, bulbMaterial } from './chicagoWinter.js';
 
 const LAYOUT_URL = './assets/levels/chicago_layout.json';
 const SF_SITE_URL = './assets/levels/chicago_soldier_field_site.json';
@@ -3389,7 +3389,9 @@ export function buildChicago(scene, world, opts, K) {
     // The ploughs' banks (phones: along the avenues only)
     const bank = new THREE.MeshStandardMaterial({ name: 'snow bank', color: 0x8a94a6, roughness: 0.95, metalness: 0 });
     const banked = lite ? roads.filter((r) => r.width >= MAJOR_W) : roads;
-    for (const g of snowBanks(banked, { on: streets.on, step: lite ? 2.2 : 0.8, skip: (x, z) => isWater(x, z) || onFest(x, z) || Math.abs(x) > B.maxX + 6 || Math.abs(z) > B.maxZ + 6 || (!!CLOSED && festInside(CLOSED, x, z)) })) {
+    const heaps = snowBanks(banked, { on: streets.on, step: lite ? 2.2 : 0.8, skip: (x, z) => isWater(x, z) || onFest(x, z) || Math.abs(x) > B.maxX + 6 || Math.abs(z) > B.maxZ + 6 || (!!CLOSED && festInside(CLOSED, x, z)) });
+    breakBanks(heaps, world);
+    for (const g of heaps) {
       const m = new THREE.Mesh(g, bank); m.receiveShadow = true; m.matrixAutoUpdate = false; m.name = 'snow banks'; scene.add(m);
     }
     // The city's Christmas tree, in Millennium Park where Washington Street meets Michigan Avenue, by the rink, where it stands every year. A prop like any tree: it

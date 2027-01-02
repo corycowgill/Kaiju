@@ -3,6 +3,7 @@
 // chicago.js, built with opts.winter; the snow that lies on it is winterSnow.js; the ice, chicago_water.js.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { brokenY } from '../groundStand.js';
 
 // One key of look.js's time of day, held all match (fields as in tokyoLook.js).
 // SNOWY DUSK: the sun has just gone, low in the west-south-west behind a lid of cloud; what is left of it is a thin rose light
@@ -143,6 +144,36 @@ export function snowBanks(roads, { on, skip, step = 0.8, tile = 300 }) {
     g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2));
     g.setIndex(idx); g.computeVertexNormals(); g.computeBoundingSphere();
     return g;
+  });
+}
+/** The banks give way: trodden flat under a foot, and where the street breaks they are lumps of snow with gaps between them. (One
+ *  smooth ribbon ran on over the plates and out over the rim of every crater.) list: snowBanks' geometries; four points a step. */
+export function breakBanks(list, world) {
+  const CELL = 8, NEAR = 5, cells = new Map(), key = (x, z) => Math.floor(x / CELL) * 8192 + Math.floor(z / CELL);
+  for (const g of list) {
+    const pos = g.attributes.position, A = pos.array, was = Float32Array.from({ length: pos.count }, (_, v) => A[v * 3 + 1]); // (as it was heaped up: what follows the ground writes its own heights in there, groundSurface.js LowThings)
+    for (let v = 0; v + 3 < pos.count; v += 4) {
+      const x = (A[v * 3] + A[v * 3 + 9]) / 2, z = (A[v * 3 + 2] + A[v * 3 + 11]) / 2, k = key(x, z); let c = cells.get(k); if (!c) cells.set(k, c = []);
+      c.push({ x, z, v, pos, was, flat: false });
+    }
+  }
+  world?.fellHooks?.push((x, z, r) => {
+    const R = r + NEAR, foot = r < 4; // (a blast further off lets them lie)
+    for (let cx = Math.floor((x - R) / CELL); cx <= Math.floor((x + R) / CELL); cx++) for (let cz = Math.floor((z - R) / CELL); cz <= Math.floor((z + R) / CELL); cz++) {
+      const c = cells.get(cx * 8192 + cz);
+      if (c) for (let i = c.length - 1; i >= 0; i--) {
+        const q = c[i], d = Math.hypot(q.x - x, q.z - z); if (d > R) continue;
+        const torn = brokenY(q.x, q.z) > 0.5; if (!torn && (q.flat || !foot || d > r)) continue;
+        const A = q.pos.array, h = _hash(q.x, q.z), g = _hash(q.z, q.x), gap = torn && h < 0.45;
+        for (let k = 0; k < 4; k++) {
+          const o = (q.v + k) * 3, y = q.was[q.v + k];
+          A[o + 1] = gap ? -0.9 : torn && !q.flat ? y * (0.8 + 0.75 * g) : Math.min(y, 0.03 + y * 0.12);
+          if (torn && !gap) { A[o] += (g - 0.5) * 0.5; A[o + 2] += (h - 0.72) * 0.9; }
+        }
+        q.flat = true; if (torn) { c[i] = c[c.length - 1]; c.pop(); }
+        q.pos.addUpdateRange(q.v * 3, 12); q.pos.needsUpdate = true;
+      }
+    }
   });
 }
 
