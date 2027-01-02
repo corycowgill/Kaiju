@@ -361,6 +361,13 @@ export class GroundField {
     this.dirty.add(p);
   }
 
+  /** How much more of a lawn (u) is left whole beside water: a city may know its ponds by squares of 4 u only, and a hole's edge would
+   *  show them. The more water lies round a place the more is left, so their corners are cut off; never less. */
+  _shore(x, z) {
+    const S = this.surface; let n = 0;
+    if (S) for (let k = 0; k < 16; k++) { const a = k * 0.7854, r = k < 8 ? 2 : 4; if (S.at(x + Math.cos(a) * r, z + Math.sin(a) * r) === KIND.WATER) n++; }
+    return n ? n * 0.3 + 0.8 * (1 + noise2(x * 0.35, z * 0.35, 29)) : 0;
+  }
   /** Is the hard ground here a path or a kerb, soft on both sides of it and no wider than that? It goes down with the lawn it lies in. */
   _strip(x, z, wide) {
     const S = this.surface; if (!S) return false;
@@ -389,6 +396,7 @@ export class GroundField {
       if (room <= 0) continue;
       const o = p >= 0 ? (p * AREA + j * PAGE + i) * 4 : -1, kind = o >= 0 ? upK(d[o + 3]) : S ? S.at(x, z) : 0;
       if (isBlocked(kind)) continue;
+      if (room < 4 && !isHard(kind)) { room -= this._shore(x, z); if (room < -0.8) continue; }
       const s = shape.at(x, z), sunk = shape.soft && isHard(kind);
       let move = s[0], edge = s[1], mill = s[2];
       if (sunk && (!mill || !this._strip(x, z, shape.strip))) continue; // (only under the sole itself: the lip round it is turf)

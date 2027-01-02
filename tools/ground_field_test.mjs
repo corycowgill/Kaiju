@@ -257,3 +257,16 @@ test('a sole on a lawn takes a narrow path down with it; wide pavement and the k
   const lawn = at(() => false), path = at((x) => Math.abs(x - 20) < 1), slanting = at((x, z) => Math.abs(x - z) < 1.3), wide = at((x) => x > 18 && x < 30), kerb = at((x) => x > 21);
   for (const z of [18.5, 20, 21.5]) { assert.ok(path(20, z) < -0.3, `a bridge at street level: ${path(20, z)}`); assert.ok(Math.abs(path(20, z) - lawn(20, z)) < 0.01); assert.ok(slanting(z, z) < -0.3); assert.equal(wide(20, z), 0); assert.equal(kerb(22, z), 0); assert.ok(kerb(19, z) < -0.3); }
 });
+
+test('a hole in a lawn beside a pond known by squares has a frayed edge, and never cuts more than it did', () => {
+  // (a shore that goes up by squares of 4 u)
+  const wet = (x, z) => x < 20 + 4 * Math.floor(z / 4), dig = (K) => {
+    const F = new GroundField({ tiles: 60, surface: { at: (x, z) => (wet(x, z) ? K : KIND.GRASS), clear: (x, z) => { let d = 9; for (let a = -9; a <= 9; a += 0.5) for (let b = -9; b <= 9; b += 0.5) if (wet(x + a, z + b)) d = Math.min(d, Math.hypot(a, b)); return d; } } });
+    F.stamp(bowl({ x: 32, z: 8, r: 14, depth: 1.2, seed: 3 })); return F;
+  }, shore = dig(KIND.WATER), before = dig(KIND.DECK), out = [];
+  let corners = 0;
+  for (let z = 1; z < 15; z += 0.5) { let x0 = 99; for (let x = 16; x < 44; x += 0.5) { const b = shore.brokenAt(x, z) > 0.5; if (b) { assert.ok(!wet(x, z)); assert.ok(before.brokenAt(x, z) > 0.5, 'more cut than before'); x0 = Math.min(x0, x); } else if (before.brokenAt(x, z) > 0.5) corners++; } out.push(x0); }
+  assert.ok(corners > 40, `only ${corners} samples more of the lawn are left`);
+  let same = 0; for (let k = 1; k < out.length; k++) if (out[k] === out[k - 1]) same++;
+  assert.ok(same < out.length * 0.6, 'straight edges beside the water');
+});
