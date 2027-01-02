@@ -4721,6 +4721,7 @@ async function _startGameInner(key) {
         audio.voRelease();
         const { all, first } = matchVoiceIds(key, rivalKey, world.level, world.buildings.filter((b) => b.landmarkId).map((b) => b.landmarkId));
         loadingStatus.textContent = 'THE BOOTH TAKES ITS SEATS';
+        freshPatience(20); // (a match can do without a line: no long wait for them)
         await audio.voPreload(all, first, (n, total) => {
           const pct = Math.round(n / total * 100);
           loadingBar.style.width = pct + '%'; loadingPct.textContent = pct + '%';

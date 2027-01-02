@@ -19,7 +19,7 @@ function _fillNoise(d) {
 const NOISE_S = 5; // s of white noise under every synthesized layer (Audio._noise)
 
 const SFX_DIR = 'assets/sfx/';
-const VO_DIR = 'assets/vo/', VO_REC = 2, VO_GAIN = 2.4; // (the master runs at 0.45: the booth is the loudest thing that is not an explosion)
+const VO_DIR = 'assets/vo/', VO_GAIN = 2.4; // (the master runs at 0.45: the booth is the loudest thing that is not an explosion)
 
 // name: [variations, gain, maxVoices, cooldown (s), rate jitter (+/-)]
 // variations > 1 load as name_1..name_N, otherwise just name.
@@ -1266,8 +1266,7 @@ class Audio {
       while (want.length) {
         const id = want.shift();
         try {
-          const r = await fetch(VO_DIR + id + '.mp3?r=' + VO_REC);
-          if (r.ok) B.set(id, await r.arrayBuffer());
+          B.set(id, await cachedFetch(VO_DIR + id + '.mp3')); // (kept for the next visit)
         } catch (e) { /* a missing line just stays silent */ }
         if (onProgress) onProgress(++done, ids.length);
       }
@@ -1289,8 +1288,7 @@ class Audio {
         const W = this._voWarned || (this._voWarned = new Set());
         if (!W.has(id)) { W.add(id); console.warn('[audio] voice line not preloaded, fetched in play:', id); }
       }
-      // (plain fetch with the recording's version when a line was not preloaded: a re-recorded line keeps its file name, and must not come back from a cache)
-      p = (bytes ? Promise.resolve(bytes.slice(0)) : fetch(VO_DIR + id + '.mp3?r=' + VO_REC).then((r) => { if (!r.ok) throw new Error('vo ' + r.status); return r.arrayBuffer(); }))
+      p = (bytes ? Promise.resolve(bytes.slice(0)) : cachedFetch(VO_DIR + id + '.mp3'))
         .then((arr) => new Promise((resolve, reject) => { this.ctx.decodeAudioData(arr, resolve, reject); }))
         .catch(() => null);
       M.set(id, p);

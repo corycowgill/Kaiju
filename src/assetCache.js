@@ -38,6 +38,8 @@ export function assetURL(url) {
 
 // ---- Bump this when assets change to force a re-download ----
 const ASSET_VERSION = '1.8.2';
+/** The recording of the booth's lines (assets/vo). One up with every new one: a line recorded again keeps its file's name. */
+const VO_REC = 2;
 
 const DB_NAME = 'KaijuAssetCache';
 const DB_VERSION = 1;
@@ -182,8 +184,8 @@ function _refused(res, asked) {
   _until = performance.now() + s * 1000;
   setTimeout(_fetchSlot.next, s * 1000 + 20);
 }
-/** START is pressed: it may wait for a busy server anew. */
-export function freshPatience() { _patience = PATIENCE; _hold = true; }
+/** START is pressed: it may wait for a busy server anew (s: this many seconds). */
+export function freshPatience(s = PATIENCE) { _patience = s; _hold = true; }
 /** The whole seconds until the server is asked again, while the files wait for that; else 0. */
 export function busyFor() { return _quiet() && _hold ? Math.ceil((_until - performance.now()) / 1000) : 0; }
 /** It has refused lately: what can wait for START is not asked for now (the menu's loading ahead). */
@@ -246,7 +248,8 @@ async function _networkFetch(url, cache) {
 
 // Per-file cache tag: the content hash from the generated manifest, else
 // ASSET_VERSION (files not in the manifest still refresh on a version bump).
-function _tagFor(key) { return ASSET_HASHES[key] || `v${ASSET_VERSION}`; }
+// The booth's lines are not in the manifest: theirs is the recording.
+function _tagFor(key) { return ASSET_HASHES[key] || (key.startsWith('assets/vo/') ? `vo${VO_REC}` : `v${ASSET_VERSION}`); }
 
 // Drop entries whose stored tag no longer matches (or old-format raw buffers,
 // or files gone from the manifest), so the quota isn't held by dead assets.

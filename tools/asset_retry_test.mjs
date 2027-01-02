@@ -1,6 +1,7 @@
 // How the game's files are asked for (src/assetCache.js) when the server refuses, a file is lost, or the line is gone. The clock is made up.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 
 Object.assign(globalThis, { window: globalThis, innerWidth: 1600, innerHeight: 900, location: { search: '' }, localStorage: { getItem: () => null, setItem() {} } });
 console.warn = () => {};
@@ -62,6 +63,18 @@ test('a server that wants to be left alone for an hour is not waited for', async
   const A = await fresh(); answer = () => [503, '3600'];
   const got = askFor(A, 100); await until(1000);
   assert.deepEqual([got.lost.length, asks.length, A.busyFor()], [100, 12, 0]);
+});
+
+test("the booth's lines are kept for the next visit, until they are recorded anew", async () => {
+  const shelves = { assets: new Map(), meta: new Map() }, ask = (f) => { const r = {}; soon(() => { r.result = f(); r.onsuccess?.(); }); return r; };
+  const shelf = (m) => ({ get: (k) => ask(() => m.get(k)), put: (v, k) => ask(() => { m.set(k, v); }), delete: (k) => ask(() => { m.delete(k); }), getAllKeys: () => ask(() => [...m.keys()]), clear: () => ask(() => m.clear()) });
+  globalThis.indexedDB = { open: () => ask(() => ({ transaction: (s) => ({ objectStore: () => shelf(shelves[s]) }) })) };
+  const lines = ['assets/vo/a1.mp3', 'assets/vo/b2.mp3'], urls = [], visit = async () => { const A = await fresh(); answer = (u) => { urls.push(u); return 200; }; A.initAssetCache(); await until(500); for (const l of lines) A.cachedFetch(l); await until(1500); return asks.length; };
+  assert.equal(await visit(), 2); assert.ok(urls.every((u) => /\?h=vo\d+$/.test(u)), urls.join());
+  assert.equal(await visit(), 0);
+  shelves.assets.get(lines[0]).tag = 'vo0'; assert.equal(await visit(), 1); assert.match(shelves.assets.get(lines[0]).tag, /^vo[1-9]/);
+  delete globalThis.indexedDB;
+  const audio = fs.readFileSync(new URL('../src/audio.js', import.meta.url), 'utf8'); assert.doesNotMatch(audio, /\bfetch\(VO_DIR/); assert.equal(audio.match(/cachedFetch\(VO_DIR/g).length, 2);
 });
 
 test('one lost file is asked for again after 0.6 s, and holds nobody up', async () => {
