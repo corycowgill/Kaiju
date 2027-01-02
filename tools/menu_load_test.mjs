@@ -32,6 +32,14 @@ test('nothing is drawn behind the menu, and phones fetch no city there', () => {
   assert.match(game, /async function _getAhead\(\) \{\n  if \(isMobile \|\| navigator\.connection\?\.saveData\) return;/);
 });
 
+test('what a city puts on the world for the game to read is taken off again before the next one', () => {
+  const list = (dir) => fs.readdirSync(new URL(`../${dir}`, import.meta.url)).filter((f) => f.endsWith('.js')).map((f) => src(dir + f)).join('\n'), set = new Set([...list('src/levels/').matchAll(/\bworld\.(\w+) = /g)].map((m) => m[1]));
+  const play = list('src/'), build = game.slice(game.indexOf('function buildWorldCity()'), game.indexOf('\nfunction ', game.indexOf('function buildWorldCity()') + 9));
+  // (Seattle's cutWide stayed, its cutDepth did not: every city after it broke down in its first frames)
+  for (const k of set) if (new RegExp(`\\bworld\\??\\.${k}\\b(?! = )`).test(play)) assert.match(build, new RegExp(`\\bworld\\.${k} = `), k);
+  for (const k of ['cut', 'cutDepth', 'cutWide', 'drop', 'water', 'crowdHit']) assert.ok(set.has(k), k);
+});
+
 test('what the first visit fetches ahead is there', async () => {
   const { FILES } = await import('../src/firstStreetFiles.js');
   for (const [device, list] of Object.entries(FILES)) {

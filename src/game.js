@@ -1676,7 +1676,7 @@ function buildWorldCity() {
   world.crowdHit = null; // a level with festival crowds sets it (Chicago)
   world.festStages = null; // ...and its stages (chicago_fest.js: id, name, x, z, rot, h, group, destroyed)
   world.water = null; // ...and its water surface API (chicago_water.js waterFX)
-  world.drop = world.cut = world.cutDepth = null; // ...and what lies open below the streets (sunken.js, nycCuts.js)
+  world.drop = world.cut = world.cutDepth = world.cutWide = null; // ...and what lies open below the streets (sunken.js, nycCuts.js, seattleFreeway.js)
   world.arena = null; // ...and, built for the wrestling mode, its ring (chicago_arena.js)
   world.stage = selectedLevel; world.winter = !!LEVELS[selectedLevel].winter;
   if (setSnow(world.winter)) forgetPieceKeys(); // (off again: every model the winter city shares with the others is as it was)
