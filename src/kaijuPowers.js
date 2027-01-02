@@ -2519,7 +2519,7 @@ export function stagePowerDecals(stage, cfgs) {
   }
 }
 function _dropDecals() {
-  for (const d of _decals) { d.on = false; d.mesh.visible = false; d.mesh.frustumCulled = true; d.mesh.parent && d.mesh.parent.remove(d.mesh); }
+  for (const d of _decals) { d.on = false; d.ground = null; d.mesh.visible = false; d.mesh.frustumCulled = true; d.mesh.parent && d.mesh.parent.remove(d.mesh); } // (ground: the old city's)
 }
 /** The live ground marks (tests, QA). */
 export function livePowerDecals() { return _decals.filter((d) => d.on); }
