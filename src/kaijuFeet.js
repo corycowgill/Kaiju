@@ -178,6 +178,8 @@ export function soleMask(sole) {
 // ------------------------------------------------------------------ the feet as they go
 const UP = 1.1, DOWN = 0.5;    // u over where the ankle is when the foot stands: it is in the air; it is down
 const SINK = 2.05, RISE = 0.7; // u: the deepest a full-sized body goes down into the ground it stands on (stomped four times in one place, a hole is that deep: groundPrints.js LAND, groundDamage.js AGAIN), and the highest up onto it
+const DRAWN = 1.4, LET = 0.5;  // u: how far a leg draws its foot up to ground that lies higher than the body stands, and lets it down to lower
+const TILT = 0.26;             // rad: how far a sole lies down on a slope
 const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 /** The two feet of one kaiju (a model of kaijuLoader.js), read off its bones once a frame. */
@@ -188,25 +190,34 @@ export class Feet {
     this.hips = bone('Hips'); this.hipH = R.wp[R.index.Hips].y;
     /** x, z, yaw: under the ankle, and the way the toes point; lift: u over where it stands, at full size; speed: along the
      *  ground, u/s at full size; up: it has been in the air; stands: 0..1; mud: so many muddy prints it has still in it (groundPrints.js) */
-    this.foot = SIDES.map((s, i) => ({ side: i, sole: this.soles[i], ankle: bone(s + 'Foot'), ball: bone(s + 'ToeBase'), x: 0, z: 0, yaw: 0, lift: 0, speed: 0, up: false, stands: 1, mud: 0 }));
+    this.foot = SIDES.map((s, i) => ({ side: i, sole: this.soles[i], ankle: bone(s + 'Foot'), ball: bone(s + 'ToeBase'), x: 0, z: 0, yaw: 0, lift: 0, speed: 0, up: false, stands: 1,
+      mud: 0, low: 0, h: 0, gx: 0, gz: 0 })); // (low: u from its lowest part to where it would stand; the ground under it: how high, and how it slopes)
+    // the legs, where thigh, shin and foot hang on each other: as the clip has them (was), and as they were bent here (now)
+    this.legs = this.foot.map((f, i) => [bone(SIDES[i] + 'UpLeg'), bone(SIDES[i] + 'Leg'), f.ankle]);
+    if (this.legs.every(([u, l, a]) => u && l && l.parent === u && a.parent === l)) for (const L of this.legs) { L.was = L.map(() => new THREE.Quaternion()); L.now = L.map(() => new THREE.Quaternion()); L.bent = false; }
+    else this.legs = null;
+    this.hold = 0;       // 0..1: how far the legs are let find their ground
     this.y = 0;          // how far over (+) or under (-) the street the body stands now
-    this.goal = 0; this.fell = 0; this.seen = false; this.upright = true; this.bodySpeed = 0; this.bx = this.bz = 0;
+    this.at = 0;         // ...and in the picture about to be drawn (groundPrints.js)
+    this.goal = 0; this.fell = 0; this.seen = false; this.tall = 1; this.upright = true; this.bodySpeed = 0; this.bx = this.bz = 0;
     this.struck = -9; this.gave = false; // (world.time of its last stomp, and whether the ground gave way: groundPrints.js)
   }
   /** Where they are in the pose the body has now (it may be asked at any moment). dt: s since it was last, 0: only where. */
   read(dt = 0) {
     const root = this.root, k = this.k = root.scale.x / SCALE || 1, y0 = root.position.y;
+    this._unbend();
     for (const f of this.foot) {
       f.ball.updateWorldMatrix(true, false); // (and so the ankle, the hips, the root)
       const A = f.ankle.matrixWorld.elements, B = f.ball.matrixWorld.elements;
       if (dt > 0) f.speed = this.seen ? Math.hypot(A[12] - f.x, A[14] - f.z) / dt / k : 0;
       f.x = A[12]; f.z = A[14]; f.yaw = Math.atan2(B[12] - A[12], B[14] - A[14]);
-      f.lift = Math.max((A[13] - y0) / k - f.sole.plant, (B[13] - y0) / k - f.sole.toe - 0.1);
+      const heel = (A[13] - y0) / k - f.sole.plant, toes = (B[13] - y0) / k - f.sole.toe - 0.1;
+      f.lift = Math.max(heel, toes); f.low = Math.max(0, Math.min(heel, toes));
     }
     // (which of them bears it: against the lower one, for a stance that holds both ankles high is a stance too)
     const low = Math.max(0, Math.min(2.5, Math.min(this.foot[0].lift, this.foot[1].lift)));
     for (const f of this.foot) f.stands = 1 - sm(0.25, 1.2, f.lift - low);
-    this.upright = (this.hips.matrixWorld.elements[13] - y0) / k > this.hipH * 0.5;
+    this.tall = (this.hips.matrixWorld.elements[13] - y0) / k / this.hipH; this.upright = this.tall > 0.5;
     if (dt > 0) { this.bodySpeed = this.seen ? Math.hypot(root.position.x - this.bx, root.position.z - this.bz) / dt / k : 0; this.bx = root.position.x; this.bz = root.position.z; this.seen = true; }
     return this;
   }
@@ -234,23 +245,79 @@ export class Feet {
   /** The body comes down with the ground under its soles, and up with it: the foot that bears the weight says how far. ground: a
    *  GroundDamage, or null; air: it is off the ground. */
   stand(ground, dt, air = false) {
-    if (air || !ground || !ground.field || !ground.field.count) this.goal = 0;
+    const k = this.k;
+    if (air || !ground || !ground.field || !ground.field.count) { this.goal = 0; if (!air) for (const f of this.foot) f.h = f.gx = f.gz = 0; }
     else {
-      let sum = 0, w = 0, top = -99, loose = false;
+      let sum = 0, w = 0, top = null, low = null, loose = false;
       for (const f of this.foot) {
+        const o = this.soleOf(f.side, _at), sn = Math.sin(o.yaw), cs = Math.cos(o.yaw), s = sn * o.L * 0.3, c = cs * o.L * 0.3, a = cs * o.W * 0.25, b = sn * o.W * 0.25;
+        const h1 = ground.heightAt(o.x + s, o.z + c), h2 = ground.heightAt(o.x - s, o.z - c), h3 = ground.heightAt(o.x + a, o.z - b), h4 = ground.heightAt(o.x - a, o.z + b);
+        const h = (ground.heightAt(o.x, o.z) * 2 + h1 + h2 + h3 + h4) / 6, along = (h1 - h2) / (o.L * 0.6), over = (h3 - h4) / (o.W * 0.5), e = f.stands < 0.02 ? 1 : 1 - Math.exp(-dt / 0.05);
+        if (e === 1) f.h = h; else f.h += (h - f.h) * e;
+        f.gx += (along * sn + over * cs - f.gx) * e; f.gz += (along * cs - over * sn - f.gz) * e; f.now = h;
         if (f.stands < 0.02) continue;
-        const o = this.soleOf(f.side, _at), s = Math.sin(o.yaw) * o.L * 0.3, c = Math.cos(o.yaw) * o.L * 0.3, a = Math.cos(o.yaw) * o.W * 0.25, b = Math.sin(o.yaw) * o.W * 0.25;
-        const h = (ground.heightAt(o.x, o.z) * 2 + ground.heightAt(o.x + s, o.z + c) + ground.heightAt(o.x - s, o.z - c) + ground.heightAt(o.x + a, o.z - b) + ground.heightAt(o.x - a, o.z + b)) / 6;
-        sum += h * f.stands; w += f.stands; if (f.stands > 0.5 && h > top) { top = h; loose = ground.field.brokenAt(o.x, o.z) > 0.5; }
+        sum += h * f.stands; w += f.stands; if (!top || h > top.now) { low = top; top = f; } else low = f;
+        if (f === top) loose = ground.field.brokenAt(o.x, o.z) > 0.5;
       }
-      // (two feet at two heights: nearer to the higher one on whole ground; rubble gives way under it, and the other does not hang
-      // over its hole. Both in the air: as it was)
-      if (w > 0.05) { const mean = sum / w; this.goal = Math.max(-Math.max(SINK * this.k, SINK * 0.8), Math.min(RISE * this.k, top > -90 ? mean + (top - mean) * (loose ? -0.25 : 0.35) : mean)); }
+      if (w > 0.05) {
+        let y = sum / w;
+        // (two feet at two heights. Legs that can be bent: down to the lower one, and the other is drawn up under it (plant). What is
+        // more than a leg is drawn up, and all of it on a rig without: nearer to the higher one on whole ground; rubble gives way
+        // under it, and the other does not hang over its hole. Both in the air: as it was)
+        if (this.legs) { if (low) { const d = (top.now - low.now) * Math.min(1, low.stands / top.stands); y = top.now - d + Math.max(0, d - DRAWN * k) * (loose ? 0.375 : 0.675); } }
+        else if (top.stands > 0.5) y += (top.now - y) * (loose ? -0.25 : 0.35);
+        this.goal = Math.max(-Math.max(SINK * k, SINK * 0.8), Math.min(RISE * k, y));
+      }
     }
     if (this.y !== this.goal) { this.y += (this.goal - this.y) * (1 - Math.exp(-dt / 0.1)); if (Math.abs(this.y - this.goal) < 1e-3) this.y = this.goal; }
     return this.y;
   }
+  /** Each leg finds its own ground: the foot that stands higher or lower than the body does is drawn up or let down to it by the
+   *  knee, and lies down on its slope. After stand(): prints and the body's height are read off the pose as the clip has it. on: it
+   *  goes on its own feet; y: how far the body is down in the picture about to be drawn. On whole ground no bone is touched. */
+  plant(dt, on, y) {
+    if (!this.legs) return;
+    this.hold = Math.max(0, Math.min(1, this.hold + (on ? dt : -dt) / 0.12));
+    const k = this.k, held = sm(0, 1, this.hold) * sm(0.3, 0.5, this.tall); // (one that falls down dead is let go as its hips come down)
+    if (!held) return;
+    for (const f of this.foot) {
+      // (one that does not stand, or only on its toes, is drawn up no further than out of the ground)
+      const w = f.stands * held, off = Math.max(-LET * k, Math.min(DRAWN * k, f.h - y)), up = Math.max(off * w, (off - f.low * k) * held), g = Math.hypot(f.gx, f.gz), tilt = Math.min(TILT, Math.atan(g)) * w;
+      if (Math.abs(up) > 0.01 * k || tilt > 0.01) this._bend(f, up, g, tilt);
+    }
+  }
+  /** One foot up by `up`, tilted about the middle of its sole; the hip stays, the knee goes on bending the way the clip bends it. */
+  _bend(f, up, g, tilt) {
+    const L = this.legs[f.side], [thigh, shin, foot] = L, o = this.soleOf(f.side, _at);
+    _H.setFromMatrixPosition(thigh.matrixWorld); _K.setFromMatrixPosition(shin.matrixWorld); _A.setFromMatrixPosition(foot.matrixWorld);
+    if (tilt > 0) _tilt.setFromAxisAngle(_v.set(-f.gz / g, 0, f.gx / g), tilt); else _tilt.identity();
+    _v.set(o.x, _A.y - f.sole.plant * this.k, o.z); _T.copy(_A).sub(_v).applyQuaternion(_tilt).add(_v); _T.y += up;
+    const l1 = _u.subVectors(_K, _H).length(), l2 = _l.subVectors(_A, _K).length(), d0 = _v.subVectors(_A, _H).length();
+    if (!(l1 > 0 && l2 > 0 && d0 > 0)) return;
+    // (the way the knee points off the line from hip to ankle; out over the toes where the leg is all but straight)
+    _p.copy(_u).addScaledVector(_v, -_u.dot(_v) / (d0 * d0));
+    const off = _p.length() / (l1 + l2); if (off < 0.04) { _p.x += Math.sin(f.yaw) * (0.04 - off) * (l1 + l2); _p.z += Math.cos(f.yaw) * (0.04 - off) * (l1 + l2); }
+    _T.sub(_H); let d = _T.length(); _T.multiplyScalar(1 / d);
+    d = Math.max(Math.abs(l1 - l2) * 1.02, Math.min(d, Math.max(d0, (l1 + l2) * 0.985)));
+    _p.addScaledVector(_T, -_p.dot(_T)).normalize();
+    const a = (l1 * l1 - l2 * l2 + d * d) / (2 * d);
+    _v.copy(_T).multiplyScalar(a).addScaledVector(_p, Math.sqrt(Math.max(0, l1 * l1 - a * a))); // (the knee, from the hip)
+    _T.multiplyScalar(d).sub(_v);
+    _q0.setFromUnitVectors(_u.multiplyScalar(1 / l1), _v.multiplyScalar(1 / l1)).multiply(turn(thigh, _q3)); _q1.setFromUnitVectors(_l.multiplyScalar(1 / l2), _T.normalize()).multiply(turn(shin, _q3)); _tilt.multiply(turn(foot, _q3));
+    for (let i = 0; i < 3; i++) L.was[i].copy(L[i].quaternion);
+    thigh.quaternion.copy(turn(thigh.parent, _q3).invert()).multiply(_q0); shin.quaternion.copy(_q0.invert()).multiply(_q1); foot.quaternion.copy(_q1.invert()).multiply(_tilt);
+    for (let i = 0; i < 3; i++) L.now[i].copy(L[i].quaternion);
+    L.bent = true;
+  }
+  /** The legs as the clips have them. (The mixer writes a bone only when its value changes: one it has written since is left as it is) */
+  _unbend() {
+    if (this.legs) for (const L of this.legs) if (L.bent) { L.bent = false; for (let i = 0; i < 3; i++) if (L[i].quaternion.equals(L.now[i])) L[i].quaternion.copy(L.was[i]); }
+  }
 }
+const _H = new THREE.Vector3(), _K = new THREE.Vector3(), _A = new THREE.Vector3(), _T = new THREE.Vector3(), _u = new THREE.Vector3(), _l = new THREE.Vector3(), _p = new THREE.Vector3(), _v = new THREE.Vector3(), _m = new THREE.Matrix4();
+const _tilt = new THREE.Quaternion(), _q0 = new THREE.Quaternion(), _q1 = new THREE.Quaternion(), _q3 = new THREE.Quaternion();
+/** How a bone is turned in the world (its matrix is up to date). */
+const turn = (bone, out) => out.setFromRotationMatrix(_m.extractRotation(bone.matrixWorld));
 const _at = {};
 /** A Feet for a kaiju's model, kept with it; null for one without the bones. */
 const _feet = new WeakMap();

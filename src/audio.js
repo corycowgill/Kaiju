@@ -84,6 +84,17 @@ const SFX = {
   atomic_charge:   [2, 0.80, 1, 0.30, 0],
 };
 
+// What a step has over its sample, by the ground (footstep): a crack on hard ground, a dull give on soft, a hiss of sand, the crunch
+// of gravel and of broken street, a pier's hollow planks, the creak of snow. dur s, freq Hz; grains: in so many small breaks
+const STEPS = {
+  hard:   { dur: 0.13, type: 'bandpass', freq: 2700, q: 0.6, vol: 0.2, attack: 0.002 },
+  soft:   { dur: 0.22, type: 'lowpass', freq: 420, q: 0.7, vol: 0.62, attack: 0.012 },
+  sand:   { dur: 0.3, type: 'highpass', freq: 3200, q: 0.5, vol: 0.09, attack: 0.05 },
+  gravel: { dur: 0.32, type: 'bandpass', freq: 1900, q: 0.8, vol: 0.2, attack: 0.004, grains: 7 },
+  deck:   { dur: 0.3, tone: true, freq: 118, vol: 0.17 },
+  snow:   { dur: 0.3, type: 'bandpass', freq: 1250, q: 2.6, vol: 0.33, attack: 0.012, grains: 5 },
+};
+
 // New paths also bypass stale IndexedDB copies of the old samples.
 const COMBAT_SFX = new Set([
   'shoot_rifle', 'shoot_heli', 'shoot_jet', 'shoot_tank', 'shoot_mech', 'shoot_boss',
@@ -1050,11 +1061,36 @@ class Audio {
     this._combatFallback('stomp', .30, 440, .62 * gain);
   }
 
-  // inWater (optional, 0..1 or true): the step lands in water -> wading splash
-  footstep(inWater) {
+  // inWater (optional, 0..1 or true): the step lands in water -> wading splash. on: what lies under the sole ('hard', 'soft',
+  // 'sand', 'gravel', 'deck', 'snow'; groundPrints.js sound), laid over the sample as one quiet layer; o: size (of the kaiju,
+  // 1: full), vol (0..1: one further off), other (not the player's own: it takes none of his voices)
+  footstep(inWater, on = '', { size = 1, vol = 1, other = false } = {}) {
     if (inWater) { this.waterStep(inWater === true ? 1 : inWater); return; }
-    if (this._play('footstep')) return;
-    this.noise(0.1, 220, 0.18);
+    if (!(vol > 0.03)) return;
+    const pitch = Math.max(0.95, Math.min(1.4, size ** -0.2)) * (on === 'soft' || on === 'snow' ? 0.93 : 1);
+    if (!this._play('footstep', vol, pitch, 0, other)) this.noise(0.1, 220 * pitch, 0.18 * vol);
+    this._stepOn(on, pitch, vol);
+  }
+  // The ground under the step: one noise or one tone, at least 8 dB under the sample (tools/step_levels.mjs), two at once at the most
+  _stepOn(on, pitch, vol) {
+    if (!this.ctx || this.muted || !STEPS[on]) return;
+    const t = this._now(), S = STEPS[on], dur = S.dur / pitch, live = this._stepEnds = (this._stepEnds || []).filter((e) => e > t);
+    if (live.length > 1) return;
+    live.push(t + dur);
+    if (S.tone) { this.tone(S.freq * pitch * (0.94 + soundRandom() * 0.12), dur, 'triangle', S.vol * vol, -S.freq * 0.2); return; }
+    const ctx = this.ctx, src = this._noiseSrc(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    f.type = S.type; f.frequency.value = S.freq * pitch * (0.9 + soundRandom() * 0.2); f.Q.value = S.q;
+    g.gain.setValueAtTime(0.0001, t);
+    // (grains: what gives way in many small breaks, each at its own moment and of its own strength; else one breath of it)
+    for (let i = 0, n = S.grains || 1; i < n; i++) {
+      const at = t + dur * 0.8 * (i + (i ? soundRandom() * 0.7 : 0)) / n, v = S.vol * vol * (i ? (1 - 0.6 * i / n) * (0.45 + 0.55 * soundRandom()) : 1);
+      if (i) g.gain.setValueAtTime(v * 0.12, at);
+      g.gain.exponentialRampToValueAtTime(v, at + S.attack);
+      g.gain.exponentialRampToValueAtTime(i === n - 1 ? 0.0001 : v * 0.12, i === n - 1 ? t + dur : at + S.attack + dur * 0.5 / n);
+    }
+    src.connect(f); f.connect(g); g.connect(this.sfxOut);
+    src.onended = () => { try { src.disconnect(); f.disconnect(); g.disconnect(); } catch (e) {} };
+    src.start(t, this._noiseAt(t)); src.stop(t + dur);
   }
 
   ult(who) {

@@ -265,11 +265,12 @@ export class GroundPrints {
     for (const b of bodies) {
       const F = feetOf(b.glb);
       if (!F) continue;
-      if (!on) { if (dt) F.seen = false; continue; }
+      if (!on) { if (dt) F.seen = false; else { F.read(0); F.plant(0, true, F.at); } continue; } // (the fight stands still for a moment: the legs as they stood)
       if (b.free) F.step(dt, (s) => this._lands(F, s, b), b.drop ? (from) => b.drop(F, from) : null);
       else { F.read(dt); F.hush(); }
-      F.stand(W.ground, dt, !b.free || b.air);
-      if (b.sets) { const p = F.root.position; if (Math.abs(p.y - (F.set || 0)) < 0.02) p.y = F.set = F.y; else F.set = 0; }
+      F.at = F.y; F.stand(W.ground, dt, !b.free || b.air);
+      if (b.sets) { const p = F.root.position; if (Math.abs(p.y - (F.set || 0)) < 0.02) p.y = F.set = F.at = F.y; else F.set = 0; }
+      F.plant(dt, b.free && !b.air, F.at); // (last: prints and heights are read off the clip's own feet)
     }
   }
   /** How far the ground has given way under a kaiju's feet (u, minus: down). */
@@ -284,6 +285,12 @@ export class GroundPrints {
     const h = G.heightAt(x, z), b = G.field.brokenAt(x, z);
     if (isHard(kind)) return b > 0 && (h < -0.3 || b > 1.25) ? null : kind;
     return h < -0.3 && this._crater(x, z) ? null : kind;
+  }
+  /** What a step sounds like there (audio.js footstep). kind: as told with it (null: no print). */
+  sound(at, kind) {
+    const G = this.world.ground;
+    if (kind === null) return heapTopAt(at.x, at.z) > 0.25 || G && G.field && G.field.brokenAt(at.x, at.z) > 0 ? 'gravel' : '';
+    return isHard(kind) ? 'hard' : kind === KIND.DECK ? 'deck' : kind === KIND.SAND ? 'sand' : kind === KIND.GRAVEL ? 'gravel' : snowOn() ? 'snow' : 'soft';
   }
   _wet(x, z) { const W = this.world, K = W.ground.kindAt(x, z); return K === KIND.WATER || (K !== KIND.DECK && !!(W.isWater && W.isWater(x, z))); } // (a pier has water under it)
   /** Has something worse than a foot been there? */
