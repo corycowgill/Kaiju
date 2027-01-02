@@ -724,7 +724,7 @@ function _onCamera(scene, fn) {
     scene.onBeforeRender = (renderer, s, camera, target) => {
       prev.call(scene, renderer, s, camera, target);
       for (const h of hooks) h(camera);
-      scene.rest?.sift(true); // (what is out of sight by its distance is not gone through: renderPerf.js)
+      scene.rest?.sift(true, camera); // (what is out of sight by its distance is not gone through: renderPerf.js)
     };
   }
   scene.userData.camHooks.push(fn);
