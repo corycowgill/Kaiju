@@ -271,3 +271,12 @@ test('a hole in a lawn beside a pond known by squares has a frayed edge, and nev
   let same = 0; for (let k = 1; k < out.length; k++) if (out[k] === out[k - 1]) same++;
   assert.ok(same < out.length * 0.6, 'straight edges beside the water');
 });
+
+test('a blow asked for ahead of its time (a body on its way down) waits for it, and one struck meanwhile in the same place stays', async () => {
+  const src = (await import('node:fs')).readFileSync(new URL('../src/groundDamage.js', import.meta.url), 'utf8').replaceAll('\r\n', '\n'), i = src.indexOf('    F.rewind(F.now);\n'), j = src.indexOf('    _view.prepare(', i);
+  assert.ok(i > 0 && j > i); const write = new Function('F', src.slice(i, j)), F = new GroundField({ tiles: 400, surface: { at: () => KIND.ASPHALT, clear: () => 9 } });
+  const G = { asked: [], _write(q) { F.stamp(q.shape, { t: q.o.t }); } }, at = (t, ...L) => { for (const [o, when] of L) G.asked.push({ shape: bowl(o), o: { t: when ?? t } }); F.now = t; write.call(G, F); F.rewind(t); F.run(1000); };
+  at(10, [{ x: 4, z: 4, r: 6, depth: 0.8, seed: 1 }]); at(12, [{ x: 10, z: 4, r: 6, depth: 0.8, seed: 2 }, 12.42]); at(12.3, [{ x: 4, z: 12, r: 6, depth: 1.5, seed: 3 }]);
+  assert.equal(G.asked.length, 1); assert.ok(F.restAt(4, 12) < -1.3); at(12.5); at(15);
+  assert.equal(G.asked.length, 0); assert.ok(F.restAt(4, 12) < -1.3, 'the one between is still there'); assert.ok(F.restAt(12, 3) < -0.5, 'and the body has its hollow');
+});

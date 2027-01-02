@@ -14,14 +14,14 @@ import { TILE, GroundField } from './groundField.js';
 
 let _g = null, _f = null;          // (this city's ground, and its field)
 let _version = 0;
-const _fresh = [], _stirs = [], _listeners = new Set(), _wide = new Set();
+const _fresh = [], _healed = [], _stirs = [], _listeners = new Set(), _wide = new Set();
 export const WEIGHT = 15;          // u/s2: what falls into a hole falls a little slower than it would (everything here is small, and seen from far up)
 
 /** A new city, its ground made (game.js); null: none. */
 export function standOn(ground) {
   _g = ground && ground.field ? ground : null; _f = _g && _g.field;
-  _fresh.length = _stirs.length = 0; _drapes.clear(); _seen.clear(); _low = null;
-  if (_f) { _f.onTile = _written; _version = _f.version; }
+  _fresh.length = _healed.length = _stirs.length = 0; _drapes.clear(); _seen.clear(); _low = null;
+  if (_f) { _f.onTile = _written; _f.onDrop = (tx, tz) => { _healed.push(tx * TILE, tz * TILE); }; _version = _f.version; }
 }
 /** Is the ground broken anywhere at all? */
 export const broken = () => _f !== null && _f.count > 0;
@@ -50,7 +50,8 @@ function _written(tx, tz, job) {
 }
 /** fn(x0, z0, x1, z1, stir) for every square that a blow has written. */
 export function onStir(fn) { _listeners.add(fn); }
-/** ...for all that was written since the last frame at once (who would go through everything he has for each square). */
+/** ...for all that was written since the last frame at once (who would go through everything he has for each square). A fifth argument, true:
+ *  that one square is whole again. */
 export function onStirAll(fn) { _wide.add(fn); }
 /** The blows still running out: [{ x0, z0, x1, z1, x, z, r, depth, hard, until }]. Empty nearly always. */
 export const stirs = () => _stirs;
@@ -60,12 +61,17 @@ export function stirring(x, z, pad = 0) { for (const s of _stirs) if (x > s.x0 -
 /** Once a frame, before what stands on it is moved (game.js updateWorldEffects). */
 export function tickStand() {
   if (_f === null) return;
-  if (_version !== _f.version) { _version = _f.version; _fresh.length = _stirs.length = 0; for (const fn of _wholes) fn(); } // (whole again)
+  if (_version !== _f.version) { _version = _f.version; _fresh.length = _healed.length = _stirs.length = 0; for (const fn of _wholes) fn(); } // (whole again)
   if (_fresh.length) {
     let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity;
     for (let i = 0; i < _fresh.length; i += 2) { const x = _fresh[i], z = _fresh[i + 1]; x0 = Math.min(x0, x); z0 = Math.min(z0, z); x1 = Math.max(x1, x + TILE); z1 = Math.max(z1, z + TILE); _drape(x, z); for (const fn of _listeners) fn(x, z, x + TILE, z + TILE); }
     _fresh.length = 0;
     for (const fn of _wide) fn(x0, z0, x1, z1);
+  }
+  // (a square that has made room for another is whole again: each by itself, they lie far apart)
+  if (_healed.length) {
+    for (let i = 0; i < _healed.length; i += 2) { const x = _healed[i], z = _healed[i + 1]; _drape(x, z); for (const fn of _listeners) fn(x, z, x + TILE, z + TILE); for (const fn of _wide) fn(x, z, x + TILE, z + TILE, true); _g.stir?.push({ x0: x, x1: x + TILE, z0: z, z1: z + TILE, until: _g.world.time + 0.6, job: { i: 0, tiles: [] } }); }
+    _healed.length = 0;
   }
   if (_stirs.length) { const now = _g.world.time; for (let i = _stirs.length - 1; i >= 0; i--) if (now > _stirs[i].until || now < _stirs[i].born - 1) _stirs.splice(i, 1); } // (before its time: a clock that began anew. An online guest's is put back by some ms now and then, and the blow is still running)
 }

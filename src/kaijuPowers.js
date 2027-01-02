@@ -3157,6 +3157,11 @@ export function spawnPowerAccent(world, variant, move, pos, extent, dir = null) 
 // (All nine had the same ring of small brown tufts, with nothing in the middle of it.)
 const STREET = { tex: 'plain', color: 0x6d675e, roughness: 0.97, metalness: 0 };
 const anyTurn = () => Math.random() * TAU;
+/** A ribbon that lies on the street goes down with it, while that gives way. */
+function sinks(fx, g, mesh, world) {
+  const G = world?.ground, P = mesh.geometry.attributes.position;
+  if (G?.field?.at instanceof Map) fx.layers.push((T) => { if (!G.field.count || T > 0.9) return; for (let v = 0; v < P.count; v++) P.setY(v, 0.3 + G.heightAt(g.position.x + P.getX(v), g.position.z + P.getZ(v))); P.needsUpdate = true; });
+}
 /** Splits that run out from under the foot, kinked like something torn, each with two branches; returns points on them
  *  ({ x, z, a, d: when the split is there }). (Where one meets water it stops.) */
 function splits(fx, g, n, R, w, c1, c2, world, o = {}) {
@@ -3177,7 +3182,7 @@ function splits(fx, g, n, R, w, c1, c2, world, o = {}) {
     lines[k % 2].push(main);
     for (const [from, s, l] of [[main[3 + (k % 3)], side, 0.36], [main[8 + (k % 4)], -side, 0.24]]) lines[k % 2].push(walk(from[0], from[2], a + s * rs(seed + k + 21, 0.55, 1), R * l * rs(seed + k + 31, 0.7, 1.25), seed + k * 23 + s * 7 + 9, true));
   }
-  for (let k = 0; k < 2; k++) ribbon(fx, g, lines[k], k ? c2 : c1, w * (k ? 0.66 : 0.55), { rise, hold: 0.3, fade: 1, op: 1, scroll: 0.14, energy: 1.2, thin: 1, ...o });
+  for (let k = 0; k < 2; k++) sinks(fx, g, ribbon(fx, g, lines[k], k ? c2 : c1, w * (k ? 0.66 : 0.55), { rise, hold: 0.3, fade: 1, op: 1, scroll: 0.14, energy: 1.2, thin: 1, ...o }), world);
   return on;
 }
 /** Tongues of fire (kind) that stand up out of those splits as the front passes, hi u high. */

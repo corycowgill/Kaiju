@@ -16,8 +16,8 @@ let _marked = [];
 /** What city.js knows of its lanes. */
 export function carsKit(kit) { K = kit; }
 
-onStirAll((x0, z0, x1, z1) => {
-  const net = K && K.net(); if (net) _mark(net, x0, z0, x1, z1);
+onStirAll((x0, z0, x1, z1, healed) => {
+  const net = K && K.net(); if (net) _mark(net, x0, z0, x1, z1, healed);
   for (const r of carWrecks) { const p = r.position, w = r.userData.wreck; if (p.x > x0 - 1 && p.x < x1 + 1 && p.z > z0 - 1 && p.z < z1 + 1) { w.still = false; w.t = Math.min(w.t, 1); w.slid = 0; } }
 });
 onWhole(() => { for (const e of _marked) e.pit = 0; _marked = []; for (const w of carWrecks) w.userData.wreck.still = false; });
@@ -27,9 +27,10 @@ function _at(net, e, from, off, t) {
   const A = net.nodes[from], s = from === e.a ? 1 : -1;
   return restY(A.x + e.dx * s * t - e.dz * s * off, A.z + e.dz * s * t + e.dx * s * off);
 }
-/** The streets a blow has reached (the box of it): rough, or shut. */
-function _mark(net, x0, z0, x1, z1) {
-  for (const e of net.edges) {
+/** The streets a blow has reached (the box of it): rough, or shut. healed: the ground there is whole again (a city has thousands of
+ *  streets: only those marked are looked at). */
+function _mark(net, x0, z0, x1, z1, healed = false) {
+  for (const e of healed ? _marked : net.edges) {
     if (e.deck) continue;
     const A = net.nodes[e.a], B = net.nodes[e.b], w = e.laneOff * 2 + 1;
     if (Math.max(A.x, B.x) < x0 - w || Math.min(A.x, B.x) > x1 + w || Math.max(A.z, B.z) < z0 - w || Math.min(A.z, B.z) > z1 + w) continue;
@@ -38,8 +39,9 @@ function _mark(net, x0, z0, x1, z1) {
     for (const [from, side] of [[e.a, off], [e.b, off]]) { let last = 0; for (let t = 0; t <= e.len; t += 1) { const h = _at(net, e, from, side, t); if (h !== 0) low = Math.max(low, h < DEEP || Math.abs(h - last) > STEP * 1.6 ? 2 : 1); last = h; } }
     if (low && !e.pit) _marked.push(e);
     net.openWays ||= (ways, but) => openStreets(net, ways, but); // (city.js Car asks it where there is one)
-    if (low > (e.pit || 0)) e.pit = low;
+    e.pit = low;
   }
+  if (healed) _marked = _marked.filter((e) => e.pit);
 }
 /** Of the ways on from a junction, those that are not shut by a hole (all of them, if none is open). */
 function openStreets(net, ways, but = -1) {

@@ -1429,7 +1429,7 @@ const world = {
     const front = vfx.spawn('shockwave', { world: this, pos: at, args: [0xffcc44, r, stompFront(variant)] });
     if (front) this.effects.push(front);
     const m = this.mini || 1, here = !by || !by.glb || by.away ? { x: at.x * m, z: at.z * m } : null;
-    const dug = !wet && !by?.roof && !!this.prints?.stomp(by?.glb, by?.how, here, m, by?.k);
+    const dug = !(wet && here) && !by?.roof && !!this.prints?.stomp(by?.glb, by?.how, here, m, by?.k);
     // (a deck cannot give: it cracks. One star of cracks to a place: stamping on one spot laid them on each other until it was black)
     if (!wet && !dug && !by?.roof && !this.arena && Math.hypot(at.x - _lastCrack.x, at.z - _lastCrack.z) > 9) { _lastCrack.copy(at); addGroundCracks(scene, at.x * m, at.z * m, 11.5 * m); }
     spawnPowerStomp(this, variant, at, r, dug);

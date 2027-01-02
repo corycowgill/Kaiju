@@ -263,7 +263,7 @@ export class GroundField {
     this.dirty.add(p); // (sent even if the blow leaves it whole: on the card its place still holds what another street, or another run, had there)
     return p;
   }
-  _drop(p) { this.drops++; if (this.was.length) { this.was = this.was.filter((e) => e.p !== p); this.wound = this.was.length; } this.at.delete(GroundField.key(this.tx[p], this.tz[p])); this.used[p] = 0; this.count--; this.free.push(p); this.dirty.delete(p); }
+  _drop(p) { this.drops++; if (this.onDrop) this.onDrop(this.tx[p], this.tz[p]); if (this.was.length) { this.was = this.was.filter((e) => e.p !== p); this.wound = this.was.length; } this.at.delete(GroundField.key(this.tx[p], this.tz[p])); this.used[p] = 0; this.count--; this.free.push(p); this.dirty.delete(p); }
 
   /** The ground as it was at time t. A sample knows what it was before its last blow and no further back: a tile that is struck
    *  again is put by as it was, and while a replay turns the clock back the two change places, blow by blow. */

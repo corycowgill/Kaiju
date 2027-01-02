@@ -57,3 +57,10 @@ test('an online guest: the clock is put back by some ms just after a blow, and w
   let low = 0; for (let i = 0; i < 105; i++) { S.im.getMatrixAt(i, M); const x = M.elements[12], z = M.elements[14]; if (i % 3 !== 1 || Math.hypot(x, z) > 7) continue; low++; assert.ok(Math.abs(M.elements[13] - groundY(x, z)) < 0.3, `${x} ${z}: ${M.elements[13]} on ${groundY(x, z)}`); }
   assert.ok(low >= 3);
 });
+
+test('an old hole that makes room for a new one is whole again, and what had sunk in it comes up', () => {
+  const S = street(), M = new THREE.Matrix4(), low = () => { let n = 0; for (let i = 1; i < 105; i += 3) { S.im.getMatrixAt(i, M); if (Math.abs(M.elements[13]) > 0.15) n++; } return n; };
+  S.step(0.1); S.blow(0, 0, 9, 1.3); S.step(6); assert.ok(low() >= 3);
+  for (const p of [...S.field.at.values()]) S.field._drop(p);
+  S.blow(200, 200, 4, 0.5); S.step(6); assert.equal(groundY(0, 0), 0); assert.equal(low(), 0);
+});

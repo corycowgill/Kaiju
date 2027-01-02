@@ -134,7 +134,7 @@ function _stir(x0, z0, x1, z1) {
       const p = c[q];
       if (p.x < x0 || p.x >= x1 || p.z < z0 || p.z >= z1) continue;
       const h = restY(p.x, p.z), b = brokenY(p.x, p.z);
-      if (b < 0.5 && Math.abs(h) < 0.04) continue;
+      if (b < 0.5 && Math.abs(h) < 0.04 && !p.g && !p.q) continue;
       downhill(p.x, p.z, _D, 0.8);
       if (p.how === 'tip' ? h < -0.45 || b > 1.3 || (b > 0.5 && _D.k > 0.42) : p.how === 'drop' && p.h > 1.5 && h < -0.9) {
         c[q] = c[c.length - 1]; c.pop(); _n--;
