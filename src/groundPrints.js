@@ -357,7 +357,7 @@ export class GroundPrints {
     const on = feet.filter((o) => G.solid(o.x, o.z, 0.5));
     // (a small kaiju's soles are smaller than the plates a street breaks into: one hole round both)
     if (on.length && m < 0.5) G.crater((feet[0].x + feet[1].x) / 2, (feet[0].z + feet[1].z) / 2, 15 * m, deep * 1.7, { mill: 1.05, reach: 1.35 });
-    else if (on.length) G.landing(on, deep, { saddle: deep * 0.4 });
+    else if (on.length) G.landing(on, deep); // (the saddle between them goes down with the soles, blow by blow: a kaiju that lands astride stands on it after)
     if (F) F.gave = on.length > 0;
     return on.length > 0;
   }

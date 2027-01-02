@@ -236,15 +236,16 @@ export class Feet {
   stand(ground, dt, air = false) {
     if (air || !ground || !ground.field || !ground.field.count) this.goal = 0;
     else {
-      let sum = 0, w = 0, top = -99;
+      let sum = 0, w = 0, top = -99, loose = false;
       for (const f of this.foot) {
         if (f.stands < 0.02) continue;
         const o = this.soleOf(f.side, _at), s = Math.sin(o.yaw) * o.L * 0.3, c = Math.cos(o.yaw) * o.L * 0.3, a = Math.cos(o.yaw) * o.W * 0.25, b = Math.sin(o.yaw) * o.W * 0.25;
         const h = (ground.heightAt(o.x, o.z) * 2 + ground.heightAt(o.x + s, o.z + c) + ground.heightAt(o.x - s, o.z - c) + ground.heightAt(o.x + a, o.z - b) + ground.heightAt(o.x - a, o.z + b)) / 6;
-        sum += h * f.stands; w += f.stands; if (f.stands > 0.5 && h > top) top = h;
+        sum += h * f.stands; w += f.stands; if (f.stands > 0.5 && h > top) { top = h; loose = ground.field.brokenAt(o.x, o.z) > 0.5; }
       }
-      // (two feet at two heights: nearer to the higher one. Both in the air: as it was)
-      if (w > 0.05) { const mean = sum / w; this.goal = Math.max(-Math.max(SINK * this.k, SINK * 0.8), Math.min(RISE * this.k, top > -90 ? mean + (top - mean) * 0.35 : mean)); }
+      // (two feet at two heights: nearer to the higher one on whole ground; rubble gives way under it, and the other does not hang
+      // over its hole. Both in the air: as it was)
+      if (w > 0.05) { const mean = sum / w; this.goal = Math.max(-Math.max(SINK * this.k, SINK * 0.8), Math.min(RISE * this.k, top > -90 ? mean + (top - mean) * (loose ? -0.25 : 0.35) : mean)); }
     }
     if (this.y !== this.goal) { this.y += (this.goal - this.y) * (1 - Math.exp(-dt / 0.1)); if (Math.abs(this.y - this.goal) < 1e-3) this.y = this.goal; }
     return this.y;

@@ -119,6 +119,10 @@ test('the body stands as deep as the ground under it, down to the floor of a hol
   deep = -4; run(1); assert.ok(Math.abs(C.prints.sunk(K.glb) + 2.05) < 0.01);
   b.air = true; run(1); assert.equal(C.prints.sunk(K.glb), 0);
 });
+test('one foot in a hole: on whole street the other holds the body up, in rubble it gives way', () => {
+  const at = (loose) => { const C = city(undefined, { heightAt: (x) => (x > 0 ? -1.8 : -0.3), brokenAt: () => loose }), K = kaiju(), b = { glb: K.glb, free: true }; for (let i = 0; i < 90; i++) { C.world.time += 1 / 60; C.prints.step([b]); } return C.prints.sunk(K.glb); };
+  assert.ok(at(0) > -0.9 && at(0) < -0.6, `${at(0)}`); assert.ok(at(1) < -1.15 && at(1) > -1.5, `${at(1)}`);
+});
 test('a city without broken ground, and a kaiju without feet, are no fault', () => {
   const K = kaiju(), W = { time: 1, ground: undefined, arena: null }, P = new GroundPrints(new THREE.Scene(), W), told = walk({ world: W, prints: P }, K, 2);
   assert.equal(told.length, 2); assert.equal(P.stomp(K.glb), false); assert.equal(P.sunk(K.glb), 0); assert.equal(P.sunk(null), 0);
