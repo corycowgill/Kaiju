@@ -63,6 +63,13 @@ use stable lot IDs rather than rendering array indices or scene UUIDs. A joining
 client applies visual state without running damage, building physics or rival AI.
 The original city, prop and carving renderers draw the synchronized objects.
 
+Falls and holes come from the host as well (`src/online/world.js`). `falls` names the
+buildings that came down in the last 3 s, which way each went and when; `blows` names the
+last 32 holes made by shells and bombs. The guest's own city plays them (`world.fallAs`,
+`sameBlow`), on the host's clock. What he could not see, because he was away for more than
+4 s, is put down without a show, a few milliseconds' worth a frame. Blocks, dust and cracks
+are each side's own.
+
 These are **private matches with a trusted host**, not server-verified ranked
 competition. This deliberate change removes the reduced headless simulation that
 had omitted core city gameplay. The host can modify its local game, so ranked
@@ -140,8 +147,11 @@ normal input throttling without flooding the connection while a menu stays open.
 
 The host checks transport backpressure before capturing the city. Normal snapshots
 go to the guest; the host keeps its own state locally. Results and forfeits still
-reach both players. The guest applies world poses once per received state and
-advances ambient animation between packets.
+reach both players. The city (`world`) goes with every second state, now and then with two
+in a row, and always with a result; a state without it means "as it was". The guest draws
+cars, walkers, military and shells on their way from one such state to the next. Events
+older than 4 s are sent again only if they matter to somebody who comes back (`LASTING` in
+`src/online/protocol.js`).
 
 For repeated original-rules CPU simulations with real city and rig assets:
 
