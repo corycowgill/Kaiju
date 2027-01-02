@@ -364,7 +364,7 @@ try {
 
       // --census: what a draw is of, by the flags its maker left on it (src: userData)
       const FLAGS = { fallBand: 'falling building', fallCore: 'falling building: its floors', fallDamage: 'building with holes, or its stump', fallWreck: 'wreck lying', fallFire: 'fires', fallScorch: 'scorched ground',
-        rubblePool: 'rubble pieces', rubbleHeap: 'rubble heaps', heroDebris: 'big debris', grit: 'grit', contactShadow: 'contact shadows', roofKit: 'roof and wall kit', carBatch: 'cars and other movers, batched', lodFar: 'far city tile', backdrop: 'backdrop', outerGround: 'ground' };
+        rubblePool: 'rubble pieces', rubbleHeap: 'rubble heaps', heroDebris: 'big debris', grit: 'grit', contactShadow: 'contact shadows', roofKit: 'roof and wall kit', carBatch: 'cars and other movers, batched', lodFar: 'far city tile', backdrop: 'backdrop', outerGround: 'ground', groundView: 'broken ground, prints, cracks' };
       const kindOf = (cam, sc, m, ob) => {
         const u = ob.userData, own = u.stShared ? (u.structId > 1 ? 'loose piece' : 'broken building') : 'building with holes, or its stump';
         if (sc && cam.isOrthographicCamera) return 'full-screen pass';
