@@ -159,6 +159,34 @@ test('a sole lies down on its slope, no further than an ankle goes, about its ow
 test('on whole ground, in the air and in water no bone of the legs is touched', () => {
   for (const [C, b] of [[city(undefined, { heightAt: () => 0 }), {}], [city(), {}], [city(undefined, { heightAt: (x) => (x > 0 ? 0 : -1) }), { air: true }], [city(undefined, { heightAt: (x) => (x > 0 ? 0 : -1) }), { free: false }]]) { const K = walker(), bare = K.pose(); stands(C, K, 40, b); assert.equal(K.pose(), bare); assert.equal(C.prints.sunk(K.glb), 0); }
 });
+test('a step is heard by what it treads on, in two quiet voices at the most, and the next kaiju\'s takes none of the player\'s', async () => {
+  const C = city(), at = { x: 0, z: 0 }, on = (k) => C.prints.sound(at, k);
+  assert.deepEqual([KIND.ASPHALT, KIND.PAVING, KIND.BRICK, KIND.GRASS, KIND.SOIL, KIND.SAND, KIND.GRAVEL, KIND.DECK].map(on), ['hard', 'hard', 'hard', 'soft', 'soft', 'sand', 'gravel', 'deck']);
+  assert.equal(on(null), ''); assert.equal(city(undefined, { heightAt: () => -1, brokenAt: () => 1 }).prints.sound(at, null), 'gravel', 'broken street'); assert.equal(new GroundPrints(new THREE.Scene(), { time: 1 }).sound(at, null), '');
+  const audio = (await import('../src/audio.js')).default, keep = [audio.ctx, audio.sfxOut, audio._play, audio._noiseBuf], made = []; let now = 1, water = 0;
+  const P = () => ({ value: 0, top: 0, setValueAtTime(v) { this.top = Math.max(this.top, v); }, exponentialRampToValueAtTime(v, t) { assert.ok(v > 0 && t > now - 1e-9); this.top = Math.max(this.top, v); }, linearRampToValueAtTime() {} });
+  const node = (k) => () => { const n = { k, gain: P(), frequency: P(), Q: P(), connect() {}, disconnect() {}, start() {}, stop(t) { n.end = t; } }; made.push(n); return n; };
+  audio.ctx = { get currentTime() { return now; }, sampleRate: 48000, createBuffer: (c, n) => { const d = new Float32Array(n); return { length: n, getChannelData: () => d }; }, createGain: node('gain'), createOscillator: node('tone'), createBiquadFilter: node('filter'), createBufferSource: node('noise') };
+  audio.sfxOut = {}; const played = []; audio._play = (...a) => { played.push(a); return a[0] === 'water_step' ? !!++water : true; };
+  try {
+    const like = new Set();
+    for (const w of ['hard', 'soft', 'sand', 'gravel', 'deck', 'snow']) {
+      made.length = 0; now += 2; audio.footstep(false, w); const src = made.filter((n) => n.end); assert.equal(src.length, 1, w); assert.ok(src[0].end - now < 0.4); const f = made.find((n) => n.k === 'filter');
+      like.add(w === 'deck' ? 'tone' : f.type + Math.round(Math.log2(f.frequency.value) * 1.4)); const loud = Math.max(...made.filter((n) => n.k === 'gain').map((n) => n.gain.top)); assert.ok(loud > 0.005 && loud < 0.7, `${w} ${loud}`);
+      made.length = 0; for (let i = 0; i < 5; i++) audio.footstep(false, w, { other: i > 2 }); assert.equal(made.filter((n) => n.end).length, 1, 'two at once, and no more');
+    }
+    assert.equal(like.size, 6, [...like].join()); now += 2; made.length = 0; played.length = 0;
+    audio.footstep(false, '', {}); assert.equal(made.length, 0, 'ground that is none of these: the sample alone'); audio.footstep(true, 'hard'); assert.equal(water, 1); assert.equal(made.length, 0, 'in water the splash alone');
+    played.length = 0; audio.footstep(false, 'hard', { vol: 0.02 }); assert.equal(played.length + made.length, 0, 'too far off'); audio.footstep(false, 'hard', { vol: 0.4, other: true, size: 1 / 6 }); assert.equal(played[0][1], 0.4); assert.ok(played[0][2] > 1.3, 'a small one treads higher'); assert.equal(played[0][4], true, 'out of other voices than the player\'s');
+  } finally { [audio.ctx, audio.sfxOut, , audio._noiseBuf] = keep; delete audio._play; audio._stepEnds = []; }
+});
+test('the pad answers a step, never in place of a blow, and not at all with vibration off', async () => {
+  const text = (await import('node:fs')).readFileSync(new URL('../src/game.js', import.meta.url), 'utf8').replaceAll('\r\n', '\n'), a = text.indexOf('const _rumbleAt = {'), code = text.slice(a, text.indexOf('\n}\n', a) + 3), felt = []; let now = 1000, on = true;
+  const pad = { connected: true, vibrationActuator: { playEffect: (k, o) => { felt.push(o); return Promise.resolve(); } } }, rumble = new Function('_inputNow', 'navigator', 'settings', 'performance', code + 'return rumble;')('pad', { getGamepads: () => [pad] }, { get: () => on }, { now: () => now });
+  assert.match(text, /function _playerFootDown[\s\S]{0,700}rumble\(\(run \? 0\.3 : 0\.22\)[^\n]*true\);/);
+  const step = () => rumble(0.22, 0.12, 70, true); step(); now += 400; step(); assert.equal(felt.length, 2); now += 20; rumble(0.9, 0.9, 300); assert.equal(felt.length, 3, 'a blow just after a step is felt');
+  now += 150; step(); assert.equal(felt.length, 3, 'a step does not cut it short'); now += 200; step(); assert.equal(felt.length, 4); on = false; now += 400; step(); assert.equal(felt.length, 4);
+});
 test('a city without broken ground, and a kaiju without feet, are no fault', () => {
   const K = kaiju(), W = { time: 1, ground: undefined, arena: null }, P = new GroundPrints(new THREE.Scene(), W), told = walk({ world: W, prints: P }, K, 2);
   assert.equal(told.length, 2); assert.equal(P.stomp(K.glb), false); assert.equal(P.sunk(K.glb), 0); assert.equal(P.sunk(null), 0);

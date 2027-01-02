@@ -2229,12 +2229,12 @@ function _padSeen(pad) {
   if (_inputNow !== 'pad' && (pad.buttons.some((b) => b && b.pressed) || pad.axes.some((v) => Math.abs(v) > 0.5))) _setInput('pad');
 }
 // ---- rumble: a short kick in the hands on the big moments, only while a pad is what is being played with
-const _rumbleAt = { t: 0 };
-function rumble(strong = 0.6, weak = 0.4, ms = 140) {
+const _rumbleAt = { t: 0, end: 0 };
+function rumble(strong = 0.6, weak = 0.4, ms = 140, step = false) {
   if (_inputNow !== 'pad' || !navigator.getGamepads || !settings.get('vibration')) return;
   const now = performance.now();
   if (now - _rumbleAt.t < 70) return; // (a burst of hits is one kick, not a buzz)
-  _rumbleAt.t = now;
+  if (!step) { _rumbleAt.t = now; _rumbleAt.end = now + ms; } else if (now < _rumbleAt.end) return; // (a step neither cuts a blow short nor stands in the way of one)
   for (const p of navigator.getGamepads()) {
     const a = p && p.connected && p.vibrationActuator;
     if (a && a.playEffect) { a.playEffect('dual-rumble', { duration: ms, strongMagnitude: Math.min(1, strong), weakMagnitude: Math.min(1, weak) }).catch(() => {}); break; }
@@ -11644,7 +11644,15 @@ function _playerFootDown(at, kind, F) {
   _footDown(at, kind, F);
   if (!state._walks) return;
   world.shake(0.10, 0.12);
-  if (!waterFootfall(world, _footAt.set(at.x, 0, at.z), state._walks > 1)) audio.footstep();
+  const run = state._walks > 1, m = Math.min(1, Math.sqrt(F.k)); // (a small kaiju treads lightly)
+  rumble((run ? 0.3 : 0.22) * m, (run ? 0.17 : 0.12) * m, 70, true);
+  if (!waterFootfall(world, _footAt.set(at.x, 0, at.z), run)) audio.footstep(false, world.prints.sound(at, kind), { size: F.k });
+}
+// A kaiju somebody else moves: the rival's, the one that hunts the lone soldier. Heard by how far off it is
+function _otherFootDown(at, kind, F) {
+  _footDown(at, kind, F);
+  const d = _footAt.set(at.x, 0, at.z).distanceTo(camera.position), vol = Math.max(0, Math.min(1, (120 - d) / 85)) ** 1.5;
+  if (vol > 0.03 && !world.isWater?.(at.x, at.z)) audio.footstep(false, world.prints.sound(at, kind), { size: F.k, vol, other: true });
 }
 const _fighterDrop = (F, from) => { if (from > 9) world.prints.stomp(F.glb, 'stomp', null, 1, Math.min(1, from / 18)); }; // (a leap in a title match: its stomp, and off the ropes)
 function _feetTick() {
@@ -11655,10 +11663,10 @@ function _feetTick() {
   me.glb = k.glb; me.sets = !!lone;
   me.free = !_climb.on && !(mine && (mine.held || mine.lie > 0.3)) && !(wrestling && wrestling.locked(wrestling.player));
   me.air = (state._stompJumpT || 0) > 0 && state._stompJumpT < (state._stompJumpD || LEAP.land) - LEAP.crouch || k.root.position.y > 2;
-  me.fast = state._walks > 1; me.step = _playerFootDown; me.drop = mine ? _fighterDrop : null; me.fells = _mode.id !== 'wrestling' && !lone && !localMatch; // (as its footsteps' circle does: damageInRadius)
+  me.fast = state._walks > 1; me.step = lone || localMatch || onlineSession?.seat === 1 ? _otherFootDown : _playerFootDown; me.drop = mine ? _fighterDrop : null; me.fells = _mode.id !== 'wrestling' && !lone && !localMatch; // (as its footsteps' circle does: damageInRadius)
   it.glb = his ? his.glb : null; it.sets = !!duel;
   it.free = !!his && !his.held && !(his.lie > 0.3) && !(duel && wrestling && wrestling.locked(wrestling.rival));
-  it.air = !!his && !!his.root && his.root.position.y > 2; it.fast = false; it.step = _footDown; it.drop = duel ? null : _fighterDrop;
+  it.air = !!his && !!his.root && his.root.position.y > 2; it.fast = false; it.step = _otherFootDown; it.drop = duel ? null : _fighterDrop;
   P.step(_footed);
 }
 window.__dynRes = () => ({ pr: _curPR, emaMs: +_dyn.ema.toFixed(1) });

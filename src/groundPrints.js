@@ -278,6 +278,12 @@ export class GroundPrints {
     if (isHard(kind)) return b > 0 && (h < -0.3 || b > 1.25) ? null : kind;
     return h < -0.3 && this._crater(x, z) ? null : kind;
   }
+  /** What a step sounds like there (audio.js footstep). kind: as told with it (null: no print). */
+  sound(at, kind) {
+    const G = this.world.ground;
+    if (kind === null) return heapTopAt(at.x, at.z) > 0.25 || G && G.field && G.field.brokenAt(at.x, at.z) > 0 ? 'gravel' : '';
+    return isHard(kind) ? 'hard' : kind === KIND.DECK ? 'deck' : kind === KIND.SAND ? 'sand' : kind === KIND.GRAVEL ? 'gravel' : snowOn() ? 'snow' : 'soft';
+  }
   _wet(x, z) { const W = this.world, K = W.ground.kindAt(x, z); return K === KIND.WATER || (K !== KIND.DECK && !!(W.isWater && W.isWater(x, z))); } // (a pier has water under it)
   /** Has something worse than a foot been there? */
   _crater(x, z) { const F = this.world.ground.field, p = F.page(Math.floor(x / 8), Math.floor(z / 8)); return p >= 0 && F.worth[p] > 0.01; }
