@@ -59,6 +59,22 @@ test('soft ground gives way itself, and a kaiju that stands still leaves nothing
   for (let i = 0; i < 60; i++) { C.world.time += 1 / 60; C.prints.step([{ glb: K.glb, free: true }]); }
   assert.equal(told.length, 4); assert.equal(C.calls.press.length, 4);
 });
+test('a foot that was on a lawn carries earth on to the street, less with each step, and a new lawn fills it up', () => {
+  // (six steps of each foot: one on the grass, then on the street)
+  const C = city((x, z) => (z < 14 ? KIND.GRASS : KIND.PAVING)), K = kaiju(); walk(C, K, 14);
+  const how = C.prints.pool.hard.geo.attributes.aHow.array, by = [[], []], at = C.prints.pool.hard.geo.attributes.aAt?.array;
+  const n = C.prints.counts().hard, all = Array.from({ length: n }, (_, i) => how[i * 4]); for (let i = 0; i < n; i++) by[i & 1].push(all[i]);
+  for (const side of by) {
+    const mud = side.map((v) => (v - Math.floor(v + 0.02)) / 0.45); assert.ok(side.every((v) => Math.floor(v + 0.02) === KIND.PAVING), side.join());
+    [1, 0.7, 0.45, 0.25, 0.1, 0].forEach((m, i) => { if (i < mud.length) assert.ok(Math.abs(mud[i] - m) < 1e-3, `print ${i}: ${mud[i]}`); }); assert.ok(mud.length >= 6);
+  }
+  // (the kinds stay apart in the shader, muddy or not: 1.5, 3.5 and 7.5 are its limits)
+  for (let k = 0; k <= 3; k++) { const v = Math.fround(k + 0.45); assert.equal(v < 1.5, k < 1.5); assert.ok(v < 3.5); }
+});
+test('no earth is carried where snow lies, nor by a foot that has been in the water, nor off sand', () => {
+  for (const first of [KIND.SAND, KIND.WATER]) { const C = city((x, z) => (z < 14 ? first : KIND.PAVING)); walk(C, kaiju(), 8); const how = C.prints.pool.hard.geo.attributes.aHow.array; for (let i = 0; i < C.prints.counts().hard; i++) assert.equal(how[i * 4], KIND.PAVING); }
+  const C = city((x, z) => (z < 14 ? KIND.GRASS : KIND.PAVING)); C.world.winter = {}; walk(C, kaiju(), 8); assert.ok(C.prints.counts().hard > 0); assert.equal(C.prints.pool.hard.geo.attributes.aHow.array[0], KIND.PAVING);
+});
 test('no print in water, on the mat of the ring, in a crater; the step is told all the same', () => {
   for (const C of [city(() => KIND.WATER), city(undefined, { isWater: () => true }), city(undefined, { arena: { cx: 0, cz: 0, half: 90, matHalf: 94 } }), city(undefined, { heightAt: () => -1, brokenAt: () => 1 })]) {
     const told = walk(C, kaiju(), 2), n = C.prints.counts();
