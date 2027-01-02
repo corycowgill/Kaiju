@@ -228,7 +228,8 @@ export class Fighter {
     // pose (root-driven): lie 0 upright .. 1 on its back
     this.lie = 0; this._lieP = 0; this.lieTarget = 0; this.lieByClip = false;
     this.lean = 0;                    // extra pitch (rad) a move asks for
-    this.sink = 0;                    // wading depth (u)
+    this.sink = 0;                    // wading depth (u), and the hole it stands in
+    this._wet = 0;                    // (the water's part of it)
     this._buf = { strike: 0, heavy: 0, grab: 0, pin: 0, finisher: 0 };
     this._reachPin = false;
     this._regenDelay = 0;
@@ -369,7 +370,7 @@ export class Fighter {
     this.groundHits = 0; this.falling = 0; this.lastImpact = 0; this.kickouts = 0; this.finished = 0; this.reboundCd = 0;
     this.armor = false; this._koPending = false; this._critical = false;
     this.comeback = 0; this.comebackPhase = ''; this._cbFall = false; this._beat = 0; this._cueMove = null;
-    this.lie = 0; this._lieP = 0; this.lieTarget = 0; this.lieByClip = false; this.lean = 0; this.sink = 0;
+    this.lie = 0; this._lieP = 0; this.lieTarget = 0; this.lieByClip = false; this.lean = 0; this.sink = this._wet = 0;
     this._buf.strike = 0; this._buf.heavy = 0; this._buf.grab = 0; this._buf.pin = 0; this._buf.finisher = 0;
     this._flinch = 0; this._taunt = 0;
     this.state = 'neutral'; this.prevState = 'neutral'; this.stateT = 0; this.stateDur = 0;
@@ -1446,8 +1447,9 @@ export class Fighter {
   _wade(dt) {
     const p = this.root.position, ctx = this.ctx;
     if (!this.isPlayer && this.waterSink !== undefined) { this.sink = this.waterSink; return; }
-    const wet = (ctx.waterDepth ? ctx.waterDepth(p.x, p.z) * 3.2 : ctx.isWater(p.x, p.z) ? 3 : 0) - (ctx.sunk ? ctx.sunk(this.glb) : 0); // (and the hole it stands in)
-    this.sink += (wet - this.sink) * (1 - Math.exp(-3 * dt));
+    const wet = ctx.waterDepth ? ctx.waterDepth(p.x, p.z) * 3.2 : ctx.isWater(p.x, p.z) ? 3 : 0;
+    this._wet += (wet - this._wet) * (1 - Math.exp(-3 * dt));
+    this.sink = this._wet - (ctx.sunk ? ctx.sunk(this.glb) : 0); // (and the hole it stands in, at once: its feet take it down step by step)
   }
 
   // The control gate: what game.js may still do with the player's body this frame
