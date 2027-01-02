@@ -1128,6 +1128,7 @@ Then visit `http://localhost:8000` and start stomping.
 | `?nointro` / `?intro=0` | Skip the intro video |
 | `?vfx=legacy` | Original procedural effects |
 | `?fastdraw=0` / `1` | Leave all drawing to three.js / use the fast draw path (`src/renderPerf.js`; the default on desktop, not on phones) |
+| `?quicklist=0` / `1` | Let three.js make the draw list anew each frame / keep it from one to the next (`src/renderPerf.js`; the default on desktop, not on phones) |
 | `?ktx2=0`, `?mtex=full` | Original textures instead of KTX2 / phone variants (testing; needs the whole repo, the published site has no originals) |
 | `?tod=0.5` | Fix the time of day, 0 to 1 (look testing) |
 
