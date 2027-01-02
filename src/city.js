@@ -6130,7 +6130,8 @@ function _stCull(camera) {
     const b = rec.body;
     if (rec.dead || rec.held || !b) { for (const im of rec.meshes) _stShow(im, true); continue; }
     const d = Math.hypot(b.x - _cullC.x, b.y - _cullC.y, b.z - _cullC.z), on = seen(b.x, b.y, b.z, rec.r + 1.5), size = rec.r / Math.max(1, d);
-    for (const im of rec.meshes) _stShow(im, im.castShadow ? size > 0.004 && (on || seen(b.x, b.y, b.z, rec.r + 14)) : on && size > (im.geometry.userData.stRooms || im.userData.stRooms ? 0.011 : 0.004));
+    // (its rooms as far as those of a house that stands, a great piece's farther, and what shows them goes on for a few u more, so that none flickers at the edge)
+    for (const im of rec.meshes) _stShow(im, im.castShadow ? size > 0.004 && (on || seen(b.x, b.y, b.z, rec.r + 14)) : on && (im.geometry.userData.stRooms || im.userData.stRooms ? size > 0.06 || (size > 0.011 && d - rec.r < 120 - 40 * _stLoad + (im.visible ? 8 : 0)) : size > 0.004));
   }
 }
 // How far behind the machine is, 0 (it keeps up) .. 1: loose pieces are what costs, so with it the number that may lie
