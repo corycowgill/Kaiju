@@ -3,7 +3,7 @@
 // seattleMonuments.js, the boats in seattleBoats.js. Units: the layout's, .2 u a metre. +X east, -Z north.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { assetURL } from '../assetCache.js';
+import { assetURL, mapFile } from '../assetCache.js';
 import { LEVEL_KIT as LK } from './chicago.js';
 import { Beds, F, LAMPS, PLANT, Waters, along, blades, groundOf, hash, inside, many, shrub, within, METAL, SHINY, ringOf } from './seattleParkKit.js';
 import { onOwn } from './seattleLandmarks.js';
@@ -13,7 +13,7 @@ import { SQUARES } from './seattleSquares.js';
 const Y = 0.04; // (over the city's ground, a hair under the pavements; the forecourts of the landmarks, .05 and up, lie on it)
 let _J = null;
 /** The survey, once. */
-export async function loadParks() { if (_J) return _J; const r = await fetch(assetURL('./assets/levels/seattle_parks.json'), { cache: 'no-cache' }); if (!r.ok) throw new Error(`seattle parks: HTTP ${r.status}`); _J = await r.json(); for (const z of _J.zones) z.box = z.rings.flat().reduce((b, p) => [Math.min(b[0], p[0]), Math.min(b[1], p[1]), Math.max(b[2], p[0]), Math.max(b[3], p[1])], [Infinity, Infinity, -Infinity, -Infinity]); return _J; }
+export async function loadParks() { if (_J) return _J; const r = await mapFile(assetURL('./assets/levels/seattle_parks.json')); if (!r.ok) throw new Error(`seattle parks: HTTP ${r.status}`); _J = await r.json(); for (const z of _J.zones) z.box = z.rings.flat().reduce((b, p) => [Math.min(b[0], p[0]), Math.min(b[1], p[1]), Math.max(b[2], p[0]), Math.max(b[3], p[1])], [Infinity, Infinity, -Infinity, -Infinity]); return _J; }
 const inZone = (z, x, k) => x >= z.box[0] && x <= z.box[2] && k >= z.box[1] && k <= z.box[3] && z.rings.some((r) => inside(x, k, r));
 /** Is this place in one of them? */
 /** The districts as surveyed (grounds, things). */

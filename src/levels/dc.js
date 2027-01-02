@@ -11,6 +11,7 @@ import { LEVEL_KIT as LK } from './chicago.js';
 import { dcGround, dcFacade, tickDcMaterials, createDcTrees, dcWater } from './dcMaterials.js';
 import { configureChicagoWear } from './chicagoMaterials.js';
 import { isMobile, Q_HIGH, Q_LOW } from '../quality.js';
+import { mapFile, mapFilesAhead } from '../assetCache.js';
 import { furnitureUPM } from '../scale.js';
 import { parkCars } from './parkedCars.js';
 import { apart, driven, keepClear, lanesInLayout, lookAhead } from './dcLanes.js';
@@ -78,7 +79,8 @@ let _layout = null;
 /** Fetch the layout once (revalidated, so an updated JSON is picked up). */
 export async function loadDcLayout() {
   if (_layout) return _layout;
-  const r = await fetch(LAYOUT_URL, { cache: 'no-cache' });
+  mapFilesAhead(LAYOUT_URL, TREES_URL, PARKS_URL, DETAIL_URL, SIGNALS_URL, ...Object.keys(WAYS).filter((k) => !(isMobile && k === 'grounds')).map((k) => WAYS[k]));
+  const r = await mapFile(LAYOUT_URL);
   if (!r.ok) throw new Error(`dc layout: HTTP ${r.status}`);
   const raw = await r.json();
   siteBuilt(raw, isMobile);
@@ -115,24 +117,24 @@ export async function loadDcLayout() {
   _layout.approaches = (raw.approaches || []).map((p) => (Array.isArray(p) ? [+p[0], +p[1]] : [+p.x, +p.z]));
   // Optional: the parks are scattered procedurally without it
   try {
-    const tr = await fetch(TREES_URL, { cache: 'no-cache' });
+    const tr = await mapFile(TREES_URL);
     if (tr.ok) _layout.trees = (await tr.json()).trees || null;
   } catch (e) { /* no tree survey */ }
   try { // (the parks as surveyed: their ground, trees and furniture; without it, plain lawns)
-    const pk = await fetch(PARKS_URL, { cache: 'no-cache' });
+    const pk = await mapFile(PARKS_URL);
     if (pk.ok) _layout.survey = await pk.json();
   } catch (e) { /* plain lawns */ }
   try {
-    const dr = await fetch(DETAIL_URL, { cache: 'no-cache' });
+    const dr = await mapFile(DETAIL_URL);
     if (dr.ok) _layout.detail = await dr.json();
   } catch (e) { /* no detail */ }
   try {
-    const sg = await fetch(SIGNALS_URL, { cache: 'no-cache' });
+    const sg = await mapFile(SIGNALS_URL);
     if (sg.ok) _layout.signals = (await sg.json()).signals;
   } catch (e) { /* no traffic lights */ }
   const folk = Promise.all([loadTownPeople(), loadStatues()]); // (the people of the streets: dcPeople.js; the figures of the monuments)
   for (const k in WAYS) if (!(isMobile && k === 'grounds')) try { // (the railway; the freeways as they stand on their piers: without the file they lie on the ground)
-    const f = await fetch(WAYS[k], { cache: 'no-cache' });
+    const f = await mapFile(WAYS[k]);
     if (f.ok) _layout[k] = await f.json();
   } catch (e) { /* none */ }
   if (_layout.edge) edgeRoads(_layout);

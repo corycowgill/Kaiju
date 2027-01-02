@@ -33,7 +33,7 @@ import { buildNavyPier, PIER_LOTS } from './navyPier.js';
 import { signalJunctions, driveBy, plantSignals } from './signals.js';
 import { buildArena, arenaDisplaces, arenaNoTree } from './chicago_arena.js';
 import { setLookLayerKey } from '../look.js';
-import { canonMaterialMaps } from '../assetCache.js';
+import { canonMaterialMaps, mapFile, mapFilesAhead } from '../assetCache.js';
 import { WINTER_LOOK, makeSnowfall, snowBanks, breakBanks, christmasTree, bulbMaterial } from './chicagoWinter.js';
 
 const LAYOUT_URL = './assets/levels/chicago_layout.json';
@@ -69,7 +69,7 @@ let _layout = null, _firstLayout = null;
 /** The first visit's map: the blocks round the Willis Tower, cut out of the whole one. No park, lake or festival in it. */
 export async function loadFirstLayout() {
   if (_firstLayout) return _firstLayout;
-  const r = await fetch(FIRST_URL, { cache: 'no-cache' });
+  const r = await mapFile(FIRST_URL);
   if (!r.ok) throw new Error(`first street: HTTP ${r.status}`);
   const J = await r.json(), L = _normalizeLayout(J, { freeway: 5, least: { side: 1.6, h: 1.1 } }), oneOff = new Set(_HEROES.map((h) => h.id));
   L.buildings = settleLots(L, { made: (lm) => !oneOff.has(lm.id), keep: (o) => o.podiumOf });
@@ -80,7 +80,8 @@ export async function loadFirstLayout() {
 /** Fetch the layout once (revalidated, so an updated JSON is picked up). */
 export async function loadChicagoLayout() {
   if (_layout) return _layout;
-  const r = await fetch(LAYOUT_URL, { cache: 'no-cache' });
+  mapFilesAhead(LAYOUT_URL, SF_SITE_URL, MILL_URL, GRANT_URL, CAMPUS_URL, AIC_URL, PIER_URL, SIGNALS_URL, STATUES_URL);
+  const r = await mapFile(LAYOUT_URL);
   if (!r.ok) throw new Error(`chicago layout: HTTP ${r.status}`);
   _layout = _normalizeLayout(await r.json(), { freeway: 5, least: { side: 1.6, h: 1.1 } });
   // (what stands in a landmark, or whole in another lot, is not built, and a lot a house wide gets a house: lots.js)
@@ -88,40 +89,40 @@ export async function loadChicagoLayout() {
   _layout.buildings = settleLots(_layout, { made: (lm) => !oneOff.has(lm.id), keep: (o) => o.podiumOf });
   // Optional Soldier Field site polygons (cartographer); the level builds without them
   try {
-    const sr = await fetch(SF_SITE_URL, { cache: 'no-cache' });
+    const sr = await mapFile(SF_SITE_URL);
     if (sr.ok) _layout.sfSite = _normalizeSite(await sr.json());
   } catch (e) { /* no site dressing */ }
   try {
-    const mr = await fetch(MILL_URL, { cache: 'no-cache' });
+    const mr = await mapFile(MILL_URL);
     if (mr.ok) _layout.mill = await mr.json();
   } catch (e) { /* no park / harbour detail */ }
   try {
-    const gr = await fetch(GRANT_URL, { cache: 'no-cache' });
+    const gr = await mapFile(GRANT_URL);
     if (gr.ok) _surveyedPark(_layout, await gr.json());
   } catch (e) { /* the old park: a grid of paths */ }
   try {
-    const cr = await fetch(CAMPUS_URL, { cache: 'no-cache' });
+    const cr = await mapFile(CAMPUS_URL);
     if (cr.ok) _surveyedPark(_layout, await cr.json(), 'campus');
   } catch (e) { /* bare lawns */ }
   try {
-    const ar = await fetch(AIC_URL, { cache: 'no-cache' });
+    const ar = await mapFile(AIC_URL);
     if (ar.ok) _layout.aic = await ar.json();
   } catch (e) { /* the museum as a model on a lawn */ }
   _layout.pier = { gardens: [], trees: [] };
   try {
-    const pr = await fetch(PIER_URL, { cache: 'no-cache' });
+    const pr = await mapFile(PIER_URL);
     if (pr.ok) _layout.pier = await pr.json();
   } catch (e) { /* the pier without its trees and beds */ }
   try {
-    const tr = await fetch(SIGNALS_URL, { cache: 'no-cache' });
+    const tr = await mapFile(SIGNALS_URL);
     if (tr.ok) _layout.signals = (await tr.json()).signals;
   } catch (e) { /* no traffic lights */ }
   try {
-    const st = await fetch(STATUES_URL, { cache: 'no-cache' });
+    const st = await mapFile(STATUES_URL);
     if (st.ok) _layout.statues = await st.json();
   } catch (e) { /* bare pedestals */ }
   // Kaijupalooza! in Grant Park (see festEnabled for the default)
-  _layout.fest = await loadFest();
+  try { _layout.fest = await loadFest(); } catch (e) { _layout = null; throw e; } // (the next START asks again: not a park without it from then on)
   return _layout;
 }
 

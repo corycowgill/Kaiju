@@ -7,6 +7,7 @@
 // and flagpoles are props that tip over (propFall.js); a pavilion or a plinth is a building in a mesh shared by many (oneMesh.js);
 // what a kaiju can pull up and throw has a mesh of its own (place with own).
 import { Q_LOW } from '../quality.js';
+import { mapFile } from '../assetCache.js';
 import { drape } from '../groundStand.js';
 import * as THREE from 'three';
 import { Paint, sfStone, smooth, rect } from './sfPaint.js';
@@ -30,7 +31,7 @@ let _survey = null, _mats = null;
 /** The survey's file, once (null: the city goes without). */
 export async function loadParks(url) {
   if (_survey) return _survey;
-  try { const r = await fetch(url, { cache: 'no-cache' }); if (r.ok) _survey = await r.json(); } catch (e) { /* no parks */ }
+  try { const r = await mapFile(url); if (r.ok) _survey = await r.json(); } catch (e) { /* no parks */ }
   return _survey;
 }
 // (footprints that are no houses: the old market's arch in Walton Square, the pavilion of Woh Hei Yuen)

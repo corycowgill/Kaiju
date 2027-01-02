@@ -8,7 +8,7 @@ import { clone as skinnedClone } from 'three/addons/utils/SkeletonUtils.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { Rig, weld } from './armyRig.js';
 import { ARMY_K } from './scale.js';
-import { cachedFetch, normalizeGLTFMaterials, disposeInstance, withParseSlot, reportLoadError, assetURL } from './assetCache.js';
+import { cachedFetch, normalizeGLTFMaterials, disposeInstance, withParseSlot, reportLoadError, assetURL, PictureLoader } from './assetCache.js';
 import { MINI } from './miniKaiju.js';
 /** How high a gunner takes the kaiju's feet to be: a leap is led by half; a small one may be up a tower, and stay there. */
 const aimY = (y) => (MINI.k < 1 ? y : y * .5);
@@ -174,8 +174,10 @@ async function _loadBipedSet(file, animFiles, label, onProgress, startIdx, total
   return { scene, animations, nextIdx: idx };
 }
 
+/** Is the infantry's model here? (Without it nobody is sent: no people of boxes.) */
+export const hasSoldiers = () => !!_templates.soldier;
 /**
- * Load all enemy GLB templates. Call once at startup before spawning enemies.
+ * Load all enemy GLB templates, before spawning enemies; what is here already is not loaded again. Returns whether all of it is here.
  * @param {Function} [onProgress] - (loaded, total, label) callback
  */
 export async function loadEnemyTemplates(onProgress, only = null /* these vehicles and nobody on foot: the first visit's street */) {
@@ -187,7 +189,7 @@ export async function loadEnemyTemplates(onProgress, only = null /* these vehicl
   let loaded = 0;
 
   for (const { key, url } of staticFiles) {
-    try {
+    if (!_templates[key]) try {
       const s = weld((await _cachedGLB(url)).scene), lit = new Set(); // (one mesh, its parts bones: armyRig.js)
       s.traverse((o) => {
         if (!o.isMesh) return;
@@ -205,22 +207,22 @@ export async function loadEnemyTemplates(onProgress, only = null /* these vehicl
 
   if (only) return;
   // Load soldier biped
-  const soldierResult = await _loadBipedSet(SOLDIER_FILE, SOLDIER_ANIMS, 'soldier', onProgress, loaded, total);
+  const soldierResult = _templates.soldier ? { nextIdx: loaded + soldierAnimCount } : await _loadBipedSet(SOLDIER_FILE, SOLDIER_ANIMS, 'soldier', onProgress, loaded, total);
   if (soldierResult.scene) {
     _templates.soldier = { scene: soldierResult.scene, animations: soldierResult.animations };
   }
   loaded = soldierResult.nextIdx;
 
   // Load mech biped
-  const mechResult = await _loadBipedSet(MECH_FILE, MECH_ANIMS, 'mech', onProgress, loaded, total);
+  const mechResult = _templates.mech ? { nextIdx: loaded + mechAnimCount } : await _loadBipedSet(MECH_FILE, MECH_ANIMS, 'mech', onProgress, loaded, total);
   if (mechResult.scene) {
     _templates.mech = { scene: mechResult.scene, animations: mechResult.animations };
   }
   loaded = mechResult.nextIdx;
   // The boss mech's livery, on the mech's own UVs: dark armour, and a mask of its lights
-  if (_templates.mech) {
+  if (_templates.mech && !_templates.bossLivery) {
     try {
-      const tl = new THREE.TextureLoader();
+      const tl = new PictureLoader();
       const [map, glow] = await Promise.all([BOSS_LIVERY, BOSS_GLOW].map((u) => tl.loadAsync(assetURL(u))));
       for (const t of [map, glow]) { t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; }
       _templates.bossLivery = { map, glow };
@@ -228,6 +230,7 @@ export async function loadEnemyTemplates(onProgress, only = null /* these vehicl
       reportLoadError('EnemyGLB', BOSS_LIVERY, e);
     }
   }
+  return ['soldier', 'mech', 'bossLivery', ...staticFiles.map((f) => f.key)].every((k) => _templates[k]);
 }
 
 /** Clone a biped template and set up an AnimationMixer with all its clips.

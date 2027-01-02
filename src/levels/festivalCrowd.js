@@ -5,7 +5,8 @@ import { createCrowdRoutes } from './crowdRoutes.js';
 let authoredPerson = null, shirtAtlas = null;
 export async function loadCrowdGeometry() {
   if (authoredPerson) return;
-  const response = await fetch('./assets/viewmodels/festival_person.json');
+  const { mapFile, PictureLoader } = await import('../assetCache.js'); // (the tests' crowd walks without a page)
+  const response = await mapFile('./assets/viewmodels/festival_person.json');
   if (!response.ok) throw new Error('Festival person mesh failed to load');
   const data = await response.json();
   const g = new THREE.BufferGeometry();
@@ -13,7 +14,7 @@ export async function loadCrowdGeometry() {
     g.setAttribute(name,new THREE.Float32BufferAttribute(data[name],size));
   }
   g.setIndex(data.index);g.computeBoundingSphere();
-  shirtAtlas = await new THREE.TextureLoader().loadAsync('./assets/viewmodels/crowd_shirts.png');
+  shirtAtlas = await new PictureLoader().loadAsync('./assets/viewmodels/crowd_shirts.png');
   shirtAtlas.colorSpace=THREE.SRGBColorSpace;shirtAtlas.anisotropy=4;
   authoredPerson=g;
 }

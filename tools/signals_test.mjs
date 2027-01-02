@@ -6,8 +6,8 @@ import fs from 'node:fs';
 globalThis.window ??= globalThis; globalThis.location ??= { search: '?fest=0', href: 'http://localhost/', hostname: 'localhost' };
 globalThis.fetch = async (u) => {
   const f = new URL('../' + String(u).replace(/^\.\//, '').split('?')[0], import.meta.url);
-  if (!/\.json$/.test(f.pathname) || /_fest/.test(f.pathname) || !fs.existsSync(f)) return { ok: false, status: 404 };
-  const t = fs.readFileSync(f, 'utf8'); return { ok: true, json: async () => JSON.parse(t), text: async () => t };
+  if (!/\.json$/.test(f.pathname) || /_fest/.test(f.pathname) || !fs.existsSync(f)) return new Response(null, { status: 404 });
+  return new Response(fs.readFileSync(f));
 };
 const S = await import('../src/levels/signals.js'), { LEVEL_KIT } = await import('../src/levels/chicago.js');
 const buildRoadNet = new Function(fs.readFileSync(new URL('../src/city.js', import.meta.url), 'utf8').match(/export function buildRoadNet[\s\S]*?\n}\r?\n/)[0].replace('export ', '') + 'return buildRoadNet;')();

@@ -15,7 +15,7 @@ import { animateCrowd } from './festivalCrowd.js';
 import { loadFestivalPeople, createFestivalPeople, festivalPersonHeight } from './festivalPeople.js';
 import { FAN_H } from '../scale.js';
 import { festivalCrowdWeight } from './chicagoLandscape.js';
-import { assetURL } from '../assetCache.js';
+import { assetURL, mapFile, PictureLoader } from '../assetCache.js';
 
 const FEST_URL = './assets/levels/chicago_fest.json';
 const FEST_BASE = './assets/buildings/chicago/';
@@ -134,7 +134,7 @@ export async function loadFest() {
   if (!festEnabled()) return null;
   await loadFestivalPeople();
   try {
-    const r = await fetch(FEST_URL, { cache: 'no-cache' });
+    const r = await mapFile(FEST_URL);
     if (!r.ok) return null;
     const J = await r.json();
     const pt = (p) => [+p[0], +p[1]];
@@ -413,7 +413,7 @@ function _canvas(w, h) {
   c.width = w; c.height = h;
   return c;
 }
-const _loadImg = (file, fn) => new THREE.ImageLoader().load(assetURL(TEX_BASE + file), fn, undefined, () => {});
+const _loadImg = (file, fn) => new PictureLoader().load(assetURL(TEX_BASE + file), (t) => fn(t.image), undefined, () => {});
 
 /** The KAIJUPALOOZA! lettering on a navy panel, sized to the panel's aspect.
  *  glb: for a GLB quad (glTF UVs, origin top-left: no flipY). */

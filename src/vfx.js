@@ -17,7 +17,7 @@ import * as THREE from 'three';
 import { powerBuilders, puffs, PowerEffect, randStable } from './powerVfx.js';
 import { FxMesh, installFxBatch, sheetLayer, warmSheets, setFxLamps, FX_FLIP, FX_RAMP, FLIP_MAX_SIZE, FLIP_MAX_ANG, FLIP_FADE_NEAR, FLIP_FADE_FAR } from './fxBatch.js';
 import { QUALITY_PROFILE, LEGACY_VFX, Q_HIGH, isMobile } from './quality.js';
-import { disposeInstance, markShared, warnOnce, reportLoadError, unpackTexture } from './assetCache.js';
+import { disposeInstance, markShared, warnOnce, reportLoadError, unpackTexture, PictureLoader } from './assetCache.js';
 
 let initialized = false;
 
@@ -33,7 +33,7 @@ const builders = Object.create(null);
 // effect uses flipbooks yet, but the cache is wired up for when one
 // does.
 const _flipbookCache = new Map();
-const _loader = new THREE.TextureLoader();
+const _loader = new PictureLoader();
 
 function _resolveFlipbookURL(baseName) {
   // The 'med' profile is shared by desktop and phones; phones below HIGH

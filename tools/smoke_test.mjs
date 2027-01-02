@@ -318,8 +318,13 @@ if (winter) await step('snow', () => { dressSnow(scene); city.forEachCarMaterial
 afterStart = true; // (the run starts: from here on nothing may be fetched)
 const spawned = {};
 let traffic = { cars: [], civs: [] };
+// (the same cars in every run, and a police car always among them: phones are at the edge of their mesh budget)
+const sameDice = (fn) => { const was = Math.random; let s = 7; Math.random = () => ((s = (s * 16807) % 2147483647) / 2147483647); try { return fn(); } finally { Math.random = was; } };
 await step('spawn cars/civilians', () => {
-  traffic = { cars: city.spawnCars(scene, 8, 380, 40), civs: city.spawnCivilians(scene, 8, 350) };
+  traffic = sameDice(() => ({ cars: city.spawnCars(scene, 8, 380, 40), civs: city.spawnCivilians(scene, 8, 350) }));
+  const police = city.standCar(scene, level === 'dc' ? 'patrol_mpd' : 'police', city.streetPoints(0, 0, 0, 1e4, 20)[0]);
+  if (!police) fail('no police car'); else traffic.cars.push(police);
+  if (police && level !== 'dc' && !police._flash !== (Q.isMobile && Q.Q_LOW)) fail('the police car: its lamps flash everywhere but on a phone at LOW'); // (Washington's has painted ones)
   spawned.Civilian = traffic.civs[0];
   for (const c of traffic.cars) c.update(0.5, world, new THREE.Vector3(1e4, 0, 1e4), 380, 40); // drive (and turn) a little
 });
@@ -2094,7 +2099,7 @@ await step('rampage', async () => {
   } finally { delete performance.now; world.noStructure = true; }
   world.time = tFall;
   for (const c of traffic.cars.slice(0, 4)) c.explode(world);
-  traffic.cars.push(...city.spawnCars(scene, 2, 380, 40));
+  traffic.cars.push(...sameDice(() => city.spawnCars(scene, 2, 380, 40)));
   const far = new THREE.Vector3(1e4, 0, 1e4);
   for (let f = 0; f < 30; f++) {
     for (const c of traffic.cars) c.update(1 / 60, world, far, 380, 40);

@@ -2711,10 +2711,34 @@ window.__boot = (function () {
     el.classList.add('out');
     setTimeout(function () { el.remove(); }, fade ? 400 : 0);
   }
+  /** Is the server there, and not refusing (429, 503)? One small file is asked for before the page asks for its four hundred once more,
+   *  and a page loaded anew while it refuses would be the browser's own error. So: wait for as long as it says, or as long as the game's
+   *  files do (assetCache.js), after a minute of that more seldom. say(seconds left), every second of it; then go(); no() if nothing answers. */
+  var WAITS = [3, 6, 8, 8, 8, 8, 15, 30, 60];
+  api.ask = function (say, go, no) {
+    var n = 0, lost = 0;
+    (function ask() {
+      fetch('./src/quality.js?again=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+        if (r.status !== 429 && r.status !== 503) return go();
+        var h = r.headers.get('retry-after'), s = Math.ceil(Math.max(h ? +h || (Date.parse(h) - Date.now()) / 1000 || 0 : 0, WAITS[Math.min(n++, WAITS.length - 1)]));
+        (function wait() { if (s <= 0) return ask(); say(s--); setTimeout(wait, 1000); })();
+      }, function () { if (++lost > 1) no(); else setTimeout(ask, 3000); });
+    })();
+  };
+  api.busy = function (s) { return 'THE SERVER IS BUSY \u00b7 TRYING AGAIN IN ' + s + ' S'; };
   /** The game's own code did not arrive. One file of the four hundred that the server was too busy for is enough, and the page
    *  cannot ask for that one again: so it loads anew by itself, twice at the most (what has arrived is kept by the browser, it
    *  is the missing one that is fetched). Still nothing (offline, a filter in between): say so, not two minutes of a bar and a dead menu. */
-  var TRIES = 'kh_boot_tries';
+  var TRIES = 'kh_boot_tries', button = null;
+  function reload() {
+    if (button) return;
+    button = document.createElement('button');
+    button.type = 'button'; button.textContent = 'RELOAD'; button.className = 'start-btn'; button.style.cssText = 'margin-top:18px;pointer-events:auto';
+    button.onclick = function () { location.reload(); };
+    st.after(button); button.focus();
+    window.removeEventListener('keydown', onKey, true);
+  }
+  function lost() { st.textContent = 'COULD NOT LOAD THE GAME'; reload(); }
   function again() {
     if (navigator.onLine === false) return false;
     try {
@@ -2723,20 +2747,24 @@ window.__boot = (function () {
       sessionStorage.setItem(TRIES, (n + 1) + ' ' + now);
       if (sessionStorage.getItem(TRIES) !== (n + 1) + ' ' + now) return false;
       st.textContent = 'A FILE DID NOT ARRIVE \u00b7 TRYING AGAIN';
-      setTimeout(function () { location.reload(); }, n ? 5000 : 1500);
+      setTimeout(function () {
+        api.ask(function (s) { st.textContent = api.busy(s); reload(); },
+          function () { try { sessionStorage.setItem(TRIES, (n + 1) + ' ' + Date.now()); } catch (e) { /* counted above */ } location.reload(); }, lost);
+      }, n ? 5000 : 1500);
       return true;
     } catch (e) { return false; } // (no storage: it could not count, and would go on for ever)
   }
   api.fail = function () {
     if (gone || api.done || api.failed) return;
-    api.failed = true;
-    if (again()) return;
-    st.textContent = 'COULD NOT LOAD THE GAME';
-    var b = document.createElement('button');
-    b.type = 'button'; b.textContent = 'RELOAD'; b.className = 'start-btn'; b.style.cssText = 'margin-top:18px;pointer-events:auto';
-    b.onclick = function () { location.reload(); };
-    st.after(b); b.focus();
-    window.removeEventListener('keydown', onKey, true);
+    api.failed = true; st.style.display = 'block'; // (hidden after the first visit's street)
+    if (!again()) lost();
+  };
+  /** The same in the first visit's street: it waits for the server over its black, then goes to the menu. */
+  api.leave = function () {
+    var say = document.createElement('div'), go = function () { window.__taste.leave(null); };
+    say.style.cssText = "position:absolute;left:0;right:0;bottom:8vh;text-align:center;font:400 15px/1.4 'Bebas Neue',sans-serif;letter-spacing:4px;color:rgba(255,230,200,.7)";
+    document.getElementById('ft-black').appendChild(say);
+    api.ask(function (s) { say.textContent = api.busy(s); }, go, go);
   };
   api.finish = function () {
     if (api.done || api.failed) return;
@@ -3672,7 +3700,7 @@ if (window.__taste.on) (function (m) {
   function add(src, attrs) { var s = document.createElement('script'); s.type = 'module'; s.src = src; for (var k in attrs) s[k] = attrs[k]; document.body.appendChild(s); }
   var taste = window.__taste;
   if (!taste.on) window.__boot.arm();
-  add('./src/game.js?v=1.42.0', { async: false, onerror: function () { if (taste.on) taste.leave(null); else window.__boot.fail(); } });
+  add('./src/game.js?v=1.42.0', { async: false, onerror: function () { if (taste.on) window.__boot.leave(); else window.__boot.fail(); } });
   if (!taste.on) add('./src/intro.js?v=1.42.0', { async: true }); // (the menu's pictures, clips and fonts)
 })();
 </script>

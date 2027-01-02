@@ -4,7 +4,7 @@ globalThis.window = { matchMedia: () => ({ matches: false }), innerWidth: 1600, 
 globalThis.location = window.location; globalThis.screen = { width: 1600, height: 900 }; globalThis.localStorage = { getItem: () => null, setItem() {} };
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => new Proxy({}, { get: (t, k) => (k === 'measureText' ? (s) => ({ width: s.length * 15 }) : /Gradient/.test(String(k)) ? () => ({ addColorStop() {} }) : t[k] ?? (() => {})), set: (t, k, v) => { t[k] = v; return true; } }) }), addEventListener() {}, createElementNS: () => ({ addEventListener() {}, removeEventListener() {}, style: {} }) };
 const fs = await import('node:fs'), root = new URL('../', import.meta.url);
-globalThis.fetch = async (u) => { const p = new URL(String(u).replace(/^\.\//, '').split('?')[0], root); return fs.existsSync(p) ? { ok: true, json: async () => JSON.parse(fs.readFileSync(p, 'utf8')) } : { ok: false, status: 404 }; };
+globalThis.fetch = async (u) => { const p = new URL(String(u).replace(/^\.\//, '').split('?')[0], root); return fs.existsSync(p) ? new Response(fs.readFileSync(p)) : new Response(null, { status: 404 }); };
 const { loadDcLayout } = await import('../src/levels/dc.js'), L = await loadDcLayout();
 const { BUILT } = await import('../src/levels/dcBuildings.js');
 const rings = Object.fromEntries(BUILT.filter((e) => e.ring?.length).map((e) => [e.id, { x: e.x, z: e.z, rot: e.rot || 0, ring: e.ring }]));

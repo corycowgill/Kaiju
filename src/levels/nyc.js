@@ -17,7 +17,7 @@ import { furnitureUPM } from '../scale.js';
 import { parkCars } from './parkedCars.js';
 import { cityLights } from './signals.js';
 import { crown } from './outskirts.js';
-import { assetURL } from '../assetCache.js';
+import { assetURL, mapFile, mapFilesAhead, PictureLoader } from '../assetCache.js';
 import { splashPool } from './chicago_harbor.js';
 import { bakeShoreField, makeWaterMaterial, waterUniforms, waterFX, calmWater } from './chicago_water.js';
 import { buildArena, arenaNoTree, setArenaSite } from './chicago_arena.js';
@@ -101,7 +101,8 @@ let _layout = null;
 /** Fetch the layout once (revalidated, so an updated JSON is picked up). */
 export async function loadNycLayout() {
   if (_layout) return _layout;
-  const r = await fetch(LAYOUT_URL, { cache: 'no-cache' });
+  mapFilesAhead(LAYOUT_URL, TREES_URL, SURROUND_URL, DETAIL_URL, SIGNALS_URL, PARKS_URL, STREETS_URL);
+  const r = await mapFile(LAYOUT_URL);
   if (!r.ok) throw new Error(`nyc layout: HTTP ${r.status}`);
   const raw = await r.json();
   if (_HEROES.length) {
@@ -132,7 +133,7 @@ export async function loadNycLayout() {
   // false: no survey, no fetch and no 404)
   if (raw.meta?.trees !== false) {
     try {
-      const tr = await fetch(TREES_URL, { cache: 'no-cache' });
+      const tr = await mapFile(TREES_URL);
       if (tr.ok) _layout.trees = (await tr.json()).trees || null;
     } catch (e) { /* no tree survey */ }
   }
@@ -140,20 +141,20 @@ export async function loadNycLayout() {
   for (const [key, url] of [['surround', SURROUND_URL], ['detail', DETAIL_URL]]) {
     if (raw.meta?.[key] === false) continue;
     try {
-      const r = await fetch(url, { cache: 'no-cache' });
+      const r = await mapFile(url);
       if (r.ok) _layout[key] = await r.json();
     } catch (e) { /* optional */ }
   }
   try {
-    const sg = await fetch(SIGNALS_URL, { cache: 'no-cache' });
+    const sg = await mapFile(SIGNALS_URL);
     if (sg.ok) _layout.signals = (await sg.json()).signals;
   } catch (e) { /* no traffic lights */ }
   try {
-    const pk = await fetch(PARKS_URL, { cache: 'no-cache' });
+    const pk = await mapFile(PARKS_URL);
     if (pk.ok) parksInLayout(_layout, await pk.json(), LK.pointInPoly);
   } catch (e) { console.warn('[nyc] the parks as they were:', e.message); }
   try {
-    const st = await fetch(STREETS_URL, { cache: 'no-cache' });
+    const st = await mapFile(STREETS_URL);
     if (st.ok) streetsInLayout(_layout, await st.json());
   } catch (e) { console.warn('[nyc] the streets as they were:', e.message); }
   if (!isMobile) await loadFestivalPeople().catch((e) => console.info('[nyc] the crowd did not load:', e.message)); // (who walks its pavements: nycPeople.js)
@@ -321,7 +322,7 @@ function nycMats(M) {
   };
   // nyc-design's tiling fallback facades (assets/textures/nyc_fallback_*): glass curtain wall,
   // limestone ashlar, tan brick; UVs are world-tiled per face by _tileUVs (tile in u)
-  const tl = new THREE.TextureLoader(), tex = (f, srgb) => {
+  const tl = new PictureLoader(), tex = (f, srgb) => {
     const t = tl.load(assetURL('./assets/textures/' + f));
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; if (srgb) t.colorSpace = THREE.SRGBColorSpace;
     return t;
@@ -1148,7 +1149,7 @@ export function buildNyc(scene, world, opts, K) {
     const tex = new THREE.CanvasTexture(cv);
     tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = 4;
     const led = new THREE.MeshBasicMaterial({ map: tex, vertexColors: true, fog: true });
-    new THREE.TextureLoader().load(assetURL('./assets/textures/nyc_billboards.jpg'), (t) => {
+    new PictureLoader().load(assetURL('./assets/textures/nyc_billboards.jpg'), (t) => {
       t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
       t.offset.copy(tex.offset); tex.dispose(); tex.image = t.image; tex.needsUpdate = true; t.dispose(); tsTex.dispose(); tsTex.needsUpdate = true; // (dispose: the canvas was on the card already, in storage of its size)
     }, undefined, () => { /* the canvas stays */ });

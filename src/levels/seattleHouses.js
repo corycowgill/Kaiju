@@ -6,6 +6,7 @@
 // down like any other. Units: .2 u a metre. +X east, -Z north. Desktop only.
 import * as THREE from 'three';
 import { Skin, turnOf, grow, METAL, SHINY, GLOW } from './seattleKit.js';
+import { mapFile } from '../assetCache.js';
 
 const URL_ = './assets/levels/seattle_houses.json', BAY = 0.625;
 const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -32,9 +33,10 @@ let _data = null;
 /** id -> house. Empty when the file is not there: the map's models stand in. */
 export async function loadHouses() {
   if (_data) return _data;
-  const r = await fetch(URL_, { cache: 'no-cache' }).catch(() => null), j = r && r.ok ? await r.json() : null, m = new Map();
+  const r = await mapFile(URL_).catch(() => null), j = r && r.ok ? await r.json() : null, m = new Map();
   if (j) for (const [id, k, a, b, lv, name, parts] of j.houses) m.set(id, { id, k: j.kinds[k], a: j.stuffs[a], b: j.stuffs[b], lv, name, h: Math.max(...parts.map((p) => p[2])) * 0.02, parts: parts.map(([P, lo, hi, f]) => ({ R: Array.from({ length: P.length / 2 }, (_, i) => [P[i * 2] * 0.02, P[i * 2 + 1] * 0.02]), lo: lo * 0.02, hi: hi * 0.02, f })) });
-  return (_data = m);
+  if (j) _data = m; // (did not come: asked for again)
+  return m;
 }
 
 /** The sides of a plan: { l, x, z, ry, A, B: its ends, left and right from outside, f: 0 shut in, 1 open, 2 at a street, 3 the front, shops: hung there already } */
