@@ -6088,7 +6088,7 @@ function _uproot(b) {
   if (b._stPlan) _stPlanDrop(b);
   if (b._grid) b._grid.remove(b);
   b.destroyed = true; b.hp = 0;
-  _chunkWorld?.ground?.freed?.(b);
+  _G?.freed?.(b); // (the blows beside it reach over its lot now)
   return g;
 }
 /** ...and where it comes down it breaks: its rubble, its dust, and it counts as brought down. */
@@ -6606,6 +6606,9 @@ function _resetFalls() {
   _wrecks.length = 0; _dropCores(); _dropFires(); _dropScorch();
   for (const m of _wreckMats.values()) m.dispose();
   _wreckMats.clear(); _dropPieces(); _fallVAO.clear();
+  // (the flying chunks are kept for the next city: one that still named its building kept the whole old city in memory)
+  for (const l of _debrisPool.values()) for (const m of l) m._of = null;
+  for (const m of _boxDebrisPool) m._of = null;
 }
 
 // ---- The falls' shaders, behind the loading screen (stageDestruction, below).

@@ -38,6 +38,7 @@ import { isMobile, Q_HIGH, Q_LOW } from '../quality.js';
 import { lookData, setKaijuGlow, setLookFxDip } from '../look.js';
 import { settleKaijuPowers, spawnPowerAccent } from '../kaijuPowers.js';
 import { SIGNATURES } from './signatures.js';
+import { bodyFalls } from '../groundFall.js';
 
 const FULL = !isMobile && !Q_LOW;                 // desktop MED / HIGH: every layer
 const PM = !isMobile ? (Q_HIGH ? 1 : Q_LOW ? 0.35 : 0.6) : (Q_LOW ? 0.2 : 0.35); // particle count multiplier
@@ -784,6 +785,7 @@ export function createVfx(ctx, W) {
     trail: { on: false, type: '', dx: 0, dz: 1, t: 0, acc: 0, dacc: 0, by: 'player', px: 0, py: 0, pz: 0, paths: [mkPath(), mkPath(), mkPath(), mkPath(), mkPath()] },
     tele: { on: false, t: 0, dur: 0, after: 0, heavy: false, both: false, hand: 'handR', paths: [mkPath(), mkPath()] },
     glow: 0, glowHex: -1, cbAcc: 0,
+    bed: null, // the last hollow it has made (hollow, plough)
   });
   const st = { player: mkSt(), rival: mkSt() };
   const fighter = (id) => (id === 'player' || id === 'rival' ? W[id] : null);
@@ -967,8 +969,26 @@ export function createVfx(ctx, W) {
     spray('tide', x, 1.5, z, cnt(24 + 20 * w), 60 + 26 * w, 1.6, SEA);
     P(E_BURST, M_BILL, x, 5, z, 0, 0, 0, 0.35, 20 + 12 * w, 34 + 20 * w, PALE, 0.9, 0, 0, rnd() * TAU, 0, 1, 0, 0.4, 0, 0, 14, 50);
   }
-  /** A body hits the ground at (x, z). w: 0.2 (stumble) .. 1 (press slam) .. 1.6 (finisher). */
-  function fxSlam(x, z, w, col, opts = 0) {
+  /** The street gives under f, as long as f is, from its feet to its head: (x, z) is its middle; w, late as below. Not in the ring, nor
+   *  on water or a deck (groundFall.js). True: there is a hollow. */
+  function hollow(f, x, z, w, late) {
+    const y = f.root.rotation.y, sn = Math.sin(y) * f.hc, cs = Math.cos(y) * f.hc;
+    if (late) { x -= sn; z -= cs; } // (it still stands on its feet there)
+    st[f.id].bed = late ? null : { x: x - sn, z: z - cs, px: x - sn, pz: z - cs, t: T, w };
+    return bodyFalls(ctx.world, x + sn, z + cs, x - sn, z - cs, f.hc * 2, late ? ctx.world.time + late : undefined, Math.min(1.45, w * 0.95));
+  }
+  /** Thrown down, it slides on over its back: it takes the hollow along, to where it comes to rest. (Measured at its head: it slews round.) */
+  function plough(f, s, dt) {
+    const L = s.bed, p = f.root.position, r = f.root.rotation;
+    if (!L || dt <= 0) return;
+    if (T - L.t > 2.5 || r.x > -1 || p.y > f.lieY + 9) { s.bed = null; return; } // (at rest, on its feet, or in someone's arms)
+    const hx = p.x - Math.sin(r.y) * f.hc * 2, hz = p.z - Math.cos(r.y) * f.hc * 2, far = Math.hypot(hx - L.x, hz - L.z), v = Math.hypot(hx - L.px, hz - L.pz) / dt;
+    L.px = hx; L.pz = hz;
+    if (p.y < f.lieY + 0.6 && (far > 6 || (far > 1.5 && v < 6))) hollow(f, p.x - Math.sin(r.y) * f.hc, p.z - Math.cos(r.y) * f.hc, Math.max(0.55, L.w * 0.75)); // (shallower as it slows)
+  }
+  /** A body hits the ground at (x, z). w: 0.2 (stumble) .. 1 (press slam) .. 1.6 (finisher). f: whose, if the ground is to take its
+   *  shape; late: s until its back is down. */
+  function fxSlam(x, z, w, col, opts = 0, f = null, late = 0) {
     if (T - lastSlamT < 0.15 && Math.hypot(x - lastSlamX, z - lastSlamZ) < 16) return; // knockdown + throw:land of one fall
     lastSlamT = T; lastSlamX = x; lastSlamZ = z;
     if (ctx.isWater(x, z)) { waterBurst(x, z, Math.min(1.3, w)); return; }
@@ -976,7 +996,7 @@ export function createVfx(ctx, W) {
     // the floor: broken where the body came down, glowing in its cracks for a moment, and thrown into a wave right across the ring
     if (w > 0.35) {
       const rot = rnd() * TAU;
-      D(x, z, R * 2.3, CHAR, 0.95, CRACK_LIFE, rot);
+      if (!f || !hollow(f, x, z, w, late)) D(x, z, R * 2.3, CHAR, 0.95, CRACK_LIFE, rot); // (painted, where nothing can give)
       embered(x, z, R * 2.3, 1.1 + w, col, 1.1, rot);
     }
     ripple(x, z, Math.min(16, R * 0.5), Math.min(52, R * (1.7 + 0.8 * w1)), 0.6 + 0.3 * w1, 5 + 2.5 * w1, 0.55 + 0.35 * w1);
@@ -1632,7 +1652,7 @@ export function createVfx(ctx, W) {
     if (V) st[V.id].trail.on = false;
     if (A) st[A.id].trail.on = false;
     lastSlamT = -9;
-    fxSlam(x, z, 1.6, col);
+    fxSlam(x, z, 1.6, col, 0, V);
     cameras(70, 1.8);
     if (ctx.isWater(x, z)) return;
     // -- shared. The ground first: a second crater as wide as a city block, glowing for seconds; the floor in a wave; earth, stones
@@ -2186,7 +2206,7 @@ export function createVfx(ctx, W) {
   function resetState() {
     for (const id of ['player', 'rival']) {
       const s = st[id];
-      s.auraAcc = 0; s.full = false; s.exhausted = false; s.steamAcc = 0; s.blockK = 0; s.stunT = 0; s.trail.on = false; s.tele.on = false; s.tele.after = 0;
+      s.auraAcc = 0; s.full = false; s.exhausted = false; s.steamAcc = 0; s.blockK = 0; s.stunT = 0; s.trail.on = false; s.tele.on = false; s.tele.after = 0; s.bed = null;
     }
     for (const t of teles) t.on = false;
     for (const e of ems) e.on = false;
@@ -2207,6 +2227,7 @@ export function createVfx(ctx, W) {
       if (dt > 0) tickEmitters(dt);
       tickLater();
       tickFighter(a, st.player, dt); tickFighter(b, st.rival, dt);
+      plough(a, st.player, dt); plough(b, st.rival, dt);
       tickLock(dt); tickTeles(dt); tickFinisher(dt);
       if (dt > 0) { tickSig('player', dt); tickSig('rival', dt); }
       // (where the two of them are, for the dust that would come between them and the lens)
@@ -2357,7 +2378,7 @@ export function createVfx(ctx, W) {
         const sf = sigFx[e.who], hd = W.grapple && W.grapple.hold, w = Math.min(1.25, 0.45 + (e.impact || 0.5) * 0.8);
         const last = sf && sf.def && !(hd && hd.phase === 'sig' && hd.who === e.who); // the signature is down
         if (e.surface === 'water') { lastSlamT = T; lastSlamX = e.x; lastSlamZ = e.z; waterBurst(e.x, e.z, w); }
-        else if (e.surface !== 'building' && e.surface !== 'ropes') fxSlam(e.x, e.z, w, colOf(e.who)); // (building:impact / rope:rebound draw those)
+        else if (e.surface !== 'building' && e.surface !== 'ropes') fxSlam(e.x, e.z, w, colOf(e.who), 0, V); // (building:impact / rope:rebound draw those)
         if (last) { if (e.surface !== 'water') elemImpact(e.who, e.x, e.z, w); sf.def = null; } // its element on top of the slam
       });
       on(EV.BUILDING_IMPACT, fxBuilding);
@@ -2391,7 +2412,7 @@ export function createVfx(ctx, W) {
       });
       on(EV.KNOCKDOWN, (e) => {
         if (e.cause === 'finisher') return;
-        fxSlam(e.x, e.z, Math.min(1.1, 0.35 + (e.impact || 0.4) * 0.7), colOf(e.by === 'player' || e.by === 'rival' ? e.by : e.who));
+        fxSlam(e.x, e.z, Math.min(1.1, 0.35 + (e.impact || 0.4) * 0.7), colOf(e.by === 'player' || e.by === 'rival' ? e.by : e.who), 0, fighter(e.who), e.cause === 'ko' ? 0.42 : 0); // (a knockout is told as it begins to go over)
       });
       on(EV.GETUP, (e) => { dustRing(e.x, e.z, cnt(7), 8, 10, 22, 4, 9, 0.9, DUST, 0.5); const f = fighter(e.who); if (f) hide(f, e.x, 6, e.z, 0, 0, cnt(4), 0.5); });
       on(EV.PIN_COUNT, fxPinCount);

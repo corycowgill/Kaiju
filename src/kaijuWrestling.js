@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { StructureRayQuery } from './structureRayQuery.js';
+import { bodyFalls } from './groundFall.js';
 
 const GRAB_RANGE = 24;
 const HOLD_GAP = 13;
@@ -251,6 +252,12 @@ export class KaijuWrestling {
     this.feedback(kind);
   }
 
+  /** A kaiju comes down flat on its back, its feet where its root is: the street gives under the length of it (groundFall.js). */
+  flatten(root, hard) {
+    const p = root.position, yaw = root.rotation.y, tall = THREE.MathUtils.clamp(root.userData.wrestleHeight || 25, 18, 32);
+    bodyFalls(this.world, p.x, p.z, p.x - Math.sin(yaw) * tall, p.z - Math.cos(yaw) * tall, tall, this.world.time, hard);
+  }
+
   breakBuilding(building, point) {
     building.damage(Infinity, point, this.world);
   }
@@ -406,6 +413,7 @@ export class KaijuWrestling {
       this.breakBuilding(wall.building, this.hit);
     }
     this.impact(position, 'slam');
+    if (!wall) this.flatten(defender.root, 1.05); // (at a wall it lies in the rubble)
     action.phase = 'recover';
     action.knockdown = defender.root;
     action.time = 0;
@@ -449,6 +457,7 @@ export class KaijuWrestling {
     action.knockdown = hit ? defender.root : attacker.root;
     action.paired = hit;
     action.knockdown.rotation.set(-1.38, action.knockdown.rotation.y, 0, 'YXZ');
+    if (!wall) this.flatten(action.knockdown, .65);
     if (hit) {
       defender.glb.resetAnim();
       this.damage(defender, attacker.config.stats.melee * 1.7, attacker);

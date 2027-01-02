@@ -16,7 +16,7 @@ function street() {
     const [h, long] = [[4, 0.5], [0.8, 2], [3, 6]][n % 3];
     im.setMatrixAt(n, new THREE.Matrix4().makeTranslation(x, 0, z)); addFallingProp(x, z, h, long, [{ ims: [im], i: n++ }]);
   }
-  const step = (s) => { for (let t = 0; t < s; t += 1 / 60) { world.time += 1 / 60; field.now = world.time; field.run(1000); tickStand(1 / 60); tickFallingProps(1 / 60); } };
+  const step = (s) => { for (let t = 0; t < s; t += 1 / 60) { world.time += 1 / 60; field.now = world.time; field.run(1000); tickStand(); tickFallingProps(1 / 60); } };
   const blow = (x, z, r, depth) => { field.now = world.time; field.stamp(bowl({ x, z, r, depth, seed: 1 + n++ % 90 }), { t: world.time }); };
   const sound = () => { const M = new THREE.Matrix4(); for (let i = 0; i < 105; i++) { im.getMatrixAt(i, M); for (const v of M.elements) assert.ok(Number.isFinite(v)); } };
   return { world, field, im, step, blow, sound };

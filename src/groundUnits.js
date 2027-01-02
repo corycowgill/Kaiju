@@ -27,7 +27,7 @@ export function unitsOnGround(enemies, dt) {
   if (!broken() && !_any) return;
   _any = false;
   for (const e of enemies) {
-    if (_air(e) || e.dead || e._held || !e.root) continue;
+    if (_air(e) || e.type === 'rival' || e.dead || e._held || !e.root) continue; // (a kaiju stands by its feet: groundPrints.js)
     if (!_stand(e, e.root.position, e.root.rotation.y, dt)) continue;
     e.root.position.y = e._gs.g; _any = true;
   }
