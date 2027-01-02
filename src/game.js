@@ -51,7 +51,7 @@ import { cutLightCost, installFastDraw, quickStill } from './renderPerf.js';
 import { createResolutionState, resolutionForFrame, stepOnlineFrame, frameSeconds } from './framePerformance.js';
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
 import { addGroundCracks } from './groundCracks.js';
-import { groundBlow, groundSkid, bodyFalls, lumpFalls } from './groundFall.js';
+import { groundBlow, sameBlow, groundSkid, bodyFalls, lumpFalls } from './groundFall.js';
 import { GroundDamage } from './groundDamage.js';
 import { carWrecks, tickCarGround, clearWrecks } from './groundCars.js';
 import { unitsOnGround } from './groundUnits.js';
@@ -11523,7 +11523,7 @@ const MODES = {
   wrestling: {
     id: 'wrestling', needsRival: true, ownsKO: true,
     start() {
-      const hooks = { ambient: () => ({cars:[...state.cars],civilians:[...state.civilians]}), makeAmbient: type => (type==='cars'?spawnCars:spawnCivilians)(scene,1,380)[0], disposeEnemy: e => disposeInstance(e.root), collapse: collapseBuilding, enemy: (type,x,z) => _RUN_IN[type] ? new _RUN_IN[type](x,z) : null, artillery: () => state.artyShells, timeScale: () => _lastDt > 0 ? state.slowMoUntil > performance.now() ? state.slowMoScale : 1 : 0 };
+      const hooks = { ambient: () => ({cars:[...state.cars],civilians:[...state.civilians]}), makeAmbient: type => (type==='cars'?spawnCars:spawnCivilians)(scene,1,380)[0], disposeEnemy: e => disposeInstance(e.root), collapse: collapseBuilding, blow: (...a) => sameBlow(world, ...a), enemy: (type,x,z) => _RUN_IN[type] ? new _RUN_IN[type](x,z) : null, artillery: () => state.artyShells, timeScale: () => _lastDt > 0 ? state.slowMoUntil > performance.now() ? state.slowMoScale : 1 : 0 };
       // (the other one left, and the room with them, while this side was loading)
       if (onlineSession && !onlineSession.room) throw Object.assign(new Error('The opponent left while the match was loading'), { loadFailure: true });
       if (onlineSession?.seat === 1) {

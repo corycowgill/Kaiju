@@ -1,6 +1,8 @@
 import { createWorldSync } from './world.js';
 import { EVENTS } from '../wrestling/events.js';
 import { matchConnectionStatus } from './client.js';
+import { LASTING } from './protocol.js';
+const FRESH = 80; // messages (4 s or more) an event is sent with; one that leaves something behind it as long as there is room
 export function createOnlineHost(mode, ctx, client, hooks) {
   let tick = 0,
     eventId = 0,
@@ -61,7 +63,7 @@ export function createOnlineHost(mode, ctx, client, hooks) {
       hold: short(W.grapple.hold),
       pin: short(W.grapple.pin),
       fin: short(W.grapple.fin),
-      events: [...events],
+      events: events.filter((e) => tick - e.tick < FRESH || LASTING.has(e.name)),
       spots: W.spots.networkState(),
       world: sync.capture(),
       result,
@@ -81,6 +83,9 @@ export function createOnlineHost(mode, ctx, client, hooks) {
           const data = {};
           for (const [k, v] of Object.entries(p))
             if (v === null || ['string', 'number', 'boolean'].includes(typeof v)) data[k] = v;
+          // (it comes four times a second, and only the last one counts: it was most of a message)
+          const was = name === 'crowd:intensity' ? events.findIndex((e) => e.name === name) : -1;
+          if (was >= 0) events.splice(was, 1);
           events.push({ id: ++eventId, tick, name, data });
           if (events.length > 128) events.shift();
         });
