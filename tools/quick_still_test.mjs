@@ -29,3 +29,27 @@ test('the lists kept of a scene are those a look at all of it gives', () => {
   check('last');
   const late = new THREE.Object3D(); scene.rest.sift(true); scene.add(late); assert.ok(scene.children.includes(late) && scene.children.length >= all.filter((o) => o.parent === scene).length, 'what comes in the middle of a picture is not lost');
 });
+
+test('what sleeps is in no picture and no shadow until it is woken, and the shadow pass asks only what can cast', () => {
+  const scene = new THREE.Scene(); scene.matrixAutoUpdate = false; quickStill(scene);
+  let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, all = [], dozing = new Set(), away = new Set(); let kept = 0, asked = 0;
+  for (let n = 0; n < 3000; n++) {
+    const r = rnd(), o = all[Math.floor(rnd() * all.length)], there = o && o.parent === scene;
+    if (r < 0.3 || !o) { const k = rnd(), m = k < 0.7 ? new THREE.Mesh() : new THREE.Group(); m.castShadow = k < 0.2; if (k > 0.65) m.add(new THREE.Mesh()); scene.add(m); all.push(m); }
+    else if (r < 0.45 && there) { scene.remove(o); dozing.delete(o); away.delete(o); }
+    else if (r < 0.55 && !o.parent) scene.add(o);
+    else if (r < 0.7 && there) { scene.rest.sleep(o); dozing.add(o); }
+    else if (r < 0.85) { const q = [...dozing][0]; if (q) { scene.rest.wake(q); dozing.delete(q); } }
+    else if (r < 0.9 && there) { scene.rest.hide(o); away.add(o); } else if (r < 0.95 && o) { scene.rest.show(o); away.delete(o); }
+    scene.userData.replay = rnd() < 0.2; scene.updateMatrixWorld(); const full = scene.children;
+    scene.rest.sift(true); const seen = full.filter((c) => !away.has(c) && (scene.userData.replay || !dozing.has(c)));
+    assert.equal(scene.children.length, seen.length, 'none twice, step ' + n); assert.deepEqual(new Set(scene.children), new Set(seen), 'step ' + n);
+    scene.rest.shade(); const cast = scene.children; assert.equal(scene.children, full, 'only the one look'); // (the walk of the shadow pass, and then everything again)
+    assert.equal(new Set(cast).size, cast.length); for (const c of full) if ((c.castShadow || !c.isMesh || c.children.length) && (scene.userData.replay || !dozing.has(c))) assert.ok(cast.includes(c), 'casts, step ' + n);
+    if (!scene.userData.replay) { kept += cast.length; asked += full.length; }
+  }
+  assert.ok(kept < asked * 0.6, `${kept} of ${asked}`);
+  // (told to cast only after it came: within fifteen passes)
+  const late = new THREE.Mesh(); scene.add(late); scene.userData.replay = false; scene.updateMatrixWorld(); scene.updateMatrixWorld(); late.castShadow = true; let n = 0;
+  for (; n < 20; n++) { scene.rest.shade(); if (scene.children.includes(late)) break; } assert.ok(n < 15, 'after ' + n);
+});

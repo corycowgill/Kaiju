@@ -360,3 +360,14 @@ test('kaiju cam tape: arrays of every kind come back as they were, longer, short
   tape.stop();
   for (const k of [39, 30, 17, 3, 12, 26, 38]) { tape.view((k + 1) / 20 + 1e-6); hs.forEach((h, i) => { const n = Math.min(h.a.length, saw[k][i].length); assert.deepEqual(Array.from(h.a.subarray(0, n), (x) => x + 0), Array.from(saw[k][i].subarray(0, n), (x) => x + 0), `${h.T.name} at ${k}`); }); }
 });
+
+test('kaiju cam: a game that misses frames is asked for fewer samples, one that keeps up for all of them', async () => {
+  const any = () => new Proxy(function () {}, { get: (t, k) => (k === Symbol.toPrimitive ? () => '' : k === Symbol.iterator ? function* () {} : k in t ? t[k] : (t[k] = any())), set: (t, k, v) => { t[k] = v; return true; }, apply: () => any() });
+  const g = globalThis, had = { window: g.window, document: g.document, now: performance.now }; g.window = any(); g.document = any();
+  try {
+    const { createKaijuCam } = await import('../src/kaijuCam/kaijuCam.js');
+    const samples = (ms, s = 20) => { let t = 5000; performance.now = () => t; const scene = new THREE.Scene(), root = new THREE.Group(); scene.add(root); const K = createKaijuCam({ scene, kaiju: () => ({ root }) }); K.begin(); for (const end = t + s * 1000; t < end;) { t += ms; root.position.x += 0.1; K.frame(ms / 1000); } const n = K.tape.ticks / s; K.reset(); return n; };
+    const all = samples(1000 / 60); assert.ok(all > 18, `${all} a second`); assert.ok(samples(1000 / 144) > 18, 'of 144');
+    const few = samples(19.5); assert.ok(few > 9 && few < 14.5, `${few} a second`);
+  } finally { performance.now = had.now; g.window = had.window; g.document = had.document; }
+});

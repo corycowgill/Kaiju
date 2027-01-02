@@ -26,3 +26,19 @@ test('...and one that falls has a mesh of its own, once', () => {
   const { scene, all, fell, drawn } = make(), before = drawn(); all[2].collapse(null); all[2].collapse(null);
   assert.deepEqual(fell, [2, 2]); assert.equal(scene.children.length, 2); assert.equal(drawn(), before - 12); assert.ok(all[2].customMesh.isMesh);
 });
+
+test('rooms in far rubble are not drawn: as far as those of a house that stands, a great piece\'s farther, and none flickers', () => {
+  const piece = (r, x) => { const room = { visible: true, castShadow: false, userData: {}, geometry: { userData: { stRooms: true } } }, shell = { visible: true, castShadow: true, userData: {}, geometry: { userData: {} } }; return { r, body: { x, y: 0, z: 0 }, meshes: [shell, room], room, shell }; };
+  const recs = [], cam = new THREE.PerspectiveCamera(60, 1.6, 0.5, 3000); cam.lookAt(1, 0, 0); cam.updateMatrixWorld();
+  const env = { THREE, recs }, run = (load) => new Function('env', `const { THREE, recs } = env, _cullF = new THREE.Frustum(), _cullM = new THREE.Matrix4(), _cullS = new THREE.Sphere(), _cullC = new THREE.Vector3(), _stReplay = false, _structs = [{ meshes: [], W: 1, D: 1, H: 1, x: 0, z: 0 }], _stRecs = recs, _stLoad = ${load};
+    ${fn('function _stShow(im, on) {')}
+    ${fn('function _stCull(camera) {')}
+    return _stCull;`)(env)(cam);
+  const near = piece(3, 90), far = piece(3, 150), great = piece(20, 200), edge = piece(3, 127), from = piece(3, 127); recs.push(near, far, great, edge, from);
+  from.room.visible = false; from.room.userData.kcSleep = true;
+  run(0);
+  assert.deepEqual(recs.map((p) => p.room.visible), [true, false, true, true, false]); assert.ok(recs.every((p) => p.shell.visible));
+  assert.equal(far.room.userData.kcSleep, true); // (the tape takes it as there)
+  run(1); assert.equal(near.room.visible, true); assert.equal(edge.room.visible, false); // (a machine that falls behind: 80 u)
+  far.body.x = 60; run(1); assert.equal(far.room.visible, true);
+});

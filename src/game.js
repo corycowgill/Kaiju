@@ -47,7 +47,7 @@ import { matterShape, matterShapes } from './powerMatter.js';
 import { initAssetCache, getCacheStats, disposeInstance, markShared, reportLoadError, warnOnce, onGLBParsed, canonMaterialMaps, unpackTexture, prefetch, freshPatience, busyFor, serverBusy } from './assetCache.js';
 import { QUALITY, Q_HIGH, Q_MED, Q_LOW, isMobile, QUALITY_PROFILE, GLB_CONTENT, LEGACY_VFX, setQualityAndReload } from './quality.js';
 import { batchCars, batchMovers, resetMoverBatches } from './carBatch.js';
-import { cutLightCost, installFastDraw, quickStill } from './renderPerf.js';
+import { cutLightCost, installFastDraw, keepDrawList, quickStill } from './renderPerf.js';
 import { createResolutionState, resolutionForFrame, stepOnlineFrame, frameSeconds } from './framePerformance.js';
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
 import { addGroundCracks } from './groundCracks.js';
@@ -879,7 +879,7 @@ if (RP.shadows) {
   // it is put back when the render ends.
   const updateMatrices = sun.shadow.updateMatrices;
   sun.shadow.updateMatrices = function (light) {
-    scene.rest?.sift(false);
+    scene.rest?.shade(); // (the pass goes through the scene right after this)
     for (const t of scene.userData.shadowTwins || []) {
       if (!t.near.visible || t.far.visible || !t.near.castShadow) continue;
       t.near.visible = false; t.far.visible = true; t.on = true;
@@ -11943,6 +11943,7 @@ const _viewFrustum = new THREE.Frustum(), _viewPM = new THREE.Matrix4();
 // 5,000-8,000, static tiles and the off-screen crowd (matrixWorldAutoUpdate off: carBatch.js)
 // included. Off, what did not move is left alone.
 scene.matrixAutoUpdate = false; quickStill(scene);
+scene.rest.kept = keepDrawList(scene, renderer, camera, !isMobile); // (for a script to look at: on, and how much of the last picture went that way)
 const _loadingScreenEl = document.getElementById('loading-screen');
 let _lastIdleRender = -Infinity;
 requestAnimationFrame(tick);

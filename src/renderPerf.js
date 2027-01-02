@@ -2,6 +2,8 @@
 //
 //  cutLightCost()     point lights that add nothing to a pixel are not shaded for it
 //  installFastDraw()  three r160's per-draw work, done once per material instead of once per draw
+//  quickStill()       the scene's lists: what may move, what may be seen, what may cast
+//  keepDrawList()     what has not changed since the last picture goes into the next without being asked again
 //
 // three comes from a CDN and is pinned (index.html's import map), so both patch it at run
 // time, and both leave three as it was when what they expect is not there.
@@ -76,31 +78,38 @@ const SAMPLER_2D = 0x8b5e, PMREM = 306, TRIANGLES = 4;
  *  batches, tiles and houses that never move, half of them the near or the far likeness of something whose other likeness is the one
  *  shown. Only to look at each costs a fetch from memory, and a tenth of a frame went on it. So two lists are kept here: of what is to
  *  be asked (not what had matrixWorldAutoUpdate off when it came into the scene), and of what may be seen (not what scene.rest.hide took
- *  off: city.js, for what it makes invisible by distance). scene.children is the second of them from the end of scene.onBeforeRender, where
- *  the distances are looked at, until the shadow pass or the end of the picture, and at all other times everything, as ever. */
+ *  off: city.js, for what it makes invisible by distance; nor what scene.rest.sleep did: carBatch.js, a car with nothing of its own to
+ *  show). scene.children is the second of them from the end of scene.onBeforeRender, where the distances are looked at, until the
+ *  shadow pass or the end of the picture, and at all other times everything, as ever. The shadow pass goes through a third: most of a
+ *  city never casts. */
 export function quickStill(scene) {
-  const O3 = THREE.Object3D.prototype, ask = [], live = [], away = new Set(); // (O3's own asked for at each call: Kaiju Cam puts its hooks there, tape.js)
+  const O3 = THREE.Object3D.prototype, ask = [], live = [], cast = [], away = new Set(), dozing = new Set(); // (O3's own asked for at each call: Kaiju Cam puts its hooks there, tape.js)
   let full = scene.children, sifted = false, length = -1, last = null, replay = false; // (as the lists were left: put in or taken out by another way than these two, they are made anew)
+  let once = null, eye = null, beat = Infinity; // (once: makes the list that the next look at scene.children is given, and only that one)
   const same = () => full.length === length && full[length - 1] === last, left = () => { length = full.length; last = full[length - 1]; };
-  const drop = (list, o) => { const i = list.lastIndexOf(o); if (i >= 0) list.splice(i, 1); };
-  Object.defineProperty(scene, 'children', { configurable: true, enumerable: true, get: () => (sifted ? live : full), set: (v) => { full = v; length = -1; } });
+  const drop = (list, o) => { const i = list.indexOf(o); if (i >= 0) list.splice(i, 1); }; // (not lastIndexOf: five times as slow in V8, and a fight takes out dozens a frame)
+  Object.defineProperty(scene, 'children', { configurable: true, enumerable: true, get: () => { if (once !== null) { const f = once; once = null; return f(live); } return sifted ? live : full; }, set: (v) => { full = v; length = -1; } });
+  // (what has children is asked as ever, and what is no mesh. castShadow given later than here: noticed when the list is made anew)
+  const casts = (o) => (o.castShadow === true || o.isMesh !== true || o.children.length > 0) && !dozing.has(o);
+  const casting = () => { if (replay || !same()) return full; if (++beat > 14) { beat = 0; cast.length = 0; for (const c of full) if (casts(c)) cast.push(c); } return cast; };
   scene.add = function (...o) {
     if (o.length !== 1) return O3.add.apply(this, o); // (three hands them on one by one)
-    sifted = false; const ok = same(), c = o[0]; O3.add.call(this, c);
-    if (ok) { if (c && c.parent === this) { live.push(c); if (c.matrixWorldAutoUpdate === true) ask.push(c); } left(); }
+    sifted = false; once = null; const ok = same(), c = o[0]; O3.add.call(this, c);
+    if (ok) { if (c && c.parent === this) { live.push(c); if (c.matrixWorldAutoUpdate === true) ask.push(c); if (casts(c)) cast.push(c); } left(); }
     return this;
   };
   scene.remove = function (...o) {
     if (o.length !== 1) return O3.remove.apply(this, o);
-    sifted = false; const ok = same(), c = o[0]; O3.remove.call(this, c);
-    if (ok && c && c.parent !== this) { drop(ask, c); if (!away.delete(c)) drop(live, c); left(); }
+    sifted = false; once = null; const ok = same(), c = o[0]; O3.remove.call(this, c);
+    if (ok && c && c.parent !== this) { drop(ask, c); drop(cast, c); const dozed = dozing.delete(c); if (!away.delete(c) && (!dozed || replay)) drop(live, c); c._kr = undefined; left(); }
     return this;
   };
   scene.updateMatrixWorld = function (force) {
-    sifted = false; const again = replay; replay = !!this.userData.replay; // (a replay puts things in and out of the list itself: anew each time, and once after)
+    sifted = false; once = null; const again = replay; replay = !!this.userData.replay; // (a replay puts things in and out of the list itself: anew each time, and once after)
     if (!same() || replay || again) {
       for (const o of away) if (o.parent !== this) away.delete(o);
-      ask.length = live.length = 0; for (const c of full) { if (c.matrixWorldAutoUpdate === true) ask.push(c); if (!away.has(c)) live.push(c); } left();
+      for (const o of dozing) if (o.parent !== this) dozing.delete(o);
+      beat = Infinity; ask.length = live.length = 0; for (const c of full) { if (c.matrixWorldAutoUpdate === true) ask.push(c); if (!away.has(c) && (replay || !dozing.has(c))) live.push(c); } left();
     }
     if (force || this.matrixAutoUpdate || this.matrixWorldNeedsUpdate) { O3.updateMatrixWorld.call(this, force); return; }
     for (let i = 0; i < ask.length; i++) { const c = ask[i]; if (c.matrixWorldAutoUpdate === true) c.updateMatrixWorld(false); }
@@ -108,9 +117,126 @@ export function quickStill(scene) {
   scene.rest = {
     hide(o) { if (o.parent === scene && !away.has(o)) { away.add(o); drop(live, o); } },
     show(o) { if (away.delete(o) && o.parent === scene) live.push(o); },
-    sift(on) { sifted = on && same(); },
-    counts: () => [full.length, live.length, ask.length],
+    /** o has nothing to show and casts nothing until it is woken, whatever the picture is of. (A replay shows what was there: all of them) */
+    sleep(o) { if (o.parent === scene && !dozing.has(o)) { dozing.add(o); if (!replay && !away.has(o)) drop(live, o); drop(cast, o); } },
+    wake(o) { if (dozing.delete(o) && o.parent === scene) { if (!replay && !away.has(o)) live.push(o); if (casts(o)) cast.push(o); } },
+    sift(on, camera = null) { sifted = on && same(); once = null; eye = sifted && !replay ? camera : null; },
+    /** The next look at the children is the shadow pass's. */
+    shade() { sifted = false; once = casting; },
+    /** f(live): what the next look at the children is given; null: nothing out of the way. */
+    once(f) { once = f; },
+    /** Whose eyes the lists were last sifted for, while they are (null: not, or a replay is on). */
+    eye: () => (sifted ? eye : null),
+    counts: () => [full.length, live.length, ask.length, cast.length, dozing.size],
   };
+}
+
+// A geometry given another attribute, or one less, counts on (_fv): what was remembered of it is looked at again
+let _counted = false;
+function countAttributes() {
+  if (_counted) return;
+  _counted = true;
+  for (const f of ['setAttribute', 'deleteAttribute']) {
+    const o = THREE.BufferGeometry.prototype[f];
+    THREE.BufferGeometry.prototype[f] = function (a, b) { this._fv = (this._fv | 0) + 1; return o.call(this, a, b); };
+  }
+}
+
+/** The picture's draw list. three makes it anew every frame, and asks every mesh it finds in the picture, attribute by attribute, each
+ *  through two lookups, whether something of it has still to go to the card: 2.5 ms of a fight's 19, and nearly always the answer is no
+ *  (walls, lamps, trees, pieces that lie still). Here a mesh is asked for its versions, as one sum, and goes straight into the list when
+ *  that is what it was; anything else is left for three to go through as ever, which is also how everything gets to the card. What a
+ *  version does not say is looked at too: another geometry, other attributes, another instance buffer. Where it is, how large, whether it
+ *  is shown, its material and its place in the order are read anew each time, as three does.
+ *  @param camera the player's: other pictures (the mirror's, a cube's) and replays are three's own
+ *  Returns { on } (set false: three goes through everything), or null where it does not apply. on: whether it is used where the page does
+ *  not say; ?quicklist=0 / 1 overrides. */
+export function keepDrawList(scene, renderer, camera, on = false) {
+  const asked = location.search.match(/[?&]quicklist=([01])\b/), R = scene.rest;
+  if (THREE.REVISION !== '160' || !R || !renderer.renderLists || !renderer.capabilities.isWebGL2 || !(asked ? asked[1] === '1' : on)) return null;
+  countAttributes();
+  // What is thrown away takes its buffers with it, those it shares with others too. A version more, and all who share them are asked again
+  // (three makes a buffer that is not there from the whole array whatever the version: this costs no upload there would not have been)
+  const older = (a) => { if (a) { if (a.isInterleavedBufferAttribute) a = a.data; a.version++; } };
+  const gone = THREE.BufferGeometry.prototype.dispose;
+  THREE.BufferGeometry.prototype.dispose = function () { this._fv = (this._fv | 0) + 1; for (const k in this.attributes) older(this.attributes[k]); gone.call(this); };
+  const goneIM = THREE.InstancedMesh.prototype.dispose;
+  THREE.InstancedMesh.prototype.dispose = function () { older(this.instanceMatrix); older(this.instanceColor); return goneIM.call(this); };
+
+  const ctl = { on: true, kept: 0, asked: 0 }; // (of the last picture: put in the list here, and left to three)
+  // (a lost context: every buffer is gone, and three's lists are others when it comes back. Three goes through everything from then on)
+  renderer.domElement.addEventListener('webglcontextlost', () => { ctl.on = false; R.once(null); });
+
+  // BARE: a group or a bone, nothing of its own to draw. null: three's (lights, skinned meshes, sprites, lines, points)
+  const BARE = {}, _ps = new THREE.Matrix4(), _f = new THREE.Frustum(), P = new Float64Array(24), rest = [];
+  let list = null, mask = 0, p2 = 0, p6 = 0, p10 = 0, p14 = 0, p3 = 0, p7 = 0, p11 = 0, p15 = 0;
+  const kindOf = (o) => (o.isMesh === true ? (o.isSkinnedMesh === true || o.isBatchedMesh === true ? null : { g: null, at: null, gv: 0, im: null, ic: null, d: [], odd: false, v: -1, n: 0 })
+    : o.isGroup === true || o.isBone === true || o.type === 'Object3D' ? BARE : null);
+  /** What of o can have to go to the card. */
+  function learn(o, r, g) {
+    const at = g.attributes, d = r.d;
+    r.g = g; r.at = at; r.gv = g._fv; r.im = o.instanceMatrix; r.ic = o.instanceColor; r.v = -1; r.odd = false; d.length = 0;
+    for (const k in at) { const a = at[k]; d.push(a.isInterleavedBufferAttribute === true ? a.data : a); }
+    if (r.im) d.push(r.im);
+    if (r.ic) d.push(r.ic);
+    for (const k in g.morphAttributes) r.odd = true; // (shapes to blend: three's)
+  }
+  /** A mesh as three's projectObject has it. True: dealt with here (drawn, or out of the picture); false: three is to ask it. */
+  function mesh(o, r) {
+    if ((o.layers.mask & mask) === 0) return true;
+    const g = o.geometry, s = o.boundingSphere !== undefined ? o.boundingSphere : g.boundingSphere;
+    if (s === null) return false;
+    const c = s.center, e = o.matrixWorld.elements, cx = c.x, cy = c.y, cz = c.z, w = 1 / (e[3] * cx + e[7] * cy + e[11] * cz + e[15]);
+    const x = (e[0] * cx + e[4] * cy + e[8] * cz + e[12]) * w, y = (e[1] * cx + e[5] * cy + e[9] * cz + e[13]) * w, z = (e[2] * cx + e[6] * cy + e[10] * cz + e[14]) * w;
+    if (o.frustumCulled) {
+      const q = -(s.radius * Math.sqrt(Math.max(e[0] * e[0] + e[1] * e[1] + e[2] * e[2], e[4] * e[4] + e[5] * e[5] + e[6] * e[6], e[8] * e[8] + e[9] * e[9] + e[10] * e[10])));
+      for (let i = 0; i < 24; i += 4) if (P[i] * x + P[i + 1] * y + P[i + 2] * z + P[i + 3] < q) return true;
+    }
+    const m = o.material;
+    if (r.g !== g || r.at !== g.attributes || r.gv !== g._fv || r.im !== o.instanceMatrix || r.ic !== o.instanceColor) learn(o, r, g);
+    const d = r.d;
+    let v = 0;
+    for (let i = 0; i < d.length; i++) v += d[i].version;
+    // (twice past three: it looks at a geometry once per count of its frames, and a shadow pass has the count of the picture after it,
+    // so what changed between the two gets to the card only with the next)
+    if (v !== r.v) { r.v = v; r.n = 0; }
+    if (r.n < 2 || r.odd) { r.n++; return false; }
+    if (m.isMaterial !== true) return false;
+    if (m.visible) { ctl.kept++; list.push(o, g, m, 0, (p2 * x + p6 * y + p10 * z + p14) * (1 / (p3 * x + p7 * y + p11 * z + p15)), null); }
+    return true;
+  }
+  function visit(o) {
+    let r = o._kr;
+    if (r === undefined) r = o._kr = kindOf(o);
+    // (a group with an order of its own gives it to all that is in it: three's, whole)
+    if (r === null || (r === BARE ? o.isGroup === true && o.renderOrder !== 0 : !mesh(o, r))) { rest.push(o); return; }
+    const c = o.children;
+    for (let i = 0; i < c.length; i++) if (c[i].visible !== false) visit(c[i]);
+  }
+  function walk(live) {
+    _ps.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    _f.setFromProjectionMatrix(_ps);
+    for (let i = 0; i < 6; i++) { const q = _f.planes[i], n = q.normal; P[i * 4] = n.x; P[i * 4 + 1] = n.y; P[i * 4 + 2] = n.z; P[i * 4 + 3] = q.constant; }
+    const e = _ps.elements; p2 = e[2]; p6 = e[6]; p10 = e[10]; p14 = e[14]; p3 = e[3]; p7 = e[7]; p11 = e[11]; p15 = e[15];
+    mask = camera.layers.mask; ctl.kept = 0; rest.length = 0;
+    for (let i = 0; i < live.length; i++) if (live[i].visible !== false) visit(live[i]);
+    ctl.asked = rest.length;
+    return rest;
+  }
+  // (three empties the list, and the next thing it does is to go through the scene: from the first look at its children on, what is
+  // kept is in the list and what is returned is the rest)
+  const lists = renderer.renderLists, get = lists.get;
+  lists.get = (s, depth) => {
+    const l = get(s, depth);
+    if (s === scene && !l._kept) {
+      const init = l.init, finish = l.finish;
+      l._kept = true;
+      l.init = () => { init(); if (ctl.on && R.eye() === camera) { list = l; R.once(walk); } };
+      l.finish = () => { finish(); R.once(null); rest.length = 0; };
+    }
+    return l;
+  };
+  return ctl;
 }
 
 /** @param renderer the game's  @param block a Float32Array uniform every material shares (look.js lookData)
@@ -155,11 +281,7 @@ export function installFastDraw(renderer, block, on = false) {
     bufOf.set(data, old && !gone.has(old) ? null : b); // (two attributes over one array: which buffer is whose? three draws those)
   };
   gl.deleteBuffer = function (b) { if (b) { gone.add(b); epoch++; } deleteBuffer.call(gl, b); }; // (vertex arrays over it are checked again)
-  // A geometry given another attribute
-  for (const f of ['setAttribute', 'deleteAttribute']) {
-    const o = THREE.BufferGeometry.prototype[f];
-    THREE.BufferGeometry.prototype[f] = function (a, b) { this._fv = (this._fv | 0) + 1; return o.call(this, a, b); };
-  }
+  countAttributes();
 
   // ---- passes
   // Everything outside the materials that a program depends on, as one number

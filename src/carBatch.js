@@ -100,9 +100,9 @@ export function batchMovers(sets, root, camera, cull = true) {
           if (_sphere.center.distanceToSquared(_camPos) > lim * lim) { _hideFar(c, r); continue; }
           if (c._farHidden) _showFar(c);
         }
-        if (!_frustum.intersectsSphere(_sphere)) { _sleep(c, r); continue; }
+        if (!_frustum.intersectsSphere(_sphere)) { _sleep(c, r, root); continue; }
       } else if (c._farHidden) _showFar(c);
-      if (c._asleep) _wake(c);
+      if (c._asleep) _wake(c, r, root);
       if (!rigid || r.parent !== root || !cull || _moved(c, r)) r.updateMatrixWorld(true);
       for (const p of _parts(c, r)) {
         if (!p.visible && !p.userData.batched) continue; // hidden by someone else
@@ -176,13 +176,15 @@ function _showFar(c) {
 // Out of view: everything under the root hidden, so neither the draw list nor the shadow pass
 // walks it (the batched parts are drawn by their batches). A root that is itself a mesh of its own
 // (the procedural debris boxes) has only its matrix to keep.
-function _sleep(c, r) {
+function _sleep(c, r, root) {
   if (r.isMesh && !r.userData.batched) { r.updateMatrixWorld(true); return; }
   if (c._asleep) return;
   c._asleep = [];
   for (const o of r.children) if (o.visible) { o.visible = false; o.userData.kcSleep = true; c._asleep.push(o); } // (kcSleep: Kaiju Cam tapes it as there)
+  if (!r.isMesh) root.rest?.sleep(r); // (nor is the root itself asked: renderPerf.js)
 }
-function _wake(c) {
+function _wake(c, r, root) {
+  root.rest?.wake(r);
   for (const o of c._asleep) { o.visible = true; o.userData.kcSleep = false; }
   c._asleep = null;
 }

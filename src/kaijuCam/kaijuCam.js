@@ -91,10 +91,11 @@ export function createKaijuCam(deps) {
   function frame(dt) {
     if (phase !== 'rec' && phase !== 'outro') return;
     clock += Math.max(0, dt || 0);
-    // (while the game is hard at work the samples come 12 a second, not 20: each costs some milliseconds, and the film is
+    // (while the game is hard at work, which is as soon as it misses more than a frame in ten of a 60 Hz screen's,
+    // the samples come 12 a second, not 20: each costs some milliseconds, and the film is
     // blended from one to the next anyway)
     const now = performance.now(), ms = Math.min(100, now - lastNow); lastNow = now;
-    if (ms > 0) { frameMs += (ms - frameMs) * 0.05; busy = frameMs > (busy ? 18.5 : 21); tape.pace = busy ? 1.6 : 1; }
+    if (ms > 0) { frameMs += (ms - frameMs) * 0.05; busy = frameMs > (busy ? 17.3 : 18.2); tape.pace = busy ? 1.6 : 1; }
     if (tape.wants(clock)) deps.extraArrays?.(tape);
     // (the browser's memory runs short: the tape gives half of itself back, the oldest half, and
     // goes on. Once in half a minute: what is let go shows in the browser's count only after it has
