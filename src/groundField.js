@@ -132,7 +132,7 @@ export function press({ x, z, yaw, L, W, depth, lip = depth * 0.42, mask = null,
   const sole = mask || ((u, v) => 1 - step01(0.84, 1.02, (Math.abs(u) ** 2.6 + Math.abs(v) ** 2.6) ** (1 / 2.6)));
   const at = (px, pz) => { const dx = px - x, dz = pz - z; return sole((dx * c - dz * s) / (W / 2), (dx * s + dz * c) / (L / 2)); };
   return {
-    x, z, seed: 1, depth, soft: true,
+    x, z, seed: 1, depth, soft: true, strip: Math.min(L, W) * 0.6,
     x0: x - R, x1: x + R, z0: z - R, z1: z + R,
     at(px, pz) {
       const in0 = at(px, pz);
@@ -361,6 +361,16 @@ export class GroundField {
     this.dirty.add(p);
   }
 
+  /** Is the hard ground here a path or a kerb, soft on both sides of it and no wider than that? It goes down with the lawn it lies in. */
+  _strip(x, z, wide) {
+    const S = this.surface; if (!S) return false;
+    for (let k = 0; k < 4; k++) {
+      const dx = [1, 0, 0.7071, 0.7071][k], dz = [0, 1, 0.7071, -0.7071][k]; let w = 0;
+      for (const way of [0.5, -0.5]) { let n = 0, K = 0; do { n += way; w += 0.5; K = S.at(x + dx * n, z + dz * n); } while (w <= wide && isHard(K)); if (isHard(K) || isBlocked(K)) w = 99; }
+      if (w <= wide) return true;
+    }
+    return false;
+  }
   _tile(J, [tx, tz]) {
     if (J.shape.sod) { const qx = Math.max(0, Math.abs((tx + 0.5) * TILE - J.shape.x) - TILE / 2 - CELL), qz = Math.max(0, Math.abs((tz + 0.5) * TILE - J.shape.z) - TILE / 2 - CELL); if (qx * qx + qz * qz > J.shape.R ** 2) return; } // (the corners of its square)
     const S = this.surface, { shape, walls, P, px0, pz0, pw, only } = J, X = tx * TILE, Z = tz * TILE, d = this.d;
@@ -378,11 +388,12 @@ export class GroundField {
       for (let w = 0; w < near.length && room > 0; w++) room = Math.min(room, boxDist(near[w], x, z));
       if (room <= 0) continue;
       const o = p >= 0 ? (p * AREA + j * PAGE + i) * 4 : -1, kind = o >= 0 ? upK(d[o + 3]) : S ? S.at(x, z) : 0;
-      if (isBlocked(kind) || (shape.soft && isHard(kind))) continue;
-      const s = shape.at(x, z);
+      if (isBlocked(kind)) continue;
+      const s = shape.at(x, z), sunk = shape.soft && isHard(kind);
       let move = s[0], edge = s[1], mill = s[2];
+      if (sunk && (!mill || !this._strip(x, z, shape.strip))) continue; // (only under the sole itself: the lip round it is turf)
       const far = s[3];
-      if (isHard(kind)) {
+      if (isHard(kind) && !sunk) {
         // the nearest plate that is broken, the nearest that is not: the line between them is the edge
         const cx = Math.floor(x / PLATE) - px0, cz = Math.floor(z / PLATE) - pz0;
         let nb = 99, nu = 99;

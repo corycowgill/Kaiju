@@ -251,3 +251,9 @@ test('the street sinks round a wide, low house too: never out to the limits of i
     if (D >= 40) assert.ok(rough > 1, `${W}x${D}x${H}: its edge is drawn with a ruler (${rough.toFixed(2)} u)`);
   }
 });
+
+test('a sole on a lawn takes a narrow path down with it; wide pavement and the kerb of a street stay', () => {
+  const at = (path) => { const F = new GroundField({ tiles: 40, surface: { at: (x, z) => (path(x, z) ? KIND.PAVING : KIND.GRASS), clear: () => 20 } }); F.stamp(press({ x: 20, z: 20, yaw: 0.3, L: 6.6, W: 5.8, depth: 0.5 })); return (x, z) => F.restAt(x, z); };
+  const lawn = at(() => false), path = at((x) => Math.abs(x - 20) < 1), slanting = at((x, z) => Math.abs(x - z) < 1.3), wide = at((x) => x > 18 && x < 30), kerb = at((x) => x > 21);
+  for (const z of [18.5, 20, 21.5]) { assert.ok(path(20, z) < -0.3, `a bridge at street level: ${path(20, z)}`); assert.ok(Math.abs(path(20, z) - lawn(20, z)) < 0.01); assert.ok(slanting(z, z) < -0.3); assert.equal(wide(20, z), 0); assert.equal(kerb(22, z), 0); assert.ok(kerb(19, z) < -0.3); }
+});
