@@ -1022,14 +1022,14 @@ export function roomAtlas() {
 export function loadRoomAtlas(url) {
   if (_loading || typeof document === 'undefined') return _loading || Promise.resolve();
   return (_loading = new Promise((done) => {
-    try { new THREE.ImageLoader().load(url, async (img) => {
+    import('./assetCache.js').then(({ PictureLoader }) => new PictureLoader().load(url, async ({ image: img }) => {
       if (globalThis.__taste?.on) { const t = { image: img, source: {}, flipY: roomAtlas().flipY }; await (await import('./assetCache.js')).unpackTexture(t); img = t.source.data || img; } // (it comes while the street is played)
       // (into the same texture: every material there is already draws with it)
       const t = roomAtlas();
       t.dispose(); t.source = new THREE.Source(img); t.isDataTexture = false;
       t.generateMipmaps = true; t.anisotropy = 8; t.minFilter = THREE.LinearMipmapLinearFilter; t.unpackAlignment = 4; t.needsUpdate = true;
       done();
-    }, undefined, () => { _loading = null; console.warn('[interiors] no picture for the rooms: ' + url); done(); }); } catch (e) { done(); }   // (a page that is only a stand-in for one: the tests)
+    }, undefined, () => { _loading = null; console.warn('[interiors] no picture for the rooms: ' + url); done(); })).catch(() => done()); // (a page that is only a stand-in for one: the tests)
   }));
 }
 let _mat = null;

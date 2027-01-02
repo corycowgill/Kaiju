@@ -10517,6 +10517,7 @@ async function loadRival(key) {
   const screen = document.getElementById('loading-screen'), status = document.getElementById('loading-status');
   screen.classList.add('visible');
   if (status) status.textContent = 'THE NEXT CHALLENGER';
+  freshPatience(); const busyTell = setInterval(_tellBusy, 300);
   try {
     const glb = await loadKaijuModel(key);
     if (_rivalCache) _disposeKaijuGLB(_rivalCache.glb);
@@ -10532,11 +10533,13 @@ async function loadRival(key) {
     vo = !/[?&]vo=0\b/.test(location.search) && settings.get('commentary'); // (SETTINGS · commentary)
     if (vo) {
       const { all, first } = matchVoiceIds(state.monsterKey, key, world.level, world.buildings.filter((b) => b.landmarkId).map((b) => b.landmarkId));
+      freshPatience(20); // (as at START)
       await audio.voPreload(all, first, (n, total) => { if (status) status.textContent = `THE NEXT CHALLENGER • ${n}/${total} LINES`; });
       _voKey = `${state.monsterKey}|${key}|${world.level}`;
     }
     return _rivalCache;
   } finally {
+    clearInterval(busyTell);
     screen.classList.remove('visible');
   }
 }
