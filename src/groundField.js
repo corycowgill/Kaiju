@@ -59,7 +59,8 @@ const step01 = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t
 // Each gives, at (x, z): [0] how far the ground moves (u, down is minus), [1] how far inside the broken ground the spot
 // lies (u, minus: outside), [2] how far it is ground to gravel there (0: plates that still have their top, 1: rubble),
 // [3] how far from where the blow struck (u: the front runs out from there).
-const _out = [0, 0, 0, 0];
+// [4], of a lot with a plan: how bare the earth is there, on soft ground (1: no turf left).
+const _out = [0, 0, 0, 0, 0];
 
 // How steep: a wall runs down over WALL of the radius at the least (40 degrees at the depths used: broken ground stands no
 // steeper, and a bowl that did was a well).
@@ -146,45 +147,77 @@ export function press({ x, z, yaw, L, W, depth, lip = depth * 0.42, mask = null,
   };
 }
 
+const COURT = 12;             // u of grid round a plan
+/** A building that does not fill its lot: P: { nx, nz, sx, sz, cells }: its cells from the corner at -W/2, -D/2 on, ix + nx * iz, 0: nothing stands
+ *  there. Gives a function of (u, v) from the lot's middle, along its sides: how far outside the building that is (u); 0: under it; minus: in
+ *  a court closed all round (a stadium's pitch), and how far from its walls. null: it fills its lot, or nothing is known of it. Worked out once. */
+export function planDist(P) {
+  if (!P || !P.cells) return null;
+  if (P.dist !== undefined) return P.dist;
+  const { nx, nz, sx, sz, cells } = P;
+  if (!cells.includes(0) || !cells.some((v) => v)) return (P.dist = null);
+  // (which of the empty cells the street reaches)
+  const open = new Uint8Array(nx * nz), go = [];
+  const reach = (ix, iz) => { const k = ix + nx * iz; if (ix >= 0 && iz >= 0 && ix < nx && iz < nz && !cells[k] && !open[k]) { open[k] = 1; go.push(ix, iz); } };
+  for (let i = 0; i < nx; i++) { reach(i, 0); reach(i, nz - 1); }
+  for (let i = 0; i < nz; i++) { reach(0, i); reach(nx - 1, i); }
+  while (go.length) { const iz = go.pop(), ix = go.pop(); reach(ix - 1, iz); reach(ix + 1, iz); reach(ix, iz - 1); reach(ix, iz + 1); }
+  // (a sample a unit; the distance to the nearest under the building, in two passes)
+  const X = nx * sx / 2 + COURT, Z = nz * sz / 2 + COURT, w = Math.ceil(2 * X) + 1, h = Math.ceil(2 * Z) + 1, T = new Float32Array(w * h), R = Math.SQRT2;
+  const cellAt = (i, j) => { const ix = Math.floor((i - COURT) / sx), iz = Math.floor((j - COURT) / sz); return ix < 0 || iz < 0 || ix >= nx || iz >= nz ? -1 : ix + nx * iz; };
+  for (let j = 0, k = 0; j < h; j++) for (let i = 0; i < w; i++, k++) { const q = cellAt(i, j); T[k] = q >= 0 && cells[q] ? 0 : 1e3; }
+  for (let j = 1, k = w + 1; j < h; j++, k += 2) for (let i = 1; i < w - 1; i++, k++) if (T[k]) T[k] = Math.min(T[k], T[k - 1] + 1, T[k - w] + 1, T[k - w - 1] + R, T[k - w + 1] + R);
+  for (let j = h - 2, k = w * (h - 1) - 2; j >= 0; j--, k -= 2) for (let i = w - 2; i > 0; i--, k--) if (T[k]) T[k] = Math.min(T[k], T[k + 1] + 1, T[k + w] + 1, T[k + w + 1] + R, T[k + w - 1] + R);
+  for (let j = 0, k = 0; j < h; j++) for (let i = 0; i < w; i++, k++) if (T[k]) { const q = cellAt(i, j), d = Math.max(0, T[k] - 0.5); T[k] = q >= 0 && !open[q] ? -d : d; }
+  return (P.dist = (u, v) => {
+    // (off the grid: as far again as it is from it)
+    const a = clamp(u + X, 1, w - 2.001), b = clamp(v + Z, 1, h - 2.001), i = Math.floor(a), j = Math.floor(b), k = j * w + i, f = a - i, t = T[k] + (T[k + 1] - T[k]) * f, over = Math.abs(u + X - a) + Math.abs(v + Z - b);
+    return t + (T[k + w] + (T[k + w + 1] - T[k + w]) * f - t) * (b - j) + over;
+  });
+}
+
 /** What a fallen building does to its lot and the street round it: W x D turned by rot (three's rotation.y). Its cellars give
  *  way: the lot goes down whole, with the heap that lies on it, and round it the street breaks in long slabs along cracks that
  *  run with the walls. Each slab has dropped at its inner edge and lies tipped toward the lot, lower the nearer it is; a step
  *  stands between it and the next. No rim of earth: nothing was thrown out. From the outermost break single cracks run on.
+ *  plan: what of the lot it stood on (planDist): left out, all of it. A lawn that it did not stand on stays a lawn, and sinks.
  *  depth: of the lot under the street; heap: how far past the walls the heap reaches; wide: how far out the slabs go; arms: how
  *  many cracks run on, and how far (u). */
-export function sag({ x, z, W, D, rot = 0, depth, heap = 1, wide, seed = 1, arms = 7, run = wide * 0.55 }) {
+export function sag({ x, z, W, D, rot = 0, depth, heap = 1, wide, seed = 1, arms = 7, run = wide * 0.55, plan = null }) {
   const c = Math.cos(rot), s = Math.sin(rot), hx = W / 2, hz = D / 2, steps = wide > 7.5 ? 4 : wide > 4 ? 3 : 2;
   // (a wide, low house: its heap covers nearly all of the street that goes with it. There the edge is torn in and out, or it would be the lot drawn a second time)
   const torn = clamp((heap / wide - 0.35) / 0.45, 0, 1), tear = torn * heap * 0.85, rim = 1.2 + 1.3 * torn, most = Math.max(wide * 1.4, heap + rim) + 2 + 1.7 * tear;
-  const R = Math.sqrt(hx * hx + hz * hz) + most + run * 1.2, S1 = seed * 1.37, S2 = seed * 2.11, long = Math.max(hx, hz), small = Math.min(1, depth / 0.5);
+  const lot = planDist(plan), R = Math.sqrt(hx * hx + hz * hz) + most + run * 1.2, S1 = seed * 1.37, S2 = seed * 2.11, long = Math.max(hx, hz), small = Math.min(1, depth / 0.5);
   // the cracks that run on: each starts somewhere on the lot's edge and goes outward, not quite straight away from it
   const A = [];
   for (let k = 0; k < arms; k++) {
-    const a = (k + 0.2 + 0.6 * hash2(k, seed, 61)) / arms * Math.PI * 2, e = a + (hash2(k, seed, 62) - 0.5) * 1.1, ca = Math.cos(a), sa = Math.sin(a), reach = Math.min(hx / Math.max(1e-3, Math.abs(ca)), hz / Math.max(1e-3, Math.abs(sa)));
+    const a = (k + 0.2 + 0.6 * hash2(k, seed, 61)) / arms * Math.PI * 2, e = a + (hash2(k, seed, 62) - 0.5) * 1.1, ca = Math.cos(a), sa = Math.sin(a);
+    let reach = Math.min(hx / Math.max(1e-3, Math.abs(ca)), hz / Math.max(1e-3, Math.abs(sa)));
+    if (lot) while (reach > 1 && lot(ca * reach, sa * reach) > 0.5) reach--;
     const u = ca * reach, v = sa * reach, du = Math.cos(e), dv = Math.sin(e);
     A.push(x + c * u + s * v, z - s * u + c * v, c * du + s * dv, -s * du + c * dv, wide * 0.8 + run * (0.35 + 0.85 * hash2(k, seed, 63)));
   }
   return {
-    x, z, seed, depth, sod: true, R,
+    x, z, seed, depth, sod: true, R, bare: !!lot,
     x0: x - R, x1: x + R, z0: z - R, z1: z + R,
     at(px, pz) {
       const rx = px - x, rz = pz - z, far = Math.sqrt(rx * rx + rz * rz) || 1e-3;
       // (the cracks wander: no wall of a lot is drawn again in the street)
       const wx = noise2(px * 0.085 + S1, pz * 0.085 - S1, seed), wz = noise2(px * 0.085 - S2, pz * 0.085 + S2, seed + 2), jag = noise2(px * 0.31 + S2, pz * 0.31 + S1, seed + 4);
-      const dx = rx + 1.5 * wx + 0.45 * jag, dz = rz + 1.5 * wz - 0.45 * jag, u = Math.abs(c * dx - s * dz) - hx, v = Math.abs(s * dx + c * dz) - hz;
-      const ou = u > 0 ? u : 0, ov = v > 0 ? v : 0, wall = ou || ov ? Math.sqrt(ou * ou + ov * ov) : u > v ? u : v; // (from the lot's walls, outward)
+      const dx = rx + 1.5 * wx + 0.45 * jag, dz = rz + 1.5 * wz - 0.45 * jag, lu = c * dx - s * dz, lv = s * dx + c * dz, u = Math.abs(lu) - hx, v = Math.abs(lv) - hz;
+      const ou = u > 0 ? u : 0, ov = v > 0 ? v : 0, L = lot ? lot(lu, lv) : 0, wall = lot ? (L > 0 ? L : 0) : ou || ov ? Math.sqrt(ou * ou + ov * ov) : u > v ? u : v; // (from the lot's walls, outward)
       const out = tear ? wall - tear * clamp(0.25 + 1.9 * noise2(px * 0.085 - S1, pz * 0.085 + S2, seed + 11) + 0.6 * noise2(px * 0.27 + S1, pz * 0.27 - S2, seed + 12), -1, 1.7) : wall;
       // how far it goes on this side, and how the slabs lie here
       const kx = rx / far, kz = rz / far, side = noise2(kx * 1.7 + S1, kz * 1.7 - S1, seed + 6), lie = noise2(kx * 3.3 - S2, kz * 3.3 + S1, seed + 8);
       const w = wide * (0.94 + 0.42 * side + 0.16 * jag), g = Math.max(rim, w - heap), q = (out - heap) / g; // (g: how wide the slabs lie past the heap)
-      let h, mill, edge, t;
-      if (q < 0) { h = -depth * (0.93 + 0.1 * jag + 0.05 * wx); mill = 1; t = Math.max(0, out) * 0.6 + 0.9 * (1 + wz); edge = 3; }
+      let h, mill, edge, t, line = 0; // (line: where a slab has broken off the next)
+      if (q < 0) { h = -depth * (0.93 + 0.1 * jag + 0.05 * wx); mill = 1; t = Math.max(0, out) * 0.6 + 0.9 * (1 + wz); edge = 3; if (L < 0) h *= 1 - 0.55 * step01(0.5, 5, -L); }
       else {
         const k = Math.min(steps, q * steps), i = Math.floor(k), f = k - i, a = -depth * (1 - i / steps) ** 1.2, b = i < steps ? -depth * (1 - (i + 1) / steps) ** 1.2 : 0;
         // (of each step so much is the slab's tilt, the rest the break at its outer edge; some lie level, some steep, some tipped back)
         const tilt = clamp(0.42 + 0.62 * (i % 2 ? -lie : lie) + 0.2 * jag, -0.2, 0.9), brk = f > 0.9 ? (f - 0.9) / 0.1 : 0;
         h = q < 1 ? a + (b - a) * (0.06 + tilt * Math.min(1, f / 0.9) + (0.94 - tilt) * brk * brk) * (i === steps - 1 ? 0.86 : 1) : 0;
-        mill = q < 1 ? Math.max(0.95 - q * 3.6, (f > 0.82 || f < 0.1 ? 0.42 + 0.2 * jag : 0.05) * small) : 0;
+        mill = q < 1 ? Math.max(0.95 - q * 3.6, (f > 0.82 || f < 0.1 ? 0.42 + 0.2 * jag : 0.05) * small) : 0; if (brk) line = mill;
         edge = (1 - q) * g; t = heap + (i + 0.3 * f) / steps * g + 0.5 * (1 + jag); // (slab by slab, from the lot outward)
       }
       if (edge < 1.2 && wall > 0) for (let k = 0; k < A.length; k += 5) {
@@ -194,6 +227,7 @@ export function sag({ x, z, W, D, rot = 0, depth, heap = 1, wide, seed = 1, arms
         if (e > edge) { edge = e; h = Math.min(h, -0.16 * small * (1 - on / A[k + 4]) * clamp(1 - off, 0, 1)); mill = Math.max(mill, 0.1); t = on * 0.8; }
       }
       _out[0] = h; _out[1] = edge; _out[2] = mill; _out[3] = t;
+      if (lot) _out[4] = Math.max(line, Math.min(mill, 1 - 0.95 * (L > 0 ? step01(0.5, 2, L) : step01(1.5, 4, -L))));
       return _out;
     },
   };
@@ -427,7 +461,7 @@ export class GroundField {
         if (nb > 98) continue;
         edge = nu > 98 ? 2 : (Math.sqrt(nu) - Math.sqrt(nb)) * 0.5;
       } else { edge += (shape.soft ? 0.12 : 0.9) * noise2(x * 0.55, z * 0.55, 11); move += 0.1 * noise2(x * 0.9, z * 0.9, 13); if (!shape.soft) mill = Math.max(mill, 0.6); }
-      const turf = shape.sod && !isHard(kind) && s[2] < 0.34 + 0.16 * noise2(x * 0.8, z * 0.8, 23); // (a lawn that sinks stays a lawn, torn where it breaks)
+      const turf = shape.sod && !isHard(kind) && s[shape.bare ? 4 : 2] < 0.34 + 0.16 * noise2(x * 0.8, z * 0.8, 23); // (a lawn that sinks stays a lawn, torn where it breaks)
       move += (0.05 + 0.1 * mill) * noise2(x * 1.25, z * 1.25, 17);
       edge = Math.min(edge, room - 0.2);
       if (edge < -0.75) continue;

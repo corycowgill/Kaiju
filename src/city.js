@@ -42,6 +42,7 @@ import { roomSpaceSteps, ROOM_LODS, planRooms, hallsReady, hallCells, hallClear,
 import { addGroundDust, addGroundStain, stageGroundMarks, setGroundWater } from './groundMarks.js';
 import { addGroundCracks } from './groundCracks.js';
 import { outsideHoles } from './groundSurface.js';
+import { planDist } from './groundField.js';
 import { groundOf, fellOnStreet, towerLies, pieceFalls, lumpFalls, pieceLies, tickFallGround, resetFallGround, lie, inBoxes } from './groundFall.js';
 import { bulkOf, loadOf, WEIGHT } from './groundWeight.js';
 import { trimClips, hideBones } from './enemies.js';
@@ -3796,6 +3797,10 @@ function* _stPlanSteps(P, b, own) {
   const S = createStructure({ nx, ny, nz, sx, sy, sz, solid, type: H >= 15 ? 'frame' : 'masonry', cellHp: b.maxHp * _ST_HP * (1 + 0.6 * THREE.MathUtils.clamp((16 - perLevel) / 12, 0, 1)) / perLevel }); // (a slim tower was cut through at the foot in two blows)
   if (!S.solidCount) return;
   yield;
+  // (what of its lot it stands on, from above: the ground gives way there when it falls. Kept: by then the cells are empty)
+  const lot = { nx, nz, sx, sz, cells: new Uint8Array(nx * nz) };
+  for (let i = 0; i < N; i++) if (S.solid[i]) lot.cells[i % (nx * nz)] = 1;
+  if (planDist(lot)) yield;
   // The fine grid. The structure is solved on cells of about 15 m; what is seen and what flies is four to
   // six times as fine each way (a storey, 3 to 4 m; the more so the broader the cells): a blow chips the cells it weakens before it crushes them, a piece that breaks up breaks into
   // lumps of these, and the mask the shader reads is this grid. F is laid out as a structure is, so the same
@@ -3817,7 +3822,7 @@ function* _stPlanSteps(P, b, own) {
     while (plan && !hallsReady(plan, P.till - performance.now())) yield;
     halls = plan && plan.halls;
   }
-  Object.assign(P, { S, N, K, W, D, H, x: cx, z: cz, c, s, nx, ny, nz, sx, sy, sz, fill, hollow, space, rooms, halls });
+  Object.assign(P, { S, N, K, W, D, H, x: cx, z: cz, c, s, nx, ny, nz, sx, sy, sz, fill, hollow, space, rooms, halls, lot });
 }
 /** b's plan: the one there is, if it is still so, or a new one, not begun. */
 function _stPlanOf(b, own) {
@@ -3887,6 +3892,7 @@ function _structMake(world, b, own, P) {
     meshes: [], chunks: new Map(), cores: new Map(), sid: new Uint8Array(F.N), brk: new Uint8Array(F.N), rev: -1, down: false, fell: false, landedBig: false,
     fade: -1, t0: world.time, downT: -1, seq: _stSeq++, statics: false, boxes: [], blowX: 0, blowZ: 0, rams: 0, dustT: -1, inner: null, foot: null, rub: 0, scorch: -1, slab: null, undermined: 0, pancake: 0, styled: 0, hero: 0, heroTank: false, heroStairs: 0, rooms, space, hollow, own: !!own, sagK: 0, sagM: null, stress: null, creakT: -1, gs: isMobile ? 1 : fallScale(H), work: null, burstT: -1, steel: null, bend: null, bendOff: false, bars: null, hitAt: null, doomT: -1, by: null, low: H < _ST_KICK_H, size: Math.min(1, (H + Math.max(b.w, b.d)) / 110),
     color: tint != null ? new THREE.Color(tint) : _boxDebrisTint || b.body.material.color, tint, world, far: null, touch: null, drop: null };
+  st.plan = P.lot;
   st.touch = (px, pz, radius, top) => _stTouch(st, px, pz, radius, top);
   st.drop = () => _stDrop(st, true);
   st.slab = new THREE.Color(0.62, 0.6, 0.56).lerp(st.color, 0.25);
@@ -5707,7 +5713,7 @@ function _stHit(world, h, now) {
   _stBreak(world, rec, h, E, spent, before, spec, now);
 }
 const _NO_TURN = [0, 0, 0, 1], _HERO_V = new THREE.Vector3(0, -18, 0), _hitV = new THREE.Vector3(), _soleM = new THREE.Matrix4(), _sole = { x: 0, z: 0, hw: 1, hd: 1, c: 1, s: 0, vx: 0, vz: 0, e: 0, low: 0 }, _soleP = new Float32Array(400);
-const _onLot = (st, x, z) => { const l = _stLocal(st, x, 0, z, _stL); return l[0] > -1.5 && l[0] < st.W + 1.5 && l[2] > -1.5 && l[2] < st.D + 1.5; };
+const _onLot = (st, x, z) => { const l = _stLocal(st, x, 0, z, _stL); if (!(l[0] > -1.5 && l[0] < st.W + 1.5 && l[2] > -1.5 && l[2] < st.D + 1.5)) return false; const on = planDist(st.plan); return !on || on(l[0] - st.W / 2, l[2] - st.D / 2) < 1.5; };
 /** The patch of street a piece stands on as its body lies now: its lowest cells, in the narrowest box they fit: out { x, z, hw, hd, c, s, low }. */
 function _stSole(rec, out) {
   const st = rec.st, F = st.F, b = rec.body, cells = F.chunks.get(rec.id) || rec.cells, P = _soleP;
@@ -6530,7 +6536,7 @@ function _stGives(world, st, now) {
   const share = 1 - Math.min(1, up / Math.max(1, st.S.solidCount)), last = had > 0 && !st.gaveLast && now - st.downT > 4 && moves < 0.03 * st.S.solidCount;
   if (share < had + (last ? 0.05 : had ? 0.25 : 0.15)) return;
   st.gave = share; if (last) st.gaveLast = true;
-  fellOnStreet(world, { x: st.x, z: st.z, W: st.W, D: st.D, H: st.H, rot: st.rot, size: st.size, color: st.color, b: st.b, share, again: had > 0, quiet: last, load: loadOf(_bulkOf(st.b), st.S.solidCount * st.sx * st.sy * st.sz / (st.W * st.D * st.H)) });
+  fellOnStreet(world, { x: st.x, z: st.z, W: st.W, D: st.D, H: st.H, rot: st.rot, size: st.size, color: st.color, b: st.b, plan: st.plan, share, again: had > 0, quiet: last, load: loadOf(_bulkOf(st.b), st.S.solidCount * st.sx * st.sy * st.sz / (st.W * st.D * st.H)) });
 }
 /** What still stands of st goes down with its lot (only once it has come down: a standing building holds its ground). */
 function _stLotSinks(st, dt) {

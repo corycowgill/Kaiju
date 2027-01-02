@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as THREE from 'three';
-import { GroundField, KIND, CELL, TILE, N, PAGE, AREA, PLATE, RISE, LIP, MAX_DEPTH, MAX_RIM, bowl, landing, press, sag, pack, pack2, hash2, plateX, plateZ, isHard, isBlocked, boxDist } from '../src/groundField.js';
+import { GroundField, KIND, CELL, TILE, N, PAGE, AREA, PLATE, RISE, LIP, MAX_DEPTH, MAX_RIM, bowl, landing, press, sag, pack, pack2, hash2, plateX, plateZ, isHard, isBlocked, boxDist, planDist } from '../src/groundField.js';
 import { GroundSurface, readGround, kindOf, HOLE } from '../src/groundSurface.js';
 
 const ALL = (kind, clear = 30) => ({ at: () => kind, clear: () => clear });
@@ -251,6 +251,32 @@ test('the street sinks round a wide, low house too: never out to the limits of i
     }
     if (D >= 40) assert.ok(rough > 1, `${W}x${D}x${H}: its edge is drawn with a ruler (${rough.toFixed(2)} u)`);
   }
+});
+
+// (the cells of a building W x D, by where their middles are: in(u, v), -1..1 over the lot)
+const planOf = (W, D, within) => { const nx = Math.round(W / 3), nz = Math.round(D / 3), P = { nx, nz, sx: W / nx, sz: D / nz, cells: new Uint8Array(nx * nz) }; for (let k = 0; k < nx * nz; k++) P.cells[k] = within(((k % nx) + 0.5) * 2 / nx - 1, (((k / nx) | 0) + 0.5) * 2 / nz - 1) ? 1 : 0; return P; };
+test('a building that does not fill its lot takes down the ground it stood on, not its square; one that does, what it always did', () => {
+  const lot = { x: 2, z: -3, W: 62, D: 50, rot: 0.3, depth: 0.6, wide: 5, heap: 3.6, seed: 5, arms: 11 }, c = Math.cos(0.3), s = Math.sin(0.3);
+  const dug = (kind, plan) => { const F = field(ALL(kind), 900); F.stamp(sag({ ...lot, plan })); return F; }, all = (F) => F.d.slice(0, F.top * AREA * 4);
+  for (const kind of [KIND.GRASS, KIND.ASPHALT]) assert.deepEqual(all(dug(kind, planOf(62, 50, () => true))), all(dug(kind, undefined)), 'a full one: to the bit');
+  assert.equal(planDist(null), null); assert.equal(planDist(planOf(62, 50, () => true)), null); assert.equal(planDist(planOf(62, 50, () => false)), null);
+  const oval = planOf(62, 50, (u, v) => Math.hypot(u, v) < 1), on = planDist(oval), A = dug(KIND.GRASS, oval), B = dug(KIND.GRASS, { ...oval, dist: undefined }), box = dug(KIND.GRASS), street = dug(KIND.ASPHALT, oval);
+  assert.deepEqual(all(A), all(B), 'the same each time');
+  let bare = 0, lines = 0, was = 0, turf = 0;
+  each(A, (x, z, h, b) => { const dx = x - 2, dz = z + 3, d = on(c * dx - s * dz, s * dx + c * dz); if (b > 0.76) { bare++; if (d > 4) lines++; } else if (b > 0.5) turf++; if (d === 0) assert.ok(h < -0.3, 'all it stood on goes down'); });
+  each(box, (x, z, h, b) => { if (b > 0.76) was++; });
+  assert.ok(lines < bare * 0.03, `bare earth beside the walls only, but for torn turf where a slab breaks: ${lines} samples`); assert.ok(bare < was * 0.68 && turf > bare * 0.25, `${was * CELL ** 2} u2 of bare earth before, ${bare * CELL ** 2} now, ${turf * CELL ** 2} of sunk lawn`);
+  // (the corner of its square, where it never was, stays whole; the street beside its walls goes down with it)
+  const at = (F, u, v) => F.brokenAt(2 + c * u + s * v, -3 - s * u + c * v);
+  for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { assert.ok(at(box, a * 29, b * 23) > 0.5); assert.ok(at(A, a * 30, b * 24) < 0.5, 'a corner it never stood in'); }
+  for (const [a, b] of [[32, 0], [-32, 0], [0, 26], [0, -26]]) assert.ok(at(street, a, b) > 0.5);
+});
+test('a court closed all round goes down less than the walls round it, and an open one is the street', () => {
+  const lot = { x: 0, z: 0, W: 60, D: 48, depth: 0.6, wide: 5, heap: 3.5, seed: 5 }, round = (u, v) => Math.hypot(u, v), ring = planOf(60, 48, (u, v) => round(u, v) < 1 && round(u, v) > 0.5), horse = planOf(60, 48, (u, v) => round(u, v) < 1 && round(u, v) > 0.5 && !(u > 0 && Math.abs(v) < 0.3));
+  assert.ok(planDist(ring)(0, 0) < -5 && planDist(ring)(22, 0) === 0 && planDist(ring)(40, 0) > 9 && planDist(ring)(70, 0) > 30); assert.ok(planDist(horse)(0, 0) > 5);
+  const F = field(ALL(KIND.GRASS), 900), G = field(ALL(KIND.GRASS), 900); F.stamp(sag({ ...lot, plan: ring })); G.stamp(sag({ ...lot, plan: horse }));
+  const mean = (x) => { let t = 0; for (let k = 0; k < 49; k++) t += F.restAt(x + (k % 7) - 3, ((k / 7) | 0) - 3); return t / 49; }, pitch = mean(0), wall = mean(-22); assert.ok(pitch < -0.15 && pitch > wall * 0.6, `${pitch} against ${wall}`); assert.ok(F.brokenAt(0, 0) > 0.5 && F.brokenAt(0, 0) < 0.76, 'its turf stays'); assert.ok(F.brokenAt(-22, 0) > 1);
+  assert.equal(G.restAt(0, 0), 0);
 });
 
 test('a sole on a lawn takes a narrow path down with it; wide pavement and the kerb of a street stay', () => {
