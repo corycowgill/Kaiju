@@ -85,7 +85,8 @@ function _bumper(c) {
 /** c is on an edge that a blow has reached: the speed it may go (v at most), and what it does when it stands before a hole. */
 export function pitAhead(c, e, v, dt) {
   c._jamNo ??= ++_nr; _jam.add(c);
-  const gap = _bumper(c);
+  if (c._gap === undefined || (c._gapTurn = !c._gapTurn)) c._gap = _bumper(c); // (every other frame)
+  const gap = c._gap;
   if (gap < 4) {
     const s = Math.sqrt(9 * Math.max(0, gap)); if (s < v) v = s; if (c.speed > s) c.speed = s;
     if (gap < -0.05 && c.speed < 0.3 && c.t > 0.1) c.t = Math.max(0.05, c.t - dt * 0.7); // (into the one before it: it backs off)
@@ -214,8 +215,9 @@ function _gone(i) { const r = carWrecks[i]; r.removeFromParent(); carWrecks.spli
 export function clearWrecks() { while (carWrecks.length) _gone(carWrecks.length - 1); for (const m of _burnt.values()) m.dispose(); _burnt.clear(); _marked = []; _jam.clear(); }
 
 /** Once a frame, before the traffic moves (game.js). */
+let _sweep = 0;
 export function tickCarGround(dt, world) {
-  for (const c of _jam) if (c.dead || !(c._stuck || c.net?.edges[c.edge]?.pit)) _jam.delete(c);
+  if ((_sweep = (_sweep + 1) % 8) === 0) for (const c of _jam) if (c.dead || !(c._stuck || c.net?.edges[c.edge]?.pit)) _jam.delete(c);
   for (const r of carWrecks) {
     const w = r.userData.wreck, p = r.position;
     if (w.smoke > 0 && (w.fume = (w.fume ?? Math.random()) - dt) < 0) { w.fume = 0.7 + Math.random() * 0.9; w.smoke--; world.spawnSmoke?.(new THREE.Vector3(p.x, p.y + 0.2, p.z), 0.5, true); }

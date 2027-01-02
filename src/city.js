@@ -6224,7 +6224,7 @@ function _moveStructs(world, now, dt) {
       }
     }
     if (rec.dead) { _stRecs[k] = _stRecs[_stRecs.length - 1]; _stRecs.pop(); continue; }
-    if (_G && dt > 0 && (!rec.still || rec.gOn || (stirs.length && rec.body && inBoxes(stirs, rec.body.x, rec.body.z, rec.r)))) { rec.gOn = _stLies(rec, dt); if (rec.gOn) rec.still = false; }
+    if (_G && dt > 0 && (!rec.still || rec.gOn || (stirs.length && rec.body && (k + _lieTurn) % 3 === 0 && inBoxes(stirs, rec.body.x, rec.body.z, rec.r)))) { rec.gOn = _stLies(rec, dt); if (rec.gOn) rec.still = false; }
     if (rec.still) continue;
     rec.still = true;
     const D = _stDrawn(rec);
@@ -6463,10 +6463,12 @@ function _ruinLies(f) {
   _ruins.push({ slots: all, caps: (f.caps || []).map((i) => ({ i, m: getRuinCap(i, new THREE.Matrix4()) })), x: f.x, z: f.z, hw, hd, c: ob ? ob.c : 1, s: ob ? ob.s : 0, r: Math.hypot(hw, hd) });
 }
 const _lieM = new THREE.Matrix4(), _lieM2 = new THREE.Matrix4();
+let _lieTurn = 0;
 function _lieDown(now) {
   const boxes = _G && _G.stirring ? _G.stirring() : null, any = !!boxes && boxes.length > 0;
   updateRubbleHeaps(now, _G ? _lowAt : null, boxes);
-  if (!any) return;
+  // (by turns: a box is given for half a second after it has come to rest, and the dust is thick)
+  if (!any || (_lieTurn = (_lieTurn + 1) % 3)) return;
   // the small rubble
   for (const pool of _rubblePools.values()) for (const set of pool.sets.values()) {
     let moved = false;
@@ -6492,6 +6494,7 @@ function _lieDown(now) {
     const a = q.slots[0]; a.im.getMatrixAt(a.idx, _lieM2);
     if (Math.abs(_lieM2.elements[13] - a.is) > 1e-3) { _ruins.splice(k, 1); continue; } // (something else has been done with it: it stands again, or is gone)
     if (!lie(_G, q.x, q.z, q.hw, q.hd, q.c, q.s, _lieM, 0.22)) { if (!q.sunk) continue; _lieM.identity(); }
+    { const e = _lieM.elements, lies = e[13] + e[1] * 31 + e[9] * 67; if (q.sunk && Math.abs(lies - q.lies) < 1e-4) continue; q.lies = lies; }
     q.sunk = true;
     for (const s of q.slots) { s.im.setMatrixAt(s.idx, _lieM2.multiplyMatrices(_lieM, s.m)); s.im.instanceMatrix.needsUpdate = true; if (s.im._matrixDirty !== undefined) s.im._matrixDirty = true; s.im.getMatrixAt(s.idx, _lieM2); s.is = _lieM2.elements[13]; }
     for (const c of q.caps) setRuinCap(c.i, _lieM2.multiplyMatrices(_lieM, c.m));
@@ -6521,9 +6524,14 @@ function _stGives(world, st, now) {
 }
 /** What still stands of st goes down with its lot (only once it has come down: a standing building holds its ground). */
 function _stLotSinks(st, dt) {
-  if (_G && st.down) { const k = 0.35, h = (2 * _lowAt(st.x, st.z) + _lowAt(st.x + st.c * st.W * k, st.z - st.s * st.W * k) + _lowAt(st.x - st.c * st.W * k, st.z + st.s * st.W * k) + _lowAt(st.x + st.s * st.D * k, st.z + st.c * st.D * k) + _lowAt(st.x - st.s * st.D * k, st.z - st.c * st.D * k)) / 6; st.gy = (st.gy || 0) + (h - (st.gy || 0)) * Math.min(1, dt * 14); }
+  const lot = _G && st.down ? _G.state ? _G.state(st.x, st.z, Math.max(st.W, st.D) * 0.5) : -1 : 0;
+  if (_G && st.down && (lot < 0 || lot !== st.gyOn)) { const k = 0.35, h = (2 * _lowAt(st.x, st.z) + _lowAt(st.x + st.c * st.W * k, st.z - st.s * st.W * k) + _lowAt(st.x - st.c * st.W * k, st.z + st.s * st.W * k) + _lowAt(st.x + st.s * st.D * k, st.z + st.c * st.D * k) + _lowAt(st.x - st.s * st.D * k, st.z - st.c * st.D * k)) / 6; st.gy = (st.gy || 0) + (h - (st.gy || 0)) * Math.min(1, dt * 14); if (lot >= 0 && Math.abs(h - st.gy) < 0.002) { st.gy = h; st.gyOn = lot; } }
   if (!st.gy) return;
   // (whoever draws it sets its height anew: what was written here last is known by its value)
+  // (...and the whole of it is gone through when it moves, when a mesh of it is new or at another height, and now and then)
+  const L = st.meshes, a = L[0], z = L[L.length - 1], is = (im) => !im || im.matrix.elements[13] === im.userData.gyY;
+  if (st.gyIs === st.gy && st.gyN === L.length && is(a) && is(z) && (!st.foot || is(st.foot[0])) && (!st.bars || is(st.bars)) && (st.gyTurn = (st.gyTurn || 0) + 1) % 8) return;
+  st.gyIs = st.gy; st.gyN = L.length;
   const put = (im) => { const e = im.matrix.elements, u = im.userData; if (e[13] !== u.gyY) u.gyB = e[13]; const y = u.gyB + st.gy; if (y === u.gyY) return; e[13] = u.gyY = y; im.matrixWorld.copy(im.matrix); };
   for (const im of st.meshes) put(im);
   if (st.foot) for (const im of st.foot) put(im);

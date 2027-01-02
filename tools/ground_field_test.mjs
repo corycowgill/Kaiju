@@ -212,9 +212,10 @@ test('what stands low on the street and belongs to a larger mesh goes down with 
   F.stamp(bowl({ x: -35, z: 12, r: 6, depth: 1.8 })); F.now = 20; for (const p of F.dirty) low.stir(F, p); for (let k = 0; k < 4; k++) low.run(F, F.now);
   let down = 0; for (let v = 0; v < P.count; v++) { const d = P.array[v * 3 + 1] - was[v * 3 + 1]; if (d < -0.05) down++; if (was[v * 3 + 1] > 2.2) assert.equal(d, 0, 'a tall wall was bent'); assert.ok(Number.isFinite(d)); }
   assert.ok(down > 4, `${down} corners went down`);
-  // (each of the map's tiles is gone through once a frame, however many of the field's lie over it)
+  // (each tile is gone through once in three frames at the most, and not at all once all is at rest)
   const own = low._tile.bind(low); let n = 0; low._tile = (k, G) => { n++; assert.ok(!seen.has(k), `tile ${k} twice in a frame`); seen.add(k); own(k, G); }; const seen = new Set();
-  for (const t of [5, 20]) { F.now = t; seen.clear(); low.run(F, t); } assert.ok(n > 8); delete low._tile;
+  for (const t of [5, 20]) { F.now = t; seen.clear(); for (let k = 0; k < 3; k++) low.run(F, t); } assert.ok(n >= 4);
+  n = 0; for (const p of F.dirty) low.stir(F, p); for (let k = 0; k < 6; k++) { seen.clear(); low.run(F, 20); } assert.equal(n, 0, 'a tile sent again for its light alone is left alone'); delete low._tile;
   F.now = 5; for (let k = 0; k < 4; k++) low.run(F, F.now); for (let v = 0; v < P.count; v++) assert.ok(Math.abs(P.array[v * 3 + 1] - was[v * 3 + 1]) < LIP + 0.01, 'before the blow it stood');
   F.now = 20; for (let k = 0; k < 4; k++) low.run(F, F.now); low.reset(); assert.deepEqual(P.array, was);
 });

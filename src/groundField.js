@@ -229,6 +229,8 @@ export class GroundField {
     this.last = new Float32Array(tiles); // (the time of its last blow)
     this.first = new Float32Array(tiles); // (and of its first: a replay that goes back before it finds the street whole. A sample knows one blow back, no more)
     this.put = new Float32Array(tiles); // (when it was last put by as it was: see _tile)
+    this.ends = new Float32Array(tiles); // (from when on nothing in it moves, whatever blow a replay has gone back to)
+    this.rev = new Uint32Array(tiles); // (one more each time its heights are written; its light alone does not count)
     this.used = new Uint8Array(tiles);
     this.worth = new Float32Array(tiles); // (how deep the deepest blow in it was: a print makes room before a crater does)
     this.now = 0; this.sun = null; this.onTile = null; // (onTile(tx, tz, job): told of every tile a blow has changed, groundStand.js)
@@ -253,7 +255,7 @@ export class GroundField {
       this._drop(p); this.free.pop();
     }
     this.at.set(GroundField.key(tx, tz), p); this.used[p] = 1; this.count++;
-    this.tx[p] = tx; this.tz[p] = tz; this.lo[p] = this.hi[p] = this.worth[p] = 0;
+    this.tx[p] = tx; this.tz[p] = tz; this.lo[p] = this.hi[p] = this.worth[p] = 0; this.ends[p] = -100; this.rev[p]++;
     const d = this.d, S = this.surface;
     for (let j = 0, o = p * AREA * 4; j < PAGE; j++) for (let i = 0; i < PAGE; i++, o += 4) {
       d[o] = 0; d[o + 1] = OPEN; d[o + 2] = -100; d[o + 3] = S ? S.at(tx * TILE + (i - 1) * CELL, tz * TILE + (j - 1) * CELL) : 0;
@@ -270,7 +272,7 @@ export class GroundField {
     while (this.wound > 0 && t < W[this.wound - 1].t) this._swap(W[--this.wound]);
     while (this.wound < W.length && t >= W[this.wound].t) this._swap(W[this.wound++]);
   }
-  _swap(e) { const o = e.p * AREA * 4, now = this.d.slice(o, o + AREA * 4); this.d.set(e.d, o); e.d = now; this.dirty.add(e.p); }
+  _swap(e) { const o = e.p * AREA * 4, now = this.d.slice(o, o + AREA * 4); this.d.set(e.d, o); e.d = now; this.dirty.add(e.p); this.rev[e.p]++; }
 
   /** How far the ground at (x, z) lies above (+) or below (-) the street. 0 where nothing happened: cheap to ask. */
   heightAt(x, z) {
@@ -281,7 +283,8 @@ export class GroundField {
   /** ...in page p, (dx, dz) from its tile's corner. */
   heightIn(p, dx, dz) {
     const u = dx / CELL + 1, v = dz / CELL + 1, i = Math.min(PAGE - 2, u | 0), j = Math.min(PAGE - 2, v | 0), fu = u - i, fv = v - j;
-    const o = (p * AREA + j * PAGE + i) * 4, w = PAGE * 4;
+    const o = (p * AREA + j * PAGE + i) * 4, w = PAGE * 4, d = this.d;
+    if (this.now >= this.ends[p]) return (d[o] * (1 - fu) + d[o + 4] * fu) * (1 - fv) + (d[o + w] * (1 - fu) + d[o + w + 4] * fu) * fv; // (at rest: most of the ground, most of the time)
     return (this._h(o) * (1 - fu) + this._h(o + 4) * fu) * (1 - fv) + (this._h(o + w) * (1 - fu) + this._h(o + w + 4) * fu) * fv;
   }
   _h(o) {
@@ -289,6 +292,18 @@ export class GroundField {
     if (k >= 1) return d[o];
     const h0 = upH0(d[o + 1]);
     return k <= 0 ? h0 : h0 + (d[o] - h0) * k;
+  }
+  /** A number for how the ground lies between (x0, z0) and (x1, z1): the same as long as no height in there changes; -1 while one does.
+   *  (What lies on it asks this first, and does nothing if it is the number it was laid down with.) */
+  state(x0, z0, x1, z1) {
+    if (!this.count) return 0;
+    let n = 0;
+    for (let tz = Math.floor(z0 / TILE); tz * TILE <= z1; tz++) for (let tx = Math.floor(x0 / TILE); tx * TILE <= x1; tx++) {
+      const p = this.page(tx, tz); if (p < 0 || this.now < this.first[p]) continue;
+      if (this.now < this.ends[p]) return -1;
+      n += this.rev[p] * 64 + 1;
+    }
+    return n;
   }
   /** ...once the blow under way is done (for what is laid out while it is). */
   restAt(x, z) { const t = this.now; this.now = Infinity; const h = this.heightAt(x, z); this.now = t; return h; }
@@ -336,7 +351,7 @@ export class GroundField {
     while (this.jobs.length) {
       const j = this.jobs[0];
       while (j.i < j.tiles.length) { this._tile(j, j.tiles[j.i++]); if (performance.now() - t0 > ms) return; }
-      this.jobs.shift(); this.dim.push(...j.done);
+      this.jobs.shift(); for (const p of j.done) if (!this.dim.includes(p)) this.dim.push(p); // (struck three times in a frame, a tile is lit once)
     }
     while (this.dim.length && performance.now() - t0 < ms) this._light(this.dim.shift());
   }
@@ -428,12 +443,13 @@ export class GroundField {
       if (b === b0 && Math.abs(h1 - d[at]) < 0.004) continue; // (nothing new here)
       d[at + 1] = pack2(b0 > 0.5 ? d[at] : LIP, 1, 1); d[at] = h1;
       d[at + 2] = Math.max(J.t + far / J.speed, this.now - 0.02); // (written late: it goes down from now)
+      if (d[at + 2] + RISE > this.ends[p]) this.ends[p] = d[at + 2] + RISE + 1e-3;
       d[at + 3] = pack(b, b0, Math.max(upS(was), J.burnt * clamp(mill + 0.3, 0, 1)), kind);
       touched = true;
       if (b > 0.5 && i > 0 && j > 0 && i <= N && j <= N) { J.area += CELL * CELL; if (h1 < J.deep) J.deep = h1; }
       if (h1 < this.lo[p]) this.lo[p] = h1; if (h1 > this.hi[p]) this.hi[p] = h1;
     }
     if (touched && was && this.wound === this.was.length) { this.put[p] = when; this.was.push({ p, t: when, d: was }); if (this.was.length > this.keep) this.was.shift(); this.wound = this.was.length; }
-    if (touched) { this.dirty.add(p); this.last[p] = J.t; this.worth[p] = Math.max(this.worth[p], shape.soft ? 0 : Math.abs(shape.depth)); J.done.push(p); this.stamped++; if (this.onTile) this.onTile(tx, tz, J); }
+    if (touched) { this.dirty.add(p); this.rev[p]++; this.last[p] = J.t; this.worth[p] = Math.max(this.worth[p], shape.soft ? 0 : Math.abs(shape.depth)); J.done.push(p); this.stamped++; if (this.onTile) this.onTile(tx, tz, J); }
   }
 }

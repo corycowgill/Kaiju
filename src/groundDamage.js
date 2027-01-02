@@ -104,6 +104,8 @@ export class GroundDamage {
     for (let i = L.length - 1; i >= 0; i--) { const q = L[i], j = q.job; if (j.i < j.tiles.length) q.until = Math.max(q.until, now + 0.6); else if (now > q.until) L.splice(i, 1); }
     return L;
   }
+  /** How the ground lies within r of (x, z), as a number: the same while nothing moves there, -1 while it does (groundField.js). */
+  state(x, z, r) { const F = this.field; if (!F.count) return 0; F.now = this.world.time; return F.state(x - r, z - r, x + r, z + r); }
   _ask(shape, o) {
     const q = { shape, o: { t: this.world.time, ...o } };
     this.asked.push(q);
