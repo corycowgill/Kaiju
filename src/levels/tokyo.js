@@ -1016,8 +1016,11 @@ export function buildTokyo(scene, world, opts, K) {
       for (const im of run.ims) im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     };
     run.pose = pose;
+    // (what stands on the street goes on under it, FOOT u: where a blow sinks the ground a pier still has a footing in it, and does
+    // not hang over the hole. Deeper than the ground is looked at from below, groundSurface.js UNDER: nobody takes it for a cellar)
+    const FOOT = 2.7, footed = (g, k) => { const P = g.attributes.position; g.computeBoundingBox(); const lo = g.boundingBox.min.y; for (let i = 0; i < P.count; i++) if (P.getY(i) < lo + 0.05 / k) P.setY(i, lo - FOOT / k); g.computeBoundingBox(); g.computeBoundingSphere(); return g; }; // (k: what it is scaled by upright)
     // (the stand-in: a deck slab on a centre pier, one geometry)
-    set(mergeGeometries([new THREE.BoxGeometry(proc.w, proc.t, segLen).translate(0, y - proc.t / 2, 0), new THREE.BoxGeometry(proc.pierW, y - proc.t, proc.pierW).translate(0, (y - proc.t) / 2, 0)], false), proc.mat, 1, 1, 0, y * 0.8);
+    set(mergeGeometries([new THREE.BoxGeometry(proc.w, proc.t, segLen).translate(0, y - proc.t / 2, 0), new THREE.BoxGeometry(proc.pierW, y - proc.t + FOOT, proc.pierW).translate(0, (y - proc.t - FOOT) / 2, 0)], false), proc.mat, 1, 1, 0, y * 0.8);
     if (kit?.seg) K.onTemplatesReady((sc0, get) => {
       const geoms = [];
       for (const [url, zk] of [[kit.seg, 1], [kit.pier, 0]]) {
@@ -1029,11 +1032,12 @@ export function buildTokyo(scene, world, opts, K) {
         const g = K.floatGeom(mesh.geometry).applyMatrix4(mesh.matrixWorld);
         geoms.push({ g, mat: mesh.material });
       }
-      const seg = geoms[0];
+      const seg = geoms[0]; seg.g.computeBoundingBox();
+      if (y + (seg.g.boundingBox.min.y - kit.topM) * S < 0.1) footed(seg.g, S); // (the brick arches stand on the street themselves)
       set(seg.g, seg.mat, S, segLen / (kit.segM * S), (y - kit.topM * S), y * 0.8);
       // (the piers: a second instanced mesh, one under every segment; they stay standing when a segment falls)
       if (geoms[1]) {
-        tiled(geoms[1].g, geoms[1].mat, (im, s) => im.setMatrixAt(s.j, mtx.compose(v3.set(s.x, 0, s.z), q.setFromAxisAngle(up, s.ry), sc.set(S * kx, S * (y / (kit.topM * S)), S))));
+        tiled(footed(geoms[1].g, y / kit.topM), geoms[1].mat, (im, s) => im.setMatrixAt(s.j, mtx.compose(v3.set(s.x, 0, s.z), q.setFromAxisAngle(up, s.ry), sc.set(S * kx, S * (y / (kit.topM * S)), S))));
       }
     });
     elevated.push(run);

@@ -636,12 +636,12 @@ export function layStreets({ K, scene, roads, addBatch, swMat, asphalt, M, swTil
   if (col[0].length) { const g = geom(...col.slice(0, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col[3], 3)); addBatch(g, tint); }
   if (yel[0].length) addBatch(geom(...yel), M.yellow, false);
   if (wht[0].length) addBatch(geom(...wht), M.whiteLine, false);
-  for (const [g, color, order] of [[red, 0xa33a30, -2], [green, 0x3f8f58, -2], [zeb, 0xd9d9d2, 0]]) if (g[0].length) {
+  for (const [g, color, order] of [[red, 0xa33a30, -2], [green, 0x3f8f58, -2], [zeb, 0xd9d9d2, -1.5]]) if (g[0].length) {
     const zm = new THREE.Mesh(geom(...g), new THREE.MeshStandardMaterial({
       color, roughness: 0.85, map: K.wornPaintTex(), transparent: true, depthWrite: false,
       polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
     }));
-    zm.receiveShadow = true; if (order) zm.renderOrder = order; // (the tinted lanes under what is written on them)
+    zm.receiveShadow = true; zm.renderOrder = order; // (the tinted lanes under what is written on them; and both under the dust, the footprints and the cracks that come over them: -0.8, -0.75)
     zm.matrixAutoUpdate = false; zm.updateMatrix();
     scene.add(zm);
   }

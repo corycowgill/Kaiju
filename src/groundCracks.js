@@ -12,7 +12,7 @@ import { isMobile } from './quality.js';
 import { outsideHoles } from './groundSurface.js';
 import { KIND, isHard, isBlocked } from './groundField.js';
 
-const CAP = isMobile ? 44 : 180, REACH = 2.5; // (REACH: how far out the square goes, in the crater's radius)
+const CAP = isMobile ? 44 : 180, OWN = isMobile ? 16 : 60, REACH = 2.5; // (OWN: so many of them are kept for the craters' own, the first ones; REACH: how far out the square goes, in the crater's radius)
 const SIZE = isMobile ? 512 : 1024;
 
 /** Two stars of cracks (r, g) and thrown dirt (b): in the left half from a crater's edge outward, in the right half from the middle. */
@@ -82,16 +82,16 @@ function mesh() {
     // (what is there, times twice what comes out of here: a half leaves it as it is)
     blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.DstColorFactor, blendDst: THREE.SrcColorFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,
     vertexShader: /* glsl */`
-      attribute vec4 aAt, aHow; // x, z, the square's half width, its turn; when it began, how strong, which star (2, 3: a whole one)
-      uniform vec4 uBox; varying vec2 vP, vK; varying vec3 vHow; varying float vFar;
+      attribute vec4 aAt, aHow; // x, z, the square's half width, its turn; when it began, how strong, which star (2, 3: a whole one), how much dust of its own it may lay
+      uniform vec4 uBox; varying vec2 vP, vK; varying vec4 vHow; varying float vFar;
       void main() {
         float c = cos( aAt.w ), s = sin( aAt.w ); vP = position.xz; vec2 at = aAt.xy + vec2( c * vP.x - s * vP.y, s * vP.x + c * vP.y ) * aAt.z;
-        vK = ( at - uBox.xy ) / uBox.zw; vHow = aHow.xyz;
+        vK = ( at - uBox.xy ) / uBox.zw; vHow = aHow;
         vec4 p = viewMatrix * vec4( at.x, 0.14, at.y, 1.0 ); vFar = - p.z;
         gl_Position = projectionMatrix * p;
       }`,
     fragmentShader: /* glsl */`
-      uniform sampler2D uStar, uHard; uniform highp float uNow; varying vec2 vP, vK; varying vec3 vHow; varying float vFar;
+      uniform sampler2D uStar, uHard; uniform highp float uNow; varying vec2 vP, vK; varying vec4 vHow; varying float vFar;
       void main() {
         float d = length( vP ); if ( d > 1.0 ) discard;
         float whole = step( 1.5, vHow.z ), two = step( 0.5, vHow.z - 2.0 * whole ); vec2 uv = vec2( vP.x * 0.25 + 0.25 + 0.5 * whole, vP.y * 0.5 + 0.5 );
@@ -100,7 +100,7 @@ function mesh() {
         float run = smoothstep( 0.0, 0.12, uNow - vHow.x - d * 0.28 ), near = 1.0 - smoothstep( 110.0, 240.0, vFar );
         float tar = smoothstep( 0.78, 0.94, hard ), on = smoothstep( 0.42, 0.56, hard ) * smoothstep( 1.0, 0.75, d ), crack = star * on, dirt = max( t.b, blur.b * 0.8 ) * smoothstep( 0.12, 0.3, hard );
         // (on dark asphalt the dirt and the crack's chipped edge are the paler, on stone the darker)
-        vec3 left = mix( vec3( 1.0 ), mix( vec3( 0.5, 0.45, 0.39 ), vec3( 1.9, 1.8, 1.62 ), tar ), clamp( dirt * 0.75 + tar * round * on * 2.4, 0.0, 1.0 ) ) * ( 1.0 - 0.88 * crack );
+        vec3 left = mix( vec3( 1.0 ), mix( vec3( 0.5, 0.45, 0.39 ), vec3( 1.9, 1.8, 1.62 ), tar ), vHow.w * clamp( dirt * 0.75 + tar * round * on * 2.4, 0.0, 1.0 ) ) * ( 1.0 - 0.88 * crack );
         gl_FragColor = vec4( mix( vec3( 1.0 ), left, run * near * vHow.y ) * 0.5, 1.0 );
       }`,
   }));
@@ -125,15 +125,26 @@ export class GroundCracks {
     if (M.parent !== scene) scene.add(M);
     _live = this; this.clear();
   }
-  clear() { this.next = this.n = 0; this.mesh.geometry.instanceCount = 0; this.mesh.visible = false; }
+  clear() { this.next = [0, 0]; this.n = 0; const g = this.mesh.geometry, A = g.attributes; A.aAt.array.fill(0); A.aHow.array.fill(0); A.aAt.needsUpdate = A.aHow.needsUpdate = true; g.instanceCount = 0; this.mesh.visible = false; }
   /** Round a crater of radius r (to its rim's crest) at (x, z), struck at time t. strong: 0..1. */
-  add(x, z, r, t, strong = 1, seed = 1) { this._put(x, z, r * REACH, t, strong, seed * 2.399, seed % 2); }
-  /** A whole star, r wide, where nothing broke through. */
-  star(x, z, r, strong = 0.9) { this._put(x, z, r, U.uNow.value, strong, Math.random() * 6.283, 2 + (this.next & 1)); }
-  _put(x, z, r, t, strong, turn, which) {
-    const g = this.mesh.geometry, A = g.attributes.aAt, H = g.attributes.aHow, i = this.next;
-    this.next = (i + 1) % CAP; this.n = Math.min(CAP, this.n + 1);
-    A.setXYZW(i, x, z, r, turn); H.setXYZW(i, t, strong, which, 0);
+  add(x, z, r, t, strong = 1, seed = 1) { const i = this.next[0]; this.next[0] = (i + 1) % OWN; this._put(i, x, z, r * REACH, t, strong, seed * 2.399, seed % 2); }
+  /** A whole star, r wide, where nothing broke through. One to a place: a second net over the first was no street any more, black
+   *  lines on white, and after twenty stomps they had taken every square there is. The wider of the two stays. */
+  star(x, z, r, strong = 0.9) {
+    const A = this.mesh.geometry.attributes.aAt.array; let i = -1;
+    for (let k = OWN; k < this.n; k++) { const R = A[k * 4 + 2]; if (!R || Math.hypot(A[k * 4] - x, A[k * 4 + 1] - z) > Math.max(r, R) * 0.55) continue; if (R > r * 0.8) return; if (i < 0) i = k; else this._put(k, 0, 0, 0, 0, 0, 0, 0); }
+    if (i < 0) { i = OWN + this.next[1]; this.next[1] = (this.next[1] + 1) % (CAP - OWN); }
+    this._put(i, x, z, r, U.uNow.value, strong, Math.random() * 6.283, 2 + (i & 1));
+  }
+  /** How much of its dust a square may still lay where others lie already: they multiply, and asphalt under three of them was white. */
+  _pale(x, z, r, but) {
+    const A = this.mesh.geometry.attributes.aAt.array; let over = 0;
+    for (let k = 0; k < this.n; k++) { const R = A[k * 4 + 2]; if (R && k !== but) over += Math.max(0, 1 - Math.hypot(A[k * 4] - x, A[k * 4 + 1] - z) / ((r + R) * 0.7)); }
+    return Math.max(0, 1 - over);
+  }
+  _put(i, x, z, r, t, strong, turn, which) {
+    const g = this.mesh.geometry, A = g.attributes.aAt, H = g.attributes.aHow;
+    A.setXYZW(i, x, z, r, turn); H.setXYZW(i, t, strong, which, r ? this._pale(x, z, r, i) : 0); this.n = Math.max(this.n, i + 1);
     A.needsUpdate = H.needsUpdate = true; g.instanceCount = this.n; this.mesh.visible = true;
   }
   frame(now) { U.uNow.value = now; }
