@@ -326,7 +326,7 @@ export class GroundPrints {
       if (!isHard(G.kindAt(wx, wz)) || G.field.brokenAt(wx, wz)) continue;
       const i = P.next; P.next = (i + 1) % SLABS;
       // (its near edge up, leaning away from the foot; here and there the far one, where it was pushed along)
-      const tilt = (h(2) < 0.7 ? 1 : -0.8) * (0.28 + 0.34 * h(3)), T = toneOf(kind), g = 0.9 + 0.4 * h(6);
+      const tilt = (h(2) < 0.7 ? 1 : -0.8) * (0.28 + 0.34 * h(3)), T = toneOf(kind), g = 0.8 + 0.35 * h(6);
       _q.setFromEuler(_e.set(tilt, yaw + a, (h(4) - 0.5) * 0.35 + (h(7) < 0.5 ? Math.PI : 0), 'YXZ')); _p.set(wx, (Math.sin(Math.abs(tilt)) * size * 0.3 + 0.05) * k, wz); _s.set(size * (0.8 + 0.7 * h(5)) * k, 0.16 * k, size * k);
       P.M[i].compose(_p, _q, _s); P.at[i * 4] = wx; P.at[i * 4 + 1] = wz; P.at[i * 4 + 2] = t; P.at[i * 4 + 3] = 1;
       this._slab(i, P.M[i]);
