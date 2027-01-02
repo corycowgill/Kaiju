@@ -13,7 +13,10 @@ export function createOnlineHost(mode, ctx, client, hooks) {
   let sync, statusT = 0, status = null;
   // Why nothing moves (the other one still loading, or gone from the line): the host saw a frozen ring and no word
   const tellStatus = () => { const s = result ? '' : hooks.i18n.t(matchConnectionStatus(client, 0, true)); if (status.textContent !== s) status.textContent = s; };
-  const capture = () => {
+  // The city is most of a message: it goes with every second one, and now and then with two in a row (a page so slow that it
+  // draws only every second message would have got those without it for ever). A page of any version does without it meanwhile.
+  const withCity = (force) => force || !!result || (tick % 15 || 1) % 2 === 1;
+  const capture = (force) => {
     const fighter = (f) => ({
       key: f.key,
       pos: f.pos.toArray(),
@@ -65,7 +68,7 @@ export function createOnlineHost(mode, ctx, client, hooks) {
       fin: short(W.grapple.fin),
       events: events.filter((e) => tick - e.tick < FRESH || LASTING.has(e.name)),
       spots: W.spots.networkState(),
-      world: sync.capture(),
+      world: withCity(force) ? sync.capture() : undefined,
       result,
     };
   };
@@ -73,7 +76,7 @@ export function createOnlineHost(mode, ctx, client, hooks) {
     const now = performance.now();
     if ((!force && deferred) || !sync || (!force && now - last < 50) || !client.canPublish(force || !!result)) return;
     last = now;
-    client.publish(capture());
+    client.publish(capture(force));
   };
   return {
     ...mode,

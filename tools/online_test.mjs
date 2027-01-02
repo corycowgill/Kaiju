@@ -588,6 +588,42 @@ test('who comes back after a break is told what still holds, not every blow he m
   assert.equal(newEvents([{ id: 1, name: 'callout' }], 0, 9).length, 1);
 });
 
+test('cars and walkers go with every second message, arrive where the host has them, and glide there instead of stepping', () => {
+  const walker = () => ({ root: new THREE.Group(), _currentAnim: 'walk', plays: [], _playAnim(n) { this.plays.push(n); }, mixer: { time: 7.123456, sets: 0, setTime(t) { this.time = t; this.sets++; }, update(dt) { this.time += dt; } } }), car = () => ({ root: new THREE.Group() });
+  const cars = Array.from({ length: 150 }, car), civilians = [walker(), walker()], side = () => ({ scene: new THREE.Scene(), world: { buildings: [], enemies: [], shells: [], time: 5 } });
+  const a = side(), b = side(), from = createWorldSync(a, { ambient: () => ({ cars, civilians }) }), drawn = { cars: Array.from({ length: 150 }, car), civilians: [walker(), walker()] }, mine = [...drawn.cars], folk = [...drawn.civilians];
+  const to = createWorldSync(b, { ambient: () => drawn }, { replica: true }), turn = (i, t) => i * 2.1 + t * 1.2, move = (t) => cars.forEach((c, i) => { c.root.position.set(i * 3.14159 - 200 + t * 11.3, 0.27, Math.sin(i + t) * 90); c.root.rotation.y = turn(i, t); });
+  const send = () => { const text = JSON.stringify(from.capture()); to.apply(JSON.parse(text)); return text.length; }, off = () => Math.max(...cars.map((c, i) => c.root.position.distanceTo(mine[i].root.position))), skew = () => Math.max(...cars.map((c, i) => c.root.quaternion.angleTo(mine[i].root.quaternion))) * 57.3;
+  move(0); const size = send(); to.update(1 / 60); assert.ok(off() < 0.05 && skew() < 1, 'the first time at once'); assert.ok(size / 152 < 95, `${(size / 152).toFixed(0)} bytes for each`);
+  a.world.time += 0.1; move(0.1); send(); const x0 = mine[9].root.position.x, goal = cars[9].root.position.x, xs = [];
+  for (let i = 0; i < 6; i++) { to.update(1 / 60); xs.push(mine[9].root.position.x); }
+  xs.reduce((was, x) => { assert.ok(x > was && x - was < (goal - x0) * 0.2, 'evenly, a sixth of the way a frame'); return x; }, x0);
+  to.update(1 / 60); assert.ok(off() < 0.05 && skew() < 1, `${off()} u, ${skew()} degrees`);
+  assert.equal(folk[0].mixer.sets, 1, 'his steps are his own'); assert.ok(folk[0].plays.includes('walk'));
+  const { traffic, ...rest } = from.capture(); to.apply({ ...rest, time: a.world.time + 0.05 }); to.update(1 / 60); assert.ok(traffic && mine.every((c) => c.root.visible), 'not told of them: they stay'); assert.ok(off() < 0.05);
+  a.world.time += 3; move(3); send(); assert.ok(off() < 0.05, 'after a break they do not slide through the town');
+  civilians[0].dead = true; a.world.time += 0.1; send(); assert.equal(folk.filter((f) => f.root.visible).length, 1); from.dispose(); to.dispose();
+});
+test('every second state does without the city, and a page that draws only some of them gets it all the same', async () => {
+  const { createOnlineHost } = await import('../src/online/host.js'), frames = [], now = performance.now;
+  const fighter = () => ({ key: 'gorrak', pos: new THREE.Vector3(), root: new THREE.Group(), vel: new THREE.Vector3(), cd: {}, hp: 1, maxHp: 1, stamina: 1, momentum: 1, yaw: 0 });
+  const W = { bus: createBus(), player: fighter(), rival: fighter(), match: { state: { phase: 'fight' } }, grapple: { hold: {}, pin: {}, fin: {} }, spots: { networkState: () => ({}) } }, hits = [];
+  const ctx = { world: { time: 0, buildings: [], enemies: [], shells: [], crowdHit: (...v) => hits.push(v) } };
+  const host = createOnlineHost({ W, start: noop, update: noop, updateIdle: noop, dispose: noop }, ctx, { canPublish: () => true, publish: (s) => frames.push(JSON.parse(JSON.stringify(s))) }, { timeScale: () => 1 });
+  let t = 1000; performance.now = () => t;
+  try {
+    host.start();
+    for (let i = 0; i < 200; i++) { t += 51; ctx.world.time += 0.051; if (i % 5 === 0) { W.bus.ev('crowd:intensity').level = i; W.bus.emit('crowd:intensity'); } if (i === 3 || i === 4) { W.bus.ev('callout').text = 'x'; W.bus.emit('callout'); W.bus.emit('rope:snap'); } if (i === 190) ctx.world.crowdHit(1.23456, 2.3456, 3.4567); host.update(0.051, 0.051); }
+    host.finish(true);
+  } finally { performance.now = now; }
+  const has = frames.map((f) => !!f.world), share = has.filter(Boolean).length / has.length; assert.equal(frames.length, 201); assert.ok(share > 0.45 && share < 0.56, share);
+  assert.ok(has[0] && has.at(-1), 'the first has it, and the result'); for (let i = 1; i < has.length; i++) assert.ok(has[i] || has[i - 1], 'never two in a row without');
+  for (const step of [2, 3, 4, 6]) for (let at = 0; at < step; at++) { let wait = 0; for (let i = at; i < 200; i += step) { wait = has[i] ? 0 : wait + 1; assert.ok(wait * step * 0.05 < 2.5, 'a page that draws one in ' + step); } }
+  assert.ok(frames.every(validHostState)); const last = frames.at(-1); assert.equal(last.events.filter((e) => e.name === 'crowd:intensity').length, 1); assert.equal(last.events.find((e) => e.name === 'crowd:intensity').data.level, 195);
+  assert.equal(frames[10].events.filter((e) => e.name === 'callout').length, 2); assert.equal(last.events.filter((e) => e.name === 'callout').length, 0, 'four seconds are enough'); assert.equal(last.events.filter((e) => e.name === 'rope:snap').length, 2);
+  assert.deepEqual(last.world.crowd, [{ id: 1, x: 1.2, z: 2.3, r2: 3.5 }]); assert.deepEqual(hits, [[1.23456, 2.3456, 3.4567]]); host.dispose();
+});
+
 // A room must retain both identities while mobile browsers reconnect.
 test('temporary lobby disconnect preserves the seat and token before ready', async () => {
   const service = createOnlineServer();
