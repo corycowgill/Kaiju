@@ -187,8 +187,8 @@ export class Feet {
     this.glb = glb; this.root = glb.root; this.soles = glb.soles; this.k = 1;
     this.hips = bone('Hips'); this.hipH = R.wp[R.index.Hips].y;
     /** x, z, yaw: under the ankle, and the way the toes point; lift: u over where it stands, at full size; speed: along the
-     *  ground, u/s at full size; up: it has been in the air; stands: 0..1 */
-    this.foot = SIDES.map((s, i) => ({ side: i, sole: this.soles[i], ankle: bone(s + 'Foot'), ball: bone(s + 'ToeBase'), x: 0, z: 0, yaw: 0, lift: 0, speed: 0, up: false, stands: 1 }));
+     *  ground, u/s at full size; up: it has been in the air; stands: 0..1; mud: so many muddy prints it has still in it (groundPrints.js) */
+    this.foot = SIDES.map((s, i) => ({ side: i, sole: this.soles[i], ankle: bone(s + 'Foot'), ball: bone(s + 'ToeBase'), x: 0, z: 0, yaw: 0, lift: 0, speed: 0, up: false, stands: 1, mud: 0 }));
     this.y = 0;          // how far over (+) or under (-) the street the body stands now
     this.goal = 0; this.fell = 0; this.seen = false; this.upright = true; this.bodySpeed = 0; this.bx = this.bz = 0;
     this.struck = -9; this.gave = false; // (world.time of its last stomp, and whether the ground gave way: groundPrints.js)

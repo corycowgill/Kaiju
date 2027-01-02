@@ -253,4 +253,6 @@ Destruction section. What was weighed, so that nobody has to do it again:
   shallow to cut it open for, and there are too many of them. On a lawn the height field gives way, and the card adds the
   toes and claws that its half unit cells are too coarse for.
 - **Marks where nothing broke through are plates too.** A star of branching cracks looked like the shadow of a bare tree.
+- **Water in a hole is a height and a clock.** A stomp on a street can burst the main under it: each pixel of the pool asks the height field how
+  deep the ground lies under it, so the shore is the crater's own, and how high it stands comes from `world.time` alone.
 - **Left out:** pipes and cables in the crater walls, water running into holes at the shore, and ground that gets repaired.

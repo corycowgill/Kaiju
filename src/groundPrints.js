@@ -6,7 +6,8 @@
 // and darkens or lightens the street that is drawn there already. So a print is as bright as its street is: in the shade,
 // under a lamp, by night and in the snow. A few small slabs lie tipped up ahead of the toes.
 // On soft ground (grass, earth, sand, gravel) the ground itself gives way (groundDamage.js press), and the same card, drawn in
-// that hollow, adds the toes and claws the ground's own half unit cells are too coarse for.
+// that hollow, adds the toes and claws the ground's own half unit cells are too coarse for. A foot that has been on a lawn or in
+// earth carries some of it along: its next five prints on a street are brown, each less than the last.
 //
 // All prints are two instanced draws and one shader; the slabs are one more.
 import * as THREE from 'three';
@@ -23,6 +24,7 @@ export const PRINTS = isMobile ? 96 : 256;    // of each sort; the oldest goes
 const FADE = isMobile ? 10 : 24;              // the last of them, fading out
 const SLABS = isMobile ? 80 : 360, KINDS = 4; // slabs in all; kaiju whose soles are in the picture at once
 const SEEN = isMobile ? 160 : 330;            // u: beyond this a print is lost in the distance
+const MUD = [0, 0.1, 0.25, 0.45, 0.7, 1], MUDDY = 0.45; // by how many such prints are still to come; and the most of it, as a fraction on top of a print's kind (aHow.x)
 const DEEP = [0.25, 0.25, 0.3, 0.28, 0.5, 0.6, 0.45, 0.35, 0.07]; // u, by KIND: how deep a sole goes in
 const LAND = { stomp: 1.3, duel: 1, lone: 0.5 }; // u: how deep a stomp goes under each sole
 
@@ -126,6 +128,12 @@ void main() {
     F = mix( vec3( 1.0 ) * ( 1.0 + halo * mix( 0.05, 0.6, pale ) ) * ( 1.0 - 0.66 * crack ), deck ? vec3( 0.74, 0.72, 0.7 ) * ( 0.8 + 0.4 * g.g ) : bed, inside ) * shade;
     // (the joint along the edge)
     F *= 1.0 - 0.3 * smoothstep( 0.1, 0.0, abs( d + 0.03 ) ) * smoothstep( 4.0, 1.0, gLod );
+    // (earth that came along under the sole: pressed flat in patches, and squeezed out round its edge in crumbs)
+    float mud = deck ? 0.0 : ( vHow.x - floor( vHow.x + 0.02 ) ) / ${MUDDY};
+    if ( mud > 0.02 ) {
+      float lump = 0.55 * c.a + 0.45 * g.a, on = inside * smoothstep( 0.72 - 0.5 * mud, 0.9 - 0.5 * mud, lump + 0.2 * t.r ) + ( 1.0 - inside ) * smoothstep( 1.5, 0.0, d ) * smoothstep( 0.78 - 0.2 * mud, 0.84 - 0.2 * mud, 0.5 * g.a + 0.5 * g.r + 0.14 - 0.1 * d );
+      F = mix( F, mix( vec3( 0.52, 0.4, 0.29 ), vec3( 1.5, 1.1, 0.72 ), pale ) * ( 0.5 + 0.75 * g.a + 0.25 * g.g ) * mix( shade, 1.0, 0.3 ), clamp( on, 0.0, 1.0 ) * 0.92 );
+    }
   }
   if ( ! isSoft ) F *= mix( 1.0, 0.5, uSnow * inside );
   F = mix( vec3( 1.0 ), clamp( F, 0.05, 1.9 ), seen * age * smoothstep( 1.0, 0.94, max( abs( vAt.x ), abs( vAt.y ) ) / vSole.y ) );
@@ -302,8 +310,9 @@ export class GroundPrints {
         this.newest = t;
         if (soft && k > 0.5) { const d = deep(kS) * k; G.press({ x, z, yaw, L: o.L, W: o.W, depth: d / FAINT, lip: d * 0.42, mask: soleMask(sole), push: 1.7 }); P.soft.put(slot, sole.half, x, z, yaw, k, t, kS, die, d / k); }
         else if (soft) P.hard.put(slot, sole.half, x, z, yaw, k, t, 2, die, 0.24); // (a small kaiju's foot: too small for the ground's cells)
+        const f = F.foot[s]; if (wet || W.winter || k < 0.5) f.mud = 0; else if (kS === KIND.GRASS || kS === KIND.SOIL) f.mud = MUD.length - 1;
         // (a mark is a picture laid flat: with water beside the foot it would lie on that too)
-        if (hard && !wet) { P.hard.put(slot, sole.half, x, z, yaw, k, t, kH === KIND.DECK ? kH + (G.surface?.deckTop?.(x, z) || 0) / 10 : kH, die, deep(kH)); if (kH <= 3 && k > 0.5) this._slabs(sole, x, z, yaw, kH, t, k, n); }
+        if (hard && !wet) { P.hard.put(slot, sole.half, x, z, yaw, k, t, kH === KIND.DECK ? kH + (G.surface?.deckTop?.(x, z) || 0) / 10 : kH + MUDDY * MUD[f.mud], die, deep(kH)); if (f.mud) f.mud--; if (kH <= 3 && k > 0.5) this._slabs(sole, x, z, yaw, kH, t, k, n); }
       }
     }
     b.step?.(o, kind, F);

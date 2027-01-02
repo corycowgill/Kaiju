@@ -638,7 +638,15 @@ in every city.
 when and where a foot really comes down. `src/groundPrints.js` lays the print there: in grass, soil and sand it is
 pressed into the height field; on asphalt and paving it is one flat card whose shader draws a hollow of the sole's own
 shape into the street, lit from where the sun stands, with a few slabs pushed up at the toes. A stomp opens its crater under the foot or feet that came down, with a
-saddle between two of them, and the body stands in the hole afterwards.
+saddle between two of them, and the body stands in the hole afterwards. What flies up is of the ground that was struck
+(`src/groundClods.js`): brown clods and torn off sods from a lawn, pale sand, red dust from brick. A foot that has been on a lawn or in
+earth leaves its next five prints on the street muddy, each less than the last.
+
+**A burst water main.** The first stomp of a run that goes through a street bursts the main under it, and about one in four after
+that, three at a time at the most; none under a lawn or a path in a park. A jet stands up beside the kaiju for some eight seconds and the hole fills (`src/groundPools.js`):
+level water below the street, with earth showing through at its rim, the sky, the towers and the kaiju mirrored in it, and a splash
+when a foot comes down in it. It seeps away after a minute and a half; in Winter Chicago it freezes. One mesh and one shader for all pools; how high the
+water stands is worked out from `world.time`, so a replay shows it rise again. Phones have neither, LOW has the jet alone, and there is none online.
 
 **What falls has weight.** A piece of a building weighs its solid volume times the density of what its building is made
 of (`src/groundWeight.js`: glass towers 0.65, concrete 1, masonry 1.5, timber 0.5). Where it lands, its energy and the patch

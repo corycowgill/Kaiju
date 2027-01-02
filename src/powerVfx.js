@@ -581,9 +581,10 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
   /** The front a blow drives out along the ground: a low sharp edge of dust licking ahead, the wall of it standing up right behind
    *  and curling over, what it leaves hanging, and bits of the street thrown up where it goes by. It stops where the blow does
    *  (args[1]). Over water a curtain of it is thrown up instead. args[2]: 'sea' or 'snow', where its kaiju brings that with it.
+   *  args[3]: the colour of the dust at (x, z), null for a street's own (groundClods.js).
    *  (It was three dozen brown tufts, all of a size.) */
   function pressure({ world, pos, args = [] }, ultimate = false) {
-    const radius = args[1] ?? 60, life = ultimate ? 1.9 : 1.55, run = ultimate || radius > 60 ? life * .72 : FRONT_RUN, snow = args[2] === 'snow';
+    const radius = args[1] ?? 60, life = ultimate ? 1.9 : 1.55, run = ultimate || radius > 60 ? life * .72 : FRONT_RUN, snow = args[2] === 'snow', own = typeof args[3] === 'function' ? args[3] : null;
     const group = oriented(pos); group.position.y = .12;
     const wall = puffs(group, count(ultimate ? 84 : 66), getTexture, { color: 0xe6dccb });
     const skirt = puffs(group, count(ultimate ? 70 : 48), getTexture, { sheet: 'dust_burst_8x8', color: 0xdcd6cc });
@@ -594,10 +595,11 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
     const rankOf = i => i % 2 === 0 ? 0 : i % 4 === 1 ? 1 : 2, angW = i => turn + (i + randStable(i, -.5, .5)) / wall.n * TAU, angS = i => turn + .3 + (i + randStable(i + 3, -.5, .5)) / skirt.n * TAU, angG = i => turn + i * 2.399;
     let any = false;
     // (each a shade of its own, darker at its foot: one flat colour, it was cut out of paper. Over water it is foam that is driven out)
+    const dustAt = a => own?.(pos.x + Math.cos(a) * radius * .5, pos.z + Math.sin(a) * radius * .5);
     for (let i = 0; i < wall.n; i++) {
-      const a = angW(i), sea = wet && wet(pos.x + Math.cos(a) * radius * .6, pos.z + Math.sin(a) * radius * .6); if (sea) { seaW[i] = 1; any = true; wall.tint(i, 0xe2f0f6, 2.1); } else wall.tint(i, snow ? 0xdcecfb : 0xefdbb6, (snow ? 1.75 : 1.12) * randStable(i + 31, .78, 1.16) * [.94, 1.16, 1][rankOf(i)]);
+      const a = angW(i), sea = wet && wet(pos.x + Math.cos(a) * radius * .6, pos.z + Math.sin(a) * radius * .6); if (sea) { seaW[i] = 1; any = true; wall.tint(i, 0xe2f0f6, 2.1); } else wall.tint(i, snow ? 0xdcecfb : dustAt(a) ?? 0xefdbb6, (snow ? 1.75 : 1.12) * randStable(i + 31, .78, 1.16) * [.94, 1.16, 1][rankOf(i)]);
     }
-    for (let i = 0; i < skirt.n; i++) { const a = angS(i); if (wet && wet(pos.x + Math.cos(a) * radius * .6, pos.z + Math.sin(a) * radius * .6)) { seaS[i] = 1; skirt.tint(i, 0xa9cdff, 2.4); } else skirt.tint(i, snow ? 0xb4d4ff : 0xd6d2cc, (snow ? 2.1 : 1) * randStable(i + 61, .85, 1.2)); }
+    for (let i = 0; i < skirt.n; i++) { const a = angS(i); if (wet && wet(pos.x + Math.cos(a) * radius * .6, pos.z + Math.sin(a) * radius * .6)) { seaS[i] = 1; skirt.tint(i, 0xa9cdff, 2.4); } else skirt.tint(i, snow ? 0xb4d4ff : dustAt(a) ?? 0xd6d2cc, (snow ? 2.1 : 1) * randStable(i + 61, .85, 1.2)); }
     if (wet) for (let i = 0; i < grit.n; i++) if (wet(pos.x + Math.cos(angG(i)) * radius * .5, pos.z + Math.sin(angG(i)) * radius * .5)) seaG[i] = 1;
     const curtain = any ? puffs(group, count(ultimate ? 72 : 60), getTexture, { sheet: 'water_splash_8x8', textureWeight: 3, color: 0xe2f4ff }) : null;
     return new PowerEffect(world, group, life, T => {
@@ -1034,8 +1036,45 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
     });
   }
 
+  /** A water main has burst under the street: a column of it stands up out of the hole, tears into rags at its head, hangs there as mist
+   *  and comes down all round, foaming where it lands. args: for how long (s), how high (u). It starts with a jump, throbs, and dies away. */
+  function waterJet({ world, pos, args = [] }) {
+    const runs = args[0] || 7, H = args[1] ?? 18, life = runs + 1.6, group = oriented(pos), turn = rand(0, TAU), lean = [rand(-.05, .05), rand(-.05, .05)], lift = Math.min(0, pos.y + .7) - pos.y;
+    const core = puffs(group, count(13), getTexture, { sheet: 'water_splash_8x8', textureWeight: 3, color: 0xe4f4ff }), fall = puffs(group, count(18), getTexture, { sheet: 'water_splash_8x8', textureWeight: 3, color: 0xd6ecfa });
+    const mist = puffs(group, count(16), getTexture, { color: 0xc4dcee, textureWeight: .3 }), foam = puffs(group, count(16), getTexture, { sheet: 'water_splash_8x8', textureWeight: 3, color: 0xe4f4ff }); // (the mist bluer than it is: in a low sun a white cloud of it was sand)
+    const drops = puffs(group, count(26), getTexture, { hot: true, ember: true, color: 0xa6c8d8 });
+    for (let i = 0; i < core.n; i++) core.tint(i, 0xe4f4ff, randStable(i + 40, .9, 1.2));
+    return new PowerEffect(world, group, life, T => {
+      // (how hard it runs)
+      const on = clamp(T / .35, 0, 1), off = clamp((life - T) / 1.9, 0, 1), push = on * (2 - on) * (.25 + .75 * off) * (1 + .16 * Math.exp(-T * 2.2) * Math.sin(T * 9)) * (1 + .05 * Math.sin(T * 7.3) + .04 * Math.sin(T * 17.1 + 1)), h = H * push, dim = Math.min(1, off * 1.6);
+      for (let i = 0; i < core.n; i++) {
+        const c = T / .56 + i / core.n * 3, q = c % 1, n = Math.floor(c), wide = i % 3 === 2, tall = h * (wide ? randStable(i + n * 7, .42, .66) : randStable(i + n * 7, .82, 1.12));
+        core.set(i, lean[0] * tall + randStable(i + n * 3, -.35, .35), lift + tall * .47, lean[1] * tall + randStable(i + n * 5, -.35, .35), tall * (wide ? .72 : .44) * randStable(i + n, .85, 1.2), tall * 1.06, randStable(i + n * 11, -.06, .06), Math.min(1, q * 9, (1 - q) * 4) * dim * (wide ? .7 : .95), 14 + q * 30);
+      }
+      for (let i = 0; i < fall.n; i++) {
+        // (what the head has thrown off: sheets of drops, head down, faster and faster)
+        const c = T / 1.15 + i / fall.n, q = c % 1, n = Math.floor(c), a = turn + (i + n * 5) * 2.399, r = h * (.05 + .2 * randStable(i + n * 3, .35, 1) * Math.sqrt(q)), y = h * randStable(i + n * 9, .72, .95) * (1 - q * q * .92), s = h * randStable(i + n, .24, .38);
+        fall.set(i, Math.sin(a) * r + lean[0] * y, lift + y, Math.cos(a) * r + lean[1] * y, s * .8, s, Math.PI + randStable(i + n * 2, -.2, .2), T < q * 1.15 ? 0 : Math.min(1, q * 5, (1 - q) * 5) * .62 * dim, 34 + q * 16);
+      }
+      for (let i = 0; i < mist.n; i++) {
+        const c = T / 1.9 + i / mist.n, q = c % 1, n = Math.floor(c), a = turn + (i + n * 3) * 2.399, r = h * (.06 + .24 * q) * randStable(i + n, .5, 1.1), w = h * (.13 + .24 * q) * randStable(i + n * 7, .8, 1.25);
+        mist.set(i, Math.sin(a) * r, lift + h * (i % 3 ? .92 - .5 * q * q : .2 + .18 * q), Math.cos(a) * r, w, w * .9, randStable(i + n, -3, 3), T < q * 1.9 ? 0 : Math.min(1, q * 4) * Math.pow(1 - q, 1.3) * .22 * dim, 10 + q * 38);
+      }
+      for (let i = 0; i < foam.n; i++) {
+        // (what comes down throws up crowns of its own, all round)
+        const c = T / .62 + i / foam.n, q = c % 1, n = Math.floor(c), a = turn + (i + n * 3) * 2.399, r = h * .23 * Math.sqrt(randStable(i + n * 7, .04, 1)), w = randStable(i + n * 5, 1.5, 3.4) * (.35 + .65 * push);
+        foam.set(i, Math.sin(a) * r, lift + w * .4, Math.cos(a) * r, w * 1.25, w, 0, T < q * .62 ? 0 : Math.min(1, q * 8, (1 - q) * 3) * .8 * dim, 6 + q * 48);
+      }
+      for (let i = 0; i < drops.n; i++) {
+        const L = 1.25, c = T / L + i / drops.n, q = c % 1, t = q * L, n = Math.floor(c), a = turn + (i + n * 7) * 2.399, up = Math.sqrt(h) * randStable(i + n, 4.2, 6.6), y = up * t - 15 * t * t, v = randStable(i + n * 3, 1, 4.4);
+        drops.set(i, Math.sin(a) * v * t, lift + y, Math.cos(a) * v * t, randStable(i + n * 5, .14, .32), 0, 0, y < .1 || T < t ? 0 : .75 * dim);
+      }
+      core.flush(); fall.flush(); mist.flush(); foam.flush(); drops.flush();
+    });
+  }
+
   return {
-    explosion, dustBurst, muzzleFlash: muzzle, weaponTracer: tracer, ballisticImpact, kaijuCharge: charge,
+    explosion, dustBurst, waterJet, muzzleFlash: muzzle, weaponTracer: tracer, ballisticImpact, kaijuCharge: charge,
     beam, shockwave: pressure, soundRings: sound, breathCone: breath,
     tailSweep: o => slash(o), wingSlash: o => slash(o, true),
     wingFlap: o => slash({ ...o, args: [(o.args?.[0] || 1) * 1.2] }, true),

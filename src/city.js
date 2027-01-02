@@ -2800,6 +2800,15 @@ function _updateDamage(world, now) {
 // the building's own dice; the game deals the blast's damage (world.onSetPiece). Not online.
 const _PLANT_RE = /power|plant|thermal|substation|refiner|fuel|gas_station|depot|generator/i;
 const _mains = [];   // { kind, x, z, at, until, b, r }
+let _burst = 0;
+/** A stomp has broken a street: may the main under it burst? The first time in a run always, then one time in four, three at once at the
+ *  most. find(): where it comes up, [x, z], asked once the hole is there (null: nowhere). */
+export function breakMain(world, find) {
+  if (world.noCrownSnap === true || typeof world.time !== 'number' || _mains.filter((m) => m.kind === 'water').length >= 3) return false;
+  if (_burst > 0 && Math.random() >= 0.25) return false;
+  _burst++; _mains.push({ kind: 'water', x: 0, z: 0, at: world.time + 0.35, until: 0, b: null, find });
+  return true;
+}
 function _setPieces(world, b) {
   if (world.noCrownSnap === true || typeof world.time !== 'number' || b.fest || b.isFence || b.isBridge) return;
   const now = world.time, x = b.group.position.x, z = b.group.position.z, big = Math.max(b.w, b.d);
@@ -2819,7 +2828,8 @@ function _updateMains(world, now) {
     const m = _mains[i];
     if (now < m.at) continue;
     if (m.kind === 'water') {
-      if (!m.until) { m.until = now + rand(5, 8); world.onSetPiece?.('water', m.b, m.x, m.z, 0); }
+      if (m.find) { const p = m.find(); if (!p) { if (now > m.at + 1) { _mains.splice(i, 1); _burst--; } continue; } [m.x, m.z] = p; m.find = null; }
+      if (!m.until) { const runs = m.b ? rand(5, 8) : vrand(7, 9); m.until = now + runs; world.onSetPiece?.('water', m.b, m.x, m.z, runs); }
       if (now >= m.until) { _mains.splice(i, 1); continue; }
       // (a spray a few times a second: the shared glowing particles, pale)
       if (now >= (m.next || 0)) { m.next = now + 0.12; world.spawnWater?.(new THREE.Vector3(m.x, 0.4, m.z), 10); }
@@ -6641,7 +6651,7 @@ function _resetFalls() {
   _falls.length = 0; _fallMeshes = 0; _dmgMeshes = 0; _squashN = 0;
   for (const c of _crits.splice(0)) c.b._crit = null;
   for (const c of _burning.splice(0)) c.b._burn = null;
-  _mains.length = 0;
+  _mains.length = _burst = 0;
   _burnLastNow = null;
   resetGrit();
   resetRuinFx(); resetFallGround(); _ruins.length = 0; _G = null;

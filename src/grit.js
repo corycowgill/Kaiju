@@ -11,11 +11,19 @@
 import * as THREE from 'three';
 import { QUALITY_PROFILE } from './quality.js';
 import { uploadSpan } from './carBatch.js';
+import { groundY } from './groundStand.js';
 
 const PMUL = QUALITY_PROFILE.particleMul;
 const CAP = PMUL >= 1 ? 1400 : (PMUL >= 0.5 ? 600 : 240);
 const _pos = new Float32Array(CAP * 3), _vel = new Float32Array(CAP * 3), _rot = new Float32Array(CAP * 3), _spin = new Float32Array(CAP * 3);
 const _size = new Float32Array(CAP), _age = new Float32Array(CAP), _life = new Float32Array(CAP), _rest = new Uint8Array(CAP);   // (rest: 1 lying, 2 lying and its matrix written)
+// How high the ground lies under a shard (a crater, its rim): asked as it comes down past TOP, and again where it would touch, not every frame
+const _low = new Float32Array(CAP), TOP = 2;
+/** Has what falls at (x, y, z) met the ground? own: how high its middle lies then. A[i]: the height that was found there for it. */
+function _met(A, i, x, y, z, own) {
+  if (y >= A[i] + own) return false;
+  return y < (A[i] = groundY(x, z)) + own;
+}
 let _n = 0, _over = 0, _im = null, _lastNow = null;
 const _col = new THREE.Color(), _M = new THREE.Matrix4(), _Q = new THREE.Quaternion(), _E = new THREE.Euler(), _P = new THREE.Vector3(), _S = new THREE.Vector3();
 
@@ -38,7 +46,7 @@ function _ensure(scene) {
 // ---- What spills out of rooms torn open: paper, that comes fluttering down for seconds after, and small things off
 // desks and shelves. One more instanced mesh, boxes, on the same terms (emitGrit with o.bits throws them).
 const BITS = PMUL >= 1 ? 760 : PMUL >= 0.5 ? 260 : 0, _bitS = 14;   // (p 3, v 3, rot 3, spin 3, age, life; size apart)
-const _bit = new Float32Array(BITS * _bitS), _bitD = new Float32Array(BITS * 3), _bitP = new Uint8Array(BITS);   // (P: 1 paper, 0 a thing, 2 a thing lying, its matrix written)
+const _bit = new Float32Array(BITS * _bitS), _bitD = new Float32Array(BITS * 3), _bitP = new Uint8Array(BITS), _bitL = new Float32Array(BITS);   // (P: 1 paper, 0 a thing, 2 a thing lying, its matrix written; L: as _low)
 const BIT_COL = [0x3a4a66, 0x22242a, 0x8c5a34, 0xb08a58, 0x9a9da2, 0xb5432e, 0x3f6d5c];
 let _bn = 0, _bover = 0, _bim = null;
 function _emitBits(scene, at, n, o) {
@@ -62,7 +70,7 @@ function _emitBits(scene, at, n, o) {
     for (let q = 9; q < 12; q++) _bit[b + q] = (Math.random() - 0.5) * (paper ? 9 : 12);
     _bit[b + 12] = 0; _bit[b + 13] = paper ? 6 + Math.random() * 5 + Math.min(16, Math.max(0, at.y) / 2.4) : // (time to come down from where it was)
       4 + Math.random() * 3;
-    _bitP[i] = paper ? 1 : 0;
+    _bitP[i] = paper ? 1 : 0; _bitL[i] = TOP;
     const s = 0.12 + Math.random() * 0.2;
     if (paper) { _bitD[i * 3] = 0.13; _bitD[i * 3 + 1] = 0.006; _bitD[i * 3 + 2] = 0.18; } else { _bitD[i * 3] = s; _bitD[i * 3 + 1] = s * (0.3 + Math.random() * 0.9); _bitD[i * 3 + 2] = s * (0.6 + Math.random() * 0.7); }
     _col.set(paper ? 0xf2f0e8 : BIT_COL[Math.floor(Math.random() * BIT_COL.length)]);
@@ -80,19 +88,20 @@ function _tickBits(dt) {
     const b = i * _bitS;
     if ((_bit[b + 12] += dt) >= _bit[b + 13]) {
       const j = --_bn;
-      if (i !== j) { _bit.copyWithin(b, j * _bitS, (j + 1) * _bitS); _bitD.copyWithin(i * 3, j * 3, j * 3 + 3); c.copyWithin(i * 3, j * 3, j * 3 + 3); _bitP[i] = _bitP[j] === 1 ? 1 : 0; if (cLo < 0) cLo = i; cHi = i; }
+      if (i !== j) { _bit.copyWithin(b, j * _bitS, (j + 1) * _bitS); _bitD.copyWithin(i * 3, j * 3, j * 3 + 3); c.copyWithin(i * 3, j * 3, j * 3 + 3); _bitP[i] = _bitP[j] === 1 ? 1 : 0; _bitL[i] = _bitL[j]; if (cLo < 0) cLo = i; cHi = i; }
       if (_bover > _bn) _bover = 0;
       continue;
     }
-    const paper = _bitP[i] === 1, floor = paper ? 0.05 : _bitD[i * 3 + 1] * 0.5;
-    if (_bit[b + 1] > floor) {
+    const paper = _bitP[i] === 1, own = paper ? 0.05 : _bitD[i * 3 + 1] * 0.5;
+    if (_bitL[i] === TOP || _bit[b + 1] > _bitL[i] + own + 1e-4) {
       if (paper) {   // (the air has it: it loses its throw at once, and slides from side to side as it sinks)
         const k = Math.exp(-2.2 * dt), t = _bit[b + 12] * 2.6 + i;
         _bit[b + 3] *= k; _bit[b + 5] *= k; _bit[b + 4] += (-2.6 - _bit[b + 4]) * Math.min(1, dt * 1.8);
         _bit[b] += Math.sin(t) * 1.3 * dt; _bit[b + 2] += Math.cos(t * 0.83) * 1.3 * dt;
       } else _bit[b + 4] -= 28 * dt;
       for (let q = 0; q < 3; q++) { _bit[b + q] += _bit[b + 3 + q] * dt; _bit[b + 6 + q] += _bit[b + 9 + q] * dt * (paper ? 0.45 : 1); }
-      if (_bit[b + 1] <= floor) {
+      if (_bit[b + 4] < 0 && _met(_bitL, i, _bit[b], _bit[b + 1], _bit[b + 2], own)) {
+        const floor = _bitL[i] + own;
         if (!paper && _bit[b + 4] < -4) { _bit[b + 1] = floor + 0.001; _bit[b + 4] *= -0.28; _bit[b + 3] *= 0.5; _bit[b + 5] *= 0.5; }
         else { _bit[b + 1] = floor; _bit[b + 6] = _bit[b + 8] = 0; }   // (down, flat)
       }
@@ -101,7 +110,7 @@ function _tickBits(dt) {
     _Q.setFromEuler(_E.set(_bit[b + 6], _bit[b + 7], _bit[b + 8]));
     _M.compose(_P.set(_bit[b], _bit[b + 1], _bit[b + 2]), _Q, _S.set(_bitD[i * 3] * s, _bitD[i * 3 + 1] * s, _bitD[i * 3 + 2] * s));
     _M.toArray(m, i * 16);
-    if (!paper && _bit[b + 1] <= floor) _bitP[i] = 2;
+    if (!paper && _bitL[i] !== TOP && _bit[b + 1] <= _bitL[i] + own + 1e-4) _bitP[i] = 2;
     if (lo < 0) lo = i; hi = i;
     i++;
   }
@@ -135,7 +144,7 @@ export function emitGrit(scene, at, n, o = {}) {
     _vel[i * 3] = Math.cos(a) * v + dx * v; _vel[i * 3 + 1] = up[0] + Math.random() * (up[1] - up[0]); _vel[i * 3 + 2] = Math.sin(a) * v + dz * v;
     for (let q = 0; q < 3; q++) { _rot[i * 3 + q] = Math.random() * 6.28; _spin[i * 3 + q] = (Math.random() - 0.5) * 14; }
     _size[i] = sz[0] + Math.random() * (sz[1] - sz[0]);
-    _age[i] = 0; _life[i] = life * (0.7 + Math.random() * 0.6); _rest[i] = 0;
+    _age[i] = 0; _life[i] = life * (0.7 + Math.random() * 0.6); _rest[i] = 0; _low[i] = TOP;
     // (a little lighter or darker than its stone, some sooted)
     const k2 = 0.6 + Math.random() * 0.55;
     _im.instanceColor.array[i * 3] = _col.r * k2; _im.instanceColor.array[i * 3 + 1] = _col.g * k2; _im.instanceColor.array[i * 3 + 2] = _col.b * k2;
@@ -160,7 +169,7 @@ export function tickGrit(now) {
         for (let q = 0; q < 3; q++) {
           _pos[i * 3 + q] = _pos[j * 3 + q]; _vel[i * 3 + q] = _vel[j * 3 + q]; _rot[i * 3 + q] = _rot[j * 3 + q]; _spin[i * 3 + q] = _spin[j * 3 + q]; c[i * 3 + q] = c[j * 3 + q];
         }
-        _size[i] = _size[j]; _age[i] = _age[j]; _life[i] = _life[j]; _rest[i] = _rest[j] ? 1 : 0;   // (its matrix is still to be written here)
+        _size[i] = _size[j]; _age[i] = _age[j]; _life[i] = _life[j]; _rest[i] = _rest[j] ? 1 : 0; _low[i] = _low[j];   // (its matrix is still to be written here)
         if (cLo < 0) cLo = i; cHi = i;
       }
       if (_over > _n) _over = 0;
@@ -171,9 +180,8 @@ export function tickGrit(now) {
       _vel[i3 + 1] -= 28 * dt;
       _pos[i3] += _vel[i3] * dt; _pos[i3 + 1] += _vel[i3 + 1] * dt; _pos[i3 + 2] += _vel[i3 + 2] * dt;
       for (let q = 0; q < 3; q++) _rot[i3 + q] += _spin[i3 + q] * dt;
-      const floor = _size[i] * 0.25;
-      if (_pos[i3 + 1] < floor) {
-        _pos[i3 + 1] = floor;
+      if (_vel[i3 + 1] < 0 && _met(_low, i, _pos[i3], _pos[i3 + 1], _pos[i3 + 2], _size[i] * 0.25)) {
+        _pos[i3 + 1] = _low[i] + _size[i] * 0.25;
         if (_vel[i3 + 1] < -3) { _vel[i3 + 1] *= -0.3; _vel[i3] *= 0.45; _vel[i3 + 2] *= 0.45; for (let q = 0; q < 3; q++) _spin[i3 + q] *= 0.4; }
         else _rest[i] = 1;
       }
