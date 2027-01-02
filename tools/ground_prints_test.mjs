@@ -123,6 +123,42 @@ test('one foot in a hole: on whole street the other holds the body up, in rubble
   const at = (loose) => { const C = city(undefined, { heightAt: (x) => (x > 0 ? -1.8 : -0.3), brokenAt: () => loose }), K = kaiju(), b = { glb: K.glb, free: true }; for (let i = 0; i < 90; i++) { C.world.time += 1 / 60; C.prints.step([b]); } return C.prints.sunk(K.glb); };
   assert.ok(at(0) > -0.9 && at(0) < -0.6, `${at(0)}`); assert.ok(at(1) < -1.15 && at(1) > -1.5, `${at(1)}`);
 });
+/** One with whole legs, their knees a little forward: thigh, shin and foot hang on each other. */
+const walker = (size = 1) => {
+  const root = new THREE.Group(), bones = [], index = {}, wp = [], add = (n, on, x, y, z) => { const b = new THREE.Bone(); b.position.set(x / 18, y / 18, z / 18); index[n] = bones.push(b) - 1; wp.push(new THREE.Vector3(0, n === 'Hips' ? 15 : 1.5, 0)); (on ? bones[index[on]] : root).add(b); return b; };
+  root.scale.setScalar(18 * size); add('Hips', null, 0, 15, 0);
+  for (const [S, x] of [['Left', 5], ['Right', -5]]) { add(S + 'UpLeg', 'Hips', x, -1, 0); add(S + 'Leg', S + 'UpLeg', 0, -6, 1.5); add(S + 'Foot', S + 'Leg', 0, -6.5, -1.5); add(S + 'ToeBase', S + 'Foot', 0, -1, 2); }
+  const glb = { root, rest: { bones, index, wp }, soles: [sole('walker', 0), sole('walker', 1)] }, v = new THREE.Vector3(), at = (n) => { root.updateMatrixWorld(true); return bones[index[n]].getWorldPosition(v).clone(); };
+  return { glb, root, at, pose: () => bones.map((b) => b.quaternion.toArray().join()).join() };
+};
+/** n pictures of it standing there: its root goes down with its feet, as game.js puts it. */
+const stands = (C, K, n, b = {}) => { Object.assign(b, { glb: K.glb, free: b.free ?? true }); for (let i = 0; i < n; i++) { C.world.time += 1 / 60; K.root.position.y = C.prints.sunk(K.glb); C.prints.step([b]); } return b; };
+test('each leg finds its own ground: the body as low as the lower foot, the other drawn up under it', () => {
+  for (const size of [1, 1 / 6]) {
+    const C = city(undefined, { heightAt: (x) => (x > 0 ? 0 : -1 * size) }), K = walker(size), L0 = K.at('LeftFoot'), R0 = K.at('RightFoot'), knee = K.at('LeftLeg'), bare = K.pose(), b = stands(C, K, 90);
+    assert.ok(Math.abs(C.prints.sunk(K.glb) + size) < 0.01, 'on the lower one'); const L = K.at('LeftFoot'), R = K.at('RightFoot');
+    assert.ok(Math.abs(L.y - L0.y) < 0.02 * size && Math.abs(R.y - (R0.y - size)) < 0.02 * size, `both on their ground: ${L.y - L0.y}, ${R.y - R0.y}`);
+    assert.ok(Math.hypot(L.x - L0.x, L.z - L0.z) < 0.01 * size, 'and where it stood'); assert.ok(K.at('LeftLeg').z > knee.z + 0.5 * size, 'the knee goes forward');
+    const held = K.pose(); stands(C, K, 200, b); assert.equal(K.pose(), held, 'it does not pile up'); C.prints.step([b]); assert.equal(K.pose(), held, 'nor in a picture in which the fight stands still');
+    // (what asks where a foot is gets the clip's own)
+    feetOf(K.glb).read(0); assert.equal(K.pose(), bare); assert.ok(feetOf(K.glb).foot.every((f) => f.stands === 1 && Math.abs(f.lift) < 1e-6));
+    // taken hold of: the clip has the legs again, by and by
+    stands(C, K, 1, b); let last = K.at('LeftLeg'), most = 0; b.free = false; for (let i = 0; i < 20; i++) { stands(C, K, 1, b); const q = K.at('LeftLeg'); most = Math.max(most, Math.abs(q.z - last.z)); last = q; } assert.equal(K.pose(), bare); assert.ok(most < 0.9 * size, `${most}`);
+    // (it falls down dead, and the fight's clock has stopped: no leg is left bent after the street)
+    b.free = true; stands(C, K, 60, b); assert.notEqual(K.pose(), bare); K.root.rotation.z = 1.45; C.prints.step([b]); assert.equal(K.glb.rest.bones[K.glb.rest.index.LeftLeg].quaternion.x, 0); K.root.rotation.z = 0;
+  }
+});
+test('a sole lies down on its slope, no further than an ankle goes, about its own middle', () => {
+  for (const [slope, tilt] of [[0.1, Math.atan(0.1)], [0.7, 0.26]]) {
+    const C = city(undefined, { heightAt: (x, z) => z * slope }), K = walker(); stands(C, K, 90); const f = K.glb.rest.bones[K.glb.rest.index.LeftFoot], up = new THREE.Vector3(0, 1, 0).applyQuaternion(f.getWorldQuaternion(new THREE.Quaternion()));
+    assert.ok(Math.abs(Math.acos(up.y) - tilt) < 0.01 && up.z < 0 && Math.abs(up.x) < 0.01, `${up.toArray()}`);
+    // the sole's middle (1 u ahead of the ankle, 1.5 under it) stays over the same spot
+    const m = K.at('LeftFoot').add(new THREE.Vector3(0, -1.5, 1).applyQuaternion(f.getWorldQuaternion(new THREE.Quaternion()))); assert.ok(Math.hypot(m.x - 5, m.z - 1) < 0.02 && Math.abs(m.y - slope) < (slope > 0.5 ? 0.2 : 0.05), `${m.toArray()}`); // (so steep a one is as far as the leg goes)
+  }
+});
+test('on whole ground, in the air and in water no bone of the legs is touched', () => {
+  for (const [C, b] of [[city(undefined, { heightAt: () => 0 }), {}], [city(), {}], [city(undefined, { heightAt: (x) => (x > 0 ? 0 : -1) }), { air: true }], [city(undefined, { heightAt: (x) => (x > 0 ? 0 : -1) }), { free: false }]]) { const K = walker(), bare = K.pose(); stands(C, K, 40, b); assert.equal(K.pose(), bare); assert.equal(C.prints.sunk(K.glb), 0); }
+});
 test('a city without broken ground, and a kaiju without feet, are no fault', () => {
   const K = kaiju(), W = { time: 1, ground: undefined, arena: null }, P = new GroundPrints(new THREE.Scene(), W), told = walk({ world: W, prints: P }, K, 2);
   assert.equal(told.length, 2); assert.equal(P.stomp(K.glb), false); assert.equal(P.sunk(K.glb), 0); assert.equal(P.sunk(null), 0);

@@ -11759,7 +11759,7 @@ function _frame(now) {
       else if (onlineSession) { if(onlineSession.seat===1) { const real = frameSeconds(dtRaw); updatePlayer(dt,real); _mode.update(dt,real); updateWorldEffects(real * (onlineSession.snapshot?.timeScale ?? 1)); } else _mode.updateIdle(dtReal); }
       else { updatePlayer(dt); if (!state.paused && !state.gameOver) updateWorld(dt, dtReal); }
       if (!_startingGame && !state.paused && !state.gameOver) challengeMode?.update(Math.max(0, dtRaw));
-      if (!_startingGame && !state.gameOver && _kcEligible()) { if (kcam.phase === 'idle') _kcBegin(); kcam.frame(dt); }
+      if (!_startingGame && !state.gameOver && _kcEligible()) { if (kcam.phase === 'idle') _kcBegin(); _feetTick(); kcam.frame(dt); } // (the legs first: the tape takes them as they stand)
       _dynResTick(dtRaw);
     }
     if (_FIRST) _firstStreet.before(camera);
