@@ -12,6 +12,7 @@ import { GroundView } from './groundView.js';
 import { GroundBake } from './groundBake.js';
 import { readGround, sweep } from './groundSurface.js';
 import { GroundCracks } from './groundCracks.js';
+import { soleMask, SOLE_PX } from './kaijuFeet.js';
 import { lookSunDir } from './look.js';
 import { isMobile, Q_LOW } from './quality.js';
 
@@ -47,11 +48,12 @@ export class GroundDamage {
     this._rehearse();
   }
   /** A few blows on a small field of their own: the browser compiles this code as it is first used, and that was 10 ms of the frame
-   *  the first stomp landed in. */
+   *  the first stomp landed in, and of the first step on a lawn (so the soles come first). */
   _rehearse() {
     if (_rehearsed) return; _rehearsed = true;
-    const F = new GroundField({ tiles: 90, surface: { at: (x) => (x > 0 ? KIND.PAVING : KIND.GRASS), clear: () => 9 } }), walls = [[30, 0, 1, 0, 4, 4]];
+    const F = new GroundField({ tiles: 120, surface: { at: (x) => (x > 0 ? KIND.PAVING : KIND.GRASS), clear: () => 9 } }), walls = [[30, 0, 1, 0, 4, 4]], sole = soleMask({ L: 6.6, W: 5.8, half: 7, press: new Float32Array(SOLE_PX ** 2).fill(1) });
     F.sun = lookSunDir();
+    for (let k = 0, t0 = performance.now(); k < 8 && performance.now() - t0 < 30; k++) { F.now = k; F.stamp(press({ x: -9 * k, z: 30, yaw: k, L: 6.6, W: 5.8, depth: 0.5, mask: sole })); F.run(1000); }
     for (let k = 0, t0 = performance.now(); k < 8 && performance.now() - t0 < 60; k++) {
       F.clear(); F.now = k;
       F.stamp(landing({ feet: [{ x: -7, z: k, yaw: 0.2, L: 6.6, W: 5.8, r: 6 }, { x: 8, z: k, yaw: -0.2, L: 6.6, W: 5.8, r: 6 }], depth: 1.5, seed: k + 1 }), { walls });
