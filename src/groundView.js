@@ -388,7 +388,7 @@ function shadowMaterial(per) {
   const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + VERT(per)).replace('#include <begin_vertex>', 'vec3 gP, gN; gPlace( gP, gN ); vGP = gP; vec3 transformed = gP;');
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + VERT(per)).replace('#include <begin_vertex>', 'vec3 gP = vec3( 0.0, -999.0, 0.0 ), gN; if ( fract( aTile.w ) < 0.1 ) gPlace( gP, gN ); vGP = gP; vec3 transformed = gP;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vGS; flat varying float vGPage;\n' + READ(per))
       .replace('#include <clipping_planes_fragment>', 'if ( vGS.z < 0.5 && gSmooth( vGPage, vGS.xy ).y < 0.5 ) discard;');
   };
@@ -412,7 +412,7 @@ function holeMaterial(per) {
 }
 
 // ------------------------------------------------------------------ the meshes
-const _frustum = new THREE.Frustum(), _pv = new THREE.Matrix4(), _ball = new THREE.Sphere(), _at = new THREE.Vector3(), _pos = new THREE.Vector2();
+const _frustum = new THREE.Frustum(), _pv = new THREE.Matrix4(), _ball = new THREE.Sphere(), _at = new THREE.Vector3(), _pos = new THREE.Vector2(), _late = [];
 const _put = (A, n, x, z, p, s) => { A[n *= 4] = x; A[n + 1] = z; A[n + 2] = p; A[n + 3] = s; };
 export class GroundView {
   constructor(field) {
@@ -492,17 +492,21 @@ export class GroundView {
         // (near, out of the picture: its shadow may be in it)
         if (C && d > CLOSE && d < NEAR) { if (seen) _put(C, c++, x, z, p, this.bake ? this.bake.slotOf(x, z, d) : -1); } else if (d < NEAR) {
           const casts = this.near.castShadow && d < 60; if (!seen && !casts) continue;
-          // (those that cast lie first)
-          if (casts && a > cast) { const q = cast * 4; for (let k = 0; k < 4; k++) A[a * 4 + k] = A[q + k]; _put(A, cast, x, z, p, this.bake ? this.bake.slotOf(x, z, d) : -1); a++; } else _put(A, a++, x, z, p, this.bake ? this.bake.slotOf(x, z, d) : -1);
-          if (casts) cast++;
+          const slot = this.bake ? this.bake.slotOf(x, z, d) : -1; // (asked for the unseen too: that keeps its block's picture from being given away)
+          // (behind those that are seen: only the shadow map draws them, and only what stands up far enough to throw one into the picture.
+          //  A quarter more in the last number: seen, but too far off to cast)
+          if (seen) _put(A, a++, x, z, p, casts ? slot : slot + 0.25); else if (F.hi[p] - F.lo[p] > 0.3) _late.push(x, z, p, slot);
         } else if (seen) _put(B, b++, x, z, p, this.bake ? this.bake.slotOf(x, z, d) : -1);
       }
     }
-    this.nears = a; this.casting = cast;
+    cast = a;
+    for (let k = 0; k < _late.length; k += 4) _put(this.near.geometry.attributes.aTile.array, cast++, _late[k], _late[k + 1], _late[k + 2], _late[k + 3]);
+    _late.length = 0; this.nears = a; this.casting = cast;
     for (const o of this.all) {
       const n = o === this.near ? a : o === this.far ? b : o === this.mid ? c : h, g = o.geometry, at = g.attributes.aTile;
-      g.instanceCount = n; o.visible = n > 0;
-      if (n) { at.clearUpdateRanges(); at.addUpdateRange(0, n * 4); at.needsUpdate = true; }
+      const all = o === this.near && o.castShadow ? cast : n;
+      g.instanceCount = n; o.visible = all > 0;
+      if (all) { at.clearUpdateRanges(); at.addUpdateRange(0, all * 4); at.needsUpdate = true; }
     }
   }
   /** The card lost its memory: everything again. */
