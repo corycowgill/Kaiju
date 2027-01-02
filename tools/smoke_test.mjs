@@ -1933,7 +1933,8 @@ await step('rampage', async () => {
       if (!u.destroyed) fail(`structure: ${blows} blows at its foot did not bring the tower down`);
       const su = city.structOf(u), mid = city.getStructStats();
       if (su && !su.down) fail('structure: the tower is destroyed but its structure is not down');
-      if (su && su.levels === 0 && !su.st.foot) fail('structure: nothing left standing and no foot of its walls either');
+      // (no foot when the draws for wrecks are spent, as city.js _stFoot has it: New York on LOW, 640, stands at 620 to 664 here; 3 of 24 counted runs, v1.42.0 and this one alike)
+      if (su && su.levels === 0 && !su.st.foot && mid.meshes < 640) fail('structure: nothing left standing and no foot of its walls either');
       if (!(spent < u.maxHp * 1.1)) fail(`structure: undermining cost ${(spent / u.maxHp * 100).toFixed(0)} % of its health (less than all of it expected)`);
       let most = mid.pieces;
       for (let k = 0; k < 40; k++) { runFor(0.5); most = Math.max(most, city.getStructStats().pieces); if (finite()) { fail('structure: a falling piece with a matrix that is not finite'); break; } }
