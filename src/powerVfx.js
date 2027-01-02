@@ -581,9 +581,10 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
   /** The front a blow drives out along the ground: a low sharp edge of dust licking ahead, the wall of it standing up right behind
    *  and curling over, what it leaves hanging, and bits of the street thrown up where it goes by. It stops where the blow does
    *  (args[1]). Over water a curtain of it is thrown up instead. args[2]: 'sea' or 'snow', where its kaiju brings that with it.
+   *  args[3]: the colour of the dust at (x, z), null for a street's own (groundClods.js).
    *  (It was three dozen brown tufts, all of a size.) */
   function pressure({ world, pos, args = [] }, ultimate = false) {
-    const radius = args[1] ?? 60, life = ultimate ? 1.9 : 1.55, run = ultimate || radius > 60 ? life * .72 : FRONT_RUN, snow = args[2] === 'snow';
+    const radius = args[1] ?? 60, life = ultimate ? 1.9 : 1.55, run = ultimate || radius > 60 ? life * .72 : FRONT_RUN, snow = args[2] === 'snow', own = typeof args[3] === 'function' ? args[3] : null;
     const group = oriented(pos); group.position.y = .12;
     const wall = puffs(group, count(ultimate ? 84 : 66), getTexture, { color: 0xe6dccb });
     const skirt = puffs(group, count(ultimate ? 70 : 48), getTexture, { sheet: 'dust_burst_8x8', color: 0xdcd6cc });
@@ -594,10 +595,11 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
     const rankOf = i => i % 2 === 0 ? 0 : i % 4 === 1 ? 1 : 2, angW = i => turn + (i + randStable(i, -.5, .5)) / wall.n * TAU, angS = i => turn + .3 + (i + randStable(i + 3, -.5, .5)) / skirt.n * TAU, angG = i => turn + i * 2.399;
     let any = false;
     // (each a shade of its own, darker at its foot: one flat colour, it was cut out of paper. Over water it is foam that is driven out)
+    const dustAt = a => own?.(pos.x + Math.cos(a) * radius * .5, pos.z + Math.sin(a) * radius * .5);
     for (let i = 0; i < wall.n; i++) {
-      const a = angW(i), sea = wet && wet(pos.x + Math.cos(a) * radius * .6, pos.z + Math.sin(a) * radius * .6); if (sea) { seaW[i] = 1; any = true; wall.tint(i, 0xe2f0f6, 2.1); } else wall.tint(i, snow ? 0xdcecfb : 0xefdbb6, (snow ? 1.75 : 1.12) * randStable(i + 31, .78, 1.16) * [.94, 1.16, 1][rankOf(i)]);
+      const a = angW(i), sea = wet && wet(pos.x + Math.cos(a) * radius * .6, pos.z + Math.sin(a) * radius * .6); if (sea) { seaW[i] = 1; any = true; wall.tint(i, 0xe2f0f6, 2.1); } else wall.tint(i, snow ? 0xdcecfb : dustAt(a) ?? 0xefdbb6, (snow ? 1.75 : 1.12) * randStable(i + 31, .78, 1.16) * [.94, 1.16, 1][rankOf(i)]);
     }
-    for (let i = 0; i < skirt.n; i++) { const a = angS(i); if (wet && wet(pos.x + Math.cos(a) * radius * .6, pos.z + Math.sin(a) * radius * .6)) { seaS[i] = 1; skirt.tint(i, 0xa9cdff, 2.4); } else skirt.tint(i, snow ? 0xb4d4ff : 0xd6d2cc, (snow ? 2.1 : 1) * randStable(i + 61, .85, 1.2)); }
+    for (let i = 0; i < skirt.n; i++) { const a = angS(i); if (wet && wet(pos.x + Math.cos(a) * radius * .6, pos.z + Math.sin(a) * radius * .6)) { seaS[i] = 1; skirt.tint(i, 0xa9cdff, 2.4); } else skirt.tint(i, snow ? 0xb4d4ff : dustAt(a) ?? 0xd6d2cc, (snow ? 2.1 : 1) * randStable(i + 61, .85, 1.2)); }
     if (wet) for (let i = 0; i < grit.n; i++) if (wet(pos.x + Math.cos(angG(i)) * radius * .5, pos.z + Math.sin(angG(i)) * radius * .5)) seaG[i] = 1;
     const curtain = any ? puffs(group, count(ultimate ? 72 : 60), getTexture, { sheet: 'water_splash_8x8', textureWeight: 3, color: 0xe2f4ff }) : null;
     return new PowerEffect(world, group, life, T => {

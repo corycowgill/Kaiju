@@ -15,6 +15,7 @@ import { fxStar, fxEye, laid, LAY } from './fxBatch.js';
 import { MINI_SIZE } from './miniKaiju.js';
 import { lookData } from './look.js';
 import { QUALITY_PROFILE, isMobile } from './quality.js';
+import { thrownAt } from './groundClods.js';
 
 const TAU = Math.PI * 2, PI = Math.PI;
 
@@ -3156,6 +3157,9 @@ export function spawnPowerAccent(world, variant, move, pos, extent, dir = null) 
 // street broken up round it and jumping as the front goes by, and the kaiju's element going out along the ground.
 // (All nine had the same ring of small brown tufts, with nothing in the middle of it.)
 const STREET = { tex: 'plain', color: 0x6d675e, roughness: 0.97, metalness: 0 };
+const _sc = new THREE.Color(), _sd = new THREE.Color();
+/** ...of the colour of what was struck (groundClods.js): the same material but for that. */
+const streetOf = (earth) => (earth ? { ...STREET, color: earth.soft ? earth.bit : _sc.set(STREET.color).lerp(_sd.set(earth.bit), 0.6).getHex() } : STREET);
 const anyTurn = () => Math.random() * TAU;
 /** Splits that run out from under the foot, kinked like something torn, each with two branches; returns points on them
  *  ({ x, z, a, d: when the split is there }). (Where one meets water it stops.) */
@@ -3192,8 +3196,10 @@ function licks(fx, g, on, n, kind, hi, op = 0.9) {
 }
 /** Bits flung out of the crater, falling back within R and lying there (or gone, where that is water); size lo..hi, flat: how thick. */
 let _overSea = false; // (the stomp being built comes down on water)
-const flung = (R, lo, hi, seed = 0, flat = 1, sea = _overSea) => (i, T, o) => {
-  const lay = lob(o.position, i * 2.399 + seed, R * rs(i + seed + 1, 0.3, 0.85), rs(i + seed + 2, 12, 27), 0.6, 44, T, 0.16), t = T - Math.max(0, lay), s = (lo + (hi - lo) * Math.pow(rs(i + seed + 6, 0, 1), 1.8)) * Math.min(1, T * 20) * (1 - sm((T - 1.65) / 0.45)) * (sea ? 1 - sm(lay / 0.1) : 1);
+let _under = null;    // (...or has dug a hole: how the ground lies at (x, z) from its middle)
+const flung = (R, lo, hi, seed = 0, flat = 1, sea = _overSea, under = _under) => (i, T, o) => {
+  const a = i * 2.399 + seed, v = R * rs(i + seed + 1, 0.3, 0.85), u = rs(i + seed + 2, 12, 27), far = under && T > 0.25 ? v * (u + Math.sqrt(u * u + 52.8)) / 44 : 0; // (how far out it comes down)
+  const lay = lob(o.position, a, v, u, 0.6, 44, T, far ? 0.16 + under(Math.sin(a) * far, Math.cos(a) * far) : 0.16), t = T - Math.max(0, lay), s = (lo + (hi - lo) * Math.pow(rs(i + seed + 6, 0, 1), 1.8)) * Math.min(1, T * 20) * (1 - sm((T - 1.65) / 0.45)) * (sea ? 1 - sm(lay / 0.1) : 1);
   o.rotation.set(t * rs(i + 3, 4, 11) + i, t * rs(i + 4, -7, 7) + i * 2, t * rs(i + 5, -6, 6)); o.scale.set(s, s * flat, s);
 };
 const flecks = (fx, g, n, color, R, size = 1, up = 1, t0 = 0) => over(cloud(fx, g, n, glow(color), (i, T, p) => {
@@ -3355,7 +3361,9 @@ export function spawnPowerStomp(world, variant, pos, R, dug = false) {
   const S = STOMPS[variant];
   if (!S || !world?.scene || !world.effects || !(R > 1)) return false;
   const p = pos.clone(); p.y = Math.max(0.2, p.y);
-  const root = new THREE.Group(), g = group(p, null), wet = !!world.isWater?.(p.x, p.z), ph = anyTurn();
+  const root = new THREE.Group(), g = group(p, null), wet = !!world.isWater?.(p.x, p.z), ph = anyTurn(), M = world.mini || 1;
+  const earth = wet ? null : thrownAt(world, p.x * M, p.z * M);
+  _under = dug && world.ground ? (x, z) => world.ground.heightAt((p.x + x) * M, (p.z + z) * M) / M : null;
   root.name = `${variant}_stomp`;
   root.add(g); g.updateMatrixWorld(true);
   const fx = new KaijuFx(world, root, 2.3);
@@ -3364,9 +3372,13 @@ export function spawnPowerStomp(world, variant, pos, R, dug = false) {
   over(cloud(fx, g, 3, burst(S.light), (i, T, p) => { const l = [0.36, 0.3, 0.46][i], q = T / l; if (q > 1) return; const s = [24, 15, 28][i] * (0.68 + 0.42 * q); p.y = [3.4, 2, 1.7][i]; p.w = s; p.h = s * [0.9, 0.9, 0.44][i]; p.r = i === 2 ? 0 : ph + i * 1.3; p.f = 9 + q * 34; p.o = 1 - q * q * q; }));
   // the street: broken up round the foot, plates of it on end leaning every way, others hopping where the front goes by, bits flung
   if (!wet) {
-    const RIM = 14, HOP = 12, wetAt = typeof world.isWater === 'function' ? (x, z) => world.isWater(p.x + x, p.z + z) : () => false, fly = flung(R * 0.95, 0.4, 1.2, 80, 0.8);
-    const low = dug && world.ground ? (x, z) => world.ground.heightAt(p.x + x, p.z + z) : () => 0; // (what hops lies in the crater, or on its lip)
-    shards(fx, g, 'slab', 36, STREET, (i, T, o) => {
+    const RIM = 14, HOP = 12, soft = !!earth?.soft, wetAt = typeof world.isWater === 'function' ? (x, z) => world.isWater(p.x + x, p.z + z) : () => false, fly = flung(R * 0.95, 0.4, 1.2, 80, 0.8);
+    const low = _under || (() => 0); // (what hops lies in the crater, or on its lip)
+    // (earth does not break into plates: round clods, fewer, and on a lawn torn off pieces of it, green side up or down)
+    if (soft) {
+      const clod = flung(R * 0.8, 0.5, 1.5, 80, 0.8); shards(fx, g, 'rock', 22, streetOf(earth), clod);
+      if (earth.sod !== null) shards(fx, g, 'slab', 9, { ...STREET, color: earth.sod }, flung(R * 0.62, 0.9, 2.1, 130, 0.7));
+    } else shards(fx, g, 'slab', 36, streetOf(earth), (i, T, o) => {
       const n = Math.floor(i * 36 / Math.max(1, count(36))), out = 1 - sm((T - 1.7) / 0.45); // (fewer of them on a phone: some of every kind)
       if (n < RIM) {
         if (dug) return;
@@ -3383,7 +3395,7 @@ export function spawnPowerStomp(world, variant, pos, R, dug = false) {
       } else fly(n, T, o);
     });
   }
-  _overSea = wet; S.land(fx, g, R, world, wet); _overSea = false;
+  _overSea = wet; S.land(fx, g, R, world, wet); _overSea = false; _under = null;
   flash(fx, world, g, 6, S.light, 300, 44 + R, 0, 0.02, 0.07, 0.6);
   at(fx, 0.001, () => { placePowerDecal(world, variant, p, Math.min(16, R * 0.52) * (dug ? 0.8 : 1), dug ? 0.34 : 0.8, 0.22, dug); world.bend?.(p, R * 1.3, 0.015, 0.5); });
   _live.push(fx.start());

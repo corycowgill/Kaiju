@@ -52,6 +52,7 @@ import { createResolutionState, resolutionForFrame, stepOnlineFrame, frameSecond
 import { fireAtomicBreath, updateAtomicBlasts, resetAtomicBlasts } from './atomicBlast.js';
 import { addGroundCracks } from './groundCracks.js';
 import { groundBlow, groundSkid, bodyFalls, lumpFalls } from './groundFall.js';
+import { thrownAt, clodsAt } from './groundClods.js';
 import { GroundDamage } from './groundDamage.js';
 import { carWrecks, tickCarGround, clearWrecks } from './groundCars.js';
 import { unitsOnGround } from './groundUnits.js';
@@ -1426,9 +1427,9 @@ const world = {
   spawnStomp: function (pos, variant, r = 36 * POWER_RADIUS, by = null) {
     const at = new THREE.Vector3(pos.x, 0, pos.z), wet = waterImpact(this, at.x, at.z, 2.6, 'stomp');
     if (LEGACY_VFX) { this.spawnShockwave(at, 0xffcc44, r * 1.5); if (!wet) this.effects.push(makeDustBurst(this, at, r * 0.6, 14)); return; }
-    const front = vfx.spawn('shockwave', { world: this, pos: at, args: [0xffcc44, r, stompFront(variant)] });
+    const m = this.mini || 1, front = vfx.spawn('shockwave', { world: this, pos: at, args: [0xffcc44, r, stompFront(variant), by?.roof ? null : (x, z) => thrownAt(this, x * m, z * m)?.dust] });
     if (front) this.effects.push(front);
-    const m = this.mini || 1, here = !by || !by.glb || by.away ? { x: at.x * m, z: at.z * m } : null;
+    const here = !by || !by.glb || by.away ? { x: at.x * m, z: at.z * m } : null;
     const dug = !wet && !by?.roof && !!this.prints?.stomp(by?.glb, by?.how, here, m, by?.k);
     // (a deck cannot give: it cracks. One star of cracks to a place: stamping on one spot laid them on each other until it was black)
     if (!wet && !dug && !by?.roof && !this.arena && Math.hypot(at.x - _lastCrack.x, at.z - _lastCrack.z) > 9) { _lastCrack.copy(at); addGroundCracks(scene, at.x * m, at.z * m, 11.5 * m); }
@@ -11638,6 +11639,10 @@ function _footDown(at, kind, F) {
       _footAt.set(at.x + Math.sin(a) * r, 0.1, at.z + Math.cos(a) * r);
       const e = vfx.spawn('trackDust', { world, pos: _footAt, args: [2.1, 0xb9b0a2] }); if (e) world.effects.push(e);
     }
+  } else if (kind !== null && !hard && k > 0.5 && _footAt.set(at.x, 0.1, at.z).distanceToSquared(camera.position) < 160 * 160) {
+    // (earth: clods of it jump, and little dust)
+    const F = clodsAt(world, at, kind, k); _footAt.set(at.x + Math.sin(at.yaw) * at.L * 0.45, 0.1, at.z + Math.cos(at.yaw) * at.L * 0.45);
+    const e = F && F.soft && vfx.spawn('trackDust', { world, pos: _footAt, args: [1.9, F.dust] }); if (e) world.effects.push(e);
   }
 }
 function _playerFootDown(at, kind, F) {
