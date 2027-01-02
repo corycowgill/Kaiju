@@ -8067,10 +8067,12 @@ function _loadCarList(list, onProgress) {
       }
       // albedo: a per-model base-colour scale (a white body over a level's bloom threshold)
       if (def.albedo) s.traverse((o) => { if (o.isMesh && o.material.color) o.material.color.multiplyScalar(def.albedo); });
-      _carTemplates.push({ url: def.url, scene: s, box: new THREE.Box3().setFromObject(s), len: def.len, parked: def.parked !== false, kerb: !!def.kerb, paints: def.paints || null, weight: def.weight ?? 1, mix: def.mix || null, levels: def.levels, minRoadW: def.minRoadW, pace: def.pace, lightBar: !!def.lightBar, flash: _flashMats(s) });
+      _carTemplates.push({ url: def.url, scene: s, box: new THREE.Box3().setFromObject(s), len: def.len, parked: def.parked !== false, kerb: !!def.kerb, paints: def.paints || null, weight: def.weight ?? 1, mix: def.mix || null, levels: def.levels, minRoadW: def.minRoadW, pace: def.pace, lightBar: !!def.lightBar && !_noLamps, flash: _noLamps ? null : _flashMats(s) });
       if (onProgress) onProgress(idx + 1, list.length, def.url.split('/').pop().replace('.glb', ''));
       if (def.build) { if (!isMobile) { const g0 = [], g1 = [], low = await turn(() => def.build(true)); s.traverse((o) => { if (o.isMesh) g0.push(o.geometry); }); low.traverse((o) => { if (o.isMesh) g1.push(o.geometry); }); g0.forEach((g, i) => _lod1ByGeom.set(g, g1[i])); } return undefined; } // (its light model, for far off)
-      return _attachLod1(def.url, s);
+      return _attachLod1(def.url, s).then(() => { // (paired with its far model as it came; then off with the lamps)
+        if (_noLamps) { const lamps = []; s.traverse((o) => { if (o.isMesh && _LAMP.test(o.material.name || '')) lamps.push(o); }); for (const o of lamps) o.removeFromParent(); }
+      });
     }).catch((err) => {
       reportLoadError('CarGLB', def.url, err);
       _carLoading.delete(def.url);
@@ -8147,10 +8149,12 @@ function _cloneCarScene(tpl) {
   return group;
 }
 
+// A police car's two lenses are two draws more: weak phones, at the edge of their budget, have it without them.
+const _LAMP = /lightbar_(red|blue)/, _noLamps = isMobile && Q_LOW;
 /** A vehicle's own light-bar lens materials (lightbar_red / lightbar_blue), if any. */
 function _flashMats(scene) {
   const f = {};
-  scene.traverse((o) => { if (o.isMesh) { const m = /lightbar_(red|blue)/.exec(o.material.name || ''); if (m) f[m[1]] = o.material; } });
+  scene.traverse((o) => { if (o.isMesh) { const m = _LAMP.exec(o.material.name || ''); if (m) f[m[1]] = o.material; } });
   return f.red && f.blue ? f : null;
 }
 
