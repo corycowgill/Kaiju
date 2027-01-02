@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { WebSocket } from 'ws';
 import { createOnlineServer } from '../server/index.js';
@@ -485,6 +486,43 @@ test('city sync removes the same landmark and mirrors original military poses wi
   assert.deepEqual(cb.world.enemies[0].root.position.toArray(), [70, 0, 160]);
   source.dispose();
   target.dispose();
+});
+
+/** The practice range as city.js builds it, with its real buildings and their falls. */
+async function town() {
+  const any = (own) => new Proxy(own, { get: (o, k) => (k in o ? o[k] : () => any({})), set: () => true });
+  const page = { window: globalThis, innerWidth: 1440, innerHeight: 900, location: { search: '?q=high' }, localStorage: { getItem: () => null } };
+  page.document = { createElement: () => ({ getContext: () => any({}) }) };
+  const own = Object.keys(page).filter((k) => !(k in globalThis)); // (only while it is built: the other tests have no page)
+  for (const k of own) globalThis[k] = page[k];
+  const city = await import('../src/city.js');
+  const show = [], tell = (name) => () => { show.push(name); };
+  const scene = new THREE.Scene(), world = { time: 10, scene, effects: [], debris: [], enemies: [], noCrownSnap: true, shake: noop };
+  for (const k of ['spawnExplosion', 'spawnSmoke', 'spawnSparks', 'spawnShockwave', 'spawnDustBurst', 'tremble']) world[k] = tell(k);
+  try { Object.assign(world, city.buildCity(scene, world, { range: true, level: 'chicago' })); } finally { for (const k of own) delete globalThis[k]; }
+  const im = (b) => { const m = new THREE.Matrix4(); b._bodyIM.getMatrixAt(b._bodyIndex, m); return m.elements; };
+  return { city, scene, world, show, im, ctx: { scene, world }, collapse: (b) => { b.hp = 0; b.collapse(world); },
+    run(s, each = noop) { for (let i = 0; i < s * 60; i++) { world.time += 1 / 60; world.tickFalls(); each(); } } };
+}
+const source = (f) => readFileSync(new URL('../src/' + f, import.meta.url), 'utf8');
+test('what the host fells comes down on the joining side too, to the end; what was down before it came lies there at once', async () => {
+  const T = await town(), [tall, other, mid] = T.world.buildings, low = new T.city.Building(300, 0, 9, 8, 3, { skipWindows: true });
+  low._bodyIM = tall._bodyIM; low._bodyIndex = tall._bodyIM.count - 1; T.world.buildings.push(low);
+  low._bodyIM.setMatrixAt(low._bodyIndex, new THREE.Matrix4().makeScale(9, 3, 8).setPosition(300, 1.5, 0));
+  const sync = createWorldSync(T.ctx, { collapse: T.collapse }, { replica: true }), down = [], say = (b, time) => { down.push(...b.map(buildingKey)); sync.apply({ destroyed: [...down], time }); };
+  say([tall, low], 10);
+  for (let i = 0; i < 20 && !(tall.destroyed && low.destroyed); i++) sync.update(1 / 60);
+  assert.ok(tall.destroyed && low.destroyed && !other.destroyed);
+  assert.equal(T.city.getFallStats().all, 0, 'nothing is still falling'); assert.deepEqual(T.show, [], 'no dust, no fire, no shaking');
+  assert.ok(T.im(tall)[5] < 0.001, 'the tall one is gone'); assert.ok(T.im(low)[5] > 0 && T.im(low)[5] < 2, 'the low one lies crushed');
+  say([other], 10.05); // (and one that falls while both look on)
+  assert.ok(other.destroyed); assert.equal(T.city.getFallStats().all, 1); assert.ok(T.show.length);
+  T.run(0.5); assert.equal(T.city.getFallStats().all, 1);
+  T.run(14.5); assert.equal(T.city.getFallStats().all, 0, 'its fall is over'); assert.ok(T.im(other)[5] < 0.001);
+  T.show.length = 0; say([mid], 40); assert.ok(mid.destroyed); assert.equal(T.city.getFallStats().all, 0, 'back after a break: no show'); assert.deepEqual(T.show, []);
+  sync.dispose();
+  // (the guest has no updateWorld, where the host's city animators run: he runs the falls with his effects)
+  const game = source('game.js'), fx = game.slice(game.indexOf('function updateWorldEffects(dt) {')); assert.match(fx.slice(0, fx.indexOf('\n}')), /onlineSession\?\.seat === 1\) \{[^\n]*world\.tickFalls\?\.\(\)/);
 });
 
 // A room must retain both identities while mobile browsers reconnect.

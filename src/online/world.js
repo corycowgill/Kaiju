@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { buildingKey } from './protocol.js';
 import { rememberBuilding } from './buildings.js';
+const AWAY = 4, // s of the match without a word: what fell meanwhile is put down without a show
+  PUT_MS = 3; // ...and for so long a frame
 const rounded = (v) => v.map((n) => Math.round(n * 1000) / 1000);
 const pose = (o) => ({
   p: rounded(o.position.toArray()),
@@ -30,7 +32,9 @@ export function createWorldSync(ctx, hooks, { replica = false } = {}) {
     crowdSerial = 0,
     lastCrowd = 0;
   const crowd = [],
+    down = [], // fell before this side could see it, and still stands here
     ambient = new Map();
+  let heard = -Infinity; // the host's clock in the last state
   const pools = replica ? hooks.ambient?.() : null;
   const crowdHit = ctx.world.crowdHit;
   if (!replica && crowdHit)
@@ -45,6 +49,15 @@ export function createWorldSync(ctx, hooks, { replica = false } = {}) {
   };
   const shotGeometry = new THREE.SphereGeometry(0.35, 6, 4),
     shotMaterial = new THREE.MeshBasicMaterial({ color: 0xffbb66 });
+  /** What fell while this side was not there lies down, a few a frame. */
+  const putDown = () => {
+    for (const t = performance.now(); down.length && performance.now() - t < PUT_MS; ) {
+      const b = down.shift();
+      if (b.destroyed) continue;
+      ctx.world.fallAs = { past: true };
+      try { hooks.collapse(b, 'env'); } finally { ctx.world.fallAs = null; }
+    }
+  };
   return {
     lookup,
     capture() {
@@ -92,6 +105,7 @@ export function createWorldSync(ctx, hooks, { replica = false } = {}) {
       };
     },
     update(dt) {
+      putDown();
       for (const actor of ambient.values()) actor.mixer?.update(dt);
     },
     apply(state) {
@@ -130,8 +144,12 @@ export function createWorldSync(ctx, hooks, { replica = false } = {}) {
         }
       for (const values of Object.values(pools || {}))
         for (const actor of values) actor.root.visible = false;
+      const away = !(state.time - heard < AWAY);
+      heard = state.time;
       for (const key of state.destroyed || [])
-        for (const b of buildings.get(key) || []) if (!b.destroyed) hooks.collapse(b, 'env');
+        for (const b of buildings.get(key) || [])
+          if (!b.destroyed && !down.includes(b)) { if (away) down.push(b); else hooks.collapse(b, 'env'); }
+      putDown();
       for (const [key, hp] of state.damaged || [])
         for (const b of buildings.get(key) || []) if (!b.destroyed) b.hp = hp;
       const live = new Set();
@@ -192,6 +210,7 @@ export function createWorldSync(ctx, hooks, { replica = false } = {}) {
       shots.clear();
       ambient.clear();
       buildings.clear();
+      down.length = 0;
       crowd.length = 0;
     },
   };

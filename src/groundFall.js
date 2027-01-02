@@ -32,7 +32,8 @@ const _shocks = [];           // streets giving way now: { x, z, hw, hd, c, s, t
 export const groundOf = (world) => { const g = world && world.ground; return g && g.field && g.field.at instanceof Map ? g : null; };
 
 /** A building has landed on its lot: o: { x, z, W, D, H, rot, size 0..1, color, b, share: how much of it has come down so far (0..1);
- *  again: it has sunk before, with less of it; quiet: it only settles; load: how heavy it is, 1: an ordinary one of concrete (groundWeight.js). */
+ *  again: it has sunk before, with less of it; quiet: it only settles; load: how heavy it is, 1: an ordinary one of concrete (groundWeight.js);
+ *  past: it came down before anybody looked: the street lies as it would by now. */
 export function fellOnStreet(world, o) {
   const G = groundOf(world), b = o.b;
   if (!G || (b && (b.isBridge || b.onWater || b.hangs || b.fest || b.isFence)) || (world.isWater && world.isWater(o.x, o.z))) return;
@@ -48,7 +49,7 @@ export function fellOnStreet(world, o) {
     return;
   }
   const heap = 0.5 + 0.05 * Math.max(o.W, o.D), seed = 1 + Math.abs(Math.round(o.x * 7 + o.z * 13)) % 96; // (its own, so that it sinks along the same cracks a second time)
-  const lot = G.sag(o.x, o.z, o.W, o.D, rot, S.depth, S.wide, { heap, seed, speed: SPEED, but: b || null, arms: clamp(Math.round(3 + R * 0.25 + S.wide * 0.3), 4, 11) });
+  const lot = G.sag(o.x, o.z, o.W, o.D, rot, S.depth, S.wide, { heap, seed, speed: o.past ? 200 : SPEED, but: b || null, arms: clamp(Math.round(3 + R * 0.25 + S.wide * 0.3), 4, 11) });
   if (!lot) return;
   sinkDents(lot);
   const c = Math.cos(rot), s = Math.sin(rot);
@@ -57,6 +58,7 @@ export function fellOnStreet(world, o) {
     const a = (k + Math.random() * 0.7) / n * Math.PI * 2, e = edgeOf(o.W / 2, o.D / 2, a, S.wide * 0.72), x = o.x + c * e.u + s * e.v, z = o.z - s * e.u + c * e.v;
     addGroundCracks(world.scene, x, z, 7 + Math.random() * 5);
   }
+  if (o.past) return;
   // (one shake for the whole of it, by its mass and how near it is: pieces landing do not move the camera)
   const kp = world.kaijuPos, far = kp && Number.isFinite(kp.x) ? Math.hypot(kp.x - o.x, kp.z - o.z) : 60, mag = S.depth * 1.5 * clamp(1.25 - far / 170, 0, 1);
   if (S.depth > 0.55 && mag > 0.15 && !o.quiet) world.shake?.(mag, 0.45 + S.depth * 0.35);

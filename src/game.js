@@ -5904,14 +5904,15 @@ function _roofSnow(b) {
   }
 }
 world.onBuildingDestroyed = (b) => {
-  if (world.winter && !b.isFence) _roofSnow(b);
+  const past = world.fallAs?.past === true; // (an online guest's: it was down before he came)
+  if (world.winter && !b.isFence && !past) _roofSnow(b);
   b.__kcFell = kcam.clock;
   b._fellBy = _dmgSrc || 'player'; // (whoever felled it is credited with what its fall lands on: _fallCrush)
   challengeMode?.building(b, _dmgSrc || 'player');
   _miniErase(b); // its minimap dot goes
   if (_mode.onBuildingDestroyed) _mode.onBuildingDestroyed(b, _dmgSrc || 'player');
   // Brought down by someone else (the rival kaiju): no score, rage, combo, objective or pickup
-  if (_dmgSrc) { audio.collapse(); return; }
+  if (_dmgSrc) { if (!past) audio.collapse(); return; }
   const petty = !!(b.fest || b.isFence) || b.h < 1.1; // (a festival's tent, a fence, a kiosk: broken, but no building)
   if (!petty) state.buildingsDestroyed++;
   _firstStreet?.fell(b);
@@ -8877,6 +8878,8 @@ function _debrisWall(d, u) {
 function updateWorldEffects(dt) {
   world._fxSpawned = 0;
   world._dbSpawned = 0;
+  // (an online guest has no updateWorld: his buildings stood at the first instant of their fall for the whole match)
+  if (onlineSession?.seat === 1) { world.kaijuPos = state.kaiju ? state.kaiju.root.position : null; world.tickFalls?.(); }
   tickStand(); tickCarGround(dt, world); unitsOnGround(world.enemies, dt); // (what a blow has broken the ground under is set down on it)
   if (state.kaiju) updateContactShadows(scene, state.kaiju.root.position.x, state.kaiju.root.position.z, world.enemies, state.cars || [], state.civilians || []);
   // Shared instanced sparks/shrapnel/embers (one draw for all of them).
