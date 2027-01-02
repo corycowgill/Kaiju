@@ -62,6 +62,31 @@ export function writeIntent(f, other, raw, fighting = true) {
 // Stable across city rendering/LOD choices; use the lot, never scene UUIDs or array indices.
 export const buildingKey = (b) =>
   `${b.landmarkId || ''}@${Number(b.x).toFixed(2)},${Number(b.z).toFixed(2)}`;
+const within = (n, most) => Number.isFinite(n) && Math.abs(n) <= most;
+const listed = (v, most, ok) => (Array.isArray(v) ? v.slice(-most).filter((e) => Array.isArray(e) && Number.isSafeInteger(e[0]) && ok(e)) : []);
+export const MOST_FALLS = 48,
+  MOST_BLOWS = 32;
+/** How buildings fell in the last seconds: [no., buildingKey, host time, way (rad), 1: it went over, 2: it was gone at once]. Only what is well formed. */
+export const readFalls = (v) =>
+  listed(v, MOST_FALLS, (f) => typeof f[1] === 'string' && f[1].length <= 240 && within(f[2], 1e7) && within(f[3], 4) && [0, 1, 2].includes(f[4]));
+/** What struck holes in the street: [no., kind, x, z, size, host time, seed]. */
+export const readBlows = (v) =>
+  listed(v, MOST_BLOWS, (b) => typeof b[1] === 'string' && b[1].length <= 12 && within(b[2], 1e4) && within(b[3], 1e4) && b[4] > 0 && within(b[4], 4) && within(b[5], 1e7) && Number.isInteger(b[6]) && within(b[6], 1000));
+// Events that leave something behind them: who was away is told of these however old they are, and of no others.
+const EACH = ['rope:snap', 'post:impact']; // (each of them; of the rest the last is enough)
+export const LASTING = new Set([...EACH, 'match:start', 'match:phase', 'match:over', 'match:won', 'match:lost', 'entrance:start', 'entrance:end', 'entrance:skip',
+  'fall:start', 'fall:end', 'pin:kickout', 'pin:broken', 'finisher:end', 'grab:escaped', 'throw:land', 'stamina:empty', 'stamina:recovered']);
+const STALE = 20; // messages: a second, or more
+/** Of a state's events those after no. `last` that are still to be told, `tick` being the state's: after a break not all its blows at once. */
+export function newEvents(events, last, tick) {
+  const old = new Map(), fresh = [];
+  for (const e of events)
+    if (e.id > last) {
+      if (!(tick - e.tick > STALE)) fresh.push(e);
+      else if (LASTING.has(e.name)) old.set(EACH.includes(e.name) ? e.id : e.name, e);
+    }
+  return [...old.values()].sort((a, b) => a.id - b.id).concat(fresh);
+}
 export function validHostState(state) {
   if (
     !state ||
@@ -127,6 +152,8 @@ export function validHostState(state) {
     for (const values of Object.values(world.traffic || {}))
       if (!Array.isArray(values) || values.length > 150 || values.some((a) => !pose(a.root)))
         return false;
+    if (world.falls !== undefined && readFalls(world.falls).length !== world.falls?.length) return false;
+    if (world.blows !== undefined && readBlows(world.blows).length !== world.blows?.length) return false;
   }
   if (state.result && !['player', 'rival'].includes(state.result.winner)) return false;
   return true;

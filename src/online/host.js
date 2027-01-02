@@ -1,6 +1,8 @@
 import { createWorldSync } from './world.js';
 import { EVENTS } from '../wrestling/events.js';
 import { matchConnectionStatus } from './client.js';
+import { LASTING } from './protocol.js';
+const FRESH = 80; // messages (4 s or more) an event is sent with; one that leaves something behind it as long as there is room
 export function createOnlineHost(mode, ctx, client, hooks) {
   let tick = 0,
     eventId = 0,
@@ -11,7 +13,10 @@ export function createOnlineHost(mode, ctx, client, hooks) {
   let sync, statusT = 0, status = null;
   // Why nothing moves (the other one still loading, or gone from the line): the host saw a frozen ring and no word
   const tellStatus = () => { const s = result ? '' : hooks.i18n.t(matchConnectionStatus(client, 0, true)); if (status.textContent !== s) status.textContent = s; };
-  const capture = () => {
+  // The city is most of a message: it goes with every second one, and now and then with two in a row (a page so slow that it
+  // draws only every second message would have got those without it for ever). A page of any version does without it meanwhile.
+  const withCity = (force) => force || !!result || (tick % 15 || 1) % 2 === 1;
+  const capture = (force) => {
     const fighter = (f) => ({
       key: f.key,
       pos: f.pos.toArray(),
@@ -61,9 +66,9 @@ export function createOnlineHost(mode, ctx, client, hooks) {
       hold: short(W.grapple.hold),
       pin: short(W.grapple.pin),
       fin: short(W.grapple.fin),
-      events: [...events],
+      events: events.filter((e) => tick - e.tick < FRESH || LASTING.has(e.name)),
       spots: W.spots.networkState(),
-      world: sync.capture(),
+      world: withCity(force) ? sync.capture() : undefined,
       result,
     };
   };
@@ -71,7 +76,7 @@ export function createOnlineHost(mode, ctx, client, hooks) {
     const now = performance.now();
     if ((!force && deferred) || !sync || (!force && now - last < 50) || !client.canPublish(force || !!result)) return;
     last = now;
-    client.publish(capture());
+    client.publish(capture(force));
   };
   return {
     ...mode,
@@ -81,6 +86,9 @@ export function createOnlineHost(mode, ctx, client, hooks) {
           const data = {};
           for (const [k, v] of Object.entries(p))
             if (v === null || ['string', 'number', 'boolean'].includes(typeof v)) data[k] = v;
+          // (it comes four times a second, and only the last one counts: it was most of a message)
+          const was = name === 'crowd:intensity' ? events.findIndex((e) => e.name === name) : -1;
+          if (was >= 0) events.splice(was, 1);
           events.push({ id: ++eventId, tick, name, data });
           if (events.length > 128) events.shift();
         });

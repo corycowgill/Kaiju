@@ -12,9 +12,10 @@ import { createFightCam } from '../wrestling/fightCam.js';
 import { createGrapple } from '../wrestling/grapple.js';
 import { createSpots } from '../wrestling/spots.js';
 import { createCommentary } from '../wrestling/commentary.js';
-import { createWorldSync } from './world.js';
+import { createWorldSync, runClock } from './world.js';
 import { sendOnlineInput } from './input.js';
 import { matchConnectionStatus } from './client.js';
+import { newEvents } from './protocol.js';
 import { frameSeconds } from '../framePerformance.js';
 const matrices = [new THREE.Matrix4(), new THREE.Matrix4()],
   positions = [new THREE.Vector3(), new THREE.Vector3()],
@@ -94,7 +95,8 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n, hooks, i
     lastEvent = 0,
     lastTick = -1,
     reported = false;
-  let sync, lastWorld = null;
+  let sync, lastWorld = null, clock = null,
+    city = null; // (the newest: every second state has none)
   const status = document.createElement('p');
   status.id = 'online-match-status';
   status.setAttribute('role', 'status');
@@ -120,13 +122,16 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n, hooks, i
     }
     // Both bodies use the same clock; holds and throws must stay paired.
     const target = performance.now() - 75;
-    while (queue.length > 2 && queue[1].at <= target) queue.shift();
+    while (queue.length > 2 && queue[1].at <= target) city = queue.shift().state.world || city;
     const a = queue[0],
       b = queue[1] || a,
       t = a === b ? 1 : Math.max(0, Math.min(1, (target - a.at) / Math.max(1, b.at - a.at)));
     const s = b.state,
       scaled = real * (Number.isFinite(s.timeScale) ? Math.max(0, Math.min(1, s.timeScale)) : 1),
       order = client.seat === 0 ? [0, 1] : [1, 0];
+    // (the moment of the match that the bodies are drawn at)
+    const then = a.state.serverTime, host = then + (s.serverTime - then) * t;
+    if (Number.isFinite(host)) ctx.world.time = clock = runClock(clock, host, scaled);
     const m = { ...s.match };
     if (client.seat === 1) {
       [m.playerFalls, m.rivalFalls] = [m.rivalFalls, m.playerFalls];
@@ -203,10 +208,11 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n, hooks, i
       })),
     };
     W.spots.applyNetworkState(spotState, sync.lookup);
-    if (s.world && s.world !== lastWorld) {
-      sync.apply(s.world); lastWorld = s.world;
-      W.spots.applyNetworkState(spotState, sync.lookup);
-    } else sync.update(scaled);
+    city = s.world || a.state.world || city;
+    const news = city !== lastWorld;
+    if (news) sync.apply(lastWorld = city);
+    sync.update(scaled);
+    if (news) W.spots.applyNetworkState(spotState, sync.lookup);
     W.anims.update(scaled, real);
     W.vfx.update(scaled, real);
     W.sfx.update(real, real);
@@ -219,9 +225,9 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n, hooks, i
     status.textContent = s.result ? '' : i18n.t(matchConnectionStatus(client));
     if (s.tick !== lastTick) {
       lastTick = s.tick;
-      for (const event of s.events) {
-        if (event.id <= lastEvent) continue;
-        lastEvent = event.id;
+      const events = newEvents(s.events, lastEvent, s.tick);
+      lastEvent = Math.max(lastEvent, s.events.at(-1)?.id || 0);
+      for (const event of events) {
         // The host's own screen: what it may press, its lock-on, its booth. This side works out its own
         if (event.name === 'lockon' || (event.name === 'commentary' && event.data.vo) || (event.name === 'prompt' && event.data.id !== 'skip')) continue;
         // (won and lost are told from the host's corner: its win was this side's fanfare)
@@ -294,7 +300,7 @@ export function createOnlinePresentation(ctx, client, { onResult, i18n, hooks, i
     },
     dispose() {
       client.removeEventListener('snapshot', receive);
-      queue.length = 0; lastWorld = null;
+      queue.length = 0; lastWorld = city = null;
       W.running = false;
       for (const module of [
         W.input,

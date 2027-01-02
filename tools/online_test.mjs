@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { WebSocket } from 'ws';
 import { createOnlineServer } from '../server/index.js';
 import {
   PROTOCOL,
+  newEvents,
   sanitizeInput,
   writeIntent,
   validHostState,
@@ -15,7 +17,7 @@ import { createCarver } from '../src/wrestling/carve.js';
 import { createProps } from '../src/wrestling/props.js';
 import { createBus } from '../src/wrestling/events.js';
 import { rememberBuilding } from '../src/online/buildings.js';
-import { createWorldSync } from '../src/online/world.js';
+import { createWorldSync, runClock } from '../src/online/world.js';
 const noop = () => {};
 function state(tick = 1) {
   const fighter = (key) => ({
@@ -485,6 +487,141 @@ test('city sync removes the same landmark and mirrors original military poses wi
   assert.deepEqual(cb.world.enemies[0].root.position.toArray(), [70, 0, 160]);
   source.dispose();
   target.dispose();
+});
+
+/** The practice range as city.js builds it, with its real buildings and their falls. */
+async function town() {
+  const any = (own) => new Proxy(own, { get: (o, k) => (k in o ? o[k] : () => any({})), set: () => true });
+  const page = { window: globalThis, innerWidth: 1440, innerHeight: 900, location: { search: '?q=high' }, localStorage: { getItem: () => null } };
+  page.document = { createElement: () => ({ getContext: () => any({}) }) };
+  const own = Object.keys(page).filter((k) => !(k in globalThis)); // (only while it is built: the other tests have no page)
+  for (const k of own) globalThis[k] = page[k];
+  const city = await import('../src/city.js');
+  const show = [], tell = (name) => () => { show.push(name); };
+  const scene = new THREE.Scene(), world = { time: 10, scene, effects: [], debris: [], enemies: [], noCrownSnap: true, shake: noop };
+  for (const k of ['spawnExplosion', 'spawnSmoke', 'spawnSparks', 'spawnShockwave', 'spawnDustBurst', 'tremble']) world[k] = tell(k);
+  try { Object.assign(world, city.buildCity(scene, world, { range: true, level: 'chicago' })); } finally { for (const k of own) delete globalThis[k]; }
+  const im = (b) => { const m = new THREE.Matrix4(); b._bodyIM.getMatrixAt(b._bodyIndex, m); return m.elements; };
+  return { city, scene, world, show, im, ctx: { scene, world }, collapse: (b) => { b.hp = 0; b.collapse(world); },
+    run(s, each = noop) { for (let i = 0; i < s * 60; i++) { world.time += 1 / 60; world.tickFalls(); each(); } } };
+}
+const source = (f) => readFileSync(new URL('../src/' + f, import.meta.url), 'utf8');
+test('what the host fells comes down on the joining side too, to the end; what was down before it came lies there at once', async () => {
+  const T = await town(), [tall, other, mid] = T.world.buildings, low = new T.city.Building(300, 0, 9, 8, 3, { skipWindows: true });
+  low._bodyIM = tall._bodyIM; low._bodyIndex = tall._bodyIM.count - 1; T.world.buildings.push(low);
+  low._bodyIM.setMatrixAt(low._bodyIndex, new THREE.Matrix4().makeScale(9, 3, 8).setPosition(300, 1.5, 0));
+  const sync = createWorldSync(T.ctx, { collapse: T.collapse }, { replica: true }), down = [], say = (b, time) => { down.push(...b.map(buildingKey)); sync.apply({ destroyed: [...down], time }); };
+  say([tall, low], 10);
+  for (let i = 0; i < 20 && !(tall.destroyed && low.destroyed); i++) sync.update(1 / 60);
+  assert.ok(tall.destroyed && low.destroyed && !other.destroyed);
+  assert.equal(T.city.getFallStats().all, 0, 'nothing is still falling'); assert.deepEqual(T.show, [], 'no dust, no fire, no shaking');
+  assert.ok(T.im(tall)[5] < 0.001, 'the tall one is gone'); assert.ok(T.im(low)[5] > 0 && T.im(low)[5] < 2, 'the low one lies crushed');
+  say([other], 10.05); // (and one that falls while both look on)
+  assert.ok(other.destroyed); assert.equal(T.city.getFallStats().all, 1); assert.ok(T.show.length);
+  T.run(0.5); assert.equal(T.city.getFallStats().all, 1);
+  T.run(14.5); assert.equal(T.city.getFallStats().all, 0, 'its fall is over'); assert.ok(T.im(other)[5] < 0.001);
+  T.show.length = 0; say([mid], 40); assert.ok(mid.destroyed); assert.equal(T.city.getFallStats().all, 0, 'back after a break: no show'); assert.deepEqual(T.show, []);
+  sync.dispose();
+  // (the guest has no updateWorld, where the host's city animators run: he runs the falls with his effects)
+  const game = source('game.js'), fx = game.slice(game.indexOf('function updateWorldEffects(dt) {')); assert.match(fx.slice(0, fx.indexOf('\n}')), /onlineSession\?\.seat === 1\) \{[^\n]*world\.tickFalls\?\.\(\)/);
+});
+
+/** A slender tower as its own model (instanced, so that it falls in pieces), at x. */
+function tower(T, x) {
+  const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), new THREE.MeshStandardMaterial(), 1);
+  im.setMatrixAt(0, new THREE.Matrix4().makeScale(9, 40, 9).setPosition(x, 0, 50)); T.scene.add(im);
+  const b = new T.city.Building(x, 50, 9, 9, 40, { skipWindows: true }); b._glbSlots = [{ im, idx: 0 }]; T.world.buildings.push(b); return b;
+}
+test('a building falls on the guest the way it fell on the host, over or down, from the same moment; one he is not told of goes without a show', async () => {
+  const H = await town(), G = await town(), xs = [0, 60, 120], host = xs.map((x) => tower(H, x)), guest = xs.map((x) => tower(G, x));
+  const from = createWorldSync(H.ctx, {}), to = createWorldSync(G.ctx, { collapse: G.collapse }, { replica: true }), send = () => to.apply(JSON.parse(JSON.stringify(from.capture())));
+  H.world.time = 30; G.world.time = 29.96; G.world.kaijuPos = new THREE.Vector3(500, 0, 500); send();
+  for (const [i, topple] of [[0, true], [1, false]]) {
+    H.world.kaijuPos = new THREE.Vector3(xs[i] - 20, 0, 80 - 70 * i); H.world.fallTopple = topple; H.collapse(host[i]); send();
+    const a = H.city.fallOf(host[i]), b = G.city.fallOf(guest[i]); assert.equal(a.topple, topple, 'the host tower does as it is told');
+    assert.equal(b.topple, topple); assert.ok(Math.abs(a.ax - b.ax) < 2e-3 && Math.abs(a.az - b.az) < 2e-3, `${a.ax}, ${a.az}: ${b.ax}, ${b.az}`);
+    assert.equal(b.t0, a.t0); assert.equal(b.lean, a.lean, 'with the same dice after it');
+  }
+  G.show.length = 0; from.dispose(); H.collapse(host[2]); // (nobody is told how)
+  to.apply({ ...from.capture(), destroyed: [buildingKey(host[2])], falls: [], time: 30.1 });
+  assert.ok(guest[2].destroyed); assert.equal(G.city.fallOf(guest[2]), null); assert.deepEqual(G.show, []);
+  to.dispose(); for (let i = 0; i < 20 * 60; i++) { H.world.time = G.world.time += 1 / 60; G.world.tickFalls(); } assert.equal(G.city.getFallStats().all, 0);
+});
+test('a hole in the street reaches the guest once, where the host has it; what makes no sense is not read', async () => {
+  const T = await town(), { groundBlow, sameBlow } = await import('../src/groundFall.js'), dug = [];
+  T.world.ground = { field: { at: new Map() }, solid: () => true, walls: () => [], crater: (x, z, r, depth, o) => (dug.push([x, z, r, depth, o.burnt, o.now, o.mill, o.seed]), { seed: o.seed }) };
+  const hit = (kind, x, z, k) => groundBlow(T.world, kind, x, z, k); hit('shell', 5, 6, 1); sameBlow(T.world, 'shell', 5, 6, 1, { t: 3, seed: 9 });
+  assert.deepEqual(dug[0].slice(0, 7), dug[1].slice(0, 7)); assert.equal(dug[1][7], 9); assert.equal(sameBlow(T.world, 'nothing', 5, 6, 1, {}), null);
+  const side = (w) => ({ scene: new THREE.Scene(), world: { buildings: [], enemies: [], shells: [], time: 20, ...w } }), got = [], booms = [];
+  let seed = 0; const a = side({ groundBlow: (kind) => (kind === 'dud' ? null : { seed: ++seed }) }), own = () => 'own', b = side({ groundBlow: own, spawnExplosion: (p) => booms.push(p.x) });
+  const from = createWorldSync(a, {}), to = createWorldSync(b, { collapse: noop, blow: (...v) => got.push(v) }, { replica: true }), send = () => to.apply(JSON.parse(JSON.stringify(from.capture())));
+  for (let i = 0; i < 20; i++) a.world.groundBlow('shell', i, -i); a.world.groundBlow('dud', 1, 1); send(); send();
+  assert.equal(got.length, 20); assert.equal(b.world.groundBlow('atomic', 0, 0), null, 'his own bolts dig no second hole');
+  a.world.time = 40; b.world.time = 39.95; for (let i = 20; i < 50; i++) a.world.groundBlow('bomb', i + 0.123, -i, 1.5); send(); send();
+  assert.equal(got.length, 50); assert.deepEqual(got.map((v) => Math.floor(v[1])), [...Array(50).keys()]); assert.equal(booms.length, 50);
+  assert.deepEqual(got[49], ['bomb', 49.12, -49, 1.5, { t: 39.95, seed: 50 }]);
+  const late = []; createWorldSync(side({}), { blow: (...v) => late.push(v) }, { replica: true }).apply({ ...from.capture(), time: 90 }); assert.equal(late.length, 32, 'who comes back later gets the last of them');
+  to.apply({ time: 41, blows: [[900, 'shell', 1e9, 0, 1, 1, 1], [901, {}, 0, 0, 1, 1, 1], 'x', [902, 'shell', 0, 0, 99, 1, 1], null], falls: [7, [1, 2]] }); assert.equal(got.length, 50);
+  const s = (w) => { const v = state(); Object.assign(v.world, w); return validHostState(v); }; assert.ok(s(from.capture()) && s({}));
+  assert.ok(!s({ blows: [[1, 'shell', 1e9, 0, 1, 1, 1]] }) && !s({ falls: [[1, 'k', NaN, 0, 0]] }) && !s({ falls: {} }) && !s({ blows: Array(33).fill([1, 'shell', 0, 0, 1, 1, 1]) }));
+  from.dispose(); to.dispose(); assert.equal(b.world.groundBlow, own);
+});
+test('the guest clock runs after the host, never back, at half to twice its pace, and jumps only after a break', () => {
+  let now = null, worst = 0, seed = 7; const die = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0, t = 50; i < 4000; i++) {
+    const dt = 1 / 60; t += dt; const was = now; now = runClock(now, t + (die() - 0.5) * 0.12, dt); // (messages that come early and late)
+    if (was === null) continue;
+    assert.ok(now >= was && now - was <= 2 * dt + 1e-9); if (i > 60) worst = Math.max(worst, Math.abs(now - t));
+  }
+  assert.ok(worst < 0.06, 'within ' + worst);
+  const held = now; for (let i = 0; i < 300; i++) now = runClock(now, held, 1 / 60); assert.ok(now >= held && now <= held + 0.25, 'it waits for a host who has stopped');
+  assert.equal(runClock(now, now + 9, 1 / 60), now + 9);
+  assert.match(source('online/presentation.js'), /ctx\.world\.time = clock = runClock\(/); assert.doesNotMatch(source('online/world.js'), /ctx\.world\.time = /);
+});
+
+test('who comes back after a break is told what still holds, not every blow he missed at once', () => {
+  const list = [], at = (tick, name) => list.push({ id: list.length + 1, tick, name, data: {} });
+  at(1, 'match:start'); at(2, 'match:phase'); at(3, 'rope:snap'); at(4, 'rope:snap'); for (let i = 0; i < 100; i++) at(5 + i, 'strike:landed'); at(106, 'match:phase'); at(300, 'strike:landed'); at(310, 'match:phase'); at(311, 'callout');
+  const names = (last, tick) => newEvents(list, last, tick).map((e) => e.id);
+  assert.deepEqual(names(0, 312), [1, 3, 4, 105, 106, 107, 108]); assert.deepEqual(names(108, 312), []);
+  assert.deepEqual(names(4, 30), list.slice(4, 105).concat(list.slice(105)).filter((e) => e.id > 4 && 30 - e.tick <= 20).map((e) => e.id), 'a line that keeps up loses nothing');
+  assert.equal(newEvents([{ id: 1, name: 'callout' }], 0, 9).length, 1);
+});
+
+test('cars and walkers go with every second message, arrive where the host has them, and glide there instead of stepping', () => {
+  const walker = () => ({ root: new THREE.Group(), _currentAnim: 'walk', plays: [], _playAnim(n) { this.plays.push(n); }, mixer: { time: 7.123456, sets: 0, setTime(t) { this.time = t; this.sets++; }, update(dt) { this.time += dt; } } }), car = () => ({ root: new THREE.Group() });
+  const cars = Array.from({ length: 150 }, car), civilians = [walker(), walker()], side = () => ({ scene: new THREE.Scene(), world: { buildings: [], enemies: [], shells: [], time: 5 } });
+  const a = side(), b = side(), from = createWorldSync(a, { ambient: () => ({ cars, civilians }) }), drawn = { cars: Array.from({ length: 150 }, car), civilians: [walker(), walker()] }, mine = [...drawn.cars], folk = [...drawn.civilians];
+  const to = createWorldSync(b, { ambient: () => drawn }, { replica: true }), turn = (i, t) => i * 2.1 + t * 1.2, move = (t) => cars.forEach((c, i) => { c.root.position.set(i * 3.14159 - 200 + t * 11.3, 0.27, Math.sin(i + t) * 90); c.root.rotation.y = turn(i, t); });
+  const send = () => { const text = JSON.stringify(from.capture()); to.apply(JSON.parse(text)); return text.length; }, off = () => Math.max(...cars.map((c, i) => c.root.position.distanceTo(mine[i].root.position))), skew = () => Math.max(...cars.map((c, i) => c.root.quaternion.angleTo(mine[i].root.quaternion))) * 57.3;
+  move(0); const size = send(); to.update(1 / 60); assert.ok(off() < 0.05 && skew() < 1, 'the first time at once'); assert.ok(size / 152 < 95, `${(size / 152).toFixed(0)} bytes for each`);
+  a.world.time += 0.1; move(0.1); send(); const x0 = mine[9].root.position.x, goal = cars[9].root.position.x, xs = [];
+  for (let i = 0; i < 6; i++) { to.update(1 / 60); xs.push(mine[9].root.position.x); }
+  xs.reduce((was, x) => { assert.ok(x > was && x - was < (goal - x0) * 0.2, 'evenly, a sixth of the way a frame'); return x; }, x0);
+  to.update(1 / 60); assert.ok(off() < 0.05 && skew() < 1, `${off()} u, ${skew()} degrees`);
+  assert.equal(folk[0].mixer.sets, 1, 'his steps are his own'); assert.ok(folk[0].plays.includes('walk'));
+  const { traffic, ...rest } = from.capture(); to.apply({ ...rest, time: a.world.time + 0.05 }); to.update(1 / 60); assert.ok(traffic && mine.every((c) => c.root.visible), 'not told of them: they stay'); assert.ok(off() < 0.05);
+  a.world.time += 3; move(3); send(); assert.ok(off() < 0.05, 'after a break they do not slide through the town');
+  civilians[0].dead = true; a.world.time += 0.1; send(); assert.equal(folk.filter((f) => f.root.visible).length, 1); from.dispose(); to.dispose();
+});
+test('every second state does without the city, and a page that draws only some of them gets it all the same', async () => {
+  const { createOnlineHost } = await import('../src/online/host.js'), frames = [], now = performance.now;
+  const fighter = () => ({ key: 'gorrak', pos: new THREE.Vector3(), root: new THREE.Group(), vel: new THREE.Vector3(), cd: {}, hp: 1, maxHp: 1, stamina: 1, momentum: 1, yaw: 0 });
+  const W = { bus: createBus(), player: fighter(), rival: fighter(), match: { state: { phase: 'fight' } }, grapple: { hold: {}, pin: {}, fin: {} }, spots: { networkState: () => ({}) } }, hits = [];
+  const ctx = { world: { time: 0, buildings: [], enemies: [], shells: [], crowdHit: (...v) => hits.push(v) } };
+  const host = createOnlineHost({ W, start: noop, update: noop, updateIdle: noop, dispose: noop }, ctx, { canPublish: () => true, publish: (s) => frames.push(JSON.parse(JSON.stringify(s))) }, { timeScale: () => 1 });
+  let t = 1000; performance.now = () => t;
+  try {
+    host.start();
+    for (let i = 0; i < 200; i++) { t += 51; ctx.world.time += 0.051; if (i % 5 === 0) { W.bus.ev('crowd:intensity').level = i; W.bus.emit('crowd:intensity'); } if (i === 3 || i === 4) { W.bus.ev('callout').text = 'x'; W.bus.emit('callout'); W.bus.emit('rope:snap'); } if (i === 190) ctx.world.crowdHit(1.23456, 2.3456, 3.4567); host.update(0.051, 0.051); }
+    host.finish(true);
+  } finally { performance.now = now; }
+  const has = frames.map((f) => !!f.world), share = has.filter(Boolean).length / has.length; assert.equal(frames.length, 201); assert.ok(share > 0.45 && share < 0.56, share);
+  assert.ok(has[0] && has.at(-1), 'the first has it, and the result'); for (let i = 1; i < has.length; i++) assert.ok(has[i] || has[i - 1], 'never two in a row without');
+  for (const step of [2, 3, 4, 6]) for (let at = 0; at < step; at++) { let wait = 0; for (let i = at; i < 200; i += step) { wait = has[i] ? 0 : wait + 1; assert.ok(wait * step * 0.05 < 2.5, 'a page that draws one in ' + step); } }
+  assert.ok(frames.every(validHostState)); const last = frames.at(-1); assert.equal(last.events.filter((e) => e.name === 'crowd:intensity').length, 1); assert.equal(last.events.find((e) => e.name === 'crowd:intensity').data.level, 195);
+  assert.equal(frames[10].events.filter((e) => e.name === 'callout').length, 2); assert.equal(last.events.filter((e) => e.name === 'callout').length, 0, 'four seconds are enough'); assert.equal(last.events.filter((e) => e.name === 'rope:snap').length, 2);
+  assert.deepEqual(last.world.crowd, [{ id: 1, x: 1.2, z: 2.3, r2: 3.5 }]); assert.deepEqual(hits, [[1.23456, 2.3456, 3.4567]]); host.dispose();
 });
 
 // A room must retain both identities while mobile browsers reconnect.

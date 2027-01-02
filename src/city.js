@@ -1455,6 +1455,7 @@ export class Building {
 
   _collapse(world) {
     this.destroyed = true;
+    const past = _isPast(world);
     if (this._crit) _clearCritical(this, true);   // (upright again: the fall starts from its own pose)
     // Drop out of the spatial grid so future queries skip us
     if (this._grid) this._grid.remove(this);
@@ -1523,7 +1524,7 @@ export class Building {
       // (the mound lies as the lot lies, turned with it; under a building that came down in pieces it is their bed)
       const ob = this.obb;
       addRubbleHeap(world.scene, st ? st.x : this.group.position.x, st ? st.z : this.group.position.z, st ? st.W : ob ? ob.hw * 2 : this.w, st ? st.D : ob ? ob.hd * 2 : this.d, st ? st.H : this.h, _tintOf(this),
-        typeof world.time === 'number' ? world.time : 0, fall ? fall.T * 0.9 + 0.25 : 0.4, st ? st.rot : ob ? Math.atan2(ob.s, ob.c) : 0, st ? 0.55 : 1);
+        typeof world.time === 'number' ? world.time : 0, past ? 0 : fall ? fall.T * 0.9 + 0.25 : 0.4, st ? st.rot : ob ? Math.atan2(ob.s, ob.c) : 0, st ? 0.55 : 1);
     }
     for (let i = 0; i < rubbleCount && world; i++) {
       // (nor thicker than a low one is high: lumps of 3.6 u lay round walls of 0.8)
@@ -1554,9 +1555,10 @@ export class Building {
         rand(-0.2, 0.2), rand(0, Math.PI), rand(-0.2, 0.2));
     }
 
-    if (world) _setPieces(world, this);
+    if (world && !past) _setPieces(world, this);
     if (world) {
-      if (fall && fall.struct) {
+      if (past) { if (!fall && !this.sinks) _fellOn(world, { b: this, x: this.group.position.x, z: this.group.position.z, w: this.w, d: this.d, h: this.h, size: 0, color: null }); }
+      else if (fall && fall.struct) {
         // (the blow that breaks it; the rest of its show is its pieces')
         world.spawnExplosion(new THREE.Vector3(st.x - st.blowX * this.w * 0.3, Math.min(st.H * 0.3, 9), st.z - st.blowZ * this.d * 0.3), 0.9 + fall.size * 1.3);
         world.tremble?.(0.5 + fall.size * 0.7, 0.5);
@@ -1571,6 +1573,7 @@ export class Building {
         _queueCollapseFx(world, this, ruin);
       }
       world.onBuildingDestroyed?.(this);
+      world.onFall?.(this, fall); // (an online host tells the guest how)
     }
     if (fall && fall.obj) return;   // (a landmark built as its own meshes: removed and freed when its fall ends)
 
@@ -2067,18 +2070,23 @@ function _coreRows(outA, outB, lo, hi, fine = false) {
   return out;
 }
 /** Falls in progress: { all, pieces (in bands), meshes (band meshes in the scene), bands (most in one fall), blocks } (tests). */
-/** b's fall in progress, for tests: { ax, az, topple, crown } or null. */
-export function fallOf(b) { const f = _falls.find((q) => q.b === b && !q.done); return f ? { ax: f.ax, az: f.az, topple: !!f.topple, crown: f.crown || 0 } : null; }
+/** b's fall in progress, for tests: { ax, az, topple, crown, t0, lean } or null. */
+export function fallOf(b) { const f = _falls.find((q) => q.b === b && !q.done); return f ? { ax: f.ax, az: f.az, topple: !!f.topple, crown: f.crown || 0, t0: f.t0, lean: f.lean } : null; }
 export function getFallStats() { return { mains: _mains.length, burning: _burning.length, crowns: _falls.filter((f) => f.crown).length, critical: _crits.length, all: _falls.length, squashing: _falls.filter((f) => f.squash).length, ruins: _falls.filter((f) => f.ruin).length, pieces: _falls.filter((f) => f.bands).length, toppling: _falls.filter((f) => f.topple).length, cores: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks || []).reduce((c, q) => c + q.cores.length, 0), 0), 0), wrecks: _wrecks.length, scorched: _scorch ? _scorch.im.count - _scorch.free.length : 0, baking: _bakes.length, fading: _wrecks.filter((w) => w.fade >= 0).length, damaged: _dmgs.length, holes: _dmgs.reduce((n, d) => n + d.holes.length, 0), dmgMeshes: _dmgMeshes, dmgFill: _dmgs.reduce((n, d) => n + d.fill.length, 0), fires: _fires.length, wreckTris: _wrecks.reduce((n, w) => n + w.meshes.reduce((k, im) => k + im.geometry.attributes.position.count / 3, 0), 0), wreckCores: _wrecks.reduce((n, w) => n + w.cores.length, 0), coreSlots: _core ? _FALL_CORES - _core.free.length : 0, solid: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.filter((q) => q.cores.length).length : 0), 0), 0), meshes: _fallMeshes, bands: _falls.reduce((n, f) => Math.max(n, f.bands ? f.bands.length : 0), 0), blocks: _falls.reduce((n, f) => n + (f.bands || []).reduce((k, b) => k + (b.blocks ? b.blocks.length : 0), 0), 0) }; }
 
+/** An online guest puts down what fell while he was not there (online/world.js): at once, with no show. */
+const _isPast = (world) => world?.fallAs?.past === true;
 function _startFall(world, b) {
   if (!world.scene || typeof world.time !== 'number' || b.fest || b.isFence || b._wound || !(b.h > 0)) return null;
+  // (an online guest's falls as the host's did: the same way, over or down, begun at the same moment: online/world.js)
+  const as = Number.isFinite(world.fallAs?.ax) ? world.fallAs : null;
+  if (as && as.gone) return null;
   // (low, or a fall past the cap: squashed on its instance matrices, under a cap of its own)
   const squash = b.h < _SQUASH_H || _falls.length - _squashN >= _FALL_MAX;
   // (past the squash cap a low one is crushed flat in this frame, with no animation to run;
   // a tall one goes at once, as every building used to)
   const lowRuin = b.h < _SQUASH_H && !b.isBridge;
-  const flatNow = squash && _squashN >= _SQUASH_MAX;
+  const flatNow = squash && _squashN >= _SQUASH_MAX || _isPast(world);
   if (flatNow && !lowRuin) return null;
   const real = b.customMesh && b.customMesh !== _GLB_MARKER && b.customMesh.parent ? b.customMesh : null;
   const orig = (im, idx) => { const m = new THREE.Matrix4(); originalMatrix(b, im, idx, m); return m; };
@@ -2088,15 +2096,16 @@ function _startFall(world, b) {
   const body = !slots.length && !real && b._bodyIM && b._bodyIndex >= 0 ? { im: b._bodyIM, idx: b._bodyIndex, m0: orig(b._bodyIM, b._bodyIndex) } : null;
   if (!slots.length && !real && !body) return null;
   const kp = world.kaijuPos, x = b.group.position.x, z = b.group.position.z;
-  let ax = kp ? x - kp.x : NaN, az = kp ? z - kp.z : NaN;
+  let ax = as ? as.ax : kp ? x - kp.x : NaN, az = as ? as.az : kp ? z - kp.z : NaN;
   if (!Number.isFinite(ax) || !Number.isFinite(az) || !(ax || az)) { ax = rand(-1, 1); az = rand(-1, 1) || 1; }
   const al = Math.hypot(ax, az) || 1; ax /= al; az /= al;
   // Undercut: most of its damage at the foot, from one side: it goes over toward that side (2.1)
   const tot = b._dmgTot || 0, sideL = Math.hypot(b._sideX || 0, b._sideZ || 0);
   const baseKick = tot > 0 && (b._baseDmg || 0) >= tot * 0.5 && sideL >= tot * 0.35;
   if (baseKick) { ax = b._sideX / sideL; az = b._sideZ / sideL; }
+  if (as) { ax = as.ax; az = as.az; }
   const dm = b._dmg || null;
-  const f = { b, scene: world.scene, world, holes: dm ? dm.holes : [], tris: dm && dm.tris ? dm.tris : undefined, x, z, w: b.w, d: b.d, h: b.h, t0: world.time, ax, az, slots, body, obj: real, bands: null, stage: 0, landed: false, done: false,
+  const f = { b, scene: world.scene, world, holes: dm ? dm.holes : [], tris: dm && dm.tris ? dm.tris : undefined, x, z, w: b.w, d: b.d, h: b.h, t0: as ? as.t0 : world.time, ax, az, slots, body, obj: real, bands: null, stage: 0, landed: false, done: false,
     color: _tintOf(b) != null ? new THREE.Color(_tintOf(b)) : _boxDebrisTint || b.body.material.color, tint: _tintOf(b), fest: false,
     rng: _rnd, lean: rand(0.14, 0.3) * (_rnd() < 0.85 ? 1 : -0.5), twist: rand(-0.16, 0.16),
     flat: THREE.MathUtils.clamp(3.2 / b.h, 0.03, 0.16) };
@@ -2178,7 +2187,8 @@ function _startFall(world, b) {
   // A slender tower in bands may go over sideways instead: its foot is crushed, the rest
   // turns about the far edge of the foot as one piece, away from the blow, and breaks into
   // blocks along the street where it lands (on whatever stands there: world.onTowerCrush).
-  if (f.bands && n >= 3 && b.h >= 28 && b.h >= Math.max(b.w, b.d) * 1.8 && (world.fallTopple ?? _rnd() < (baseKick ? 0.8 : _FALL_TOPPLE))) {
+  const over = f.bands && n >= 3 && b.h >= 28 && b.h >= Math.max(b.w, b.d) * 1.8 && (world.fallTopple ?? _rnd() < (baseKick ? 0.8 : _FALL_TOPPLE));
+  if (as && f.bands ? as.topple : over) {
     f.topple = { e: (Math.abs(ax) * b.w + Math.abs(az) * b.d) * 0.42, t0: 0.3, D: 1.5 + Math.min(1.3, b.h / 55) };
     f.T = f.topple.t0 + f.topple.D; f.step = f.T / n;
   }
@@ -2288,7 +2298,7 @@ function _fallStage(world, f, i) {
 /** The ground under a fall that has landed on its lot (groundFall.js). k: a share of its height (most of it lies down the street). */
 function _fellOn(world, f, k = 1) {
   const ob = f.b && f.b.obb;
-  fellOnStreet(world, { x: f.x, z: f.z, W: ob ? ob.hw * 2 : f.w, D: ob ? ob.hd * 2 : f.d, H: f.h * k, rot: ob ? Math.atan2(ob.s, ob.c) : 0, size: f.size, color: f.color, b: f.b, load: loadOf(_bulkOf(f.b)) });
+  fellOnStreet(world, { x: f.x, z: f.z, W: ob ? ob.hw * 2 : f.w, D: ob ? ob.hd * 2 : f.d, H: f.h * k, rot: ob ? Math.atan2(ob.s, ob.c) : 0, size: f.size, color: f.color, b: f.b, load: loadOf(_bulkOf(f.b)), past: _isPast(world) });
 }
 /** What a unit cube of building b weighs (groundWeight.js): by its name and its stone. */
 function _bulkOf(b) {
@@ -7931,7 +7941,9 @@ export function buildCity(scene, world, opts = {}) {
   const res = opts.range ? buildRange(scene, world, opts, CITY_KIT, _RANGE_KIT) : opts.level === 'chicago' ? buildChicago(scene, world, opts, CITY_KIT)
     : (MAP_LEVELS[opts.level] || MAP_LEVELS.tokyo).build(scene, world, opts, CITY_KIT);
   // Queued collapse effects, a few buildings per frame (see _drainCollapseFx)
-  (world.strikeWreck = (...a) => strikeWreck(world, ...a), res.cityAnimators || (res.cityAnimators = [])).push({ update: () => { _drainCollapseFx(world); _updateFalls(world); } });
+  // (by name: an online guest runs this one animator and none of the others, game.js updateWorldEffects)
+  world.tickFalls = () => { _drainCollapseFx(world); _updateFalls(world); };
+  (world.strikeWreck = (...a) => strikeWreck(world, ...a), res.cityAnimators || (res.cityAnimators = [])).push({ update: world.tickFalls });
   // (the rigid-body engine for the pieces of a collapse: fetched now, off the loading path; until it is there they fall by the simple rule)
   // (not on phones: their few pieces fall by the simple rule, and the download and the solver's time are saved)
   if (!world.noStructure && !isMobile) (globalThis.__taste?.later || ((f) => f()))(loadChunkPhysics);
