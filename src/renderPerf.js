@@ -87,7 +87,7 @@ export function quickStill(scene) {
   let full = scene.children, sifted = false, length = -1, last = null, replay = false; // (as the lists were left: put in or taken out by another way than these two, they are made anew)
   let once = null, eye = null, beat = Infinity; // (once: makes the list that the next look at scene.children is given, and only that one)
   const same = () => full.length === length && full[length - 1] === last, left = () => { length = full.length; last = full[length - 1]; };
-  const drop = (list, o) => { const i = list.lastIndexOf(o); if (i >= 0) list.splice(i, 1); };
+  const drop = (list, o) => { const i = list.indexOf(o); if (i >= 0) list.splice(i, 1); }; // (not lastIndexOf: five times as slow in V8, and a fight takes out dozens a frame)
   Object.defineProperty(scene, 'children', { configurable: true, enumerable: true, get: () => { if (once !== null) { const f = once; once = null; return f(live); } return sifted ? live : full; }, set: (v) => { full = v; length = -1; } });
   // (what has children is asked as ever, and what is no mesh. castShadow given later than here: noticed when the list is made anew)
   const casts = (o) => (o.castShadow === true || o.isMesh !== true || o.children.length > 0) && !dozing.has(o);
