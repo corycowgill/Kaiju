@@ -19,12 +19,12 @@ import { unlockFighter, wordWatch } from './secretFighters.js';
 import { loadKaijuModel } from './kaijuLoader.js';
 import { KaijuDuelRival, duelHealth, findDuelSpawns } from './kaijuDuel.js';
 import { KaijuWrestling } from './kaijuWrestling.js';
-import { buildingParts, partGone, tearFacade, nearestStatue, stInnerView, Building, buildCity, setCityWater, spawnCars, keepTrafficNear, spawnCivilians, flushBodiesIM, loadBuildingTemplates, readBuildingsAhead, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelData, releaseLevels, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, forEachPieceNear, rubbleTouched, markRubbleDirty, forgetPieceKeys, forEachCarMaterial, streetPoints, standCar } from './city.js';
+import { buildingParts, partGone, tearFacade, nearestStatue, stInnerView, Building, buildCity, setCityWater, spawnCars, keepTrafficNear, spawnCivilians, flushBodiesIM, loadBuildingTemplates, missingModels, readBuildingsAhead, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelData, releaseLevels, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, forEachPieceNear, rubbleTouched, markRubbleDirty, forgetPieceKeys, forEachCarMaterial, streetPoints, standCar } from './city.js';
 import { setSnow, dressSnow, snowMaterial } from './levels/winterSnow.js';
 import { WINTER_LOOK } from './levels/chicagoWinter.js';
 import { createKaijuCam } from './kaijuCam/kaijuCam.js';
 import { createFpArms } from './firstPerson.js';
-import { Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought, BOSS_GLOW_COLOR, loadEnemyTemplates, cullMilitary, wakeUnit } from './enemies.js';
+import { Tank, Helicopter, Mech, Jet, Artillery, Soldier, BossMech, Dreadnought, BOSS_GLOW_COLOR, hasSoldiers, loadEnemyTemplates, cullMilitary, wakeUnit } from './enemies.js';
 import { createFlight, pickFlingYaw } from './flungWreck.js';
 import { nearestParked } from './propFall.js';
 import { createGrabThrow, GRAB } from './grabThrow.js';
@@ -3508,8 +3508,8 @@ if (!_FIRST) {
 /** What START is going to need, fetched and read while the player chooses: the city's map, streets and traffic as soon as the
  *  menu is up, and once they have gone past the title, its fighter, army and buildings. A few at a time (the menu goes on
  *  moving), and START takes over where this stops. Not on phones: what they fetch is asked about first (_showMobileDataWarning). */
-let _army = null, _armyTell = null; // (asked for once; whoever asks last is told how far it is)
-function _loadArmy(tell) { _armyTell = tell; return (_army ??= loadEnemyTemplates((...a) => _armyTell?.(...a))); }
+let _army = null, _armyTell = null; // (asked for once, and again for what did not come; whoever asks last is told how far it is)
+function _loadArmy(tell) { _armyTell = tell; return (_army ??= loadEnemyTemplates((...a) => _armyTell?.(...a)).then((whole) => { if (!whole) _army = null; })); }
 async function _getAhead() {
   if (isMobile || navigator.connection?.saveData) return;
   const later = (ms) => new Promise((r) => setTimeout(r, ms)), free = () => !_startingGame && !state.kaiju && !_worldTemplatesLoaded;
@@ -4551,7 +4551,7 @@ async function _startGameInner(key) {
   const loadingPct    = document.getElementById('loading-percent');
   const loadingStatus = document.getElementById('loading-status');
 
-  let k;
+  let k, whole = true; // (whole: most of the city arrived, and its people)
   const hasGLB = Boolean(state.monsterCfg.model);
   // (also when the same level was built for another mode: Chicago with / without the ring)
   const needSwitch = world.stage !== selectedLevel || world.builtMode !== _runModeId(selectedLevel);
@@ -4567,8 +4567,11 @@ async function _startGameInner(key) {
     // Initialize asset cache (IndexedDB) before any loads
     const cacheWarm = await initAssetCache();
     loadingStatus.textContent = cacheWarm ? 'LOADING FROM CACHE' : 'DOWNLOADING ASSETS';
-    const streets = needSwitch ? 15 : 0, bar = (pct) => { loadingBar.style.width = pct + '%'; loadingPct.textContent = pct + '%'; }; // (the city's streets and traffic: the bar's first part)
-    if (needSwitch) await _switchLevel(loadingStatus, (f) => bar(Math.round(streets * f)));
+    // (a city built with something of its streets missing: asked for again, and if any of it came it is built anew)
+    let build = needSwitch;
+    if (!build && !_onRange() && !_onFirst()) { const map = _mapOf(selectedLevel), short = missingModels(map).street; if (short) { await _cityModels(map); build = missingModels(map).street < short; } }
+    const streets = build ? 15 : 0, bar = (pct) => { loadingBar.style.width = pct + '%'; loadingPct.textContent = pct + '%'; }; // (the city's streets and traffic: the bar's first part)
+    if (build) await _switchLevel(loadingStatus, (f) => bar(Math.round(streets * f)));
 
     // The mode this level plays and, for one that fields a rival kaiju
     // (wrestling), which opponent it is. A cached rival that isn't
@@ -4611,7 +4614,13 @@ async function _startGameInner(key) {
     // On mobile: only load the kaiju model to stay under iOS memory limits (~1.5GB).
     // Buildings, enemies, debris, trees all use procedural fallbacks.
     // On desktop: load everything in parallel.
-    let glb;
+    let glb, asked = false; // (asked: for the city's buildings and the army, in this START)
+    const armyTell = (loaded, total, label) => {
+      progress.enemyLoaded = loaded;
+      progress.enemyTotal = total;
+      loadingStatus.textContent = 'ENEMY: ' + label.toUpperCase();
+      updateLoadingUI();
+    };
     if (_kaijuCache && _kaijuCache.key !== key) {
       _disposeKaijuGLB(_kaijuCache.glb);
       _kaijuCache = null;
@@ -4651,24 +4660,24 @@ async function _startGameInner(key) {
           loadingStatus.textContent = label.toUpperCase();
           updateLoadingUI();
         }),
-        loadBuildingTemplates(onBldgProgress, _bldgSet()),
+        loadBuildingTemplates(onBldgProgress, _bldgSet()).then((gone) => { if (!gone) _bldgLevelsLoaded.add(_bldgSet()); }),
         loadDebrisTemplates(world.level),
-        _loadArmy((loaded, total, label) => {
-          progress.enemyLoaded = loaded;
-          progress.enemyTotal = total;
-          loadingStatus.textContent = 'ENEMY: ' + label.toUpperCase();
-          updateLoadingUI();
-        }),
+        _loadArmy(armyTell),
       ]);
-      _worldTemplatesLoaded = true;
-      _bldgLevelsLoaded.add(_bldgSet());
+      _worldTemplatesLoaded = asked = true;
     }
     // Chicago's buildings are GLB on every tier (phone LOW included)
     const bldgGLB = GLB_CONTENT || _dataLevel(world.level);
-    if (bldgGLB && !_bldgLevelsLoaded.has(_bldgSet())) {
-      // First run on this level (another level's templates are already parsed)
-      await Promise.all([loadBuildingTemplates(onBldgProgress, _bldgSet()), GLB_CONTENT ? loadDebrisTemplates(world.level) : null]);
-      _bldgLevelsLoaded.add(_bldgSet());
+    if (bldgGLB && !_FIRST) {
+      // First run on this level (another level's templates are already parsed), and whatever did not come last time: what is here costs nothing
+      const set = _bldgSet(), rest = async () => {
+        if (!_bldgLevelsLoaded.has(set) && !await loadBuildingTemplates(onBldgProgress, set)) _bldgLevelsLoaded.add(set);
+        if (GLB_CONTENT) await Promise.all([loadDebrisTemplates(world.level), _loadArmy(armyTell), loadPedestrianTemplates()]);
+      };
+      if (!asked) await rest();
+      // (a bad minute: people or more than one building in fifty are missing. Once more, then the city goes up with what there is)
+      const short = () => { const m = missingModels(_mapOf(selectedLevel), set); return m.buildings > 0.02 || m.walkers || (GLB_CONTENT && !hasSoldiers()); };
+      if (short()) { loadingStatus.textContent = 'SOME OF THE CITY HAS NOT ARRIVED \u00b7 ASKING AGAIN'; await rest(); whole = !short(); }
     }
     _kaijuCache = { key, glb };
     if (rivalLoad) _rivalCache = { key: rivalKey, cfg: MONSTERS[rivalKey], glb: await rivalLoad };
@@ -4775,6 +4784,7 @@ async function _startGameInner(key) {
     document.getElementById('sprint-btn').classList.remove('hidden');
   }
   buildPowersBar();
+  if (!whole) later(6, () => toast('PART OF THE CITY DID NOT ARRIVE \u00b7 THE NEXT START ASKS FOR IT AGAIN', 'bad'));
 
   // Spawn initial cars driving around the city. Desktop runs ~200 cars
   // and ~100 civilians for a properly populated Tokyo. Mobile gets a
@@ -5556,6 +5566,7 @@ function startWave(n, reinforce = false) {
     for (const s of placeGroup(grp, place)) {
       const [x, z] = s.placed ? [s.x, s.z] : spawnPos(grp.range * (0.8 + Math.random() * 0.4), air);
       if (grp.kind === 'soldier') {
+        if (GLB_CONTENT && !hasSoldiers()) break; // (their model did not arrive: nobody, not people of boxes. The wave is what was sent)
         // (a place in the line is a squad of five; an ambush squad brings a rocket man)
         for (let i = 0; i < 5; i++) {
           // (each on dry, open ground: a squad by the shore had men standing in the river)
@@ -10787,7 +10798,7 @@ const _RUN_IN = { tank: Tank, heli: Helicopter, mech: Mech, jet: Jet, artillery:
  *  target: 'player' (default) | 'rival' }. Returns how many spawned. */
 function spawnRunIn(kind, count = 1, o) {
   const C = _RUN_IN[kind];
-  if (!C || !state.kaiju) return 0;
+  if (!C || !state.kaiju || (kind === 'soldier' && GLB_CONTENT && !hasSoldiers())) return 0;
   const air = kind === 'heli' || kind === 'jet';
   const kp = state.kaiju.root.position;
   const cx = o && o.x !== undefined ? o.x : kp.x, cz = o && o.z !== undefined ? o.z : kp.z;

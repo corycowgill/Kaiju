@@ -558,7 +558,7 @@ export const peopleMaterial = () => (_people ? atlas() : null);
 /** The fleet as vehicle defs (city.js _levelCars): url is only a name, build(low) the model or its light one once ready; load fetches a GLB. */
 export function fleetVehicles(levels, phone, load, city = '') {
   _half = phone ? 0.5 : 1; if (city !== _city) { _city = city; if (_mat) { _letter(); for (const t of _tex) t.needsUpdate = true; } }
-  const ready = _ready = load('./assets/vehicles/people.glb').then(({ scene }) => { const o = {}; scene.traverse((m) => { if (m.isMesh) { o[m.name] = m.geometry; o.picture = m.material.map?.image; } }); if (o.picture) _people = o; }).catch((e) => console.warn('fleet: no people', e));
+  const ready = _ready ??= load('./assets/vehicles/people.glb').then(({ scene }) => { const o = {}; scene.traverse((m) => { if (m.isMesh) { o[m.name] = m.geometry; o.picture = m.material.map?.image; } }); if (o.picture) _people = o; }).catch((e) => { _ready = null; console.warn('fleet: no people', e); }); // (once; what did not come is asked for again)
   return KINDS.filter((v) => !phone || v[5]?.phone).map(([name, make, args, len, weight, o = {}]) => ({
     url: 'fleet:' + name, len, weight, levels: o.own ? [o.own] : levels, mix: Object.fromEntries(Object.entries(MIX).map(([k, m]) => [k, m[name] ?? weight * 0.2])), parked: false, minRoadW: o.big ? 6.5 : 0,
     ready, build: (low = false) => { const k = new Kit(low || phone); BUILD[make](k, ...args); return k.scene(); },

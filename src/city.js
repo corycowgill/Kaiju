@@ -8,7 +8,7 @@ import { chicagoWeather } from './levels/chicagoMaterials.js';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { cachedFetch, cachedBlobURL, normalizeGLTFMaterials, canonMaterialMaps, disposeInstance, assetURL, withParseSlot, reportLoadError, isCodeBug, setKTX2Enabled, markShared, unpackTexture } from './assetCache.js';
-import { isMobile, Q_LOW, Q_HIGH } from './quality.js';
+import { isMobile, Q_LOW, Q_HIGH, GLB_CONTENT } from './quality.js';
 import { CAR_UPM, PERSON_H } from './scale.js';
 import { dressBuildings } from './roofKit.js';
 import { kitTints } from './levels/kitTints.js';
@@ -352,7 +352,7 @@ function _attachLod1(url, scene) {
 }
 
 const PROP_GLBS_GENERIC = ['street_lamp', 'roof_water_tank', 'roof_ac_cluster', 'roof_antenna'];
-const _propLoading = new Map(); // name -> Promise (each prop loads once)
+const _propLoading = new Map(); // name -> Promise (each prop loads once; one that did not come is forgotten, and asked for again)
 
 /** Load prop templates [{ name, url }] not loaded yet. */
 function _loadProps(list) {
@@ -367,6 +367,7 @@ function _loadProps(list) {
         return _attachLod1(url, s);
       }).catch((err) => {
         reportLoadError('PropGLB', url, err);
+        _propLoading.delete(name);
       }));
     }
     return _propLoading.get(name);
@@ -448,8 +449,10 @@ function _loadTreeList(list, onProgress) {
 /** Load tree GLB templates (and the level's v2 street props, which buildCity
  *  also needs before it runs). What is already here, or on its way, is not loaded again. */
 let _treesAsked = null; // (one kit for every city, read once)
+const _treesLeft = () => TREE_GLBS.filter((d) => !_treeTemplates.some((t) => t.url === d.url));
 export function loadTreeTemplates(onProgress, level = 'tokyo') {
-  _treesAsked ??= _loadTreeList(TREE_GLBS, onProgress).then(() => (_treeTemplates.length ? null : _loadTreeList(TREE_GLBS_FALLBACK, onProgress)));
+  _treesAsked ??= _loadTreeList(_treesLeft(), onProgress).then(() => (_treeTemplates.length ? null : _loadTreeList(TREE_GLBS_FALLBACK, onProgress)))
+    .then(() => { if (_treesLeft().length) _treesAsked = null; });
   return Promise.all([_treesAsked, loadPropTemplates(level)]);
 }
 
@@ -6782,14 +6785,21 @@ function _loadBuilding(url) {
 }
 const _buildingsLeft = (level) => [...new Set(_levelBuildingGLBs(level))].filter((u) => _glbAsked.has(u) || !_glbTemplates.has(u));
 
-/** Load the level's unique building GLB templates (already-loaded ones are skipped, those on their way waited for). */
+/** Load the level's unique building GLB templates (already-loaded ones are skipped, those on their way waited for). Returns how many did not come. */
 export function loadBuildingTemplates(onProgress, level = 'tokyo') {
   const left = _buildingsLeft(level);
   let loaded = 0;
   return Promise.all(left.map((url) => _loadBuilding(url).then((ok) => {
     loaded++;
     if (onProgress) onProgress(loaded, left.length, ok ? url.split('/').pop().replace('.glb', '') : 'error');
-  })));
+    return ok;
+  }))).then((ok) => ok.filter((k) => !k).length);
+}
+/** What did not arrive of a level's models: how many of the trees, street things and vehicles its city is built with, what share of
+ *  its buildings (set: those of the level, or the test range's), and whether its walkers. */
+export function missingModels(level, set = level) {
+  const street = [..._levelCars(level).filter((c) => !_carTemplates.some((t) => t.url === c.url)), ...(GLB_CONTENT ? [..._treesLeft(), ..._levelProps(level).filter((p) => !_propTemplates.has(p.name))] : [])].length;
+  return { street, buildings: _buildingsLeft(set).length / Math.max(1, new Set(_levelBuildingGLBs(set)).size), walkers: GLB_CONTENT && !_pedTemplate };
 }
 /** The same behind the menu, a few at a time for as long as go() says so. */
 export async function readBuildingsAhead(level, go, at = 3) {
@@ -6880,7 +6890,8 @@ export async function loadDebrisTemplates(level = 'tokyo') {
   if (later && !_laterDebris) { _laterDebris = true; later(() => { loadDebrisTemplates(level); }); return _loadDebrisList(LEVEL_DEBRIS[level], level); }
   if (!isMobile) loadRoomAtlas('./' + ROOM_ATLAS);   // (the picture of what is inside buildings: not waited for)
   await (_plainDebris ??= Promise.all([_loadDebrisList(DEBRIS_GLBS), loadHeldRubble()])
-    .then(() => (_debrisTemplates.some((t) => t.set === 'default') ? null : _loadDebrisList(DEBRIS_GLBS_FALLBACK))));
+    .then(() => (_debrisTemplates.some((t) => t.set === 'default') ? null : _loadDebrisList(DEBRIS_GLBS_FALLBACK)))
+    .then(() => { if (!_heldRubbleLoad || DEBRIS_GLBS.some((u) => !_debrisLoaded.has('default|' + u))) _plainDebris = null; })); // (asked for again at the next START)
   if (LEVEL_DEBRIS[level]) await _loadDebrisList(LEVEL_DEBRIS[level], level);
 }
 
@@ -6894,6 +6905,7 @@ function _loadDebrisList(list, set = 'default') {
       _debrisTemplates.push({ scene: s, box: new THREE.Box3().setFromObject(s), set, low: /brick|wood|siding|victorian|planks|roof_tiles/.test(url), tall: /curtain|steel_beam|balcony|concrete_slab/.test(url), stone: /concrete|rebar_slab|chunk|slab/.test(url) });
     }).catch((err) => {
       reportLoadError('DebrisGLB', url, err);
+      _debrisLoaded.delete(set + '|' + url);
     })
   )));
 }
@@ -6977,13 +6989,13 @@ const HELD_RUBBLE_GLBS = [
 const _heldRubble = []; // { scene, box }
 let _heldRubbleLoad = null;
 export function loadHeldRubble() {
-  return _heldRubbleLoad || (_heldRubbleLoad = Promise.all(HELD_RUBBLE_GLBS.map((url) =>
+  return _heldRubbleLoad || (_heldRubbleLoad = Promise.all(HELD_RUBBLE_GLBS.filter((url) => !_heldRubble.some((t) => t.url === url)).map((url) =>
     _cachedGLB(url).then((gltf) => {
       const s = gltf.scene;
       s.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
       s.updateMatrixWorld(true);
-      _heldRubble.push({ scene: s, box: new THREE.Box3().setFromObject(s) });
-    }).catch((err) => { reportLoadError('DebrisGLB', url, err); }))));
+      _heldRubble.push({ url, scene: s, box: new THREE.Box3().setFromObject(s) });
+    }).catch((err) => { reportLoadError('DebrisGLB', url, err); _heldRubbleLoad = null; }))));
 }
 
 /** A hunk of rubble for the kaiju to tear out of a heap and throw: a broken mass of concrete,
@@ -8061,6 +8073,7 @@ function _loadCarList(list, onProgress) {
       return _attachLod1(def.url, s);
     }).catch((err) => {
       reportLoadError('CarGLB', def.url, err);
+      _carLoading.delete(def.url);
       if (onProgress) onProgress(idx + 1, list.length, 'error');
     })
   )));
@@ -8788,6 +8801,7 @@ async function _loadPedestrians(onProgress) {
   if (onProgress) onProgress(animNames.length, animNames.length, 'pedestrian');
 
   if (scene) _pedTemplate = { scene, animations };
+  else _pedsAsked = null; // (asked for again at the next START)
 }
 
 function _clonePedestrian() {
@@ -8970,6 +8984,7 @@ let _pedCfg = null;
 
 export function spawnCivilians(scene, count, cityRadius) {
   const arr = [];
+  if (GLB_CONTENT && !_pedTemplate) return arr; // (their model did not arrive: nobody, not people of boxes)
   if (_pedCfg) {
     for (let i = 0; i < count; i++) {
       const [x, z] = _pedCfg.spawn();
