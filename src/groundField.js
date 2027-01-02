@@ -154,8 +154,12 @@ const COURT = 12;             // u of grid round a plan
 export function planDist(P) {
   if (!P || !P.cells) return null;
   if (P.dist !== undefined) return P.dist;
-  const { nx, nz, sx, sz, cells } = P;
-  if (!cells.includes(0) || !cells.some((v) => v)) return (P.dist = null);
+  const { nx, nz, sx, sz } = P, cells = new Uint8Array(nx * nz), wide = nx + 4, grown = new Uint8Array(wide * (nz + 4));
+  // (a gap of a cell or two between its walls is no street: it is grown by a cell all round, and shrunk again)
+  const round = (k, f) => { const at = (k % nx) + 2 + wide * (((k / nx) | 0) + 2); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (f(at + a + wide * b)) return true; return false; };
+  for (let k = 0; k < nx * nz; k++) if (P.cells[k]) round(k, (q) => { grown[q] = 1; });
+  for (let k = 0; k < nx * nz; k++) cells[k] = round(k, (q) => !grown[q]) ? 0 : 1;
+  if (!cells.includes(0) || !cells.includes(1)) return (P.dist = null);
   // (which of the empty cells the street reaches)
   const open = new Uint8Array(nx * nz), go = [];
   const reach = (ix, iz) => { const k = ix + nx * iz; if (ix >= 0 && iz >= 0 && ix < nx && iz < nz && !cells[k] && !open[k]) { open[k] = 1; go.push(ix, iz); } };

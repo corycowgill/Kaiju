@@ -274,6 +274,8 @@ test('a building that does not fill its lot takes down the ground it stood on, n
 test('a court closed all round goes down less than the walls round it, and an open one is the street', () => {
   const lot = { x: 0, z: 0, W: 60, D: 48, depth: 0.6, wide: 5, heap: 3.5, seed: 5 }, round = (u, v) => Math.hypot(u, v), ring = planOf(60, 48, (u, v) => round(u, v) < 1 && round(u, v) > 0.5), horse = planOf(60, 48, (u, v) => round(u, v) < 1 && round(u, v) > 0.5 && !(u > 0 && Math.abs(v) < 0.3));
   assert.ok(planDist(ring)(0, 0) < -5 && planDist(ring)(22, 0) === 0 && planDist(ring)(40, 0) > 9 && planDist(ring)(70, 0) > 30); assert.ok(planDist(horse)(0, 0) > 5);
+  // (a slit between two of its walls is no street)
+  const slit = planDist(planOf(60, 48, (u, v) => round(u, v) < 1 && Math.abs(u) > 0.06)); assert.equal(slit(0, 0), 0); assert.ok(slit(28, 22) > 3);
   const F = field(ALL(KIND.GRASS), 900), G = field(ALL(KIND.GRASS), 900); F.stamp(sag({ ...lot, plan: ring })); G.stamp(sag({ ...lot, plan: horse }));
   const mean = (x) => { let t = 0; for (let k = 0; k < 49; k++) t += F.restAt(x + (k % 7) - 3, ((k / 7) | 0) - 3); return t / 49; }, pitch = mean(0), wall = mean(-22); assert.ok(pitch < -0.15 && pitch > wall * 0.6, `${pitch} against ${wall}`); assert.ok(F.brokenAt(0, 0) > 0.5 && F.brokenAt(0, 0) < 0.76, 'its turf stays'); assert.ok(F.brokenAt(-22, 0) > 1);
   assert.equal(G.restAt(0, 0), 0);

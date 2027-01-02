@@ -3749,7 +3749,8 @@ function* _stPlanSteps(P, b, own) {
   const nx = dim(W, _ST_DIM[0]), nz = dim(D, _ST_DIM[0]), ny = H < 4.5 ? 1 : THREE.MathUtils.clamp(Math.round(H / _ST_CELL), 2, _ST_DIM[1]);
   const sx = W / nx, sy = H / ny, sz = D / nz, N = nx * ny * nz;
   // Where there is building in each cell: four points of it against the model's outline at its level
-  const solid = new Uint8Array(N), fill = new Uint8Array(N).fill(4);
+  // (and from above, by quarters of a cell: the plan the street gives way under when it falls, groundField.js planDist)
+  const solid = new Uint8Array(N), fill = new Uint8Array(N).fill(4), lot = { nx: nx * 2, nz: nz * 2, sx: sx / 2, sz: sz / 2, cells: new Uint8Array(nx * nz * 4) };
   // (hollow: there are no rooms in it: a bridge, a wheel or a pavilion, a lattice the slices make nothing of)
   // (nor in a landmark that is a bridge: flats with wallpaper and floors stood in the Queensboro's granite pier when it was down)
   // (but in a museum, however low, there is what it shows: museumRooms.js)
@@ -3763,7 +3764,7 @@ function* _stPlanSteps(P, b, own) {
         let n = 0;
         for (let k = 0; k < 4; k++) {
           const lx = (ix + (k & 1 ? 0.72 : 0.28)) * sx - W / 2, lz = (iz + (k & 2 ? 0.72 : 0.28)) * sz - D / 2;
-          if (within(cx + lx * c + lz * s, cz - lx * s + lz * c)) n++;
+          if (within(cx + lx * c + lz * s, cz - lx * s + lz * c)) { n++; lot.cells[ix * 2 + (k & 1) + 2 * nx * (iz * 2 + (k >> 1))] = 1; }
         }
         const i = ix + nx * (iz + nz * iy);
         fill[i] = n;
@@ -3790,16 +3791,15 @@ function* _stPlanSteps(P, b, own) {
     let lvls = 0, base = 0, bare = 0;
     for (let iy = 0; iy < ny; iy++) { let n = 0; for (let k = 0; k < nx * nz; k++) n += solid[k + nx * nz * iy]; if (!iy) base = n; if (!n && iy < ny * 0.85) bare++; }
     for (let iy = 0; iy < ny / 2; iy++) for (let k = 0; k < nx * nz; k++) if (solid[k + nx * nz * iy]) { lvls++; break; }
-    if (_ST_OPEN.has(b.landmarkId) || (low < 0.25 * nx * nz * Math.ceil(ny / 2) && (!low || lvls < Math.ceil(ny / 2) * 0.7) && !(base >= 0.2 * nx * nz && bare <= ny * 0.15))) { solid.fill(1); fill.fill(4); hollow = true; }
+    if (_ST_OPEN.has(b.landmarkId) || (low < 0.25 * nx * nz * Math.ceil(ny / 2) && (!low || lvls < Math.ceil(ny / 2) * 0.7) && !(base >= 0.2 * nx * nz && bare <= ny * 0.15))) { solid.fill(1); fill.fill(4); lot.cells.fill(1); hollow = true; }
   } else solid.fill(1);
   let perLevel = 1;
   for (let iy = 0; iy < ny; iy++) { let n = 0; for (let k = 0; k < nx * nz; k++) n += solid[k + nx * nz * iy]; perLevel = Math.max(perLevel, n); }
   const S = createStructure({ nx, ny, nz, sx, sy, sz, solid, type: H >= 15 ? 'frame' : 'masonry', cellHp: b.maxHp * _ST_HP * (1 + 0.6 * THREE.MathUtils.clamp((16 - perLevel) / 12, 0, 1)) / perLevel }); // (a slim tower was cut through at the foot in two blows)
   if (!S.solidCount) return;
   yield;
-  // (what of its lot it stands on, from above: the ground gives way there when it falls. Kept: by then the cells are empty)
-  const lot = { nx, nz, sx, sz, cells: new Uint8Array(nx * nz) };
-  for (let i = 0; i < N; i++) if (S.solid[i]) lot.cells[i % (nx * nz)] = 1;
+  // (a cell of it that no slice met: all four quarters)
+  for (let i = 0; i < N; i++) if (S.solid[i]) { const a = (i % nx) * 2, o = a + 2 * nx * 2 * (((i % (nx * nz)) / nx) | 0), q = lot.cells; if (!(q[o] || q[o + 1] || q[o + 2 * nx] || q[o + 2 * nx + 1])) q[o] = q[o + 1] = q[o + 2 * nx] = q[o + 2 * nx + 1] = 1; }
   if (planDist(lot)) yield;
   // The fine grid. The structure is solved on cells of about 15 m; what is seen and what flies is four to
   // six times as fine each way (a storey, 3 to 4 m; the more so the broader the cells): a blow chips the cells it weakens before it crushes them, a piece that breaks up breaks into
