@@ -339,6 +339,13 @@ export class Fighter {
   get lieY() { return 6 + this.bed; }
   /** The height of the ground it is on: under its feet, and under its back the more it lies. */
   get floor() { return this.bed * this.lie - this.sink; }
+  /** The ground under its back, from the hips to the shoulders, asked anew (anims.js, each frame, in both seats of an online match):
+   *  a body gives, and fills its hollow. */
+  settle(dt) {
+    let bed = 0;
+    if (broken()) for (const s of BACK) { _v.set(0, s, 0).applyEuler(this.root.rotation).add(this.root.position); bed += groundY(_v.x, _v.z) / BACK.length; }
+    if (this.bed !== bed) this.bed = Math.abs(bed - this.bed) < 1e-3 ? bed : this.bed + (bed - this.bed) * (1 - Math.exp(-dt * 16));
+  }
   /** Body centre in world space (hips bone; root + half height without one). For presentation: one frame stale. */
   center(out) {
     if (this.bones.hips) return this.bones.hips.getWorldPosition(out);
@@ -1484,10 +1491,6 @@ export class Fighter {
 
   // Root-driven pose: the topple to the mat and back, a move's lean, the hit wobble and flash
   _pose(dt) {
-    // (the ground under its back, from the hips to the shoulders: a body gives, and fills its hollow)
-    let bed = 0;
-    if (broken()) for (const s of BACK) { _v.set(0, s, 0).applyEuler(this.root.rotation).add(this.root.position); bed += groundY(_v.x, _v.z) / BACK.length; }
-    if (this.bed !== bed) this.bed = Math.abs(bed - this.bed) < 1e-3 ? bed : this.bed + (bed - this.bed) * (1 - Math.exp(-dt * 16));
     if (this._lieP !== this.lieTarget) {
       const up = this.lieTarget > this._lieP;
       const step = dt / (up ? TUNE.fallDur : TUNE.getupDur * 0.85);

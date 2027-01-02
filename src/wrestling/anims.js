@@ -343,6 +343,7 @@ export function createAnims(ctx, W) {
   const LYING = { downed: 1, pinned: 1, ko: 1, gettingUp: 1 };
   /** The height correction for a body on the mat: down (or up) until its underside is on it. */
   function footing(st, dt) {
+    st.f.settle(dt);
     const f = st.f, o = f.opponent, ground = f.floor;
     let want = 0, on = false;
     if ((LYING[f.state] && !f.held) || (f.state === 'pinned' || f.state === 'ko') || (f.state === 'taunting' && f.lie > 0.01)) {

@@ -69,7 +69,7 @@ test('who lies on his back lies in the hollow, neither over it nor under the str
   const f = createFighter(ctx, W, { id: 'rival', key: 'b', cfg, glb: glb() }); f.opponent = null; f.reset(0, 0, Math.PI, 200);
   assert.equal(f.lieY, 6); // (on a whole street as ever)
   let told = null; W.bus.on(EV.KNOCKDOWN, (e) => { told = e.who; bodyFalls(S.world, 0, 0, 0, 27, 27); });
-  f.knockDown('player', 'power', 0.9); S.run(1.2, (dt) => { f.intent.mash = 0; f.update(dt); });
+  f.knockDown('player', 'power', 0.9); S.run(1.2, (dt) => { f.intent.mash = 0; f.update(dt); f.settle(dt); });
   assert.equal(told, 'rival'); const y = f.root.position.y, mean = [5, 13, 20].reduce((s, z) => s + groundY(0, z) / 3, 0);
   assert.ok(mean < -0.3); assert.ok(Math.abs(y - (6 + mean)) < 0.05, `lies at ${y.toFixed(2)}, the hollow is ${mean.toFixed(2)}`);
   assert.ok(Math.abs(f.floor - mean) < 0.05); // (what anims.js sets its back down on)
