@@ -1,0 +1,71 @@
+// How the game's files are asked for (src/assetCache.js) when the server refuses, a file is lost, or the line is gone. The clock is made up.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+Object.assign(globalThis, { window: globalThis, innerWidth: 1600, innerHeight: 900, location: { search: '' }, localStorage: { getItem: () => null, setItem() {} } });
+console.warn = () => {};
+let now = 0, due = [], answer = null, asks = [];
+Object.defineProperty(globalThis, 'performance', { configurable: true, value: { now: () => now } });
+const soon = setImmediate;
+globalThis.setTimeout = (f, ms = 0) => { const t = { f, at: now + ms }; due.push(t); return t; };
+globalThis.clearTimeout = (t) => { due = due.filter((q) => q !== t); };
+/** Time goes on to `to` (ms), timer by timer. */
+async function until(to) {
+  for (;;) {
+    for (let i = 0; i < 4; i++) await new Promise((r) => soon(r));
+    const t = due.filter((q) => q.at <= to).sort((a, b) => a.at - b.at)[0];
+    if (!t) break;
+    due = due.filter((q) => q !== t); now = Math.max(now, t.at); t.f();
+  }
+  now = Math.max(now, to);
+}
+// answer(url, at): a status, 'lost', or [status, Retry-After]; every answer takes 40 ms
+globalThis.fetch = (url) => { const at = now; asks.push(at); return new Promise((ok, no) => setTimeout(() => {
+  const a = [].concat(answer(url, at));
+  if (a[0] === 'lost') return no(new TypeError('Failed to fetch'));
+  ok({ ok: a[0] === 200, status: a[0], headers: { get: (h) => (h === 'retry-after' ? a[1] ?? null : null) }, arrayBuffer: async () => new ArrayBuffer(8) });
+}, 40)); };
+let copy = 0;
+const fresh = async () => { now = 0; due = []; asks = []; return import(`../src/assetCache.js?copy=${++copy}`); };
+const askFor = (A, n) => { const got = { ok: 0, lost: [] }; for (let i = 0; i < n; i++) A.cachedFetch(`./assets/f${i}.glb`).then(() => { got.ok++; }, (e) => { got.lost.push(e); }); return got; };
+
+test('"Retry-After: 7" is seven seconds without a request, then one, then two; and everything arrives', async () => {
+  const A = await fresh(); answer = (u, at) => (at < 6000 ? [429, '7'] : 200);
+  const got = askFor(A, 60);
+  await until(5000);
+  assert.equal(asks.length, 12); assert.ok(A.busyFor() >= 2 && A.busyFor() <= 3, `${A.busyFor()}`); assert.equal(A.serverBusy(), true);
+  await until(7039); assert.equal(asks.length, 12);
+  await until(7640); const after = asks.slice(12);
+  assert.equal(after.filter((t) => t < after[0] + 40).length, 1); assert.equal(after.filter((t) => t >= after[0] + 40 && t < after[0] + 80).length, 2);
+  await until(20000);
+  assert.deepEqual([got.ok, got.lost.length, asks.length], [60, 0, 72]); assert.equal(A.serverBusy(), false); assert.equal(A.busyFor(), 0);
+});
+
+test('refused for 22 seconds without a word of how long: nothing is missing, and few more requests than files', async () => {
+  const A = await fresh(); answer = (u, at) => (at > 100 && at < 22000 ? 503 : 200);
+  const got = askFor(A, 300);
+  await until(60000);
+  assert.deepEqual([got.ok, got.lost.length], [300, 0]); assert.ok(asks.length <= 320, `${asks.length} requests`);
+  assert.ok(Math.max(...asks) < 35000, `done at ${Math.max(...asks)}`); // (no pause is longer than ten seconds)
+});
+
+test('refused for ever: after some ninety seconds the rest counts as missing, and START may wait anew', async () => {
+  const A = await fresh(); answer = () => 429;
+  const got = askFor(A, 300);
+  await until(70000); assert.equal(got.lost.length, 0);
+  await until(110000); assert.equal(got.lost.length, 300); assert.ok(got.lost.every((e) => e.busy && e.loadFailure)); assert.ok(asks.length < 30, `${asks.length} requests`);
+  const n = asks.length, more = askFor(A, 50); await until(now + 5000); assert.equal(more.lost.length, 50); assert.ok(asks.length <= n + 1);
+  A.freshPatience(); answer = () => 200; const again = askFor(A, 50); await until(now + 15000); assert.deepEqual([again.ok, again.lost.length], [50, 0]);
+});
+
+test('a server that wants to be left alone for an hour is not waited for', async () => {
+  const A = await fresh(); answer = () => [503, '3600'];
+  const got = askFor(A, 100); await until(1000);
+  assert.deepEqual([got.lost.length, asks.length, A.busyFor()], [100, 12, 0]);
+});
+
+test('one lost file is asked for again after 0.6 s, and holds nobody up', async () => {
+  const A = await fresh(); let n = 0; answer = (u) => (/f3\.glb/.test(u) && !n++ ? 'lost' : 200);
+  const got = askFor(A, 20); await until(600); assert.equal(got.ok, 19); await until(1000);
+  assert.deepEqual([got.ok, asks.length, A.serverBusy()], [20, 21, false]);
+});

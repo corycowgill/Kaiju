@@ -4,6 +4,7 @@ The title changes hands after {count} defense|El título cambia de manos tras {c
 The title changes hands after {count} defenses|El título cambia de manos tras {count} defensas|Le titre change de mains après {count} défenses|{count}度の防衛の末、王座が移動|卫冕{count}次后冠军易主
 {count} TITLE DEFENSE|{count} DEFENSA DEL TÍTULO|{count} DÉFENSE DU TITRE|防衛{count}回|卫冕{count}次
 {count} TITLE DEFENSES|{count} DEFENSAS DEL TÍTULO|{count} DÉFENSES DU TITRE|防衛{count}回|卫冕{count}次
+THE SERVER IS BUSY · GOING ON IN {time} S|EL SERVIDOR ESTÁ OCUPADO · SEGUIMOS EN {time} S|LE SERVEUR EST OCCUPÉ · REPRISE DANS {time} S|サーバーが混み合っています · {time}秒後に再開|服务器繁忙 · {time}秒后继续
 {count} OF 6 CITY BELTS|{count} DE 6 CINTURONES URBANOS|{count} CEINTURES DE VILLE SUR 6|都市ベルト {count} / 6|城市腰带 {count} / 6
 {city} HEAVYWEIGHT CHAMPION|CAMPEÓN DE PESO PESADO DE {city}|CHAMPION POIDS LOURDS DE {city}|{city}ヘビー級王者|{city}重量级冠军
 FROM THE DEPTHS OF {city}|DE LAS PROFUNDIDADES DE {city}|DES PROFONDEURS DE {city}|{city}の深みから|来自{city}深处

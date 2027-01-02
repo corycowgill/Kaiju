@@ -135,7 +135,8 @@ export async function initAssetCache() {
 // - IndexedDB calls time out; a hung/closed DB disables the cache and every
 //   later asset comes straight from the network.
 // - Network fetches run at most MAX_FETCHES at a time (mobile Safari stalls
-//   or drops requests with ~40 GLBs in flight), time out, and retry once.
+//   or drops requests with ~40 GLBs in flight), time out, and retry once. A
+//   server that says "too many requests" is left alone for a while (_refused).
 // - GLB parses (which decode every texture) run at most MAX_PARSES at a time
 //   via withParseSlot(), so a phone never holds dozens of decoding images.
 const IDB_TIMEOUT_MS = 4000;
@@ -151,18 +152,49 @@ function _withTimeout(p, ms, what) {
     .finally(() => clearTimeout(t));
 }
 
-function _limiter(max) {
+function _limiter(max, open = () => max) {
   let active = 0;
   const queue = [];
   const next = () => {
-    if (active >= max || !queue.length) return;
-    active++;
-    const { fn, resolve, reject } = queue.shift();
-    Promise.resolve().then(fn).then(resolve, reject).finally(() => { active--; next(); });
+    while (active < open() && queue.length) {
+      active++;
+      const { fn, resolve, reject } = queue.shift();
+      Promise.resolve().then(fn).then(resolve, reject).finally(() => { active--; next(); });
+    }
   };
-  return (fn) => new Promise((resolve, reject) => { queue.push({ fn, resolve, reject }); next(); });
+  const run = (fn, first) => new Promise((resolve, reject) => { queue[first ? 'unshift' : 'push']({ fn, resolve, reject }); next(); });
+  run.next = next;
+  return run;
 }
-const _fetchSlot = _limiter(MAX_FETCHES);
+// The server wants to be left alone (429: too many requests from this address; 503: too busy). Then nobody asks for anything, for as
+// long as it says or 3, 6, 8, 8 .. s and up to a quarter more; after that one file asks whether it is over, then two, four, and all again.
+// A START waits some 90 s in all (freshPatience): past that, what is refused counts as missing, and only one file after each pause asks at all.
+const BUSY_WAITS = [3, 6, 8], BUSY_MAX = 120, PATIENCE = 90;
+let _until = 0, _hold = true, _pauses = 0, _wide = MAX_FETCHES, _patience = PATIENCE;
+const _quiet = () => performance.now() < _until;
+const _fetchSlot = _limiter(MAX_FETCHES, () => (_quiet() && _hold ? 0 : _wide));
+function _refused(res, asked) {
+  if (asked < _until) return; // (asked before the pause: it says nothing new)
+  const h = res.headers.get('retry-after'), says = h ? +h || (Date.parse(h) - Date.now()) / 1000 || 0 : 0;
+  const s = Math.min(BUSY_MAX, Math.max(says + 0.5 * Math.random(), BUSY_WAITS[Math.min(_pauses++, BUSY_WAITS.length - 1)] * (1 + 0.25 * Math.random())));
+  _hold = _patience > 0 && says <= BUSY_MAX;
+  _patience -= s; _wide = 1;
+  _until = performance.now() + s * 1000;
+  setTimeout(_fetchSlot.next, s * 1000 + 20);
+}
+/** START is pressed: it may wait for a busy server anew. */
+export function freshPatience() { _patience = PATIENCE; _hold = true; }
+/** The whole seconds until the server is asked again, while the files wait for that; else 0. */
+export function busyFor() { return _quiet() && _hold ? Math.ceil((_until - performance.now()) / 1000) : 0; }
+/** It has refused lately: what can wait for START is not asked for now (the menu's loading ahead). */
+export function serverBusy() { return _pauses > 0 && performance.now() < _until + 60000; }
+async function _get(url, cache) {
+  for (let again = false; ; again = true) {
+    const buf = await _fetchSlot(() => (_quiet() ? { busy: 'not asked' } : _networkFetch(url, cache)), again);
+    if (!buf.busy) return buf;
+    if (_quiet() && !_hold) { const e = new Error(`Fetch failed: the server is busy (${buf.busy}) ${url}`); e.loadFailure = e.busy = true; throw e; }
+  }
+}
 const _parseSlot = _limiter(MAX_PARSES);
 // A file goes to the store the moment it is here (put() takes its copy at once: held back, a sound's bytes are gone, the
 // decoder takes them). How long that takes says little on a first visit: a city is hundreds of files at once behind a
@@ -185,17 +217,20 @@ function _store(key, value) {
 /** Run fn (e.g. a GLTFLoader.parse) inside the global parse-concurrency limit. */
 export function withParseSlot(fn) { return _parseSlot(fn); }
 
-async function _networkFetch(url, fresh = false) {
+async function _networkFetch(url, cache) {
   for (let attempt = 0; ; attempt++) {
     const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const t = ctl ? setTimeout(() => ctl.abort(), FETCH_TIMEOUT_MS) : 0;
+    const asked = performance.now();
     try {
-      const res = await fetch(url, { ...(ctl && { signal: ctl.signal }), ...(fresh && { cache: 'reload' }) });
+      const res = await fetch(url, { ...(ctl && { signal: ctl.signal }), ...(cache && { cache }) });
+      if (res.status === 429 || res.status === 503) { _refused(res, asked); return { busy: res.status }; }
       if (!res.ok) throw new Error(`Fetch failed: ${res.status} ${url}`);
       // (a school's or company's filter answers with a page of its own, as if all were well: none of our files, and never to be kept)
       if (/^text\/html/i.test(res.headers.get('content-type') || '')) throw new Error(`Fetch failed: a web page in place of ${url}`);
       const buf = await res.arrayBuffer();
       if (!buf.byteLength) throw new Error(`Fetch failed: nothing in ${url}`);
+      if (_wide < MAX_FETCHES && asked >= _until && (_wide *= 2) >= MAX_FETCHES) { _wide = MAX_FETCHES; _pauses = 0; }
       return buf;
     } catch (e) {
       // fetch() rejects with a TypeError on network errors: tag it so
@@ -267,7 +302,7 @@ export async function cachedFetch(url, opts = {}) {
   const first = !!globalThis.__taste?.on && !globalThis.__taste.playable;
   if (!_enabled || !_db) {
     _misses++;
-    return _fetchSlot(() => _networkFetch(netURL, opts.fresh));
+    return _get(netURL, opts.fresh && 'reload');
   }
 
   // Try cache first: entries are { tag, buf }; a different tag (file changed)
@@ -286,7 +321,7 @@ export async function cachedFetch(url, opts = {}) {
 
   // Network fetch → store → return
   _misses++;
-  const buf = await _fetchSlot(() => _networkFetch(netURL, opts.fresh));
+  const buf = await _get(netURL, opts.fresh && 'reload');
 
   // Store in background (don't block the return). On iOS Safari the quota is
   // limited and puts can fail or abort; a failure just stops cache writes (_store).

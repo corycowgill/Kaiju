@@ -6766,7 +6766,7 @@ function _loadBuilding(url) {
   // Two more goes per template: a flaky fetch/decode shouldn't cost a building. At the same file, straight from the
   // server: the published site has one copy of a model for each kind of device (tools/build_site.mjs).
   const loadOnce = (waits = [400, 2000]) => _cachedGLB(url, waits.length < 2).catch((err) => {
-    if (isCodeBug(err) || !waits.length) throw err; // (a retry can't fix our own code)
+    if (isCodeBug(err) || err.busy || !waits.length) throw err; // (a retry can't fix our own code, and a busy server has been waited for: assetCache.js)
     console.warn('[BuildingGLB] retrying', url, err.message);
     return new Promise((r) => setTimeout(r, waits[0])).then(() => loadOnce(waits.slice(1)));
   });

@@ -44,7 +44,7 @@ import {
 import { Pickup, rollDrop } from './pickups.js';
 import audio from './audio.js';
 import { matterShape, matterShapes } from './powerMatter.js';
-import { initAssetCache, getCacheStats, disposeInstance, markShared, reportLoadError, warnOnce, onGLBParsed, canonMaterialMaps, unpackTexture, prefetch } from './assetCache.js';
+import { initAssetCache, getCacheStats, disposeInstance, markShared, reportLoadError, warnOnce, onGLBParsed, canonMaterialMaps, unpackTexture, prefetch, freshPatience, busyFor, serverBusy } from './assetCache.js';
 import { QUALITY, Q_HIGH, Q_MED, Q_LOW, isMobile, QUALITY_PROFILE, GLB_CONTENT, LEGACY_VFX, setQualityAndReload } from './quality.js';
 import { batchCars, batchMovers, resetMoverBatches } from './carBatch.js';
 import { cutLightCost, installFastDraw, quickStill } from './renderPerf.js';
@@ -3518,7 +3518,7 @@ async function _getAhead() {
   while (free()) {
     const map = _mapOf(selectedLevel), same = () => free() && _mapOf(selectedLevel) === map, past = _menuStepNow() !== 'title';
     const chosen = state.monsterKey && MONSTERS[state.monsterKey]?.model, now = `${map}|${past}|${chosen}`;
-    if (now === had) { await later(300); continue; }
+    if (now === had || serverBusy()) { await later(300); continue; } // (a server that is refusing: what it still gives is START's)
     try {
       await loadLevelData(map); if (!same()) continue;
       await _cityModels(map); if (!same()) continue;
@@ -3528,10 +3528,10 @@ async function _getAhead() {
         _preloadUpgradeArt();
         await _loadArmy(null); if (!same()) continue;
         await loadDebrisTemplates(map); if (!same()) continue;
-        await readBuildingsAhead(map, () => same() && (state.monsterKey && MONSTERS[state.monsterKey]?.model) === chosen);
+        await readBuildingsAhead(map, () => same() && !serverBusy() && (state.monsterKey && MONSTERS[state.monsterKey]?.model) === chosen);
       }
     } catch (e) { console.info('[menu] not all of the city came ahead; START asks again:', e?.message || e); }
-    had = now;
+    had = serverBusy() ? '' : now;
   }
 }
 if (/[?&]debug\b/.test(location.search)) window.__menuQA = { pad: _menuPad, rows: () => _menuRows().map((r) => r.length), step: (s) => _setMenuStep(s) };
@@ -4375,6 +4375,7 @@ if (/[?&]debug\b/.test(location.search)) {
 async function startGame(key) {
   if (_startingGame) return false;
   _startingGame = true;
+  let busyTell = 0;
   try {
     // Reserve the launch while the download prompt is open as well as while
     // loading, so a controller cannot start a second campaign underneath it.
@@ -4395,6 +4396,7 @@ async function startGame(key) {
     }
     tutorialRun = !onlineSession && !tourRun && !challengeRun && modePicker.value === 'title' && playersPicker.value === 'tutorial';
     _fillLoading(key);
+    freshPatience(); busyTell = setInterval(_tellBusy, 300);
     await _startGameInner(key);
     if (modePicker.value !== 'title' && !localMatch && !onlineSession && !_onRange() && !_onFirst()) beginPlayerHistory();
     return true;
@@ -4414,8 +4416,15 @@ async function startGame(key) {
     toast(_onlineAbort ? 'OPPONENT LEFT' : 'LOADING FAILED · TAP START TO RETRY', 'bad');
     return false;
   } finally {
-    _startingGame = false;
+    _startingGame = false; clearInterval(busyTell);
   }
+}
+/** The loading screen says so while the files wait for a busy server. */
+let _busyTold = false;
+function _tellBusy() {
+  const s = busyFor();
+  if (s || _busyTold) document.getElementById('loading-status').textContent = s ? `THE SERVER IS BUSY \u00b7 GOING ON IN ${s} S` : 'DOWNLOADING ASSETS';
+  _busyTold = s > 0;
 }
 
 function clearDuel() {
