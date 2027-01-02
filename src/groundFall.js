@@ -180,13 +180,15 @@ export function groundSkid(world, x0, z0, x1, z1, k = 1) {
     G.trench(x1 + ox - ux * (a - lead), z1 + oz - uz * (a - lead), x1 + ox + ux * lead, z1 + oz + uz * lead, 2.3 * k, 0.5 * k, { grow: 0.85, rim: 0.3 * k, mill: 0.55, speed: 60 });
   }
 }
-/** A body as tall as `tall` falls its length from its feet at (x0, z0) to its head at (x1, z1): a shallow hollow, body-long. */
-export function bodyFalls(world, x0, z0, x1, z1, tall, t = world.time) {
+/** A body as tall as `tall` falls its length from its feet at (x0, z0) to its head at (x1, z1): a shallow hollow, body-long. hard: 1 as
+ *  it drops dead; less when it is knocked off its feet, more when it is thrown down. True: the ground gives. */
+export function bodyFalls(world, x0, z0, x1, z1, tall, t = world.time, hard = 1) {
   const G = groundOf(world), long = Math.hypot(x1 - x0, z1 - z0);
-  if (!G || long < tall * 0.3 || (world.isWater && world.isWater((x0 + x1) / 2, (z0 + z1) / 2)) || !G.solid((x0 + x1) / 2, (z0 + z1) / 2, 0.5)) return;
+  if (!G || long < tall * 0.3 || (world.isWater && world.isWater((x0 + x1) / 2, (z0 + z1) / 2)) || !G.solid((x0 + x1) / 2, (z0 + z1) / 2, 0.5)) return false;
   const k = tall / 27, ux = (x1 - x0) / long, uz = (z1 - z0) / long;
-  G.trench(x0 + ux * 3 * k, z0 + uz * 3 * k, x1, z1, 5.2 * k, 0.75 * k, { grow: 0.35, rim: 0.4 * k, mill: 0.5, speed: 60, t });
-  for (let q = 0; q < 3; q++) addGroundCracks(world.scene, x0 + (x1 - x0) * (0.3 + 0.33 * q), z0 + (z1 - z0) * (0.3 + 0.33 * q), 10 * k);
+  G.trench(x0 + ux * 3 * k, z0 + uz * 3 * k, x1, z1, 5.2 * k, 0.75 * k * hard, { grow: 0.35, rim: 0.4 * k * hard, mill: 0.5, speed: 60, t });
+  for (const q of hard < 0.8 ? [0.5] : [0.3, 0.63, 0.96]) addGroundCracks(world.scene, x0 + (x1 - x0) * q, z0 + (z1 - z0) * q, 10 * k);
+  return true;
 }
 export function resetFallGround() { _marks = null; _shocks.length = 0; for (const k in _purse) delete _purse[k]; resetWeight(); }
 

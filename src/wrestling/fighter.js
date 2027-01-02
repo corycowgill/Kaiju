@@ -19,6 +19,7 @@
 import * as THREE from 'three';
 import { EV } from './events.js';
 import { ANIMS } from './anims.js';
+import { broken, groundY } from '../groundStand.js';
 
 /** Every state a fighter can be in (design section 3). */
 export const STATES = Object.freeze(['neutral', 'attacking', 'blocking', 'staggered', 'grappling', 'grappled',
@@ -133,6 +134,7 @@ const PLAYER_POWER_COMMIT = { beam: 0.85, roar: 0.7, charge: 0.6, stomp: 0.95, u
 const PLAYER_POWER_STEER = { beam: 0.25, roar: 0.25, charge: 0, stomp: 1, ult: 0 };
 const STRIKE_ARC = 1.0, BLOCK_ARC = 1.35;
 const HALF_PI = Math.PI / 2;
+const BACK = [5, 13, 20];           // (u up its body: where it is asked what it lies on)
 
 const _v = new THREE.Vector3();
 const _hurt = { raw: true, x: 0, z: 0, flash: true };
@@ -168,7 +170,7 @@ export class Fighter {
     this.height = 30;
     /** Height of the body's centre over the root when upright (the pivot of setPose), and of the root over the ground when lying on its back. */
     this.hc = 13.5;
-    this.lieY = 6;
+    this.bed = 0;                     // how far the ground under it has given way (u, minus: down): what it lies on
     this.opponent = null;
     this.intent = createIntent();
     this.vel = new THREE.Vector3();   // knockback velocity (u/s), integrated here with friction
@@ -333,6 +335,10 @@ export class Fighter {
     }
   }
 
+  /** How high the root is when it lies on its back: on the street, or down in the hollow it has made. */
+  get lieY() { return 6 + this.bed; }
+  /** The height of the ground it is on: under its feet, and under its back the more it lies. */
+  get floor() { return this.bed * this.lie - this.sink; }
   /** Body centre in world space (hips bone; root + half height without one). For presentation: one frame stale. */
   center(out) {
     if (this.bones.hips) return this.bones.hips.getWorldPosition(out);
@@ -1478,6 +1484,10 @@ export class Fighter {
 
   // Root-driven pose: the topple to the mat and back, a move's lean, the hit wobble and flash
   _pose(dt) {
+    // (the ground under its back, from the hips to the shoulders: a body gives, and fills its hollow)
+    let bed = 0;
+    if (broken()) for (const s of BACK) { _v.set(0, s, 0).applyEuler(this.root.rotation).add(this.root.position); bed += groundY(_v.x, _v.z) / BACK.length; }
+    if (this.bed !== bed) this.bed = Math.abs(bed - this.bed) < 1e-3 ? bed : this.bed + (bed - this.bed) * (1 - Math.exp(-dt * 16));
     if (this._lieP !== this.lieTarget) {
       const up = this.lieTarget > this._lieP;
       const step = dt / (up ? TUNE.fallDur : TUNE.getupDur * 0.85);

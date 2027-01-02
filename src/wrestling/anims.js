@@ -343,7 +343,7 @@ export function createAnims(ctx, W) {
   const LYING = { downed: 1, pinned: 1, ko: 1, gettingUp: 1 };
   /** The height correction for a body on the mat: down (or up) until its underside is on it. */
   function footing(st, dt) {
-    const f = st.f, o = f.opponent, ground = -f.sink;
+    const f = st.f, o = f.opponent, ground = f.floor;
     let want = 0, on = false;
     if ((LYING[f.state] && !f.held) || (f.state === 'pinned' || f.state === 'ko') || (f.state === 'taunting' && f.lie > 0.01)) {
       const dig = st.R.quirks.dig || 0.03;
@@ -365,7 +365,7 @@ export function createAnims(ctx, W) {
   function tailUp(st) {
     const R = st.R, B = st.B, T = R.tailRest, n = T ? T.length : 0;
     if (R.iTail < 0 || !n) return;
-    const ground = -Math.max(0, st.f.sink), root = B[R.iTail];
+    const ground = Math.min(0, st.f.floor), root = B[R.iTail];
     root.getWorldPosition(_v1);
     let a = 0;
     for (let j = 0; j <= n; j++) {
