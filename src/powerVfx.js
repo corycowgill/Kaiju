@@ -1036,8 +1036,45 @@ export function powerBuilders(getTexture, placeScorch = () => {}, lightBurst = (
     });
   }
 
+  /** A water main has burst under the street: a column of it stands up out of the hole, tears into rags at its head, hangs there as mist
+   *  and comes down all round, foaming where it lands. args: for how long (s), how high (u). It starts with a jump, throbs, and dies away. */
+  function waterJet({ world, pos, args = [] }) {
+    const runs = args[0] || 7, H = args[1] ?? 18, life = runs + 1.6, group = oriented(pos), turn = rand(0, TAU), lean = [rand(-.05, .05), rand(-.05, .05)], lift = Math.min(0, pos.y + .7) - pos.y;
+    const core = puffs(group, count(13), getTexture, { sheet: 'water_splash_8x8', textureWeight: 3, color: 0xe4f4ff }), fall = puffs(group, count(18), getTexture, { sheet: 'water_splash_8x8', textureWeight: 3, color: 0xd6ecfa });
+    const mist = puffs(group, count(16), getTexture, { color: 0xc4dcee, textureWeight: .3 }), foam = puffs(group, count(16), getTexture, { sheet: 'water_splash_8x8', textureWeight: 3, color: 0xe4f4ff }); // (the mist bluer than it is: in a low sun a white cloud of it was sand)
+    const drops = puffs(group, count(26), getTexture, { hot: true, ember: true, color: 0xa6c8d8 });
+    for (let i = 0; i < core.n; i++) core.tint(i, 0xe4f4ff, randStable(i + 40, .9, 1.2));
+    return new PowerEffect(world, group, life, T => {
+      // (how hard it runs)
+      const on = clamp(T / .35, 0, 1), off = clamp((life - T) / 1.9, 0, 1), push = on * (2 - on) * (.25 + .75 * off) * (1 + .16 * Math.exp(-T * 2.2) * Math.sin(T * 9)) * (1 + .05 * Math.sin(T * 7.3) + .04 * Math.sin(T * 17.1 + 1)), h = H * push, dim = Math.min(1, off * 1.6);
+      for (let i = 0; i < core.n; i++) {
+        const c = T / .56 + i / core.n * 3, q = c % 1, n = Math.floor(c), wide = i % 3 === 2, tall = h * (wide ? randStable(i + n * 7, .42, .66) : randStable(i + n * 7, .82, 1.12));
+        core.set(i, lean[0] * tall + randStable(i + n * 3, -.35, .35), lift + tall * .47, lean[1] * tall + randStable(i + n * 5, -.35, .35), tall * (wide ? .72 : .44) * randStable(i + n, .85, 1.2), tall * 1.06, randStable(i + n * 11, -.06, .06), Math.min(1, q * 9, (1 - q) * 4) * dim * (wide ? .7 : .95), 14 + q * 30);
+      }
+      for (let i = 0; i < fall.n; i++) {
+        // (what the head has thrown off: sheets of drops, head down, faster and faster)
+        const c = T / 1.15 + i / fall.n, q = c % 1, n = Math.floor(c), a = turn + (i + n * 5) * 2.399, r = h * (.05 + .2 * randStable(i + n * 3, .35, 1) * Math.sqrt(q)), y = h * randStable(i + n * 9, .72, .95) * (1 - q * q * .92), s = h * randStable(i + n, .24, .38);
+        fall.set(i, Math.sin(a) * r + lean[0] * y, lift + y, Math.cos(a) * r + lean[1] * y, s * .8, s, Math.PI + randStable(i + n * 2, -.2, .2), T < q * 1.15 ? 0 : Math.min(1, q * 5, (1 - q) * 5) * .62 * dim, 34 + q * 16);
+      }
+      for (let i = 0; i < mist.n; i++) {
+        const c = T / 1.9 + i / mist.n, q = c % 1, n = Math.floor(c), a = turn + (i + n * 3) * 2.399, r = h * (.06 + .24 * q) * randStable(i + n, .5, 1.1), w = h * (.13 + .24 * q) * randStable(i + n * 7, .8, 1.25);
+        mist.set(i, Math.sin(a) * r, lift + h * (i % 3 ? .92 - .5 * q * q : .2 + .18 * q), Math.cos(a) * r, w, w * .9, randStable(i + n, -3, 3), T < q * 1.9 ? 0 : Math.min(1, q * 4) * Math.pow(1 - q, 1.3) * .22 * dim, 10 + q * 38);
+      }
+      for (let i = 0; i < foam.n; i++) {
+        // (what comes down throws up crowns of its own, all round)
+        const c = T / .62 + i / foam.n, q = c % 1, n = Math.floor(c), a = turn + (i + n * 3) * 2.399, r = h * .23 * Math.sqrt(randStable(i + n * 7, .04, 1)), w = randStable(i + n * 5, 1.5, 3.4) * (.35 + .65 * push);
+        foam.set(i, Math.sin(a) * r, lift + w * .4, Math.cos(a) * r, w * 1.25, w, 0, T < q * .62 ? 0 : Math.min(1, q * 8, (1 - q) * 3) * .8 * dim, 6 + q * 48);
+      }
+      for (let i = 0; i < drops.n; i++) {
+        const L = 1.25, c = T / L + i / drops.n, q = c % 1, t = q * L, n = Math.floor(c), a = turn + (i + n * 7) * 2.399, up = Math.sqrt(h) * randStable(i + n, 4.2, 6.6), y = up * t - 15 * t * t, v = randStable(i + n * 3, 1, 4.4);
+        drops.set(i, Math.sin(a) * v * t, lift + y, Math.cos(a) * v * t, randStable(i + n * 5, .14, .32), 0, 0, y < .1 || T < t ? 0 : .75 * dim);
+      }
+      core.flush(); fall.flush(); mist.flush(); foam.flush(); drops.flush();
+    });
+  }
+
   return {
-    explosion, dustBurst, muzzleFlash: muzzle, weaponTracer: tracer, ballisticImpact, kaijuCharge: charge,
+    explosion, dustBurst, waterJet, muzzleFlash: muzzle, weaponTracer: tracer, ballisticImpact, kaijuCharge: charge,
     beam, shockwave: pressure, soundRings: sound, breathCone: breath,
     tailSweep: o => slash(o), wingSlash: o => slash(o, true),
     wingFlap: o => slash({ ...o, args: [(o.args?.[0] || 1) * 1.2] }, true),

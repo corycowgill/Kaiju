@@ -19,7 +19,7 @@ import { unlockFighter, wordWatch } from './secretFighters.js';
 import { loadKaijuModel } from './kaijuLoader.js';
 import { KaijuDuelRival, duelHealth, findDuelSpawns } from './kaijuDuel.js';
 import { KaijuWrestling } from './kaijuWrestling.js';
-import { buildingParts, partGone, tearFacade, nearestStatue, stInnerView, Building, buildCity, spawnCars, keepTrafficNear, spawnCivilians, flushBodiesIM, loadBuildingTemplates, readBuildingsAhead, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelData, releaseLevels, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, forEachPieceNear, rubbleTouched, markRubbleDirty, forgetPieceKeys, forEachCarMaterial, streetPoints, standCar } from './city.js';
+import { breakMain, buildingParts, partGone, tearFacade, nearestStatue, stInnerView, Building, buildCity, spawnCars, keepTrafficNear, spawnCivilians, flushBodiesIM, loadBuildingTemplates, readBuildingsAhead, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelData, releaseLevels, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, forEachPieceNear, rubbleTouched, markRubbleDirty, forgetPieceKeys, forEachCarMaterial, streetPoints, standCar } from './city.js';
 import { setSnow, dressSnow, snowMaterial } from './levels/winterSnow.js';
 import { WINTER_LOOK } from './levels/chicagoWinter.js';
 import { createKaijuCam } from './kaijuCam/kaijuCam.js';
@@ -54,6 +54,7 @@ import { addGroundCracks } from './groundCracks.js';
 import { groundBlow, groundSkid, bodyFalls, lumpFalls } from './groundFall.js';
 import { thrownAt, clodsAt } from './groundClods.js';
 import { GroundDamage } from './groundDamage.js';
+import { burstAt, LIVE } from './groundPools.js';
 import { carWrecks, tickCarGround, clearWrecks } from './groundCars.js';
 import { unitsOnGround } from './groundUnits.js';
 import { standOn, tickStand, groundY, broken } from './groundStand.js';
@@ -1434,6 +1435,7 @@ const world = {
     // (a deck cannot give: it cracks. One star of cracks to a place: stamping on one spot laid them on each other until it was black)
     if (!wet && !dug && !by?.roof && !this.arena && Math.hypot(at.x - _lastCrack.x, at.z - _lastCrack.z) > 9) { _lastCrack.copy(at); addGroundCracks(scene, at.x * m, at.z * m, 11.5 * m); }
     spawnPowerStomp(this, variant, at, r, dug);
+    if (dug && m === 1 && !isMobile && !this.arena && !onlineSession && !_onFirst()) _mayBurst(at, by?.glb);
   },
   spawnMuzzleFlash: function (pos, s, dir = null) { if (!dir && this.time === _howitzer.t && _howitzer.at.distanceToSquared(pos) < 4) dir = _howitzer.way; if (this._fxRoom()) this.effects.push(makeMuzzleFlash(this, pos, s, dir)); }, // (dir: the way the shot goes)
   spawnSmoke: function (pos, s, trail = false) { if (this._fxRoom()) this.effects.push(makeSmokePuff(this, pos, s, trail)); },
@@ -1441,8 +1443,8 @@ const world = {
   spawnDustBurst: function (pos, r, n = 8) { if (this._fxRoom()) this.effects.push(makeDustBurst(this, pos, r, n)); },
   // Glass glinting off a breaking facade (the shared glowing particles: one draw for all of them)
   spawnGlass: function (pos, n = 5) { vfx.emitParticles(this, pos, Math.max(1, Math.round(n * (QUALITY_PROFILE.particleMul || 1))), { speed: [2, 8], up: [-1, 5], gravity: 24, life: [0.6, 1.3], size: 0.09, color: 0xd6f0ff, hdr: 1.6 }); },
-  // A burst water main's spray (city.js set pieces): the shared particles, pale and soft
-  spawnWater: function (pos, n = 16) { vfx.emitParticles(this, pos, Math.max(2, Math.round(n * (QUALITY_PROFILE.particleMul || 1))), { speed: [0.5, 2.6], up: [11, 20], gravity: 22, life: [0.7, 1.4], size: 0.085, color: 0xcfe6f2, hdr: 0.55 }); if (Math.random() < 0.5) this.spawnTrackDust?.(pos, 2.2, 0xe4f1f6); },
+  // A burst water main's spray (city.js set pieces): the shared particles, pale and soft (and, where it has no jet of its own, a little mist)
+  spawnWater: function (pos, n = 16) { vfx.emitParticles(this, pos, Math.max(2, Math.round(n * (QUALITY_PROFILE.particleMul || 1))), { speed: [0.5, 2.6], up: [11, 20], gravity: 22, life: [0.7, 1.4], size: 0.085, color: 0xcfe6f2, hdr: 0.55 }); if ((isMobile || LEGACY_VFX) && Math.random() < 0.5) this.spawnTrackDust?.(pos, 2.2, 0xe4f1f6); },
   // The pale haze a big collapse leaves over the street (vfx.js dustHaze: nothing when over its cap)
   // (from under a vehicle's tracks, or smoke off a gun: one card each, with a cap of their own)
   spawnTrackDust: function (pos, size, tint) { if (this._fxRoom()) { const e = vfx.spawn('trackDust', { world: this, pos, args: [size, tint] }); if (e) this.effects.push(e); } },
@@ -3922,7 +3924,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
   // ...the marks the powers leave on the street (after the sheets: each needs its pattern)
   const marks = new THREE.Group();
   stagePowerDecals(marks, fighters);
-  const unprint = world.prints?.stage(camera.position.x, camera.position.z); // (the footprints: in the city already)
+  const unprint = world.prints?.stage(camera.position.x, camera.position.z), unpool = world.ground?.pools?.stage(camera.position.x, camera.position.z); // (the footprints, and the water in a crater: in the city already)
   const marksLink = _linkAsync(marks);
   stage.add(marks);
   // ...and the shadow pass's depth variants of all of it. That pass draws
@@ -4011,7 +4013,7 @@ async function _prewarmShaders(kaijuRoot, onProgress, rivalRoot = null) {
     for (const o of fxCulled) o.frustumCulled = true;
     _vfxWarmLevel = world.level;
   }
-  unshade(); unprint?.();
+  unshade(); unprint?.(); unpool?.();
   if (destr) destr.release();
   for (const o of lent) o.removeFromParent(); // (each goes into the scene when it is first used)
   resetKaijuPowers(); resetPooledLights(); // (the staged powers: their parts into the pool; the marks away; and the lamps of their blasts, never ticked, that stayed lit at the level's middle)
@@ -5971,7 +5973,13 @@ world.onCrownSnap = (b, size) => {
 // round it, to the credit of whoever felled the building; a water main just sprays
 world.onSetPiece = (kind, b, x, z, r) => {
   if (state.gameOver || onlineSession || !state.kaiju) return;
-  if (kind === 'water') { audio.waterSplash?.(1.2, 'collapse'); return; }
+  if (kind === 'water') {
+    audio.waterSplash?.(1.2, 'collapse');
+    if (isMobile || LEGACY_VFX) return;
+    const e = vfx.spawn('waterJet', { world, pos: _footAt.set(x, groundY(x, z), z), args: [r] }); if (e) world.effects.push(e);
+    if (!b) { world.ground?.pools?.add(x, z, r); toastMini('WATER MAIN', 'good'); }
+    return;
+  }
   kcam.moment('setpiece', x, 8, z, Math.min(2, (r || 20) / 25), kind === 'gas' ? 'GAS MAIN' : kind === 'plant' ? 'PLANT GOES UP' : 'KABOOM');
   const other = b && b._fellBy && b._fellBy !== 'player' ? b._fellBy : null;
   audio.explosion(kind === 'plant' ? 3 : 1.6);
@@ -11649,7 +11657,18 @@ function _playerFootDown(at, kind, F) {
   _footDown(at, kind, F);
   if (!state._walks) return;
   world.shake(0.10, 0.12);
+  // (into the water that stands in a crater)
+  if (!world.winter && world.ground?.pools?.depthAt(at.x, at.z) > 0.12) { _intoPool(at.x, at.z, 0.45, 'foot'); audio.waterStep(0.35, state._walks > 1); return; }
   if (!waterFootfall(world, _footAt.set(at.x, 0, at.z), state._walks > 1)) audio.footstep();
+}
+function _intoPool(x, z, size, kind) { const e = !LEGACY_VFX && vfx.spawn('waterSplash', { world, pos: _footAt.set(x, 0, z), args: [size, kind] }); if (e) world.effects.push(e); }
+/** A stomp has gone through a street: the water main under it may burst (city.js), and the hole fills (groundPools.js). */
+function _mayBurst(at, glb) {
+  const P = world.ground?.pools; if (!P) return;
+  if (P.depthAt(at.x, at.z) > 0.1) { if (!world.winter) { _intoPool(at.x, at.z, 1.7); audio.waterSplash(1.7, 'stomp'); } return; } // (in winter it is ice)
+  if (P.live >= LIVE) return;
+  const x = at.x, z = at.z, feet = (feetOf(glb)?.foot || []).map((f) => ({ x: f.x, z: f.z })), way = camera.getWorldDirection(new THREE.Vector3()), l = Math.hypot(way.x, way.z) || 1;
+  breakMain(world, () => burstAt(world.ground, x, z, way.x / l, way.z / l, feet));
 }
 const _fighterDrop = (F, from) => { if (from > 9) world.prints.stomp(F.glb, 'stomp', null, 1, Math.min(1, from / 18)); }; // (a leap in a title match: its stomp, and off the ropes)
 function _feetTick() {

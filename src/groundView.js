@@ -511,4 +511,4 @@ export class GroundView {
 }
 /** The colour of this city's ground of a KIND, as tones() was last told (a Vector3, linear). */
 export const toneOf = (kind) => U.uTone.value[kind];
-export { LIP, TONES, detailTexture, linkEarth };
+export { LIP, TONES, detailTexture, linkEarth, READ, U };

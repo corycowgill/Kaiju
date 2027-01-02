@@ -12,6 +12,7 @@ import { GroundView, linkEarth } from './groundView.js';
 import { GroundBake } from './groundBake.js';
 import { readGround, sweep } from './groundSurface.js';
 import { GroundCracks } from './groundCracks.js';
+import { GroundPools } from './groundPools.js';
 import { soleMask, FAINT, SOLE_PX } from './kaijuFeet.js';
 import { lookSunDir } from './look.js';
 import { isMobile, Q_LOW } from './quality.js';
@@ -35,12 +36,13 @@ export class GroundDamage {
     _view.world = world; _view.attach(scene); _view.tones(null, world.winter);
     _view.bake?.dispose(); _view.bake = new GroundBake(this.surface.sheets);
     this.cracks = new GroundCracks(scene, this.surface, world.isWater);
+    this.pools = new GroundPools(scene, world, this);
     this.clear();
   }
   /** With the first shaders the game links, before there is a city. */
   static link(renderer) { linkEarth(renderer); }
   /** Whole again (a run that begins anew in the same city). */
-  clear() { this.field.clear(); this.surface.low?.reset(); this.cracks.clear(); this.asked = []; this.blows = []; this.places = []; this.stir = []; this.seed = 1; }
+  clear() { this.field.clear(); this.surface.low?.reset(); this.cracks.clear(); this.pools.clear(); this.asked = []; this.blows = []; this.places = []; this.stir = []; this.seed = 1; }
   /** Behind the loading screen: what would be linked, made or measured with the first blow. */
   warm(renderer) {
     const p = this.world.spawn || { x: 0, z: 0 };
@@ -71,7 +73,7 @@ export class GroundDamage {
     // that is put by would go with it. So it waits those few ms)
     F.rewind(F.now);
     if (F.wound === F.was.length) { for (const q of this.asked) this._write(q); this.asked.length = 0; }
-    _view.prepare(renderer, camera); this.cracks.frame(F.now);
+    _view.prepare(renderer, camera); this.cracks.frame(F.now); this.pools.frame();
     // (what stands low on the street and is part of a large mesh: it goes down with what it stands on)
     const S = this.surface, low = S.low;
     if (F.count && low) { for (const p of F.dirty) low.stir(F, p); low.run(F, F.now); }
