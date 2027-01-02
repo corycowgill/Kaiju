@@ -2671,7 +2671,7 @@ window.__boot = (function () {
     shown = f;
     bar.style.transform = 'scaleX(' + f.toFixed(3) + ')';
     pct.textContent = Math.floor(f * 100) + '%';
-    st.textContent = label || 'READY';
+    if (!api.failed) st.textContent = label || 'READY'; // (what went wrong stays to be read)
   }
   api.set = function (name, f) {
     var p = parts[name];
@@ -2711,10 +2711,26 @@ window.__boot = (function () {
     el.classList.add('out');
     setTimeout(function () { el.remove(); }, fade ? 400 : 0);
   }
-  /** The game's own code did not arrive (offline, a filter in between): say so, not two minutes of a bar and a dead menu. */
+  /** The game's own code did not arrive. One file of the four hundred that the server was too busy for is enough, and the page
+   *  cannot ask for that one again: so it loads anew by itself, twice at the most (what has arrived is kept by the browser, it
+   *  is the missing one that is fetched). Still nothing (offline, a filter in between): say so, not two minutes of a bar and a dead menu. */
+  var TRIES = 'kh_boot_tries';
+  function again() {
+    if (navigator.onLine === false) return false;
+    try {
+      var was = (sessionStorage.getItem(TRIES) || '').split(' '), now = Date.now(), n = now - was[1] < 90000 ? +was[0] || 0 : 0;
+      if (n >= 2) { sessionStorage.removeItem(TRIES); return false; }
+      sessionStorage.setItem(TRIES, (n + 1) + ' ' + now);
+      if (sessionStorage.getItem(TRIES) !== (n + 1) + ' ' + now) return false;
+      st.textContent = 'A FILE DID NOT ARRIVE \u00b7 TRYING AGAIN';
+      setTimeout(function () { location.reload(); }, n ? 5000 : 1500);
+      return true;
+    } catch (e) { return false; } // (no storage: it could not count, and would go on for ever)
+  }
   api.fail = function () {
-    if (gone || api.done) return;
+    if (gone || api.done || api.failed) return;
     api.failed = true;
+    if (again()) return;
     st.textContent = 'COULD NOT LOAD THE GAME';
     var b = document.createElement('button');
     b.type = 'button'; b.textContent = 'RELOAD'; b.className = 'start-btn'; b.style.cssText = 'margin-top:18px;pointer-events:auto';
@@ -2725,6 +2741,7 @@ window.__boot = (function () {
   api.finish = function () {
     if (api.done || api.failed) return;
     api.done = true;
+    try { sessionStorage.removeItem(TRIES); } catch (e) { /* no storage */ }
     api.ms = window.__bootMs = Math.round(performance.now());
     for (var i = 0; i < order.length; i++) api.set(order[i], 1);
     console.info('[KAIJU HAVOC] boot ready in ' + (api.ms / 1000).toFixed(1) + ' s');
