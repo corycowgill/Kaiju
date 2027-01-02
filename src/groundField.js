@@ -153,7 +153,9 @@ export function press({ x, z, yaw, L, W, depth, lip = depth * 0.42, mask = null,
  *  depth: of the lot under the street; heap: how far past the walls the heap reaches; wide: how far out the slabs go; arms: how
  *  many cracks run on, and how far (u). */
 export function sag({ x, z, W, D, rot = 0, depth, heap = 1, wide, seed = 1, arms = 7, run = wide * 0.55 }) {
-  const c = Math.cos(rot), s = Math.sin(rot), hx = W / 2, hz = D / 2, steps = wide > 7.5 ? 4 : wide > 4 ? 3 : 2, most = wide * 1.4 + 2;
+  const c = Math.cos(rot), s = Math.sin(rot), hx = W / 2, hz = D / 2, steps = wide > 7.5 ? 4 : wide > 4 ? 3 : 2;
+  // (a wide, low house: its heap covers nearly all of the street that goes with it. There the edge is torn in and out, or it would be the lot drawn a second time)
+  const torn = clamp((heap / wide - 0.35) / 0.45, 0, 1), tear = torn * heap * 0.85, rim = 1.2 + 1.3 * torn, most = Math.max(wide * 1.4, heap + rim) + 2 + 1.7 * tear;
   const R = Math.sqrt(hx * hx + hz * hz) + most + run * 1.2, S1 = seed * 1.37, S2 = seed * 2.11, long = Math.max(hx, hz), small = Math.min(1, depth / 0.5);
   // the cracks that run on: each starts somewhere on the lot's edge and goes outward, not quite straight away from it
   const A = [];
@@ -170,10 +172,11 @@ export function sag({ x, z, W, D, rot = 0, depth, heap = 1, wide, seed = 1, arms
       // (the cracks wander: no wall of a lot is drawn again in the street)
       const wx = noise2(px * 0.085 + S1, pz * 0.085 - S1, seed), wz = noise2(px * 0.085 - S2, pz * 0.085 + S2, seed + 2), jag = noise2(px * 0.31 + S2, pz * 0.31 + S1, seed + 4);
       const dx = rx + 1.5 * wx + 0.45 * jag, dz = rz + 1.5 * wz - 0.45 * jag, u = Math.abs(c * dx - s * dz) - hx, v = Math.abs(s * dx + c * dz) - hz;
-      const ou = u > 0 ? u : 0, ov = v > 0 ? v : 0, out = ou || ov ? Math.sqrt(ou * ou + ov * ov) : u > v ? u : v; // (from the lot's walls, outward)
+      const ou = u > 0 ? u : 0, ov = v > 0 ? v : 0, wall = ou || ov ? Math.sqrt(ou * ou + ov * ov) : u > v ? u : v; // (from the lot's walls, outward)
+      const out = tear ? wall - tear * clamp(0.25 + 1.9 * noise2(px * 0.085 - S1, pz * 0.085 + S2, seed + 11) + 0.6 * noise2(px * 0.27 + S1, pz * 0.27 - S2, seed + 12), -1, 1.7) : wall;
       // how far it goes on this side, and how the slabs lie here
       const kx = rx / far, kz = rz / far, side = noise2(kx * 1.7 + S1, kz * 1.7 - S1, seed + 6), lie = noise2(kx * 3.3 - S2, kz * 3.3 + S1, seed + 8);
-      const w = wide * (0.94 + 0.42 * side + 0.16 * jag), q = (out - heap) / Math.max(1.2, w - heap);
+      const w = wide * (0.94 + 0.42 * side + 0.16 * jag), g = Math.max(rim, w - heap), q = (out - heap) / g; // (g: how wide the slabs lie past the heap)
       let h, mill, edge, t;
       if (q < 0) { h = -depth * (0.93 + 0.1 * jag + 0.05 * wx); mill = 1; t = Math.max(0, out) * 0.6 + 0.9 * (1 + wz); edge = 3; }
       else {
@@ -182,9 +185,9 @@ export function sag({ x, z, W, D, rot = 0, depth, heap = 1, wide, seed = 1, arms
         const tilt = clamp(0.42 + 0.62 * (i % 2 ? -lie : lie) + 0.2 * jag, -0.2, 0.9), brk = f > 0.9 ? (f - 0.9) / 0.1 : 0;
         h = q < 1 ? a + (b - a) * (0.06 + tilt * Math.min(1, f / 0.9) + (0.94 - tilt) * brk * brk) * (i === steps - 1 ? 0.86 : 1) : 0;
         mill = q < 1 ? Math.max(0.95 - q * 3.6, (f > 0.82 || f < 0.1 ? 0.42 + 0.2 * jag : 0.05) * small) : 0;
-        edge = (1 - q) * (w - heap); t = heap + (i + 0.3 * f) / steps * (w - heap) + 0.5 * (1 + jag); // (slab by slab, from the lot outward)
+        edge = (1 - q) * g; t = heap + (i + 0.3 * f) / steps * g + 0.5 * (1 + jag); // (slab by slab, from the lot outward)
       }
-      if (edge < 1.2 && out > 0) for (let k = 0; k < A.length; k += 5) {
+      if (edge < 1.2 && wall > 0) for (let k = 0; k < A.length; k += 5) {
         const ax = px - A[k], az = pz - A[k + 1], on = ax * A[k + 2] + az * A[k + 3];
         if (on < 0 || on > A[k + 4]) continue;
         const off = Math.abs(az * A[k + 2] - ax * A[k + 3] + 1.3 * noise2(on * 0.33 + k, S1, seed + 9) + 0.35 * jag), e = 1.05 - off - 0.6 * (on / A[k + 4]) ** 3;

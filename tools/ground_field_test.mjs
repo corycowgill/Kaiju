@@ -235,3 +235,19 @@ test('the picture of stones and grit under the footprints is the one that was lo
   const { detailTexture } = await import('../src/groundView.js'), { createHash } = await import('node:crypto'), { width, data } = detailTexture().image;
   assert.equal(width, 512); assert.equal(createHash('sha256').update(data).digest('hex').slice(0, 24), '07dd3d5310b32eac716129d9');
 });
+
+// (groundFall.js itself wants a browser)
+const sagSize = new Function(fs.readFileSync(new URL('../src/groundFall.js', import.meta.url), 'utf8').match(/function sagSize[\s\S]*?\n}/)[0].replace('function', 'return function'))();
+test('the street sinks round a wide, low house too: never out to the limits of its square, and with a torn edge', () => {
+  for (const [W, D, H] of [[20, 20, 30], [40, 40, 8], [60, 40, 10], [60, 60, 12], [80, 30, 8], [30, 12, 7]]) {
+    const S = sagSize(W, D, H), heap = 0.5 + 0.05 * Math.max(W, D); let rough = 0;
+    for (let seed = 1; seed <= 24; seed++) {
+      const s = sag({ x: 0, z: 0, W, D, depth: S.depth, wide: S.wide, heap, seed });
+      for (let t = 0.5; t < s.R * 2; t += 1) for (const [x, z] of [[s.x0 + t, s.z0 + 0.3], [s.x0 + t, s.z1 - 0.3], [s.x0 + 0.3, s.z0 + t], [s.x1 - 0.3, s.z0 + t]]) assert.ok(s.at(x, z)[1] <= 0, `${W}x${D}x${H}, seed ${seed}: broken on the limit`);
+      // (all of the lot goes down, and how far out it is broken along one wall)
+      const e = []; for (let z = 2 - D / 2; z < D / 2 - 2; z += 1) { assert.ok(s.at(W / 2 - 3.5, z)[1] > 1); let x = W / 2 - 3.5; while (s.at(x, z)[1] > 0) x += 0.25; e.push(x); }
+      const m = e.reduce((a, b) => a + b, 0) / e.length; rough += Math.sqrt(e.reduce((a, b) => a + (b - m) ** 2, 0) / e.length) / 24;
+    }
+    if (D >= 40) assert.ok(rough > 1, `${W}x${D}x${H}: its edge is drawn with a ruler (${rough.toFixed(2)} u)`);
+  }
+});
