@@ -295,12 +295,11 @@ function _capEnsure(scene) {
 }
 const _soot = new THREE.Color(0.16, 0.15, 0.14);
 /** A cap on a crushed building: M places the unit mound (radius 0.5, height 1, foot at y 0) in
- *  the world; color: the building's stone (or null). Returns its slot. */
+ *  the world; color: the building's stone (or null). Returns its number (they go on counting when the ring is full). */
 export function addRuinCap(scene, M, color = null) {
   if (!scene || !M) return -1;
   _capEnsure(scene);
-  const i = _capNext;
-  _capNext = (_capNext + 1) % CAP_CAP;
+  const no = _capNext++, i = no % CAP_CAP;
   _capCount = Math.min(CAP_CAP, _capCount + 1);
   _capIM.setMatrixAt(i, M);
   uploadSpan(_capIM.instanceMatrix, i, i + 1);
@@ -310,10 +309,10 @@ export function addRuinCap(scene, M, color = null) {
   _capIM.setColorAt(i, _col);
   uploadSpan(_capIM.instanceColor, i, i + 1);
   _capIM.count = _capCount;
-  return i;
+  return no;
 }
-/** Where the cap in a slot lies, into M; and to lay it otherwise (the ground under its ruin has gone down). */
-export function getRuinCap(i, M) { _capIM.getMatrixAt(i, M); return M; }
-export function setRuinCap(i, M) { _capIM.setMatrixAt(i, M); uploadSpan(_capIM.instanceMatrix, i, i + 1); }
+/** Where a cap lies, into M; and to lay it otherwise (the ground under its ruin has gone down), unless a newer one has its place. */
+export function getRuinCap(no, M) { _capIM.getMatrixAt(no % CAP_CAP, M); return M; }
+export function setRuinCap(no, M) { if (no < _capNext - CAP_CAP) return; const i = no % CAP_CAP; _capIM.setMatrixAt(i, M); uploadSpan(_capIM.instanceMatrix, i, i + 1); }
 /** Caps on the ground now (tests). */
 export function ruinCapCount() { return _capCount; }

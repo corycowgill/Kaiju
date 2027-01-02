@@ -1355,3 +1355,12 @@ test('a sound makes no noise of its own in the frame it starts, and takes nothin
     for(let i=0;i<200;i++){const v=soundRandom();assert.ok(v>=0&&v<1);}
   }finally{Math.random=keep.r;globalThis.setInterval=keep.si;window.AudioContext=keep.AC;audio.ctx=null;delete audio.loadSfx;}
 });
+
+test('more rubble caps than the ring holds: the first ruin no longer lays down the cap that took its place', async () => {
+  const { addRuinCap, getRuinCap, setRuinCap, ruinCapCount } = await import('../src/rubbleHeap.js');
+  const scene = new THREE.Scene(), at = (x) => new THREE.Matrix4().makeTranslation(x, 0, 0), M = new THREE.Matrix4(), first = addRuinCap(scene, at(0)); let last = first, n = 1;
+  while (ruinCapCount() === n) { last = addRuinCap(scene, at(n)); n++; }
+  const taken = getRuinCap(last, M).elements[12]; assert.equal(taken, n - 1);
+  setRuinCap(first, at(-500)); assert.equal(getRuinCap(last, M).elements[12], taken);
+  setRuinCap(last, at(7)); assert.equal(getRuinCap(last, M).elements[12], 7);
+});

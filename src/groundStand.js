@@ -67,7 +67,7 @@ export function tickStand() {
     _fresh.length = 0;
     for (const fn of _wide) fn(x0, z0, x1, z1);
   }
-  if (_stirs.length) { const now = _g.world.time; for (let i = _stirs.length - 1; i >= 0; i--) if (now > _stirs[i].until || now < _stirs[i].born) _stirs.splice(i, 1); }
+  if (_stirs.length) { const now = _g.world.time; for (let i = _stirs.length - 1; i >= 0; i--) if (now > _stirs[i].until || now < _stirs[i].born - 1) _stirs.splice(i, 1); } // (before its time: a clock that began anew. An online guest's is put back by some ms now and then, and the blow is still running)
 }
 const _wholes = new Set();
 /** fn(): the ground is whole again all at once (a run that begins anew in the same city). */

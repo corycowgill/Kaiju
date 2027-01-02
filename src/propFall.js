@@ -191,8 +191,9 @@ export function tickFallingProps(dt) {
     const k = p.how !== 'tip' ? u * u : u < 0.8 ? (u / 0.8) ** 2.2 : 1 - 0.05 * Math.sin((u - 0.8) / 0.2 * Math.PI);
     // (it lies, or stands, and nothing moves it just now: it is kept while the ground round it may still go, and asked now and then)
     if (p.calm && k === p.k && (p.calm = (p.calm + 1) % 5)) continue;
+    const g0 = p.g, a0 = p.a, qx = p.q ? p.q.x : 0, qz = p.q ? p.q.z : 0; // (ground that gives by a hair moves it without a fall)
     const moves = _ground(p, k, dt), slides = u >= 1 && _slide(p, dt);
-    if (moves || slides || k !== p.k || p.moved) _pose(p, k); // (each pose sends its mesh's places to the card)
+    if (moves || slides || k !== p.k || p.moved || p.g !== g0 || p.a !== a0 || (p.q && (p.q.x !== qx || p.q.z !== qz))) _pose(p, k); // (each pose sends its mesh's places to the card)
     p.moved = moves || slides; p.calm = p.moved || k !== p.k ? 0 : 1;
     if ((u >= 1 || !u) && !moves && !slides && !(broken() && stirring(p.x + p.ox, p.z + p.oz, 2))) { _lies(p); _tipping[q] = _tipping[_tipping.length - 1]; _tipping.pop(); }
   }

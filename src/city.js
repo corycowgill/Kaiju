@@ -4965,7 +4965,7 @@ function _barTake(concrete = false) {
   im.count = 0;
   return im;
 }
-function _barGive(im) { im.removeFromParent(); im.count = 0; (im.userData.post ? _postSpare : _barSpare).push(im); }
+function _barGive(im) { im.removeFromParent(); im.count = 0; im.matrix.identity(); im.matrixWorld.identity(); /* (it stood as low as its ruin had sunk) */ (im.userData.post ? _postSpare : _barSpare).push(im); }
 function _barPut(im, n, p, q, w, col) {
   _barD.copy(q).sub(p); const l = _barD.length(); if (l < 0.05 || n >= _ST_BARS) return n;
   _barQ.setFromUnitVectors(_barUp, _barD.multiplyScalar(1 / l));

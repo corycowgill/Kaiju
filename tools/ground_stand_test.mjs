@@ -50,3 +50,10 @@ test('a ploughed bank of snow: whole as it was built, flat under a foot, lumps w
   S.blow(10, 3.3, 5, 1.3); S.step(3);
   const H = crest(6, 14), gaps = H.filter((y) => y < 0).length; assert.ok(gaps >= 2 && gaps < H.length, `${gaps} gaps of ${H.length}`); assert.ok(Math.max(...crest(-8, -3)) > 0.2);
 });
+
+test('an online guest: the clock is put back by some ms just after a blow, and what stands there goes down with the ground all the same', () => {
+  const S = street(), M = new THREE.Matrix4();
+  S.step(0.2); S.blow(0, 0, 9, 1.3); S.world.time += 1 / 60; S.field.now = S.world.time; S.field.run(1000); tickStand(); S.world.time -= 0.02; tickStand(); S.step(8);
+  let low = 0; for (let i = 0; i < 105; i++) { S.im.getMatrixAt(i, M); const x = M.elements[12], z = M.elements[14]; if (i % 3 !== 1 || Math.hypot(x, z) > 7) continue; low++; assert.ok(Math.abs(M.elements[13] - groundY(x, z)) < 0.3, `${x} ${z}: ${M.elements[13]} on ${groundY(x, z)}`); }
+  assert.ok(low >= 3);
+});

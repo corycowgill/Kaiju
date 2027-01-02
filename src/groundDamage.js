@@ -67,8 +67,10 @@ export class GroundDamage {
   prepare(renderer, camera) {
     const F = this.field;
     F.now = this.world.time; F.sun = lookSunDir();
-    for (const q of this.asked) this._write(q);
-    this.asked.length = 0;
+    // (first as it lies now: an online guest's clock can have been put back behind the last blow here, and one written on a tile
+    // that is put by would go with it. So it waits those few ms)
+    F.rewind(F.now);
+    if (F.wound === F.was.length) { for (const q of this.asked) this._write(q); this.asked.length = 0; }
     _view.prepare(renderer, camera); this.cracks.frame(F.now);
     // (what stands low on the street and is part of a large mesh: it goes down with what it stands on)
     const S = this.surface, low = S.low;
