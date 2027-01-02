@@ -201,6 +201,8 @@ export class GroundPools {
   }
 }
 
+/** A street, or the pavement beside one: mains run there, not under a path in a park. */
+const _main = (ground, x, z, kind) => { if (kind === KIND.ASPHALT) return true; if (kind === KIND.PAVING) for (let k = 0; k < 16; k++) if (ground.kindAt(x + Math.cos(k * 0.7854) * (k < 8 ? 4 : 8), z + Math.sin(k * 0.7854) * (k < 8 ? 4 : 8)) === KIND.ASPHALT) return true; return false; };
 /** Where a main bursts round a stomp at (x, z): in the hole, beside the legs, where the camera (looking along (ax, az)) sees it.
  *  Null: no hole in a street there. feet: [{ x, z }], to keep clear of. */
 export function burstAt(ground, x, z, ax, az, feet = []) {
@@ -208,7 +210,7 @@ export function burstAt(ground, x, z, ax, az, feet = []) {
   for (let k = 0; k < 24; k++) for (let r = 3.5; r < 13; r += 1.5) {
     const a = k / 24 * Math.PI * 2, dx = Math.cos(a), dz = Math.sin(a), X = x + dx * r, Z = z + dz * r, kind = ground.kindAt(X, Z);
     if (kind !== KIND.ASPHALT && kind !== KIND.PAVING) continue;
-    const h = F.restAt(X, Z); if (!(h < -0.45) || F.brokenAt(X, Z) < 0.5) continue;
+    const h = F.restAt(X, Z); if (!(h < -0.45) || F.brokenAt(X, Z) < 0.5 || !_main(ground, X, Z, kind)) continue;
     let near = 9; for (const q of feet) near = Math.min(near, Math.hypot(q.x - X, q.z - Z)); if (near < 2.5) continue;
     const ahead = dx * ax + dz * az, side = Math.abs(dx * az - dz * ax), v = side * r * 0.3 + ahead * r * 0.07 + Math.min(near, 5) * 0.25 - h * 0.5;
     if (v > most) { most = v; best = [X, Z]; }

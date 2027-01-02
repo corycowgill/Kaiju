@@ -59,5 +59,7 @@ test('the first stomp through a street bursts a main, later ones one time in fou
 test('a main comes up in a hole in a street, beside the legs, in front rather than behind; not in a lawn', () => {
   const S = street([[0, 0, 9, 1.6]]), p = burstAt(S.ground, 0, 0, 0, -1, [{ x: 3, z: 0 }, { x: -3, z: 0 }]); assert.ok(p); const [x, z] = p;
   assert.ok(Math.abs(x) > 3 && z <= 1, `${x}, ${z}`); assert.ok(S.field.restAt(x, z) < -0.4);
+  assert.equal(burstAt(street([[0, 0, 9, 1.6]], (X) => (Math.abs(X - 5) < 2 ? KIND.PAVING : KIND.GRASS)).ground, 0, 0, 0, -1), null, 'a path in a park');
+  assert.ok(burstAt(street([[0, 0, 9, 1.6]], (X) => (X > 9 ? KIND.ASPHALT : KIND.PAVING)).ground, 0, 0, 0, -1)[0] > 2, 'a pavement: on its street side');
   assert.equal(burstAt(street([[0, 0, 9, 1.6]], () => KIND.GRASS).ground, 0, 0, 0, -1), null); assert.equal(burstAt(street([]).ground, 0, 0, 0, -1), null);
 });

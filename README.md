@@ -640,7 +640,7 @@ saddle between two of them, and the body stands in the hole afterwards. What fli
 earth leaves its next five prints on the street muddy, each less than the last.
 
 **A burst water main.** The first stomp of a run that goes through a street bursts the main under it, and about one in four after
-that, three at a time at the most. A jet stands up beside the kaiju for some eight seconds and the hole fills (`src/groundPools.js`):
+that, three at a time at the most; none under a lawn or a path in a park. A jet stands up beside the kaiju for some eight seconds and the hole fills (`src/groundPools.js`):
 level water below the street, with earth showing through at its rim, the sky, the towers and the kaiju mirrored in it, and a splash
 when a foot comes down in it. It seeps away after a minute and a half; in Winter Chicago it freezes. One mesh and one shader for all pools; how high the
 water stands is worked out from `world.time`, so a replay shows it rise again. Phones have neither, LOW has the jet alone, and there is none online.
