@@ -2,11 +2,11 @@
 // Chicago's shared terrain shader family with the ground maps Seattle introduced (assets/textures/seattle_*) and
 // Tokyo's trees (tokyoLandscape.js). No per-material onBeforeCompile variants on building materials.
 import * as THREE from 'three';
-import { assetURL, reportLoadError } from '../assetCache.js';
+import { assetURL, reportLoadError, PictureLoader } from '../assetCache.js';
 import { chicagoGround, tickChicagoMaterials } from './chicagoMaterials.js';
 import { createTokyoTrees as createTrees } from './tokyoLandscape.js';
 
-const textures = new Map(), loader = new THREE.TextureLoader();
+const textures = new Map(), loader = new PictureLoader();
 function texture(file, color = false) {
   const key = file + color; if (textures.has(key)) return textures.get(key);
   const t = loader.load(assetURL('./assets/textures/' + file), undefined, undefined,

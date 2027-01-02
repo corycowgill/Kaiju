@@ -40,7 +40,7 @@ import { digRails, layRails, amongCars, inlaid } from './seattleRails.js';
 import { hangWires } from './seattleWires.js';
 import { busVehicles, runBuses, dressBuses, inYard } from './seattleBuses.js';
 import { clearTerminal, layTerminal, inTerminal, CRANES } from './seattleTerminal.js';
-import { assetURL } from '../assetCache.js';
+import { assetURL, mapFile, mapFilesAhead, PictureLoader } from '../assetCache.js';
 import { splashPool } from './chicago_harbor.js';
 import { bakeShoreField, makeWaterMaterial, waterUniforms, waterFX } from './chicago_water.js';
 import { buildArena, arenaNoTree, setArenaSite } from './chicago_arena.js';
@@ -91,13 +91,14 @@ let _layout = null;
 /** Fetch the layout once (revalidated, so an updated JSON is picked up). */
 export async function loadSeattleLayout() {
   if (_layout) return _layout;
-  const r = await fetch(LAYOUT_URL, { cache: 'no-cache' });
+  mapFilesAhead(LAYOUT_URL, RAILS_URL, BUSES_URL, TREES_URL, SURROUND_URL, DETAIL_URL, I5_URL, BLOCKS_URL, FRONTS_URL, CYCLE_URL, SIGNALS_URL);
+  const r = await mapFile(LAYOUT_URL);
   if (!r.ok) throw new Error(`seattle layout: HTTP ${r.status}`);
   const raw = await r.json();
   settleLandmarks(raw, SEATTLE_HEROES);
   clearTerminal(raw);
-  const rails = await fetch(RAILS_URL, { cache: 'no-cache' }).then((q) => (q.ok ? q.json() : null)).catch(() => null);
-  if (rails) rails.buses = await fetch(BUSES_URL, { cache: 'no-cache' }).then((q) => (q.ok ? q.json() : null)).catch(() => null);
+  const rails = await mapFile(RAILS_URL).then((q) => (q.ok ? q.json() : null)).catch(() => null);
+  if (rails) rails.buses = await mapFile(BUSES_URL).then((q) => (q.ok ? q.json() : null)).catch(() => null);
   if (rails) { const off = new Set([...rails.drop, ...(rails.buses?.drop || [])]); raw.buildings = raw.buildings.filter((o) => !off.has(o.id)); raw.parks = raw.parks.filter((o) => !off.has(o.id)); } // (what filled the railway's yard and the bus bases)
   await loadTownPeople();
   settleParks(raw, await loadParks()); // (the parks and squares as surveyed take the place of the map's: seattleParks.js)
@@ -135,7 +136,7 @@ export async function loadSeattleLayout() {
   // false: no survey, no fetch and no 404)
   if (raw.meta?.trees !== false) {
     try {
-      const tr = await fetch(TREES_URL, { cache: 'no-cache' });
+      const tr = await mapFile(TREES_URL);
       if (tr.ok) _layout.trees = ((await tr.json()).trees || []).filter((t) => !inParks(t[0], t[1]) && !crowded(t[0], t[1]) && !(t[0] > 124.9 && t[0] < 131.5 && t[1] > 136 && t[1] < 148.2)); // (the last: those between First Avenue and the pergola, and of the avenue's middle, which move to its side here: one did not see it for them) // (the parks have their own)
     } catch (e) { /* no tree survey */ }
   }
@@ -144,15 +145,15 @@ export async function loadSeattleLayout() {
     if (raw[key]) { _layout[key] = raw[key]; continue; }
     if (raw.meta?.[key] === false) continue;
     try {
-      const r = await fetch(url, { cache: 'no-cache' });
+      const r = await mapFile(url);
       if (r.ok) _layout[key] = await r.json();
     } catch (e) { /* optional */ }
   }
   // (the freeway's cut: seattleFreeway.js; the ground of the blocks: seattleBlocks.js; the shops: seattleFronts.js)
   _layout.rails = rails;
-  for (const [k, u] of [['i5', I5_URL], ['blocks', BLOCKS_URL], ['fronts', FRONTS_URL], ['cycle', CYCLE_URL]]) { const q = await fetch(u, { cache: 'no-cache' }); if (q.ok) _layout[k] = await q.json(); }
+  for (const [k, u] of [['i5', I5_URL], ['blocks', BLOCKS_URL], ['fronts', FRONTS_URL], ['cycle', CYCLE_URL]]) { const q = await mapFile(u); if (q.ok) _layout[k] = await q.json(); }
   try {
-    const sg = await fetch(SIGNALS_URL, { cache: 'no-cache' });
+    const sg = await mapFile(SIGNALS_URL);
     if (sg.ok) _layout.signals = (await sg.json()).signals;
   } catch (e) { /* no traffic lights */ }
   return _layout;
@@ -315,7 +316,7 @@ function seattleMats(M) {
   // Tiling fallback facades for the procedural massing (FALLBACK_TEX:
   // seattle-design's seattle_fallback_*): glass curtain wall, stone, brick;
   // UVs are world-tiled per face by _tileUVs (tile in u)
-  const tl = new THREE.TextureLoader(), tex = (f, srgb) => {
+  const tl = new PictureLoader(), tex = (f, srgb) => {
     const t = tl.load(assetURL('./assets/textures/' + f));
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; if (srgb) t.colorSpace = THREE.SRGBColorSpace;
     return t;

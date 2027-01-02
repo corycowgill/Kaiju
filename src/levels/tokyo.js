@@ -20,7 +20,7 @@ import { outskirtBlocks, outskirtTrees } from './outskirts.js';
 import { horizonMesh, outerGround } from './horizon.js';
 import { settleLots, cellTaken, cellOffRoad } from './lots.js';
 import { pierDecks, PIER_Y } from './piers.js';
-import { assetURL } from '../assetCache.js';
+import { assetURL, mapFile, mapFilesAhead, PictureLoader } from '../assetCache.js';
 import { splashPool } from './chicago_harbor.js';
 import { bakeShoreField, makeWaterMaterial, waterUniforms, waterFX } from './chicago_water.js';
 import { buildArena, arenaNoTree, setArenaSite } from './chicago_arena.js';
@@ -49,7 +49,8 @@ let _layout = null;
 /** Fetch the layout once (revalidated, so an updated JSON is picked up). */
 export async function loadTokyoLayout() {
   if (_layout) return _layout;
-  const r = await fetch(LAYOUT_URL, { cache: 'no-cache' });
+  mapFilesAhead(LAYOUT_URL, TREES_URL, SURROUND_URL, DETAIL_URL);
+  const r = await mapFile(LAYOUT_URL);
   if (!r.ok) throw new Error(`tokyo layout: HTTP ${r.status}`);
   const raw = await r.json();
   // (the Shuto Expressway's tunnels - the C1 under the palace moats and Yaesu - are below the street: not drawn)
@@ -82,7 +83,7 @@ export async function loadTokyoLayout() {
   // false: no survey, no fetch and no 404)
   if (raw.meta?.trees !== false) {
     try {
-      const tr = await fetch(TREES_URL, { cache: 'no-cache' });
+      const tr = await mapFile(TREES_URL);
       if (tr.ok) _layout.trees = (await tr.json()).trees || null;
     } catch (e) { /* no tree survey */ }
   }
@@ -91,7 +92,7 @@ export async function loadTokyoLayout() {
     if (raw[key]) { _layout[key] = raw[key]; continue; }
     if (raw.meta?.[key] === false) continue;
     try {
-      const r = await fetch(url, { cache: 'no-cache' });
+      const r = await mapFile(url);
       if (r.ok) _layout[key] = await r.json();
     } catch (e) { /* optional */ }
   }
@@ -262,7 +263,7 @@ function tokyoMats(M) {
   // Tiling fallback facades for the procedural massing (FALLBACK_TEX:
   // the shared seattle_fallback_* maps): glass curtain wall, stone, brick;
   // UVs are world-tiled per face by _tileUVs (tile in u)
-  const tl = new THREE.TextureLoader(), tex = (f, srgb) => {
+  const tl = new PictureLoader(), tex = (f, srgb) => {
     const t = tl.load(assetURL('./assets/textures/' + f));
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; if (srgb) t.colorSpace = THREE.SRGBColorSpace;
     return t;

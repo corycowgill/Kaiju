@@ -7,6 +7,7 @@
 // knocked down is a building (place) or, if small, a prop that tips over (prop: userData.instance, propFall.js).
 import * as THREE from 'three';
 import { drape } from '../groundStand.js';
+import { PictureLoader } from '../assetCache.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { chicagoGround } from './chicagoMaterials.js';
 
@@ -254,7 +255,7 @@ function crownMaterials() {
     bricks(g, w, h, 'rgba(24,32,38,.5)');
   });
   // (two of the festival's people, filmed close with their eyes shut, seen through the glass bricks: no one in particular)
-  const face = (n) => { const t = new THREE.TextureLoader().load(`./assets/textures/chicago/crown_face_${n}.webp`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.userData.shared = true; return t; };
+  const face = (n) => { const t = new PictureLoader().load(`./assets/textures/chicago/crown_face_${n}.webp`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.userData.shared = true; return t; };
   const lit = (t) => {
     const q = new THREE.MeshStandardMaterial({ map: t, roughness: 0.35, metalness: 0.1, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.55 });
     q.userData.shared = true; q.userData.snow = 0;

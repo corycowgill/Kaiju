@@ -8,7 +8,7 @@ import { clone as skinnedClone } from 'three/addons/utils/SkeletonUtils.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { Rig, weld } from './armyRig.js';
 import { ARMY_K } from './scale.js';
-import { cachedFetch, normalizeGLTFMaterials, disposeInstance, withParseSlot, reportLoadError, assetURL } from './assetCache.js';
+import { cachedFetch, normalizeGLTFMaterials, disposeInstance, withParseSlot, reportLoadError, assetURL, PictureLoader } from './assetCache.js';
 import { MINI } from './miniKaiju.js';
 /** How high a gunner takes the kaiju's feet to be: a leap is led by half; a small one may be up a tower, and stay there. */
 const aimY = (y) => (MINI.k < 1 ? y : y * .5);
@@ -222,7 +222,7 @@ export async function loadEnemyTemplates(onProgress, only = null /* these vehicl
   // The boss mech's livery, on the mech's own UVs: dark armour, and a mask of its lights
   if (_templates.mech && !_templates.bossLivery) {
     try {
-      const tl = new THREE.TextureLoader();
+      const tl = new PictureLoader();
       const [map, glow] = await Promise.all([BOSS_LIVERY, BOSS_GLOW].map((u) => tl.loadAsync(assetURL(u))));
       for (const t of [map, glow]) { t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; }
       _templates.bossLivery = { map, glow };

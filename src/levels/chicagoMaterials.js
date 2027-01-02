@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { assetURL, reportLoadError } from '../assetCache.js';
+import { assetURL, reportLoadError, PictureLoader } from '../assetCache.js';
 import { buildChicagoWear } from './chicagoWear.js';
 
-const textures=new Map(),loader=new THREE.TextureLoader();
+const textures=new Map(),loader=new PictureLoader();
 const blankWear=new THREE.DataTexture(new Uint8Array([0,0,0,255]),1,1);blankWear.needsUpdate=true;
 const shared={chiTime:{value:0},chiWearField:{value:blankWear},chiWearBounds:{value:new THREE.Vector4(0,0,1,1)}};
 // (paving laid with a city's grid where that is turned against the map: cosine and sine, material.userData.chicagoTurn)

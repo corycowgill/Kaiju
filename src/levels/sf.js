@@ -25,7 +25,7 @@ import { settleLots, cellTaken, cellOffRoad, isNeedle } from './lots.js';
 import { pierDecks, PIER_Y } from './piers.js';
 import { raiseFreeways } from './freeway.js';
 import { raiseLongBridge, cutAlongX } from './longBridge.js';
-import { assetURL } from '../assetCache.js';
+import { assetURL, mapFile, mapFilesAhead, PictureLoader } from '../assetCache.js';
 import { splashPool } from './chicago_harbor.js';
 import { bakeShoreField, makeWaterMaterial, waterUniforms, waterFX } from './chicago_water.js';
 import { buildArena, arenaNoTree, setArenaSite } from './chicago_arena.js';
@@ -130,11 +130,12 @@ let _layout = null;
 /** Fetch the layout once (revalidated, so an updated JSON is picked up). */
 export async function loadSfLayout() {
   if (_layout) return _layout;
-  const r = await fetch(LAYOUT_URL, { cache: 'no-cache' });
+  mapFilesAhead(LAYOUT_URL, STREETS_URL, TREES_URL, SURROUND_URL, DETAIL_URL, SIGNALS_URL, PARKS_URL);
+  const r = await mapFile(LAYOUT_URL);
   if (!r.ok) throw new Error(`sf layout: HTTP ${r.status}`);
   const raw = await r.json();
   let town = null;
-  try { const s = await fetch(STREETS_URL, { cache: 'no-cache' }); if (s.ok) town = await s.json(); } catch (e) { /* bare streets */ }
+  try { const s = await mapFile(STREETS_URL); if (s.ok) town = await s.json(); } catch (e) { /* bare streets */ }
   if (town) { alignWaterfront(raw, town); if (town.track.rail?.length) clearYard(raw); slantedLots(raw, town); }
   // (First and Fremont Streets run through under the Transit Center at the level of the street: the map calls that a tunnel)
   // (the station of 2022 and the mission beside it are one house on the map: the station is drawn by hand, sfPlaces.js)
@@ -191,7 +192,7 @@ export async function loadSfLayout() {
   // false: no survey, no fetch and no 404)
   if (raw.meta?.trees !== false) {
     try {
-      const tr = await fetch(TREES_URL, { cache: 'no-cache' });
+      const tr = await mapFile(TREES_URL);
       if (tr.ok) _layout.trees = (await tr.json()).trees || null;
     } catch (e) { /* no tree survey */ }
   }
@@ -200,12 +201,12 @@ export async function loadSfLayout() {
     if (raw[key]) { _layout[key] = raw[key]; continue; }
     if (raw.meta?.[key] === false) continue;
     try {
-      const r = await fetch(url, { cache: 'no-cache' });
+      const r = await mapFile(url);
       if (r.ok) _layout[key] = await r.json();
     } catch (e) { /* optional */ }
   }
   try {
-    const sg = await fetch(SIGNALS_URL, { cache: 'no-cache' });
+    const sg = await mapFile(SIGNALS_URL);
     if (sg.ok) _layout.signals = (await sg.json()).signals;
   } catch (e) { /* no traffic lights */ }
   [_layout.survey] = await Promise.all([loadParks(PARKS_URL), GLB_CONTENT ? loadTownPeople() : null]); // (a phone on LOW draws none of them: not fetched there)
@@ -380,7 +381,7 @@ function sfMats(M) {
   // Tiling fallback facades for the procedural massing (FALLBACK_TEX:
   // the shared seattle_fallback_* maps): glass curtain wall, stone, brick;
   // UVs are world-tiled per face by _tileUVs (tile in u)
-  const tl = new THREE.TextureLoader(), tex = (f, srgb) => {
+  const tl = new PictureLoader(), tex = (f, srgb) => {
     const t = tl.load(assetURL('./assets/textures/' + f));
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; if (srgb) t.colorSpace = THREE.SRGBColorSpace;
     return t;

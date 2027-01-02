@@ -24,7 +24,7 @@ async function until(to) {
 globalThis.fetch = (url) => { const at = now; asks.push(at); return new Promise((ok, no) => setTimeout(() => {
   const a = [].concat(answer(url, at));
   if (a[0] === 'lost') return no(new TypeError('Failed to fetch'));
-  ok({ ok: a[0] === 200, status: a[0], headers: { get: (h) => (h === 'retry-after' ? a[1] ?? null : null) }, arrayBuffer: async () => new ArrayBuffer(8) });
+  ok({ ok: a[0] === 200, status: a[0], headers: { get: (h) => (h === 'retry-after' ? a[1] ?? null : null) }, arrayBuffer: async () => (/\.json/.test(url) ? new TextEncoder().encode('{"lamps":3}').buffer : new ArrayBuffer(8)) });
 }, 40)); };
 let copy = 0;
 const fresh = async () => { now = 0; due = []; asks = []; return import(`../src/assetCache.js?copy=${++copy}`); };
@@ -75,6 +75,24 @@ test("the booth's lines are kept for the next visit, until they are recorded ane
   shelves.assets.get(lines[0]).tag = 'vo0'; assert.equal(await visit(), 1); assert.match(shelves.assets.get(lines[0]).tag, /^vo[1-9]/);
   delete globalThis.indexedDB;
   const audio = fs.readFileSync(new URL('../src/audio.js', import.meta.url), 'utf8'); assert.doesNotMatch(audio, /\bfetch\(VO_DIR/); assert.equal(audio.match(/cachedFetch\(VO_DIR/g).length, 2);
+});
+
+test('a city asks for all its map files at once; one that is lost comes the second time, one that never comes is named, and stops nothing', async () => {
+  const A = await fresh(), n = window.__loadErrors.length; let lost = 0; answer = (u) => (/signals/.test(u) && !lost++ ? 'lost' : /parks/.test(u) ? 404 : 200);
+  A.mapFilesAhead('city.json', 'signals.json', 'parks.json'); await until(10); assert.equal(asks.length, 3);
+  const got = {}; for (const f of ['city', 'signals', 'parks']) A.mapFile(f + '.json').then(async (r) => { got[f] = [r.ok, await r.json()]; });
+  await until(3000); assert.deepEqual(got, { city: [true, { lamps: 3 }], signals: [true, { lamps: 3 }], parks: [false, null] });
+  assert.deepEqual(window.__loadErrors.slice(n).map((e) => [e.where, e.url, e.bug]), [['MapData', 'parks.json', false]]);
+  answer = () => 200; A.mapFile('parks.json').then((r) => { got.then = r.ok; }); await until(4000); assert.equal(got.then, true); // (nothing is remembered as lost)
+});
+
+test('a picture that did not come is asked for again, into the same texture', async () => {
+  const A = await fresh(), seen = []; answer = () => 200; URL.revokeObjectURL = () => {};
+  globalThis.document = { createElementNS: () => ({ addEventListener(t, f) { this[t] = f; }, removeEventListener() {}, set src(v) { seen.push(v); this.at = v; soon(() => (/^blob:/.test(v) ? this.load.call(this) : this.error.call(this, {}))); } }) };
+  let done = null, failed = 0; const t = new A.PictureLoader().load('./assets/textures/brick.webp', (x) => { done = x; }, undefined, () => { failed++; });
+  assert.equal(t.version, 0); await until(500);
+  assert.equal(done, t); assert.equal(failed, 0); assert.match(t.image.at, /^blob:/); assert.ok(t.version > 0); assert.deepEqual([seen.length, asks.length], [2, 1]);
+  delete globalThis.document;
 });
 
 test('one lost file is asked for again after 0.6 s, and holds nobody up', async () => {

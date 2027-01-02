@@ -2,6 +2,8 @@
 // game already, posed after each statue and clothed; no likenesses (but Lincoln: dc_lincoln.bin), but no plinth is bare. A figure is laid into the masonry of what it stands
 // on (dcMason.js), so it breaks, falls and is thrown with it, in the same draw. Units: .2 u a metre.
 
+import { mapFile } from '../assetCache.js';
+
 let _figs = null, _loading = null;
 const read = (b) => {
   const v = new DataView(b), n = v.getUint32(4, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 8, n))), base = 8 + n, out = {};
@@ -13,7 +15,7 @@ const read = (b) => {
   });
   return out;
 };
-const get = (file) => fetch('./assets/levels/' + file, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(read).catch((e) => { console.info('statues: no ' + file, e?.message || e); return null; });
+const get = (file) => mapFile('./assets/levels/' + file).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(read).catch((e) => { console.info('statues: no ' + file, e?.message || e); return null; });
 /** Once, before the level is built. Lincoln and his chair are a model of their own (Meshy, after French's marble; tools/build_dc_lincoln.py). */
 export function loadStatues() {
   return _loading ||= Promise.all(['dc_statues.bin', 'dc_lincoln.bin'].map(get)).then(([a, b]) => { if (a || b) _figs = { ...a, ...b }; if (!a || !b) _loading = null; });

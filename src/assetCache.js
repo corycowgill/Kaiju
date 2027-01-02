@@ -12,7 +12,7 @@
  *   const url = await cachedBlobURL('./assets/tex.jpg');   // blob: URL for loaders
  */
 
-import { DataTexture } from 'three';
+import { DataTexture, ImageLoader, Texture, TextureLoader } from 'three';
 import { isMobile } from './quality.js';
 import { MOBILE_VARIANTS } from './mobileAssets.js';
 import { KTX2_VARIANTS } from './ktx2Assets.js';
@@ -343,6 +343,31 @@ export async function cachedBlobURL(url, mimeType) {
   const buf = await cachedFetch(url);
   const blob = new Blob([buf], mimeType ? { type: mimeType } : undefined);
   return URL.createObjectURL(blob);
+}
+
+/** A level's map file, as fetch() gives one (ok, json(), arrayBuffer()), lost or refused ones asked for again like every other file of
+ *  the game. It never throws. The browser asks the server whether its own copy is still good; our store does not keep them. */
+export function mapFile(url) { const p = _mapAhead.get(url) || _mapFile(url); _mapAhead.delete(url); return p; }
+/** A city's, all at once: none waits for the one before it. Each is then taken with mapFile. */
+export function mapFilesAhead(...urls) { for (const u of urls) if (!_mapAhead.has(u)) _mapAhead.set(u, _mapFile(u)); }
+const _mapAhead = new Map(); // url -> promise, until it is taken
+const _mapFile = (url) => _get(url, 'no-cache').then((buf) => ({ ok: true, status: 200, json: async () => JSON.parse(new TextDecoder().decode(buf)), arrayBuffer: async () => buf }), (e) => {
+  _mapAhead.delete(url); reportLoadError('MapData', url, e);
+  return { ok: false, status: e.message, json: async () => null, arrayBuffer: async () => null };
+});
+
+/** A TextureLoader with the same patience: a picture that was lost or refused is asked for again, and comes into the same texture. */
+export class PictureLoader extends TextureLoader {
+  load(url, done, progress, failed) {
+    const again = () => _get(url).then((buf) => new Promise((ok, no) => {
+      const u = URL.createObjectURL(new Blob([buf], { type: `image/${url.match(/\.(\w+)(\?|$)/)?.[1].replace('jpg', 'jpeg')}` }));
+      setTimeout(() => URL.revokeObjectURL(u), 60000);
+      new ImageLoader().load(u, ok, undefined, no);
+    })).then((img) => { t.image = img; t.needsUpdate = true; done?.(t); }, (e) => failed?.(e));
+    const t = busyFor() ? new Texture() : super.load(url, done, progress, again);
+    if (busyFor()) again();
+    return t;
+  }
 }
 
 /**

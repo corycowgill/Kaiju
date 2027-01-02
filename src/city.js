@@ -7,7 +7,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { chicagoWeather } from './levels/chicagoMaterials.js';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { cachedFetch, cachedBlobURL, normalizeGLTFMaterials, canonMaterialMaps, disposeInstance, assetURL, withParseSlot, reportLoadError, isCodeBug, setKTX2Enabled, markShared, unpackTexture } from './assetCache.js';
+import { cachedFetch, cachedBlobURL, normalizeGLTFMaterials, canonMaterialMaps, disposeInstance, assetURL, withParseSlot, reportLoadError, isCodeBug, setKTX2Enabled, markShared, unpackTexture, PictureLoader } from './assetCache.js';
 import { isMobile, Q_LOW, Q_HIGH, GLB_CONTENT } from './quality.js';
 import { CAR_UPM, PERSON_H } from './scale.js';
 import { dressBuildings } from './roofKit.js';
@@ -61,7 +61,7 @@ const _glbLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); // GLBs a
 // Each building exposes hp, max_hp, height and methods damage()/destroy().
 
 // --------------- PBR ground textures (ambientCG CC0) ---------------
-const _texLoader = new THREE.TextureLoader();
+const _texLoader = new PictureLoader();
 const TEX_BASE = './assets/textures/';
 
 // One decode + one GPU upload per file: every (repeat, colour space) variant

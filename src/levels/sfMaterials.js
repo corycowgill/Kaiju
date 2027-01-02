@@ -4,11 +4,11 @@
 // and San Francisco's trees (sfLandscape.js). No per-material onBeforeCompile variants on building
 // materials (they split shader programs past the smoke test's budget).
 import * as THREE from 'three';
-import { assetURL, reportLoadError } from '../assetCache.js';
+import { assetURL, reportLoadError, PictureLoader } from '../assetCache.js';
 import { chicagoGround, tickChicagoMaterials } from './chicagoMaterials.js';
 import { createSfTrees as createTrees } from './sfLandscape.js';
 
-const textures = new Map(), loader = new THREE.TextureLoader();
+const textures = new Map(), loader = new PictureLoader();
 function texture(file, color = false) {
   const key = file + color; if (textures.has(key)) return textures.get(key);
   const t = loader.load(assetURL('./assets/textures/' + file), undefined, undefined,
