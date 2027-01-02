@@ -148,6 +148,12 @@ test('each leg finds its own ground: the body as low as the lower foot, the othe
     b.free = true; stands(C, K, 60, b); assert.notEqual(K.pose(), bare); K.root.rotation.z = 1.45; C.prints.step([b]); assert.equal(K.glb.rest.bones[K.glb.rest.index.LeftLeg].quaternion.x, 0); K.root.rotation.z = 0;
   }
 });
+test('a foot that is lifted is drawn up only as far as it would be in the ground, and one well over it not at all', () => {
+  for (const [up, want] of [[1.3, 1.5], [3, 3]]) {
+    const C = city(undefined, { heightAt: (x) => (x > 0 ? 0 : -1.5) }), K = walker(), B = K.glb.rest; B.bones[B.index.LeftFoot].position.y += up / 18; stands(C, K, 90);
+    assert.ok(Math.abs(C.prints.sunk(K.glb) + 1.5) < 0.01, 'the body goes by the one that stands'); const y = K.at('LeftFoot').y - (up > 2 ? -1.5 : 0); assert.ok(Math.abs(y - (up > 2 ? 1.5 + want : want)) < 0.06, `${y}`);
+  }
+});
 test('a sole lies down on its slope, no further than an ankle goes, about its own middle', () => {
   for (const [slope, tilt] of [[0.1, Math.atan(0.1)], [0.7, 0.26]]) {
     const C = city(undefined, { heightAt: (x, z) => z * slope }), K = walker(); stands(C, K, 90); const f = K.glb.rest.bones[K.glb.rest.index.LeftFoot], up = new THREE.Vector3(0, 1, 0).applyQuaternion(f.getWorldQuaternion(new THREE.Quaternion()));

@@ -191,7 +191,7 @@ export class Feet {
     /** x, z, yaw: under the ankle, and the way the toes point; lift: u over where it stands, at full size; speed: along the
      *  ground, u/s at full size; up: it has been in the air; stands: 0..1 */
     this.foot = SIDES.map((s, i) => ({ side: i, sole: this.soles[i], ankle: bone(s + 'Foot'), ball: bone(s + 'ToeBase'), x: 0, z: 0, yaw: 0, lift: 0, speed: 0, up: false, stands: 1,
-      h: NaN, gx: 0, gz: 0 })); // (the ground under it: how high, and how it slopes)
+      low: 0, h: 0, gx: 0, gz: 0 })); // (low: u from its lowest part to where it would stand; the ground under it: how high, and how it slopes)
     // the legs, where thigh, shin and foot hang on each other: as the clip has them (was), and as they were bent here (now)
     this.legs = this.foot.map((f, i) => [bone(SIDES[i] + 'UpLeg'), bone(SIDES[i] + 'Leg'), f.ankle]);
     if (this.legs.every(([u, l, a]) => u && l && l.parent === u && a.parent === l)) for (const L of this.legs) { L.was = L.map(() => new THREE.Quaternion()); L.now = L.map(() => new THREE.Quaternion()); L.bent = false; }
@@ -211,7 +211,8 @@ export class Feet {
       const A = f.ankle.matrixWorld.elements, B = f.ball.matrixWorld.elements;
       if (dt > 0) f.speed = this.seen ? Math.hypot(A[12] - f.x, A[14] - f.z) / dt / k : 0;
       f.x = A[12]; f.z = A[14]; f.yaw = Math.atan2(B[12] - A[12], B[14] - A[14]);
-      f.lift = Math.max((A[13] - y0) / k - f.sole.plant, (B[13] - y0) / k - f.sole.toe - 0.1);
+      const heel = (A[13] - y0) / k - f.sole.plant, toes = (B[13] - y0) / k - f.sole.toe - 0.1;
+      f.lift = Math.max(heel, toes); f.low = Math.max(0, Math.min(heel, toes));
     }
     // (which of them bears it: against the lower one, for a stance that holds both ankles high is a stance too)
     const low = Math.max(0, Math.min(2.5, Math.min(this.foot[0].lift, this.foot[1].lift)));
@@ -249,12 +250,12 @@ export class Feet {
     else {
       let sum = 0, w = 0, top = null, low = null, loose = false;
       for (const f of this.foot) {
-        if (f.stands < 0.02) { f.h = NaN; continue; }
         const o = this.soleOf(f.side, _at), sn = Math.sin(o.yaw), cs = Math.cos(o.yaw), s = sn * o.L * 0.3, c = cs * o.L * 0.3, a = cs * o.W * 0.25, b = sn * o.W * 0.25;
         const h1 = ground.heightAt(o.x + s, o.z + c), h2 = ground.heightAt(o.x - s, o.z - c), h3 = ground.heightAt(o.x + a, o.z - b), h4 = ground.heightAt(o.x - a, o.z + b);
-        const h = (ground.heightAt(o.x, o.z) * 2 + h1 + h2 + h3 + h4) / 6, along = (h1 - h2) / (o.L * 0.6), over = (h3 - h4) / (o.W * 0.5), e = f.h === f.h ? 1 - Math.exp(-dt / 0.05) : 1;
+        const h = (ground.heightAt(o.x, o.z) * 2 + h1 + h2 + h3 + h4) / 6, along = (h1 - h2) / (o.L * 0.6), over = (h3 - h4) / (o.W * 0.5), e = f.stands < 0.02 ? 1 : 1 - Math.exp(-dt / 0.05);
         if (e === 1) f.h = h; else f.h += (h - f.h) * e;
         f.gx += (along * sn + over * cs - f.gx) * e; f.gz += (along * cs - over * sn - f.gz) * e; f.now = h;
+        if (f.stands < 0.02) continue;
         sum += h * f.stands; w += f.stands; if (!top || h > top.now) { low = top; top = f; } else low = f;
         if (f === top) loose = ground.field.brokenAt(o.x, o.z) > 0.5;
       }
@@ -280,8 +281,8 @@ export class Feet {
     const k = this.k, held = sm(0, 1, this.hold) * sm(0.3, 0.5, this.tall); // (one that falls down dead is let go as its hips come down)
     if (!held) return;
     for (const f of this.foot) {
-      if (f.h !== f.h) continue;
-      const w = f.stands * held, up = Math.max(-LET * k, Math.min(DRAWN * k, f.h - y)) * w, g = Math.hypot(f.gx, f.gz), tilt = Math.min(TILT, Math.atan(g)) * w;
+      // (one that does not stand, or only on its toes, is drawn up no further than out of the ground)
+      const w = f.stands * held, off = Math.max(-LET * k, Math.min(DRAWN * k, f.h - y)), up = Math.max(off * w, (off - f.low * k) * held), g = Math.hypot(f.gx, f.gz), tilt = Math.min(TILT, Math.atan(g)) * w;
       if (Math.abs(up) > 0.01 * k || tilt > 0.01) this._bend(f, up, g, tilt);
     }
   }

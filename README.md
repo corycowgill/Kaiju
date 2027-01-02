@@ -635,7 +635,9 @@ in every city.
 when and where a foot really comes down. `src/groundPrints.js` lays the print there: in grass, soil and sand it is
 pressed into the height field; on asphalt and paving it is one flat card whose shader draws a hollow of the sole's own
 shape into the street, lit from where the sun stands, with a few slabs pushed up at the toes. A stomp opens its crater under the foot or feet that came down, with a
-saddle between two of them, and the body stands in the hole afterwards.
+saddle between two of them, and the body stands in the hole afterwards. Each leg finds its own ground (`Feet.plant`): the body
+goes down with the lower foot, the other is drawn up by its knee, and the soles lie down on their slope. A step sounds like what
+it falls on: one quiet synthetic layer over its sample (`STEPS` in `src/audio.js`; `tools/step_levels.mjs` measures how quiet).
 
 **What falls has weight.** A piece of a building weighs its solid volume times the density of what its building is made
 of (`src/groundWeight.js`: glass towers 0.65, concrete 1, masonry 1.5, timber 0.5). Where it lands, its energy and the patch
