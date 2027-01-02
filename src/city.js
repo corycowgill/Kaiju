@@ -28,10 +28,10 @@ import { buildTokyo as buildTokyoLevel, loadTokyoLayout, tokyoBuildingGLBs, toky
 import { TOKYO_DEBRIS_GLBS } from './levels/tokyoManifest.js';
 import { setArenaSite } from './levels/chicago_arena.js';
 import { snowMaterial } from './levels/winterSnow.js';
-import { carveUniforms, carveCloneMat, carveDepthMat } from './wrestling/carve.js';
+import { carveUniforms, carveCloneMat, carveDepthMat, carveTick, carveDust, LANDED } from './wrestling/carve.js';
 import { originalMatrix, rememberBuilding } from './online/buildings.js';
 import { addRubbleHeap, updateRubbleHeaps, stageRubbleHeaps, addRuinCap, getRuinCap, setRuinCap, heapTopAt } from './rubbleHeap.js';
-import { dustyMaterial } from './rubbleLook.js';
+import { dustyMaterial, DUST } from './rubbleLook.js';
 import { fleetVehicles } from './fleet.js';
 import { resetFallingProps, addFallingProp, fellProps, tickFallingProps } from './propFall.js';
 import { carsKit, pitAhead, carOnGround, stuckCar, carAfresh, brokenLane, leaveWreck } from './groundCars.js';
@@ -3924,6 +3924,7 @@ function _structMake(world, b, own, P) {
 // loose alike; which piece a mesh is, and how it glows, is in its geometry (aPiece). They go round from one building to
 // the next. The meshes themselves are blank: they take whatever they are given.
 const _stMats = new Map(), _stBlank = [[], []];
+carveDust.value = DUST;
 function _stMat(st, k) {
   if (!st.mats) st.mats = new Map();
   let m = st.mats.get(k);
@@ -3937,6 +3938,7 @@ function _stMat(st, k) {
   m.mat.side = THREE.DoubleSide;
   const U = m.U;
   U.uCarveMode.value = k >= 0 && st.clear ? 4.5 : 4; U.uCarveGlow.value = k < 0 ? 0.6 : 0.8; U.uCarveMask.value = st.tex;
+  U.uCarveMin.at[0].setScalar(st.down ? st.downT : _FBIG); // (when it came down: what is left of it is dark from then on)
   U.uCarveG0.value.set(st.x, 0, st.z, 1); U.uCarveG1.value.set(st.c, st.s, st.F.nx, st.F.nz); U.uCarveG2.value.set(1 / st.F.sx, 1 / st.F.sy, 1 / st.F.sz, st.F.ny);
   st.mats.set(k, m);
   return m;
@@ -3952,9 +3954,14 @@ function _stMesh(st, k, id, geo, at) {
   _stMeshes++;
   return im;
 }
-/** The geometry a piece draws is tagged with the piece's number and its glow. */
+/** The geometry a piece draws is tagged with the piece's number and its glow, or when it came down (carve.js aPiece). */
 function _stTag(geo, id, glow) { const a = geo.attributes.aPiece; a.array[0] = id ? id + 1000 : a.array[0]; a.array[1] = glow; a.needsUpdate = true; }
-function _stGlow(rec, glow) { for (const im of rec.meshes) if (im.userData.sub) _stTag(im.userData.sub.geo, 0, glow); }
+/** A piece has come down: from now on its embers go out and dust settles on it, and on what breaks out of it later. */
+function _stDusty(rec, now) {
+  if (rec.dustT >= 0) return;
+  rec.dustT = now;
+  for (const im of rec.meshes) if (im.userData.sub) _stTag(im.userData.sub.geo, 0, LANDED + now);
+}
 function _stPiece(st, sl, id) {
   const k = st.near.indexOf(sl), im = _stMesh(st, k, id, sl.g, sl.at);
   im.receiveShadow = sl.im.receiveShadow;
@@ -4198,8 +4205,9 @@ const _stInnerAll = new Set();   // every mesh of rooms there is, in the scene o
 const _stInnerBack = new Map();  // recipe -> the geometries drawn on rooms made again for a replay, oldest use first
 const _ST_INNER_BACK = 40;
 /** A replay has put the scene as it was: the rooms it shows that were let go are made again (the oldest go in turn).
- *  there: false while it is still winding there: rooms that are not to hand are left out until it is. */
-export function stInnerView(there = true) {
+ *  there: false while it is still winding there: rooms that are not to hand are left out until it is. now: the time it is there. */
+export function stInnerView(there = true, now = 0) {
+  if (there) { roomsTick(now); carveTick(now); }
   if (!_stReplay) { _stReplay = true; _stShowAll(); }
   if (!there) { for (const im of _stInnerAll) if (im.parent && !im.geometry.attributes.position.array.length) im.layers.mask = 0; return; }
   for (const im of _stInnerAll) {
@@ -5468,6 +5476,7 @@ function _stCollapse(world, b, st) {
     }
   }
   st.down = true; st.downT = world.time; _stFires(world, st);
+  if (st.mats) for (const m of st.mats.values()) m.U.uCarveMin.at[0].setScalar(st.downT);
   ruinDown(world.time, st.x, st.z, Math.hypot(st.W, st.D) * 0.5, st.H, !!st.inner);
   _stFoot(world, st);
   if (world.scene && !(world.isWater && world.isWater(st.x, st.z))) {
@@ -5498,7 +5507,7 @@ function _stSpawn(world, st, id, cells, from, kick, tumble = false, ghost = 0, d
   _stQ.set(0, Math.sin(h), 0, Math.cos(h));
   // (n: its fine cells; mass: in cells of the structure, as the energies are)
   const rec = { st, id, cells, n, mass, body: null, meshes: [], cores: null, inv0: new THREE.Matrix4().compose(_stP, _stQ, _stOne).invert(), M: new THREE.Matrix4(),
-    t0: world.time, hits: 0, landed: false, restT: -1, fade: -1, dead: false, still: false, wasMoving: true, gen: from ? from.gen + 1 : 0, gs: from ? from.gs ?? st.gs : kick ? Math.max(0.7, st.gs) : st.gs, lastBreak: world.time, r: Math.cbrt(mass) * Math.max(st.sx, st.sz) * 0.62 + 0.6 };
+    t0: world.time, hits: 0, landed: false, dustT: from ? from.dustT : -1, restT: -1, fade: -1, dead: false, still: false, wasMoving: true, gen: from ? from.gen + 1 : 0, gs: from ? from.gs ?? st.gs : kick ? Math.max(0.7, st.gs) : st.gs, lastBreak: world.time, r: Math.cbrt(mass) * Math.max(st.sx, st.sz) * 0.62 + 0.6 };
   let vx = 0, vy = 0, vz = 0, spin = null;
   if (from) {
     // (where the piece it came out of has carried it, and as that was moving)
@@ -5550,7 +5559,7 @@ function _stDressDue(world) {
 }
 /** The meshes of a piece. */
 function _stDress(world, rec) {
-  const st = rec.st, id = rec.id, mass = rec.mass, dim = rec.restT >= 0 || rec.held;
+  const st = rec.st, id = rec.id, mass = rec.mass, glow = rec.dustT >= 0 ? LANDED + rec.dustT : 0.8;
   _stOweNot(rec);
   const D = _stDrawn(rec);
   // (what it wore until now: the piece it broke out of, _stBreak)
@@ -5561,7 +5570,7 @@ function _stDress(world, rec) {
     const sub = _stSubset(st, k, coarse);
     if (sub && !sub.geo.drawRange.count) { _vaoCopies.delete(sub.geo); return; } // (nothing of this mesh is in it: it was a draw all the same)
     const im = _stPiece(st, sl, id);
-    if (sub) { im.geometry = sub.geo; im.userData.sub = sub; _stTag(sub.geo, id, dim ? 0.2 : 0.8); }
+    if (sub) { im.geometry = sub.geo; im.userData.sub = sub; _stTag(sub.geo, id, glow); }
     im.frustumCulled = false;
     im.matrix.copy(D); im.matrixWorld.copy(D);
     world.scene.add(im);
@@ -5570,7 +5579,7 @@ function _stDress(world, rec) {
   });
   if (st.inner) {
     const im = _stInner(st, id), sub = _stInnerSubset(st, coarse);
-    if (sub) { im.geometry = sub.geo; im.userData.sub = sub; _stTag(sub.geo, id, dim ? 0.2 : 0.6); rec.late = sub.late; }
+    if (sub) { im.geometry = sub.geo; im.userData.sub = sub; _stTag(sub.geo, id, glow); rec.late = sub.late; }
     im.frustumCulled = false; im.userData.stRooms = true;
     im.matrix.copy(D); im.matrixWorld.copy(D);
     world.scene.add(im);
@@ -5649,6 +5658,7 @@ function _stHit(world, h, now) {
     if (_stWeighs(world, rec, h, E, rec)) rec.dent = true;
     if (!rec.landed) {
       rec.landed = true;
+      _stDusty(rec, now);
       // (what it landed on in the street is the game's to crush)
       if (world.noCrownSnap !== true) world.onBlockLanded?.(st.b, h.x, h.z, rec.r, Math.min(3, rec.r * 0.5));
       if (st.down && rec.mass >= 0.12 * st.S.solidCount) st.landedBig = true;
@@ -6152,7 +6162,7 @@ function _updateStructs(world, now) {
   if (world.scene && !world.scene.userData.stCull) { world.scene.userData.stCull = true; _onCamera(world.scene, _stCull); }
   _stReplay = false;
   if (dt > 0) _stGovern();
-  roomsTick(now);
+  roomsTick(now); carveTick(now);
   if (_stLater.length) _stCatchUp(world);
   const mine = _stOpen(world);
   try { _moveStructs(world, now, dt); } finally { _stClose(world, mine); }
@@ -6212,7 +6222,7 @@ function _moveStructs(world, now, dt) {
       }
       else {
         const moving = !b.sleeping && (b.vx * b.vx + b.vy * b.vy + b.vz * b.vz > 0.05 || now - rec.t0 < 0.3);
-        if (!moving) { if (rec.restT < 0) { rec.restT = now; _stGlow(rec, 0.2); if (_G) _stStops(world, rec); } } else rec.restT = -1;
+        if (!moving) { if (rec.restT < 0) { rec.restT = now; _stDusty(rec, now); if (_G) _stStops(world, rec); } } else rec.restT = -1;
         // (drawn once more where it stopped, then left alone)
         if (moving || rec.wasMoving || !rec.still) { rec.M.compose(_stP.set(b.x, b.y, b.z), _stQ.set(b.q[0], b.q[1], b.q[2], b.q[3]), _stOne).multiply(rec.inv0); rec.still = false; }
         rec.wasMoving = moving;
@@ -6424,7 +6434,7 @@ export function nearestPiece(x, z, reach) {
     rec.held = { root, base: new THREE.Matrix4().makeTranslation(-rec.body.x, -rec.body.y, -rec.body.z).multiply(rec.M), last: root.position.clone(), vel: new THREE.Vector3() };
     if (_chunkWorld) _chunkWorld.removeBody(rec.body);
     rec.body = null; rec.restT = -1;
-    _stGlow(rec, 0.2); root.userData.weighs = true; // (the hole it makes is its own weight's: _moveStructs)
+    root.userData.weighs = true; // (the hole it makes is its own weight's: _moveStructs)
     return root;
   } };
 }

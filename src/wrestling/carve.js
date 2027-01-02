@@ -76,11 +76,20 @@ const mkU = () => ({
   uCarveMin: corners(BIG),
   uCarveMax: corners(-BIG),
 });
-// (aPiece: a loose piece of a building's own number, plus a thousand, and its glow. All the pieces of one building share
-// one material: with one each, everything the lights and the fog are was sent again for every piece, every frame)
+// (aPiece: a loose piece of a building's own number, plus a thousand, and its glow; or, once it has come down, when that was,
+// plus LANDED. All the pieces of one building share one material: with one each, everything the lights and the fog are was sent
+// again for every piece, every frame)
+/** What is added to the time a piece came down at, to tell it from a glow (0..1). */
+export const LANDED = 10;
+const _clock = { value: 0 };
+/** The colour of the dust on them (city.js gives it the one all its rubble has). */
+export const carveDust = { value: new THREE.Color(0x978d80) };
+/** Game time, for the dust that settles on what has come down: a replay that turns it back finds the pieces clean again. */
+export function carveTick(now) { _clock.value = now; }
 const VERT_HEAD = `#ifdef KAIJU_CARVE
 attribute vec2 aPiece;
-varying vec2 vPiece;
+varying vec3 vPiece; // its number, its glow, and how much dust lies on it (0..1)
+uniform float uCarveT;
 varying vec3 vCarveW;
 uniform highp sampler2D uCarveBend;
 uniform vec4 uCarveBN;
@@ -101,7 +110,8 @@ vec3 carveBend( vec3 w ) {
 `;
 const VERT_MAIN = `
 #ifdef KAIJU_CARVE
-	vPiece = aPiece;
+	vPiece = vec3( aPiece, 0.0 );
+	if ( aPiece.y > 5.0 ) { vPiece.z = smoothstep( 0.0, 2.2, uCarveT + ${LANDED.toFixed(1)} - aPiece.y ); vPiece.y = mix( 0.8, 0.2, vPiece.z ); }
 	#ifdef USE_INSTANCING
 		vCarveW = ( instanceMatrix * vec4( position, 1.0 ) ).xyz;
 	#else
@@ -138,9 +148,12 @@ uniform sampler2D uCarveMask;
 uniform vec4 uCarveG0;
 uniform vec4 uCarveG1;
 uniform vec4 uCarveG2;
-varying vec2 vPiece;
+uniform vec3 uCarveDust;
+uniform float uCarveT;
+varying vec3 vPiece;
 varying vec3 vCarveW;
 float carveH( vec2 p ) { return fract( sin( dot( floor( p ), vec2( 127.1, 311.7 ) ) ) * 43758.5453 ); }
+float carveN( vec2 p ) { vec2 f = fract( p ); f = f * f * ( 3.0 - 2.0 * f ); return mix( mix( carveH( p ), carveH( p + vec2( 1.0, 0.0 ) ), f.x ), mix( carveH( p + vec2( 0.0, 1.0 ) ), carveH( p + 1.0 ), f.x ), f.y ); }
 float carveD( vec3 p, vec3 a, vec3 b ) { vec3 d = max( a - p, p - b ); return max( d.x, max( d.y, d.z ) ); }
 #endif
 `;
@@ -149,6 +162,11 @@ const FRAG_MAIN = `
 	float carveShade = 1.0;
 	float carveEmber = 0.0;
 	float carveGrey = 0.0;
+	float carveDust = 0.0;
+	// (no power: a piece that has come loose, the foot of a building that is down, and what else of it is left: box 0, which
+	// the cells have no use for, tells since when. A torn building that stands keeps its lights)
+	float carveDown = uCarveMode > 3.5 ? uCarveT - uCarveMin[ 0 ].x : - 1.0;
+	bool carveDead = uCarveG0.w > 1.5 || vPiece.x > 1001.5 || carveDown > 0.0;
 	#ifdef KAIJU_CARVE_ROOMS
 	// (rooms are laid out by whole cells, and drawn where there is building: the mask's a, by where they are, not by the jog of a break)
 	if ( uCarveMode > 1.5 ) {
@@ -185,6 +203,8 @@ const FRAG_MAIN = `
 		vec4 cm = texture2D( uCarveMask, ( vec2( cc.x + cc.z * cdim.x, cc.y ) + 0.5 ) / vec2( cdim.x * cdim.z, cdim.y ) );
 		bool pcOwn = vPiece.x > 500.0;
 		if ( abs( cm.r * 255.0 - ( pcOwn ? vPiece.x - 1000.0 : uCarveG0.w ) ) > 0.5 ) discard;
+		carveDust = pcOwn ? vPiece.z : 0.7 * smoothstep( 0.0, 2.2, carveDown );
+		carveGrey = 0.3 * carveDust;
 		// (b: which of the cell's six faces are breaks, a bit each: how far this fragment is from the nearest of them)
 		float cbits = floor( cm.b * 255.0 + 0.5 );
 		vec3 cf = clamp( cg - cc, 0.0, 1.0 );
@@ -260,6 +280,32 @@ const FRAG_MAIN = `
 	}
 #endif
 `;
+// (before a material's own light is worked out: none without power)
+const FRAG_POWER = `
+#ifdef KAIJU_CARVE
+	if ( carveDead ) totalEmissiveRadiance *= 0.06;
+#endif
+`;
+// (after it, and after the look layer's: dust on a piece that lies in the street, a film on its walls and a coat on what faces up
+// now. Nothing under it shines)
+const FRAG_DUST = `
+#ifdef KAIJU_CARVE
+	if ( carveDust > 0.0 ) {
+		float cdN = carveN( vCarveW.xz * 0.5 + vCarveW.y * vec2( 0.41, - 0.37 ) ) * 0.45 + carveN( vCarveW.xz * 2.3 + vCarveW.y * vec2( - 1.9, 2.1 ) ) * 0.35 + carveN( vCarveW.xz * 9.1 + vCarveW.y * vec2( 7.7, 6.9 ) ) * 0.2;
+		vec3 cdK = vec3( 0.2, 0.36, 0.66 ); // on a wall, on top of that on what lies flat, at most: the windows still show
+		#ifdef KAIJU_CARVE_ROOMS
+			cdK = vec3( 0.42, 0.55, 0.88 ); // (broken plaster and concrete all through it)
+		#endif
+		float cdA = carveDust * clamp( ( cdK.x + cdK.y * smoothstep( - 0.1, 0.75, dot( normal, viewMatrix[ 1 ].xyz ) ) ) * ( 0.5 + cdN ), 0.0, cdK.z );
+		diffuseColor.rgb = mix( diffuseColor.rgb, uCarveDust * ( 0.72 + 0.5 * cdN ), cdA );
+		totalEmissiveRadiance *= 1.0 - cdA;
+		#ifdef STANDARD
+			roughnessFactor = mix( roughnessFactor, 0.96, cdA );
+			metalnessFactor *= 1.0 - cdA;
+		#endif
+	}
+#endif
+`;
 const FRAG_END = `
 #ifdef KAIJU_CARVE
 	gl_FragColor.rgb = mix( gl_FragColor.rgb, vec3( dot( gl_FragColor.rgb, vec3( 0.3, 0.59, 0.11 ) ) ) * vec3( 1.0, 0.95, 0.88 ), carveGrey ) * carveShade + vec3( 1.0, 0.32, 0.05 ) * carveEmber;
@@ -281,6 +327,7 @@ function installCarveShader() {
     if (!L || L.fragmentShader.includes(CARVE_DEFINE) || !L.vertexShader.includes('void main() {') || !L.fragmentShader.includes('void main() {')) continue;
     L.vertexShader = VERT_HEAD + L.vertexShader.replace('void main() {', 'void main() {' + VERT_MAIN).replace('#include <begin_vertex>', '#include <begin_vertex>' + VERT_BEND);
     L.fragmentShader = FRAG_HEAD + L.fragmentShader.replace('void main() {', 'void main() {' + FRAG_MAIN)
+      .replace('#include <emissivemap_fragment>', FRAG_POWER + '#include <emissivemap_fragment>' + FRAG_DUST)
       .replace('#include <dithering_fragment>', '#include <dithering_fragment>\n' + FRAG_END);
   }
 }
@@ -291,7 +338,7 @@ function cloneMat(src, U) {
   const c = src.clone();
   c.defines = Object.assign({}, src.defines, { [CARVE_DEFINE]: '' }); // (three's clone() drops a standard material's defines)
   const hook = src.onBeforeCompile;
-  c.onBeforeCompile = function (sh, r) { hook.call(src, sh, r); sh.uniforms.uCarveMode = U.uCarveMode; sh.uniforms.uCarveGlow = U.uCarveGlow; sh.uniforms.uCarveMin = U.uCarveMin; sh.uniforms.uCarveMax = U.uCarveMax; sh.uniforms.uCarveMask = U.uCarveMask; sh.uniforms.uCarveG0 = U.uCarveG0; sh.uniforms.uCarveG1 = U.uCarveG1; sh.uniforms.uCarveG2 = U.uCarveG2; sh.uniforms.uCarveBend = U.uCarveBend; sh.uniforms.uCarveBN = U.uCarveBN; };
+  c.onBeforeCompile = function (sh, r) { hook.call(src, sh, r); sh.uniforms.uCarveT = _clock; sh.uniforms.uCarveDust = carveDust; sh.uniforms.uCarveMode = U.uCarveMode; sh.uniforms.uCarveGlow = U.uCarveGlow; sh.uniforms.uCarveMin = U.uCarveMin; sh.uniforms.uCarveMax = U.uCarveMax; sh.uniforms.uCarveMask = U.uCarveMask; sh.uniforms.uCarveG0 = U.uCarveG0; sh.uniforms.uCarveG1 = U.uCarveG1; sh.uniforms.uCarveG2 = U.uCarveG2; sh.uniforms.uCarveBend = U.uCarveBend; sh.uniforms.uCarveBN = U.uCarveBN; };
   c.customProgramCacheKey = () => src.customProgramCacheKey();
   return c;
 }

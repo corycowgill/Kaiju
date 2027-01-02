@@ -10235,7 +10235,7 @@ const kcam = createKaijuCam({
       tape.channel(1, (o) => { o[0] = F.time.value; }, (v) => { F.time.value = v[0]; });
     }
   },
-  afterView: () => { markRubbleDirty(); stInnerView(); },
+  afterView: () => { markRubbleDirty(); stInnerView(true, world.time); },
   midView: () => stInnerView(false),
   onOpen: (open) => {
     document.getElementById('gameover')?.classList.toggle('kc-away', open);

@@ -1057,7 +1057,12 @@ export function roomMaterial() {
 	#endif`)
       .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n	if ( roomCut ) normal = normalize( vViewPosition );')
       // (little of the sun gets this far in; and what does lies in stripes on anything as thin as a column)
-      .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n	reflectedLight.directDiffuse *= 0.45;')
+      // (but a piece that has come off lies under the open sky, and without its lamps that is all the light it has)
+      .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+	#ifdef KAIJU_CARVE
+	if ( carveDead ) { reflectedLight.directDiffuse *= 1.8; reflectedLight.indirectDiffuse *= 2.8; }
+	#endif
+	reflectedLight.directDiffuse *= 0.45;`)
       .replace('#include <emissivemap_fragment>', `
 	// Its own lights: a floor's are on, dim or out (vColor.a: 0 .. 0.5), or flicker (0.5 .. 1)
 	float roomLit = vColor.a * 2.0;
@@ -1067,8 +1072,8 @@ export function roomMaterial() {
 		roomLit = rn > 0.42 ? 0.9 : rn > 0.25 ? 0.35 : 0.04;
 	}
 	#ifdef KAIJU_CARVE
-	// (a piece torn off has no power)
-	if ( uCarveMode > 3.5 && uCarveG0.w > 1.5 ) roomLit *= 0.25;
+	// (a piece torn off has no power: carve.js)
+	if ( carveDead ) roomLit *= 0.07;
 	#endif
 	if ( roomCut ) roomLit = 0.0;
 	float roomL = dot( diffuseColor.rgb, vec3( 0.3, 0.59, 0.11 ) );

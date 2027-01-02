@@ -401,6 +401,30 @@ test('the speed test runs the engine the page asks for, and knows things by flag
   for (const e of edits) assert.ok(city.includes(e), `city.js no longer has "${e}"`);
 });
 
+// (the lines themselves, out of the shader: they read the same in both languages)
+import { carveCloneMat, carveUniforms, LANDED } from '../src/wrestling/carve.js';
+import { roomMaterial } from '../src/buildingInteriors.js';
+const shaderOf = (src, lib) => { const sh = { uniforms: {}, vertexShader: lib.vertexShader, fragmentShader: lib.fragmentShader }; carveCloneMat(src, carveUniforms()).onBeforeCompile(sh); return sh; };
+test('a fallen building has no lights on, a torn one that stands has; in a replay they go out when it fell', () => {
+  const { fragmentShader: F, uniforms: U } = shaderOf(new THREE.MeshStandardMaterial(), THREE.ShaderLib.standard);
+  const line = (k) => F.match(new RegExp(`(?:float|bool) ${k} = ([^;]+);`))[1], far = carveUniforms().uCarveMin.at[0].x;
+  const dead = ({ mode = 4, w = 1, piece = 0, fell = far, now = 50 }) => new Function('uCarveMode', 'uCarveG0', 'vPiece', 'uCarveMin', 'uCarveT', `const carveDown = ${line('carveDown')}; return ${line('carveDead')};`)(mode, { w }, { x: piece }, [{ x: fell }], now);
+  assert.equal(dead({}), false, 'what stands'); assert.equal(dead({ piece: 1001 }), false); assert.equal(dead({ mode: 1, w: 0 }), false); assert.equal(dead({ mode: 0, w: 0 }), false);
+  assert.equal(dead({ piece: 1002 }), true, 'a loose piece'); assert.equal(dead({ mode: 2.25, w: 255 }), true, 'the foot');
+  assert.equal(dead({ fell: 40 }), true, 'what is left standing of it'); assert.equal(dead({ fell: 40, now: 39 }), false, 'wound back'); assert.equal(dead({ mode: 4.5, fell: 40 }), true);
+  for (const k of ['uCarveT', 'uCarveDust']) assert.ok(U[k], k);
+  // (off before the look layer puts its own lit windows in, which asks for itself)
+  assert.ok(F.indexOf('if ( carveDead ) totalEmissiveRadiance') < F.indexOf('#include <emissivemap_fragment>')); assert.match(fs.readFileSync(new URL('../src/look.js', import.meta.url), 'utf8'), /if \( ! carveDead \) totalEmissiveRadiance \+= lookWin/);
+  const R = shaderOf(roomMaterial(), THREE.ShaderLib.lambert).fragmentShader; assert.match(R, /if \( carveDead \) roomLit \*= 0\.0/); assert.ok(R.indexOf('bool carveDead') < R.indexOf('roomLit *= 0.0'));
+  assert.match(fs.readFileSync(new URL('../src/game.js', import.meta.url), 'utf8'), /stInnerView\(true, world\.time\)/, 'a replay tells the time');
+});
+test('dust settles on a piece once it is down, and is off it again in a replay of before', () => {
+  const V = THREE.ShaderLib.standard.vertexShader.match(/if \( aPiece\.y > 5\.0 \) \{([^}]+)\}/)[1], step = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const at = (tag, now) => { const p = { x: 1002, y: tag, z: 0 }; if (tag > 5) new Function('vPiece', 'aPiece', 'uCarveT', 'smoothstep', 'mix', V)(p, { y: tag }, now, step, (a, b, t) => a + (b - a) * t); return p; };
+  assert.deepEqual([at(0.8, 30).y, at(0.8, 30).z], [0.8, 0], 'in the air: embers, no dust');
+  const t = [19, 20, 21, 23, 60].map((now) => at(LANDED + 20, now)); assert.deepEqual([t[0].z, t[1].z, t[3].z, t[4].z], [0, 0, 1, 1]); assert.ok(t[2].z > 0.2 && t[2].z < 0.8); assert.ok(t[0].y > 0.79 && t[4].y < 0.21, 'its embers go out');
+});
+
 test("the great buildings' rooms: every row's plans and halls are there, and its halls are made, whole and inside the building", () => {
   assert.equal(museumOf('field_museum').wall, 'mwStone'); assert.equal(museumOf('field_museum', 'nyc'), null); assert.ok(museumOf('grand_central_terminal', 'nyc').halls); assert.ok(!museumOf('grand_central_terminal', 'chicago'));
   const nx = 6, ny = 3, nz = 6, K = 3, N = nx * ny * nz, W = 18, D = 18, H = 9, all = Array.from({ length: N }, (_, i) => i);

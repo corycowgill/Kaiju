@@ -311,7 +311,7 @@ const ALBEDO = `
         // (a building that shakes, leans or comes down keeps its lit rooms where they are in it: by where they are in the city
         //  they stood still while the front slid under them, like a reflection)
         #ifdef KAIJU_CARVE
-          totalEmissiveRadiance += lookWin( vCarveW, vec3( vLookR.z, 0.0, vLookR.w ) ) * ( lkGlass * uLook[9].w );
+          if ( ! carveDead ) totalEmissiveRadiance += lookWin( vCarveW, vec3( vLookR.z, 0.0, vLookR.w ) ) * ( lkGlass * uLook[9].w );
         #else
           totalEmissiveRadiance += lookWin( vLookW, lkFlat ) * ( lkGlass * uLook[9].w );
         #endif
