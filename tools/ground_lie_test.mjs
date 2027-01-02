@@ -4,12 +4,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as THREE from 'three';
-import { GroundField, KIND, bowl } from '../src/groundField.js';
+import * as FIELD from '../src/groundField.js';
 import { standOn, tickStand, groundY } from '../src/groundStand.js';
+const { GroundField, KIND, bowl } = FIELD;
 globalThis.window ||= { innerWidth: 1440, innerHeight: 900 };
 globalThis.location ||= { search: '?q=low' };
 globalThis.localStorage ||= { getItem: () => null };
-const { Tank, Mech } = await import('../src/enemies.js'), { unitsOnGround } = await import('../src/groundUnits.js'), { bodyFalls } = await import('../src/groundFall.js');
+const { Tank, Mech } = await import('../src/enemies.js'), { unitsOnGround } = await import('../src/groundUnits.js'), { bodyFalls } = await import('../src/groundFall.js'), { soleMask, FAINT, SOLE_PX } = await import('../src/kaijuFeet.js');
 const { createBus, EV } = await import('../src/wrestling/events.js'), { createFighter } = await import('../src/wrestling/fighter.js'), { KaijuWrestling } = await import('../src/kaijuWrestling.js');
 
 const read = (f) => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
@@ -95,4 +96,10 @@ test('no piece of rubble kept for the next city names a building of the old one'
 test('time never runs backward, whatever the browser stamps on the first frame after a hidden tab', () => {
   const line = read('src/game.js').match(/function _frame\(now\) \{\n(  const dtRaw = .*)\n/)[1], dt = new Function('now', 'last', line + '\nreturn dtRaw;');
   assert.equal(dt(1000, 1002.3), 0); assert.ok(Math.abs(dt(1016, 1000) - 0.016) < 1e-9);
+});
+
+test('the rehearsal behind the loading screen plays every kind of blow through, with a sole as the feet make them', () => {
+  const src = read('src/groundDamage.js'), at = src.indexOf('  _rehearse() {'), body = src.slice(at, src.indexOf('\n  }\n', at) + 4);
+  const names = { ...FIELD, soleMask, FAINT, SOLE_PX, lookSunDir: () => ({ x: 0.4, y: 0.8, z: 0.4 }) };
+  new Function(...Object.keys(names), `let _rehearsed = false; ({ ${body} })._rehearse();`)(...Object.values(names)); // (it throws what the game would only warn of)
 });
