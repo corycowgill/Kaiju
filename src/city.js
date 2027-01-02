@@ -6617,6 +6617,7 @@ function _resetFalls() {
   // (the flying chunks are kept for the next city: one that still named its building kept the whole old city in memory)
   for (const l of _debrisPool.values()) for (const m of l) m._of = null;
   for (const m of _boxDebrisPool) m._of = null;
+  _waterAt = null; setGroundWater(null); // (nor its water test, which was made among its buildings and keeps them all)
 }
 
 // ---- The falls' shaders, behind the loading screen (stageDestruction, below).
@@ -7145,7 +7146,8 @@ function _rubbleSet(pool, tint) {
 /** How a piece comes to rest: a thin one (a length of wall, a slab, a window bay) on its face, now and then propped at an
  *  angle; a block or a beam any way up. Writes _rubQ from the turn asked for; returns how far its lowest point is under
  *  its origin (for a piece of scale 1). They used to stand on their feet as modelled: the ruins were full of upright walls. */
-let _waterAt = null; // (the city's own test, set as something falls)
+let _waterAt = null; // (the city's own test, set with the city and again as something falls)
+export function setCityWater(fn) { _waterAt = fn || null; setGroundWater(_waterAt); }
 const _layQ = new THREE.Quaternion(), _layE = new THREE.Euler(), _layS = new THREE.Vector3(), _layV = new THREE.Vector3();
 function _layPiece(tpl, rx, ry, rz) {
   const s = tpl.box.getSize(_layS), thin = Math.min(s.x, s.y, s.z), mid = s.x + s.y + s.z - thin - Math.max(s.x, s.y, s.z);

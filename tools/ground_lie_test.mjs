@@ -82,13 +82,15 @@ test('who stands in a hole stands as deep as its feet say, in the same frame: on
   hole = -1.5; wade.call(f, 1 / 60); assert.equal(f.sink, 1.5); hole = -0.4; wade.call(f, 1 / 60); assert.equal(f.sink, 0.4);
   hole = 0; wet = true; wade.call(f, 1 / 60); assert.ok(f.sink > 0.05 && f.sink < 0.3, 'into the water step by step');
 });
-test('no piece of rubble kept for the next city names a building of the old one', () => {
+test('no piece of rubble kept for the next city names a building of the old one, and its water test goes with it', () => {
   // (the two as they stand in city.js and game.js, which want a browser: everything else they ask for is empty)
   const old = { name: 'a house of the old city' }, piece = () => ({ _of: old, traverse: noop }), flying = [piece(), piece()], box = [piece()], nil = () => [];
   const none = Object.assign(() => none, { values: nil, splice: nil, clear: noop, keys: nil, [Symbol.iterator]: () => [][Symbol.iterator]() });
-  const env = new Proxy({ _debrisPool: new Map([[{}, flying]]), _boxDebrisPool: box }, { has: (t, k) => typeof k === 'string', get: (t, k) => (k === Symbol.unscopables ? undefined : k in t ? t[k] : none), set: () => true });
+  let wet = old; const kept = { _debrisPool: new Map([[{}, flying]]), _boxDebrisPool: box, _waterAt: old, setGroundWater: (f) => { wet = f; } };
+  const env = new Proxy(kept, { has: (t, k) => typeof k === 'string', get: (t, k) => (k === Symbol.unscopables ? undefined : k in t ? t[k] : none), set: (t, k, v) => { if (k === '_waterAt') t[k] = v; return true; } });
   new Function('env', `with (env) { (${fn(read('src/city.js'), 'function _resetFalls() {')})(); }`)(env);
   for (const d of [...flying, ...box]) assert.equal(d._of, null);
+  assert.equal(kept._waterAt, null); assert.equal(wet, null);
   const d = piece(); new Function(fn(read('src/game.js'), 'function _disposeDebris(d) {') + 'return _disposeDebris;')()(d); assert.equal(d._of, null);
   // (...nor does a mark of a power, put away with its old ground)
   const mark = { on: true, ground: old, mesh: { parent: null } }; new Function('_decals', fn(read('src/kaijuPowers.js'), 'function _dropDecals() {') + '_dropDecals();')([mark]); assert.equal(mark.ground, null);

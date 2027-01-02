@@ -19,7 +19,7 @@ import { unlockFighter, wordWatch } from './secretFighters.js';
 import { loadKaijuModel } from './kaijuLoader.js';
 import { KaijuDuelRival, duelHealth, findDuelSpawns } from './kaijuDuel.js';
 import { KaijuWrestling } from './kaijuWrestling.js';
-import { buildingParts, partGone, tearFacade, nearestStatue, stInnerView, Building, buildCity, spawnCars, keepTrafficNear, spawnCivilians, flushBodiesIM, loadBuildingTemplates, readBuildingsAhead, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelData, releaseLevels, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, forEachPieceNear, rubbleTouched, markRubbleDirty, forgetPieceKeys, forEachCarMaterial, streetPoints, standCar } from './city.js';
+import { buildingParts, partGone, tearFacade, nearestStatue, stInnerView, Building, buildCity, setCityWater, spawnCars, keepTrafficNear, spawnCivilians, flushBodiesIM, loadBuildingTemplates, readBuildingsAhead, loadDebrisTemplates, loadTreeTemplates, loadPedestrianTemplates, loadCarTemplates, loadLevelData, releaseLevels, flushPendingGLBBuildings, enableKTX2, cullRubble, stageDestruction, makeRubbleChunk, nearestPiece, forEachPieceNear, rubbleTouched, markRubbleDirty, forgetPieceKeys, forEachCarMaterial, streetPoints, standCar } from './city.js';
 import { setSnow, dressSnow, snowMaterial } from './levels/winterSnow.js';
 import { WINTER_LOOK } from './levels/chicagoWinter.js';
 import { createKaijuCam } from './kaijuCam/kaijuCam.js';
@@ -1690,7 +1690,7 @@ function buildWorldCity() {
   world.bounds = res.bounds || { minX: -330, maxX: 330, minZ: -330, maxZ: 330 };
   world.center = res.center || { x: 0, z: 0 };
   world.spawn = res.spawn || { x: 0, z: 0 };
-  world.isWater = res.isWater || null;
+  world.isWater = res.isWater || null; setCityWater(world.isWater);
   bindWater(world);
   world.landPoint = res.landPoint || null;
   world.mapWater = res.mapWater || null;
