@@ -425,6 +425,20 @@ test('dust settles on a piece once it is down, and is off it again in a replay o
   const t = [19, 20, 21, 23, 60].map((now) => at(LANDED + 20, now)); assert.deepEqual([t[0].z, t[1].z, t[3].z, t[4].z], [0, 0, 1, 1]); assert.ok(t[2].z > 0.2 && t[2].z < 0.8); assert.ok(t[0].y > 0.79 && t[4].y < 0.21, 'its embers go out');
 });
 
+test('the rooms of loose pieces are drawn as far as those of what stands; a piece that sinks away only where it is seen', () => {
+  // (the function as it stands in its file: city.js itself wants a browser)
+  const src = fs.readFileSync(new URL('../src/city.js', import.meta.url), 'utf8').replaceAll('\r\n', '\n').match(/\nfunction _stCull\(camera\) \{[\s\S]*?\n\}/)[0], recs = [], shown = new Map(), eye = new THREE.Vector3();
+  const look = (load = 0) => { new Function('_stReplay', '_structs', '_stRecs', '_stLoad', '_cullF', '_cullM', '_cullC', '_cullS', '_stShow', src + '\nreturn _stCull;')(false, [{ meshes: [], W: 9, D: 9, H: 9, x: 0, z: 0, kit: -1 }], recs, load, new THREE.Frustum(), new THREE.Matrix4(), new THREE.Vector3(), new THREE.Sphere(), (im, on) => shown.set(im, on))(cam); };
+  const cam = new THREE.PerspectiveCamera(60, 1.6, 0.5, 3000), from = (x) => { cam.position.copy(eye.set(x, 4, 0)); cam.lookAt(0, 4, 0); cam.updateMatrixWorld(); cam.matrixWorldInverse.copy(cam.matrixWorld).invert(); cam.updateProjectionMatrix(); };
+  const piece = (o = {}) => { const rooms = { userData: { stRooms: true } }, shell = { userData: {} }, rec = { body: { x: 0, y: 4, z: 0 }, r: 5, fade: -1, meshes: [shell, rooms], ...o }; recs.push(rec); return { rec, rooms, shell }; }, a = piece(), b = piece({ body: { x: 400, y: 4, z: 0 } });
+  const at = (x, load) => { from(x); look(load); return [shown.get(a.shell), shown.get(a.rooms)]; };
+  assert.deepEqual(at(90), [true, true]); assert.deepEqual(at(128), [true, true], 'a little further once they show'); assert.deepEqual(at(150), [true, false]); assert.deepEqual(at(128), [true, false]); assert.deepEqual(at(120), [true, true]); assert.deepEqual(at(100, 1), [true, false], 'nearer when the machine is behind');
+  assert.deepEqual([shown.get(b.shell), shown.get(b.rooms)], [false, false], 'behind the camera');
+  // (sinking away: it has no body any more)
+  for (const q of [a, b]) { q.rec.body = null; q.rec.fade = 1; } assert.deepEqual(at(90), [true, true]); assert.deepEqual([shown.get(b.shell), shown.get(b.rooms)], [false, false]);
+  const c = piece({ body: null, held: {} }); at(90); assert.deepEqual([shown.get(c.shell), shown.get(c.rooms)], [true, true], 'in its hand');
+});
+
 test("the great buildings' rooms: every row's plans and halls are there, and its halls are made, whole and inside the building", () => {
   assert.equal(museumOf('field_museum').wall, 'mwStone'); assert.equal(museumOf('field_museum', 'nyc'), null); assert.ok(museumOf('grand_central_terminal', 'nyc').halls); assert.ok(!museumOf('grand_central_terminal', 'chicago'));
   const nx = 6, ny = 3, nz = 6, K = 3, N = nx * ny * nz, W = 18, D = 18, H = 9, all = Array.from({ length: N }, (_, i) => i);

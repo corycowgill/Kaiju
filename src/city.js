@@ -6143,10 +6143,16 @@ function _stCull(camera) {
     for (const im of st.meshes) if (st.kit < 0 || im !== st.meshes[st.kit] || (st.kitUp && d - r <= 200)) _stShow(im, st.gone && im !== st.meshes[st.kit] ? false : im.userData.structInner ? on && d - r < 120 - 40 * _stLoad : on || (im.castShadow && d < 260 + r));
   }
   for (const rec of _stRecs) {
-    const b = rec.body;
+    // (one that sinks away has no body any more: by where it lay, and how far down it goes. They were drawn wherever they were)
+    const b = rec.body || (rec.fade >= 0 ? rec.spot : null), sunk = rec.body ? 0 : rec.r + 1;
     if (rec.dead || rec.held || !b) { for (const im of rec.meshes) _stShow(im, true); continue; }
-    const d = Math.hypot(b.x - _cullC.x, b.y - _cullC.y, b.z - _cullC.z), on = seen(b.x, b.y, b.z, rec.r + 1.5), size = rec.r / Math.max(1, d);
-    for (const im of rec.meshes) _stShow(im, im.castShadow ? size > 0.004 && (on || seen(b.x, b.y, b.z, rec.r + 14)) : on && size > (im.geometry.userData.stRooms || im.userData.stRooms ? 0.011 : 0.004));
+    rec.spot = b;
+    const d = Math.hypot(b.x - _cullC.x, b.y - _cullC.y, b.z - _cullC.z), on = seen(b.x, b.y - sunk, b.z, rec.r + 1.5 + sunk), size = rec.r / Math.max(1, d);
+    for (const im of rec.meshes) {
+      // (its rooms as far as those of what stands, a little further once they show: a piece that turns over does not flicker)
+      if (im.userData.stRooms) { rec.roomy = size > 0.02 && d - rec.r < 120 - 40 * _stLoad + (rec.roomy ? 8 : 0); _stShow(im, on && rec.roomy); continue; }
+      _stShow(im, im.castShadow ? size > 0.004 && (on || seen(b.x, b.y, b.z, rec.r + 14)) : on && size > 0.004);
+    }
   }
 }
 // How far behind the machine is, 0 (it keeps up) .. 1: loose pieces are what costs, so with it the number that may lie
