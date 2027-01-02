@@ -8,7 +8,7 @@
 // brings down, and the walls left are the ones that hold. And a house that falls later frees its lot: the blows of the last
 // minutes that reach it are run again there (freed()).
 import { GroundField, KIND, bowl, landing, sag, press, isBlocked, isHard } from './groundField.js';
-import { GroundView } from './groundView.js';
+import { GroundView, linkEarth } from './groundView.js';
 import { GroundBake } from './groundBake.js';
 import { readGround, sweep } from './groundSurface.js';
 import { GroundCracks } from './groundCracks.js';
@@ -37,6 +37,8 @@ export class GroundDamage {
     this.cracks = new GroundCracks(scene, this.surface, world.isWater);
     this.clear();
   }
+  /** With the first shaders the game links, before there is a city. */
+  static link(renderer) { linkEarth(renderer); }
   /** Whole again (a run that begins anew in the same city). */
   clear() { this.field.clear(); this.surface.low?.reset(); this.cracks.clear(); this.asked = []; this.blows = []; this.places = []; this.stir = []; this.seed = 1; }
   /** Behind the loading screen: what would be linked, made or measured with the first blow. */

@@ -3638,6 +3638,7 @@ function _disposeKaijuGLB(glb) {
  *  part of a program's key). Resolves when every program is linked. */
 function _linkAsync(root, target = composer ? composer.readBuffer : null, wait = true) {
   const lightsFrom = root === scene ? null : scene;
+  GroundDamage.link(renderer); // (once)
   // The programs these will draw with (compile() skips Mesh.onBeforeRender)
   root.traverse((o) => { for (const m of [].concat(o.material || [])) _prepMaterial(m, o.geometry); });
   const prev = renderer.getRenderTarget();

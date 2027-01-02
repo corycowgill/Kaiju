@@ -15,7 +15,7 @@ import { isMobile, Q_LOW, Q_HIGH } from './quality.js';
 import { TILE, CELL, N, PAGE, AREA, PLATE, JITTER, RISE, LIP, hash2 } from './groundField.js';
 import { DUST } from './rubbleLook.js';
 import { HOLE } from './groundSurface.js';
-import { GroundBake, BLOCK, SPAN, ACROSS, DOWN } from './groundBake.js';
+import { BLOCK, SPAN, ACROSS, DOWN } from './groundBake.js';
 
 const CLOSE = isMobile ? 0 : Q_HIGH ? 80 : 60;   // u from the camera: loose pieces and every corner to here, and the shadow map's shade
 const NEAR = isMobile ? 70 : Q_LOW ? 110 : 170; // the fine patch to here, the coarse one beyond
@@ -44,8 +44,9 @@ function earthTexture() {
   }
   return _earth.texture;
 }
-function drawEarth(renderer) {
-  _drawn = true;
+let _bed = null; // (what it is drawn with, until it is drawn)
+function earthScene() {
+  if (_bed) return _bed;
   const m = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, vertexShader: 'void main() { gl_Position = vec4( position.xy, 0.0, 1.0 ); }', fragmentShader: /* glsl */`
     float h( ivec2 c, int n, int s ) { c = ( c % n + n ) % n; uint k = uint( c.x ) * 374761393u + uint( c.y ) * 668265263u + uint( s ) * 1274126177u; k = ( k ^ ( k >> 13u ) ) * 1274126177u; return float( ( k ^ ( k >> 16u ) ) >> 8u ) / 16777216.0; }
     float noise( vec2 p, int n, int s ) { ivec2 i = ivec2( floor( p ) ); vec2 a = p - vec2( i ); a = a * a * ( 3.0 - 2.0 * a ); return mix( mix( h( i, n, s ), h( i + ivec2( 1, 0 ), n, s ), a.x ), mix( h( i + ivec2( 0, 1 ), n, s ), h( i + ivec2( 1, 1 ), n, s ), a.x ), a.y ); }
@@ -72,9 +73,20 @@ function drawEarth(renderer) {
       gl_FragColor = vec4( stone, grit, crack, clamp( clod * 1.5, 0.0, 1.0 ) );
     }` });
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
-  const o = new THREE.Mesh(g, m), s = new THREE.Scene(), was = renderer.getRenderTarget(); o.frustumCulled = false; s.add(o); s.matrixWorldAutoUpdate = false;
-  renderer.setRenderTarget(_earth); renderer.render(s, new THREE.Camera()); renderer.setRenderTarget(was);
-  m.dispose(); g.dispose();
+  const o = new THREE.Mesh(g, m), s = new THREE.Scene(); o.frustumCulled = false; s.add(o); s.matrixWorldAutoUpdate = false; earthTexture();
+  return _bed = { s, m, g, camera: new THREE.Camera() };
+}
+/** Its shader handed to the driver with the first of the city's: 200 ms of waiting where it is drawn, otherwise. */
+function linkEarth(renderer) {
+  if (_drawn || _bed) return;
+  const B = earthScene(), was = renderer.getRenderTarget();
+  renderer.setRenderTarget(_earth); try { renderer.compile(B.s, B.camera); } catch { /* linked when it is drawn */ } renderer.setRenderTarget(was);
+}
+function drawEarth(renderer) {
+  _drawn = true;
+  const B = earthScene(), was = renderer.getRenderTarget();
+  renderer.setRenderTarget(_earth); renderer.render(B.s, B.camera); renderer.setRenderTarget(was);
+  B.m.dispose(); B.g.dispose(); _bed = null;
 }
 
 /** The same made without a card, for the prints of feet (groundPrints.js). r: stones, each its own tone, dark in the joints;
@@ -83,17 +95,23 @@ let _det = null;
 function detailTexture() {
   if (_det) return _det;
   const W = isMobile ? 256 : 512, px = new Uint8Array(W * W * 4);
+  // (the dice of each grid are thrown once, with three squares more on every side, so that nothing has to wrap round in the loop)
+  const M = 3, grids = new Map(), grid = (n, s) => {
+    let g = grids.get(n * 1000 + s);
+    if (!g) { const w = n + 2 * M; grids.set(n * 1000 + s, g = new Float64Array(w * w)); for (let j = 0; j < w; j++) for (let i = 0; i < w; i++) g[j * w + i] = hash2((i - M + n * 2) % n, (j - M + n * 2) % n, s); }
+    return g;
+  };
   const noise = (x, y, n, s) => { // (tiles every n squares)
-    const i = Math.floor(x), j = Math.floor(y), a = x - i, b = y - j, u = a * a * (3 - 2 * a), v = b * b * (3 - 2 * b), h = (p, q) => hash2(((p % n) + n) % n, ((q % n) + n) % n, s);
-    return (h(i, j) * (1 - u) + h(i + 1, j) * u) * (1 - v) + (h(i, j + 1) * (1 - u) + h(i + 1, j + 1) * u) * v;
+    const g = grid(n, s), w = n + 2 * M, i = Math.floor(x), j = Math.floor(y), a = x - i, b = y - j, u = a * a * (3 - 2 * a), v = b * b * (3 - 2 * b), o = (j + M) * w + i + M;
+    return (g[o] * (1 - u) + g[o + 1] * u) * (1 - v) + (g[o + w] * (1 - u) + g[o + w + 1] * u) * v;
   };
   const cells = (x, y, n, s, out) => {
-    const i = Math.floor(x), j = Math.floor(y); let d1 = 9, d2 = 9, id = 0;
+    const X = grid(n, s), Y = grid(n, s + 1), w = n + 2 * M, i = Math.floor(x), j = Math.floor(y); let d1 = 81, d2 = 81, at = 0; // (squares of distances)
     for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) {
-      const p = ((i + a) % n + n) % n, q = ((j + b) % n + n) % n, d = Math.hypot(i + a + 0.1 + 0.8 * hash2(p, q, s) - x, j + b + 0.1 + 0.8 * hash2(p, q, s + 1) - y);
-      if (d < d1) { d2 = d1; d1 = d; id = hash2(p, q, s + 2); } else if (d < d2) d2 = d;
+      const o = (j + b + M) * w + i + a + M, dx = i + a + 0.1 + 0.8 * X[o] - x, dy = j + b + 0.1 + 0.8 * Y[o] - y, d = dx * dx + dy * dy;
+      if (d < d1) { d2 = d1; d1 = d; at = o; } else if (d < d2) d2 = d;
     }
-    out[0] = d1; out[1] = d2 - d1; out[2] = id;
+    out[0] = Math.sqrt(d1); out[1] = Math.sqrt(d2) - out[0]; out[2] = grid(n, s + 2)[at];
   };
   const c = [0, 0, 0];
   for (let y = 0, o = 0; y < W; y++) for (let x = 0; x < W; x++, o += 4) {
@@ -451,7 +469,6 @@ export class GroundView {
     const F = this.field;
     // (the clock the blows are timed by: a replay sets it back)
     U.uNow.value = F.now = this.world ? this.world.time : 0;
-    if (this.version !== F.version) { this.version = F.version; this.fresh = true; }
     camera.getWorldPosition(_at); U.uUnder.value = F.count && _at.y < (camera.near || 0) * 1.3 && F.heightAt(_at.x, _at.z) < -0.05 ? 1 : 0;
     if (F.dirty.size && renderer.capabilities.isWebGL2) {
       for (const p of F.dirty) {
@@ -492,4 +509,4 @@ export class GroundView {
   lost() { _drawn = false; if (this.bake) this.bake.forget(); for (let p = 0; p < this.field.top; p++) if (this.field.used[p]) this.field.dirty.add(p); this.tex.needsUpdate = true; }
   counts() { return { near: this.near.geometry.instanceCount, mid: this.mid ? this.mid.geometry.instanceCount : 0, far: this.far.geometry.instanceCount, tiles: this.field.count }; }
 }
-export { LIP, TONES, detailTexture };
+export { LIP, TONES, detailTexture, linkEarth };

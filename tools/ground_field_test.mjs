@@ -229,3 +229,9 @@ test('a tile that made room for another is whole street again, and the kerb that
   assert.ok(F.page(-5, 1) < 0, 'the old crater is still there'); F.now += 2; for (let k = 0; k < 4; k++) frame();
   for (let v = 0; v < P.count; v++) { const o = v * 3, h = F.heightAt(P.array[o], P.array[o + 2]); if (h === 0) assert.equal(P.array[o + 1], was[o + 1], `${P.array[o + 1]} where it stood at ${was[o + 1]}`); }
 });
+
+test('the picture of stones and grit under the footprints is the one that was looked at, byte for byte', async () => {
+  Object.assign(globalThis, { window: globalThis, innerWidth: 1440, innerHeight: 900, location: { search: '?q=high' }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} } });
+  const { detailTexture } = await import('../src/groundView.js'), { createHash } = await import('node:crypto'), { width, data } = detailTexture().image;
+  assert.equal(width, 512); assert.equal(createHash('sha256').update(data).digest('hex').slice(0, 24), '07dd3d5310b32eac716129d9');
+});
