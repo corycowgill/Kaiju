@@ -1141,6 +1141,18 @@ npm run smoke        # headless asset + gameplay smoke test: every city on deskt
 node tools/browser_look.mjs --level nyc --power ult --shots 6   # look at it in a headless browser
 ```
 
+### A busy server
+
+GitHub Pages refuses an address (429) that asks for some four thousand files in a short while, and one START of
+New York on a desktop asks for about two thousand. So the game counts them and is patient:
+
+- What a city is made of (models, maps, pictures, sounds, voices) goes through `src/assetCache.js`. When the server refuses one file,
+  all asking stops for the time it names (or 3, 6, 8 s), then one file asks ahead of the rest; the loading screen says so.
+  A START waits some 90 s in all. What did not come is asked for again by the next START. `index.html` does the same for the code.
+- `tools/request_test.mjs` holds the number of files one START of each city may ask for. Raise a number only with a reason.
+- Before a release, look at the game on a local server. At most two first visits (empty store) to the published site
+  for each release, and none after the first 429.
+
 ## Measuring Performance
 
 `tools/perf_bench.mjs` plays scripted runs in your installed Chrome on your own graphics card
