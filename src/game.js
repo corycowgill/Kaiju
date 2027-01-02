@@ -11653,7 +11653,7 @@ function _feetTick() {
   me.glb = k.glb; me.sets = !!lone;
   me.free = !_climb.on && !(mine && (mine.held || mine.lie > 0.3)) && !(wrestling && wrestling.locked(wrestling.player));
   me.air = (state._stompJumpT || 0) > 0 && state._stompJumpT < (state._stompJumpD || LEAP.land) - LEAP.crouch || k.root.position.y > 2;
-  me.fast = state._walks > 1; me.step = _playerFootDown; me.drop = mine ? _fighterDrop : null;
+  me.fast = state._walks > 1; me.step = _playerFootDown; me.drop = mine ? _fighterDrop : null; me.fells = _mode.id !== 'wrestling' && !lone && !localMatch; // (as its footsteps' circle does: damageInRadius)
   it.glb = his ? his.glb : null; it.sets = !!duel;
   it.free = !!his && !his.held && !(his.lie > 0.3) && !(duel && wrestling && wrestling.locked(wrestling.rival));
   it.air = !!his && !!his.root && his.root.position.y > 2; it.fast = false; it.step = _footDown; it.drop = duel ? null : _fighterDrop;

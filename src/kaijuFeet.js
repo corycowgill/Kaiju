@@ -160,20 +160,24 @@ export function soleEdge(sole, c, s) {
   while (t > 1) { const i = Math.round(N / 2 + c * t), j = Math.round(N / 2 + s * t); if (i >= 0 && j >= 0 && i < N && j < N && sole.press[j * N + i] > 0.35) break; t--; }
   return t / px;
 }
-/** How deep a sole presses at (across, along), each -1..1 over its width and length: for groundField.js press(). */
+/** How deep a sole presses at (across, along), each -1..1 over its width and length: for groundField.js press(). FAINT of the
+ *  whole at the most (press it so much deeper), and less than nothing between the toes and just outside: press() tears the
+ *  ground as far round a spot as it finds the sole there, and with the plain picture every foot left the same round hole, a
+ *  metre of mud wider than itself. */
+export const FAINT = 0.5;
 export function soleMask(sole) {
-  const N = SOLE_PX, k = N / (sole.half * 2), P = sole.press;
+  const N = SOLE_PX, k = N / (sole.half * 2), P = sole.press, D = solePicture(sole);
   return (u, v) => {
-    const x = (u * sole.W / 2 + sole.half) * k - 0.5, y = (v * sole.L / 2 + sole.half) * k - 0.5, i = Math.floor(x), j = Math.floor(y);
-    if (i < 0 || j < 0 || i >= N - 1 || j >= N - 1) return 0;
-    const a = x - i, b = y - j, o = j * N + i;
-    return (P[o] * (1 - a) + P[o + 1] * a) * (1 - b) + (P[o + N] * (1 - a) + P[o + N + 1] * a) * b;
+    const i = Math.round((u * sole.W / 2 + sole.half) * k - 0.5), j = Math.round((v * sole.L / 2 + sole.half) * k - 0.5), o = j * N + i;
+    if (i < 0 || j < 0 || i >= N || j >= N) return 0;
+    const d = (D[o * 4 + 1] / 255 - 0.5) * 2 * SOLE_REACH; // (from its edge, outward)
+    return FAINT * (1 - sm(-0.2, 0.3, d)) * (0.7 + 0.3 * P[o]) - 0.12 * sm(0.3, 0.6, d) * (1 - sm(0.9, 1.6, d));
   };
 }
 
 // ------------------------------------------------------------------ the feet as they go
 const UP = 1.1, DOWN = 0.5;    // u over where the ankle is when the foot stands: it is in the air; it is down
-const SINK = 1.5, RISE = 0.7;  // u: the deepest a full-sized body goes down into the ground it stands on, and the highest up onto it
+const SINK = 2.05, RISE = 0.7; // u: the deepest a full-sized body goes down into the ground it stands on (stomped four times in one place, a hole is that deep: groundPrints.js LAND, groundDamage.js AGAIN), and the highest up onto it
 const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 /** The two feet of one kaiju (a model of kaijuLoader.js), read off its bones once a frame. */

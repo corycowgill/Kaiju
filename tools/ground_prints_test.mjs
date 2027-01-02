@@ -8,7 +8,8 @@ globalThis.location = { search: '?q=high' };
 globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 const THREE = await import('three');
 const { KIND, press } = await import('../src/groundField.js');
-const { feetOf, SOLE_PX } = await import('../src/kaijuFeet.js');
+const { feetOf, soleMask, FAINT, SOLE_PX } = await import('../src/kaijuFeet.js');
+const { toneOf, TONES, GroundView } = await import('../src/groundView.js');
 const { GroundPrints, PRINTS } = await import('../src/groundPrints.js');
 
 const sole = (key, side) => {
@@ -54,7 +55,7 @@ test('a walk leaves one print a step, left and right by turns', () => {
 test('soft ground gives way itself, and a kaiju that stands still leaves nothing more', () => {
   const C = city(() => KIND.GRASS), K = kaiju(), told = walk(C, K, 4);
   assert.equal(C.calls.press.length, 4); assert.equal(C.prints.counts().soft, 4); assert.equal(C.prints.counts().hard, 0);
-  const P = C.calls.press[0]; assert.ok(P.depth >= 0.4 && P.depth < 0.75, `${P.depth}`); assert.ok(P.mask(0, 0) > 0.9); assert.equal(P.mask(3, 3), 0);
+  const P = C.calls.press[0], d = P.depth * P.mask(0, 0); assert.ok(d >= 0.4 && d < 0.75, `${d}`); assert.equal(P.mask(3, 3), 0);
   for (let i = 0; i < 60; i++) { C.world.time += 1 / 60; C.prints.step([{ glb: K.glb, free: true }]); }
   assert.equal(told.length, 4); assert.equal(C.calls.press.length, 4);
 });
@@ -67,6 +68,37 @@ test('no print in water, on the mat of the ring, in a crater; the step is told a
 test('a foot half over the water leaves no mark that would lie on it', () => {
   const C = city((x) => (x > 4.5 ? KIND.WATER : KIND.PAVING)), K = kaiju(); walk(C, K, 2);
   assert.equal(C.prints.counts().hard, 1);
+});
+test('nor one that reaches over it with its toes or its side alone', () => {
+  // (a step of 9 u forward from z 0, the sole 8 long and 5 wide, its middle a unit before the ankle)
+  for (const wet of [(x, z) => z > 13.6, (x) => x > 6.3]) { const C = city((x, z) => (wet(x, z) ? KIND.WATER : KIND.PAVING)); walk(C, kaiju(), 1); assert.equal(C.prints.counts().hard, 0); }
+  const C = city((x, z) => (z > 15 ? KIND.WATER : KIND.PAVING)); walk(C, kaiju(), 1); assert.equal(C.prints.counts().hard, 1, 'one that stands clear of it');
+});
+test('what stands under a sole goes down, by the size of the sole, for the one who treads and nobody else', () => {
+  const felled = (size, fells, kind = KIND.ASPHALT) => { const C = city(() => kind), K = kaiju('test', size), hit = []; C.world.fellProps = (x, z, r) => hit.push([x, z, r]);
+    const b = { glb: K.glb, free: true, fells }; for (const lift of [0, 0, 4, 4, 4, 2, 0, 0, 0, 0]) for (let i = 0; i < 4; i++) { K.foot(0, 4, lift ? 3 : 9, lift); C.world.time += 1 / 60; C.prints.step([b]); } return hit; };
+  const big = felled(1, true), under = (H, x, z) => H.some((h) => Math.hypot(h[0] - x, h[1] - z) < h[2]);
+  assert.ok(big.length >= 4 && big.length <= 6, `${big.length} circles`); const wide = big.filter((h) => h[2] > 2), mx = wide.reduce((a, h) => a + h[0], 0) / wide.length, mz = wide.reduce((a, h) => a + h[1], 0) / wide.length;
+  for (const [u, v] of [[0, 0], [0, 3.6], [0, -3.6], [2.2, 0], [-2.2, 0], [1.6, 2.4], [-1.6, -2.4], [0, 4.2]]) assert.ok(under(big, mx + u, mz + v), `${u}, ${v}`);
+  for (const [u, v] of [[0, 6.5], [5, 0], [-5, 0]]) assert.ok(!under(big, mx + u, mz + v), `not ${u}, ${v}`);
+  assert.equal(felled(1, false).length, 0); assert.ok(felled(1, true, KIND.GRASS).length >= 2);
+  const small = felled(1 / 6, true); assert.ok(small.length && small.every((h) => h[2] < 1), 'a small one fells little');
+});
+test('the slabs at the toes are of this city\'s own ground, and of more than one outline', () => {
+  GroundView.prototype.tones.call(null, [null, [0.3, 0.2, 0.1]]);
+  assert.deepEqual(toneOf(KIND.ASPHALT).toArray(), [0.3, 0.2, 0.1]); assert.deepEqual(toneOf(KIND.PAVING).toArray(), TONES[KIND.PAVING]);
+  const C = city(), K = kaiju(); walk(C, K, 30); const S = C.prints.pool.slabs, c = new THREE.Color(); let n = 0;
+  for (const o of S) for (let j = 0; j < o.count; j++) { o.getColorAt(j, c); n++; assert.ok(c.r > c.g && c.g > c.b, 'warm, as the street is'); }
+  assert.equal(n, C.prints.counts().slabs); assert.ok(S.length > 1 && S.every((o) => o.count > 0)); GroundView.prototype.tones.call(null, null);
+});
+test('a print in a lawn is torn as far as the sole goes, and not between the toes', () => {
+  // (three toes on a pad)
+  const N = SOLE_PX, half = 7, P = new Float32Array(N * N), on = (x, z) => Math.hypot(x, z + 2) < 2 || [-2, 0, 2].some((t) => Math.abs(x - t * (1 + Math.max(0, z) * 0.12)) < 0.45 && z > -1 && z < 3);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) P[j * N + i] = on(((i + 0.5) / N * 2 - 1) * half, ((j + 0.5) / N * 2 - 1) * half) ? 1 : 0;
+  const three = { key: 'three toes', side: 0, L: 8, W: 6, half, press: P }, S = press({ x: 0, z: 0, yaw: 0, L: 8, W: 6, depth: 0.5 / FAINT, lip: 0.2, mask: soleMask(three) });
+  let in0 = 0, torn = 0, out = 0; for (let z = -7; z <= 7; z += 0.25) for (let x = -7; x <= 7; x += 0.25) { const o = S.at(x, z); if (on(x, z)) { in0++; if (o[1] > 0.5) torn++; } else if (o[1] > 0.5) out++; }
+  assert.ok(torn > in0 * 0.8, `${torn} of ${in0} under it`); assert.ok(out < in0 * 0.45, `${out} beside its ${in0}`);
+  assert.ok(S.at(1.3, 2.6)[1] < 0.5, 'between two toes'); assert.ok(S.at(0, -2)[0] < -0.35, 'as deep as it was asked for');
 });
 test('the oldest prints go: the pool never grows', () => {
   const C = city(), K = kaiju(); walk(C, K, PRINTS + 9);
@@ -81,10 +113,10 @@ test('a stomp is a hole under each sole, one for one landing, and none on a deck
   C.world.time += 1; C.prints.stomp(K.glb, 'lone', { x: 4, z: 0 }); assert.equal(C.calls.landing[2][0].length, 1); assert.ok(C.calls.landing[2][1] < C.calls.landing[1][1]);
   const D = city(() => KIND.DECK); assert.equal(D.prints.stomp(kaiju().glb), false); assert.equal(D.calls.landing.length, 0);
 });
-test('the body stands as deep as the ground under it, not past a unit and a half, and comes up again', () => {
+test('the body stands as deep as the ground under it, down to the floor of a hole stomped again and again, and comes up again', () => {
   let deep = -1; const C = city(undefined, { heightAt: () => deep }), K = kaiju(), b = { glb: K.glb, free: true }, run = (s) => { let last = C.prints.sunk(K.glb), most = 0; for (let t = 0; t < s; t += 1 / 60) { C.world.time += 1 / 60; C.prints.step([b]); const y = C.prints.sunk(K.glb); most = Math.max(most, Math.abs(y - last)); last = y; } return most; };
   run(0.05); assert.ok(run(1) < 0.25, 'no jump'); assert.ok(Math.abs(C.prints.sunk(K.glb) + 1) < 0.01);
-  deep = -4; run(1); assert.ok(Math.abs(C.prints.sunk(K.glb) + 1.5) < 0.01);
+  deep = -4; run(1); assert.ok(Math.abs(C.prints.sunk(K.glb) + 2.05) < 0.01);
   b.air = true; run(1); assert.equal(C.prints.sunk(K.glb), 0);
 });
 test('a city without broken ground, and a kaiju without feet, are no fault', () => {

@@ -492,4 +492,6 @@ export class GroundView {
   lost() { _drawn = false; if (this.bake) this.bake.forget(); for (let p = 0; p < this.field.top; p++) if (this.field.used[p]) this.field.dirty.add(p); this.tex.needsUpdate = true; }
   counts() { return { near: this.near.geometry.instanceCount, mid: this.mid ? this.mid.geometry.instanceCount : 0, far: this.far.geometry.instanceCount, tiles: this.field.count }; }
 }
+/** The colour of this city's ground of a KIND, as tones() was last told (a Vector3, linear). */
+export const toneOf = (kind) => U.uTone.value[kind];
 export { LIP, TONES, detailTexture };

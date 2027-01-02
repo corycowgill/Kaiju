@@ -13,11 +13,11 @@ import * as THREE from 'three';
 import { isMobile, Q_HIGH } from './quality.js';
 import { KIND, isHard, hash2 } from './groundField.js';
 import { HOLE, outsideHoles } from './groundSurface.js';
-import { TONES, detailTexture } from './groundView.js';
+import { toneOf, detailTexture } from './groundView.js';
 import { lookSunDir, lookSunUp } from './look.js';
 import { snowOn } from './levels/winterSnow.js';
 import { heapTopAt } from './rubbleHeap.js';
-import { feetOf, soleMask, solePicture, soleEdge, SOLE_PX, SOLE_REACH } from './kaijuFeet.js';
+import { feetOf, soleMask, solePicture, soleEdge, FAINT, SOLE_PX, SOLE_REACH } from './kaijuFeet.js';
 
 export const PRINTS = isMobile ? 96 : 256;    // of each sort; the oldest goes
 const FADE = isMobile ? 10 : 24;              // the last of them, fading out
@@ -143,15 +143,17 @@ function markMaterial(soft) {
   if (soft) m.stencilFunc = THREE.EqualStencilFunc; // (only in the hollow)
   return m;
 }
-/** A broken slab: five corners, a top, its edges; one unit across, its middle in the ground. */
-function slabGeometry() {
-  const P = [[-0.46, -0.3], [0.1, -0.5], [0.52, -0.12], [0.3, 0.44], [-0.34, 0.38]], pos = [], nor = [], n = P.length, k = 0.93;
+/** The outlines slabs break in, each about one unit across. (Turned over, each is another one.) */
+const BROKEN = [[[-0.46, -0.3], [0.1, -0.5], [0.52, -0.12], [0.3, 0.44], [-0.34, 0.38]], [[-0.5, -0.16], [-0.1, -0.36], [0.56, -0.3], [0.42, 0.1], [0.46, 0.3], [-0.28, 0.34]], [[-0.34, -0.5], [0.5, -0.2], [0.12, 0.5], [-0.3, 0.16]]].slice(0, isMobile ? 1 : 3); // (a draw each)
+/** A broken slab: a top, its edges, an underside for those that were turned over; its middle in the ground. */
+function slabGeometry(P) {
+  const pos = [], nor = [], n = P.length, k = 0.93;
   const tri = (a, b, c) => {
     const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]], x = u[1] * w[2] - u[2] * w[1], y = u[2] * w[0] - u[0] * w[2], z = u[0] * w[1] - u[1] * w[0], l = Math.hypot(x, y, z);
     for (const q of [a, b, c]) { pos.push(...q); nor.push(x / l, y / l, z / l); }
   };
   const top = (i) => [P[i % n][0] * k, 0.5, P[i % n][1] * k], low = (i) => [P[i % n][0], -0.5, P[i % n][1]];
-  for (let i = 0; i < n; i++) { if (i > 0 && i < n - 1) tri(top(0), top(i + 1), top(i)); tri(top(i), top(i + 1), low(i + 1)); tri(top(i), low(i + 1), low(i)); }
+  for (let i = 0; i < n; i++) { if (i > 0 && i < n - 1) { tri(top(0), top(i + 1), top(i)); tri(low(0), low(i), low(i + 1)); } tri(top(i), top(i + 1), low(i + 1)); tri(top(i), low(i + 1), low(i)); }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
   return g;
@@ -186,6 +188,7 @@ class Cards {
 let _pool = null;
 const _M = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color(), _o = {}, _none = new THREE.Matrix4().makeScale(0, 0, 0);
 const AROUND = [[0, 0], [0, 0.36], [0, -0.36], [0.32, 0.2], [-0.32, 0.2], [0.45, -0.15], [-0.45, -0.15]]; // (a sole's middle, its toes, its heel, its sides)
+const TIPS = [[0, 0.5], [0.36, 0.46], [-0.36, 0.46], [0.5, 0.2], [-0.5, 0.2], [0.5, -0.25], [-0.5, -0.25], [0, -0.5]], PAST = 0.4; // (and as far as it goes, with PAST u for its cracks: asked for water only)
 function pools() {
   if (_pool) return _pool;
   const w = SOLE_PX * 4, h = SOLE_PX * KINDS / 2, tex = new THREE.DataTexture(new Uint8Array(w * h * 4), w, h, THREE.RGBAFormat);
@@ -193,22 +196,25 @@ function pools() {
   tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.generateMipmaps = true; tex.needsUpdate = true;
   U.uSole.value = tex; U.uDet.value = detailTexture();
   // (the plain lit material every box of rubble is drawn with: no shader of its own)
-  const slabs = _own(new THREE.InstancedMesh(slabGeometry(), new THREE.MeshStandardMaterial({ roughness: 1 }), SLABS), 'slabs at the footprints');
-  slabs.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(SLABS * 3).fill(1), 3);
-  slabs.geometry.userData.shared = true; slabs.count = 0; slabs.castShadow = Q_HIGH && !isMobile; slabs.receiveShadow = true;
-  return _pool = { tex, kinds: [], hard: new Cards(false), soft: new Cards(true), slabs, at: new Float32Array(SLABS * 4), M: Array.from({ length: SLABS }, () => new THREE.Matrix4()), next: 0 };
+  const each = Math.ceil(SLABS / BROKEN.length), stone = new THREE.MeshStandardMaterial({ roughness: 1 }), slabs = BROKEN.map((P) => {
+    const o = _own(new THREE.InstancedMesh(slabGeometry(P), stone, each), 'slabs at the footprints');
+    o.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(each * 3).fill(1), 3);
+    o.geometry.userData.shared = true; o.count = 0; o.castShadow = Q_HIGH && !isMobile; o.receiveShadow = true;
+    return o;
+  });
+  return _pool = { tex, kinds: [], hard: new Cards(false), soft: new Cards(true), slabs, at: new Float32Array(SLABS * 4), M: Array.from({ length: SLABS }, () => new THREE.Matrix4()), next: 0, laid: 0 }; // (laid: so many of them are in use)
 }
 
 export class GroundPrints {
   constructor(scene, world) {
     this.world = world; this.pool = pools();
-    for (const o of [this.pool.hard.mesh, this.pool.soft.mesh, this.pool.slabs]) if (o.parent !== scene) scene.add(o);
+    for (const o of [this.pool.hard.mesh, this.pool.soft.mesh, ...this.pool.slabs]) if (o.parent !== scene) scene.add(o);
     this.clear();
   }
   /** A street no one has walked on. */
   clear() {
     const P = this.pool;
-    P.hard.clear(); P.soft.clear(); P.next = 0; P.slabs.count = 0; P.slabs.visible = false; P.at.fill(0);
+    P.hard.clear(); P.soft.clear(); P.next = P.laid = 0; for (const S of P.slabs) { S.count = 0; S.visible = false; } P.at.fill(0);
     this.struck = -1; this.time = null; this.die = 1; this.newest = -1; this.hidden = false;
   }
   /** Where the soles of this kaiju are in the picture (the left one's place; the right one is the next). */
@@ -235,14 +241,15 @@ export class GroundPrints {
   stage(x = 0, z = 0) {
     const P = this.pool;
     P.hard.put(0, 4, x, z, 0, 1, -1, 1, 0, 0.25); P.soft.put(0, 4, x, z, 0, 1, -1, 4, 0, 0.25);
-    P.slabs.count = 1; P.slabs.visible = true; P.slabs.setMatrixAt(0, _M.makeTranslation(x, 0, z)); P.slabs.instanceMatrix.needsUpdate = true;
+    for (const S of P.slabs) { S.count = 1; S.visible = true; S.setMatrixAt(0, _M.makeTranslation(x, 0, z)); S.instanceMatrix.needsUpdate = true; }
     return () => this.clear();
   }
 
   // ---------------------------------------------------------------- the steps
   /** Once a frame, when everything has moved. bodies: each { glb, free: it goes on its own feet (not climbing, held or lying),
    *  air: it is off the ground, fast: it runs, step(at, kind, feet): told of each footfall (kind null: no print there),
-   *  drop(feet, from): it has come down on both feet from that high, sets: its root is put at the height it stands at here }. */
+   *  drop(feet, from): it has come down on both feet from that high, sets: its root is put at the height it stands at here,
+   *  fells: what stands under its soles goes down }. */
   step(bodies) {
     const W = this.world, dt = this.time === null ? 0 : W.time - this.time;
     this.time = W.time;
@@ -276,6 +283,7 @@ export class GroundPrints {
   _lands(F, s, b) {
     const W = this.world, G = W.ground, P = this.pool, k = F.k, o = F.soleOf(s, _o), sole = F.soles[s];
     let kind = null;
+    if (b.fells) this._treads(o, sole, k);
     if (G) {
       const sn = Math.sin(o.yaw), cs = Math.cos(o.yaw), x = o.x, z = o.z;
       let hard = 0, soft = 0, wet = 0, kH = -1, kS = -1;
@@ -286,18 +294,28 @@ export class GroundPrints {
         if (K <= 3 || K === KIND.DECK) { hard++; if (kH < 0) kH = K; } else { soft++; if (kS < 0) kS = K; }
       }
       if (hard + soft > 2) {
+        if (hard) for (const [u, v] of TIPS) { const a = u * (o.W + PAST * 2 * k), c = v * (o.L + PAST * 2 * k); if (this._wet(x + a * cs + c * sn, z + c * cs - a * sn)) wet++; }
         const t = W.time, slot = this._place(F.soles) + s, n = this.die++, die = hash2(n, 3, 71), yaw = o.yaw + (die - 0.5) * 0.1;
         const deep = (K) => DEEP[K] * (b.fast ? 1.25 : 1) * (0.9 + 0.2 * hash2(n, 5, 72));
         // (one that is trodden on is gone)
         P.hard.wipe(x, z, o.L * 0.42); P.soft.wipe(x, z, o.L * 0.42);
         this.newest = t;
-        if (soft && k > 0.5) { const d = deep(kS) * k; G.press({ x, z, yaw, L: o.L, W: o.W, depth: d, lip: d * 0.42, mask: soleMask(sole), push: 1.7 }); P.soft.put(slot, sole.half, x, z, yaw, k, t, kS, die, d / k); }
+        if (soft && k > 0.5) { const d = deep(kS) * k; G.press({ x, z, yaw, L: o.L, W: o.W, depth: d / FAINT, lip: d * 0.42, mask: soleMask(sole), push: 1.7 }); P.soft.put(slot, sole.half, x, z, yaw, k, t, kS, die, d / k); }
         else if (soft) P.hard.put(slot, sole.half, x, z, yaw, k, t, 2, die, 0.24); // (a small kaiju's foot: too small for the ground's cells)
         // (a mark is a picture laid flat: with water beside the foot it would lie on that too)
         if (hard && !wet) { P.hard.put(slot, sole.half, x, z, yaw, k, t, kH === KIND.DECK ? kH + (G.surface?.deckTop?.(x, z) || 0) / 10 : kH, die, deep(kH)); if (kH <= 3 && k > 0.5) this._slabs(sole, x, z, yaw, kH, t, k, n); }
       }
     }
     b.step?.(o, kind, F);
+  }
+  /** The trees, lamps and parked cars a sole comes down on. The circle round the body (game.js damageInRadius) does not reach as far
+   *  as the feet do: a car stood whole in the print of a foot. No points and no damage, as with all that only falls. */
+  _treads(o, sole, k) {
+    // (circles as wide as the sole, along the longer way of it, and one at each of the toes, that spread past them; EDGE: a car whose
+    // middle lies so far off is under it too)
+    const W = this.world, EDGE = 0.4, sn = Math.sin(o.yaw), cs = Math.cos(o.yaw), r = Math.min(o.L, o.W) / 2, far = Math.abs(o.L - o.W) / 2, a = o.yaw + (o.L < o.W ? Math.PI / 2 : 0), n = far < r * 0.25 ? 1 : far < r ? 2 : 3;
+    for (let i = 0; i < n; i++) { const t = n < 2 ? 0 : (i / (n - 1) * 2 - 1) * far; W.fellProps?.(o.x + Math.sin(a) * t, o.z + Math.cos(a) * t, r + EDGE); }
+    for (const q of [-0.62, 0, 0.62]) { const c = Math.sin(q), d = Math.cos(q), e = (soleEdge(sole, c, d) - 0.5) * k; W.fellProps?.(o.x + (c * cs + d * sn) * e, o.z + (d * cs - c * sn) * e, 0.6 * k + EDGE); }
   }
   /** Small slabs, tipped up by the toes. */
   _slabs(sole, x, z, yaw, kind, t, k, n0) {
@@ -308,15 +326,16 @@ export class GroundPrints {
       if (!isHard(G.kindAt(wx, wz)) || G.field.brokenAt(wx, wz)) continue;
       const i = P.next; P.next = (i + 1) % SLABS;
       // (its near edge up, leaning away from the foot; here and there the far one, where it was pushed along)
-      const tilt = (h(2) < 0.7 ? 1 : -0.8) * (0.28 + 0.34 * h(3)), T = TONES[kind], g = 1 + 0.35 * h(6);
-      _q.setFromEuler(_e.set(tilt, yaw + a, (h(4) - 0.5) * 0.35, 'YXZ')); _p.set(wx, (Math.sin(Math.abs(tilt)) * size * 0.3 + 0.05) * k, wz); _s.set(size * (0.9 + 0.5 * h(5)) * k, 0.16 * k, size * k);
+      const tilt = (h(2) < 0.7 ? 1 : -0.8) * (0.28 + 0.34 * h(3)), T = toneOf(kind), g = 0.9 + 0.4 * h(6);
+      _q.setFromEuler(_e.set(tilt, yaw + a, (h(4) - 0.5) * 0.35 + (h(7) < 0.5 ? Math.PI : 0), 'YXZ')); _p.set(wx, (Math.sin(Math.abs(tilt)) * size * 0.3 + 0.05) * k, wz); _s.set(size * (0.8 + 0.7 * h(5)) * k, 0.16 * k, size * k);
       P.M[i].compose(_p, _q, _s); P.at[i * 4] = wx; P.at[i * 4 + 1] = wz; P.at[i * 4 + 2] = t; P.at[i * 4 + 3] = 1;
       this._slab(i, P.M[i]);
-      P.slabs.setColorAt(i, _c.setRGB(T[0] * g + 0.012, T[1] * g + 0.011, T[2] * g + 0.009)); P.slabs.instanceColor.addUpdateRange(i * 3, 3); P.slabs.instanceColor.needsUpdate = true;
-      P.slabs.count = Math.max(P.slabs.count, i + 1); P.slabs.visible = true;
+      const S = P.slabs[i % P.slabs.length], j = Math.floor(i / P.slabs.length);
+      S.setColorAt(j, _c.setRGB(T.x * g + 0.012, T.y * g + 0.011, T.z * g + 0.009)); S.instanceColor.addUpdateRange(j * 3, 3); S.instanceColor.needsUpdate = true;
+      S.count = Math.max(S.count, j + 1); S.visible = true; P.laid = Math.max(P.laid, i + 1);
     }
   }
-  _slab(i, M) { const S = this.pool.slabs; S.setMatrixAt(i, M); S.instanceMatrix.addUpdateRange(i * 16, 16); S.instanceMatrix.needsUpdate = true; }
+  _slab(i, M) { const A = this.pool.slabs, S = A[i % A.length], j = Math.floor(i / A.length); S.setMatrixAt(j, M); S.instanceMatrix.addUpdateRange(j * 16, 16); S.instanceMatrix.needsUpdate = true; }
 
   // ---------------------------------------------------------------- the blows
   /** A kaiju stomps, its feet on the ground at this moment: a hole for each sole, of its size, turned as it is. how: 'stomp', 'duel',
@@ -352,14 +371,14 @@ export class GroundPrints {
     // (a replay turns the clock back: slabs that were not there yet are taken away, and come again)
     if (this.hidden || now < this.newest) {
       const P = this.pool; this.hidden = false;
-      for (let i = 0; i < P.slabs.count; i++) if (P.at[i * 4 + 3]) { const on = P.at[i * 4 + 2] <= now; if (!on) this.hidden = true; this._slab(i, on ? P.M[i] : _none); }
+      for (let i = 0; i < P.laid; i++) if (P.at[i * 4 + 3]) { const on = P.at[i * 4 + 2] <= now; if (!on) this.hidden = true; this._slab(i, on ? P.M[i] : _none); }
     }
   }
   /** The ground has been struck: what lay on it goes. */
   _broken() {
     const F = this.world.ground.field, P = this.pool, A = P.soft.geo.attributes.aAt.array, S = P.soft.geo.attributes.aSole.array, H = P.soft.geo.attributes.aHow.array;
     for (let i = 0; i < P.soft.n; i++) if (S[i * 4 + 3] < 1e8 && this._crater(A[i * 4], A[i * 4 + 1]) && Math.abs(F.restAt(A[i * 4], A[i * 4 + 1]) + H[i * 4 + 2]) > 0.3) P.soft.hide(i);
-    for (let i = 0; i < P.slabs.count; i++) if (P.at[i * 4 + 3] && F.brokenAt(P.at[i * 4], P.at[i * 4 + 1])) { P.at[i * 4 + 3] = 0; this._slab(i, _none); }
+    for (let i = 0; i < P.laid; i++) if (P.at[i * 4 + 3] && F.brokenAt(P.at[i * 4], P.at[i * 4 + 1])) { P.at[i * 4 + 3] = 0; this._slab(i, _none); }
   }
-  counts() { const P = this.pool; return { hard: P.hard.n, soft: P.soft.n, slabs: P.slabs.count }; }
+  counts() { const P = this.pool; return { hard: P.hard.n, soft: P.soft.n, slabs: P.laid }; }
 }
