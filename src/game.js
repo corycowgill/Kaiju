@@ -1673,6 +1673,7 @@ function _applyLevelStatics(level) {
 
 function buildWorldCity() {
   world.pedShare = 1; // (a level with people of its own wants fewer of the walkers)
+  world.people = world.dcTrains = world.rails = world.metra = world.trafficSignals = null; // (people, trains and signals of the city before: each held all its houses)
   world.crowdHit = null; // a level with festival crowds sets it (Chicago)
   world.festStages = null; // ...and its stages (chicago_fest.js: id, name, x, z, rot, h, group, destroyed)
   world.water = null; // ...and its water surface API (chicago_water.js waterFX)
@@ -10153,7 +10154,7 @@ const _kcMovers = {
 let _kcRubble = new WeakMap(), _kcTaped = new WeakSet(); // (what this run's tape has a channel for: the rubble's sets outlive a run)
 let _kcBoxes = [];            // every building as it stood at the start: { x, z, hw, hd, h, b }
 let _kcCam = false; // (Kaiju Cam framed last frame)
-function _kcForget() { _kcMovers.cars.clear(); _kcMovers.civs.clear(); _kcMovers.debris.clear(); _kcMovers.units.clear(); _kcRubble = new WeakMap(); _kcTaped = new WeakSet(); _kcBoxes = []; _kcTrees = null; }
+function _kcForget() { _kcMovers.cars.clear(); _kcMovers.civs.clear(); _kcMovers.debris.clear(); _kcMovers.units.clear(); _kcMovers._c.length = _kcMovers._v.length = _kcMovers._d.length = 0; _kcRubble = new WeakMap(); _kcTaped = new WeakSet(); _kcBoxes = []; _kcTrees = null; }
 // (SETTINGS · Kaiju Cam; ?kcam=0 in the address turns it off for a session)
 const _KC_OFF = /[?&]kcam=0\b/.test(location.search);
 function _kcEligible() {
@@ -11713,6 +11714,7 @@ function _feetTick() {
   const me = _footed[0], it = _footed[1], W = _wr && _wr.W, mine = W && W.player, his = duel || _rival;
   me.glb = k.glb; me.sets = !!lone;
   me.free = !_climb.on && !(mine && (mine.held || mine.lie > 0.3)) && !(wrestling && wrestling.locked(wrestling.player));
+  me.still = !!wrestling && !_climb.on && wrestling.planted(wrestling.player); // (a punch thrown in a hole ended on the street, and he sank back into it)
   me.air = (state._stompJumpT || 0) > 0 && state._stompJumpT < (state._stompJumpD || LEAP.land) - LEAP.crouch || k.root.position.y > 2;
   me.fast = state._walks > 1; me.step = lone || localMatch || onlineSession?.seat === 1 ? _otherFootDown : _playerFootDown; me.drop = mine ? _fighterDrop : null; me.fells = _mode.id !== 'wrestling' && !lone && !localMatch; // (as its footsteps' circle does: damageInRadius)
   it.glb = his ? his.glb : null; it.sets = !!duel;

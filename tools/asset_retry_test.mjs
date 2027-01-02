@@ -86,12 +86,27 @@ test('a city asks for all its map files at once; one that is lost comes the seco
   answer = () => 200; A.mapFile('parks.json').then((r) => { got.then = r.ok; }); await until(4000); assert.equal(got.then, true); // (nothing is remembered as lost)
 });
 
+test('a sound that was lost is asked for again at the next START, and only that one', async () => {
+  const text = fs.readFileSync(new URL('../src/audio.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n'), cut = (head) => text.slice(text.indexOf(head), text.indexOf('\n  }\n', text.indexOf(head)) + 4), asked = []; let line = false;
+  const Bank = new Function('document', 'SFX', 'M4A_SFX', 'COMBAT_SFX', 'WATER_SAMPLES', 'SFX_DIR', 'cachedFetch', `return class { ${cut('  setMonster(variant) {')} ${cut('  async _loadBank(names) {')} loadOwn() {} }`)(
+    { createElement: () => ({ canPlayType: () => 'probably' }) }, { roar: [1], shot: [2] }, new Set(), new Set(['shot']), false, 'sfx/', async (u) => { asked.push(u.split('/').pop()); if (!line && /shot_2/.test(u)) throw Object.assign(new Error('lost'), { loadFailure: true }); return u; });
+  const b = new Bank(); b.sfx = {}; b.ctx = { decodeAudioData: (a, ok) => ok({ a }) }; await b._loadBank(['roar', 'shot']);
+  assert.deepEqual(asked.splice(0).sort(), ['roar.ogg', 'shot_1.ogg', 'shot_2.mp3', 'shot_2.ogg']); assert.equal(b.sfx.shot[1], undefined);
+  line = true; b.setMonster('gorrak'); for (let i = 0; i < 6; i++) await new Promise((r) => soon(r)); assert.deepEqual(asked.splice(0), ['shot_2.ogg']); assert.ok(b.sfx.shot[1]);
+  b.setMonster('gorrak'); await new Promise((r) => soon(r)); assert.deepEqual(asked, []);
+});
+
 test('a picture that did not come is asked for again, into the same texture', async () => {
   const A = await fresh(), seen = []; answer = () => 200; URL.revokeObjectURL = () => {};
   globalThis.document = { createElementNS: () => ({ addEventListener(t, f) { this[t] = f; }, removeEventListener() {}, set src(v) { seen.push(v); this.at = v; soon(() => (/^blob:/.test(v) ? this.load.call(this) : this.error.call(this, {}))); } }) };
   let done = null, failed = 0; const t = new A.PictureLoader().load('./assets/textures/brick.webp', (x) => { done = x; }, undefined, () => { failed++; });
   assert.equal(t.version, 0); await until(500);
   assert.equal(done, t); assert.equal(failed, 0); assert.match(t.image.at, /^blob:/); assert.ok(t.version > 0); assert.deepEqual([seen.length, asks.length], [2, 1]);
+  // (lost for good: the next START asks for it, and no further one)
+  answer = () => 'lost'; let came = 0; const u = new A.PictureLoader().load('./assets/textures/grass.webp', () => { came++; }, undefined, () => { failed++; }); await until(3000);
+  assert.deepEqual([came, failed, u.version], [0, 1, 0]); answer = () => 200; await until(4000); assert.equal(came, 0);
+  A.freshPatience(); await until(5000); assert.deepEqual([came, failed], [1, 1]); assert.match(u.image.at, /^blob:/);
+  const n = asks.length; A.freshPatience(); await until(6000); assert.equal(asks.length, n);
   delete globalThis.document;
 });
 

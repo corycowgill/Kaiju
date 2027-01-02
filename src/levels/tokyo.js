@@ -28,6 +28,7 @@ import { setLookLayerKey } from '../look.js';
 import { TOKYO_LOOK } from './tokyoLook.js';
 import { buildTokyoSigns } from './tokyoSigns.js';
 import { TOKYO_BASE, TOKYO_LANDMARK_GLBS, TOKYO_GENERIC_GLBS, TOKYO_PROP_GLBS, TOKYO_VEHICLE_GLBS, TOKYO_KIT_GLBS } from './tokyoManifest.js';
+const _TINT = { get() { return _stoneOf(this.glbUrl || this._pick); } };
 
 // The cartographer's layout (the integrator's placeholder before it: tokyo_layout_placeholder.json,
 // devtools/tokyo/integrator/make_placeholder.mjs)
@@ -862,7 +863,7 @@ export function buildTokyo(scene, world, opts, K) {
     picked.get(k).push(pick);
     const fill = o.h < 18;
     // (read at the collapse: a fill row may have placed another kit piece than the pick)
-    Object.defineProperty(b, 'debrisTint', { get() { return _stoneOf(this.glbUrl || pick); } });
+    b._pick = pick; Object.defineProperty(b, 'debrisTint', _TINT);
     orient(b, o.w, o.d, o.rotY);
     K.queueGLB({ url: pick, h: o.h, building: b, maxW: aw, maxD: ad, rotY: o.rotY || 0, pool: sized, stretch: 1.3, fill, lot: lotOf(o.w, o.d, o.rotY), y0: deckUnder(o.x, o.z, o.w, o.d, o.rotY), roof: roofFor(o, rnd) });
     signLot(o, b);

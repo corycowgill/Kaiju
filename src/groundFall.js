@@ -177,7 +177,7 @@ export function groundBlow(world, kind, x, z, k = 1) {
 }
 const _hole = (G, kind, x, z, k, o) => G.crater(x, z, BLOWS[kind].r * k, BLOWS[kind].d * k, { burnt: BLOWS[kind].burnt, now: kind === 'slam', speed: 35, mill: BLOWS[kind].burnt ? 0.9 : 0.6, ...o });
 /** The same hole as on the host's side (online/world.js), whatever this side has paid for: o: { t, seed }. */
-export function sameBlow(world, kind, x, z, k, o) { const G = groundOf(world); return G && BLOWS[kind] ? _hole(G, kind, x, z, k, o) : null; }
+export function sameBlow(world, kind, x, z, k, o) { const G = groundOf(world); return G && Object.hasOwn(BLOWS, kind) ? _hole(G, kind, x, z, k, o) : null; } // (hasOwn: the word came over the line, and 'toString' is no blow)
 /** Two heels dragged along the street from (x0, z0) to (x1, z1), deeper toward the end: a charge that stops. k: the kaiju's size. */
 export function groundSkid(world, x0, z0, x1, z1, k = 1) {
   const G = groundOf(world), long = Math.hypot(x1 - x0, z1 - z0);

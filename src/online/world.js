@@ -39,8 +39,23 @@ export function createWorldSync(ctx, hooks, { replica = false } = {}) {
     buildings.get(key).push(b);
     if (replica) rememberBuilding(b);
   }
+  // (a phone's city has other houses on many lots: where the host names one that is not here, it is the one whose walls stand round
+  // that spot. Its walls and no wider: in Tokyo a phone leaves every fourth lot bare, and the house beside it still stands for the host)
+  const instead = new Map(); // key: [the building] or []
+  const standing = (key) => {
+    const own = buildings.get(key) || instead.get(key);
+    if (own || !replica || typeof key !== 'string') return own || [];
+    const [x, z] = key.slice(key.lastIndexOf('@') + 1).split(',').map(Number);
+    let best = null, near = Infinity;
+    for (const b of ctx.world.buildings) {
+      const dx = x - b.x, dz = z - b.z, d = dx * dx + dz * dz, { hw, hd, c, s } = b.obb || { hw: b.w / 2, hd: b.d / 2, c: 1, s: 0 };
+      if (d < near && !b.isFence && Math.abs(c * dx - s * dz) <= hw && Math.abs(s * dx + c * dz) <= hd) { near = d; best = b; }
+    }
+    instead.set(key, best ? [best] : []);
+    return instead.get(key);
+  };
   const lookup = (key) =>
-    buildings.get(key)?.[0] ||
+    standing(key)[0] ||
     (ctx.world.arena?.throwables?.items || []).find((b) => buildingKey(b) === key);
   const ids = new WeakMap(),
     enemies = new Map(),
@@ -121,7 +136,7 @@ export function createWorldSync(ctx, hooks, { replica = false } = {}) {
         lastBlow = no;
         const now = ctx.world.time;
         hooks.blow?.(kind, x, z, k, { t: Math.min(t, now), seed });
-        if (BLAST[kind] && now - t < 1) ctx.world.spawnExplosion?.(new THREE.Vector3(x, 0, z), BLAST[kind]);
+        if (Object.hasOwn(BLAST, kind) && now - t < 1) ctx.world.spawnExplosion?.(new THREE.Vector3(x, 0, z), BLAST[kind]);
       }
   };
   const id = (o) => {
@@ -238,7 +253,7 @@ export function createWorldSync(ctx, hooks, { replica = false } = {}) {
       const how = state.falls && new Map(readFalls(state.falls).map((f) => [f[1], f])),
         away = how || !(gap < AWAY);
       for (const key of state.destroyed || [])
-        for (const b of buildings.get(key) || []) {
+        for (const b of standing(key)) {
           if (b.destroyed || down.has(b)) continue;
           const f = how?.get(key);
           if (away && !f) down.add(b); else fell(b, f);

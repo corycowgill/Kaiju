@@ -33,6 +33,19 @@ test('a framed tower has a core, stronger than its perimeter; masonry has none',
   assert.ok(S.cap[at(S, 0, 10, 0)] > S.cap[at(S, 0, 18, 0)]);
 });
 
+test('a rigid-body engine whose file was refused is asked for again, one this browser cannot run is not', async () => {
+  const src = fs.readFileSync(new URL('../src/chunkPhysics.js', import.meta.url), 'utf8').replaceAll('\r\n', '\n'), a = src.indexOf('let RAPIER = null'), code = src.slice(a, src.indexOf('/** A small fall', a)).replaceAll('import.meta.resolve', 'resolve').replaceAll('import(', 'load(').replaceAll('export ', '');
+  const make = (answer) => { const asks = [], due = []; return { asks, due, ...new Function('load', 'resolve', 'setTimeout', '_rehearse', 'console', code + '\nreturn { ask: loadChunkPhysics, ready: chunkPhysicsReady };')((u) => { asks.push(u); return answer(asks.length); }, () => 'http://x/rapier.es.js', (f, ms) => { due.push([f, ms]); return 0; }, () => {}, { info() {} }) }; };
+  const R = { init: async () => {} }, lost = () => Promise.reject(new TypeError('refused'));
+  const A = make((n) => (n < 3 ? lost() : Promise.resolve(R)));
+  assert.equal(await A.ask(), false); assert.deepEqual(A.due.map((d) => d[1]), [5000]);
+  A.due[0][0](); await new Promise((r) => setImmediate(r)); assert.deepEqual(A.due.map((d) => d[1]), [5000, 20000]); assert.equal(A.ready(), false);
+  assert.equal(await A.ask(), true); assert.equal(A.ready(), true); assert.equal(await A.ask(), true); // (the next START)
+  assert.deepEqual(A.asks, ['@dimforge/rapier3d-compat', 'http://x/rapier.es.js?again=1', 'http://x/rapier.es.js?again=2']);
+  const B = make(() => lost()); for (let i = 0; i < 6; i++) { await B.ask(i); } assert.equal(B.asks.length, 6); assert.equal(B.due.length, 3); // (no timers without end)
+  const C = make(() => Promise.resolve({ init: () => Promise.reject(new Error('no WebAssembly')) })); assert.equal(await C.ask(), false); assert.equal(await C.ask(), false); assert.deepEqual([C.asks.length, C.due.length], [1, 0]);
+});
+
 test('a bite out of the top takes only the top', () => {
   const S = tower();
   kill(S, [...level(S, 19, (ix) => ix < 3), ...level(S, 18, (ix) => ix < 3)]);
@@ -413,6 +426,9 @@ test('a fallen building has no lights on, a torn one that stands has; in a repla
   assert.equal(dead({ piece: 1002 }), true, 'a loose piece'); assert.equal(dead({ mode: 2.25, w: 255 }), true, 'the foot');
   assert.equal(dead({ fell: 40 }), true, 'what is left standing of it'); assert.equal(dead({ fell: 40, now: 39 }), false, 'wound back'); assert.equal(dead({ mode: 4.5, fell: 40 }), true);
   for (const k of ['uCarveT', 'uCarveDust']) assert.ok(U[k], k);
+  // (the foot's walls go by the same mark as its rooms, and give it up when another building gets the piece: one that stands has its lights)
+  const city = fs.readFileSync(new URL('../src/city.js', import.meta.url), 'utf8').replaceAll('\r\n', '\n'), body = (name) => city.match(new RegExp(`^function ${name}\\([\\s\\S]*?\\n}`, 'm'))[0];
+  assert.match(body('_stFoot'), /const set = [^\0]*?uCarveG0\.value\.w = 255;[^\0]*?st\.foot\.push\(im\)/); assert.match(body('_takePiece'), /if \(im\) \{[^\0]*?uCarveG0\.value\.w = 0;[^\0]*?\} else \{/);
   // (off before the look layer puts its own lit windows in, which asks for itself)
   assert.ok(F.indexOf('if ( carveDead ) totalEmissiveRadiance') < F.indexOf('#include <emissivemap_fragment>')); assert.match(fs.readFileSync(new URL('../src/look.js', import.meta.url), 'utf8'), /if \( ! carveDead \) totalEmissiveRadiance \+= lookWin/);
   const R = shaderOf(roomMaterial(), THREE.ShaderLib.lambert).fragmentShader; assert.match(R, /if \( carveDead \) roomLit \*= 0\.0/); assert.ok(R.indexOf('bool carveDead') < R.indexOf('roomLit *= 0.0'));
@@ -460,4 +476,12 @@ test("the great buildings' rooms: every row's plans and halls are there, and its
   } finally { delete GREAT.test; }
   assert.ok(halls > 100, `${halls} halls`);
   function* h0(p) { for (const i of p.halls[0].parts.keys()) { yield i; return; } }
+});
+
+test('a fountain\'s water is no part of what its tower is cut from', () => {
+  const src = fs.readFileSync(new URL('../src/city.js', import.meta.url), 'utf8').replaceAll('\r\n', '\n').match(/\nfunction _stOwnSlots\(b\) \{[\s\S]*?\n\}/)[0], slots = new Function('_GLB_MARKER', src + '\nreturn _stOwnSlots;')(new THREE.Object3D());
+  const top = new THREE.Group(), piece = () => new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial()), [wall, face, jet] = [piece(), piece(), piece()]; new THREE.Group().add(top.add(wall, face, jet));
+  jet.material.transparent = true; jet.userData.stays = true;
+  assert.deepEqual(slots({ customMesh: top }).map((s) => s.im), [wall, face]); // (a see-through wreck is linked on the spot: a second of standing still)
+  assert.match(fs.readFileSync(new URL('../src/levels/grantPark.js', import.meta.url), 'utf8'), /M\.fountainWater\); jet\.userData\.stays = true/);
 });

@@ -8,7 +8,7 @@
 // again. What it mirrors is the sky of the look (look.js), as the lake's does.
 import * as THREE from 'three';
 import { isMobile, Q_LOW } from './quality.js';
-import { TILE, CELL, N, KIND, isBlocked } from './groundField.js';
+import { TILE, CELL, N, KIND, isBlocked, isHard } from './groundField.js';
 import { U as GROUND, READ } from './groundView.js';
 import { lookSunUp } from './look.js';
 
@@ -99,10 +99,11 @@ void main() {
     vec2 deck = r.xz / ( r.y + 0.24 ) * 1.9 + t * 0.01; over = mix( over, 0.8 * uLook[21].rgb, 0.75 * smoothstep( 0.78 - 0.5 * uLook[19].w, 1.06 - 0.5 * uLook[19].w, 0.62 * noise( deck ) + 0.38 * noise( deck * 2.7 + 4.0 ) ) );
     over = mix( vec3( dot( over, vec3( 0.3, 0.59, 0.11 ) ) ), over, 0.72 );
     // (the houses round it stand in the lower part of the sky, here higher and there lower, their windows lit as the city's are at
-    // this hour; and the kaiju before it: a pillar as wide and tall as he is)
+    // this hour; and the kaiju before it: a pillar as wide and tall as he is. From afar, where no window of them can be told from the
+    // next, the sky over them rather: all of their light in one tone was a disc of sand in a dark street)
     vec2 side = normalize( r.xz + 1e-5 ); float roof = 0.1 + 0.62 * pow( noise( side * 3.1 + 7.0 ), 1.6 ), front = smoothstep( roof + 0.03, roof - 0.03, r.y );
-    vec3 rooms = uLook[9].rgb * ( uLook[9].w * min( 0.5, 0.04 + 0.9 * uLook[10].x ) * mix( 0.85, 0.3 + 1.5 * smoothstep( 0.45, 0.8, noise( vec2( noise( side * 19.0 ) * 23.0, r.y * 34.0 ) ) ), gFine ) );
-    over = mix( over, over * 0.36 + rooms, front );
+    vec3 rooms = uLook[9].rgb * ( uLook[9].w * min( 0.5, 0.04 + 0.9 * uLook[10].x ) * mix( 0.25, 0.3 + 1.5 * smoothstep( 0.45, 0.8, noise( vec2( noise( side * 19.0 ) * 23.0, r.y * 34.0 ) ) ), gFine ) );
+    over = mix( over, over * mix( 0.75, 0.36, gFine ) + rooms, front );
     vec2 away = uLook[16].xy - vP.xz, way = normalize( R.xz + 1e-5 ); float along = dot( away, way ), by = length( away - way * along );
     if ( along > 0.0 ) over *= 1.0 - 0.75 * smoothstep( uLook[16].z, uLook[16].z * 0.6, by ) * smoothstep( uLook[16].w, uLook[16].w * 0.85, along * R.y / max( 0.02, length( R.xz ) ) );
   #else
@@ -201,8 +202,12 @@ export class GroundPools {
   }
 }
 
-/** A street, or the pavement beside one: mains run there, not under a path in a park. */
-const _main = (ground, x, z, kind) => { if (kind === KIND.ASPHALT) return true; if (kind === KIND.PAVING) for (let k = 0; k < 16; k++) if (ground.kindAt(x + Math.cos(k * 0.7854) * (k < 8 ? 4 : 8), z + Math.sin(k * 0.7854) * (k < 8 ? 4 : 8)) === KIND.ASPHALT) return true; return false; };
+/** A street, or the pavement beside one: mains run there, not under a path in a park (asphalt as well, often: lawn on both sides of it). */
+const _main = (ground, x, z, kind) => {
+  let street = kind === KIND.ASPHALT, hard = 0;
+  for (let k = 0; k < 16; k++) { const r = k < 8 ? 4 : 8, K = ground.kindAt(x + Math.cos(k * 0.7854) * r, z + Math.sin(k * 0.7854) * r); if (isHard(K)) hard++; if (K === KIND.ASPHALT) street = true; }
+  return street && hard >= 8;
+};
 /** Where a main bursts round a stomp at (x, z): in the hole, beside the legs, where the camera (looking along (ax, az)) sees it.
  *  Null: no hole in a street there. feet: [{ x, z }], to keep clear of. */
 export function burstAt(ground, x, z, ax, az, feet = []) {

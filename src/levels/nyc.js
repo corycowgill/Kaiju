@@ -40,6 +40,7 @@ import { buildLots } from './nycLots.js';
 import { buildPeople } from './nycPeople.js';
 import { buildRiders, drivesOf } from './nycRiders.js';
 import { loadFestivalPeople } from './festivalPeople.js';
+const _TINT = { get() { return _stoneOf(this.glbUrl || this._pick); } };
 
 let _parkTones = null;
 /** A house of Central Park, w along x and d along z, h to its ridge: brick on a stone foot under a hipped slate roof. */
@@ -1046,7 +1047,7 @@ export function buildNyc(scene, world, opts, K) {
     picked.get(k).push(pick);
     const fill = low;
     // (read at the collapse: a fill row may have placed another kit piece than the pick)
-    Object.defineProperty(b, 'debrisTint', { get() { return _stoneOf(this.glbUrl || pick); } });
+    b._pick = pick; Object.defineProperty(b, 'debrisTint', _TINT);
     orient(b, o.w, o.d, o.rotY);
     K.queueGLB({ url: pick, h: o.h, building: b, maxW: aw, maxD: ad, rotY: o.rotY || 0, pool: hand || _sizedDefs(o.h, o.style).map((g) => g.url), stretch: 1.3, fill, vary: low, split: low ? 0.4 : 0, lot: lotOf(o.w, o.d, o.rotY), roof: roofFor(o, rnd) });
   };

@@ -489,6 +489,19 @@ test('city sync removes the same landmark and mirrors original military poses wi
   target.dispose();
 });
 
+test('a phone has other houses on some lots: the one that stands on that spot falls, and never the one beside it', () => {
+  const house = (x, z, w, d, more) => ({ x, z, w, d, h: 20, hp: 50, maxHp: 50, destroyed: false, group: new THREE.Group(), ...more }), fell = [];
+  const on = (buildings) => ({ scene: new THREE.Scene(), world: { buildings, enemies: [], time: 3 } });
+  // the phone: a house where the host has a hero of another middle; one turned by 45 degrees; one beside a lot it leaves bare; one both have
+  const phone = [house(1, 2, 16, 16), house(100, 0, 22, 22, { obb: { hw: 14, hd: 2, c: Math.SQRT1_2, s: -Math.SQRT1_2 } }), house(206, 0, 10, 10), house(300, 0, 10, 10)], B = on(phone);
+  const sync = createWorldSync(B, { collapse: (b) => { b.destroyed = true; fell.push(phone.indexOf(b)); } }, { replica: true }), say = (...k) => { fell.length = 0; sync.apply({ destroyed: k, time: (B.world.time += 0.05) }); return fell.join(); };
+  assert.equal(say('hero@-2.00,0.00'), '0'); assert.equal(say('hero@-2.00,0.00', 'wing@4.00,4.00'), ''); // (two of the host's on one of the phone's: once)
+  assert.equal(say('@200.00,0.00'), ''); assert.equal(say('@108.00,-8.00'), ''); assert.equal(say('@108.00,8.00'), '1'); assert.equal(say('@300.00,0.00'), '3');
+  assert.equal(say('nonsense', '@x,y'), ''); assert.equal(phone[2].destroyed, false);
+  assert.equal(sync.lookup('hero@205.00,1.00'), phone[2]); assert.equal(sync.lookup('hero@500.00,1.00'), undefined); sync.dispose();
+  const host = createWorldSync(on([house(0, 0, 10, 10)]), {}); assert.equal(host.lookup('@1.00,1.00'), undefined, 'the host goes by his own city alone'); host.dispose();
+});
+
 /** The practice range as city.js builds it, with its real buildings and their falls. */
 async function town() {
   const any = (own) => new Proxy(own, { get: (o, k) => (k in o ? o[k] : () => any({})), set: () => true });
@@ -551,7 +564,8 @@ test('a hole in the street reaches the guest once, where the host has it; what m
   const T = await town(), { groundBlow, sameBlow } = await import('../src/groundFall.js'), dug = [];
   T.world.ground = { field: { at: new Map() }, solid: () => true, walls: () => [], crater: (x, z, r, depth, o) => (dug.push([x, z, r, depth, o.burnt, o.now, o.mill, o.seed]), { seed: o.seed }) };
   const hit = (kind, x, z, k) => groundBlow(T.world, kind, x, z, k); hit('shell', 5, 6, 1); sameBlow(T.world, 'shell', 5, 6, 1, { t: 3, seed: 9 });
-  assert.deepEqual(dug[0].slice(0, 7), dug[1].slice(0, 7)); assert.equal(dug[1][7], 9); assert.equal(sameBlow(T.world, 'nothing', 5, 6, 1, {}), null);
+  assert.deepEqual(dug[0].slice(0, 7), dug[1].slice(0, 7)); assert.equal(dug[1][7], 9); for (const kind of ['nothing', 'toString', 'constructor', '__proto__']) assert.equal(sameBlow(T.world, kind, 5, 6, 1, {}), null, kind);
+  assert.equal(dug.length, 2);
   const side = (w) => ({ scene: new THREE.Scene(), world: { buildings: [], enemies: [], shells: [], time: 20, ...w } }), got = [], booms = [];
   let seed = 0; const a = side({ groundBlow: (kind) => (kind === 'dud' ? null : { seed: ++seed }) }), own = () => 'own', b = side({ groundBlow: own, spawnExplosion: (p) => booms.push(p.x) });
   const from = createWorldSync(a, {}), to = createWorldSync(b, { collapse: noop, blow: (...v) => got.push(v) }, { replica: true }), send = () => to.apply(JSON.parse(JSON.stringify(from.capture())));
@@ -562,6 +576,7 @@ test('a hole in the street reaches the guest once, where the host has it; what m
   assert.deepEqual(got[49], ['bomb', 49.12, -49, 1.5, { t: 39.95, seed: 50 }]);
   const late = []; createWorldSync(side({}), { blow: (...v) => late.push(v) }, { replica: true }).apply({ ...from.capture(), time: 90 }); assert.equal(late.length, 32, 'who comes back later gets the last of them');
   to.apply({ time: 41, blows: [[900, 'shell', 1e9, 0, 1, 1, 1], [901, {}, 0, 0, 1, 1, 1], 'x', [902, 'shell', 0, 0, 99, 1, 1], null], falls: [7, [1, 2]] }); assert.equal(got.length, 50);
+  to.apply({ time: 41, blows: [[903, 'toString', 0, 0, 1, 40, 1], [904, '__proto__', 0, 0, 1, 40, 1]] }); assert.equal(booms.length, 50, 'a word that is no blow goes off as nothing');
   const s = (w) => { const v = state(); Object.assign(v.world, w); return validHostState(v); }; assert.ok(s(from.capture()) && s({}));
   assert.ok(!s({ blows: [[1, 'shell', 1e9, 0, 1, 1, 1]] }) && !s({ falls: [[1, 'k', NaN, 0, 0]] }) && !s({ falls: {} }) && !s({ blows: Array(33).fill([1, 'shell', 0, 0, 1, 1, 1]) }));
   from.dispose(); to.dispose(); assert.equal(b.world.groundBlow, own);

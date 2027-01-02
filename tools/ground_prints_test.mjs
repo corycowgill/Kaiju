@@ -75,6 +75,11 @@ test('no earth is carried where snow lies, nor by a foot that has been in the wa
   for (const first of [KIND.SAND, KIND.WATER]) { const C = city((x, z) => (z < 14 ? first : KIND.PAVING)); walk(C, kaiju(), 8); const how = C.prints.pool.hard.geo.attributes.aHow.array; for (let i = 0; i < C.prints.counts().hard; i++) assert.equal(how[i * 4], KIND.PAVING); }
   const C = city((x, z) => (z < 14 ? KIND.GRASS : KIND.PAVING)); C.world.winter = {}; walk(C, kaiju(), 8); assert.ok(C.prints.counts().hard > 0); assert.equal(C.prints.pool.hard.geo.attributes.aHow.array[0], KIND.PAVING);
 });
+test('earth is washed off in a river, and gone when the next run begins', () => {
+  const side = (C) => Array.from(C.prints.pool.hard.geo.attributes.aHow.array).filter((v, i) => i % 4 === 0).slice(0, C.prints.counts().hard);
+  const wade = city((x, z) => (z < 14 ? KIND.GRASS : z < 34 ? KIND.WATER : KIND.PAVING)); walk(wade, kaiju(), 14); assert.ok(wade.prints.counts().hard > 4); assert.ok(side(wade).every((v) => v === KIND.PAVING), side(wade).join());
+  const K = kaiju(); walk(city(() => KIND.GRASS), K, 4); const next = city(() => KIND.PAVING); next.prints.ready(K.glb); walk(next, K, 4); assert.equal(next.prints.counts().hard, 4); assert.ok(side(next).every((v) => v === KIND.PAVING), side(next).join());
+});
 test('no print in water, on the mat of the ring, in a crater; the step is told all the same', () => {
   for (const C of [city(() => KIND.WATER), city(undefined, { isWater: () => true }), city(undefined, { arena: { cx: 0, cz: 0, half: 90, matHalf: 94 } }), city(undefined, { heightAt: () => -1, brokenAt: () => 1 })]) {
     const told = walk(C, kaiju(), 2), n = C.prints.counts();
@@ -164,11 +169,24 @@ test('each leg finds its own ground: the body as low as the lower foot, the othe
     b.free = true; stands(C, K, 60, b); assert.notEqual(K.pose(), bare); K.root.rotation.z = 1.45; C.prints.step([b]); assert.equal(K.glb.rest.bones[K.glb.rest.index.LeftLeg].quaternion.x, 0); K.root.rotation.z = 0;
   }
 });
+test('a punch thrown in a hole ends as deep as it began; a body taken hold of is let go of the ground', () => {
+  for (const [still, deep] of [[true, -1], [false, 0]]) {
+    const C = city(undefined, { heightAt: () => -1 }), K = walker(), b = stands(C, K, 90); assert.ok(Math.abs(C.prints.sunk(K.glb) + 1) < 0.01);
+    b.free = false; b.still = still; stands(C, K, 54, b); assert.ok(Math.abs(C.prints.sunk(K.glb) - deep) < 0.01, `${C.prints.sunk(K.glb)}`);
+  }
+});
 test('a foot that is lifted is drawn up only as far as it would be in the ground, and one well over it not at all', () => {
   for (const [up, want] of [[1.3, 1.5], [3, 3]]) {
     const C = city(undefined, { heightAt: (x) => (x > 0 ? 0 : -1.5) }), K = walker(), B = K.glb.rest; B.bones[B.index.LeftFoot].position.y += up / 18; stands(C, K, 90);
     assert.ok(Math.abs(C.prints.sunk(K.glb) + 1.5) < 0.01, 'the body goes by the one that stands'); const y = K.at('LeftFoot').y - (up > 2 ? -1.5 : 0); assert.ok(Math.abs(y - (up > 2 ? 1.5 + want : want)) < 0.06, `${y}`);
   }
+});
+test('a foot that is down from one picture to the next comes to its ground in a few, not in one', () => {
+  const C = city(undefined, { heightAt: (x) => (x > 0 ? -0.5 : 0) }), K = walker(), B = K.glb.rest, foot = B.bones[B.index.LeftFoot], y0 = K.at('LeftFoot').y, bend = () => K.at('LeftFoot').y - K.root.position.y - y0;
+  B.bones[B.index.LeftLeg].position.set(0, -5.5 / 18, 3 / 18); foot.position.set(0, -7 / 18, -3 / 18); // (its knee well bent: a leg that can be let down)
+  foot.position.y += 3 / 18; const b = stands(C, K, 60); assert.ok(Math.abs(C.prints.sunk(K.glb)) < 0.01, 'on the other one'); assert.ok(Math.abs(bend() - 3) < 0.01, 'in the air: as the clip has it');
+  foot.position.y -= 3 / 18; let last = 0, most = 0; for (let i = 0; i < 90; i++) { stands(C, K, 1, b); const y = bend(); most = Math.max(most, Math.abs(y - last)); last = y; }
+  assert.ok(most > 0.01 && most < 0.2, `${most} u in one picture`); assert.ok(Math.abs(K.at('LeftFoot').y - (y0 - 0.5)) < 0.02, 'and there it stands');
 });
 test('a sole lies down on its slope, no further than an ankle goes, about its own middle', () => {
   for (const [slope, tilt] of [[0.1, Math.atan(0.1)], [0.7, 0.26]]) {
@@ -184,7 +202,7 @@ test('on whole ground, in the air and in water no bone of the legs is touched', 
 test('a step is heard by what it treads on, in two quiet voices at the most, and the next kaiju\'s takes none of the player\'s', async () => {
   const C = city(), at = { x: 0, z: 0 }, on = (k) => C.prints.sound(at, k);
   assert.deepEqual([KIND.ASPHALT, KIND.PAVING, KIND.BRICK, KIND.GRASS, KIND.SOIL, KIND.SAND, KIND.GRAVEL, KIND.DECK].map(on), ['hard', 'hard', 'hard', 'soft', 'soft', 'sand', 'gravel', 'deck']);
-  assert.equal(on(null), ''); assert.equal(city(undefined, { heightAt: () => -1, brokenAt: () => 1 }).prints.sound(at, null), 'gravel', 'broken street'); assert.equal(new GroundPrints(new THREE.Scene(), { time: 1 }).sound(at, null), '');
+  assert.equal(on(null), ''); assert.equal(city(undefined, { heightAt: () => -1, brokenAt: () => 1 }).prints.sound(at, null), 'gravel', 'broken street'); const hole = (h, b) => city(undefined, { heightAt: (x) => (Math.abs(x) < 2 ? h : 0), brokenAt: (x) => (Math.abs(x) < 2 ? b : 0) }).prints.sound(at, KIND.ASPHALT); assert.deepEqual([hole(-1, 1.1), hole(-0.1, 1.5), hole(-0.1, 1), hole(0, 0)], ['gravel', 'gravel', 'hard', 'hard'], 'its middle in the hole, its toes on a whole slab; a slab that is only cracked'); assert.equal(new GroundPrints(new THREE.Scene(), { time: 1 }).sound(at, null), '');
   const audio = (await import('../src/audio.js')).default, keep = [audio.ctx, audio.sfxOut, audio._play, audio._noiseBuf], made = []; let now = 1, water = 0;
   const P = () => ({ value: 0, top: 0, setValueAtTime(v) { this.top = Math.max(this.top, v); }, exponentialRampToValueAtTime(v, t) { assert.ok(v > 0 && t > now - 1e-9); this.top = Math.max(this.top, v); }, linearRampToValueAtTime() {} });
   const node = (k) => () => { const n = { k, gain: P(), frequency: P(), Q: P(), connect() {}, disconnect() {}, start() {}, stop(t) { n.end = t; } }; made.push(n); return n; };

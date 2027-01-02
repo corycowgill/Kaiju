@@ -184,8 +184,9 @@ function _refused(res, asked) {
   _until = performance.now() + s * 1000;
   setTimeout(_fetchSlot.next, s * 1000 + 20);
 }
-/** START is pressed: it may wait for a busy server anew (s: this many seconds). */
-export function freshPatience(s = PATIENCE) { _patience = s; _hold = true; }
+/** START is pressed: it may wait for a busy server anew (s: this many seconds), and the pictures that never came are asked for again. */
+export function freshPatience(s = PATIENCE) { _patience = s; _hold = true; for (const f of _lostPictures.splice(0)) f(); }
+const _lostPictures = []; // (the loaders keep their textures for the visit: a street whose picture was lost stayed bright blue in every later START)
 /** The whole seconds until the server is asked again, while the files wait for that; else 0. */
 export function busyFor() { return _quiet() && _hold ? Math.ceil((_until - performance.now()) / 1000) : 0; }
 /** It has refused lately: what can wait for START is not asked for now (the menu's loading ahead). */
@@ -363,7 +364,7 @@ export class PictureLoader extends TextureLoader {
       const u = URL.createObjectURL(new Blob([buf], { type: `image/${url.match(/\.(\w+)(\?|$)/)?.[1].replace('jpg', 'jpeg')}` }));
       setTimeout(() => URL.revokeObjectURL(u), 60000);
       new ImageLoader().load(u, ok, undefined, no);
-    })).then((img) => { t.image = img; t.needsUpdate = true; done?.(t); }, (e) => failed?.(e));
+    })).then((img) => { t.image = img; t.needsUpdate = true; done?.(t); }, (e) => { if (e?.loadFailure) _lostPictures.push(again); failed?.(e); });
     const t = busyFor() ? new Texture() : super.load(url, done, progress, again);
     if (busyFor()) again();
     return t;

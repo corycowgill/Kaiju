@@ -96,6 +96,12 @@ export class KaijuWrestling {
     return !!action && (action.attacker === actor || (action.defender === actor && action.paired));
   }
 
+  /** Locked, but on its feet where it stood: it punches, or its grab met nothing. */
+  planted(actor) {
+    const action = this.action;
+    return !!action && action.attacker === actor && !action.paired && !action.knockdown && (action.phase === 'punch' || action.phase === 'recover');
+  }
+
   markPlayerStagger() { this.player.stagger = 2.55; }
 
   rivalWantsGrab() {

@@ -780,6 +780,9 @@ export function createTape(opts = {}) {
         if (adding) {
           if (c.parent && c.parent !== p) { const j = c.parent.children.indexOf(c); if (j >= 0) c.parent.children.splice(j, 1); }
           if (c.parent !== p) { p.children.splice(Math.min(b, p.children.length), 0, c); c.parent = p; }
+          // (a pooled layer of puffs goes from one effect to the next, and neither its own matrix nor its group's moves while it is there: nobody
+          // works out anew where it is, and a replay showed the dust of a stomp where the layer's last effect had been)
+          if (c.matrixWorldAutoUpdate) c.matrixWorldNeedsUpdate = true;
         } else if (c.parent === p) {
           const j = p.children.indexOf(c); if (j >= 0) p.children.splice(j, 1); c.parent = null;
         }

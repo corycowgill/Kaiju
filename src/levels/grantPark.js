@@ -209,6 +209,7 @@ function beanGeometry(nu, nv) {
   return g;
 }
 
+let _mirrored = null; // (the last city's)
 /** What it mirrors: the skyline round it, taken once, the first time it is drawn (computers, HIGH). */
 function mirrorOnce(mesh, at, material) {
   let done = false;
@@ -223,9 +224,9 @@ function mirrorOnce(mesh, at, material) {
       cam.position.copy(at); mesh.visible = false; renderer.shadowMap.autoUpdate = false;
       cam.update(renderer, scene);
       pm = new THREE.PMREMGenerator(renderer);
-      const old = material.envMap;
-      material.envMap = pm.fromCubemap(cube.texture).texture; material.needsUpdate = true;
-      old?.dispose();
+      const was = _mirrored; _mirrored = pm.fromCubemap(cube.texture);
+      material.envMap = _mirrored.texture; material.needsUpdate = true;
+      was?.dispose(); // (the target, not its texture: disposing of that alone left 6 MB on the card with every run)
     } catch (e) { console.info('[grant park] the Bean keeps the sky alone:', e.message); }
     mesh.visible = shown; renderer.shadowMap.autoUpdate = auto; renderer.setRenderTarget(target);
     cube?.dispose(); pm?.dispose();

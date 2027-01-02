@@ -16,18 +16,30 @@ export const GRAVITY = 26;
 export const fallScale = (H) => (H <= 15 ? 1 : Math.max(0.36, Math.pow(15 / H, 0.55)));
 
 let RAPIER = null, _loading = null, _failed = false;
-/** Fetch and start the engine (once). Resolves true when it is there, false when it cannot be had. */
-export function loadChunkPhysics() {
+const AGAIN = [5, 20, 60]; // s: a file that was lost or refused is asked for again after so long, and then at the next START
+const _engine = (n) => {
+  if (!n) return import('@dimforge/rapier3d-compat');
+  // (by another address: some browsers remember that one failed, and do not ask again)
+  const at = import.meta.resolve('@dimforge/rapier3d-compat');
+  return import(`${at}${at.includes('?') ? '&' : '?'}again=${n}`);
+};
+let _lost = 0;
+/** Fetch and start the engine (once). Resolves true when it is there, false when it cannot be had now. */
+export function loadChunkPhysics(again = 0) {
   if (RAPIER || _failed) return Promise.resolve(!!RAPIER);
   if (!_loading) {
-    _loading = import('@dimforge/rapier3d-compat').then(async (m) => {
+    let came = false;
+    _loading = _engine(_lost).then(async (m) => {
+      came = true;
       const R = m.default && m.default.init ? m.default : m;
       await R.init();
       RAPIER = R;
       _rehearse();
       return true;
     }).catch((e) => {
-      _failed = true;
+      _loading = null; _lost++;
+      if (came) _failed = true; // (here, and this browser cannot run it: for good)
+      else if (AGAIN[again]) { const t = setTimeout(() => loadChunkPhysics(again + 1), AGAIN[again] * 1000); t.unref?.(); } // (unref: node's tests are not held up)
       console.info('[physics] rigid-body engine not available, pieces fall by the simple rule:', e && e.message ? e.message : e);
       return false;
     });

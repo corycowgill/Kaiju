@@ -787,11 +787,11 @@ test('VS slam lifts the rival and collapses the first building at contact once',
     damage(amount) {this.hits++;this.hp-=amount;this.destroyed=this.hp<=0;}});
   const first = building(43), second = building(63);
   const {wrestling:w,rival,result,step} = await wrestlingFixture([first,second]);
-  w.punch(0);step(.25);assert.equal(result.rivalHits.length,0);
+  w.punch(0);step(.25);assert.equal(result.rivalHits.length,0);assert.ok(w.planted(w.player)&&!w.planted(w.rival),'a punch is thrown from where it stands');
   step(1);assert.equal(result.rivalHits.length,1);
   w.grabInput(0);step(.3);
   assert.equal(w.action.phase,'hold');
-  assert.ok(w.locked(w.player)&&w.locked(w.rival));
+  assert.ok(w.locked(w.player)&&w.locked(w.rival)&&!w.planted(w.player)&&!w.planted(w.rival));
   w.grabInput(0);step(.2);
   assert.ok(rival.root.position.y>0);assert.equal(first.hits,0);
   step(1.1);assert.equal(first.hits,1);assert.ok(first.destroyed);assert.equal(second.hits,0);
@@ -809,7 +809,7 @@ test('VS grapples can be broken and cover prevents grabbing through a wall', asy
   const blocked = await wrestlingFixture([{x:0,z:9,w:11,d:4,h:20}]);
   blocked.wrestling.grabInput(0);
   assert.equal(blocked.wrestling.action.phase,'recover');
-  assert.equal(blocked.wrestling.locked(blocked.wrestling.rival),false);
+  assert.equal(blocked.wrestling.locked(blocked.wrestling.rival),false);assert.ok(blocked.wrestling.planted(blocked.wrestling.player));
 });
 
 test('VS dropkick hits once and a miss commits the attacker to recovery', async () => {
@@ -820,7 +820,7 @@ test('VS dropkick hits once and a miss commits the attacker to recovery', async 
   const miss = await wrestlingFixture();
   miss.rival.root.position.x=40;miss.wrestling.kick(0);miss.step(1);
   assert.equal(miss.wrestling.action.phase,'recover');
-  assert.ok(miss.wrestling.locked(miss.wrestling.player));
+  assert.ok(miss.wrestling.locked(miss.wrestling.player)&&!miss.wrestling.planted(miss.wrestling.player));
   assert.equal(miss.result.rivalHits.length,0);
 });
 

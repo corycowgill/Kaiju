@@ -1947,6 +1947,7 @@ function _takePiece(s, both = false) {
     im.material.defines = defines;
     im.geometry = s.g;
     for (let i = 0; i < 3; i++) { U.uCarveMin.at[i].setScalar(_FBIG); U.uCarveMax.at[i].setScalar(-_FBIG); }
+    U.uCarveG0.value.w = 0; // (it has power: _stFoot)
     im.matrix.identity(); im.matrixWorld.identity();
   } else {
     const U = carveUniforms();
@@ -3674,7 +3675,7 @@ function _stOwnSlots(b) {
   const out = [];
   let bad = false;
   top.traverse((o) => {
-    if (!o.isMesh || !o.visible) return;
+    if (!o.isMesh || !o.visible || o.userData.stays) return; // (stays: a fountain's water is no part of its walls. Cut up with them it was the one see-through wreck in the city: two programs of its own, a second of standing still)
     if (o.isSkinnedMesh || o.isInstancedMesh || Array.isArray(o.material) || !o.geometry.attributes.position) { bad = true; return; }
     out.push({ im: o, idx: -1, m0: o.matrixWorld.clone(), real: true });
   });
@@ -4299,7 +4300,7 @@ function _stFoot(world, st) {
   const top = THREE.MathUtils.clamp(0.9 + 0.05 * Math.min(st.W, st.D), 1.1, 2.0), R = Math.hypot(st.W, st.D) / 2 + Math.max(2, 0.15 * Math.max(st.W, st.D));
   const set = (im) => {
     const U = im.userData.carve;
-    U.uCarveMode.value = 2.25; U.uCarveGlow.value = 0.45; U.uCarveMask.value = null;
+    U.uCarveMode.value = 2.25; U.uCarveGlow.value = 0.45; U.uCarveMask.value = null; U.uCarveG0.value.w = 255; // (an id over 1: no power, carve.js carveDead)
     U.uCarveMin.at[0].set(st.x - R, -_FBIG, st.z - R); U.uCarveMax.at[0].set(st.x + R, top, st.z + R);
     im.material.polygonOffset = true; im.material.polygonOffsetFactor = 1; im.material.polygonOffsetUnits = 2;
     im.frustumCulled = false; im.userData.fallDamage = true; im.userData.structId = 255;

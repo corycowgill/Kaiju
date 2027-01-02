@@ -1674,6 +1674,7 @@ function makeChiLamp() {
 // --------------- the builder ---------------
 export function buildChicago(scene, world, opts, K) {
   const L = opts.first ? _firstLayout : _layout, FIRST = !!opts.first;
+  const bridges = L.bridges.map((br) => ({ ...br })); // (each gets its building noted on it: on the map, which outlives the city, that kept the whole city in memory)
   _firstKit = FIRST;
   if (!L) throw new Error('buildChicago: layout not loaded (call loadLevelData first)');
   const M = mats();
@@ -2010,7 +2011,7 @@ export function buildChicago(scene, world, opts, K) {
       if (lanes.some((l) => l.pts.some((p, i) => { const q = l.pts[i + 1]; if (!q) return false; const ux = q[0] - p[0], uz = q[1] - p[1], len = Math.hypot(ux, uz) || 1, t = ((x - p[0]) * ux + (z - p[1]) * uz) / len; return t > -3 && t < len + 3 && Math.abs((x - p[0]) * uz - (z - p[1]) * ux) / len < 1.5 && Math.abs(ux * e.dx + uz * e.dz) / len > 0.9; }))) e.median = 0.3;
     }
   }
-  levelBridges(carNet, L.bridges.filter((br) => br.carries !== 'rail'));
+  levelBridges(carNet, bridges.filter((br) => br.carries !== 'rail'));
   K.setCarNet(carNet);
 
   // ---- parks ----
@@ -2659,7 +2660,7 @@ export function buildChicago(scene, world, opts, K) {
   if (bridgeGLB) {
     // Instanced GLB bridges: fitted inside each bridge's footprint (uniform
     // scale), destructible like any instanced GLB building
-    for (const br of L.bridges) {
+    for (const br of bridges) {
       const c = Math.abs(Math.cos(br.rotY)), s = Math.abs(Math.sin(br.rotY));
       const aw = br.width * c + br.length * s, ad = br.width * s + br.length * c;
       const b = new K.Building(br.x, br.z, aw, ad, 3, { skipWindows: true });
@@ -2695,7 +2696,7 @@ export function buildChicago(scene, world, opts, K) {
       return im;
     });
     const mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
-    L.bridges.forEach((br, i) => {
+    bridges.forEach((br, i) => {
       mtx.compose(new THREE.Vector3(br.x, sunk ? -1.09 : 0, br.z), q.setFromAxisAngle(up, br.rotY), new THREE.Vector3(br.width / W0, 1, br.length / L0));
       for (const im of ims) im.setMatrixAt(i, mtx);
       const c = Math.abs(Math.cos(br.rotY)), s = Math.abs(Math.sin(br.rotY));

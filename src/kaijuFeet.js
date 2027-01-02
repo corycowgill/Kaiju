@@ -180,6 +180,7 @@ const UP = 1.1, DOWN = 0.5;    // u over where the ankle is when the foot stands
 const SINK = 2.05, RISE = 0.7; // u: the deepest a full-sized body goes down into the ground it stands on (stomped four times in one place, a hole is that deep: groundPrints.js LAND, groundDamage.js AGAIN), and the highest up onto it
 const DRAWN = 1.4, LET = 0.5;  // u: how far a leg draws its foot up to ground that lies higher than the body stands, and lets it down to lower
 const TILT = 0.26;             // rad: how far a sole lies down on a slope
+const SETTLE = 0.06;           // s: from a foot in the air to one that stands, and back
 const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 /** The two feet of one kaiju (a model of kaijuLoader.js), read off its bones once a frame. */
@@ -191,7 +192,7 @@ export class Feet {
     /** x, z, yaw: under the ankle, and the way the toes point; lift: u over where it stands, at full size; speed: along the
      *  ground, u/s at full size; up: it has been in the air; stands: 0..1; mud: so many muddy prints it has still in it (groundPrints.js) */
     this.foot = SIDES.map((s, i) => ({ side: i, sole: this.soles[i], ankle: bone(s + 'Foot'), ball: bone(s + 'ToeBase'), x: 0, z: 0, yaw: 0, lift: 0, speed: 0, up: false, stands: 1,
-      mud: 0, low: 0, h: 0, gx: 0, gz: 0 })); // (low: u from its lowest part to where it would stand; the ground under it: how high, and how it slopes)
+      mud: 0, low: 0, h: 0, gx: 0, gz: 0, rests: 1 })); // (low: u from its lowest part to where it would stand; the ground under it: how high, and how it slopes; rests: stands, by and by: plant)
     // the legs, where thigh, shin and foot hang on each other: as the clip has them (was), and as they were bent here (now)
     this.legs = this.foot.map((f, i) => [bone(SIDES[i] + 'UpLeg'), bone(SIDES[i] + 'Leg'), f.ankle]);
     if (this.legs.every(([u, l, a]) => u && l && l.parent === u && a.parent === l)) for (const L of this.legs) { L.was = L.map(() => new THREE.Quaternion()); L.now = L.map(() => new THREE.Quaternion()); L.bent = false; }
@@ -281,8 +282,10 @@ export class Feet {
     const k = this.k, held = sm(0, 1, this.hold) * sm(0.3, 0.5, this.tall); // (one that falls down dead is let go as its hips come down)
     if (!held) return;
     for (const f of this.foot) {
-      // (one that does not stand, or only on its toes, is drawn up no further than out of the ground)
-      const w = f.stands * held, off = Math.max(-LET * k, Math.min(DRAWN * k, f.h - y)), up = Math.max(off * w, (off - f.low * k) * held), g = Math.hypot(f.gx, f.gz), tilt = Math.min(TILT, Math.atan(g)) * w;
+      // (one that does not stand, or only on its toes, is drawn up no further than out of the ground. At a run a foot is down from one
+      // picture to the next: it comes to its height and its slope in a few, or it jumped up by all of it on its way down)
+      f.rests += Math.max(-dt / SETTLE, Math.min(dt / SETTLE, f.stands - f.rests));
+      const w = f.rests * held, off = Math.max(-LET * k, Math.min(DRAWN * k, f.h - y)), up = Math.max(off * w, (off - f.low * k) * held), g = Math.hypot(f.gx, f.gz), tilt = Math.min(TILT, Math.atan(g)) * w;
       if (Math.abs(up) > 0.01 * k || tilt > 0.01) this._bend(f, up, g, tilt);
     }
   }

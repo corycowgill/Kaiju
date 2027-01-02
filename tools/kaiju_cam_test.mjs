@@ -78,6 +78,18 @@ test('kaiju cam tape: winds back to the start and forward to every sample, exact
   assert.equal(snapshot(W, () => [custom]), end, 'and back to the end of the run');
 });
 
+test('kaiju cam tape: a pooled layer that goes from one still group to another stands where each of them is', () => {
+  const scene = new THREE.Scene(), tape = createTape({ rate: 20 }), layer = new THREE.Mesh(new THREE.PlaneGeometry(), new THREE.MeshBasicMaterial());
+  scene.matrixAutoUpdate = false; layer.matrixAutoUpdate = false; layer.userData.poolKey = 'puff'; // (as game.js has its scene)
+  const effect = (x) => { const g = new THREE.Group(); g.position.x = x; g.updateMatrix(); g.matrixAutoUpdate = false; g.add(layer); scene.add(g); return g; }; // (powerVfx.js PowerEffect)
+  const at = () => { scene.updateMatrixWorld(); return layer.matrixWorld.elements[12]; };
+  tape.start(scene, 0); let g = null; const was = [];
+  for (let f = 1; f <= 90; f++) { const t = f / 60; if (f === 20 || f === 50) { if (g) { scene.remove(g); g.remove(layer); } g = effect(f); } const x = g ? at() : null; tape.sample(t); was.push([t, x]); }
+  tape.stop();
+  for (const order of [[1.2, 0.6, 1.2], [0.6, 0.1, 0.6]]) for (const t of order) { tape.view(t); if (t > 0.5) assert.equal(at(), was.find((w) => w[0] >= t - 1e-6)[1], `at ${t} s`); }
+  tape.clear?.();
+});
+
 test('kaiju cam tape: what the game hands it outside the scene graph (arrays, channels, uniforms)', () => {
   const W = world();
   const tape = createTape({ rate: 20 });

@@ -478,7 +478,10 @@ class Audio {
   _now() { return this.ctx.currentTime; }
 
   // Pick per-kaiju beam/roar/charge samples. Takes the monsters.js variant key.
-  setMonster(variant) { this._kaiju = variant || 'gorrak'; this.loadOwn(this._kaiju); }
+  setMonster(variant) {
+    this._kaiju = variant || 'gorrak'; this.loadOwn(this._kaiju);
+    const lost = this._lostSfx; this._lostSfx = null; if (lost) this._loadBank([...lost]); // (samples that were lost on the way in the last START)
+  }
 
   // ============ Sampled SFX ============
   // Fetch + decode every sample in the bank (a few at a time). OGG Vorbis
@@ -509,6 +512,8 @@ class Audio {
     const worker = async () => {
       while (jobs.length) {
         const [name, i, base] = jobs.shift();
+        if (this.sfx[name]?.[i]) continue;
+        let lost = false;
         for (const ext of M4A_SFX.has(name) ? extsM4a : exts) {
           try {
             const dir = COMBAT_SFX.has(name) ? SFX_DIR + 'combat-v1/' : SFX_DIR;
@@ -518,9 +523,10 @@ class Audio {
             });
             buf._ext = ext;
             (this.sfx[name] || (this.sfx[name] = []))[i] = buf;
-            break;
-          } catch (e) { /* try next format */ }
+            lost = false; break;
+          } catch (e) { lost ||= !!e?.loadFailure; /* try next format */ }
         }
+        if (lost) (this._lostSfx ||= new Set()).add(name);
       }
     };
     await Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);

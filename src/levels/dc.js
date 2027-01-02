@@ -49,6 +49,7 @@ import { buildHonor } from './dcHonor.js';
 import { TownPeople, loadTownPeople, wallsOf } from './townPeople.js';
 import { loadStatues } from './dcStatues.js';
 import { peopleTown } from './dcPeople.js';
+const _TINT = { get() { return _stoneOf(this.glbUrl || this._pick); } };
 
 // Real buildings from tools/chicago_buildings (KAIJU_CITY=dc): one-off models at true size on their
 // own footprints, each replacing the layout's kit blocks it lists. Desktop only unless marked.
@@ -826,7 +827,7 @@ export function buildDc(scene, world, opts, K) {
     picked.get(k).push(pick);
     const fill = o.h < 18;
     // (read at the collapse: a fill row may have placed another kit piece than the pick)
-    Object.defineProperty(b, 'debrisTint', { get() { return _stoneOf(this.glbUrl || pick); } });
+    b._pick = pick; Object.defineProperty(b, 'debrisTint', _TINT);
     K.queueGLB({ url: pick, h: o.h, building: b, maxW: aw, maxD: ad, rotY: o.rotY || 0, pool: hand || _bucketDefs(LK.bucket(o.h), tri).map((g) => g.url), stretch: 1.3, fill, vary: !!hand, split: hand ? 0.35 : 0 });
   };
   for (const o of L.buildings) if (!(lite && o.phoneSkip) && !(/^fill_/.test(o.id) && inRingBox(o.x, o.z, 12, 12))) placeBlock(o); // (what tools/infill_layout.mjs put on bare ground gives way to the Title Match's ring)

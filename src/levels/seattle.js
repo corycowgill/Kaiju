@@ -58,6 +58,7 @@ import { loadParks, settleParks, inParks, parkZones, buildParks, crowded } from 
 import { WEDGES } from './seattleSquares.js';
 import { Waters, Beds, within } from './seattleParkKit.js';
 import { launchBoats } from './seattleBoats.js';
+const _TINT = { get() { return _stoneOf(this.glbUrl || this._pick); } };
 
 // Real buildings from tools/chicago_buildings (KAIJU_CITY=seattle): one-off models at true size on their
 // own footprints, each replacing the layout's kit blocks it lists. Desktop only unless marked.
@@ -1080,7 +1081,7 @@ export function buildSeattle(scene, world, opts, K) {
     picked.get(k).push(pick);
     const fill = o.h < 18;
     // (read at the collapse: a fill row may have placed another kit piece than the pick)
-    Object.defineProperty(b, 'debrisTint', { get() { return _stoneOf(this.glbUrl || pick); } });
+    b._pick = pick; Object.defineProperty(b, 'debrisTint', _TINT);
     orient(b, o.w, o.d, o.rotY);
     K.queueGLB({ url: pick, h: o.h, building: b, maxW: aw, maxD: ad, rotY: o.rotY || 0, pool: _sizedDefs(o.h, o.style, quarter).map((g) => g.url), stretch: 1.3, fill, lot: lotOf(o.w, o.d, o.rotY), y0: deckUnder(o.x, o.z, o.w, o.d, o.rotY), roof: roofFor(o, rnd) });
   };

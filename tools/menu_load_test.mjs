@@ -27,6 +27,16 @@ test('START builds the city it is asked for, with all it is made of', () => {
   for (const step of ['loadLevelData(city)', '_cityModels(city, ', '_teardownScene()', 'releaseLevels(', 'buildWorldCity()']) assert.ok(sw.includes(step), step);
 });
 
+test('a city that is gone is let go of: nothing that outlives it names its houses', () => {
+  const levels = fs.readdirSync(new URL('../src/levels/', import.meta.url)).filter((f) => f.endsWith('.js')).map((f) => [f, src('src/levels/' + f)]);
+  // (a getter made anew for each house keeps the list of them all, for as long as the browser remembers the shape of a house)
+  for (const [f, s] of levels) assert.doesNotMatch(s, /defineProperty\(b, '\w+', \{/, f);
+  const build = game.slice(game.indexOf('function buildWorldCity()'), game.indexOf('buildCity(scene, world')), forget = game.match(/^function _kcForget\(\) .*$/m)[0];
+  for (const k of ['people', 'dcTrains', 'rails', 'metra', 'trafficSignals', 'crowdHit']) { assert.ok(levels.some(([, s]) => s.includes(`world.${k} = `)), k); assert.match(build, new RegExp(`world\\.${k} = [^;]*null;`), k); }
+  for (const k of ['_c', '_v', '_d']) assert.match(forget, new RegExp(`_kcMovers\\.${k}\\.length = [^;]*0;`), k);
+  assert.doesNotMatch(src('src/levels/chicago.js'), /of L\.bridges\)|L\.bridges\.forEach/); // (a bridge's building is noted on a copy, not on the map)
+});
+
 test('nothing is drawn behind the menu, and phones fetch no city there', () => {
   assert.match(game, /const unseen = !state\.kaiju && _menuVisible\(\)/);
   assert.match(game, /async function _getAhead\(\) \{\n  if \(isMobile \|\| navigator\.connection\?\.saveData\) return;/);

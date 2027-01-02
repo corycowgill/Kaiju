@@ -60,6 +60,8 @@ test('a main comes up in a hole in a street, beside the legs, in front rather th
   const S = street([[0, 0, 9, 1.6]]), p = burstAt(S.ground, 0, 0, 0, -1, [{ x: 3, z: 0 }, { x: -3, z: 0 }]); assert.ok(p); const [x, z] = p;
   assert.ok(Math.abs(x) > 3 && z <= 1, `${x}, ${z}`); assert.ok(S.field.restAt(x, z) < -0.4);
   assert.equal(burstAt(street([[0, 0, 9, 1.6]], (X) => (Math.abs(X - 5) < 2 ? KIND.PAVING : KIND.GRASS)).ground, 0, 0, 0, -1), null, 'a path in a park');
+  for (const wide of [2, 3]) assert.equal(burstAt(street([[0, 0, 9, 1.6]], (X) => (Math.abs(X - 5) < wide / 2 ? KIND.ASPHALT : KIND.GRASS)).ground, 0, 0, 0, -1), null, `a path of asphalt, ${wide} u wide`);
+  for (const verge of [KIND.GRASS, KIND.PAVING, KIND.LOT]) assert.ok(burstAt(street([[0, 0, 9, 1.6]], (X) => (Math.abs(X) < 5 ? KIND.ASPHALT : verge)).ground, 0, 0, 0, -1), 'a street of two lanes, with a lawn on both sides too');
   assert.ok(burstAt(street([[0, 0, 9, 1.6]], (X) => (X > 9 ? KIND.ASPHALT : KIND.PAVING)).ground, 0, 0, 0, -1)[0] > 2, 'a pavement: on its street side');
   assert.equal(burstAt(street([[0, 0, 9, 1.6]], () => KIND.GRASS).ground, 0, 0, 0, -1), null); assert.equal(burstAt(street([]).ground, 0, 0, 0, -1), null);
 });
