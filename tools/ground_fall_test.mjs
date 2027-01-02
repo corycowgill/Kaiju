@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
-import { GroundField, KIND, boxDist, sag, bowl, AREA } from '../src/groundField.js';
+import { GroundField, KIND, boxDist, planDist, sag, bowl, AREA } from '../src/groundField.js';
 import * as W from '../src/groundWeight.js';
 
 const field = (kind = KIND.PAVING) => { const F = new GroundField({ tiles: 300, surface: { at: () => kind, clear: () => 25 } }); F.sun = { x: 0.5, y: 0.5, z: 0.3 }; F.now = 1; return F; };
@@ -43,8 +43,8 @@ test('while a replay runs nothing new is written', () => {
 
 // (groundFall.js as it stands, its imports put by)
 const src = fs.readFileSync(new URL('../src/groundFall.js', import.meta.url), 'utf8').replaceAll('\r\n', '\n').replace(/^import .*$/gm, '').replace(/^export /gm, '');
-const V3 = class { set() { return this; } }, made = (cracks) => new Function('THREE', 'emitGrit', 'addGroundCracks', 'boxDist', 'isMobile', 'Q_LOW', ...Object.keys(W), src + '\nreturn { sagSize, fellOnStreet, towerLies, lumpFalls, groundBlow, groundSkid, bodyFalls, tickFallGround, resetFallGround };')(
-  { Vector3: V3, Quaternion: V3, Matrix4: V3 }, () => {}, (...a) => cracks.push(a), boxDist, false, false, ...Object.values(W));
+const V3 = class { set() { return this; } }, made = (cracks) => new Function('THREE', 'emitGrit', 'addGroundCracks', 'boxDist', 'planDist', 'isMobile', 'Q_LOW', ...Object.keys(W), src + '\nreturn { sagSize, onLotOf, fellOnStreet, towerLies, lumpFalls, groundBlow, groundSkid, bodyFalls, tickFallGround, resetFallGround };')(
+  { Vector3: V3, Quaternion: V3, Matrix4: V3 }, () => {}, (...a) => cracks.push(a), boxDist, planDist, false, false, ...Object.values(W));
 const stage = () => {
   const asked = [], cracks = [], say = (k) => (...a) => { asked.push([k, ...a]); return true; };
   const ground = { field: { at: new Map(), restAt: () => 0, brokenAt: () => 0 }, solid: () => true, walls: () => [], crater: say('crater'), trench: say('trench'), sag: say('sag') };
@@ -56,6 +56,12 @@ test('the bigger it was the deeper the street: a house only cracks it', () => {
   fall.fellOnStreet(world, { x: 0, z: 0, W: 8, D: 8, H: 4 }); assert.equal(asked.length, 0); assert.ok(cracks.length > 0);
   fall.fellOnStreet(world, { x: 0, z: 0, W: 12, D: 12, H: 50 }); assert.equal(asked.length, 1); assert.equal(asked[0][0], 'sag');
   fall.fellOnStreet(world, { x: 600, z: 0, W: 12, D: 12, H: 50 }); fall.fellOnStreet(world, { x: 0, z: 0, W: 12, D: 12, H: 50, b: { isBridge: true } }); assert.equal(asked.length, 1);
+});
+test('the street is told what of its lot a building stood on, and what falls beside that leaves its own hole', () => {
+  const { fall, world, asked } = stage(), cells = Uint8Array.from({ length: 64 }, (_, k) => (Math.hypot((k % 8) - 3.5, ((k / 8) | 0) - 3.5) < 4.1 ? 1 : 0)), plan = { nx: 8, nz: 8, sx: 3, sz: 3, cells };
+  fall.fellOnStreet(world, { x: 0, z: 0, W: 24, D: 24, H: 30, plan }); assert.equal(asked[0].at(-1).plan, plan);
+  const b = { destroyed: true, x: 0, z: 0, w: 24, d: 24, obb: { c: 1, s: 0, hw: 12, hd: 12 }, _st: { x: 0, z: 0, c: 1, s: 0, plan } };
+  assert.ok(fall.onLotOf(b, 0, 0) && fall.onLotOf(b, 11, 0)); assert.equal(fall.onLotOf(b, 11.5, 11.5), false); assert.equal(fall.onLotOf({ ...b, _st: null }, 11.5, 11.5), true); assert.equal(fall.onLotOf({ ...b, destroyed: false }, 0, 0), false);
 });
 test('a rain of shells leaves so many at a time', () => {
   const { fall, world, asked, cracks } = stage();

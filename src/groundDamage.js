@@ -142,7 +142,7 @@ export class GroundDamage {
   /** A building of w x d came down on its lot, its heap reaching `heap` u past the walls: the lot goes down, and the street round it
    *  breaks and sags toward it. o.speed: how fast that runs out (u/s); o.arms: how many cracks run on from it; o.seed: its pattern. */
   sag(x, z, w, d, rot, depth, wide, o = {}) {
-    return this._ask(sag({ x, z, W: w, D: d, rot, depth, wide, heap: o.heap ?? 1, seed: o.seed ?? this.seed++ % 97 + 1, arms: o.arms ?? 7 }), { speed: 6, ...o });
+    return this._ask(sag({ x, z, W: w, D: d, rot, depth, wide, heap: o.heap ?? 1, seed: o.seed ?? this.seed++ % 97 + 1, arms: o.arms ?? 7, plan: o.plan }), { speed: 6, ...o });
   }
   /** Dents that what falls leaves (groundWeight.js): worked out from what lay there already, so not deepened here, nor run again. */
   dent(shape, o = {}) { this.asked.push({ shape, o: { t: this.world.time, ...o } }); return shape; }

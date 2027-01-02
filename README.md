@@ -435,7 +435,10 @@ building is whole, 2.7 times over.
 - **What is left.** Where little of the ground floor stands, the foot of the building's own
   walls is left, broken off ragged a storey or two up along its real plan, with its ground
   slab. Rubble stays where parts of the building were crushed against the street, so a tower
-  that went over lies along the street it fell on. The dust and the burn on the ground are
+  that went over lies along the street it fell on. Nothing of a fallen building has power any
+  more: its windows and lamps are out, and dust (in winter snow) settles on each piece as it
+  lands; a torn building that stands keeps its lights (`src/wrestling/carve.js`, by the game's
+  clock, so a replay turns them on again). The dust and the burn on the ground are
   the shape of the lot, and the mound under it all is turned with the lot.
 - **About to go.** A building whose structure is near giving way (its hardest-pressed cells have
   little left), or with under a third of its health, leans a few degrees toward its weak side
@@ -642,7 +645,8 @@ of (`src/groundWeight.js`: glass towers 0.65, concrete 1, masonry 1.5, timber 0.
 it lands on give the depth of its dent; sideways speed makes a gouge; soft ground gives more and throws up a lip, and
 a light landing only cracks the paving. Landings on one spot are added up in a ledger, each adding less than the last,
 and small rubble is pooled there. A fallen building also presses its lot down by its height, its stone and how
-much of it has come down (`src/groundFall.js`), and pieces lie in the dents they made. Only so many tiles may be broken
+much of it has come down (`src/groundFall.js`), and pieces lie in the dents they made. What goes down is the plan the building
+really stood on (`planDist` in `src/groundField.js`), not the square round it: lawn it did not stand on stays lawn. Only so many tiles may be broken
 at a time (fewer on LOW and phones), the heaviest first; the rest crack the street.
 
 **What stands on it goes with it** (`src/groundStand.js`): cars, units, trees, lamps, wrecks, rubble and people follow

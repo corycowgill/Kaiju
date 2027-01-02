@@ -12,7 +12,7 @@
 import * as THREE from 'three';
 import { emitGrit } from './grit.js';
 import { addGroundCracks } from './groundCracks.js';
-import { boxDist, isHard } from './groundField.js';
+import { boxDist, isHard, planDist } from './groundField.js';
 import { configureWeight, resetWeight, tickWeight, sinkDents, sagUnder, comesDown, crumb, comesToLie, boxPrint, WEIGHT } from './groundWeight.js';
 import { isMobile, Q_LOW } from './quality.js';
 
@@ -32,7 +32,7 @@ const _shocks = [];           // streets giving way now: { x, z, hw, hd, c, s, t
 export const groundOf = (world) => { const g = world && world.ground; return g && g.field && g.field.at instanceof Map ? g : null; };
 
 /** A building has landed on its lot: o: { x, z, W, D, H, rot, size 0..1, color, b, share: how much of it has come down so far (0..1);
- *  again: it has sunk before, with less of it; quiet: it only settles; load: how heavy it is, 1: an ordinary one of concrete (groundWeight.js). */
+ *  plan: what of its lot it stood on (groundField.js planDist); again: it has sunk before, with less of it; quiet: it only settles; load: how heavy it is, 1: an ordinary one of concrete (groundWeight.js). */
 export function fellOnStreet(world, o) {
   const G = groundOf(world), b = o.b;
   if (!G || (b && (b.isBridge || b.onWater || b.hangs || b.fest || b.isFence)) || (world.isWater && world.isWater(o.x, o.z))) return;
@@ -48,24 +48,25 @@ export function fellOnStreet(world, o) {
     return;
   }
   const heap = 0.5 + 0.05 * Math.max(o.W, o.D), seed = 1 + Math.abs(Math.round(o.x * 7 + o.z * 13)) % 96; // (its own, so that it sinks along the same cracks a second time)
-  const lot = G.sag(o.x, o.z, o.W, o.D, rot, S.depth, S.wide, { heap, seed, speed: SPEED, but: b || null, arms: clamp(Math.round(3 + R * 0.25 + S.wide * 0.3), 4, 11) });
+  const lot = G.sag(o.x, o.z, o.W, o.D, rot, S.depth, S.wide, { heap, seed, speed: SPEED, but: b || null, plan: o.plan || null, arms: clamp(Math.round(3 + R * 0.25 + S.wide * 0.3), 4, 11) });
   if (!lot) return;
   sinkDents(lot);
-  const c = Math.cos(rot), s = Math.sin(rot);
+  const c = Math.cos(rot), s = Math.sin(rot), on = planDist(o.plan);
   // (the cracks go on into whole street: stars with their middles in the broken part, so that only their arms show)
   if (o.H >= 15 && !o.again) for (let k = 0, n = clamp(Math.round((o.W + o.D) / 9) + 2, 4, isMobile ? 4 : 9); k < n; k++) {
-    const a = (k + Math.random() * 0.7) / n * Math.PI * 2, e = edgeOf(o.W / 2, o.D / 2, a, S.wide * 0.72), x = o.x + c * e.u + s * e.v, z = o.z - s * e.u + c * e.v;
+    const a = (k + Math.random() * 0.7) / n * Math.PI * 2, e = edgeOf(o.W / 2, o.D / 2, a, S.wide * 0.72, on), x = o.x + c * e.u + s * e.v, z = o.z - s * e.u + c * e.v;
     addGroundCracks(world.scene, x, z, 7 + Math.random() * 5);
   }
   // (one shake for the whole of it, by its mass and how near it is: pieces landing do not move the camera)
   const kp = world.kaijuPos, far = kp && Number.isFinite(kp.x) ? Math.hypot(kp.x - o.x, kp.z - o.z) : 60, mag = S.depth * 1.5 * clamp(1.25 - far / 170, 0, 1);
   if (S.depth > 0.55 && mag > 0.15 && !o.quiet) world.shake?.(mag, 0.45 + S.depth * 0.35);
-  if (_shocks.length < (isMobile ? 2 : 5) && typeof world.time === 'number') _shocks.push({ x: o.x, z: o.z, hw: o.W / 2, hd: o.D / 2, c, s, t0: world.time, heap, wide: S.wide, deep: S.depth, size: o.size || 0, color: o.color || null, next: 0, k: Math.random() * 6 });
+  if (_shocks.length < (isMobile ? 2 : 5) && typeof world.time === 'number') _shocks.push({ x: o.x, z: o.z, hw: o.W / 2, hd: o.D / 2, on, c, s, t0: world.time, heap, wide: S.wide, deep: S.depth, size: o.size || 0, color: o.color || null, next: 0, k: Math.random() * 6 });
 }
 const _e = { u: 0, v: 0 };
-/** The point `out` past the edge of a box of half sizes hw, hd, the way a. */
-function edgeOf(hw, hd, a, out) {
-  const ca = Math.cos(a), sa = Math.sin(a), r = Math.min((hw + out) / Math.max(1e-3, Math.abs(ca)), (hd + out) / Math.max(1e-3, Math.abs(sa)));
+/** The point `out` past the edge of a box of half sizes hw, hd, the way a; on: or past that of the building in it (planDist). */
+function edgeOf(hw, hd, a, out, on = null) {
+  const ca = Math.cos(a), sa = Math.sin(a); let r = Math.min((hw + out) / Math.max(1e-3, Math.abs(ca)), (hd + out) / Math.max(1e-3, Math.abs(sa)));
+  if (on) while (r > 1 && on(ca * r, sa * r) > out) r--;
   _e.u = ca * r; _e.v = sa * r; return _e;
 }
 /** Once a frame: dust and grit out of the cracks as they open. */
@@ -78,7 +79,7 @@ export function tickFallGround(world, now) {
     q.next = now + 0.07;
     const out = Math.max(0, t - 0.15) * SPEED;
     for (let n = 0; n < (isMobile ? 1 : q.deep > 0.8 ? 3 : 2); n++) {
-      const a = (q.k += 2.39996), e = edgeOf(q.hw, q.hd, a, Math.min(q.heap + q.wide, out) * (0.75 + 0.3 * Math.random())), x = q.x + q.c * e.u + q.s * e.v, z = q.z - q.s * e.u + q.c * e.v;
+      const a = (q.k += 2.39996), e = edgeOf(q.hw, q.hd, a, Math.min(q.heap + q.wide, out) * (0.75 + 0.3 * Math.random()), q.on), x = q.x + q.c * e.u + q.s * e.v, z = q.z - q.s * e.u + q.c * e.v;
       if (world.isWater && world.isWater(x, z)) continue;
       emitGrit(world.scene, _v.set(x, 0.1, z), 5 + Math.round(q.deep * 6), { spread: 1.4, speed: [0.5, 2.5], up: [3, 6 + 5 * q.deep], size: [0.08, 0.2 + 0.16 * q.deep], color: q.color || 0x77716a });
       if (n < 2) world.spawnDustBurst?.(new THREE.Vector3(x, 0, z), 1.3 + 1.4 * q.deep, 2);
@@ -124,7 +125,9 @@ const _lot = [0, 0, 1, 0, 0, 0];
 function onLotOf(b, x, z) {
   if (!b || !b.destroyed) return false;
   const o = b.obb; _lot[0] = b.x; _lot[1] = b.z; _lot[2] = o ? o.c : 1; _lot[3] = o ? o.s : 0; _lot[4] = o ? o.hw : b.w / 2; _lot[5] = o ? o.hd : b.d / 2;
-  return boxDist(_lot, x, z) < 0.8;
+  if (boxDist(_lot, x, z) >= 0.8) return false;
+  const st = b._st, on = st && planDist(st.plan); if (!on) return true;
+  const dx = x - st.x, dz = z - st.z; return on(st.c * dx - st.s * dz, st.s * dx + st.c * dz) < 0.8;
 }
 /** A lump (a slab, a block of rubble, a chunk of wall) lands: size: its sides [x, y, z] (u), or how many u3 it is; q: how it is turned (x, y, z, w; or
  *  an array), if that is known; v: how fast it is going (u/s); heavy: what a unit cube of it weighs (groundWeight.js); who: the building it is of. */
