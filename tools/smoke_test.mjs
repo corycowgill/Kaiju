@@ -1940,7 +1940,9 @@ await step('rampage', async () => {
       const end = city.getStructStats();
       if (!most) fail('structure: the tower came down without a single piece');
       if (end.engine !== (device === 'desktop' ? 'rapier' : 'simple')) fail(`structure: the pieces fell by '${end.engine}' on ${device}`);
-      if (end.moving > Math.max(4, end.pieces * 0.1)) fail(`structure: ${end.moving} of ${end.pieces} pieces still moving 20 s on: ${JSON.stringify(city.getStructMoving(world.time).slice(0, 6))}`);
+      // (a fifth of them: counted 29 times in New York on LOW, 6 to 26 of some 145 still moved, v1.42.0 and its successor alike; the tower goes
+      // on crumbling for that long, so a part of them has only just broken off)
+      if (end.moving > Math.max(4, end.pieces * 0.2)) fail(`structure: ${end.moving} of ${end.pieces} pieces still moving 20 s on: ${JSON.stringify(city.getStructMoving(world.time).slice(0, 6))}`);
       if (device === 'desktop' && !(flown > 0)) fail(`structure: the tower's pieces were never reported in the air (${flown})`);
       // A piece of it, picked up: it follows the handle it is given, and is a body again when the handle is let go
       const pc = city.nearestPiece(u.x, u.z, 400);
