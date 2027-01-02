@@ -39,6 +39,13 @@ export function kindOf(m, own = '') {
 }
 
 const _box = new THREE.Box3();
+/** How far every square of a grid w wide is from those that are 0 already, ten to a step, fourteen to a slanting one: twice over it. */
+function chamfer(F, w) {
+  const n = F.length;
+  for (let o = w + 1; o < n - w - 1; o++) { let m = F[o], v; if (!m) continue; if ((v = F[o - 1] + 10) < m) m = v; if ((v = F[o - w] + 10) < m) m = v; if ((v = F[o - w - 1] + 14) < m) m = v; if ((v = F[o - w + 1] + 14) < m) m = v; F[o] = m; }
+  for (let o = n - w - 2; o > w; o--) { let m = F[o], v; if (!m) continue; if ((v = F[o + 1] + 10) < m) m = v; if ((v = F[o + w] + 10) < m) m = v; if ((v = F[o + w + 1] + 14) < m) m = v; if ((v = F[o + w - 1] + 14) < m) m = v; F[o] = m; }
+  return F;
+}
 
 export class GroundSurface {
   constructor(bounds, pad = 24) {
@@ -115,10 +122,9 @@ export class GroundSurface {
       }
     }
     for (let j = 0, o = 0; j < d; j++) for (let i = 0; i < w; i++, o++) {
-      const x = x0 + i + 0.5, z = z0 + j + 0.5;
-      if (shut[o] & 2) shut[o] |= 8;
-      if (box && x > box[0] - 3 && x < box[1] + 3 && z > box[2] - 3 && z < box[3] + 3) shut[o] |= 16;
-      if (kind[o] === KIND.WATER) shut[o] |= 4;
+      let s = shut[o]; if (s & 2) s |= 8; if (kind[o] === KIND.WATER) s |= 4;
+      if (box) { const x = x0 + i + 0.5, z = z0 + j + 0.5; if (x > box[0] - 3 && x < box[1] + 3 && z > box[2] - 3 && z < box[3] + 3) s |= 16; }
+      if (s !== shut[o]) shut[o] = s;
     }
     // (the level's own word for what is open below: dear to ask, so every third square is, and round what it finds all of them)
     if (hollow) {
@@ -147,13 +153,11 @@ export class GroundSurface {
     }
     for (let o = 0; o < kind.length; o++) { const s = shut[o]; if (s) kind[o] = s & 16 ? KIND.DECK : s & 8 ? KIND.HOLLOW : s & 4 && !(s & 1) ? KIND.WATER : KIND.DECK; }
     if (isWater) this._piers();
-    // (a chamfer: twice over the grid, straight and slanting steps)
     const R = this.room = new Uint8Array(w * d);
     for (let o = 0; o < R.length; o++) R[o] = isBlocked(kind[o]) ? 0 : big;
     for (let i = 0; i < w; i++) R[i] = R[(d - 1) * w + i] = 0;
     for (let j = 0; j < d; j++) R[j * w] = R[j * w + w - 1] = 0;
-    for (let o = w + 1; o < w * (d - 1) - 1; o++) if (R[o]) R[o] = Math.min(R[o], R[o - 1] + 10, R[o - w] + 10, R[o - w - 1] + 14, R[o - w + 1] + 14);
-    for (let o = w * (d - 1) - 2; o > w; o--) if (R[o]) R[o] = Math.min(R[o], R[o + 1] + 10, R[o + w] + 10, R[o + w + 1] + 14, R[o + w - 1] + 14);
+    chamfer(R, w);
     this.top = this.shut = null;
     return this;
   }
@@ -162,20 +166,15 @@ export class GroundSurface {
   _piers() {
     const { w, d, kind } = this, cw = w >> 1, cd = d >> 1, wet = new Uint8Array(cw * cd), far = new Uint8Array(cw * cd), r = PIER * 5; // (ten to a step of two units)
     for (let j = 0, o = 0; j < cd; j++) for (let i = 0; i < cw; i++, o++) { const q = j * 2 * w + i * 2, k = (kind[q] === KIND.WATER) + (kind[q + 1] === KIND.WATER) + (kind[q + w] === KIND.WATER) + (kind[q + w + 1] === KIND.WATER); if (k > 1) wet[o] = 1; }
-    const sweep = (F) => {
-      for (let o = cw + 1; o < F.length - cw - 1; o++) if (F[o]) F[o] = Math.min(F[o], F[o - 1] + 10, F[o - cw] + 10, F[o - cw - 1] + 14, F[o - cw + 1] + 14);
-      for (let o = F.length - cw - 2; o > cw; o--) if (F[o]) F[o] = Math.min(F[o], F[o + 1] + 10, F[o + cw] + 10, F[o + cw + 1] + 14, F[o + cw - 1] + 14);
-      return F;
-    };
     for (let o = 0; o < far.length; o++) far[o] = wet[o] ? 0 : 200;
-    sweep(far);
+    chamfer(far, cw);
     // (decks beside the water are the quay's edge)
     for (let j = 0, o = 0; j < cd; j++) for (let i = 0; i < cw; i++, o++) if (far[o] && far[o] < 60 && kind[j * 2 * w + i * 2] === KIND.DECK) wet[o] = 1;
     for (let o = 0; o < far.length; o++) far[o] = wet[o] ? 0 : 200;
-    sweep(far);
+    chamfer(far, cw);
     const near = new Uint8Array(cw * cd); // (how far from the middle of a disc that fits)
     for (let o = 0; o < near.length; o++) near[o] = far[o] > r ? 0 : 200;
-    sweep(near);
+    chamfer(near, cw);
     const heap = [], seen = new Uint8Array(cw * cd), thin = (o) => !wet[o] && near[o] > r + 4;
     for (let s = cw + 1; s < wet.length - cw - 1; s++) {
       if (seen[s] || !thin(s)) continue;
@@ -254,6 +253,50 @@ function lots(S, houses) {
   return own;
 }
 
+// (two functions of their own, and not a part of readGround: that one runs once, and the browser makes fast what is called again and again)
+let _U = new Uint32Array(1 << 16);
+/** The triangles that do not reach over the decks, into _U: three in four are walls. Returns how many. */
+function under(W, ix, n, e5, e13, U) {
+  let k = 0;
+  if (ix) { for (let t = 0; t < n; t += 3) if (!(W[ix[t] * 3 + 1] * e5 + e13 > DECK_TOP || W[ix[t + 1] * 3 + 1] * e5 + e13 > DECK_TOP || W[ix[t + 2] * 3 + 1] * e5 + e13 > DECK_TOP)) U[k++] = t; }
+  else for (let t = 0; t < n; t += 3) if (!(W[t * 3 + 1] * e5 + e13 > DECK_TOP || W[t * 3 + 4] * e5 + e13 > DECK_TOP || W[t * 3 + 7] * e5 + e13 > DECK_TOP)) U[k++] = t;
+  return k;
+}
+/** What each of those is: ground (written into S), a deck, a hollow, a thing that stands. Into isLow: 1 broad, 2 a bit; into _T: what may go down with the ground. */
+function sieve(S, W, ix, near, highs, E, kind, owned, isLow, goes, over, trodden, firm) {
+  const e0 = E[0], e4 = E[4], e8 = E[8], e12 = E[12], e2 = E[2], e6 = E[6], e10 = E[10], e14 = E[14], e5 = E[5], e13 = E[13];
+  let lows = 0, wides = 0, lies = 0, broad = 0, stands = false, nt = 0;
+  for (let q = 0; q < near; q++) {
+    const t = _U[q], a = (ix ? ix[t] : t) * 3, b = (ix ? ix[t + 1] : t + 1) * 3, c = (ix ? ix[t + 2] : t + 2) * 3;
+    const ay = W[a + 1] * e5 + e13, by = W[b + 1] * e5 + e13, cy = W[c + 1] * e5 + e13;
+    const y1 = ay > by ? (ay > cy ? ay : cy) : by > cy ? by : cy, y0 = ay < by ? (ay < cy ? ay : cy) : by < cy ? by : cy;
+    if (goes && y0 >= -0.3) _T[nt++] = t;
+    const ax = W[a] * e0 + W[a + 1] * e4 + W[a + 2] * e8 + e12, az = W[a] * e2 + W[a + 1] * e6 + W[a + 2] * e10 + e14, bx = W[b] * e0 + W[b + 1] * e4 + W[b + 2] * e8 + e12, bz = W[b] * e2 + W[b + 1] * e6 + W[b + 2] * e10 + e14;
+    const cx = W[c] * e0 + W[c + 1] * e4 + W[c + 2] * e8 + e12, cz = W[c] * e2 + W[c + 1] * e6 + W[c + 2] * e10 + e14, twice = (bx - ax) * (cz - az) - (cx - ax) * (bz - az), area = Math.abs(twice) / 2;
+    // (the bed of a river drawn as one sheet under the whole city: a crater is deeper)
+    if (y1 < -0.9 && y1 - y0 < 0.01 && area > 10000) { lows++; wides++; lies += 1e6; broad += 1e6; if (isLow) isLow[t / 3] = 1; continue; }
+    if (y1 < FLAT && y0 > -0.03) { const wide = Math.abs(ax - bx) + Math.abs(az - bz) > 2.5 || Math.abs(bx - cx) + Math.abs(bz - cz) > 2.5; lows++; lies += area; if (wide) { broad += area; wides++; } if (isLow) isLow[t / 3] = wide ? 1 : 2; if (!over && !trodden && area > 0) S.tri(ax, az, bx, bz, cx, cz, y1, kind); continue; }
+    if (isLow && y1 < KERB && y0 > -0.03 && !trodden && Math.max(Math.abs(ax - bx), Math.abs(bx - cx), Math.abs(cx - ax), Math.abs(az - bz), Math.abs(bz - cz), Math.abs(cz - az)) > LONG) {
+      const i = Math.floor((ax + bx + cx) / 3) - S.x0, j = Math.floor((az + bz + cz) / 3) - S.z0;
+      if (i >= 0 && j >= 0 && i < S.w && j < S.d && !owned[j * S.w + i]) { isLow[t / 3] = 1; lows++; wides++; lies += area; broad += area; } else highs++;
+    } else highs++;
+    if (area < 1e-4 || trodden) { if (y1 < DECK_TOP && y0 > -0.3) stands = true; continue; }
+    // (a cutting's floor, a tunnel's ceiling under the street: whatever it is made of, there is no ground there to break)
+    if (y1 < -0.05) { if (y1 > -UNDER && area > 0.05) S.tri(ax, az, bx, bz, cx, cz, y1, kind, 2); continue; }
+    if (y1 <= DECK_TOP) stands = true;
+    if (y1 <= DECK_TOP && y0 > 0 && firm && (y1 - y0) ** 2 < area * 0.06) S.tri(ax, az, bx, bz, cx, cz, y1, KIND.DECK, 1);
+  }
+  return { lows, highs, wides, lies, broad, stands, nt };
+}
+/** The box round a geometry's corners. */
+function boxOf(g) {
+  const P = g.attributes.position, A = P.array;
+  if (!P.isBufferAttribute || P.itemSize !== 3 || !(A instanceof Float32Array) || P.normalized || g.morphAttributes.position || !P.count) return g.computeBoundingBox();
+  let a = Infinity, b = Infinity, c = Infinity, d = -Infinity, e = -Infinity, f = -Infinity;
+  for (let i = 0, n = P.count * 3; i < n; i += 3) { const x = A[i], y = A[i + 1], z = A[i + 2]; if (x < a) a = x; if (x > d) d = x; if (y < b) b = y; if (y > e) e = y; if (z < c) c = z; if (z > f) f = z; }
+  g.boundingBox = new THREE.Box3(new THREE.Vector3(a, b, c), new THREE.Vector3(d, e, f));
+}
+
 /** Go through a built city. Returns its GroundSurface. skip: objects that are not the city's; lean: a phone, with no draws to spare. */
 export function readGround(scene, world, skip = null, lean = false) {
   const S = new GroundSurface(world.bounds), report = [], sheets = S.sheets = [], laid = new Map(), low = [], mixed = [], breadth = new Map();
@@ -266,7 +309,7 @@ export function readGround(scene, world, skip = null, lean = false) {
     if (!o.isMesh || !g || !g.attributes.position || !m || Array.isArray(m) || o.isSkinnedMesh || (skip && skip.has(o)) || _skip.some((k) => u[k]) || WET.test(m.customProgramCacheKey())) continue;
     const P = g.attributes.position;
     if (o.matrixAutoUpdate) o.updateMatrix();
-    if (!g.boundingBox) g.computeBoundingBox();
+    if (!g.boundingBox) boxOf(g);
     _box.copy(g.boundingBox).applyMatrix4(o.matrix);
     // (a mesh nobody else draws, that stands still: only such a one is taken apart. One copy of itself counts as one)
     const own = uses.get(g) === 1 && !g.userData.shared && !g.userData.template && !g.morphAttributes.position, single = own && o.isInstancedMesh && o.count === 1, M = single ? new THREE.Matrix4() : o.matrix;
@@ -284,33 +327,12 @@ export function readGround(scene, world, skip = null, lean = false) {
     const ix = g.index ? g.index.array : null, n = ix ? g.index.count : P.count;
     // (numbers that lie there plain are turned as they are needed: three in four belong to walls far over the street)
     const plain = P.isBufferAttribute && P.itemSize === 3 && P.array instanceof Float32Array && !P.normalized && Math.abs(M.elements[1]) + Math.abs(M.elements[9]) < 1e-9, W = plain ? P.array : corners(P, M);
-    const E = plain ? M.elements : _I.elements, e0 = E[0], e4 = E[4], e8 = E[8], e12 = E[12], e2 = E[2], e6 = E[6], e10 = E[10], e14 = E[14], e5 = E[5], e13 = E[13];
-    const goes = own && !u.backdrop && !u.outerGround && !m.transparent; let nt = 0;
+    const E = plain ? M.elements : _I.elements, e5 = E[5], e13 = E[13], goes = own && !u.backdrop && !u.outerGround && !m.transparent;
     const firm = named || (kind !== KIND.LOT && !HOUSES.test(m.name || '')), flat = _box.max.y < FLAT && _box.min.y > -0.03, over = m.transparent || (!named && m.polygonOffset && m.polygonOffsetFactor < 0) || PAINT.test(m.name || '') || u.outerGround || u.backdrop;
-    let lows = 0, highs = 0, wides = 0, lies = 0, broad = 0, stands = false;
     const isLow = flat ? null : new Uint8Array(n / 3);
-    for (let t = 0; t < n; t += 3) {
-      const a = (ix ? ix[t] : t) * 3, b = (ix ? ix[t + 1] : t + 1) * 3, c = (ix ? ix[t + 2] : t + 2) * 3;
-      const ay = W[a + 1] * e5 + e13, by = W[b + 1] * e5 + e13, cy = W[c + 1] * e5 + e13;
-      const y1 = ay > by ? (ay > cy ? ay : cy) : by > cy ? by : cy, y0 = ay < by ? (ay < cy ? ay : cy) : by < cy ? by : cy;
-      // (a wall that stands on the street: most of what is left)
-      if (y1 > DECK_TOP) { highs++; continue; }
-      if (goes && y0 >= -0.3) { if (nt === _T.length) { const more = new Uint32Array(nt * 2); more.set(_T); _T = more; } _T[nt++] = t; }
-      const ax = W[a] * e0 + W[a + 1] * e4 + W[a + 2] * e8 + e12, az = W[a] * e2 + W[a + 1] * e6 + W[a + 2] * e10 + e14, bx = W[b] * e0 + W[b + 1] * e4 + W[b + 2] * e8 + e12, bz = W[b] * e2 + W[b + 1] * e6 + W[b + 2] * e10 + e14;
-      const cx = W[c] * e0 + W[c + 1] * e4 + W[c + 2] * e8 + e12, cz = W[c] * e2 + W[c + 1] * e6 + W[c + 2] * e10 + e14, twice = (bx - ax) * (cz - az) - (cx - ax) * (bz - az), area = Math.abs(twice) / 2;
-      // (the bed of a river drawn as one sheet under the whole city: a crater is deeper)
-      if (y1 < -0.9 && y1 - y0 < 0.01 && area > 10000) { lows++; wides++; lies += 1e6; broad += 1e6; if (isLow) isLow[t / 3] = 1; continue; }
-      if (y1 < FLAT && y0 > -0.03) { const wide = Math.abs(ax - bx) + Math.abs(az - bz) > 2.5 || Math.abs(bx - cx) + Math.abs(bz - cz) > 2.5; lows++; lies += area; if (wide) { broad += area; wides++; } if (isLow) isLow[t / 3] = wide ? 1 : 2; if (!over && !trodden && area > 0) S.tri(ax, az, bx, bz, cx, cz, y1, kind); continue; }
-      if (isLow && y1 < KERB && y0 > -0.03 && !trodden && Math.max(Math.abs(ax - bx), Math.abs(bx - cx), Math.abs(cx - ax), Math.abs(az - bz), Math.abs(bz - cz), Math.abs(cz - az)) > LONG) {
-        const i = Math.floor((ax + bx + cx) / 3) - S.x0, j = Math.floor((az + bz + cz) / 3) - S.z0;
-        if (i >= 0 && j >= 0 && i < S.w && j < S.d && !owned[j * S.w + i]) { isLow[t / 3] = 1; lows++; wides++; lies += area; broad += area; } else highs++;
-      } else highs++;
-      if (area < 1e-4 || trodden) { if (y1 < DECK_TOP && y0 > -0.3) stands = true; continue; }
-      // (a cutting's floor, a tunnel's ceiling under the street: whatever it is made of, there is no ground there to break)
-      if (y1 < -0.05) { if (y1 > -UNDER && area > 0.05) S.tri(ax, az, bx, bz, cx, cz, y1, kind, 2); continue; }
-      if (y1 <= DECK_TOP) stands = true;
-      if (y1 <= DECK_TOP && y0 > 0 && firm && (y1 - y0) ** 2 < area * 0.06) S.tri(ax, az, bx, bz, cx, cz, y1, KIND.DECK, 1);
-    }
+    if (_U.length < n / 3) _U = new Uint32Array(Math.ceil(n / 3 * 1.3));
+    if (goes && _T.length < n / 3) _T = new Uint32Array(Math.ceil(n / 3 * 1.3));
+    const near = under(W, ix, n, e5, e13, _U), { lows, highs, wides, lies, broad, stands, nt } = sieve(S, W, ix, near, n / 3 - near, E, kind, owned, isLow, goes, over, trodden, firm);
     const mixes = lows && highs && own;
     if (mixes) { mixed.push({ o, M, tris: goes && nt ? _T.slice(0, nt) : null, isLow, lows, highs, wides, lies, top: _box.max.y }); const like = likeOf(o); breadth.set(like, (breadth.get(like) || 0) + broad); }
     else if (stands && goes && nt) low.push([o, M, _T.slice(0, nt), null]);
@@ -390,22 +412,23 @@ const _M = new THREE.Matrix4(), _N = new THREE.Matrix3();
 class LowThings {
   constructor(list, S, own) {
     const T = TILE, tw = this.w = Math.ceil(S.w / T) + 1, td = Math.ceil(S.d / T) + 1, count = new Uint32Array(tw * td + 1), marks = [];
-    this.x0 = S.x0; this.z0 = S.z0; this.pos = []; this.done = new Map(); this.moved = new Map(); this.turn = 0;
+    this.x0 = S.x0; this.z0 = S.z0; this.pos = []; this.done = new Map(); this.moved = new Map(); this.todo = new Set(); this.turn = 0;
     const inT = (x, z) => { const i = Math.floor((x - S.x0) / T), j = Math.floor((z - S.z0) / T); return i < 0 || j < 0 || i >= tw || j >= td ? -1 : j * tw + i; };
     let total = 0;
     for (const [o, M, tris, laid, gone] of list) {
       const P = o.geometry.attributes.position, e = M.elements, src = o.geometry.index ? o.geometry.index.array : null;
       if (!(P.array instanceof Float32Array) || P.isInterleavedBufferAttribute || Math.abs(e[5] - 1) > 1e-3 || Math.abs(e[1]) + Math.abs(e[9]) > 1e-4) continue;
-      const A = P.array, use = new Uint8Array(P.count), at = []; let any = 0, v0 = P.count, v1 = 0;
+      const A = P.array, use = new Uint8Array(P.count), from = src && !src.ground ? src : null; let any = 0, v0 = P.count, v1 = 0;
       // (laid: what has gone into a sheet of its own is not to be moved; a mesh without an index has one by now, in another order)
-      for (const t of tris) { if (laid && laid[t / 3] & gone) continue; for (let k = 0; k < 3; k++) { const v = src && !src.ground ? src[t + k] : t + k; use[v] = 1; if (v < v0) v0 = v; if (v > v1) v1 = v; } }
+      for (let q = 0; q < tris.length; q++) { const t = tris[q]; if (laid && laid[t / 3] & gone) continue; for (let k = 0; k < 3; k++) { const v = from ? from[t + k] : t + k; use[v] = 1; if (v < v0) v0 = v; if (v > v1) v1 = v; } }
+      const at = new Uint32Array(Math.max(0, v1 - v0 + 1) * 2);
       for (let v = v0; v <= v1; v++) {
         if (!use[v]) continue;
         const x = A[v * 3] * e[0] + A[v * 3 + 1] * e[4] + A[v * 3 + 2] * e[8] + e[12], z = A[v * 3] * e[2] + A[v * 3 + 1] * e[6] + A[v * 3 + 2] * e[10] + e[14], i = Math.floor(x) - S.x0, j = Math.floor(z) - S.z0;
         if (i < 0 || j < 0 || i >= S.w || j >= S.d || own[j * S.w + i] || !S.room[j * S.w + i]) continue;
-        const k = inT(x, z); if (k < 0) continue; at.push(v, k); count[k]++; any++;
+        const k = inT(x, z); if (k < 0) continue; at[any * 2] = v; at[any * 2 + 1] = k; count[k]++; any++;
       }
-      if (any) { marks.push([this.pos.length, at]); this.pos.push({ P, M }); total += any; }
+      if (any) { marks.push([this.pos.length, at.subarray(0, any * 2)]); this.pos.push({ P, M }); total += any; }
     }
     this.start = new Uint32Array(count.length + 1); for (let k = 0; k < count.length; k++) this.start[k + 1] = this.start[k] + count[k];
     this.mesh = new Uint16Array(total); this.vert = new Uint32Array(total);
@@ -417,18 +440,26 @@ class LowThings {
   stir(F, p) {
     const tx = F.tx[p], tz = F.tz[p], k = tx * 65536 + tz, d = F.d; let t0 = Infinity, t1 = -Infinity;
     for (let o = p * AREA * 4 + 2, n = 0; n < AREA; n += 3, o += 12) { const t = d[o]; if (t < 0) continue; if (t < t0) t0 = t; if (t > t1) t1 = t; }
-    if (t1 < t0) return;
-    let q = this.moved.get(k); if (!q) this.moved.set(k, q = { x: tx * TILE, z: tz * TILE, t0, t1, is: 1 });
+    let q = this.moved.get(k);
+    if (t1 < t0) { if (q) { q.is = -1; this.still = false; } return; } // (made room and made anew, whole so far)
+    if (!q) this.moved.set(k, q = { x: tx * TILE, z: tz * TILE, t0, t1, is: 1 });
     q.t0 = t0; q.t1 = t1 + RISE; q.is = 1; this.still = false;
   }
   /** Once a frame. Each tile while it moves, and once when it is done; a clock set back (Kaiju Cam) sets them up again. */
   run(F, now) {
-    if (this.still && now >= this.was) { this.was = now; return; }
-    this.turn ^= 1; this.was = now; this.still = true; let n = 0;
+    // (the field was full and a tile made room for another: the street there is whole again, and what stands on it comes up)
+    if (F.drops !== this.drops) { this.drops = F.drops; for (const [k, q] of this.moved) if (F.page(q.x / TILE, q.z / TILE) < 0) { this.moved.delete(k); this._over(q); } }
+    if (!this.still || now < this.was) this._moving(now);
+    this.was = now;
+    for (const k of this.todo) this._tile(k, F);
+    this.todo.clear();
+  }
+  _moving(now) {
+    this.turn ^= 1; this.still = true; let n = 0;
     for (const q of this.moved.values()) {
       const want = now <= q.t0 ? 0 : now >= q.t1 ? 2 : 1; if (want < 2) this.still = false;
       if (want === 1 ? (n++ & 1) !== this.turn : q.is === want) continue;
-      q.is = want; this.settle(q.x, q.z, F);
+      q.is = want; this._over(q);
     }
   }
   /** Something round (x, z) has been trodden flat, on the street as it was (propFall.js fellHooks): down into the hole with it. */
@@ -441,19 +472,22 @@ class LowThings {
     }
     this.done.clear(); this.moved.clear();
   }
-  /** Put everything that stands in the tile at (x, z) where the ground is now. F: the field. */
-  settle(x, z, F) {
-    const i = Math.floor((x - this.x0) / TILE), j = Math.floor((z - this.z0) / TILE);
-    for (let b = j; b <= j + 1; b++) for (let a = i; a <= i + 1; a++) this._tile(b * this.w + a, F); // (the field's tiles are laid from 0, these from the map's corner)
+  /** What stands in this tile of the field is to be put where the ground is now. (The field's tiles are laid from 0, these from the
+   *  map's corner: each lies over four, and its neighbours over the same ones. So they are noted, and each is gone through once a frame.) */
+  _over(q) {
+    const i = Math.floor((q.x - this.x0) / TILE), j = Math.floor((q.z - this.z0) / TILE);
+    for (let b = j; b <= j + 1; b++) for (let a = i; a <= i + 1; a++) this.todo.add(b * this.w + a);
   }
   _tile(k, F) {
     const a = this.start[k], b = this.start[k + 1]; if (!(b > a)) return;
     let d = this.done.get(k); if (!d) this.done.set(k, d = { base: new Float32Array(b - a).fill(NaN), put: new Float32Array(b - a).fill(NaN) });
-    let m = -1, P = null, e = null, from = -1, to = -1;
+    let m = -1, P = null, e = null, from = -1, to = -1, tx = NaN, tz = NaN, p = -1; // (p: the field's page under the corner before this one)
     const send = () => { if (from >= 0) { P.addUpdateRange(from * 3, (to - from + 1) * 3); P.needsUpdate = true; from = -1; } };
     for (let q = a; q < b; q++) {
       if (this.mesh[q] !== m) { send(); m = this.mesh[q]; P = this.pos[m].P; e = this.pos[m].M.elements; }
-      const A = P.array, v = this.vert[q], o = v * 3, lx = A[o], lz = A[o + 2], h = F.heightAt(e[0] * lx + e[8] * lz + e[12], e[2] * lx + e[10] * lz + e[14]);
+      const A = P.array, v = this.vert[q], o = v * 3, lx = A[o], lz = A[o + 2], x = e[0] * lx + e[8] * lz + e[12], z = e[2] * lx + e[10] * lz + e[14], i = Math.floor(x / TILE), j = Math.floor(z / TILE);
+      if (i !== tx || j !== tz) { tx = i; tz = j; p = F.page(i, j); if (p >= 0 && F.now < F.first[p]) p = -1; }
+      const h = p < 0 ? 0 : F.heightIn(p, x - i * TILE, z - j * TILE);
       // (something else has laid it down in the meantime: that is where it stands now)
       if (A[o + 1] !== d.put[q - a]) d.base[q - a] = A[o + 1];
       // (down in the hole it is under the earth: a hedge laid over a crater like a ribbon is no hedge. And a leaf, a dash of paint:

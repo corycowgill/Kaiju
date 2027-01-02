@@ -1802,7 +1802,9 @@ export function buildChicago(scene, world, opts, K) {
   };
   {
     let east = -Infinity;
-    const shore = [[], [], []], banks = [], lows = sunk ? L.water.filter((w) => w.kind === 'river').map((w) => w.polygon) : [], low = (x, z) => lows.some((p) => pointInPoly(x, z, p));
+    const shore = [[], [], []], banks = [], lows = sunk ? L.water.filter((w) => w.kind === 'river').map((w) => w.polygon) : [];
+    // (asked of every third square of the map: the box round each first)
+    const round = lows.map((p) => p.reduce((b, [x, z]) => [Math.min(b[0], x), Math.max(b[1], x), Math.min(b[2], z), Math.max(b[3], z)], [Infinity, -Infinity, Infinity, -Infinity])), low = (x, z) => lows.some((p, i) => x >= round[i][0] && x <= round[i][1] && z >= round[i][2] && z <= round[i][3] && pointInPoly(x, z, p));
     for (const p of lows) cuts.add(p);
     if (sunk && L.riverwalk.length) {
       // The Riverwalk lies down at the water: its strip of the bank is taken out, and walled off at its ends

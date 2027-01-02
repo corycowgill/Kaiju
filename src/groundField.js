@@ -97,7 +97,7 @@ export function landing({ feet, depth, saddle = depth * 0.42, rim = depth * 0.34
   const F = feet.map((f) => ({ ...f, s: Math.sin(f.yaw), c: Math.cos(f.yaw), a: f.L / 2 * 1.08, b: f.W / 2 * 1.08 })), A = F[0], B = F[F.length - 1];
   const sx = B.x - A.x, sz = B.z - A.z, span = Math.hypot(sx, sz) || 1, sr = (A.r + B.r) * 0.36;
   return {
-    x: mx, z: mz, seed, depth,
+    x: mx, z: mz, seed, depth, spots: feet.map((f) => [f.x, f.z]),
     x0: Math.min(...feet.map((f) => f.x)) - far, x1: Math.max(...feet.map((f) => f.x)) + far, z0: Math.min(...feet.map((f) => f.z)) - far, z1: Math.max(...feet.map((f) => f.z)) + far,
     at(px, pz) {
       const w1 = 1 + ragged * (noise2(px * 0.21 + seed, pz * 0.21 - seed, seed) + 0.6 * noise2(px * 0.5 - seed, pz * 0.5 + seed, seed + 5));
@@ -132,7 +132,7 @@ export function press({ x, z, yaw, L, W, depth, lip = depth * 0.42, mask = null,
   const sole = mask || ((u, v) => 1 - step01(0.84, 1.02, (Math.abs(u) ** 2.6 + Math.abs(v) ** 2.6) ** (1 / 2.6)));
   const at = (px, pz) => { const dx = px - x, dz = pz - z; return sole((dx * c - dz * s) / (W / 2), (dx * s + dz * c) / (L / 2)); };
   return {
-    x, z, seed: 1, depth, soft: true,
+    x, z, seed: 1, depth, soft: true, strip: Math.min(L, W) * 0.6,
     x0: x - R, x1: x + R, z0: z - R, z1: z + R,
     at(px, pz) {
       const in0 = at(px, pz);
@@ -153,7 +153,9 @@ export function press({ x, z, yaw, L, W, depth, lip = depth * 0.42, mask = null,
  *  depth: of the lot under the street; heap: how far past the walls the heap reaches; wide: how far out the slabs go; arms: how
  *  many cracks run on, and how far (u). */
 export function sag({ x, z, W, D, rot = 0, depth, heap = 1, wide, seed = 1, arms = 7, run = wide * 0.55 }) {
-  const c = Math.cos(rot), s = Math.sin(rot), hx = W / 2, hz = D / 2, steps = wide > 7.5 ? 4 : wide > 4 ? 3 : 2, most = wide * 1.4 + 2;
+  const c = Math.cos(rot), s = Math.sin(rot), hx = W / 2, hz = D / 2, steps = wide > 7.5 ? 4 : wide > 4 ? 3 : 2;
+  // (a wide, low house: its heap covers nearly all of the street that goes with it. There the edge is torn in and out, or it would be the lot drawn a second time)
+  const torn = clamp((heap / wide - 0.35) / 0.45, 0, 1), tear = torn * heap * 0.85, rim = 1.2 + 1.3 * torn, most = Math.max(wide * 1.4, heap + rim) + 2 + 1.7 * tear;
   const R = Math.sqrt(hx * hx + hz * hz) + most + run * 1.2, S1 = seed * 1.37, S2 = seed * 2.11, long = Math.max(hx, hz), small = Math.min(1, depth / 0.5);
   // the cracks that run on: each starts somewhere on the lot's edge and goes outward, not quite straight away from it
   const A = [];
@@ -170,10 +172,11 @@ export function sag({ x, z, W, D, rot = 0, depth, heap = 1, wide, seed = 1, arms
       // (the cracks wander: no wall of a lot is drawn again in the street)
       const wx = noise2(px * 0.085 + S1, pz * 0.085 - S1, seed), wz = noise2(px * 0.085 - S2, pz * 0.085 + S2, seed + 2), jag = noise2(px * 0.31 + S2, pz * 0.31 + S1, seed + 4);
       const dx = rx + 1.5 * wx + 0.45 * jag, dz = rz + 1.5 * wz - 0.45 * jag, u = Math.abs(c * dx - s * dz) - hx, v = Math.abs(s * dx + c * dz) - hz;
-      const ou = u > 0 ? u : 0, ov = v > 0 ? v : 0, out = ou || ov ? Math.sqrt(ou * ou + ov * ov) : u > v ? u : v; // (from the lot's walls, outward)
+      const ou = u > 0 ? u : 0, ov = v > 0 ? v : 0, wall = ou || ov ? Math.sqrt(ou * ou + ov * ov) : u > v ? u : v; // (from the lot's walls, outward)
+      const out = tear ? wall - tear * clamp(0.25 + 1.9 * noise2(px * 0.085 - S1, pz * 0.085 + S2, seed + 11) + 0.6 * noise2(px * 0.27 + S1, pz * 0.27 - S2, seed + 12), -1, 1.7) : wall;
       // how far it goes on this side, and how the slabs lie here
       const kx = rx / far, kz = rz / far, side = noise2(kx * 1.7 + S1, kz * 1.7 - S1, seed + 6), lie = noise2(kx * 3.3 - S2, kz * 3.3 + S1, seed + 8);
-      const w = wide * (0.94 + 0.42 * side + 0.16 * jag), q = (out - heap) / Math.max(1.2, w - heap);
+      const w = wide * (0.94 + 0.42 * side + 0.16 * jag), g = Math.max(rim, w - heap), q = (out - heap) / g; // (g: how wide the slabs lie past the heap)
       let h, mill, edge, t;
       if (q < 0) { h = -depth * (0.93 + 0.1 * jag + 0.05 * wx); mill = 1; t = Math.max(0, out) * 0.6 + 0.9 * (1 + wz); edge = 3; }
       else {
@@ -182,9 +185,9 @@ export function sag({ x, z, W, D, rot = 0, depth, heap = 1, wide, seed = 1, arms
         const tilt = clamp(0.42 + 0.62 * (i % 2 ? -lie : lie) + 0.2 * jag, -0.2, 0.9), brk = f > 0.9 ? (f - 0.9) / 0.1 : 0;
         h = q < 1 ? a + (b - a) * (0.06 + tilt * Math.min(1, f / 0.9) + (0.94 - tilt) * brk * brk) * (i === steps - 1 ? 0.86 : 1) : 0;
         mill = q < 1 ? Math.max(0.95 - q * 3.6, (f > 0.82 || f < 0.1 ? 0.42 + 0.2 * jag : 0.05) * small) : 0;
-        edge = (1 - q) * (w - heap); t = heap + (i + 0.3 * f) / steps * (w - heap) + 0.5 * (1 + jag); // (slab by slab, from the lot outward)
+        edge = (1 - q) * g; t = heap + (i + 0.3 * f) / steps * g + 0.5 * (1 + jag); // (slab by slab, from the lot outward)
       }
-      if (edge < 1.2 && out > 0) for (let k = 0; k < A.length; k += 5) {
+      if (edge < 1.2 && wall > 0) for (let k = 0; k < A.length; k += 5) {
         const ax = px - A[k], az = pz - A[k + 1], on = ax * A[k + 2] + az * A[k + 3];
         if (on < 0 || on > A[k + 4]) continue;
         const off = Math.abs(az * A[k + 2] - ax * A[k + 3] + 1.3 * noise2(on * 0.33 + k, S1, seed + 9) + 0.35 * jag), e = 1.05 - off - 0.6 * (on / A[k + 4]) ** 3;
@@ -232,7 +235,7 @@ export class GroundField {
     this.keep = 600; // (how many tiles are remembered as they were before a later blow: for a replay, rewind())
     this.clear();
   }
-  clear() { this.was = []; this.wound = 0; this.count = 0; this.top = 0; this.at = new Map(); this.free = []; this.dirty = new Set(); this.used.fill(0); this.jobs = []; this.dim = []; this.lost = 0; this.stamped = 0; this.version = (this.version || 0) + 1; }
+  clear() { this.was = []; this.wound = 0; this.count = 0; this.top = 0; this.at = new Map(); this.free = []; this.dirty = new Set(); this.used.fill(0); this.jobs = []; this.dim = []; this.lost = 0; this.drops = (this.drops || 0) + 1; this.stamped = 0; this.version = (this.version || 0) + 1; }
   static key(tx, tz) { return (tx + 8192) * 16384 + (tz + 8192); }
   page(tx, tz) { const p = this.at.get(GroundField.key(tx, tz)); return p === undefined ? -1 : p; }
   _make(tx, tz) {
@@ -255,9 +258,10 @@ export class GroundField {
     for (let j = 0, o = p * AREA * 4; j < PAGE; j++) for (let i = 0; i < PAGE; i++, o += 4) {
       d[o] = 0; d[o + 1] = OPEN; d[o + 2] = -100; d[o + 3] = S ? S.at(tx * TILE + (i - 1) * CELL, tz * TILE + (j - 1) * CELL) : 0;
     }
+    this.dirty.add(p); // (sent even if the blow leaves it whole: on the card its place still holds what another street, or another run, had there)
     return p;
   }
-  _drop(p) { if (this.was.length) { this.was = this.was.filter((e) => e.p !== p); this.wound = this.was.length; } this.at.delete(GroundField.key(this.tx[p], this.tz[p])); this.used[p] = 0; this.count--; this.free.push(p); this.dirty.delete(p); }
+  _drop(p) { this.drops++; if (this.was.length) { this.was = this.was.filter((e) => e.p !== p); this.wound = this.was.length; } this.at.delete(GroundField.key(this.tx[p], this.tz[p])); this.used[p] = 0; this.count--; this.free.push(p); this.dirty.delete(p); }
 
   /** The ground as it was at time t. A sample knows what it was before its last blow and no further back: a tile that is struck
    *  again is put by as it was, and while a replay turns the clock back the two change places, blow by blow. */
@@ -272,8 +276,11 @@ export class GroundField {
   heightAt(x, z) {
     if (!this.count) return 0;
     const tx = Math.floor(x / TILE), tz = Math.floor(z / TILE), p = this.page(tx, tz);
-    if (p < 0 || this.now < this.first[p]) return 0;
-    const u = (x - tx * TILE) / CELL + 1, v = (z - tz * TILE) / CELL + 1, i = Math.min(PAGE - 2, u | 0), j = Math.min(PAGE - 2, v | 0), fu = u - i, fv = v - j;
+    return p < 0 || this.now < this.first[p] ? 0 : this.heightIn(p, x - tx * TILE, z - tz * TILE);
+  }
+  /** ...in page p, (dx, dz) from its tile's corner. */
+  heightIn(p, dx, dz) {
+    const u = dx / CELL + 1, v = dz / CELL + 1, i = Math.min(PAGE - 2, u | 0), j = Math.min(PAGE - 2, v | 0), fu = u - i, fv = v - j;
     const o = (p * AREA + j * PAGE + i) * 4, w = PAGE * 4;
     return (this._h(o) * (1 - fu) + this._h(o + 4) * fu) * (1 - fv) + (this._h(o + w) * (1 - fu) + this._h(o + w + 4) * fu) * fv;
   }
@@ -298,13 +305,14 @@ export class GroundField {
   /** A shape into the ground at time t. walls: standing things that hold it, each [x, z, c, s, hw, hd]; burnt: 0..1;
    *  speed: of the front that runs out from the blow (u/s); only: one such box, and nothing outside it is touched (a lot
    *  that has come free inside an older blow). At once, or `later`: run() does it while there is time, the nearest to the
-   *  blow first. Returns the job: { area, deep } say what has been broken so far. */
-  stamp(shape, { walls = [], burnt = 0, t = this.now, speed = 35, only = null, later = false } = {}) {
+   *  blow first; or `spread`: where it struck at once, and what the front reaches later in the next frames if there is no time
+   *  now (a whole crater was 10 ms of the frame a phone landed in). Returns the job: { area, deep } say what has been broken so far. */
+  stamp(shape, { walls = [], burnt = 0, t = this.now, speed = 35, only = null, later = false, spread = false } = {}) {
     const tx0 = Math.floor((shape.x0 - CELL) / TILE), tx1 = Math.floor((shape.x1 + CELL) / TILE), tz0 = Math.floor((shape.z0 - CELL) / TILE), tz1 = Math.floor((shape.z1 + CELL) / TILE);
-    const tiles = [];
+    const tiles = [], spots = shape.spots || [[shape.x, shape.z]]; // (spots: where it struck. A sole's own tiles lie within 9 u of its middle)
     for (let tz = tz0; tz <= tz1; tz++) for (let tx = tx0; tx <= tx1; tx++) {
       const mx = (tx + 0.5) * TILE, mz = (tz + 0.5) * TILE;
-      if (!only || boxDist(only, mx, mz) < TILE * 0.72 + CELL) tiles.push([tx, tz, Math.hypot(mx - shape.x, mz - shape.z)]);
+      if (!only || boxDist(only, mx, mz) < TILE * 0.72 + CELL) { let far = Infinity; for (const [x, z] of spots) far = Math.min(far, Math.hypot(mx - x, mz - z)); tiles.push([tx, tz, far]); }
     }
     tiles.sort((a, b) => a[2] - b[2]);
     // the plates it breaks: asked once each, here
@@ -315,7 +323,10 @@ export class GroundField {
       P[o + 2] = shape.at(x, z)[1] > (hash2(ix, iz, 4) - 0.35) * PLATE * 0.8 ? 1 : 0;
     }
     const job = { shape, walls, burnt, t, speed, only, tiles, i: 0, P, px0, pz0, pw, pd, area: 0, deep: 0, done: [] };
-    if (later) this.jobs.push(job); else { while (job.i < tiles.length) this._tile(job, tiles[job.i++]); this.dim.push(...job.done); }
+    if (later) { this.jobs.push(job); return job; }
+    const t0 = performance.now();
+    while (job.i < tiles.length && (!spread || shape.soft || tiles[job.i][2] < 9.1 || performance.now() - t0 < 2.5)) this._tile(job, tiles[job.i++]);
+    if (job.i < tiles.length) this.jobs.unshift(job); else this.dim.push(...job.done);
     return job;
   }
   /** The blows still to be written, for at most ms milliseconds (one tile at the least). */
@@ -350,6 +361,23 @@ export class GroundField {
     this.dirty.add(p);
   }
 
+  /** How much more of a lawn (u) is left whole beside water: a city may know its ponds by squares of 4 u only, and a hole's edge would
+   *  show them. The more water lies round a place the more is left, so their corners are cut off; never less. */
+  _shore(x, z) {
+    const S = this.surface; let n = 0;
+    if (S) for (let k = 0; k < 16; k++) { const a = k * 0.7854, r = k < 8 ? 2 : 4; if (S.at(x + Math.cos(a) * r, z + Math.sin(a) * r) === KIND.WATER) n++; }
+    return n ? n * 0.3 + 0.8 * (1 + noise2(x * 0.35, z * 0.35, 29)) : 0;
+  }
+  /** Is the hard ground here a path or a kerb, soft on both sides of it and no wider than that? It goes down with the lawn it lies in. */
+  _strip(x, z, wide) {
+    const S = this.surface; if (!S) return false;
+    for (let k = 0; k < 4; k++) {
+      const dx = [1, 0, 0.7071, 0.7071][k], dz = [0, 1, 0.7071, -0.7071][k]; let w = 0;
+      for (const way of [0.5, -0.5]) { let n = 0, K = 0; do { n += way; w += 0.5; K = S.at(x + dx * n, z + dz * n); } while (w <= wide && isHard(K)); if (isHard(K) || isBlocked(K)) w = 99; }
+      if (w <= wide) return true;
+    }
+    return false;
+  }
   _tile(J, [tx, tz]) {
     if (J.shape.sod) { const qx = Math.max(0, Math.abs((tx + 0.5) * TILE - J.shape.x) - TILE / 2 - CELL), qz = Math.max(0, Math.abs((tz + 0.5) * TILE - J.shape.z) - TILE / 2 - CELL); if (qx * qx + qz * qz > J.shape.R ** 2) return; } // (the corners of its square)
     const S = this.surface, { shape, walls, P, px0, pz0, pw, only } = J, X = tx * TILE, Z = tz * TILE, d = this.d;
@@ -367,11 +395,13 @@ export class GroundField {
       for (let w = 0; w < near.length && room > 0; w++) room = Math.min(room, boxDist(near[w], x, z));
       if (room <= 0) continue;
       const o = p >= 0 ? (p * AREA + j * PAGE + i) * 4 : -1, kind = o >= 0 ? upK(d[o + 3]) : S ? S.at(x, z) : 0;
-      if (isBlocked(kind) || (shape.soft && isHard(kind))) continue;
-      const s = shape.at(x, z);
+      if (isBlocked(kind)) continue;
+      if (room < 4 && !isHard(kind)) { room -= this._shore(x, z); if (room < -0.8) continue; }
+      const s = shape.at(x, z), sunk = shape.soft && isHard(kind);
       let move = s[0], edge = s[1], mill = s[2];
+      if (sunk && (!mill || !this._strip(x, z, shape.strip))) continue; // (only under the sole itself: the lip round it is turf)
       const far = s[3];
-      if (isHard(kind)) {
+      if (isHard(kind) && !sunk) {
         // the nearest plate that is broken, the nearest that is not: the line between them is the edge
         const cx = Math.floor(x / PLATE) - px0, cz = Math.floor(z / PLATE) - pz0;
         let nb = 99, nu = 99;

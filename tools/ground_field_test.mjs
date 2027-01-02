@@ -105,8 +105,14 @@ test('a blow written a little at a time ends as one written at once, and the sam
   for (const b of blows) { A.stamp(b); C.stamp(b); B.stamp(b, { later: true }); }
   let n = 0; while (B.jobs.length) { B.run(0); n++; }
   assert.ok(n > 8, `${n} goes`); assert.deepEqual(A.d, C.d);
+  // (spread: where it struck is there at once, the rest in the next frames)
+  const D = field(S), clock = performance.now; let ms = 0; performance.now = () => (ms += 1); // (a slow phone: a tile takes a millisecond)
+  let job; try { D.stamp(blows[1], { later: true }); job = D.stamp(blows[0], { spread: true }); } finally { performance.now = clock; }
+  D.now += 0.3; for (const f of feet(0, 0)) for (const [u, v] of [[0, 0], [2, 0], [-2, 0], [0, 2.6], [0, -2.6]]) assert.ok(D.heightAt(f.x + u, f.z + v) < -1.2, 'a sole hangs over whole street');
+  assert.ok(job.i < job.tiles.length && D.jobs[0] === job && !D.dim.length, `${job.i} of ${job.tiles.length}`);
+  while (D.jobs.length) D.run(0); assert.ok(job.i === job.tiles.length && job.tiles.slice(0, 6).every((t) => t[2] < 9.1)); D.now = A.now;
   const at = (F) => { const m = new Map(); each(F, (x, z, h, b, k) => m.set(x + ':' + z, [h, b, k])); return m; }, a = at(A), b = at(B);
-  assert.equal(a.size, b.size); for (const [k, v] of a) assert.deepEqual(b.get(k), v);
+  const c = at(D); assert.equal(a.size, b.size); assert.equal(a.size, c.size); for (const [k, v] of a) { assert.deepEqual(b.get(k), v); assert.deepEqual(c.get(k), v); }
 });
 
 test('tiles meet: what two of them say of their seam is the same, and no cut stops at a tile that was never made', () => {
@@ -124,6 +130,21 @@ test('the field is full: prints far away make room, a crater and what lies near 
   assert.ok(F.count <= 160 && F.top === 160 && F.at.size === F.count); assert.equal(F.restAt(0, 0), deep);
   for (const [key, p] of F.at) assert.ok(F.used[p] && GroundField.key(F.tx[p], F.tz[p]) === key);
   F.clear(); assert.equal(F.count, 0); assert.equal(F.heightAt(0, 0), 0);
+});
+
+test('what the card holds is what the field says: a tile made and left whole is sent too, in a second run and in a full field', () => {
+  const card = new Float32Array(300 * AREA * 4), F = field({ at: (x, z) => (Math.abs(x % 60) < 14 || Math.abs(z % 60) < 14 ? KIND.ASPHALT : KIND.GRASS), clear: () => 30 }, 300);
+  let made = 0;
+  for (let run = 0; run < 3; run++) {
+    F.clear();
+    for (let k = 0; k < 60; k++) {
+      const x = (hash2(k, run, 1) - 0.5) * 700, z = (hash2(k, run, 2) - 0.5) * 700; F.now = k; F.stamp(k % 3 ? landing({ feet: feet(x, z), depth: 1.3, seed: k + 1 }) : bowl({ x, z, r: 2.5, depth: 0.5, seed: k + 1 }));
+      for (const p of F.dirty) card.set(F.d.subarray(p * AREA * 4, (p + 1) * AREA * 4), p * AREA * 4);
+      F.dirty.clear();
+    }
+    for (let p = 0; p < F.top; p++) if (F.used[p]) { made++; assert.deepEqual(card.subarray(p * AREA * 4, (p + 1) * AREA * 4), F.d.subarray(p * AREA * 4, (p + 1) * AREA * 4), `run ${run}, page ${p}: another street's`); }
+  }
+  assert.ok(made > 800);
 });
 
 // ------------------------------------------------------------------ the reader
@@ -191,6 +212,61 @@ test('what stands low on the street and belongs to a larger mesh goes down with 
   F.stamp(bowl({ x: -35, z: 12, r: 6, depth: 1.8 })); F.now = 20; for (const p of F.dirty) low.stir(F, p); for (let k = 0; k < 4; k++) low.run(F, F.now);
   let down = 0; for (let v = 0; v < P.count; v++) { const d = P.array[v * 3 + 1] - was[v * 3 + 1]; if (d < -0.05) down++; if (was[v * 3 + 1] > 2.2) assert.equal(d, 0, 'a tall wall was bent'); assert.ok(Number.isFinite(d)); }
   assert.ok(down > 4, `${down} corners went down`);
+  // (each of the map's tiles is gone through once a frame, however many of the field's lie over it)
+  const own = low._tile.bind(low); let n = 0; low._tile = (k, G) => { n++; assert.ok(!seen.has(k), `tile ${k} twice in a frame`); seen.add(k); own(k, G); }; const seen = new Set();
+  for (const t of [5, 20]) { F.now = t; seen.clear(); low.run(F, t); } assert.ok(n > 8); delete low._tile;
   F.now = 5; for (let k = 0; k < 4; k++) low.run(F, F.now); for (let v = 0; v < P.count; v++) assert.ok(Math.abs(P.array[v * 3 + 1] - was[v * 3 + 1]) < LIP + 0.01, 'before the blow it stood');
   F.now = 20; for (let k = 0; k < 4; k++) low.run(F, F.now); low.reset(); assert.deepEqual(P.array, was);
+});
+
+test('a tile that made room for another is whole street again, and the kerb that had sunk in it stands', () => {
+  const T = town(), S = readGround(T.scene, WORLD(T)), F = field(S, 40), P = T.plaza.geometry.attributes.position, was = P.array.slice(), low = S.low;
+  const frame = () => { for (const p of F.dirty) low.stir(F, p); F.dirty.clear(); low.run(F, F.now); }, off = () => P.array.reduce((n, y, i) => n + (i % 3 === 1 && Math.abs(y - was[i]) > 0.02 ? 1 : 0), 0);
+  F.stamp(bowl({ x: -35, z: 12, r: 6, depth: 1.8 })); F.now = 20; for (let k = 0; k < 4; k++) frame(); assert.ok(off() > 4);
+  // (far away, where nothing low stands, until the field has no room)
+  S.at = () => KIND.GRASS; S.clear = () => 30;
+  for (let k = 0; k < 40 && F.at.size && F.page(-5, 1) >= 0; k++) { F.now += 1; F.stamp(bowl({ x: 200 + k * 30, z: 200, r: 6, depth: 2.5, seed: k + 1 })); frame(); }
+  assert.ok(F.page(-5, 1) < 0, 'the old crater is still there'); F.now += 2; for (let k = 0; k < 4; k++) frame();
+  for (let v = 0; v < P.count; v++) { const o = v * 3, h = F.heightAt(P.array[o], P.array[o + 2]); if (h === 0) assert.equal(P.array[o + 1], was[o + 1], `${P.array[o + 1]} where it stood at ${was[o + 1]}`); }
+});
+
+test('the picture of stones and grit under the footprints is the one that was looked at, byte for byte', async () => {
+  Object.assign(globalThis, { window: globalThis, innerWidth: 1440, innerHeight: 900, location: { search: '?q=high' }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} } });
+  const { detailTexture } = await import('../src/groundView.js'), { createHash } = await import('node:crypto'), { width, data } = detailTexture().image;
+  assert.equal(width, 512); assert.equal(createHash('sha256').update(data).digest('hex').slice(0, 24), '07dd3d5310b32eac716129d9');
+});
+
+// (groundFall.js itself wants a browser)
+const sagSize = new Function(fs.readFileSync(new URL('../src/groundFall.js', import.meta.url), 'utf8').match(/function sagSize[\s\S]*?\n}/)[0].replace('function', 'return function'))();
+test('the street sinks round a wide, low house too: never out to the limits of its square, and with a torn edge', () => {
+  for (const [W, D, H] of [[20, 20, 30], [40, 40, 8], [60, 40, 10], [60, 60, 12], [80, 30, 8], [30, 12, 7]]) {
+    const S = sagSize(W, D, H), heap = 0.5 + 0.05 * Math.max(W, D); let rough = 0;
+    for (let seed = 1; seed <= 24; seed++) {
+      const s = sag({ x: 0, z: 0, W, D, depth: S.depth, wide: S.wide, heap, seed });
+      for (let t = 0.5; t < s.R * 2; t += 1) for (const [x, z] of [[s.x0 + t, s.z0 + 0.3], [s.x0 + t, s.z1 - 0.3], [s.x0 + 0.3, s.z0 + t], [s.x1 - 0.3, s.z0 + t]]) assert.ok(s.at(x, z)[1] <= 0, `${W}x${D}x${H}, seed ${seed}: broken on the limit`);
+      // (all of the lot goes down, and how far out it is broken along one wall)
+      const e = []; for (let z = 2 - D / 2; z < D / 2 - 2; z += 1) { assert.ok(s.at(W / 2 - 3.5, z)[1] > 1); let x = W / 2 - 3.5; while (s.at(x, z)[1] > 0) x += 0.25; e.push(x); }
+      const m = e.reduce((a, b) => a + b, 0) / e.length; rough += Math.sqrt(e.reduce((a, b) => a + (b - m) ** 2, 0) / e.length) / 24;
+    }
+    if (D >= 40) assert.ok(rough > 1, `${W}x${D}x${H}: its edge is drawn with a ruler (${rough.toFixed(2)} u)`);
+  }
+});
+
+test('a sole on a lawn takes a narrow path down with it; wide pavement and the kerb of a street stay', () => {
+  const at = (path) => { const F = new GroundField({ tiles: 40, surface: { at: (x, z) => (path(x, z) ? KIND.PAVING : KIND.GRASS), clear: () => 20 } }); F.stamp(press({ x: 20, z: 20, yaw: 0.3, L: 6.6, W: 5.8, depth: 0.5 })); return (x, z) => F.restAt(x, z); };
+  const lawn = at(() => false), path = at((x) => Math.abs(x - 20) < 1), slanting = at((x, z) => Math.abs(x - z) < 1.3), wide = at((x) => x > 18 && x < 30), kerb = at((x) => x > 21);
+  for (const z of [18.5, 20, 21.5]) { assert.ok(path(20, z) < -0.3, `a bridge at street level: ${path(20, z)}`); assert.ok(Math.abs(path(20, z) - lawn(20, z)) < 0.01); assert.ok(slanting(z, z) < -0.3); assert.equal(wide(20, z), 0); assert.equal(kerb(22, z), 0); assert.ok(kerb(19, z) < -0.3); }
+});
+
+test('a hole in a lawn beside a pond known by squares has a frayed edge, and never cuts more than it did', () => {
+  // (a shore that goes up by squares of 4 u)
+  const wet = (x, z) => x < 20 + 4 * Math.floor(z / 4), dig = (K) => {
+    const F = new GroundField({ tiles: 60, surface: { at: (x, z) => (wet(x, z) ? K : KIND.GRASS), clear: (x, z) => { let d = 9; for (let a = -9; a <= 9; a += 0.5) for (let b = -9; b <= 9; b += 0.5) if (wet(x + a, z + b)) d = Math.min(d, Math.hypot(a, b)); return d; } } });
+    F.stamp(bowl({ x: 32, z: 8, r: 14, depth: 1.2, seed: 3 })); return F;
+  }, shore = dig(KIND.WATER), before = dig(KIND.DECK), out = [];
+  let corners = 0;
+  for (let z = 1; z < 15; z += 0.5) { let x0 = 99; for (let x = 16; x < 44; x += 0.5) { const b = shore.brokenAt(x, z) > 0.5; if (b) { assert.ok(!wet(x, z)); assert.ok(before.brokenAt(x, z) > 0.5, 'more cut than before'); x0 = Math.min(x0, x); } else if (before.brokenAt(x, z) > 0.5) corners++; } out.push(x0); }
+  assert.ok(corners > 40, `only ${corners} samples more of the lawn are left`);
+  let same = 0; for (let k = 1; k < out.length; k++) if (out[k] === out[k - 1]) same++;
+  assert.ok(same < out.length * 0.6, 'straight edges beside the water');
 });

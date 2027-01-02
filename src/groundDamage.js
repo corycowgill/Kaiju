@@ -8,10 +8,11 @@
 // brings down, and the walls left are the ones that hold. And a house that falls later frees its lot: the blows of the last
 // minutes that reach it are run again there (freed()).
 import { GroundField, KIND, bowl, landing, sag, press, isBlocked, isHard } from './groundField.js';
-import { GroundView } from './groundView.js';
+import { GroundView, linkEarth } from './groundView.js';
 import { GroundBake } from './groundBake.js';
 import { readGround, sweep } from './groundSurface.js';
 import { GroundCracks } from './groundCracks.js';
+import { soleMask, SOLE_PX } from './kaijuFeet.js';
 import { lookSunDir } from './look.js';
 import { isMobile, Q_LOW } from './quality.js';
 
@@ -36,6 +37,8 @@ export class GroundDamage {
     this.cracks = new GroundCracks(scene, this.surface, world.isWater);
     this.clear();
   }
+  /** With the first shaders the game links, before there is a city. */
+  static link(renderer) { linkEarth(renderer); }
   /** Whole again (a run that begins anew in the same city). */
   clear() { this.field.clear(); this.surface.low?.reset(); this.cracks.clear(); this.asked = []; this.blows = []; this.places = []; this.stir = []; this.seed = 1; }
   /** Behind the loading screen: what would be linked, made or measured with the first blow. */
@@ -47,11 +50,12 @@ export class GroundDamage {
     this._rehearse();
   }
   /** A few blows on a small field of their own: the browser compiles this code as it is first used, and that was 10 ms of the frame
-   *  the first stomp landed in. */
+   *  the first stomp landed in, and of the first step on a lawn (so the soles come first). */
   _rehearse() {
     if (_rehearsed) return; _rehearsed = true;
-    const F = new GroundField({ tiles: 90, surface: { at: (x) => (x > 0 ? KIND.PAVING : KIND.GRASS), clear: () => 9 } }), walls = [[30, 0, 1, 0, 4, 4]];
+    const F = new GroundField({ tiles: 120, surface: { at: (x) => (x > 0 ? KIND.PAVING : KIND.GRASS), clear: () => 9 } }), walls = [[30, 0, 1, 0, 4, 4]], sole = soleMask({ L: 6.6, W: 5.8, half: 7, press: new Float32Array(SOLE_PX ** 2).fill(1) });
     F.sun = lookSunDir();
+    for (let k = 0, t0 = performance.now(); k < 8 && performance.now() - t0 < 30; k++) { F.now = k; F.stamp(press({ x: -9 * k, z: 30, yaw: k, L: 6.6, W: 5.8, depth: 0.5, mask: sole })); F.run(1000); }
     for (let k = 0, t0 = performance.now(); k < 8 && performance.now() - t0 < 60; k++) {
       F.clear(); F.now = k;
       F.stamp(landing({ feet: [{ x: -7, z: k, yaw: 0.2, L: 6.6, W: 5.8, r: 6 }, { x: 8, z: k, yaw: -0.2, L: 6.6, W: 5.8, r: 6 }], depth: 1.5, seed: k + 1 }), { walls });
@@ -89,7 +93,7 @@ export class GroundDamage {
   }
   _write({ shape, o, only }) {
     const R = Math.max(shape.x1 - shape.x0, shape.z1 - shape.z0) / 2, x = (shape.x0 + shape.x1) / 2, z = (shape.z0 + shape.z1) / 2;
-    const job = this.field.stamp(shape, { walls: this.walls(x, z, R, o.but), burnt: o.burnt, speed: o.speed, t: only ? this.world.time : o.t, only, later: !o.now });
+    const job = this.field.stamp(shape, { walls: this.walls(x, z, R, o.but), burnt: o.burnt, speed: o.speed, t: only ? this.world.time : o.t, only, later: !o.now, spread: true });
     if (!shape.soft) this.stir.push({ x0: shape.x0, x1: shape.x1, z0: shape.z0, z1: shape.z1, until: job.t + R * 1.5 / job.speed + 0.5, job });
     if (o.star && !only) for (const [a, b, r] of o.star) this.cracks.add(a, b, r, o.t, Math.min(1, 0.45 + 0.35 * shape.depth), shape.seed);
   }
